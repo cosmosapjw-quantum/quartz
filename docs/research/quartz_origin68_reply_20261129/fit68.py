@@ -2,6 +2,8 @@
 from plan68 import D,T,read,sha,family
 from collections import Counter,defaultdict
 from evidence68 import predict
+import os
+os.environ.update(OMP_NUM_THREADS="1",MKL_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1")
 import numpy as np,math,json,gzip
 KINDS=('OLD','GEOM','REPLY');CLASSES=(-2,-1,1,2)
 GRID=(.5,.75,1.,1.25,1.5,2.,3.,4.)
@@ -13,7 +15,7 @@ def data(rr,kind):
     w=np.array([1/(len(counts)*counts[r['source'],r['domain']]) for r in rr]);assert abs(w.sum()-1)<1e-12
     X=np.array([r['features'][kind] for r in rr]);Y=np.array([r['y'] for r in rr])
     return X,Y,w
-def fit_head(X,Y,w,C,Z,V,v,nclasses):
+def fit_head(X,Y,w,C,Z,v,nclasses):
     w=w/w.sum();v=v/v.sum() if len(v) else v
     prior=(np.bincount(Y,weights=w*len(Y),minlength=nclasses)+.5)/(len(Y)+.5*nclasses)
     off=np.log(prior);target=np.eye(nclasses)[Y]
