@@ -1,0 +1,22 @@
+.FF
+======================================================================
+FAIL: test_quadrature (__main__.Test.test_quadrature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin73_entropic_20261129/../quartz_origin73_entropic_run_20261129/test_entropic73.py", line 21, in test_quadrature
+    self.assertLess(s['evsi'],1e-13);self.assertLess(s['martingale'],1e-13)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not less than 1e-13
+
+======================================================================
+FAIL: test_support (__main__.Test.test_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin73_entropic_20261129/../quartz_origin73_entropic_run_20261129/test_entropic73.py", line 6, in test_support
+    self.assertFalse(compatible(a,b))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=2)
