@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin71_channel_20261129/../quartz_origin71_channel_run_20261129/independent71.py", line 166, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin71_channel_20261129/../quartz_origin71_channel_run_20261129/independent71.py", line 90, in main
+    close([[float(v) for v in r] for r in cn[o]],fit['fit']['channel_weighted_counts'][o])
+  File "/home/cosmosapjw/quantum/research/quartz_origin71_channel_20261129/docs/research/quartz_origin70_gvoc_20261129/audit70.py", line 15, in close
+    for x,y in zip(a,b):close(x,y)
+                        ^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin71_channel_20261129/docs/research/quartz_origin70_gvoc_20261129/audit70.py", line 15, in close
+    for x,y in zip(a,b):close(x,y)
+                        ^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin71_channel_20261129/docs/research/quartz_origin70_gvoc_20261129/audit70.py", line 20, in close
+    else:assert abs(a-b)<=1e-11,(a,b)
+                ^^^^^^^^^^^^^^^
+AssertionError: (999.9274008124288, 999.9274008124107)
