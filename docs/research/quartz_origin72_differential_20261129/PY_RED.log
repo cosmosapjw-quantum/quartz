@@ -1,0 +1,38 @@
+FFF
+======================================================================
+FAIL: test_bins (__main__.Test.test_bins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin72_differential_20261129/../quartz_origin72_differential_run_20261129/test_joint72.py", line 15, in test_bins
+    self.assertEqual(bins([.9,-.9],[.8,-.8],'RES'),[1,1])
+AssertionError: Lists differ: [0, 0] != [1, 1]
+
+First differing element 0:
+0
+1
+
+- [0, 0]
++ [1, 1]
+
+======================================================================
+FAIL: test_cross_candidate (__main__.Test.test_cross_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin72_differential_20261129/../quartz_origin72_differential_run_20261129/test_joint72.py", line 13, in test_cross_candidate
+    s=summary(p,L);self.assertGreater(s['evsi'],.49);self.assertGreater(s['after'][0][2],.99);self.assertEqual(s['after'][0][0],0.)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than 0.49
+
+======================================================================
+FAIL: test_support_compression (__main__.Test.test_support_compression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin72_differential_20261129/../quartz_origin72_differential_run_20261129/test_joint72.py", line 5, in test_support_compression
+    self.assertEqual(len(ATOMS),61);self.assertNotIn((4,-4),ATOMS)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 81 != 61
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

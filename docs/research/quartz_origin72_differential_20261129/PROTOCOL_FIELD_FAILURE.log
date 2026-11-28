@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin72_differential_20261129/../quartz_origin72_differential_run_20261129/native_protocol72.py", line 35, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin72_differential_20261129/../quartz_origin72_differential_run_20261129/native_protocol72.py", line 31, in main
+    r=run(path,h)
+      ^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin72_differential_20261129/../quartz_origin72_differential_run_20261129/native_protocol72.py", line 20, in run
+    assert 'error' not in r and r['resident70']['prefix']==seen[0] and r['resident70']['op']==op
+                                ~^^^^^^^^^^^^^^
+KeyError: 'resident70'
