@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_cut (__main__.T.test_cut)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin71_channel_20261129/../quartz_origin71_channel_run_20261129/test_channel71.py", line 10, in test_cut
+    self.assertTrue(np.allclose(p.sum(1),1));self.assertGreater(np.max(abs(p-g)),.01);self.assertGreater(np.max(abs(p-s)),.01)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(0.0) not greater than 0.01
+
+======================================================================
+FAIL: test_latent_and_coupling (__main__.T.test_latent_and_coupling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin71_channel_20261129/../quartz_origin71_channel_run_20261129/test_channel71.py", line 15, in test_latent_and_coupling
+    h=basis(x,[0.]*33,'COND');self.assertEqual(h.shape,(25,136));self.assertAlmostEqual(h[24,31],.25);self.assertAlmostEqual(h[24,65],.25);self.assertAlmostEqual(h[0,65],-.25)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: np.float64(0.0) != 0.25 within 7 places (np.float64(0.25) difference)
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)
