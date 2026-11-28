@@ -1,0 +1,1407 @@
+{
+  "checked_labels": 2672,
+  "counts": {
+    "d4_candidate_checks": 11936,
+    "historical_candidates": 27663,
+    "historical_roots": 789,
+    "new_candidates": 19558,
+    "new_roots": 547
+  },
+  "excluded": 0,
+  "heads": {
+    "CAP:conditional": {
+      "loss": 0.6924149520837446,
+      "norm": 9.982159821936602e-10,
+      "temperature": 0.5
+    },
+    "CAP:nonzero": {
+      "loss": 0.3692204407119985,
+      "norm": 9.940432668261916e-10,
+      "temperature": 1.25
+    },
+    "GEOM:conditional": {
+      "loss": 0.6040437428174803,
+      "norm": 9.95026328538692e-10,
+      "temperature": 0.5
+    },
+    "GEOM:nonzero": {
+      "loss": 0.36444555227664577,
+      "norm": 9.991715412793018e-10,
+      "temperature": 1.25
+    },
+    "OLD:conditional": {
+      "loss": 0.6942818705110682,
+      "norm": 9.8269558922672e-10,
+      "temperature": 0.5
+    },
+    "OLD:nonzero": {
+      "loss": 0.3698046679234828,
+      "norm": 9.933029083020255e-10,
+      "temperature": 1.25
+    }
+  },
+  "local": {
+    "CAL:ARCHIVE:FREE:CAP": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 5,
+        "roots": 14,
+        "switch": 2,
+        "tie": 2
+      },
+      "gain": 0.0,
+      "utility": -0.0007142857142857143
+    },
+    "CAL:ARCHIVE:FREE:G68": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 5,
+        "roots": 14,
+        "switch": 4,
+        "tie": 4
+      },
+      "gain": 0.0,
+      "utility": -0.0007142857142857143
+    },
+    "CAL:ARCHIVE:FREE:GEOM": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 0,
+        "roots": 14,
+        "switch": 3,
+        "tie": 3
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:ARCHIVE:FREE:GEOM-CAP": {
+      "counts": {
+        "better": 0,
+        "different": 5,
+        "gain2": 0,
+        "own_nn_delta": -5,
+        "roots": 14,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0007142857142857143
+    },
+    "CAL:ARCHIVE:FREE:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 3,
+        "gain2": 0,
+        "own_nn_delta": -5,
+        "roots": 14,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0007142857142857143
+    },
+    "CAL:ARCHIVE:FREE:GEOM-OLD": {
+      "counts": {
+        "better": 0,
+        "different": 3,
+        "gain2": 0,
+        "own_nn_delta": 0,
+        "roots": 14,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:ARCHIVE:FREE:OLD": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 0,
+        "roots": 14,
+        "switch": 0,
+        "tie": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:ARCHIVE:MA4:CAP": {
+      "counts": {
+        "always2": 0,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 5,
+        "roots": 14,
+        "switch": 2,
+        "tie": 2
+      },
+      "gain": 0.0,
+      "utility": -0.0007142857142857143
+    },
+    "CAL:ARCHIVE:MA4:G68": {
+      "counts": {
+        "always2": 0,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 5,
+        "roots": 14,
+        "switch": 4,
+        "tie": 4
+      },
+      "gain": 0.0,
+      "utility": -0.0007142857142857143
+    },
+    "CAL:ARCHIVE:MA4:GEOM": {
+      "counts": {
+        "always2": 0,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 0,
+        "roots": 14,
+        "switch": 3,
+        "tie": 3
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:ARCHIVE:MA4:GEOM-CAP": {
+      "counts": {
+        "better": 0,
+        "different": 5,
+        "gain2": 0,
+        "own_nn_delta": -5,
+        "roots": 14,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0007142857142857143
+    },
+    "CAL:ARCHIVE:MA4:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 3,
+        "gain2": 0,
+        "own_nn_delta": -5,
+        "roots": 14,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0007142857142857143
+    },
+    "CAL:ARCHIVE:MA4:GEOM-OLD": {
+      "counts": {
+        "better": 0,
+        "different": 3,
+        "gain2": 0,
+        "own_nn_delta": 0,
+        "roots": 14,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:ARCHIVE:MA4:OLD": {
+      "counts": {
+        "always2": 0,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 0,
+        "roots": 14,
+        "switch": 0,
+        "tie": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:MAIN:FREE:CAP": {
+      "counts": {
+        "always2": -8,
+        "gain2": -4,
+        "harm": 2,
+        "help": 0,
+        "oracle2": 4,
+        "own_nn_delta": -5,
+        "roots": 101,
+        "switch": 11,
+        "tie": 9
+      },
+      "gain": -0.019801980198019802,
+      "utility": -0.019702970297029703
+    },
+    "CAL:MAIN:FREE:G68": {
+      "counts": {
+        "always2": -8,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -90,
+        "roots": 101,
+        "switch": 32,
+        "tie": 31
+      },
+      "gain": 0.009900990099009901,
+      "utility": 0.011683168316831683
+    },
+    "CAL:MAIN:FREE:GEOM": {
+      "counts": {
+        "always2": -8,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -90,
+        "roots": 101,
+        "switch": 46,
+        "tie": 45
+      },
+      "gain": 0.009900990099009901,
+      "utility": 0.011683168316831683
+    },
+    "CAL:MAIN:FREE:GEOM-CAP": {
+      "counts": {
+        "better": 3,
+        "different": 51,
+        "gain2": 6,
+        "own_nn_delta": -85,
+        "roots": 101,
+        "worse": 0
+      },
+      "gain": 0.0297029702970297,
+      "utility": 0.031386138613861386
+    },
+    "CAL:MAIN:FREE:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 14,
+        "gain2": 0,
+        "own_nn_delta": 0,
+        "roots": 101,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:MAIN:FREE:GEOM-OLD": {
+      "counts": {
+        "better": 1,
+        "different": 47,
+        "gain2": 2,
+        "own_nn_delta": -80,
+        "roots": 101,
+        "worse": 0
+      },
+      "gain": 0.009900990099009901,
+      "utility": 0.011485148514851485
+    },
+    "CAL:MAIN:FREE:OLD": {
+      "counts": {
+        "always2": -8,
+        "gain2": 0,
+        "harm": 1,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -10,
+        "roots": 101,
+        "switch": 3,
+        "tie": 1
+      },
+      "gain": 0.0,
+      "utility": 0.00019801980198019803
+    },
+    "CAL:MAIN:MA4:CAP": {
+      "counts": {
+        "always2": -2,
+        "gain2": -2,
+        "harm": 2,
+        "help": 1,
+        "oracle2": 10,
+        "own_nn_delta": 0,
+        "roots": 101,
+        "switch": 11,
+        "tie": 8
+      },
+      "gain": -0.009900990099009901,
+      "utility": -0.009900990099009901
+    },
+    "CAL:MAIN:MA4:G68": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 1,
+        "help": 1,
+        "oracle2": 10,
+        "own_nn_delta": -70,
+        "roots": 101,
+        "switch": 32,
+        "tie": 30
+      },
+      "gain": 0.0,
+      "utility": 0.0013861386138613863
+    },
+    "CAL:MAIN:MA4:GEOM": {
+      "counts": {
+        "always2": -2,
+        "gain2": 2,
+        "harm": 1,
+        "help": 2,
+        "oracle2": 10,
+        "own_nn_delta": -90,
+        "roots": 101,
+        "switch": 46,
+        "tie": 43
+      },
+      "gain": 0.009900990099009901,
+      "utility": 0.011683168316831683
+    },
+    "CAL:MAIN:MA4:GEOM-CAP": {
+      "counts": {
+        "better": 4,
+        "different": 51,
+        "gain2": 4,
+        "own_nn_delta": -90,
+        "roots": 101,
+        "worse": 2
+      },
+      "gain": 0.019801980198019802,
+      "utility": 0.021584158415841586
+    },
+    "CAL:MAIN:MA4:GEOM-G68": {
+      "counts": {
+        "better": 1,
+        "different": 14,
+        "gain2": 2,
+        "own_nn_delta": -20,
+        "roots": 101,
+        "worse": 0
+      },
+      "gain": 0.009900990099009901,
+      "utility": 0.010297029702970298
+    },
+    "CAL:MAIN:MA4:GEOM-OLD": {
+      "counts": {
+        "better": 2,
+        "different": 47,
+        "gain2": 0,
+        "own_nn_delta": -85,
+        "roots": 101,
+        "worse": 2
+      },
+      "gain": 0.0,
+      "utility": 0.0016831683168316834
+    },
+    "CAL:MAIN:MA4:OLD": {
+      "counts": {
+        "always2": -2,
+        "gain2": 2,
+        "harm": 1,
+        "help": 2,
+        "oracle2": 10,
+        "own_nn_delta": -5,
+        "roots": 101,
+        "switch": 3,
+        "tie": 0
+      },
+      "gain": 0.009900990099009901,
+      "utility": 0.01
+    },
+    "CAL:NOVEL:FREE:CAP": {
+      "counts": {
+        "always2": -6,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": 10,
+        "roots": 35,
+        "switch": 4,
+        "tie": 3
+      },
+      "gain": 0.02857142857142857,
+      "utility": 0.028
+    },
+    "CAL:NOVEL:FREE:G68": {
+      "counts": {
+        "always2": -6,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -65,
+        "roots": 35,
+        "switch": 15,
+        "tie": 14
+      },
+      "gain": 0.02857142857142857,
+      "utility": 0.032285714285714286
+    },
+    "CAL:NOVEL:FREE:GEOM": {
+      "counts": {
+        "always2": -6,
+        "gain2": 0,
+        "harm": 2,
+        "help": 2,
+        "oracle2": 4,
+        "own_nn_delta": -75,
+        "roots": 35,
+        "switch": 19,
+        "tie": 15
+      },
+      "gain": 0.0,
+      "utility": 0.004285714285714286
+    },
+    "CAL:NOVEL:FREE:GEOM-CAP": {
+      "counts": {
+        "better": 1,
+        "different": 19,
+        "gain2": -2,
+        "own_nn_delta": -85,
+        "roots": 35,
+        "worse": 2
+      },
+      "gain": -0.02857142857142857,
+      "utility": -0.023714285714285712
+    },
+    "CAL:NOVEL:FREE:GEOM-G68": {
+      "counts": {
+        "better": 1,
+        "different": 8,
+        "gain2": -2,
+        "own_nn_delta": -10,
+        "roots": 35,
+        "worse": 2
+      },
+      "gain": -0.02857142857142857,
+      "utility": -0.028
+    },
+    "CAL:NOVEL:FREE:GEOM-OLD": {
+      "counts": {
+        "better": 1,
+        "different": 18,
+        "gain2": -2,
+        "own_nn_delta": -70,
+        "roots": 35,
+        "worse": 2
+      },
+      "gain": -0.02857142857142857,
+      "utility": -0.02457142857142857
+    },
+    "CAL:NOVEL:FREE:OLD": {
+      "counts": {
+        "always2": -6,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -5,
+        "roots": 35,
+        "switch": 3,
+        "tie": 2
+      },
+      "gain": 0.02857142857142857,
+      "utility": 0.02885714285714286
+    },
+    "CAL:NOVEL:MA4:CAP": {
+      "counts": {
+        "always2": -2,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": 15,
+        "roots": 35,
+        "switch": 4,
+        "tie": 3
+      },
+      "gain": 0.02857142857142857,
+      "utility": 0.027714285714285712
+    },
+    "CAL:NOVEL:MA4:G68": {
+      "counts": {
+        "always2": -2,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -60,
+        "roots": 35,
+        "switch": 15,
+        "tie": 14
+      },
+      "gain": 0.02857142857142857,
+      "utility": 0.032
+    },
+    "CAL:NOVEL:MA4:GEOM": {
+      "counts": {
+        "always2": -2,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -60,
+        "roots": 35,
+        "switch": 19,
+        "tie": 18
+      },
+      "gain": 0.02857142857142857,
+      "utility": 0.032
+    },
+    "CAL:NOVEL:MA4:GEOM-CAP": {
+      "counts": {
+        "better": 1,
+        "different": 19,
+        "gain2": 0,
+        "own_nn_delta": -75,
+        "roots": 35,
+        "worse": 1
+      },
+      "gain": 0.0,
+      "utility": 0.004285714285714286
+    },
+    "CAL:NOVEL:MA4:GEOM-G68": {
+      "counts": {
+        "better": 1,
+        "different": 8,
+        "gain2": 0,
+        "own_nn_delta": 0,
+        "roots": 35,
+        "worse": 1
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "CAL:NOVEL:MA4:GEOM-OLD": {
+      "counts": {
+        "better": 1,
+        "different": 18,
+        "gain2": 2,
+        "own_nn_delta": -60,
+        "roots": 35,
+        "worse": 0
+      },
+      "gain": 0.02857142857142857,
+      "utility": 0.032
+    },
+    "CAL:NOVEL:MA4:OLD": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 4,
+        "own_nn_delta": 0,
+        "roots": 35,
+        "switch": 3,
+        "tie": 3
+      },
+      "gain": 0.0,
+      "utility": 0.0
+    },
+    "LOCALTEST:TRANSFER:FREE:CAP": {
+      "counts": {
+        "always2": -8,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 4,
+        "own_nn_delta": -10,
+        "roots": 83,
+        "switch": 8,
+        "tie": 8
+      },
+      "gain": 0.0,
+      "utility": 0.00024096385542168676
+    },
+    "LOCALTEST:TRANSFER:FREE:G68": {
+      "counts": {
+        "always2": -8,
+        "gain2": 0,
+        "harm": 1,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -135,
+        "roots": 83,
+        "switch": 40,
+        "tie": 38
+      },
+      "gain": 0.0,
+      "utility": 0.0032530120481927714
+    },
+    "LOCALTEST:TRANSFER:FREE:GEOM": {
+      "counts": {
+        "always2": -8,
+        "gain2": -4,
+        "harm": 3,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -130,
+        "roots": 83,
+        "switch": 42,
+        "tie": 38
+      },
+      "gain": -0.024096385542168676,
+      "utility": -0.020963855421686748
+    },
+    "LOCALTEST:TRANSFER:FREE:GEOM-CAP": {
+      "counts": {
+        "better": 1,
+        "different": 44,
+        "gain2": -4,
+        "own_nn_delta": -120,
+        "roots": 83,
+        "worse": 3
+      },
+      "gain": -0.024096385542168676,
+      "utility": -0.021204819277108433
+    },
+    "LOCALTEST:TRANSFER:FREE:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 8,
+        "gain2": -4,
+        "own_nn_delta": 5,
+        "roots": 83,
+        "worse": 2
+      },
+      "gain": -0.024096385542168676,
+      "utility": -0.024216867469879517
+    },
+    "LOCALTEST:TRANSFER:FREE:GEOM-OLD": {
+      "counts": {
+        "better": 1,
+        "different": 39,
+        "gain2": 0,
+        "own_nn_delta": -115,
+        "roots": 83,
+        "worse": 1
+      },
+      "gain": 0.0,
+      "utility": 0.0027710843373493976
+    },
+    "LOCALTEST:TRANSFER:FREE:OLD": {
+      "counts": {
+        "always2": -8,
+        "gain2": -4,
+        "harm": 3,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -15,
+        "roots": 83,
+        "switch": 11,
+        "tie": 7
+      },
+      "gain": -0.024096385542168676,
+      "utility": -0.023734939759036143
+    },
+    "LOCALTEST:TRANSFER:MA4:CAP": {
+      "counts": {
+        "always2": -12,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 4,
+        "own_nn_delta": -15,
+        "roots": 83,
+        "switch": 8,
+        "tie": 8
+      },
+      "gain": 0.0,
+      "utility": 0.00036144578313253013
+    },
+    "LOCALTEST:TRANSFER:MA4:G68": {
+      "counts": {
+        "always2": -12,
+        "gain2": 0,
+        "harm": 1,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -125,
+        "roots": 83,
+        "switch": 40,
+        "tie": 38
+      },
+      "gain": 0.0,
+      "utility": 0.0030120481927710845
+    },
+    "LOCALTEST:TRANSFER:MA4:GEOM": {
+      "counts": {
+        "always2": -12,
+        "gain2": -4,
+        "harm": 3,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -125,
+        "roots": 83,
+        "switch": 42,
+        "tie": 38
+      },
+      "gain": -0.024096385542168676,
+      "utility": -0.02108433734939759
+    },
+    "LOCALTEST:TRANSFER:MA4:GEOM-CAP": {
+      "counts": {
+        "better": 1,
+        "different": 44,
+        "gain2": -4,
+        "own_nn_delta": -110,
+        "roots": 83,
+        "worse": 3
+      },
+      "gain": -0.024096385542168676,
+      "utility": -0.021445783132530122
+    },
+    "LOCALTEST:TRANSFER:MA4:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 8,
+        "gain2": -4,
+        "own_nn_delta": 0,
+        "roots": 83,
+        "worse": 2
+      },
+      "gain": -0.024096385542168676,
+      "utility": -0.024096385542168676
+    },
+    "LOCALTEST:TRANSFER:MA4:GEOM-OLD": {
+      "counts": {
+        "better": 0,
+        "different": 39,
+        "gain2": -2,
+        "own_nn_delta": -110,
+        "roots": 83,
+        "worse": 1
+      },
+      "gain": -0.012048192771084338,
+      "utility": -0.009397590361445784
+    },
+    "LOCALTEST:TRANSFER:MA4:OLD": {
+      "counts": {
+        "always2": -12,
+        "gain2": -2,
+        "harm": 2,
+        "help": 1,
+        "oracle2": 4,
+        "own_nn_delta": -15,
+        "roots": 83,
+        "switch": 11,
+        "tie": 8
+      },
+      "gain": -0.012048192771084338,
+      "utility": -0.011686746987951807
+    },
+    "TRAIN:ARCHIVE:FREE:CAP": {
+      "counts": {
+        "always2": -4,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 12,
+        "own_nn_delta": 10,
+        "roots": 68,
+        "switch": 1,
+        "tie": 0
+      },
+      "gain": 0.014705882352941176,
+      "utility": 0.014411764705882353
+    },
+    "TRAIN:ARCHIVE:FREE:G68": {
+      "counts": {
+        "always2": -4,
+        "gain2": 2,
+        "harm": 2,
+        "help": 3,
+        "oracle2": 12,
+        "own_nn_delta": -60,
+        "roots": 68,
+        "switch": 27,
+        "tie": 22
+      },
+      "gain": 0.014705882352941176,
+      "utility": 0.01647058823529412
+    },
+    "TRAIN:ARCHIVE:FREE:GEOM": {
+      "counts": {
+        "always2": -4,
+        "gain2": 2,
+        "harm": 1,
+        "help": 2,
+        "oracle2": 12,
+        "own_nn_delta": -80,
+        "roots": 68,
+        "switch": 25,
+        "tie": 22
+      },
+      "gain": 0.014705882352941176,
+      "utility": 0.017058823529411765
+    },
+    "TRAIN:ARCHIVE:FREE:GEOM-CAP": {
+      "counts": {
+        "better": 2,
+        "different": 26,
+        "gain2": 0,
+        "own_nn_delta": -90,
+        "roots": 68,
+        "worse": 2
+      },
+      "gain": 0.0,
+      "utility": 0.0026470588235294116
+    },
+    "TRAIN:ARCHIVE:FREE:GEOM-G68": {
+      "counts": {
+        "better": 1,
+        "different": 10,
+        "gain2": 0,
+        "own_nn_delta": -20,
+        "roots": 68,
+        "worse": 1
+      },
+      "gain": 0.0,
+      "utility": 0.0005882352941176471
+    },
+    "TRAIN:ARCHIVE:FREE:GEOM-OLD": {
+      "counts": {
+        "better": 3,
+        "different": 28,
+        "gain2": 2,
+        "own_nn_delta": -60,
+        "roots": 68,
+        "worse": 2
+      },
+      "gain": 0.014705882352941176,
+      "utility": 0.01647058823529412
+    },
+    "TRAIN:ARCHIVE:FREE:OLD": {
+      "counts": {
+        "always2": -4,
+        "gain2": 0,
+        "harm": 1,
+        "help": 1,
+        "oracle2": 12,
+        "own_nn_delta": -20,
+        "roots": 68,
+        "switch": 7,
+        "tie": 5
+      },
+      "gain": 0.0,
+      "utility": 0.0005882352941176471
+    },
+    "TRAIN:ARCHIVE:MA4:CAP": {
+      "counts": {
+        "always2": 8,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 18,
+        "own_nn_delta": 10,
+        "roots": 68,
+        "switch": 1,
+        "tie": 0
+      },
+      "gain": 0.014705882352941176,
+      "utility": 0.014411764705882353
+    },
+    "TRAIN:ARCHIVE:MA4:G68": {
+      "counts": {
+        "always2": 8,
+        "gain2": 8,
+        "harm": 1,
+        "help": 5,
+        "oracle2": 18,
+        "own_nn_delta": -110,
+        "roots": 68,
+        "switch": 27,
+        "tie": 21
+      },
+      "gain": 0.058823529411764705,
+      "utility": 0.062058823529411763
+    },
+    "TRAIN:ARCHIVE:MA4:GEOM": {
+      "counts": {
+        "always2": 8,
+        "gain2": 6,
+        "harm": 1,
+        "help": 4,
+        "oracle2": 18,
+        "own_nn_delta": -120,
+        "roots": 68,
+        "switch": 25,
+        "tie": 20
+      },
+      "gain": 0.04411764705882353,
+      "utility": 0.04764705882352942
+    },
+    "TRAIN:ARCHIVE:MA4:GEOM-CAP": {
+      "counts": {
+        "better": 4,
+        "different": 26,
+        "gain2": 4,
+        "own_nn_delta": -130,
+        "roots": 68,
+        "worse": 2
+      },
+      "gain": 0.029411764705882353,
+      "utility": 0.03323529411764706
+    },
+    "TRAIN:ARCHIVE:MA4:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 10,
+        "gain2": -2,
+        "own_nn_delta": -10,
+        "roots": 68,
+        "worse": 1
+      },
+      "gain": -0.014705882352941176,
+      "utility": -0.014411764705882353
+    },
+    "TRAIN:ARCHIVE:MA4:GEOM-OLD": {
+      "counts": {
+        "better": 4,
+        "different": 28,
+        "gain2": 4,
+        "own_nn_delta": -70,
+        "roots": 68,
+        "worse": 2
+      },
+      "gain": 0.029411764705882353,
+      "utility": 0.03147058823529412
+    },
+    "TRAIN:ARCHIVE:MA4:OLD": {
+      "counts": {
+        "always2": 8,
+        "gain2": 2,
+        "harm": 0,
+        "help": 1,
+        "oracle2": 18,
+        "own_nn_delta": -50,
+        "roots": 68,
+        "switch": 7,
+        "tie": 6
+      },
+      "gain": 0.014705882352941176,
+      "utility": 0.016176470588235296
+    },
+    "TRAIN:MAIN:FREE:CAP": {
+      "counts": {
+        "always2": -6,
+        "gain2": -2,
+        "harm": 1,
+        "help": 0,
+        "oracle2": 8,
+        "own_nn_delta": 50,
+        "roots": 183,
+        "switch": 14,
+        "tie": 13
+      },
+      "gain": -0.00546448087431694,
+      "utility": -0.006010928961748634
+    },
+    "TRAIN:MAIN:FREE:G68": {
+      "counts": {
+        "always2": -6,
+        "gain2": 0,
+        "harm": 2,
+        "help": 2,
+        "oracle2": 8,
+        "own_nn_delta": -210,
+        "roots": 183,
+        "switch": 55,
+        "tie": 51
+      },
+      "gain": 0.0,
+      "utility": 0.0022950819672131148
+    },
+    "TRAIN:MAIN:FREE:GEOM": {
+      "counts": {
+        "always2": -6,
+        "gain2": 2,
+        "harm": 1,
+        "help": 2,
+        "oracle2": 8,
+        "own_nn_delta": -225,
+        "roots": 183,
+        "switch": 69,
+        "tie": 66
+      },
+      "gain": 0.00546448087431694,
+      "utility": 0.007923497267759563
+    },
+    "TRAIN:MAIN:FREE:GEOM-CAP": {
+      "counts": {
+        "better": 3,
+        "different": 79,
+        "gain2": 4,
+        "own_nn_delta": -275,
+        "roots": 183,
+        "worse": 1
+      },
+      "gain": 0.01092896174863388,
+      "utility": 0.013934426229508195
+    },
+    "TRAIN:MAIN:FREE:GEOM-G68": {
+      "counts": {
+        "better": 1,
+        "different": 20,
+        "gain2": 2,
+        "own_nn_delta": -15,
+        "roots": 183,
+        "worse": 0
+      },
+      "gain": 0.00546448087431694,
+      "utility": 0.005628415300546448
+    },
+    "TRAIN:MAIN:FREE:GEOM-OLD": {
+      "counts": {
+        "better": 3,
+        "different": 75,
+        "gain2": 2,
+        "own_nn_delta": -280,
+        "roots": 183,
+        "worse": 2
+      },
+      "gain": 0.00546448087431694,
+      "utility": 0.008524590163934427
+    },
+    "TRAIN:MAIN:FREE:OLD": {
+      "counts": {
+        "always2": -6,
+        "gain2": 0,
+        "harm": 1,
+        "help": 1,
+        "oracle2": 8,
+        "own_nn_delta": 55,
+        "roots": 183,
+        "switch": 10,
+        "tie": 8
+      },
+      "gain": 0.0,
+      "utility": -0.0006010928961748634
+    },
+    "TRAIN:MAIN:MA4:CAP": {
+      "counts": {
+        "always2": -12,
+        "gain2": -4,
+        "harm": 2,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": 40,
+        "roots": 183,
+        "switch": 14,
+        "tie": 12
+      },
+      "gain": -0.01092896174863388,
+      "utility": -0.011366120218579235
+    },
+    "TRAIN:MAIN:MA4:G68": {
+      "counts": {
+        "always2": -12,
+        "gain2": -2,
+        "harm": 1,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": -185,
+        "roots": 183,
+        "switch": 55,
+        "tie": 54
+      },
+      "gain": -0.00546448087431694,
+      "utility": -0.0034426229508196723
+    },
+    "TRAIN:MAIN:MA4:GEOM": {
+      "counts": {
+        "always2": -12,
+        "gain2": 0,
+        "harm": 0,
+        "help": 0,
+        "oracle2": 2,
+        "own_nn_delta": -185,
+        "roots": 183,
+        "switch": 69,
+        "tie": 69
+      },
+      "gain": 0.0,
+      "utility": 0.0020218579234972675
+    },
+    "TRAIN:MAIN:MA4:GEOM-CAP": {
+      "counts": {
+        "better": 2,
+        "different": 79,
+        "gain2": 4,
+        "own_nn_delta": -225,
+        "roots": 183,
+        "worse": 0
+      },
+      "gain": 0.01092896174863388,
+      "utility": 0.013387978142076503
+    },
+    "TRAIN:MAIN:MA4:GEOM-G68": {
+      "counts": {
+        "better": 1,
+        "different": 20,
+        "gain2": 2,
+        "own_nn_delta": 0,
+        "roots": 183,
+        "worse": 0
+      },
+      "gain": 0.00546448087431694,
+      "utility": 0.00546448087431694
+    },
+    "TRAIN:MAIN:MA4:GEOM-OLD": {
+      "counts": {
+        "better": 2,
+        "different": 75,
+        "gain2": 2,
+        "own_nn_delta": -230,
+        "roots": 183,
+        "worse": 1
+      },
+      "gain": 0.00546448087431694,
+      "utility": 0.007978142076502732
+    },
+    "TRAIN:MAIN:MA4:OLD": {
+      "counts": {
+        "always2": -12,
+        "gain2": -2,
+        "harm": 2,
+        "help": 1,
+        "oracle2": 2,
+        "own_nn_delta": 45,
+        "roots": 183,
+        "switch": 10,
+        "tie": 7
+      },
+      "gain": -0.00546448087431694,
+      "utility": -0.005956284153005465
+    },
+    "TRAIN:NOVEL:FREE:CAP": {
+      "counts": {
+        "always2": 4,
+        "gain2": 4,
+        "harm": 0,
+        "help": 2,
+        "oracle2": 10,
+        "own_nn_delta": 5,
+        "roots": 63,
+        "switch": 7,
+        "tie": 5
+      },
+      "gain": 0.031746031746031744,
+      "utility": 0.03158730158730159
+    },
+    "TRAIN:NOVEL:FREE:G68": {
+      "counts": {
+        "always2": 4,
+        "gain2": 4,
+        "harm": 2,
+        "help": 4,
+        "oracle2": 10,
+        "own_nn_delta": -50,
+        "roots": 63,
+        "switch": 19,
+        "tie": 13
+      },
+      "gain": 0.031746031746031744,
+      "utility": 0.03333333333333333
+    },
+    "TRAIN:NOVEL:FREE:GEOM": {
+      "counts": {
+        "always2": 4,
+        "gain2": 4,
+        "harm": 2,
+        "help": 4,
+        "oracle2": 10,
+        "own_nn_delta": -40,
+        "roots": 63,
+        "switch": 24,
+        "tie": 18
+      },
+      "gain": 0.031746031746031744,
+      "utility": 0.03301587301587302
+    },
+    "TRAIN:NOVEL:FREE:GEOM-CAP": {
+      "counts": {
+        "better": 2,
+        "different": 25,
+        "gain2": 0,
+        "own_nn_delta": -45,
+        "roots": 63,
+        "worse": 2
+      },
+      "gain": 0.0,
+      "utility": 0.0014285714285714286
+    },
+    "TRAIN:NOVEL:FREE:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 9,
+        "gain2": 0,
+        "own_nn_delta": 10,
+        "roots": 63,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": -0.00031746031746031746
+    },
+    "TRAIN:NOVEL:FREE:GEOM-OLD": {
+      "counts": {
+        "better": 4,
+        "different": 29,
+        "gain2": 4,
+        "own_nn_delta": -25,
+        "roots": 63,
+        "worse": 2
+      },
+      "gain": 0.031746031746031744,
+      "utility": 0.032539682539682535
+    },
+    "TRAIN:NOVEL:FREE:OLD": {
+      "counts": {
+        "always2": 4,
+        "gain2": 0,
+        "harm": 1,
+        "help": 1,
+        "oracle2": 10,
+        "own_nn_delta": -15,
+        "roots": 63,
+        "switch": 11,
+        "tie": 9
+      },
+      "gain": 0.0,
+      "utility": 0.0004761904761904762
+    },
+    "TRAIN:NOVEL:MA4:CAP": {
+      "counts": {
+        "always2": -2,
+        "gain2": 2,
+        "harm": 1,
+        "help": 2,
+        "oracle2": 6,
+        "own_nn_delta": 5,
+        "roots": 63,
+        "switch": 7,
+        "tie": 4
+      },
+      "gain": 0.015873015873015872,
+      "utility": 0.015714285714285715
+    },
+    "TRAIN:NOVEL:MA4:G68": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 2,
+        "help": 2,
+        "oracle2": 6,
+        "own_nn_delta": -35,
+        "roots": 63,
+        "switch": 19,
+        "tie": 15
+      },
+      "gain": 0.0,
+      "utility": 0.0011111111111111111
+    },
+    "TRAIN:NOVEL:MA4:GEOM": {
+      "counts": {
+        "always2": -2,
+        "gain2": 0,
+        "harm": 2,
+        "help": 2,
+        "oracle2": 6,
+        "own_nn_delta": -40,
+        "roots": 63,
+        "switch": 24,
+        "tie": 20
+      },
+      "gain": 0.0,
+      "utility": 0.0012698412698412698
+    },
+    "TRAIN:NOVEL:MA4:GEOM-CAP": {
+      "counts": {
+        "better": 1,
+        "different": 25,
+        "gain2": -2,
+        "own_nn_delta": -45,
+        "roots": 63,
+        "worse": 2
+      },
+      "gain": -0.015873015873015872,
+      "utility": -0.014444444444444446
+    },
+    "TRAIN:NOVEL:MA4:GEOM-G68": {
+      "counts": {
+        "better": 0,
+        "different": 9,
+        "gain2": 0,
+        "own_nn_delta": -5,
+        "roots": 63,
+        "worse": 0
+      },
+      "gain": 0.0,
+      "utility": 0.00015873015873015873
+    },
+    "TRAIN:NOVEL:MA4:GEOM-OLD": {
+      "counts": {
+        "better": 3,
+        "different": 29,
+        "gain2": 2,
+        "own_nn_delta": -40,
+        "roots": 63,
+        "worse": 2
+      },
+      "gain": 0.015873015873015872,
+      "utility": 0.017142857142857144
+    },
+    "TRAIN:NOVEL:MA4:OLD": {
+      "counts": {
+        "always2": -2,
+        "gain2": -2,
+        "harm": 2,
+        "help": 1,
+        "oracle2": 6,
+        "own_nn_delta": 0,
+        "roots": 63,
+        "switch": 11,
+        "tie": 8
+      },
+      "gain": -0.015873015873015872,
+      "utility": -0.015873015873015872
+    }
+  },
+  "metrics_checked": 150,
+  "model_sha256": "d53505a842af064758205bc303f15d4f1addb0636c0fb5e820720eaa45377a6f",
+  "opening_families": 60,
+  "prior_locks": 32,
+  "sensitivity": {
+    "CAL:different": 11,
+    "CAL:one_tie": 10,
+    "CAL:opposite": 1,
+    "CAL:roots": 150,
+    "LOCALTEST:different": 4,
+    "LOCALTEST:one_tie": 4,
+    "LOCALTEST:opposite": 0,
+    "LOCALTEST:roots": 83,
+    "TRAIN:different": 74,
+    "TRAIN:one_tie": 74,
+    "TRAIN:opposite": 0,
+    "TRAIN:roots": 1103
+  }
+}
