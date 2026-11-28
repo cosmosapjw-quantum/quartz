@@ -1,0 +1,7 @@
+# Audit repairs and limits
+
+- Initial independent invocation failed with ModuleNotFoundError because the scratch plan70.py shadowed the repository module and resolved D incorrectly. The byte-identical scratch duplicate was removed; the source/fit inputs and frozen model were unchanged. The failure is recorded in INDEPENDENT_IMPORT_FAILURE.log and the successful independent census, fit and policy verification in INDEPENDENT.log.
+- Initial MAIN mechanism replay rejected a common prefix whose nested partial/cold/wall_ns and partial/wall_ns fields differed. These are timing measurements, not search state. The prefix comparator now normalizes only non-semantic timing fields recursively and checks every other semantic field; actual CPU measurements remain recorded and used in statistics. MAIN and all three other panels then passed the semantic replay.
+- FISH and NOBUY have identical action histories, scores and physical NN counts for all 552 paired episodes (4097 moves, 726 resident roots); CPU time is not asserted identical.
+- The exact solver scan found zero qualifying naturally occurring roots. This is zero exact-solver coverage, not a positive exact-minimax validation.
+- No model, policy constant, target, split, or acceptance gate changed after holdout observations. No independent re-inference of every neural value, native subagent or new model training. Existing checkpoints and all raw matches retained.
