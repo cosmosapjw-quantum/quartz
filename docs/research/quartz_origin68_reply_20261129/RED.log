@@ -1,0 +1,43 @@
+FFF
+======================================================================
+FAIL: test_reply_override (__main__.T.test_reply_override)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin68_reply_20261129/../quartz_origin68_reply_run_20261129/test_evidence68.py", line 12, in test_reply_override
+    self.assertEqual(choose_reply([0,4,7],[.1,.2,.7],[4],[]),(4,'WIN'))
+AssertionError: Tuples differ: (0, 'PRIOR') != (4, 'WIN')
+
+First differing element 0:
+0
+4
+
+- (0, 'PRIOR')
++ (4, 'WIN')
+
+======================================================================
+FAIL: test_signed (__main__.T.test_signed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin68_reply_20261129/../quartz_origin68_reply_run_20261129/test_evidence68.py", line 17, in test_signed
+    self.assertEqual(choose(3,4,.01,[.2,.1,.2,.5]),4)
+AssertionError: 3 != 4
+
+======================================================================
+FAIL: test_windows_and_fork (__main__.T.test_windows_and_fork)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin68_reply_20261129/../quartz_origin68_reply_run_20261129/test_evidence68.py", line 8, in test_windows_and_fork
+    self.assertEqual(pattern(a,0)['pairs'],[[0,3],[3,4]])
+AssertionError: Lists differ: [] != [[0, 3], [3, 4]]
+
+Second list contains 2 additional elements.
+First extra element 0:
+[0, 3]
+
+- []
++ [[0, 3], [3, 4]]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)
