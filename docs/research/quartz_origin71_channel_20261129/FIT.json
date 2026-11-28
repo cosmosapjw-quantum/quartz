@@ -1,0 +1,4254 @@
+{
+  "cuts": {
+    "CAL:ALL": {
+      "CUTG": {
+        "counts": {
+          "pairs": 544,
+          "post_action_disagrees": 3
+        },
+        "max_chain_residual": 3.090027013560523e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.002586863993070925,
+          "actual_posterior_nll_delta": 0.00039401452983135873,
+          "chain_residual": -6.3630840516460584e-18,
+          "joint_kl": 0.0007670679420671427,
+          "model_regret": 2.3215967728820638e-06,
+          "observation_kl": 0.0007247276587368432,
+          "posterior_kl": 4.234028333030591e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.007281418738661757
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 544,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.5904300406109915e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.04018373548427613,
+          "actual_posterior_nll_delta": 0.0018296075562785087,
+          "chain_residual": 1.4107685462998271e-18,
+          "joint_kl": 0.010803616712152788,
+          "model_regret": 1.2177625885258318e-07,
+          "observation_kl": 0.010433235622442598,
+          "posterior_kl": 0.00037038108971017546,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.01610183550730612
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 544,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.6281060661048627e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.04315616008733772,
+          "actual_posterior_nll_delta": 0.00238399467126205,
+          "chain_residual": -7.376096102124647e-18,
+          "joint_kl": 0.011846996053206053,
+          "model_regret": 2.438591213199631e-06,
+          "observation_kl": 0.01140249943518101,
+          "posterior_kl": 0.00044449661802505036,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.0176926628383516
+        }
+      }
+    },
+    "CAL:ARCHIVE": {
+      "CUTG": {
+        "counts": {
+          "pairs": 64,
+          "post_action_disagrees": 1
+        },
+        "max_chain_residual": 3.090027013560523e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.001812409705424635,
+          "actual_posterior_nll_delta": 0.00038114589482336124,
+          "chain_residual": -1.353843900513727e-17,
+          "joint_kl": 0.00047166630312071856,
+          "model_regret": 1.6369217867703618e-06,
+          "observation_kl": 0.00044506794027292387,
+          "posterior_kl": 2.6598362847808157e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.0067182245119937
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 64,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 1.8295911660692887e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.0064505937788487564,
+          "actual_posterior_nll_delta": -0.00036319469784488995,
+          "chain_residual": 2.1179560591418933e-18,
+          "joint_kl": 0.0012973544180394526,
+          "model_regret": 1.6055185594932303e-07,
+          "observation_kl": 0.0012490537107531993,
+          "posterior_kl": 4.830070728625077e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.008267738905795434
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 64,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.4253602598500734e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.008672110317162295,
+          "actual_posterior_nll_delta": 0.0001428038653867793,
+          "chain_residual": -1.6540448333875225e-17,
+          "joint_kl": 0.002051805149417251,
+          "model_regret": 2.2357470902601488e-06,
+          "observation_kl": 0.001974571156835664,
+          "posterior_kl": 7.723399258160602e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.010340851634186375
+        }
+      }
+    },
+    "CAL:MAIN": {
+      "CUTG": {
+        "counts": {
+          "pairs": 335,
+          "post_action_disagrees": 1
+        },
+        "max_chain_residual": 2.4708967510944646e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.005599244751128667,
+          "actual_posterior_nll_delta": 0.0006021215813169959,
+          "chain_residual": -7.698710827118886e-18,
+          "joint_kl": 0.0014556178638096581,
+          "model_regret": 1.9937263362267138e-06,
+          "observation_kl": 0.0013779862915092023,
+          "posterior_kl": 7.763157230046367e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.009135488075986969
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 335,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.3036755066475206e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.1075112653482725,
+          "actual_posterior_nll_delta": 0.005960134467308025,
+          "chain_residual": -1.9925913089585605e-18,
+          "joint_kl": 0.029658433568180084,
+          "model_regret": 1.0204649837129988e-07,
+          "observation_kl": 0.028654982221425953,
+          "posterior_kl": 0.001003451346754146,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.03086368418127734
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 335,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.6281060661048627e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.11399877718282041,
+          "actual_posterior_nll_delta": 0.006873573992959079,
+          "chain_residual": 2.1694175422763565e-19,
+          "joint_kl": 0.03184703980806246,
+          "model_regret": 2.3831723279686385e-06,
+          "observation_kl": 0.03065638655837777,
+          "posterior_kl": 0.0011906532496847029,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.032932083225379084
+        }
+      }
+    },
+    "CAL:NOVEL": {
+      "CUTG": {
+        "counts": {
+          "pairs": 145,
+          "post_action_disagrees": 1
+        },
+        "max_chain_residual": 2.553296116203363e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.000348937522659474,
+          "actual_posterior_nll_delta": 0.00019877611335371968,
+          "chain_residual": 2.1478976773179784e-18,
+          "joint_kl": 0.00037391965927105117,
+          "model_regret": 3.3341421956491176e-06,
+          "observation_kl": 0.0003511287444284032,
+          "posterior_kl": 2.2790914842645937e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.0059905436280046145
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 145,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.5904300406109915e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.006589347325707281,
+          "actual_posterior_nll_delta": -0.00010811710062761252,
+          "chain_residual": 4.1069408887161464e-18,
+          "joint_kl": 0.001455062150238824,
+          "model_regret": 1.0273042223712672e-07,
+          "observation_kl": 0.0013956709351486915,
+          "posterior_kl": 5.939121509012848e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.009174083434845577
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 145,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.564138137928218e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.006797592762030759,
+          "actual_posterior_nll_delta": 0.0001356061554402912,
+          "chain_residual": -5.8047817267263424e-18,
+          "joint_kl": 0.0016421432021384444,
+          "model_regret": 2.696854221370105e-06,
+          "observation_kl": 0.0015765405903296079,
+          "posterior_kl": 6.560261180884211e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.009805053655489362
+        }
+      }
+    },
+    "LOCALTEST:ALL": {
+      "CUTG": {
+        "counts": {
+          "pairs": 311,
+          "post_action_disagrees": 3
+        },
+        "max_chain_residual": 2.4068610602820395e-16,
+        "point": {
+          "actual_conditional_nll_delta": -0.0006632279555266296,
+          "actual_posterior_nll_delta": 0.0002465772277419389,
+          "chain_residual": -3.102866492980994e-18,
+          "joint_kl": 0.0006608664696961731,
+          "model_regret": 4.080997882914068e-06,
+          "observation_kl": 0.0005988347554149214,
+          "posterior_kl": 6.203171428125493e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.007557809600722412
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 311,
+          "post_action_disagrees": 1
+        },
+        "max_chain_residual": 2.6243113585011635e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.006585263259588531,
+          "actual_posterior_nll_delta": -0.00011037938000034214,
+          "chain_residual": -2.315587870005725e-18,
+          "joint_kl": 0.0014682526053919158,
+          "model_regret": 1.0586348616379696e-06,
+          "observation_kl": 0.0014022556632279856,
+          "posterior_kl": 6.59969421639317e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.00952663474902955
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 311,
+          "post_action_disagrees": 2
+        },
+        "max_chain_residual": 2.8476570060331774e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.0061685969289789954,
+          "actual_posterior_nll_delta": 0.00031658866727468757,
+          "chain_residual": 2.691991344399988e-18,
+          "joint_kl": 0.0021978006713652895,
+          "model_regret": 3.42490021325041e-06,
+          "observation_kl": 0.002057798410017135,
+          "posterior_kl": 0.00014000226134815047,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.012543311280626454
+        }
+      }
+    },
+    "LOCALTEST:TRANSFER": {
+      "CUTG": {
+        "counts": {
+          "pairs": 311,
+          "post_action_disagrees": 3
+        },
+        "max_chain_residual": 2.4068610602820395e-16,
+        "point": {
+          "actual_conditional_nll_delta": -0.0006632279555266296,
+          "actual_posterior_nll_delta": 0.0002465772277419389,
+          "chain_residual": -3.102866492980994e-18,
+          "joint_kl": 0.0006608664696961731,
+          "model_regret": 4.080997882914068e-06,
+          "observation_kl": 0.0005988347554149214,
+          "posterior_kl": 6.203171428125493e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.007557809600722412
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 311,
+          "post_action_disagrees": 1
+        },
+        "max_chain_residual": 2.6243113585011635e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.006585263259588531,
+          "actual_posterior_nll_delta": -0.00011037938000034214,
+          "chain_residual": -2.315587870005725e-18,
+          "joint_kl": 0.0014682526053919158,
+          "model_regret": 1.0586348616379696e-06,
+          "observation_kl": 0.0014022556632279856,
+          "posterior_kl": 6.59969421639317e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.00952663474902955
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 311,
+          "post_action_disagrees": 2
+        },
+        "max_chain_residual": 2.8476570060331774e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.0061685969289789954,
+          "actual_posterior_nll_delta": 0.00031658866727468757,
+          "chain_residual": 2.691991344399988e-18,
+          "joint_kl": 0.0021978006713652895,
+          "model_regret": 3.42490021325041e-06,
+          "observation_kl": 0.002057798410017135,
+          "posterior_kl": 0.00014000226134815047,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.012543311280626454
+        }
+      }
+    },
+    "TRAIN:ALL": {
+      "CUTG": {
+        "counts": {
+          "pairs": 2367,
+          "post_action_disagrees": 15
+        },
+        "max_chain_residual": 3.117216771167386e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.0034855475731676534,
+          "actual_posterior_nll_delta": 0.0008987337864811843,
+          "chain_residual": 6.905606735150666e-19,
+          "joint_kl": 0.0006945988940338917,
+          "model_regret": 3.3961096784545036e-06,
+          "observation_kl": 0.000639536655486201,
+          "posterior_kl": 5.5062238547692554e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.00763725175120632
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 2367,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 3.228754069661832e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.03331027964998231,
+          "actual_posterior_nll_delta": 0.00020649114022637513,
+          "chain_residual": -2.5878526939108887e-18,
+          "joint_kl": 0.009404244518648226,
+          "model_regret": 3.581765076636861e-07,
+          "observation_kl": 0.009109696547412185,
+          "posterior_kl": 0.00029454797123606074,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.01475700781266857
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 2367,
+          "post_action_disagrees": 1
+        },
+        "max_chain_residual": 3.2569433261464553e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.03683468390285262,
+          "actual_posterior_nll_delta": 0.0012036144941608505,
+          "chain_residual": -3.7937530326813945e-18,
+          "joint_kl": 0.01010403168729977,
+          "model_regret": 3.165531194633724e-06,
+          "observation_kl": 0.009745056471558955,
+          "posterior_kl": 0.00035897521574086407,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.017013512065140624
+        }
+      }
+    },
+    "TRAIN:ARCHIVE": {
+      "CUTG": {
+        "counts": {
+          "pairs": 260,
+          "post_action_disagrees": 3
+        },
+        "max_chain_residual": 2.7877548360033533e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.00014979889564128117,
+          "actual_posterior_nll_delta": 0.00046931178120107565,
+          "chain_residual": 2.8348769847130785e-18,
+          "joint_kl": 0.0005745079023869985,
+          "model_regret": 3.7595987490443117e-06,
+          "observation_kl": 0.0005247548266552726,
+          "posterior_kl": 4.975307573172319e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.007194339275548671
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 260,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.907101778271484e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.007135746307580385,
+          "actual_posterior_nll_delta": 0.00018969378212819522,
+          "chain_residual": 4.773065637607741e-18,
+          "joint_kl": 0.0013573949865004276,
+          "model_regret": 2.5289017293709476e-07,
+          "observation_kl": 0.001299695205127929,
+          "posterior_kl": 5.76997813724922e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.008969240053510788
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 260,
+          "post_action_disagrees": 1
+        },
+        "max_chain_residual": 2.7397788898708697e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.007171495717364216,
+          "actual_posterior_nll_delta": 0.0007247742475415502,
+          "chain_residual": -4.773196630450082e-18,
+          "joint_kl": 0.0017519026773503512,
+          "model_regret": 3.1663661750454464e-06,
+          "observation_kl": 0.0016611959746670477,
+          "posterior_kl": 9.07067026833082e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.01087907589207157
+        }
+      }
+    },
+    "TRAIN:MAIN": {
+      "CUTG": {
+        "counts": {
+          "pairs": 1731,
+          "post_action_disagrees": 9
+        },
+        "max_chain_residual": 3.117216771167386e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.004016260566946054,
+          "actual_posterior_nll_delta": -0.0001613359490885203,
+          "chain_residual": 7.20407759005789e-19,
+          "joint_kl": 0.0009613818768259135,
+          "model_regret": 2.3131110131159215e-06,
+          "observation_kl": 0.0009067560300354758,
+          "posterior_kl": 5.462584679043501e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.007939282262620386
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 1731,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 3.228754069661832e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.08404094155699167,
+          "actual_posterior_nll_delta": 0.00020091933857954613,
+          "chain_residual": -1.3794466642811606e-18,
+          "joint_kl": 0.0254339053757449,
+          "model_regret": 3.007044527928129e-07,
+          "observation_kl": 0.024671898492729306,
+          "posterior_kl": 0.0007620068830156049,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.02579994817316672
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 1731,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 3.2569433261464553e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.08822450003704173,
+          "actual_posterior_nll_delta": 0.00010567279172759256,
+          "chain_residual": -2.4688042132101075e-18,
+          "joint_kl": 0.02657846367450844,
+          "model_regret": 1.9171868383726834e-06,
+          "observation_kl": 0.025717721424967397,
+          "posterior_kl": 0.0008607422495409707,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.02769539957391959
+        }
+      }
+    },
+    "TRAIN:NOVEL": {
+      "CUTG": {
+        "counts": {
+          "pairs": 376,
+          "post_action_disagrees": 3
+        },
+        "max_chain_residual": 2.752857078576476e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.006290583256915624,
+          "actual_posterior_nll_delta": 0.002388225527330993,
+          "chain_residual": -1.4836027231736815e-18,
+          "joint_kl": 0.0005479069028887651,
+          "model_regret": 4.115619273203279e-06,
+          "observation_kl": 0.00048709910976784776,
+          "posterior_kl": 6.08077931209195e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.0077781337154499055
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "pairs": 376,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.4952912999753885e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.008754151085375464,
+          "actual_posterior_nll_delta": 0.00022886029997138554,
+          "chain_residual": -1.1157177055059234e-17,
+          "joint_kl": 0.0014214331936993555,
+          "model_regret": 5.209348972611506e-07,
+          "observation_kl": 0.0013574959443792799,
+          "posterior_kl": 6.39372493200865e-05,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.009501835211328066
+        }
+      },
+      "POOL": {
+        "counts": {
+          "pairs": 376,
+          "post_action_disagrees": 0
+        },
+        "max_chain_residual": 2.3999831527503346e-16,
+        "point": {
+          "actual_conditional_nll_delta": 0.015108055954152157,
+          "actual_posterior_nll_delta": 0.0027803964432134127,
+          "chain_residual": -4.139258254383989e-18,
+          "joint_kl": 0.0019817287100405596,
+          "model_regret": 4.413040570483042e-06,
+          "observation_kl": 0.001856252015042252,
+          "posterior_kl": 0.00012547669499831258,
+          "realized_pair_action_gain": 0.0,
+          "regret_bound": 0.012466060729430612
+        }
+      }
+    }
+  },
+  "dev_lock": "731fb49b7241aeba1d3b97a678f1fd3aafa0c9a3127292c73ec8b449ded4e3a2",
+  "excluded": [],
+  "fit": {
+    "cal_classes": [
+      15,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      495,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      7
+    ],
+    "channel": {
+      "grad": 9.995243953685777e-10,
+      "gradient_check": [
+        0.0013628426526191004,
+        0.0013628426528315707
+      ],
+      "iterations": 3670,
+      "objective": 0.18060407663093098,
+      "rank": 88
+    },
+    "channel_weighted_counts": {
+      "5": [
+        [
+          1.9414423076923075,
+          64.93278466684251,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.1322115384615385,
+          18.099295418511836,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          3.4440298507462686,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.9414423076923075,
+          14.313251462467885,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          16.29264423076925,
+          999.9274008124107,
+          5.7473557692307695
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.448317307692308,
+          33.54674236110804,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.993125,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.448317307692308,
+          17.457180580613418,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.764423076923077,
+          64.09983032934524,
+          0.5
+        ]
+      ],
+      "6": [
+        [
+          1.448317307692308,
+          27.352496462962886,
+          1.48625
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          13.364934154775575,
+          1.48625
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          2.965625,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          16.67772261631404,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          7.011778846153846,
+          909.418545984976,
+          74.3675961538461
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          18.056276276584114,
+          1.48625
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.993125,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.8161057692307693,
+          23.159728657536494,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.1322115384615385,
+          31.288241903232585,
+          3.45875
+        ]
+      ]
+    },
+    "prior": {
+      "grad": 9.989140724909135e-10,
+      "gradient_check": [
+        0.0022298789092989324,
+        0.002229878905668308
+      ],
+      "iterations": 3516,
+      "objective": 0.66113878106625,
+      "rank": 22
+    },
+    "temperature_grid": [
+      [
+        0.5,
+        0.782895301585571
+      ],
+      [
+        0.75,
+        0.566626395330261
+      ],
+      [
+        1.0,
+        0.5365248034932214
+      ],
+      [
+        1.25,
+        0.6017133378386594
+      ],
+      [
+        1.5,
+        0.7150460014836483
+      ],
+      [
+        2.0,
+        0.9875353069136814
+      ],
+      [
+        3.0,
+        1.4738173342179497
+      ],
+      [
+        4.0,
+        1.8153539918333557
+      ]
+    ],
+    "train_classes": [
+      71,
+      0,
+      33,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      36,
+      0,
+      2079,
+      0,
+      40,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      35,
+      0,
+      69
+    ]
+  },
+  "local": {
+    "CAL:ALL": {
+      "COND": {
+        "counts": {
+          "buy": 4,
+          "changed_vs_nobuy": 1,
+          "free_expand": 148,
+          "free_focus": 106,
+          "harm": 0,
+          "help": 0,
+          "physical": 4,
+          "roots": 318,
+          "switch": 255
+        },
+        "point": {
+          "gain_FREE": 0.03362104012258811,
+          "gain_MA4": -0.006614128905150577,
+          "incremental_vs_nobuy": -1.2759170653907497e-05,
+          "predicted_net": 3.453257296072923e-06,
+          "root_utility": 0.013490696438064862,
+          "whole_utility_FREE": 0.0365769772023642,
+          "whole_utility_MA4": -0.0037870657034743726
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 4,
+          "changed_vs_nobuy": 1,
+          "free_expand": 148,
+          "free_focus": 106,
+          "harm": 0,
+          "help": 0,
+          "physical": 4,
+          "roots": 318,
+          "switch": 255
+        },
+        "point": {
+          "gain_FREE": 0.03362104012258811,
+          "gain_MA4": -0.006614128905150577,
+          "incremental_vs_nobuy": -1.2759170653907497e-05,
+          "predicted_net": 1.8679198842710061e-06,
+          "root_utility": 0.013490696438064862,
+          "whole_utility_FREE": 0.0365769772023642,
+          "whole_utility_MA4": -0.0037870657034743726
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 148,
+          "free_focus": 106,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 318,
+          "switch": 254
+        },
+        "point": {
+          "gain_FREE": 0.03362104012258811,
+          "gain_MA4": -0.006614128905150577,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.013503455608718767,
+          "whole_utility_FREE": 0.03658973637301811,
+          "whole_utility_MA4": -0.003774306532820464
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 148,
+          "free_focus": 106,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 318,
+          "switch": 254
+        },
+        "point": {
+          "gain_FREE": 0.03362104012258811,
+          "gain_MA4": -0.006614128905150577,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.013503455608718767,
+          "whole_utility_FREE": 0.03658973637301811,
+          "whole_utility_MA4": -0.003774306532820464
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 2,
+          "changed_vs_nobuy": 1,
+          "free_expand": 142,
+          "free_focus": 166,
+          "harm": 0,
+          "help": 0,
+          "physical": 2,
+          "roots": 318,
+          "switch": 309
+        },
+        "point": {
+          "gain_FREE": 0.020627325890483786,
+          "gain_MA4": -0.005359477124183006,
+          "incremental_vs_nobuy": -6.379585326953748e-06,
+          "predicted_net": 1.3302291779992306e-06,
+          "root_utility": 0.0076275447978234375,
+          "whole_utility_FREE": 0.02234410982893955,
+          "whole_utility_MA4": -0.0036575788848234704
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 148,
+          "free_focus": 106,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 318,
+          "switch": 254
+        },
+        "point": {
+          "gain_FREE": 0.03362104012258811,
+          "gain_MA4": -0.006614128905150577,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.013503455608718767,
+          "whole_utility_FREE": 0.03658973637301811,
+          "whole_utility_MA4": -0.003774306532820464
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 170,
+          "free_focus": 68,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 318,
+          "switch": 238
+        },
+        "point": {
+          "gain_FREE": 0.04786940613566001,
+          "gain_MA4": 0.007634237107921318,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.027751821621790667,
+          "whole_utility_FREE": 0.051238108640585416,
+          "whole_utility_MA4": 0.010765825437032864
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 170,
+          "free_focus": 68,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 318,
+          "switch": 238
+        },
+        "point": {
+          "gain_FREE": 0.04786940613566001,
+          "gain_MA4": 0.007634237107921318,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.027751821621790667,
+          "whole_utility_FREE": 0.051238108640585416,
+          "whole_utility_MA4": 0.010765825437032864
+        }
+      }
+    },
+    "CAL:ARCHIVE": {
+      "COND": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 11,
+          "free_focus": 12,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 23
+        },
+        "point": {
+          "gain_FREE": 0.029411764705882353,
+          "gain_MA4": -0.029411764705882353,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0,
+          "whole_utility_FREE": 0.03235294117647059,
+          "whole_utility_MA4": -0.026764705882352944
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 11,
+          "free_focus": 12,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 23
+        },
+        "point": {
+          "gain_FREE": 0.029411764705882353,
+          "gain_MA4": -0.029411764705882353,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0,
+          "whole_utility_FREE": 0.03235294117647059,
+          "whole_utility_MA4": -0.026764705882352944
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 11,
+          "free_focus": 12,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 23
+        },
+        "point": {
+          "gain_FREE": 0.029411764705882353,
+          "gain_MA4": -0.029411764705882353,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0,
+          "whole_utility_FREE": 0.03235294117647059,
+          "whole_utility_MA4": -0.026764705882352944
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 11,
+          "free_focus": 12,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 23
+        },
+        "point": {
+          "gain_FREE": 0.029411764705882353,
+          "gain_MA4": -0.029411764705882353,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0,
+          "whole_utility_FREE": 0.03235294117647059,
+          "whole_utility_MA4": -0.026764705882352944
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 12,
+          "free_focus": 22,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 34
+        },
+        "point": {
+          "gain_FREE": 0.0,
+          "gain_MA4": -0.029411764705882353,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": -0.014705882352941176,
+          "whole_utility_FREE": 0.0017647058823529417,
+          "whole_utility_MA4": -0.027647058823529413
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 11,
+          "free_focus": 12,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 23
+        },
+        "point": {
+          "gain_FREE": 0.029411764705882353,
+          "gain_MA4": -0.029411764705882353,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0,
+          "whole_utility_FREE": 0.03235294117647059,
+          "whole_utility_MA4": -0.026764705882352944
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 11,
+          "free_focus": 9,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 20
+        },
+        "point": {
+          "gain_FREE": 0.0588235294117647,
+          "gain_MA4": 0.0,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.02941176470588235,
+          "whole_utility_FREE": 0.06205882352941177,
+          "whole_utility_MA4": 0.0029411764705882357
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 11,
+          "free_focus": 9,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 34,
+          "switch": 20
+        },
+        "point": {
+          "gain_FREE": 0.0588235294117647,
+          "gain_MA4": 0.0,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.02941176470588235,
+          "whole_utility_FREE": 0.06205882352941177,
+          "whole_utility_MA4": 0.0029411764705882357
+        }
+      }
+    },
+    "CAL:MAIN": {
+      "COND": {
+        "counts": {
+          "buy": 4,
+          "changed_vs_nobuy": 1,
+          "free_expand": 100,
+          "free_focus": 68,
+          "harm": 0,
+          "help": 0,
+          "physical": 4,
+          "roots": 209,
+          "switch": 169
+        },
+        "point": {
+          "gain_FREE": 0.004784688995215311,
+          "gain_MA4": 0.009569377990430622,
+          "incremental_vs_nobuy": -3.8277511961722486e-05,
+          "predicted_net": 1.0359771888218768e-05,
+          "root_utility": 0.007138755980861244,
+          "whole_utility_FREE": 0.00737799043062201,
+          "whole_utility_MA4": 0.012736842105263156
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 4,
+          "changed_vs_nobuy": 1,
+          "free_expand": 100,
+          "free_focus": 68,
+          "harm": 0,
+          "help": 0,
+          "physical": 4,
+          "roots": 209,
+          "switch": 169
+        },
+        "point": {
+          "gain_FREE": 0.004784688995215311,
+          "gain_MA4": 0.009569377990430622,
+          "incremental_vs_nobuy": -3.8277511961722486e-05,
+          "predicted_net": 5.603759652813018e-06,
+          "root_utility": 0.007138755980861244,
+          "whole_utility_FREE": 0.00737799043062201,
+          "whole_utility_MA4": 0.012736842105263156
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 100,
+          "free_focus": 68,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 209,
+          "switch": 168
+        },
+        "point": {
+          "gain_FREE": 0.004784688995215311,
+          "gain_MA4": 0.009569377990430622,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0071770334928229675,
+          "whole_utility_FREE": 0.007416267942583734,
+          "whole_utility_MA4": 0.012775119617224877
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 100,
+          "free_focus": 68,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 209,
+          "switch": 168
+        },
+        "point": {
+          "gain_FREE": 0.004784688995215311,
+          "gain_MA4": 0.009569377990430622,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0071770334928229675,
+          "whole_utility_FREE": 0.007416267942583734,
+          "whole_utility_MA4": 0.012775119617224877
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 2,
+          "changed_vs_nobuy": 1,
+          "free_expand": 103,
+          "free_focus": 98,
+          "harm": 0,
+          "help": 0,
+          "physical": 2,
+          "roots": 209,
+          "switch": 202
+        },
+        "point": {
+          "gain_FREE": -0.004784688995215309,
+          "gain_MA4": 1.734723475976807e-18,
+          "incremental_vs_nobuy": -1.9138755980861243e-05,
+          "predicted_net": 3.9906875339976915e-06,
+          "root_utility": -0.0024114832535885164,
+          "whole_utility_FREE": -0.003799043062200955,
+          "whole_utility_MA4": 0.0016076555023923503
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 100,
+          "free_focus": 68,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 209,
+          "switch": 168
+        },
+        "point": {
+          "gain_FREE": 0.004784688995215311,
+          "gain_MA4": 0.009569377990430622,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.0071770334928229675,
+          "whole_utility_FREE": 0.007416267942583734,
+          "whole_utility_MA4": 0.012775119617224877
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 115,
+          "free_focus": 43,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 209,
+          "switch": 158
+        },
+        "point": {
+          "gain_FREE": 0.004784688995215311,
+          "gain_MA4": 0.009569377990430622,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.007177033492822966,
+          "whole_utility_FREE": 0.007655502392344499,
+          "whole_utility_MA4": 0.012822966507177031
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 115,
+          "free_focus": 43,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 209,
+          "switch": 158
+        },
+        "point": {
+          "gain_FREE": 0.004784688995215311,
+          "gain_MA4": 0.009569377990430622,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.007177033492822966,
+          "whole_utility_FREE": 0.007655502392344499,
+          "whole_utility_MA4": 0.012822966507177031
+        }
+      }
+    },
+    "CAL:NOVEL": {
+      "COND": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 37,
+          "free_focus": 26,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 63
+        },
+        "point": {
+          "gain_FREE": 0.06666666666666667,
+          "gain_MA4": 0.0,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.03333333333333333,
+          "whole_utility_FREE": 0.07,
+          "whole_utility_MA4": 0.002666666666666668
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 37,
+          "free_focus": 26,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 63
+        },
+        "point": {
+          "gain_FREE": 0.06666666666666667,
+          "gain_MA4": 0.0,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.03333333333333333,
+          "whole_utility_FREE": 0.07,
+          "whole_utility_MA4": 0.002666666666666668
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 37,
+          "free_focus": 26,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 63
+        },
+        "point": {
+          "gain_FREE": 0.06666666666666667,
+          "gain_MA4": 0.0,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.03333333333333333,
+          "whole_utility_FREE": 0.07,
+          "whole_utility_MA4": 0.002666666666666668
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 37,
+          "free_focus": 26,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 63
+        },
+        "point": {
+          "gain_FREE": 0.06666666666666667,
+          "gain_MA4": 0.0,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.03333333333333333,
+          "whole_utility_FREE": 0.07,
+          "whole_utility_MA4": 0.002666666666666668
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 27,
+          "free_focus": 46,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 73
+        },
+        "point": {
+          "gain_FREE": 0.06666666666666667,
+          "gain_MA4": 0.013333333333333334,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.04,
+          "whole_utility_FREE": 0.06906666666666667,
+          "whole_utility_MA4": 0.01506666666666667
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 37,
+          "free_focus": 26,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 63
+        },
+        "point": {
+          "gain_FREE": 0.06666666666666667,
+          "gain_MA4": 0.0,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.03333333333333333,
+          "whole_utility_FREE": 0.07,
+          "whole_utility_MA4": 0.002666666666666668
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 44,
+          "free_focus": 16,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 60
+        },
+        "point": {
+          "gain_FREE": 0.08,
+          "gain_MA4": 0.013333333333333334,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.04666666666666667,
+          "whole_utility_FREE": 0.08399999999999999,
+          "whole_utility_MA4": 0.016533333333333337
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 44,
+          "free_focus": 16,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 75,
+          "switch": 60
+        },
+        "point": {
+          "gain_FREE": 0.08,
+          "gain_MA4": 0.013333333333333334,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.04666666666666667,
+          "whole_utility_FREE": 0.08399999999999999,
+          "whole_utility_MA4": 0.016533333333333337
+        }
+      }
+    },
+    "LOCALTEST:ALL": {
+      "COND": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 9,
+          "changed_vs_nobuy": 0,
+          "free_expand": 43,
+          "free_focus": 111,
+          "harm": 0,
+          "help": 0,
+          "physical": 9,
+          "roots": 165,
+          "switch": 163
+        },
+        "point": {
+          "gain_FREE": 0.012121212121212123,
+          "gain_MA4": 0.048484848484848485,
+          "incremental_vs_nobuy": -0.00010909090909090908,
+          "predicted_net": 4.041324619781307e-05,
+          "root_utility": 0.03019393939393939,
+          "whole_utility_FREE": 0.015042424242424253,
+          "whole_utility_MA4": 0.05164848484848485
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 74,
+          "free_focus": 61,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 135
+        },
+        "point": {
+          "gain_FREE": 0.07272727272727271,
+          "gain_MA4": 0.07272727272727272,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.07272727272727272,
+          "whole_utility_FREE": 0.07587878787878788,
+          "whole_utility_MA4": 0.07599999999999998
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 74,
+          "free_focus": 61,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 135
+        },
+        "point": {
+          "gain_FREE": 0.07272727272727271,
+          "gain_MA4": 0.07272727272727272,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.07272727272727272,
+          "whole_utility_FREE": 0.07587878787878788,
+          "whole_utility_MA4": 0.07599999999999998
+        }
+      }
+    },
+    "LOCALTEST:TRANSFER": {
+      "COND": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 9,
+          "changed_vs_nobuy": 0,
+          "free_expand": 43,
+          "free_focus": 111,
+          "harm": 0,
+          "help": 0,
+          "physical": 9,
+          "roots": 165,
+          "switch": 163
+        },
+        "point": {
+          "gain_FREE": 0.012121212121212123,
+          "gain_MA4": 0.048484848484848485,
+          "incremental_vs_nobuy": -0.00010909090909090908,
+          "predicted_net": 4.041324619781307e-05,
+          "root_utility": 0.03019393939393939,
+          "whole_utility_FREE": 0.015042424242424253,
+          "whole_utility_MA4": 0.05164848484848485
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 71,
+          "free_focus": 77,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 148
+        },
+        "point": {
+          "gain_FREE": 0.08484848484848483,
+          "gain_MA4": 0.08484848484848484,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.08484848484848483,
+          "whole_utility_FREE": 0.08824242424242423,
+          "whole_utility_MA4": 0.08824242424242425
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 74,
+          "free_focus": 61,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 135
+        },
+        "point": {
+          "gain_FREE": 0.07272727272727271,
+          "gain_MA4": 0.07272727272727272,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.07272727272727272,
+          "whole_utility_FREE": 0.07587878787878788,
+          "whole_utility_MA4": 0.07599999999999998
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 74,
+          "free_focus": 61,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 165,
+          "switch": 135
+        },
+        "point": {
+          "gain_FREE": 0.07272727272727271,
+          "gain_MA4": 0.07272727272727272,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.07272727272727272,
+          "whole_utility_FREE": 0.07587878787878788,
+          "whole_utility_MA4": 0.07599999999999998
+        }
+      }
+    },
+    "TRAIN:ALL": {
+      "COND": {
+        "counts": {
+          "buy": 8,
+          "changed_vs_nobuy": 3,
+          "free_expand": 708,
+          "free_focus": 401,
+          "harm": 0,
+          "help": 2,
+          "physical": 8,
+          "roots": 1371,
+          "switch": 1113
+        },
+        "point": {
+          "gain_FREE": 0.044432674843122584,
+          "gain_MA4": 0.05570082896575432,
+          "incremental_vs_nobuy": 0.0005293162393162394,
+          "predicted_net": 8.825878392031023e-07,
+          "root_utility": 0.050061880109566664,
+          "whole_utility_FREE": 0.04716596870283421,
+          "whole_utility_MA4": 0.058725731838530214
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 5,
+          "changed_vs_nobuy": 1,
+          "free_expand": 709,
+          "free_focus": 401,
+          "harm": 0,
+          "help": 1,
+          "physical": 5,
+          "roots": 1371,
+          "switch": 1113
+        },
+        "point": {
+          "gain_FREE": 0.04416558082602857,
+          "gain_MA4": 0.0554337349486603,
+          "incremental_vs_nobuy": 0.0002641239316239316,
+          "predicted_net": 4.102416779287721e-07,
+          "root_utility": 0.049796687801874365,
+          "whole_utility_FREE": 0.04689543451480003,
+          "whole_utility_MA4": 0.058455197650496026
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 3,
+          "changed_vs_nobuy": 1,
+          "free_expand": 712,
+          "free_focus": 401,
+          "harm": 0,
+          "help": 1,
+          "physical": 3,
+          "roots": 1371,
+          "switch": 1113
+        },
+        "point": {
+          "gain_FREE": 0.04416558082602857,
+          "gain_MA4": 0.0554337349486603,
+          "incremental_vs_nobuy": 0.0002651923076923077,
+          "predicted_net": 4.410640240494113e-07,
+          "root_utility": 0.04979775617794274,
+          "whole_utility_FREE": 0.04690184477121029,
+          "whole_utility_MA4": 0.058461607906906285
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 713,
+          "free_focus": 401,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 1371,
+          "switch": 1114
+        },
+        "point": {
+          "gain_FREE": 0.04389848680893455,
+          "gain_MA4": 0.055166640931566285,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.049532563870250436,
+          "whole_utility_FREE": 0.0466313105831761,
+          "whole_utility_MA4": 0.0581910737188721
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 40,
+          "changed_vs_nobuy": 3,
+          "free_expand": 612,
+          "free_focus": 697,
+          "harm": 2,
+          "help": 0,
+          "physical": 39,
+          "roots": 1371,
+          "switch": 1347
+        },
+        "point": {
+          "gain_FREE": 0.028457895118342874,
+          "gain_MA4": 0.039187791202716565,
+          "incremental_vs_nobuy": -0.002285058586961573,
+          "predicted_net": 2.8777352898525136e-05,
+          "root_utility": 0.03375466491544848,
+          "whole_utility_FREE": 0.029992937633385425,
+          "whole_utility_MA4": 0.04105403611090173
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 1,
+          "changed_vs_nobuy": 0,
+          "free_expand": 713,
+          "free_focus": 401,
+          "harm": 0,
+          "help": 0,
+          "physical": 1,
+          "roots": 1371,
+          "switch": 1114
+        },
+        "point": {
+          "gain_FREE": 0.04389848680893455,
+          "gain_MA4": 0.055166640931566285,
+          "incremental_vs_nobuy": -5.341880341880342e-07,
+          "predicted_net": 1.5144995835611452e-07,
+          "root_utility": 0.04953202968221625,
+          "whole_utility_FREE": 0.04663077639514191,
+          "whole_utility_MA4": 0.05819053953083791
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 1,
+          "changed_vs_nobuy": 1,
+          "free_expand": 785,
+          "free_focus": 276,
+          "harm": 0,
+          "help": 0,
+          "physical": 1,
+          "roots": 1371,
+          "switch": 1061
+        },
+        "point": {
+          "gain_FREE": 0.04572771208965237,
+          "gain_MA4": 0.047567367679307956,
+          "incremental_vs_nobuy": -5.341880341880342e-07,
+          "predicted_net": 2.789686775540914e-07,
+          "root_utility": 0.046647005696445996,
+          "whole_utility_FREE": 0.04849570081808871,
+          "whole_utility_MA4": 0.05051592193719046
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 786,
+          "free_focus": 276,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 1371,
+          "switch": 1062
+        },
+        "point": {
+          "gain_FREE": 0.04572771208965237,
+          "gain_MA4": 0.047567367679307956,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.046647539884480185,
+          "whole_utility_FREE": 0.0484962350061229,
+          "whole_utility_MA4": 0.05051645612522465
+        }
+      }
+    },
+    "TRAIN:ARCHIVE": {
+      "COND": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 55,
+          "free_focus": 62,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 141,
+          "switch": 117
+        },
+        "point": {
+          "gain_FREE": 0.05223880597014925,
+          "gain_MA4": 0.08138362242839854,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06681121419927388,
+          "whole_utility_FREE": 0.05527430415490116,
+          "whole_utility_MA4": 0.08500605082694633
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 55,
+          "free_focus": 62,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 141,
+          "switch": 117
+        },
+        "point": {
+          "gain_FREE": 0.05223880597014925,
+          "gain_MA4": 0.08138362242839854,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06681121419927388,
+          "whole_utility_FREE": 0.05527430415490116,
+          "whole_utility_MA4": 0.08500605082694633
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 55,
+          "free_focus": 62,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 141,
+          "switch": 117
+        },
+        "point": {
+          "gain_FREE": 0.05223880597014925,
+          "gain_MA4": 0.08138362242839854,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06681121419927388,
+          "whole_utility_FREE": 0.05527430415490116,
+          "whole_utility_MA4": 0.08500605082694633
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 55,
+          "free_focus": 62,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 141,
+          "switch": 117
+        },
+        "point": {
+          "gain_FREE": 0.05223880597014925,
+          "gain_MA4": 0.08138362242839854,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06681121419927388,
+          "whole_utility_FREE": 0.05527430415490116,
+          "whole_utility_MA4": 0.08500605082694633
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 2,
+          "changed_vs_nobuy": 0,
+          "free_expand": 46,
+          "free_focus": 91,
+          "harm": 0,
+          "help": 0,
+          "physical": 2,
+          "roots": 141,
+          "switch": 139
+        },
+        "point": {
+          "gain_FREE": 0.045482049213392495,
+          "gain_MA4": 0.07462686567164178,
+          "incremental_vs_nobuy": -2.8438886647841872e-05,
+          "predicted_net": 8.484132564579247e-06,
+          "root_utility": 0.06002601855586929,
+          "whole_utility_FREE": 0.04787394110528438,
+          "whole_utility_MA4": 0.07759862847922547
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 55,
+          "free_focus": 62,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 141,
+          "switch": 117
+        },
+        "point": {
+          "gain_FREE": 0.05223880597014925,
+          "gain_MA4": 0.08138362242839854,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06681121419927388,
+          "whole_utility_FREE": 0.05527430415490116,
+          "whole_utility_MA4": 0.08500605082694633
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 72,
+          "free_focus": 37,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 141,
+          "switch": 109
+        },
+        "point": {
+          "gain_FREE": 0.052944735780556675,
+          "gain_MA4": 0.05970149253731343,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.056323114158935046,
+          "whole_utility_FREE": 0.05592678499394915,
+          "whole_utility_MA4": 0.06303247277127873
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 72,
+          "free_focus": 37,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 141,
+          "switch": 109
+        },
+        "point": {
+          "gain_FREE": 0.052944735780556675,
+          "gain_MA4": 0.05970149253731343,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.056323114158935046,
+          "whole_utility_FREE": 0.05592678499394915,
+          "whole_utility_MA4": 0.06303247277127873
+        }
+      }
+    },
+    "TRAIN:MAIN": {
+      "COND": {
+        "counts": {
+          "buy": 8,
+          "changed_vs_nobuy": 3,
+          "free_expand": 562,
+          "free_focus": 260,
+          "harm": 0,
+          "help": 2,
+          "physical": 8,
+          "roots": 1024,
+          "switch": 826
+        },
+        "point": {
+          "gain_FREE": 0.017467948717948725,
+          "gain_MA4": 0.023814102564102567,
+          "incremental_vs_nobuy": 0.0015879487179487177,
+          "predicted_net": 2.6477635176093064e-06,
+          "root_utility": 0.020626410256410266,
+          "whole_utility_FREE": 0.019794038461538436,
+          "whole_utility_MA4": 0.026269358974358906
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 5,
+          "changed_vs_nobuy": 1,
+          "free_expand": 563,
+          "free_focus": 260,
+          "harm": 0,
+          "help": 1,
+          "physical": 5,
+          "roots": 1024,
+          "switch": 826
+        },
+        "point": {
+          "gain_FREE": 0.016666666666666673,
+          "gain_MA4": 0.023012820512820515,
+          "incremental_vs_nobuy": 0.0007923717948717948,
+          "predicted_net": 1.2307250337863161e-06,
+          "root_utility": 0.01983083333333334,
+          "whole_utility_FREE": 0.01898243589743587,
+          "whole_utility_MA4": 0.02545775641025634
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 3,
+          "changed_vs_nobuy": 1,
+          "free_expand": 566,
+          "free_focus": 260,
+          "harm": 0,
+          "help": 1,
+          "physical": 3,
+          "roots": 1024,
+          "switch": 826
+        },
+        "point": {
+          "gain_FREE": 0.016666666666666673,
+          "gain_MA4": 0.023012820512820515,
+          "incremental_vs_nobuy": 0.000795576923076923,
+          "predicted_net": 1.3231920721482337e-06,
+          "root_utility": 0.01983403846153847,
+          "whole_utility_FREE": 0.01900166666666664,
+          "whole_utility_MA4": 0.02547698717948711
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 567,
+          "free_focus": 260,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 1024,
+          "switch": 827
+        },
+        "point": {
+          "gain_FREE": 0.01586538461538462,
+          "gain_MA4": 0.022211538461538463,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.019038461538461542,
+          "whole_utility_FREE": 0.01819006410256407,
+          "whole_utility_MA4": 0.024665384615384544
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 23,
+          "changed_vs_nobuy": 1,
+          "free_expand": 498,
+          "free_focus": 486,
+          "harm": 1,
+          "help": 0,
+          "physical": 23,
+          "roots": 1024,
+          "switch": 1006
+        },
+        "point": {
+          "gain_FREE": 0.006955128205128204,
+          "gain_MA4": 0.01,
+          "incremental_vs_nobuy": -0.00044737179487179486,
+          "predicted_net": 1.4051150363848283e-05,
+          "root_utility": 0.008430833333333337,
+          "whole_utility_FREE": 0.007759038461538457,
+          "whole_utility_MA4": 0.011042051282051294
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 1,
+          "changed_vs_nobuy": 0,
+          "free_expand": 567,
+          "free_focus": 260,
+          "harm": 0,
+          "help": 0,
+          "physical": 1,
+          "roots": 1024,
+          "switch": 827
+        },
+        "point": {
+          "gain_FREE": 0.01586538461538462,
+          "gain_MA4": 0.022211538461538463,
+          "incremental_vs_nobuy": -1.6025641025641025e-06,
+          "predicted_net": 4.543498750683435e-07,
+          "root_utility": 0.01903685897435898,
+          "whole_utility_FREE": 0.018188461538461508,
+          "whole_utility_MA4": 0.02466378205128198
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 1,
+          "changed_vs_nobuy": 1,
+          "free_expand": 603,
+          "free_focus": 190,
+          "harm": 0,
+          "help": 0,
+          "physical": 1,
+          "roots": 1024,
+          "switch": 793
+        },
+        "point": {
+          "gain_FREE": 0.018365384615384624,
+          "gain_MA4": 0.025064102564102568,
+          "incremental_vs_nobuy": -1.6025641025641025e-06,
+          "predicted_net": 8.36906032662274e-07,
+          "root_utility": 0.021713141025641026,
+          "whole_utility_FREE": 0.02066249999999997,
+          "whole_utility_MA4": 0.027434935897435824
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 604,
+          "free_focus": 190,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 1024,
+          "switch": 794
+        },
+        "point": {
+          "gain_FREE": 0.018365384615384624,
+          "gain_MA4": 0.025064102564102568,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.02171474358974359,
+          "whole_utility_FREE": 0.020664102564102532,
+          "whole_utility_MA4": 0.027436538461538387
+        }
+      }
+    },
+    "TRAIN:NOVEL": {
+      "COND": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 91,
+          "free_focus": 79,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 206,
+          "switch": 170
+        },
+        "point": {
+          "gain_FREE": 0.06359126984126984,
+          "gain_MA4": 0.06190476190476189,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06274801587301587,
+          "whole_utility_FREE": 0.06642956349206351,
+          "whole_utility_MA4": 0.06490178571428572
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 91,
+          "free_focus": 79,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 206,
+          "switch": 170
+        },
+        "point": {
+          "gain_FREE": 0.06359126984126984,
+          "gain_MA4": 0.06190476190476189,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06274801587301587,
+          "whole_utility_FREE": 0.06642956349206351,
+          "whole_utility_MA4": 0.06490178571428572
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 91,
+          "free_focus": 79,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 206,
+          "switch": 170
+        },
+        "point": {
+          "gain_FREE": 0.06359126984126984,
+          "gain_MA4": 0.06190476190476189,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06274801587301587,
+          "whole_utility_FREE": 0.06642956349206351,
+          "whole_utility_MA4": 0.06490178571428572
+        }
+      },
+      "NOBUY": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 91,
+          "free_focus": 79,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 206,
+          "switch": 170
+        },
+        "point": {
+          "gain_FREE": 0.06359126984126984,
+          "gain_MA4": 0.06190476190476189,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06274801587301587,
+          "whole_utility_FREE": 0.06642956349206351,
+          "whole_utility_MA4": 0.06490178571428572
+        }
+      },
+      "O70": {
+        "counts": {
+          "buy": 15,
+          "changed_vs_nobuy": 2,
+          "free_expand": 68,
+          "free_focus": 120,
+          "harm": 1,
+          "help": 0,
+          "physical": 14,
+          "roots": 206,
+          "switch": 202
+        },
+        "point": {
+          "gain_FREE": 0.03293650793650794,
+          "gain_MA4": 0.03293650793650794,
+          "incremental_vs_nobuy": -0.006379365079365082,
+          "predicted_net": 6.379677576714788e-05,
+          "root_utility": 0.03280714285714287,
+          "whole_utility_FREE": 0.03434583333333337,
+          "whole_utility_MA4": 0.034521428571428585
+        }
+      },
+      "POOL": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 91,
+          "free_focus": 79,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 206,
+          "switch": 170
+        },
+        "point": {
+          "gain_FREE": 0.06359126984126984,
+          "gain_MA4": 0.06190476190476189,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06274801587301587,
+          "whole_utility_FREE": 0.06642956349206351,
+          "whole_utility_MA4": 0.06490178571428572
+        }
+      },
+      "ROB": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 110,
+          "free_focus": 49,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 206,
+          "switch": 159
+        },
+        "point": {
+          "gain_FREE": 0.06587301587301586,
+          "gain_MA4": 0.05793650793650793,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06190476190476189,
+          "whole_utility_FREE": 0.06889781746031744,
+          "whole_utility_MA4": 0.06108035714285718
+        }
+      },
+      "ROB0": {
+        "counts": {
+          "buy": 0,
+          "changed_vs_nobuy": 0,
+          "free_expand": 110,
+          "free_focus": 49,
+          "harm": 0,
+          "help": 0,
+          "physical": 0,
+          "roots": 206,
+          "switch": 159
+        },
+        "point": {
+          "gain_FREE": 0.06587301587301586,
+          "gain_MA4": 0.05793650793650793,
+          "incremental_vs_nobuy": 0.0,
+          "predicted_net": 0.0,
+          "root_utility": 0.06190476190476189,
+          "whole_utility_FREE": 0.06889781746031744,
+          "whole_utility_MA4": 0.06108035714285718
+        }
+      }
+    }
+  },
+  "metrics": {
+    "CAL:ALL": {
+      "COND": {
+        "counts": {
+          "both_zero": 495,
+          "changed": 20,
+          "evsi_positive_price": 4,
+          "op5": 251,
+          "op6": 293,
+          "opposite": 0,
+          "pairs": 544,
+          "post_switch": 389,
+          "prior_switch": 395,
+          "zero_evsi": 249
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000016,
+          "coinfo": 0.000893006474009409,
+          "conditional_nll": 0.1778455346985039,
+          "evsi": 0.00018850769805522926,
+          "fish": 3.273757318756907e-05,
+          "fisher_kl": 0.029173802499259768,
+          "mi": 0.009723581206021079,
+          "post_brier": 0.20181074462874862,
+          "post_nll": 0.5281348953021681,
+          "prior_brier": 0.20388769108436403,
+          "prior_nll": 0.5365248034932214,
+          "rob_evsi": -0.00030913351746577293,
+          "smooth": 3.207179825496134e-05,
+          "z_nll": 0.18623544288955693
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 495,
+          "changed": 17,
+          "evsi_positive_price": 4,
+          "op5": 251,
+          "op6": 293,
+          "opposite": 0,
+          "pairs": 544,
+          "post_switch": 392,
+          "prior_switch": 395,
+          "zero_evsi": 264
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000016,
+          "coinfo": 0.0008637522187499564,
+          "conditional_nll": 0.18043239869157465,
+          "evsi": 0.0001747461517621411,
+          "fish": 3.6023264430209734e-05,
+          "fisher_kl": 0.0288910687803457,
+          "mi": 0.009660330710305082,
+          "post_brier": 0.20189738868201168,
+          "post_nll": 0.5285289098319994,
+          "prior_brier": 0.20388769108436403,
+          "prior_nll": 0.5365248034932214,
+          "rob_evsi": -0.00031772009499253555,
+          "smooth": 3.452596818825938e-05,
+          "z_nll": 0.1884282923527965
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 495,
+          "changed": 20,
+          "evsi_positive_price": 0,
+          "op5": 251,
+          "op6": 293,
+          "opposite": 0,
+          "pairs": 544,
+          "post_switch": 389,
+          "prior_switch": 395,
+          "zero_evsi": 243
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000016,
+          "coinfo": 0.0007906576892230775,
+          "conditional_nll": 0.2180292701827796,
+          "evsi": 0.00017848643955735704,
+          "fish": 2.9197192502883397e-05,
+          "fisher_kl": 0.028879274184014675,
+          "mi": 0.009308466276466932,
+          "post_brier": 0.20228814351774152,
+          "post_nll": 0.5299645028584464,
+          "prior_brier": 0.20388769108436403,
+          "prior_nll": 0.5365248034932214,
+          "rob_evsi": -0.00030299913729949526,
+          "smooth": 2.8475430341525277e-05,
+          "z_nll": 0.22458957081755435
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 495,
+          "changed": 20,
+          "evsi_positive_price": 17,
+          "op5": 251,
+          "op6": 293,
+          "opposite": 0,
+          "pairs": 544,
+          "post_switch": 508,
+          "prior_switch": 522,
+          "zero_evsi": 222
+        },
+        "point": {
+          "always_pair_net": -0.0034247740563529984,
+          "coinfo": 0.0014006771503183428,
+          "conditional_nll": 0.22699123503565333,
+          "evsi": 0.00044484387871718555,
+          "fish": 9.681501480963979e-05,
+          "fisher_kl": 0.03612933917365237,
+          "mi": 0.014437674178146538,
+          "post_brier": 0.20736500944163813,
+          "post_nll": 0.5508558321037362,
+          "prior_brier": 0.20812645695029725,
+          "prior_nll": 0.5565376347751213,
+          "rob_evsi": 0.00011072701412582476,
+          "smooth": 9.837474431349206e-05,
+          "z_nll": 0.23267303770703607
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 495,
+          "changed": 20,
+          "evsi_positive_price": 0,
+          "op5": 251,
+          "op6": 293,
+          "opposite": 0,
+          "pairs": 544,
+          "post_switch": 389,
+          "prior_switch": 395,
+          "zero_evsi": 268
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000016,
+          "coinfo": 0.0007875015117541764,
+          "conditional_nll": 0.2210016947858419,
+          "evsi": 0.00016660559792073648,
+          "fish": 3.403668423887134e-05,
+          "fisher_kl": 0.02865693048432238,
+          "mi": 0.009299391530616409,
+          "post_brier": 0.2024535914425422,
+          "post_nll": 0.5305188899734299,
+          "prior_brier": 0.20388769108436403,
+          "prior_nll": 0.5365248034932214,
+          "rob_evsi": -0.0003083912094864102,
+          "smooth": 3.244564860927066e-05,
+          "z_nll": 0.22700760830563232
+        }
+      }
+    },
+    "CAL:ARCHIVE": {
+      "COND": {
+        "counts": {
+          "both_zero": 56,
+          "changed": 1,
+          "evsi_positive_price": 0,
+          "op5": 34,
+          "op6": 30,
+          "opposite": 0,
+          "pairs": 64,
+          "post_switch": 37,
+          "prior_switch": 38,
+          "zero_evsi": 33
+        },
+        "point": {
+          "always_pair_net": -0.0020000000000000026,
+          "coinfo": 0.0007431561211600258,
+          "conditional_nll": 0.04483673788854604,
+          "evsi": 0.0001421511916925797,
+          "fish": 2.395812410632819e-05,
+          "fisher_kl": 0.029613059262358375,
+          "mi": 0.008915518162979922,
+          "post_brier": 0.2373931203683051,
+          "post_nll": 0.6233977381398059,
+          "prior_brier": 0.23717103983423493,
+          "prior_nll": 0.6259986706593669,
+          "rob_evsi": -0.0003159907455072694,
+          "smooth": 2.3180287805213376e-05,
+          "z_nll": 0.04743767040810694
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 56,
+          "changed": 0,
+          "evsi_positive_price": 0,
+          "op5": 34,
+          "op6": 30,
+          "opposite": 0,
+          "pairs": 64,
+          "post_switch": 38,
+          "prior_switch": 38,
+          "zero_evsi": 31
+        },
+        "point": {
+          "always_pair_net": -0.0020000000000000026,
+          "coinfo": 0.0007022811468264626,
+          "conditional_nll": 0.04664914759397067,
+          "evsi": 0.00013101604038314238,
+          "fish": 2.8005440159316944e-05,
+          "fisher_kl": 0.02913015485010727,
+          "mi": 0.008888494640612457,
+          "post_brier": 0.23744718004113569,
+          "post_nll": 0.6237788840346296,
+          "prior_brier": 0.23717103983423493,
+          "prior_nll": 0.6259986706593669,
+          "rob_evsi": -0.00032077714533151625,
+          "smooth": 2.6241864072230814e-05,
+          "z_nll": 0.04886893421870817
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 56,
+          "changed": 1,
+          "evsi_positive_price": 0,
+          "op5": 34,
+          "op6": 30,
+          "opposite": 0,
+          "pairs": 64,
+          "post_switch": 37,
+          "prior_switch": 38,
+          "zero_evsi": 31
+        },
+        "point": {
+          "always_pair_net": -0.0020000000000000026,
+          "coinfo": 0.000659998961770879,
+          "conditional_nll": 0.05128733166739478,
+          "evsi": 0.00016884715082521453,
+          "fish": 2.4256944902706263e-05,
+          "fisher_kl": 0.02906914760461535,
+          "mi": 0.008950862331145946,
+          "post_brier": 0.23736646812180232,
+          "post_nll": 0.623034543441961,
+          "prior_brier": 0.23717103983423493,
+          "prior_nll": 0.6259986706593669,
+          "rob_evsi": -0.0003302817925523951,
+          "smooth": 2.3410129412416697e-05,
+          "z_nll": 0.05425145888480057
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 56,
+          "changed": 0,
+          "evsi_positive_price": 2,
+          "op5": 34,
+          "op6": 30,
+          "opposite": 0,
+          "pairs": 64,
+          "post_switch": 62,
+          "prior_switch": 62,
+          "zero_evsi": 18
+        },
+        "point": {
+          "always_pair_net": -0.0020000000000000026,
+          "coinfo": 0.0012986458163370682,
+          "conditional_nll": 0.06440120583312536,
+          "evsi": 0.000520356069633836,
+          "fish": 8.564857788993032e-05,
+          "fisher_kl": 0.035430562823165014,
+          "mi": 0.013686519089705229,
+          "post_brier": 0.23926497702690755,
+          "post_nll": 0.6338276104327297,
+          "prior_brier": 0.23930744486126315,
+          "prior_nll": 0.6390867199682958,
+          "rob_evsi": 9.225037345854186e-05,
+          "smooth": 8.598638873913894e-05,
+          "z_nll": 0.06966031536869186
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 56,
+          "changed": 1,
+          "evsi_positive_price": 0,
+          "op5": 34,
+          "op6": 30,
+          "opposite": 0,
+          "pairs": 64,
+          "post_switch": 37,
+          "prior_switch": 38,
+          "zero_evsi": 33
+        },
+        "point": {
+          "always_pair_net": -0.0020000000000000026,
+          "coinfo": 0.000622112450772239,
+          "conditional_nll": 0.05350884820570834,
+          "evsi": 0.00015620841375733622,
+          "fish": 2.860471382578384e-05,
+          "fisher_kl": 0.028615601790646258,
+          "mi": 0.008928008230860178,
+          "post_brier": 0.23744522820465996,
+          "post_nll": 0.6235405420051926,
+          "prior_brier": 0.23717103983423493,
+          "prior_nll": 0.6259986706593669,
+          "rob_evsi": -0.00033474433663122457,
+          "smooth": 2.6725727701113027e-05,
+          "z_nll": 0.05596697685988246
+        }
+      }
+    },
+    "CAL:MAIN": {
+      "COND": {
+        "counts": {
+          "both_zero": 313,
+          "changed": 18,
+          "evsi_positive_price": 4,
+          "op5": 142,
+          "op6": 193,
+          "opposite": 0,
+          "pairs": 335,
+          "post_switch": 248,
+          "prior_switch": 252,
+          "zero_evsi": 144
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000009,
+          "coinfo": 0.0012553174275378102,
+          "conditional_nll": 0.44018302219218997,
+          "evsi": 0.0002864666733025682,
+          "fish": 5.1185211122711726e-05,
+          "fisher_kl": 0.027586422856873932,
+          "mi": 0.010759974454164524,
+          "post_brier": 0.12911933899643638,
+          "post_nll": 0.3678496953021539,
+          "prior_brier": 0.13555461273019617,
+          "prior_nll": 0.38746698821463854,
+          "rob_evsi": -0.00027409125950389083,
+          "smooth": 5.043468412676555e-05,
+          "z_nll": 0.459800315104674
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 313,
+          "changed": 17,
+          "evsi_positive_price": 4,
+          "op5": 142,
+          "op6": 193,
+          "opposite": 0,
+          "pairs": 335,
+          "post_switch": 249,
+          "prior_switch": 252,
+          "zero_evsi": 154
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000009,
+          "coinfo": 0.0012039399654987623,
+          "conditional_nll": 0.44578226694331813,
+          "evsi": 0.00026304436241614385,
+          "fish": 5.289744291261545e-05,
+          "fisher_kl": 0.02737144737831384,
+          "mi": 0.010585010728422991,
+          "post_brier": 0.12931916395880683,
+          "post_nll": 0.3684518168834707,
+          "prior_brier": 0.13555461273019617,
+          "prior_nll": 0.38746698821463854,
+          "rob_evsi": -0.0002890219878765464,
+          "smooth": 5.122408459979322e-05,
+          "z_nll": 0.4647974382744865
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 313,
+          "changed": 18,
+          "evsi_positive_price": 0,
+          "op5": 142,
+          "op6": 193,
+          "opposite": 0,
+          "pairs": 335,
+          "post_switch": 248,
+          "prior_switch": 252,
+          "zero_evsi": 141
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000009,
+          "coinfo": 0.0011117794351133312,
+          "conditional_nll": 0.5476942875404626,
+          "evsi": 0.00022451315546271832,
+          "fish": 4.019784598828638e-05,
+          "fisher_kl": 0.02763353793487666,
+          "mi": 0.009435799421727672,
+          "post_brier": 0.1305668253147246,
+          "post_nll": 0.37380982976946175,
+          "prior_brier": 0.13555461273019617,
+          "prior_nll": 0.38746698821463854,
+          "rob_evsi": -0.00021435337300448884,
+          "smooth": 3.9373115718761434e-05,
+          "z_nll": 0.5613514459856386
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 313,
+          "changed": 19,
+          "evsi_positive_price": 12,
+          "op5": 142,
+          "op6": 193,
+          "opposite": 0,
+          "pairs": 335,
+          "post_switch": 305,
+          "prior_switch": 320,
+          "zero_evsi": 149
+        },
+        "point": {
+          "always_pair_net": 0.0003923444976076904,
+          "coinfo": 0.001648870641510456,
+          "conditional_nll": 0.5510100161666749,
+          "evsi": 0.00037713278707047853,
+          "fish": 9.917622005306534e-05,
+          "fisher_kl": 0.0356623958206111,
+          "mi": 0.014818348622979286,
+          "post_brier": 0.142650409343921,
+          "post_nll": 0.4156456327026811,
+          "prior_brier": 0.14418707615937215,
+          "prior_nll": 0.42038660996964367,
+          "rob_evsi": 0.00016736416543618475,
+          "smooth": 0.00010091644846840107,
+          "z_nll": 0.5557509934336399
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 313,
+          "changed": 18,
+          "evsi_positive_price": 0,
+          "op5": 142,
+          "op6": 193,
+          "opposite": 0,
+          "pairs": 335,
+          "post_switch": 248,
+          "prior_switch": 252,
+          "zero_evsi": 156
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000009,
+          "coinfo": 0.0011376554577522521,
+          "conditional_nll": 0.5541817993750101,
+          "evsi": 0.0002083480229547268,
+          "fish": 4.645986518576693e-05,
+          "fisher_kl": 0.02757027426663871,
+          "mi": 0.009427965453803942,
+          "post_brier": 0.13096447897392288,
+          "post_nll": 0.37472326929511246,
+          "prior_brier": 0.13555461273019617,
+          "prior_nll": 0.38746698821463854,
+          "rob_evsi": -0.00022165515879525642,
+          "smooth": 4.467190241368448e-05,
+          "z_nll": 0.566925518294536
+        }
+      }
+    },
+    "CAL:NOVEL": {
+      "COND": {
+        "counts": {
+          "both_zero": 126,
+          "changed": 1,
+          "evsi_positive_price": 0,
+          "op5": 75,
+          "op6": 70,
+          "opposite": 0,
+          "pairs": 145,
+          "post_switch": 104,
+          "prior_switch": 105,
+          "zero_evsi": 72
+        },
+        "point": {
+          "always_pair_net": -0.0019999999999999966,
+          "coinfo": 0.0006805458733303897,
+          "conditional_nll": 0.048516844014774886,
+          "evsi": 0.00013690522917053996,
+          "fish": 2.306938433366728e-05,
+          "fisher_kl": 0.03032192537854696,
+          "mi": 0.009495251000918803,
+          "post_brier": 0.2389197745215047,
+          "post_nll": 0.5931572524645451,
+          "prior_brier": 0.23893742068866117,
+          "prior_nll": 0.5961087516056597,
+          "rob_evsi": -0.00033731854738615883,
+          "smooth": 2.260042283290505e-05,
+          "z_nll": 0.05146834315588949
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 126,
+          "changed": 0,
+          "evsi_positive_price": 0,
+          "op5": 75,
+          "op6": 70,
+          "opposite": 0,
+          "pairs": 145,
+          "post_switch": 105,
+          "prior_switch": 105,
+          "zero_evsi": 79
+        },
+        "point": {
+          "always_pair_net": -0.0019999999999999966,
+          "coinfo": 0.0006850355439246427,
+          "conditional_nll": 0.04886578153743436,
+          "evsi": 0.00013017805248713728,
+          "fish": 2.7166910218696788e-05,
+          "fisher_kl": 0.030171604112616022,
+          "mi": 0.00950748676187979,
+          "post_brier": 0.2389258220460929,
+          "post_nll": 0.5933560285778988,
+          "prior_brier": 0.23893742068866117,
+          "prior_nll": 0.5961087516056597,
+          "rob_evsi": -0.0003433611517695444,
+          "smooth": 2.6111955892753973e-05,
+          "z_nll": 0.051618504565195206
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 126,
+          "changed": 1,
+          "evsi_positive_price": 0,
+          "op5": 75,
+          "op6": 70,
+          "opposite": 0,
+          "pairs": 145,
+          "post_switch": 104,
+          "prior_switch": 105,
+          "zero_evsi": 71
+        },
+        "point": {
+          "always_pair_net": -0.0019999999999999966,
+          "coinfo": 0.0006001946707850218,
+          "conditional_nll": 0.05510619134048219,
+          "evsi": 0.00014209901238413847,
+          "fish": 2.3136786617657567e-05,
+          "fisher_kl": 0.029935137012552068,
+          "mi": 0.009538737076527193,
+          "post_brier": 0.23893113711669828,
+          "post_nll": 0.5930491353639173,
+          "prior_brier": 0.23893742068866117,
+          "prior_nll": 0.5961087516056597,
+          "rob_evsi": -0.00036436224634160154,
+          "smooth": 2.2643045893397755e-05,
+          "z_nll": 0.0581658075822244
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 126,
+          "changed": 1,
+          "evsi_positive_price": 3,
+          "op5": 75,
+          "op6": 70,
+          "opposite": 0,
+          "pairs": 145,
+          "post_switch": 141,
+          "prior_switch": 140,
+          "zero_evsi": 55
+        },
+        "point": {
+          "always_pair_net": -0.00866666666666668,
+          "coinfo": 0.0012545149931075094,
+          "conditional_nll": 0.06556248310715093,
+          "evsi": 0.00043704277944724357,
+          "fish": 0.00010562024648592378,
+          "fisher_kl": 0.03729505887718094,
+          "mi": 0.014808154821755092,
+          "post_brier": 0.24017964195408573,
+          "post_nll": 0.6030942531757996,
+          "prior_brier": 0.24088484983025626,
+          "prior_nll": 0.6101395743874247,
+          "rob_evsi": 7.256650348274766e-05,
+          "smooth": 0.00010822139573293612,
+          "z_nll": 0.07260780431877628
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 126,
+          "changed": 1,
+          "evsi_positive_price": 0,
+          "op5": 75,
+          "op6": 70,
+          "opposite": 0,
+          "pairs": 145,
+          "post_switch": 104,
+          "prior_switch": 105,
+          "zero_evsi": 79
+        },
+        "point": {
+          "always_pair_net": -0.0019999999999999966,
+          "coinfo": 0.0006027366267380374,
+          "conditional_nll": 0.055314436776805566,
+          "evsi": 0.00013526035705014631,
+          "fish": 2.7045473705063256e-05,
+          "fisher_kl": 0.02978491539568211,
+          "mi": 0.009542200907185097,
+          "post_brier": 0.23895106714904424,
+          "post_nll": 0.5932928586199853,
+          "prior_brier": 0.23893742068866117,
+          "prior_nll": 0.5961087516056597,
+          "rob_evsi": -0.00036877413303274974,
+          "smooth": 2.593931571301448e-05,
+          "z_nll": 0.05813032976247995
+        }
+      }
+    },
+    "LOCALTEST:ALL": {
+      "COND": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 8,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 242,
+          "prior_switch": 248,
+          "zero_evsi": 148
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.0005201641268539381,
+          "conditional_nll": 0.055145178165766105,
+          "evsi": 0.00013544216238133892,
+          "fish": 2.2595338635291805e-05,
+          "fisher_kl": 0.031169372153923677,
+          "mi": 0.009861660793148557,
+          "post_brier": 0.42714575502819535,
+          "post_nll": 1.0169540507116936,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.0003075355497833118,
+          "smooth": 2.226669338354028e-05,
+          "z_nll": 0.05112466273174028
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 5,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 245,
+          "prior_switch": 248,
+          "zero_evsi": 158
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.000558848465105021,
+          "conditional_nll": 0.054481950210239466,
+          "evsi": 0.0001295610619861777,
+          "fish": 2.58920994694449e-05,
+          "fisher_kl": 0.031314971367905016,
+          "mi": 0.00985341001410048,
+          "post_brier": 0.42720759761076127,
+          "post_nll": 1.017200627939435,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.00031999141181883163,
+          "smooth": 2.5173445660411052e-05,
+          "z_nll": 0.05021485754847171
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 9,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 241,
+          "prior_switch": 248,
+          "zero_evsi": 147
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.00044480659979290063,
+          "conditional_nll": 0.06173044142535462,
+          "evsi": 0.00014477796372967122,
+          "fish": 2.313935042353423e-05,
+          "fisher_kl": 0.030777583882640656,
+          "mi": 0.009911469990652158,
+          "post_brier": 0.4270890095084558,
+          "post_nll": 1.0168436713316937,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.00032765773257885074,
+          "smooth": 2.2802505168718634e-05,
+          "z_nll": 0.05782030537132914
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 0,
+          "evsi_positive_price": 14,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 305,
+          "prior_switch": 305,
+          "zero_evsi": 123
+        },
+        "point": {
+          "always_pair_net": -0.001999999999999997,
+          "coinfo": 0.0010971889374023147,
+          "conditional_nll": 0.07540009729574473,
+          "evsi": 0.0005350150298985027,
+          "fish": 0.00013761619776841684,
+          "fisher_kl": 0.03858642346843853,
+          "mi": 0.01539573991998378,
+          "post_brier": 0.4199553602012642,
+          "post_nll": 1.003245493107895,
+          "prior_brier": 0.41792443960756376,
+          "prior_nll": 0.9993369270717303,
+          "rob_evsi": 0.00016351950276580196,
+          "smooth": 0.00014277089298722425,
+          "z_nll": 0.07149153125957983
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 8,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 242,
+          "prior_switch": 248,
+          "zero_evsi": 159
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.00047858019795038264,
+          "conditional_nll": 0.061313775094745,
+          "evsi": 0.00013759515481872274,
+          "fish": 2.608196566072415e-05,
+          "fisher_kl": 0.030865491710254604,
+          "mi": 0.009892377786842042,
+          "post_brier": 0.4272084629444391,
+          "post_nll": 1.017270639378968,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.00034003166591077864,
+          "smooth": 2.5347712330803575e-05,
+          "z_nll": 0.05697667099344456
+        }
+      }
+    },
+    "LOCALTEST:TRANSFER": {
+      "COND": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 8,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 242,
+          "prior_switch": 248,
+          "zero_evsi": 148
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.0005201641268539381,
+          "conditional_nll": 0.055145178165766105,
+          "evsi": 0.00013544216238133892,
+          "fish": 2.2595338635291805e-05,
+          "fisher_kl": 0.031169372153923677,
+          "mi": 0.009861660793148557,
+          "post_brier": 0.42714575502819535,
+          "post_nll": 1.0169540507116936,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.0003075355497833118,
+          "smooth": 2.226669338354028e-05,
+          "z_nll": 0.05112466273174028
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 5,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 245,
+          "prior_switch": 248,
+          "zero_evsi": 158
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.000558848465105021,
+          "conditional_nll": 0.054481950210239466,
+          "evsi": 0.0001295610619861777,
+          "fish": 2.58920994694449e-05,
+          "fisher_kl": 0.031314971367905016,
+          "mi": 0.00985341001410048,
+          "post_brier": 0.42720759761076127,
+          "post_nll": 1.017200627939435,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.00031999141181883163,
+          "smooth": 2.5173445660411052e-05,
+          "z_nll": 0.05021485754847171
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 9,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 241,
+          "prior_switch": 248,
+          "zero_evsi": 147
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.00044480659979290063,
+          "conditional_nll": 0.06173044142535462,
+          "evsi": 0.00014477796372967122,
+          "fish": 2.313935042353423e-05,
+          "fisher_kl": 0.030777583882640656,
+          "mi": 0.009911469990652158,
+          "post_brier": 0.4270890095084558,
+          "post_nll": 1.0168436713316937,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.00032765773257885074,
+          "smooth": 2.2802505168718634e-05,
+          "z_nll": 0.05782030537132914
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 0,
+          "evsi_positive_price": 14,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 305,
+          "prior_switch": 305,
+          "zero_evsi": 123
+        },
+        "point": {
+          "always_pair_net": -0.001999999999999997,
+          "coinfo": 0.0010971889374023147,
+          "conditional_nll": 0.07540009729574473,
+          "evsi": 0.0005350150298985027,
+          "fish": 0.00013761619776841684,
+          "fisher_kl": 0.03858642346843853,
+          "mi": 0.01539573991998378,
+          "post_brier": 0.4199553602012642,
+          "post_nll": 1.003245493107895,
+          "prior_brier": 0.41792443960756376,
+          "prior_nll": 0.9993369270717303,
+          "rob_evsi": 0.00016351950276580196,
+          "smooth": 0.00014277089298722425,
+          "z_nll": 0.07149153125957983
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 235,
+          "changed": 8,
+          "evsi_positive_price": 0,
+          "op5": 165,
+          "op6": 146,
+          "opposite": 2,
+          "pairs": 311,
+          "post_switch": 242,
+          "prior_switch": 248,
+          "zero_evsi": 159
+        },
+        "point": {
+          "always_pair_net": -0.0004848484848484811,
+          "coinfo": 0.00047858019795038264,
+          "conditional_nll": 0.061313775094745,
+          "evsi": 0.00013759515481872274,
+          "fish": 2.608196566072415e-05,
+          "fisher_kl": 0.030865491710254604,
+          "mi": 0.009892377786842042,
+          "post_brier": 0.4272084629444391,
+          "post_nll": 1.017270639378968,
+          "prior_brier": 0.4257433937173095,
+          "prior_nll": 1.0129335352776685,
+          "rob_evsi": -0.00034003166591077864,
+          "smooth": 2.5347712330803575e-05,
+          "z_nll": 0.05697667099344456
+        }
+      }
+    },
+    "TRAIN:ALL": {
+      "COND": {
+        "counts": {
+          "both_zero": 2079,
+          "changed": 86,
+          "evsi_positive_price": 10,
+          "op5": 1119,
+          "op6": 1248,
+          "opposite": 4,
+          "pairs": 2367,
+          "post_switch": 1671,
+          "prior_switch": 1729,
+          "zero_evsi": 1061
+        },
+        "point": {
+          "always_pair_net": -0.0011275106837606722,
+          "coinfo": 0.0005868465125125739,
+          "conditional_nll": 0.16748487934059658,
+          "evsi": 0.00015042454971396464,
+          "fish": 2.3645252947365373e-05,
+          "fisher_kl": 0.03066495002128977,
+          "mi": 0.01011162683153818,
+          "post_brier": 0.26434935285795863,
+          "post_nll": 0.6418314605666393,
+          "prior_brier": 0.26427592223155677,
+          "prior_nll": 0.6450899680208251,
+          "rob_evsi": -0.0003694886219555388,
+          "smooth": 2.3286995651544738e-05,
+          "z_nll": 0.17074338679478326
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 2079,
+          "changed": 75,
+          "evsi_positive_price": 6,
+          "op5": 1119,
+          "op6": 1248,
+          "opposite": 4,
+          "pairs": 2367,
+          "post_switch": 1686,
+          "prior_switch": 1729,
+          "zero_evsi": 1139
+        },
+        "point": {
+          "always_pair_net": -0.0011275106837606722,
+          "coinfo": 0.000612915708457708,
+          "conditional_nll": 0.17097042691376435,
+          "evsi": 0.00013596074030734312,
+          "fish": 2.7127342297442354e-05,
+          "fisher_kl": 0.030726028673016197,
+          "mi": 0.010101680228295806,
+          "post_brier": 0.26473196314823516,
+          "post_nll": 0.6427301943531198,
+          "prior_brier": 0.26427592223155677,
+          "prior_nll": 0.6450899680208251,
+          "rob_evsi": -0.0003798799586761545,
+          "smooth": 2.6282259553477662e-05,
+          "z_nll": 0.17333020058147047
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 2079,
+          "changed": 86,
+          "evsi_positive_price": 5,
+          "op5": 1119,
+          "op6": 1248,
+          "opposite": 4,
+          "pairs": 2367,
+          "post_switch": 1671,
+          "prior_switch": 1729,
+          "zero_evsi": 1061
+        },
+        "point": {
+          "always_pair_net": -0.0011275106837606722,
+          "coinfo": 0.0005115400357260013,
+          "conditional_nll": 0.2007951589905792,
+          "evsi": 0.00014799416605847728,
+          "fish": 2.3468975707607824e-05,
+          "fisher_kl": 0.030397094269708484,
+          "mi": 0.009845428686017775,
+          "post_brier": 0.26428543406428995,
+          "post_nll": 0.642037951706865,
+          "prior_brier": 0.26427592223155677,
+          "prior_nll": 0.6450899680208251,
+          "rob_evsi": -0.0003504011909823199,
+          "smooth": 2.3097739102007186e-05,
+          "z_nll": 0.2038471753045393
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 2079,
+          "changed": 74,
+          "evsi_positive_price": 85,
+          "op5": 1119,
+          "op6": 1248,
+          "opposite": 4,
+          "pairs": 2367,
+          "post_switch": 2268,
+          "prior_switch": 2322,
+          "zero_evsi": 968
+        },
+        "point": {
+          "always_pair_net": -0.004038326719576713,
+          "coinfo": 0.001137303145044239,
+          "conditional_nll": 0.20939886467452856,
+          "evsi": 0.0005307776706787428,
+          "fish": 0.000136050327693042,
+          "fisher_kl": 0.038382921296867815,
+          "mi": 0.015447503612150257,
+          "post_brier": 0.2645943916631766,
+          "post_nll": 0.6497010591501778,
+          "prior_brier": 0.26414321146331965,
+          "prior_nll": 0.6523372366029677,
+          "rob_evsi": 0.00017320569259634156,
+          "smooth": 0.00014082086667646185,
+          "z_nll": 0.21203504212731797
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 2079,
+          "changed": 87,
+          "evsi_positive_price": 3,
+          "op5": 1119,
+          "op6": 1248,
+          "opposite": 4,
+          "pairs": 2367,
+          "post_switch": 1672,
+          "prior_switch": 1729,
+          "zero_evsi": 1138
+        },
+        "point": {
+          "always_pair_net": -0.0011275106837606722,
+          "coinfo": 0.000540349360378061,
+          "conditional_nll": 0.204319563243452,
+          "evsi": 0.00013362663153810485,
+          "fish": 2.6992688608240103e-05,
+          "fisher_kl": 0.03043883393554316,
+          "mi": 0.009843037327157312,
+          "post_brier": 0.26470253286278334,
+          "post_nll": 0.6430350750607998,
+          "prior_brier": 0.26427592223155677,
+          "prior_nll": 0.6450899680208251,
+          "rob_evsi": -0.0003603703954597265,
+          "smooth": 2.6133261563271048e-05,
+          "z_nll": 0.20637445620347505
+        }
+      }
+    },
+    "TRAIN:ARCHIVE": {
+      "COND": {
+        "counts": {
+          "both_zero": 222,
+          "changed": 5,
+          "evsi_positive_price": 0,
+          "op5": 141,
+          "op6": 119,
+          "opposite": 1,
+          "pairs": 260,
+          "post_switch": 183,
+          "prior_switch": 188,
+          "zero_evsi": 132
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000004,
+          "coinfo": 0.00045748977287497105,
+          "conditional_nll": 0.0466352149316627,
+          "evsi": 0.00011624308861470877,
+          "fish": 2.076120253526724e-05,
+          "fisher_kl": 0.03189149756943714,
+          "mi": 0.009977096702033823,
+          "post_brier": 0.2685292059287909,
+          "post_nll": 0.6357663580978121,
+          "prior_brier": 0.26840486984445555,
+          "prior_nll": 0.638636478269597,
+          "rob_evsi": -0.00031218968653629926,
+          "smooth": 2.0362620089926407e-05,
+          "z_nll": 0.04950533510344755
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 222,
+          "changed": 4,
+          "evsi_positive_price": 0,
+          "op5": 141,
+          "op6": 119,
+          "opposite": 1,
+          "pairs": 260,
+          "post_switch": 186,
+          "prior_switch": 188,
+          "zero_evsi": 145
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000004,
+          "coinfo": 0.0004828439128249472,
+          "conditional_nll": 0.046785013827303955,
+          "evsi": 0.00010571139258787999,
+          "fish": 2.5741810424300035e-05,
+          "fisher_kl": 0.03187669411413367,
+          "mi": 0.00998601195402414,
+          "post_brier": 0.2686510944899805,
+          "post_nll": 0.6362356698790127,
+          "prior_brier": 0.26840486984445555,
+          "prior_nll": 0.638636478269597,
+          "rob_evsi": -0.0003229353416230218,
+          "smooth": 2.4715834806607484e-05,
+          "z_nll": 0.04918582221788778
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 222,
+          "changed": 5,
+          "evsi_positive_price": 0,
+          "op5": 141,
+          "op6": 119,
+          "opposite": 1,
+          "pairs": 260,
+          "post_switch": 183,
+          "prior_switch": 188,
+          "zero_evsi": 133
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000004,
+          "coinfo": 0.0003784288514521436,
+          "conditional_nll": 0.05377096123924312,
+          "evsi": 0.00012670783332709843,
+          "fish": 2.1214284668765926e-05,
+          "fisher_kl": 0.03145661309477718,
+          "mi": 0.010032630271998803,
+          "post_brier": 0.2685296310048369,
+          "post_nll": 0.6359560518799405,
+          "prior_brier": 0.26840486984445555,
+          "prior_nll": 0.638636478269597,
+          "rob_evsi": -0.0003357678587180123,
+          "smooth": 2.0817868766360688e-05,
+          "z_nll": 0.056451387628899806
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 222,
+          "changed": 0,
+          "evsi_positive_price": 8,
+          "op5": 141,
+          "op6": 119,
+          "opposite": 1,
+          "pairs": 260,
+          "post_switch": 253,
+          "prior_switch": 253,
+          "zero_evsi": 99
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000004,
+          "coinfo": 0.00103067266830325,
+          "conditional_nll": 0.06470526665192837,
+          "evsi": 0.0005079555700101529,
+          "fish": 0.00014000470261615132,
+          "fisher_kl": 0.039478546020440076,
+          "mi": 0.01578638177509379,
+          "post_brier": 0.2665692957221319,
+          "post_nll": 0.6352248225071413,
+          "prior_brier": 0.2668113305556008,
+          "prior_nll": 0.6410753363920528,
+          "rob_evsi": 0.0001769698830954145,
+          "smooth": 0.00014552282493078515,
+          "z_nll": 0.07055578053684008
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 222,
+          "changed": 6,
+          "evsi_positive_price": 0,
+          "op5": 141,
+          "op6": 119,
+          "opposite": 1,
+          "pairs": 260,
+          "post_switch": 184,
+          "prior_switch": 188,
+          "zero_evsi": 140
+        },
+        "point": {
+          "always_pair_net": -0.002000000000000004,
+          "coinfo": 0.0003978685262388196,
+          "conditional_nll": 0.05380671064902694,
+          "evsi": 0.00011473939104429855,
+          "fish": 2.5321996175489585e-05,
+          "fisher_kl": 0.03141482991013341,
+          "mi": 0.010026037080089761,
+          "post_brier": 0.2686832833621101,
+          "post_nll": 0.6364911323453531,
+          "prior_brier": 0.26840486984445555,
+          "prior_nll": 0.638636478269597,
+          "rob_evsi": -0.00034599714199098463,
+          "smooth": 2.4331241373415532e-05,
+          "z_nll": 0.05595205657327025
+        }
+      }
+    },
+    "TRAIN:MAIN": {
+      "COND": {
+        "counts": {
+          "both_zero": 1550,
+          "changed": 75,
+          "evsi_positive_price": 10,
+          "op5": 772,
+          "op6": 959,
+          "opposite": 2,
+          "pairs": 1731,
+          "post_switch": 1218,
+          "prior_switch": 1265,
+          "zero_evsi": 749
+        },
+        "point": {
+          "always_pair_net": 0.000604967948717941,
+          "coinfo": 0.0009609549171788595,
+          "conditional_nll": 0.3848715238629337,
+          "evsi": 0.00020349934001078705,
+          "fish": 2.6963653196163942e-05,
+          "fisher_kl": 0.027153803005214035,
+          "mi": 0.009959298948039558,
+          "post_brier": 0.18215113206955239,
+          "post_nll": 0.47834966636235743,
+          "prior_brier": 0.1830651708270465,
+          "prior_nll": 0.48436591911915505,
+          "rob_evsi": -0.0005021281674980885,
+          "smooth": 2.6653928835651978e-05,
+          "z_nll": 0.3908877766197313
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 1550,
+          "changed": 68,
+          "evsi_positive_price": 6,
+          "op5": 772,
+          "op6": 959,
+          "opposite": 2,
+          "pairs": 1731,
+          "post_switch": 1227,
+          "prior_switch": 1265,
+          "zero_evsi": 792
+        },
+        "point": {
+          "always_pair_net": 0.000604967948717941,
+          "coinfo": 0.0009576617765453857,
+          "conditional_nll": 0.3888877844298799,
+          "evsi": 0.00018292352612659198,
+          "fish": 2.955460366469531e-05,
+          "fisher_kl": 0.027084983308829483,
+          "mi": 0.0098950634442091,
+          "post_brier": 0.18204673012153239,
+          "post_nll": 0.4781883304132692,
+          "prior_brier": 0.1830651708270465,
+          "prior_nll": 0.48436591911915505,
+          "rob_evsi": -0.0005048017587037938,
+          "smooth": 2.884697998320072e-05,
+          "z_nll": 0.39506537313576595
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 1550,
+          "changed": 75,
+          "evsi_positive_price": 5,
+          "op5": 772,
+          "op6": 959,
+          "opposite": 2,
+          "pairs": 1731,
+          "post_switch": 1218,
+          "prior_switch": 1265,
+          "zero_evsi": 748
+        },
+        "point": {
+          "always_pair_net": 0.000604967948717941,
+          "coinfo": 0.0009051070927933077,
+          "conditional_nll": 0.4689124654199249,
+          "evsi": 0.00017251188732503596,
+          "fish": 2.514640762643247e-05,
+          "fisher_kl": 0.02731563250141307,
+          "mi": 0.009044508151974105,
+          "post_brier": 0.18181164658227625,
+          "post_nll": 0.4785505857009364,
+          "prior_brier": 0.1830651708270465,
+          "prior_nll": 0.48436591911915505,
+          "rob_evsi": -0.00040044074160105477,
+          "smooth": 2.4813338541290875e-05,
+          "z_nll": 0.47472779883814303
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 1550,
+          "changed": 70,
+          "evsi_positive_price": 53,
+          "op5": 772,
+          "op6": 959,
+          "opposite": 2,
+          "pairs": 1731,
+          "post_switch": 1647,
+          "prior_switch": 1703,
+          "zero_evsi": 733
+        },
+        "point": {
+          "always_pair_net": -0.0008854166666666742,
+          "coinfo": 0.0014804393653608634,
+          "conditional_nll": 0.4696950798272374,
+          "evsi": 0.00040509297138387136,
+          "fish": 9.40309917326334e-05,
+          "fisher_kl": 0.03451958829969127,
+          "mi": 0.013956201053694918,
+          "post_brier": 0.18487587911480605,
+          "post_nll": 0.4969643102939883,
+          "prior_brier": 0.18565050131999108,
+          "prior_nll": 0.4989591389556606,
+          "rob_evsi": -8.255902529043345e-05,
+          "smooth": 9.674299255048851e-05,
+          "z_nll": 0.47168990848889725
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 1550,
+          "changed": 75,
+          "evsi_positive_price": 3,
+          "op5": 772,
+          "op6": 959,
+          "opposite": 2,
+          "pairs": 1731,
+          "post_switch": 1218,
+          "prior_switch": 1265,
+          "zero_evsi": 799
+        },
+        "point": {
+          "always_pair_net": 0.000604967948717941,
+          "coinfo": 0.0009226352088599022,
+          "conditional_nll": 0.473096023899985,
+          "evsi": 0.00015588974661750706,
+          "fish": 2.9046011029241735e-05,
+          "fisher_kl": 0.027276358828660783,
+          "mi": 0.00903206775103864,
+          "post_brier": 0.18170961343940326,
+          "post_nll": 0.47845533915408395,
+          "prior_brier": 0.1830651708270465,
+          "prior_nll": 0.48436591911915505,
+          "rob_evsi": -0.0004015509350241032,
+          "smooth": 2.8302111232374393e-05,
+          "z_nll": 0.47900660386504557
+        }
+      }
+    },
+    "TRAIN:NOVEL": {
+      "COND": {
+        "counts": {
+          "both_zero": 307,
+          "changed": 6,
+          "evsi_positive_price": 0,
+          "op5": 206,
+          "op6": 170,
+          "opposite": 1,
+          "pairs": 376,
+          "post_switch": 270,
+          "prior_switch": 276,
+          "zero_evsi": 180
+        },
+        "point": {
+          "always_pair_net": -0.001987500000000008,
+          "coinfo": 0.0003420948474838914,
+          "conditional_nll": 0.07094789922719462,
+          "evsi": 0.00013153122051639892,
+          "fish": 2.321090311066496e-05,
+          "fisher_kl": 0.03294954948921821,
+          "mi": 0.01039848484454119,
+          "post_brier": 0.34236772057553283,
+          "post_nll": 0.811378357239748,
+          "prior_brier": 0.34135772602316733,
+          "prior_nll": 0.8122675066737243,
+          "rob_evsi": -0.0002941480118322304,
+          "smooth": 2.284443802905573e-05,
+          "z_nll": 0.07183704866117076
+        }
+      },
+      "CUTG": {
+        "counts": {
+          "both_zero": 307,
+          "changed": 3,
+          "evsi_positive_price": 0,
+          "op5": 206,
+          "op6": 170,
+          "opposite": 1,
+          "pairs": 376,
+          "post_switch": 273,
+          "prior_switch": 276,
+          "zero_evsi": 202
+        },
+        "point": {
+          "always_pair_net": -0.001987500000000008,
+          "coinfo": 0.00039824143600278685,
+          "conditional_nll": 0.07723848248411025,
+          "evsi": 0.00011924730220755834,
+          "fish": 2.6085612803331623e-05,
+          "fisher_kl": 0.0332164085960854,
+          "mi": 0.010423965286654173,
+          "post_brier": 0.3434980648331926,
+          "post_nll": 0.8137665827670795,
+          "prior_brier": 0.34135772602316733,
+          "prior_nll": 0.8122675066737243,
+          "rob_evsi": -0.00031190277570164877,
+          "smooth": 2.5283963870624742e-05,
+          "z_nll": 0.07573940639075552
+        }
+      },
+      "CUTS": {
+        "counts": {
+          "both_zero": 307,
+          "changed": 6,
+          "evsi_positive_price": 0,
+          "op5": 206,
+          "op6": 170,
+          "opposite": 1,
+          "pairs": 376,
+          "post_switch": 270,
+          "prior_switch": 276,
+          "zero_evsi": 180
+        },
+        "point": {
+          "always_pair_net": -0.001987500000000008,
+          "coinfo": 0.00025108416293255406,
+          "conditional_nll": 0.07970205031256991,
+          "evsi": 0.00014476277752329726,
+          "fish": 2.4046234827625074e-05,
+          "fisher_kl": 0.03241903721293519,
+          "mi": 0.010459147634080462,
+          "post_brier": 0.3425150246057575,
+          "post_nll": 0.8116072175397204,
+          "prior_brier": 0.34135772602316733,
+          "prior_nll": 0.8122675066737243,
+          "rob_evsi": -0.000314994972627894,
+          "smooth": 2.366200999837005e-05,
+          "z_nll": 0.08036233944657489
+        }
+      },
+      "O70": {
+        "counts": {
+          "both_zero": 307,
+          "changed": 4,
+          "evsi_positive_price": 24,
+          "op5": 206,
+          "op6": 170,
+          "opposite": 1,
+          "pairs": 376,
+          "post_switch": 368,
+          "prior_switch": 366,
+          "zero_evsi": 136
+        },
+        "point": {
+          "always_pair_net": -0.009229563492063496,
+          "coinfo": 0.0009007974014686004,
+          "conditional_nll": 0.09379624754443287,
+          "evsi": 0.0006792844706422038,
+          "fish": 0.00017411528873034047,
+          "fisher_kl": 0.041150629570472066,
+          "mi": 0.016599928007662045,
+          "post_brier": 0.3423380001525922,
+          "post_nll": 0.8169140446494031,
+          "prior_brier": 0.3399678025143682,
+          "prior_nll": 0.8169772344611873,
+          "rob_evsi": 0.0004252062199840436,
+          "smooth": 0.00018019678254811207,
+          "z_nll": 0.09385943735621724
+        }
+      },
+      "POOL": {
+        "counts": {
+          "both_zero": 307,
+          "changed": 6,
+          "evsi_positive_price": 0,
+          "op5": 206,
+          "op6": 170,
+          "opposite": 1,
+          "pairs": 376,
+          "post_switch": 270,
+          "prior_switch": 276,
+          "zero_evsi": 199
+        },
+        "point": {
+          "always_pair_net": -0.001987500000000008,
+          "coinfo": 0.00030054434603545786,
+          "conditional_nll": 0.0860559551813468,
+          "evsi": 0.0001302507569525089,
+          "fish": 2.6610058619988893e-05,
+          "fisher_kl": 0.03262531306783522,
+          "mi": 0.010471007150343499,
+          "post_brier": 0.3437147017868363,
+          "post_nll": 0.8141587536829621,
+          "prior_brier": 0.34135772602316733,
+          "prior_nll": 0.8122675066737243,
+          "rob_evsi": -0.0003335631093640911,
+          "smooth": 2.576643208402327e-05,
+          "z_nll": 0.0841647081721097
+        }
+      }
+    }
+  },
+  "model_sha256": "c22853b32d02ebe7e533ccd180e1065c33e8f8b17148e80056bd688a8dae526b",
+  "splits": {
+    "CAL": {
+      "families": 13,
+      "pairs": 544,
+      "roots": 318
+    },
+    "LOCALTEST": {
+      "families": 10,
+      "pairs": 311,
+      "roots": 165
+    },
+    "TRAIN": {
+      "families": 56,
+      "pairs": 2367,
+      "roots": 1371
+    }
+  }
+}
