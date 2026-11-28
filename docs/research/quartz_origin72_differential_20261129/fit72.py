@@ -78,7 +78,7 @@ def main():
    rs=[r for r in rr if dom=='ALL' or r['domain']==dom]
    if rs:out[sp+':'+dom]=groups(rs,md)
  out0=dict(fit=fit0,splits=splits,excluded=excluded,groups=out,model_sha256=sha(D/'MODEL.json'),dev_lock=sha(T/'DEV_LOCK.json'))
- (T/'FIT.json').write_text(json.dumps(out0,indent=2,sort_keys=True,allow_nan=False)+'\n')
+ (T/'FIT.json').write_text(json.dumps(out0,indent=2,sort_keys=True,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else (_ for _ in ()).throw(TypeError(type(x))))+'\n')
  with gzip.open(T/'DATA.json.gz','wt',compresslevel=6) as f:json.dump(rows,f,allow_nan=False,separators=(',',':'))
  print('FIT',splits,'excluded',excluded,'grad',fit0['prior']['grad'],temp if False else md['temperature'],flush=True)
  for k in ('CAL:ALL','LOCALTEST:ALL'):print(k,out[k],flush=True)
