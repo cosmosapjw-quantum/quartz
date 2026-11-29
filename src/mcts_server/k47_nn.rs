@@ -796,7 +796,7 @@ struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,al
 struct Origin70Choice{cmd:String,op:u8}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16,#[serde(default)]target84:Option<u16>,#[serde(default)]trace85:bool}
+struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16,#[serde(default)]target84:Option<u16>,#[serde(default)]trace85:bool,#[serde(default)]pair86:Option<[u16;2]>}
 fn origin65_inner(line:&str)->Result<Value,String>{
     let q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
     if q.history_encoding && q.cmd!="research_gomoku7_origin76"{return Err("history_encoding only supported for origin76".into())}
@@ -847,6 +847,9 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             if k76{
                 let c:Origin76Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
                 if c.cmd!="origin76_choice"||!(4..=16).contains(&c.visits)||!evolve_native76::valid(&c.genes)||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==c.anchor){return Err("invalid origin76 choice".into())}
+                if let Some([f,b])=c.pair86{
+                    if !q.history_encoding||c.visits!=7||c.target84.is_some()||c.trace85||!c.genes.is_empty()||f==b||![f,b].iter().all(|m|es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==*m)){return Err("invalid pair86 choice".into())}
+                }
                 if c.trace85&&c.target84.is_none(){return Err("trace85 requires target84".into())}
                 if let Some(m)=c.target84 {
                     if !q.history_encoding||!(if c.trace85{matches!(c.visits,5|6|8)}else{c.visits==8})||!c.genes.is_empty()||m==c.anchor||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==m){return Err("invalid target84 choice".into())}
@@ -861,7 +864,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                         if front["bound"][0]==front["bound"][1]{resolved=Some(target)}
                     }
                 }
-                let mut trace85=Vec::new();
+                let mut trace85=Vec::new();let mut pair_trace86=Vec::new();let mut pair_go86=Vec::new();
                 let snap85=|e:&Edge,k:u32,ev:&External|->Value{
                     let ch=e.child.as_ref().and_then(|c|c.edges.as_ref());
                     json!({"k":k,"n":e.n,"w":e.w,"physical":ev.physical,"logical":ev.calls,"expanded":ch.is_some(),"replies":ch.map_or_else(Vec::new,|es|es.iter().filter(|e|e.n>0).map(|e|json!([e.m,e.n,e.w])).collect())})
@@ -869,16 +872,32 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                 if c.trace85{let e=root.edges.as_ref().unwrap().iter().find(|e|Some(e.m)==c.target84).unwrap();trace85.push(snap85(e,0,&ev));}
                 for j in 4..c.visits{
                     let es=root.edges.as_mut().unwrap();
-                    let i=if let Some(m)=c.target84{es.iter().position(|e|e.m==m).ok_or("target84 missing")?}else{evolve_native76::choose(es,&safe,bd,c.anchor,&c.genes,&pq,&pn,j,resolved)};let e=&mut es[i];
+                    let i=if let Some([f,b])=c.pair86{let m=if j==4{f}else{b};es.iter().position(|e|e.m==m).ok_or("pair86 missing")?}else if let Some(m)=c.target84{es.iter().position(|e|e.m==m).ok_or("target84 missing")?}else{evolve_native76::choose(es,&safe,bd,c.anchor,&c.genes,&pq,&pn,j,resolved)};let e=&mut es[i];
                     let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
                     let mut path=vec![e.m];let(v,t)=child.visit_path(&mut ev,&mut path)?;paths.push(path);let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
                     steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
                     if c.trace85&&matches!(j-3,1|2|4){trace85.push(snap85(e,j-3,&ev));}
+                    if let Some(pair)=c.pair86{
+                        let es=root.edges.as_ref().unwrap();
+                        let snapshot=json!({"type":"pair86_mid","k":j-3,"pair":pair,"physical":ev.physical,"logical":ev.calls,"states":pair.iter().map(|m|snap85(es.iter().find(|e|e.m==*m).unwrap(),j-3,&ev)).collect::<Vec<_>>(),"steps":steps,"paths":paths});
+                        pair_trace86.push(snapshot.clone());
+                        if j<6{
+                            emit_stdout_json_value(&snapshot);
+                            let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing pair86 continuation".into())};
+                            #[derive(Deserialize)]#[serde(deny_unknown_fields)]
+                            struct Pair86Continue{cmd:String,go:bool}
+                            let x:Pair86Continue=serde_json::from_str(&line).map_err(|e|e.to_string())?;
+                            if x.cmd!="pair86_continue"{return Err("invalid pair86 continuation".into())}
+                            pair_go86.push(x.go);
+                            if !x.go{break;}
+                        }
+                    }
                 }
                 mode=3;out["cap"]=json!(steps.len());
                 out["resident76"]=json!({"prefix":prefix,"choice":{"visits":c.visits,"genes":c.genes,"anchor":c.anchor},"paths":paths,"frontier":front,"resolved":resolved});
                 if let Some(m)=c.target84{out["resident76"]["target84"]=json!(m);}
                 if c.trace85{out["resident76"]["trace85"]=json!(trace85);}
+                if let Some(pair)=c.pair86{out["resident76"]["pair86"]=json!(pair);out["resident76"]["pair_trace86"]=json!(pair_trace86);out["resident76"]["pair_go86"]=json!(pair_go86);}
             }else{
             let c:Origin70Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
             if k75{
