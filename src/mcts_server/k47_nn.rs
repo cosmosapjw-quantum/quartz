@@ -790,7 +790,7 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Origin70Choice{cmd:String,op:u8}
@@ -802,6 +802,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
     if q.history_encoding && q.cmd!="research_gomoku7_origin76"{return Err("history_encoding only supported for origin76".into())}
     let k76=q.cmd=="research_gomoku7_origin76";let k75=q.cmd=="research_gomoku7_origin75";let k66=q.cmd=="research_gomoku7_origin66";let k72=q.cmd=="research_gomoku7_origin72";let k70=q.cmd=="research_gomoku7_origin70";let mut mode=q.allocation;
     if !q.quartz||!q.cache||(if k76{q.cap!=16||q.allocation!=3}else if k72||k75{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
+    if q.prefix87&&(!k76||!q.history_encoding){return Err("prefix87 requires history-aware origin76".into())}
     let started=Instant::now();let b=parse_history(&q.history,7)?;
     let p=1-2*(q.history.len()%2) as i8;let ob=oriented(&b,if p==1{1}else{2});
     let mut a=0;let mut bb=0;for(m,&x) in b.iter().enumerate(){if x==1{a|=1u64<<m}else if x==2{bb|=1u64<<m}}
@@ -822,6 +823,36 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         let mut safe:Vec<_>=es.iter().map(|e|k52_bound(bd,e.m).1>-1.0).collect();
         if !safe.iter().any(|&x|x){safe.fill(true)}
         let mut steps=Vec::with_capacity(q.cap as usize);let mut terminal=0;let mut paths:Vec<Vec<u16>>=vec![];
+        let mut stop87=None;
+        if q.prefix87{
+            let mask=root.edges.as_ref().unwrap().iter().zip(&safe).filter(|(_,ok)|**ok).fold(0u64,|v,(e,_)|v|1u64<<e.m);
+            let(own,opp)=if p==1{(a,bb)}else{(bb,a)};let g=geometry7::geometry(own,opp,mask);
+            let mut trace87=Vec::new();let mut chosen87=None;
+            for k in 0..=4{
+                if matches!(k,0|1|2|4){
+                    let es=root.edges.as_ref().unwrap();
+                    let prior=es.iter().zip(&safe).filter(|(_,ok)|**ok).map(|(e,_)|e).max_by(|a,b|a.prior.partial_cmp(&b.prior).unwrap().then_with(||b.m.cmp(&a.m))).unwrap().m;
+                    let vs:Vec<_>=es.iter().map(|e|(e.m,e.n)).collect();
+                    let fallback=if k==0{prior}else{pf::replace(es[leader(es)].m,&vs,bd,7)};
+                    let inc=origin65_read(es,&safe,bd,fallback);
+                    let inc=if es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==inc){inc}else{prior};
+                    let targets:Vec<(u8,u16)>=[5u8,6].into_iter().filter_map(|op|origin66_target(es,&safe,bd,inc,op).map(|i|es[i].m).filter(|&m|m!=inc).map(|m|(op,m))).collect();
+                    let pair_ok=targets.len()==2&&es.iter().any(|e|e.m==inc&&e.n>0&&{let(l,u)=k52_bound(bd,e.m);l!=u});
+                    let snap=json!({"type":"prefix87_mid","k":k,"history":q.history,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"bounds":bd,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"incumbent":inc,"targets":targets,"geometry":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some((e.m,g[e.m as usize]))).collect::<Vec<_>>(),"logical":ev.calls,"physical":ev.physical,"pair_ok":pair_ok,"paths":paths,"steps":steps});
+                    emit_stdout_json_value(&snap);trace87.push(snap);
+                    let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing prefix87 choice".into())};
+                    #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Prefix87Choice{cmd:String,go:bool,#[serde(rename="move")]m:u16}
+                    let x:Prefix87Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
+                    if x.cmd!="prefix87_choice"||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==x.m)||(k==4&&x.go){return Err("invalid prefix87 choice".into())}
+                    if !x.go{chosen87=Some(x.m);break}
+                }
+                let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,3);let e=&mut es[i];
+                let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
+                let mut path=vec![e.m];let(v,t)=child.visit_path(&mut ev,&mut path)?;paths.push(path);let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
+                steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
+            }
+            stop87=chosen87;out["cap"]=json!(steps.len());out["prefix87"]=json!({"trace":trace87,"chosen":stop87});
+        }else{
         for _ in 0..4{
             let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,if k66||k70||k72||k75||k76{3}else{q.allocation});let e=&mut es[i];
             let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
@@ -961,8 +992,9 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             out["operation66"]=json!({"prefix_edges":pre,"prefix_move":inc,"prefix_logical":before,"prefix_physical":phys,"target":target_move,"extra_logical":ev.calls-before,"extra_physical":ev.physical-phys});
             out["cap"]=json!(steps.len());
         }
+        }
         let es=root.edges.as_ref().unwrap();let m=es[leader(es)].m;let votes:Vec<_>=es.iter().map(|e|(e.m,e.n)).collect();
-        let fallback=pf::replace(m,&votes,bd,7);let chosen=if k66||k70||k72||k75||k76||matches!(mode,1|3|4){origin65_read(es,&safe,bd,fallback)}else{fallback};
+        let fallback=pf::replace(m,&votes,bd,7);let chosen=stop87.unwrap_or_else(||if k66||k70||k72||k75||k76||matches!(mode,1|3|4){origin65_read(es,&safe,bd,fallback)}else{fallback});
         let mut pi=0;for i in 1..es.len(){if es[i].prior>es[pi].prior{pi=i}}
         assert_eq!(ev.calls,1+steps.len() as u32-terminal);assert_eq!(ev.calls,ev.physical+ev.hits.len() as u32);
         out["partial"]=part;out["move"]=json!(chosen);out["original_move"]=json!(m);out["replacement"]=json!(fallback!=m);
