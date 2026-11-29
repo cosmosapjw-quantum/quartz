@@ -1,0 +1,470 @@
+{
+  "generic_depths": {
+    "A1:0": 26,
+    "A1:1": 1193,
+    "A1:2": 1199,
+    "A1:3": 3,
+    "AZ:0": 50,
+    "AZ:1": 4656,
+    "AZ:2": 55
+  },
+  "max_abs_error": {
+    "legal_prior": 2.568304666161758e-09,
+    "logit": 3.725290298461914e-08,
+    "value": 1.1175870895385742e-08
+  },
+  "reference_rows": 394,
+  "rows": [
+    {
+      "history": [
+        33,
+        36,
+        17,
+        38
+      ],
+      "job": 0,
+      "result": {
+        "budget": {
+          "evaluator_calls": 100,
+          "realized_iterations": 99,
+          "requested_iteration_limit": 96,
+          "stop_reason": "BudgetExhausted { iterations: 99 }"
+        },
+        "controller": {
+          "actuator_coverage": {
+            "controller_present": true,
+            "halt_mode_consumed_by_controller": true,
+            "penalty_mode_consumed_by_selection": true,
+            "prior_refresh_rate_configured": false,
+            "prior_refresh_rate_consumed_by_mode": false,
+            "prior_refresh_rate_inert_for_mode": false,
+            "prior_refresh_source": "pflip_q_refresh",
+            "prior_refresh_temp_consumed_by_mode": true,
+            "root_only_shaping_consumed_by_selection": true
+          },
+          "avg_vvalue": 0.10135424882173538,
+          "dup_rate": 0.0,
+          "effective_prior_l1": 0.0,
+          "extended": {
+            "controller_penalty_mode_counts": {
+              "EffectiveV2": 0,
+              "GatedRefresh": 0,
+              "GatedRefreshLegacy": 19,
+              "Legacy": 0,
+              "None": 0,
+              "PFlipMixture": 0,
+              "SelfAdaptive": 0
+            },
+            "halt_reason_count": {
+              "EmpBernsteinSep": 0,
+              "FixedBudget": 0,
+              "GLRCertified": 0,
+              "KLLUCBStop": 0,
+              "MaxTime": 0,
+              "MaxVisits": 5,
+              "MinVisitsNotMet": 58,
+              "PFlipConverged": 0,
+              "PolicyConverged": 0,
+              "VOCNonPositive": 0
+            },
+            "mean_prior_refresh_rate": 1.0,
+            "refresh_active_count": 19,
+            "refresh_eligible_count": 19,
+            "schema_version": 1
+          },
+          "halt_mode": "VOC",
+          "halt_reason_hist": {
+            "BudgetExhausted { iterations: 99 }": 1
+          },
+          "hbar_eff": 0.059319619089365005,
+          "max_pending": 3,
+          "p_flip": 0.0,
+          "penalty_metric_present": true,
+          "penalty_mode": "GatedRefreshLegacy",
+          "penalty_sum": 4.284998416900635,
+          "prior_q_divergence": 0.01107687596231699,
+          "prior_refresh_rate": 0.0,
+          "prior_refresh_temp": 1.0,
+          "refresh_activated": false,
+          "refresh_count": 0.0,
+          "refresh_metric_present": true,
+          "root_only_shaping": false,
+          "schema_version": 6,
+          "search_policy": null,
+          "selection_trace": {
+            "refresh_selected_count": 19,
+            "root_selects": 19,
+            "selected_effective_prior_l1_sum": 0.898414,
+            "selected_max_candidate_count": 45,
+            "selected_mean_candidate_count": 45.0,
+            "selected_penalty_abs_sum": 2.75
+          },
+          "sigma_q": 0.01779588684439659,
+          "stop_reason": "BudgetExhausted { iterations: 99 }",
+          "telemetry_missing_fields": [],
+          "telemetry_partial": false,
+          "value": 0.01161142997443676,
+          "voc_argmax_channel_hist": {
+            "expand": 1,
+            "focus": 4
+          },
+          "voc_expand": -7.011662819422781e-05,
+          "voc_focus": -0.0005931962514296174,
+          "voc_merge": -0.0005931962514296174,
+          "voc_total": 0.0
+        },
+        "leaf_rows": 99,
+        "manifest": {
+          "auto_thread_reason": null,
+          "benchmark_safe": true,
+          "effective_threads": 4,
+          "evaluator_path": "batch_stdio",
+          "n_threads": 4,
+          "profile": "quartz",
+          "requested_iteration_limit": 96,
+          "requested_threads": 4,
+          "thread_policy": "explicit"
+        },
+        "move": 10,
+        "nn": 100,
+        "root_rows": 1,
+        "stop": "BudgetExhausted { iterations: 99 }",
+        "wall_ns": 647040785
+      },
+      "tag": "A1"
+    },
+    {
+      "history": [
+        33,
+        36,
+        17,
+        38
+      ],
+      "job": 0,
+      "result": {
+        "budget": {
+          "evaluator_calls": 97,
+          "realized_iterations": 96,
+          "requested_iteration_limit": 96,
+          "stop_reason": "BudgetExhausted { iterations: 96 }"
+        },
+        "controller": {
+          "actuator_coverage": {
+            "controller_present": false
+          },
+          "avg_vvalue": 0.0,
+          "dup_rate": 0.0,
+          "effective_prior_l1": 0.0,
+          "extended": {
+            "controller_penalty_mode_counts": {
+              "EffectiveV2": 0,
+              "GatedRefresh": 0,
+              "GatedRefreshLegacy": 0,
+              "Legacy": 0,
+              "None": 0,
+              "PFlipMixture": 0,
+              "SelfAdaptive": 0
+            },
+            "halt_reason_count": {
+              "EmpBernsteinSep": 0,
+              "FixedBudget": 0,
+              "GLRCertified": 0,
+              "KLLUCBStop": 0,
+              "MaxTime": 0,
+              "MaxVisits": 0,
+              "MinVisitsNotMet": 0,
+              "PFlipConverged": 0,
+              "PolicyConverged": 0,
+              "VOCNonPositive": 0
+            },
+            "mean_prior_refresh_rate": null,
+            "refresh_active_count": 0,
+            "refresh_eligible_count": 0,
+            "schema_version": 1
+          },
+          "halt_mode": null,
+          "halt_reason_hist": {
+            "BudgetExhausted { iterations: 96 }": 1
+          },
+          "hbar_eff": 0.0,
+          "max_pending": 0,
+          "p_flip": 0.0,
+          "penalty_metric_present": true,
+          "penalty_mode": null,
+          "penalty_sum": 0.0,
+          "prior_q_divergence": null,
+          "prior_refresh_rate": null,
+          "prior_refresh_temp": null,
+          "refresh_activated": false,
+          "refresh_count": 0.0,
+          "refresh_metric_present": true,
+          "root_only_shaping": null,
+          "schema_version": 6,
+          "search_policy": null,
+          "selection_trace": {
+            "refresh_selected_count": 0,
+            "root_selects": 0,
+            "selected_effective_prior_l1_sum": 0.0,
+            "selected_max_candidate_count": 0,
+            "selected_mean_candidate_count": 0.0,
+            "selected_penalty_abs_sum": 0.0
+          },
+          "sigma_q": 0.0,
+          "stop_reason": "BudgetExhausted { iterations: 96 }",
+          "telemetry_missing_fields": [],
+          "telemetry_partial": false,
+          "value": 0.0,
+          "voc_argmax_channel_hist": {},
+          "voc_expand": 0.0,
+          "voc_focus": 0.0,
+          "voc_merge": 0.0,
+          "voc_total": 0.0
+        },
+        "leaf_rows": 96,
+        "manifest": {
+          "auto_thread_reason": null,
+          "benchmark_safe": true,
+          "effective_threads": 4,
+          "evaluator_path": "batch_stdio",
+          "n_threads": 4,
+          "profile": "baseline_shared_substrate",
+          "requested_iteration_limit": 96,
+          "requested_threads": 4,
+          "thread_policy": "explicit"
+        },
+        "move": 12,
+        "nn": 97,
+        "root_rows": 1,
+        "stop": "BudgetExhausted { iterations: 96 }",
+        "wall_ns": 576850139
+      },
+      "tag": "AZ"
+    },
+    {
+      "history": [
+        41,
+        29,
+        23,
+        9
+      ],
+      "job": 1,
+      "result": {
+        "budget": {
+          "evaluator_calls": 100,
+          "realized_iterations": 99,
+          "requested_iteration_limit": 96,
+          "stop_reason": "BudgetExhausted { iterations: 99 }"
+        },
+        "controller": {
+          "actuator_coverage": {
+            "controller_present": true,
+            "halt_mode_consumed_by_controller": true,
+            "penalty_mode_consumed_by_selection": true,
+            "prior_refresh_rate_configured": false,
+            "prior_refresh_rate_consumed_by_mode": false,
+            "prior_refresh_rate_inert_for_mode": false,
+            "prior_refresh_source": "pflip_q_refresh",
+            "prior_refresh_temp_consumed_by_mode": true,
+            "root_only_shaping_consumed_by_selection": true
+          },
+          "avg_vvalue": 0.1021648421883583,
+          "dup_rate": 0.0,
+          "effective_prior_l1": 0.0,
+          "extended": {
+            "controller_penalty_mode_counts": {
+              "EffectiveV2": 0,
+              "GatedRefresh": 0,
+              "GatedRefreshLegacy": 19,
+              "Legacy": 0,
+              "None": 0,
+              "PFlipMixture": 0,
+              "SelfAdaptive": 0
+            },
+            "halt_reason_count": {
+              "EmpBernsteinSep": 0,
+              "FixedBudget": 0,
+              "GLRCertified": 0,
+              "KLLUCBStop": 0,
+              "MaxTime": 0,
+              "MaxVisits": 5,
+              "MinVisitsNotMet": 57,
+              "PFlipConverged": 0,
+              "PolicyConverged": 0,
+              "VOCNonPositive": 0
+            },
+            "mean_prior_refresh_rate": 1.0,
+            "refresh_active_count": 19,
+            "refresh_eligible_count": 19,
+            "schema_version": 1
+          },
+          "halt_mode": "VOC",
+          "halt_reason_hist": {
+            "BudgetExhausted { iterations: 99 }": 1
+          },
+          "hbar_eff": 0.07229702919721603,
+          "max_pending": 3,
+          "p_flip": 0.0,
+          "penalty_metric_present": true,
+          "penalty_mode": "GatedRefreshLegacy",
+          "penalty_sum": 4.419999122619629,
+          "prior_q_divergence": 0.014077316969633102,
+          "prior_refresh_rate": 0.0,
+          "prior_refresh_temp": 1.0,
+          "refresh_activated": false,
+          "refresh_count": 0.0,
+          "refresh_metric_present": true,
+          "root_only_shaping": false,
+          "schema_version": 6,
+          "search_policy": null,
+          "selection_trace": {
+            "refresh_selected_count": 19,
+            "root_selects": 19,
+            "selected_effective_prior_l1_sum": 0.8969,
+            "selected_max_candidate_count": 45,
+            "selected_mean_candidate_count": 45.0,
+            "selected_penalty_abs_sum": 2.85
+          },
+          "sigma_q": 0.02168910950422287,
+          "stop_reason": "BudgetExhausted { iterations: 99 }",
+          "telemetry_missing_fields": [],
+          "telemetry_partial": false,
+          "value": 0.01219878625124693,
+          "voc_argmax_channel_hist": {
+            "expand": 1,
+            "focus": 4
+          },
+          "voc_expand": -0.00010453179129399359,
+          "voc_focus": -0.0007229703478515148,
+          "voc_merge": -0.0007229703478515148,
+          "voc_total": 0.0
+        },
+        "leaf_rows": 99,
+        "manifest": {
+          "auto_thread_reason": null,
+          "benchmark_safe": true,
+          "effective_threads": 4,
+          "evaluator_path": "batch_stdio",
+          "n_threads": 4,
+          "profile": "quartz",
+          "requested_iteration_limit": 96,
+          "requested_threads": 4,
+          "thread_policy": "explicit"
+        },
+        "move": 20,
+        "nn": 100,
+        "root_rows": 1,
+        "stop": "BudgetExhausted { iterations: 99 }",
+        "wall_ns": 609112668
+      },
+      "tag": "A1"
+    },
+    {
+      "history": [
+        41,
+        29,
+        23,
+        9
+      ],
+      "job": 1,
+      "result": {
+        "budget": {
+          "evaluator_calls": 97,
+          "realized_iterations": 96,
+          "requested_iteration_limit": 96,
+          "stop_reason": "BudgetExhausted { iterations: 96 }"
+        },
+        "controller": {
+          "actuator_coverage": {
+            "controller_present": false
+          },
+          "avg_vvalue": 0.0,
+          "dup_rate": 0.0,
+          "effective_prior_l1": 0.0,
+          "extended": {
+            "controller_penalty_mode_counts": {
+              "EffectiveV2": 0,
+              "GatedRefresh": 0,
+              "GatedRefreshLegacy": 0,
+              "Legacy": 0,
+              "None": 0,
+              "PFlipMixture": 0,
+              "SelfAdaptive": 0
+            },
+            "halt_reason_count": {
+              "EmpBernsteinSep": 0,
+              "FixedBudget": 0,
+              "GLRCertified": 0,
+              "KLLUCBStop": 0,
+              "MaxTime": 0,
+              "MaxVisits": 0,
+              "MinVisitsNotMet": 0,
+              "PFlipConverged": 0,
+              "PolicyConverged": 0,
+              "VOCNonPositive": 0
+            },
+            "mean_prior_refresh_rate": null,
+            "refresh_active_count": 0,
+            "refresh_eligible_count": 0,
+            "schema_version": 1
+          },
+          "halt_mode": null,
+          "halt_reason_hist": {
+            "BudgetExhausted { iterations: 96 }": 1
+          },
+          "hbar_eff": 0.0,
+          "max_pending": 0,
+          "p_flip": 0.0,
+          "penalty_metric_present": true,
+          "penalty_mode": null,
+          "penalty_sum": 0.0,
+          "prior_q_divergence": null,
+          "prior_refresh_rate": null,
+          "prior_refresh_temp": null,
+          "refresh_activated": false,
+          "refresh_count": 0.0,
+          "refresh_metric_present": true,
+          "root_only_shaping": null,
+          "schema_version": 6,
+          "search_policy": null,
+          "selection_trace": {
+            "refresh_selected_count": 0,
+            "root_selects": 0,
+            "selected_effective_prior_l1_sum": 0.0,
+            "selected_max_candidate_count": 0,
+            "selected_mean_candidate_count": 0.0,
+            "selected_penalty_abs_sum": 0.0
+          },
+          "sigma_q": 0.0,
+          "stop_reason": "BudgetExhausted { iterations: 96 }",
+          "telemetry_missing_fields": [],
+          "telemetry_partial": false,
+          "value": 0.0,
+          "voc_argmax_channel_hist": {},
+          "voc_expand": 0.0,
+          "voc_focus": 0.0,
+          "voc_merge": 0.0,
+          "voc_total": 0.0
+        },
+        "leaf_rows": 96,
+        "manifest": {
+          "auto_thread_reason": null,
+          "benchmark_safe": true,
+          "effective_threads": 4,
+          "evaluator_path": "batch_stdio",
+          "n_threads": 4,
+          "profile": "baseline_shared_substrate",
+          "requested_iteration_limit": 96,
+          "requested_threads": 4,
+          "thread_policy": "explicit"
+        },
+        "move": 10,
+        "nn": 97,
+        "root_rows": 1,
+        "stop": "BudgetExhausted { iterations: 96 }",
+        "wall_ns": 574779285
+      },
+      "tag": "AZ"
+    }
+  ],
+  "seed": 211
+}
