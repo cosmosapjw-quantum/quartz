@@ -1,0 +1,134 @@
+{
+  "arms": {
+    "Q96": {
+      "Bcpu_ns": 5131122494,
+      "Bmoves": 350,
+      "Bnn": 32009,
+      "Bwall_ns": 5024523855,
+      "Qcpu_ns": 3483254545,
+      "Qmoves": 351,
+      "Qnn": 18218,
+      "Qwall_ns": 3382339215,
+      "draws": 0,
+      "games": 32,
+      "losses": 15,
+      "moves": 701,
+      "score2": 34,
+      "wins": 17
+    },
+    "RETAIN": {
+      "Bcpu_ns": 5129389187,
+      "Bmoves": 350,
+      "Bnn": 32181,
+      "Bwall_ns": 5010915715,
+      "Qcpu_ns": 3499598153,
+      "Qmoves": 351,
+      "Qnn": 18513,
+      "Qwall_ns": 3403668424,
+      "draws": 0,
+      "games": 32,
+      "losses": 15,
+      "moves": 701,
+      "retention_accept": 2,
+      "retention_events": 18,
+      "score2": 34,
+      "target_compared": 18,
+      "target_events": 18,
+      "target_extra": 216,
+      "target_switch": 4,
+      "wins": 17
+    },
+    "TARGET": {
+      "Bcpu_ns": 5575883564,
+      "Bmoves": 371,
+      "Bnn": 33696,
+      "Bwall_ns": 5458347403,
+      "Qcpu_ns": 3874549573,
+      "Qmoves": 372,
+      "Qnn": 19583,
+      "Qwall_ns": 3784911487,
+      "draws": 0,
+      "games": 32,
+      "losses": 15,
+      "moves": 743,
+      "score2": 34,
+      "target_compared": 20,
+      "target_events": 20,
+      "target_extra": 240,
+      "target_switch": 4,
+      "wins": 17
+    }
+  },
+  "counts": {
+    "episodes": 32,
+    "games": 96,
+    "moves": 2145,
+    "nn": 154200,
+    "retention_accept": 2,
+    "retention_events": 18,
+    "target_compared": 38,
+    "target_events": 38,
+    "target_extra": 456,
+    "target_switch": 8
+  },
+  "lock_sha256": "aa07c3edcf4d77554471eb51796bdd715fabd065f7db0fbb0859190d7874135c",
+  "metrics": {
+    "Q96": {
+      "b_nn_move": 91.45428571428572,
+      "q_cpu_ms_game": 108.85170453125,
+      "q_nn_game": 569.3125,
+      "q_nn_move": 51.903133903133906,
+      "q_wall_ms_game": 105.69810046875,
+      "score": 0.53125,
+      "within_game_call_ratio": 0.5675309089973716
+    },
+    "RETAIN": {
+      "b_nn_move": 91.94571428571429,
+      "q_cpu_ms_game": 109.36244228125,
+      "q_nn_game": 578.53125,
+      "q_nn_move": 52.743589743589745,
+      "q_wall_ms_game": 106.36463825,
+      "score": 0.53125,
+      "within_game_call_ratio": 0.5736383707857559
+    },
+    "TARGET": {
+      "b_nn_move": 90.82479784366576,
+      "q_cpu_ms_game": 121.07967415625,
+      "q_nn_game": 611.96875,
+      "q_nn_move": 52.64247311827957,
+      "q_wall_ms_game": 118.27848396875,
+      "score": 0.53125,
+      "within_game_call_ratio": 0.5796046274596902
+    }
+  },
+  "paired": {
+    "RETAIN": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0
+    },
+    "TARGET": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0
+    }
+  },
+  "proof": {
+    "common": 416,
+    "edges": 328150,
+    "proof_queries": 909486,
+    "proof_receipts": 867,
+    "rapfi_children": 76,
+    "rapfi_events": 38,
+    "rapfi_local_nn": 456,
+    "rapfi_switch": 8,
+    "votes": 1587,
+    "wave_receipts": 1587,
+    "waves": 18377
+  },
+  "scope": "16 fresh families; same Rapfi B128 opponent separately; targeted 5-visit probes vs Q96, not adaptive Bayesian transfer"
+}
