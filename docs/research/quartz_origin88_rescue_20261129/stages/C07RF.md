@@ -1,0 +1,2 @@
+# C07RF
+Actual Rapfi TRAIN40 and CAL24 matched cap triples,43+26 unique forced continuations. Historical54 Q80 cap pairs used only for Q80; Q64 fresh data. Native learned probe-bin table [64,64,64,96,64,64,64,64]; CAL Q64 selected, zero payoff change and mean own total saving44.5833 calls, net .0891667. Adaptive table CAL net .0845. Freeze Q64/Q80/Q96/ADAPT/HEDGE/SELECT against common B128 before arena. No comparison to NN or historical A1.
