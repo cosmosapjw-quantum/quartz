@@ -12,11 +12,12 @@ mod frontier75;
 mod evolve_native76;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,#[serde(default)]trace:bool,#[serde(default)]atlas:bool,#[serde(default)]mask:Option<u8>,#[serde(default)]cache:bool,#[serde(default)]table:Option<[u8;4]>,#[serde(default)]voc:Option<Voc56>,#[serde(default)]early:Option<Early57>,#[serde(default)]stop60:Option<[bool;16]>,#[serde(default)]extend61:Option<[bool;5]>,#[serde(default)]table63:Option<[u8;6]>,#[serde(default)]table64:Option<[u8;6]>}
+struct Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,#[serde(default)]trace:bool,#[serde(default)]atlas:bool,#[serde(default)]mask:Option<u8>,#[serde(default)]cache:bool,#[serde(default)]table:Option<[u8;4]>,#[serde(default)]voc:Option<Voc56>,#[serde(default)]early:Option<Early57>,#[serde(default)]stop60:Option<[bool;16]>,#[serde(default)]extend61:Option<[bool;5]>,#[serde(default)]table63:Option<[u8;6]>,#[serde(default)]table64:Option<[u8;6]>,#[serde(default)]history_encoding:bool}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct EvalReply{cmd:String,id:u32,a:u64,b:u64,p:i8,prior:Vec<f64>,value:f64}
-type EvalKey54=(u64,u64,i8,Vec<u16>);
+type Recent82=smallvec::SmallVec<[u16;7]>;
+type EvalKey54=(u64,u64,i8,Vec<u16>,Option<Recent82>);
 type EvalValue54=(Vec<f64>,f64);
 #[derive(Default)]
 struct ExactCache54{data:std::collections::HashMap<EvalKey54,EvalValue54>}
@@ -26,14 +27,19 @@ impl ExactCache54{
 }
 struct External{calls:u32,physical:u32,trace:Vec<Value>,traced:bool,cache:Option<ExactCache54>,keys:Vec<Value>,hits:Vec<u32>}
 impl External{
-    fn eval(&mut self,a:u64,b:u64,p:i8,legal:&[u16])->Result<(Vec<f64>,f64),String>{
-        let key=(a,b,p,legal.to_vec());
+    fn eval(&mut self,a:u64,b:u64,p:i8,legal:&[u16],recent:&Option<Recent82>)->Result<(Vec<f64>,f64),String>{
+        let key=(a,b,p,legal.to_vec(),recent.clone());
         let cached=self.cache.as_ref().and_then(|c|c.lookup(&key));
         let (prior,value)=if let Some(v)=cached{
             self.hits.push(self.calls);v
         }else{
             let id=self.physical+1;
-            emit_stdout_json_value(&json!({"type":"k47_eval","id":id,"a":a,"b":b,"p":p,"legal":legal}));
+            let mut request=json!({"type":"k47_eval","id":id,"a":a,"b":b,"p":p,"legal":legal});
+            if let Some(path)=recent {
+                request["recent_moves"]=json!(path.as_slice());
+                request["features"]=json!(history_planes82(a,b,p,path.as_slice())?);
+            }
+            emit_stdout_json_value(&request);
             let Some(ServerCommandInput::Json(s))=read_stdin_command() else{return Err("missing evaluator response".into())};
             let r:EvalReply=serde_json::from_str(&s).map_err(|e|e.to_string())?;
             if r.cmd!="k47_eval_reply"||r.id!=id||r.a!=a||r.b!=b||r.p!=p||r.prior.len()!=legal.len()||r.prior.iter().any(|x|!x.is_finite()||*x<0.0)||(r.prior.iter().sum::<f64>()-1.0).abs()>1e-9||!r.value.is_finite()||!(-1.0..=1.0).contains(&r.value){return Err("invalid evaluator response".into())}
@@ -43,21 +49,48 @@ impl External{
             v
         };
         self.calls+=1;
-        if self.cache.is_some(){self.keys.push(json!([a,b,p]));}
+        if self.cache.is_some(){self.keys.push(if let Some(path)=recent{json!([a,b,p,path.as_slice()])}else{json!([a,b,p])});}
         if self.traced{self.trace.push(json!({"a":a,"b":b,"p":p,"legal":legal,"prior":prior,"value":value}));}
         Ok((prior,value))
     }
 }
 struct Edge{m:u16,prior:f64,n:u32,w:f64,child:Option<Box<Node>>}
-struct Node{a:u64,b:u64,p:i8,edges:Option<Vec<Edge>>}
+// Reconstruct the original generic engine's board-only root plus its search suffix.
+fn history_planes82(a:u64,b:u64,p:i8,recent:&[u16])->Result<Vec<f32>,String>{
+    if recent.len()>7 || a&b!=0 || !matches!(p,-1|1){return Err("invalid history encoding state".into())}
+    let mut board:Vec<i64>=(0..49).map(|i|if a>>i&1!=0{1}else if b>>i&1!=0{2}else{0}).collect();
+    let first=if recent.len()%2==0{p}else{-p};
+    for (i,&m) in recent.iter().enumerate(){
+        let expected=if (if i%2==0{first}else{-first})==1{1}else{2};
+        if m>=49||board[m as usize]!=expected{return Err("invalid recent path".into())}
+        board[m as usize]=0;
+    }
+    let mut g=Gomoku::from_board_12(7,4,&board,if first==1{1}else{2});
+    for &m in recent{
+        let mv=g.idx_to_move(m as usize).ok_or("invalid move index")?;
+        g=g.apply_move(mv);
+    }
+    Ok(g.encode_planes())
+}
+struct Node{a:u64,b:u64,p:i8,edges:Option<Vec<Edge>>,recent:Option<Recent82>}
 impl Node{
-    fn new(a:u64,b:u64,p:i8)->Self{Self{a,b,p,edges:None}}
+    fn new(a:u64,b:u64,p:i8)->Self{Self{a,b,p,edges:None,recent:None}}
+    fn child(a:u64,b:u64,p:i8,m:u16,recent:&Option<Recent82>)->Self{
+        let bit=1u64<<m;
+        let mut n=if p==1{Self::new(a|bit,b,-1)}else{Self::new(a,b|bit,1)};
+        if let Some(old)=recent{
+            let mut path=old.clone();
+            if path.len()==7{path.remove(0);}
+            path.push(m);n.recent=Some(path);
+        }
+        n
+    }
     fn expand(&mut self,ev:&mut External)->Result<(f64,bool),String>{
         assert!(self.edges.is_none());
         if won(if self.p==1{self.b}else{self.a}){return Ok((-1.0,true))}
         if self.a|self.b==FULL{return Ok((0.0,true))}
         let legal:Vec<u16>=(0..49).filter(|&m|(self.a|self.b)>>m&1==0).collect();
-        let (prior,v)=ev.eval(self.a,self.b,self.p,&legal)?;
+        let (prior,v)=ev.eval(self.a,self.b,self.p,&legal,&self.recent)?;
         self.edges=Some(legal.into_iter().zip(prior).map(|(m,prior)|Edge{m,prior,n:0,w:0.0,child:None}).collect());
         Ok((v,false))
     }
@@ -71,8 +104,8 @@ impl Node{
             let s=q+(2.0*e.prior)*f/(1+e.n) as f64;
             if s>best{best=s;idx=i}
         }
-        let e=&mut es[idx];let m=1u64<<e.m;
-        let child=e.child.get_or_insert_with(||Box::new(if self.p==1{Node::new(self.a|m,self.b,-1)}else{Node::new(self.a,self.b|m,1)}));
+        let e=&mut es[idx];
+        let child=e.child.get_or_insert_with(||Box::new(Node::child(self.a,self.b,self.p,e.m,&self.recent)));
         let (v,t)=child.visit(ev)?;let v=-v;e.n+=1;e.w+=v;Ok((v,t))
     }
     fn visit_path(&mut self,ev:&mut External,path:&mut Vec<u16>)->Result<(f64,bool),String>{
@@ -85,8 +118,8 @@ impl Node{
             let s=q+(2.0*e.prior)*f/(1+e.n) as f64;
             if s>best{best=s;idx=i}
         }
-        let e=&mut es[idx];let m=1u64<<e.m;
-        let child=e.child.get_or_insert_with(||Box::new(if self.p==1{Node::new(self.a|m,self.b,-1)}else{Node::new(self.a,self.b|m,1)}));
+        let e=&mut es[idx];
+        let child=e.child.get_or_insert_with(||Box::new(Node::child(self.a,self.b,self.p,e.m,&self.recent)));
         path.push(e.m);let (v,t)=child.visit_path(ev,path)?;let v=-v;e.n+=1;e.w+=v;Ok((v,t))
     }
     fn terminal_bound(&self)->[i32;2]{
@@ -120,6 +153,7 @@ pub(super) fn parse_history(h:&[u16],n:usize)->Result<Vec<u8>,String>{
 pub(super) fn oriented(b:&[u8],p:u8)->Vec<u8>{b.iter().map(|&x|if x==0{0}else if x==p{1}else{2}).collect()}
 fn inner(line:&str)->Result<Value,String>{
     let q:Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
+    if q.history_encoding && (q.cmd!="research_gomoku7_k47" || q.quartz){return Err("history_encoding only supported for B32 and origin76".into())}
     let k64=q.cmd=="research_gomoku7_k64";let k63=q.cmd=="research_gomoku7_k63";let k62=q.cmd=="research_gomoku7_k62";let k61=q.cmd=="research_gomoku7_k61";let k60=q.cmd=="research_gomoku7_k60";let k58=q.cmd=="research_gomoku7_k58";let k57=q.cmd=="research_gomoku7_k57"||k58||k60||k61||k62||k63||k64;let k56=q.cmd=="research_gomoku7_k56";let k55=q.cmd=="research_gomoku7_k55";let k53=q.cmd=="research_gomoku7_k53";let k52=q.cmd=="research_gomoku7_k52"||k53||k55||k56;let k48=q.cmd=="research_gomoku7_k48"||k52||k57;
     if (k52&&(q.atlas||q.mask!=Some(0)))||!(q.cmd=="research_gomoku7_k47"||k48)||(!q.quartz&&q.cap!=32)||(q.quartz&&q.cap!=20&&q.cap!=32)||(!k48&&(q.atlas||q.mask.is_some()))||(k48&&(!q.quartz||q.cap!=20||q.atlas==q.mask.is_some())){return Err("invalid K47/K48 NN request".into())}
     if k55!=q.table.is_some()||q.table.is_some_and(|t|t.iter().any(|&x|x>2)){return Err("invalid K55 operation table".into())}
@@ -149,6 +183,7 @@ fn inner(line:&str)->Result<Value,String>{
         out["partial"]=part;
     }else{
         let mut ev=External{calls:0,physical:0,trace:vec![],traced:q.trace,cache:if q.cache{Some(ExactCache54::default())}else{None},keys:vec![],hits:vec![]};let mut root=Node::new(a,bb,p);
+        if q.history_encoding{root.recent=Some(Recent82::new());}
         let (_,term)=root.expand(&mut ev)?;assert!(!term);
         let mut n=0;let mut terminal=0;
         let snap=|root:&Node,ev:&External,n:u32,terminal:u32,cap:u32|->Value{
@@ -410,12 +445,24 @@ mod k53_tests{
 mod k54_tests{
     use super::*;
     #[test]fn k54_exact_cache_full_key(){
-        let mut c=ExactCache54::default();let k=(1,2,-1,vec![3,4]);let v=(vec![0.25,0.75],0.125);
+        let mut c=ExactCache54::default();let k=(1,2,-1,vec![3,4],None);let v=(vec![0.25,0.75],0.125);
         assert!(c.lookup(&k).is_none());c.insert(k.clone(),v.clone());
         assert_eq!(c.lookup(&k),Some(v));
-        assert!(c.lookup(&(1,2,1,vec![3,4])).is_none());
-        assert!(c.lookup(&(1,2,-1,vec![4,3])).is_none());
-        assert!(c.lookup(&(2,1,-1,vec![3,4])).is_none());
+        assert!(c.lookup(&(1,2,1,vec![3,4],None)).is_none());
+        assert!(c.lookup(&(1,2,-1,vec![4,3],None)).is_none());
+        assert!(c.lookup(&(2,1,-1,vec![3,4],None)).is_none());
+        assert!(c.lookup(&(1,2,-1,vec![3,4],Some(Recent82::new()))).is_none());
+    }
+    #[test]fn history82_matches_actual_game_suffix(){
+        let mut g=Gomoku::from_board_12(7,4,&(0..49).map(|i|if i==0||i==25{1}else if i==8||i==40{2}else{0}).collect::<Vec<i64>>(),1);
+        let mut n=Node::new((1<<0)|(1<<25),(1<<8)|(1<<40),1);
+        n.recent=Some(Recent82::new());
+        for m in [1,7,17,24,35,42,46,12,30]{
+            assert_eq!(history_planes82(n.a,n.b,n.p,n.recent.as_ref().unwrap()).unwrap(),g.encode_planes());
+            g=g.apply_move(g.idx_to_move(m).unwrap());
+            n=Node::child(n.a,n.b,n.p,m as u16,&n.recent);
+        }
+        assert_eq!(history_planes82(n.a,n.b,n.p,n.recent.as_ref().unwrap()).unwrap(),g.encode_planes());
     }
 }
 
@@ -743,7 +790,7 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Origin70Choice{cmd:String,op:u8}
@@ -752,6 +799,7 @@ struct Origin70Choice{cmd:String,op:u8}
 struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16}
 fn origin65_inner(line:&str)->Result<Value,String>{
     let q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
+    if q.history_encoding && q.cmd!="research_gomoku7_origin76"{return Err("history_encoding only supported for origin76".into())}
     let k76=q.cmd=="research_gomoku7_origin76";let k75=q.cmd=="research_gomoku7_origin75";let k66=q.cmd=="research_gomoku7_origin66";let k72=q.cmd=="research_gomoku7_origin72";let k70=q.cmd=="research_gomoku7_origin70";let mut mode=q.allocation;
     if !q.quartz||!q.cache||(if k76{q.cap!=16||q.allocation!=3}else if k72||k75{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
     let started=Instant::now();let b=parse_history(&q.history,7)?;
@@ -769,14 +817,14 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         out["partial"]=part;
     }else{
         let mut ev=External{calls:0,physical:0,trace:vec![],traced:false,cache:Some(ExactCache54::default()),keys:vec![],hits:vec![]};
-        let mut root=Node::new(a,bb,p);let (_,term)=root.expand(&mut ev)?;assert!(!term);
+        let mut root=Node::new(a,bb,p);if q.history_encoding{root.recent=Some(Recent82::new());}let (_,term)=root.expand(&mut ev)?;assert!(!term);
         let bd=&part["bounds"];let es=root.edges.as_ref().unwrap();
         let mut safe:Vec<_>=es.iter().map(|e|k52_bound(bd,e.m).1>-1.0).collect();
         if !safe.iter().any(|&x|x){safe.fill(true)}
         let mut steps=Vec::with_capacity(q.cap as usize);let mut terminal=0;let mut paths:Vec<Vec<u16>>=vec![];
         for _ in 0..4{
             let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,if k66||k70||k72||k75||k76{3}else{q.allocation});let e=&mut es[i];
-            let m=1u64<<e.m;let child=e.child.get_or_insert_with(||Box::new(if p==1{Node::new(a|m,bb,-1)}else{Node::new(a,bb|m,1)}));
+            let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
             let (v,t)=if k75||k76{let mut path=vec![e.m];let z=child.visit_path(&mut ev,&mut path)?;paths.push(path);z}else{child.visit(&mut ev)?};let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
             steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
         }
@@ -812,7 +860,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                 for j in 4..c.visits{
                     let es=root.edges.as_mut().unwrap();
                     let i=evolve_native76::choose(es,&safe,bd,c.anchor,&c.genes,&pq,&pn,j,resolved);let e=&mut es[i];
-                    let m=1u64<<e.m;let child=e.child.get_or_insert_with(||Box::new(if p==1{Node::new(a|m,bb,-1)}else{Node::new(a,bb|m,1)}));
+                    let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
                     let mut path=vec![e.m];let(v,t)=child.visit_path(&mut ev,&mut path)?;paths.push(path);let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
                     steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
                 }
@@ -833,7 +881,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                 mode=3;
                 for &target in &schedule{
                     let es=root.edges.as_mut().unwrap();let e=es.iter_mut().find(|e|e.m==target).unwrap();
-                    let m=1u64<<e.m;let child=e.child.get_or_insert_with(||Box::new(if p==1{Node::new(a|m,bb,-1)}else{Node::new(a,bb|m,1)}));
+                    let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
                     let mut path=vec![e.m];let(v,t)=child.visit_path(&mut ev,&mut path)?;paths.push(path);let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
                     steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
                 }
@@ -852,7 +900,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                 out["resident72"]=json!({"prefix":prefix,"op":c.op,"schedule":schedule});
                 for target in schedule{
                     let es=root.edges.as_mut().unwrap();let e=es.iter_mut().find(|e|e.m==target).unwrap();
-                    let m=1u64<<e.m;let child=e.child.get_or_insert_with(||Box::new(if p==1{Node::new(a|m,bb,-1)}else{Node::new(a,bb|m,1)}));
+                    let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
                     let before=ev.physical;let(v,t)=child.visit(&mut ev)?;let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
                     assert!(ev.physical-before<=1);steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
                 }
@@ -872,8 +920,8 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             let pre=es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>();
             let target_move=target.map(|i|es[i].m);
             if let Some(i)=target{
-                let e=&mut root.edges.as_mut().unwrap()[i];let m=1u64<<e.m;
-                let child=e.child.get_or_insert_with(||Box::new(if p==1{Node::new(a|m,bb,-1)}else{Node::new(a,bb|m,1)}));
+                let e=&mut root.edges.as_mut().unwrap()[i];
+                let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
                 let(v,t)=child.visit(&mut ev)?;let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
                 steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
             }

@@ -10,7 +10,7 @@ def sha(p):
 def publish(stage,files):
  assert git('branch','--show-current')==BR
  B.mkdir(exist_ok=True); f=[str(D/'stages'/f'{stage}.md'),*map(str,files)]
- assert all(pathlib.Path(p).resolve().is_relative_to(D) or pathlib.Path(p).resolve() in {R/'quartz/eval_runtime.py',R/'tests/test_eval_identity82.py'} for p in f)
+ assert all(pathlib.Path(p).resolve().is_relative_to(D) or pathlib.Path(p).resolve() in {R/'quartz/eval_runtime.py',R/'tests/test_eval_identity82.py',R/'src/mcts_server/k47_nn.rs'} for p in f)
  parent=git('rev-parse','HEAD')
  run('git','add','--force','--',*f);run('git','diff','--cached','--check')
  run('git','commit','-m',f'research(origin82 {stage}): full-cost Bayesian policy')
