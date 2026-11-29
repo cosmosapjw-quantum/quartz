@@ -1,0 +1,101 @@
+{
+  "arms": {
+    "A1": {
+      "Bmoves": 212,
+      "Bnn": 20127,
+      "Bwall_ns": 48177118723,
+      "Qmoves": 211,
+      "Qnn": 19647,
+      "Qwall_ns": 47514178903,
+      "games": 36,
+      "score2": 34
+    },
+    "SELECT": {
+      "Bmoves": 91,
+      "Bnn": 8820,
+      "Bwall_ns": 21188260255,
+      "Qmoves": 109,
+      "Qnn": 170,
+      "Qwall_ns": 537812802,
+      "games": 36,
+      "score2": 72
+    }
+  },
+  "counts": {
+    "episodes": 36,
+    "games": 72,
+    "generic_leaf_rows": 49248,
+    "generic_root_rows": 526,
+    "moves": 623,
+    "parity_reference_rows": 1180,
+    "physical": 48764,
+    "preflight_nn": 1180,
+    "resident_nn": 170
+  },
+  "generic_budget": {
+    "A1_moves": 211,
+    "A1_over96visits": 211,
+    "A1_over97": 188,
+    "A1_rows": 19647,
+    "AZ_moves": 303,
+    "AZ_over96visits": 0,
+    "AZ_over97": 0,
+    "AZ_rows": 28947,
+    "PREFLIGHT_A1_moves": 6,
+    "PREFLIGHT_A1_over96visits": 6,
+    "PREFLIGHT_A1_over97": 6,
+    "PREFLIGHT_A1_rows": 598,
+    "PREFLIGHT_AZ_moves": 6,
+    "PREFLIGHT_AZ_over96visits": 0,
+    "PREFLIGHT_AZ_over97": 0,
+    "PREFLIGHT_AZ_rows": 582
+  },
+  "max_preflight_error": {
+    "legal_prior": 7.712236339135758e-09,
+    "logit": 2.4586915969848633e-07,
+    "value": 8.940696716308594e-08
+  },
+  "metrics": {
+    "A1": {
+      "nn_game": 545.75,
+      "nn_move": 93.11374407582939,
+      "opponent_nn_move": 94.93867924528301,
+      "score": 0.4722222222222222,
+      "wall_ms_game": 1319.838302861111
+    },
+    "SELECT": {
+      "nn_game": 4.722222222222222,
+      "nn_move": 1.5596330275229358,
+      "opponent_nn_move": 96.92307692307692,
+      "score": 1.0,
+      "wall_ms_game": 14.9392445
+    }
+  },
+  "paired": {
+    "ci95": [
+      [
+        0.4444444444444444,
+        0.6111111111111112
+      ],
+      [
+        0.9821833996300581,
+        0.9851626667461435
+      ],
+      [
+        0.9895379250217959,
+        0.9930109029913335
+      ]
+    ],
+    "delta": [
+      0.5277777777777778,
+      0.9832502382650105,
+      0.9913472794828727
+    ]
+  },
+  "scope": "source-reconstructed A1 versus frozen SELECT, separately against identical generic AZ96, history features verified, not historical P2 or identical cap/path",
+  "selector_decisions": {
+    "changed": 28,
+    "decisions": 34,
+    "paid": 0
+  }
+}

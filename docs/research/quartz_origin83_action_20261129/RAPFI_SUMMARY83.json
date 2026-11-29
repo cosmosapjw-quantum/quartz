@@ -1,0 +1,159 @@
+{
+  "arena_counts": {
+    "episodes": 32,
+    "games": 128,
+    "gate_accept": 33,
+    "moves": 3885,
+    "nn": 296494,
+    "target_events": 63
+  },
+  "arms": {
+    "BAYES": {
+      "Bcpu_ns": 7355457462,
+      "Bmoves": 417,
+      "Bnn": 36634,
+      "Bwall_ns": 7252423349,
+      "Qcpu_ns": 5906733526,
+      "Qmoves": 414,
+      "Qnn": 23948,
+      "Qwall_ns": 5803004948,
+      "games": 32,
+      "gate_accept": 33,
+      "moves": 831,
+      "score2": 26,
+      "target_events": 33,
+      "target_extra": 396
+    },
+    "Q96": {
+      "Bcpu_ns": 12029954515,
+      "Bmoves": 541,
+      "Bnn": 51215,
+      "Bwall_ns": 11890654446,
+      "Qcpu_ns": 9426283082,
+      "Qmoves": 539,
+      "Qnn": 33851,
+      "Qwall_ns": 9276611232,
+      "games": 32,
+      "moves": 1080,
+      "score2": 27
+    },
+    "SELECT": {
+      "Bcpu_ns": 11931293784,
+      "Bmoves": 541,
+      "Bnn": 51215,
+      "Bwall_ns": 11803558372,
+      "Qcpu_ns": 9238846085,
+      "Qmoves": 539,
+      "Qnn": 33851,
+      "Qwall_ns": 9097481202,
+      "games": 32,
+      "moves": 1080,
+      "score2": 27
+    },
+    "TARGET": {
+      "Bcpu_ns": 8190930819,
+      "Bmoves": 448,
+      "Bnn": 40237,
+      "Bwall_ns": 8090821573,
+      "Qcpu_ns": 6435609009,
+      "Qmoves": 446,
+      "Qnn": 25543,
+      "Qwall_ns": 6327472616,
+      "games": 32,
+      "moves": 894,
+      "score2": 28,
+      "target_events": 30,
+      "target_extra": 360
+    }
+  },
+  "counts": {
+    "CAL": {
+      "continuation_moves": 1250,
+      "continuation_nn": 94763,
+      "continuations": 34,
+      "control_nn": 1559,
+      "episodes": 24,
+      "pairs": 17,
+      "screen_moves": 307,
+      "screen_nn": 27403
+    },
+    "TRAIN": {
+      "continuation_moves": 705,
+      "continuation_nn": 43279,
+      "continuations": 42,
+      "control_nn": 1936,
+      "episodes": 48,
+      "pairs": 21,
+      "screen_moves": 585,
+      "screen_nn": 44560
+    }
+  },
+  "fit_replay": true,
+  "metrics": {
+    "BAYES": {
+      "nn_ratio_to_opponent": 0.6584466951980144,
+      "q_cpu_ms_game": 184.5854226875,
+      "q_nn_game": 748.375,
+      "q_nn_move": 57.84541062801932,
+      "score": 0.40625
+    },
+    "Q96": {
+      "nn_ratio_to_opponent": 0.6634112404380601,
+      "q_cpu_ms_game": 294.5713463125,
+      "q_nn_game": 1057.84375,
+      "q_nn_move": 62.80333951762523,
+      "score": 0.421875
+    },
+    "SELECT": {
+      "nn_ratio_to_opponent": 0.6634112404380601,
+      "q_cpu_ms_game": 288.71394015625,
+      "q_nn_game": 1057.84375,
+      "q_nn_move": 62.80333951762523,
+      "score": 0.421875
+    },
+    "TARGET": {
+      "nn_ratio_to_opponent": 0.637660426992491,
+      "q_cpu_ms_game": 201.11278153125,
+      "q_nn_game": 798.21875,
+      "q_nn_move": 57.271300448430495,
+      "score": 0.4375
+    }
+  },
+  "paired": {
+    "BAYES": {
+      "ci95": [
+        -0.046875,
+        0.0
+      ],
+      "delta": -0.015625
+    },
+    "SELECT": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta": 0.0
+    },
+    "TARGET": {
+      "ci95": [
+        -0.046875,
+        0.09375
+      ],
+      "delta": 0.015625
+    }
+  },
+  "prearena_commit": "35bae974754cbff45425483f3573d8a5c2cb53ad",
+  "proof": {
+    "common": 1298,
+    "edges": 962320,
+    "proof_queries": 3643272,
+    "proof_receipts": 2842,
+    "rapfi_children": 202,
+    "rapfi_events": 101,
+    "rapfi_local_nn": 1212,
+    "rapfi_switch": 40,
+    "votes": 5134,
+    "wave_receipts": 5134,
+    "waves": 58616
+  }
+}
