@@ -35,6 +35,7 @@ def main():
         mm=p.fit_policy([r,row('b',-1)],dict(spec,cell=cell))
         oo=p.score(mm,snap,101,10,dict(spec,cell=cell))
         assert all(math.isfinite(oo[k]) for k in ['gain','mean','uncertainty'])
+        assert (oo['evsi'] is None)==(cell in ('ADD','SHRINK'))
     old=p.base
     try:
         p.base=lambda *args:(False,10)

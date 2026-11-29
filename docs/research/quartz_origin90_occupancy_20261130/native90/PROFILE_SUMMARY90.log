@@ -1,0 +1,101 @@
+{
+  "allocation_saving": 0.49998838390207956,
+  "binary": "c703940728ad620ca6d94d4b7df1b5e7abda3c1540297c5c70590a9cb1e89372",
+  "histories": [
+    [
+      36,
+      12,
+      31,
+      22,
+      16
+    ],
+    [
+      36,
+      12,
+      31,
+      22
+    ],
+    [
+      25,
+      26,
+      10,
+      32
+    ],
+    [
+      25,
+      26,
+      10,
+      32,
+      38,
+      0
+    ],
+    [
+      31,
+      32,
+      33,
+      17,
+      39
+    ],
+    [
+      31,
+      32,
+      33,
+      17
+    ],
+    [
+      36,
+      12,
+      31,
+      22,
+      16,
+      24,
+      1
+    ],
+    [
+      22,
+      40,
+      18,
+      15,
+      26,
+      2
+    ]
+  ],
+  "k47_nn": "000b097394a18ce9fbcd1c2d2d0deb18447081a511dd823e4c40cbbe8b47703c",
+  "recording_actual_nn": 12,
+  "repetitions": 100,
+  "runs": {
+    "compact": {
+      "allocations": 301313,
+      "packed_sha256": "564fe0a3dc809e4c06620bb3a8e0e4fcd6410765d06b8941fc241dba4283ab99",
+      "peak_heap_print": "151.18K",
+      "print_exit": 0,
+      "profiler_exit": 0,
+      "recording_nn": 6,
+      "roots": 800,
+      "temporary_allocations": 16896,
+      "trace": "HEAP90_compact.zst",
+      "trace_sha256": "ad8907e98b7b8dd1d67eff09a5c1f7aba4a48c8fbd5a82a5b1688a1961a8dadf",
+      "transcript": "HEAP90_compact.input.jsonl.gz",
+      "transcript_sha256": "23dd96acce295ef10961b1cf8914390630dc3ef6f4e1c5a61d37f275ff5684c0"
+    },
+    "full": {
+      "allocations": 602612,
+      "packed_sha256": "fcd296182951e63671bc8725caa53eddc36166541911087c86070ba77f6aded4",
+      "peak_heap_print": "189.18K",
+      "print_exit": 0,
+      "profiler_exit": 0,
+      "recording_nn": 6,
+      "roots": 800,
+      "temporary_allocations": 21795,
+      "trace": "HEAP90_full.zst",
+      "trace_sha256": "f28d53e3ee849ac0199f4601f10bd56182791dc74c5a852417b0f9d422cac9e4",
+      "transcript": "HEAP90_full.input.jsonl.gz",
+      "transcript_sha256": "5cd54f0413d7b25d0c2f02c88062914904ab6eaa91ab0ad508b3ccd90fa2d1da"
+    }
+  },
+  "scope": "whole Rust process including proof, tree, cache and JSON protocol; startup included; Torch allocator excluded; replay is not new neural inference",
+  "seed": 101,
+  "temporary_saving": 0.22477632484514798,
+  "transcript_reply_identity": true,
+  "unique_roots": 8
+}

@@ -108,7 +108,9 @@ def fit_all(train,cal,plan,ga):
     for a,g in genes.items():
         spec=compile90(g);model=fit_policy(train,spec);mm,_=evaluate(model,cal,spec)
         grammars[a]=dict(spec=spec,model=model,genes=g);calmet[a]=mm;cross[a]=cv(spec)[0]
-    valid=[a for a,m in calmet.items() if m['net']>1e-12 and m['d']>=0 and m['sensitivity']>=0]
+    valid=[a for a,m in calmet.items() if m['net']>1e-12 and m['d']>=0]
+    legacy_valid=[a for a in valid if calmet[a]['sensitivity']>=0]
+    legacy_selected=max(legacy_valid,key=lambda a:(calmet[a]['net'],-calmet[a]['cost'],a)) if legacy_valid else 'GEOM'
     selected=max(valid,key=lambda a:(calmet[a]['net'],-calmet[a]['cost'],a)) if valid else 'GEOM'
     native_metrics={a['id']:metrics(cal,[a['id']]*len(cal)) for a in ga['children']}
     native=max(native_metrics,key=lambda a:(native_metrics[a]['net'],-native_metrics[a]['cost'],a))
@@ -120,7 +122,7 @@ def fit_all(train,cal,plan,ga):
         if target not in used_targets and len(arena)<14:
             arena.append(alias);used_targets.add(target)
     replay=acquisition_replay(train,cal,compile90(['NEXT','MEAN','JOINT']))
-    return dict(grammars=grammars,aliases=aliases,selected=selected,native=native,native_cal=native_metrics,arena_arms=arena,weights=weights,children=children,cv=cross,cal=calmet,acquisition=replay,train_n=len(train),cal_n=len(cal),price=.01,history_pool='none in on-policy fit; historical89 only changes proposal priorities',selection='CAL family-mean net>0, signed payoff>=0, C0 sensitivity>=0; otherwise frozenGEOM',uncertainty='posterior/model conditional; no population NI certificate')
+    return dict(grammars=grammars,aliases=aliases,selected=selected,native=native,native_cal=native_metrics,arena_arms=arena,weights=weights,children=children,cv=cross,cal=calmet,acquisition=replay,train_n=len(train),cal_n=len(cal),price=.01,history_pool='none in on-policy fit; historical89 only changes proposal priorities',legacy_C0_selected=legacy_selected,selection='CAL family-mean GEOM-continuation net>0 and signed payoff>=0; C0 is diagnostic; otherwise frozenGEOM',uncertainty='posterior/model conditional; no population NI certificate')
 def main():
     plan=read(D/'PLAN90.json');ga=read(D/'GA90.json');train,trlock=load_rows('TRAIN');cal,calock=load_rows('CAL')
     model=fit_all(train,cal,plan,ga)

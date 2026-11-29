@@ -113,9 +113,9 @@ def posterior(model,x,spec):
         gain,divergence=kl_lower(d['p'],[a-PRICE*b for a,b in d['support']],spec.get('epsilon',.01))
     elif gate=='NONE':gain=0.
     A=d['A']
-    evsi=max(0.,sum(q*max(0.,(A*mean+a-PRICE*b)/(A+1)) for q,(a,b) in zip(d['p'],d['support']))-max(0.,mean))
+    evsi=max(0.,sum(q*max(0.,(A*mean+a-PRICE*b)/(A+1)) for q,(a,b) in zip(d['p'],d['support']))-max(0.,mean)) if d['posterior']=='family-power-Dirichlet' else None
     entropy=-sum(p*math.log(p) for p in d['p'] if p>0)
-    return dict(gain=float(gain),mean=float(mean),uncertainty=float(sd),payoff=float(payoff),cost=float(cost),evsi=float(evsi),entropy=float(entropy),kl=float(divergence),mass=float(d['data_mass']),posterior=d['posterior'],support_size=len(d['support']))
+    return dict(gain=float(gain),mean=float(mean),uncertainty=float(sd),payoff=float(payoff),cost=float(cost),evsi=float(evsi) if evsi is not None else None,evsi_scope='one modeled unit-mass categorical update; family-ranking surrogate' if evsi is not None else 'unresolved mixture update kernel',entropy=float(entropy),kl=float(divergence),mass=float(d['data_mass']),posterior=d['posterior'],support_size=len(d['support']))
 
 def fit_policy(rows,spec):
     eligible=[r for r in rows if int(r['choices']['GEOM']['k']) in (0,1,2)]
@@ -135,7 +135,7 @@ def fit_policy(rows,spec):
 def score(model,snap,seed,a,spec):
     m=model.get('gates',{}).get(str(snap['k']))
     if m is None or spec.get('gate')=='NONE':
-        return dict(gain=0.,mean=0.,uncertainty=0.,payoff=0.,cost=0.,evsi=.25,entropy=1.0397207708399179,mass=0.,posterior='no-data-stop')
+        return dict(gain=0.,mean=0.,uncertainty=1.,payoff=0.,cost=0.,evsi=.25,entropy=1.0397207708399179,mass=0.,posterior='no-data-stop')
     if spec.get('gate')=='GAUSS':
         mu,cov=gaussian_predict(m,gate_x(snap,seed,a));gain=mu[0]-PRICE*mu[1]
         var=max(0.,cov[0][0]-2*PRICE*cov[0][1]+PRICE*PRICE*cov[1][1])

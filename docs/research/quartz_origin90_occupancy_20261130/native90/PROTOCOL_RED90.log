@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin90_occupancy_20261130/native90/protocol90.py", line 77, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin90_occupancy_20261130/native90/protocol90.py", line 59, in main
+    r,cbs,evs,w=run(a.binary,request());compact_contract(r,cbs,evs)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin90_occupancy_20261130/native90/protocol90.py", line 36, in compact_contract
+    assert 'error' not in r,r
+           ^^^^^^^^^^^^^^^^
+AssertionError: {'error': 'unknown field `compact90`, expected one of `cmd`, `history`, `cap`, `quartz`, `cache`, `allocation`, `history_encoding`, `prefix87`, `geom89_seed` at line 1 column 177'}
