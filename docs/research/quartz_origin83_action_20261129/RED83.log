@@ -1,0 +1,34 @@
+FFF
+======================================================================
+FAIL: test_grammar (__main__.Tests.test_grammar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/test83.py", line 14, in test_grammar
+    self.assertEqual(z,dict(pool='PRIOR',groups=['CORE','INFO','SEED'],gate='LCB',buy='FREE'))
+AssertionError: {} != {'pool': 'PRIOR', 'groups': ['CORE', 'INFO[36 chars]REE'}
+- {}
++ {'buy': 'FREE',
++  'gate': 'LCB',
++  'groups': ['CORE', 'INFO', 'SEED'],
++  'pool': 'PRIOR'}
+
+======================================================================
+FAIL: test_joint (__main__.Tests.test_joint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/test83.py", line 9, in test_joint
+    self.assertTrue(np.allclose(mu,[2/3,32/3]))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_readout (__main__.Tests.test_readout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/test83.py", line 22, in test_readout
+    self.assertEqual(choose_action(m,pre,base,101,0,spec),5)
+AssertionError: 0 != 5
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+FAILED (failures=3)

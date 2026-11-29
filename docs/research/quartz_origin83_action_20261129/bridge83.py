@@ -1,0 +1,36 @@
+"""History-aware full receipt adapter. Frozen Origin82 native binary unchanged."""
+from paths83 import D,T,P82
+from history_bridge82 import Bridge,Resident,native58
+import collections,time
+class HistoryResident(Bridge):
+ def __init__(self,ev,bin=None):
+  native58.T=T;Resident.__init__(self,ev,bin=bin or T/'mcts_demo')
+  self.checked=0;self.deep=0;self.rows_checked=collections.Counter()
+ def _run(self,h,choose):
+  q=choose is not None;t=time.perf_counter_ns();c=time.process_time_ns();clk=time.clock_gettime_ns(self.clock);e0=self.ev.rows
+  self.send(dict(cmd='research_gomoku7_origin76' if q else 'research_gomoku7_k47',history=h,cap=16 if q else 32,quartz=q,cache=True,history_encoding=True,**({'allocation':3} if q else {})))
+  calls=0;prefix=None;choice=None
+  while True:
+   r=self.read()
+   if r.get('type')=='k47_eval':
+    calls+=1;assert r['id']==calls;self.evaluate(r,h)
+   elif r.get('type')=='origin76_prefix':
+    assert q and prefix is None and r['history']==h and r['physical']==calls==self.ev.rows-e0
+    prefix=r;choice=choose(r);assert choice['anchor'] in r['safe'] and 4<=choice['visits']<=16
+    self.send(dict(cmd='origin76_choice',**{k:choice[k] for k in ('visits','genes','anchor')}))
+   else:break
+  assert 'error' not in r,r
+  rec=r['cache_receipt'];keys=[(a,b,p,tuple(m)) for a,b,p,m in rec['keys']];seen=set();hits=[]
+  for i,k in enumerate(keys):
+   if k in seen:hits.append(i)
+   seen.add(k)
+  assert len(seen)==calls==self.ev.rows-e0==rec['physical']==r['physical_nn'] and hits==rec['hit_indices'] and len(keys)==rec['logical']
+  assert r['history']==h
+  if prefix is not None:assert r['resident76']['prefix']==prefix and r['resident76']['choice']=={k:choice[k] for k in ('visits','genes','anchor')}
+  else:assert calls==0
+  r['actual_nn']=calls;r['cpu_ns']=time.process_time_ns()-c+time.clock_gettime_ns(self.clock)-clk;r['wall_ns']=time.perf_counter_ns()-t
+  return r,choice
+ def resident(self,h,choose):return self._run(h,choose)
+ def search(self,h,q,**kw):
+  assert q is False and not kw
+  return self._run(h,None)[0]
