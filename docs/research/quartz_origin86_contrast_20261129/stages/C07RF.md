@@ -1,0 +1,2 @@
+# C07RF
+Actual 16 new TRAIN pairs and 5 CAL pairs; 77 prior pairs read, 93 training pair observations effective family weight 68. Sign/payoff category and signed conditional cost shrinkage learned from actual outcome; CAL selects Q96 (POSTNEW declines switches after paying all 5 probes; PRENEW declines all). Freeze both new and prior policies and arena source before independent games. Preserve failure and costs.
