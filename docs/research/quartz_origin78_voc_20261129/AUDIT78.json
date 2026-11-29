@@ -1,0 +1,209 @@
+{
+  "arena_counts": {
+    "episodes": 144,
+    "games": 1296,
+    "moves": 8959,
+    "physical": 78349
+  },
+  "arena_decisions": {
+    "ADD": 164,
+    "C0": 125,
+    "G0_08": 171,
+    "M78_1": 182,
+    "REVIVE_G0_00": 171,
+    "REVIVE_G0_04": 179,
+    "U8": 154,
+    "VOC_CONTEXT": 125,
+    "VOC_GLOBAL": 125
+  },
+  "diagnostics": {
+    "CAL": {
+      "abs_contrast_change": {
+        "max": 0.017397645860910416,
+        "mean": 0.0028028698262355014,
+        "median": 0.00037046894431114197,
+        "n": 965
+      },
+      "abs_reference_value_change": {
+        "max": 0.21950386295264418,
+        "mean": 0.10188303782331823,
+        "median": 0.06411727331578732,
+        "n": 130
+      },
+      "changed_signs": {
+        "(-1, -1)": 403,
+        "(-1, 1)": 153,
+        "(1, -1)": 161,
+        "(1, 1)": 248
+      },
+      "leader_visits32": {
+        "max": 2,
+        "mean": 1.4461538461538461,
+        "median": 1.0,
+        "n": 130
+      },
+      "leader_visits96": {
+        "max": 45,
+        "mean": 19.046153846153846,
+        "median": 3.0,
+        "n": 130
+      }
+    },
+    "TEST": {
+      "abs_contrast_change": {
+        "max": 0.11682808709641297,
+        "mean": 0.0034693272277285807,
+        "median": 0.0002326594044764832,
+        "n": 1416
+      },
+      "abs_reference_value_change": {
+        "max": 0.21956976892595942,
+        "mean": 0.10191967687626544,
+        "median": 0.0670139491558075,
+        "n": 179
+      },
+      "changed_signs": {
+        "(-1, -1)": 520,
+        "(-1, 1)": 175,
+        "(1, -1)": 176,
+        "(1, 1)": 545
+      },
+      "leader_visits32": {
+        "max": 2,
+        "mean": 1.452513966480447,
+        "median": 1,
+        "n": 179
+      },
+      "leader_visits96": {
+        "max": 45,
+        "mean": 18.58659217877095,
+        "median": 3,
+        "n": 179
+      }
+    },
+    "TRAIN": {
+      "abs_contrast_change": {
+        "max": 0.14247675234395446,
+        "mean": 0.003097220613987054,
+        "median": 0.00021793010334173954,
+        "n": 2022
+      },
+      "abs_reference_value_change": {
+        "max": 0.21964421648193488,
+        "mean": 0.1002313938691525,
+        "median": 0.06513486802577972,
+        "n": 260
+      },
+      "changed_signs": {
+        "(-1, -1)": 813,
+        "(-1, 1)": 390,
+        "(1, -1)": 294,
+        "(1, 1)": 525
+      },
+      "leader_visits32": {
+        "max": 2,
+        "mean": 1.4538461538461538,
+        "median": 1.0,
+        "n": 260
+      },
+      "leader_visits96": {
+        "max": 45,
+        "mean": 18.53846153846154,
+        "median": 3.0,
+        "n": 260
+      }
+    }
+  },
+  "fit_replay": true,
+  "limitations": [
+    "reference labels are finite-depth same-evaluator estimates",
+    "fresh inference replay uses same independent Python reference algorithm, not a minimax oracle",
+    "native proof receipts are not exhaustively re-proved",
+    "timing from parallel workers is descriptive"
+  ],
+  "pretest_lock_commit": "a6d9716d9b1d399b7c9cc100e9ddb1ae46c62a35",
+  "reference_replay": [
+    {
+      "action": 39,
+      "calls": 97,
+      "job": 54,
+      "seed": 101
+    },
+    {
+      "action": 10,
+      "calls": 97,
+      "job": 60,
+      "seed": 101
+    },
+    {
+      "action": 10,
+      "calls": 97,
+      "job": 62,
+      "seed": 101
+    },
+    {
+      "action": 20,
+      "calls": 97,
+      "job": 62,
+      "seed": 101
+    },
+    {
+      "action": 25,
+      "calls": 97,
+      "job": 54,
+      "seed": 41
+    },
+    {
+      "action": 39,
+      "calls": 97,
+      "job": 54,
+      "seed": 41
+    },
+    {
+      "action": 0,
+      "calls": 97,
+      "job": 60,
+      "seed": 41
+    },
+    {
+      "action": 14,
+      "calls": 97,
+      "job": 60,
+      "seed": 41
+    },
+    {
+      "action": 11,
+      "calls": 97,
+      "job": 54,
+      "seed": 211
+    },
+    {
+      "action": 25,
+      "calls": 97,
+      "job": 54,
+      "seed": 211
+    },
+    {
+      "action": 39,
+      "calls": 97,
+      "job": 54,
+      "seed": 211
+    },
+    {
+      "action": 18,
+      "calls": 97,
+      "job": 60,
+      "seed": 211
+    }
+  ],
+  "reference_source_sha256": "95f7757542bc81a8249a2133abe53da73c584b3b9675e9bdae8de84caac86dec",
+  "root_counts": {
+    "eligible": 177,
+    "program_nn": 64262,
+    "programs": 6903,
+    "reference_actions": 569,
+    "reference_nn": 55185,
+    "scanned": 234,
+    "screen_nn": 885
+  }
+}
