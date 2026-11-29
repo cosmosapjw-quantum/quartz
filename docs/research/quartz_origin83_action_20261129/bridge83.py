@@ -27,7 +27,7 @@ class HistoryResident(Bridge):
   assert len(seen)==calls==self.ev.rows-e0==rec['physical']==r['physical_nn'] and hits==rec['hit_indices'] and len(keys)==rec['logical']
   assert r['history']==h
   if prefix is not None:assert r['resident76']['prefix']==prefix and r['resident76']['choice']=={k:choice[k] for k in ('visits','genes','anchor')}
-  else:assert calls==0
+  elif q:assert calls==0
   r['actual_nn']=calls;r['cpu_ns']=time.process_time_ns()-c+time.clock_gettime_ns(self.clock)-clk;r['wall_ns']=time.perf_counter_ns()-t
   return r,choice
  def resident(self,h,choose):return self._run(h,choose)

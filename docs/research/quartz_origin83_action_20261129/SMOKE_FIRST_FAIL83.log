@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/collect83.py", line 66, in <module>
+    if __name__=='__main__':run(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/collect83.py", line 57, in run
+    if mode=='SMOKE':fs=[worker(args[0])]
+                         ^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/collect83.py", line 41, in worker
+    scr,ss,snn=screen(s,ev,j,p,doc,ref,joint)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin80_continuation_20261129/collect80.py", line 58, in screen
+    r=s.search(h,False);a=r['move'];x.update(baseline_move=a,baseline_nn=r['actual_nn']);h.append(a)
+      ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/bridge83.py", line 36, in search
+    return self._run(h,None)[0]
+           ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin83_action_20261129/bridge83.py", line 30, in _run
+    else:assert calls==0
+                ^^^^^^^^
+AssertionError
