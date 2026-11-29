@@ -1,0 +1,14 @@
+{
+  "code": "Clear[p,q,g,eta,e,a,b,z1,z2]; f=q g-eta (q Log[q/p]+(1-q) Log[(1-q)/(1-p)]); qs=p Exp[g/eta]/(1-p+p Exp[g/eta]); stationary=FullSimplify[D[f,q]/.q->qs,Assumptions->0<p<1&&eta>0&&Element[g,Reals]]; curvature=FullSimplify[D[f,{q,2}],Assumptions->0<q<1&&eta>0]; fisher=FullSimplify[D[q Log[q/p]+(1-q) Log[(1-q)/(1-p)],{q,2}]/.q->p,Assumptions->0<p<1]; tilt=Log[p Exp[-e z1]+(1-p) Exp[-e z2]]; cumulants=FullSimplify[{D[tilt,e],D[tilt,{e,2}]}/.e->0,Assumptions->0<p<1&&Element[{z1,z2},Reals]]; Print[InputForm[<|\"stationary\"->stationary,\"curvature\"->curvature,\"fisher\"->fisher,\"log_partition_derivatives_at_zero\"->cumulants,\"toy_GEOM_gain\"->(1-0-1/100),\"toy_C0_gain\"->(0-0-1/100)|>]]",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "During evaluation of In[1]:= <|\"stationary\" -> 0, \"curvature\" -> eta/((-1 + q)*q), \"fisher\" -> (p - p^2)^(-1), \"log_partition_derivatives_at_zero\" -> {-(p*z1) + (-1 + p)*z2, -((-1 + p)*p*(z1 - z2)^2)}, \"toy_GEOM_gain\" -> 99/100, \"toy_C0_gain\" -> -1/100|>\n\nOut[1]= Null"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "scope": "symbolic stationary derivative, curvature, Fisher metric, log partition cumulants, exact toy gains"
+}
