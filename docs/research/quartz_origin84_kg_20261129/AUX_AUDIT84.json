@@ -1,0 +1,183 @@
+{
+  "a1": {
+    "counts": {
+      "episodes": 12,
+      "games": 48,
+      "moves": 332,
+      "parity_reference_rows": 1180,
+      "physical": 22914,
+      "preflight_nn": 1180
+    },
+    "scope": "2 opening families; no inferential generalization; different realized budgets",
+    "stats": {
+      "A1": {
+        "bypass": 0,
+        "games": 12,
+        "nn_game": 490.25,
+        "nn_move": 93.38095238095238,
+        "opportunities": 0,
+        "own_moves": 63,
+        "own_nn": 5883,
+        "purchases": 0,
+        "score": 0.4166666666666667,
+        "screen_nn": 0
+      },
+      "A1_GATE": {
+        "bypass": 24,
+        "games": 12,
+        "nn_game": 148.66666666666666,
+        "nn_move": 43.51219512195122,
+        "opportunities": 0,
+        "own_moves": 41,
+        "own_nn": 1784,
+        "purchases": 0,
+        "score": 0.9166666666666666,
+        "screen_nn": 85
+      },
+      "C0": {
+        "bypass": 0,
+        "games": 12,
+        "nn_game": 5.833333333333333,
+        "nn_move": 1.8421052631578947,
+        "opportunities": 0,
+        "own_moves": 38,
+        "own_nn": 70,
+        "purchases": 0,
+        "score": 1.0,
+        "screen_nn": 0
+      },
+      "CHOSEN": {
+        "bypass": 0,
+        "games": 12,
+        "nn_game": 3.3333333333333335,
+        "nn_move": 1.25,
+        "opportunities": 0,
+        "own_moves": 32,
+        "own_nn": 40,
+        "purchases": 0,
+        "score": 1.0,
+        "screen_nn": 0
+      }
+    }
+  },
+  "rapfi": {
+    "arena": {
+      "episodes": 24,
+      "games": 96,
+      "moves": 2565,
+      "nn": 203856,
+      "opportunities": 46,
+      "purchases": 19,
+      "target_events": 19
+    },
+    "fit_replayed": true,
+    "paired_ci": {
+      "PRE": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "SELECT": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "TARGET": [
+        [
+          -0.22916666666666669,
+          -0.10027207058343628,
+          -0.08720116298852952
+        ],
+        [
+          0.0,
+          0.6205733397939178,
+          0.2714198682000725
+        ]
+      ]
+    },
+    "root": {
+      "CAL": {
+        "continuation_moves": 499,
+        "continuation_nn": 41453,
+        "continuations": 14,
+        "control_nn": 1330,
+        "episodes": 16,
+        "pairs": 7,
+        "screen_moves": 253,
+        "screen_nn": 19589
+      },
+      "TRAIN": {
+        "continuation_moves": 626,
+        "continuation_nn": 47536,
+        "continuations": 20,
+        "control_nn": 1898,
+        "episodes": 24,
+        "pairs": 10,
+        "screen_moves": 321,
+        "screen_nn": 24503
+      }
+    },
+    "same_q96": {
+      "PRE": 24,
+      "Q96": 24,
+      "SELECT": 24,
+      "TARGET": 13
+    },
+    "stats": {
+      "PRE": {
+        "games": 24,
+        "nn_game": 877.125,
+        "nn_move": 61.19476744186046,
+        "opportunities": 27,
+        "own_moves": 344,
+        "own_nn": 21051,
+        "purchases": 0,
+        "score": 0.5625
+      },
+      "Q96": {
+        "games": 24,
+        "nn_game": 877.125,
+        "nn_move": 61.19476744186046,
+        "opportunities": 0,
+        "own_moves": 344,
+        "own_nn": 21051,
+        "purchases": 0,
+        "score": 0.5625
+      },
+      "SELECT": {
+        "games": 24,
+        "nn_game": 877.125,
+        "nn_move": 61.19476744186046,
+        "opportunities": 0,
+        "own_moves": 344,
+        "own_nn": 21051,
+        "purchases": 0,
+        "score": 0.5625
+      },
+      "TARGET": {
+        "games": 24,
+        "nn_game": 565.9166666666666,
+        "nn_move": 53.683794466403164,
+        "opportunities": 19,
+        "own_moves": 253,
+        "own_nn": 13582,
+        "purchases": 19,
+        "score": 0.4583333333333333
+      }
+    }
+  }
+}
