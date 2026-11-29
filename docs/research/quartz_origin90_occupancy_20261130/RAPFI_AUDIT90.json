@@ -1,0 +1,218 @@
+{
+  "arena": {
+    "episodes": 128,
+    "games": 384,
+    "moves": 9982,
+    "nn": 694540
+  },
+  "audit_source": "b4c6931beb871bc4813a3d54d64c34eeb4c2aad87e80b1dcbc2a141bb1f8212c",
+  "bayesian_bootstrap": {
+    "draws": 4000,
+    "interpretation": "Conditional empirical-family uncertainty; no model of unseen families or deterministic evaluator misspecification",
+    "prior": "Dirichlet(1,...,1) over64 observed families",
+    "results": {
+      "ADAPT": {
+        "credible_interval95": [
+          [
+            -0.0498883645306842,
+            -0.10213238442895883,
+            0.1643998783030322
+          ],
+          [
+            0.05493724902880533,
+            0.4357594017645784,
+            0.33094311586891695
+          ]
+        ],
+        "prob_joint": 0.11175,
+        "prob_nn_move_saving30": 0.11275,
+        "prob_score_noninferior": 0.975
+      },
+      "Q64": {
+        "credible_interval95": [
+          [
+            -0.06781825049526652,
+            -0.009128770100326688,
+            0.21440956022683946
+          ],
+          [
+            0.045942504174612014,
+            0.48570858774916487,
+            0.3690049340032231
+          ]
+        ],
+        "prob_joint": 0.448,
+        "prob_nn_move_saving30": 0.47275,
+        "prob_score_noninferior": 0.92875
+      }
+    },
+    "seed": 2026113091
+  },
+  "bootstrap": {
+    "draws": 4000,
+    "interval": "pointwise percentile95",
+    "seed": 2026113090,
+    "unit": "opening family with both seats retained"
+  },
+  "ci": {
+    "ADAPT": [
+      [
+        -0.05078125,
+        -0.11281582958367158,
+        0.160381804468911
+      ],
+      [
+        0.0546875,
+        0.44539657976694297,
+        0.336894721443956
+      ]
+    ],
+    "Q64": [
+      [
+        -0.06640625,
+        -0.02317825179892517,
+        0.21180487697159253
+      ],
+      [
+        0.04296875,
+        0.4961198062914328,
+        0.3749264514138717
+      ]
+    ]
+  },
+  "discord": {
+    "ADAPT": 14,
+    "Q64": 16,
+    "Q96": 0
+  },
+  "elapsed_seconds": 147.48720229102764,
+  "fitting": false,
+  "freeze_commit": "922e7733c3b5a20f5ef398ba3d50ff4572b82128",
+  "frozen_binary": "c87bba4b43554c7506e83adb5a54445373f0b9b1c772dfc777860f461364d2f5",
+  "frozen_bridge": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+  "frozen_model": "402b193a2508cef8f325f1c3085f72ffb8203ae95238fcf95a4f11959335fa1f",
+  "metrics": [
+    "score_difference",
+    "nn_saving_per_game",
+    "nn_saving_per_move"
+  ],
+  "new_games": 0,
+  "opening_nonoverlap": {
+    "canonical_overlap": 0,
+    "canonical_reconstructed": true,
+    "fresh_families": 64,
+    "prior_families": 6350
+  },
+  "plan": "e640dce411724adc5c0b5a0cf82bc60e5af9ad351b71ec5d68ead77e878aeb93",
+  "point": {
+    "ADAPT": [
+      0.00390625,
+      0.1981109200723008,
+      0.250326953183872
+    ],
+    "Q64": [
+      -0.0078125,
+      0.27583432526561746,
+      0.2980961995341246
+    ]
+  },
+  "proof": {
+    "common": 1869,
+    "edges": 1417256,
+    "proof_queries": 4528742,
+    "proof_receipts": 4098,
+    "votes": 7595,
+    "wave_receipts": 7595,
+    "waves": 80093
+  },
+  "raw_files": [
+    {
+      "archive_present": true,
+      "counts": {
+        "episodes": 64,
+        "games": 192,
+        "moves": 5323,
+        "nn": 378471
+      },
+      "file": "RAPFI_ARENA_0.jsonl.gz",
+      "sha256": "644749ee409509bdc0a6b7ac7b9002ede9574202dea6607092f53321f7b90eeb"
+    },
+    {
+      "archive_present": true,
+      "counts": {
+        "episodes": 64,
+        "games": 192,
+        "moves": 4659,
+        "nn": 316069
+      },
+      "file": "RAPFI_ARENA_1.jsonl.gz",
+      "sha256": "65295f5bc876b4b597123ee67e35f57f2feca1010d64227f70d2acc291e84d0a"
+    }
+  ],
+  "raw_lock": "cf2d6c0d3b1e8d74712e981d74332bd7655169a80c678d946f86937ec46e2f73",
+  "reused_audit_sources": {
+    "docs/research/quartz_kinetic58_stop_20261128/audit58.py": "db44da3e475ee257358cc555c39376bb9cba64e83494035928f7f2a2c44bde40",
+    "docs/research/quartz_origin83_action_20261129/audit_rapfi83.py": "a68901c65c2dad05c8ff6c8a121f71291a8af189c3111626a1bccd81b360473f",
+    "docs/research/quartz_origin88_rescue_20261129/audit_rapfi88.py": "deca7a241d5e88c358ec118017870f925ae652652e61876e1f7897b21d04ddc4"
+  },
+  "runner": "28cef16b5337980ddd3b165a515e28222511c2bb8891aff44081231af44139f6",
+  "same_q96": {
+    "ADAPT": 4,
+    "Q64": 4,
+    "Q96": 128
+  },
+  "stats": {
+    "ADAPT": {
+      "cap_hist": {
+        "64": 1134,
+        "96": 118
+      },
+      "cpu_ms_game": 204.7299667734375,
+      "draws": 3,
+      "games": 128,
+      "losses": 64,
+      "nn_game": 568.4140625,
+      "nn_move": 42.300581395348836,
+      "own_moves": 1720,
+      "own_nn": 72757,
+      "score": 0.48828125,
+      "wall_ms_game": 203.69044428125,
+      "wins": 61
+    },
+    "Q64": {
+      "cap_hist": {
+        "64": 1191,
+        "96": 0
+      },
+      "cpu_ms_game": 179.210235203125,
+      "draws": 2,
+      "games": 128,
+      "losses": 66,
+      "nn_game": 513.3203125,
+      "nn_move": 39.60518384569018,
+      "own_moves": 1659,
+      "own_nn": 65705,
+      "score": 0.4765625,
+      "wall_ms_game": 176.8102365546875,
+      "wins": 60
+    },
+    "Q96": {
+      "cap_hist": {
+        "64": 0,
+        "96": 1137
+      },
+      "cpu_ms_game": 220.6456159609375,
+      "draws": 2,
+      "games": 128,
+      "losses": 65,
+      "nn_game": 708.84375,
+      "nn_move": 56.42537313432836,
+      "own_moves": 1608,
+      "own_nn": 90732,
+      "score": 0.484375,
+      "wall_ms_game": 219.27799271875,
+      "wins": 61
+    }
+  },
+  "validation_scope": "All9982 move receipts: independent coordinate legality/proofs, native vote/wave budgets,seed consistency,terminal whole games,actual NNUE totals. Rapfi format contains no per-leaf cache-key log."
+}

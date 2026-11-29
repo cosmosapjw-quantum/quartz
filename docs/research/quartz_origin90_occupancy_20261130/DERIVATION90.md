@@ -137,7 +137,7 @@ After one modeled independent outcome \(j\), the posterior mean becomes
 \operatorname{EVSI}
 =\sum_jp_j\max(0,m_j)-\max(0,m)\ge0. \tag{P8}
 \]
-The equality \(\sum p_jm_j=m\) and convexity of \(\max(0,\cdot)\) prove the inequality. Rank new TRAIN families by EVSI divided by estimated label calls, then deterministic family/root ID tie breaks. Compare to equal-cost entropy ordering or random ordering using the same held-out CAL objective.
+The equality \(\sum p_jm_j=m\) and convexity of \(\max(0,\cdot)\) prove the inequality for this hypothetical single categorical observation. Actual opening-family observations comprise correlated fractional root outcomes, so the code uses the formula only as a family-ranking surrogate, not exact joint family EVSI. The executed retrospective acquisition comparison is FIRST versus ENTROPY versus EVSI under the same cap on measured recorded collection calls; retained family mass may differ. No new calls are represented as being saved by that replay.
 
 For update mass \(w\), use \(m_j=(Am+wz_j)/(A+w)\). With fractional \(w\), the same algebra yields a generalized-posterior acquisition score. This is **not** the value of one live MCTS simulation unless that simulation is demonstrated to update this outcome model through exactly that predictive kernel. The FEP connection is a bounded hypothesis about useful epistemic selection, with P8 as the explicit mechanism.
 
