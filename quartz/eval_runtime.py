@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import hashlib
+import itertools
 import os
 import threading
 import weakref
@@ -292,6 +294,36 @@ class NNEvalCache:
 
 
 _NN_EVAL_CACHE = None
+# A lifetime-unique namespace, not a reusable Python id or native model_tag.
+_EVAL_NAMESPACE_LOCK = threading.Lock()
+_EVAL_NAMESPACES = weakref.WeakKeyDictionary()
+_EVAL_NAMESPACE_COUNTER = itertools.count(1)
+
+
+def _model_eval_namespace(model):
+    if model is None or getattr(model, "training", False):
+        return None
+    try:
+        with _EVAL_NAMESPACE_LOCK:
+            token = _EVAL_NAMESPACES.get(model)
+            if token is None:
+                token = next(_EVAL_NAMESPACE_COUNTER)
+                _EVAL_NAMESPACES[model] = token
+        params = getattr(model, "parameters", None)
+        buffers = getattr(model, "buffers", None)
+        versions = tuple(
+            (id(t), int(t._version))
+            for method in (params, buffers)
+            if callable(method)
+            for t in method()
+        )
+        # Predictors without tensor versions retain the explicit cache-clear
+        # contract after updates; callers can supply a changing generation.
+        generation = getattr(model, "_quartz_cache_generation", None)
+        hash(generation)
+        return token, versions, generation
+    except (TypeError, RuntimeError, AttributeError):
+        return None
 
 
 def get_nn_eval_cache(cfg):
@@ -365,6 +397,17 @@ def run_batched_eval_groups(
     ch_cfg, bs_cfg = cfg["ch"], cfg["board"]
     expected = ch_cfg * bs_cfg * bs_cfg
     nn_cache = get_nn_eval_cache(cfg)
+    model_map = (
+        {int(k): v for k, v in model.items()} if isinstance(model, dict) else None
+    )
+    namespaces = (
+        {tag: _model_eval_namespace(obj) for tag, obj in model_map.items()}
+        if nn_cache is not None and model_map is not None else {}
+    )
+    single_namespace = (
+        _model_eval_namespace(model)
+        if nn_cache is not None and model_map is None else None
+    )
     flat_requests = []
     batch_features = []
     cached_results = {}
@@ -389,6 +432,15 @@ def run_batched_eval_groups(
                     fp_hi,
                     encoder_rev,
                 )
+                namespace = (
+                    namespaces.get(int(model_tag))
+                    if model_map is not None else single_namespace
+                )
+                # Native board fingerprints may omit chronological features.
+                cache_key = (
+                    namespace, str(device), na, ch_cfg, bs_cfg, cache_key,
+                    hashlib.blake2b(features.tobytes(), digest_size=16).digest(),
+                ) if namespace is not None and cache_key is not None else None
             else:
                 features = np.zeros((ch_cfg, bs_cfg, bs_cfg), dtype=np.float32)
                 cache_key = None
@@ -400,10 +452,6 @@ def run_batched_eval_groups(
                     batch_features.append(None)
                     continue
             batch_features.append(features)
-
-    model_map = (
-        {int(k): v for k, v in model.items()} if isinstance(model, dict) else None
-    )
 
     all_policies = [None] * len(flat_requests)
     all_values = [0.0] * len(flat_requests)

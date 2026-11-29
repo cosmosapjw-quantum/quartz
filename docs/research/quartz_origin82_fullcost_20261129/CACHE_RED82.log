@@ -1,0 +1,54 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________________ test_distinct_weights_same_tag_and_fingerprint ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c56f07e9d60>
+
+    def test_distinct_weights_same_tag_and_fingerprint(monkeypatch):
+        monkeypatch.delenv('QUARTZ_DISABLE_NN_CACHE',raising=False)
+        er.clear_nn_eval_cache()
+        a,b=Net(.1).eval(),Net(.7).eval()
+        assert np.isclose(run(a,[0,0,0,0]),.1)
+>       assert np.isclose(run(b,[0,0,0,0]),.7)
+E       assert np.False_
+E        +  where np.False_ = <function isclose at 0x7c570dbead70>(0.10000000149011612, 0.7)
+E        +    where <function isclose at 0x7c570dbead70> = np.isclose
+E        +    and   0.10000000149011612 = run(Net(), [0, 0, 0, 0])
+
+tests/test_eval_identity82.py:28: AssertionError
+______________ test_distinct_input_planes_same_native_fingerprint ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c570fe3b2c0>
+
+    def test_distinct_input_planes_same_native_fingerprint(monkeypatch):
+        monkeypatch.delenv('QUARTZ_DISABLE_NN_CACHE',raising=False)
+        er.clear_nn_eval_cache();a=Net(.1).eval()
+        assert np.isclose(run(a,[0,0,0,0]),.1)
+>       assert np.isclose(run(a,[0,0,1,0]),1.1)
+E       assert np.False_
+E        +  where np.False_ = <function isclose at 0x7c570dbead70>(0.10000000149011612, 1.1)
+E        +    where <function isclose at 0x7c570dbead70> = np.isclose
+E        +    and   0.10000000149011612 = run(Net(), [0, 0, 1, 0])
+
+tests/test_eval_identity82.py:37: AssertionError
+__________________ test_inplace_parameter_update_invalidates ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c56f0364740>
+
+    def test_inplace_parameter_update_invalidates(monkeypatch):
+        monkeypatch.delenv('QUARTZ_DISABLE_NN_CACHE',raising=False)
+        er.clear_nn_eval_cache();a=Net(.1).eval()
+        assert np.isclose(run(a,[0,0,0,0]),.1)
+        with torch.no_grad():a.v.add_(.5)
+>       assert np.isclose(run(a,[0,0,0,0]),.6)
+E       assert np.False_
+E        +  where np.False_ = <function isclose at 0x7c570dbead70>(0.10000000149011612, 0.6)
+E        +    where <function isclose at 0x7c570dbead70> = np.isclose
+E        +    and   0.10000000149011612 = run(Net(), [0, 0, 0, 0])
+
+tests/test_eval_identity82.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_eval_identity82.py::test_distinct_weights_same_tag_and_fingerprint
+FAILED tests/test_eval_identity82.py::test_distinct_input_planes_same_native_fingerprint
+FAILED tests/test_eval_identity82.py::test_inplace_parameter_update_invalidates
+3 failed in 1.06s
