@@ -1,0 +1,5 @@
+from pathlib import Path
+import sys,json,hashlib
+D=Path(__file__).resolve().parent;ROOT=D.parents[2];P81=D.parent/'quartz_origin81_bayes_20261129';P80=D.parent/'quartz_origin80_continuation_20261129';P78=D.parent/'quartz_origin78_voc_20261129';T=ROOT.parent/'quartz_origin82_fullcost_run_20261129'
+for p in (P81,P80,P78):sys.path.insert(0,str(p))
+from plan80 import read,sha,family,quiet
