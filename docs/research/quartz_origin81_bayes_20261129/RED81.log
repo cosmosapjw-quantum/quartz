@@ -1,0 +1,32 @@
+FFF.
+======================================================================
+FAIL: test_evidence (__main__.Tests.test_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin81_bayes_20261129/test81.py", line 12, in test_evidence
+    c={'anchor':0};self.assertEqual(evidence(r,c,0),0);self.assertEqual(evidence(r,c,1),4);self.assertEqual(evidence(r,c,2),3)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 4
+
+======================================================================
+FAIL: test_gate (__main__.Tests.test_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin81_bayes_20261129/test81.py", line 8, in test_gate
+    self.assertTrue(accept(2,.2,.001,2));self.assertFalse(accept(2,.2,.1,2))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_moments (__main__.Tests.test_moments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin81_bayes_20261129/test81.py", line 6, in test_moments
+    self.assertAlmostEqual(m,1);self.assertAlmostEqual(v,(3-1)/11)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 1 within 7 places (1.0 difference)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+FAILED (failures=3)
