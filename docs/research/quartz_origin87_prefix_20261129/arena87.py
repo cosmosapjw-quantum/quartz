@@ -15,7 +15,7 @@ def search(s,h,arms,name,doc,ref,joint,m,old86,old85,old84,old83,seed):
  if a not in m['grammars']:return oldsearch(s,h,arms,a,doc,ref,joint,old86,old85,old84,old83,seed)
  g=m['grammars'][a];sp=g['spec'];mm=g['model'];records=[]
  def decide(snap):
-  mv=action(mm,snap,seed,sp,doc,ref,b);go=should_go(mm,snap,seed,mv,sp)
+  mv=action(mm,snap,seed,sp,doc,ref,b);go=bool(should_go(mm,snap,seed,mv,sp));mv=int(mv)
   records.append(dict(k=snap['k'],move=mv,go=go,gain=gain(mm,snap,seed,mv) if sp['stop']=='ADAPT' else None));return go,mv
  r,dd=s.early(h,decide);v=None
  if dd:
