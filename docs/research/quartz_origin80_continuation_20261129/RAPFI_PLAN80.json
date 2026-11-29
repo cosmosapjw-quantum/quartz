@@ -1,0 +1,1809 @@
+{
+  "assets": [
+    {
+      "bytes": 1807152,
+      "name": "Rapfi_executable",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+      "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+    },
+    {
+      "bytes": 6709,
+      "name": "Rapfi_config",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml",
+      "sha256": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c"
+    },
+    {
+      "bytes": 23204,
+      "name": "Rapfi_classical_model",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin",
+      "sha256": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015"
+    },
+    {
+      "bytes": 10030398,
+      "name": "Rapfi_NNUE_freestyle",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4",
+      "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+    }
+  ],
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin80_continuation_run_20261129/mcts_demo",
+  "binary_sha256": "05e5a6e19ad6c68d9e3767e664955ba8c5cc3aba1a91f9178cbe5bbb4712ad21",
+  "bootstrap_reps": 4000,
+  "bootstrap_seed": 202611298005,
+  "bridge": "/home/cosmosapjw/quantum/research/rapfi_250615_quartz_bridge_build_20261125/pbrain-rapfi",
+  "bridge_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+  "jobs": [
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "d89477c874e465fa92b28ade16d60a5e579d043be4b6544171d0a98d80c13f4f",
+      "id": 0,
+      "opening": [
+        143,
+        127,
+        131,
+        130,
+        144,
+        175
+      ],
+      "seed": 8160292607475982851,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "8a1ee4c3161f8d6d805db38762392792b7bb55727b7b4e18ecc7e93f7751d810",
+      "id": 1,
+      "opening": [
+        85,
+        111,
+        84,
+        81,
+        82,
+        112
+      ],
+      "seed": 3713099069724436105,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "040bc566cff0fc86c374936395754eb68e408559ce76161ddf2c89dff3dd1ddf",
+      "id": 2,
+      "opening": [
+        78,
+        96,
+        93,
+        140,
+        111,
+        81
+      ],
+      "seed": 8756714114479289601,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "a53c3ffc438ec835c7f1de7bd0730ab78beababd2780f18f7e304655ef255624",
+      "id": 3,
+      "opening": [
+        97,
+        115,
+        70,
+        69,
+        98,
+        52
+      ],
+      "seed": 8909672841497889709,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "ba0a430d392c9e628a49b52032369b75ac7f444da56d38ec3ff41eaf1e5efe3f",
+      "id": 4,
+      "opening": [
+        97,
+        69,
+        54,
+        82,
+        37,
+        39
+      ],
+      "seed": 4954832147745333365,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "bffc25dd554255b5b1b90b2d3a3f1e93b3e7165daa33acd5abad99918285cbbc",
+      "id": 5,
+      "opening": [
+        145,
+        128,
+        112,
+        126,
+        100,
+        113
+      ],
+      "seed": 7311341290632685852,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "cc96e96505766425b744eceb7b4268529161c8d13b868187df1ec09b3225a945",
+      "id": 6,
+      "opening": [
+        49,
+        63,
+        93,
+        107,
+        109,
+        80
+      ],
+      "seed": 2570892227393075683,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q128",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "4d27bd9d36e20cb7360cf829bcc4749e3b8f39e16b121d886f4665e20803e765",
+      "id": 7,
+      "opening": [
+        114,
+        65,
+        111,
+        95,
+        128,
+        80
+      ],
+      "seed": 3547953744242748366,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "fb7db310d28cb9d71846520f7a63b7bf6cfd20b5bec960b4ead167152681b702",
+      "id": 8,
+      "opening": [
+        95,
+        99,
+        83,
+        84,
+        82,
+        80
+      ],
+      "seed": 8519544543753140439,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "93949fc11ce2d1668c24f1c70ad1939c0654af6bb6f2ea5766796a0e7343d1eb",
+      "id": 9,
+      "opening": [
+        62,
+        35,
+        96,
+        65,
+        32,
+        49
+      ],
+      "seed": 4982380506457621474,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "c49859026afa12a259f1d8d21a93365e208a21c54cb95a715f1b18ff182e064b",
+      "id": 10,
+      "opening": [
+        85,
+        82,
+        113,
+        111,
+        128,
+        98
+      ],
+      "seed": 1598667515571392149,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "47134f6c7837c84b0d8e7fe89787e21cd5b1993cede8fe24210295b87e73cdda",
+      "id": 11,
+      "opening": [
+        97,
+        84,
+        116,
+        146,
+        130,
+        128
+      ],
+      "seed": 3218076054353815101,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "6294fb9ffb825c2ff7f3f56aae17c1b9fae4676e9ddaea5f11b6d25d4e677b2b",
+      "id": 12,
+      "opening": [
+        97,
+        82,
+        66,
+        54,
+        68,
+        98
+      ],
+      "seed": 1483702884689871629,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "e866ba2087cef80c101da0d5a07263e430e3cf0aaf6f6daa357d8b76bce36ad8",
+      "id": 13,
+      "opening": [
+        125,
+        79,
+        112,
+        66,
+        109,
+        126
+      ],
+      "seed": 2361094916648209429,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "91f4a4de31eaec4547d71d3fe7403cb7d6fa9bfefe7301197b8f2e094025fcb1",
+      "id": 14,
+      "opening": [
+        139,
+        157,
+        170,
+        156,
+        155,
+        188
+      ],
+      "seed": 3286971388495418254,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "03bcbfd477737e9c26c02f64b617e19d21f1da4298da3a52379eae6453da46d1",
+      "id": 15,
+      "opening": [
+        84,
+        81,
+        144,
+        128,
+        82,
+        85
+      ],
+      "seed": 8564232222749007754,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "849df8cada2df4c1a45ff6481e43a4e8394de71a0a68cd4bfdfb41f4dbb64ce1",
+      "id": 16,
+      "opening": [
+        127,
+        174,
+        172,
+        187,
+        129,
+        171
+      ],
+      "seed": 6118101537382333019,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "20c79138bfd58de5c92a7ac59373ee7491550409b97e5a367f587d509db38de6",
+      "id": 17,
+      "opening": [
+        113,
+        128,
+        143,
+        110,
+        142,
+        140
+      ],
+      "seed": 2492386808471723428,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "bd444331a832f49cd04519b9e80a2af12a94c3fbe4147a26bf444fcab846df97",
+      "id": 18,
+      "opening": [
+        125,
+        79,
+        141,
+        138,
+        112,
+        95
+      ],
+      "seed": 3475736174071695463,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "ee615ee43ce66994bd3c6e03577319a3ec160232c9779454ff8bc629b7f38fd1",
+      "id": 19,
+      "opening": [
+        82,
+        144,
+        84,
+        83,
+        114,
+        112
+      ],
+      "seed": 8644615713887199045,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "6a1aa357bfbd86ab49acef702c3089472a935bdf9106efea7249b46a0e40ffa6",
+      "id": 20,
+      "opening": [
+        112,
+        157,
+        131,
+        175,
+        144,
+        116
+      ],
+      "seed": 7616366833074624447,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "c6f1336a2f4e5ef8e63f5dcadc3f544bd61e9b80aea3883fe3016c9f611791e9",
+      "id": 21,
+      "opening": [
+        68,
+        83,
+        110,
+        129,
+        69,
+        113
+      ],
+      "seed": 5071746437329464993,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "75896933a4eb4f1f298b37ef32070efc244e80b8e02f6cd962f93a54cc563d63",
+      "id": 22,
+      "opening": [
+        95,
+        82,
+        52,
+        49,
+        38,
+        37
+      ],
+      "seed": 7309706753382029644,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "d78585956952960218ba5fd8154bb882bfa0f04ff76d478a17f03fa82b4e0561",
+      "id": 23,
+      "opening": [
+        130,
+        143,
+        129,
+        113,
+        158,
+        97
+      ],
+      "seed": 594876555363648063,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "36abe3e0bd6fe0ea51e042058c8fcf308a75faad1c697f44b18a4bd8730ab103",
+      "id": 24,
+      "opening": [
+        107,
+        48,
+        108,
+        47,
+        79,
+        64
+      ],
+      "seed": 3504711494073293805,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "63cd47e86d84b8fe86de93c5cdac011cce554e05c27aa66fdd802a747df06161",
+      "id": 25,
+      "opening": [
+        84,
+        51,
+        37,
+        39,
+        54,
+        98
+      ],
+      "seed": 7103916908090561900,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "8498787758161814e217c10a6df608e86f108e0ec792be5862ed76428e340ea6",
+      "id": 26,
+      "opening": [
+        158,
+        155,
+        143,
+        171,
+        173,
+        156
+      ],
+      "seed": 5583386240848470084,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "9a87e1130a3dcf47cbc31146e911a957af4a0188472bf0d0755927f3da141d91",
+      "id": 27,
+      "opening": [
+        81,
+        127,
+        80,
+        99,
+        129,
+        84
+      ],
+      "seed": 8649746563558731860,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "5342deddc97ce8b104bf2962749234a0736c76f4ef267f3c6dbdd0d0ea3ff104",
+      "id": 28,
+      "opening": [
+        79,
+        109,
+        97,
+        139,
+        125,
+        142
+      ],
+      "seed": 1235931925307032906,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q128",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "d54ab88abf31c2623464dd3bd32df777e31ef07e9db1fda31bd9a74b487a2d29",
+      "id": 29,
+      "opening": [
+        125,
+        82,
+        78,
+        94,
+        80,
+        109
+      ],
+      "seed": 3541301371108111117,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "8066617e00ea41e2900b5e749e1a1e7668ab6449905163b463ace472a0776b48",
+      "id": 30,
+      "opening": [
+        83,
+        84,
+        97,
+        67,
+        69,
+        52
+      ],
+      "seed": 5871536761625655305,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "040233133ebc2b9e639e607c18eb4e971bba5d3a5463503ac91657dd10622d82",
+      "id": 31,
+      "opening": [
+        128,
+        156,
+        97,
+        96,
+        126,
+        124
+      ],
+      "seed": 2179059697658905123,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "01b32698fe39ab0ac90ab6b471a9c1e304e9e44e361def9682cdbec90ba455d1",
+      "id": 32,
+      "opening": [
+        157,
+        175,
+        143,
+        144,
+        161,
+        115
+      ],
+      "seed": 7032603105423952094,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "11881b75e45456da9b830b45ece40724a63c711f2a61c60db12f1ad4093de09d",
+      "id": 33,
+      "opening": [
+        64,
+        126,
+        63,
+        124,
+        95,
+        80
+      ],
+      "seed": 5185634194825996882,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "7d9a77f1c6a58fb23f062e4f30a9132dbabc80f935654721a672c065fc42b94b",
+      "id": 34,
+      "opening": [
+        101,
+        39,
+        86,
+        70,
+        40,
+        55
+      ],
+      "seed": 6507826365378208504,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q128",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "77142ed509d2d4934486310c246c555220f338e45bed13e2a122d089d2578991",
+      "id": 35,
+      "opening": [
+        96,
+        156,
+        124,
+        107,
+        122,
+        154
+      ],
+      "seed": 2369306499262175600,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q128",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "2a5caf83c507e804a05d922ed4083399664e42cd60f4ee217a91d00884bf11eb",
+      "id": 36,
+      "opening": [
+        125,
+        139,
+        124,
+        95,
+        126,
+        107
+      ],
+      "seed": 1709109349906335145,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "f1de139fef5478120be2cfb977788cf1f9c84c1062a89e42b5c8e448d0c32410",
+      "id": 37,
+      "opening": [
+        116,
+        54,
+        86,
+        115,
+        114,
+        56
+      ],
+      "seed": 6432390763516444497,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "a8eadf8b84d2de11d0acdbd887e1b5070e64ab8e079a1005e392391af30107c2",
+      "id": 38,
+      "opening": [
+        127,
+        97,
+        82,
+        140,
+        109,
+        143
+      ],
+      "seed": 1798159289491694225,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "0aed8064ff72a8674f58523950e5e2cf58caee8360e848f09405dc4f550ddb12",
+      "id": 39,
+      "opening": [
+        38,
+        66,
+        82,
+        36,
+        40,
+        97
+      ],
+      "seed": 2025170767252667414,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "1024d7feba5ac82ad395d6352b34b0f5437bb4c376036cdd6e03f8a22ed6fcef",
+      "id": 40,
+      "opening": [
+        85,
+        67,
+        37,
+        40,
+        52,
+        53
+      ],
+      "seed": 1934528714369621175,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "c28cfb52ae88ebf138ff38ac090d77951bb96a11808d071374426a4ba06477ca",
+      "id": 41,
+      "opening": [
+        80,
+        64,
+        81,
+        65,
+        36,
+        94
+      ],
+      "seed": 4591582536758445062,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "2609476014ebbcde3b40cf815e1333d8ca647cd5ddd1475d97edb1cccdd50de4",
+      "id": 42,
+      "opening": [
+        147,
+        130,
+        158,
+        129,
+        190,
+        173
+      ],
+      "seed": 634661962428296543,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "2224d2783a89cb35e4e32d1f1cf98ec5bd619eb033f44433f430e5edf302a3a7",
+      "id": 43,
+      "opening": [
+        71,
+        54,
+        39,
+        41,
+        56,
+        53
+      ],
+      "seed": 2001483517341447673,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "336708fb6191e9b1d09d37b1a21dc39af08e943a565c7234e6de7ed4b0c4c727",
+      "id": 44,
+      "opening": [
+        100,
+        83,
+        55,
+        54,
+        96,
+        69
+      ],
+      "seed": 3166522078461760214,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "72205f3e060e5fea9548608f0eba3a1ce189ab62542ce125cb4ebf28680ae1f6",
+      "id": 45,
+      "opening": [
+        98,
+        72,
+        86,
+        131,
+        128,
+        129
+      ],
+      "seed": 5750803662053465763,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "a90a21405c2c9ad74ffed951e358e01d7ca0ed157a808de6fc91030a4225de81",
+      "id": 46,
+      "opening": [
+        130,
+        145,
+        126,
+        129,
+        97,
+        127
+      ],
+      "seed": 8514929982527263688,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "9176c2460eb80b138eeb8665ef9416719052e2083f660cbcb799c1f56b8b4ba2",
+      "id": 47,
+      "opening": [
+        116,
+        97,
+        85,
+        71,
+        54,
+        68
+      ],
+      "seed": 4177823373624538240,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "b3df5c041ca4764f3225dd439789a8d283e96843731a99a59af4c293f43dd618",
+      "id": 48,
+      "opening": [
+        190,
+        173,
+        158,
+        142,
+        160,
+        188
+      ],
+      "seed": 3360363909597099059,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "23327db8aebdb94aa257433095aea4e73d6a1b9808c3b282be06d85768cb11aa",
+      "id": 49,
+      "opening": [
+        79,
+        110,
+        128,
+        82,
+        81,
+        65
+      ],
+      "seed": 2337665291155783808,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "6ca09e453542cb05cc5e22438db3c12a3fb2ccbb015035e0c0152b16e490d82d",
+      "id": 50,
+      "opening": [
+        169,
+        140,
+        185,
+        173,
+        158,
+        124
+      ],
+      "seed": 2261561939279087696,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "60dddb32a08595773f15abfb14c2c1499f41a0e8a990fb5127e6d3a4b4a97eae",
+      "id": 51,
+      "opening": [
+        172,
+        129,
+        157,
+        156,
+        114,
+        127
+      ],
+      "seed": 217727293383226984,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "8815b0a1aa01d749ad2b0f2b6c40e0942f6ebe33d1bc97debd9d914826140b58",
+      "id": 52,
+      "opening": [
+        50,
+        53,
+        95,
+        84,
+        52,
+        35
+      ],
+      "seed": 6162511901551590158,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "72013be998e66e26630946bcaf58e49c0bdd97477bc6f1a6766d51328dfd0bcc",
+      "id": 53,
+      "opening": [
+        99,
+        83,
+        126,
+        129,
+        66,
+        81
+      ],
+      "seed": 5037258090564970952,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q128",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "1005fb07dee2ca6e0ce854038ce057ea4e9067774c96d3efd2d7c33d7515ff01",
+      "id": 54,
+      "opening": [
+        131,
+        116,
+        100,
+        145,
+        161,
+        157
+      ],
+      "seed": 730190152300576406,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "2687f12ba6a4781100c7e6c7d22ae4133c1991e22d1cc8185197c9556809156f",
+      "id": 55,
+      "opening": [
+        125,
+        124,
+        112,
+        96,
+        78,
+        79
+      ],
+      "seed": 5779758070516324475,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "AD",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "6d7bc780dc93ea8e09f1e7b365b72cffb60685be3c816bed78450629d030e0bc",
+      "id": 56,
+      "opening": [
+        113,
+        147,
+        129,
+        132,
+        87,
+        100
+      ],
+      "seed": 7761030697426560249,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "c4d2838f41d85e9b198017d53ef2025c4170f0eaffd0faf11a32f59d36928d38",
+      "id": 57,
+      "opening": [
+        125,
+        99,
+        126,
+        112,
+        157,
+        127
+      ],
+      "seed": 7053205273350528329,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "e37742d522fc0f372e3db51fd45cfef9e437c94926f606ca14f842096918b776",
+      "id": 58,
+      "opening": [
+        97,
+        141,
+        82,
+        140,
+        123,
+        79
+      ],
+      "seed": 4544669932351411628,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q128",
+        "Q96",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "9372d39cbed32638e2337ed3ae92c8d5abdf2da060443b39fad83f85e196c3b0",
+      "id": 59,
+      "opening": [
+        125,
+        95,
+        64,
+        94,
+        128,
+        113
+      ],
+      "seed": 114257622826607725,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "AD",
+        "Q128"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "e8b5e183fa1234f0fd922c9b689d70af7564742d387649473cd9f592743a80a4",
+      "id": 60,
+      "opening": [
+        67,
+        98,
+        116,
+        101,
+        127,
+        97
+      ],
+      "seed": 6620805949347655358,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "AD",
+        "Q96",
+        "Q128"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "ea2c6ab5289e13dc4bbf51bc23ac9ac8ece7b263716933b5c90e771946198b28",
+      "id": 61,
+      "opening": [
+        188,
+        125,
+        126,
+        186,
+        127,
+        189
+      ],
+      "seed": 6513410355500787130,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "2940755e019acd76a35f419480e874808b491966214336403159f76dce9ad2fd",
+      "id": 62,
+      "opening": [
+        112,
+        68,
+        114,
+        52,
+        67,
+        70
+      ],
+      "seed": 565267206047354393,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q128",
+        "AD"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "7b01149118fd8f01399bce3cca740ee2f87dc1832c810025b7f8cc2567294655",
+      "id": 63,
+      "opening": [
+        122,
+        138,
+        140,
+        155,
+        152,
+        108
+      ],
+      "seed": 5850802245297993285,
+      "split": "ARENA"
+    }
+  ],
+  "prices": [
+    0,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "prior_families": 5922,
+  "prior_locks": [
+    {
+      "added": 1,
+      "path": "docs/research/quartz_rapfi09_20261125/PAIR_PLAN.json",
+      "sha256": "92ffcd09ad9e449fbe73ae059ea8afa0b60bd771c4265d223d7294a531291108"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_rapfi10_20261125/C06_SOURCE_PLAN.json",
+      "sha256": "60b69e9d8bea7b3d1c18332302e05d84b6d1328d7c391e75d81e8acfe1079f6c"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_rapfi11_20261125/C06_SOURCE_PLAN.json",
+      "sha256": "ff92c03c1f87b19c7307e2b95d613b30573a0e8147f1a5ad1f4c5422442f1b2c"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_rapfi12_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "db9c59fac9c1607167213de64e3f8de25356d30f5a7b5b22846606ccf2da362c"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_kinetic14_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "1ef9e539893a238a45a4cd38edd17ec06416e1033125ccdb9ee2e1692dcb99a2"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic15_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "e2b5d01457564fd3aa0de3966fc1dcea30f9917629ce3f6ff0743c32f1544ccd"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_kinetic16_20261126/C06_PLAN.json",
+      "sha256": "08a46dfbcef2dd628728ef8e248a089883a6b196bd941b75ed030577a56bf8b8"
+    },
+    {
+      "added": 12,
+      "path": "docs/research/quartz_kinetic19_20261126/G_PLAN.json",
+      "sha256": "ec1c84d3f7973bb6a0d6432b3e23b9a54a38f33eb19b1583ad3368fa5458d201"
+    },
+    {
+      "added": 12,
+      "path": "docs/research/quartz_kinetic20_20261126/G_PLAN.json",
+      "sha256": "24c403a543ca933f40d93c47c7a62964e07a1c88ffa486228ef5b3af07a54587"
+    },
+    {
+      "added": 42,
+      "path": "docs/research/quartz_kinetic34_20261126/PLAN.json",
+      "sha256": "1ae4cbf5145d84ca0d727dd043b8540744d1d407ff45fbef5b49271b61266532"
+    },
+    {
+      "added": 256,
+      "path": "docs/research/quartz_kinetic35_20261126/PLAN.json",
+      "sha256": "5e64440dddb6440bdadd427a279aa8353f1e0e948d90e550e436acdc8aeabb9b"
+    },
+    {
+      "added": 416,
+      "path": "docs/research/quartz_kinetic36_20261126/PLAN.json",
+      "sha256": "28c5c83be3ed880d72eb5d0c4ca76f5147561959262de0c37d89c275e2725af0"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic40_budget_20261126/RAPFI_PLAN.json",
+      "sha256": "6325809e81426a1ed6d0d6a356730996ddbb2d43d751e3430e2bba4d815fc9f5"
+    },
+    {
+      "added": 304,
+      "path": "docs/research/quartz_kinetic41_exact_20261126/PLAN.json",
+      "sha256": "412277683bdb77b17a626e12f1962f91d09fd5b1b5c2f9a06c4011d58ba04b40"
+    },
+    {
+      "added": 240,
+      "path": "docs/research/quartz_kinetic42_threshold_20261127/PLAN.json",
+      "sha256": "669715e2f6b0e887121f7c4d09f3b01bd098c0ff38628dc82842762c668a109d"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic43_partial_20261127/PLAN.json",
+      "sha256": "a84145c68a1268bbac48eab995d2e3d50e7061104c8ce1784f8fac74e10c0a80"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic44_incremental_20261127/PLAN.json",
+      "sha256": "dde0c512cc9f0465d233a322528183758e7ed75ee1ef8a21c28d0b0fe0b31e4e"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic45_sequential_20261127/PLAN.json",
+      "sha256": "7cd9bef8bab2b8cb3b1ac6074b072dfc082a184280f8c53ddec92a1b3f3a7981"
+    },
+    {
+      "added": 83,
+      "path": "docs/research/quartz_kinetic46_confirm_20261127/PAIR_PLAN.json",
+      "sha256": "4d33500d198af513d7c6c38412dde0f9b489cd5f68017954c254bf3129ed3f7c"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic46_confirm_20261127/PLAN.json",
+      "sha256": "0cd2969b225f793166ecfa5e9ee76cf018bc8f63fd4bf0f00a64afb1aea24ed2"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic47_native_20261127/PLAN.json",
+      "sha256": "c08161bef65c25d029ff8c00a1a48cd944f7b210b953bd09f77425a4ff439c04"
+    },
+    {
+      "added": 32,
+      "path": "docs/research/quartz_kinetic48_voc_20261127/PLAN.json",
+      "sha256": "9cacaa752dd9ecdb313507f3427c0c4c2d64762c08f1918d32196af5ef799dde"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic49_stability_20261127/PLAN.json",
+      "sha256": "8a8b58d44983b6e7272e0c71a39e184a7be1d02809793dea492f02fe8c2e0201"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic50_intervention_20261127/PLAN.json",
+      "sha256": "6e841c192c211910ea3a060c85c3fbb510a6c08ac6ead1624394eda6ce647cc2"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic51_targeted_20261127/PLAN.json",
+      "sha256": "e08714c2369c793625ed06e1ffefb89ad0b1e78c42e3d6526494dcb39b610a16"
+    },
+    {
+      "added": 80,
+      "path": "docs/research/quartz_kinetic52_confirm_20261127/PLAN.json",
+      "sha256": "2e0bd886f5403dc13589921f06dbf0aace2335e2372b624ba9cf651f16c1d9b9"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic53_reuse_20261127/PLAN.json",
+      "sha256": "2d789f1b5cd87fd647de2a31f7a9f2119f66f542843cf15c9a471862c3f4b5c9"
+    },
+    {
+      "added": 192,
+      "path": "docs/research/quartz_kinetic54_cache_20261127/PLAN.json",
+      "sha256": "23caf8740c5febfe5af86dfa134a688f74b3f7079895cbf0a285b20fae529761"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic55_policy_20261128/PLAN.json",
+      "sha256": "55d6a4387c5f34d0bcb7085d57302daeeb91a0c6368119d040712d1cf919abf2"
+    },
+    {
+      "added": 512,
+      "path": "docs/research/quartz_kinetic56_voc_20261128/PLAN.json",
+      "sha256": "5f056f5f70abadbd8f78d18f68998d0fbea720b7a37b16a5115c0a666bd3bb0a"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic56_voc_20261128/RAPFI_PLAN.json",
+      "sha256": "0b2953a378d93975af9fa9473c4f67367d1d87862328be25943be8825ddf6fbc"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic57_early_20261128/PLAN.json",
+      "sha256": "4cb4ff983544ad95cfeb23d733da8ea02615613b0763e3f47344ba695236c58c"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic58_stop_20261128/PLAN.json",
+      "sha256": "0eaee00cc58dad741947f74834bb522a27f6abbf24b4c0b0639076d59ab6c9e3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic59_repeat_20261128/RAPFI_PLAN.json",
+      "sha256": "795b36c954ed96beb48dca51fe28d9b970a3515f64ec00e28e75bc7912004515"
+    },
+    {
+      "added": 87,
+      "path": "docs/research/quartz_kinetic60_voc_20261128/PLAN.json",
+      "sha256": "97176ac072acf483d8b5d1df6232fe10d66d20c96fec931fddca837be990b724"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic60_voc_20261128/RAPFI_PLAN.json",
+      "sha256": "b90fb972ea0216f34a6766f7181a98ae0771e070761fcb3ef0a86ce8aab0b22a"
+    },
+    {
+      "added": 208,
+      "path": "docs/research/quartz_kinetic61_harm_20261128/PLAN.json",
+      "sha256": "53da6f0fa8087838464e075987b90f3be02eaa5068e6331fa4847b8957bfa82a"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic61_harm_20261128/RAPFI_PLAN.json",
+      "sha256": "ef5b9c8fe5dc1f488d458b8c9af5eb76314f8dab7fd65c2fe0a6eee36357e8ab"
+    },
+    {
+      "added": 155,
+      "path": "docs/research/quartz_kinetic62_target_20261128/PLAN.json",
+      "sha256": "8066b4dc3b381dfa6808070f22b70fd129ec5268d35d93f490310144552fe350"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic62_target_20261128/RAPFI_PLAN.json",
+      "sha256": "5d65188dc6ed349578596660faee334fdd30e88590cedd4a1969aa6cfd60ad2c"
+    },
+    {
+      "added": 176,
+      "path": "docs/research/quartz_kinetic63_select_20261128/PLAN.json",
+      "sha256": "3cff39c6aa18ba3785f90cff91436f90c66687c4635c687276922a1e42293446"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic63_select_20261128/RAPFI_PLAN.json",
+      "sha256": "7b955a154400cc8d9235ace99835ad05c8e637afef1e00ebc5f83c53cb53db5e"
+    },
+    {
+      "added": 194,
+      "path": "docs/research/quartz_kinetic64_marginal_20261128/PLAN.json",
+      "sha256": "07f744eff433bf7515c5eaa5f84fc3384b7334d65ec2c225d95087acc186e92e"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic64_marginal_20261128/RAPFI_PLAN.json",
+      "sha256": "8c65be828c35abaf24fc273539cd514f058ceafdcdb2dbd2de54e68b14799cb2"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_tactical08_20261125/C07_COHORT.json",
+      "sha256": "14107220a3c60c9fe945f945ff2d91baa58a237bce3fa04ee20a81c18e330475"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin65_allocation_20261128/RAPFI_PLAN.json",
+      "sha256": "9d1f8f4bf8f6bbf9990a2f78d011a8365c853c45a4ca2794ec849f2722461760"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin66_omission_20261128/RAPFI_PLAN.json",
+      "sha256": "8946e9bc92a86acfa33af97cbb4444ca06419c0f2b4eaf201577be62d1789028"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin67_retention_20261128/RAPFI_PLAN.json",
+      "sha256": "7c75023f557b5cc15f237ea678ba44d9a25cfaaa9e90b68363f26fa82c220f8b"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin68_reply_20261129/RAPFI_PLAN.json",
+      "sha256": "0e62c2977bb585d79dd258ce11c70b62d778191fa7fcf4dd0bd41a3c875601c3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin69_geometry_20261129/RAPFI_PLAN.json",
+      "sha256": "00da07d73d41801e3c5923369c4222dc646facdc4e2142d577d5343d6d1b17a2"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin70_gvoc_20261129/RAPFI_PLAN.json",
+      "sha256": "8703905deaac518e04d12f2865d2e74a45a364d4006bcb20550cf96205336061"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin71_channel_20261129/RAPFI_PLAN.json",
+      "sha256": "773a9e67cc2d0d99bfe8239f1cd83e7d9b0ec10217146a51d07a5d125dd88a42"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin72_differential_20261129/RAPFI_PLAN.json",
+      "sha256": "fd2c9dcc7e623809dae8e08253e4c778f581c568c92c50d1bcfd87105a82cba5"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin73_entropic_20261129/RAPFI_PLAN.json",
+      "sha256": "f6f5131dafb8f4b34d3f0662a9c9af69df0a833bb0048ab63309a11ec933e427"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin74_robust_20261129/RAPFI_PLAN.json",
+      "sha256": "aa570474125b49eab3d29d58531284f552dd06569cae073bf3b3860e784b61cc"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin75_typed_20261129/RAPFI_PLAN.json",
+      "sha256": "3896157e98e7f7f1a73f78aaf8625b3a4aef58e358558c752e89bb9072a45920"
+    },
+    {
+      "added": 8,
+      "path": "docs/research/quartz_origin79_support_20261129/RAPFI_PLAN79.json",
+      "sha256": "8818edfa3dd573952f24df98ce7a8871bd01614e498d6b69eb08c96925ada436"
+    }
+  ],
+  "scan_max": 12,
+  "scope": "same Rapfi k36 evaluator; common tactical proof; locked Q96/Q128/AD against unlocked B128; unlike Origin79 no k47 partial proof; new Rapfi-specific table from terminal continuation, not NN thresholds",
+  "shrinkage": 4,
+  "workers": 2
+}
