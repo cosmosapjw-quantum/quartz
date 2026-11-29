@@ -1,0 +1,28 @@
+
+running 2 tests
+test tests::mean_and_retain ... FAILED
+test tests::risk_and_tie ... FAILED
+
+failures:
+
+---- tests::mean_and_retain stdout ----
+
+thread 'tests::mean_and_retain' (1852688) panicked at src/mcts_server/action_readout84.rs:10:9:
+assertion `left == right` failed
+  left: Some(0)
+ right: Some(2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::risk_and_tie stdout ----
+
+thread 'tests::risk_and_tie' (1852689) panicked at src/mcts_server/action_readout84.rs:17:9:
+assertion `left == right` failed
+  left: Some(0)
+ right: Some(1)
+
+
+failures:
+    tests::mean_and_retain
+    tests::risk_and_tie
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

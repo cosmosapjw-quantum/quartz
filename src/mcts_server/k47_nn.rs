@@ -796,7 +796,7 @@ struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,al
 struct Origin70Choice{cmd:String,op:u8}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16}
+struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16,#[serde(default)]target84:Option<u16>}
 fn origin65_inner(line:&str)->Result<Value,String>{
     let q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
     if q.history_encoding && q.cmd!="research_gomoku7_origin76"{return Err("history_encoding only supported for origin76".into())}
@@ -847,6 +847,9 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             if k76{
                 let c:Origin76Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
                 if c.cmd!="origin76_choice"||!(4..=16).contains(&c.visits)||!evolve_native76::valid(&c.genes)||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==c.anchor){return Err("invalid origin76 choice".into())}
+                if let Some(m)=c.target84 {
+                    if !q.history_encoding||c.visits!=8||!c.genes.is_empty()||m==c.anchor||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==m){return Err("invalid target84 choice".into())}
+                }
                 let mut pq=[0.;49];let mut pn=[0;49];for e in es{pn[e.m as usize]=e.n;if e.n>0{pq[e.m as usize]=e.w/e.n as f64;}}
                 let mut front=Value::Null;let mut resolved=None;
                 if c.visits>4&&pair_ok&&c.genes.iter().any(|s|s=="FRONT"){
@@ -859,13 +862,14 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                 }
                 for j in 4..c.visits{
                     let es=root.edges.as_mut().unwrap();
-                    let i=evolve_native76::choose(es,&safe,bd,c.anchor,&c.genes,&pq,&pn,j,resolved);let e=&mut es[i];
+                    let i=if let Some(m)=c.target84{es.iter().position(|e|e.m==m).ok_or("target84 missing")?}else{evolve_native76::choose(es,&safe,bd,c.anchor,&c.genes,&pq,&pn,j,resolved)};let e=&mut es[i];
                     let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
                     let mut path=vec![e.m];let(v,t)=child.visit_path(&mut ev,&mut path)?;paths.push(path);let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
                     steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
                 }
                 mode=3;out["cap"]=json!(steps.len());
                 out["resident76"]=json!({"prefix":prefix,"choice":{"visits":c.visits,"genes":c.genes,"anchor":c.anchor},"paths":paths,"frontier":front,"resolved":resolved});
+                if let Some(m)=c.target84{out["resident76"]["target84"]=json!(m);}
             }else{
             let c:Origin70Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
             if k75{
