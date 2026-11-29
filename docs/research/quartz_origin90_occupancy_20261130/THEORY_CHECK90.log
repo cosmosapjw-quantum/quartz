@@ -1,0 +1,21 @@
+{
+  "assertion_tested": "Both exact finite-horizon performance-difference identities; exact Dirichlet moments and one-family EVSI convexity on specified fixtures",
+  "status": "completed",
+  "seed": 90,
+  "arithmetic": "fractions.Fraction",
+  "exhaustive_policy_pairs": 256,
+  "randomized_rational_mdp_pairs": 96,
+  "forward_pdl_cases": 352,
+  "reverse_pdl_cases": 352,
+  "dirichlet_moment_cases": 100,
+  "evsi_nonnegative_cases": 100,
+  "counterexamples": {
+    "GEOM_continuation_gain": "99/100",
+    "C0_continuation_gain": "-1/100",
+    "deployment_occupancy_gain": "4/5",
+    "screen_occupancy_gain": "-4/5"
+  },
+  "python": "3.12.3",
+  "source_sha256": "796f481c7957b85dac307d735fb39797c9934c9e2483682966ac10cbdf15faa9",
+  "claim_scope": "Finite exact fixtures verify implementation of identities, not empirical Quartz improvement or universal statistical calibration."
+}
