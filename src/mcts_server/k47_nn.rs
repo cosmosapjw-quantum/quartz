@@ -792,7 +792,7 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Origin70Choice{cmd:String,op:u8}
@@ -806,6 +806,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
     if !q.quartz||!q.cache||(if k76{q.cap!=16||q.allocation!=3}else if k72||k75{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
     if q.prefix87&&(!k76||!q.history_encoding){return Err("prefix87 requires history-aware origin76".into())}
     if q.geom89_seed.is_some()&&(!q.prefix87||!q.history_encoding||!k76||!matches!(q.geom89_seed,Some(101|41|211))){return Err("invalid geom89 request".into())}
+    if q.compact90&&q.geom89_seed.is_none(){return Err("compact90 requires native geom89 request".into())}
     let started=Instant::now();let b=parse_history(&q.history,7)?;
     let p=1-2*(q.history.len()%2) as i8;let ob=oriented(&b,if p==1{1}else{2});
     let mut a=0;let mut bb=0;for(m,&x) in b.iter().enumerate(){if x==1{a|=1u64<<m}else if x==2{bb|=1u64<<m}}
@@ -818,7 +819,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         out["move"]=json!(m);out["kind"]=json!("CERTIFICATE");out["proof"]=json!(kind);out["original_move"]=json!(m);
     }else if !part["cert"].is_null(){
         out["move"]=part["cert"].clone();out["kind"]=json!("PARTIAL47");out["proof"]=json!(if part["exact"]["complete"]==true{"EXACT42"}else{"INTERVAL"});
-        out["partial"]=part;
+        if !q.compact90{out["partial"]=part;}
     }else{
         let mut ev=External{calls:0,physical:0,trace:vec![],traced:false,cache:Some(ExactCache54::default()),keys:vec![],hits:vec![]};
         let mut root=Node::new(a,bb,p);if q.history_encoding{root.recent=Some(Recent82::new());}let (_,term)=root.expand(&mut ev)?;assert!(!term);
@@ -839,9 +840,6 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                     let fallback=if k==0{prior}else{pf::replace(es[leader(es)].m,&vs,bd,7)};
                     let inc=origin65_read(es,&safe,bd,fallback);
                     let inc=if es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==inc){inc}else{prior};
-                    let targets:Vec<(u8,u16)>=[5u8,6].into_iter().filter_map(|op|origin66_target(es,&safe,bd,inc,op).map(|i|es[i].m).filter(|&m|m!=inc).map(|m|(op,m))).collect();
-                    let pair_ok=targets.len()==2&&es.iter().any(|e|e.m==inc&&e.n>0&&{let(l,u)=k52_bound(bd,e.m);l!=u});
-                    let snap=json!({"type":"prefix87_mid","k":k,"history":q.history,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"bounds":bd,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"incumbent":inc,"targets":targets,"geometry":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some((e.m,g[e.m as usize]))).collect::<Vec<_>>(),"logical":ev.calls,"physical":ev.physical,"pair_ok":pair_ok,"paths":paths,"steps":steps});
                     let mut native89=false;let mut d89=None;
                     if let Some(seed)=q.geom89_seed{
                         let mut cells=[geom89::Cell::default();49];
@@ -849,12 +847,19 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                         let d=geom89::decide(&cells[..es.len()],q.history.len(),k,seed,inc);
                         native89=d.fallback==0;d89=Some(d);
                     }
+                    // Compact mode skips output-only JSON for accepted native decisions.
+                    // Fallback snapshots retain their complete original callback contract.
+                    let snap=if !q.compact90||!native89 {Some({
+                    let targets:Vec<(u8,u16)>=[5u8,6].into_iter().filter_map(|op|origin66_target(es,&safe,bd,inc,op).map(|i|es[i].m).filter(|&m|m!=inc).map(|m|(op,m))).collect();
+                    let pair_ok=targets.len()==2&&es.iter().any(|e|e.m==inc&&e.n>0&&{let(l,u)=k52_bound(bd,e.m);l!=u});
+                    json!({"type":"prefix87_mid","k":k,"history":q.history,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"bounds":bd,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"incumbent":inc,"targets":targets,"geometry":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some((e.m,g[e.m as usize]))).collect::<Vec<_>>(),"logical":ev.calls,"physical":ev.physical,"pair_ok":pair_ok,"paths":paths,"steps":steps})
+                    })}else{None};
                     if native89{
                         let d=d89.unwrap();assert!(es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==d.m));
-                        trace87.push(snap);decisions89.push(json!({"k":k,"native":true,"move":d.m,"go":d.go!=0,"gain":d.gain,"margin":d.margin,"fallback":0}));
+                        if let Some(snap)=snap{trace87.push(snap)}decisions89.push(json!({"k":k,"native":true,"move":d.m,"go":d.go!=0,"gain":d.gain,"margin":d.margin,"fallback":0}));
                         if d.go==0{chosen87=Some(d.m);break}
                     }else{
-                    emit_stdout_json_value(&snap);trace87.push(snap);
+                    let snap=snap.expect("fallback snapshot");emit_stdout_json_value(&snap);trace87.push(snap);
                     let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing prefix87 choice".into())};
                     #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Prefix87Choice{cmd:String,go:bool,#[serde(rename="move")]m:u16}
                     let x:Prefix87Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
@@ -869,6 +874,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                 steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
             }
             stop87=chosen87;out["cap"]=json!(steps.len());out["prefix87"]=json!({"trace":trace87,"chosen":stop87});
+            if q.compact90{out["prefix87"]["paths"]=json!(paths);}
             if let Some(seed)=q.geom89_seed{out["geom89"]=json!({"source":geom89::SOURCE_SHA,"seed":seed,"decisions":decisions89});}
         }else{
         for _ in 0..4{
@@ -1015,13 +1021,14 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         let fallback=pf::replace(m,&votes,bd,7);let chosen=stop87.unwrap_or_else(||if k66||k70||k72||k75||k76||matches!(mode,1|3|4){origin65_read(es,&safe,bd,fallback)}else{fallback});
         let mut pi=0;for i in 1..es.len(){if es[i].prior>es[pi].prior{pi=i}}
         assert_eq!(ev.calls,1+steps.len() as u32-terminal);assert_eq!(ev.calls,ev.physical+ev.hits.len() as u32);
-        out["partial"]=part;out["move"]=json!(chosen);out["original_move"]=json!(m);out["replacement"]=json!(fallback!=m);
+        if !q.compact90{out["partial"]=part;}out["move"]=json!(chosen);out["original_move"]=json!(m);out["replacement"]=json!(fallback!=m);
         out["nn"]=json!(ev.calls);out["visits"]=json!(steps.len());out["terminal_leaves"]=json!(terminal);out["votes"]=json!(votes);out["distance"]=json!(distance(es));out["prior_best"]=json!(es[pi].m);out["kind"]=json!("CAP");out["proof"]=json!("UNRESOLVED");
-        out["allocation65"]=json!({"mode":mode,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"steps":steps,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"fallback":fallback,"chosen":chosen});
+        if !q.compact90{out["allocation65"]=json!({"mode":mode,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"steps":steps,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"fallback":fallback,"chosen":chosen});}
         out["cache_receipt"]=json!({"logical":ev.calls,"physical":ev.physical,"hits":ev.hits.len(),"hit_indices":ev.hits,"keys":ev.keys,"root_logical":ev.calls,"root_physical":ev.physical});
         out["physical_nn"]=json!(ev.physical);
     }
     if out.get("cache_receipt").is_none(){out["physical_nn"]=json!(0);out["cache_receipt"]=json!({"logical":0,"physical":0,"hits":0,"hit_indices":[],"keys":[],"root_logical":0,"root_physical":0});}
+    if q.compact90{out.as_object_mut().unwrap().remove("partial");out["compact90"]=json!(true);}
     out["whole_ns"]=json!(started.elapsed().as_nanos() as u64);Ok(out)
 }
 pub(super) fn origin65(line:&str)->Value{origin65_inner(line).unwrap_or_else(|e|json!({"error":e}))}
