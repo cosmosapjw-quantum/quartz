@@ -1,0 +1,90 @@
+{
+  "arms": {
+    "Q96": {
+      "Bcpu_ns": 9825048916,
+      "Bmoves": 460,
+      "Bnn": 43859,
+      "Bwall_ns": 9728702763,
+      "Qcpu_ns": 6959155168,
+      "Qmoves": 458,
+      "Qnn": 27260,
+      "Qwall_ns": 6846258112,
+      "draws": 1,
+      "games": 32,
+      "losses": 17,
+      "moves": 918,
+      "score2": 29,
+      "wins": 14
+    },
+    "TARGET": {
+      "Bcpu_ns": 8906885817,
+      "Bmoves": 442,
+      "Bnn": 41988,
+      "Bwall_ns": 8810570419,
+      "Qcpu_ns": 6868538001,
+      "Qmoves": 439,
+      "Qnn": 27626,
+      "Qwall_ns": 6743820205,
+      "draws": 1,
+      "games": 32,
+      "losses": 18,
+      "moves": 881,
+      "score2": 27,
+      "target_compared": 29,
+      "target_events": 29,
+      "target_extra": 348,
+      "target_switch": 13,
+      "wins": 13
+    }
+  },
+  "counts": {
+    "episodes": 32,
+    "games": 64,
+    "moves": 1799,
+    "nn": 140733,
+    "target_compared": 29,
+    "target_events": 29,
+    "target_extra": 348,
+    "target_switch": 13
+  },
+  "lock_sha256": "7623586bf9e5af7ecdd9d34e55e8191376e2811ecc1c8efde8431c9911fe8f1e",
+  "metrics": {
+    "Q96": {
+      "b_nn_move": 95.34565217391304,
+      "q_cpu_ms_game": 217.473599,
+      "q_nn_game": 851.875,
+      "q_nn_move": 59.519650655021834,
+      "q_wall_ms_game": 213.945566,
+      "score": 0.453125,
+      "within_game_call_ratio": 0.6242513349896269
+    },
+    "TARGET": {
+      "b_nn_move": 94.99547511312217,
+      "q_cpu_ms_game": 214.64181253125,
+      "q_nn_game": 863.3125,
+      "q_nn_move": 62.92938496583144,
+      "q_wall_ms_game": 210.74438140625,
+      "score": 0.421875,
+      "within_game_call_ratio": 0.6624461311540797
+    }
+  },
+  "paired_ci95": [
+    -0.09375,
+    0.0
+  ],
+  "paired_score_delta": -0.03125,
+  "proof": {
+    "common": 307,
+    "edges": 247817,
+    "proof_queries": 623135,
+    "proof_receipts": 759,
+    "rapfi_children": 58,
+    "rapfi_events": 29,
+    "rapfi_local_nn": 348,
+    "rapfi_switch": 13,
+    "votes": 1410,
+    "wave_receipts": 1410,
+    "waves": 16264
+  },
+  "scope": "16 fresh families; same Rapfi B128 opponent separately; targeted 5-visit probes vs Q96, not adaptive Bayesian transfer"
+}
