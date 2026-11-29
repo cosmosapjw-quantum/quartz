@@ -10,6 +10,8 @@ mod geometry7;
 mod frontier75;
 #[path="evolve_native76.rs"]
 mod evolve_native76;
+#[path="geom89.rs"]
+mod geom89;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,#[serde(default)]trace:bool,#[serde(default)]atlas:bool,#[serde(default)]mask:Option<u8>,#[serde(default)]cache:bool,#[serde(default)]table:Option<[u8;4]>,#[serde(default)]voc:Option<Voc56>,#[serde(default)]early:Option<Early57>,#[serde(default)]stop60:Option<[bool;16]>,#[serde(default)]extend61:Option<[bool;5]>,#[serde(default)]table63:Option<[u8;6]>,#[serde(default)]table64:Option<[u8;6]>,#[serde(default)]history_encoding:bool}
@@ -790,7 +792,7 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Origin70Choice{cmd:String,op:u8}
@@ -803,6 +805,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
     let k76=q.cmd=="research_gomoku7_origin76";let k75=q.cmd=="research_gomoku7_origin75";let k66=q.cmd=="research_gomoku7_origin66";let k72=q.cmd=="research_gomoku7_origin72";let k70=q.cmd=="research_gomoku7_origin70";let mut mode=q.allocation;
     if !q.quartz||!q.cache||(if k76{q.cap!=16||q.allocation!=3}else if k72||k75{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
     if q.prefix87&&(!k76||!q.history_encoding){return Err("prefix87 requires history-aware origin76".into())}
+    if q.geom89_seed.is_some()&&(!q.prefix87||!q.history_encoding||!k76||!matches!(q.geom89_seed,Some(101|41|211))){return Err("invalid geom89 request".into())}
     let started=Instant::now();let b=parse_history(&q.history,7)?;
     let p=1-2*(q.history.len()%2) as i8;let ob=oriented(&b,if p==1{1}else{2});
     let mut a=0;let mut bb=0;for(m,&x) in b.iter().enumerate(){if x==1{a|=1u64<<m}else if x==2{bb|=1u64<<m}}
@@ -827,7 +830,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         if q.prefix87{
             let mask=root.edges.as_ref().unwrap().iter().zip(&safe).filter(|(_,ok)|**ok).fold(0u64,|v,(e,_)|v|1u64<<e.m);
             let(own,opp)=if p==1{(a,bb)}else{(bb,a)};let g=geometry7::geometry(own,opp,mask);
-            let mut trace87=Vec::new();let mut chosen87=None;
+            let mut trace87=Vec::new();let mut chosen87=None;let mut decisions89=Vec::new();
             for k in 0..=4{
                 if matches!(k,0|1|2|4){
                     let es=root.edges.as_ref().unwrap();
@@ -839,12 +842,26 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                     let targets:Vec<(u8,u16)>=[5u8,6].into_iter().filter_map(|op|origin66_target(es,&safe,bd,inc,op).map(|i|es[i].m).filter(|&m|m!=inc).map(|m|(op,m))).collect();
                     let pair_ok=targets.len()==2&&es.iter().any(|e|e.m==inc&&e.n>0&&{let(l,u)=k52_bound(bd,e.m);l!=u});
                     let snap=json!({"type":"prefix87_mid","k":k,"history":q.history,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"bounds":bd,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"incumbent":inc,"targets":targets,"geometry":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some((e.m,g[e.m as usize]))).collect::<Vec<_>>(),"logical":ev.calls,"physical":ev.physical,"pair_ok":pair_ok,"paths":paths,"steps":steps});
+                    let mut native89=false;let mut d89=None;
+                    if let Some(seed)=q.geom89_seed{
+                        let mut cells=[geom89::Cell::default();49];
+                        for (i,e) in es.iter().enumerate(){let(l,u)=k52_bound(bd,e.m);let mut gg=[0;6];gg.copy_from_slice(&g[e.m as usize][..6]);cells[i]=geom89::Cell{m:e.m,safe:u16::from(safe[i]),n:e.n,w:e.w,p:e.prior,l,u,g:gg};}
+                        let d=geom89::decide(&cells[..es.len()],q.history.len(),k,seed,inc);
+                        native89=d.fallback==0;d89=Some(d);
+                    }
+                    if native89{
+                        let d=d89.unwrap();assert!(es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==d.m));
+                        trace87.push(snap);decisions89.push(json!({"k":k,"native":true,"move":d.m,"go":d.go!=0,"gain":d.gain,"margin":d.margin,"fallback":0}));
+                        if d.go==0{chosen87=Some(d.m);break}
+                    }else{
                     emit_stdout_json_value(&snap);trace87.push(snap);
                     let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing prefix87 choice".into())};
                     #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Prefix87Choice{cmd:String,go:bool,#[serde(rename="move")]m:u16}
                     let x:Prefix87Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
                     if x.cmd!="prefix87_choice"||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==x.m)||(k==4&&x.go){return Err("invalid prefix87 choice".into())}
+                    if let Some(d)=d89{decisions89.push(json!({"k":k,"native":false,"move":x.m,"go":x.go,"gain":d.gain,"margin":d.margin,"fallback":d.fallback}));}
                     if !x.go{chosen87=Some(x.m);break}
+                    }
                 }
                 let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,3);let e=&mut es[i];
                 let child=e.child.get_or_insert_with(||Box::new(Node::child(a,bb,p,e.m,&root.recent)));
@@ -852,6 +869,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                 steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
             }
             stop87=chosen87;out["cap"]=json!(steps.len());out["prefix87"]=json!({"trace":trace87,"chosen":stop87});
+            if let Some(seed)=q.geom89_seed{out["geom89"]=json!({"source":geom89::SOURCE_SHA,"seed":seed,"decisions":decisions89});}
         }else{
         for _ in 0..4{
             let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,if k66||k70||k72||k75||k76{3}else{q.allocation});let e=&mut es[i];
