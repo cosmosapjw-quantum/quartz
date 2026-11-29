@@ -1,0 +1,78 @@
+{
+  "arms": {
+    "Q128": {
+      "Bcpu_ns": 2893254877,
+      "Bmoves": 186,
+      "Bnn": 16235,
+      "Bwall_ns": 2835526277,
+      "Qcpu_ns": 2596397058,
+      "Qmoves": 186,
+      "Qnn": 13083,
+      "Qwall_ns": 2552538926,
+      "draws": 0,
+      "games": 16,
+      "losses": 8,
+      "moves": 372,
+      "score2": 16,
+      "wins": 8
+    },
+    "Q96": {
+      "Bcpu_ns": 3172677928,
+      "Bmoves": 202,
+      "Bnn": 17101,
+      "Bwall_ns": 3121668997,
+      "Qcpu_ns": 2416331916,
+      "Qmoves": 203,
+      "Qnn": 10935,
+      "Qwall_ns": 2361001091,
+      "draws": 0,
+      "games": 16,
+      "losses": 7,
+      "moves": 405,
+      "score2": 18,
+      "wins": 9
+    }
+  },
+  "counts": {
+    "episodes": 16,
+    "games": 32,
+    "moves": 777,
+    "nn": 57354
+  },
+  "lock_sha256": "192a10ed2c8a6fdc80aa565bcd380c4f45ced551dc56e56d33194a3c5a1e51cd",
+  "metrics": {
+    "Q128": {
+      "b_nn_move": 87.28494623655914,
+      "q_cpu_ms_game": 162.274816125,
+      "q_nn_game": 817.6875,
+      "q_nn_move": 70.33870967741936,
+      "q_wall_ms_game": 159.533682875,
+      "score": 0.5,
+      "within_game_call_ratio": 0.8058515552817986
+    },
+    "Q96": {
+      "b_nn_move": 84.65841584158416,
+      "q_cpu_ms_game": 151.02074475,
+      "q_nn_game": 683.4375,
+      "q_nn_move": 53.86699507389162,
+      "q_wall_ms_game": 147.5625681875,
+      "score": 0.5625,
+      "within_game_call_ratio": 0.6362863578110115
+    }
+  },
+  "paired_ci95": [
+    0.0,
+    0.1875
+  ],
+  "paired_score_delta": 0.0625,
+  "proof": {
+    "common": 166,
+    "edges": 117125,
+    "proof_queries": 358042,
+    "proof_receipts": 318,
+    "votes": 562,
+    "wave_receipts": 562,
+    "waves": 6811
+  },
+  "scope": "8 family pilot; same Rapfi B128 opponent separately; not adaptive transfer"
+}
