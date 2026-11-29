@@ -1,0 +1,154 @@
+{
+  "archive": {
+    "name": "mathharness-general-3.1.0(2).zip",
+    "local_path": "/workspace/scratch/1f4b176b6461/harness90_archive/mathharness-general-3.1.0.zip",
+    "library_file_id": "libfile_9660f6b2535481918123615bb2b33b96",
+    "file_id": "file_00000000126c8211aff9524dc581cd2a",
+    "bytes": 308596,
+    "sha256": "937ddfd13e860162e6bf454d0b3178c64d34a59de5c0d1df98dc513020f678ee"
+  },
+  "original_ga_sha256": "623b439d50d2a44e6b44c2c7616469d5ed62d7ff699896afe9b9b42b04d2b061",
+  "extracted_ga_sha256": "671884ede64dfe3bc883deaba9186692e0211e84ac0f781085febad3fa0a26c1",
+  "tests": [
+    {
+      "command": "python3 -m mathharness_general selftest",
+      "exit": 0,
+      "checks": 33,
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -m mathharness_general selftest3",
+      "exit": 0,
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -m mathharness_general protected-verify",
+      "exit": 0,
+      "checked": 53,
+      "result": "PASS"
+    },
+    {
+      "command": "original-vs-extracted operators, 10000 seeds * 3 functions",
+      "exit": 0,
+      "calls": 30000,
+      "result": "PASS"
+    }
+  ],
+  "cumulative": {
+    "roots": 1282,
+    "families": 330,
+    "native_labels": 108066,
+    "native_parents": 100,
+    "new89_roots": 129,
+    "weights": {
+      "CLIP": {
+        "families": 330,
+        "mean": -0.011003171803871541,
+        "multiplicity": 6,
+        "shrunk": -0.01074274170200476
+      },
+      "DUAL": {
+        "families": 330,
+        "mean": 0.0010582003646568124,
+        "multiplicity": 8,
+        "shrunk": 0.0010331542021797281
+      },
+      "FISH": {
+        "families": 330,
+        "mean": 0.03794048773700438,
+        "multiplicity": 17,
+        "shrunk": 0.037042488027252796
+      },
+      "FOCUS": {
+        "families": 330,
+        "mean": -0.004510425397717239,
+        "multiplicity": 7,
+        "shrunk": -0.004403669767002038
+      },
+      "FRONT": {
+        "families": 330,
+        "mean": -0.006786763899424052,
+        "multiplicity": 7,
+        "shrunk": -0.006626130434348927
+      },
+      "GAP": {
+        "families": 330,
+        "mean": 0.003928123596387402,
+        "multiplicity": 9,
+        "shrunk": 0.0038351502568279364
+      },
+      "GEOM": {
+        "families": 330,
+        "mean": -0.016141606879666134,
+        "multiplicity": 6,
+        "shrunk": -0.01575955701269179
+      },
+      "JSD": {
+        "families": 330,
+        "mean": -0.0022368430615469195,
+        "multiplicity": 8,
+        "shrunk": -0.002183900030504389
+      },
+      "LATE": {
+        "families": 330,
+        "mean": -0.006889688840015198,
+        "multiplicity": 7,
+        "shrunk": -0.006726619281671643
+      },
+      "NOVEL": {
+        "families": 330,
+        "mean": 0.0027468102028594898,
+        "multiplicity": 8,
+        "shrunk": 0.0026817969436202117
+      },
+      "PREC": {
+        "families": 330,
+        "mean": -0.004102033744053535,
+        "multiplicity": 7,
+        "shrunk": -0.0040049441879812615
+      },
+      "PRIOR": {
+        "families": 330,
+        "mean": 0.008838150550442497,
+        "multiplicity": 10,
+        "shrunk": 0.00862896355516575
+      },
+      "RESID": {
+        "families": 330,
+        "mean": -0.0021649313190517643,
+        "multiplicity": 8,
+        "shrunk": -0.0021136903410860423
+      },
+      "RETAIN": {
+        "families": 330,
+        "mean": 0.06331804771821492,
+        "multiplicity": 28,
+        "shrunk": 0.06181939570121576
+      },
+      "SHRINK": {
+        "families": 330,
+        "mean": -0.01375472044524548,
+        "multiplicity": 6,
+        "shrunk": -0.013429164931748545
+      },
+      "SUSC": {
+        "families": 330,
+        "mean": 0.014366691071270657,
+        "multiplicity": 11,
+        "shrunk": 0.014026651045915139
+      },
+      "VOTE": {
+        "families": 330,
+        "mean": 0.012574726758722603,
+        "multiplicity": 10,
+        "shrunk": 0.012277100089877098
+      }
+    }
+  },
+  "skill_context_used": [
+    "physmath-research-loop 1.3.0 R2/R4 THEORY_LOOP.md and POLICY_INTEGRATION.md",
+    "openai-library 0.1.75 SKILL.md and references/materialization.md"
+  ],
+  "remote_modified": false
+}
