@@ -1,0 +1,50 @@
+{
+  "cycle": "origin81",
+  "nodes": {
+    "C01-C04": {
+      "evidence": "PLAN81.json; GA81.json",
+      "state": "executed"
+    },
+    "C05-C06": {
+      "evidence": "policy81.py; collect81.py; RED81.log; GREEN81.log; SMOKE_LOCK.json",
+      "state": "executed"
+    },
+    "C07": {
+      "evidence": "TRAIN_LOCK.json; CAL_LOCK.json; MODEL81.json",
+      "state": "executed"
+    },
+    "C08": {
+      "evidence": "TEST_LOCK.json; ARENA_LOCK.json; STATS81.json; A1_PLAN81.json; RAPFI_PLAN81.json",
+      "state": "executed"
+    },
+    "C09": {
+      "evidence": "AUDIT81.json; RAPFI_SUMMARY81.json; A1_ORIGINAL_SUMMARY81.json; A1_SCOPE_REPAIR81.md",
+      "state": "executed"
+    },
+    "C10": {
+      "evidence": "REPORT81.md; DRIFT81.md; NEXT81.md",
+      "state": "executed"
+    },
+    "O82-priced-advantage": {
+      "depends_on": [
+        "C09",
+        "C10"
+      ],
+      "state": "proposed"
+    },
+    "R01-R10": {
+      "evidence": "stages/R01.md..R10.md; THEORY81.log",
+      "state": "executed"
+    },
+    "Rapfi-adaptive": {
+      "note": "fixed targeted probe executed; negative score delta; retention and calibration pending",
+      "state": "unresolved"
+    },
+    "exact-A1-P2": {
+      "note": "source A1 vs original AZ96 executed; missing historical manifest; mixed-path encoding mismatch; effective-budget gate outstanding",
+      "state": "unresolved"
+    }
+  },
+  "parent": "3c751644a54a6d3de20e66feaf808028fdcb37ee",
+  "status": "BAYES_DECISION_CONVERSION_EXECUTED_NO_ADAPTIVE_PROMOTION"
+}
