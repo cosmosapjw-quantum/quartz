@@ -1,0 +1,2145 @@
+{
+  "assets": [
+    {
+      "bytes": 1807152,
+      "name": "Rapfi_executable",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+      "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+    },
+    {
+      "bytes": 6709,
+      "name": "Rapfi_config",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml",
+      "sha256": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c"
+    },
+    {
+      "bytes": 23204,
+      "name": "Rapfi_classical_model",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin",
+      "sha256": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015"
+    },
+    {
+      "bytes": 10030398,
+      "name": "Rapfi_NNUE_freestyle",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4",
+      "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+    }
+  ],
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin88_rescue_run_20261129/mcts_rapfi88",
+  "binary_sha256": "c87bba4b43554c7506e83adb5a54445373f0b9b1c772dfc777860f461364d2f5",
+  "bridge": "/home/cosmosapjw/quantum/research/rapfi_250615_quartz_bridge_build_20261125/pbrain-rapfi",
+  "bridge_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+  "hedge": [
+    96,
+    96,
+    96,
+    96,
+    64,
+    64,
+    64,
+    64
+  ],
+  "jobs": [
+    {
+      "arm_order": [
+        "ADAPT",
+        "HEDGE",
+        "SELECT",
+        "Q96",
+        "Q64",
+        "Q80"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "707a542b3ea53ff332533b3d331a767eb2315b9d792be8b210761b44c4473f7f",
+      "id": 0,
+      "opening": [
+        140,
+        123,
+        124,
+        157,
+        139,
+        170
+      ],
+      "seed": 7934836993016458691,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "HEDGE",
+        "Q64",
+        "Q96",
+        "Q80",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "c765aef00d1a07ca3809b1830a337c2221196c54fa79c0ac5cc03fc510da4cbe",
+      "id": 1,
+      "opening": [
+        114,
+        131,
+        116,
+        147,
+        117,
+        128
+      ],
+      "seed": 2113601599623403249,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "ADAPT",
+        "Q80",
+        "Q96",
+        "SELECT",
+        "HEDGE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "585450e31860850f5ca49c70524bf7d1f5f05bdb6861a15f861e75c7f4aaa599",
+      "id": 2,
+      "opening": [
+        112,
+        67,
+        108,
+        111,
+        48,
+        52
+      ],
+      "seed": 2735748393981845422,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q64",
+        "ADAPT",
+        "HEDGE",
+        "Q80",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "e43f61ad0f3d6d000c62deb79065a8caadd01124cfe85a63de67c0e23176f32c",
+      "id": 3,
+      "opening": [
+        158,
+        160,
+        144,
+        146,
+        190,
+        175
+      ],
+      "seed": 7563613001480372277,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "ADAPT",
+        "Q64",
+        "SELECT",
+        "HEDGE",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "fafb5c9179be7b90a5d0299cdf5a59687db450f923331e698a440eb8b35e459a",
+      "id": 4,
+      "opening": [
+        130,
+        158,
+        175,
+        147,
+        174,
+        128
+      ],
+      "seed": 3046262103990904832,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "ADAPT",
+        "HEDGE",
+        "Q64",
+        "Q80",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "2bea67168de1edc63b174d2fc0d2182acfba57a1362f650273f4bf55bde826fb",
+      "id": 5,
+      "opening": [
+        117,
+        113,
+        102,
+        70,
+        87,
+        83
+      ],
+      "seed": 2280828834006901960,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "HEDGE",
+        "SELECT",
+        "Q96",
+        "Q64",
+        "Q80"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "9afc4e7c50c188a73181d64a5a9c93f2e011422d871b2b0b4de7f24c5bc4ceb8",
+      "id": 6,
+      "opening": [
+        98,
+        41,
+        82,
+        101,
+        85,
+        55
+      ],
+      "seed": 4413097883430372796,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "ADAPT",
+        "Q96",
+        "Q64",
+        "Q80",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "c87e86f36b1285e9eceedd2c6b0d76044d4ca753573b24559b724b730462fe59",
+      "id": 7,
+      "opening": [
+        98,
+        112,
+        156,
+        158,
+        128,
+        114
+      ],
+      "seed": 4495554307771477317,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "Q96",
+        "Q80",
+        "ADAPT",
+        "SELECT",
+        "Q64"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "de2d5508399b70ba5214e4692be9cdb92d72cae68455143e550286432a427a77",
+      "id": 8,
+      "opening": [
+        97,
+        129,
+        130,
+        69,
+        114,
+        112
+      ],
+      "seed": 1806910425753212164,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "Q64",
+        "Q96",
+        "ADAPT",
+        "HEDGE",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "878caf769305b8352729e32eb66c8ab482086c135d21c633497b7d41e2a5db6d",
+      "id": 9,
+      "opening": [
+        92,
+        93,
+        137,
+        126,
+        122,
+        94
+      ],
+      "seed": 8481845731731632311,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q96",
+        "HEDGE",
+        "ADAPT",
+        "Q80",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "50e40d474d72be36d8f1b7bcbe0418f9d4d5a4907b83a6861cf0adc71bb34eea",
+      "id": 10,
+      "opening": [
+        83,
+        115,
+        116,
+        99,
+        101,
+        86
+      ],
+      "seed": 7243295580878793212,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "Q80",
+        "SELECT",
+        "HEDGE",
+        "Q96",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "7f2b5b6785f166e618a697cafc7614ee426f15bb3d547aa8232ec4adc3f26be6",
+      "id": 11,
+      "opening": [
+        128,
+        70,
+        86,
+        97,
+        100,
+        67
+      ],
+      "seed": 8257342218987528255,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "HEDGE",
+        "Q64",
+        "SELECT",
+        "Q96",
+        "Q80"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "5252fbc081a978a6d5f5d4a76347218b4dc97ba5340e84ab0b13568e66eb0582",
+      "id": 12,
+      "opening": [
+        62,
+        92,
+        79,
+        51,
+        93,
+        33
+      ],
+      "seed": 2129884073850023148,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q64",
+        "ADAPT",
+        "SELECT",
+        "Q80",
+        "HEDGE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "5b8e3bfc514059046b42dab0f0b4de6efd42679c238f0cabe6bb5213db7b157c",
+      "id": 13,
+      "opening": [
+        77,
+        94,
+        81,
+        125,
+        62,
+        92
+      ],
+      "seed": 2815127100215409336,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "Q96",
+        "HEDGE",
+        "SELECT",
+        "Q64",
+        "ADAPT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "0a4a1ea685edf24d3e702c0719f4901975ee2a3b600b5b791a65d6ab37655ab4",
+      "id": 14,
+      "opening": [
+        111,
+        113,
+        126,
+        98,
+        95,
+        140
+      ],
+      "seed": 5788787786588355253,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "SELECT",
+        "Q80",
+        "HEDGE",
+        "ADAPT",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "dec21898a278969971905cd2d7379c72b5d0b24e0ca5083f0e80e1aa684fc9bd",
+      "id": 15,
+      "opening": [
+        156,
+        98,
+        96,
+        144,
+        145,
+        160
+      ],
+      "seed": 8370378182821618640,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q64",
+        "HEDGE",
+        "SELECT",
+        "ADAPT",
+        "Q80"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "f87b39b61801948e9be5c252ccd1d03d69939323c0c382344f1ba4e665a6fbd3",
+      "id": 16,
+      "opening": [
+        78,
+        80,
+        124,
+        123,
+        110,
+        64
+      ],
+      "seed": 34364488851578617,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "HEDGE",
+        "ADAPT",
+        "SELECT",
+        "Q80",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "059cdb00b01d9dabb2e304a9d85f7a63403795a84cc05c9254678af9587396f4",
+      "id": 17,
+      "opening": [
+        137,
+        109,
+        156,
+        111,
+        94,
+        140
+      ],
+      "seed": 2305069252506491424,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "ADAPT",
+        "SELECT",
+        "Q64",
+        "HEDGE",
+        "Q80"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "5e45e949925785a0fbc8c2dff3735a3b31040456092d64b41a4ac6b4d6466521",
+      "id": 18,
+      "opening": [
+        127,
+        110,
+        65,
+        64,
+        63,
+        79
+      ],
+      "seed": 5443765420744343016,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "ADAPT",
+        "Q80",
+        "Q96",
+        "SELECT",
+        "Q64"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "d8eb12e9e6968ec8f6b908ccfe37082c1a147d3d67c0c291de032bf479e910d4",
+      "id": 19,
+      "opening": [
+        127,
+        84,
+        141,
+        126,
+        130,
+        142
+      ],
+      "seed": 7317610351753969810,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "ADAPT",
+        "Q64",
+        "HEDGE",
+        "Q96",
+        "Q80"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "a8b61672cad70414a9a544037aca0d634182838939e5e535d2f938009ccf4cbf",
+      "id": 20,
+      "opening": [
+        130,
+        161,
+        175,
+        115,
+        176,
+        128
+      ],
+      "seed": 5960075915016739086,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "Q64",
+        "ADAPT",
+        "SELECT",
+        "HEDGE",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "6a2da936e44430cbb5a80403fff6e60d1def0407bbd34a1da2fc0f65fe825b8f",
+      "id": 21,
+      "opening": [
+        124,
+        185,
+        126,
+        154,
+        171,
+        137
+      ],
+      "seed": 6083492179374584616,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q64",
+        "ADAPT",
+        "SELECT",
+        "Q80",
+        "HEDGE"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "e1cffaac460b3d93ab48576ed7c0abd4f383183b5f1f14672ceeb4081a9bd715",
+      "id": 22,
+      "opening": [
+        64,
+        51,
+        65,
+        110,
+        81,
+        62
+      ],
+      "seed": 2444627767155704930,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "Q96",
+        "SELECT",
+        "Q80",
+        "ADAPT",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "f266028a075256ba83e7521980b4590c8006c3ff7ca6c90f58de0417a72322fd",
+      "id": 23,
+      "opening": [
+        112,
+        96,
+        127,
+        95,
+        80,
+        82
+      ],
+      "seed": 9004129683254591545,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "Q96",
+        "Q80",
+        "Q64",
+        "HEDGE",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "3f87902d18829e7d2776a0c78dc4dc3bebfdf55961cf3b6eb59118f393e55687",
+      "id": 24,
+      "opening": [
+        143,
+        97,
+        125,
+        109,
+        124,
+        94
+      ],
+      "seed": 9199190583684806120,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "HEDGE",
+        "ADAPT",
+        "Q64",
+        "SELECT",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "2901e898f12e3219cefd4f2f5aeea9a9dbef82188c4292dc4798a2b6a4b6a858",
+      "id": 25,
+      "opening": [
+        81,
+        52,
+        95,
+        48,
+        34,
+        33
+      ],
+      "seed": 6651898774377045688,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "ADAPT",
+        "SELECT",
+        "Q80",
+        "HEDGE",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "a95eed53160f33bcb50ec9e44c95582724e406b8c096da46c76286951a3253eb",
+      "id": 26,
+      "opening": [
+        172,
+        187,
+        143,
+        126,
+        186,
+        140
+      ],
+      "seed": 8596752913270042287,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "HEDGE",
+        "Q96",
+        "SELECT",
+        "Q80",
+        "ADAPT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "4bfded7a6ff2fa2465f122868c2c0daadb838f072ed46b136f51bc14f8a0ceee",
+      "id": 27,
+      "opening": [
+        108,
+        112,
+        153,
+        141,
+        171,
+        169
+      ],
+      "seed": 1376829590170514885,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "Q80",
+        "SELECT",
+        "Q96",
+        "ADAPT",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "cb66afa515561f60f2785d2cdac7f46b169b7fe682c7381648bd0c265fbe9907",
+      "id": 28,
+      "opening": [
+        172,
+        128,
+        146,
+        173,
+        159,
+        176
+      ],
+      "seed": 5473560495277212529,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "Q96",
+        "ADAPT",
+        "Q64",
+        "HEDGE",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "1cb0d89ce4e6189812d6dcf7528943a4cf9cd5d48d05712a6a85a547efb4f5fd",
+      "id": 29,
+      "opening": [
+        96,
+        53,
+        82,
+        51,
+        80,
+        99
+      ],
+      "seed": 5936598941416985097,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "HEDGE",
+        "ADAPT",
+        "Q80",
+        "SELECT",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "9f5cbb1ffc73d397747828d1732b7e7ec51d1564bbf6610362619204743d1065",
+      "id": 30,
+      "opening": [
+        109,
+        112,
+        67,
+        63,
+        127,
+        82
+      ],
+      "seed": 5574832011128666140,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "SELECT",
+        "Q96",
+        "ADAPT",
+        "Q64",
+        "HEDGE"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "a5a0188c734e1acdf00baa39dae04aada8c93e04eab24651b8cc6a862bacf3f1",
+      "id": 31,
+      "opening": [
+        72,
+        54,
+        69,
+        68,
+        40,
+        41
+      ],
+      "seed": 8592893724828421749,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "Q80",
+        "SELECT",
+        "ADAPT",
+        "HEDGE",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "0ffc01ae810e14ee3b0948a24d1194dc0694bd914a5e67fa98382b5f04da11f7",
+      "id": 32,
+      "opening": [
+        79,
+        64,
+        52,
+        65,
+        95,
+        97
+      ],
+      "seed": 2539786963153379814,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "Q80",
+        "ADAPT",
+        "Q64",
+        "Q96",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "fd54fdf113a3dc3a0e595068e269e3b832e3edd5094215fa1cb0655eb5ece528",
+      "id": 33,
+      "opening": [
+        130,
+        113,
+        131,
+        128,
+        144,
+        100
+      ],
+      "seed": 1912980102223559456,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "HEDGE",
+        "Q64",
+        "SELECT",
+        "ADAPT",
+        "Q80"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "87a805da25009395b1d820b80d89098e7745493ce90112912e483189854dc342",
+      "id": 34,
+      "opening": [
+        115,
+        113,
+        173,
+        175,
+        116,
+        117
+      ],
+      "seed": 4068494469141787680,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q64",
+        "Q80",
+        "HEDGE",
+        "ADAPT",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "c46e8cbaee4c564fa6811e33a4bfc4a3ba63682f4b63168d236cb6db7f84e467",
+      "id": 35,
+      "opening": [
+        155,
+        158,
+        110,
+        174,
+        171,
+        156
+      ],
+      "seed": 5341442010286678083,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "HEDGE",
+        "Q64",
+        "SELECT",
+        "Q80",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "8769680495616eea96662d54fb9647e7f05a3707ee618375ef14f1ab3e828b58",
+      "id": 36,
+      "opening": [
+        128,
+        132,
+        115,
+        100,
+        116,
+        101
+      ],
+      "seed": 312598228578054290,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "SELECT",
+        "Q80",
+        "Q64",
+        "HEDGE",
+        "ADAPT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "8f3a832c1631017a75a609f67316b21f9abb1ef9b9181d2a14b84b42b160ceba",
+      "id": 37,
+      "opening": [
+        125,
+        137,
+        139,
+        167,
+        108,
+        126
+      ],
+      "seed": 3061498525125214057,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q64",
+        "HEDGE",
+        "ADAPT",
+        "Q80",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "182ae57f4d6bb17b0c1f9dfb73a2c9ddde151aed84f733c2a0c532919b35b2ec",
+      "id": 38,
+      "opening": [
+        98,
+        97,
+        96,
+        67,
+        54,
+        81
+      ],
+      "seed": 8669485241615598590,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "Q80",
+        "Q64",
+        "HEDGE",
+        "SELECT",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "8fd2964918ab1bf2f9f4fd3ce240af4d9147c698f3e598bf5c1af64a136bf5b0",
+      "id": 39,
+      "opening": [
+        81,
+        83,
+        67,
+        82,
+        97,
+        68
+      ],
+      "seed": 1617827437518220525,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q64",
+        "Q80",
+        "ADAPT",
+        "Q96",
+        "HEDGE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "b8697eb47c24d4045b7d9139a9bae10fa794060f199abdf13f6f09560b9d884b",
+      "id": 40,
+      "opening": [
+        101,
+        116,
+        100,
+        143,
+        127,
+        113
+      ],
+      "seed": 305754788716337430,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "Q96",
+        "HEDGE",
+        "ADAPT",
+        "SELECT",
+        "Q64"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "f4015d55e53920f9b950bad9dcfb81a9449fe100e0f7721678107d6fb1217126",
+      "id": 41,
+      "opening": [
+        170,
+        113,
+        140,
+        129,
+        128,
+        141
+      ],
+      "seed": 370014361449393263,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "ADAPT",
+        "SELECT",
+        "HEDGE",
+        "Q80",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "86e64f1d1ab9e81efa4b3a255124fc4b619757939fbb5da010dd3904ff192ebf",
+      "id": 42,
+      "opening": [
+        191,
+        175,
+        174,
+        157,
+        129,
+        142
+      ],
+      "seed": 7120485299445069024,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "SELECT",
+        "Q96",
+        "Q64",
+        "HEDGE",
+        "ADAPT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "4d55c34168bbb4539871ab07e664d4c3509d07203f9c07b2c473dee8f5b74747",
+      "id": 43,
+      "opening": [
+        158,
+        174,
+        146,
+        187,
+        191,
+        175
+      ],
+      "seed": 2830921368722595511,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "HEDGE",
+        "SELECT",
+        "ADAPT",
+        "Q80",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "13a7423ff8263bff58941fdb96fccee05781a3fd5361c8bd8bc60dcad4eec0ae",
+      "id": 44,
+      "opening": [
+        184,
+        126,
+        170,
+        154,
+        169,
+        138
+      ],
+      "seed": 7621089417335919939,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "Q64",
+        "SELECT",
+        "HEDGE",
+        "Q96",
+        "Q80"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "e36f5cbd694617ac9dd1feeba1b3363b1a13d8d96bdced0c38c9b2c9e040d6d5",
+      "id": 45,
+      "opening": [
+        102,
+        57,
+        53,
+        113,
+        86,
+        99
+      ],
+      "seed": 6077513726550990669,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "HEDGE",
+        "Q96",
+        "SELECT",
+        "Q80",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "5f2ca03da3ea7cea2152b491034acb6c9cd1af2bf03f0d8288942d5084f922a5",
+      "id": 46,
+      "opening": [
+        127,
+        169,
+        154,
+        123,
+        111,
+        140
+      ],
+      "seed": 1508970142040952398,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "SELECT",
+        "Q64",
+        "HEDGE",
+        "Q96",
+        "ADAPT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "92ce6f1c4b649331113ad4bf2afa4e3d753381ebebb821bbf5787c27900127b1",
+      "id": 47,
+      "opening": [
+        126,
+        160,
+        175,
+        129,
+        186,
+        144
+      ],
+      "seed": 550491576981570681,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "Q80",
+        "Q96",
+        "SELECT",
+        "ADAPT",
+        "HEDGE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "e466c007fd62ba8f833f96a81cd685cf037a514decb46f7898bcac2209452f6a",
+      "id": 48,
+      "opening": [
+        98,
+        82,
+        81,
+        80,
+        127,
+        66
+      ],
+      "seed": 3928937454322536685,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "ADAPT",
+        "Q80",
+        "Q64",
+        "SELECT",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "84c210a74f2118de8aba7932409b6ee34e569a15096ff1daf670072dd2c866d9",
+      "id": 49,
+      "opening": [
+        137,
+        81,
+        108,
+        80,
+        93,
+        139
+      ],
+      "seed": 8071221381450245309,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "ADAPT",
+        "Q64",
+        "Q80",
+        "HEDGE",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "c5bab268ff8858b86eaddfcd94d3f65e08a8ca427bf0c8375a4d08310c05c833",
+      "id": 50,
+      "opening": [
+        155,
+        126,
+        111,
+        108,
+        125,
+        123
+      ],
+      "seed": 2347533251649611005,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "SELECT",
+        "Q96",
+        "Q80",
+        "ADAPT",
+        "HEDGE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "dd7f0f308d7d2040f87739fe9b15d22a3162c83ec14519fc4114b50026d8a3c8",
+      "id": 51,
+      "opening": [
+        65,
+        111,
+        113,
+        96,
+        81,
+        79
+      ],
+      "seed": 598820413233372009,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "HEDGE",
+        "Q80",
+        "Q64",
+        "Q96",
+        "ADAPT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "75b081f1b06c8f093d7492539193646425e1bb0c3a569a1cdf87adf21ca97338",
+      "id": 52,
+      "opening": [
+        102,
+        158,
+        146,
+        160,
+        162,
+        131
+      ],
+      "seed": 8168746498308401922,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "HEDGE",
+        "Q96",
+        "Q80",
+        "ADAPT",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "abe4d231b9e609b8996aa641dccf0d96ac44ad07c1f7ccb06bc36c6f1a8e70df",
+      "id": 53,
+      "opening": [
+        108,
+        157,
+        112,
+        94,
+        142,
+        127
+      ],
+      "seed": 6928429803360248759,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "SELECT",
+        "Q80",
+        "Q64",
+        "HEDGE",
+        "ADAPT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "066c72f65689e2b982d5e44048a92cc1469e522c34baff06b049cc9b01f4ca51",
+      "id": 54,
+      "opening": [
+        141,
+        142,
+        128,
+        188,
+        157,
+        169
+      ],
+      "seed": 3517811490175806990,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q64",
+        "Q80",
+        "Q96",
+        "ADAPT",
+        "HEDGE"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "7ba0ca978d4c11f474ffa6fca5d130c0d7b7ce08643da50af8800d99cab95352",
+      "id": 55,
+      "opening": [
+        155,
+        156,
+        184,
+        124,
+        169,
+        157
+      ],
+      "seed": 4380213669628939607,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "ADAPT",
+        "Q64",
+        "Q80",
+        "Q96",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "be0d6296ce1f50c2a299626158d9f87b91cbbac3891f82cddb6bf0922e542b9c",
+      "id": 56,
+      "opening": [
+        157,
+        123,
+        139,
+        168,
+        155,
+        184
+      ],
+      "seed": 6669078276776852186,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "SELECT",
+        "Q64",
+        "Q96",
+        "HEDGE",
+        "ADAPT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "746a067daf9147268f804caae7fee3a5ad254247baf025df9dde412dcfcc65b0",
+      "id": 57,
+      "opening": [
+        92,
+        51,
+        110,
+        50,
+        78,
+        80
+      ],
+      "seed": 8095814076655548604,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q64",
+        "SELECT",
+        "HEDGE",
+        "Q80",
+        "ADAPT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "384ae535de9642b2096adea669c04e88c2f632de721c965f6bf4da192f4af525",
+      "id": 58,
+      "opening": [
+        50,
+        68,
+        114,
+        83,
+        113,
+        65
+      ],
+      "seed": 3107313361915494825,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q64",
+        "ADAPT",
+        "Q96",
+        "HEDGE",
+        "Q80",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "da14171d9600c498f3753d2aa03ab6e0c524c496b1a36f38e319c5f622db2eb7",
+      "id": 59,
+      "opening": [
+        109,
+        78,
+        52,
+        65,
+        66,
+        111
+      ],
+      "seed": 7316719228325205796,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q80",
+        "ADAPT",
+        "HEDGE",
+        "Q96",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "bb3785c40970d29119311955be19cc919fd7c8b2b0dafe3e832dbc9c53dafb2d",
+      "id": 60,
+      "opening": [
+        50,
+        68,
+        52,
+        97,
+        113,
+        95
+      ],
+      "seed": 5470997188710032048,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "ADAPT",
+        "Q64",
+        "SELECT",
+        "HEDGE",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "470e9f103554f7f04ece4b8ed7bb930c1b7d4f9aebd4978462e13ff1b11d09ff",
+      "id": 61,
+      "opening": [
+        143,
+        147,
+        144,
+        177,
+        113,
+        161
+      ],
+      "seed": 6324382308437194169,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "Q64",
+        "ADAPT",
+        "SELECT",
+        "Q80",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "f46233203eeab071c6b7e6e01f6c00984f83837e9fb4628545091ab34a3295d6",
+      "id": 62,
+      "opening": [
+        126,
+        171,
+        141,
+        109,
+        142,
+        110
+      ],
+      "seed": 5426334495991423916,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "HEDGE",
+        "Q96",
+        "ADAPT",
+        "Q80",
+        "Q64",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "eda11eed2c98e47399ed0336f7acbe21959d0b9ec77aed047df61c41c74dc2fc",
+      "id": 63,
+      "opening": [
+        115,
+        68,
+        83,
+        82,
+        112,
+        66
+      ],
+      "seed": 4499287374149643276,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "Q64",
+        "SELECT",
+        "Q80",
+        "HEDGE",
+        "ADAPT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "90ae77814f65ed9ffb0407d845ac02071b91b01c3819e50ce214245ce2b0fbd6",
+      "id": 64,
+      "opening": [
+        53,
+        54,
+        38,
+        96,
+        39,
+        67
+      ],
+      "seed": 705838279243595564,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "Q96",
+        "HEDGE",
+        "ADAPT",
+        "SELECT",
+        "Q64"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "772fcb2db07e7721246d347d8eae7e1516161a45a1fbd4635ba9a2cb361c4135",
+      "id": 65,
+      "opening": [
+        125,
+        112,
+        113,
+        94,
+        141,
+        158
+      ],
+      "seed": 2316498437952031703,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "ADAPT",
+        "Q80",
+        "Q96",
+        "Q64",
+        "HEDGE",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "66736b412c6aa92411b123f8715aa20849e31ef05c8f3e83421cfb05839cd5c2",
+      "id": 66,
+      "opening": [
+        147,
+        130,
+        144,
+        113,
+        128,
+        173
+      ],
+      "seed": 7625685049316312009,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q80",
+        "Q96",
+        "Q64",
+        "SELECT",
+        "ADAPT",
+        "HEDGE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "bdcf8954c85cd5df9677a426e1ab591cd437798fafbb30d2b0f0727742baafae",
+      "id": 67,
+      "opening": [
+        85,
+        146,
+        101,
+        112,
+        86,
+        83
+      ],
+      "seed": 102841699125868321,
+      "split": "ARENA"
+    }
+  ],
+  "old_binary": "b736666f30b50d7600f9aa4563667ebd3e5bee43339a1bae3c97cc3c2670b615",
+  "price": 0.002,
+  "prior_families": 6218,
+  "prior_locks": [
+    {
+      "added": 1,
+      "path": "docs/research/quartz_rapfi09_20261125/PAIR_PLAN.json",
+      "sha256": "92ffcd09ad9e449fbe73ae059ea8afa0b60bd771c4265d223d7294a531291108"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_rapfi10_20261125/C06_SOURCE_PLAN.json",
+      "sha256": "60b69e9d8bea7b3d1c18332302e05d84b6d1328d7c391e75d81e8acfe1079f6c"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_rapfi11_20261125/C06_SOURCE_PLAN.json",
+      "sha256": "ff92c03c1f87b19c7307e2b95d613b30573a0e8147f1a5ad1f4c5422442f1b2c"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_rapfi12_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "db9c59fac9c1607167213de64e3f8de25356d30f5a7b5b22846606ccf2da362c"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_kinetic14_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "1ef9e539893a238a45a4cd38edd17ec06416e1033125ccdb9ee2e1692dcb99a2"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic15_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "e2b5d01457564fd3aa0de3966fc1dcea30f9917629ce3f6ff0743c32f1544ccd"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_kinetic16_20261126/C06_PLAN.json",
+      "sha256": "08a46dfbcef2dd628728ef8e248a089883a6b196bd941b75ed030577a56bf8b8"
+    },
+    {
+      "added": 12,
+      "path": "docs/research/quartz_kinetic19_20261126/G_PLAN.json",
+      "sha256": "ec1c84d3f7973bb6a0d6432b3e23b9a54a38f33eb19b1583ad3368fa5458d201"
+    },
+    {
+      "added": 12,
+      "path": "docs/research/quartz_kinetic20_20261126/G_PLAN.json",
+      "sha256": "24c403a543ca933f40d93c47c7a62964e07a1c88ffa486228ef5b3af07a54587"
+    },
+    {
+      "added": 42,
+      "path": "docs/research/quartz_kinetic34_20261126/PLAN.json",
+      "sha256": "1ae4cbf5145d84ca0d727dd043b8540744d1d407ff45fbef5b49271b61266532"
+    },
+    {
+      "added": 256,
+      "path": "docs/research/quartz_kinetic35_20261126/PLAN.json",
+      "sha256": "5e64440dddb6440bdadd427a279aa8353f1e0e948d90e550e436acdc8aeabb9b"
+    },
+    {
+      "added": 416,
+      "path": "docs/research/quartz_kinetic36_20261126/PLAN.json",
+      "sha256": "28c5c83be3ed880d72eb5d0c4ca76f5147561959262de0c37d89c275e2725af0"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic40_budget_20261126/RAPFI_PLAN.json",
+      "sha256": "6325809e81426a1ed6d0d6a356730996ddbb2d43d751e3430e2bba4d815fc9f5"
+    },
+    {
+      "added": 304,
+      "path": "docs/research/quartz_kinetic41_exact_20261126/PLAN.json",
+      "sha256": "412277683bdb77b17a626e12f1962f91d09fd5b1b5c2f9a06c4011d58ba04b40"
+    },
+    {
+      "added": 240,
+      "path": "docs/research/quartz_kinetic42_threshold_20261127/PLAN.json",
+      "sha256": "669715e2f6b0e887121f7c4d09f3b01bd098c0ff38628dc82842762c668a109d"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic43_partial_20261127/PLAN.json",
+      "sha256": "a84145c68a1268bbac48eab995d2e3d50e7061104c8ce1784f8fac74e10c0a80"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic44_incremental_20261127/PLAN.json",
+      "sha256": "dde0c512cc9f0465d233a322528183758e7ed75ee1ef8a21c28d0b0fe0b31e4e"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic45_sequential_20261127/PLAN.json",
+      "sha256": "7cd9bef8bab2b8cb3b1ac6074b072dfc082a184280f8c53ddec92a1b3f3a7981"
+    },
+    {
+      "added": 83,
+      "path": "docs/research/quartz_kinetic46_confirm_20261127/PAIR_PLAN.json",
+      "sha256": "4d33500d198af513d7c6c38412dde0f9b489cd5f68017954c254bf3129ed3f7c"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic46_confirm_20261127/PLAN.json",
+      "sha256": "0cd2969b225f793166ecfa5e9ee76cf018bc8f63fd4bf0f00a64afb1aea24ed2"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic47_native_20261127/PLAN.json",
+      "sha256": "c08161bef65c25d029ff8c00a1a48cd944f7b210b953bd09f77425a4ff439c04"
+    },
+    {
+      "added": 32,
+      "path": "docs/research/quartz_kinetic48_voc_20261127/PLAN.json",
+      "sha256": "9cacaa752dd9ecdb313507f3427c0c4c2d64762c08f1918d32196af5ef799dde"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic49_stability_20261127/PLAN.json",
+      "sha256": "8a8b58d44983b6e7272e0c71a39e184a7be1d02809793dea492f02fe8c2e0201"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic50_intervention_20261127/PLAN.json",
+      "sha256": "6e841c192c211910ea3a060c85c3fbb510a6c08ac6ead1624394eda6ce647cc2"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic51_targeted_20261127/PLAN.json",
+      "sha256": "e08714c2369c793625ed06e1ffefb89ad0b1e78c42e3d6526494dcb39b610a16"
+    },
+    {
+      "added": 80,
+      "path": "docs/research/quartz_kinetic52_confirm_20261127/PLAN.json",
+      "sha256": "2e0bd886f5403dc13589921f06dbf0aace2335e2372b624ba9cf651f16c1d9b9"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic53_reuse_20261127/PLAN.json",
+      "sha256": "2d789f1b5cd87fd647de2a31f7a9f2119f66f542843cf15c9a471862c3f4b5c9"
+    },
+    {
+      "added": 192,
+      "path": "docs/research/quartz_kinetic54_cache_20261127/PLAN.json",
+      "sha256": "23caf8740c5febfe5af86dfa134a688f74b3f7079895cbf0a285b20fae529761"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic55_policy_20261128/PLAN.json",
+      "sha256": "55d6a4387c5f34d0bcb7085d57302daeeb91a0c6368119d040712d1cf919abf2"
+    },
+    {
+      "added": 512,
+      "path": "docs/research/quartz_kinetic56_voc_20261128/PLAN.json",
+      "sha256": "5f056f5f70abadbd8f78d18f68998d0fbea720b7a37b16a5115c0a666bd3bb0a"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic56_voc_20261128/RAPFI_PLAN.json",
+      "sha256": "0b2953a378d93975af9fa9473c4f67367d1d87862328be25943be8825ddf6fbc"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic57_early_20261128/PLAN.json",
+      "sha256": "4cb4ff983544ad95cfeb23d733da8ea02615613b0763e3f47344ba695236c58c"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic58_stop_20261128/PLAN.json",
+      "sha256": "0eaee00cc58dad741947f74834bb522a27f6abbf24b4c0b0639076d59ab6c9e3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic59_repeat_20261128/RAPFI_PLAN.json",
+      "sha256": "795b36c954ed96beb48dca51fe28d9b970a3515f64ec00e28e75bc7912004515"
+    },
+    {
+      "added": 87,
+      "path": "docs/research/quartz_kinetic60_voc_20261128/PLAN.json",
+      "sha256": "97176ac072acf483d8b5d1df6232fe10d66d20c96fec931fddca837be990b724"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic60_voc_20261128/RAPFI_PLAN.json",
+      "sha256": "b90fb972ea0216f34a6766f7181a98ae0771e070761fcb3ef0a86ce8aab0b22a"
+    },
+    {
+      "added": 208,
+      "path": "docs/research/quartz_kinetic61_harm_20261128/PLAN.json",
+      "sha256": "53da6f0fa8087838464e075987b90f3be02eaa5068e6331fa4847b8957bfa82a"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic61_harm_20261128/RAPFI_PLAN.json",
+      "sha256": "ef5b9c8fe5dc1f488d458b8c9af5eb76314f8dab7fd65c2fe0a6eee36357e8ab"
+    },
+    {
+      "added": 155,
+      "path": "docs/research/quartz_kinetic62_target_20261128/PLAN.json",
+      "sha256": "8066b4dc3b381dfa6808070f22b70fd129ec5268d35d93f490310144552fe350"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic62_target_20261128/RAPFI_PLAN.json",
+      "sha256": "5d65188dc6ed349578596660faee334fdd30e88590cedd4a1969aa6cfd60ad2c"
+    },
+    {
+      "added": 176,
+      "path": "docs/research/quartz_kinetic63_select_20261128/PLAN.json",
+      "sha256": "3cff39c6aa18ba3785f90cff91436f90c66687c4635c687276922a1e42293446"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic63_select_20261128/RAPFI_PLAN.json",
+      "sha256": "7b955a154400cc8d9235ace99835ad05c8e637afef1e00ebc5f83c53cb53db5e"
+    },
+    {
+      "added": 194,
+      "path": "docs/research/quartz_kinetic64_marginal_20261128/PLAN.json",
+      "sha256": "07f744eff433bf7515c5eaa5f84fc3384b7334d65ec2c225d95087acc186e92e"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic64_marginal_20261128/RAPFI_PLAN.json",
+      "sha256": "8c65be828c35abaf24fc273539cd514f058ceafdcdb2dbd2de54e68b14799cb2"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_tactical08_20261125/C07_COHORT.json",
+      "sha256": "14107220a3c60c9fe945f945ff2d91baa58a237bce3fa04ee20a81c18e330475"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin65_allocation_20261128/RAPFI_PLAN.json",
+      "sha256": "9d1f8f4bf8f6bbf9990a2f78d011a8365c853c45a4ca2794ec849f2722461760"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin66_omission_20261128/RAPFI_PLAN.json",
+      "sha256": "8946e9bc92a86acfa33af97cbb4444ca06419c0f2b4eaf201577be62d1789028"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin67_retention_20261128/RAPFI_PLAN.json",
+      "sha256": "7c75023f557b5cc15f237ea678ba44d9a25cfaaa9e90b68363f26fa82c220f8b"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin68_reply_20261129/RAPFI_PLAN.json",
+      "sha256": "0e62c2977bb585d79dd258ce11c70b62d778191fa7fcf4dd0bd41a3c875601c3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin69_geometry_20261129/RAPFI_PLAN.json",
+      "sha256": "00da07d73d41801e3c5923369c4222dc646facdc4e2142d577d5343d6d1b17a2"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin70_gvoc_20261129/RAPFI_PLAN.json",
+      "sha256": "8703905deaac518e04d12f2865d2e74a45a364d4006bcb20550cf96205336061"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin71_channel_20261129/RAPFI_PLAN.json",
+      "sha256": "773a9e67cc2d0d99bfe8239f1cd83e7d9b0ec10217146a51d07a5d125dd88a42"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin72_differential_20261129/RAPFI_PLAN.json",
+      "sha256": "fd2c9dcc7e623809dae8e08253e4c778f581c568c92c50d1bcfd87105a82cba5"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin73_entropic_20261129/RAPFI_PLAN.json",
+      "sha256": "f6f5131dafb8f4b34d3f0662a9c9af69df0a833bb0048ab63309a11ec933e427"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin74_robust_20261129/RAPFI_PLAN.json",
+      "sha256": "aa570474125b49eab3d29d58531284f552dd06569cae073bf3b3860e784b61cc"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin75_typed_20261129/RAPFI_PLAN.json",
+      "sha256": "3896157e98e7f7f1a73f78aaf8625b3a4aef58e358558c752e89bb9072a45920"
+    },
+    {
+      "added": 8,
+      "path": "docs/research/quartz_origin79_support_20261129/RAPFI_PLAN79.json",
+      "sha256": "8818edfa3dd573952f24df98ce7a8871bd01614e498d6b69eb08c96925ada436"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_origin80_continuation_20261129/RAPFI_PLAN80.json",
+      "sha256": "70cc17f307efc6f8a88affd49c297f777962c56f704294c9b362da36fd2702e3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin81_bayes_20261129/RAPFI_PLAN81.json",
+      "sha256": "c0da5730cb516f8471509c559fc216ece443f1016e04d5071670f332b22c404a"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin82_fullcost_20261129/RAPFI_PLAN82.json",
+      "sha256": "1693177e9c53e6080c27e26ae3b4e61591d4228c5d17e1894998369d6c3d6567"
+    },
+    {
+      "added": 52,
+      "path": "docs/research/quartz_origin83_action_20261129/RAPFI_PLAN83.json",
+      "sha256": "8926b50a9a8d1dd01064c8c6789a86e5a02683d362e84393960b07df55cb3068"
+    },
+    {
+      "added": 32,
+      "path": "docs/research/quartz_origin84_kg_20261129/RAPFI_PLAN84.json",
+      "sha256": "e1846b15793677847d4267945a7db246c6fd500382cfc06f033a39e1311a404f"
+    },
+    {
+      "added": 40,
+      "path": "docs/research/quartz_origin85_evidence_20261129/RAPFI_PLAN85.json",
+      "sha256": "d6a06c404a59fa080f98a5d49ad385a5d6ce5458b0afffcb044548dc16cb4c6c"
+    },
+    {
+      "added": 36,
+      "path": "docs/research/quartz_origin86_contrast_20261129/RAPFI_PLAN86.json",
+      "sha256": "aca58a6ff8aa5f388f11348f79c1864f63e04d722edf49f6111a98797205c697"
+    },
+    {
+      "added": 40,
+      "path": "docs/research/quartz_origin87_prefix_20261129/RAPFI_PLAN87.json",
+      "sha256": "3979abc06f817edcb9ab5de04ae40ce7a300c32c5f6c7b5696433ad09d52b33e"
+    }
+  ],
+  "scan_max": 40,
+  "scope": "opt-in K48 cap64 and resident probe-bin horizon table; fixed80/96 unchanged; common B128",
+  "workers": 2
+}

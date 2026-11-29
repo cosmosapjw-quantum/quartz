@@ -2,17 +2,20 @@ use super::*;
 use crate::mcts::four_axis::Hooks;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool}
+struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool}
 fn valid_cap(h:u32)->bool{matches!(h,80|96|112|128|256)}
 fn inner(line:&str)->Result<Value,String>{
     let started=Instant::now();let q:Request36=serde_json::from_str(line).map_err(|e|e.to_string())?;
     let k53=q.cmd=="research_rapfi_k53";let k52=q.cmd=="research_rapfi_k52";let hybrid=matches!(q.cmd.as_str(),"research_rapfi_k47"|"research_rapfi_k48")||k52||k53;
-    if hybrid&&!k52&&!k53&&((q.cmd=="research_rapfi_k47"&&q.cap!=Some(128))||(q.cmd=="research_rapfi_k48"&&!q.cap.is_some_and(|v|matches!(v,80|96|112|128)))||!q.lock||q.horizons.is_some()){return Err("K47 Rapfi requires locked128".into());}
+    let ext=q.budget88&&q.cmd=="research_rapfi_k48";
+    if q.budget88&&!ext{return Err("budget88 requires K48".into());}
+    if ext&&(!q.lock||q.cap.is_some_and(|h|!matches!(h,64|80|96))||q.horizons.is_some_and(|hs|hs.iter().any(|h|!matches!(h,64|80|96)))){return Err("invalid budget88 cap/table".into());}
+    if hybrid&&!k52&&!k53&&!ext&&((q.cmd=="research_rapfi_k47"&&q.cap!=Some(128))||(q.cmd=="research_rapfi_k48"&&!q.cap.is_some_and(|v|matches!(v,80|96|112|128)))||!q.lock||q.horizons.is_some()){return Err("K47 Rapfi requires locked128".into());}
     if (!hybrid&&q.cmd!="research_rapfi_k36")||q.history.len()>224{return Err("bad K36 request".into());}
     if q.pre_gate84&&!k53{return Err("pre_gate84 requires K53".into());}
     if k53&&(!q.lock||q.cap!=Some(96)||q.horizons.is_some()){return Err("invalid K53 Rapfi target".into());}
     if k52&&(!q.lock||!(q.cap.is_some_and(|v|matches!(v,104|112))&&q.horizons.is_none()||q.cap.is_none()&&q.horizons==Some([128,128,128,128,96,96,96,96]))){return Err("invalid K52 Rapfi cap".into());}
-    if q.cap.is_some()==q.horizons.is_some()||q.cap.is_some_and(|h|!valid_cap(h)&&!(k52&&h==104))||q.horizons.is_some_and(|hs|hs.iter().any(|h|!valid_cap(*h)))||q.horizons.is_some()&&!q.lock{return Err("bad K36 options".into());}
+    if q.cap.is_some()==q.horizons.is_some()||q.cap.is_some_and(|h|!valid_cap(h)&&!(k52&&h==104)&&!(ext&&h==64))||q.horizons.is_some_and(|hs|hs.iter().any(|h|!valid_cap(*h)&&!(ext&&*h==64)))||q.horizons.is_some()&&!q.lock{return Err("bad K36 options".into());}
     let(mut cap,locked,threads)=(q.cap.unwrap_or(256),q.lock,1usize);
     let eval=session().lock().unwrap().as_ref().cloned().ok_or("session not open")?;
     let mut s=Gomoku15::new(GomokuVariant::Freestyle);
