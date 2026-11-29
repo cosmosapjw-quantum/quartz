@@ -1,0 +1,291 @@
+   Compiling mcts_demo v0.3.0 (/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129)
+warning: unused import: `crate::mcts::quartz::HaltReason`
+  --> src/mcts/policy/cache.rs:35:9
+   |
+35 | pub use crate::mcts::quartz::HaltReason;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `smallvec::SmallVec`
+  --> src/mcts/policy/kl_lucb.rs:24:5
+   |
+24 | use smallvec::SmallVec;
+   |     ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `bernoulli_kl`
+  --> src/mcts/policy/kl_lucb.rs:26:25
+   |
+26 | use super::kl_helpers::{bernoulli_kl, kl_lower, kl_lucb_beta, kl_upper};
+   |                         ^^^^^^^^^^^^
+
+warning: unused imports: `EdgeRef`, `PolicyCachePublisher`, and `PolicyCache`
+  --> src/mcts/policy/mod.rs:31:17
+   |
+31 | pub use cache::{EdgeRef, PolicyCache, PolicyCachePublisher};
+   |                 ^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `SequentialHalvingBracket`, `gumbel_top_m`, `initial_bracket`, and `sample_gumbel`
+  --> src/mcts/policy/mod.rs:32:21
+   |
+32 | ...::{gumbel_top_m, initial_bracket, sample_gumbel, SequentialHalvingBracket};
+   |       ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `KgCostSource`, `compute_kg_array`, `expected_improvement`, `kg_per_arm`, and `should_halt_by_kg`
+  --> src/mcts/policy/mod.rs:34:5
+   |
+34 |     compute_kg_array, expected_improvement, kg_per_arm, should_halt_by_kg, KgCostSource, K...
+   |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+
+warning: unused imports: `bernoulli_kl`, `kl_lower`, `kl_lucb_beta`, and `kl_upper`
+  --> src/mcts/policy/mod.rs:36:22
+   |
+36 | pub use kl_helpers::{bernoulli_kl, kl_lower, kl_lucb_beta, kl_upper};
+   |                      ^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `legacy_quartz::LegacyQuartz`
+  --> src/mcts/policy/mod.rs:39:9
+   |
+39 | pub use legacy_quartz::LegacyQuartz;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `kl_visit_to_soft`, `soft_policy`, and `soft_value`
+  --> src/mcts/policy/mod.rs:40:17
+   |
+40 | pub use ments::{kl_visit_to_soft, soft_policy, soft_value};
+   |                 ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused imports: `Reservoir`, `lambda_score`, and `quantile`
+  --> src/mcts/policy/mod.rs:41:21
+   |
+41 | pub use reservoir::{lambda_score, quantile, Reservoir};
+   |                     ^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^
+
+warning: unused imports: `TacticalResult` and `tactical_sentinel`
+  --> src/mcts/policy/mod.rs:42:20
+   |
+42 | pub use tactical::{tactical_sentinel, TacticalResult};
+   |                    ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused imports: `BoxedPolicy` and `EffectivePrior`
+  --> src/mcts/policy/mod.rs:44:5
+   |
+44 |     BoxedPolicy, ControllerTelemetry, EdgeView, EffectivePrior, HaltDeci...
+   |     ^^^^^^^^^^^                                 ^^^^^^^^^^^^^^
+
+warning: unused import: `crate::mcts::quartz::HaltReason`
+  --> src/mcts/policy/mod.rs:48:5
+   |
+48 | use crate::mcts::quartz::HaltReason;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `connect4_nn::TinyConnect4Evaluator`
+  --> src/mcts_server.rs:33:40
+   |
+33 | ...nect4::Connect4, connect4_nn::TinyConnect4Evaluator, connect4_conv::C...
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::sync::atomic::Ordering`
+ --> src/mcts_server/highbranch14_cpu_server.rs:8:5
+  |
+8 | use std::sync::atomic::Ordering;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around assigned value
+   --> src/mcts_server/highbranch14_cpu_server.rs:245:22
+    |
+245 |     let same_stats = (first_edges == after_edges);
+    |                      ^                          ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+245 -     let same_stats = (first_edges == after_edges);
+245 +     let same_stats = first_edges == after_edges;
+    |
+
+warning: unused import: `meta_feedback as mf`
+   --> src/mcts_server/rapfi_shared_cpu_server.rs:179:91
+    |
+179 | ...,kinetic_response as kr,meta_feedback as mf};
+    |                            ^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:33:21
+   |
+33 |         return f32::NEG_INFINITY;
+   |                     ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:36:51
+   |
+36 |         return q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                   ^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:38:52
+   |
+38 |     let max_q = q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                    ^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:82:52
+   |
+82 |     let max_q = q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                    ^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:262:33
+    |
+262 | ...   if self.local_remaining.fetch_update(Ordering::AcqRel,Ordering::R...
+    |                               ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+262 -         if self.local_remaining.fetch_update(Ordering::AcqRel,Ordering::Relaxed,|n|if n>0{Some(n-1)}else{None}).is_ok(){
+262 +         if self.local_remaining.try_update(Ordering::AcqRel,Ordering::Relaxed,|n|if n>0{Some(n-1)}else{None}).is_ok(){
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:401:30
+    |
+401 | ...   return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,...
+    |                        ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+401 -             return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,false)).is_ok();
+401 +             return k.floor28.try_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,false)).is_ok();
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:403:20
+    |
+403 | ...   k.budget26.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|v.c...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+403 -         k.budget26.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()
+403 +         k.budget26.try_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:408:30
+    |
+408 | ...   return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,...
+    |                        ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+408 -             return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,true)).is_ok();
+408 +             return k.floor28.try_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,true)).is_ok();
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:411:25
+    |
+411 | ...   else{k.refine27.fetch_update(Ordering::AcqRel,Ordering::Acquire,|...
+    |                       ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+411 -         else{k.refine27.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()}
+411 +         else{k.refine27.try_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:417:27
+    |
+417 | ...   k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|{let...
+    |                 ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+417 -                 k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|{let(s,p)=pools28(v);Some(pack28(s+1,p))}).unwrap();
+417 +                 k.floor28.try_update(Ordering::AcqRel,Ordering::Acquire,|v|{let(s,p)=pools28(v);Some(pack28(s+1,p))}).unwrap();
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:737:28
+    |
+737 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if ...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+737 -                 if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+737 +                 if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:767:32
+    |
+767 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if ...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+767 -                     if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+767 +                     if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+   --> src/mcts/four_axis.rs:811:32
+    |
+811 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if ...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+811 -                     if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+811 +                     if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+    --> src/mcts/four_axis.rs:1026:36
+     |
+1026 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if...
+     |                  ^^^^^^^^^^^^
+     |
+help: replace the use of the deprecated method
+     |
+1026 -                         if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){hr.k26_refund();break;}
+1026 +                         if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){hr.k26_refund();break;}
+     |
+
+warning: value assigned to `counters` is never read
+   --> src/mcts_server/rapfi_shared_cpu_server.rs:308:23
+    |
+308 |             prev=next;counters=next_c;mon=nxt;
+    |                       ^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `target` is never read
+   --> src/mcts_server/rapfi_shared_cpu_server.rs:333:71
+    |
+333 | ...ut phases=Vec::new();let mut current=0u32;let mut target=None;let mu...
+    |                                                             ^^^^ this value is reassigned later and never used
+...
+360 | ...   target=idx.map(|i|(i,ca[i][0].as_u64().unwrap() as usize));
+    |       ---------------------------------------------------------- `target` is overwritten here before the previous value is read
+
+error[E0502]: cannot borrow `out` as mutable because it is also borrowed as immutable
+   --> src/mcts_server/rapfi_k36.rs:121:36
+    |
+104 | ...   let bd=out["partial"]["bounds"].as_array().unwrap();
+    |              --- immutable borrow occurs here
+...
+121 | ...           purchase=c.buy;out["purchase84"]=json!({"prefix":pre,"buy...
+    |                              ^^^ mutable borrow occurs here
+...
+126 | ...           let(l,u)=bound(m);
+    |                        ----- immutable borrow later used here
+
+For more information about this error, try `rustc --explain E0502`.
+warning: `mcts_demo` (bin "mcts_demo") generated 33 warnings
+error: could not compile `mcts_demo` (bin "mcts_demo") due to 1 previous error; 33 warnings emitted

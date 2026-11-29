@@ -1,0 +1,1114 @@
+{
+  "assets": [
+    {
+      "bytes": 1807152,
+      "name": "Rapfi_executable",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+      "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+    },
+    {
+      "bytes": 6709,
+      "name": "Rapfi_config",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml",
+      "sha256": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c"
+    },
+    {
+      "bytes": 23204,
+      "name": "Rapfi_classical_model",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin",
+      "sha256": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015"
+    },
+    {
+      "bytes": 10030398,
+      "name": "Rapfi_NNUE_freestyle",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4",
+      "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+    }
+  ],
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin84_kg_run_20261129/mcts_rapfi84",
+  "binary_sha256": "b736666f30b50d7600f9aa4563667ebd3e5bee43339a1bae3c97cc3c2670b615",
+  "bridge": "/home/cosmosapjw/quantum/research/rapfi_250615_quartz_bridge_build_20261125/pbrain-rapfi",
+  "bridge_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+  "jobs": [
+    {
+      "arm_order": [
+        "Q96",
+        "PRE",
+        "SELECT",
+        "TARGET"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "31e8a1555ea1b5fe00cdef6160dff24a91223db93ec2168cb7c178b34ff53b69",
+      "id": 0,
+      "opening": [
+        111,
+        115,
+        141,
+        81,
+        129,
+        82
+      ],
+      "seed": 3506655256245728858,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "SELECT",
+        "PRE",
+        "TARGET"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "ec166664a243dc5234f5ed898baa859003acbeda701be951a81771fff5d91356",
+      "id": 1,
+      "opening": [
+        143,
+        127,
+        141,
+        130,
+        126,
+        142
+      ],
+      "seed": 4690736274371223414,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "PRE",
+        "Q96",
+        "TARGET"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "4fe82aa0aa99d94750a1ccd059ad5696da4498ddd23dc6b54e3f7ba6c68c5950",
+      "id": 2,
+      "opening": [
+        123,
+        140,
+        110,
+        139,
+        141,
+        142
+      ],
+      "seed": 7036752158709318939,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "TARGET",
+        "PRE",
+        "SELECT",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "2a473744c48c1a13ca1241fa0817dddb171c4ca08dbeea19901e0bdf2059a628",
+      "id": 3,
+      "opening": [
+        125,
+        144,
+        171,
+        113,
+        143,
+        157
+      ],
+      "seed": 3352171728492397953,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "TARGET",
+        "PRE",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "fa87dbb51067f49e5dc2bd978a5b8d021ccd5dbbb2033da04f670e41e8826a97",
+      "id": 4,
+      "opening": [
+        69,
+        130,
+        115,
+        99,
+        112,
+        84
+      ],
+      "seed": 4861167291807343346,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "Q96",
+        "TARGET",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "908620c120dd56e79ec52adbab3a742c8f6a296f31d1683e852edfeb95d0177b",
+      "id": 5,
+      "opening": [
+        124,
+        169,
+        109,
+        155,
+        138,
+        127
+      ],
+      "seed": 3602671716103775037,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "PRE",
+        "TARGET",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "25aa41ddf08fc8f4adac61ab77ffe71b5e07b5fa47fdad21fea95a2f7f853053",
+      "id": 6,
+      "opening": [
+        139,
+        158,
+        141,
+        186,
+        142,
+        143
+      ],
+      "seed": 8073096617424567903,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "TARGET",
+        "SELECT",
+        "PRE",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "4ea54c853d4d244b10dd749f094ed02e98d4a5747c44dac71394af793148d86e",
+      "id": 7,
+      "opening": [
+        69,
+        98,
+        113,
+        80,
+        111,
+        84
+      ],
+      "seed": 4085291811950630286,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "TARGET",
+        "Q96",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "a8b02a1821b83076153c94ebe0270b42474394ad2318af56d7dc8d282f77fbe2",
+      "id": 8,
+      "opening": [
+        127,
+        157,
+        139,
+        173,
+        172,
+        140
+      ],
+      "seed": 1101845306644967810,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "PRE",
+        "Q96",
+        "TARGET"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "073dabd5aa7e4836a76203972d3c0315492954a555e486982830b7f74ea2f297",
+      "id": 9,
+      "opening": [
+        182,
+        186,
+        124,
+        183,
+        152,
+        167
+      ],
+      "seed": 7045617736769023894,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q96",
+        "TARGET",
+        "PRE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "ef7808bbe3dfb498dd566c9f2c2320c8e30f688f2d5c10c469466060dd0d9f80",
+      "id": 10,
+      "opening": [
+        79,
+        126,
+        128,
+        68,
+        80,
+        98
+      ],
+      "seed": 1370195105061421539,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "SELECT",
+        "TARGET",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "ba3516864395c0244fd2ac19ebd17b3458de6d8b8fafb21e1ee17ffbd214ba24",
+      "id": 11,
+      "opening": [
+        50,
+        98,
+        64,
+        68,
+        65,
+        38
+      ],
+      "seed": 7928975310685328184,
+      "split": "TRAIN"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q96",
+        "PRE",
+        "TARGET"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "0f24be7ff7a723a09a6da37a8876b0b6d90f2db15587c3dfbf557f929497be0d",
+      "id": 12,
+      "opening": [
+        110,
+        154,
+        172,
+        155,
+        139,
+        142
+      ],
+      "seed": 426143168640816754,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "TARGET",
+        "Q96",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "d2b6f7441a2cfbf2ef7506fcdd2bbf45b7833371e9fa672b3bce27f87978d496",
+      "id": 13,
+      "opening": [
+        67,
+        52,
+        81,
+        95,
+        83,
+        80
+      ],
+      "seed": 2725033973681241831,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "TARGET",
+        "PRE",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "df347f77001d8083c586a8a750d04a937ff8413749a7a0404152bed06cb7f302",
+      "id": 14,
+      "opening": [
+        173,
+        131,
+        130,
+        177,
+        117,
+        128
+      ],
+      "seed": 8458476711167679259,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "Q96",
+        "TARGET",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "4dd579be0346e8e0c59f348fe9e33a4304d5a862a372049a4b7b08064ada5d00",
+      "id": 15,
+      "opening": [
+        82,
+        81,
+        37,
+        63,
+        97,
+        33
+      ],
+      "seed": 1335261707514075361,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "TARGET",
+        "PRE",
+        "SELECT",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "818a82965e7ca458ce6ae117a5bb6f59350737af11f496881d410bab610921f4",
+      "id": 16,
+      "opening": [
+        156,
+        187,
+        185,
+        188,
+        172,
+        142
+      ],
+      "seed": 8041110079829240714,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "SELECT",
+        "TARGET",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "fc8a3fa19670e5b6e81890c919fa586df0cfa11b4bf43051ce9a474894b5dba4",
+      "id": 17,
+      "opening": [
+        110,
+        170,
+        113,
+        140,
+        173,
+        126
+      ],
+      "seed": 5606252898574929745,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "Q96",
+        "TARGET",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "871546719e179e1395f691e03be413a3df1164ef5ff8f5f89fec720215cf1849",
+      "id": 18,
+      "opening": [
+        157,
+        186,
+        143,
+        189,
+        142,
+        159
+      ],
+      "seed": 6860999758536691805,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q96",
+        "TARGET",
+        "PRE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "c6d63580165520ba861af77501688ed6dd95e3c7c0ad0cb6aa721246a0e95aee",
+      "id": 19,
+      "opening": [
+        62,
+        65,
+        79,
+        107,
+        51,
+        95
+      ],
+      "seed": 7342325807707629184,
+      "split": "CAL"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "TARGET",
+        "Q96",
+        "PRE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "ad1a09ae6ae0a0fb109e5bc7b514b7f89e4e961dbc72bb2b8ae8b84558e4b9a0",
+      "id": 20,
+      "opening": [
+        140,
+        129,
+        144,
+        189,
+        142,
+        155
+      ],
+      "seed": 7128197266480984994,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "SELECT",
+        "TARGET",
+        "PRE"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "6ccec7cd2384856a837ae99db251623edfe42e807ab4dff257de8d9199c229cf",
+      "id": 21,
+      "opening": [
+        111,
+        93,
+        94,
+        51,
+        79,
+        65
+      ],
+      "seed": 2393339770276389512,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "Q96",
+        "TARGET",
+        "SELECT"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "3818fa30cbc7b2d8b8317a6067a8bd8ee03bff4a35fcb38bed0c2c5d84d46e00",
+      "id": 22,
+      "opening": [
+        157,
+        128,
+        95,
+        114,
+        98,
+        156
+      ],
+      "seed": 935376215524464422,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "TARGET",
+        "PRE",
+        "Q96",
+        "SELECT"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "94cd7f7d4be22bcbb8ef712d9cf9871438c1d6ae6380ae62cb13a4566b8defcd",
+      "id": 23,
+      "opening": [
+        132,
+        114,
+        70,
+        69,
+        84,
+        113
+      ],
+      "seed": 8391391211001450313,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "TARGET",
+        "Q96",
+        "PRE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "29f1219836fb1b2715ca30777043781169207a959573de8f5d016dca7a7ab80a",
+      "id": 24,
+      "opening": [
+        116,
+        72,
+        101,
+        99,
+        71,
+        102
+      ],
+      "seed": 1716127279175853685,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "Q96",
+        "SELECT",
+        "TARGET",
+        "PRE"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "7be210aa3bd231259e3ce4367a43c8664fa937e03646afd40f2600f9e5f3007c",
+      "id": 25,
+      "opening": [
+        51,
+        82,
+        65,
+        80,
+        109,
+        53
+      ],
+      "seed": 8642163526972420860,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "PRE",
+        "TARGET",
+        "Q96"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "e0d08f3fff2e02964c29e02a774355b60e997c1ca2049ac661cc37b161ab38b6",
+      "id": 26,
+      "opening": [
+        174,
+        159,
+        191,
+        130,
+        160,
+        157
+      ],
+      "seed": 291908545411153492,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "Q96",
+        "TARGET",
+        "PRE"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "720f0f3074dd71758f479286540d07d101b02e0cb2556630de748d143f9e8a77",
+      "id": 27,
+      "opening": [
+        158,
+        113,
+        162,
+        130,
+        144,
+        147
+      ],
+      "seed": 5991926718772540947,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "TARGET",
+        "SELECT",
+        "PRE",
+        "Q96"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "7898924d331360ed5878bdcfe7efd0968234ad774b4aa4d72ecf9a956ffd52f2",
+      "id": 28,
+      "opening": [
+        115,
+        143,
+        111,
+        112,
+        82,
+        100
+      ],
+      "seed": 7464239656135907715,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "SELECT",
+        "TARGET",
+        "Q96",
+        "PRE"
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "abcfae7e01ee2fbee91719aa5bdff6529476d58bca3522197e7451f8beda61e7",
+      "id": 29,
+      "opening": [
+        190,
+        141,
+        128,
+        144,
+        174,
+        186
+      ],
+      "seed": 3962905283778912846,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "PRE",
+        "SELECT",
+        "Q96",
+        "TARGET"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "131ded5916aa7fd80e8c75092142fecde2c67e66f27549bb94153caab0835614",
+      "id": 30,
+      "opening": [
+        72,
+        98,
+        38,
+        84,
+        86,
+        57
+      ],
+      "seed": 7753098490067775088,
+      "split": "ARENA"
+    },
+    {
+      "arm_order": [
+        "TARGET",
+        "SELECT",
+        "Q96",
+        "PRE"
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "7018d8b6dd77f3fb1bebc1a7b528a0662f96bd8b0454f9241b9d8e3b56644ca3",
+      "id": 31,
+      "opening": [
+        152,
+        185,
+        183,
+        125,
+        155,
+        169
+      ],
+      "seed": 7114321942237002402,
+      "split": "ARENA"
+    }
+  ],
+  "price": 0.002,
+  "prior_families": 6070,
+  "prior_locks": [
+    {
+      "added": 1,
+      "path": "docs/research/quartz_rapfi09_20261125/PAIR_PLAN.json",
+      "sha256": "92ffcd09ad9e449fbe73ae059ea8afa0b60bd771c4265d223d7294a531291108"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_rapfi10_20261125/C06_SOURCE_PLAN.json",
+      "sha256": "60b69e9d8bea7b3d1c18332302e05d84b6d1328d7c391e75d81e8acfe1079f6c"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_rapfi11_20261125/C06_SOURCE_PLAN.json",
+      "sha256": "ff92c03c1f87b19c7307e2b95d613b30573a0e8147f1a5ad1f4c5422442f1b2c"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_rapfi12_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "db9c59fac9c1607167213de64e3f8de25356d30f5a7b5b22846606ccf2da362c"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_kinetic14_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "1ef9e539893a238a45a4cd38edd17ec06416e1033125ccdb9ee2e1692dcb99a2"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic15_20261126/C06_SOURCE_PLAN.json",
+      "sha256": "e2b5d01457564fd3aa0de3966fc1dcea30f9917629ce3f6ff0743c32f1544ccd"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_kinetic16_20261126/C06_PLAN.json",
+      "sha256": "08a46dfbcef2dd628728ef8e248a089883a6b196bd941b75ed030577a56bf8b8"
+    },
+    {
+      "added": 12,
+      "path": "docs/research/quartz_kinetic19_20261126/G_PLAN.json",
+      "sha256": "ec1c84d3f7973bb6a0d6432b3e23b9a54a38f33eb19b1583ad3368fa5458d201"
+    },
+    {
+      "added": 12,
+      "path": "docs/research/quartz_kinetic20_20261126/G_PLAN.json",
+      "sha256": "24c403a543ca933f40d93c47c7a62964e07a1c88ffa486228ef5b3af07a54587"
+    },
+    {
+      "added": 42,
+      "path": "docs/research/quartz_kinetic34_20261126/PLAN.json",
+      "sha256": "1ae4cbf5145d84ca0d727dd043b8540744d1d407ff45fbef5b49271b61266532"
+    },
+    {
+      "added": 256,
+      "path": "docs/research/quartz_kinetic35_20261126/PLAN.json",
+      "sha256": "5e64440dddb6440bdadd427a279aa8353f1e0e948d90e550e436acdc8aeabb9b"
+    },
+    {
+      "added": 416,
+      "path": "docs/research/quartz_kinetic36_20261126/PLAN.json",
+      "sha256": "28c5c83be3ed880d72eb5d0c4ca76f5147561959262de0c37d89c275e2725af0"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic40_budget_20261126/RAPFI_PLAN.json",
+      "sha256": "6325809e81426a1ed6d0d6a356730996ddbb2d43d751e3430e2bba4d815fc9f5"
+    },
+    {
+      "added": 304,
+      "path": "docs/research/quartz_kinetic41_exact_20261126/PLAN.json",
+      "sha256": "412277683bdb77b17a626e12f1962f91d09fd5b1b5c2f9a06c4011d58ba04b40"
+    },
+    {
+      "added": 240,
+      "path": "docs/research/quartz_kinetic42_threshold_20261127/PLAN.json",
+      "sha256": "669715e2f6b0e887121f7c4d09f3b01bd098c0ff38628dc82842762c668a109d"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic43_partial_20261127/PLAN.json",
+      "sha256": "a84145c68a1268bbac48eab995d2e3d50e7061104c8ce1784f8fac74e10c0a80"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic44_incremental_20261127/PLAN.json",
+      "sha256": "dde0c512cc9f0465d233a322528183758e7ed75ee1ef8a21c28d0b0fe0b31e4e"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic45_sequential_20261127/PLAN.json",
+      "sha256": "7cd9bef8bab2b8cb3b1ac6074b072dfc082a184280f8c53ddec92a1b3f3a7981"
+    },
+    {
+      "added": 83,
+      "path": "docs/research/quartz_kinetic46_confirm_20261127/PAIR_PLAN.json",
+      "sha256": "4d33500d198af513d7c6c38412dde0f9b489cd5f68017954c254bf3129ed3f7c"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic46_confirm_20261127/PLAN.json",
+      "sha256": "0cd2969b225f793166ecfa5e9ee76cf018bc8f63fd4bf0f00a64afb1aea24ed2"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic47_native_20261127/PLAN.json",
+      "sha256": "c08161bef65c25d029ff8c00a1a48cd944f7b210b953bd09f77425a4ff439c04"
+    },
+    {
+      "added": 32,
+      "path": "docs/research/quartz_kinetic48_voc_20261127/PLAN.json",
+      "sha256": "9cacaa752dd9ecdb313507f3427c0c4c2d64762c08f1918d32196af5ef799dde"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic49_stability_20261127/PLAN.json",
+      "sha256": "8a8b58d44983b6e7272e0c71a39e184a7be1d02809793dea492f02fe8c2e0201"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic50_intervention_20261127/PLAN.json",
+      "sha256": "6e841c192c211910ea3a060c85c3fbb510a6c08ac6ead1624394eda6ce647cc2"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic51_targeted_20261127/PLAN.json",
+      "sha256": "e08714c2369c793625ed06e1ffefb89ad0b1e78c42e3d6526494dcb39b610a16"
+    },
+    {
+      "added": 80,
+      "path": "docs/research/quartz_kinetic52_confirm_20261127/PLAN.json",
+      "sha256": "2e0bd886f5403dc13589921f06dbf0aace2335e2372b624ba9cf651f16c1d9b9"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic53_reuse_20261127/PLAN.json",
+      "sha256": "2d789f1b5cd87fd647de2a31f7a9f2119f66f542843cf15c9a471862c3f4b5c9"
+    },
+    {
+      "added": 192,
+      "path": "docs/research/quartz_kinetic54_cache_20261127/PLAN.json",
+      "sha256": "23caf8740c5febfe5af86dfa134a688f74b3f7079895cbf0a285b20fae529761"
+    },
+    {
+      "added": 128,
+      "path": "docs/research/quartz_kinetic55_policy_20261128/PLAN.json",
+      "sha256": "55d6a4387c5f34d0bcb7085d57302daeeb91a0c6368119d040712d1cf919abf2"
+    },
+    {
+      "added": 512,
+      "path": "docs/research/quartz_kinetic56_voc_20261128/PLAN.json",
+      "sha256": "5f056f5f70abadbd8f78d18f68998d0fbea720b7a37b16a5115c0a666bd3bb0a"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_kinetic56_voc_20261128/RAPFI_PLAN.json",
+      "sha256": "0b2953a378d93975af9fa9473c4f67367d1d87862328be25943be8825ddf6fbc"
+    },
+    {
+      "added": 48,
+      "path": "docs/research/quartz_kinetic57_early_20261128/PLAN.json",
+      "sha256": "4cb4ff983544ad95cfeb23d733da8ea02615613b0763e3f47344ba695236c58c"
+    },
+    {
+      "added": 96,
+      "path": "docs/research/quartz_kinetic58_stop_20261128/PLAN.json",
+      "sha256": "0eaee00cc58dad741947f74834bb522a27f6abbf24b4c0b0639076d59ab6c9e3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic59_repeat_20261128/RAPFI_PLAN.json",
+      "sha256": "795b36c954ed96beb48dca51fe28d9b970a3515f64ec00e28e75bc7912004515"
+    },
+    {
+      "added": 87,
+      "path": "docs/research/quartz_kinetic60_voc_20261128/PLAN.json",
+      "sha256": "97176ac072acf483d8b5d1df6232fe10d66d20c96fec931fddca837be990b724"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic60_voc_20261128/RAPFI_PLAN.json",
+      "sha256": "b90fb972ea0216f34a6766f7181a98ae0771e070761fcb3ef0a86ce8aab0b22a"
+    },
+    {
+      "added": 208,
+      "path": "docs/research/quartz_kinetic61_harm_20261128/PLAN.json",
+      "sha256": "53da6f0fa8087838464e075987b90f3be02eaa5068e6331fa4847b8957bfa82a"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic61_harm_20261128/RAPFI_PLAN.json",
+      "sha256": "ef5b9c8fe5dc1f488d458b8c9af5eb76314f8dab7fd65c2fe0a6eee36357e8ab"
+    },
+    {
+      "added": 155,
+      "path": "docs/research/quartz_kinetic62_target_20261128/PLAN.json",
+      "sha256": "8066b4dc3b381dfa6808070f22b70fd129ec5268d35d93f490310144552fe350"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic62_target_20261128/RAPFI_PLAN.json",
+      "sha256": "5d65188dc6ed349578596660faee334fdd30e88590cedd4a1969aa6cfd60ad2c"
+    },
+    {
+      "added": 176,
+      "path": "docs/research/quartz_kinetic63_select_20261128/PLAN.json",
+      "sha256": "3cff39c6aa18ba3785f90cff91436f90c66687c4635c687276922a1e42293446"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic63_select_20261128/RAPFI_PLAN.json",
+      "sha256": "7b955a154400cc8d9235ace99835ad05c8e637afef1e00ebc5f83c53cb53db5e"
+    },
+    {
+      "added": 194,
+      "path": "docs/research/quartz_kinetic64_marginal_20261128/PLAN.json",
+      "sha256": "07f744eff433bf7515c5eaa5f84fc3384b7334d65ec2c225d95087acc186e92e"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_kinetic64_marginal_20261128/RAPFI_PLAN.json",
+      "sha256": "8c65be828c35abaf24fc273539cd514f058ceafdcdb2dbd2de54e68b14799cb2"
+    },
+    {
+      "added": 24,
+      "path": "docs/research/quartz_tactical08_20261125/C07_COHORT.json",
+      "sha256": "14107220a3c60c9fe945f945ff2d91baa58a237bce3fa04ee20a81c18e330475"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin65_allocation_20261128/RAPFI_PLAN.json",
+      "sha256": "9d1f8f4bf8f6bbf9990a2f78d011a8365c853c45a4ca2794ec849f2722461760"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin66_omission_20261128/RAPFI_PLAN.json",
+      "sha256": "8946e9bc92a86acfa33af97cbb4444ca06419c0f2b4eaf201577be62d1789028"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin67_retention_20261128/RAPFI_PLAN.json",
+      "sha256": "7c75023f557b5cc15f237ea678ba44d9a25cfaaa9e90b68363f26fa82c220f8b"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin68_reply_20261129/RAPFI_PLAN.json",
+      "sha256": "0e62c2977bb585d79dd258ce11c70b62d778191fa7fcf4dd0bd41a3c875601c3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin69_geometry_20261129/RAPFI_PLAN.json",
+      "sha256": "00da07d73d41801e3c5923369c4222dc646facdc4e2142d577d5343d6d1b17a2"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin70_gvoc_20261129/RAPFI_PLAN.json",
+      "sha256": "8703905deaac518e04d12f2865d2e74a45a364d4006bcb20550cf96205336061"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin71_channel_20261129/RAPFI_PLAN.json",
+      "sha256": "773a9e67cc2d0d99bfe8239f1cd83e7d9b0ec10217146a51d07a5d125dd88a42"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin72_differential_20261129/RAPFI_PLAN.json",
+      "sha256": "fd2c9dcc7e623809dae8e08253e4c778f581c568c92c50d1bcfd87105a82cba5"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin73_entropic_20261129/RAPFI_PLAN.json",
+      "sha256": "f6f5131dafb8f4b34d3f0662a9c9af69df0a833bb0048ab63309a11ec933e427"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin74_robust_20261129/RAPFI_PLAN.json",
+      "sha256": "aa570474125b49eab3d29d58531284f552dd06569cae073bf3b3860e784b61cc"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin75_typed_20261129/RAPFI_PLAN.json",
+      "sha256": "3896157e98e7f7f1a73f78aaf8625b3a4aef58e358558c752e89bb9072a45920"
+    },
+    {
+      "added": 8,
+      "path": "docs/research/quartz_origin79_support_20261129/RAPFI_PLAN79.json",
+      "sha256": "8818edfa3dd573952f24df98ce7a8871bd01614e498d6b69eb08c96925ada436"
+    },
+    {
+      "added": 64,
+      "path": "docs/research/quartz_origin80_continuation_20261129/RAPFI_PLAN80.json",
+      "sha256": "70cc17f307efc6f8a88affd49c297f777962c56f704294c9b362da36fd2702e3"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin81_bayes_20261129/RAPFI_PLAN81.json",
+      "sha256": "c0da5730cb516f8471509c559fc216ece443f1016e04d5071670f332b22c404a"
+    },
+    {
+      "added": 16,
+      "path": "docs/research/quartz_origin82_fullcost_20261129/RAPFI_PLAN82.json",
+      "sha256": "1693177e9c53e6080c27e26ae3b4e61591d4228c5d17e1894998369d6c3d6567"
+    },
+    {
+      "added": 52,
+      "path": "docs/research/quartz_origin83_action_20261129/RAPFI_PLAN83.json",
+      "sha256": "8926b50a9a8d1dd01064c8c6789a86e5a02683d362e84393960b07df55cb3068"
+    }
+  ],
+  "scan_max": 40,
+  "scope": "same frozen Rapfi; first target pair per family/color, both forced continuations Q96 actor/B128 opponent; no NN model transfer; pre-target resident callback pays all probe calls; no root rerun during play",
+  "workers": 2
+}
