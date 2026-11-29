@@ -1,0 +1,2 @@
+# C07RF: frozen Rapfi pre/post model
+Fresh TRAIN 16 pairs/32 forced continuations, CAL 6 pairs/12 forced continuations. Prior 55 compatible pairs from Origin83/84. Actual pre-only selection of screen opportunities and exact native decline control. POST selected CAL, full-cost net +.144333, payoff 0; TARGET positive net but negative payoff -.333333. PREPOST and PRE84 decline all fresh CAL. Fresh TRAIN POST net -.25575, no performance claim. Freeze before arena; no holdout selection.
