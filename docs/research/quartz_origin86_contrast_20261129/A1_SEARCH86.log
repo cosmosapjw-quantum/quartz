@@ -1,0 +1,41 @@
+Exact historical target path: results/controller_sweep_confirmatory_v1/gomoku7/stage2_round_robin.json
+Git all-ref path history:
+Original working checkout file existence:
+ABSENT
+Current tracked historical result candidates:
+Historical P2 thesis text:
+code" = `SPECIFIED`). P1 is a design proposition awaiting integration.
+
+---
+
+## P2 — Efficiency claim (the only performance number)
+
+**Claim (verbatim from the repo objective).** ≥30% reduction in
+`nn_evals_per_move` at **non-inferior play quality** on Gomoku 7×7
+short-budget self-play, versus the safest existing hand-written anchor
+(`A1_legacy_base` / `legacy_quartz`). Source: README "Current Controller
+Status" and objective (README:235-236); `docs/BQ_PLUS_PLUS_DESIGN.md`
+§4-§5.
+
+**Definitions fixed here (so the number cannot be gamed).**
+- *Efficiency* = `nn_evals_per_move`, not wall-clock (wall-clock is a
+  CPU-friendliness engineering gate, P4, not the research number).
+- *Non-inferior play quality* = paired-seed evaluation-matrix score-rate
+  whose confidence interval's lower bound does not fall below the
+  baseline's point estimate by more than a pre-registered non-inferiority
+  margin. Uses the existing `docs/RESEARCH_READINESS.md` `--research-grade`
+  gate (multi-seed, paired protocol, CIs, benchmark-safe path).
+- *Budget fairness* = comparisons are effective-budget-normalized; any
+  extra budget (e.g. H3 burst) is reported via `budget_burst_triggered` /
+  `extra_budget_used`, never hidden.
+
+**Falsifier.** Any of: (a) the 30% reduction is achieved but the
+non-inferiority CI fails; (b) non-inferiority holds but the reduction is
+<30%; (c) the reduction depends on a comparison that is not
+effective-budget-normalized. Each is a documented failure row, not a
+silent omission.
+
+**Current status:** `SPECIFIED` target (CLAIM_LEDGER row: "BQ++ ≥30%
+nn_evals_per_move reduction … is a target"). No paired ablation exists.
+
+---
