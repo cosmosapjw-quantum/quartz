@@ -6,6 +6,8 @@ use serde::Deserialize;
 use serde_json::{json,Value};
 #[path="../mcts/geometry7.rs"]
 mod geometry7;
+#[path="frontier75.rs"]
+mod frontier75;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,#[serde(default)]trace:bool,#[serde(default)]atlas:bool,#[serde(default)]mask:Option<u8>,#[serde(default)]cache:bool,#[serde(default)]table:Option<[u8;4]>,#[serde(default)]voc:Option<Voc56>,#[serde(default)]early:Option<Early57>,#[serde(default)]stop60:Option<[bool;16]>,#[serde(default)]extend61:Option<[bool;5]>,#[serde(default)]table63:Option<[u8;6]>,#[serde(default)]table64:Option<[u8;6]>}
@@ -71,6 +73,29 @@ impl Node{
         let child=e.child.get_or_insert_with(||Box::new(if self.p==1{Node::new(self.a|m,self.b,-1)}else{Node::new(self.a,self.b|m,1)}));
         let (v,t)=child.visit(ev)?;let v=-v;e.n+=1;e.w+=v;Ok((v,t))
     }
+    fn visit_path(&mut self,ev:&mut External,path:&mut Vec<u16>)->Result<(f64,bool),String>{
+        if self.edges.is_none(){return self.expand(ev)}
+        let es=self.edges.as_mut().unwrap();
+        let n=es.iter().map(|e|e.n).sum::<u32>();let f=(n.max(1) as f64).sqrt();
+        let mut idx=0;let mut best=f64::NEG_INFINITY;
+        for (i,e) in es.iter().enumerate(){
+            let q=if e.n>0{e.w/e.n as f64}else{0.0};
+            let s=q+(2.0*e.prior)*f/(1+e.n) as f64;
+            if s>best{best=s;idx=i}
+        }
+        let e=&mut es[idx];let m=1u64<<e.m;
+        let child=e.child.get_or_insert_with(||Box::new(if self.p==1{Node::new(self.a|m,self.b,-1)}else{Node::new(self.a,self.b|m,1)}));
+        path.push(e.m);let (v,t)=child.visit_path(ev,path)?;let v=-v;e.n+=1;e.w+=v;Ok((v,t))
+    }
+    fn terminal_bound(&self)->[i32;2]{
+        if won(if self.p==1{self.b}else{self.a}){return [-1,-1]}
+        if self.a|self.b==FULL{return [0,0]}
+        let Some(es)=self.edges.as_ref() else{return [-1,1]};
+        let mut l=-1;let mut u=-1;
+        for e in es{let x=e.child.as_ref().map_or([-1,1],|c|c.terminal_bound());l=l.max(-x[1]);u=u.max(-x[0]);}
+        [l,u]
+    }
+
 }
 fn leader(es:&[Edge])->usize{(0..es.len()).max_by_key(|&i|(es[i].n,std::cmp::Reverse(es[i].m))).unwrap()}
 fn distance(es:&[Edge])->u32{let i=leader(es);es.iter().enumerate().filter(|(j,_)|*j!=i).map(|(_,e)|es[i].n-e.n+u32::from(e.m>es[i].m)).min().unwrap_or(1_000_000_000)}
@@ -722,14 +747,14 @@ struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,al
 struct Origin70Choice{cmd:String,op:u8}
 fn origin65_inner(line:&str)->Result<Value,String>{
     let q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
-    let k66=q.cmd=="research_gomoku7_origin66";let k72=q.cmd=="research_gomoku7_origin72";let k70=q.cmd=="research_gomoku7_origin70";let mut mode=q.allocation;
-    if !q.quartz||!q.cache||(if k72{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
+    let k75=q.cmd=="research_gomoku7_origin75";let k66=q.cmd=="research_gomoku7_origin66";let k72=q.cmd=="research_gomoku7_origin72";let k70=q.cmd=="research_gomoku7_origin70";let mut mode=q.allocation;
+    if !q.quartz||!q.cache||(if k72||k75{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
     let started=Instant::now();let b=parse_history(&q.history,7)?;
     let p=1-2*(q.history.len()%2) as i8;let ob=oriented(&b,if p==1{1}else{2});
     let mut a=0;let mut bb=0;for(m,&x) in b.iter().enumerate(){if x==1{a|=1u64<<m}else if x==2{bb|=1u64<<m}}
     let t=Instant::now();let part=pf::combined(&ob,7)?;let proof_ns=t.elapsed().as_nanos() as u64;
     let base=&part["cold"]["receipt"];
-    let mut out=json!({"schema":if k72{"quartz_gomoku7_origin72_v1"}else if k70{"quartz_gomoku7_origin70_v1"}else if k66{"quartz_gomoku7_origin66_v1"}else{"quartz_gomoku7_origin65_v1"},"history":q.history,"cap":if k70||k72{4}else{q.cap},"lock":true,"partial":Value::Null,"replacement":false,"original_move":Value::Null,"nn":0,"visits":0,"terminal_leaves":0,"votes":[],"distance":Value::Null,"prior_best":Value::Null,"proof_ns":proof_ns});
+    let mut out=json!({"schema":if k75{"quartz_gomoku7_origin75_v1"}else if k72{"quartz_gomoku7_origin72_v1"}else if k70{"quartz_gomoku7_origin70_v1"}else if k66{"quartz_gomoku7_origin66_v1"}else{"quartz_gomoku7_origin65_v1"},"history":q.history,"cap":if k70||k72||k75{4}else{q.cap},"lock":true,"partial":Value::Null,"replacement":false,"original_move":Value::Null,"nn":0,"visits":0,"terminal_leaves":0,"votes":[],"distance":Value::Null,"prior_best":Value::Null,"proof_ns":proof_ns});
     if let Some(m)=base["gate"].as_u64().map(|x|x as u16){
         let bd=base["bounds"].as_array().unwrap().iter().find(|r|r[0]==m).unwrap();
         let stone=if p==1{a}else{bb};let kind=if won(stone|1u64<<m){"WIN1"}else if bd[1]==1{"WIN3"}else if bd[1]==0{"DRAW"}else if bd[2]==-1{"LOSE2"}else{"UNKNOWN"};
@@ -743,14 +768,14 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         let bd=&part["bounds"];let es=root.edges.as_ref().unwrap();
         let mut safe:Vec<_>=es.iter().map(|e|k52_bound(bd,e.m).1>-1.0).collect();
         if !safe.iter().any(|&x|x){safe.fill(true)}
-        let mut steps=Vec::with_capacity(q.cap as usize);let mut terminal=0;
+        let mut steps=Vec::with_capacity(q.cap as usize);let mut terminal=0;let mut paths:Vec<Vec<u16>>=vec![];
         for _ in 0..4{
-            let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,if k66||k70||k72{3}else{q.allocation});let e=&mut es[i];
+            let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,if k66||k70||k72||k75{3}else{q.allocation});let e=&mut es[i];
             let m=1u64<<e.m;let child=e.child.get_or_insert_with(||Box::new(if p==1{Node::new(a|m,bb,-1)}else{Node::new(a,bb|m,1)}));
-            let (v,t)=child.visit(&mut ev)?;let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
+            let (v,t)=if k75{let mut path=vec![e.m];let z=child.visit_path(&mut ev,&mut path)?;paths.push(path);z}else{child.visit(&mut ev)?};let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
             steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
         }
-        if k70||k72{
+        if k70||k72||k75{
             let es=root.edges.as_ref().unwrap();
             let m=es[leader(es)].m;let vs:Vec<_>=es.iter().map(|e|(e.m,e.n)).collect();
             let fallback=pf::replace(m,&vs,bd,7);let inc=origin65_read(es,&safe,bd,fallback);
@@ -761,13 +786,38 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             let (own,opp)=if p==1{(a,bb)}else{(bb,a)};
             let g=geometry7::geometry(own,opp,mask);
             let geom:Vec<_>=es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some((e.m,g[e.m as usize]))).collect();
-            let mut prefix=json!({"type":if k72{"origin72_prefix"}else{"origin70_prefix"},"history":q.history,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"bounds":bd,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"incumbent":inc,"targets":targets,"geometry":geom,"logical":ev.calls,"physical":ev.physical});
+            let mut prefix=json!({"type":if k75{"origin75_prefix"}else if k72{"origin72_prefix"}else{"origin70_prefix"},"history":q.history,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"bounds":bd,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"incumbent":inc,"targets":targets,"geometry":geom,"logical":ev.calls,"physical":ev.physical});
             let pair_ok=targets.len()==2&&es.iter().any(|e|e.m==inc&&e.n>0&&{let(l,u)=k52_bound(bd,e.m);l!=u});
-            if k72{prefix["pair_ok"]=json!(pair_ok);}
+            if k72||k75{prefix["pair_ok"]=json!(pair_ok);}
             emit_stdout_json_value(&prefix);
             let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing resident choice".into())};
             let c:Origin70Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
-            if k72{
+            if k75{
+                if c.cmd!="origin75_choice"||c.op>9||(c.op!=0&&!pair_ok){return Err("invalid origin75 choice".into())}
+                let mut ms=vec![inc];ms.extend(targets.iter().map(|x|x.1));
+                let bounds=|root:&Node|->Vec<[i32;3]>{
+                    ms.iter().map(|&m|{let e=root.edges.as_ref().unwrap().iter().find(|e|e.m==m).unwrap();
+                    let z=e.child.as_ref().map_or([-1,1],|c|{let x=c.terminal_bound();[-x[1],-x[0]]});
+                    let(l,u)=k52_bound(bd,m);let l=(l as i32).max(z[0]);let u=(u as i32).min(z[1]);assert!(l<=u);[m as i32,l,u]}).collect()
+                };
+                let before=bounds(&root);let mut front=Value::Null;
+                let schedule:Vec<u16>=if c.op==0||c.op>=7{vec![]}else{vec![ms[((c.op-1)%3) as usize];if c.op<=3{1}else{2}]};
+                mode=3;
+                for &target in &schedule{
+                    let es=root.edges.as_mut().unwrap();let e=es.iter_mut().find(|e|e.m==target).unwrap();
+                    let m=1u64<<e.m;let child=e.child.get_or_insert_with(||Box::new(if p==1{Node::new(a|m,bb,-1)}else{Node::new(a,bb|m,1)}));
+                    let mut path=vec![e.m];let(v,t)=child.visit_path(&mut ev,&mut path)?;paths.push(path);let v=-v;e.n+=1;e.w+=v;terminal+=u32::from(t);
+                    steps.push(json!([e.m,v,t,ev.calls,ev.physical]));
+                }
+                let mut after=bounds(&root);
+                if c.op>=7{
+                    let i=(c.op-7) as usize;let start=Instant::now();front=frontier75::frontier(own,opp,ms[i]);front["wall_ns"]=json!(start.elapsed().as_nanos() as u64);
+                    let x=&front["bound"];after[i][1]=after[i][1].max(x[0].as_i64().unwrap() as i32);after[i][2]=after[i][2].min(x[1].as_i64().unwrap() as i32);assert!(after[i][1]<=after[i][2]);
+                }
+                out["resident75"]=json!({"prefix":prefix,"op":c.op,"schedule":schedule});
+                out["typed75"]=json!({"paths":paths,"before":before,"after":after,"frontier":front});
+                out["cap"]=json!(steps.len());
+            }else if k72{
                 if c.cmd!="origin72_choice"||(c.op!=0&&(!pair_ok||!matches!(c.op,5|6|7|8))){return Err("invalid origin72 choice".into())}
                 let schedule:Vec<u16>=if c.op==0{vec![]}else{let target=targets.iter().find(|(o,_)|*o==if c.op>=7{c.op-2}else{c.op}).unwrap().1;if c.op>=7{vec![target,inc]}else{vec![target]}};
                 mode=if c.op==0{3}else{c.op};
@@ -803,7 +853,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             out["cap"]=json!(steps.len());
         }
         let es=root.edges.as_ref().unwrap();let m=es[leader(es)].m;let votes:Vec<_>=es.iter().map(|e|(e.m,e.n)).collect();
-        let fallback=pf::replace(m,&votes,bd,7);let chosen=if k66||k70||k72||matches!(mode,1|3|4){origin65_read(es,&safe,bd,fallback)}else{fallback};
+        let fallback=pf::replace(m,&votes,bd,7);let chosen=if k66||k70||k72||k75||matches!(mode,1|3|4){origin65_read(es,&safe,bd,fallback)}else{fallback};
         let mut pi=0;for i in 1..es.len(){if es[i].prior>es[pi].prior{pi=i}}
         assert_eq!(ev.calls,1+steps.len() as u32-terminal);assert_eq!(ev.calls,ev.physical+ev.hits.len() as u32);
         out["partial"]=part;out["move"]=json!(chosen);out["original_move"]=json!(m);out["replacement"]=json!(fallback!=m);
