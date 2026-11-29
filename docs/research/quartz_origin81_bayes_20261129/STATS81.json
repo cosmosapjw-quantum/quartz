@@ -1,0 +1,4363 @@
+{
+  "arena": {
+    "arms": {
+      "C0": {
+        "accept": 0,
+        "buy": 0,
+        "cpu_ms_game": 18.963114766666667,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 6.25,
+        "nn_move": 1.5889830508474576,
+        "proposals": 0,
+        "score": 0.9166666666666666,
+        "wall_ms_game": 18.93046525,
+        "wins": 110
+      },
+      "F000": {
+        "accept": 164,
+        "buy": 194,
+        "cpu_ms_game": 41.51383190833333,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 14.55,
+        "nn_move": 3.3005671077504726,
+        "proposals": 164,
+        "score": 0.8166666666666667,
+        "wall_ms_game": 41.412082625,
+        "wins": 98
+      },
+      "F110": {
+        "accept": 169,
+        "buy": 196,
+        "cpu_ms_game": 41.590945675,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 14.7,
+        "nn_move": 3.297196261682243,
+        "proposals": 169,
+        "score": 0.8166666666666667,
+        "wall_ms_game": 41.54720901666666,
+        "wins": 98
+      },
+      "F111": {
+        "accept": 31,
+        "buy": 158,
+        "cpu_ms_game": 32.72265829166667,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 11.85,
+        "nn_move": 2.9686847599164925,
+        "proposals": 31,
+        "score": 0.9,
+        "wall_ms_game": 32.57370203333333,
+        "wins": 108
+      },
+      "GATE_F111": {
+        "accept": 0,
+        "buy": 150,
+        "cpu_ms_game": 31.631462283333335,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 11.25,
+        "nn_move": 2.860169491525424,
+        "proposals": 28,
+        "score": 0.9166666666666666,
+        "wall_ms_game": 31.576191983333334,
+        "wins": 110
+      },
+      "GATE_U8": {
+        "accept": 0,
+        "buy": 150,
+        "cpu_ms_game": 31.17683488333333,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 11.25,
+        "nn_move": 2.860169491525424,
+        "proposals": 126,
+        "score": 0.9166666666666666,
+        "wall_ms_game": 31.147586133333334,
+        "wins": 110
+      },
+      "M80_1": {
+        "accept": 25,
+        "buy": 136,
+        "cpu_ms_game": 31.377325833333334,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 11.475,
+        "nn_move": 2.8989473684210525,
+        "proposals": 25,
+        "score": 0.9,
+        "wall_ms_game": 31.300880775,
+        "wins": 108
+      },
+      "M81_5": {
+        "accept": 25,
+        "buy": 141,
+        "cpu_ms_game": 31.705018691666666,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 11.316666666666666,
+        "nn_move": 2.8893617021276596,
+        "proposals": 25,
+        "score": 0.9,
+        "wall_ms_game": 31.72115595,
+        "wins": 108
+      },
+      "MEAN": {
+        "accept": 25,
+        "buy": 38,
+        "cpu_ms_game": 22.079458941666665,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 7.633333333333334,
+        "nn_move": 1.8925619834710743,
+        "proposals": 35,
+        "score": 0.9083333333333333,
+        "wall_ms_game": 22.012801741666667,
+        "wins": 109
+      },
+      "PRE": {
+        "accept": 0,
+        "buy": 0,
+        "cpu_ms_game": 19.784710591666666,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 6.25,
+        "nn_move": 1.5889830508474576,
+        "proposals": 0,
+        "score": 0.9166666666666666,
+        "wall_ms_game": 19.764065283333334,
+        "wins": 110
+      },
+      "RISK": {
+        "accept": 0,
+        "buy": 0,
+        "cpu_ms_game": 18.874151616666666,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 6.25,
+        "nn_move": 1.5889830508474576,
+        "proposals": 0,
+        "score": 0.9166666666666666,
+        "wall_ms_game": 18.81177841666667,
+        "wins": 110
+      },
+      "U8": {
+        "accept": 164,
+        "buy": 194,
+        "cpu_ms_game": 41.010262350000005,
+        "draws": 0,
+        "games": 120,
+        "nn_game": 14.55,
+        "nn_move": 3.3005671077504726,
+        "proposals": 164,
+        "score": 0.8166666666666667,
+        "wall_ms_game": 41.01353326666666,
+        "wins": 98
+      }
+    },
+    "counts": {
+      "episodes": 120,
+      "games": 1440,
+      "moves": 11165,
+      "physical": 103719
+    },
+    "paired": {
+      "C0_vs_U8": {
+        "ci95": [
+          0.04166666666666663,
+          0.15833333333333333
+        ],
+        "delta": 0.09999999999999998,
+        "history_diff": 81,
+        "nn_move_saving": 0.5185727182713029,
+        "one_sided95": 0.050000000000000044
+      },
+      "F000_vs_C0": {
+        "ci95": [
+          -0.15833333333333333,
+          -0.04166666666666663
+        ],
+        "delta": -0.09999999999999998,
+        "history_diff": 81,
+        "nn_move_saving": -1.077156899810964,
+        "one_sided95": -0.15000000000000002
+      },
+      "F000_vs_U8": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "history_diff": 0,
+        "nn_move_saving": 0.0,
+        "one_sided95": 0.0
+      },
+      "F110_vs_C0": {
+        "ci95": [
+          -0.15833333333333333,
+          -0.04166666666666674
+        ],
+        "delta": -0.09999999999999998,
+        "history_diff": 84,
+        "nn_move_saving": -1.0750355140186918,
+        "one_sided95": -0.15000000000000002
+      },
+      "F110_vs_U8": {
+        "ci95": [
+          -0.033333333333333326,
+          0.033333333333333326
+        ],
+        "delta": 0.0,
+        "history_diff": 10,
+        "nn_move_saving": 0.001021292995471601,
+        "one_sided95": -0.025000000000000022
+      },
+      "F111_vs_C0": {
+        "ci95": [
+          -0.04166666666666663,
+          0.0
+        ],
+        "delta": -0.016666666666666607,
+        "history_diff": 20,
+        "nn_move_saving": -0.8682922755741127,
+        "one_sided95": -0.033333333333333326
+      },
+      "F111_vs_U8": {
+        "ci95": [
+          0.025000000000000022,
+          0.13333333333333341
+        ],
+        "delta": 0.08333333333333337,
+        "history_diff": 67,
+        "nn_move_saving": 0.10055312829563312,
+        "one_sided95": 0.03333333333333344
+      },
+      "GATE_F111_vs_C0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "history_diff": 0,
+        "nn_move_saving": -0.8,
+        "one_sided95": 0.0
+      },
+      "GATE_F111_vs_U8": {
+        "ci95": [
+          0.04166666666666663,
+          0.15833333333333333
+        ],
+        "delta": 0.09999999999999998,
+        "history_diff": 81,
+        "nn_move_saving": 0.1334308928883452,
+        "one_sided95": 0.050000000000000044
+      },
+      "GATE_U8_vs_C0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "history_diff": 0,
+        "nn_move_saving": -0.8,
+        "one_sided95": 0.0
+      },
+      "GATE_U8_vs_U8": {
+        "ci95": [
+          0.04166666666666663,
+          0.15833333333333333
+        ],
+        "delta": 0.09999999999999998,
+        "history_diff": 81,
+        "nn_move_saving": 0.1334308928883452,
+        "one_sided95": 0.050000000000000044
+      },
+      "M80_1_vs_C0": {
+        "ci95": [
+          -0.04166666666666663,
+          0.0
+        ],
+        "delta": -0.016666666666666607,
+        "history_diff": 14,
+        "nn_move_saving": -0.8244042105263156,
+        "one_sided95": -0.033333333333333326
+      },
+      "M80_1_vs_U8": {
+        "ci95": [
+          0.025000000000000022,
+          0.13333333333333341
+        ],
+        "delta": 0.08333333333333337,
+        "history_diff": 67,
+        "nn_move_saving": 0.1216820401519263,
+        "one_sided95": 0.03333333333333344
+      },
+      "M81_5_vs_C0": {
+        "ci95": [
+          -0.04166666666666663,
+          0.0
+        ],
+        "delta": -0.016666666666666607,
+        "history_diff": 15,
+        "nn_move_saving": -0.8183716312056739,
+        "one_sided95": -0.033333333333333326
+      },
+      "M81_5_vs_U8": {
+        "ci95": [
+          0.025000000000000022,
+          0.13333333333333341
+        ],
+        "delta": 0.08333333333333337,
+        "history_diff": 68,
+        "nn_move_saving": 0.12458628841607566,
+        "one_sided95": 0.03333333333333344
+      },
+      "MEAN_vs_C0": {
+        "ci95": [
+          -0.050000000000000044,
+          0.025000000000000022
+        ],
+        "delta": -0.008333333333333304,
+        "history_diff": 21,
+        "nn_move_saving": -0.19105234159779605,
+        "one_sided95": -0.04166666666666663
+      },
+      "MEAN_vs_U8": {
+        "ci95": [
+          0.04166666666666663,
+          0.14166666666666672
+        ],
+        "delta": 0.09166666666666667,
+        "history_diff": 77,
+        "nn_move_saving": 0.42659490878797346,
+        "one_sided95": 0.04999999999999993
+      },
+      "PRE_vs_C0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "history_diff": 0,
+        "nn_move_saving": 0.0,
+        "one_sided95": 0.0
+      },
+      "PRE_vs_U8": {
+        "ci95": [
+          0.04166666666666663,
+          0.15833333333333333
+        ],
+        "delta": 0.09999999999999998,
+        "history_diff": 81,
+        "nn_move_saving": 0.5185727182713029,
+        "one_sided95": 0.050000000000000044
+      },
+      "RISK_vs_C0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "history_diff": 0,
+        "nn_move_saving": 0.0,
+        "one_sided95": 0.0
+      },
+      "RISK_vs_U8": {
+        "ci95": [
+          0.04166666666666663,
+          0.15833333333333333
+        ],
+        "delta": 0.09999999999999998,
+        "history_diff": 81,
+        "nn_move_saving": 0.5185727182713029,
+        "one_sided95": 0.050000000000000044
+      },
+      "U8_vs_C0": {
+        "ci95": [
+          -0.15833333333333333,
+          -0.04166666666666663
+        ],
+        "delta": -0.09999999999999998,
+        "history_diff": 81,
+        "nn_move_saving": -1.077156899810964,
+        "one_sided95": -0.15000000000000002
+      }
+    }
+  },
+  "model": "77051b3d55f7d162334f0d96537626b5029c065cfe0436d9e7e71aad8e2aee41",
+  "plan": "5fbba7ba79d4e7a507bfbdad0c80361c72e06e199b1bad2d42039e5b4ca170ea",
+  "root": {
+    "CAL": {
+      "bins": {
+        "0": 6,
+        "1": 9,
+        "2": 4,
+        "3": 5
+      },
+      "calibration": {
+        "F111": {
+          "brier": 0.7882246376811595,
+          "mean_actual": -0.25,
+          "mean_pred": -0.2663043478260869,
+          "n": 8,
+          "nll": 1.58353332402997
+        },
+        "G0_03": {
+          "brier": 0.3477084709987476,
+          "mean_actual": 0.0,
+          "mean_pred": -0.11410880141530298,
+          "n": 17,
+          "nll": 0.6927316831225158
+        },
+        "M80_1": {
+          "brier": 0.6478260869565219,
+          "mean_actual": -0.4,
+          "mean_pred": -0.02608695652173913,
+          "n": 5,
+          "nll": 1.3247115061225934
+        },
+        "U8": {
+          "brier": 0.3224220463974166,
+          "mean_actual": 0.0,
+          "mean_pred": -0.12026549750334915,
+          "n": 18,
+          "nll": 0.731820072068171
+        }
+      },
+      "events": {
+        "negative": 2,
+        "positive": 2,
+        "unique_alternatives": 39,
+        "zero": 35
+      },
+      "factorial": {
+        "FISH": {
+          "changed_pairs": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "comparisons": 96,
+          "effect": 0.0,
+          "negative_pairs": 0,
+          "positive_pairs": 0
+        },
+        "RESID": {
+          "changed_pairs": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "comparisons": 96,
+          "effect": 0.0,
+          "negative_pairs": 0,
+          "positive_pairs": 0
+        },
+        "RETAIN": {
+          "changed_pairs": 40,
+          "ci95": [
+            -0.2608695652173913,
+            0.0
+          ],
+          "comparisons": 96,
+          "effect": -0.08333333333333333,
+          "negative_pairs": 4,
+          "positive_pairs": 0
+        }
+      },
+      "metrics": {
+        "ADD": {
+          "accepted": 12,
+          "buy": 24,
+          "cpu_ms": 23.430573083333332,
+          "extra": 4.208333333333333,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.208333333333334,
+          "positive": 0,
+          "program_counts": {
+            "ADD": 24
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 23.364209916666667
+        },
+        "C0": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 12.801635916666665,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 24,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 24
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 12.762558
+        },
+        "F000": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 21.854371125,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            -0.16666666666666666,
+            0.23529411764705882
+          ],
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 1,
+          "program_counts": {
+            "F000": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.748100541666666
+        },
+        "F001": {
+          "accepted": 8,
+          "buy": 24,
+          "cpu_ms": 21.78350208333333,
+          "extra": 4.0,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F001": 24
+          },
+          "proposals": 8,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.664587958333332
+        },
+        "F010": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 21.180994291666668,
+          "extra": 4.0,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 1,
+          "program_counts": {
+            "F010": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.0326005
+        },
+        "F011": {
+          "accepted": 8,
+          "buy": 24,
+          "cpu_ms": 21.814099375,
+          "extra": 4.0,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F011": 24
+          },
+          "proposals": 8,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.680456125
+        },
+        "F100": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 21.68266429166667,
+          "extra": 4.0,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 1,
+          "program_counts": {
+            "F100": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.58558875
+        },
+        "F101": {
+          "accepted": 8,
+          "buy": 24,
+          "cpu_ms": 21.763262416666667,
+          "extra": 4.0,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F101": 24
+          },
+          "proposals": 8,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.68344408333333
+        },
+        "F110": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 24.442502,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            -0.16666666666666666,
+            0.23529411764705882
+          ],
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 1,
+          "program_counts": {
+            "F110": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.34792608333333
+        },
+        "F111": {
+          "accepted": 8,
+          "buy": 24,
+          "cpu_ms": 21.91198795833333,
+          "extra": 4.0,
+          "gain": -0.08333333333333333,
+          "gain_ci95": [
+            -0.2,
+            0.0
+          ],
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F111": 24
+          },
+          "proposals": 8,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.931857041666667
+        },
+        "G0_00": {
+          "accepted": 14,
+          "buy": 24,
+          "cpu_ms": 21.555083791666668,
+          "extra": 3.625,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 1,
+          "program_counts": {
+            "G0_00": 24
+          },
+          "proposals": 14,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.570602375
+        },
+        "G0_01": {
+          "accepted": 5,
+          "buy": 24,
+          "cpu_ms": 23.465394375,
+          "extra": 4.208333333333333,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.208333333333334,
+          "positive": 0,
+          "program_counts": {
+            "G0_01": 24
+          },
+          "proposals": 5,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 23.377942541666666
+        },
+        "G0_02": {
+          "accepted": 13,
+          "buy": 24,
+          "cpu_ms": 19.598768458333332,
+          "extra": 2.9166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 7.916666666666667,
+          "positive": 0,
+          "program_counts": {
+            "G0_02": 24
+          },
+          "proposals": 13,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 19.751398291666668
+        },
+        "G0_03": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 22.28629941666667,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G0_03": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.291231458333332
+        },
+        "G0_04": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 25.185130416666667,
+          "extra": 5.25,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 2,
+          "physical_nn": 10.25,
+          "positive": 1,
+          "program_counts": {
+            "G0_04": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 25.313129791666668
+        },
+        "G0_05": {
+          "accepted": 13,
+          "buy": 24,
+          "cpu_ms": 21.457609833333333,
+          "extra": 3.625,
+          "gain": 0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 2,
+          "program_counts": {
+            "G0_05": 24
+          },
+          "proposals": 13,
+          "sensitivity_gain": 0.08333333333333333,
+          "wall_ms": 21.35090795833333
+        },
+        "G0_06": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 21.614274125,
+          "extra": 3.25,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.25,
+          "positive": 1,
+          "program_counts": {
+            "G0_06": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.91742058333333
+        },
+        "G0_07": {
+          "accepted": 10,
+          "buy": 24,
+          "cpu_ms": 21.036137583333332,
+          "extra": 3.625,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 0,
+          "program_counts": {
+            "G0_07": 24
+          },
+          "proposals": 10,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.96042304166667
+        },
+        "G0_08": {
+          "accepted": 12,
+          "buy": 24,
+          "cpu_ms": 20.846806875,
+          "extra": 3.4166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.416666666666666,
+          "positive": 0,
+          "program_counts": {
+            "G0_08": 24
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.70876325
+        },
+        "G0_09": {
+          "accepted": 5,
+          "buy": 24,
+          "cpu_ms": 24.16199525,
+          "extra": 4.208333333333333,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.208333333333334,
+          "positive": 0,
+          "program_counts": {
+            "G0_09": 24
+          },
+          "proposals": 5,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.091778416666667
+        },
+        "G0_10": {
+          "accepted": 13,
+          "buy": 24,
+          "cpu_ms": 21.453205583333332,
+          "extra": 3.625,
+          "gain": 0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 2,
+          "program_counts": {
+            "G0_10": 24
+          },
+          "proposals": 13,
+          "sensitivity_gain": 0.08333333333333333,
+          "wall_ms": 21.487420375
+        },
+        "G0_11": {
+          "accepted": 12,
+          "buy": 24,
+          "cpu_ms": 21.567252125,
+          "extra": 3.4166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.416666666666666,
+          "positive": 0,
+          "program_counts": {
+            "G0_11": 24
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.70920554166667
+        },
+        "G1_00": {
+          "accepted": 13,
+          "buy": 24,
+          "cpu_ms": 23.163591625,
+          "extra": 4.0,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 1,
+          "program_counts": {
+            "G1_00": 24
+          },
+          "proposals": 13,
+          "sensitivity_gain": 0.08333333333333333,
+          "wall_ms": 23.15266254166667
+        },
+        "G1_01": {
+          "accepted": 14,
+          "buy": 24,
+          "cpu_ms": 21.31574725,
+          "extra": 3.4166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.416666666666666,
+          "positive": 0,
+          "program_counts": {
+            "G1_01": 24
+          },
+          "proposals": 14,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.17238041666667
+        },
+        "G1_02": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 24.26749291666667,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G1_02": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.261634208333334
+        },
+        "G1_03": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 21.492989958333332,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G1_03": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.416355791666668
+        },
+        "G1_04": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 22.92467633333333,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G1_04": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.86475845833333
+        },
+        "G1_05": {
+          "accepted": 14,
+          "buy": 24,
+          "cpu_ms": 20.954916625,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G1_05": 24
+          },
+          "proposals": 14,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.857710125
+        },
+        "G1_06": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 21.45513825,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G1_06": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.419734916666666
+        },
+        "G1_07": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 22.697744916666668,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G1_07": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.62770095833333
+        },
+        "G2_00": {
+          "accepted": 15,
+          "buy": 24,
+          "cpu_ms": 22.475849041666667,
+          "extra": 3.8333333333333335,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.833333333333334,
+          "positive": 0,
+          "program_counts": {
+            "G2_00": 24
+          },
+          "proposals": 15,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.36802833333333
+        },
+        "G2_01": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 22.266293541666666,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G2_01": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.198634
+        },
+        "G2_02": {
+          "accepted": 8,
+          "buy": 24,
+          "cpu_ms": 20.87678316666667,
+          "extra": 3.4166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.416666666666666,
+          "positive": 0,
+          "program_counts": {
+            "G2_02": 24
+          },
+          "proposals": 8,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.80253216666667
+        },
+        "G2_03": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 21.709250208333334,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G2_03": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.66295975
+        },
+        "G2_04": {
+          "accepted": 15,
+          "buy": 24,
+          "cpu_ms": 21.558409166666667,
+          "extra": 3.6666666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.666666666666666,
+          "positive": 0,
+          "program_counts": {
+            "G2_04": 24
+          },
+          "proposals": 15,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.59337875
+        },
+        "G2_05": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 21.8196725,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "G2_05": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.817947333333333
+        },
+        "G2_06": {
+          "accepted": 12,
+          "buy": 24,
+          "cpu_ms": 21.82535754166667,
+          "extra": 3.5416666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.541666666666666,
+          "positive": 0,
+          "program_counts": {
+            "G2_06": 24
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.76647416666667
+        },
+        "G2_07": {
+          "accepted": 12,
+          "buy": 24,
+          "cpu_ms": 22.59675683333333,
+          "extra": 3.4166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.416666666666666,
+          "positive": 0,
+          "program_counts": {
+            "G2_07": 24
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.56822079166667
+        },
+        "GATE_F111": {
+          "accepted": 0,
+          "buy": 24,
+          "cpu_ms": 21.91198795833333,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 24,
+          "negative": 0,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F111": 24
+          },
+          "proposals": 8,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.931857041666667
+        },
+        "GATE_U8": {
+          "accepted": 0,
+          "buy": 24,
+          "cpu_ms": 21.739094833333333,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 24,
+          "negative": 0,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "U8": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.605739125
+        },
+        "M78_0": {
+          "accepted": 14,
+          "buy": 24,
+          "cpu_ms": 21.16443470833333,
+          "extra": 3.625,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 1,
+          "program_counts": {
+            "M78_0": 24
+          },
+          "proposals": 14,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.176662333333333
+        },
+        "M78_1": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 22.228005083333333,
+          "extra": 4.041666666666667,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.041666666666666,
+          "positive": 1,
+          "program_counts": {
+            "M78_1": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.114837541666667
+        },
+        "M78_2": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 25.816024708333334,
+          "extra": 5.25,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 10.25,
+          "positive": 0,
+          "program_counts": {
+            "M78_2": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 25.865707166666667
+        },
+        "M78_3": {
+          "accepted": 13,
+          "buy": 24,
+          "cpu_ms": 23.690223041666666,
+          "extra": 4.125,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.125,
+          "positive": 0,
+          "program_counts": {
+            "M78_3": 24
+          },
+          "proposals": 13,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 23.641019875
+        },
+        "M79_0": {
+          "accepted": 14,
+          "buy": 24,
+          "cpu_ms": 21.56723254166667,
+          "extra": 3.625,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 1,
+          "program_counts": {
+            "M79_0": 24
+          },
+          "proposals": 14,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.50834341666667
+        },
+        "M79_1": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 22.29744133333333,
+          "extra": 3.625,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 1,
+          "program_counts": {
+            "M79_1": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.26186458333333
+        },
+        "M79_2": {
+          "accepted": 10,
+          "buy": 24,
+          "cpu_ms": 20.957878041666667,
+          "extra": 3.625,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 0,
+          "program_counts": {
+            "M79_2": 24
+          },
+          "proposals": 10,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.81862416666667
+        },
+        "M79_3": {
+          "accepted": 14,
+          "buy": 24,
+          "cpu_ms": 21.317089625,
+          "extra": 3.625,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 1,
+          "program_counts": {
+            "M79_3": 24
+          },
+          "proposals": 14,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.196771625
+        },
+        "M79_4": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 23.971853375,
+          "extra": 4.0,
+          "gain": 0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 2,
+          "program_counts": {
+            "M79_4": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.08333333333333333,
+          "wall_ms": 23.923923833333333
+        },
+        "M79_5": {
+          "accepted": 15,
+          "buy": 24,
+          "cpu_ms": 19.98572695833333,
+          "extra": 2.9166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 7.916666666666667,
+          "positive": 0,
+          "program_counts": {
+            "M79_5": 24
+          },
+          "proposals": 15,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.022075208333334
+        },
+        "M80_0": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 22.855957208333333,
+          "extra": 4.125,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.125,
+          "positive": 1,
+          "program_counts": {
+            "M80_0": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.7720585
+        },
+        "M80_1": {
+          "accepted": 5,
+          "buy": 24,
+          "cpu_ms": 24.141395,
+          "extra": 4.208333333333333,
+          "gain": -0.08333333333333333,
+          "gain_ci95": [
+            -0.2,
+            0.0
+          ],
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.208333333333334,
+          "positive": 0,
+          "program_counts": {
+            "M80_1": 24
+          },
+          "proposals": 5,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.10762283333333
+        },
+        "M80_2": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 20.765113208333332,
+          "extra": 3.625,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 1,
+          "program_counts": {
+            "M80_2": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.798110833333332
+        },
+        "M80_3": {
+          "accepted": 17,
+          "buy": 24,
+          "cpu_ms": 22.78125233333333,
+          "extra": 4.5,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.5,
+          "positive": 1,
+          "program_counts": {
+            "M80_3": 24
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.855683125
+        },
+        "M80_4": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 19.262467416666667,
+          "extra": 3.25,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.25,
+          "positive": 1,
+          "program_counts": {
+            "M80_4": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 19.164721458333332
+        },
+        "M80_5": {
+          "accepted": 15,
+          "buy": 24,
+          "cpu_ms": 24.200200791666667,
+          "extra": 4.208333333333333,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 2,
+          "physical_nn": 9.208333333333334,
+          "positive": 1,
+          "program_counts": {
+            "M80_5": 24
+          },
+          "proposals": 15,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.160533416666667
+        },
+        "M81_0": {
+          "accepted": 10,
+          "buy": 24,
+          "cpu_ms": 24.51036975,
+          "extra": 4.208333333333333,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.208333333333334,
+          "positive": 0,
+          "program_counts": {
+            "M81_0": 24
+          },
+          "proposals": 10,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.502711875
+        },
+        "M81_1": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 21.250112708333333,
+          "extra": 3.25,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.25,
+          "positive": 1,
+          "program_counts": {
+            "M81_1": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.147913125
+        },
+        "M81_2": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 21.20339729166667,
+          "extra": 3.625,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.625,
+          "positive": 1,
+          "program_counts": {
+            "M81_2": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.12142229166667
+        },
+        "M81_3": {
+          "accepted": 13,
+          "buy": 24,
+          "cpu_ms": 22.027354541666668,
+          "extra": 3.9166666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.916666666666666,
+          "positive": 0,
+          "program_counts": {
+            "M81_3": 24
+          },
+          "proposals": 13,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.932484958333333
+        },
+        "M81_4": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 23.202545291666667,
+          "extra": 4.208333333333333,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.208333333333334,
+          "positive": 1,
+          "program_counts": {
+            "M81_4": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 23.081837583333332
+        },
+        "M81_5": {
+          "accepted": 8,
+          "buy": 24,
+          "cpu_ms": 20.285153125,
+          "extra": 2.9166666666666665,
+          "gain": -0.08333333333333333,
+          "gain_ci95": [
+            -0.2,
+            0.0
+          ],
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 7.916666666666667,
+          "positive": 0,
+          "program_counts": {
+            "M81_5": 24
+          },
+          "proposals": 8,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.232481333333332
+        },
+        "MEAN": {
+          "accepted": 3,
+          "buy": 9,
+          "cpu_ms": 17.663170416666667,
+          "extra": 1.75,
+          "gain": 0.08333333333333333,
+          "gain_ci95": [
+            0.0,
+            0.2608695652173913
+          ],
+          "n": 24,
+          "negative": 0,
+          "physical_nn": 6.75,
+          "positive": 1,
+          "program_counts": {
+            "C0": 15,
+            "G0_03": 9
+          },
+          "proposals": 7,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 17.67778004166667
+        },
+        "PRE": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 12.801635916666665,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 24,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 24
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 12.762558
+        },
+        "REVIVE_G0_00": {
+          "accepted": 12,
+          "buy": 24,
+          "cpu_ms": 20.877213416666667,
+          "extra": 3.5416666666666665,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 8.541666666666666,
+          "positive": 0,
+          "program_counts": {
+            "REVIVE_G0_00": 24
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 20.73668
+        },
+        "REVIVE_G0_04": {
+          "accepted": 16,
+          "buy": 24,
+          "cpu_ms": 26.329563458333332,
+          "extra": 4.791666666666667,
+          "gain": -0.08333333333333333,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.791666666666666,
+          "positive": 0,
+          "program_counts": {
+            "REVIVE_G0_04": 24
+          },
+          "proposals": 16,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 26.22965191666667
+        },
+        "RISK": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 12.801635916666665,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 24,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 24
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 12.762558
+        },
+        "U12": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 30.18562454166667,
+          "extra": 8.0,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 13.0,
+          "positive": 1,
+          "program_counts": {
+            "U12": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 30.07198916666667
+        },
+        "U16": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 39.08243120833333,
+          "extra": 12.0,
+          "gain": 0.0,
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 17.0,
+          "positive": 1,
+          "program_counts": {
+            "U16": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": -0.08333333333333333,
+          "wall_ms": 39.069518583333334
+        },
+        "U8": {
+          "accepted": 18,
+          "buy": 24,
+          "cpu_ms": 21.739094833333333,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            -0.16666666666666666,
+            0.23529411764705882
+          ],
+          "n": 24,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 1,
+          "program_counts": {
+            "U8": 24
+          },
+          "proposals": 18,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 21.605739125
+        }
+      },
+      "n": 24,
+      "oracle_mean": 0.16666666666666666,
+      "oracle_positive": 2
+    },
+    "TEST": {
+      "bins": {
+        "0": 11,
+        "1": 9,
+        "2": 8,
+        "3": 9
+      },
+      "calibration": {
+        "F111": {
+          "brier": 0.6653381642512077,
+          "mean_actual": -0.16666666666666666,
+          "mean_pred": -0.3103864734299516,
+          "n": 12,
+          "nll": 1.351865544557518
+        },
+        "G0_03": {
+          "brier": 0.3254033257428766,
+          "mean_actual": -0.26666666666666666,
+          "mean_pred": -0.22907268170426068,
+          "n": 30,
+          "nll": 0.6546497020985894
+        },
+        "M80_1": {
+          "brier": 0.4104209799861974,
+          "mean_actual": -0.2857142857142857,
+          "mean_pred": -0.05590062111801242,
+          "n": 7,
+          "nll": 0.8782673474255562
+        },
+        "U8": {
+          "brier": 0.2321609162229139,
+          "mean_actual": -0.20689655172413793,
+          "mean_pred": -0.15464956597331586,
+          "n": 29,
+          "nll": 0.503484666922797
+        }
+      },
+      "events": {
+        "negative": 6,
+        "positive": 0,
+        "unique_alternatives": 76,
+        "zero": 70
+      },
+      "factorial": {
+        "FISH": {
+          "changed_pairs": 4,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "comparisons": 148,
+          "effect": 0.0,
+          "negative_pairs": 0,
+          "positive_pairs": 0
+        },
+        "RESID": {
+          "changed_pairs": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "comparisons": 148,
+          "effect": 0.0,
+          "negative_pairs": 0,
+          "positive_pairs": 0
+        },
+        "RETAIN": {
+          "changed_pairs": 68,
+          "ci95": [
+            0.0,
+            0.2608695652173913
+          ],
+          "comparisons": 148,
+          "effect": 0.10810810810810811,
+          "negative_pairs": 0,
+          "positive_pairs": 8
+        }
+      },
+      "metrics": {
+        "ADD": {
+          "accepted": 23,
+          "buy": 37,
+          "cpu_ms": 24.566287891891893,
+          "extra": 4.351351351351352,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.35135135135135,
+          "positive": 0,
+          "program_counts": {
+            "ADD": 37
+          },
+          "proposals": 23,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 24.50257618918919
+        },
+        "C0": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 13.040000756756756,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 37,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 37
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 13.057128756756757
+        },
+        "F000": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 22.172964864864863,
+          "extra": 4.0,
+          "gain": -0.16216216216216217,
+          "gain_ci95": [
+            -0.42105263157894735,
+            0.0
+          ],
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F000": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 22.07897972972973
+        },
+        "F001": {
+          "accepted": 11,
+          "buy": 37,
+          "cpu_ms": 22.56520381081081,
+          "extra": 4.0,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F001": 37
+          },
+          "proposals": 11,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 22.470240189189187
+        },
+        "F010": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 22.61481462162162,
+          "extra": 4.0,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F010": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 22.56794027027027
+        },
+        "F011": {
+          "accepted": 11,
+          "buy": 37,
+          "cpu_ms": 21.946987108108107,
+          "extra": 4.0,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F011": 37
+          },
+          "proposals": 11,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 22.026189
+        },
+        "F100": {
+          "accepted": 28,
+          "buy": 37,
+          "cpu_ms": 21.92628718918919,
+          "extra": 3.972972972972973,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 8.972972972972974,
+          "positive": 0,
+          "program_counts": {
+            "F100": 37
+          },
+          "proposals": 28,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 21.981746135135136
+        },
+        "F101": {
+          "accepted": 12,
+          "buy": 37,
+          "cpu_ms": 23.020586270270268,
+          "extra": 3.972972972972973,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 8.972972972972974,
+          "positive": 0,
+          "program_counts": {
+            "F101": 37
+          },
+          "proposals": 12,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 23.017150756756756
+        },
+        "F110": {
+          "accepted": 28,
+          "buy": 37,
+          "cpu_ms": 23.885829135135136,
+          "extra": 3.972972972972973,
+          "gain": -0.16216216216216217,
+          "gain_ci95": [
+            -0.42105263157894735,
+            0.0
+          ],
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 8.972972972972974,
+          "positive": 0,
+          "program_counts": {
+            "F110": 37
+          },
+          "proposals": 28,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 23.894206324324326
+        },
+        "F111": {
+          "accepted": 12,
+          "buy": 37,
+          "cpu_ms": 22.58520362162162,
+          "extra": 3.972972972972973,
+          "gain": -0.05405405405405406,
+          "gain_ci95": [
+            -0.18181818181818182,
+            0.0
+          ],
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 8.972972972972974,
+          "positive": 0,
+          "program_counts": {
+            "F111": 37
+          },
+          "proposals": 12,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 22.596357783783784
+        },
+        "G0_00": {
+          "accepted": 22,
+          "buy": 37,
+          "cpu_ms": 23.98772543243243,
+          "extra": 4.081081081081081,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "G0_00": 37
+          },
+          "proposals": 22,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 24.137403243243245
+        },
+        "G0_01": {
+          "accepted": 7,
+          "buy": 37,
+          "cpu_ms": 23.267805,
+          "extra": 4.027027027027027,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.027027027027026,
+          "positive": 0,
+          "program_counts": {
+            "G0_01": 37
+          },
+          "proposals": 7,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 23.31439237837838
+        },
+        "G0_02": {
+          "accepted": 23,
+          "buy": 37,
+          "cpu_ms": 22.95074927027027,
+          "extra": 3.6216216216216215,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 8.621621621621621,
+          "positive": 0,
+          "program_counts": {
+            "G0_02": 37
+          },
+          "proposals": 23,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 22.989622405405406
+        },
+        "G0_03": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 23.921234459459463,
+          "extra": 4.5675675675675675,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G0_03": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 23.978743729729732
+        },
+        "G0_04": {
+          "accepted": 26,
+          "buy": 37,
+          "cpu_ms": 24.20041056756757,
+          "extra": 4.648648648648648,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.64864864864865,
+          "positive": 0,
+          "program_counts": {
+            "G0_04": 37
+          },
+          "proposals": 26,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 24.2243792972973
+        },
+        "G0_05": {
+          "accepted": 20,
+          "buy": 37,
+          "cpu_ms": 23.377860837837837,
+          "extra": 4.081081081081081,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "G0_05": 37
+          },
+          "proposals": 20,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 23.338623837837837
+        },
+        "G0_06": {
+          "accepted": 27,
+          "buy": 37,
+          "cpu_ms": 21.659716324324325,
+          "extra": 3.108108108108108,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 8.108108108108109,
+          "positive": 0,
+          "program_counts": {
+            "G0_06": 37
+          },
+          "proposals": 27,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 21.655244405405405
+        },
+        "G0_07": {
+          "accepted": 17,
+          "buy": 37,
+          "cpu_ms": 22.487980297297298,
+          "extra": 4.081081081081081,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "G0_07": 37
+          },
+          "proposals": 17,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 22.566226324324326
+        },
+        "G0_08": {
+          "accepted": 23,
+          "buy": 37,
+          "cpu_ms": 22.900547189189187,
+          "extra": 3.7567567567567566,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "G0_08": 37
+          },
+          "proposals": 23,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 22.939521027027027
+        },
+        "G0_09": {
+          "accepted": 7,
+          "buy": 37,
+          "cpu_ms": 22.858262162162163,
+          "extra": 4.027027027027027,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.027027027027026,
+          "positive": 0,
+          "program_counts": {
+            "G0_09": 37
+          },
+          "proposals": 7,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 22.764494594594595
+        },
+        "G0_10": {
+          "accepted": 20,
+          "buy": 37,
+          "cpu_ms": 24.26174351351351,
+          "extra": 4.081081081081081,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "G0_10": 37
+          },
+          "proposals": 20,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 24.15100562162162
+        },
+        "G0_11": {
+          "accepted": 23,
+          "buy": 37,
+          "cpu_ms": 22.512545162162162,
+          "extra": 3.7567567567567566,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "G0_11": 37
+          },
+          "proposals": 23,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 22.474558324324324
+        },
+        "G1_00": {
+          "accepted": 21,
+          "buy": 37,
+          "cpu_ms": 24.488409945945946,
+          "extra": 4.081081081081081,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "G1_00": 37
+          },
+          "proposals": 21,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 24.46967091891892
+        },
+        "G1_01": {
+          "accepted": 24,
+          "buy": 37,
+          "cpu_ms": 21.76291564864865,
+          "extra": 3.7567567567567566,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "G1_01": 37
+          },
+          "proposals": 24,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 21.692951405405406
+        },
+        "G1_02": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 24.11549154054054,
+          "extra": 4.5675675675675675,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G1_02": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 24.02882445945946
+        },
+        "G1_03": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 26.01851481081081,
+          "extra": 4.5675675675675675,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G1_03": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 25.9824352972973
+        },
+        "G1_04": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 23.134546918918918,
+          "extra": 4.5675675675675675,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G1_04": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 22.996442810810812
+        },
+        "G1_05": {
+          "accepted": 24,
+          "buy": 37,
+          "cpu_ms": 24.321115324324325,
+          "extra": 4.5675675675675675,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G1_05": 37
+          },
+          "proposals": 24,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 24.249566675675677
+        },
+        "G1_06": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 23.600971837837836,
+          "extra": 4.5675675675675675,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G1_06": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 23.493418945945944
+        },
+        "G1_07": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 24.944173432432432,
+          "extra": 4.594594594594595,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.594594594594595,
+          "positive": 0,
+          "program_counts": {
+            "G1_07": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 24.974904945945944
+        },
+        "G2_00": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 24.148107810810814,
+          "extra": 4.108108108108108,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.108108108108109,
+          "positive": 0,
+          "program_counts": {
+            "G2_00": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 24.316207
+        },
+        "G2_01": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 24.624643432432432,
+          "extra": 4.5675675675675675,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G2_01": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 24.52561991891892
+        },
+        "G2_02": {
+          "accepted": 13,
+          "buy": 37,
+          "cpu_ms": 21.796979648648648,
+          "extra": 3.7567567567567566,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "G2_02": 37
+          },
+          "proposals": 13,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 21.657584513513513
+        },
+        "G2_03": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 24.47327162162162,
+          "extra": 4.5675675675675675,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "G2_03": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 24.356506297297297
+        },
+        "G2_04": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 22.097504864864863,
+          "extra": 3.7027027027027026,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 8.702702702702704,
+          "positive": 0,
+          "program_counts": {
+            "G2_04": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 22.14853178378378
+        },
+        "G2_05": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 23.67031772972973,
+          "extra": 4.594594594594595,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.594594594594595,
+          "positive": 0,
+          "program_counts": {
+            "G2_05": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 23.692820513513514
+        },
+        "G2_06": {
+          "accepted": 24,
+          "buy": 37,
+          "cpu_ms": 22.855929702702703,
+          "extra": 3.7837837837837838,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 8.783783783783784,
+          "positive": 0,
+          "program_counts": {
+            "G2_06": 37
+          },
+          "proposals": 24,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 22.88200248648649
+        },
+        "G2_07": {
+          "accepted": 23,
+          "buy": 37,
+          "cpu_ms": 22.79613454054054,
+          "extra": 3.7567567567567566,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "G2_07": 37
+          },
+          "proposals": 23,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 22.793233513513513
+        },
+        "GATE_F111": {
+          "accepted": 0,
+          "buy": 37,
+          "cpu_ms": 22.58520362162162,
+          "extra": 3.972972972972973,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 37,
+          "negative": 0,
+          "physical_nn": 8.972972972972974,
+          "positive": 0,
+          "program_counts": {
+            "F111": 37
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.596357783783784
+        },
+        "GATE_U8": {
+          "accepted": 0,
+          "buy": 37,
+          "cpu_ms": 22.556287270270268,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 37,
+          "negative": 0,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "U8": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 22.475433810810813
+        },
+        "M78_0": {
+          "accepted": 22,
+          "buy": 37,
+          "cpu_ms": 23.268227054054055,
+          "extra": 4.081081081081081,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "M78_0": 37
+          },
+          "proposals": 22,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 23.340649486486488
+        },
+        "M78_1": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 24.458833486486487,
+          "extra": 4.5675675675675675,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 9.567567567567568,
+          "positive": 0,
+          "program_counts": {
+            "M78_1": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 24.473675054054056
+        },
+        "M78_2": {
+          "accepted": 27,
+          "buy": 37,
+          "cpu_ms": 25.099543135135136,
+          "extra": 4.648648648648648,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.64864864864865,
+          "positive": 0,
+          "program_counts": {
+            "M78_2": 37
+          },
+          "proposals": 27,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 25.115769405405405
+        },
+        "M78_3": {
+          "accepted": 23,
+          "buy": 37,
+          "cpu_ms": 23.690840135135137,
+          "extra": 4.27027027027027,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.27027027027027,
+          "positive": 0,
+          "program_counts": {
+            "M78_3": 37
+          },
+          "proposals": 23,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 23.553671405405407
+        },
+        "M79_0": {
+          "accepted": 22,
+          "buy": 37,
+          "cpu_ms": 23.2493352972973,
+          "extra": 4.081081081081081,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "M79_0": 37
+          },
+          "proposals": 22,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 23.337533189189188
+        },
+        "M79_1": {
+          "accepted": 26,
+          "buy": 37,
+          "cpu_ms": 22.038189243243245,
+          "extra": 3.7567567567567566,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "M79_1": 37
+          },
+          "proposals": 26,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 21.987414189189188
+        },
+        "M79_2": {
+          "accepted": 17,
+          "buy": 37,
+          "cpu_ms": 22.763915162162164,
+          "extra": 4.081081081081081,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "M79_2": 37
+          },
+          "proposals": 17,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 22.713906756756757
+        },
+        "M79_3": {
+          "accepted": 22,
+          "buy": 37,
+          "cpu_ms": 23.82968578378378,
+          "extra": 4.081081081081081,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "M79_3": 37
+          },
+          "proposals": 22,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 23.98740191891892
+        },
+        "M79_4": {
+          "accepted": 23,
+          "buy": 37,
+          "cpu_ms": 24.399214756756756,
+          "extra": 4.081081081081081,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.08108108108108,
+          "positive": 0,
+          "program_counts": {
+            "M79_4": 37
+          },
+          "proposals": 23,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 24.39089716216216
+        },
+        "M79_5": {
+          "accepted": 26,
+          "buy": 37,
+          "cpu_ms": 22.021461054054054,
+          "extra": 3.6216216216216215,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 8.621621621621621,
+          "positive": 0,
+          "program_counts": {
+            "M79_5": 37
+          },
+          "proposals": 26,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 22.040910675675676
+        },
+        "M80_0": {
+          "accepted": 27,
+          "buy": 37,
+          "cpu_ms": 23.7640817027027,
+          "extra": 4.297297297297297,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.297297297297296,
+          "positive": 0,
+          "program_counts": {
+            "M80_0": 37
+          },
+          "proposals": 27,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 23.66159654054054
+        },
+        "M80_1": {
+          "accepted": 7,
+          "buy": 37,
+          "cpu_ms": 23.51414927027027,
+          "extra": 4.027027027027027,
+          "gain": -0.05405405405405406,
+          "gain_ci95": [
+            -0.18181818181818182,
+            0.0
+          ],
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.027027027027026,
+          "positive": 0,
+          "program_counts": {
+            "M80_1": 37
+          },
+          "proposals": 7,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 23.423218459459463
+        },
+        "M80_2": {
+          "accepted": 26,
+          "buy": 37,
+          "cpu_ms": 21.530112108108106,
+          "extra": 3.7567567567567566,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "M80_2": 37
+          },
+          "proposals": 26,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 21.418645864864864
+        },
+        "M80_3": {
+          "accepted": 27,
+          "buy": 37,
+          "cpu_ms": 23.392198243243243,
+          "extra": 4.135135135135135,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.135135135135135,
+          "positive": 0,
+          "program_counts": {
+            "M80_3": 37
+          },
+          "proposals": 27,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 23.267566567567567
+        },
+        "M80_4": {
+          "accepted": 27,
+          "buy": 37,
+          "cpu_ms": 21.42432272972973,
+          "extra": 3.108108108108108,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 8.108108108108109,
+          "positive": 0,
+          "program_counts": {
+            "M80_4": 37
+          },
+          "proposals": 27,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 21.467243162162163
+        },
+        "M80_5": {
+          "accepted": 20,
+          "buy": 37,
+          "cpu_ms": 23.564075,
+          "extra": 4.027027027027027,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.027027027027026,
+          "positive": 0,
+          "program_counts": {
+            "M80_5": 37
+          },
+          "proposals": 20,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 23.611084891891892
+        },
+        "M81_0": {
+          "accepted": 19,
+          "buy": 37,
+          "cpu_ms": 26.399897297297297,
+          "extra": 4.027027027027027,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.027027027027026,
+          "positive": 0,
+          "program_counts": {
+            "M81_0": 37
+          },
+          "proposals": 19,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 26.346354405405407
+        },
+        "M81_1": {
+          "accepted": 25,
+          "buy": 37,
+          "cpu_ms": 19.471445405405404,
+          "extra": 3.135135135135135,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 8.135135135135135,
+          "positive": 0,
+          "program_counts": {
+            "M81_1": 37
+          },
+          "proposals": 25,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 19.52666483783784
+        },
+        "M81_2": {
+          "accepted": 26,
+          "buy": 37,
+          "cpu_ms": 22.80943154054054,
+          "extra": 3.7567567567567566,
+          "gain": -0.21621621621621623,
+          "n": 37,
+          "negative": 4,
+          "physical_nn": 8.756756756756756,
+          "positive": 0,
+          "program_counts": {
+            "M81_2": 37
+          },
+          "proposals": 26,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 22.81517762162162
+        },
+        "M81_3": {
+          "accepted": 21,
+          "buy": 37,
+          "cpu_ms": 24.99934862162162,
+          "extra": 4.324324324324325,
+          "gain": -0.05405405405405406,
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 9.324324324324325,
+          "positive": 0,
+          "program_counts": {
+            "M81_3": 37
+          },
+          "proposals": 21,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 24.996039
+        },
+        "M81_4": {
+          "accepted": 26,
+          "buy": 37,
+          "cpu_ms": 23.851149594594595,
+          "extra": 4.216216216216216,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.216216216216216,
+          "positive": 0,
+          "program_counts": {
+            "M81_4": 37
+          },
+          "proposals": 26,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 23.820529594594593
+        },
+        "M81_5": {
+          "accepted": 9,
+          "buy": 37,
+          "cpu_ms": 23.207831567567567,
+          "extra": 3.6216216216216215,
+          "gain": -0.05405405405405406,
+          "gain_ci95": [
+            -0.18181818181818182,
+            0.0
+          ],
+          "n": 37,
+          "negative": 1,
+          "physical_nn": 8.621621621621621,
+          "positive": 0,
+          "program_counts": {
+            "M81_5": 37
+          },
+          "proposals": 9,
+          "sensitivity_gain": -0.05405405405405406,
+          "wall_ms": 23.333194108108106
+        },
+        "MEAN": {
+          "accepted": 4,
+          "buy": 9,
+          "cpu_ms": 15.410266027027028,
+          "extra": 1.0810810810810811,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 37,
+          "negative": 0,
+          "physical_nn": 6.081081081081081,
+          "positive": 0,
+          "program_counts": {
+            "C0": 28,
+            "G0_03": 9
+          },
+          "proposals": 7,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 15.385582594594593
+        },
+        "PRE": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 13.040000756756756,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 37,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 37
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 13.057128756756757
+        },
+        "REVIVE_G0_00": {
+          "accepted": 24,
+          "buy": 37,
+          "cpu_ms": 22.203912324324325,
+          "extra": 3.7837837837837838,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 8.783783783783784,
+          "positive": 0,
+          "program_counts": {
+            "REVIVE_G0_00": 37
+          },
+          "proposals": 24,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 22.182675864864862
+        },
+        "REVIVE_G0_04": {
+          "accepted": 28,
+          "buy": 37,
+          "cpu_ms": 24.871328810810812,
+          "extra": 4.45945945945946,
+          "gain": -0.10810810810810811,
+          "n": 37,
+          "negative": 2,
+          "physical_nn": 9.45945945945946,
+          "positive": 0,
+          "program_counts": {
+            "REVIVE_G0_04": 37
+          },
+          "proposals": 28,
+          "sensitivity_gain": -0.10810810810810811,
+          "wall_ms": 25.02145754054054
+        },
+        "RISK": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 13.040000756756756,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 37,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 37
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 13.057128756756757
+        },
+        "U12": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 31.141031216216216,
+          "extra": 7.972972972972973,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 12.972972972972974,
+          "positive": 0,
+          "program_counts": {
+            "U12": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 31.046849216216216
+        },
+        "U16": {
+          "accepted": 30,
+          "buy": 37,
+          "cpu_ms": 40.79358424324324,
+          "extra": 11.945945945945946,
+          "gain": -0.16216216216216217,
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 16.945945945945947,
+          "positive": 0,
+          "program_counts": {
+            "U16": 37
+          },
+          "proposals": 30,
+          "sensitivity_gain": -0.21621621621621623,
+          "wall_ms": 40.76063324324324
+        },
+        "U8": {
+          "accepted": 29,
+          "buy": 37,
+          "cpu_ms": 22.556287270270268,
+          "extra": 4.0,
+          "gain": -0.16216216216216217,
+          "gain_ci95": [
+            -0.42105263157894735,
+            0.0
+          ],
+          "n": 37,
+          "negative": 3,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "U8": 37
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.16216216216216217,
+          "wall_ms": 22.475433810810813
+        }
+      },
+      "n": 37,
+      "oracle_mean": 0.0,
+      "oracle_positive": 0
+    },
+    "TRAIN": {
+      "bins": {
+        "0": 8,
+        "1": 11,
+        "2": 10,
+        "3": 18
+      },
+      "calibration": {
+        "F111": {
+          "brier": 0.21505636070853465,
+          "mean_actual": -0.3333333333333333,
+          "mean_pred": -0.16425120772946858,
+          "n": 12,
+          "nll": 0.4658408252652213
+        },
+        "G0_03": {
+          "brier": 0.23074491131112837,
+          "mean_actual": -0.21621621621621623,
+          "mean_pred": -0.12253606990449098,
+          "n": 37,
+          "nll": 0.44340649952915845
+        },
+        "M80_1": {
+          "brier": 0.20228370663153272,
+          "mean_actual": -0.18181818181818182,
+          "mean_pred": -0.11857707509881422,
+          "n": 11,
+          "nll": 0.4389045319214327
+        },
+        "U8": {
+          "brier": 0.18757457714543618,
+          "mean_actual": -0.2,
+          "mean_pred": -0.14968030690537085,
+          "n": 40,
+          "nll": 0.40061606872465905
+        }
+      },
+      "events": {
+        "negative": 14,
+        "positive": 3,
+        "unique_alternatives": 128,
+        "zero": 111
+      },
+      "factorial": {
+        "FISH": {
+          "changed_pairs": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "comparisons": 188,
+          "effect": 0.0,
+          "negative_pairs": 0,
+          "positive_pairs": 0
+        },
+        "RESID": {
+          "changed_pairs": 0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "comparisons": 188,
+          "effect": 0.0,
+          "negative_pairs": 0,
+          "positive_pairs": 0
+        },
+        "RETAIN": {
+          "changed_pairs": 112,
+          "ci95": [
+            0.0,
+            0.19607843137254902
+          ],
+          "comparisons": 188,
+          "effect": 0.0851063829787234,
+          "negative_pairs": 0,
+          "positive_pairs": 8
+        }
+      },
+      "metrics": {
+        "ADD": {
+          "accepted": 34,
+          "buy": 47,
+          "cpu_ms": 29.742707340425532,
+          "extra": 5.276595744680851,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 2,
+          "physical_nn": 10.27659574468085,
+          "positive": 0,
+          "program_counts": {
+            "ADD": 47
+          },
+          "proposals": 34,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 29.671007021276598
+        },
+        "C0": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 14.013167255319148,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 47,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 47
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 13.918488382978724
+        },
+        "F000": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 25.618825936170214,
+          "extra": 4.0,
+          "gain": -0.1702127659574468,
+          "gain_ci95": [
+            -0.3389830508474576,
+            0.0
+          ],
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F000": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 25.606866531914893
+        },
+        "F001": {
+          "accepted": 12,
+          "buy": 47,
+          "cpu_ms": 24.353426148936173,
+          "extra": 4.0,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 2,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F001": 47
+          },
+          "proposals": 12,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 24.342516255319147
+        },
+        "F010": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 24.493194893617023,
+          "extra": 4.0,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F010": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 24.571146063829786
+        },
+        "F011": {
+          "accepted": 12,
+          "buy": 47,
+          "cpu_ms": 24.176682702127657,
+          "extra": 4.0,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 2,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F011": 47
+          },
+          "proposals": 12,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 24.099544127659573
+        },
+        "F100": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 25.066907234042553,
+          "extra": 4.0,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F100": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 24.944572127659573
+        },
+        "F101": {
+          "accepted": 12,
+          "buy": 47,
+          "cpu_ms": 25.087173872340426,
+          "extra": 4.0,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 2,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F101": 47
+          },
+          "proposals": 12,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 25.048607234042553
+        },
+        "F110": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 24.48311578723404,
+          "extra": 4.0,
+          "gain": -0.1702127659574468,
+          "gain_ci95": [
+            -0.3389830508474576,
+            0.0
+          ],
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F110": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 24.42865059574468
+        },
+        "F111": {
+          "accepted": 12,
+          "buy": 47,
+          "cpu_ms": 24.56188604255319,
+          "extra": 4.0,
+          "gain": -0.0851063829787234,
+          "gain_ci95": [
+            -0.17857142857142858,
+            0.0
+          ],
+          "n": 47,
+          "negative": 2,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F111": 47
+          },
+          "proposals": 12,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 24.491322276595746
+        },
+        "G0_00": {
+          "accepted": 38,
+          "buy": 47,
+          "cpu_ms": 27.903655276595746,
+          "extra": 4.957446808510638,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "G0_00": 47
+          },
+          "proposals": 38,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 27.856933063829786
+        },
+        "G0_01": {
+          "accepted": 11,
+          "buy": 47,
+          "cpu_ms": 26.905051659574468,
+          "extra": 4.531914893617022,
+          "gain": -0.0425531914893617,
+          "n": 47,
+          "negative": 1,
+          "physical_nn": 9.53191489361702,
+          "positive": 0,
+          "program_counts": {
+            "G0_01": 47
+          },
+          "proposals": 11,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 26.83424025531915
+        },
+        "G0_02": {
+          "accepted": 36,
+          "buy": 47,
+          "cpu_ms": 27.21171821276596,
+          "extra": 4.531914893617022,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.53191489361702,
+          "positive": 0,
+          "program_counts": {
+            "G0_02": 47
+          },
+          "proposals": 36,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 27.315284595744682
+        },
+        "G0_03": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 22.221815468085108,
+          "extra": 3.3191489361702127,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 1,
+          "program_counts": {
+            "G0_03": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 22.24757221276596
+        },
+        "G0_04": {
+          "accepted": 38,
+          "buy": 47,
+          "cpu_ms": 26.17852176595745,
+          "extra": 4.425531914893617,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 9.425531914893616,
+          "positive": 0,
+          "program_counts": {
+            "G0_04": 47
+          },
+          "proposals": 38,
+          "sensitivity_gain": -0.2127659574468085,
+          "wall_ms": 26.151108234042553
+        },
+        "G0_05": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 27.12036919148936,
+          "extra": 4.957446808510638,
+          "gain": -0.1276595744680851,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "G0_05": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 27.014415191489363
+        },
+        "G0_06": {
+          "accepted": 35,
+          "buy": 47,
+          "cpu_ms": 23.701573531914892,
+          "extra": 3.978723404255319,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 8.97872340425532,
+          "positive": 0,
+          "program_counts": {
+            "G0_06": 47
+          },
+          "proposals": 35,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 23.651071148936172
+        },
+        "G0_07": {
+          "accepted": 29,
+          "buy": 47,
+          "cpu_ms": 27.846751553191492,
+          "extra": 4.957446808510638,
+          "gain": -0.1276595744680851,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "G0_07": 47
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 27.772566425531917
+        },
+        "G0_08": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 28.336345872340427,
+          "extra": 4.638297872340425,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.638297872340425,
+          "positive": 0,
+          "program_counts": {
+            "G0_08": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 28.33866893617021
+        },
+        "G0_09": {
+          "accepted": 11,
+          "buy": 47,
+          "cpu_ms": 26.343638893617022,
+          "extra": 4.531914893617022,
+          "gain": -0.0425531914893617,
+          "n": 47,
+          "negative": 1,
+          "physical_nn": 9.53191489361702,
+          "positive": 0,
+          "program_counts": {
+            "G0_09": 47
+          },
+          "proposals": 11,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 26.24531806382979
+        },
+        "G0_10": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 28.78008155319149,
+          "extra": 4.957446808510638,
+          "gain": -0.1276595744680851,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "G0_10": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 28.748203893617024
+        },
+        "G0_11": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 26.743435872340427,
+          "extra": 4.638297872340425,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.638297872340425,
+          "positive": 0,
+          "program_counts": {
+            "G0_11": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 26.725945787234043
+        },
+        "G1_00": {
+          "accepted": 39,
+          "buy": 47,
+          "cpu_ms": 26.14166063829787,
+          "extra": 4.787234042553192,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.787234042553191,
+          "positive": 1,
+          "program_counts": {
+            "G1_00": 47
+          },
+          "proposals": 39,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 26.036547106382976
+        },
+        "G1_01": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 27.039427106382977,
+          "extra": 4.638297872340425,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.638297872340425,
+          "positive": 0,
+          "program_counts": {
+            "G1_01": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 27.113187255319147
+        },
+        "G1_02": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 22.85459436170213,
+          "extra": 3.3191489361702127,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 1,
+          "program_counts": {
+            "G1_02": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 22.797632978723403
+        },
+        "G1_03": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 25.19168336170213,
+          "extra": 3.3191489361702127,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 1,
+          "program_counts": {
+            "G1_03": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 25.09687621276596
+        },
+        "G1_04": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 23.070055340425533,
+          "extra": 3.3191489361702127,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 1,
+          "program_counts": {
+            "G1_04": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 22.972183382978724
+        },
+        "G1_05": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 22.943560446808508,
+          "extra": 3.297872340425532,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.297872340425531,
+          "positive": 1,
+          "program_counts": {
+            "G1_05": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 22.90607129787234
+        },
+        "G1_06": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 24.071719382978724,
+          "extra": 3.3191489361702127,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 1,
+          "program_counts": {
+            "G1_06": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 23.980369489361703
+        },
+        "G1_07": {
+          "accepted": 35,
+          "buy": 47,
+          "cpu_ms": 23.47938161702128,
+          "extra": 3.3191489361702127,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 0,
+          "program_counts": {
+            "G1_07": 47
+          },
+          "proposals": 35,
+          "sensitivity_gain": -0.2127659574468085,
+          "wall_ms": 23.517540702127658
+        },
+        "G2_00": {
+          "accepted": 36,
+          "buy": 47,
+          "cpu_ms": 26.00469804255319,
+          "extra": 4.191489361702128,
+          "gain": -0.1276595744680851,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.191489361702128,
+          "positive": 0,
+          "program_counts": {
+            "G2_00": 47
+          },
+          "proposals": 36,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 25.86662138297872
+        },
+        "G2_01": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 23.054990489361703,
+          "extra": 3.3191489361702127,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 1,
+          "program_counts": {
+            "G2_01": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 23.137327319148934
+        },
+        "G2_02": {
+          "accepted": 17,
+          "buy": 47,
+          "cpu_ms": 28.239428489361703,
+          "extra": 4.638297872340425,
+          "gain": -0.0425531914893617,
+          "n": 47,
+          "negative": 1,
+          "physical_nn": 9.638297872340425,
+          "positive": 0,
+          "program_counts": {
+            "G2_02": 47
+          },
+          "proposals": 17,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 28.13892319148936
+        },
+        "G2_03": {
+          "accepted": 36,
+          "buy": 47,
+          "cpu_ms": 23.77938461702128,
+          "extra": 3.3191489361702127,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 0,
+          "program_counts": {
+            "G2_03": 47
+          },
+          "proposals": 36,
+          "sensitivity_gain": -0.2127659574468085,
+          "wall_ms": 23.696257702127657
+        },
+        "G2_04": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 27.969199489361703,
+          "extra": 4.446808510638298,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.446808510638299,
+          "positive": 0,
+          "program_counts": {
+            "G2_04": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 27.961468361702128
+        },
+        "G2_05": {
+          "accepted": 35,
+          "buy": 47,
+          "cpu_ms": 23.537885510638297,
+          "extra": 3.3191489361702127,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 0,
+          "program_counts": {
+            "G2_05": 47
+          },
+          "proposals": 35,
+          "sensitivity_gain": -0.2127659574468085,
+          "wall_ms": 23.63069059574468
+        },
+        "G2_06": {
+          "accepted": 36,
+          "buy": 47,
+          "cpu_ms": 30.03905859574468,
+          "extra": 4.74468085106383,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.74468085106383,
+          "positive": 0,
+          "program_counts": {
+            "G2_06": 47
+          },
+          "proposals": 36,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 29.951670297872344
+        },
+        "G2_07": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 27.850993127659574,
+          "extra": 4.638297872340425,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.638297872340425,
+          "positive": 0,
+          "program_counts": {
+            "G2_07": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 27.98401344680851
+        },
+        "GATE_F111": {
+          "accepted": 0,
+          "buy": 47,
+          "cpu_ms": 24.56188604255319,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 47,
+          "negative": 0,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "F111": 47
+          },
+          "proposals": 12,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.491322276595746
+        },
+        "GATE_U8": {
+          "accepted": 0,
+          "buy": 47,
+          "cpu_ms": 24.422767680851063,
+          "extra": 4.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 47,
+          "negative": 0,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "U8": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 24.372084382978723
+        },
+        "M78_0": {
+          "accepted": 38,
+          "buy": 47,
+          "cpu_ms": 28.569364,
+          "extra": 4.957446808510638,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "M78_0": 47
+          },
+          "proposals": 38,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 28.588807702127657
+        },
+        "M78_1": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 24.68042736170213,
+          "extra": 3.3191489361702127,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.319148936170214,
+          "positive": 1,
+          "program_counts": {
+            "M78_1": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 24.653274574468085
+        },
+        "M78_2": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 28.161758212765957,
+          "extra": 4.425531914893617,
+          "gain": -0.1276595744680851,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.425531914893616,
+          "positive": 0,
+          "program_counts": {
+            "M78_2": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 28.137961936170214
+        },
+        "M78_3": {
+          "accepted": 38,
+          "buy": 47,
+          "cpu_ms": 25.113206893617022,
+          "extra": 4.0212765957446805,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 9.02127659574468,
+          "positive": 1,
+          "program_counts": {
+            "M78_3": 47
+          },
+          "proposals": 38,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 25.041368914893617
+        },
+        "M79_0": {
+          "accepted": 38,
+          "buy": 47,
+          "cpu_ms": 28.981536297872342,
+          "extra": 4.957446808510638,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "M79_0": 47
+          },
+          "proposals": 38,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 28.969779148936173
+        },
+        "M79_1": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 25.584781510638297,
+          "extra": 4.595744680851064,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.595744680851064,
+          "positive": 0,
+          "program_counts": {
+            "M79_1": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 25.511378893617024
+        },
+        "M79_2": {
+          "accepted": 29,
+          "buy": 47,
+          "cpu_ms": 26.679080191489362,
+          "extra": 4.957446808510638,
+          "gain": -0.1276595744680851,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "M79_2": 47
+          },
+          "proposals": 29,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 26.699139702127656
+        },
+        "M79_3": {
+          "accepted": 38,
+          "buy": 47,
+          "cpu_ms": 26.93564878723404,
+          "extra": 4.957446808510638,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 9.957446808510639,
+          "positive": 0,
+          "program_counts": {
+            "M79_3": 47
+          },
+          "proposals": 38,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 26.811598829787236
+        },
+        "M79_4": {
+          "accepted": 39,
+          "buy": 47,
+          "cpu_ms": 26.867244574468085,
+          "extra": 4.51063829787234,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.51063829787234,
+          "positive": 1,
+          "program_counts": {
+            "M79_4": 47
+          },
+          "proposals": 39,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 26.716326212765956
+        },
+        "M79_5": {
+          "accepted": 39,
+          "buy": 47,
+          "cpu_ms": 26.977750127659576,
+          "extra": 4.531914893617022,
+          "gain": -0.2553191489361702,
+          "n": 47,
+          "negative": 6,
+          "physical_nn": 9.53191489361702,
+          "positive": 0,
+          "program_counts": {
+            "M79_5": 47
+          },
+          "proposals": 39,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 26.89105004255319
+        },
+        "M80_0": {
+          "accepted": 39,
+          "buy": 47,
+          "cpu_ms": 25.210493063829787,
+          "extra": 4.042553191489362,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.042553191489361,
+          "positive": 0,
+          "program_counts": {
+            "M80_0": 47
+          },
+          "proposals": 39,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 25.18572744680851
+        },
+        "M80_1": {
+          "accepted": 11,
+          "buy": 47,
+          "cpu_ms": 26.807565510638298,
+          "extra": 4.531914893617022,
+          "gain": -0.0425531914893617,
+          "gain_ci95": [
+            -0.12,
+            0.0
+          ],
+          "n": 47,
+          "negative": 1,
+          "physical_nn": 9.53191489361702,
+          "positive": 0,
+          "program_counts": {
+            "M80_1": 47
+          },
+          "proposals": 11,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 26.714571468085108
+        },
+        "M80_2": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 26.048956468085105,
+          "extra": 4.595744680851064,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.595744680851064,
+          "positive": 0,
+          "program_counts": {
+            "M80_2": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 26.02446036170213
+        },
+        "M80_3": {
+          "accepted": 39,
+          "buy": 47,
+          "cpu_ms": 26.206318702127657,
+          "extra": 4.297872340425532,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 9.297872340425531,
+          "positive": 0,
+          "program_counts": {
+            "M80_3": 47
+          },
+          "proposals": 39,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 26.08628265957447
+        },
+        "M80_4": {
+          "accepted": 35,
+          "buy": 47,
+          "cpu_ms": 24.023328319148934,
+          "extra": 3.978723404255319,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 8.97872340425532,
+          "positive": 0,
+          "program_counts": {
+            "M80_4": 47
+          },
+          "proposals": 35,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 24.023934021276595
+        },
+        "M80_5": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 26.320076382978723,
+          "extra": 4.531914893617022,
+          "gain": -0.1276595744680851,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.53191489361702,
+          "positive": 0,
+          "program_counts": {
+            "M80_5": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.0851063829787234,
+          "wall_ms": 26.393048212765958
+        },
+        "M81_0": {
+          "accepted": 36,
+          "buy": 47,
+          "cpu_ms": 27.022581,
+          "extra": 4.531914893617022,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.53191489361702,
+          "positive": 1,
+          "program_counts": {
+            "M81_0": 47
+          },
+          "proposals": 36,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 26.91952378723404
+        },
+        "M81_1": {
+          "accepted": 39,
+          "buy": 47,
+          "cpu_ms": 24.20150195744681,
+          "extra": 3.978723404255319,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 8.97872340425532,
+          "positive": 0,
+          "program_counts": {
+            "M81_1": 47
+          },
+          "proposals": 39,
+          "sensitivity_gain": -0.2553191489361702,
+          "wall_ms": 24.19748623404255
+        },
+        "M81_2": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 26.079827744680852,
+          "extra": 4.595744680851064,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.595744680851064,
+          "positive": 0,
+          "program_counts": {
+            "M81_2": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 26.06327344680851
+        },
+        "M81_3": {
+          "accepted": 31,
+          "buy": 47,
+          "cpu_ms": 25.31976863829787,
+          "extra": 4.170212765957447,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.170212765957446,
+          "positive": 1,
+          "program_counts": {
+            "M81_3": 47
+          },
+          "proposals": 31,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 25.209906936170213
+        },
+        "M81_4": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 26.218857,
+          "extra": 4.617021276595745,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.617021276595745,
+          "positive": 0,
+          "program_counts": {
+            "M81_4": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1702127659574468,
+          "wall_ms": 26.176583872340426
+        },
+        "M81_5": {
+          "accepted": 10,
+          "buy": 47,
+          "cpu_ms": 26.734733297872342,
+          "extra": 4.531914893617022,
+          "gain": -0.0425531914893617,
+          "gain_ci95": [
+            -0.12,
+            0.0
+          ],
+          "n": 47,
+          "negative": 1,
+          "physical_nn": 9.53191489361702,
+          "positive": 0,
+          "program_counts": {
+            "M81_5": 47
+          },
+          "proposals": 10,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 26.610960872340424
+        },
+        "MEAN": {
+          "accepted": 9,
+          "buy": 11,
+          "cpu_ms": 16.14618044680851,
+          "extra": 0.9148936170212766,
+          "gain": 0.0425531914893617,
+          "gain_ci95": [
+            0.0,
+            0.13043478260869565
+          ],
+          "n": 47,
+          "negative": 0,
+          "physical_nn": 5.914893617021277,
+          "positive": 1,
+          "program_counts": {
+            "C0": 36,
+            "G0_03": 11
+          },
+          "proposals": 9,
+          "sensitivity_gain": 0.0425531914893617,
+          "wall_ms": 16.104376319148937
+        },
+        "PRE": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 14.013167255319148,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 47,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 47
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 13.918488382978724
+        },
+        "REVIVE_G0_00": {
+          "accepted": 36,
+          "buy": 47,
+          "cpu_ms": 27.277122148936172,
+          "extra": 4.74468085106383,
+          "gain": -0.1702127659574468,
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.74468085106383,
+          "positive": 0,
+          "program_counts": {
+            "REVIVE_G0_00": 47
+          },
+          "proposals": 36,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 27.250361595744682
+        },
+        "REVIVE_G0_04": {
+          "accepted": 37,
+          "buy": 47,
+          "cpu_ms": 26.834500297872342,
+          "extra": 4.553191489361702,
+          "gain": -0.0851063829787234,
+          "n": 47,
+          "negative": 3,
+          "physical_nn": 9.553191489361701,
+          "positive": 1,
+          "program_counts": {
+            "REVIVE_G0_04": 47
+          },
+          "proposals": 37,
+          "sensitivity_gain": -0.0425531914893617,
+          "wall_ms": 26.82442863829787
+        },
+        "RISK": {
+          "accepted": 0,
+          "buy": 0,
+          "cpu_ms": 14.013167255319148,
+          "extra": 0.0,
+          "gain": 0.0,
+          "gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 47,
+          "negative": 0,
+          "physical_nn": 5.0,
+          "positive": 0,
+          "program_counts": {
+            "C0": 47
+          },
+          "proposals": 0,
+          "sensitivity_gain": 0.0,
+          "wall_ms": 13.918488382978724
+        },
+        "U12": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 33.526659829787235,
+          "extra": 8.0,
+          "gain": -0.2127659574468085,
+          "n": 47,
+          "negative": 5,
+          "physical_nn": 13.0,
+          "positive": 0,
+          "program_counts": {
+            "U12": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 33.58157710638298
+        },
+        "U16": {
+          "accepted": 41,
+          "buy": 47,
+          "cpu_ms": 44.491788,
+          "extra": 11.97872340425532,
+          "gain": -0.2553191489361702,
+          "n": 47,
+          "negative": 6,
+          "physical_nn": 16.97872340425532,
+          "positive": 0,
+          "program_counts": {
+            "U16": 47
+          },
+          "proposals": 41,
+          "sensitivity_gain": -0.2127659574468085,
+          "wall_ms": 44.44639742553191
+        },
+        "U8": {
+          "accepted": 40,
+          "buy": 47,
+          "cpu_ms": 24.422767680851063,
+          "extra": 4.0,
+          "gain": -0.1702127659574468,
+          "gain_ci95": [
+            -0.3389830508474576,
+            0.0
+          ],
+          "n": 47,
+          "negative": 4,
+          "physical_nn": 9.0,
+          "positive": 0,
+          "program_counts": {
+            "U8": 47
+          },
+          "proposals": 40,
+          "sensitivity_gain": -0.1276595744680851,
+          "wall_ms": 24.372084382978723
+        }
+      },
+      "n": 47,
+      "oracle_mean": 0.0425531914893617,
+      "oracle_positive": 1
+    }
+  }
+}
