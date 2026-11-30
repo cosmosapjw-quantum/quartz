@@ -1,0 +1,576 @@
+{
+  "go5": {
+    "all_game_cost": {
+      "calls": 7971,
+      "cpu_ms": 23490.693377,
+      "inner_work": 302480,
+      "n": 294,
+      "routes": {
+        "CAP": 268,
+        "SOLE": 2,
+        "VOTE_LOCK": 19,
+        "WIN1": 5
+      },
+      "rule_requests": 45935,
+      "visits": 8488,
+      "wall_ms": 22814.258553
+    },
+    "all_root_cost": {
+      "calls": 2862,
+      "cpu_ms": 25758.929578,
+      "inner_work": 63684,
+      "n": 108,
+      "routes": {
+        "CAP": 88,
+        "PRIOR": 12,
+        "VOTE_LOCK": 8
+      },
+      "rule_requests": 35581,
+      "visits": 2816,
+      "wall_ms": 25572.135882
+    },
+    "arms": {
+      "B16": {
+        "agree_b32": 8,
+        "agree_b64": 8,
+        "calls": 202,
+        "cpu_ms": 1842.3207929999999,
+        "inner_work": 4474,
+        "n": 12,
+        "proof_ms": 0.001193,
+        "replacement": 0,
+        "routes": {
+          "CAP": 12
+        },
+        "rule_requests": 2470,
+        "visits": 192,
+        "vs_b32_saving_pct": {
+          "calls": 47.532467532467535,
+          "cpu_ms": 47.21862363854809,
+          "inner_work": 48.067324434126526,
+          "rule_requests": 48.35877064603805,
+          "visits": 50.0,
+          "wall_ms": 47.228391089099695
+        },
+        "wall_ms": 1831.029283
+      },
+      "B32": {
+        "agree_b32": 12,
+        "agree_b64": 8,
+        "calls": 385,
+        "cpu_ms": 3490.475088,
+        "inner_work": 8615,
+        "n": 12,
+        "proof_ms": 0.000771,
+        "replacement": 0,
+        "routes": {
+          "CAP": 12
+        },
+        "rule_requests": 4783,
+        "visits": 384,
+        "vs_b32_saving_pct": {
+          "calls": 0.0,
+          "cpu_ms": 0.0,
+          "inner_work": 0.0,
+          "rule_requests": 0.0,
+          "visits": 0.0,
+          "wall_ms": 0.0
+        },
+        "wall_ms": 3469.724196
+      },
+      "B64": {
+        "agree_b32": 8,
+        "agree_b64": 12,
+        "calls": 758,
+        "cpu_ms": 6371.355837,
+        "inner_work": 17350,
+        "n": 12,
+        "proof_ms": 0.00053,
+        "replacement": 0,
+        "routes": {
+          "CAP": 12
+        },
+        "rule_requests": 9448,
+        "visits": 768,
+        "vs_b32_saving_pct": {
+          "calls": -96.88311688311688,
+          "cpu_ms": -82.53549091080062,
+          "inner_work": -101.39291932675567,
+          "rule_requests": -97.53292912398078,
+          "visits": -100.0,
+          "wall_ms": -82.07403525856496
+        },
+        "wall_ms": 6317.466856
+      },
+      "L32": {
+        "agree_b32": 12,
+        "agree_b64": 8,
+        "calls": 358,
+        "cpu_ms": 3366.962177,
+        "inner_work": 7717,
+        "n": 12,
+        "proof_ms": 0.000632,
+        "replacement": 0,
+        "routes": {
+          "CAP": 8,
+          "VOTE_LOCK": 4
+        },
+        "rule_requests": 4504,
+        "visits": 352,
+        "vs_b32_saving_pct": {
+          "calls": 7.012987012987015,
+          "cpu_ms": 3.538570191336665,
+          "inner_work": 10.423679628554849,
+          "rule_requests": 5.833159105164121,
+          "visits": 8.333333333333337,
+          "wall_ms": 3.776059006391419
+        },
+        "wall_ms": 3338.705363
+      },
+      "P16": {
+        "agree_b32": 8,
+        "agree_b64": 8,
+        "calls": 202,
+        "cpu_ms": 1829.983926,
+        "inner_work": 4474,
+        "n": 12,
+        "proof_ms": 3.229739,
+        "replacement": 0,
+        "routes": {
+          "CAP": 12
+        },
+        "rule_requests": 2470,
+        "visits": 192,
+        "vs_b32_saving_pct": {
+          "calls": 47.532467532467535,
+          "cpu_ms": 47.5720674159414,
+          "inner_work": 48.067324434126526,
+          "rule_requests": 48.35877064603805,
+          "visits": 50.0,
+          "wall_ms": 47.62654161114771
+        },
+        "wall_ms": 1817.214558
+      },
+      "P32": {
+        "agree_b32": 12,
+        "agree_b64": 8,
+        "calls": 385,
+        "cpu_ms": 3490.0114829999998,
+        "inner_work": 8615,
+        "n": 12,
+        "proof_ms": 3.381888,
+        "replacement": 0,
+        "routes": {
+          "CAP": 12
+        },
+        "rule_requests": 4783,
+        "visits": 384,
+        "vs_b32_saving_pct": {
+          "calls": 0.0,
+          "cpu_ms": 0.013282002830905526,
+          "inner_work": 0.0,
+          "rule_requests": 0.0,
+          "visits": 0.0,
+          "wall_ms": 0.25908053471117576
+        },
+        "wall_ms": 3460.734816
+      },
+      "PL16": {
+        "agree_b32": 8,
+        "agree_b64": 8,
+        "calls": 202,
+        "cpu_ms": 1866.158532,
+        "inner_work": 4474,
+        "n": 12,
+        "proof_ms": 3.248011,
+        "replacement": 0,
+        "routes": {
+          "CAP": 12
+        },
+        "rule_requests": 2470,
+        "visits": 192,
+        "vs_b32_saving_pct": {
+          "calls": 47.532467532467535,
+          "cpu_ms": 46.53568683484613,
+          "inner_work": 48.067324434126526,
+          "rule_requests": 48.35877064603805,
+          "visits": 50.0,
+          "wall_ms": 46.60822954932065
+        },
+        "wall_ms": 1852.547178
+      },
+      "PL32": {
+        "agree_b32": 12,
+        "agree_b64": 8,
+        "calls": 358,
+        "cpu_ms": 3393.659808,
+        "inner_work": 7717,
+        "n": 12,
+        "proof_ms": 3.123443,
+        "replacement": 0,
+        "routes": {
+          "CAP": 8,
+          "VOTE_LOCK": 4
+        },
+        "rule_requests": 4504,
+        "visits": 352,
+        "vs_b32_saving_pct": {
+          "calls": 7.012987012987015,
+          "cpu_ms": 2.773699211687375,
+          "inner_work": 10.423679628554849,
+          "rule_requests": 5.833159105164121,
+          "visits": 8.333333333333337,
+          "wall_ms": 2.649517564133219
+        },
+        "wall_ms": 3377.793244
+      },
+      "PRIOR": {
+        "agree_b32": 3,
+        "agree_b64": 1,
+        "calls": 12,
+        "cpu_ms": 108.00193399999999,
+        "inner_work": 248,
+        "n": 12,
+        "proof_ms": 0.000672,
+        "replacement": 0,
+        "routes": {
+          "PRIOR": 12
+        },
+        "rule_requests": 149,
+        "visits": 0,
+        "vs_b32_saving_pct": {
+          "calls": 96.88311688311688,
+          "cpu_ms": 96.90580991764408,
+          "inner_work": 97.1213000580383,
+          "rule_requests": 96.88480033451809,
+          "visits": 100.0,
+          "wall_ms": 96.91847587991977
+        },
+        "wall_ms": 106.920388
+      }
+    },
+    "contrasts": {
+      "B16_vs_B32": {
+        "calls": 47.532467532467535,
+        "cpu_ms": 47.21862363854809,
+        "inner_work": 48.067324434126526,
+        "rule_requests": 48.35877064603805,
+        "visits": 50.0,
+        "wall_ms": 47.228391089099695
+      },
+      "L32_vs_B32": {
+        "calls": 7.012987012987015,
+        "cpu_ms": 3.538570191336665,
+        "inner_work": 10.423679628554849,
+        "rule_requests": 5.833159105164121,
+        "visits": 8.333333333333337,
+        "wall_ms": 3.776059006391419
+      },
+      "P16_vs_B16": {
+        "calls": 0.0,
+        "cpu_ms": 0.6696372882982304,
+        "inner_work": 0.0,
+        "rule_requests": 0.0,
+        "visits": 0.0,
+        "wall_ms": 0.7544786491544109
+      },
+      "P32_vs_B32": {
+        "calls": 0.0,
+        "cpu_ms": 0.013282002830905526,
+        "inner_work": 0.0,
+        "rule_requests": 0.0,
+        "visits": 0.0,
+        "wall_ms": 0.25908053471117576
+      },
+      "PL16_vs_B16": {
+        "calls": 0.0,
+        "cpu_ms": -1.2938973001104248,
+        "inner_work": 0.0,
+        "rule_requests": 0.0,
+        "visits": 0.0,
+        "wall_ms": -1.1751802770048947
+      },
+      "PL16_vs_P16": {
+        "calls": 0.0,
+        "cpu_ms": -1.9767717894151549,
+        "inner_work": 0.0,
+        "rule_requests": 0.0,
+        "visits": 0.0,
+        "wall_ms": -1.9443284693298146
+      },
+      "PL16_vs_PL32": {
+        "calls": 43.575418994413404,
+        "cpu_ms": 45.01044189518244,
+        "inner_work": 42.024102630555916,
+        "rule_requests": 45.15985790408526,
+        "visits": 45.45454545454546,
+        "wall_ms": 45.15510440756864
+      },
+      "PL32_vs_L32": {
+        "calls": 0.0,
+        "cpu_ms": -0.7929293409463911,
+        "inner_work": 0.0,
+        "rule_requests": 0.0,
+        "visits": 0.0,
+        "wall_ms": -1.170749639461377
+      },
+      "PL32_vs_P32": {
+        "calls": 7.012987012987015,
+        "cpu_ms": 2.7607838962517173,
+        "inner_work": 10.423679628554849,
+        "rule_requests": 5.833159105164121,
+        "visits": 8.333333333333337,
+        "wall_ms": 2.396646273402303
+      }
+    },
+    "game_count": 22,
+    "game_terminal": 22,
+    "games": {
+      "B16": {
+        "calls": 268,
+        "calls_per_move": 15.764705882352942,
+        "censored": 0,
+        "cpu_ms": 865.918264,
+        "draws": 0,
+        "games": 4,
+        "inner_work": 8835,
+        "losses": 2,
+        "mirror_cost": {
+          "calls": 945,
+          "cpu_ms": 2619.098395,
+          "inner_work": 36977,
+          "n": 32,
+          "routes": {
+            "CAP": 32
+          },
+          "rule_requests": 5312,
+          "visits": 1024,
+          "wall_ms": 2534.106082
+        },
+        "n": 17,
+        "routes": {
+          "CAP": 17
+        },
+        "rule_requests": 1702,
+        "same_history_as_mirror": 2,
+        "score_lower": 0.5,
+        "score_upper": 0.5,
+        "terminal": 4,
+        "visits": 272,
+        "vs_mirror_saving_pct": {
+          "calls": 71.64021164021163,
+          "cpu_ms": 66.9383072566848,
+          "inner_work": 76.1067690726668,
+          "rule_requests": 67.95933734939759,
+          "visits": 73.4375,
+          "wall_ms": 66.5920857846708
+        },
+        "wall_ms": 846.591986,
+        "wins": 2
+      },
+      "B32": {
+        "calls": 492,
+        "calls_per_move": 28.941176470588236,
+        "censored": 0,
+        "cpu_ms": 1427.543876,
+        "draws": 0,
+        "games": 2,
+        "inner_work": 19194,
+        "losses": 0,
+        "n": 17,
+        "routes": {
+          "CAP": 17
+        },
+        "rule_requests": 2708,
+        "score_lower": 1.0,
+        "score_upper": 1.0,
+        "terminal": 2,
+        "visits": 544,
+        "wall_ms": 1383.763344,
+        "wins": 2
+      },
+      "L32": {
+        "calls": 878,
+        "calls_per_move": 27.4375,
+        "censored": 0,
+        "cpu_ms": 2530.366446,
+        "draws": 0,
+        "games": 4,
+        "inner_work": 34428,
+        "losses": 2,
+        "mirror_cost": {
+          "calls": 945,
+          "cpu_ms": 2619.098395,
+          "inner_work": 36977,
+          "n": 32,
+          "routes": {
+            "CAP": 32
+          },
+          "rule_requests": 5312,
+          "visits": 1024,
+          "wall_ms": 2534.106082
+        },
+        "n": 32,
+        "routes": {
+          "CAP": 21,
+          "VOTE_LOCK": 11
+        },
+        "rule_requests": 4874,
+        "same_history_as_mirror": 4,
+        "score_lower": 0.5,
+        "score_upper": 0.5,
+        "terminal": 4,
+        "visits": 920,
+        "vs_mirror_saving_pct": {
+          "calls": 7.08994708994709,
+          "cpu_ms": 3.3878814621624787,
+          "inner_work": 6.893474321875759,
+          "rule_requests": 8.245481927710841,
+          "visits": 10.15625,
+          "wall_ms": 2.7467558084649957
+        },
+        "wall_ms": 2464.500376,
+        "wins": 2
+      },
+      "P32": {
+        "calls": 918,
+        "calls_per_move": 28.6875,
+        "censored": 0,
+        "cpu_ms": 2722.945222,
+        "draws": 0,
+        "games": 4,
+        "inner_work": 35642,
+        "losses": 2,
+        "mirror_cost": {
+          "calls": 945,
+          "cpu_ms": 2619.098395,
+          "inner_work": 36977,
+          "n": 32,
+          "routes": {
+            "CAP": 32
+          },
+          "rule_requests": 5312,
+          "visits": 1024,
+          "wall_ms": 2534.106082
+        },
+        "n": 32,
+        "routes": {
+          "CAP": 29,
+          "SOLE": 1,
+          "WIN1": 2
+        },
+        "rule_requests": 5243,
+        "same_history_as_mirror": 4,
+        "score_lower": 0.5,
+        "score_upper": 0.5,
+        "terminal": 4,
+        "visits": 928,
+        "vs_mirror_saving_pct": {
+          "calls": 2.857142857142858,
+          "cpu_ms": -3.964983797410926,
+          "inner_work": 3.610352381209936,
+          "rule_requests": 1.2989457831325324,
+          "visits": 9.375,
+          "wall_ms": -4.160541926358086
+        },
+        "wall_ms": 2639.538628,
+        "wins": 2
+      },
+      "PL16": {
+        "calls": 262,
+        "calls_per_move": 15.411764705882353,
+        "censored": 0,
+        "cpu_ms": 955.069969,
+        "draws": 0,
+        "games": 4,
+        "inner_work": 8637,
+        "losses": 2,
+        "mirror_cost": {
+          "calls": 945,
+          "cpu_ms": 2619.098395,
+          "inner_work": 36977,
+          "n": 32,
+          "routes": {
+            "CAP": 32
+          },
+          "rule_requests": 5312,
+          "visits": 1024,
+          "wall_ms": 2534.106082
+        },
+        "n": 17,
+        "routes": {
+          "CAP": 16,
+          "WIN1": 1
+        },
+        "rule_requests": 1683,
+        "same_history_as_mirror": 2,
+        "score_lower": 0.5,
+        "score_upper": 0.5,
+        "terminal": 4,
+        "visits": 256,
+        "vs_mirror_saving_pct": {
+          "calls": 72.27513227513226,
+          "cpu_ms": 63.534399057962844,
+          "inner_work": 76.64223706628445,
+          "rule_requests": 68.31701807228916,
+          "visits": 75.0,
+          "wall_ms": 62.982089042632275
+        },
+        "wall_ms": 938.073133,
+        "wins": 2
+      },
+      "PL32": {
+        "calls": 859,
+        "calls_per_move": 26.84375,
+        "censored": 0,
+        "cpu_ms": 2429.56711,
+        "draws": 0,
+        "games": 4,
+        "inner_work": 33538,
+        "losses": 2,
+        "mirror_cost": {
+          "calls": 945,
+          "cpu_ms": 2619.098395,
+          "inner_work": 36977,
+          "n": 32,
+          "routes": {
+            "CAP": 32
+          },
+          "rule_requests": 5312,
+          "visits": 1024,
+          "wall_ms": 2534.106082
+        },
+        "n": 32,
+        "routes": {
+          "CAP": 21,
+          "SOLE": 1,
+          "VOTE_LOCK": 8,
+          "WIN1": 2
+        },
+        "rule_requests": 4823,
+        "same_history_as_mirror": 4,
+        "score_lower": 0.5,
+        "score_upper": 0.5,
+        "terminal": 4,
+        "visits": 864,
+        "vs_mirror_saving_pct": {
+          "calls": 9.100529100529098,
+          "cpu_ms": 7.23650876812515,
+          "inner_work": 9.300375909349057,
+          "rule_requests": 9.205572289156628,
+          "visits": 15.625,
+          "wall_ms": 7.43139043537483
+        },
+        "wall_ms": 2345.786765,
+        "wins": 2
+      }
+    },
+    "identities": {
+      "L32_B32": 12,
+      "PL16_P16": 12,
+      "PL32_P32": 12
+    },
+    "root_queries": 108,
+    "roots": 12
+  }
+}

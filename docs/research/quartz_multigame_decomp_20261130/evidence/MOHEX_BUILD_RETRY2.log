@@ -1,0 +1,1053 @@
+[  2%] Built target fuego_gtpengine
+[ 41%] Built target fuego_smartgame
+[ 47%] Built target util
+[ 75%] Built target hex
+[ 75%] Building CXX object src/book/CMakeFiles/book.dir/Book.cpp.o
+[ 76%] Building CXX object src/book/CMakeFiles/book.dir/BookCheck.cpp.o
+[ 77%] Building CXX object src/book/CMakeFiles/book.dir/BookCommands.cpp.o
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp: In function ‘float benzene::BookUtil::Score(const SgBookNode&, const benzene::HexState&, float)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp:40:42: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   40 |         score += log(node.m_count + 1) * countWeight;
+      |                                          ^~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp: In function ‘float benzene::BookUtil::InverseEval(float)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp:51:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   51 |     return 1.0 - eval;
+      |            ~~~~^~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp: In function ‘void benzene::BookUtil::ImportSolvedStates(benzene::Book&, const benzene::ConstBoard&, std::istream&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp:285:28: warning: conversion from ‘benzene::HexEval’ {aka ‘double’} to ‘float’ may change value [-Wfloat-conversion]
+  285 |             node.m_value = ourValue;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp:290:32: warning: conversion from ‘benzene::HexEval’ {aka ‘double’} to ‘float’ may change value [-Wfloat-conversion]
+  290 |             node = HexBookNode(ourValue);
+      |                                ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCheck.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCheck.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::HexBookNode]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::HexBookNode; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:91:57:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::HexBookNode]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::HexBookNode; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:91:57:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCommands.cpp:5:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/scoped_ptr.hpp:23,
+                 from /usr/include/boost/scoped_ptr.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/BenzenePlayer.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:9:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCommands.hpp:12,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCommands.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:11:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::HexBookNode]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::HexBookNode; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:91:57:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+[ 78%] Linking CXX static library libbook.a
+[ 78%] Built target book
+[ 80%] Building CXX object src/solver/CMakeFiles/solver.dir/DfpnCommands.cpp.o
+[ 81%] Building CXX object src/solver/CMakeFiles/solver.dir/DfsData.cpp.o
+[ 82%] Building CXX object src/solver/CMakeFiles/solver.dir/DfpnSolver.cpp.o
+[ 82%] Building CXX object src/solver/CMakeFiles/solver.dir/DfsCommands.cpp.o
+[ 83%] Building CXX object src/solver/CMakeFiles/solver.dir/DfsSolver.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsCommands.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsCommands.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/scoped_ptr.hpp:23,
+                 from /usr/include/boost/scoped_ptr.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/EndgameUtil.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsCommands.cpp:8:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:16,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsCommands.hpp:12:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfsData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfsData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:35:52:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:16,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.cpp:14:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfsData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfsData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:35:52:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+[ 83%] Building CXX object src/solver/CMakeFiles/solver.dir/ProofUtil.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexSgUtil.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.cpp:14:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/scoped_ptr.hpp:23,
+                 from /usr/include/boost/scoped_ptr.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/BoardUtil.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.cpp:9:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.cpp: In member function ‘int benzene::DfpnData::PackedSize() const’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.cpp:369:9: warning: conversion from ‘long unsigned int’ to ‘int’ may change value [-Wconversion]
+  358 |     return sizeof(m_bounds)
+      |            ~~~~~~~~~~~~~~~~
+  359 |         + sizeof(m_bestMove)
+      |         ~~~~~~~~~~~~~~~~~~~~
+  360 |         + sizeof(m_fillin[BLACK])
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~
+  361 |         + sizeof(m_fillin[WHITE])
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~
+  362 |         + sizeof(m_reversible)
+      |         ~~~~~~~~~~~~~~~~~~~~~~
+  363 |         + (m_reversible ?
+      |         ~~~~~~~~~~~~~~~~~
+  364 |            sizeof(m_reverser)
+      |            ~~~~~~~~~~~~~~~~~~
+  365 |            + sizeof(m_reversibleBounds)
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  366 |            : 0)
+      |            ~~~~
+  367 |         + sizeof(m_work)
+      |         ~~~~~~~~~~~~~~~~
+  368 |         + sizeof(m_evaluationScore)
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  369 |         + sizeof(short) * (m_children.Size() + 1);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.cpp: In member function ‘size_t benzene::DfpnSolver::CreateData(benzene::DfpnData&, const benzene::DfpnData&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.cpp:975:9: warning: conversion from ‘benzene::HexEval’ {aka ‘double’} to ‘float’ may change value [-Wfloat-conversion]
+  974 |     data.m_evaluationScore = (colorToMove == BLACK)
+      |                              ~~~~~~~~~~~~~~~~~~~~~~
+  975 |         ? resist.Score() : -resist.Score();
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.cpp:11:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfpnData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfpnData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:534:54:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.cpp:10:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfpnData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfpnData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:534:54:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:16,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/ProofUtil.cpp:8:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfsData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfsData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:35:52:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+[ 84%] Linking CXX static library libsolver.a
+[ 84%] Built target solver
+[ 85%] Building CXX object src/commonengine/CMakeFiles/commonengine.dir/CommonProgram.cpp.o
+[ 85%] Building CXX object src/commonengine/CMakeFiles/commonengine.dir/PlayAndSolve.cpp.o
+[ 87%] Building CXX object src/commonengine/CMakeFiles/commonengine.dir/SwapCheck.cpp.o
+[ 87%] Building CXX object src/commonengine/CMakeFiles/commonengine.dir/CommonHtpEngine.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexProp.hpp:12,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonProgram.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/scoped_ptr.hpp:23,
+                 from /usr/include/boost/scoped_ptr.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/Decompositions.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonProgram.cpp:5:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonHtpEngine.cpp:12:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/scoped_ptr.hpp:23,
+                 from /usr/include/boost/scoped_ptr.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/BoardUtil.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonHtpEngine.cpp:8:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/PlayAndSolve.hpp:14,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/PlayAndSolve.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/date_time/time_clock.hpp:17,
+                 from /usr/include/boost/thread/thread_time.hpp:9,
+                 from /usr/include/boost/thread/lock_types.hpp:18,
+                 from /usr/include/boost/thread/pthread/thread_data.hpp:12,
+                 from /usr/include/boost/thread/thread_only.hpp:17,
+                 from /usr/include/boost/thread/thread.hpp:12,
+                 from /usr/include/boost/thread.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/PlayAndSolve.hpp:9:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:13:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfpnData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfpnData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:534:54:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfsData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfsData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:35:52:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:13:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfpnData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfpnData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:534:54:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfsData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfsData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:35:52:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+[ 88%] Linking CXX static library libcommonengine.a
+[ 88%] Built target commonengine
+[ 90%] Building CXX object src/simpleplayers/CMakeFiles/simpleplayers.dir/HandicapPlayer.cpp.o
+[ 90%] Building CXX object src/simpleplayers/CMakeFiles/simpleplayers.dir/PerfectPlayer.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/simpleplayers/PerfectPlayer.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/simpleplayers/PerfectPlayer.cpp:8:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfpnData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfpnData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:534:54:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+[ 91%] Linking CXX static library libsimpleplayers.a
+[ 91%] Built target simpleplayers
+[ 92%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexMain.cpp.o
+[ 94%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexPatterns.cpp.o
+[ 94%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexBoard.cpp.o
+[ 94%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexEngine.cpp.o
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPatterns.cpp: In member function ‘void benzene::MoHexPatterns::MatchWithKeys(const uint64_t*, int, benzene::HexColor, const Data**) const’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPatterns.cpp:272:23: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  272 |         m_stats.miss12++;
+      |         ~~~~~~~~~~~~~~^~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPatterns.cpp:274:5: note: here
+  274 |     case 6:
+      |     ^~~~
+[ 95%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexPlayer.cpp.o
+[ 95%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexPlayoutPolicy.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexEngine.cpp:10:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgStatistics.h:25,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctValue.h:12,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctTreeUtil.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexEngine.cpp:6:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexMain.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/scoped_ptr.hpp:23,
+                 from /usr/include/boost/scoped_ptr.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/BenzenePlayer.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/commonengine/CommonHtpEngine.hpp:8:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilderCommands.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexEngine.hpp:10:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilderCommands.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexEngine.hpp:10:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexUtil.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPlayer.cpp:12:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgStatistics.h:25,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctValue.h:12,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctTreeUtil.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPlayer.cpp:7:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPlayer.cpp:14:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:13:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfpnData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfpnData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:534:54:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfsData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfsData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:35:52:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::HexBookNode]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::HexBookNode; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:91:57:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+[ 96%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexPriorKnowledge.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnCommands.hpp:13:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfpnData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfpnData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfpnSolver.hpp:534:54:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  187 |         throw BenzeneException("HashDB: error closing db!");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::DfsData]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::DfsData; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/solver/DfsSolver.hpp:35:52:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp: In instantiation of ‘benzene::HashDB<T>::~HashDB() [with T = benzene::HexBookNode]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StateDB.hpp:120:7:   required from ‘benzene::StateDB<T>::StateDB(const std::string&, const std::string&) [with T = benzene::HexBookNode; std::string = std::__cxx11::basic_string<char>]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:91:57:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:187:9: note: in C++11 destructors default to ‘noexcept’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp: In instantiation of ‘bool benzene::BookBuilder<PLAYER>::GenerateMoves(std::size_t, std::vector<int>&, float&) [with PLAYER = benzene::MoHexPlayer; std::size_t = long unsigned int]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:437:6:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:451:21: warning: conversion from ‘benzene::HexEval’ {aka ‘double’} to ‘float’ may change value [-Wfloat-conversion]
+  451 |             value = hexValue;
+      |                     ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:468:26: warning: conversion from ‘std::size_t’ {aka ‘long unsigned int’} to ‘int’ may change value [-Wconversion]
+  468 |     player->FindTopMoves(count, m_state, game, *m_brd, children,
+      |                          ^~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp: In instantiation of ‘float benzene::BookBuilder<PLAYER>::Worker::operator()(const SgMove&) [with PLAYER = benzene::MoHexPlayer; SgMove = int]’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:427:35:   required from ‘void benzene::BookBuilder<PLAYER>::EnsureRootExists() [with PLAYER = benzene::MoHexPlayer]’
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:421:6:   required from here
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:326:12: warning: conversion from ‘benzene::HexEval’ {aka ‘double’} to ‘float’ may change value [-Wfloat-conversion]
+  326 |     return score;
+      |            ^~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexThreadState.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPriorKnowledge.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:12:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 97%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexProgram.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexPriorKnowledge.cpp:8:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 97%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexSearch.cpp.o
+[ 98%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexThreadState.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.cpp:8:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.cpp:7:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[100%] Building CXX object src/mohex/CMakeFiles/mohex.dir/MoHexUtil.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.cpp:16:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexThreadState.cpp:19:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexThreadState.cpp:14:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgBWSet.h:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexUtil.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexSearch.hpp:11:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexThreadState.cpp: In member function ‘void benzene::MoHexThreadState::VCMFromParent(std::vector<SgUctMoveInfo>&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexThreadState.cpp:506:53: warning: conversion from ‘SgUctValue’ {aka ‘double’} to ‘float’ may change value [-Wfloat-conversion]
+  506 |                 moves[k].m_prior = moves[k].m_gamma / totalGamma;
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/mohex/MoHexUtil.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[100%] Linking CXX executable mohex
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): warning: relocation against `_ZN5boost15program_options19options_description21m_default_line_lengthE' in read-only section `.text'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `boost::barrier::wait() [clone .isra.0]':
+MoHexEngine.cpp:(.text+0x3251): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: MoHexEngine.cpp:(.text+0x3353): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `boost::detail::thread_data<SgThreadedWorker<int, float, benzene::BookBuilder<benzene::MoHexPlayer>::Worker>::Thread>::~thread_data()':
+MoHexEngine.cpp:(.text._ZN5boost6detail11thread_dataIN16SgThreadedWorkerIifN7benzene11BookBuilderINS3_11MoHexPlayerEE6WorkerEE6ThreadEED2Ev[_ZN5boost6detail11thread_dataIN16SgThreadedWorkerIifN7benzene11BookBuilderINS3_11MoHexPlayerEE6WorkerEE6ThreadEED5Ev]+0xf): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `boost::detail::thread_data<SgThreadedWorker<int, float, benzene::BookBuilder<benzene::MoHexPlayer>::Worker>::Thread>::~thread_data()':
+MoHexEngine.cpp:(.text._ZN5boost6detail11thread_dataIN16SgThreadedWorkerIifN7benzene11BookBuilderINS3_11MoHexPlayerEE6WorkerEE6ThreadEED0Ev[_ZN5boost6detail11thread_dataIN16SgThreadedWorkerIifN7benzene11BookBuilderINS3_11MoHexPlayerEE6WorkerEE6ThreadEED5Ev]+0x13): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `boost::detail::sp_counted_impl_p<boost::thread>::dispose()':
+MoHexEngine.cpp:(.text._ZN5boost6detail17sp_counted_impl_pINS_6threadEE7disposeEv[_ZN5boost6detail17sp_counted_impl_pINS_6threadEE7disposeEv]+0x12): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `boost::thread::~thread()':
+MoHexEngine.cpp:(.text._ZN5boost6threadD2Ev[_ZN5boost6threadD5Ev]+0x9): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `boost::this_thread::sleep(boost::posix_time::ptime const&)':
+MoHexEngine.cpp:(.text._ZN5boost11this_thread5sleepERKNS_10posix_time5ptimeE[_ZN5boost11this_thread5sleepERKNS_10posix_time5ptimeE]+0x17b): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: MoHexEngine.cpp:(.text._ZN5boost11this_thread5sleepERKNS_10posix_time5ptimeE[_ZN5boost11this_thread5sleepERKNS_10posix_time5ptimeE]+0x27c): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `SgThreadedWorker<int, float, benzene::BookBuilder<benzene::MoHexPlayer>::Worker>::~SgThreadedWorker()':
+MoHexEngine.cpp:(.text._ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEED2Ev[_ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEED5Ev]+0xa3): undefined reference to `boost::thread::native_handle()'
+/usr/bin/ld: MoHexEngine.cpp:(.text._ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEED2Ev[_ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEED5Ev]+0xbc): undefined reference to `boost::thread::join_noexcept()'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o: in function `SgThreadedWorker<int, float, benzene::BookBuilder<benzene::MoHexPlayer>::Worker>::SgThreadedWorker(std::vector<benzene::BookBuilder<benzene::MoHexPlayer>::Worker, std::allocator<benzene::BookBuilder<benzene::MoHexPlayer>::Worker> >&)':
+MoHexEngine.cpp:(.text._ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEEC2ERSt6vectorIS4_SaIS4_EE[_ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEEC5ERSt6vectorIS4_SaIS4_EE]+0x234): undefined reference to `boost::thread::start_thread_noexcept()'
+/usr/bin/ld: MoHexEngine.cpp:(.text._ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEEC2ERSt6vectorIS4_SaIS4_EE[_ZN16SgThreadedWorkerIifN7benzene11BookBuilderINS0_11MoHexPlayerEE6WorkerEEC5ERSt6vectorIS4_SaIS4_EE]+0x30e): undefined reference to `vtable for boost::detail::thread_data_base'
+/usr/bin/ld: CMakeFiles/mohex.dir/MoHexEngine.cpp.o:(.data.rel.ro._ZTIN5boost6detail11thread_dataIN16SgThreadedWorkerIifN7benzene11BookBuilderINS3_11MoHexPlayerEE6WorkerEE6ThreadEEE[_ZTIN5boost6detail11thread_dataIN16SgThreadedWorkerIifN7benzene11BookBuilderINS3_11MoHexPlayerEE6WorkerEE6ThreadEEE]+0x10): undefined reference to `typeinfo for boost::detail::thread_data_base'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `benzene::BenzeneProgram::~BenzeneProgram()':
+BenzeneProgram.cpp:(.text+0xc33): undefined reference to `vtable for boost::program_options::variables_map'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `benzene::BenzeneProgram::BenzeneProgram()':
+BenzeneProgram.cpp:(.text+0x168c): undefined reference to `boost::program_options::options_description::m_default_line_length'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x1708): undefined reference to `boost::program_options::options_description::options_description(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, unsigned int)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x1723): undefined reference to `boost::program_options::variables_map::variables_map()'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `benzene::BenzeneProgram::Usage() const':
+BenzeneProgram.cpp:(.text+0x1f75): undefined reference to `boost::program_options::operator<<(std::ostream&, boost::program_options::options_description const&)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `benzene::BenzeneProgram::RegisterCmdLineArguments()':
+BenzeneProgram.cpp:(.text+0x2d2a): undefined reference to `boost::program_options::options_description::add_options()'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x2d49): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x2d5b): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x2d71): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x2d87): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x2d9d): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x2f51): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, boost::program_options::value_semantic const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x3191): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, boost::program_options::value_semantic const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x33d1): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, boost::program_options::value_semantic const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x35b9): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, boost::program_options::value_semantic const*, char const*)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x37ef): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, boost::program_options::value_semantic const*, char const*)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `benzene::BenzeneProgram::ProcessCmdLineArguments(int, char**)':
+BenzeneProgram.cpp:(.text+0x3e35): undefined reference to `boost::program_options::store(boost::program_options::basic_parsed_options<char> const&, boost::program_options::variables_map&, bool)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text+0x3f15): undefined reference to `boost::program_options::notify(boost::program_options::variables_map&)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::typed_value<bool, char>::xparse(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) const':
+BenzeneProgram.cpp:(.text._ZNK5boost15program_options11typed_valueIbcE6xparseERNS_3anyERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISB_EE[_ZNK5boost15program_options11typed_valueIbcE6xparseERNS_3anyERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISB_EE]+0x1d): undefined reference to `boost::program_options::validate(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool*, int)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::typed_value<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>::xparse(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) const':
+BenzeneProgram.cpp:(.text._ZNK5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcE6xparseERNS_3anyERKSt6vectorIS7_SaIS7_EE[_ZNK5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcE6xparseERNS_3anyERKSt6vectorIS7_SaIS7_EE]+0x1d): undefined reference to `boost::program_options::validate(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, int)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::validation_error::~validation_error()':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options16validation_errorD2Ev[_ZN5boost15program_options16validation_errorD5Ev]+0x7): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::invalid_option_value::~invalid_option_value()':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options20invalid_option_valueD2Ev[_ZN5boost15program_options20invalid_option_valueD5Ev]+0x7): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::invalid_option_value::~invalid_option_value()':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options20invalid_option_valueD0Ev[_ZN5boost15program_options20invalid_option_valueD5Ev]+0x7): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::validation_error::~validation_error()':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options16validation_errorD0Ev[_ZN5boost15program_options16validation_errorD5Ev]+0x7): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `non-virtual thunk to boost::wrapexcept<boost::program_options::invalid_option_value>::~wrapexcept()':
+BenzeneProgram.cpp:(.text._ZN5boost10wrapexceptINS_15program_options20invalid_option_valueEED2Ev[_ZN5boost10wrapexceptINS_15program_options20invalid_option_valueEED5Ev]+0x47): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):BenzeneProgram.cpp:(.text._ZN5boost10wrapexceptINS_15program_options20invalid_option_valueEED2Ev[_ZN5boost10wrapexceptINS_15program_options20invalid_option_valueEED5Ev]+0x1bb): more undefined references to `vtable for boost::program_options::error_with_option_name' follow
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::typed_value<bool, char>::name[abi:cxx11]() const':
+BenzeneProgram.cpp:(.text._ZNK5boost15program_options11typed_valueIbcE4nameB5cxx11Ev[_ZNK5boost15program_options11typed_valueIbcE4nameB5cxx11Ev]+0x3c): undefined reference to `boost::program_options::arg[abi:cxx11]'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::typed_value<int, char>::name[abi:cxx11]() const':
+BenzeneProgram.cpp:(.text._ZNK5boost15program_options11typed_valueIicE4nameB5cxx11Ev[_ZNK5boost15program_options11typed_valueIicE4nameB5cxx11Ev]+0x3c): undefined reference to `boost::program_options::arg[abi:cxx11]'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::typed_value<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>::name() const':
+BenzeneProgram.cpp:(.text._ZNK5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcE4nameEv[_ZNK5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcE4nameEv]+0x3c): undefined reference to `boost::program_options::arg[abi:cxx11]'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::error_with_option_name::~error_with_option_name()':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options22error_with_option_nameD2Ev[_ZN5boost15program_options22error_with_option_nameD5Ev]+0x7): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::wrapexcept<boost::program_options::validation_error>::clone() const':
+BenzeneProgram.cpp:(.text._ZNK5boost10wrapexceptINS_15program_options16validation_errorEE5cloneEv[_ZNK5boost10wrapexceptINS_15program_options16validation_errorEE5cloneEv]+0x4f): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::wrapexcept<boost::program_options::invalid_option_value>::clone() const':
+BenzeneProgram.cpp:(.text._ZNK5boost10wrapexceptINS_15program_options20invalid_option_valueEE5cloneEv[_ZNK5boost10wrapexceptINS_15program_options20invalid_option_valueEE5cloneEv]+0x4f): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::error_with_option_name::~error_with_option_name()':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options22error_with_option_nameD0Ev[_ZN5boost15program_options22error_with_option_nameD5Ev]+0x7): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::basic_command_line_parser<char>::extra_parser(boost::function1<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>)':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options25basic_command_line_parserIcE12extra_parserENS_9function1ISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_ERKSA_EE[_ZN5boost15program_options25basic_command_line_parserIcE12extra_parserENS_9function1ISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_ERKSA_EE]+0x4f): undefined reference to `boost::program_options::detail::cmdline::set_additional_parser(boost::function1<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::basic_command_line_parser<char>::basic_command_line_parser(int, char const* const*)':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options25basic_command_line_parserIcEC2EiPKPKc[_ZN5boost15program_options25basic_command_line_parserIcEC5EiPKPKc]+0x1eb): undefined reference to `boost::program_options::to_internal(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text._ZN5boost15program_options25basic_command_line_parserIcEC2EiPKPKc[_ZN5boost15program_options25basic_command_line_parserIcEC5EiPKPKc]+0x22d): undefined reference to `boost::program_options::detail::cmdline::cmdline(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::basic_command_line_parser<char>::run()':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options25basic_command_line_parserIcE3runEv[_ZN5boost15program_options25basic_command_line_parserIcE3runEv]+0x2c): undefined reference to `boost::program_options::detail::cmdline::get_canonical_option_prefix()'
+/usr/bin/ld: BenzeneProgram.cpp:(.text._ZN5boost15program_options25basic_command_line_parserIcE3runEv[_ZN5boost15program_options25basic_command_line_parserIcE3runEv]+0x58): undefined reference to `boost::program_options::detail::cmdline::run()'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::basic_parsed_options<char> boost::program_options::parse_command_line<char>(int, char const* const*, boost::program_options::options_description const&, int, boost::function1<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>)':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options18parse_command_lineIcEENS0_20basic_parsed_optionsIT_EEiPKPKS3_RKNS0_19options_descriptionEiNS_9function1ISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_ERKSJ_EE[_ZN5boost15program_options18parse_command_lineIcEENS0_20basic_parsed_optionsIT_EEiPKPKS3_RKNS0_19options_descriptionEiNS_9function1ISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_ERKSJ_EE]+0x46): undefined reference to `boost::program_options::detail::cmdline::set_options_description(boost::program_options::options_description const&)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text._ZN5boost15program_options18parse_command_lineIcEENS0_20basic_parsed_optionsIT_EEiPKPKS3_RKNS0_19options_descriptionEiNS_9function1ISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_ERKSJ_EE[_ZN5boost15program_options18parse_command_lineIcEENS0_20basic_parsed_optionsIT_EEiPKPKS3_RKNS0_19options_descriptionEiNS_9function1ISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_ERKSJ_EE]+0x59): undefined reference to `boost::program_options::detail::cmdline::style(int)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::program_options::error_with_option_name::error_with_option_name(boost::program_options::error_with_option_name const&)':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options22error_with_option_nameC2ERKS1_[_ZN5boost15program_options22error_with_option_nameC5ERKS1_]+0x2e): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const& boost::program_options::validators::get_single_string<char>(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool)':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb[_ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb]+0xd5): undefined reference to `boost::program_options::validation_error::get_template[abi:cxx11](boost::program_options::validation_error::kind_t)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text._ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb[_ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb]+0xf1): undefined reference to `boost::program_options::error_with_option_name::error_with_option_name(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text._ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb[_ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb]+0x1e5): undefined reference to `boost::program_options::validation_error::get_template[abi:cxx11](boost::program_options::validation_error::kind_t)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text._ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb[_ZN5boost15program_options10validators17get_single_stringIcEERKNSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEERKSt6vectorIS9_SaIS9_EEb]+0x201): undefined reference to `boost::program_options::error_with_option_name::error_with_option_name(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `void boost::program_options::validate<int, char>(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, int*, long) [clone .isra.0]':
+BenzeneProgram.cpp:(.text._ZN5boost15program_options8validateIicEEvRNS_3anyERKSt6vectorINSt7__cxx1112basic_stringIT0_St11char_traitsIS7_ESaIS7_EEESaISB_EEPT_l.isra.0[_ZNK5boost15program_options11typed_valueIicE6xparseERNS_3anyERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISB_EE]+0x30): undefined reference to `boost::program_options::validators::check_first_occurrence(boost::any const&)'
+/usr/bin/ld: BenzeneProgram.cpp:(.text._ZN5boost15program_options8validateIicEEvRNS_3anyERKSt6vectorINSt7__cxx1112basic_stringIT0_St11char_traitsIS7_ESaIS7_EEESaISB_EEPT_l.isra.0[_ZNK5boost15program_options11typed_valueIicE6xparseERNS_3anyERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISB_EE]+0x5b1): undefined reference to `boost::program_options::invalid_option_value::invalid_option_value(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::wrapexcept<boost::program_options::validation_error>::wrapexcept(boost::wrapexcept<boost::program_options::validation_error> const&)':
+BenzeneProgram.cpp:(.text._ZN5boost10wrapexceptINS_15program_options16validation_errorEEC2ERKS3_[_ZN5boost10wrapexceptINS_15program_options16validation_errorEEC5ERKS3_]+0x43): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o): in function `boost::wrapexcept<boost::program_options::invalid_option_value>::wrapexcept(boost::wrapexcept<boost::program_options::invalid_option_value> const&)':
+BenzeneProgram.cpp:(.text._ZN5boost10wrapexceptINS_15program_options20invalid_option_valueEEC2ERKS3_[_ZN5boost10wrapexceptINS_15program_options20invalid_option_valueEEC5ERKS3_]+0x43): undefined reference to `vtable for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost10wrapexceptINS_15program_options20invalid_option_valueEEE[_ZTVN5boost10wrapexceptINS_15program_options20invalid_option_valueEEE]+0x50): undefined reference to `boost::program_options::error_with_option_name::what() const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost10wrapexceptINS_15program_options20invalid_option_valueEEE[_ZTVN5boost10wrapexceptINS_15program_options20invalid_option_valueEEE]+0x60): undefined reference to `boost::program_options::error_with_option_name::substitute_placeholders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost10wrapexceptINS_15program_options16validation_errorEEE[_ZTVN5boost10wrapexceptINS_15program_options16validation_errorEEE]+0x50): undefined reference to `boost::program_options::error_with_option_name::what() const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost10wrapexceptINS_15program_options16validation_errorEEE[_ZTVN5boost10wrapexceptINS_15program_options16validation_errorEEE]+0x60): undefined reference to `boost::program_options::error_with_option_name::substitute_placeholders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTIN5boost15program_options16validation_errorE[_ZTIN5boost15program_options16validation_errorE]+0x10): undefined reference to `typeinfo for boost::program_options::error_with_option_name'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTIN5boost15program_options11typed_valueIbcEE[_ZTIN5boost15program_options11typed_valueIbcEE]+0x18): undefined reference to `typeinfo for boost::program_options::value_semantic_codecvt_helper<char>'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTIN5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEE[_ZTIN5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEE]+0x18): undefined reference to `typeinfo for boost::program_options::value_semantic_codecvt_helper<char>'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTIN5boost15program_options11typed_valueIicEE[_ZTIN5boost15program_options11typed_valueIicEE]+0x18): undefined reference to `typeinfo for boost::program_options::value_semantic_codecvt_helper<char>'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost15program_options16validation_errorE[_ZTVN5boost15program_options16validation_errorE]+0x20): undefined reference to `boost::program_options::error_with_option_name::what() const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost15program_options16validation_errorE[_ZTVN5boost15program_options16validation_errorE]+0x30): undefined reference to `boost::program_options::error_with_option_name::substitute_placeholders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost15program_options20invalid_option_valueE[_ZTVN5boost15program_options20invalid_option_valueE]+0x20): undefined reference to `boost::program_options::error_with_option_name::what() const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost15program_options20invalid_option_valueE[_ZTVN5boost15program_options20invalid_option_valueE]+0x30): undefined reference to `boost::program_options::error_with_option_name::substitute_placeholders(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost15program_options11typed_valueIbcEE[_ZTVN5boost15program_options11typed_valueIbcEE]+0x38): undefined reference to `boost::program_options::value_semantic_codecvt_helper<char>::parse(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool) const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEE[_ZTVN5boost15program_options11typed_valueINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEE]+0x38): undefined reference to `boost::program_options::value_semantic_codecvt_helper<char>::parse(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool) const'
+/usr/bin/ld: ../util/libutil.a(BenzeneProgram.cpp.o):(.data.rel.ro._ZTVN5boost15program_options11typed_valueIicEE[_ZTVN5boost15program_options11typed_valueIicEE]+0x38): undefined reference to `boost::program_options::value_semantic_codecvt_helper<char>::parse(boost::any&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool) const'
+/usr/bin/ld: ../util/libutil.a(Misc.cpp.o): in function `benzene::MiscUtil::FindProgramDir(int, char**)':
+Misc.cpp:(.text+0xde): undefined reference to `boost::filesystem::detail::path_algorithms::find_parent_path_size(boost::filesystem::path const&)'
+/usr/bin/ld: ../util/libutil.a(Misc.cpp.o): in function `benzene::MiscUtil::OpenFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::basic_ifstream<char, std::char_traits<char> >&)':
+Misc.cpp:(.text+0x570): undefined reference to `boost::filesystem::detail::path_algorithms::append_v3(boost::filesystem::path&, char const*, char const*)'
+/usr/bin/ld: Misc.cpp:(.text+0x5e3): undefined reference to `boost::filesystem::detail::path_algorithms::lexically_normal_v3(boost::filesystem::path const&)'
+/usr/bin/ld: Misc.cpp:(.text+0x821): undefined reference to `boost::filesystem::detail::path_algorithms::append_v3(boost::filesystem::path&, char const*, char const*)'
+/usr/bin/ld: Misc.cpp:(.text+0x892): undefined reference to `boost::filesystem::detail::path_algorithms::append_v3(boost::filesystem::path&, char const*, char const*)'
+/usr/bin/ld: Misc.cpp:(.text+0x904): undefined reference to `boost::filesystem::detail::path_algorithms::lexically_normal_v3(boost::filesystem::path const&)'
+/usr/bin/ld: Misc.cpp:(.text+0xb3f): undefined reference to `boost::filesystem::detail::path_algorithms::append_v3(boost::filesystem::path&, char const*, char const*)'
+/usr/bin/ld: Misc.cpp:(.text+0xb99): undefined reference to `boost::filesystem::detail::path_algorithms::lexically_normal_v3(boost::filesystem::path const&)'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `SgUctSearch::Thread::~Thread()':
+SgUctSearch.cpp:(.text+0x50b8): undefined reference to `boost::thread::native_handle()'
+/usr/bin/ld: SgUctSearch.cpp:(.text+0x50d1): undefined reference to `boost::thread::join_noexcept()'
+/usr/bin/ld: SgUctSearch.cpp:(.text+0x50d9): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `boost::barrier::wait() [clone .isra.0]':
+SgUctSearch.cpp:(.text+0x53d1): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: SgUctSearch.cpp:(.text+0x555b): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `SgUctSearch::Thread::Thread(SgUctSearch&, std::auto_ptr<SgUctThreadState>)':
+SgUctSearch.cpp:(.text+0x5af6): undefined reference to `vtable for boost::detail::thread_data_base'
+/usr/bin/ld: SgUctSearch.cpp:(.text+0x5cc1): undefined reference to `boost::thread::start_thread_noexcept()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `SgUctSearch::Search(double, double, std::vector<int, std::allocator<int> >&, std::vector<int, std::allocator<int> > const&, SgUctTree*, SgUctEarlyAbortParam*)':
+SgUctSearch.cpp:(.text+0x7bd0): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: SgUctSearch.cpp:(.text+0x7d7e): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `SgUctSearch::Thread::operator()()':
+SgUctSearch.cpp:(.text+0xbb3d): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: SgUctSearch.cpp:(.text+0xbccb): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `boost::detail::thread_data<SgUctSearch::Thread::Function>::~thread_data()':
+SgUctSearch.cpp:(.text._ZN5boost6detail11thread_dataIN11SgUctSearch6Thread8FunctionEED2Ev[_ZN5boost6detail11thread_dataIN11SgUctSearch6Thread8FunctionEED5Ev]+0xf): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `boost::detail::thread_data<SgUctSearch::Thread::Function>::~thread_data()':
+SgUctSearch.cpp:(.text._ZN5boost6detail11thread_dataIN11SgUctSearch6Thread8FunctionEED0Ev[_ZN5boost6detail11thread_dataIN11SgUctSearch6Thread8FunctionEED5Ev]+0x13): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o): in function `void boost::condition_variable_any::wait<boost::unique_lock<boost::mutex> >(boost::unique_lock<boost::mutex>&)':
+SgUctSearch.cpp:(.text._ZN5boost22condition_variable_any4waitINS_11unique_lockINS_5mutexEEEEEvRT_[_ZN5boost22condition_variable_any4waitINS_11unique_lockINS_5mutexEEEEEvRT_]+0x29): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: SgUctSearch.cpp:(.text._ZN5boost22condition_variable_any4waitINS_11unique_lockINS_5mutexEEEEEvRT_[_ZN5boost22condition_variable_any4waitINS_11unique_lockINS_5mutexEEEEEvRT_]+0x1a3): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../smartgame/libfuego_smartgame.a(SgUctSearch.cpp.o):(.data.rel.ro._ZTIN5boost6detail11thread_dataIN11SgUctSearch6Thread8FunctionEEE[_ZTIN5boost6detail11thread_dataIN11SgUctSearch6Thread8FunctionEEE]+0x10): undefined reference to `typeinfo for boost::detail::thread_data_base'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::detail::thread_data<(anonymous namespace)::PonderThread::Function>::~thread_data()':
+GtpEngine.cpp:(.text+0xa3): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::detail::thread_data<(anonymous namespace)::ReadThread::Function>::~thread_data()':
+GtpEngine.cpp:(.text+0xe3): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::detail::sp_counted_impl_p<boost::detail::thread_data<(anonymous namespace)::ReadThread::Function> >::dispose()':
+GtpEngine.cpp:(.text+0x1ec): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::detail::sp_counted_impl_p<boost::detail::thread_data<(anonymous namespace)::PonderThread::Function> >::dispose()':
+GtpEngine.cpp:(.text+0x22c): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::barrier::wait() [clone .isra.0]':
+GtpEngine.cpp:(.text+0x3539): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x369b): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::detail::thread_data<(anonymous namespace)::PonderThread::Function>::run()':
+GtpEngine.cpp:(.text+0x38f6): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x3a63): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `GtpEngine::MainLoop(GtpInputStream&, GtpOutputStream&)':
+GtpEngine.cpp:(.text+0x48b8): undefined reference to `vtable for boost::detail::thread_data_base'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x4a61): undefined reference to `boost::thread::start_thread_noexcept()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x4bf2): undefined reference to `vtable for boost::detail::thread_data_base'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x4d71): undefined reference to `boost::thread::start_thread_noexcept()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x4ed1): undefined reference to `boost::thread::native_handle()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x4ef7): undefined reference to `boost::thread::join_noexcept()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x4f01): undefined reference to `boost::thread::native_handle()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x4f1c): undefined reference to `boost::thread::join_noexcept()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x504d): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: GtpEngine.cpp:(.text+0x51dd): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::detail::thread_data<(anonymous namespace)::PonderThread::Function>::~thread_data()':
+GtpEngine.cpp:(.text+0x7f): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `boost::detail::thread_data<(anonymous namespace)::ReadThread::Function>::~thread_data()':
+GtpEngine.cpp:(.text+0xbf): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o): in function `GtpEngine::MainLoop(GtpInputStream&, GtpOutputStream&) [clone .cold]':
+GtpEngine.cpp:(.text.unlikely+0x15a8): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: GtpEngine.cpp:(.text.unlikely+0x1781): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: GtpEngine.cpp:(.text.unlikely+0x1c4a): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: GtpEngine.cpp:(.text.unlikely+0x1cde): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o):(.data.rel.ro+0x10): undefined reference to `typeinfo for boost::detail::thread_data_base'
+/usr/bin/ld: ../gtpengine/libfuego_gtpengine.a(GtpEngine.cpp.o):(.data.rel.ro+0x28): undefined reference to `typeinfo for boost::detail::thread_data_base'
+/usr/bin/ld: ../commonengine/libcommonengine.a(CommonProgram.cpp.o): in function `benzene::CommonProgram::RegisterCmdLineArguments()':
+CommonProgram.cpp:(.text+0xcef): undefined reference to `boost::program_options::options_description::add_options()'
+/usr/bin/ld: CommonProgram.cpp:(.text+0xed6): undefined reference to `boost::program_options::options_description_easy_init::operator()(char const*, boost::program_options::value_semantic const*, char const*)'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o): in function `boost::barrier::wait() [clone .isra.0]':
+PlayAndSolve.cpp:(.text+0x619): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x763): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o): in function `benzene::PlayAndSolve::GenMove(benzene::HexState const&, double)':
+PlayAndSolve.cpp:(.text+0xd16): undefined reference to `vtable for boost::detail::thread_data_base'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0xf03): undefined reference to `boost::thread::start_thread_noexcept()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0xf31): undefined reference to `vtable for boost::detail::thread_data_base'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x1121): undefined reference to `boost::thread::start_thread_noexcept()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x113b): undefined reference to `boost::thread::native_handle()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x115b): undefined reference to `boost::thread::join_noexcept()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x1163): undefined reference to `boost::thread::native_handle()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x1174): undefined reference to `boost::thread::join_noexcept()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x1180): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: PlayAndSolve.cpp:(.text+0x11d6): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o): in function `boost::detail::thread_data<benzene::PlayAndSolve::SolverThread>::~thread_data()':
+PlayAndSolve.cpp:(.text._ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12SolverThreadEED2Ev[_ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12SolverThreadEED5Ev]+0xf): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o): in function `boost::detail::thread_data<benzene::PlayAndSolve::SolverThread>::~thread_data()':
+PlayAndSolve.cpp:(.text._ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12SolverThreadEED0Ev[_ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12SolverThreadEED5Ev]+0x13): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o): in function `boost::detail::thread_data<benzene::PlayAndSolve::PlayerThread>::~thread_data()':
+PlayAndSolve.cpp:(.text._ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12PlayerThreadEED2Ev[_ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12PlayerThreadEED5Ev]+0xf): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o): in function `boost::detail::thread_data<benzene::PlayAndSolve::PlayerThread>::~thread_data()':
+PlayAndSolve.cpp:(.text._ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12PlayerThreadEED0Ev[_ZN5boost6detail11thread_dataIN7benzene12PlayAndSolve12PlayerThreadEED5Ev]+0x13): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o):(.data.rel.ro._ZTIN5boost6detail11thread_dataIN7benzene12PlayAndSolve12PlayerThreadEEE[_ZTIN5boost6detail11thread_dataIN7benzene12PlayAndSolve12PlayerThreadEEE]+0x10): undefined reference to `typeinfo for boost::detail::thread_data_base'
+/usr/bin/ld: ../commonengine/libcommonengine.a(PlayAndSolve.cpp.o):(.data.rel.ro._ZTIN5boost6detail11thread_dataIN7benzene12PlayAndSolve12SolverThreadEEE[_ZTIN5boost6detail11thread_dataIN7benzene12PlayAndSolve12SolverThreadEEE]+0x10): undefined reference to `typeinfo for boost::detail::thread_data_base'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::LookupChildrenTT(std::vector<benzene::DfpnData, std::allocator<benzene::DfpnData> >&, benzene::DfpnChildren const&)':
+DfpnSolver.cpp:(.text+0x2f2c): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::~DfpnSolver()':
+DfpnSolver.cpp:(.text+0x324e): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x3263): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x3278): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x328c): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::TTWrite(benzene::HexState const&, benzene::DfpnData&)':
+DfpnSolver.cpp:(.text+0x423d): undefined reference to `boost::this_thread::disable_interruption::disable_interruption()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x42bb): undefined reference to `boost::this_thread::disable_interruption::~disable_interruption()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x449e): undefined reference to `boost::this_thread::disable_interruption::disable_interruption()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x4513): undefined reference to `boost::this_thread::disable_interruption::~disable_interruption()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::LookupChildrenDB(std::vector<benzene::DfpnData, std::allocator<benzene::DfpnData> >&, benzene::DfpnChildren const&)':
+DfpnSolver.cpp:(.text+0x6afc): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x6c82): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::LookupChildren(unsigned long, std::vector<benzene::DfpnBounds, std::allocator<benzene::DfpnBounds> >&, std::vector<benzene::DfpnData, std::allocator<benzene::DfpnData> > const&, benzene::DfpnChildren const&)':
+DfpnSolver.cpp:(.text+0x7abc): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x7afa): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0x7b94): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o):DfpnSolver.cpp:(.text+0x8a5a): more undefined references to `boost::detail::get_tss_data(void const*)' follow
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::AddClaimsToTt(SgGameReader&, benzene::HexColor, benzene::HexBoard const&, benzene::SolverDB<SgHashTable<benzene::DfpnData, 4>, benzene::DfpnDB, benzene::DfpnData>&)':
+DfpnSolver.cpp:(.text+0xb72f): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xb744): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xb787): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xb7a8): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xb7ba): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xb825): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xb847): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xb8c4): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::StartSearch(benzene::HexState const&, benzene::HexBoard&, benzene::SolverDB<SgHashTable<benzene::DfpnData, 4>, benzene::DfpnDB, benzene::DfpnData>&, std::vector<benzene::HexPoint, std::allocator<benzene::HexPoint> >&, benzene::DfpnBounds const&)':
+DfpnSolver.cpp:(.text+0xc062): undefined reference to `vtable for boost::detail::thread_data_base'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc1f1): undefined reference to `boost::thread::start_thread_noexcept()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc201): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc24c): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc285): undefined reference to `boost::thread::native_handle()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc29f): undefined reference to `boost::thread::join_noexcept()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc3c8): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc518): undefined reference to `boost::thread::thread()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::RunThread(int, benzene::DfpnBounds const&, benzene::HexState const&, benzene::HexBoard&)':
+DfpnSolver.cpp:(.text+0xc78a): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc7aa): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc7ce): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc7ef): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc860): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc881): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc89d): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc8be): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc907): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: DfpnSolver.cpp:(.text+0xc927): undefined reference to `boost::detail::get_tss_data(void const*)'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `boost::detail::thread_data<RunDfpnThread>::~thread_data()':
+DfpnSolver.cpp:(.text._ZN5boost6detail11thread_dataI13RunDfpnThreadED2Ev[_ZN5boost6detail11thread_dataI13RunDfpnThreadED5Ev]+0xf): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `boost::detail::thread_data<RunDfpnThread>::~thread_data()':
+DfpnSolver.cpp:(.text._ZN5boost6detail11thread_dataI13RunDfpnThreadED0Ev[_ZN5boost6detail11thread_dataI13RunDfpnThreadED5Ev]+0x13): undefined reference to `boost::detail::thread_data_base::~thread_data_base()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::TTWrite(benzene::HexState const&, benzene::DfpnData&) [clone .cold]':
+DfpnSolver.cpp:(.text.unlikely+0x784): undefined reference to `boost::this_thread::disable_interruption::~disable_interruption()'
+/usr/bin/ld: DfpnSolver.cpp:(.text.unlikely+0x7f1): undefined reference to `boost::this_thread::disable_interruption::~disable_interruption()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `benzene::DfpnSolver::DfpnSolver() [clone .cold]':
+DfpnSolver.cpp:(.text.unlikely+0xbe2): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text.unlikely+0xbf7): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text.unlikely+0xc0c): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: DfpnSolver.cpp:(.text.unlikely+0xc20): undefined reference to `boost::detail::set_tss_data(void const*, void (*)(void (*)(void*), void*), void (*)(void*), void*, bool)'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `boost::condition_variable::wait(boost::unique_lock<boost::mutex>&)':
+DfpnSolver.cpp:(.text._ZN5boost18condition_variable4waitERNS_11unique_lockINS_5mutexEEE[_ZN5boost18condition_variable4waitERNS_11unique_lockINS_5mutexEEE]+0x2d): undefined reference to `boost::detail::get_current_thread_data()'
+/usr/bin/ld: DfpnSolver.cpp:(.text._ZN5boost18condition_variable4waitERNS_11unique_lockINS_5mutexEEE[_ZN5boost18condition_variable4waitERNS_11unique_lockINS_5mutexEEE]+0x15c): undefined reference to `boost::this_thread::interruption_point()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `boost::shared_mutex::lock_shared()':
+DfpnSolver.cpp:(.text._ZN5boost12shared_mutex11lock_sharedEv[_ZN5boost12shared_mutex11lock_sharedEv]+0x2a): undefined reference to `boost::this_thread::disable_interruption::disable_interruption()'
+/usr/bin/ld: DfpnSolver.cpp:(.text._ZN5boost12shared_mutex11lock_sharedEv[_ZN5boost12shared_mutex11lock_sharedEv]+0x91): undefined reference to `boost::this_thread::disable_interruption::~disable_interruption()'
+/usr/bin/ld: DfpnSolver.cpp:(.text._ZN5boost12shared_mutex11lock_sharedEv[_ZN5boost12shared_mutex11lock_sharedEv]+0xcd): undefined reference to `boost::this_thread::disable_interruption::~disable_interruption()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o): in function `void boost::checked_array_delete<boost::thread>(boost::thread*)':
+DfpnSolver.cpp:(.text._ZN5boost20checked_array_deleteINS_6threadEEEvPT_[_ZN5boost20checked_array_deleteINS_6threadEEEvPT_]+0x40): undefined reference to `boost::thread::detach()'
+/usr/bin/ld: ../solver/libsolver.a(DfpnSolver.cpp.o):(.data.rel.ro._ZTIN5boost6detail11thread_dataI13RunDfpnThreadEE[_ZTIN5boost6detail11thread_dataI13RunDfpnThreadEE]+0x10): undefined reference to `typeinfo for boost::detail::thread_data_base'
+/usr/bin/ld: warning: creating DT_TEXTREL in a PIE
+collect2: error: ld returned 1 exit status
+gmake[3]: *** [src/mohex/CMakeFiles/mohex.dir/build.make:277: src/mohex/mohex] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:541: src/mohex/CMakeFiles/mohex.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:548: src/mohex/CMakeFiles/mohex.dir/rule] Error 2
+gmake: *** [Makefile:228: mohex] Error 2

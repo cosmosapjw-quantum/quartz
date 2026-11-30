@@ -1,0 +1,34 @@
+[  2%] Built target fuego_gtpengine
+[ 41%] Built target fuego_smartgame
+[ 47%] Built target util
+[ 75%] Built target hex
+[ 76%] Building CXX object src/book/CMakeFiles/book.dir/Book.cpp.o
+[ 76%] Building CXX object src/book/CMakeFiles/book.dir/BookCheck.cpp.o
+[ 77%] Building CXX object src/book/CMakeFiles/book.dir/CacheBook.cpp.o
+[ 77%] Building CXX object src/book/CMakeFiles/book.dir/BookCommands.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:15:10: fatal error: db.h: No such file or directory
+   15 | #include <db.h>
+      |          ^~~~~~
+compilation terminated.
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCheck.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCheck.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:15:10: fatal error: db.h: No such file or directory
+   15 | #include <db.h>
+      |          ^~~~~~
+compilation terminated.
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCommands.cpp:5:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:15:10: fatal error: db.h: No such file or directory
+   15 | #include <db.h>
+      |          ^~~~~~
+compilation terminated.
+gmake[3]: *** [src/book/CMakeFiles/book.dir/build.make:76: src/book/CMakeFiles/book.dir/Book.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[3]: *** [src/book/CMakeFiles/book.dir/build.make:90: src/book/CMakeFiles/book.dir/BookCheck.cpp.o] Error 1
+gmake[3]: *** [src/book/CMakeFiles/book.dir/build.make:104: src/book/CMakeFiles/book.dir/BookCommands.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:311: src/book/CMakeFiles/book.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:548: src/mohex/CMakeFiles/mohex.dir/rule] Error 2
+gmake: *** [Makefile:228: mohex] Error 2

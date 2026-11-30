@@ -1,0 +1,777 @@
+[  1%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgBoardConst.cpp.o
+[  2%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgBookBuilder.cpp.o
+[  2%] Building CXX object src/gtpengine/CMakeFiles/fuego_gtpengine.dir/GtpEngine.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgBoardConst.h:15,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgBoardConst.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgBoardConst.h:9:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[  2%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgCmdLineOpt.cpp.o
+[  3%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgConnCompIterator.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgConnCompIterator.h:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgConnCompIterator.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[  4%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgDebug.cpp.o
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgDebug.cpp:22:8: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+   22 | static auto_ptr<ofstream> s_fileStream;
+      |        ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgDebug.cpp:11:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[  5%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgEvaluatedMoves.cpp.o
+[  5%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgException.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgEvaluatedMoves.h:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgEvaluatedMoves.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgEvaluatedMoves.h: In copy constructor ‘SgEvaluatedMoves::SgEvaluatedMoves(const SgEvaluatedMoves&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgEvaluatedMoves.h:29:11: warning: implicitly-declared ‘SgVector<int>::SgVector(const SgVector<int>&)’ is deprecated [-Wdeprecated-copy]
+   29 |           m_moveList(original.m_moveList),
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:17:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h:481:14: note: because ‘SgVector<int>’ has user-provided ‘SgVector<T>& SgVector<T>::operator=(const SgVector<T>&) [with T = int]’
+  481 | SgVector<T>& SgVector<T>::operator=(const SgVector<T>& v)
+      |              ^~~~~~~~~~~
+[  6%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgFastLog.cpp.o
+[  7%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgGameReader.cpp.o
+[  7%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgGameWriter.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgGameReader.cpp:14:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgGameReader.cpp:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgGameWriter.cpp:11:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgGameWriter.cpp:10:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[  8%] Building CXX object src/gtpengine/CMakeFiles/fuego_gtpengine.dir/GtpInputStream.cpp.o
+[ 10%] Building CXX object src/gtpengine/CMakeFiles/fuego_gtpengine.dir/GtpOutputStream.cpp.o
+[ 11%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgGtpClient.cpp.o
+[ 12%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgGtpCommands.cpp.o
+[ 12%] Linking CXX static library libfuego_gtpengine.a
+[ 12%] Built target fuego_gtpengine
+[ 13%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgGtpUtil.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgGtpUtil.cpp:8:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 13%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgIncrementalStack.cpp.o
+[ 14%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgInit.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgBWSet.h:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgIncrementalStack.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 15%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgMemCheck.cpp.o
+[ 15%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgMiaiMap.cpp.o
+[ 16%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgMiaiStrategy.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMemCheck.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 17%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgMpiSynchronizer.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMiaiStrategy.h:14,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMiaiMap.h:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMiaiMap.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgHash.h:19,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMiaiStrategy.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMiaiStrategy.h:14,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMiaiStrategy.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgHash.h:19,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMiaiStrategy.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 17%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgNbIterator.cpp.o
+[ 18%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgNode.cpp.o
+[ 20%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgNodeUtil.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.cpp:15:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.cpp: In member function ‘SgVector<int> SgNode::VectorProp(SgPropID) const’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.cpp:134:25: warning: implicitly-declared ‘SgVector<int>::SgVector(const SgVector<int>&)’ is deprecated [-Wdeprecated-copy]
+  134 |         return lp->Value();
+      |                ~~~~~~~~~^~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.h:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:29:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h:481:14: note: because ‘SgVector<int>’ has user-provided ‘SgVector<T>& SgVector<T>::operator=(const SgVector<T>&) [with T = int]’
+  481 | SgVector<T>& SgVector<T>::operator=(const SgVector<T>& v)
+      |              ^~~~~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNodeUtil.cpp:10:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMpiSynchronizer.h:130,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMpiSynchronizer.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgMpiSynchronizer.h:10:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 21%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgPlatform.cpp.o
+[ 21%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgPoint.cpp.o
+[ 22%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgPointSet.cpp.o
+[ 23%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgPointSetUtil.cpp.o
+[ 23%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgProbCut.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSetUtil.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSetUtil.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 24%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgProcess.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearchTracer.h:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.h:16,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProbCut.h:16,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProbCut.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgHash.h:19,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 25%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgProp.cpp.o
+[ 25%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgRandom.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProcess.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProcess.h:36:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+   36 |     std::auto_ptr<__gnu_cxx::stdio_filebuf<char> > m_bufIn;
+      |          ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProcess.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProcess.h:38:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+   38 |     std::auto_ptr<__gnu_cxx::stdio_filebuf<char> > m_bufOut;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProcess.h:40:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+   40 |     std::auto_ptr<std::istream> m_in;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProcess.h:42:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+   42 |     std::auto_ptr<std::ostream> m_out;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 26%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgRect.cpp.o
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp: In constructor ‘SgPropPointList::SgPropPointList(SgPropID, const SgVector<int>&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp:981:7: warning: implicitly-declared ‘SgVector<int>::SgVector(const SgVector<int>&)’ is deprecated [-Wdeprecated-copy]
+  981 |       m_list(vector)
+      |       ^~~~~~~~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.h:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp:13:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h:481:14: note: because ‘SgVector<int>’ has user-provided ‘SgVector<T>& SgVector<T>::operator=(const SgVector<T>&) [with T = int]’
+  481 | SgVector<T>& SgVector<T>::operator=(const SgVector<T>& v)
+      |              ^~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp: In constructor ‘SgPropTextList::SgPropTextList(SgPropID, const SgVector<int>&, SgVectorOf<std::__cxx11::basic_string<char> >)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp:1089:7: warning: implicitly-declared ‘SgVector<int>::SgVector(const SgVector<int>&)’ is deprecated [-Wdeprecated-copy]
+ 1089 |       m_points(points),
+      |       ^~~~~~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h:481:14: note: because ‘SgVector<int>’ has user-provided ‘SgVector<T>& SgVector<T>::operator=(const SgVector<T>&) [with T = int]’
+  481 | SgVector<T>& SgVector<T>::operator=(const SgVector<T>& v)
+      |              ^~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h: In copy constructor ‘SgVectorOf<std::__cxx11::basic_string<char> >::SgVectorOf(const SgVectorOf<std::__cxx11::basic_string<char> >&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h:351:7: warning: implicitly-declared ‘SgVector<void*>::SgVector(const SgVector<void*>&)’ is deprecated [-Wdeprecated-copy]
+  351 | class SgVectorOf
+      |       ^~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h:41:18: note: because ‘SgVector<void*>’ has user-provided ‘SgVector<T>& SgVector<T>::operator=(const SgVector<T>&) [with T = void*]’
+   41 |     SgVector<T>& operator=(const SgVector<T>& v);
+      |                  ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp: In member function ‘virtual SgProp* SgPropTextList::Duplicate() const’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp:1108:56: note: synthesized method ‘SgVectorOf<std::__cxx11::basic_string<char> >::SgVectorOf(const SgVectorOf<std::__cxx11::basic_string<char> >&)’ first required here
+ 1108 |     return new SgPropTextList(m_id, m_points, m_strings);
+      |                                                        ^
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.cpp:1087:56: note:   initializing argument 3 of ‘SgPropTextList::SgPropTextList(SgPropID, const SgVector<int>&, SgVectorOf<std::__cxx11::basic_string<char> >)’
+ 1087 |                                SgVectorOf<std::string> strings)
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgRandom.cpp: In static member function ‘static void SgRandom::SetSeed(int)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgRandom.cpp:73:26: warning: ‘std::mem_fun_t<_Ret, _Tp> std::mem_fun(_Ret (_Tp::*)()) [with _Ret = void; _Tp = SgRandom]’ is deprecated: use 'std::mem_fn' instead [-Wdeprecated-declarations]
+   73 |              std::mem_fun(&SgRandom::SetSeed));
+      |              ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/string:49,
+                 from /usr/include/c++/13/bits/locale_classes.h:40,
+                 from /usr/include/c++/13/bits/ios_base.h:41,
+                 from /usr/include/c++/13/ios:44,
+                 from /usr/include/c++/13/istream:40,
+                 from /usr/include/boost/random/mersenne_twister.hpp:22,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgRandom.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgRandom.cpp:7:
+/usr/include/c++/13/bits/stl_function.h:1371:5: note: declared here
+ 1371 |     mem_fun(_Ret (_Tp::*__f)())
+      |     ^~~~~~~
+[ 27%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgSearch.cpp.o
+[ 28%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgSearchControl.cpp.o
+[ 28%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgSearchStatistics.cpp.o
+[ 30%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgSearchTracer.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearchTracer.h:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.h:16,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgHash.h:19,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.cpp: In member function ‘bool SgSearch::NullMovePrune(int, int, int)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.cpp:255:26: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+  255 |         if (nullvalue >= beta)
+      |                          ^~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearchTracer.h:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearchTracer.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 31%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgSearchValue.cpp.o
+[ 31%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgStrategy.cpp.o
+[ 32%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgStringUtil.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearchTracer.h:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.h:16,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearchValue.h:12,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearchValue.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgHash.h:19,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgSearch.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgStrategy.h:17,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgStrategy.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgHash.h:19,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgStrategy.h:16:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 33%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgSystem.cpp.o
+[ 34%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgTime.cpp.o
+[ 34%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgTimeControl.cpp.o
+[ 35%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgTimeRecord.cpp.o
+[ 36%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgUctSearch.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgTimeRecord.cpp:13:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 36%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgUctTree.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:12:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.cpp:169:34: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  169 |                             std::auto_ptr<SgUctThreadState> state)
+      |                                  ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.cpp: In member function ‘void SgUctSearch::CreateThreads()’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.cpp:466:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  466 |         std::auto_ptr<SgUctThreadState>
+      |              ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 37%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgUctTreeUtil.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctTreeUtil.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:939:14: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  939 |         std::auto_ptr<SgUctThreadState> m_state;
+      |              ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgException.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgStatistics.h:25,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctValue.h:12,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctTreeUtil.h:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctTreeUtil.cpp:6:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:941:42: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  941 |         Thread(SgUctSearch& search, std::auto_ptr<SgUctThreadState> state);
+      |                                          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:994:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  994 |     std::auto_ptr<SgUctThreadStateFactory> m_threadStateFactory;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1013:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1013 |     std::auto_ptr<boost::barrier> m_searchLoopFinished;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgUctSearch.h:1020:10: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+ 1020 |     std::auto_ptr<SgUctEarlyAbortParam> m_earlyAbort;
+      |          ^~~~~~~~
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 38%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgUtil.cpp.o
+[ 38%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgVectorUtil.cpp.o
+[ 40%] Building CXX object src/smartgame/CMakeFiles/fuego_smartgame.dir/SgWrite.cpp.o
+[ 41%] Linking CXX static library libfuego_smartgame.a
+[ 41%] Built target fuego_smartgame
+[ 42%] Building CXX object src/util/CMakeFiles/util.dir/BenzeneException.cpp.o
+[ 42%] Building CXX object src/util/CMakeFiles/util.dir/BenzeneProgram.cpp.o
+[ 43%] Building CXX object src/util/CMakeFiles/util.dir/Bitset.cpp.o
+[ 44%] Building CXX object src/util/CMakeFiles/util.dir/Logger.cpp.o
+[ 44%] Building CXX object src/util/CMakeFiles/util.dir/Misc.cpp.o
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/Misc.cpp: In function ‘void benzene::MiscUtil::FindProgramDir(int, char**)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/Misc.cpp:38:47: warning: ‘boost::filesystem::path boost::filesystem::path::branch_path() const’ is deprecated: Use path::parent_path() instead [-Wdeprecated-declarations]
+   38 |         programDir = path(argv[0]).branch_path();
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/Misc.cpp:9:
+/usr/include/boost/filesystem/path.hpp:1129:10: note: declared here
+ 1129 |     path branch_path() const { return parent_path(); }
+      |          ^~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/Misc.cpp: In function ‘std::string benzene::MiscUtil::OpenFile(std::string, std::ifstream&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/Misc.cpp:85:20: warning: ‘boost::filesystem::path& boost::filesystem::path::normalize()’ is deprecated: Use path::lexically_normal() instead [-Wdeprecated-declarations]
+   85 |         p.normalize();
+      |         ~~~~~~~~~~~^~
+/usr/include/boost/filesystem/path.hpp:1674:25: note: declared here
+ 1674 | BOOST_FORCEINLINE path& path::normalize()
+      |                         ^~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/Misc.cpp:97:20: warning: ‘boost::filesystem::path& boost::filesystem::path::normalize()’ is deprecated: Use path::lexically_normal() instead [-Wdeprecated-declarations]
+   97 |         p.normalize();
+      |         ~~~~~~~~~~~^~
+/usr/include/boost/filesystem/path.hpp:1674:25: note: declared here
+ 1674 | BOOST_FORCEINLINE path& path::normalize()
+      |                         ^~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/Misc.cpp:109:20: warning: ‘boost::filesystem::path& boost::filesystem::path::normalize()’ is deprecated: Use path::lexically_normal() instead [-Wdeprecated-declarations]
+  109 |         p.normalize();
+      |         ~~~~~~~~~~~^~
+/usr/include/boost/filesystem/path.hpp:1674:25: note: declared here
+ 1674 | BOOST_FORCEINLINE path& path::normalize()
+      |                         ^~~~
+[ 45%] Building CXX object src/util/CMakeFiles/util.dir/WeightedRandom.cpp.o
+[ 46%] Building CXX object src/util/CMakeFiles/util.dir/lssolve.cpp.o
+[ 47%] Linking CXX static library libutil.a
+[ 47%] Built target util
+[ 48%] Building CXX object src/hex/CMakeFiles/hex.dir/ConstBoard.cpp.o
+[ 48%] Building CXX object src/hex/CMakeFiles/hex.dir/BoardUtil.cpp.o
+[ 50%] Building CXX object src/hex/CMakeFiles/hex.dir/BenzenePlayer.cpp.o
+[ 51%] Building CXX object src/hex/CMakeFiles/hex.dir/Decompositions.cpp.o
+[ 51%] Building CXX object src/hex/CMakeFiles/hex.dir/EndgameUtil.cpp.o
+[ 52%] Building CXX object src/hex/CMakeFiles/hex.dir/Game.cpp.o
+[ 53%] Building CXX object src/hex/CMakeFiles/hex.dir/GraphUtil.cpp.o
+[ 54%] Building CXX object src/hex/CMakeFiles/hex.dir/Groups.cpp.o
+[ 54%] Building CXX object src/hex/CMakeFiles/hex.dir/HashedPatternSet.cpp.o
+[ 55%] Building CXX object src/hex/CMakeFiles/hex.dir/HexAbSearch.cpp.o
+[ 56%] Building CXX object src/hex/CMakeFiles/hex.dir/HexBoard.cpp.o
+[ 56%] Building CXX object src/hex/CMakeFiles/hex.dir/HexEnvironment.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexEnvironment.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexEnvironment.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp:35,
+                 from /usr/include/boost/smart_ptr/detail/shared_count.hpp:27,
+                 from /usr/include/boost/smart_ptr/shared_ptr.hpp:18,
+                 from /usr/include/boost/shared_ptr.hpp:17,
+                 from /usr/include/boost/format/alt_sstream.hpp:22,
+                 from /usr/include/boost/format/internals.hpp:24,
+                 from /usr/include/boost/format.hpp:38,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexEnvironment.cpp:5:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.cpp: In member function ‘benzene::HexPoint benzene::HexBoard::ComputeInferiorCells(benzene::HexColor, benzene::HexPoint, bool)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.cpp:82:1: warning: control reaches end of non-void function [-Wreturn-type]
+   82 | }
+      | ^
+[ 57%] Building CXX object src/hex/CMakeFiles/hex.dir/HexEval.cpp.o
+[ 58%] Building CXX object src/hex/CMakeFiles/hex.dir/HexHtpEngine.cpp.o
+[ 58%] Building CXX object src/hex/CMakeFiles/hex.dir/HexPoint.cpp.o
+[ 60%] Building CXX object src/hex/CMakeFiles/hex.dir/HexProp.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexProp.hpp:12,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexProp.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 61%] Building CXX object src/hex/CMakeFiles/hex.dir/HexSgUtil.cpp.o
+[ 62%] Building CXX object src/hex/CMakeFiles/hex.dir/ICEngine.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexSgUtil.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:13:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexSgUtil.cpp: In function ‘SgVector<int> benzene::HexSgUtil::BitsetToSgVector(const benzene::bitset_t&, int)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexSgUtil.cpp:53:12: warning: implicitly-declared ‘SgVector<int>::SgVector(const SgVector<int>&)’ is deprecated [-Wdeprecated-copy]
+   53 |     return ret;
+      |            ^~~
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgProp.h:18,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:29:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgVector.h:481:14: note: because ‘SgVector<int>’ has user-provided ‘SgVector<T>& SgVector<T>::operator=(const SgVector<T>&) [with T = int]’
+  481 | SgVector<T>& SgVector<T>::operator=(const SgVector<T>& v)
+      |              ^~~~~~~~~~~
+[ 62%] Building CXX object src/hex/CMakeFiles/hex.dir/IcePatternSet.cpp.o
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp: In static member function ‘static benzene::ICEngine::FillinMode benzene::ICEngine::TurnOffCapture(FillinMode)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp:1049:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1049 | }
+      | ^
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp: In static member function ‘static bool benzene::ICEngine::UsesCapture(FillinMode)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp:1059:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1059 | }
+      | ^
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp: In static member function ‘static bool benzene::ICEngine::IsMonocolorUsingCapture(FillinMode)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp:1069:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1069 | }
+      | ^
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp: In static member function ‘static bool benzene::ICEngine::Bicolor(FillinMode)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/ICEngine.cpp:1079:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1079 | }
+      | ^
+[ 63%] Building CXX object src/hex/CMakeFiles/hex.dir/InferiorCells.cpp.o
+[ 64%] Building CXX object src/hex/CMakeFiles/hex.dir/NeighborTracker.cpp.o
+[ 64%] Building CXX object src/hex/CMakeFiles/hex.dir/Pattern.cpp.o
+[ 65%] Building CXX object src/hex/CMakeFiles/hex.dir/PatternState.cpp.o
+[ 66%] Building CXX object src/hex/CMakeFiles/hex.dir/Resistance.cpp.o
+[ 66%] Building CXX object src/hex/CMakeFiles/hex.dir/RingGodel.cpp.o
+[ 67%] Building CXX object src/hex/CMakeFiles/hex.dir/SequenceHash.cpp.o
+[ 68%] Building CXX object src/hex/CMakeFiles/hex.dir/StoneBoard.cpp.o
+[ 70%] Building CXX object src/hex/CMakeFiles/hex.dir/TwoDistance.cpp.o
+[ 70%] Building CXX object src/hex/CMakeFiles/hex.dir/VCCommands.cpp.o
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StoneBoard.cpp: In member function ‘void benzene::StoneBoard::SetPosition(const std::string&)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StoneBoard.cpp:246:12: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::__cxx11::basic_string<char>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  246 |          i < str.size() && cell < Width() * Height();
+      |          ~~^~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StoneBoard.cpp: In member function ‘benzene::HexColor benzene::StoneBoard::PickColor(benzene::HexColor, benzene::HexPoint)’:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StoneBoard.cpp:114:13: warning: ‘black_supp’ may be used uninitialized [-Wmaybe-uninitialized]
+  114 |             ++black_supp;
+      |             ^~~~~~~~~~~~
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/StoneBoard.cpp:110:9: note: ‘black_supp’ was declared here
+  110 |     int black_supp;
+      |         ^~~~~~~~~~
+[ 71%] Building CXX object src/hex/CMakeFiles/hex.dir/VCOr.cpp.o
+[ 72%] Building CXX object src/hex/CMakeFiles/hex.dir/VCPattern.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgNode.h:30,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexHtpEngine.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/VCCommands.hpp:10,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/VCCommands.cpp:7:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/smartgame/SgPointSet.h:192:22: warning: ‘template<class> class std::auto_ptr’ is deprecated: use 'std::unique_ptr' instead [-Wdeprecated-declarations]
+  192 |         SgArray<std::auto_ptr<SgPointSet>,SG_MAX_SIZE + 1> m_allPoints;
+      |                      ^~~~~~~~
+In file included from /usr/include/c++/13/memory:78,
+                 from /usr/include/boost/smart_ptr/scoped_ptr.hpp:23,
+                 from /usr/include/boost/scoped_ptr.hpp:13,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/HexBoard.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/BoardUtil.hpp:9,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/hex/VCCommands.cpp:5:
+/usr/include/c++/13/bits/unique_ptr.h:65:28: note: declared here
+   65 |   template<typename> class auto_ptr;
+      |                            ^~~~~~~~
+[ 72%] Building CXX object src/hex/CMakeFiles/hex.dir/VCS.cpp.o
+[ 73%] Building CXX object src/hex/CMakeFiles/hex.dir/VCUtil.cpp.o
+[ 74%] Building CXX object src/hex/CMakeFiles/hex.dir/ZobristHash.cpp.o
+[ 75%] Linking CXX static library libhex.a
+[ 75%] Built target hex
+[ 76%] Building CXX object src/book/CMakeFiles/book.dir/BookCheck.cpp.o
+[ 76%] Building CXX object src/book/CMakeFiles/book.dir/Book.cpp.o
+[ 77%] Building CXX object src/book/CMakeFiles/book.dir/BookCommands.cpp.o
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCheck.hpp:8,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCheck.cpp:6:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:15:10: fatal error: db.h: No such file or directory
+   15 | #include <db.h>
+      |          ^~~~~~
+compilation terminated.
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookBuilder.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/BookCommands.cpp:5:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:15:10: fatal error: db.h: No such file or directory
+   15 | #include <db.h>
+      |          ^~~~~~
+compilation terminated.
+gmake[3]: *** [src/book/CMakeFiles/book.dir/build.make:90: src/book/CMakeFiles/book.dir/BookCheck.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[3]: *** [src/book/CMakeFiles/book.dir/build.make:104: src/book/CMakeFiles/book.dir/BookCommands.cpp.o] Error 1
+In file included from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.hpp:11,
+                 from /home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/book/Book.cpp:9:
+/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-src/src/util/HashDB.hpp:15:10: fatal error: db.h: No such file or directory
+   15 | #include <db.h>
+      |          ^~~~~~
+compilation terminated.
+gmake[3]: *** [src/book/CMakeFiles/book.dir/build.make:76: src/book/CMakeFiles/book.dir/Book.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:311: src/book/CMakeFiles/book.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:548: src/mohex/CMakeFiles/mohex.dir/rule] Error 2
+gmake: *** [Makefile:228: mohex] Error 2
