@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin93_retain_20261130/rapfi_protocol93.py", line 11, in <module>
+    if __name__=='__main__':test(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin93_retain_20261130/rapfi_protocol93.py", line 9, in test
+    r=s.request(dict(q,cap=80));assert 'invalid post93' in r.get('error',''),r
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'error': 'unknown field `post93`, expected one of `cmd`, `history`, `cap`, `horizons`, `lock`, `seed`, `trace`, `pre_gate84`, `budget88` at line 1 column 150', 'transport_ns': 816546, 'cpu_ns': [138781, 0]}

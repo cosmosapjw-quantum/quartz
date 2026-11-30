@@ -2,13 +2,14 @@ use super::*;
 use crate::mcts::four_axis::Hooks;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool}
+struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool}
 fn valid_cap(h:u32)->bool{matches!(h,80|96|112|128|256)}
 fn inner(line:&str)->Result<Value,String>{
     let started=Instant::now();let q:Request36=serde_json::from_str(line).map_err(|e|e.to_string())?;
     let k53=q.cmd=="research_rapfi_k53";let k52=q.cmd=="research_rapfi_k52";let hybrid=matches!(q.cmd.as_str(),"research_rapfi_k47"|"research_rapfi_k48")||k52||k53;
     let ext=q.budget88&&q.cmd=="research_rapfi_k48";
     if q.budget88&&!ext{return Err("budget88 requires K48".into());}
+    if q.post93&&(!ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()){return Err("invalid post93 requires locked K48 cap64".into())}
     if ext&&(!q.lock||q.cap.is_some_and(|h|!matches!(h,64|80|96))||q.horizons.is_some_and(|hs|hs.iter().any(|h|!matches!(h,64|80|96)))){return Err("invalid budget88 cap/table".into());}
     if hybrid&&!k52&&!k53&&!ext&&((q.cmd=="research_rapfi_k47"&&q.cap!=Some(128))||(q.cmd=="research_rapfi_k48"&&!q.cap.is_some_and(|v|matches!(v,80|96|112|128)))||!q.lock||q.horizons.is_some()){return Err("K47 Rapfi requires locked128".into());}
     if (!hybrid&&q.cmd!="research_rapfi_k36")||q.history.len()>224{return Err("bad K36 request".into());}
@@ -57,7 +58,7 @@ fn inner(line:&str)->Result<Value,String>{
     hook.set_k25_mask(0);
     let mut probe=None;
     out["selected_mask"]=json!(0);
-    let mut waves=Vec::new();let mut cause="VISIT_CAP";let mut certificate_checks=0u64;
+    let mut waves=Vec::new();let mut cause="VISIT_CAP";let mut certificate_checks=0u64;let mut post93=None;
     loop{
         let (n,nn,_)=engine.k34_progress();
         if probe.is_none()&&(n>=32||nn>=32){
@@ -72,18 +73,32 @@ fn inner(line:&str)->Result<Value,String>{
         }
         // Stop only when the entire finite remaining visit allowance cannot change winner.
         let d=engine.vote_min_distance();
-        if nn>=cap as u64{cause="NN_TARGET";break;}
-        if n>=cap{break;}
-        let certified=engine.vote_certificate_quiescent(cap);
-        certificate_checks+=1;
-        assert_eq!(certified,d.is_none_or(|x|x>cap-n));
-        if locked&&certified{cause="VOTE_LOCK";break;}
+        let stop=if nn>=cap as u64{Some("NN_TARGET")}else if n>=cap{Some("VISIT_CAP")}else{
+            let certified=engine.vote_certificate_quiescent(cap);certificate_checks+=1;
+            assert_eq!(certified,d.is_none_or(|x|x>cap-n));
+            if locked&&certified{Some("VOTE_LOCK")}else{None}
+        };
+        if let Some(reason)=stop{
+            if q.post93&&post93.is_none(){
+                let r=engine.four_axis_snapshot();
+                let pre=json!({"type":"rapfi93_prefix","history":q.history,"seed":q.seed,"result":r,"probe":probe.as_ref().expect("probe"),"distance":d,"root_nn":nn,"visits":n,"wave":waves.len(),"cause":reason,"bounds":out["partial"]["bounds"],"bin":out["bin"]});
+                emit_stdout_json_value(&pre);
+                let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing post93 choice".into())};
+                #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Choice93{cmd:String,buy:bool}
+                let c:Choice93=serde_json::from_str(&line).map_err(|e|e.to_string())?;
+                if c.cmd!="rapfi93_choice"{return Err("bad post93 choice".into())}
+                post93=Some(json!({"prefix":pre,"buy":c.buy}));
+                if c.buy{cap=96;out["cap"]=json!(cap);continue}
+            }
+            cause=reason;break
+        }
         let v=(cap-n).min(8);let t=Instant::now();
         let budget=engine.four_axis_k26_budget(cap as u64-nn,v,threads,false,&hook);
         let (pn,pc,pb)=engine.k34_progress();
         waves.push(json!({"before_n":n,"before_nn":nn,"before_d":d,"budget":budget,
             "after_n":pn,"after_nn":pc,"after_best":pb,"after_d":engine.vote_min_distance(),"step_us":t.elapsed().as_micros()}));
     }
+    if let Some(z)=post93{out["post93"]=z;}
     out["certificate_checks"]=json!(certificate_checks);
     out["probe"]=probe.expect("common probe completed");
     let result=engine.four_axis_snapshot();let best=result["best"].as_u64().ok_or("missing best")?;
