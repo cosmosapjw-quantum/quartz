@@ -792,9 +792,27 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>}
-#[derive(Deserialize)]#[serde(deny_unknown_fields)]
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>,#[serde(default)]seq93_id:Option<u8>}
+#[derive(Deserialize,Clone,Copy)]#[serde(deny_unknown_fields)]
 struct Seq92Req{teacher:bool,retention:bool,buy:[[f64;20];3],retain:[[f64;20];3]}
+// Process-local immutable slots in the single server command thread. No hot-loop JSON coefficient parsing.
+thread_local! {static SEQ93:std::cell::RefCell<[Option<Seq92Req>;8]>=const{std::cell::RefCell::new([None;8])};}
+fn valid_seq93(m:&Seq92Req)->bool{m.buy.iter().chain(m.retain.iter()).flatten().all(|x|x.is_finite()&&x.abs()<=1e6)}
+fn equal_seq93(a:&Seq92Req,b:&Seq92Req)->bool{
+    a.teacher==b.teacher&&a.retention==b.retention&&a.buy.iter().chain(a.retain.iter()).flatten().zip(b.buy.iter().chain(b.retain.iter()).flatten()).all(|(x,y)|x.to_bits()==y.to_bits())
+}
+pub(super) fn register93(line:&str)->Value{
+    #[derive(Deserialize)]#[serde(deny_unknown_fields)]
+    struct Register{cmd:String,id:u8,model:Seq92Req}
+    let r: Register=match serde_json::from_str(line){Ok(r)=>r,Err(e)=>return json!({"error":e.to_string()})};
+    if r.cmd!="research_seq93_register"||r.id>=8||!valid_seq93(&r.model){return json!({"error":"invalid seq93 registration"})}
+    SEQ93.with(|s|{let mut slots=s.borrow_mut();let z=&mut slots[r.id as usize];match z{
+        Some(m) if equal_seq93(m,&r.model)=>json!({"status":"EXISTS","id":r.id}),
+        Some(_)=>json!({"error":"seq93 registration conflict"}),
+        None=>{*z=Some(r.model);json!({"status":"REGISTERED","id":r.id})}
+    }})
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Origin70Choice{cmd:String,op:u8}
@@ -802,14 +820,19 @@ struct Origin70Choice{cmd:String,op:u8}
 #[serde(deny_unknown_fields)]
 struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16,#[serde(default)]target84:Option<u16>,#[serde(default)]trace85:bool,#[serde(default)]pair86:Option<[u16;2]>}
 fn origin65_inner(line:&str)->Result<Value,String>{
-    let q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
+    let mut q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
+    let registered93=q.seq93_id.is_some();
+    if let Some(id)=q.seq93_id{
+        if q.seq92.is_some(){return Err("seq93 dynamic/registered conflict".into())}
+        q.seq92=Some(SEQ93.with(|s|s.borrow().get(id as usize).copied().flatten()).ok_or("unknown seq93 id")?);
+    }
     if q.history_encoding && q.cmd!="research_gomoku7_origin76"{return Err("history_encoding only supported for origin76".into())}
     let k76=q.cmd=="research_gomoku7_origin76";let k75=q.cmd=="research_gomoku7_origin75";let k66=q.cmd=="research_gomoku7_origin66";let k72=q.cmd=="research_gomoku7_origin72";let k70=q.cmd=="research_gomoku7_origin70";let mut mode=q.allocation;
     if !q.quartz||!q.cache||(if k76{q.cap!=16||q.allocation!=3}else if k72||k75{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
     if q.prefix87&&(!k76||!q.history_encoding){return Err("prefix87 requires history-aware origin76".into())}
     if q.geom89_seed.is_some()&&(!q.prefix87||!q.history_encoding||!k76||!matches!(q.geom89_seed,Some(101|41|211))){return Err("invalid geom89 request".into())}
     if let Some(m)=&q.seq92{
-        if q.geom89_seed.is_none()||q.teacher91||m.buy.iter().chain(m.retain.iter()).flatten().any(|x|!x.is_finite()||x.abs()>1e6){return Err("invalid seq92 configuration".into())}
+        if q.geom89_seed.is_none()||q.teacher91||(!registered93&&!valid_seq93(m)){return Err("invalid seq92 configuration".into())}
     }
     if q.teacher91&&q.geom89_seed.is_none(){return Err("teacher91 requires native geom89 request".into())}
     if q.compact90&&q.geom89_seed.is_none(){return Err("compact90 requires native geom89 request".into())}

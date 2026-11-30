@@ -2774,6 +2774,11 @@ pub fn serve() {
             if let Some(ring)=global_ring_buffer(){ring.set_cmd_done(true);}
             continue;
         }
+        if cmd=="research_seq93_register"{
+            emit_stdout_json_value(&k47_nn::register93(&line));
+            if let Some(ring)=global_ring_buffer(){ring.set_cmd_done(true);}
+            continue;
+        }
         if matches!(cmd,"research_gomoku7_origin65"|"research_gomoku7_origin66"|"research_gomoku7_origin70"|"research_gomoku7_origin72"|"research_gomoku7_origin75"|"research_gomoku7_origin76"){
             emit_stdout_json_value(&k47_nn::origin65(&line));
             if let Some(ring)=global_ring_buffer(){ring.set_cmd_done(true);}
