@@ -8,7 +8,7 @@ def setup():
  for f,h in p['refs'].items():assert sha(ROOT/f)==h
  ctx['plan']=p;return ctx
 def search(s,h,name,seed,ctx,m=None):
- if m is None or name not in m.get('arms',[]):
+ if m is None or (not name.startswith(('REG_','DYN_')) and name not in ('NORETAIN','ALWAYS') and name not in m.get('candidates',{})):
   return search92(s,h,name,seed,ctx,m['old'] if m else read(P92/'CANDIDATES92.json'))
  from policy93 import readout
  old=m['old'];t=time.perf_counter_ns();c=time.process_time_ns();clk=time.clock_gettime_ns(s.clock)
