@@ -34,12 +34,12 @@ fn feats(z:&[f64;14],b:&[f64;14],ct:&[f64;13])->[f64;30]{
     x
 }
 pub fn decide(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16)->Decision{
-    decide_impl(es,hlen,k,seed,inc,None,&mut None)
+    decide_impl(es,hlen,k,seed,inc,None,&mut None,&mut None)
 }
 pub fn decide_teacher(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16,rescued:&mut bool,tgain:&mut Option<f64>)->Decision{
-    decide_impl(es,hlen,k,seed,inc,Some(rescued),tgain)
+    decide_impl(es,hlen,k,seed,inc,Some(rescued),tgain,&mut None)
 }
-fn decide_impl(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16,teacher:Option<&mut bool>,tgain:&mut Option<f64>)->Decision{
+fn decide_impl(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16,teacher:Option<&mut bool>,tgain:&mut Option<f64>,features_out:&mut Option<[f64;43]>)->Decision{
     let mut out=Decision{m:inc,go:0,fallback:1,gain:0.,margin:0.};
     if k==4{out.fallback=2;return out}
     let (m,g)=match k{0=>(&coeff::READ0,&coeff::GAIN0),1=>(&coeff::READ1,&coeff::GAIN1),2=>(&coeff::READ2,&coeff::GAIN2),_=>return out};
@@ -80,6 +80,7 @@ fn decide_impl(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16,teacher:Option<&mut 
     }
     let margin=if second.is_finite(){bestv-second}else{1e6};
     let mut x=[0.;43];x[..13].copy_from_slice(&ct);x[13..].copy_from_slice(&feats(&local(&es[best],n0,p0),&b,&ct));
+    *features_out=Some(x);
     let gain=dot(&x,g);out=Decision{m:es[best].m,go:u16::from(gain>0.),fallback:0,gain,margin};
     if !gain.is_finite()||margin<=GUARD||gain.abs()<=GUARD{out.fallback=1}
     if out.fallback==0 {
@@ -96,6 +97,49 @@ fn decide_impl(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16,teacher:Option<&mut 
         }
     }
     out
+}
+/// Same base decision and bounded feature vector. No heap allocation.
+pub fn decide_features(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16)->(Decision,Option<[f64;43]>) {
+    let mut x=None;
+    let d=decide_impl(es,hlen,k,seed,inc,None,&mut None,&mut x);
+    (d,x)
+}
+#[derive(Clone,Copy,Debug)]
+pub struct SeqDecision92 {
+    pub m:u16,pub go:bool,pub active:bool,pub base:u16,pub basego:bool,
+    pub gain:f64,pub retain_gain:f64,pub teacher_gain:f64
+}
+fn seq_features92(x:&[f64;43],a:u16,prev:Option<u16>)->[f64;20] {
+    let mut f=[0.;20];f[..13].copy_from_slice(&x[..13]);
+    let geom=x[37..43].iter().sum::<f64>()/6.;
+    let p=x[27].clamp(0.,1.);
+    f[13..].copy_from_slice(&[x[26],x[27],geom,2.*p.sqrt().asin()/std::f64::consts::PI,x[8]*geom,x[6]*x[5],(prev.is_some()&&prev!=Some(a)) as u8 as f64]);
+    f
+}
+pub fn seq_decide92(d:Decision,x:&[f64;43],k:u32,active:bool,prev:Option<u16>,teacher:bool,retention:bool,buy:&[[f64;20];3],retain:&[[f64;20];3])->Option<SeqDecision92>{
+    if d.fallback!=0||k>2{return None}
+    let f=seq_features92(x,d.m,prev);
+    let proj=|w:&[f64;20]| w.iter().zip(f.iter()).map(|(a,b)|a*b).sum::<f64>();
+    let c=proj(&buy[k as usize]);
+    let eligible=active&&retention&&prev.is_some()&&prev!=Some(d.m);
+    let r=if eligible {proj(&retain[k as usize])}else{0.};
+    if !c.is_finite()||!r.is_finite(){return None}
+    let basego=d.go!=0;
+    let mut t=0.;
+    let (go,m,flag)=if !active{
+        if !basego&&teacher{
+            let coeff=match k{0=>teacher91_coeff::T0,1=>teacher91_coeff::T1,2=>teacher91_coeff::T2,_=>None};
+            if let Some(w)=coeff{t=dot(x,&w);}
+            if !t.is_finite()||t.abs()<=GUARD{return None}
+        }else if !basego&&c.abs()<=GUARD{return None}
+        let go=basego||if teacher{t>0.}else{c>0.};
+        (go,d.m,go&&!basego)
+    }else{
+        if (eligible&&r.abs()<=GUARD)||(c-r.max(0.)).abs()<=GUARD{return None}
+        let go=c>r.max(0.);
+        (go,if eligible&&r>0.&&!go{prev.unwrap()}else{d.m},true)
+    };
+    Some(SeqDecision92{m,go,active:flag,base:d.m,basego,gain:c,retain_gain:r,teacher_gain:t})
 }
 /// Valid caller-owned array of n cells; output by value; invalid length yields fallback.
 #[no_mangle]

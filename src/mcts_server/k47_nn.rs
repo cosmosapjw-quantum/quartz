@@ -792,7 +792,9 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>}
+#[derive(Deserialize)]#[serde(deny_unknown_fields)]
+struct Seq92Req{teacher:bool,retention:bool,buy:[[f64;20];3],retain:[[f64;20];3]}
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Origin70Choice{cmd:String,op:u8}
@@ -806,6 +808,9 @@ fn origin65_inner(line:&str)->Result<Value,String>{
     if !q.quartz||!q.cache||(if k76{q.cap!=16||q.allocation!=3}else if k72||k75{q.cap!=6||q.allocation!=3}else if k70{q.cap!=5||q.allocation!=3}else if k66{q.cap!=5||!matches!(q.allocation,5|6)}else{q.cmd!="research_gomoku7_origin65"||q.cap!=4||q.allocation>4}){return Err("invalid origin65/66 allocation request".into())}
     if q.prefix87&&(!k76||!q.history_encoding){return Err("prefix87 requires history-aware origin76".into())}
     if q.geom89_seed.is_some()&&(!q.prefix87||!q.history_encoding||!k76||!matches!(q.geom89_seed,Some(101|41|211))){return Err("invalid geom89 request".into())}
+    if let Some(m)=&q.seq92{
+        if q.geom89_seed.is_none()||q.teacher91||m.buy.iter().chain(m.retain.iter()).flatten().any(|x|!x.is_finite()||x.abs()>1e6){return Err("invalid seq92 configuration".into())}
+    }
     if q.teacher91&&q.geom89_seed.is_none(){return Err("teacher91 requires native geom89 request".into())}
     if q.compact90&&q.geom89_seed.is_none(){return Err("compact90 requires native geom89 request".into())}
     let started=Instant::now();let b=parse_history(&q.history,7)?;
@@ -832,7 +837,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         if q.prefix87{
             let mask=root.edges.as_ref().unwrap().iter().zip(&safe).filter(|(_,ok)|**ok).fold(0u64,|v,(e,_)|v|1u64<<e.m);
             let(own,opp)=if p==1{(a,bb)}else{(bb,a)};let g=geometry7::geometry(own,opp,mask);
-            let mut trace87=Vec::new();let mut chosen87=None;let mut decisions89=Vec::new();let mut rescued91=false;let mut teacher_trace91=Vec::new();
+            let mut trace87=Vec::new();let mut chosen87=None;let mut decisions89=Vec::new();let mut rescued91=false;let mut teacher_trace91=Vec::new();let mut seq_active92=false;let mut seq_prev92:Option<u16>=None;let mut seq_trace92=Vec::new();
             for k in 0..=4{
                 if matches!(k,0|1|2|4){
                     let es=root.edges.as_ref().unwrap();
@@ -841,11 +846,19 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                     let fallback=if k==0{prior}else{pf::replace(es[leader(es)].m,&vs,bd,7)};
                     let inc=origin65_read(es,&safe,bd,fallback);
                     let inc=if es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==inc){inc}else{prior};
-                    let mut native89=false;let mut d89=None;let before91=rescued91;let mut tg91=None;
+                    let mut native89=false;let mut d89=None;let before91=rescued91;let mut tg91=None;let mut sd92=None;
                     if let Some(seed)=q.geom89_seed{
                         let mut cells=[geom89::Cell::default();49];
                         for (i,e) in es.iter().enumerate(){let(l,u)=k52_bound(bd,e.m);let mut gg=[0;6];gg.copy_from_slice(&g[e.m as usize][..6]);cells[i]=geom89::Cell{m:e.m,safe:u16::from(safe[i]),n:e.n,w:e.w,p:e.prior,l,u,g:gg};}
-                        let d=if q.teacher91{geom89::decide_teacher(&cells[..es.len()],q.history.len(),k,seed,inc,&mut rescued91,&mut tg91)}else{geom89::decide(&cells[..es.len()],q.history.len(),k,seed,inc)};
+                        let d=if let Some(m)=&q.seq92{
+                            let(mut d,x)=geom89::decide_features(&cells[..es.len()],q.history.len(),k,seed,inc);
+                            if let Some(v)=x.and_then(|x|geom89::seq_decide92(d,&x,k,seq_active92,seq_prev92,m.teacher,m.retention,&m.buy,&m.retain)){
+                                assert!(es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==v.m));
+                                sd92=Some(json!({"k":k,"base":v.base,"basego":v.basego,"prev":seq_prev92,"before":seq_active92,"after":v.active,"go":v.go,"move":v.m,"gain":v.gain,"retain_gain":v.retain_gain,"teacher_gain":v.teacher_gain,"native":true}));
+                                seq_active92=v.active;seq_prev92=Some(v.base);d.m=v.m;d.go=u16::from(v.go);
+                            }else if d.fallback==0{d.fallback=4;}
+                            d
+                        }else if q.teacher91{geom89::decide_teacher(&cells[..es.len()],q.history.len(),k,seed,inc,&mut rescued91,&mut tg91)}else{geom89::decide(&cells[..es.len()],q.history.len(),k,seed,inc)};
                         native89=d.fallback==0;d89=Some(d);
                     }
                     // Compact mode skips output-only JSON for accepted native decisions.
@@ -859,11 +872,12 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                         let d=d89.unwrap();assert!(es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==d.m));
                         if let Some(snap)=snap{trace87.push(snap)}decisions89.push(json!({"k":k,"native":true,"move":d.m,"go":d.go!=0,"gain":d.gain,"margin":d.margin,"fallback":0}));
                         if q.teacher91{teacher_trace91.push(json!({"k":k,"before":before91,"after":rescued91,"gain":tg91}));}
+                        if let Some(v)=sd92{seq_trace92.push(v);}
                         if d.go==0{chosen87=Some(d.m);break}
                     }else{
-                    let mut snap=snap.expect("fallback snapshot");if q.teacher91{snap["rescued91"]=json!(rescued91);}emit_stdout_json_value(&snap);trace87.push(snap);
+                    let mut snap=snap.expect("fallback snapshot");if q.teacher91{snap["rescued91"]=json!(rescued91);}if q.seq92.is_some(){snap["seq92_state"]=json!({"active":seq_active92,"prev":seq_prev92});}emit_stdout_json_value(&snap);trace87.push(snap);
                     let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing prefix87 choice".into())};
-                    #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Prefix87Choice{cmd:String,go:bool,#[serde(rename="move")]m:u16,#[serde(default)]rescued91:Option<bool>}
+                    #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Prefix87Choice{cmd:String,go:bool,#[serde(rename="move")]m:u16,#[serde(default)]rescued91:Option<bool>,#[serde(default)]seq92_reply:Option<Value>}
                     let x:Prefix87Choice=serde_json::from_str(&line).map_err(|e|e.to_string())?;
                     if x.cmd!="prefix87_choice"||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==x.m)||(k==4&&x.go){return Err("invalid prefix87 choice".into())}
                     if q.teacher91{
@@ -871,6 +885,16 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                         if rescued91&&!flag || flag&&!rescued91&&(!x.go||k==4){return Err("invalid teacher91 fallback state".into())}
                         rescued91=flag;teacher_trace91.push(json!({"k":k,"before":before91,"after":rescued91,"gain":tg91}));
                     }else if x.rescued91.is_some(){return Err("rescued91 only for teacher91".into())}
+                    if q.seq92.is_some(){
+                        let mut v=x.seq92_reply.ok_or("seq92 fallback requires seq92_reply")?;
+                        let base=v["base"].as_u64().filter(|m|*m<49).ok_or("invalid seq92 base")? as u16;
+                        let bgo=v["basego"].as_bool().ok_or("invalid seq92 basego")?;
+                        let after=v["after"].as_bool().ok_or("invalid seq92 after")?;
+                        if v["k"]!=json!(k)||v["prev"]!=json!(seq_prev92)||v["before"]!=json!(seq_active92)||v["move"]!=json!(x.m)||v["go"]!=json!(x.go)||!es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==base)||after!=(seq_active92||(x.go&&!bgo))||(!seq_active92&&bgo&&!x.go)||["gain","retain_gain","teacher_gain"].iter().any(|a|v[*a].as_f64().is_none_or(|f|!f.is_finite())){
+                            return Err("invalid seq92 fallback state".into())
+                        }
+                        v["native"]=json!(false);seq_trace92.push(v);seq_active92=after;seq_prev92=Some(base);
+                    }else if x.seq92_reply.is_some(){return Err("seq92_reply only for seq92".into())}
                     if let Some(d)=d89{decisions89.push(json!({"k":k,"native":false,"move":x.m,"go":x.go,"gain":d.gain,"margin":d.margin,"fallback":d.fallback}));}
                     if !x.go{chosen87=Some(x.m);break}
                     }
@@ -884,6 +908,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             if q.compact90{out["prefix87"]["paths"]=json!(paths);}
             if let Some(seed)=q.geom89_seed{out["geom89"]=json!({"source":geom89::SOURCE_SHA,"seed":seed,"decisions":decisions89});}
             if q.teacher91{out["teacher91"]=json!({"rescued":rescued91,"trace":teacher_trace91});}
+            if q.seq92.is_some(){out["seq92"]=json!({"active":seq_active92,"prev":seq_prev92,"trace":seq_trace92});}
         }else{
         for _ in 0..4{
             let es=root.edges.as_mut().unwrap();let i=origin65_index(es,&safe,if k66||k70||k72||k75||k76{3}else{q.allocation});let e=&mut es[i];
