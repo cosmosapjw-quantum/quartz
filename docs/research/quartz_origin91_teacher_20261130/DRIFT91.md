@@ -1,0 +1,7 @@
+# Drift watchdog
+Actual historical Git objects reopened in R02: 15f3a198 docs/QUARTZ_THEORY.md, 3bcaa435 docs/legacy/mcts_study/tai-omoknuni-prd.md, 7241ad0c docs/THESIS.md. REUSE91 records their exact blobs/hashes. The historical intent is decision loss per compute, comparable evaluator strength, adaptive computation rather than a larger brute-force search, and CPU feasibility. Original active-inference intuition is a hypothesis about computation allocation, not proof of cognition.
+P1: preserved signed full actor cost and fixed comparison. Dual identity and complete-game CAL improve link between theory and actuator. Teacher posterior not a proven optimal regret estimate.
+P2: GEOM vs KX5 and B32 evidence only. A1 legacy exact implementation/effective-budget/NI remains unresolved, no proxy promotion.
+P3: information geometry and FEP-inspired acquisition tested, joint versus additive predictive context tested, no literal IIT Phi or emergent human-signature claim. No signature optimized as reward.
+P4: same teacher implementation 32.39% own CPU/game saving vs Python, compact incremental8.62%. Existing native GEOM arithmetic/coefficients unchanged. Stage4 fallback retained, full allocation budget not measured. Learned price/prior/bins/guard remain tunable; zero-tunable ideal unresolved.
+Retain positive HIST teacher cases and negative independent current result. Default COMPACT_GEOM unchanged. No main merge. Rapfi matched evaluator regime remains separate, not tested in Origin91.
