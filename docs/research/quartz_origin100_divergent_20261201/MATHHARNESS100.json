@@ -11,6 +11,26 @@
     "NET_LCB": 1163,
     "SHORT": 1549
   },
+  "discount100_design_proposal": {
+    "evidence": "100:discount_design:56670fcae4a0b3e50e57dfaa7b5f5157635f589b6abe29c49b599e924dd99846",
+    "priors": {
+      "0.0": 0.02359957594757378,
+      "0.25": 0.05812619686253238,
+      "0.5": 0.05812619686253238,
+      "1.0": 0.05812619686253238,
+      "STOP": 0.7635033682379208
+    },
+    "probabilities": {
+      "0.0": 0.0008284945849305554,
+      "0.25": 0.001331143150673088,
+      "0.5": 0.05387379637580455,
+      "1.0": 0.06813486893822847,
+      "STOP": 0.8758316969503633
+    },
+    "rejected_cell_fit": -0.21634211923342353,
+    "scope": "once-only retrospective proposal design conditioning, not additional independent likelihood or game-strength posterior; future fresh evidence separate",
+    "tau": 0.05
+  },
   "evidence": [
     {
       "after": {
@@ -4412,6 +4432,36 @@
       "reason": "Exact/numerical theory replay passed with mpmath fallback;121 resident contexts and1001 NN contexts discriminate dormant purchase versus discounted and expanded-pool routes; Go9 failure isolated and regression reproduced",
       "retrospective": false,
       "stage": "100:R07"
+    },
+    {
+      "evidence_count": 9,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1257,
+        "CORE": 1177,
+        "DIAG_LCB": 936,
+        "ENTROPIC": 1962,
+        "FISH": 2365,
+        "HURDLE": 1603,
+        "INTERACTION": 2501,
+        "MEAN": 1871,
+        "NET_LCB": 1163,
+        "SHORT": 1549
+      },
+      "reason": "Selected fixed half/pooled discounts and expanded paid-prior predictive readout; rejected poor cell-purchase and dormant duplicate; proposal distribution conditioned on actual retrospective evidence once",
+      "retrospective": false,
+      "stage": "100:R08"
     }
   ],
   "masses": {
@@ -4964,7 +5014,8 @@
   },
   "origin100_parent": "1a321c906eb5a9a4cf2f280b62f062789b8c42c9b5f426e56d7f0ab4a5e7dc18",
   "origin100_updates": [
-    "100:handoff:72967d11b905911f6f757d874bc0431d6acb808b65e4742dee33782e1e7a72e9"
+    "100:handoff:72967d11b905911f6f757d874bc0431d6acb808b65e4742dee33782e1e7a72e9",
+    "100:discount_design:56670fcae4a0b3e50e57dfaa7b5f5157635f589b6abe29c49b599e924dd99846"
   ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
