@@ -1,0 +1,97 @@
+{
+  "classification": "implementation",
+  "error": "incorrect unused git add path src/mcts/options96.rs",
+  "failed_stage_entries": [
+    {
+      "base": "119a0347bcfb96dbf6f814d38ab9e4fa91cfe790",
+      "branch": "research/quartz-origin100-divergent-20261201",
+      "drift": "separate root metacontroller; same evaluator within lanes; proof masks; physical costs; original P2 unchanged",
+      "evidence": {
+        "BASELINE100.json": "512a1dfba3f630e547a6dcede07d632ee51ac0249757bedd982c6d8ee85841a2",
+        "PLAN100.json": "caa89b5e26ac3f3cec0412a0d3d41c2d9af37c4638d1403cb40967d0497e8d9f"
+      },
+      "note": "Frozen baseline binary/model/source identities and fresh Gomoku family split before prospective outcomes",
+      "stage": "C01",
+      "time_utc": "2026-11-30T15:28:14.934188+00:00",
+      "weights_sha256": "355757bed91ce34c7f6ae4962532f9e5b249e410ec3754c0b387fbec5c11e391"
+    },
+    {
+      "base": "119a0347bcfb96dbf6f814d38ab9e4fa91cfe790",
+      "branch": "research/quartz-origin100-divergent-20261201",
+      "drift": "separate root metacontroller; same evaluator within lanes; proof masks; physical costs; original P2 unchanged",
+      "evidence": {
+        "CODING_CONTRACT100.md": "4c9873c5288cc486ef5daedbf321c5e025bc5f9aa9a85137f8ed3bfc141d4632",
+        "GO9_DIAGNOSIS100.json": "805c100ede513f035ef6770284c1801b10367732cb255d1ce1f832e219d23011",
+        "SOURCE_AUDIT100.md": "705a7b0e8104bf747cf7d8a7c633b28c22ef60dbce069400d8172c421bbfe6b6"
+      },
+      "note": "Mapped old/new request and callback paths; all-safe prefix87 is already allowed, no duplicate mask extension; native pair hot path and GNU reset dependency identified",
+      "stage": "C02",
+      "time_utc": "2026-11-30T15:28:34.736866+00:00",
+      "weights_sha256": "d79d5bd631d5b2035290ee90917865ea6763244505a8cbb269af52e24dfe0c1c"
+    }
+  ],
+  "failed_weight_snapshots": [
+    {
+      "evidence_count": 9,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1257,
+        "CORE": 1177,
+        "DIAG_LCB": 936,
+        "ENTROPIC": 1962,
+        "FISH": 2365,
+        "HURDLE": 1603,
+        "INTERACTION": 2501,
+        "MEAN": 1871,
+        "NET_LCB": 1163,
+        "SHORT": 1549
+      },
+      "reason": "Frozen baseline binary/model/source identities and fresh Gomoku family split before prospective outcomes",
+      "retrospective": false,
+      "stage": "100:C01"
+    },
+    {
+      "evidence_count": 9,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1257,
+        "CORE": 1177,
+        "DIAG_LCB": 936,
+        "ENTROPIC": 1962,
+        "FISH": 2365,
+        "HURDLE": 1603,
+        "INTERACTION": 2501,
+        "MEAN": 1871,
+        "NET_LCB": 1163,
+        "SHORT": 1549
+      },
+      "reason": "Mapped old/new request and callback paths; all-safe prefix87 is already allowed, no duplicate mask extension; native pair hot path and GNU reset dependency identified",
+      "retrospective": false,
+      "stage": "100:C02"
+    }
+  ],
+  "publication": "C01/C02 not committed or pushed; no success claimed",
+  "repair": "remove nonexistent unused path; preserve failed entries here; reconstruct unpublished boundaries in actual order"
+}

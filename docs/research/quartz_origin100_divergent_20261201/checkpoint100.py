@@ -26,7 +26,7 @@ def main():
  if receipt.exists():shutil.copy2(receipt,D/'PUBLICATION_PREVIOUS100.jsonl')
  git('add',str(D.relative_to(ROOT)))
  if stage.startswith('C'):
-  for p in ['src/mcts/four_axis.rs','src/mcts_server/rapfi_k36.rs','src/bin/quartz_multigame_decomp.rs','src/mcts/options96.rs']:
+  for p in ['src/mcts/four_axis.rs','src/mcts_server/rapfi_k36.rs','src/bin/quartz_multigame_decomp.rs']:
    git('add',p)
  git('commit','-m',f'research(origin100 {stage}): divergent evidence and metacontrol')
  head=git('rev-parse','HEAD');tree=git('rev-parse','HEAD^{tree}')
