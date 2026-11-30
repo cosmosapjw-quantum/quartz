@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin97_retain_20261130/test97.py", line 14, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin97_retain_20261130/test97.py", line 9, in main
+    q=s.retain97(r['history'],101,'R0',ctx,model,True);z=reference(ref,r['history'],101,ctx,model)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin97_retain_20261130/native97.py", line 21, in retain97
+    assert 'error' not in r,r
+           ^^^^^^^^^^^^^^^^
+AssertionError: {'error': 'unknown options96 model'}
