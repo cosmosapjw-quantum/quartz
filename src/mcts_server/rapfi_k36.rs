@@ -2,13 +2,14 @@ use super::*;
 use crate::mcts::four_axis::Hooks;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool}
+struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool}
 fn valid_cap(h:u32)->bool{matches!(h,80|96|112|128|256)}
 fn inner(line:&str)->Result<Value,String>{
     let started=Instant::now();let q:Request36=serde_json::from_str(line).map_err(|e|e.to_string())?;
     let k53=q.cmd=="research_rapfi_k53";let k52=q.cmd=="research_rapfi_k52";let hybrid=matches!(q.cmd.as_str(),"research_rapfi_k47"|"research_rapfi_k48")||k52||k53;
     let ext=q.budget88&&q.cmd=="research_rapfi_k48";
     if q.budget88&&!ext{return Err("budget88 requires K48".into());}
+    if q.probe94&&(!ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93){return Err("invalid probe94 requires locked K48 cap64 and no post93".into())}
     if q.post93&&(!ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()){return Err("invalid post93 requires locked K48 cap64".into())}
     if ext&&(!q.lock||q.cap.is_some_and(|h|!matches!(h,64|80|96))||q.horizons.is_some_and(|hs|hs.iter().any(|h|!matches!(h,64|80|96)))){return Err("invalid budget88 cap/table".into());}
     if hybrid&&!k52&&!k53&&!ext&&((q.cmd=="research_rapfi_k47"&&q.cap!=Some(128))||(q.cmd=="research_rapfi_k48"&&!q.cap.is_some_and(|v|matches!(v,80|96|112|128)))||!q.lock||q.horizons.is_some()){return Err("K47 Rapfi requires locked128".into());}
@@ -58,7 +59,7 @@ fn inner(line:&str)->Result<Value,String>{
     hook.set_k25_mask(0);
     let mut probe=None;
     out["selected_mask"]=json!(0);
-    let mut waves=Vec::new();let mut cause="VISIT_CAP";let mut certificate_checks=0u64;let mut post93=None;
+    let mut waves=Vec::new();let mut cause="VISIT_CAP";let mut certificate_checks=0u64;let mut post93=None;let mut probe94=None;
     loop{
         let (n,nn,_)=engine.k34_progress();
         if probe.is_none()&&(n>=32||nn>=32){
@@ -69,6 +70,16 @@ fn inner(line:&str)->Result<Value,String>{
             let d=engine.vote_min_distance();
             let bin=usize::from(prior!=best)+2*usize::from(anchor!=best)+4*usize::from(d.is_none_or(|d|d>=8));
             if let Some(hs)=q.horizons{cap=hs[bin];}
+            if q.probe94{
+                let pre=json!({"type":"rapfi94_prefix","history":q.history,"seed":q.seed,"result":r,"anchor":anchor,"distance":d,"root_nn":nn,"visits":n,"wave":waves.len(),"bounds":out["partial"]["bounds"],"bin":bin});
+                emit_stdout_json_value(&pre);
+                let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing probe94 choice".into())};
+                #[derive(Deserialize)]#[serde(deny_unknown_fields)]struct Choice94{cmd:String,buy:bool}
+                let c:Choice94=serde_json::from_str(&line).map_err(|e|e.to_string())?;
+                if c.cmd!="rapfi94_choice"{return Err("bad probe94 choice".into())}
+                if c.buy{cap=96;}
+                probe94=Some(json!({"prefix":pre,"buy":c.buy}));
+            }
             probe=Some(r);out["bin"]=json!(bin);out["probe_wave"]=json!(waves.len());out["cap"]=json!(cap);
         }
         // Stop only when the entire finite remaining visit allowance cannot change winner.
@@ -99,6 +110,7 @@ fn inner(line:&str)->Result<Value,String>{
             "after_n":pn,"after_nn":pc,"after_best":pb,"after_d":engine.vote_min_distance(),"step_us":t.elapsed().as_micros()}));
     }
     if let Some(z)=post93{out["post93"]=z;}
+    if let Some(z)=probe94{out["probe94"]=z;}
     out["certificate_checks"]=json!(certificate_checks);
     out["probe"]=probe.expect("common probe completed");
     let result=engine.four_axis_snapshot();let best=result["best"].as_u64().ok_or("missing best")?;

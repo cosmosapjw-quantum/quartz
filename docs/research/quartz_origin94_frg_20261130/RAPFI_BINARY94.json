@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "bytes": 1807152,
+      "name": "Rapfi_executable",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+      "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+    },
+    {
+      "bytes": 6709,
+      "name": "Rapfi_config",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml",
+      "sha256": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c"
+    },
+    {
+      "bytes": 23204,
+      "name": "Rapfi_classical_model",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin",
+      "sha256": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015"
+    },
+    {
+      "bytes": 10030398,
+      "name": "Rapfi_NNUE_freestyle",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4",
+      "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+    }
+  ],
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin94_frg_run_20261130/mcts_rapfi94",
+  "binary_sha256": "3732ced263c7afc24853bf93102fd1ee1ea2e9e9c7c43243cb24b5dc59bf4927",
+  "bridge": "/home/cosmosapjw/quantum/research/rapfi_250615_quartz_bridge_build_20261125/pbrain-rapfi",
+  "bridge_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+  "build": "CARGO_TARGET_DIR=../quartz_origin84_kg_run_20261129/cargo cargo build --release --offline --bin mcts_demo -j3",
+  "build_exit": 0,
+  "build_wall_seconds": 81.94,
+  "build_warnings": 122,
+  "bytes": 6903848,
+  "red": "e3b1736f93a0043d69703f63bf983b846a0e5c1d6e6cf4d118b18a2f0f524d01",
+  "smoke": "4a23fc9bd60a15c91f60cf2bb3135223e4fd649190828c847e3168a83545fa03",
+  "source": {
+    "docs/research/quartz_origin94_frg_20261130/rapfi94.py": "e48f8cdc40fa7d5a55da2a0c2705e329a3f617a83afe126d0cc4baa825f5bb80",
+    "docs/research/quartz_origin94_frg_20261130/rapfi_audit94.py": "2b911e7275bf3ed9ed960d05270979797f766337ec798cf097220416c80fbde9",
+    "docs/research/quartz_origin94_frg_20261130/rapfi_live94.py": "fa2b36c28ab58dc70350117b6061674bfd26e8830e8ba4986945c0a8834cadf9",
+    "src/mcts_server/rapfi_k36.rs": "1c44dd9d8fd4648b65224baa951d21cd0a92ba679af8c377af743bda9494a746"
+  }
+}
