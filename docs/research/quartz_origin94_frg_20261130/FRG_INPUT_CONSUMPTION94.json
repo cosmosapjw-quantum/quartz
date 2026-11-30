@@ -1,0 +1,42 @@
+{
+  "consumed_records": [
+    "ConnectionDiagnostic",
+    "ContextIdentity",
+    "ExperimentStream",
+    "JointLawWitness",
+    "PairedContinuationLabel",
+    "RobustRetention"
+  ],
+  "contract_sha256": "5b85c76393cf0e333c98d976929763bb9a71507055c6a0faa3a555723f8f7b2a",
+  "evidence": "implementation input contract, not empirical certification",
+  "runtime_target": {
+    "D": "Y_previous-Y_current",
+    "F": "future_calls_previous-future_calls_current",
+    "Z": "D-.01*F",
+    "continuation": "GEOM",
+    "fixed_acquisition": "SX2"
+  },
+  "source_map": {
+    "ConnectionDiagnostic": "separate parent diagnostic; no invented bound",
+    "ExperimentStream": "parent frozen CAL/ARENA family blocks",
+    "JointLawWitness": "MNIW mean covariance or shared-family finite law vertices",
+    "RobustRetention": "<=8-cell deterministic common-law mask enumeration"
+  },
+  "source_pin": {
+    "branch": "research/quartz-origin93-retain-20261130",
+    "branch_inventory_pages": [
+      100,
+      44
+    ],
+    "commit": "c49e7538703ac1f163bdd1079a38a5ec975772ef",
+    "commit_time_utc": "2026-11-30T07:16:46Z",
+    "default_branch_head": "3e303aef0a0a534d1ccc8b72289a72b7fd0dc901",
+    "last_completed_node": "Origin92",
+    "latest_node_at_snapshot": "Origin93 in progress; C04 is last observed commit",
+    "message": "research(origin93 C04): conditional retention",
+    "repository": "cosmosapjw-quantum/quartz"
+  },
+  "unknown_uniform_error": null,
+  "zip_member_byte_identity": true,
+  "zip_sha256": "646631200349b8f56ee065ebade70b3384db519ca0e00410b4ff4a7c31347b31"
+}

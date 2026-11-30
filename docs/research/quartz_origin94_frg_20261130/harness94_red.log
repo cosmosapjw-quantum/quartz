@@ -1,0 +1,24 @@
+test_joint_net_variance (__main__.Red.test_joint_net_variance) ... FAIL
+test_shadowed_phenotype (__main__.Red.test_shadowed_phenotype) ... FAIL
+
+======================================================================
+FAIL: test_joint_net_variance (__main__.Red.test_joint_net_variance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<stdin>", line 8, in test_joint_net_variance
+AssertionError: 0.22857142857142856 != 0.0 : For exact F=100D the protected net contrast D-.01F has zero uncertainty
+
+======================================================================
+FAIL: test_shadowed_phenotype (__main__.Red.test_shadowed_phenotype)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<stdin>", line 12, in test_shadowed_phenotype
+AssertionError: Items in the first set but not the second:
+'FISH'
+Items in the second set but not the first:
+'GAUSS' : Actual old raw-token grouping disagrees with compiled/default phenotype
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

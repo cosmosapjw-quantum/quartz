@@ -1,0 +1,13 @@
+# FRG94 harness implementation boundary
+
+New readout code preserves frozen SX2 acquisition, safe action IDs, active/basego priority and physical-call accounting in the parent runner. Eight base candidates and three novel compiled mutation children are defined. Every new target uses GEOM continuation. Original GEOM/FULL_G sources remain preserved.
+
+The meaningful preimplementation RED run applied the new FRG protected-net and compiled-phenotype contracts to actual old helpers: two failures were observed. Old payoff variance is not itself mathematically incorrect; it fails the new requirement to measure uncertainty of D-.01F. New GREEN fixtures passed 6/6, covering joint/diagonal covariance, Gaussian entropic approximation, invalid covariance, disabled readout, shared-law minimax, cross-stage cells and pooled prior family mass. Source files compile/import successfully. Exact commands: existing Torch venv python test_fr94.py; separate legacy snippet is preserved in harness94_red.log and parent tool record.
+
+WITNESS uses one population pooled across stages 1 and 2. Eight context cells contain stage plus two observable bits. One family-weight draw is applied to every stage/context cell and both payoff/cost coordinates. Thirty-two exponential family draws and the mean law define the working vertex set. A deterministic 256-mask enumeration optimizes the common-law minimum. Both stage lookups reference the same fitted witness model. No coverage claim attaches to this empirical vertex set.
+
+Gaussian mean and risk regressions remain stage-specific. NET_LCB uses kappa=1 and full physical-unit mean covariance. DIAG_LCB suppresses the covariance cross-term as a deliberate ablation. ENTROPIC uses beta=2 in inverse payoff units under a moment-matched Gaussian approximation to the fitted conditional-mean posterior, not a Student-t MGF. FISH and INTERACTION feature maps reuse prior observable Fisher/JSD/entropy and interaction descriptors; their mechanistic inspiration is a testable feature ablation.
+
+The immutable attachment ZIP is actually hashed and compared to the pinned digest; its contract member is byte-compared to the extracted input before producing FRG_INPUT_CONSUMPTION94.json. Compiled old phenotypes, rather than shadowed raw genes, determine observed arena association credits. The old history remains an inherited proposal prior; only Origin93 arena48 is newly assimilated. Updated continuous masses feed the actual 16384-slot mutation bank. Gene associations are confounded proposal information, not causal attribution.
+
+No actual-data fit was run before parent announced labels ready. Parent owns final freeze, new independent CAL/ARENA, publication and backup.

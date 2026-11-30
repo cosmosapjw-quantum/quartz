@@ -1,0 +1,167 @@
+{
+  "bank_size": 16384,
+  "candidate_count": 11,
+  "children": [
+    {
+      "attempt": 81,
+      "compiled": {
+        "features": "CORE",
+        "kind": "NET_LCB",
+        "label": "GEOM",
+        "transfer": false
+      },
+      "genes": [
+        "CORE",
+        "NET_LCB",
+        "LOCAL"
+      ],
+      "id": "FX0",
+      "inherited_effective_fields": [
+        "features"
+      ],
+      "parents": [
+        "F00",
+        "F01"
+      ]
+    },
+    {
+      "attempt": 3,
+      "compiled": {
+        "features": "FISH",
+        "kind": "WITNESS",
+        "label": "GEOM",
+        "transfer": false
+      },
+      "genes": [
+        "FISH",
+        "WITNESS",
+        "LOCAL"
+      ],
+      "id": "FX1",
+      "inherited_effective_fields": [
+        "features"
+      ],
+      "parents": [
+        "F05",
+        "F04"
+      ]
+    },
+    {
+      "attempt": 2,
+      "compiled": {
+        "features": "INTERACTION",
+        "kind": "NET_LCB",
+        "label": "GEOM",
+        "transfer": true
+      },
+      "genes": [
+        "INTERACTION",
+        "TRANSFER",
+        "NET_LCB"
+      ],
+      "id": "FX2",
+      "inherited_effective_fields": [
+        "features"
+      ],
+      "parents": [
+        "F06",
+        "F01"
+      ]
+    }
+  ],
+  "compiled_unique": true,
+  "counts": {
+    "actual_families": 48,
+    "duplicates": [],
+    "locks": {
+      "P92/HIST": "415fc2eaabe6d5be5595cbf51eb532b419137fa25d6fdfa879f114a9bc26f590",
+      "P92/RETAINED": "6bd16b2ea04f72b52c3f309c22d245e917b70aaa52575b1076713513f74e309e",
+      "P92/TEST": "3edbd757bbf1085bdcdb3a6dfe407dab0e16ddac4517b9ca340ead8b9b697308",
+      "P92/TRAIN": "f6993f0454f12e0436de36df6fbe360d1f0c2840758c4ccf47e04fb34a6faf85",
+      "P93/HIST": "889d88d89ec0344aa7ed4002ae0132841ad361ae16adf39660a3af746d158759",
+      "P93/TRAIN": "f362dfce55d0e2c56d90376f3e0171de7dfed029f869785c063ea89306236f63",
+      "P94/HIST": "9d00ee8fe1e91c9f475d4c1cf6251cbea5a74fa23a409c4194ec3685e9303aac",
+      "P94/TRAIN": "8d5d492e383f3aba28ebaa0017b2e28112ec57ab0ec7015b145377f4a043c77a"
+    },
+    "raw_counts": {
+      "P92/HIST": 132,
+      "P92/RETAINED": 261,
+      "P92/TEST": 19,
+      "P92/TRAIN": 40,
+      "P93/HIST": 34,
+      "P93/TRAIN": 1,
+      "P94/HIST": 29,
+      "P94/TRAIN": 1
+    },
+    "raw_rows": 517,
+    "unique_rows": 517
+  },
+  "finite": true,
+  "fit_log_sha256": "d251d0f09d75440aa9a96f8898fe2d639bb57d50adecdfdd690152be8c7f7d1e",
+  "joint_diagonal_decision_differences": 0,
+  "joint_diagonal_variance_difference_range": [
+    -0.00013877852754321657,
+    0.0001721172699590684
+  ],
+  "max_bank_probability_error": 3.147799656623429e-05,
+  "model_sha256": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
+  "scope": "actual fit output structural/math verification; training decisions descriptive, no fresh performance claim",
+  "training_actual_positive_choices": {
+    "F00": 62,
+    "F01": 28,
+    "F02": 28,
+    "F03": 38,
+    "F04": 62,
+    "F05": 38,
+    "F06": 38,
+    "F07": 50,
+    "FX0": 24,
+    "FX1": 33,
+    "FX2": 26,
+    "old_R05": 24
+  },
+  "unknown_cell_default_current_checked": [
+    "F04 cell1",
+    "FX1 cell1"
+  ],
+  "unknown_stage_default_current": true,
+  "unknown_uniform_error": null,
+  "witness": {
+    "F04": {
+      "families": 175,
+      "mask": 213,
+      "missing_cells": [
+        1,
+        3
+      ],
+      "objective": 0.0964347064198963,
+      "observed_cells": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rowwise_relaxation": 0.05623733058036494
+    },
+    "FX1": {
+      "families": 48,
+      "mask": 65,
+      "missing_cells": [
+        1,
+        3
+      ],
+      "objective": 0.10692059852930125,
+      "observed_cells": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rowwise_relaxation": 0.09810362966483287
+    }
+  }
+}

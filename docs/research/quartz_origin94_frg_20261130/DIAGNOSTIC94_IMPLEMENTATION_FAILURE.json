@@ -1,0 +1,6 @@
+{
+  "failure": "numpy float centering of integer target array raised UFuncOutputCastingError",
+  "class": "implementation_error",
+  "scope": "offline diagnostic only; no model or arena executed from it",
+  "repair": "explicit float64 feature/target arrays before weighted centering; constant columns set exactly zero"
+}
