@@ -1,0 +1,34 @@
+[Reading 30 new lines (total: 30 lines)]
+
+{
+  "status": "all assertions passed",
+  "origin100_ledger_unique_ids_total": 5,
+  "new_game_and_cost_ids_exactly_once": [
+    "100:fresh_main:7b3a7bcbe914bbdbaa573bd6983a8598e090aeda2e7ef30e70626edba054c72c",
+    "100:fresh_multi:a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388",
+    "100:measured_cost:d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48"
+  ],
+  "bank": 16384,
+  "operator_credits": 3,
+  "policy_proposals_checked": [
+    "nn",
+    "rapfi",
+    "chess",
+    "go5",
+    "go9",
+    "hex7_mohex",
+    "hex7_rollout",
+    "hex_mohex",
+    "hex_rollout"
+  ],
+  "cost_added_strength_credit": false,
+  "api_archived_queries_reverified": 8,
+  "new_engine_calls": 0,
+  "frozen_file_identity_sets_checked": 2,
+  "timing_sha256": "d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48",
+  "weight_update_sha256": "785db7018e183c6bead40206bfb9e8bf2bf1244ebac29ecc4537ec88d0b8a078",
+  "api_verifier_sha256": "07c04fc60e9cfbe96bc6ec022495a45bfc4d7734d5925bc163fd46b1ecf046d0",
+  "corrected_review_assumption": "The total origin100 ledger includes two preexisting handoff/design IDs; only the three new game/cost IDs must be checked as this update."
+}
+✅ Process completed with exit code 0 (runtime: 3.38s)
+

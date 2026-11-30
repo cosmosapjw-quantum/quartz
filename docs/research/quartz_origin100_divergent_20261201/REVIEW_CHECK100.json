@@ -1,0 +1,158 @@
+{
+  "review_run": "Origin100-C09-independent",
+  "reviewer": "/root/review_code100",
+  "read_only": {
+    "remote_files_written": 0,
+    "engine_processes_started": 0,
+    "new_games": 0,
+    "commits": 0,
+    "pushes": 0,
+    "local_outputs_only": "/workspace/scratch/1af264d9e784/work100/c09_review"
+  },
+  "native_receipts": {
+    "status": "all assertions passed",
+    "execution_pid": 1635631,
+    "raw_sha256": "de049ed6c87e338523686c836bf8d70f7080b37e86e468815def5593fb8f7a04",
+    "raw_rows": 149,
+    "active_receipts": 144,
+    "full_nonpair_audits": 96,
+    "exact_fraction_certificates": 9,
+    "maximum_interval_roundoff": 0,
+    "minimum_exact_guard_margin": 0.011549141223443903,
+    "method": "Fraction.from_float on stored old statistics and delta; actionwise clamps, endpoint readout arithmetic, ranks, exact visit/call totals, nonpair invariants."
+  },
+  "main_raw_reconstruction": {
+    "validation": "independent full raw-game bitboard terminal replay, own-seat costs, within-family/checkpoint aggregation, all paired contrast and Dirichlet posterior recomputation; no project audit imports, no engines or games",
+    "counts": {
+      "games": 528,
+      "moves": 5445,
+      "calls": 205393,
+      "family_rows": 144,
+      "contrasts": 30
+    },
+    "maximum_numeric_difference": 2.2737367544323206e-13,
+    "analysis_sha256": "0a163408a6d55ae04383df46f7b6b6d8754fbc209776ce8c2a84a5dda21c0a83",
+    "lock_sha256": "7b3a7bcbe914bbdbaa573bd6983a8598e090aeda2e7ef30e70626edba054c72c",
+    "status": "all assertions passed",
+    "execution_pid": 1652680,
+    "observed_exit_code": 0,
+    "method": "Independent bitboard winning masks, no project audit imports. Raw game histories and own-seat costs reconstructed; colours then checkpoints averaged within 12 families. All paired posterior endpoints recomputed with frozen RNG and 5000 Dirichlet draws."
+  },
+  "timing_raw_reconstruction": {
+    "status": "all timing assertions passed before subsequent unrelated ledger-assumption assertion",
+    "execution_pid": 1654841,
+    "raw_sha256": "274aa47588144834fe7638bf56bf8c6382fef451bd0e47867c6ac825a64276f7",
+    "pairs": 57,
+    "queries": 114,
+    "states": 19,
+    "repetitions": 3,
+    "physical_calls": 5100,
+    "checks": [
+      "unique state/repetition identities",
+      "same native root/move/calls and pair fields across FULL99/LEAN100",
+      "compact output omits audit snapshot",
+      "CPU components sum to total",
+      "all reported timing totals equal raw sums"
+    ]
+  },
+  "initial_reviewer_check_failure": {
+    "execution_pid": 1654841,
+    "error": "AssertionError in reviewer inline probe: required total origin100_updates length == 3.",
+    "classification": "review-harness assumption error, not a project defect",
+    "actual": "Five unique IDs: two earlier handoff/discount-design provenance IDs and three new C07/C08 IDs.",
+    "correction": "Require only the three fresh game/cost IDs to occur once, and preserve the prior IDs; no source or evidence edits."
+  },
+  "weight_cost_and_api": {
+    "status": "all assertions passed",
+    "origin100_ledger_unique_ids_total": 5,
+    "new_game_and_cost_ids_exactly_once": [
+      "100:fresh_main:7b3a7bcbe914bbdbaa573bd6983a8598e090aeda2e7ef30e70626edba054c72c",
+      "100:fresh_multi:a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388",
+      "100:measured_cost:d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48"
+    ],
+    "bank": 16384,
+    "operator_credits": 3,
+    "policy_proposals_checked": [
+      "nn",
+      "rapfi",
+      "chess",
+      "go5",
+      "go9",
+      "hex7_mohex",
+      "hex7_rollout",
+      "hex_mohex",
+      "hex_rollout"
+    ],
+    "cost_added_strength_credit": false,
+    "api_archived_queries_reverified": 8,
+    "new_engine_calls": 0,
+    "frozen_file_identity_sets_checked": 2,
+    "timing_sha256": "d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48",
+    "weight_update_sha256": "785db7018e183c6bead40206bfb9e8bf2bf1244ebac29ecc4537ec88d0b8a078",
+    "api_verifier_sha256": "07c04fc60e9cfbe96bc6ec022495a45bfc4d7734d5925bc163fd46b1ecf046d0",
+    "corrected_review_assumption": "The total origin100 ledger includes two preexisting handoff/design IDs; only the three new game/cost IDs must be checked as this update.",
+    "execution_pid": 1658772,
+    "observed_exit_code": 0
+  },
+  "implementation_evidence_read_not_rerun": {
+    "native_focus_total": 170,
+    "native_regression_pass_invocations": 1236,
+    "native_regression_ignored": 105,
+    "nn_queries": 180,
+    "multigame_preflight_native_queries": 91,
+    "api_new_queries_reported": 8,
+    "api_new_physical_calls_reported": 394,
+    "api_saved_scalar_reused": 63,
+    "api_tamper_rejected_reported": 31,
+    "shared_test_duplicates_explicit": true
+  },
+  "scope_limits": [
+    "No rebuild or full regression rerun by reviewer.",
+    "No independent chess/Go/Hex rules engine was implemented; multigame source, frozen audit, lane reports, and pinned OpenSpiel rule handling were inspected.",
+    "Recorded parent C06/C07/C08 results are distinct from independently executed reviewer checks.",
+    "C09/C10 publication, backup completion, and final stage closure belong to the parent."
+  ],
+  "ci_review": {
+    "reviewer_executed": {
+      "parse_identity_pid": 1681432,
+      "manifest_verify_pid": 1696544,
+      "ci_artifact_hashes_verified": 43,
+      "historical_parser_files_byte_identical_to_base_head_and_worktree": 2,
+      "cpython_ast_parse_passed": 2,
+      "new_engine_requests": 0
+    },
+    "evidence_read_not_rerun": {
+      "ci_run": 46457495032,
+      "ci_head": "3fcd58a0497f7c4409de0e88dc3b00d3669e858a",
+      "rust_release_default_and_idea_foundry": "success",
+      "real_loop_smoke": "success",
+      "python_format_exit": 2,
+      "ci_pytest": "skipped",
+      "would_reformat": 1624,
+      "preexisting_unchanged": 1600,
+      "origin100_added": 24,
+      "diagnostic_first_launcher_collection_errors": 38,
+      "diagnostic_full_suite": {
+        "passed": 1147,
+        "failed": 6,
+        "skipped": 20,
+        "subtests_passed": 15,
+        "exit": 1
+      },
+      "baseline_same_six": {
+        "failed": 6,
+        "exit": 1
+      },
+      "corrected_same_six": {
+        "passed": 6,
+        "exit": 0
+      },
+      "single_full_suite_pass_claimed": false,
+      "local_ci_dependency_versions_differ": true
+    },
+    "release_gate": "BLOCKED",
+    "research_publication_verdict": "CAUTION",
+    "ci_status_sha256": "069e59e5e1a554823715dc5489b71b2b0ca6f5c163c0b2ec24a4f61c3aa07a64",
+    "checkpoint_delta": "Added CI100_logs to recursive backup list only; read not executed."
+  }
+}

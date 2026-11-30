@@ -37,7 +37,7 @@ def main():
  bsha=sha(backup);data={}
  dest=BACKUP/'data';dest.mkdir(exist_ok=True)
  paths=list(RUN.glob('*'))
- for sub in ['handoff_analysis','evidence','audit100','timing100','smoke100','multi_preflight_revisions']+[p.name for p in RUN.glob('scratch100_*') if p.is_dir()]:
+ for sub in ['handoff_analysis','evidence','audit100','timing100','smoke100','multi_preflight_revisions','CI100_logs']+[p.name for p in RUN.glob('scratch100_*') if p.is_dir()]:
   if (RUN/sub).exists():paths+=list((RUN/sub).rglob('*'))
  for p in paths:
   if not p.is_file() or p.suffix=='.partial':continue

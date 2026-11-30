@@ -65,6 +65,13 @@ def verify_rap(a, q):
     expected_cell = int(root["candidates"][0][0] != z["incumbent"])
     expected_cell += 2 * int(distance is not None and distance <= 8)
     assert cell == expected_cell
+    bounds = {b[0]: b[1:3] for b in a["partial"]["bounds"]}
+    visits = {e["move"]: e["n"] for e in root["edges"]}
+    eligible = [c for c in root["candidates"]
+                if c[0] != z["incumbent"] and bounds[c[0]][1] > -1
+                and bounds[c[0]][1] > bounds[z["incumbent"]][0]]
+    rival = max(eligible, key=lambda c: (visits.get(c[0], 0), c[1], -c[0]))[0] if eligible else None
+    assert z["rival"] == rival
     inactive = z.get("inactive", False)
     assert type(inactive) is bool
     if inactive:

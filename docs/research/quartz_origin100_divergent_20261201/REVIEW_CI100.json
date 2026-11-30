@@ -1,0 +1,374 @@
+{
+  "reviewer": "/root/review_code100",
+  "read_only": true,
+  "process_pid": 1681432,
+  "new_engine_requests": 0,
+  "evidence": {
+    "base": "119a0347bcfb96dbf6f814d38ab9e4fa91cfe790",
+    "head": "3fcd58a0497f7c4409de0e88dc3b00d3669e858a",
+    "would_reformat": 1624,
+    "unique_paths": 1624,
+    "counts": {
+      "preexisting_unchanged": 1600,
+      "origin100_added": 24
+    },
+    "parse_errors": [
+      {
+        "path": "docs/research/quartz_kinetic21_20261126/audit_k21.py",
+        "line": 136,
+        "column": 12,
+        "error": "Compound statements are not allowed on the same line as simple statements",
+        "exists_at_base": true,
+        "changed_since_base": null,
+        "base_sha256": "1192f355ee609416f9ac3acfa13b3721f06fcfcb2b5411b3087248fd38c7389c",
+        "ci_sha256": "1192f355ee609416f9ac3acfa13b3721f06fcfcb2b5411b3087248fd38c7389c",
+        "byte_identical_to_base": true,
+        "source_excerpt": "allrows=[];match=0",
+        "ruff_context": [
+          {
+            "line": 132,
+            "text": "    close(S.mean(row[stop(row)][1]-price*row[stop(row)][2] for row in cal),f['fits'][mode]['cal_net'])"
+          },
+          {
+            "line": 133,
+            "text": "    return table"
+          },
+          {
+            "line": 134,
+            "text": "tables={m:fit(m) for m in ('basic','geometry')};assert f['selected']==max(tables,key=lambda m:f['fits'][m]['cal_net'])"
+          },
+          {
+            "line": 135,
+            "text": "test=lines('TEST_ATLAS.jsonl.gz');assert len(test)==44"
+          },
+          {
+            "line": 136,
+            "text": "allrows=[];match=0"
+          },
+          {
+            "line": 137,
+            "text": "for t in test:"
+          },
+          {
+            "line": 138,
+            "text": "    r=t['root'];i=r['id'];assert r==roots[i] and r['group']=='TEST';u=labels[i];row={}"
+          },
+          {
+            "line": 139,
+            "text": "    for rep in t['reps']:"
+          }
+        ],
+        "cpython_parse": "success"
+      },
+      {
+        "path": "docs/research/quartz_origin97_retain_20261130/audit97.py",
+        "line": 92,
+        "column": 32,
+        "error": "Compound statements are not allowed on the same line as simple statements",
+        "exists_at_base": true,
+        "changed_since_base": null,
+        "base_sha256": "ba432578620a18cee37557f2e38c19b6e5e7ca0c3a9523085a1fda13199d883e",
+        "ci_sha256": "ba432578620a18cee37557f2e38c19b6e5e7ca0c3a9523085a1fda13199d883e",
+        "byte_identical_to_base": true,
+        "source_excerpt": "    b=I[k[:2]+(ref,k[3])];n+=1;match+=int(g['history']==b['history'] and g['winner']==b['winner'] and sig(g)==sig(b))",
+        "ruff_context": [
+          {
+            "line": 88,
+            "text": "   if a==ref:continue"
+          },
+          {
+            "line": 89,
+            "text": "   n=match=0"
+          },
+          {
+            "line": 90,
+            "text": "   for k,g in I.items():"
+          },
+          {
+            "line": 91,
+            "text": "    if k[2]!=a:continue"
+          },
+          {
+            "line": 92,
+            "text": "    b=I[k[:2]+(ref,k[3])];n+=1;match+=int(g['history']==b['history'] and g['winner']==b['winner'] and sig(g)==sig(b))"
+          },
+          {
+            "line": 93,
+            "text": "   diff[a+'_vs_'+ref]=dict(games=n,matched=match)"
+          },
+          {
+            "line": 94,
+            "text": " assert diff['H96_STATIC_vs_Q64']['matched']==diff['H96_STATIC_vs_Q64']['games']"
+          },
+          {
+            "line": 95,
+            "text": " a=dict(lock=sha(RUN/'ARENA_LOCK.json'),counts=dict(ct),results=result,families=fd,differentials=diff,scope='all terminal; mirror physical count once, both seats for summaries; CPU price separate from call price; no tuning on ARENA')"
+          }
+        ],
+        "cpython_parse": "success"
+      }
+    ],
+    "added_files": [
+      "docs/research/quartz_origin100_divergent_20261201/arena100.py",
+      "docs/research/quartz_origin100_divergent_20261201/audit_main100.py",
+      "docs/research/quartz_origin100_divergent_20261201/audit_multi100.py",
+      "docs/research/quartz_origin100_divergent_20261201/checkpoint100.py",
+      "docs/research/quartz_origin100_divergent_20261201/cost_update100.py",
+      "docs/research/quartz_origin100_divergent_20261201/fit_discount100.py",
+      "docs/research/quartz_origin100_divergent_20261201/fit_neural100.py",
+      "docs/research/quartz_origin100_divergent_20261201/independent_checks.py",
+      "docs/research/quartz_origin100_divergent_20261201/intake_handoff100.py",
+      "docs/research/quartz_origin100_divergent_20261201/multi100.py",
+      "docs/research/quartz_origin100_divergent_20261201/multiplan100.py",
+      "docs/research/quartz_origin100_divergent_20261201/neural100.py",
+      "docs/research/quartz_origin100_divergent_20261201/paths100.py",
+      "docs/research/quartz_origin100_divergent_20261201/plan100.py",
+      "docs/research/quartz_origin100_divergent_20261201/prepare_native100.py",
+      "docs/research/quartz_origin100_divergent_20261201/red_native100.py",
+      "docs/research/quartz_origin100_divergent_20261201/results100.py",
+      "docs/research/quartz_origin100_divergent_20261201/test_native100.py",
+      "docs/research/quartz_origin100_divergent_20261201/timing100.py",
+      "docs/research/quartz_origin100_divergent_20261201/verification_neural100.py",
+      "docs/research/quartz_origin100_divergent_20261201/verify100.py",
+      "docs/research/quartz_origin100_divergent_20261201/verify_api100.py",
+      "docs/research/quartz_origin100_divergent_20261201/verify_theory100.py",
+      "docs/research/quartz_origin100_divergent_20261201/weights100.py"
+    ],
+    "rechecked_parse_files": [
+      {
+        "path": "docs/research/quartz_kinetic21_20261126/audit_k21.py",
+        "byte_identical_to_base": true,
+        "cpython_ast": "success",
+        "sha256": "1192f355ee609416f9ac3acfa13b3721f06fcfcb2b5411b3087248fd38c7389c"
+      },
+      {
+        "path": "docs/research/quartz_origin97_retain_20261130/audit97.py",
+        "byte_identical_to_base": true,
+        "cpython_ast": "success",
+        "sha256": "ba432578620a18cee37557f2e38c19b6e5e7ca0c3a9523085a1fda13199d883e"
+      }
+    ],
+    "job_states": [
+      {
+        "name": "cargo test --release",
+        "id": 141984359449,
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Checkout",
+            "success"
+          ],
+          [
+            "Set up Rust",
+            "success"
+          ],
+          [
+            "Cargo cache",
+            "success"
+          ],
+          [
+            "Run cargo test (release)",
+            "success"
+          ],
+          [
+            "Post Cargo cache",
+            "success"
+          ],
+          [
+            "Post Checkout",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "name": "pytest tests/",
+        "id": 141984360172,
+        "conclusion": "failure",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Checkout",
+            "success"
+          ],
+          [
+            "Set up Python",
+            "success"
+          ],
+          [
+            "Install Python dependencies",
+            "success"
+          ],
+          [
+            "Check Ruff formatting",
+            "failure"
+          ],
+          [
+            "Run pytest",
+            "skipped"
+          ],
+          [
+            "Post Set up Python",
+            "skipped"
+          ],
+          [
+            "Post Checkout",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "name": "real-loop smoke",
+        "id": 141984360179,
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Checkout",
+            "success"
+          ],
+          [
+            "Set up Rust",
+            "success"
+          ],
+          [
+            "Set up Python",
+            "success"
+          ],
+          [
+            "Install Python dependencies",
+            "success"
+          ],
+          [
+            "Build Rust binary",
+            "success"
+          ],
+          [
+            "Run real-loop smoke",
+            "success"
+          ],
+          [
+            "Post Set up Python",
+            "success"
+          ],
+          [
+            "Post Checkout",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ],
+    "files": {
+      "format_classification.json": {
+        "bytes": 335727,
+        "sha256": "ff7d2fbd076c69972c67c3fd0e8667d04d7ed1736f1ee18a6a96d76008a8bb0d"
+      },
+      "cargo_job141984359449.log": {
+        "bytes": 538314,
+        "sha256": "6b65560dd295b96a1dd02e594b32476b47cbb6f0af19553232e98e0124d02887"
+      },
+      "pytest_job141984360172.log": {
+        "bytes": 236908,
+        "sha256": "6f892a26b7d89cb6c9edbc381d249259a41984cf95ccbcbed4d67a98a5974836"
+      },
+      "jobs46457495032.json": {
+        "bytes": 7094,
+        "sha256": "10839659593352efd4879e03a5ac11c84c4426115bd65a88b36eb6920400efb7"
+      },
+      "real_loop_job141984360179.log": {
+        "bytes": 189269,
+        "sha256": "42b646bddbb1b9bd42f222721680c7f3544d67852043ca85e83a19d479ea0e8e"
+      }
+    },
+    "format_log_lines": [
+      [
+        570,
+        "2026-11-30T16:05:34.6269719Z ##[group]Run python -m ruff format --check ."
+      ],
+      [
+        571,
+        "2026-11-30T16:05:34.6270115Z \u001b[36;1mpython -m ruff format --check .\u001b[0m"
+      ],
+      [
+        581,
+        "2026-11-30T16:05:35.1498468Z error: Failed to parse docs/research/quartz_kinetic21_20261126/audit_k21.py:136:12: Compound statements are not allowed on the same line as simple statements"
+      ],
+      [
+        582,
+        "2026-11-30T16:05:35.1519925Z error: Failed to parse docs/research/quartz_origin97_retain_20261130/audit97.py:92:32: Compound statements are not allowed on the same line as simple statements"
+      ],
+      [
+        2207,
+        "2026-11-30T16:05:35.2245065Z 1624 files would be reformatted, 227 files already formatted"
+      ],
+      [
+        2208,
+        "2026-11-30T16:05:35.2254519Z ##[error]Process completed with exit code 2."
+      ]
+    ]
+  },
+  "final": {
+    "reviewer_executed": {
+      "parse_identity_pid": 1681432,
+      "manifest_verify_pid": 1696544,
+      "ci_artifact_hashes_verified": 43,
+      "historical_parser_files_byte_identical_to_base_head_and_worktree": 2,
+      "cpython_ast_parse_passed": 2,
+      "new_engine_requests": 0
+    },
+    "evidence_read_not_rerun": {
+      "ci_run": 46457495032,
+      "ci_head": "3fcd58a0497f7c4409de0e88dc3b00d3669e858a",
+      "rust_release_default_and_idea_foundry": "success",
+      "real_loop_smoke": "success",
+      "python_format_exit": 2,
+      "ci_pytest": "skipped",
+      "would_reformat": 1624,
+      "preexisting_unchanged": 1600,
+      "origin100_added": 24,
+      "diagnostic_first_launcher_collection_errors": 38,
+      "diagnostic_full_suite": {
+        "passed": 1147,
+        "failed": 6,
+        "skipped": 20,
+        "subtests_passed": 15,
+        "exit": 1
+      },
+      "baseline_same_six": {
+        "failed": 6,
+        "exit": 1
+      },
+      "corrected_same_six": {
+        "passed": 6,
+        "exit": 0
+      },
+      "single_full_suite_pass_claimed": false,
+      "local_ci_dependency_versions_differ": true
+    },
+    "release_gate": "BLOCKED",
+    "research_publication_verdict": "CAUTION",
+    "ci_status_sha256": "069e59e5e1a554823715dc5489b71b2b0ca6f5c163c0b2ec24a4f61c3aa07a64",
+    "checkpoint_delta": "Added CI100_logs to recursive backup list only; read not executed."
+  }
+}
