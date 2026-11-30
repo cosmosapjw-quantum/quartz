@@ -882,7 +882,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                         let cells=&cells[..es.len()];
                         let d=geom89::decide(cells,q.history.len(),k,seed,inc);
                         let before=state96;
-                        let choice=if d.fallback==0{options96::decide(model,cells,q.history.len(),k,seed,ev.physical,d.m,d.go!=0,&mut state96)}else{None};
+                        let choice=if d.fallback==0{options96::decide(model,cells,q.history.len(),k,seed,ev.physical,d.m,d.go!=0,inc,&mut state96)}else{None};
                         let native=choice.is_some();
                         let snapshot=||{
                             let targets:Vec<(u8,u16)>=[5u8,6].into_iter().filter_map(|op|origin66_target(es,&safe,bd,inc,op).map(|i|es[i].m).filter(|&m|m!=inc).map(|m|(op,m))).collect();
@@ -901,7 +901,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                             struct Reply96{cmd:String,base:u16,#[serde(rename="move")]m:u16,go:bool,target:u32}
                             let r:Reply96=serde_json::from_str(&line).map_err(|e|e.to_string())?;
                             let x=options96::Choice{base:r.base,m:r.m,go:r.go,target:r.target};
-                            if r.cmd!="options96_choice"||!state96.accept(model,cells,k,x){return Err("invalid options96 choice".into())}x
+                            if r.cmd!="options96_choice"||!state96.accept(model,cells,k,inc,x){return Err("invalid options96 choice".into())}x
                         };
                         trace96.push(json!({"k":k,"base":x.base,"move":x.m,"go":x.go,"target":x.target,"native":native,"physical":ev.physical,"reason":if native{"NATIVE"}else if d.fallback!=0{"GEOM_REFERENCE"}else{"OPTION_TIE"}}));
                         if !x.go{chosen87=Some(x.m);break}

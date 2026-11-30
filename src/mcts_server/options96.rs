@@ -20,6 +20,7 @@ pub(super) struct Model {
     gate: u8,
     short: bool,
     #[serde(default)] retained: bool,
+    #[serde(default)] challenge98: bool,
     #[serde(default)] time_tax: f64,
     read: Vec<Option<Score>>,
     gain: Vec<Option<Score>>,
@@ -37,7 +38,13 @@ fn models() -> &'static [Model] {
         assert_eq!(r.len(), 4);
         assert!(z.iter().all(|m| !m.retained) && r.iter().all(|m| m.retained && m.short && m.time_tax.is_finite() && m.time_tax >= 0.));
         z.extend(r);
-        for (m, name) in z.iter().zip(["M3", "O02", "MUT0", "MUT1","R0","R1","R2","R3"]) {
+        let c: Vec<Model> = serde_json::from_str(include_str!(
+            "../../docs/research/quartz_origin98_target_20261130/PROJECTED98.json"
+        )).expect("frozen challenger98 model");
+        assert_eq!(c.len(),4);
+        assert!(z.iter().all(|m| !m.challenge98) && c.iter().all(|m|m.challenge98&&m.retained&&m.short));
+        z.extend(c);
+        for (m, name) in z.iter().zip(["M3", "O02", "MUT0", "MUT1","R0","R1","R2","R3","C0","C1","C2","C3"]) {
             assert_eq!(m.name, name);
             let d = match m.features { 0 => 28, 1 => 36, 2 => 38, _ => panic!("features") };
             assert!(m.gate <= 3 && m.read.len() == 4 && m.gain.len() == 3);
@@ -58,6 +65,8 @@ pub(super) struct State {
     pub bases: [u16; 4],
     pub count: usize,
     pub target: u32,
+    challenge_only:bool,
+    challenge:Option<u16>,
 }
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Choice {
@@ -71,7 +80,28 @@ fn prior(es: &[Cell]) -> Option<u16> {
     es.iter().filter(|e| e.safe != 0)
         .max_by(|a,b| a.p.total_cmp(&b.p).then_with(|| b.m.cmp(&a.m))).map(|e| e.m)
 }
+// Exclude the original stage-zero GEOM candidate pool, not just its winner.
+fn challenger98(es:&[Cell],inc:u16,base:u16)->Option<u16>{
+    let b=es.iter().find(|e|e.m==base&&e.safe!=0)?;
+    let mut ix=[0usize;49];let mut n=0;
+    for (i,e) in es.iter().enumerate().filter(|(_,e)|e.safe!=0){
+        if e.m>=49||n>=49||!e.p.is_finite(){return None;}
+        ix[n]=i;n+=1;
+    }
+    let ix=&mut ix[..n];let mut mask=(1u64<<inc)|(1u64<<base);
+    ix.sort_unstable_by(|&i,&j|es[j].p.total_cmp(&es[i].p).then(es[i].m.cmp(&es[j].m)));
+    for &i in ix.iter().take(3){mask|=1u64<<es[i].m;}
+    let sumg=|i:usize|es[i].g.iter().map(|&x|x as u32).sum::<u32>();
+    ix.sort_unstable_by(|&i,&j|sumg(j).cmp(&sumg(i)).then(es[j].p.total_cmp(&es[i].p)).then(es[i].m.cmp(&es[j].m)));
+    for &i in ix.iter().take(2){mask|=1u64<<es[i].m;}
+    let key=|e:&Cell|(-(e.g[3] as i32),-(e.g[5] as i32),e.g[0],e.g[2],e.g[1],-(e.g[4] as i32));
+    ix.iter().map(|&i|&es[i]).filter(|e|mask&(1u64<<e.m)==0&&e.u>b.l&&e.u> -1.)
+        .max_by(|a,b|key(a).cmp(&key(b)).then(a.p.total_cmp(&b.p)).then(b.m.cmp(&a.m))).map(|e|e.m)
+}
 impl State {
+    fn set_challenge(&mut self,m:&Model,es:&[Cell],k:u32,inc:u16,base:u16){
+        if k==0&&m.challenge98{self.challenge_only=true;self.challenge=challenger98(es,inc,base);}
+    }
     fn add(&self, es: &[Cell], k: u32, base: u16) -> Option<Self> {
         if self.count >= STAGES.len() || STAGES[self.count] != k || !safe(es,base) { return None; }
         let mut z=*self;
@@ -79,12 +109,14 @@ impl State {
         z.bases[z.count]=base; z.count+=1; Some(z)
     }
     fn mask(&self,es:&[Cell])->u64 {
-        let mut m=1u64<<self.prior;
+        let mut m=if self.challenge_only{self.challenge.map_or(0,|a|1u64<<a)}else{1u64<<self.prior};
         for &x in &self.bases[..self.count] {m|=1u64<<x;}
         es.iter().filter(|e|e.safe!=0 && m&(1u64<<e.m)!=0).fold(0,|a,e|a|1u64<<e.m)
     }
-    pub fn accept(&mut self, model:&Model, es:&[Cell],k:u32,x:Choice)->bool {
+    pub fn accept(&mut self, model:&Model, es:&[Cell],k:u32,inc:u16,x:Choice)->bool {
         let Some(mut z)=self.add(es,k,x.base) else{return false;};
+        z.set_challenge(model,es,k,inc,x.base);
+        if model.challenge98&&k==0&&x.target!=0&&x.target!=5{return false;}
         if model.retained {
             if x.m>=49 || z.mask(es)&(1u64<<x.m)==0 {return false;}
             let valid=if k==0 {
@@ -166,8 +198,9 @@ fn select(m:&Model,c:&Context,es:&[Cell],st:&State,k:u32,hlen:usize,physical:u32
     if second.is_finite() && v-second<=GUARD{return None;}
     Some(best)
 }
-pub(super) fn decide(m:&Model,es:&[Cell],hlen:usize,k:u32,seed:u32,physical:u32,base:u16,basego:bool,st:&mut State)->Option<Choice>{
+pub(super) fn decide(m:&Model,es:&[Cell],hlen:usize,k:u32,seed:u32,physical:u32,base:u16,basego:bool,inc:u16,st:&mut State)->Option<Choice>{
     let mut z=st.add(es,k,base)?;
+    z.set_challenge(m,es,k,inc,base);
     if m.retained && ((k==0 && basego) || (k>0 && st.target==5)){
         if k==4 && basego{return None;}
         z.target=if basego{5}else{k};
@@ -176,6 +209,10 @@ pub(super) fn decide(m:&Model,es:&[Cell],hlen:usize,k:u32,seed:u32,physical:u32,
     }
     let c=context(es)?;
     let a=select(m,&c,es,&z,k,hlen,physical,seed)?;
+    if m.challenge98{
+        if k!=0{return None;}
+        z.target=0;let x=Choice{base,m:a,go:false,target:0};*st=z;return Some(x)
+    }
     if m.retained{
         if k==0 {
             let aa=es.iter().find(|e|e.m==a&&e.safe!=0)?;
@@ -209,28 +246,38 @@ pub(super) fn decide(m:&Model,es:&[Cell],hlen:usize,k:u32,seed:u32,physical:u32,
 #[cfg(test)]
 mod tests {
     use super::*;
-    #[test] fn model_table_and_projection_shapes(){assert_eq!(models().len(),8);}
+    #[test] fn model_table_and_projection_shapes(){assert_eq!(models().len(),12);}
+    #[test] fn challenge98_excludes_shortlist_and_proved_loss(){
+        let m=model(8).unwrap();let mut cells=[Cell::default();8];
+        for (i,e) in cells.iter_mut().enumerate(){e.m=i as u16;e.safe=1;e.p=(8-i) as f64/36.;e.l=-1.;e.u=1.;}
+        cells[3].g[1]=8;cells[4].g[1]=7;cells[5].g[2]=1;cells[5].u=-1.;
+        assert_eq!(challenger98(&cells,0,0),Some(6));
+        let mut st=State::default();
+        assert!(!st.accept(m,&cells,0,0,Choice{base:0,m:2,go:false,target:0}));
+        assert!(!st.accept(m,&cells,0,0,Choice{base:0,m:6,go:true,target:1}));
+        assert!(st.accept(m,&cells,0,0,Choice{base:0,m:6,go:false,target:0}));
+    }
     #[test] fn retained_delegate_and_one_extra_contract(){
         let m=model(4).unwrap();
         let cells=[Cell{m:0,safe:1,p:0.7,..Cell::default()},Cell{m:1,safe:1,p:0.3,..Cell::default()},Cell{m:2,safe:0,p:0.9,..Cell::default()}];
         let mut s=State::default();
-        assert!(s.accept(m,&cells,0,Choice{base:1,m:1,go:true,target:5}));
-        assert!(!s.accept(m,&cells,1,Choice{base:0,m:1,go:false,target:1}));
-        assert!(s.accept(m,&cells,1,Choice{base:0,m:0,go:true,target:5}));
-        assert!(s.accept(m,&cells,2,Choice{base:1,m:1,go:false,target:2}));
+        assert!(s.accept(m,&cells,0,0,Choice{base:1,m:1,go:true,target:5}));
+        assert!(!s.accept(m,&cells,1,0,Choice{base:0,m:1,go:false,target:1}));
+        assert!(s.accept(m,&cells,1,0,Choice{base:0,m:0,go:true,target:5}));
+        assert!(s.accept(m,&cells,2,0,Choice{base:1,m:1,go:false,target:2}));
         let mut z=State::default();
-        assert!(z.accept(m,&cells,0,Choice{base:1,m:1,go:true,target:1}));
-        assert!(!z.accept(m,&cells,1,Choice{base:0,m:2,go:false,target:1}));
-        assert!(!z.accept(m,&cells,1,Choice{base:0,m:0,go:true,target:5}));
-        assert!(z.accept(m,&cells,1,Choice{base:0,m:1,go:false,target:1}));
+        assert!(z.accept(m,&cells,0,0,Choice{base:1,m:1,go:true,target:1}));
+        assert!(!z.accept(m,&cells,1,0,Choice{base:0,m:2,go:false,target:1}));
+        assert!(!z.accept(m,&cells,1,0,Choice{base:0,m:0,go:true,target:5}));
+        assert!(z.accept(m,&cells,1,0,Choice{base:0,m:1,go:false,target:1}));
     }
     #[test] fn reject_unsafe_reply_and_late_target_change(){
         let m=model(0).unwrap();let cells=[Cell{m:0,safe:1,p:0.7,..Cell::default()},Cell{m:1,safe:1,p:0.3,..Cell::default()},Cell{m:2,safe:0,p:0.9,..Cell::default()}];
         let mut s=State::default();
-        assert!(!s.accept(m,&cells,0,Choice{base:0,m:2,go:false,target:0}));
-        assert!(!s.accept(m,&cells,0,Choice{base:0,m:0,go:true,target:4}));
-        assert!(s.accept(m,&cells,0,Choice{base:1,m:0,go:true,target:1}));
-        assert!(!s.accept(m,&cells,1,Choice{base:1,m:0,go:true,target:2}));
-        assert!(s.accept(m,&cells,1,Choice{base:1,m:0,go:false,target:1}));
+        assert!(!s.accept(m,&cells,0,0,Choice{base:0,m:2,go:false,target:0}));
+        assert!(!s.accept(m,&cells,0,0,Choice{base:0,m:0,go:true,target:4}));
+        assert!(s.accept(m,&cells,0,0,Choice{base:1,m:0,go:true,target:1}));
+        assert!(!s.accept(m,&cells,1,0,Choice{base:1,m:0,go:true,target:2}));
+        assert!(s.accept(m,&cells,1,0,Choice{base:1,m:0,go:false,target:1}));
     }
 }

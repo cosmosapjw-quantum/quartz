@@ -2,12 +2,15 @@ use super::*;
 use crate::mcts::four_axis::Hooks;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool}
+struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool,#[serde(default)]target98:Option<[u16;2]>}
 fn valid_cap(h:u32)->bool{matches!(h,80|96|112|128|256)}
 fn inner(line:&str)->Result<Value,String>{
     let started=Instant::now();let q:Request36=serde_json::from_str(line).map_err(|e|e.to_string())?;
     let k53=q.cmd=="research_rapfi_k53";let k52=q.cmd=="research_rapfi_k52";let hybrid=matches!(q.cmd.as_str(),"research_rapfi_k47"|"research_rapfi_k48")||k52||k53;
     let ext=q.budget88&&q.cmd=="research_rapfi_k48";
+    if let Some([buy,switch])=q.target98{
+        if !ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93||q.probe94||q.trace||buy>15||switch>255{return Err("invalid target98 requires locked K48 cap64 and bounded masks".into());}
+    }
     if q.budget88&&!ext{return Err("budget88 requires K48".into());}
     if q.probe94&&(!ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93){return Err("invalid probe94 requires locked K48 cap64 and no post93".into())}
     if q.post93&&(!ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()){return Err("invalid post93 requires locked K48 cap64".into())}
@@ -124,6 +127,44 @@ fn inner(line:&str)->Result<Value,String>{
         let vs:Vec<(u16,u32)>=candidates.iter().enumerate().map(|(i,c)|(c[0].as_u64().unwrap() as u16,edges.get(i).map(|e|{assert_eq!(e["move"],c[0]);e["n"].as_u64().unwrap() as u32}).unwrap_or(0))).collect();
         chosen=crate::mcts_server::k47_proof::replace(best as u16,&vs,&out["partial"]["bounds"],15) as u64;
         out["original_move"]=json!(best);out["replacement"]=json!(chosen!=best);
+    }
+    if let Some([buy_mask,switch_mask])=q.target98{
+        let incumbent=chosen;
+        let d=engine.vote_min_distance();
+        let bd=out["partial"]["bounds"].as_array().unwrap();
+        let bound=|m:u64|{let r=bd.iter().find(|r|r[0]==m).unwrap();(r[1].as_f64().unwrap(),r[2].as_f64().unwrap())};
+        let candidates=result["candidates"].as_array().unwrap();let es=result["edges"].as_array().unwrap();
+        let prior=candidates[0][0].as_u64().unwrap();
+        let n=|m:u64|es.iter().find(|e|e["move"]==m).map(|e|e["n"].as_u64().unwrap()).unwrap_or(0);
+        let rival=candidates.iter().filter(|c|{let m=c[0].as_u64().unwrap();m!=incumbent&&bound(m).1> -1.&&bound(m).1>bound(incumbent).0})
+            .max_by(|a,b|{let x=a[0].as_u64().unwrap();let y=b[0].as_u64().unwrap();n(x).cmp(&n(y)).then(a[1].as_f64().unwrap().total_cmp(&b[1].as_f64().unwrap())).then(y.cmp(&x))})
+            .map(|c|c[0].as_u64().unwrap());
+        let cell=usize::from(prior!=incumbent)+2*usize::from(d.is_some_and(|v|v<=8));
+        let buy=rival.is_some()&&buy_mask&(1<<cell)!=0;
+        let mut children=Vec::new();let mut vals=Vec::new();let mut post=None;let mut switched=false;
+        if let Some(r)=rival.filter(|_|buy){
+            for m in [incumbent,r]{
+                let(l,u)=bound(m);
+                if l==u{children.push(json!({"raw":l,"nn":0,"visits":0,"exact":true}));vals.push(l);continue;}
+                let child=s.apply_move(m as u16);
+                if child.is_terminal(){let raw=-child.outcome() as f64;vals.push(raw.clamp(l,u));children.push(json!({"raw":raw,"nn":0,"visits":0,"terminal":true}));continue;}
+                let e=MctsEngine::new(child,eval.clone(),cfg.clone());
+                let mut h=Hooks::new_modes(0,0,0,false).with_k34_rapfi(false);h.set_k25_mask(0);
+                let z=e.four_axis_k26_budget(2,2,1,false,&h);
+                let snap=e.four_axis_snapshot();let n=snap["root_n"].as_u64().unwrap();assert!(n>0&&n<=2);
+                let raw=-snap["edges"].as_array().unwrap().iter().map(|x|x["w"].as_f64().unwrap()).sum::<f64>()/n as f64;
+                let nn=e.evaluator_call_count();assert_eq!(nn,1+z["used_nn"].as_u64().unwrap());assert!(nn<=3);
+                children.push(json!({"raw":raw,"nn":nn,"visits":n,"edges":snap["edges"],"budget":z}));
+                vals.push(raw.clamp(l,u));
+            }
+            let c=2*cell+usize::from(vals[1]>vals[0]);post=Some(c);
+            switched=switch_mask&(1<<c)!=0;
+            if switched{chosen=r;}
+        }
+        let physical=eval.0.lock().unwrap().calls;let extra=physical-calls;
+        assert_eq!(extra,children.iter().map(|x|x["nn"].as_u64().unwrap()).sum::<u64>());assert!(extra<=6);
+        out["physical_nn"]=json!(physical);
+        out["target98"]=json!({"incumbent":incumbent,"rival":rival,"prior":prior,"distance":d,"cell":cell,"post":post,"buy":buy,"switched":switched,"values":vals,"children":children,"extra_nn":extra,"n_inc":n(incumbent),"n_rival":rival.map(n),"buy_mask":buy_mask,"switch_mask":switch_mask});
     }
     if k53{
         out["physical_nn"]=json!(calls);

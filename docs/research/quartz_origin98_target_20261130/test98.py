@@ -15,7 +15,9 @@ def main():
   r=next(x for x in lines(RUN/'NN98.jsonl.gz') if x['seed']==101 and x['challenger'] is not None);h=r['history'];ev=old.load_eval(101);model=read(D/'MODELS98.json')['C0']
   with Resident98(ev,bin=Path(sys.argv[2])) as s,old.SequentialResident(ev,bin=old.NATIVE) as ref:
    q=s.challenge98(h,101,'C0',ctx,model,True);z=reference(ref,h,101,ctx,model)
-   assert all(q[k]==z[k] for k in ('move','actual_nn','visits','cap','kind','cache_receipt','prefix87'))
+   assert all(q[k]==z[k] for k in ('move','actual_nn','visits','cap','kind','cache_receipt'))
+   assert q['prefix87']['trace']==z['prefix87']['trace'] and q['prefix87']['chosen']==z['prefix87']['chosen']
+   assert q['prefix87']['paths']==z['prefix87']['trace'][-1]['paths']
    assert q['options96']['trace']
    print('NN_SMOKE',q['move'],q['actual_nn'],q['cap'])
 if __name__=='__main__':main()
