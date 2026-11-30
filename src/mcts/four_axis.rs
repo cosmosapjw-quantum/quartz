@@ -899,6 +899,74 @@ impl<G:GameState> MctsEngine<G>{
         }
         assert_eq!(r.n.iter().sum::<u32>(),r.visits);r
     }
+    /// Research-only quiescent paired root allocation. Retains the original tree.
+    /// Modes: 1 incremental, 2 pooled, 3 pooled with exact-range guard, 4 broad.
+    /// Root receipt remains baseline; caller accounts this separately.
+    pub fn resident_pair99(&self, b:usize, r:usize, mode:u8, bounds:[[f64;2];2], rapfi:bool)->Value{
+        assert!(matches!(mode,1..=4) && b!=r);
+        let before=self.four_axis_snapshot();
+        let ca=before["candidates"].as_array().unwrap();
+        let rank=|m:usize|ca.iter().position(|c|c[0].as_u64()==Some(m as u64)).unwrap();
+        let stat=|z:&Value,m:usize|->(u64,f64){
+            z["edges"].as_array().unwrap().iter().find(|e|e["move"].as_u64()==Some(m as u64))
+                .map(|e|(e["n"].as_u64().unwrap(),e["w"].as_f64().unwrap())).unwrap_or((0,0.))
+        };
+        let old=[stat(&before,b),stat(&before,r)];
+        let intervals=std::array::from_fn::<_,2,_>(|i|{
+            let (n,w)=old[i];let [l,u]=bounds[i];
+            assert!(l<=u&&l>= -1.&&u<=1.&&w.abs()<=n as f64+1e-10);
+            [((w-2.)/(n+2) as f64).clamp(l,u),((w+2.)/(n+2) as f64).clamp(l,u)]
+        });
+        // Strict numerical margin, not a claim about the unknown minimax value.
+        let skip=mode==3 && intervals[0][0]-intervals[1][1]>1e-10;
+        let base=self.evaluator_call_count();
+        let start=before["root_n"].as_u64().unwrap() as u32;
+        let mut h=Hooks::new_modes(0,0,0,false);
+        if rapfi{h=h.with_k34_rapfi(false);h.set_k25_mask(0);}
+        let mut blocks=Vec::new();
+        if !skip {
+            if mode==4{
+                if rapfi{self.four_axis_k25_block(4,1,&h);}else{self.four_axis_block(4,1,&h);}
+                blocks.push(json!({"move":Value::Null,"visits":4}));
+            }else{
+                for (i,m) in [b,r].into_iter().enumerate(){
+                    let lo=start+2*i as u32;
+                    h.set_decision_force(Some((rank(m),m)),lo,lo+2);
+                    let c=self.evaluator_call_count();
+                    if rapfi{self.four_axis_k25_block(2,1,&h);}else{self.four_axis_block(2,1,&h);}
+                    blocks.push(json!({"move":m,"visits":2,"calls":self.evaluator_call_count()-c}));
+                }
+                h.set_decision_force(None,0,0);
+            }
+        }
+        let after=self.four_axis_snapshot();
+        let extra=self.evaluator_call_count()-base;
+        assert!(extra<=4);
+        assert_eq!(after["candidates"],before["candidates"]);
+        assert_eq!(after["root_n"].as_u64().unwrap(),start as u64+if skip{0}else{4});
+        let new=[stat(&after,b),stat(&after,r)];
+        let mut values=Vec::new();
+        let mut chosen=b;
+        if !skip && mode!=4 {
+            for c in ca{
+                let m=c[0].as_u64().unwrap() as usize;
+                let (n,w)=stat(&before,m);let (nn,ww)=stat(&after,m);
+                if m==b||m==r{assert_eq!(nn,n+2);assert!((ww-w).abs()<=2.+1e-10);}
+                else{assert_eq!((nn,ww),(n,w));}
+            }
+            for i in 0..2{
+                let [l,u]=bounds[i];
+                let v=if mode==1{(new[i].1-old[i].1)/2.}else{new[i].1/new[i].0 as f64};
+                values.push(v.clamp(l,u));
+            }
+            if values[1]>values[0]{chosen=r;}
+        }else if mode==4{
+            chosen=after["best"].as_u64().unwrap() as usize;
+        }
+        json!({"mode":mode,"incumbent":b,"rival":r,"old":old,"new":new,"bounds":bounds,
+            "intervals":intervals,"skipped":skip,"values":values,"extra":extra,
+            "blocks":blocks,"chosen":chosen,"after":after})
+    }
     pub fn four_axis_snapshot(&self)->Value{
         let e:Vec<_>=self.root.read_edges().iter().map(|e|json!({"move":self.root_state.move_to_idx(e.mv),"n":e.n.load(Ordering::Acquire),"w":atomic_f64_load(&e.w),"m2":atomic_f64_load(&e.m2),"prior":e.p,"child_hash":format!("{:016x}",e.child.hash),"vl":e.virtual_losses.load(Ordering::Acquire),"vvalue":atomic_f64_load(&e.virtual_value)})).collect();
         let c:Vec<_>=self.root.candidates.get().map(|c|c.iter().map(|(mv,p)|json!([self.root_state.move_to_idx(*mv),p])).collect()).unwrap_or_default();

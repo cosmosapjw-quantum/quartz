@@ -2,12 +2,15 @@ use super::*;
 use crate::mcts::four_axis::Hooks;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool,#[serde(default)]target98:Option<[u16;2]>,#[serde(default)]target98_direct:bool}
+struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool,#[serde(default)]target98:Option<[u16;2]>,#[serde(default)]target98_direct:bool,#[serde(default)]target99:Option<[u8;2]>}
 fn valid_cap(h:u32)->bool{matches!(h,80|96|112|128|256)}
 fn inner(line:&str)->Result<Value,String>{
     let started=Instant::now();let q:Request36=serde_json::from_str(line).map_err(|e|e.to_string())?;
     let k53=q.cmd=="research_rapfi_k53";let k52=q.cmd=="research_rapfi_k52";let hybrid=matches!(q.cmd.as_str(),"research_rapfi_k47"|"research_rapfi_k48")||k52||k53;
     let ext=q.budget88&&q.cmd=="research_rapfi_k48";
+    if let Some([mode,mask])=q.target99{
+        if !ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93||q.probe94||q.trace||q.target98.is_some()||q.target98_direct||!(1..=4).contains(&mode)||mask>15{return Err("invalid resident99 mode/mask".into());}
+    }
     if q.target98_direct&&q.target98.is_none(){return Err("target98_direct requires target98".into());}
     if let Some([buy,switch])=q.target98{
         if !ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93||q.probe94||q.trace||buy>15||switch>255{return Err("invalid target98 requires locked K48 cap64 and bounded masks".into());}
@@ -128,6 +131,34 @@ fn inner(line:&str)->Result<Value,String>{
         let vs:Vec<(u16,u32)>=candidates.iter().enumerate().map(|(i,c)|(c[0].as_u64().unwrap() as u16,edges.get(i).map(|e|{assert_eq!(e["move"],c[0]);e["n"].as_u64().unwrap() as u32}).unwrap_or(0))).collect();
         chosen=crate::mcts_server::k47_proof::replace(best as u16,&vs,&out["partial"]["bounds"],15) as u64;
         out["original_move"]=json!(best);out["replacement"]=json!(chosen!=best);
+    }
+    if let Some([mode,mask])=q.target99{
+        let incumbent=chosen;
+        let d=engine.vote_min_distance();
+        let bd=out["partial"]["bounds"].as_array().unwrap();
+        let bound=|m:u64|{let a=bd.iter().find(|r|r[0]==m).unwrap();[a[1].as_f64().unwrap(),a[2].as_f64().unwrap()]};
+        let candidates=result["candidates"].as_array().unwrap();let es=result["edges"].as_array().unwrap();
+        let prior=candidates[0][0].as_u64().unwrap();
+        let n=|m:u64|es.iter().find(|e|e["move"]==m).map(|e|e["n"].as_u64().unwrap()).unwrap_or(0);
+        let rival=candidates.iter().filter(|c|{let m=c[0].as_u64().unwrap();m!=incumbent&&bound(m)[1]> -1.&&bound(m)[1]>bound(incumbent)[0]})
+            .max_by(|a,b|{let x=a[0].as_u64().unwrap();let y=b[0].as_u64().unwrap();n(x).cmp(&n(y)).then(a[1].as_f64().unwrap().total_cmp(&b[1].as_f64().unwrap())).then(y.cmp(&x))})
+            .map(|c|c[0].as_u64().unwrap());
+        let cell=usize::from(prior!=incumbent)+2*usize::from(d.is_some_and(|v|v<=8));
+        if let Some(r)=rival.filter(|_|mask&(1<<cell)!=0){
+            let mut z=engine.resident_pair99(incumbent as usize,r as usize,mode,[bound(incumbent),bound(r)],true);
+            chosen=z["chosen"].as_u64().unwrap();
+            if mode==4{
+                let a=&z["after"];let es=a["edges"].as_array().unwrap();
+                let vs:Vec<(u16,u32)>=candidates.iter().enumerate().map(|(i,c)|(c[0].as_u64().unwrap() as u16,es.get(i).map(|e|{assert_eq!(e["move"],c[0]);e["n"].as_u64().unwrap() as u32}).unwrap_or(0))).collect();
+                chosen=crate::mcts_server::k47_proof::replace(chosen as u16,&vs,&out["partial"]["bounds"],15) as u64;
+            }
+            z["played"]=json!(chosen);z["cell"]=json!(cell);z["mask"]=json!(mask);
+            assert_eq!(eval.0.lock().unwrap().calls-calls,z["extra"].as_u64().unwrap());
+            out["resident99"]=z;
+        }else{
+            out["resident99"]=json!({"mode":mode,"mask":mask,"cell":cell,"incumbent":incumbent,"rival":rival,"played":incumbent,"extra":0,"inactive":true});
+        }
+        out["physical_nn"]=json!(eval.0.lock().unwrap().calls);
     }
     if let Some([buy_mask,switch_mask])=q.target98{
         let incumbent=chosen;
