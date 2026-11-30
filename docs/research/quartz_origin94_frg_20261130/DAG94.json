@@ -1,0 +1,43 @@
+{
+  "nodes": [
+    "frozen_inputs",
+    "HIST93_labels_and_naturalTRAIN",
+    "fit94_compiledphenotype_mutations",
+    "candidate_freeze",
+    "CAL",
+    "model_freeze",
+    "ARENA",
+    "aggregate",
+    "C9_review",
+    "C10"
+  ],
+  "parallel": [
+    "nativeRapfi firstprobe build/smoke",
+    "NN labels/fit/arena"
+  ],
+  "workers": {
+    "nn": 3,
+    "rapfi": 2,
+    "blas": 1,
+    "cargo": 3
+  },
+  "resources": "24logicalCPU,31GiBmemory,9.3GiBavailable observed; only existinghost/checkpoints",
+  "proofs_reused": [
+    "91inputchecks",
+    "33newchecks",
+    "11independentchecks"
+  ],
+  "ownership": {
+    "root": [
+      "paths/plan/collector/runtime/arena/audit/publish"
+    ],
+    "harness94": [
+      "fit94/policy94/test_fr94"
+    ],
+    "native94": [
+      "rapfi_k36.rs",
+      "rapfi94 scripts"
+    ]
+  },
+  "next": "C5implement then C6 actualfocusedverification; prefreeze beforeCAL/ARENA"
+}
