@@ -173,7 +173,7 @@ For an integration ablation, split the paid context into `X` (counts, mean value
 +\mathbb E D_{KL}(p_b\Vert q_b).
 \]
 
-The proof inserts and subtracts `log p_f` and `log p_b`. Thus a family-held-out joint-versus-additive log-score gain is an operational, falsifiable test of the additional predictive interactions. Its numerical value combines true conditional information and model calibration differences. It must be tested alongside utility and physical cost. It is not the geometric IIT quantity `Phi_G=min_{q in disconnected manifold} KL(p||q)`, whose constraints and causal interpretation are different [L5]. If joint features fail, retain useful marginal features and mutate the interaction structure instead of suppressing the entire motif.
+The proof inserts and subtracts `log p_f` and `log p_b`. Thus a family-held-out full-versus-baseline log-score gain tests the incremental predictive value of the additional variables. It does not by itself isolate interactions. Its numerical value combines true conditional information and model calibration differences. It must be tested alongside utility and physical cost. It is not the geometric IIT quantity `Phi_G=min_{q in disconnected manifold} KL(p||q)`, whose constraints and causal interpretation are different [L5]. If joint features fail, retain useful marginal features and mutate the interaction structure instead of suppressing the entire motif.
 
 ## Executable discrimination and implementation contract
 
@@ -196,3 +196,6 @@ Search date: 2026-12-01 KST. Exa, SciSpace, and Parallel were actually used; the
 - **L7.** Hay, Russell, Tolpin, Shimony, *Selecting Computations: Theory and Applications*, arXiv:1207.5879 (UAI 2012). https://arxiv.org/abs/1207.5879 . Connects the meta-level choice to Bayesian selection rather than cumulative reward during computation. SciSpace independently located this and L2; Parallel located the cognitive metareasoning literature. Search-result timestamps inconsistent with primary records were not used.
 
 The 2025/2026 search also returned Bayesian offline-MBRL and Gaussian best-arm abstention papers. They were not used as theorem dependencies because their environment and sampling assumptions are different. No broad claim that the present constructions are novel follows from this bounded search.
+
+## R6 correction: distinguish information and interaction ablations
+The independent reviewer constructed an additive-logit example with I(Y;Z|X)=0.13081203594113697>0 and no interaction. Therefore the preceding conditional-MI identity is used only for an added-variable ablation. For additive and joint models receiving identical(X,Z), E log(q_joint/q_add)=E KL(p||q_add)-E KL(p||q_joint). The experiment keeps variables/pool/cost fixed and changes explicit feature products. A positive score gain then supports the richer predictive representation, subject to calibration and sample uncertainty. The Gaussian preposterior gap is a moment approximation for bounded game payoffs; the finite coherent VOI inequality remains exact. REVIEW_THEORY100.md and independent_checks.py preserve the evidence.

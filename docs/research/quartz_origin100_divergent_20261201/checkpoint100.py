@@ -36,7 +36,7 @@ def main():
  bsha=sha(backup);data={}
  dest=BACKUP/'data';dest.mkdir(exist_ok=True)
  paths=list(RUN.glob('*'))
- for sub in ['handoff_analysis','evidence']:
+ for sub in ['handoff_analysis','evidence','audit100']:
   if (RUN/sub).exists():paths+=list((RUN/sub).rglob('*'))
  for p in paths:
   if not p.is_file() or p.suffix=='.partial':continue

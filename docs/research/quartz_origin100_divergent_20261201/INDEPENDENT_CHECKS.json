@@ -1,0 +1,45 @@
+{
+  "independent_check": true,
+  "source_sha256": {
+    "/workspace/scratch/1af264d9e784/work100/theory_agent/THEORY100.md": "646c077375f15d04a1e20ec1444b6bdf2ae22b69beb553f02ec0e16255a7337d",
+    "/workspace/scratch/1af264d9e784/work100/theory_agent/verify_theory100.py": "7ad63fa4d72099e39c66d4873f7712c726f3a86ff44463f69a038c9f4b3a9533"
+  },
+  "checks": {
+    "readout": {
+      "rational_snapshots": 10368,
+      "certificates": 2949,
+      "n_range": [
+        0,
+        2
+      ],
+      "delta": [
+        "0",
+        "1/4",
+        "1",
+        "3"
+      ],
+      "k": [
+        1,
+        2
+      ]
+    },
+    "memory": {
+      "targeted_exact_panels": 5,
+      "grid_comparisons": 505
+    },
+    "gibbs": {
+      "panels": 18,
+      "max_vertex_identity_residual": 8.881784197001252e-16
+    },
+    "voi": {
+      "finite_panels": 27,
+      "zero_information_and_action_irrelevance_included": true
+    },
+    "interaction_counterexample": {
+      "oracle_log_score_gain_nats": 0.13081203594113697,
+      "conditional_MI_nats": 0.13081203594113697,
+      "X_Z_interaction_coefficient": 0,
+      "additive_logit_residual": 0.0
+    }
+  }
+}

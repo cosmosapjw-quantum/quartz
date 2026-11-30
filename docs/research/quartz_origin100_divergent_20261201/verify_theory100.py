@@ -4,8 +4,16 @@ from fractions import Fraction as F
 from pathlib import Path
 import hashlib, json, math, random
 import numpy as np
-from scipy.integrate import quad
-from scipy.special import ndtr
+try:
+ from scipy.integrate import quad
+ from scipy.special import ndtr
+except ImportError:
+ import mpmath as mp
+ mp.mp.dps=35
+ def ndtr(x):return .5*math.erfc(-x/math.sqrt(2.))
+ def quad(fn,a,b,points=None,epsabs=None):
+  cuts=[a]+(points or [])+[b]
+  return float(mp.quad(lambda x:fn(float(x)),cuts)),None
 import sympy as sp
 
 OUT=Path(__file__).resolve().parent
@@ -118,12 +126,8 @@ for _ in range(2000):
  res=abs(gain-(I-gf+gb));ir=max(ir,res);assert res<1e-12
 checks['information']={'finite_joint_models':2000,'voi_minus_pinsker_upper_max':max_ig_slack,'predictive_integration_identity_residual':ir}
 
-inputs={}
-base=OUT.parents[1]/'handoff100'
-# Resolve from workspace rather than assuming current directory.
-base=Path('/workspace/scratch/1af264d9e784/handoff100')
-for rel in ['01_Current_Paper/evidence/P02_THEOREM.md','01_Current_Paper/evidence/P04_THEOREM.md','01_Current_Paper/evidence/Q02_THEORY_AND_RESULTS.md','01_Current_Paper/evidence/Q03_REPORT.md','01_Current_Paper/main.tex']:
- p=base/rel;inputs[rel]=hashlib.sha256(p.read_bytes()).hexdigest()
+inputs=json.loads((OUT/'THEORY_INPUTS100.json').read_text())
+# Source input identities reused from the verified portable handoff; checks above use explicit mathematical definitions.
 out={'schema':1,'scope':'Origin100 mathematical identities; no new game-performance evidence','seed':10020261201,'checks':checks,'inputs':inputs,'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 (OUT/'THEORY_CHECKS100.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps(checks,indent=2))
