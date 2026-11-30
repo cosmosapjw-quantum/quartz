@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/test_native100.py", line 118, in <module>
+    if __name__=='__main__':run(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/test_native100.py", line 58, in run
+    assert all(z[k]==v[k] for k in ('incumbent','rival','old','new','bounds','intervals','skipped','values','extra','chosen'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,42 @@
+{
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin94_frg_run_20261130/mcts_frozen93",
+  "binary_sha": "451900233f31b936ea6b73aed2a78d96d87a2ae271f83160a5aec9fd92406bdd",
+  "candidate_cpu_ns": {
+    "PAID_PRIOR": 187506789,
+    "PC_ADD": 189693677,
+    "PC_JOINT": 194158425
+  },
+  "changes": {
+    "PAID_PRIOR": 8,
+    "PC_ADD": 7,
+    "PC_JOINT": 7
+  },
+  "checks": [
+    "native compact vs full callback baseline move/call/cap/cache parity",
+    "candidate exact physical calls and visit cap equal baseline at same history",
+    "paid prefix snapshots and continue decisions unchanged",
+    "all recommendations in current proof-safe mask",
+    "proof bypass preserved without controller callback"
+  ],
+  "counts": {
+    "active_candidate_queries": 81,
+    "callback_stages_reference": 32,
+    "physical_calls": 160,
+    "proof_bypass_candidate_queries": 27,
+    "queries": 180,
+    "same_history_contexts": 36
+  },
+  "limits": [
+    "Timing is descriptive under current host load.",
+    "No game outcome or P2/NI result.",
+    "Fresh registered histories were accessed only for implementation parity; fitted models remain frozen."
+  ],
+  "model_sha": "c78299e4b9fcfe441abd44d8824b60459cd9358695c3336409dbc518347fb4af",
+  "module_sha": "2fddaec3786caf86169387c899bd0ed0c1b1381864dc2010887d36e480ee3d22",
+  "plan_sha": "caa89b5e26ac3f3cec0412a0d3d41c2d9af37c4638d1403cb40967d0497e8d9f",
+  "raw_sha": "975d8aab04e926779585c2741fa2488c8da6f5c0bf499ac8e4b4a453a5ab8285",
+  "scope": "Implementation integration on 12 registered fresh roots x 3 identical checkpoint evaluators. Zero continuation, zero games, zero new strength credit; no model update.",
+  "seconds": 1.5480475425720215,
+  "status": "implementation-verified",
+  "verification_source_sha": "a58edcd42db7dca75c5b2eb6741f6d3b5c6ae624fdc8c626807a2fe24ae1d60f"
+}

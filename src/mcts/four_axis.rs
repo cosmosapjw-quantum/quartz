@@ -967,6 +967,85 @@ impl<G:GameState> MctsEngine<G>{
             "intervals":intervals,"skipped":skip,"values":values,"extra":extra,
             "blocks":blocks,"chosen":chosen,"after":after})
     }
+    /// Origin100: opt-in discounted pair readout on the same resident tree.
+    /// Typed pair statistics avoid JSON snapshots and quadratic scans on the hot path.
+    /// Full nonpair invariants and snapshot are enabled by audit; bounds are fixed proofs.
+    pub fn resident_pair100(&self, b:usize, r:usize, delta:f64, guard:bool, audit:bool,
+        bounds:[[f64;2];2], rapfi:bool)->Value {
+        assert!(b!=r && delta.is_finite() && (0.0..=1.0).contains(&delta));
+        let ca=self.root.candidates.get().expect("initialized candidates");
+        let ranks=[b,r].map(|m|ca.iter().position(|&(mv,_)|self.root_state.move_to_idx(mv)==m).expect("pair in candidates"));
+        let pair=|| {
+            let es=self.root.read_edges();
+            std::array::from_fn::<_,2,_>(|i|es.get(ranks[i]).map(|e|{
+                assert_eq!(self.root_state.move_to_idx(e.mv),[b,r][i]);
+                assert_eq!(e.virtual_losses.load(Ordering::Acquire),0);
+                assert_eq!(atomic_f64_load(&e.virtual_value),0.);
+                (e.n.load(Ordering::Acquire) as u64,atomic_f64_load(&e.w))
+            }).unwrap_or((0,0.)))
+        };
+        let all=||self.root.read_edges().iter().map(|e|{
+            assert_eq!(e.virtual_losses.load(Ordering::Acquire),0);
+            assert_eq!(atomic_f64_load(&e.virtual_value),0.);
+            (self.root_state.move_to_idx(e.mv),e.n.load(Ordering::Acquire),atomic_f64_load(&e.w))
+        }).collect::<Vec<_>>();
+        let old=pair();let audit_before=if audit{Some(all())}else{None};
+        let intervals=std::array::from_fn::<_,2,_>(|i| {
+            let(n,w)=old[i];let[l,u]=bounds[i];
+            assert!(w.is_finite()&&l.is_finite()&&u.is_finite()&&l<=u&&l>= -1.&&u<=1.&&w.abs()<=n as f64+1e-10);
+            let den=delta*n as f64+2.;
+            [((delta*w-2.)/den).clamp(l,u),((delta*w+2.)/den).clamp(l,u)]
+        });
+        let skipped=guard&&intervals[0][0]-intervals[1][1]>1e-10;
+        let root_before=self.root.n_total.load(Ordering::Acquire);
+        let nn_before=self.evaluator_call_count();let mut block_calls=[0u64;2];
+        if !skipped {
+            let mut h=Hooks::new_modes(0,0,0,false);
+            if rapfi{h=h.with_k34_rapfi(false);h.set_k25_mask(0);}
+            for i in 0..2 {
+                let lo=root_before+2*i as u32;
+                h.set_decision_force(Some((ranks[i],[b,r][i])),lo,lo+2);
+                let c=self.evaluator_call_count();
+                if rapfi{self.four_axis_k25_block(2,1,&h);}else{self.four_axis_block(2,1,&h);}
+                block_calls[i]=self.evaluator_call_count()-c;
+            }
+            h.set_decision_force(None,0,0);
+        }
+        let new=pair();let root_after=self.root.n_total.load(Ordering::Acquire);
+        let extra=self.evaluator_call_count()-nn_before;
+        assert_eq!(root_after,root_before+if skipped{0}else{4});
+        assert_eq!(extra,block_calls.iter().sum::<u64>());assert!(extra<=4);
+        let mut values=Vec::with_capacity(2);let mut chosen=b;
+        for i in 0..2 {
+            assert_eq!(new[i].0,old[i].0+if skipped{0}else{2});
+            assert!((new[i].1-old[i].1).abs()<=if skipped{0.}else{2.+1e-10});
+            if !skipped {
+                let[l,u]=bounds[i];
+                // Match the historical endpoints byte-for-byte in arithmetic order.
+                let v=if delta==0.{(new[i].1-old[i].1)/2.}
+                    else if delta==1.{new[i].1/new[i].0 as f64}
+                    else{(delta*old[i].1+(new[i].1-old[i].1))/(delta*old[i].0 as f64+2.)};
+                values.push(v.clamp(l,u));
+            }
+        }
+        if !skipped&&values[1]>values[0]{chosen=r;}
+        if let Some(before)=audit_before {
+            let after=all();
+            for (i,&(mv,_)) in ca.iter().enumerate() {
+                let m=self.root_state.move_to_idx(mv);
+                let get=|z:&Vec<(usize,u32,f64)>|z.get(i).map(|&(mm,n,w)|{assert_eq!(mm,m);(n,w)}).unwrap_or((0,0.));
+                let (n,w)=get(&before);let(nn,ww)=get(&after);
+                if m==b||m==r{assert_eq!(nn,n+if skipped{0}else{2});assert!((ww-w).abs()<=if skipped{0.}else{2.+1e-10});}
+                else{assert_eq!((nn,ww),(n,w));}
+            }
+        }
+        let mut out=json!({"delta":delta,"guard":guard,"audit":audit,"incumbent":b,"rival":r,"ranks":ranks,
+            "old":old,"new":new,"bounds":bounds,"intervals":intervals,"skipped":skipped,"values":values,
+            "extra":extra,"block_calls":block_calls,"chosen":chosen,"root_n_before":root_before,"root_n_after":root_after,
+            "nn_before":nn_before,"nn_after":self.evaluator_call_count()});
+        if audit{out["after"]=self.four_axis_snapshot();}
+        out
+    }
     pub fn four_axis_snapshot(&self)->Value{
         let e:Vec<_>=self.root.read_edges().iter().map(|e|json!({"move":self.root_state.move_to_idx(e.mv),"n":e.n.load(Ordering::Acquire),"w":atomic_f64_load(&e.w),"m2":atomic_f64_load(&e.m2),"prior":e.p,"child_hash":format!("{:016x}",e.child.hash),"vl":e.virtual_losses.load(Ordering::Acquire),"vvalue":atomic_f64_load(&e.virtual_value)})).collect();
         let c:Vec<_>=self.root.candidates.get().map(|c|c.iter().map(|(mv,p)|json!([self.root_state.move_to_idx(*mv),p])).collect()).unwrap_or_default();

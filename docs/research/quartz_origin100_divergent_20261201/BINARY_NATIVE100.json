@@ -1,0 +1,18 @@
+{
+  "command": "CARGO_TARGET_DIR=../quartz_multigame_target_20261130 CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=8 cargo build --offline --release --bin mcts_demo --bin quartz_multigame_decomp -j4",
+  "exit_code": 0,
+  "warnings": {
+    "mcts_demo": 122,
+    "quartz_multigame_decomp": 15
+  },
+  "binaries": {
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/mcts_native100": "806f86cbd7d91373b4c9b72ca781c1d3c0278ae4c9e2908e0a92c6de390ab80f",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/quartz_multigame_resident100": "536aacb78b9e64300d4d963e1d5a10aa988085d2a42cc10db78b018d8cab4b81"
+  },
+  "sources": {
+    "src/mcts/four_axis.rs": "afa1cc2ce54f72781b6284c061d5fbdd5582d16cac171b66226ea9d58c736c0c",
+    "src/mcts_server/rapfi_k36.rs": "9dea8ec6fb1b615dfdd339dae98ffe78a12be3ad1b194d8c9e117508acd3c94a",
+    "src/bin/quartz_multigame_decomp.rs": "e650c95d7ca7111c45f7fb453cd7aac1d3bafbb977852a0728cfb830a1fcb20e"
+  },
+  "build_log_sha256": "73efc4475d1e30fe3ac3e0e4284cf01ad54bce8a7a044c5336ef38b43cfa35da"
+}

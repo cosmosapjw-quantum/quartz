@@ -64,12 +64,24 @@ impl Evaluator<State> for Eval{
  }
 }
 #[derive(Deserialize)]
-struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>}
+#[serde(deny_unknown_fields)]
+struct Resident100Req {
+    delta:f64,guard:bool,#[serde(default)]audit:bool,
+    #[serde(default="resident_mask100")]mask:u8,
+    #[serde(default)]cell_deltas:Option<[f64;4]>,
+}
+fn resident_mask100()->u8{15}
+impl Resident100Req {
+    fn valid(&self)->bool{self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
+}
+#[derive(Deserialize)]
+struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>}
 fn search(q:Req)->Value{
  let t=Instant::now();assert!(q.cap<=64);assert!(!q.lock||q.cap>0);
  let mode=q.target98.as_deref().unwrap_or("none");
  assert!(matches!(mode,"none"|"paired"|"direct"|"inc"|"pool"|"guard"|"broad"));
  assert!(mode=="none"||(q.cap==32&&q.lock&&q.proof=="generic"&&!q.post));
+ if let Some(z)=&q.resident100{assert!(z.valid()&&z.mask==15&&z.cell_deltas.is_none()&&mode=="none"&&q.cap==32&&q.lock&&q.proof=="generic"&&!q.post,"invalid resident100 request");}
  let s=State::get(q.h.clone(),Arc::new(Mutex::new(HashMap::new())),q.n);assert!(!s.is_terminal());
  let pt=Instant::now();let mut receipt=Value::Null;let mut certified=None;let mut route="CAP";
  match q.proof.as_str(){
@@ -118,8 +130,8 @@ fn search(q:Req)->Value{
    a=mcts_server::replace(original as u16,&votes,&receipt["bounds"]) as usize;
  }
  let base_calls=e.evaluator_call_count();assert!(base_calls<=visits+1);
- let mut extra=0u64;let mut target=Value::Null;let mut resident=Value::Null;
- if mode!="none"{
+ let mut extra=0u64;let mut target=Value::Null;let mut resident=Value::Null;let mut resident100=Value::Null;
+ if mode!="none"||q.resident100.is_some(){
    let b=a;let cs=r["candidates"].as_array().unwrap();let es=r["edges"].as_array().unwrap();
    let votes=|m:usize|es.iter().find(|x|x["move"].as_u64()==Some(m as u64)).map(|x|x["n"].as_u64().unwrap()).unwrap_or(0);
    let rival=cs.iter().filter(|c|c[0].as_u64()!=Some(b as u64)).max_by(|x,y|{
@@ -128,7 +140,10 @@ fn search(q:Req)->Value{
    }).map(|c|c[0].as_u64().unwrap() as usize);
    if let Some(c)=rival{
      let mut vals=Vec::new();let mut children=Vec::new();
-     if matches!(mode,"inc"|"pool"|"guard"|"broad"){
+     if let Some(z)=&q.resident100{
+         resident100=e.resident_pair100(b,c,z.delta,z.guard,z.audit,[[-1.,1.];2],false);
+         a=resident100["chosen"].as_u64().unwrap() as usize;extra=resident100["extra"].as_u64().unwrap();
+     }else if matches!(mode,"inc"|"pool"|"guard"|"broad"){
          let k=match mode{"inc"=>1,"pool"=>2,"guard"=>3,_=>4};
          resident=e.resident_pair99(b,c,k,[[-1.,1.];2],false);
          a=resident["chosen"].as_u64().unwrap() as usize;
@@ -150,13 +165,14 @@ fn search(q:Req)->Value{
        if vals[1]>vals[0]{a=c;}
      }
      assert!(extra<=6);
-     if resident.is_null(){target=json!({"mode":mode,"incumbent":b,"rival":c,"extra":extra,"base_calls":base_calls,"values":vals,"children":children,"switched":a!=b});}
+     if resident.is_null()&&resident100.is_null(){target=json!({"mode":mode,"incumbent":b,"rival":c,"extra":extra,"base_calls":base_calls,"values":vals,"children":children,"switched":a!=b});}
    }
  }
  assert!(s.info.legal.binary_search(&a).is_ok());let calls=base_calls+extra;
  let mut out=json!({"move":a,"original":original,"calls":calls,"visits":visits,"route":route,"proof":receipt,"proof_ns":proof_ns,"rust_wall_ns":t.elapsed().as_nanos() as u64,"root":r});
  if !target.is_null(){out["target98"]=target;}
  if !resident.is_null(){out["resident99"]=resident;}
+ if !resident100.is_null(){out["resident100"]=resident100;}
  out
 }
 fn main(){loop{let v=read();if v["cmd"]=="quit"{break}assert_eq!(v["cmd"],"search");let q:Req=serde_json::from_value(v).unwrap();let mut r=search(q);r["type"]=json!("result");emit(&r);}}

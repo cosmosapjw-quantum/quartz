@@ -2,12 +2,26 @@ use super::*;
 use crate::mcts::four_axis::Hooks;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool,#[serde(default)]target98:Option<[u16;2]>,#[serde(default)]target98_direct:bool,#[serde(default)]target99:Option<[u8;2]>}
+struct Resident100Req {
+    delta:f64,guard:bool,#[serde(default)]audit:bool,
+    #[serde(default="resident_mask100")]mask:u8,
+    #[serde(default)]cell_deltas:Option<[f64;4]>,
+}
+fn resident_mask100()->u8{15}
+impl Resident100Req {
+    fn valid(&self)->bool{self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool,#[serde(default)]target98:Option<[u16;2]>,#[serde(default)]target98_direct:bool,#[serde(default)]target99:Option<[u8;2]>,#[serde(default)]resident100:Option<Resident100Req>}
 fn valid_cap(h:u32)->bool{matches!(h,80|96|112|128|256)}
 fn inner(line:&str)->Result<Value,String>{
     let started=Instant::now();let q:Request36=serde_json::from_str(line).map_err(|e|e.to_string())?;
     let k53=q.cmd=="research_rapfi_k53";let k52=q.cmd=="research_rapfi_k52";let hybrid=matches!(q.cmd.as_str(),"research_rapfi_k47"|"research_rapfi_k48")||k52||k53;
     let ext=q.budget88&&q.cmd=="research_rapfi_k48";
+    if let Some(z)=&q.resident100 {
+        if !ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93||q.probe94||q.trace||q.target98.is_some()||q.target98_direct||q.target99.is_some()||!z.valid(){return Err("invalid resident100 request".into());}
+    }
     if let Some([mode,mask])=q.target99{
         if !ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93||q.probe94||q.trace||q.target98.is_some()||q.target98_direct||!(1..=4).contains(&mode)||mask>15{return Err("invalid resident99 mode/mask".into());}
     }
@@ -158,6 +172,25 @@ fn inner(line:&str)->Result<Value,String>{
         }else{
             out["resident99"]=json!({"mode":mode,"mask":mask,"cell":cell,"incumbent":incumbent,"rival":rival,"played":incumbent,"extra":0,"inactive":true});
         }
+        out["physical_nn"]=json!(eval.0.lock().unwrap().calls);
+    }
+    if let Some(z)=&q.resident100 {
+        let incumbent=chosen;let d=engine.vote_min_distance();
+        let bd=out["partial"]["bounds"].as_array().unwrap();
+        let bound=|m:u64|{let a=bd.iter().find(|r|r[0]==m).unwrap();[a[1].as_f64().unwrap(),a[2].as_f64().unwrap()]};
+        let candidates=result["candidates"].as_array().unwrap();let es=result["edges"].as_array().unwrap();
+        let prior=candidates[0][0].as_u64().unwrap();
+        let n=|m:u64|es.iter().find(|e|e["move"]==m).map(|e|e["n"].as_u64().unwrap()).unwrap_or(0);
+        let rival=candidates.iter().filter(|c|{let m=c[0].as_u64().unwrap();m!=incumbent&&bound(m)[1]> -1.&&bound(m)[1]>bound(incumbent)[0]})
+            .max_by(|a,b|{let x=a[0].as_u64().unwrap();let y=b[0].as_u64().unwrap();n(x).cmp(&n(y)).then(a[1].as_f64().unwrap().total_cmp(&b[1].as_f64().unwrap())).then(y.cmp(&x))})
+            .map(|c|c[0].as_u64().unwrap());
+        let cell=usize::from(prior!=incumbent)+2*usize::from(d.is_some_and(|v|v<=8));
+        let delta=z.cell_deltas.map(|x|x[cell]).unwrap_or(z.delta);
+        if let Some(r)=rival.filter(|_|z.mask&(1<<cell)!=0){
+            let mut v=engine.resident_pair100(incumbent as usize,r as usize,delta,z.guard,z.audit,[bound(incumbent),bound(r)],true);
+            chosen=v["chosen"].as_u64().unwrap();v["played"]=json!(chosen);v["cell"]=json!(cell);v["mask"]=json!(z.mask);
+            assert_eq!(eval.0.lock().unwrap().calls-calls,v["extra"].as_u64().unwrap());out["resident100"]=v;
+        }else{out["resident100"]=json!({"delta":delta,"guard":z.guard,"audit":z.audit,"mask":z.mask,"cell":cell,"incumbent":incumbent,"rival":rival,"played":incumbent,"extra":0,"inactive":true});}
         out["physical_nn"]=json!(eval.0.lock().unwrap().calls);
     }
     if let Some([buy_mask,switch_mask])=q.target98{
