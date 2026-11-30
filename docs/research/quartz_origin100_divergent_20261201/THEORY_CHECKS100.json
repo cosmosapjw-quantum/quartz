@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scope": "Origin100 mathematical identities; no new game-performance evidence",
+  "seed": 10020261201,
+  "checks": {
+    "symbolic": {
+      "guard_polynomial_residual": "0",
+      "memory_derivative_residual": "0"
+    },
+    "discount_guard": {
+      "rational_snapshots": 7203,
+      "certified_snapshots": 415,
+      "bounded_future_pairs_checked": 10375,
+      "deltas": [
+        "1/4",
+        "1/2",
+        "1"
+      ],
+      "k": 2,
+      "n_range": [
+        0,
+        6
+      ]
+    },
+    "action_specific_clamps": {
+      "random_exact_snapshots": 3000,
+      "certified_future_pairs": 24275
+    },
+    "memory_mse": {
+      "empirical_panels": 500,
+      "grid_comparisons": 50500,
+      "target": "same observed continuation payoff per predictor pair",
+      "independence_assumed": false
+    },
+    "gibbs": {
+      "random_panels": 5000,
+      "max_variational_identity_residual": 1.7763568394002505e-15,
+      "uniform_error_expected_regret_bound_passed": true
+    },
+    "gaussian_voi": {
+      "panels": 15,
+      "max_quadrature_residual": 5.995204332975845e-15,
+      "sd_definition": "standard deviation of posterior mean gap before observing computation, not posterior uncertainty"
+    },
+    "information": {
+      "finite_joint_models": 2000,
+      "voi_minus_pinsker_upper_max": -0.16699336618423735,
+      "predictive_integration_identity_residual": 2.220446049250313e-16
+    }
+  },
+  "inputs": {
+    "01_Current_Paper/evidence/P02_THEOREM.md": "d7be0e09c572bdf8f889cd463a778f5a6e6eac27bc3b185d086ee6e23fc0d1af",
+    "01_Current_Paper/evidence/P04_THEOREM.md": "785bddc01259b4fc3810f176a9a1d807f8c5efbeab4205e61872986f39508475",
+    "01_Current_Paper/evidence/Q02_THEORY_AND_RESULTS.md": "3192a29e7cc40b1d144fd6916981f80f40bbd0660659c14ac2fc4ca2d00a931c",
+    "01_Current_Paper/evidence/Q03_REPORT.md": "3712a6694a8975e223ab61ed2d0c7eb4c9ef34779710d3ed650ca76b9affd167",
+    "01_Current_Paper/main.tex": "568dfaa47b5f2ab8c74c34ac17888b7a6e0588c9b044b152c00da44c92f29219"
+  },
+  "script_sha256": "7ad63fa4d72099e39c66d4873f7712c726f3a86ff44463f69a038c9f4b3a9533"
+}
