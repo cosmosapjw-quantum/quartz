@@ -2,12 +2,13 @@ use super::*;
 use crate::mcts::four_axis::Hooks;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool,#[serde(default)]target98:Option<[u16;2]>}
+struct Request36{cmd:String,history:Vec<u16>,cap:Option<u32>,horizons:Option<[u32;8]>,lock:bool,seed:u64,#[serde(default)]trace:bool,#[serde(default)]pre_gate84:bool,#[serde(default)]budget88:bool,#[serde(default)]post93:bool,#[serde(default)]probe94:bool,#[serde(default)]target98:Option<[u16;2]>,#[serde(default)]target98_direct:bool}
 fn valid_cap(h:u32)->bool{matches!(h,80|96|112|128|256)}
 fn inner(line:&str)->Result<Value,String>{
     let started=Instant::now();let q:Request36=serde_json::from_str(line).map_err(|e|e.to_string())?;
     let k53=q.cmd=="research_rapfi_k53";let k52=q.cmd=="research_rapfi_k52";let hybrid=matches!(q.cmd.as_str(),"research_rapfi_k47"|"research_rapfi_k48")||k52||k53;
     let ext=q.budget88&&q.cmd=="research_rapfi_k48";
+    if q.target98_direct&&q.target98.is_none(){return Err("target98_direct requires target98".into());}
     if let Some([buy,switch])=q.target98{
         if !ext||q.cap!=Some(64)||!q.lock||q.horizons.is_some()||q.post93||q.probe94||q.trace||buy>15||switch>255{return Err("invalid target98 requires locked K48 cap64 and bounded masks".into());}
     }
@@ -140,7 +141,9 @@ fn inner(line:&str)->Result<Value,String>{
             .max_by(|a,b|{let x=a[0].as_u64().unwrap();let y=b[0].as_u64().unwrap();n(x).cmp(&n(y)).then(a[1].as_f64().unwrap().total_cmp(&b[1].as_f64().unwrap())).then(y.cmp(&x))})
             .map(|c|c[0].as_u64().unwrap());
         let cell=usize::from(prior!=incumbent)+2*usize::from(d.is_some_and(|v|v<=8));
-        let buy=rival.is_some()&&buy_mask&(1<<cell)!=0;
+        let requested=rival.is_some()&&buy_mask&(1<<cell)!=0;
+        let direct=q.target98_direct&&requested&&switch_mask&(3<<(2*cell))==(3<<(2*cell));
+        let buy=requested&&!direct;
         let mut children=Vec::new();let mut vals=Vec::new();let mut post=None;let mut switched=false;
         if let Some(r)=rival.filter(|_|buy){
             for m in [incumbent,r]{
@@ -161,10 +164,12 @@ fn inner(line:&str)->Result<Value,String>{
             switched=switch_mask&(1<<c)!=0;
             if switched{chosen=r;}
         }
+        if direct{chosen=rival.unwrap();switched=true;}
         let physical=eval.0.lock().unwrap().calls;let extra=physical-calls;
         assert_eq!(extra,children.iter().map(|x|x["nn"].as_u64().unwrap()).sum::<u64>());assert!(extra<=6);
         out["physical_nn"]=json!(physical);
         out["target98"]=json!({"incumbent":incumbent,"rival":rival,"prior":prior,"distance":d,"cell":cell,"post":post,"buy":buy,"switched":switched,"values":vals,"children":children,"extra_nn":extra,"n_inc":n(incumbent),"n_rival":rival.map(n),"buy_mask":buy_mask,"switch_mask":switch_mask});
+        if direct{out["target98"]["direct"]=json!(true);}
     }
     if k53{
         out["physical_nn"]=json!(calls);

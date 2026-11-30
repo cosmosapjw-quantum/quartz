@@ -3269,6 +3269,36 @@
       "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
       "retrospective": false,
       "stage": "98:C05"
+    },
+    {
+      "evidence_count": 7,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.5579972742131,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1595.0485032371835,
+        "NET_LCB": 992.8851892210696,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1257,
+        "CORE": 1177,
+        "DIAG_LCB": 937,
+        "ENTROPIC": 1962,
+        "FISH": 2365,
+        "HURDLE": 1603,
+        "INTERACTION": 2501,
+        "MEAN": 1869,
+        "NET_LCB": 1163,
+        "SHORT": 1550
+      },
+      "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
+      "retrospective": false,
+      "stage": "98:C06"
     }
   ],
   "masses": {
@@ -3299,7 +3329,8 @@
   "origin98_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin98_parent": "d42ead2fa7d88d37ae27b37d7c6d8ffa77455848609eeb00df8812ab43973fa7",
   "origin98_updates": [
-    "98:nn_challenger_oof:4c32b1b028ace3c4fec5c0f2e2e0b899f8f273b36d17376985d939a5bb2ead14"
+    "98:nn_challenger_oof:4c32b1b028ace3c4fec5c0f2e2e0b899f8f273b36d17376985d939a5bb2ead14",
+    "98:rapfi_target_oof:0b69b8c2f6938fbc299c566f38b82bf5b7b7ed55f35812088dea17c48a66aa19"
   ],
   "prior_sha256": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
   "rapfi_continuation_alignment": {
@@ -3426,6 +3457,32 @@
       "scope": "whole-game family association only; local paid prefix weights separate"
     },
     "scope": "whole-game family association; H97 uses prior OPTIONS95 mass as declared new-operator prior; separate local prefix distribution"
+  },
+  "rapfi_target_proposal": {
+    "credits": {
+      "ALWAYS": {
+        "families": 12,
+        "mass": 0.6208357078509378,
+        "mean": -0.01141675767424559
+      },
+      "LEARN": {
+        "families": 12,
+        "mass": 1.0298298308646503,
+        "mean": 0.030756773035516993
+      },
+      "STOP": {
+        "families": 12,
+        "mass": 1.1136105855458054,
+        "mean": -0.019340015361271404
+      }
+    },
+    "evidence": "98:rapfi_target_oof:0b69b8c2f6938fbc299c566f38b82bf5b7b7ed55f35812088dea17c48a66aa19",
+    "probabilities": {
+      "ALWAYS": 0.2245925081080036,
+      "LEARN": 0.37254955169857273,
+      "STOP": 0.4028579401934237
+    },
+    "scope": "new targeted computation options, prior mapping broad STOP64/BUY96; not pooled with cap extension"
   },
   "scope": "proposal association only; historical94 mapping HURDLE<-WITNESS, ALL/SHORT neutral MEAN-scale prior; no causal effect claim"
 }
