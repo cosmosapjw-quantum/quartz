@@ -1,0 +1,15 @@
+
+thread 'main' (1261049) panicked at src/bin/quartz_multigame_decomp.rs:71:2:
+assertion failed: matches!(mode,"none"|"paired"|"direct")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin99_resident_20261130/test99.py", line 23, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin99_resident_20261130/test99.py", line 10, in main
+    r=q.query(j['h'],None,32,True,'generic',False,j['seed'],'inc')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin98_target_20261130/multi98.py", line 45, in query
+    if not line:raise RuntimeError(f'Quartz EOF {self.p.poll()} lane={self.lane}')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Quartz EOF None lane=hex_rollout

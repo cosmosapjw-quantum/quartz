@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin99_resident_20261130/test99.py", line 23, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin99_resident_20261130/test99.py", line 19, in main
+    r=s.request(q);assert 'error' not in r,r
+                          ^^^^^^^^^^^^^^^^
+AssertionError: {'error': 'unknown field `target99`, expected one of `cmd`, `history`, `cap`, `horizons`, `lock`, `seed`, `trace`, `pre_gate84`, `budget88`, `post93`, `probe94`, `target98`, `target98_direct` at line 1 column 164', 'transport_ns': 83465, 'cpu_ns': [38292, 0]}
