@@ -1,0 +1,181 @@
+{
+  "counts": {
+    "calls": 906,
+    "queries": 1158,
+    "warmup_calls": 6,
+    "warmup_queries": 6
+  },
+  "plan": "fc408071855d6baa4792508b4de7b84b621b643bb6283787ab9705d73e025639",
+  "raw": "555901761c632bcfeee80a68c5bd10c1a8874276bcbb7fb7d63b3bc89f7da07c",
+  "scope": "descriptive serial paired timing; includes IPC and Python evaluator, excludes offline audit; host not reserved; selected roots balanced not game distribution",
+  "summary": {
+    "M3:all": {
+      "arms": {
+        "native": {
+          "cpu_ns": 1548004.3958333333,
+          "median_cpu_ns": 828664.0,
+          "median_wall_ns": 810261.0,
+          "p95_cpu_ns": 5239433.25,
+          "p95_wall_ns": 5175649.149999999,
+          "request_bytes": 824.4583333333334,
+          "wall_ns": 1525409.84375,
+          "wire_bytes": 2773.0416666666665
+        },
+        "reference": {
+          "cpu_ns": 2182782.215277778,
+          "median_cpu_ns": 1130129.0,
+          "median_wall_ns": 1082737.5,
+          "p95_cpu_ns": 7697998.85,
+          "p95_wall_ns": 7476109.749999999,
+          "request_bytes": 776.125,
+          "wall_ns": 2125588.8958333335,
+          "wire_bytes": 7544.857638888889
+        }
+      },
+      "cpu_ratio": 0.7091886606911612,
+      "pairs": 288,
+      "wall_ratio": 0.7176410484361162,
+      "wire_ratio": 0.36754062162464407
+    },
+    "M3:paid": {
+      "arms": {
+        "native": {
+          "cpu_ns": 3021268.8194444445,
+          "median_cpu_ns": 2806912.0,
+          "median_wall_ns": 2771107.0,
+          "p95_cpu_ns": 5447713.0,
+          "p95_wall_ns": 5399173.899999999,
+          "request_bytes": 1412.7083333333333,
+          "wall_ns": 2978321.1180555555,
+          "wire_bytes": 5103.041666666667
+        },
+        "reference": {
+          "cpu_ns": 4285889.6875,
+          "median_cpu_ns": 3764725.5,
+          "median_wall_ns": 3667867.0,
+          "p95_cpu_ns": 8318886.05,
+          "p95_wall_ns": 8136748.7,
+          "request_bytes": 1391.7083333333333,
+          "wall_ns": 4174850.2430555555,
+          "wire_bytes": 14476.805555555555
+        }
+      },
+      "cpu_ratio": 0.7049338736496457,
+      "pairs": 144,
+      "wall_ratio": 0.7133959171373138,
+      "wire_ratio": 0.3524977694204331
+    },
+    "M3:proof": {
+      "arms": {
+        "native": {
+          "cpu_ns": 74739.97222222222,
+          "median_cpu_ns": 69320.0,
+          "median_wall_ns": 66576.0,
+          "p95_cpu_ns": 125221.39999999998,
+          "p95_wall_ns": 122831.4,
+          "request_bytes": 236.20833333333334,
+          "wall_ns": 72498.56944444444,
+          "wire_bytes": 443.0416666666667
+        },
+        "reference": {
+          "cpu_ns": 79674.74305555556,
+          "median_cpu_ns": 72856.5,
+          "median_wall_ns": 70383.5,
+          "p95_cpu_ns": 123426.54999999999,
+          "p95_wall_ns": 117982.7,
+          "request_bytes": 160.54166666666666,
+          "wall_ns": 76327.54861111111,
+          "wire_bytes": 612.9097222222222
+        }
+      },
+      "cpu_ratio": 0.938063548822587,
+      "pairs": 144,
+      "wall_ratio": 0.9498348992422733,
+      "wire_ratio": 0.72284979435525
+    },
+    "O02:all": {
+      "arms": {
+        "native": {
+          "cpu_ns": 2708144.8958333335,
+          "median_cpu_ns": 783821.5,
+          "median_wall_ns": 765205.5,
+          "p95_cpu_ns": 14488008.199999997,
+          "p95_wall_ns": 14301569.199999997,
+          "request_bytes": 1217.8645833333333,
+          "wall_ns": 2669376.0416666665,
+          "wire_bytes": 4550.434027777777
+        },
+        "reference": {
+          "cpu_ns": 3537614.9930555555,
+          "median_cpu_ns": 1144325.0,
+          "median_wall_ns": 1100626.5,
+          "p95_cpu_ns": 17975702.099999994,
+          "p95_wall_ns": 17847242.149999987,
+          "request_bytes": 1174.5625,
+          "wall_ns": 3464335.4375,
+          "wire_bytes": 10355.805555555555
+        }
+      },
+      "cpu_ratio": 0.7655284425098557,
+      "pairs": 288,
+      "wall_ratio": 0.7705304783052396,
+      "wire_ratio": 0.4394089869075049
+    },
+    "O02:paid": {
+      "arms": {
+        "native": {
+          "cpu_ns": 5341045.652777778,
+          "median_cpu_ns": 2986860.5,
+          "median_wall_ns": 2943374.0,
+          "p95_cpu_ns": 15485881.899999999,
+          "p95_wall_ns": 15313547.149999999,
+          "request_bytes": 2198.8125,
+          "wall_ns": 5266124.881944444,
+          "wire_bytes": 8657.180555555555
+        },
+        "reference": {
+          "cpu_ns": 6996065.347222222,
+          "median_cpu_ns": 4106469.5,
+          "median_wall_ns": 4001524.5,
+          "p95_cpu_ns": 18737453.25,
+          "p95_wall_ns": 18406897.7,
+          "request_bytes": 2187.875,
+          "wall_ns": 6852750.5625,
+          "wire_bytes": 20121.666666666668
+        }
+      },
+      "cpu_ratio": 0.7634356438506442,
+      "pairs": 144,
+      "wall_ratio": 0.7684687825589368,
+      "wire_ratio": 0.4302417239570391
+    },
+    "O02:proof": {
+      "arms": {
+        "native": {
+          "cpu_ns": 75244.13888888889,
+          "median_cpu_ns": 70862.5,
+          "median_wall_ns": 67773.0,
+          "p95_cpu_ns": 111588.84999999999,
+          "p95_wall_ns": 107350.5,
+          "request_bytes": 236.91666666666666,
+          "wall_ns": 72627.20138888889,
+          "wire_bytes": 443.6875
+        },
+        "reference": {
+          "cpu_ns": 79164.63888888889,
+          "median_cpu_ns": 74920.0,
+          "median_wall_ns": 72002.0,
+          "p95_cpu_ns": 113418.2,
+          "p95_wall_ns": 109361.04999999999,
+          "request_bytes": 161.25,
+          "wall_ns": 75920.3125,
+          "wire_bytes": 589.9444444444445
+        }
+      },
+      "cpu_ratio": 0.950476626243409,
+      "pairs": 144,
+      "wall_ratio": 0.9566241101666816,
+      "wire_ratio": 0.7520835295225539
+    }
+  }
+}
