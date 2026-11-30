@@ -1,0 +1,2 @@
+# C07RF
+Rapfi post64 fixed-reference training and calibration complete, 22 TRAIN and16 CAL actual matched post64 pairs, no payoff improvements for extension in either split. TRAIN24 and CAL16 unique forced continuations. POST_ALWAYS mean incremental signed total actor costs40.4545/28.75 respectively; POST_LEARN buys0, Q64 selected. Freeze model and same NNUE B128 arena plan prior to independent games. No claim of staged vs fixed96 identity.
