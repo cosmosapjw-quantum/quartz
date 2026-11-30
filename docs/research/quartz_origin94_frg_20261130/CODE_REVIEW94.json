@@ -1,0 +1,134 @@
+{
+  "schema": "origin94-independent-C9-review/v1",
+  "reviewer_task": "/root/review94",
+  "stage": "C9",
+  "verdict": "Caution",
+  "research_closeout_gate": "PASS_SCOPED",
+  "scope": "frozen NN model/callback; opt-in Rapfi first-probe production diff; accounting/provenance; inactive corrected successor",
+  "implementation_review_previously_unseen": true,
+  "review_passes": 1,
+  "recursive_delegation": false,
+  "scientific_source_mutations": false,
+  "repository_review_artifact_writes": 6,
+  "game_runs_by_reviewer": 0,
+  "findings": [
+    {
+      "id": "C9-01",
+      "severity": "P2",
+      "object": "rapfi94.execute request history",
+      "classification": "derived_metadata_provenance_error",
+      "status": "closed_for_historical_evidence_and_successor_ownership_fix",
+      "affected_rows": 9226,
+      "checked_rows": 9340,
+      "repair": "Independent trajectory/native receipt reconstruction with exact alias validation; raw unchanged; inactive successor owns history by copy",
+      "executed_source": "e48f8cdc40fa7d5a55da2a0c2705e329a3f617a83afe126d0cc4baa825f5bb80",
+      "successor_source": "4117315cfcc58f98be4745d9095b0747b05f5a0b427b1c175da438b4d7ea6760",
+      "successor_test_scope": "8 implementer targeted mocked-transport/activation checks inspected; no game or NNUE run"
+    },
+    {
+      "id": "C9-02",
+      "severity": "P2",
+      "object": "rapfi_audit94 repeated partial proof equality",
+      "classification": "auditor_semantic_identity_error",
+      "status": "closed",
+      "repair": "Omit measured wall_ns only; preserve semantic fields; first-occurrence proof replay and repeated semantic equality",
+      "final_auditor": "533eafc015c1907c430728324b32066450e3ad541a773851886a417ecaa31c93"
+    },
+    {
+      "id": "C9-03",
+      "severity": "execution_environment",
+      "object": "audit94 git source readback",
+      "classification": "auditor_working_directory_error",
+      "status": "closed",
+      "repair": "git -C ROOT show; no runner/data/model change",
+      "record": "AUDIT94_CWD_REPAIR.json"
+    }
+  ],
+  "remaining_material_blockers": [],
+  "independent_checks": {
+    "artifact_optimizer_selection_checks": 15,
+    "result": "C9_CHECKS94.json",
+    "pair_result": "C9_PAIR_CHECKS94.json",
+    "pair_command_exit": 0,
+    "counts": {
+      "NN_ARENA_paired_games": 4608,
+      "NN_ARENA_rows": 21933,
+      "NN_CAL_paired_games": 1152,
+      "NN_CAL_rows": 5488,
+      "Rapfi_paired_games": 288,
+      "Rapfi_probe_decisions_replayed": 1468,
+      "Rapfi_rows": 8016
+    },
+    "feature_decoder_reused": "frozen rapfi94.x; model mean arithmetic independently evaluated"
+  },
+  "empirical": {
+    "small_nn": {
+      "selected": "COMPACT_GEOM",
+      "fresh_families": 76,
+      "excluded_prior": 5457,
+      "cal_games": 1152,
+      "cal_calls": 38998,
+      "cal_eligible_frg_stops": 0,
+      "arena_games": 4608,
+      "arena_calls": 152934,
+      "arena_eligible_stops_per_candidate": 3,
+      "operator_improvement": "not_demonstrated"
+    },
+    "rapfi": {
+      "selected": "Q64",
+      "audit_rows": 9340,
+      "audit_terminal_games": 328,
+      "audit_nnue_calls": 646805,
+      "arena_games": 288,
+      "arena_nnue_calls": 543861,
+      "train_pairs": 22,
+      "train_changed": 1,
+      "cal_pairs": 16,
+      "cal_changed": 1,
+      "probe_learn_score_delta": 0.03125,
+      "probe_learn_score_ci": [
+        -0.04166666666666663,
+        0.10416666666666669
+      ],
+      "probe_learn_signed_net_delta": -0.6182083333333334,
+      "probe_learn_signed_net_ci": [
+        -1.2425937500000002,
+        -0.14733125000000002
+      ],
+      "Q64_vs_Q96_nn_per_move_saving": 0.343850566992007,
+      "Q64_vs_Q96_saving_ci": [
+        0.2818003371198854,
+        0.3913900536955228
+      ],
+      "scope": "marginal exploratory family-bootstrap intervals; no simultaneous or original P2 certificate"
+    },
+    "P2": "unresolved; original A1/NI criterion not established",
+    "new_policy_promotion": false
+  },
+  "audit_hashes": {
+    "AUDIT94.json": "f53e9197b62081f232ed10f84e0e17da60a882cbadf4b3da2712c11b07e1fe4b",
+    "RAPFI_AUDIT94.json": "a619c1a5d7b467ef7efa87783e52b44684f65ffb0b6b4970a4e644f5ebe3699f",
+    "AUDIT94_CWD_REPAIR.json": "eafd8a57be03d5b1ab0a3c4a885f66fb19ef02199848761e63843844fb47958c"
+  },
+  "identity": {
+    "base": "b88f087ec5c432013ddb5bfbf316dea31a96ed14",
+    "NN_candidates": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
+    "NN_selected_model": "9bcd32daea9d26d5d05d0b86fbc46c607a324302ff4d851bf1d82829dd0978ba",
+    "NN_binary": "451900233f31b936ea6b73aed2a78d96d87a2ae271f83160a5aec9fd92406bdd",
+    "Rapfi_model": "5562d8fc15fab45b2d9d3cab03ed13d244ee8010759f797f159aaf56665da637",
+    "Rapfi_binary": "3732ced263c7afc24853bf93102fd1ee1ea2e9e9c7c43243cb24b5dc59bf4927"
+  },
+  "skill_context_used": [
+    "PhysMath Research Loop 1.3.0 CODING_LOOP C9",
+    "POLICY_INTEGRATION",
+    "SUBAGENT_MODE",
+    "Keystone change-review",
+    "Keystone review/checkpoint references"
+  ],
+  "checkpoint": {
+    "next_owner": "/root",
+    "next_stage": "C10",
+    "action": "integrate C9 and close cycle; preserve failed comparisons and source identities",
+    "new_campaign_required": false
+  }
+}

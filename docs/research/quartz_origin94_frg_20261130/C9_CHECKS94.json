@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "locked_files": 11,
+      "name": "candidate_and_execution_freeze",
+      "passed": true
+    },
+    {
+      "name": "frozen_NN_binary",
+      "passed": true,
+      "sha256": "451900233f31b936ea6b73aed2a78d96d87a2ae271f83160a5aec9fd92406bdd"
+    },
+    {
+      "bank": {
+        "CORE": 1239,
+        "DIAG_LCB": 1415,
+        "ENTROPIC": 1414,
+        "FISH": 1979,
+        "INTERACTION": 1601,
+        "LOCAL": 1213,
+        "MEAN": 1191,
+        "NET_LCB": 1415,
+        "TRANSFER": 3709,
+        "WITNESS": 1208
+      },
+      "name": "actual_mutation_bank_total",
+      "passed": true
+    },
+    {
+      "name": "bank_probabilities_match_consumed_multiplicity",
+      "passed": true
+    },
+    {
+      "name": "weight_update_uses_actual_association",
+      "passed": true
+    },
+    {
+      "name": "common_witness_across_stages_F04",
+      "passed": true
+    },
+    {
+      "mask": 213,
+      "name": "stored_deterministic_optimum_F04",
+      "objective": 0.0964347064198963,
+      "passed": true,
+      "policies": 256,
+      "vertices": 33
+    },
+    {
+      "name": "common_witness_across_stages_FX1",
+      "passed": true
+    },
+    {
+      "mask": 65,
+      "name": "stored_deterministic_optimum_FX1",
+      "objective": 0.10692059852930125,
+      "passed": true,
+      "policies": 256,
+      "vertices": 33
+    },
+    {
+      "checkpoints": [
+        "101",
+        "211",
+        "41"
+      ],
+      "name": "all_checkpoint_assets_unchanged",
+      "passed": true
+    },
+    {
+      "counts": {
+        "ARENA": 48,
+        "CAL": 12,
+        "TRAIN": 16
+      },
+      "name": "planned_fresh_split_sizes",
+      "passed": true
+    },
+    {
+      "name": "strict_CAL_selection_from_integer_totals",
+      "passed": true,
+      "selected": "COMPACT_GEOM",
+      "valid_candidates": []
+    },
+    {
+      "name": "Rapfi_executed_code_and_assets",
+      "passed": true
+    },
+    {
+      "name": "Rapfi_TRAIN_CAL_model_binding",
+      "passed": true
+    },
+    {
+      "name": "Rapfi_CAL_selection",
+      "passed": true,
+      "selected": "Q64",
+      "valid_candidates": []
+    }
+  ],
+  "evidence_scope": "read-only independent artifact/optimizer/selection checks; no games or model refits",
+  "hashes": {
+    "CANDIDATES94.json": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
+    "FREEZE94.json": "620587c84417158344026e3a35f273f4526251bccd389966228c3d2b5d0c7595",
+    "MODEL94.json": "9bcd32daea9d26d5d05d0b86fbc46c607a324302ff4d851bf1d82829dd0978ba",
+    "RAPFI_MODEL94.json": "5562d8fc15fab45b2d9d3cab03ed13d244ee8010759f797f159aaf56665da637",
+    "common94.py": "dcd4ab1b6473f4496bfde14510b6121667b0f279c5298654ae0fcb1e35f6a3eb",
+    "fit94.py": "82e4b1c86138d9082b1e69841d26ad797fa95b1f41c8a9d02257c2e6fc3f7b42",
+    "policy94.py": "735f8fb28d86ed10269f4e6f82a8569c57656940b69b9d6b129739af40afd5ad",
+    "rapfi94.py": "e48f8cdc40fa7d5a55da2a0c2705e329a3f617a83afe126d0cc4baa825f5bb80",
+    "rapfi_audit94.py": "533eafc015c1907c430728324b32066450e3ad541a773851886a417ecaa31c93"
+  },
+  "head": "0cef54edcc8180ef6ac9cb7471985e6fb6118dfe",
+  "schema": "origin94-independent-C9-checks/v1",
+  "tool_process_pid": 456551,
+  "actual_execution": "process finished successfully; all 15 assertions reached"
+}

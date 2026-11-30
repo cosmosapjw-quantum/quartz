@@ -1,0 +1,30 @@
+{
+  "NN_ARENA": {
+    "episodes": 288,
+    "exact_pair_identity": true
+  },
+  "NN_CAL": {
+    "episodes": 72,
+    "exact_pair_identity": true
+  },
+  "Rapfi_ARENA": {
+    "episodes": 48,
+    "exact_pair_identity": true,
+    "feature_decoder": "frozen rapfi94.x reused; model arithmetic independently evaluated",
+    "score_means_recomputed_without_predict": true
+  },
+  "counts": {
+    "NN_ARENA_paired_games": 4608,
+    "NN_ARENA_rows": 21933,
+    "NN_CAL_paired_games": 1152,
+    "NN_CAL_rows": 5488,
+    "Rapfi_paired_games": 288,
+    "Rapfi_probe_decisions_replayed": 1468,
+    "Rapfi_rows": 8016
+  },
+  "scope": "cross-arm episode identity, trajectory, role, model-choice and frozen source inspection only; does not repeat terminal proof or bootstrap",
+  "schema": "origin94-independent-C9-pair-checks/v1",
+  "actual_exit_code": 0,
+  "remote_pid": 463920,
+  "runtime_seconds": 8.15
+}
