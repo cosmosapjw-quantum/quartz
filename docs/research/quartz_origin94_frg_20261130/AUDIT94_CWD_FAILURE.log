@@ -1,0 +1,14 @@
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin94_frg_20261130/audit94.py", line 107, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin94_frg_20261130/audit94.py", line 101, in main
+    assert subprocess.check_output(['git','show',rec['head']+':'+str((D/file).relative_to(ROOT))])==(D/file).read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'c7bda58638bf63c84d292568f83f8f25655e2a20:docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json']' returned non-zero exit status 128.

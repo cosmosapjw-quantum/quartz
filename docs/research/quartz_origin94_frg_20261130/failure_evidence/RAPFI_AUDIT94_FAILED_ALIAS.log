@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin94_frg_20261130/rapfi_audit94.py", line 86, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin94_frg_20261130/rapfi_audit94.py", line 51, in main
+    for r in ep['screen']:auditrow(r,h,j);h.append(r['move'])
+                          ^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129/docs/research/quartz_origin94_frg_20261130/rapfi_audit94.py", line 16, in auditrow
+    assert r['request']['history']==h and r['receipt']['history']==h and r['request']['seed']==e.seed(j,len(h))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

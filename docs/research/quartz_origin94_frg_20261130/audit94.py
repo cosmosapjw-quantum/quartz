@@ -98,7 +98,7 @@ def main():
  fresh=[family(j['opening']) for j in p['jobs']];assert len(fresh)==len(set(fresh))==76 and not set(fresh)&prior and len(prior)==p['prior_families']
  for stage,file in [('C06','CANDIDATES94.json'),('C07F','MODEL94.json')]:
   rec=next(r for r in map(json.loads,(Path.home()/'Dropbox/personal_projects/quartz_origin94_frg_backups/STAGE_RECEIPTS.jsonl').read_text().splitlines()) if r['stage']==stage)
-  assert subprocess.check_output(['git','show',rec['head']+':'+str((D/file).relative_to(ROOT))])==(D/file).read_bytes()
+  assert subprocess.check_output(['git','-C',str(ROOT),'show',rec['head']+':'+str((D/file).relative_to(ROOT))])==(D/file).read_bytes()
  z=dict(overlap=dict(prior=len(prior),fresh=len(fresh),overlap=0),datasets={},arenas={})
  for sp in ('HIST','TRAIN'):z['datasets'][sp]=dataset(sp,ctx);print('DATA94',sp,z['datasets'][sp]['counts'],flush=True)
  for sp in ('CAL','ARENA'):z['arenas'][sp]=arena(sp,ctx,m);print('ARENA94',sp,z['arenas'][sp]['counts'],z['arenas'][sp]['retention'],flush=True)

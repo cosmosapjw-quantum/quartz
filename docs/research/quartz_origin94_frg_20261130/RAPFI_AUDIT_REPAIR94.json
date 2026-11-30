@@ -1,0 +1,36 @@
+{
+  "classification": "auditor implementation error: timing metadata compared as scientific payload",
+  "observed": "same actual TRAIN reached-state partial proof differs at wall_ns and cold.wall_ns; original equality false, corrected semantic equality true",
+  "old_auditor_sha256": "2b911e7275bf3ed9ed960d05270979797f766337ec798cf097220416c80fbde9",
+  "new_auditor_sha256": "166bc548a0563e7d59c711cc9a64e7e58328c0cd9f72f692bd7b117ea69681c1",
+  "original_preserved": "/home/cosmosapjw/quantum/research/quartz_origin94_frg_run_20261130/rapfi_audit94_pre_timing.py",
+  "projection": "recursively omit only measured wall_ns, retain all other bounds/cert/cold/exact fields",
+  "phase": "auditor-only after data collection started; scientific runner, model and native binary unchanged",
+  "runner": "e48f8cdc40fa7d5a55da2a0c2705e329a3f617a83afe126d0cc4baa825f5bb80",
+  "model": "5562d8fc15fab45b2d9d3cab03ed13d244ee8010759f797f159aaf56665da637",
+  "binary": "3732ced263c7afc24853bf93102fd1ee1ea2e9e9c7c43243cb24b5dc59bf4927",
+  "arena_rerun": false,
+  "history_alias_repair": {
+    "old_auditor_sha256": "166bc548a0563e7d59c711cc9a64e7e58328c0cd9f72f692bd7b117ea69681c1",
+    "new_auditor_sha256": "533eafc015c1907c430728324b32066450e3ad541a773851886a417ecaa31c93",
+    "full_relation_evidence": "RAPFI_ALIAS94.json",
+    "alias_counts": {
+      "ARENA_aliased": 8016,
+      "ARENA_rows": 8016,
+      "CAL_CONT_aliased": 363,
+      "CAL_CONT_rows": 363,
+      "CAL_PAIR_rows": 32,
+      "CAL_SCREEN_aliased": 8,
+      "CAL_SCREEN_rows": 24,
+      "TRAIN_CONT_aliased": 822,
+      "TRAIN_CONT_rows": 822,
+      "TRAIN_PAIR_rows": 44,
+      "TRAIN_SCREEN_aliased": 17,
+      "TRAIN_SCREEN_rows": 39,
+      "aliased_rows": 9226,
+      "rows": 9340
+    },
+    "status": "raw retained, original request recovered from checked trajectory/native receipt, derived alias explicitly validated",
+    "future_runtime_fix": "copy history when constructing request; frozen executed runner retained until parent review"
+  }
+}

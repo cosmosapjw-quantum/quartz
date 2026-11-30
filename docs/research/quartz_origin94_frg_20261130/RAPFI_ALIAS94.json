@@ -1,0 +1,52 @@
+{
+  "binary": "3732ced263c7afc24853bf93102fd1ee1ea2e9e9c7c43243cb24b5dc59bf4927",
+  "counts": {
+    "ARENA_aliased": 8016,
+    "ARENA_rows": 8016,
+    "CAL_CONT_aliased": 363,
+    "CAL_CONT_rows": 363,
+    "CAL_PAIR_rows": 32,
+    "CAL_SCREEN_aliased": 8,
+    "CAL_SCREEN_rows": 24,
+    "TRAIN_CONT_aliased": 822,
+    "TRAIN_CONT_rows": 822,
+    "TRAIN_PAIR_rows": 44,
+    "TRAIN_SCREEN_aliased": 17,
+    "TRAIN_SCREEN_rows": 39,
+    "aliased_rows": 9226,
+    "rows": 9340
+  },
+  "derived_metadata_defect": "request.history aliases final mutable game/screen history; all rows verified against exact eventual alias target",
+  "model": "5562d8fc15fab45b2d9d3cab03ed13d244ee8010759f797f159aaf56665da637",
+  "raw": [
+    {
+      "file": "RAPFI_TRAIN_0.jsonl.gz",
+      "sha256": "2071cd7cc0ba0cdf6a383b0555afa8aedb94f2dfca8e5cc0ab4b7d5ad5979059"
+    },
+    {
+      "file": "RAPFI_TRAIN_1.jsonl.gz",
+      "sha256": "2bf62821dfa54990c5a675177c2b133d3150e785295a4b8fb54d33504475d761"
+    },
+    {
+      "file": "RAPFI_CAL_0.jsonl.gz",
+      "sha256": "f1017c2bf99a800ba8abe87d33a03aa28c6410d87481ccf6a6e1adc08284b4f7"
+    },
+    {
+      "file": "RAPFI_CAL_1.jsonl.gz",
+      "sha256": "8ad994296e2bd1057f6a38c56a2c56e3a16695bf0f1531e68c0119cf69a80b6b"
+    },
+    {
+      "file": "RAPFI_ARENA_0.jsonl.gz",
+      "sha256": "3d9b0882f5346d21b7ed88f60aa56d96413360ec54eff852e8e2d6d90a86542c"
+    },
+    {
+      "file": "RAPFI_ARENA_1.jsonl.gz",
+      "sha256": "8c9addfa63caf422d7965b833aae52ab0d4f5c1707796336f3cb8341191ae8f8"
+    }
+  ],
+  "raw_unchanged": true,
+  "repair": "auditor uses independent trajectory prefix to reconstruct request.history and verifies native receipt, preserves raw files",
+  "runner": "e48f8cdc40fa7d5a55da2a0c2705e329a3f617a83afe126d0cc4baa825f5bb80",
+  "scientific_authority": "native receipt.history exactly equals independently reconstructed trajectory prefix; native seed/cap/locked/NN receipt also checked",
+  "status": "pass_scoped"
+}

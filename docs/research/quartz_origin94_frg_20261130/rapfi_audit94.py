@@ -12,19 +12,25 @@ def main():
  assert all(e.family(j['opening'])==j['family'] for j in p['jobs'])
  from audit_rapfi83 import a as proofaudit
  proofs={};counts=C.Counter();records={};used=[]
+ def proof_content(z):
+  if isinstance(z,dict):return {k:proof_content(v) for k,v in z.items() if k!="wall_ns"}
+  if isinstance(z,list):return [proof_content(v) for v in z]
+  return z
  def auditrow(r,h,j):
-  assert r['request']['history']==h and r['receipt']['history']==h and r['request']['seed']==e.seed(j,len(h))
-  verify(r['receipt'],r['request']);a=r['receipt'];assert r['nn']==a['NN_calls'] and r['move']==a['best']
+  assert r['receipt']['history']==h and r['request']['history'][:len(h)]==h and r['request']['seed']==e.seed(j,len(h))
+  counts['request_history_aliases']+=int(r['request']['history']!=h)
+  verify(r['receipt'],dict(r['request'],history=h.copy()));a=r['receipt'];assert r['nn']==a['NN_calls'] and r['move']==a['best']
   assert min(r[k] for k in ('cpu_ns','wall_ns','audit_cpu_ns','audit_wall_ns'))>=0
   if a.get('partial') is not None:
    key=tuple(h)
    if key not in proofs:proofs[key]=(proofaudit.replay_proof(h,15,a['partial']),a['partial'])
-   bd,part=proofs[key];assert part==a['partial']
+   bd,part=proofs[key];assert proof_content(part)==proof_content(a['partial'])
    if a['NN_calls']>0:assert r['move']==proofaudit.v.changed(a['original_move'],e.votes(a['result']),bd,15)
   counts['checked_rows']+=1;counts['nn']+=r['nn']
  def rows(g,opening,j):
   h=opening.copy()
   for r in g['rows']:
+   assert r['request']['history']==g['history'] # frozen executed runner aliases final history; native receipt remains authoritative
    assert e.replay(h,'freestyle')[2] is None and r['move'] not in h
    assert r['ply']==len(h) and r['player']==e.replay(h,'freestyle')[1]
    auditrow(r,h,j);h.append(r['move'])
@@ -48,10 +54,15 @@ def main():
     assert all(ep['Q64'][k]==ep['PROBE_LOW'][k] for k in ('history','winner','score2','nn'))
    else:
     j=ep['job'];assert j in p['jobs'] and j['split']==sp;h=j['opening'].copy()
-    for r in ep['screen']:auditrow(r,h,j);h.append(r['move'])
+    target=ep['pair']['history'] if ep['pair'] else h+[r['move'] for r in ep['screen']]
+    for r in ep['screen']:
+     assert r['request']['history']==target
+     auditrow(r,h,j);h.append(r['move'])
     z=ep['pair']
     if z:
-     for k in ('lo','hi'):auditrow(z[k],z['history'],j)
+     for k in ('lo','hi'):
+      assert z[k]['request']['history']==z['history']
+      auditrow(z[k],z['history'],j)
      a,b=z['lo'],z['hi'];assert a['probe94']['prefix']==b['probe94']['prefix'] and z['features']==x(a['probe94']['prefix'])
      c0,c1=z['cont0'],z['cont1'];w0=rows(c0,z['history']+[a['move']],j)
      if not z['same']:w1=rows(c1,z['history']+[b['move']],j)
