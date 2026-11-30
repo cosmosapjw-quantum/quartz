@@ -13,7 +13,7 @@ import sympy as s
 from scipy.integrate import quad
 
 ROOT = Path(__file__).resolve().parent
-KERNEL = ROOT.parent / 'theory/theory94_kernel.py'
+KERNEL = ROOT / 'theory94_kernel.py'
 spec = importlib.util.spec_from_file_location('reviewed_kernel94', KERNEL)
 k = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = k

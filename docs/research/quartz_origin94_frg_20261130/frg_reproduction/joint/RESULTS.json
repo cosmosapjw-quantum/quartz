@@ -1,0 +1,190 @@
+{
+  "status": "exact_finite_assertions_verified",
+  "assertion_count": 35,
+  "records": [
+    {
+      "name": "common_law_primal_vertex_solution",
+      "passed": true,
+      "actual": "[Matrix([\n[   1],\n[   1],\n[1/10]]), Matrix([\n[   1],\n[   1],\n[1/10]]), Matrix([\n[   1],\n[   1],\n[1/10]]), Matrix([\n[   1],\n[   1],\n[1/10]])]"
+    },
+    {
+      "name": "common_law_primal_witness",
+      "passed": true,
+      "actual": "Matrix([[1/10], [1/10]])"
+    },
+    {
+      "name": "common_law_dual_certificate",
+      "passed": true,
+      "actual": "Matrix([[1/20, 1/20]])"
+    },
+    {
+      "name": "primal_dual_equality",
+      "passed": true,
+      "actual": "(1/10, 1/10)"
+    },
+    {
+      "name": "rectangular_enlargement_zero",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "ghost_row_not_common_law",
+      "passed": true,
+      "actual": "Matrix([[q/5 - 1/20, 3/20 - q/5]])"
+    },
+    {
+      "name": "law_refinement_improves_value",
+      "passed": true,
+      "actual": "3/20"
+    },
+    {
+      "name": "disabled_second_retention_changes_feasible_class",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "randomized_class_can_strictly_improve",
+      "passed": true,
+      "actual": "(7/12, 1/2, [Matrix([\n[   1],\n[ 5/6],\n[7/12]])])"
+    },
+    {
+      "name": "terminal_reward_means_have_binary_witness",
+      "passed": true,
+      "actual": "{'0': 1/2, '1/10': 11/20, '-9/10': 1/20}"
+    },
+    {
+      "name": "candidate_actual_utility_difference",
+      "passed": true,
+      "actual": "-9/10"
+    },
+    {
+      "name": "reference_occupancy_surrogate",
+      "passed": true,
+      "actual": "1/5"
+    },
+    {
+      "name": "candidate_occupancy_exact_identity",
+      "passed": true,
+      "actual": "(1/10, -1)"
+    },
+    {
+      "name": "normalized_occupancy_tv",
+      "passed": true,
+      "actual": "1/2"
+    },
+    {
+      "name": "occupancy_observable_span",
+      "passed": true,
+      "actual": "11/10"
+    },
+    {
+      "name": "occupancy_bound_attains_equality",
+      "passed": true,
+      "actual": "11/10"
+    },
+    {
+      "name": "absolute_continuity_fails_at_new_state",
+      "passed": true,
+      "actual": "(Matrix([\n[1/2],\n[1/2],\n[  0]]), Matrix([\n[1/2],\n[  0],\n[1/2]]))"
+    },
+    {
+      "name": "sunk_cost_cancels_in_recommendation",
+      "passed": true,
+      "actual": "26/25"
+    },
+    {
+      "name": "signed_future_cost_difference_allowed",
+      "passed": true,
+      "actual": "-4"
+    },
+    {
+      "name": "same_action_positive_probe_cost_is_not_zero",
+      "passed": true,
+      "actual": "-1/25"
+    },
+    {
+      "name": "joint_payoff_cost_variance_identity",
+      "passed": true,
+      "actual": "(1/4, 1/4, 2)"
+    },
+    {
+      "name": "diagonalizing_cost_covariance_changes_variance",
+      "passed": true,
+      "actual": "5/4"
+    },
+    {
+      "name": "all_stream_time_union_allocation",
+      "passed": true,
+      "actual": "alpha"
+    },
+    {
+      "name": "hoeffding_radius_matches_allocation",
+      "passed": true,
+      "actual": "6*alpha/(pi**2*M*n**2)"
+    },
+    {
+      "name": "deterministic_two_R_cap",
+      "passed": true,
+      "actual": "6"
+    },
+    {
+      "name": "paired_game_bound_sharp",
+      "passed": true,
+      "actual": "(-2, 1, 3)"
+    },
+    {
+      "name": "fidelity_bias_expanded_interval",
+      "passed": true,
+      "actual": "(1/20, 7/20)"
+    },
+    {
+      "name": "past_interval_intersection_nested",
+      "passed": true,
+      "actual": "(1/5, 3/10)"
+    },
+    {
+      "name": "common_target_in_nested_intersection",
+      "passed": true,
+      "actual": "1/4"
+    },
+    {
+      "name": "persistent_bias_nonzero_width_at_zero_noise",
+      "passed": true,
+      "actual": "1/10"
+    },
+    {
+      "name": "empty_intersection_detected",
+      "passed": true,
+      "actual": "(2/5, 3/10)"
+    },
+    {
+      "name": "boundary_gap_is_not_strict_certificate",
+      "passed": true,
+      "actual": "(3/5, 3/5)"
+    },
+    {
+      "name": "boundary_can_realize_true_tie",
+      "passed": true,
+      "actual": "[3/5, 3/5]"
+    },
+    {
+      "name": "strict_gap_certifies_interval_order",
+      "passed": true,
+      "actual": "([7/10, 1/2], [9/100, 9/100])"
+    },
+    {
+      "name": "numeric_gap_does_not_restore_enabledness",
+      "passed": true,
+      "actual": "False"
+    }
+  ],
+  "software": {
+    "python": "3.12.3",
+    "sympy": "1.14.0"
+  },
+  "non_claims": [
+    "No confidence coverage simulation or actual Quartz run",
+    "Universal coverage follows the stated martingale proof, not finite checks",
+    "No observed source performance is inferred from fixtures"
+  ]
+}

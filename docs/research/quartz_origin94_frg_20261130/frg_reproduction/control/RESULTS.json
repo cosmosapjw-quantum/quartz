@@ -1,0 +1,399 @@
+{
+  "status": "exact_finite_assertions_verified",
+  "versions": {
+    "python": "3.12.3",
+    "sympy": "1.14.0"
+  },
+  "assertions": 24,
+  "passed": 24,
+  "policy_enumeration_counts": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "records": [
+    {
+      "name": "row_stochasticity",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "controlled_pushforward_identity",
+      "passed": true,
+      "detail": {
+        "pushed_rows": [
+          [
+            "1/4",
+            "3/4"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "hidden_transition_difference_retained",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "exact_quotient_values_h0_to_h4",
+      "passed": true,
+      "detail": {
+        "fine": [
+          [
+            "1/5",
+            "1/5",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "11/20",
+            "11/20",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "51/80",
+            "51/80",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "211/320",
+            "211/320",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "851/1280",
+            "851/1280",
+            "4/5",
+            "4/5"
+          ]
+        ],
+        "coarse": [
+          [
+            "1/5",
+            "4/5"
+          ],
+          [
+            "11/20",
+            "4/5"
+          ],
+          [
+            "51/80",
+            "4/5"
+          ],
+          [
+            "211/320",
+            "4/5"
+          ],
+          [
+            "851/1280",
+            "4/5"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "exact_quotient_action_lift_h0_to_h4",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "hand_values_A_h0_to_h3",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "exhaustive_markov_policy_value_h0",
+      "passed": true,
+      "detail": {
+        "evaluated_policies": 1,
+        "brute": [
+          "1/5",
+          "4/5"
+        ]
+      }
+    },
+    {
+      "name": "exhaustive_markov_policy_value_h1",
+      "passed": true,
+      "detail": {
+        "evaluated_policies": 4,
+        "brute": [
+          "11/20",
+          "4/5"
+        ]
+      }
+    },
+    {
+      "name": "exhaustive_markov_policy_value_h2",
+      "passed": true,
+      "detail": {
+        "evaluated_policies": 16,
+        "brute": [
+          "51/80",
+          "4/5"
+        ]
+      }
+    },
+    {
+      "name": "exhaustive_markov_policy_value_h3",
+      "passed": true,
+      "detail": {
+        "evaluated_policies": 64,
+        "brute": [
+          "211/320",
+          "4/5"
+        ]
+      }
+    },
+    {
+      "name": "approximate_reward_error",
+      "passed": true,
+      "detail": {
+        "value": "1/200"
+      }
+    },
+    {
+      "name": "backward_defect_TV_bound_h1_to_h4",
+      "passed": true,
+      "detail": {
+        "direct_defects": [
+          "159/4000",
+          "367/16000",
+          "1199/64000",
+          "4527/256000"
+        ],
+        "TV_enclosures": [
+          "159/4000",
+          "367/16000",
+          "1199/64000",
+          "4527/256000"
+        ]
+      }
+    },
+    {
+      "name": "approximate_value_transfer_h0_to_h4",
+      "passed": true,
+      "detail": {
+        "E": [
+          "1/200",
+          "179/4000",
+          "1083/16000",
+          "5531/64000",
+          "26651/256000"
+        ],
+        "fine": [
+          [
+            "1/5",
+            "21/100",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "29/50",
+            "503/1000",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "82/125",
+            "5909/10000",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "839/1250",
+            "61727/100000",
+            "4/5",
+            "4/5"
+          ],
+          [
+            "2107/3125",
+            "625181/1000000",
+            "4/5",
+            "4/5"
+          ]
+        ],
+        "coarse": [
+          [
+            "41/200",
+            "4/5"
+          ],
+          [
+            "433/800",
+            "4/5"
+          ],
+          [
+            "2001/3200",
+            "4/5"
+          ],
+          [
+            "8273/12800",
+            "4/5"
+          ],
+          [
+            "33361/51200",
+            "4/5"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "lifted_policy_regret_h1_to_h4",
+      "passed": true,
+      "detail": {
+        "losses": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "cache_cost_changes_buy_stop",
+      "passed": true,
+      "detail": {
+        "hit": "3/4",
+        "miss": "1/2"
+      }
+    },
+    {
+      "name": "future_information_changes_buy_stop",
+      "passed": true,
+      "detail": {
+        "informative": "13/20",
+        "uninformative": "1/2"
+      }
+    },
+    {
+      "name": "retention_enabledness_must_be_preserved",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "source_formula_feature_collision",
+      "passed": true,
+      "detail": {
+        "scope": "formula-level collision; not an observed reachable board pair",
+        "feature": [
+          "1/100",
+          "1/50",
+          "3/100",
+          "1/25",
+          "1/20",
+          "3/50",
+          "7/100",
+          "2/25",
+          "9/100",
+          "1/10",
+          "11/100",
+          "3/25",
+          "13/100",
+          "27/100",
+          "1/4",
+          "81/200",
+          "1/3",
+          "729/20000",
+          "21/5000",
+          "1"
+        ],
+        "decoded_retained_actions": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "source_formula_fisher_angle",
+      "passed": true,
+      "detail": {
+        "value": "1/3"
+      }
+    },
+    {
+      "name": "TV_one_zero_protected_defect",
+      "passed": true,
+      "detail": {
+        "TV": "1",
+        "protected_expectations": [
+          "1/2",
+          "1/2"
+        ]
+      }
+    },
+    {
+      "name": "linear_observable_preservation_not_max_closure",
+      "passed": true,
+      "detail": {
+        "max_observable": [
+          "1",
+          "1/2",
+          "1"
+        ],
+        "max_defect": "1/2"
+      }
+    },
+    {
+      "name": "nonzero_greedy_loss_within_two_error",
+      "passed": true,
+      "detail": {
+        "uniform_option_error": "11/100",
+        "loss": "1/10"
+      }
+    },
+    {
+      "name": "uncertain_margin_does_not_certify_wrong_choice",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "strict_margin_certifies_correct_choice",
+      "passed": true,
+      "detail": {
+        "margin": "13/50",
+        "twice_error": "1/25"
+      }
+    }
+  ],
+  "non_claims": [
+    "No actual Quartz engine or game run",
+    "No proof of source feature sufficiency",
+    "Finite cases do not replace the universal proof"
+  ]
+}

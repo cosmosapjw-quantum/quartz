@@ -1,0 +1,176 @@
+{
+  "status": "all_named_exact_records_passed",
+  "assertion_count": 32,
+  "records": [
+    {
+      "name": "common_joint_covariance_psd",
+      "passed": true,
+      "actual": "Matrix([[2, 0, 1], [0, 2, 1], [1, 1, 2]])"
+    },
+    {
+      "name": "contrast_joint_covariance_psd",
+      "passed": true,
+      "actual": "Matrix([[2, 0, 1], [0, 2, -1], [1, -1, 2]])"
+    },
+    {
+      "name": "common_probe_no_contrast_innovation",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "contrast_probe_innovation_two",
+      "passed": true,
+      "actual": "2"
+    },
+    {
+      "name": "equal_total_mutual_information",
+      "passed": true,
+      "actual": "(log(2)/2, log(2)/2)"
+    },
+    {
+      "name": "equal_posterior_marginal_variances",
+      "passed": true,
+      "actual": "(Matrix([\n[ 3/2, -1/2],\n[-1/2,  3/2]]), Matrix([\n[3/2, 1/2],\n[1/2, 3/2]]))"
+    },
+    {
+      "name": "different_posterior_contrast_variances",
+      "passed": true,
+      "actual": "(4, 2)"
+    },
+    {
+      "name": "contrast_KG_exact_gaussian_integral",
+      "passed": true,
+      "actual": "1/sqrt(pi)"
+    },
+    {
+      "name": "retain_contrast_projected_innovation",
+      "passed": true,
+      "actual": "2"
+    },
+    {
+      "name": "retain_contrast_lost_covariance_identity",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "retain_common_projected_innovation",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "retain_common_lost_covariance_identity",
+      "passed": true,
+      "actual": "2"
+    },
+    {
+      "name": "sum_observations_projected_innovation",
+      "passed": true,
+      "actual": "1"
+    },
+    {
+      "name": "sum_observations_lost_covariance_identity",
+      "passed": true,
+      "actual": "1"
+    },
+    {
+      "name": "singular_observation_support_rank",
+      "passed": true,
+      "actual": "2"
+    },
+    {
+      "name": "singular_safe_compression",
+      "passed": true,
+      "actual": "(4, 4)"
+    },
+    {
+      "name": "singular_kernel_annihilation",
+      "passed": true,
+      "actual": "Matrix([[0]])"
+    },
+    {
+      "name": "singular_conditional_mean_equality_on_support",
+      "passed": true,
+      "actual": "(Matrix([[2*x1]]), Matrix([[2*x1]]))"
+    },
+    {
+      "name": "KG_gap_derivative",
+      "passed": true,
+      "actual": "-erfc(sqrt(2)*d/(2*t))/2"
+    },
+    {
+      "name": "KG_innovation_derivative",
+      "passed": true,
+      "actual": "sqrt(2)*exp(-d**2/(2*t**2))/(2*sqrt(pi))"
+    },
+    {
+      "name": "zero_gap_KG_limit",
+      "passed": true,
+      "actual": "sqrt(2)*t/(2*sqrt(pi))"
+    },
+    {
+      "name": "zero_innovation_KG_limit",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "sum_compression_loss_bound",
+      "passed": true,
+      "actual": "(sqrt(2)*(-1 + sqrt(2))/(2*sqrt(pi)), sqrt(2)/(2*sqrt(pi)))"
+    },
+    {
+      "name": "duplicate_has_original_information",
+      "passed": true,
+      "actual": "1/2"
+    },
+    {
+      "name": "independent_replicate_has_more_information",
+      "passed": true,
+      "actual": "2/3"
+    },
+    {
+      "name": "persistent_bias_floor",
+      "passed": true,
+      "actual": "1/2"
+    },
+    {
+      "name": "one_noisy_low_fidelity_variance",
+      "passed": true,
+      "actual": "2/3"
+    },
+    {
+      "name": "payoff_cost_covariance_preserved",
+      "passed": true,
+      "actual": "(3/4, 7/4)"
+    },
+    {
+      "name": "erasure_KG_from_joint_witness",
+      "passed": true,
+      "actual": "(1/5, 2/5)"
+    },
+    {
+      "name": "ratio_prefers_first",
+      "passed": true,
+      "actual": "(2, 8/5)"
+    },
+    {
+      "name": "net_prefers_second",
+      "passed": true,
+      "actual": "(1/10, 3/20)"
+    },
+    {
+      "name": "zero_variance_nonzero_crosscov_is_invalid",
+      "passed": true,
+      "actual": "-1"
+    }
+  ],
+  "software": {
+    "python": "3.12.3",
+    "sympy": "1.14.0"
+  },
+  "domain": "Explicit finite rational Gaussian covariance and finite-erasure fixtures plus symbolic derivatives; no actual data fit",
+  "non_claims": [
+    "No Quartz execution or playing-strength result",
+    "Finite records do not prove universal statements",
+    "No calibrated posterior supplied"
+  ]
+}
