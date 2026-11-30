@@ -1,4 +1,16 @@
 {
+  "completed_work": {
+    "actual_native_agent_roles": [
+      "theory94",
+      "harness94",
+      "native94",
+      "review94"
+    ],
+    "additional_freeze_checkpoints": 5,
+    "coding_main_stages": 10,
+    "theory_main_stages": 10
+  },
+  "next": "C10 close only; next-cycle plan not executed",
   "nodes": [
     "frozen_inputs",
     "HIST93_labels_and_naturalTRAIN",
@@ -11,33 +23,59 @@
     "C9_review",
     "C10"
   ],
-  "parallel": [
-    "nativeRapfi firstprobe build/smoke",
-    "NN labels/fit/arena"
-  ],
-  "workers": {
-    "nn": 3,
-    "rapfi": 2,
-    "blas": 1,
-    "cargo": 3
-  },
-  "resources": "24logicalCPU,31GiBmemory,9.3GiBavailable observed; only existinghost/checkpoints",
-  "proofs_reused": [
-    "91inputchecks",
-    "33newchecks",
-    "11independentchecks"
-  ],
   "ownership": {
-    "root": [
-      "paths/plan/collector/runtime/arena/audit/publish"
-    ],
     "harness94": [
       "fit94/policy94/test_fr94"
     ],
     "native94": [
       "rapfi_k36.rs",
       "rapfi94 scripts"
+    ],
+    "root": [
+      "paths/plan/collector/runtime/arena/audit/publish"
     ]
   },
-  "next": "C5implement then C6 actualfocusedverification; prefreeze beforeCAL/ARENA"
+  "parallel": [
+    "nativeRapfi firstprobe build/smoke",
+    "NN labels/fit/arena"
+  ],
+  "proofs_reused": [
+    "91inputchecks",
+    "33newchecks",
+    "11independentchecks"
+  ],
+  "resources": "24logicalCPU,31GiBmemory,9.3GiBavailable observed; only existinghost/checkpoints",
+  "stages": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05D",
+    "C05R",
+    "C06RF",
+    "C05",
+    "C06",
+    "C07RF",
+    "C07F",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
+  ],
+  "workers": {
+    "blas": 1,
+    "cargo": 3,
+    "nn": 3,
+    "rapfi": 2
+  }
 }

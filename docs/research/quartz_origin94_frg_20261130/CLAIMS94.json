@@ -1,0 +1,114 @@
+{
+  "claims": [
+    {
+      "claim": "joint posterior-mean net variance v^T Sigma v",
+      "code": "policy94.net_score",
+      "id": "94A",
+      "scope": "declared joint model, physical cost units; no empirical calibration certificate",
+      "status": [
+        "derived",
+        "numerically_checked",
+        "implementation_verified"
+      ]
+    },
+    {
+      "claim": "finite-law Gibbs identity and Gaussian entropic score",
+      "code": "theory94_kernel/ENTROPIC",
+      "id": "94A_entropy",
+      "scope": "deployed MNIW marginal is Student-t; only moment-matched Gaussian approximation used",
+      "status": [
+        "derived",
+        "numerically_checked",
+        "implementation_verified"
+      ]
+    },
+    {
+      "claim": "common-family deterministic robust retention",
+      "code": "policy94.binary_witness",
+      "id": "94B",
+      "scope": "8 cells,256binary masks,33workinglaw vertices; true-law containment unresolved",
+      "status": [
+        "derived",
+        "numerically_checked",
+        "implementation_verified"
+      ]
+    },
+    {
+      "claim": "change-event gain p*m-lambda*c with same downstream/reset law",
+      "code": "theory94_kernel/summarize94.hurdle",
+      "id": "94C",
+      "scope": "exact descriptive first-probe TRAIN/CAL decomposition; separate learned hurdle posterior not yet deployed",
+      "status": [
+        "derived",
+        "numerically_checked"
+      ]
+    },
+    {
+      "claim": "controlled quotient and candidate-occupancy policy difference",
+      "code": "theory94_kernel",
+      "id": "94D",
+      "scope": "finite supplied-law fixtures; unknown population uniform errors remain null",
+      "status": [
+        "literature_supported",
+        "derived",
+        "numerically_checked"
+      ]
+    },
+    {
+      "claim": "historical phenotype association updates actual16384-slot mutationbank",
+      "code": "fit94.weights/main",
+      "id": "weight_assimilation",
+      "scope": "confounded proposal information;8bases+3realchildren;notexhaustive historical retest",
+      "status": [
+        "implementation_verified"
+      ]
+    },
+    {
+      "claim": "new FRG/Rapfi probe candidate improves whole-game cost-quality frontier",
+      "id": "new_policy_improvement",
+      "scope": "NN3eligible stops/candidate; Rapfi probe netnegative underdeclaredprice; defaultsretained",
+      "status": [
+        "not_demonstrated"
+      ]
+    },
+    {
+      "claim": "original single governing decision-loss principle",
+      "id": "P1",
+      "scope": "fixed-price working law/risk ablations do not certify composedglobalcontroller",
+      "status": [
+        "partially_aligned",
+        "unresolved"
+      ]
+    },
+    {
+      "claim": "original >=30% NN/move saving plus strength NI against exactA1",
+      "id": "P2",
+      "scope": "exactA1/NI notestablished; Q64vsQ96isexploratory and intervalbelow30%",
+      "status": [
+        "unresolved"
+      ]
+    },
+    {
+      "claim": "original emergent human-GM signatures",
+      "id": "P3",
+      "scope": "FEP/IIT-inspired observable ablations; noPhi/consciousness assertion",
+      "status": [
+        "not_tested"
+      ]
+    },
+    {
+      "claim": "actual controller CPU engineeringcost",
+      "id": "P4",
+      "scope": "sharedhost pointmeasurements separatefromphysicalNNcalls",
+      "status": [
+        "measured"
+      ]
+    }
+  ],
+  "source_files": [
+    "THEORY94.md",
+    "INFERENCE94.md",
+    "DRIFT94.md",
+    "CODE_REVIEW94.json"
+  ]
+}
