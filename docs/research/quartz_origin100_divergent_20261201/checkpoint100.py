@@ -16,6 +16,7 @@ def main():
   s=read(P99/'MATHHARNESS99.json')
   assert s['history'][-1]['stage']=='99:C10'
   s['origin100_parent']=sha(P99/'MATHHARNESS99.json');s['origin100_updates']=[]
+ mh.TOKENS=tuple(sorted(s['masses'])) # Include newly evidenced mutation operators in every later stage bank.
  mh.stage(s,'100:'+stage,note);write(wp,s)
  entry=dict(stage=stage,time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),note=note,
   evidence={f:sha(D/f) for f in refs},weights_sha256=sha(wp),

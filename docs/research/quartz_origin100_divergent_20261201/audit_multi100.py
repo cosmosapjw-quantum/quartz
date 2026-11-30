@@ -39,6 +39,23 @@ def game_difference(g,b,price):
   payoff_delta_bounds=[p[0]-q[1],p[1]-q[0]],
   utility_delta_bounds=[p[0]-q[1]+cost,p[1]-q[0]+cost],
   realized_call_delta=cg['calls']-cb['calls'])
+def family_aggregate(i,pairs,lane,price):
+ # One B32 selfmirror supplies both roles. Their final signed payoffs sum to
+ # zero, including an unresolved continuation. Do not treat two censor bounds
+ # as independent unknown baseline outcomes when averaging the roles.
+ avg=lambda k:sum(x[k] for x in pairs)/2
+ baseline_cost=sum(x['mirror_own_cost']['calls'] for x in pairs)/2
+ candidate_cost=sum(x['own_cost']['calls'] for x in pairs)/2
+ low,high=avg('utility_low'),avg('utility_high')
+ base=-price*baseline_cost
+ return dict(id=i,family_group=gamekey(lane),roles=pairs,
+  utility_low=low,utility_high=high,baseline_utility_low=base,baseline_utility_high=base,
+  baseline_paired_cost=baseline_cost,candidate_paired_cost=candidate_cost,
+  baseline_zero_sum_cancellation=True,net_delta_low=low-base,net_delta_high=high-base,
+  utility_delta_bounds=[low-base,high-base],
+  payoff_delta_bounds=[sum(x['payoff_bounds'][j] for x in pairs)/2 for j in (0,1)],
+  loose_rolemean_utility_delta_bounds=[sum(x['utility_delta_bounds'][j] for x in pairs)/2 for j in (0,1)],
+  mean_call_delta=candidate_cost-baseline_cost)
 def audit_game(lane,g,plan,game):
  j=g['job'];assert j==plan['jobs'][j['id']] and j['id'] in plan['game_ids']
  h=j['h'].copy();s=br.replay(game,h,j['fen']);color=g['color']
@@ -103,15 +120,7 @@ def audit_lane(lane):
     g=games[i,a,c];pairs.append(game_difference(g,mirror,p['prices'][lane]))
     if not g['terminal']:outcome['censored']+=1
     else:outcome[{-1.:'loss',0.:'draw',1.:'win'}[g['returns'][c]]]+=1
-   families.append(dict(id=i,family_group=gamekey(lane),roles=pairs,
-    utility_low=sum(x['utility_low'] for x in pairs)/2,utility_high=sum(x['utility_high'] for x in pairs)/2,
-    baseline_utility_low=sum(x['baseline_utility_low'] for x in pairs)/2,baseline_utility_high=sum(x['baseline_utility_high'] for x in pairs)/2,
-    baseline_paired_cost=sum(x['mirror_own_cost']['calls'] for x in pairs)/2,
-    candidate_paired_cost=sum(x['own_cost']['calls'] for x in pairs)/2,
-    net_delta_low=sum(x['net_delta_low'] for x in pairs)/2,net_delta_high=sum(x['net_delta_high'] for x in pairs)/2,
-    utility_delta_bounds=[sum(x['utility_delta_bounds'][j] for x in pairs)/2 for j in (0,1)],
-    payoff_delta_bounds=[sum(x['payoff_delta_bounds'][j] for x in pairs)/2 for j in (0,1)],
-    mean_call_delta=sum(x['realized_call_delta'] for x in pairs)/2))
+   families.append(family_aggregate(i,pairs,lane,p['prices'][lane]))
   n=len(families);summaries[a]=dict(outcomes=dict(outcome),families=families,
    mean_utility_delta_bounds=[sum(x['utility_delta_bounds'][j] for x in families)/n for j in (0,1)],
    mean_payoff_delta_bounds=[sum(x['payoff_delta_bounds'][j] for x in families)/n for j in (0,1)],
@@ -122,7 +131,8 @@ def audit_lane(lane):
   price=p['prices'][lane],price_unit='signed payoff per own evaluator call',
   cost_scope='Realized cost up to termination or frozen horizon; post-censor costs unobserved and not inferred.',
   censor_counts=dict(C.Counter(g['censor'] for g in games.values() if not g['terminal'])),
-  independent_family_group=gamekey(lane),same_evaluator_per_pair=True)
+  independent_family_group=gamekey(lane),same_evaluator_per_pair=True,
+  family_bounds_basis='Rolewise intervals are valid but loose; one zero-sum B32 selfmirror has exactly zero role-averaged payoff, even when censored. Its role-averaged utility is minus realized paired cost.')
 def selftest():
  root=dict(root_n=8,evaluator_calls=9,candidates=[[0,.5],[1,.5],[2,0.]],edges=[dict(move=0,n=6,w=5.),dict(move=1,n=2,w=0.)],best=0)
  z=dict(delta=.5,guard=True,audit=False,incumbent=0,rival=1,ranks=[0,1],old=[[6,5.],[2,0.]],new=[[8,6.],[4,2.]],
@@ -136,7 +146,18 @@ def selftest():
   except AssertionError:rejected.append(field)
   else:raise AssertionError(('bad receipt accepted',field))
  assert len(rejected)==7
- out=dict(status='PASS',accepted=1,tamper_rejected=rejected,source=sha(Path(__file__)),bridge=sha(D/'multi100.py'))
+ # Both baseline roles are unresolved, but their zero-sum payoffs cancel.
+ def synthetic(color,terminal,payoff,calls):
+  keys=('calls','wall_ns','python_cpu_ns','rust_cpu_ns','external_cpu_ns','inner_work','rule_requests')
+  rows=[dict(player=c,receipt={k:(calls[c] if k=='calls' else 0) for k in keys}) for c in (0,1)]
+  return dict(color=color,terminal=terminal,censor=None if terminal else 'new_ply_horizon',returns=payoff,rows=rows)
+ mirror=synthetic(0,False,None,[10,20])
+ pairs=[game_difference(synthetic(0,True,[1.,-1.],[4,0]),mirror,.01),game_difference(synthetic(1,False,None,[0,6]),mirror,.01)]
+ family=family_aggregate(0,pairs,'hex_rollout',.01)
+ assert close(family['baseline_utility_low'],-.15) and family['baseline_utility_low']==family['baseline_utility_high']
+ assert all(close(x,y) for x,y in zip(family['utility_delta_bounds'],[.1,1.1]))
+ assert all(close(x,y) for x,y in zip(family['loose_rolemean_utility_delta_bounds'],[-.9,2.1]))
+ out=dict(status='PASS',accepted=1,tamper_rejected=rejected,synthetic_zero_sum_censor=dict(tight=family['utility_delta_bounds'],loose=family['loose_rolemean_utility_delta_bounds'],baseline_utility=family['baseline_utility_low']),source=sha(Path(__file__)),bridge=sha(D/'multi100.py'))
  save(D/'MULTISELFTEST100.json',out);print(json.dumps(out))
 def main():
  a=argparse.ArgumentParser();a.add_argument('command',choices=['selftest','audit']);a.add_argument('--lanes',nargs='*');z=a.parse_args()
