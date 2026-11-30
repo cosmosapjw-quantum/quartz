@@ -1,0 +1,19 @@
+NN
+B32 score 0.5 calls/move 16.95315 calls/game 54.65625 CPU ms/move 36.08357 net/base 0.0 buys 0
+COMPACT_GEOM score 0.85417 calls/move 0.26604 calls/game 0.73438 CPU ms/move 0.81221 net/base 1.24755 buys 0
+SAFE_PRIOR0 score 0.83333 calls/move 0.33243 calls/game 1.28125 CPU ms/move 1.06801 net/base 1.20042 buys 0
+M3_REF score 0.85938 calls/move 0.30616 calls/game 0.88021 CPU ms/move 1.4785 net/base 1.25651 buys 0
+O02_REF score 0.86458 calls/move 0.50183 calls/game 1.42708 CPU ms/move 2.00003 net/base 1.26146 buys 0
+M3_NATIVE score 0.85938 calls/move 0.30616 calls/game 0.88021 CPU ms/move 0.92814 net/base 1.25651 buys 0
+O02_NATIVE score 0.86458 calls/move 0.50183 calls/game 1.42708 CPU ms/move 1.44264 net/base 1.26146 buys 0
+MUT0 score 0.85938 calls/move 0.35901 calls/game 1.21354 CPU ms/move 1.03355 net/base 1.25318 buys 0
+MUT1 score 0.86458 calls/move 0.3845 calls/game 1.29167 CPU ms/move 1.10848 net/base 1.26281 buys 0
+RAPFI
+B128 score 0.5 calls/move 98.04438 calls/game 1035.59375 CPU ms/move 19.21896 net/base 0.0 buys 0
+Q64 score 0.4375 calls/move 40.24331 calls/game 516.875 CPU ms/move 10.92374 net/base 0.91244 buys 0
+Q96 score 0.46875 calls/move 57.24466 calls/game 753.125 CPU ms/move 14.04779 net/base 0.50244 buys 0
+OPTIONS95 score 0.4375 calls/move 43.24455 calls/game 558.125 CPU ms/move 12.49888 net/base 0.82994 buys 34
+HURDLE96 score 0.4375 calls/move 40.24331 calls/game 516.875 CPU ms/move 11.78803 net/base 0.91244 buys 0
+DIFFS [('M3_NATIVE_vs_M3_REF', 192, 192), ('O02_NATIVE_vs_O02_REF', 192, 192), ('HURDLE96_vs_Q64', 32, 32)]
+COUNTS {'moves': 13247, 'calls': 340219, 'games': 1776, 'rapfi_probes:OPTIONS95': 314, 'rapfi_buys:OPTIONS95': 34, 'rapfi_probes:HURDLE96': 308, 'rapfi_buys:HURDLE96': 0, 'option_traces': 991, 'native_stages': 830, 'fallback_stages': 47, 'native_reason:NATIVE': 830, 'native_reason:GEOM_REFERENCE': 47}
+BANK96 {'ALL': 1257, 'CORE': 1177, 'DIAG_LCB': 936, 'ENTROPIC': 1960, 'FISH': 2365, 'HURDLE': 1603, 'INTERACTION': 2501, 'MEAN': 1871, 'NET_LCB': 1164, 'SHORT': 1550} RAPFI_CREDIT {'Q64': {'mean': 0.24625000000000005, 'families': 16, 'prior_mass': 2.718281828459045, 'mass': 7.3890560989306495, 'probability': 0.4954626425778431}, 'Q96': {'mean': -0.36875, 'families': 16, 'prior_mass': 0.36787944117144233, 'mass': 0.1353352832366127, 'probability': 0.009074714844313748}, 'OPTIONS95': {'mean': 0.12249999999999996, 'families': 16, 'prior_mass': 2.718281828459045, 'mass': 7.3890560989306495, 'probability': 0.4954626425778431}}
