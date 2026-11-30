@@ -3963,6 +3963,36 @@
       "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
       "retrospective": false,
       "stage": "99:C05"
+    },
+    {
+      "evidence_count": 8,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1257,
+        "CORE": 1177,
+        "DIAG_LCB": 936,
+        "ENTROPIC": 1962,
+        "FISH": 2365,
+        "HURDLE": 1603,
+        "INTERACTION": 2501,
+        "MEAN": 1871,
+        "NET_LCB": 1163,
+        "SHORT": 1549
+      },
+      "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
+      "retrospective": false,
+      "stage": "99:C06"
     }
   ],
   "masses": {
@@ -4130,7 +4160,9 @@
   ],
   "origin99_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin99_parent": "c28a558f246f73ab118ef64b9c711a8b468fa11b6ae2fc9826d63a58fdb45210",
-  "origin99_updates": [],
+  "origin99_updates": [
+    "99:resident_first_dev:199a12b00a76fa2c1bca420f6916ff7fb390d0804e6cfbe69d08f943ab75dc37"
+  ],
   "prior_sha256": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
   "rapfi_continuation_alignment": {
     "q64": -0.08543711372438809,
@@ -4326,6 +4358,42 @@
       },
       "scope": "new targeted computation options, prior mapping broad STOP64/BUY96; not pooled with cap extension"
     }
+  },
+  "rapfi_resident_proposal": {
+    "credits": {
+      "GUARD": {
+        "families": 8,
+        "mass": 1.6876064231097128,
+        "mean": 0.5429166666666666,
+        "prior_mass": 0.6208357078509378
+      },
+      "INC": {
+        "families": 8,
+        "mass": 0.22839269326347983,
+        "mean": -0.5014166666666666,
+        "prior_mass": 0.6208357078509378
+      },
+      "LEARN": {
+        "families": 8,
+        "mass": 0.3788532226801685,
+        "mean": -0.5007499999999999,
+        "prior_mass": 1.0298298308646503
+      },
+      "STOP": {
+        "families": 8,
+        "mass": 3.0271074186687996,
+        "mean": 0.4592499999999999,
+        "prior_mass": 1.1136105855458054
+      }
+    },
+    "evidence": "99:resident_first_dev:199a12b00a76fa2c1bca420f6916ff7fb390d0804e6cfbe69d08f943ab75dc37",
+    "probabilities": {
+      "GUARD": 0.31710243969075425,
+      "INC": 0.04291514849056913,
+      "LEARN": 0.0711867883124168,
+      "STOP": 0.5687956235062598
+    },
+    "scope": "new first eligible paired DEV, not natural occupancy; pooled twin excluded"
   },
   "rapfi_target_proposal": {
     "credits": {

@@ -13,6 +13,7 @@ def main(stage):
  bd=B/'data';bd.mkdir(exist_ok=True)
  for f in sorted(RUN.glob('*')):
   if not f.is_file():continue
+  if f.name.startswith('MULTI99') and not (D/'MULTILOCK99.json').exists():continue
   q=bd/f.name
   if q.exists() and sha(q)==sha(f):continue
   t=q.with_suffix(q.suffix+'.tmp');shutil.copy2(f,t);assert sha(t)==sha(f);os.replace(t,q)
