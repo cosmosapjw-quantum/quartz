@@ -4,6 +4,11 @@ from bridge92 import SequentialResident
 from live92 import compare
 import json,gzip,random,collections as C,multiprocessing as mp,sys
 from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+def scalar_json(x):
+ if isinstance(x,np.generic):return x.item()
+ raise TypeError(type(x).__name__)
+
 def frozen(sp):
  ctx=setup();p=ctx['plan'];m=read(D/'CANDIDATES92.json')
  for k,f in [('plan','PLAN92.json'),('fit','fit92.py'),('policy','policy92.py')]:assert m[k]==sha(D/f)
@@ -28,7 +33,7 @@ def worker(arg):
     order=arms.copy();random.Random(2026113092200+seed*1000+j['id']*2+int(c==1)).shuffle(order);ep={}
     for a in order:
      g=play(s,ev,j['opening'],c,a,seed,ctx,m);g['job']=j;ep[a]=g;ct['games']+=1;ct['moves']+=len(g['rows']);ct['physical']+=g['nn']
-    parity(ep,m);out.write(json.dumps(ep,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n');out.flush();ct['episodes']+=1
+    parity(ep,m);out.write(json.dumps(ep,sort_keys=True,separators=(',',':'),allow_nan=False,default=scalar_json)+'\n');out.flush();ct['episodes']+=1
   assert ev.rows==s.checked==ct['physical'];ct['feature_rows']=s.checked;ct['leaf_rows']=s.deep
  print(sp,seed,i,dict(ct),flush=True);return dict(file=f.name,seed=seed,shard=i,sha256=sha(f),counts=dict(ct))
 def run(sp):
