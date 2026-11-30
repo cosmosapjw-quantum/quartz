@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin96_native_20261130/test96.py", line 14, in <module>
+    smoke(Path(sys.argv[1]) if len(sys.argv)>1 else NATIVE96)
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin96_native_20261130/test96.py", line 8, in smoke
+    z=s.option96(r['history'],101,'M3',ctx,mod,True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin96_native_20261130/native96.py", line 30, in option96
+    assert 'error' not in r,r
+           ^^^^^^^^^^^^^^^^
+AssertionError: {'error': 'unknown field `options96_id`, expected one of `cmd`, `history`, `cap`, `quartz`, `cache`, `allocation`, `history_encoding`, `prefix87`, `geom89_seed`, `compact90`, `teacher91`, `seq92`, `seq93_id` at line 1 column 199'}
