@@ -1640,6 +1640,40 @@
         }
       },
       "scope": "game-specific proposal evidence only; no pooled gene evidence or duplicate D100/GUARD likelihood"
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2132.3866936947784,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1188.362068997363,
+        "PREDCODING": 1006.765395648272,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2132.3866936947784,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1188.362068997363,
+        "PREDCODING": 1006.765395648272,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "100:measured_cost:d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48",
+      "kind": "measured_runtime_cost",
+      "scope": "Measured cost ledger only; reused-state timing and arena cost projection add zero independent win likelihood. No arbitrary CPU price substituted for the frozen call price."
     }
   ],
   "handoff100": {
@@ -5172,6 +5206,40 @@
       "reason": "Completed770matches759terminal11censored; audited326446game calls; assimilated new family evidence once into16384gene bank and separated proposals",
       "retrospective": false,
       "stage": "100:C07"
+    },
+    {
+      "evidence_count": 12,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2132.3866936947784,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1188.362068997363,
+        "PREDCODING": 1006.765395648272,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1087,
+        "CORE": 1017,
+        "DIAG_LCB": 809,
+        "ENTROPIC": 1696,
+        "FISH": 2044,
+        "HURDLE": 1386,
+        "INTERACTION": 2160,
+        "MEAN": 1617,
+        "NET_LCB": 1005,
+        "PAID_ALL": 1204,
+        "PREDCODING": 1020,
+        "SHORT": 1339
+      },
+      "reason": "Measured114serialqueries: native/IPC reduction with totalCPU uncertainty; preserved NNcontrollerCPU overhead and updated cost ledger without win credit",
+      "retrospective": false,
+      "stage": "100:C08"
     }
   ],
   "masses": {
@@ -5187,6 +5255,104 @@
     "PAID_ALL": 1188.362068997363,
     "PREDCODING": 1006.765395648272,
     "SHORT": 1322.3470909922517
+  },
+  "measured_cost100": {
+    "evidence": "100:measured_cost:d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48",
+    "nn_cpu_ms_per_game": {
+      "B32": 278.9703196111111,
+      "COMPACT_GEOM": 5.692231638888889,
+      "PAID_PRIOR": 8.277221527777778,
+      "PC_ADD": 8.558525444444443,
+      "PC_JOINT": 10.121221944444445,
+      "SAFE_PRIOR0": 8.239170055555556
+    },
+    "proposal_requirement": "Future implementation candidates should model controller CPU as well as evaluator calls; frozen100 models remain unchanged.",
+    "rapfi_active": {
+      "external_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -35125.0,
+          103992.0
+        ],
+        "median": 76200,
+        "states": 11
+      },
+      "native_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -685072.0,
+          -112437.0
+        ],
+        "median": -462245,
+        "states": 11
+      },
+      "python_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -681657.0,
+          170118.0
+        ],
+        "median": -155336,
+        "states": 11
+      },
+      "request_bytes": {
+        "cluster_median_bootstrap95": [
+          47.0,
+          47.0
+        ],
+        "median": 47,
+        "states": 11
+      },
+      "response_bytes": {
+        "cluster_median_bootstrap95": [
+          -8010.0,
+          -7724.0
+        ],
+        "median": -7839,
+        "states": 11
+      },
+      "total_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -1102067.0,
+          66615.0
+        ],
+        "median": -618642,
+        "states": 11
+      },
+      "wall_ns": {
+        "cluster_median_bootstrap95": [
+          -1102415.0,
+          551507.0
+        ],
+        "median": -155182,
+        "states": 11
+      }
+    },
+    "ratios": {
+      "external_cpu_ns": 1.0012329283985244,
+      "native_cpu_ns": 0.8987527459842496,
+      "python_cpu_ns": 0.8562122788828722,
+      "response_bytes": 0.9060349552570393,
+      "total_cpu_ns": 0.9852818879651298
+    },
+    "scope": "Measured cost ledger only; reused-state timing and arena cost projection add zero independent win likelihood. No arbitrary CPU price substituted for the frozen call price.",
+    "totals": {
+      "FULL99": {
+        "external_cpu_ns": 11773263571,
+        "native_cpu_ns": 590713512,
+        "python_cpu_ns": 1058977949,
+        "request_bytes": 2562237,
+        "response_bytes": 3625263,
+        "total_cpu_ns": 13422955032,
+        "wall_ns": 13494303767
+      },
+      "LEAN100": {
+        "external_cpu_ns": 11787779162,
+        "native_cpu_ns": 530905391,
+        "python_cpu_ns": 906709923,
+        "request_bytes": 2565672,
+        "response_bytes": 3284615,
+        "total_cpu_ns": 13225394476,
+        "wall_ns": 13291717396
+      }
+    }
   },
   "multigame100_proposal": {
     "evidence": "100:fresh_multi:a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388",
@@ -6346,7 +6512,8 @@
     "100:handoff:72967d11b905911f6f757d874bc0431d6acb808b65e4742dee33782e1e7a72e9",
     "100:discount_design:56670fcae4a0b3e50e57dfaa7b5f5157635f589b6abe29c49b599e924dd99846",
     "100:fresh_main:7b3a7bcbe914bbdbaa573bd6983a8598e090aeda2e7ef30e70626edba054c72c",
-    "100:fresh_multi:a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388"
+    "100:fresh_multi:a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388",
+    "100:measured_cost:d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48"
   ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",

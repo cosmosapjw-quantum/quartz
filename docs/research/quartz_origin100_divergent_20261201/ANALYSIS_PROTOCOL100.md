@@ -1,0 +1,7 @@
+# Analysis protocol clarification and rule scope
+
+The main NN/Rapfi analysis executes5000 Dirichlet(1) family-weight draws, as declared by MAIN_ANALYSIS_PLAN100. The separately frozen multigame audit uses8192 draws, already encoded in the C06 MULTIFREEZE100 hash before games. WEIGHT_UPDATE_PLAN100's generic5000 sentence overstates uniformity across the analyses. No outcomes, prices, families, posterior definition, models, point estimates or MathHarness update formula changed. The original freeze/plan is retained; RESULTS100 is corrected to report both actual sample counts. No posterior simulation was rerun or selected on outcomes.
+
+Go5 has3 terminal draws under the frozen OpenSpiel2.0.2 rules. They arise from that implementation's repeated-board superko terminal-draw rule, not artificial maxlength or pass-pass. MULTIGO_RULE_TERMINALS100 records the exact histories/source/pyspiel hash. All opponents used these same registered rules. Generalization to Go implementations treating strict superko as an illegal move requires a separate comparison. Go9's22matches ended without any horizon or maxlength censor; the11censored cases in this cycle are chess.
+
+The timing trial reuses19 audited states and114queries; it is computational evidence only. Host load is recorded and was not reserved. Arena timings were concurrent and the separate timing trial was serial; neither becomes independent strength evidence. All empirical-support bootstrap intervals condition on these observed state/family samples.
