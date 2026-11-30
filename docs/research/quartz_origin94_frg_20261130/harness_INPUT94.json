@@ -1,0 +1,328 @@
+{
+  "schema": "origin94-r2-r4-harness-input/1",
+  "source_head": "b88f087ec5c432013ddb5bfbf316dea31a96ed14",
+  "source_repo": "/home/cosmosapjw/quantum/research/quartz_origin77_context_20261129",
+  "source_pin_attachment": "c49e7538703ac1f163bdd1079a38a5ec975772ef",
+  "attachment_zip_sha256": "646631200349b8f56ee065ebade70b3384db519ca0e00410b4ff4a7c31347b31",
+  "scope": "R2/R4 read-only analysis. No model fit, weights mutation, games or repository mutation.",
+  "skill_context_used": [
+    "PhysMath Research Loop 1.3.0 SKILL.md",
+    "references/THEORY_LOOP.md R2/R4",
+    "references/SUBAGENT_MODE.md",
+    "references/POLICY_INTEGRATION.md"
+  ],
+  "counts": {
+    "prior": {
+      "rows": 452,
+      "families": 127,
+      "stage1": 216,
+      "stage2": 236,
+      "unique": 452
+    },
+    "actual_hist": {
+      "rows": 34,
+      "families": 27,
+      "stage1": 14,
+      "stage2": 20,
+      "unique": 34
+    },
+    "actual_train": {
+      "rows": 1,
+      "families": 1,
+      "stage1": 1,
+      "stage2": 0,
+      "unique": 1
+    },
+    "actual_test": {
+      "rows": 0,
+      "episodes": 72
+    },
+    "prior_actual_family_overlap": 0,
+    "prior_actual_exact_row_overlap": 0,
+    "arena93_reusable_changed_stop_union": {
+      "unique": 29,
+      "SX1_occurrences": 25,
+      "SX2_occurrences": 5,
+      "S04_occurrences": 5,
+      "episodes": 288,
+      "families": 48,
+      "labels": "not yet paired; maximum 58 GEOM terminal continuations before exact reuse"
+    }
+  },
+  "source_hashes": {
+    "docs/research/quartz_origin89_native_20261130/ga_ops89.py": "671884ede64dfe3bc883deaba9186692e0211e84ac0f781085febad3fa0a26c1",
+    "docs/research/quartz_origin83_action_20261129/policy83.py": "eba274c88b262d4bfc1a6b13f08a60a4be64f33f0fb046e79e1a8277f0314884",
+    "docs/research/quartz_origin91_teacher_20261130/policy91.py": "039a5c34afbf84a4f799362816e9e376349428434b84bca824ea292a6a1e438e",
+    "docs/research/quartz_origin91_teacher_20261130/GA91.json": "54e6d8c045632cedc13b20860772f3972ba7016561a341560caf411f7d5f6262",
+    "docs/research/quartz_origin92_sequential_20261130/fit92.py": "3200923ddaed18f4e3a4869fe729d97d73c71b2240f406313562911c8f66f541",
+    "docs/research/quartz_origin92_sequential_20261130/CANDIDATES92.json": "02c6df53e668dc3342deb4b87bc092c5ba531ee649d0054e0e086e09161685a6",
+    "docs/research/quartz_origin93_retain_20261130/collect93.py": "590b12e5eae574123f42502cc52561118bcd55f7fdf79e5d9ed9b5866fa2cde9",
+    "docs/research/quartz_origin93_retain_20261130/policy93.py": "d639a91caf641889eb26b4b91d6cabb6188602c710628779cf0325e4df9fc0f2",
+    "docs/research/quartz_origin93_retain_20261130/fit93.py": "3de7fe3c1cde78e934e4745c965a58711ad4455beb4b7774fb0faa13e1804f9f",
+    "docs/research/quartz_origin93_retain_20261130/CANDIDATES93.json": "7ce0e02b281f7e75237da0e901789d61f982a044c5c0aef57669225ac86366b2",
+    "docs/research/quartz_origin93_retain_20261130/MODEL93.json": "c2cedab15276970366b7736243a03e46c9547074e9065a1f646de1376c560c07",
+    "docs/research/quartz_origin93_retain_20261130/AUDIT93.json": "e537867b1d31f6f1b78ee96ee0d37896c842a36df1af41fcea5d685b7898534d"
+  },
+  "runtime_locks": {
+    "HIST": "889d88d89ec0344aa7ed4002ae0132841ad361ae16adf39660a3af746d158759",
+    "TRAIN": "f362dfce55d0e2c56d90376f3e0171de7dfed029f869785c063ea89306236f63",
+    "TEST": "d2c90f0b0b3b38fbd7fae69428f53cc43070439cbd586bdf3a72da9a1e1a918c",
+    "CAL": "57217bf15a5b6f6ed2efc4d9cb72453cef32a32fc8c155272c8f324b1f2043fe",
+    "ARENA": "d2c71a8282e4174e27ca650b18a011ee60bb4a534e388819b8133cca42f7ee4d"
+  },
+  "proposed_compiled_phenotype_credit": {
+    "features=CORE": {
+      "yes": [
+        "R00",
+        "R03",
+        "R06",
+        "RX0",
+        "RX1",
+        "RX2"
+      ],
+      "no": [
+        "R01",
+        "R02",
+        "R04",
+        "R05"
+      ],
+      "mean": -0.0005960648148148132,
+      "variance": 0.00001705407664609044,
+      "n": 48
+    },
+    "features=FISH": {
+      "yes": [
+        "R01"
+      ],
+      "no": [
+        "R00",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "RX0",
+        "RX1",
+        "RX2"
+      ],
+      "mean": -0.0015895061728395065,
+      "variance": 0.00012127343392775495,
+      "n": 48
+    },
+    "features=JOINT": {
+      "yes": [
+        "R02",
+        "R04",
+        "R05"
+      ],
+      "no": [
+        "R00",
+        "R01",
+        "R03",
+        "R06",
+        "RX0",
+        "RX1",
+        "RX2"
+      ],
+      "mean": 0.0013624338624338636,
+      "variance": 0.00008909884941630989,
+      "n": 48
+    },
+    "kind=GAUSS": {
+      "yes": [
+        "R00",
+        "R01",
+        "R02",
+        "RX1",
+        "RX2"
+      ],
+      "no": [
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "RX0"
+      ],
+      "mean": -0.0028611111111111107,
+      "variance": 0.0003929259259259258,
+      "n": 48
+    },
+    "kind=CAT": {
+      "yes": [
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "no": [
+        "R00",
+        "R01",
+        "R02",
+        "R05",
+        "RX0",
+        "RX1",
+        "RX2"
+      ],
+      "mean": -0.002043650793650794,
+      "variance": 0.000200472411186697,
+      "n": 48
+    },
+    "kind=RISK": {
+      "yes": [
+        "R05",
+        "RX0"
+      ],
+      "no": [
+        "R00",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "RX1",
+        "RX2"
+      ],
+      "mean": 0.007152777777777779,
+      "variance": 0.0024557870370370376,
+      "n": 48
+    },
+    "label=GEOM": {
+      "yes": [
+        "R00",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "RX0",
+        "RX2"
+      ],
+      "no": [
+        "R04",
+        "RX1"
+      ],
+      "mean": 0.001788194444444444,
+      "variance": 0.00015348668981481477,
+      "n": 48
+    },
+    "label=FULL_G": {
+      "yes": [
+        "R04",
+        "RX1"
+      ],
+      "no": [
+        "R00",
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "RX0",
+        "RX2"
+      ],
+      "mean": -0.001788194444444444,
+      "variance": 0.00015348668981481477,
+      "n": 48
+    },
+    "transfer=True": {
+      "yes": [
+        "R00",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "RX0",
+        "RX1"
+      ],
+      "no": [
+        "R06",
+        "RX2"
+      ],
+      "mean": 0.001788194444444444,
+      "variance": 0.00015348668981481477,
+      "n": 48
+    },
+    "transfer=False": {
+      "yes": [
+        "R06",
+        "RX2"
+      ],
+      "no": [
+        "R00",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "RX0",
+        "RX1"
+      ],
+      "mean": -0.001788194444444444,
+      "variance": 0.00015348668981481477,
+      "n": 48
+    }
+  },
+  "credit_status": "Observed arena93 family paired utility associations, descriptive and confounded. NOT yet assimilated. Never count this panel again as fresh final evaluation in Origin94.",
+  "findings": [
+    {
+      "object": "fit93.py raw-gene credit",
+      "evidence": "RX2 FISH then CORE compiles CORE; RX1 LABEL_G then LABEL_T compiles FULL_G; implicit GAUSS absent raw token",
+      "impact": "Credit grouped by inactive/shadowed genes and missed defaults",
+      "correction": "compile phenotype before empirical grouping; preserve raw genotype only for ancestry"
+    },
+    {
+      "object": "policy93.py categorical RISK",
+      "evidence": "sqrt(q.var) from policy91.distribution covers payoff posterior mean variance only",
+      "impact": "Does not price joint payoff-cost uncertainty",
+      "correction": "Net posterior mean variance v^T Cov[(D,F)] v, v=(1,-lambda); supplied categorical atoms must preserve cost variance/covariance"
+    },
+    {
+      "object": "Origin93 integer proposal bank",
+      "evidence": "all prior→updated multiplicities unchanged despite continuous credit",
+      "impact": "Observed posterior credit discarded in mutation probability after rounding",
+      "correction": "Keep continuous probabilities or declared high-resolution allocation; do not force direction beyond empirical evidence"
+    }
+  ],
+  "recommended_rows_contract": [
+    "context_identity",
+    "family",
+    "seed",
+    "color",
+    "history",
+    "stage",
+    "current",
+    "previous",
+    "continuation",
+    "D",
+    "F",
+    "sunk_call_count",
+    "source_policy",
+    "occupancy_stratum",
+    "coupling_identity",
+    "source_hash"
+  ],
+  "candidate_plan": {
+    "controls": [
+      "COMPACT_GEOM",
+      "KX5",
+      "SX2",
+      "NORETAIN",
+      "R05"
+    ],
+    "base_limit": 8,
+    "children": 3,
+    "fixed_acquisition": "SX2",
+    "primary_models": [
+      "joint posterior mean",
+      "joint posterior net LCB",
+      "finite common-witness robust contextual retention"
+    ],
+    "ablations": [
+      "diagonalized payoff-cost covariance",
+      "Fisher/information feature projection",
+      "one FEP/IIT-inspired proxy feature at a time"
+    ],
+    "mutations": "Existing _lexicase/_cross/_mutate; semantic uniqueness after compile, one child anchored to each of three weak parents; complete lineage.",
+    "protected": "All physical acquisition costs retained in complete-game evaluation. Fixed-state readout contrast cancels sunk cost only."
+  }
+}
