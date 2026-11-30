@@ -1,5 +1,5 @@
 """Publish exactly one stage; cumulative bundle supersedes only verified same-cycle duplicates."""
-import subprocess as sp,pathlib,json,hashlib,sys,os
+import subprocess as sp,pathlib,json,hashlib,sys,os,shutil
 D=pathlib.Path(__file__).resolve().parent;ROOT=D.parents[2];B=pathlib.Path.home()/'Dropbox/personal_projects/quartz_origin95_options_backups';BASE='242a9ce3d094dcfb29e0c9a2c054c6393917fb03';BR='research/quartz-origin95-options-20261130'
 def cmd(*a):return sp.check_output(a,cwd=ROOT,text=True).strip()
 def run(*a):sp.run(a,cwd=ROOT,check=True)
@@ -7,6 +7,20 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main(stage):
  assert cmd('git','branch','--show-current')==BR
  assert (D/'stages'/f'{stage}.md').is_file()
+ # Preserve all completed run files, incrementally; copy then hash and atomically replace.
+ wd=D/'MATHHARNESS95.json'
+ if wd.exists():
+  from weights95 import stage as weight_stage,write
+  st=json.loads(wd.read_text())
+  if stage not in [x['stage'] for x in st['history']]:
+   weight_stage(st,stage,'no new admissible phenotype evidence at this stage; carry forward latest weights')
+   write(wd,st)
+ r=ROOT.parent/'quartz_origin95_options_run_20261130';bd=B/'data';bd.mkdir(exist_ok=True)
+ for f in sorted(r.glob('*')):
+  if not f.is_file():continue
+  q=bd/f.name
+  if q.exists() and sha(q)==sha(f):continue
+  t=q.with_suffix(q.suffix+'.tmp');shutil.copy2(f,t);assert sha(t)==sha(f);os.replace(t,q)
  run('git','add','--',str(D.relative_to(ROOT)))
  run('git','diff','--cached','--check')
  run('git','commit','-m',f'research(origin95 {stage}): resource-priced option controller')
