@@ -64,9 +64,12 @@ impl Evaluator<State> for Eval{
  }
 }
 #[derive(Deserialize)]
-struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64}
+struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>}
 fn search(q:Req)->Value{
  let t=Instant::now();assert!(q.cap<=64);assert!(!q.lock||q.cap>0);
+ let mode=q.target98.as_deref().unwrap_or("none");
+ assert!(matches!(mode,"none"|"paired"|"direct"));
+ assert!(mode=="none"||(q.cap==32&&q.lock&&q.proof=="generic"&&!q.post));
  let s=State::get(q.h.clone(),Arc::new(Mutex::new(HashMap::new())),q.n);assert!(!s.is_terminal());
  let pt=Instant::now();let mut receipt=Value::Null;let mut certified=None;let mut route="CAP";
  match q.proof.as_str(){
@@ -92,7 +95,7 @@ fn search(q:Req)->Value{
  }
  let mut cfg=MctsConfig::evaluation(2.0);cfg.seed=Some(q.seed);cfg.root_forced_win=false;cfg.exact_terminal_value=false;cfg.fpu_reduction=0.;cfg.temperature=0.;cfg.dirichlet=None;cfg.gvoc=None;
  cfg.vl_mode=mcts::parallel::VlMode::Disabled;
- let e=MctsEngine::new(s.clone(),Arc::new(Eval),cfg);
+ let e=MctsEngine::new(s.clone(),Arc::new(Eval),cfg.clone());
  if q.cap==0 {route="PRIOR";}
  else {
    // Same cumulative visits and selection kernel for both arms. Only certificate test differs.
@@ -114,8 +117,40 @@ fn search(q:Req)->Value{
    }).collect::<Vec<_>>();
    a=mcts_server::replace(original as u16,&votes,&receipt["bounds"]) as usize;
  }
- assert!(s.info.legal.binary_search(&a).is_ok());let calls=e.evaluator_call_count();
- assert!(calls<=visits+1);
- json!({"move":a,"original":original,"calls":calls,"visits":visits,"route":route,"proof":receipt,"proof_ns":proof_ns,"rust_wall_ns":t.elapsed().as_nanos() as u64,"root":r})
+ let base_calls=e.evaluator_call_count();assert!(base_calls<=visits+1);
+ let mut extra=0u64;let mut target=Value::Null;
+ if mode!="none"{
+   let b=a;let cs=r["candidates"].as_array().unwrap();let es=r["edges"].as_array().unwrap();
+   let votes=|m:usize|es.iter().find(|x|x["move"].as_u64()==Some(m as u64)).map(|x|x["n"].as_u64().unwrap()).unwrap_or(0);
+   let rival=cs.iter().filter(|c|c[0].as_u64()!=Some(b as u64)).max_by(|x,y|{
+     let a=x[0].as_u64().unwrap() as usize;let b=y[0].as_u64().unwrap() as usize;
+     votes(a).cmp(&votes(b)).then(x[1].as_f64().unwrap().total_cmp(&y[1].as_f64().unwrap())).then(b.cmp(&a))
+   }).map(|c|c[0].as_u64().unwrap() as usize);
+   if let Some(c)=rival{
+     let mut vals=Vec::new();let mut children=Vec::new();
+     if mode=="direct"{a=c;}else{
+       for m in [b,c]{
+         let ch=s.apply_move(m);
+         if ch.is_terminal(){
+           let v=-(ch.outcome() as f64);vals.push(v);children.push(json!({"move":m,"value":v,"calls":0,"visits":0,"terminal":true}));continue;
+         }
+         let ce=MctsEngine::new(ch,Arc::new(Eval),cfg.clone());
+         ce.run(&mut FixedIterations::new(2));
+         let snap=ce.four_axis_snapshot();let n=snap["root_n"].as_u64().unwrap();
+         assert!(n>0&&n<=2);
+         let v=-snap["edges"].as_array().unwrap().iter().map(|x|x["w"].as_f64().unwrap()).sum::<f64>()/n as f64;
+         let calls=ce.evaluator_call_count();assert!(calls<=n+1&&v.is_finite());
+         vals.push(v);extra+=calls;children.push(json!({"move":m,"value":v,"calls":calls,"visits":n,"terminal":false,"root":snap}));
+       }
+       if vals[1]>vals[0]{a=c;}
+     }
+     assert!(extra<=6);
+     target=json!({"mode":mode,"incumbent":b,"rival":c,"extra":extra,"base_calls":base_calls,"values":vals,"children":children,"switched":a!=b});
+   }
+ }
+ assert!(s.info.legal.binary_search(&a).is_ok());let calls=base_calls+extra;
+ let mut out=json!({"move":a,"original":original,"calls":calls,"visits":visits,"route":route,"proof":receipt,"proof_ns":proof_ns,"rust_wall_ns":t.elapsed().as_nanos() as u64,"root":r});
+ if !target.is_null(){out["target98"]=target;}
+ out
 }
 fn main(){loop{let v=read();if v["cmd"]=="quit"{break}assert_eq!(v["cmd"],"search");let q:Req=serde_json::from_value(v).unwrap();let mut r=search(q);r["type"]=json!("result");emit(&r);}}

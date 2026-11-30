@@ -1,0 +1,164 @@
+   Compiling mcts_demo v0.3.0 (/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130)
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/bin/../mcts/policy/ments.rs:33:21
+   |
+33 |         return f32::NEG_INFINITY;
+   |                     ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/bin/../mcts/policy/ments.rs:36:51
+   |
+36 |         return q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                   ^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/bin/../mcts/policy/ments.rs:38:52
+   |
+38 |     let max_q = q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                    ^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/bin/../mcts/policy/ments.rs:82:52
+   |
+82 |     let max_q = q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                    ^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:262:33
+    |
+262 | ...   if self.local_remaining.fetch_update(Ordering::AcqRel,Ordering::R...
+    |                               ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+262 -         if self.local_remaining.fetch_update(Ordering::AcqRel,Ordering::Relaxed,|n|if n>0{Some(n-1)}else{None}).is_ok(){
+262 +         if self.local_remaining.try_update(Ordering::AcqRel,Ordering::Relaxed,|n|if n>0{Some(n-1)}else{None}).is_ok(){
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:401:30
+    |
+401 | ...   return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,...
+    |                        ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+401 -             return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,false)).is_ok();
+401 +             return k.floor28.try_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,false)).is_ok();
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:403:20
+    |
+403 | ...   k.budget26.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|v.c...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+403 -         k.budget26.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()
+403 +         k.budget26.try_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:408:30
+    |
+408 | ...   return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,...
+    |                        ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+408 -             return k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,true)).is_ok();
+408 +             return k.floor28.try_update(Ordering::AcqRel,Ordering::Acquire,|v|claim28(v,n,true)).is_ok();
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:411:25
+    |
+411 | ...   else{k.refine27.fetch_update(Ordering::AcqRel,Ordering::Acquire,|...
+    |                       ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+411 -         else{k.refine27.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()}
+411 +         else{k.refine27.try_update(Ordering::AcqRel,Ordering::Acquire,|v|v.checked_sub(n)).is_ok()}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:417:27
+    |
+417 | ...   k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|{let...
+    |                 ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+417 -                 k.floor28.fetch_update(Ordering::AcqRel,Ordering::Acquire,|v|{let(s,p)=pools28(v);Some(pack28(s+1,p))}).unwrap();
+417 +                 k.floor28.try_update(Ordering::AcqRel,Ordering::Acquire,|v|{let(s,p)=pools28(v);Some(pack28(s+1,p))}).unwrap();
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:737:28
+    |
+737 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if ...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+737 -                 if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+737 +                 if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:767:32
+    |
+767 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if ...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+767 -                     if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+767 +                     if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+   --> src/bin/../mcts/four_axis.rs:811:32
+    |
+811 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if ...
+    |                  ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+811 -                     if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+811 +                     if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){h.k26_refund();break;}
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+    --> src/bin/../mcts/four_axis.rs:1026:36
+     |
+1026 | ...   if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if...
+     |                  ^^^^^^^^^^^^
+     |
+help: replace the use of the deprecated method
+     |
+1026 -                         if tickets.fetch_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){hr.k26_refund();break;}
+1026 +                         if tickets.try_update(Ordering::AcqRel,Ordering::Acquire,|n|if n<quota{Some(n+1)}else{None}).is_err(){hr.k26_refund();break;}
+     |
+
+warning: calls to `std::mem::drop` with a reference instead of an owned value does nothing
+   --> src/bin/../mcts/four_axis.rs:879:9
+    |
+879 |         drop(edges);
+    |         ^^^^^-----^
+    |              |
+    |              argument has type `&[MctsEdge<<G as game::GameState>::Move>]`
+    |
+    = note: `#[warn(dropping_references)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+    |
+879 -         drop(edges);
+879 +         let _ = edges;
+    |
+
+warning: `mcts_demo` (bin "quartz_multigame_decomp") generated 15 warnings (run `cargo fix --bin "quartz_multigame_decomp" -p mcts_demo` to apply 10 suggestions)
+    Finished `release` profile [optimized] target(s) in 4.48s
