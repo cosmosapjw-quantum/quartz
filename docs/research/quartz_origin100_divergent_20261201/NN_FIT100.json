@@ -1,0 +1,162 @@
+{
+  "checks": {
+    "PAID_PRIOR": {
+      "baseline_continue_preserved": true,
+      "extra_calls_zero": true,
+      "finite_features": true,
+      "real_snapshots": 124,
+      "safe": true,
+      "zero_model_keeps_base": true
+    },
+    "PC_ADD": {
+      "baseline_continue_preserved": true,
+      "extra_calls_zero": true,
+      "finite_features": true,
+      "real_snapshots": 124,
+      "safe": true,
+      "zero_model_keeps_base": true
+    },
+    "PC_JOINT": {
+      "baseline_continue_preserved": true,
+      "extra_calls_zero": true,
+      "finite_features": true,
+      "real_snapshots": 124,
+      "safe": true,
+      "zero_model_keeps_base": true
+    }
+  },
+  "cv": {
+    "PAID_PRIOR": {
+      "all_missing_optimistic_family_upper": 0.015062897587545475,
+      "changes": 201,
+      "contexts": 1141,
+      "known": 1020,
+      "known_net_sum": 9.97,
+      "missing": 121,
+      "scope": "Known subset sum and missing upper only; all-safe predictions often lack historical labels; full prospective inference required."
+    },
+    "PC_ADD": {
+      "all_missing_optimistic_family_upper": 0.015062897587545475,
+      "changes": 201,
+      "contexts": 1141,
+      "known": 1020,
+      "known_net_sum": 9.97,
+      "missing": 121,
+      "scope": "Known subset sum and missing upper only; all-safe predictions often lack historical labels; full prospective inference required."
+    },
+    "PC_JOINT": {
+      "all_missing_optimistic_family_upper": 0.015068766132146413,
+      "changes": 200,
+      "contexts": 1141,
+      "known": 1024,
+      "known_net_sum": 9.98,
+      "missing": 117,
+      "scope": "Known subset sum and missing upper only; all-safe predictions often lack historical labels; full prospective inference required."
+    }
+  },
+  "fit_sha": "6596acce5036a687dead431ac8920e5598cd51142ea8e9e71883446a59e70d40",
+  "models_sha": "c78299e4b9fcfe441abd44d8824b60459cd9358695c3336409dbc518347fb4af",
+  "module_sha": "2fddaec3786caf86169387c899bd0ed0c1b1381864dc2010887d36e480ee3d22",
+  "mutation": {
+    "ablation": [
+      "PAID_PRIOR",
+      "PC_ADD",
+      "PC_JOINT"
+    ],
+    "attempt": 1,
+    "bank": {
+      "ALL": 1257,
+      "CORE": 1177,
+      "DIAG_LCB": 936,
+      "ENTROPIC": 1962,
+      "FISH": 2365,
+      "HURDLE": 1603,
+      "INTERACTION": 2501,
+      "MEAN": 1871,
+      "NET_LCB": 1163,
+      "SHORT": 1549
+    },
+    "functional_mutation_required": true,
+    "genes": [
+      "DIAG_LCB"
+    ],
+    "inactive_horizon": "Zero purchase is fixed by this experiment; inherited ALL/SHORT does not buy work",
+    "inherited": [
+      "DIAG_LCB"
+    ],
+    "lexicase_common_families": 153,
+    "new_operator_genes": [
+      "PAID_ALL",
+      "PREDCODING"
+    ],
+    "parent": "MUT0",
+    "parent_genes": [
+      "HURDLE",
+      "DIAG_LCB",
+      "FISH"
+    ],
+    "parent_pool": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "MUT0",
+      "MUT1",
+      "O00",
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "O05",
+      "O06",
+      "O07"
+    ],
+    "parent_spec": {
+      "features": "FISH",
+      "gate": "DIAG_LCB",
+      "horizon": "ALL"
+    },
+    "partner": "M3",
+    "partner_genes": [
+      "CORE",
+      "SHORT"
+    ],
+    "rejected": [
+      {
+        "preliminary": "draft0_preliminary/NEURAL_MUTATION100.json",
+        "reason": "Preliminary draw returned unchanged legacy genotype; parent required a functional genetic mutation before C5 freeze",
+        "used_for_new_selection": false
+      }
+    ],
+    "seed": 202612011008,
+    "selection": "Before new CV: require changed gene sequence AND changed effective features/gate relative to failed parent, retain >=1 effective parent token; unsupported hurdle excluded. No outcome-conditioned choice; one accepted genotype.",
+    "spec": {
+      "features": "CORE",
+      "gate": "DIAG_LCB"
+    },
+    "weight_hash": "59b1c18ce48f09ae1f4ee7b5bb123f462f2cc1e5b19ba88c7ee77a34267c9ca0",
+    "weight_stage": "100:R10"
+  },
+  "provenance": {
+    "families": 213,
+    "hashes": {
+      "/home/cosmosapjw/quantum/research/quartz_origin97_retain_run_20261130/HIST97.jsonl.gz": "b5dd30e24b5c456a634875d4f5dc071a1c5da96913c07953f18526bb79431960",
+      "/home/cosmosapjw/quantum/research/quartz_origin97_retain_run_20261130/NNDEV97.jsonl.gz": "fed4964994d02964cd1bd3ea51539c700db4b5e033260cd1ff539735b8c00109",
+      "/home/cosmosapjw/quantum/research/quartz_origin99_resident_run_20261130/NN_LABELS99.jsonl.gz": "d674474ff076f49b0001acf4ccdd8352b677658ea19dbc9b0529af114e9b657b",
+      "mqft_quartz_Q02_20261130/Q02_CONTINUATIONS.csv": "c7a935e6ab49ece82b01c5dfcc2d34c7434492d8dcd2d10408421c29ceb2fb33",
+      "mqft_quartz_Q02_20261130/Q02_ROOT_RECEIPTS.jsonl": "079311edd14a3d7bc3e549436aa85af29206c3809f25c696482823131913375d",
+      "mqft_quartz_Q02_20261130/ROOTS.jsonl.gz": "4319666c362cf9dfb7385b52a29f4d5690dac3b153c5da04e1dacd1063de983f",
+      "mqft_quartz_Q03_20261130/Q03_DEV.jsonl": "74acd564519274c0ddf1406fcdb6366b489f420da6267a7b38a1456a2506fe8e"
+    },
+    "raw_contexts": 4120,
+    "scope": "Handoff Q02/Q03 labels enrich existing paid snapshots; repeated semantic snapshots merged before fitting; disjoint canonical first-four symmetry family folds; no unknown label imputation.",
+    "stage_counts": {
+      "0": 1141,
+      "1": 1025,
+      "2": 956,
+      "4": 956
+    },
+    "unique_contexts": 4078
+  },
+  "seconds": 15.98322582244873
+}

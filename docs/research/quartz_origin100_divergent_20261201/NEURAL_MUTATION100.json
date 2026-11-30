@@ -1,0 +1,80 @@
+{
+  "ablation": [
+    "PAID_PRIOR",
+    "PC_ADD",
+    "PC_JOINT"
+  ],
+  "attempt": 1,
+  "bank": {
+    "ALL": 1257,
+    "CORE": 1177,
+    "DIAG_LCB": 936,
+    "ENTROPIC": 1962,
+    "FISH": 2365,
+    "HURDLE": 1603,
+    "INTERACTION": 2501,
+    "MEAN": 1871,
+    "NET_LCB": 1163,
+    "SHORT": 1549
+  },
+  "functional_mutation_required": true,
+  "genes": [
+    "DIAG_LCB"
+  ],
+  "inactive_horizon": "Zero purchase is fixed by this experiment; inherited ALL/SHORT does not buy work",
+  "inherited": [
+    "DIAG_LCB"
+  ],
+  "lexicase_common_families": 153,
+  "new_operator_genes": [
+    "PAID_ALL",
+    "PREDCODING"
+  ],
+  "parent": "MUT0",
+  "parent_genes": [
+    "HURDLE",
+    "DIAG_LCB",
+    "FISH"
+  ],
+  "parent_pool": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "MUT0",
+    "MUT1",
+    "O00",
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07"
+  ],
+  "parent_spec": {
+    "features": "FISH",
+    "gate": "DIAG_LCB",
+    "horizon": "ALL"
+  },
+  "partner": "M3",
+  "partner_genes": [
+    "CORE",
+    "SHORT"
+  ],
+  "rejected": [
+    {
+      "preliminary": "draft0_preliminary/NEURAL_MUTATION100.json",
+      "reason": "Preliminary draw returned unchanged legacy genotype; parent required a functional genetic mutation before C5 freeze",
+      "used_for_new_selection": false
+    }
+  ],
+  "seed": 202612011008,
+  "selection": "Before new CV: require changed gene sequence AND changed effective features/gate relative to failed parent, retain >=1 effective parent token; unsupported hurdle excluded. No outcome-conditioned choice; one accepted genotype.",
+  "spec": {
+    "features": "CORE",
+    "gate": "DIAG_LCB"
+  },
+  "weight_hash": "59b1c18ce48f09ae1f4ee7b5bb123f462f2cc1e5b19ba88c7ee77a34267c9ca0",
+  "weight_stage": "100:R10"
+}
