@@ -1,0 +1,12 @@
+FIT94 {'raw_counts': {'P92/RETAINED': 261, 'P92/HIST': 132, 'P92/TRAIN': 40, 'P92/TEST': 19, 'P93/HIST': 34, 'P93/TRAIN': 1, 'P94/HIST': 29, 'P94/TRAIN': 1}, 'raw_rows': 517, 'unique_rows': 517, 'duplicates': [], 'locks': {'P92/RETAINED': '6bd16b2ea04f72b52c3f309c22d245e917b70aaa52575b1076713513f74e309e', 'P92/HIST': '415fc2eaabe6d5be5595cbf51eb532b419137fa25d6fdfa879f114a9bc26f590', 'P92/TRAIN': 'f6993f0454f12e0436de36df6fbe360d1f0c2840758c4ccf47e04fb34a6faf85', 'P92/TEST': '3edbd757bbf1085bdcdb3a6dfe407dab0e16ddac4517b9ca340ead8b9b697308', 'P93/HIST': '889d88d89ec0344aa7ed4002ae0132841ad361ae16adf39660a3af746d158759', 'P93/TRAIN': 'f362dfce55d0e2c56d90376f3e0171de7dfed029f869785c063ea89306236f63', 'P94/HIST': '9d00ee8fe1e91c9f475d4c1cf6251cbea5a74fa23a409c4194ec3685e9303aac', 'P94/TRAIN': '8d5d492e383f3aba28ebaa0017b2e28112ec57ab0ec7015b145377f4a043c77a'}, 'actual_families': 48} children [{'id': 'FX0', 'parents': ['F00', 'F01'], 'genes': ['CORE', 'NET_LCB', 'LOCAL'], 'attempt': 81, 'compiled': {'features': 'CORE', 'kind': 'NET_LCB', 'transfer': False, 'label': 'GEOM'}, 'inherited_effective_fields': ['features']}, {'id': 'FX1', 'parents': ['F05', 'F04'], 'genes': ['FISH', 'WITNESS', 'LOCAL'], 'attempt': 3, 'compiled': {'features': 'FISH', 'kind': 'WITNESS', 'transfer': False, 'label': 'GEOM'}, 'inherited_effective_fields': ['features']}, {'id': 'FX2', 'parents': ['F06', 'F01'], 'genes': ['INTERACTION', 'TRANSFER', 'NET_LCB'], 'attempt': 2, 'compiled': {'features': 'INTERACTION', 'kind': 'NET_LCB', 'transfer': True, 'label': 'GEOM'}, 'inherited_effective_fields': ['features']}]
+F00 ['CORE', 'MEAN', 'TRANSFER'] 0.20996527777777776
+F01 ['CORE', 'NET_LCB', 'TRANSFER'] 0.23156249999999998
+F02 ['CORE', 'DIAG_LCB', 'TRANSFER'] 0.23156249999999998
+F03 ['CORE', 'ENTROPIC', 'TRANSFER'] 0.22447916666666665
+F04 ['CORE', 'WITNESS', 'TRANSFER'] 0.22385416666666666
+F05 ['FISH', 'MEAN', 'TRANSFER'] 0.21048611111111112
+F06 ['INTERACTION', 'MEAN', 'TRANSFER'] 0.21048611111111112
+F07 ['CORE', 'MEAN', 'LOCAL'] 0.2315625
+FX0 ['CORE', 'NET_LCB', 'LOCAL'] 0.23156249999999998
+FX1 ['FISH', 'WITNESS', 'LOCAL'] 0.23124999999999998
+FX2 ['INTERACTION', 'TRANSFER', 'NET_LCB'] 0.24531249999999996
