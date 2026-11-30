@@ -1,0 +1,48 @@
+{
+  "scope": "Origin94 fixed-SX2 changed-stop law first; separate Rapfi gate",
+  "conventions": {
+    "payoff": "signed terminal {-1,0,1}",
+    "cost": "own physical NN calls",
+    "small_nn_lambda": 0.01,
+    "rapfi_lambda": 0.002,
+    "cpu": "separately measured, unpriced"
+  },
+  "claims": [
+    {
+      "id": "L1",
+      "status": "derived",
+      "statement": "Var(D-lambda F)=Var(D)+lambda^2 Var(F)-2lambda Cov(D,F)",
+      "contract": "D,F same paired continuation law, future cost signed; posterior-mean vs predictive covariance distinguished"
+    },
+    {
+      "id": "L2",
+      "status": "derived_pending_independent_check",
+      "statement": "fixed rho/reset, unchanged recommended action implies zero recommendation contrast; expected probe gain=p_change*m_change-lambda*E[root paid cost]",
+      "contract": "natural exposure estimates p, changed-only rows estimate m; carry-over state invalidates simple unchanged cancellation"
+    },
+    {
+      "id": "L3",
+      "status": "literature-supported/attachment-derived",
+      "statement": "Gaussian sufficient contrast projection preserves posterior net mean under declared joint law; lost innovation bounds one-step KG loss",
+      "contract": "PSD support and duplicate identity retained; fitted Gaussian has no empirical calibration certificate"
+    },
+    {
+      "id": "L4",
+      "status": "attachment-derived",
+      "statement": "max_p min_l sum_i joint_weighted_contrast_l_i*p_i uses one common law per witness; rowwise independent minimization changes law class",
+      "contract": "fixed population/acquisition only, full policy through fresh games"
+    },
+    {
+      "id": "L5",
+      "status": "hypothesis",
+      "statement": "joint net uncertainty / target compression / shared-witness retention improve cost-quality frontier",
+      "contract": "frozen candidates before CAL then fresh natural arena; zero guarantee from theory alone"
+    }
+  ],
+  "drift": {
+    "P1": "priced decision contrast",
+    "P2": "preserved original A1 and NI, unresolved",
+    "P3": "no oracle labels runtime; FEP/IIT-inspired measurable features separate hypotheses",
+    "P4": "actual callback/engine costs separate; retain registry"
+  }
+}
