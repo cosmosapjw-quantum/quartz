@@ -1,0 +1,83 @@
+[
+  {
+    "fixture": "valid_mixed_units",
+    "input": [
+      [
+        [
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1e-16
+        ]
+      ],
+      [
+        [
+          0,
+          1e-08
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        1
+      ]
+    ],
+    "observed_before_repair": {
+      "exception": "ArithmeticError",
+      "message": "Projection produced a non-PSD defect"
+    }
+  },
+  {
+    "fixture": "invalid_zero_variance",
+    "input": [
+      [
+        [
+          1
+        ]
+      ],
+      [
+        [
+          0
+        ]
+      ],
+      [
+        [
+          1e-05
+        ]
+      ],
+      [
+        [
+          1
+        ]
+      ],
+      [
+        1
+      ]
+    ],
+    "observed_before_repair": {
+      "returned": {
+        "lost_innovation_matrix": [
+          [
+            0.0
+          ]
+        ],
+        "lost_net_innovation": 0.0,
+        "tau_full": 0.0,
+        "tau_compressed": 0.0,
+        "kg_loss_bound": 0.0,
+        "evidence": "supplied_joint_Gaussian_law_only"
+      }
+    }
+  }
+]

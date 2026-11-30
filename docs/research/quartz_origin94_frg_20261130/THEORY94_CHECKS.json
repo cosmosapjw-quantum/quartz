@@ -1,0 +1,159 @@
+{
+  "schema": "origin94-theory-checks/v1",
+  "status": "pass_scoped",
+  "scope": "new exact finite and numerical reference checks; no fitted posterior or game claim",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "sympy": "1.14.0",
+  "records": [
+    {
+      "name": "change_event_expectation_and_covariance",
+      "passed": true,
+      "exact_cases": 810
+    },
+    {
+      "name": "no_change_still_pays_root_cost",
+      "passed": true
+    },
+    {
+      "name": "changed_gain_can_still_fail_cost",
+      "passed": true
+    },
+    {
+      "name": "known_enrichment_inverse",
+      "passed": true,
+      "exact_cases": 99
+    },
+    {
+      "name": "positivity_required_for_enrichment",
+      "passed": true
+    },
+    {
+      "name": "joint_payoff_cost_covariance_changes_net_variance",
+      "passed": true,
+      "positive_covariance_variance": "0",
+      "negative_covariance_variance": "4"
+    },
+    {
+      "name": "contrast_relevant_quotient_loss_zero",
+      "passed": true
+    },
+    {
+      "name": "common_mode_quotient_loses_decision_information",
+      "passed": true
+    },
+    {
+      "name": "exact_contrast_KG_bound",
+      "passed": true
+    },
+    {
+      "name": "invalid_common_joint_covariance_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_has_zero_additional_innovation",
+      "passed": true
+    },
+    {
+      "name": "mixed_units_common_support_regression",
+      "passed": true
+    },
+    {
+      "name": "zero_variance_support_violation_rejected",
+      "passed": true
+    },
+    {
+      "name": "stable_KG_nonnegative_integral_comparison",
+      "passed": true,
+      "float_cases": 21,
+      "max_relative_error": 4.2019644684914524e-13
+    },
+    {
+      "name": "KG_compression_bound_grid",
+      "passed": true,
+      "float_cases": 204
+    },
+    {
+      "name": "common_law_belief_Bellman",
+      "passed": true,
+      "exact_value": "2/5",
+      "posterior_plus": [
+        "3/4",
+        "1/4"
+      ]
+    },
+    {
+      "name": "discarding_posterior_witness_loses_option_value",
+      "passed": true
+    },
+    {
+      "name": "linear_observables_not_max_closed",
+      "passed": true
+    },
+    {
+      "name": "unknown_connection_error_not_zero",
+      "passed": true
+    },
+    {
+      "name": "connection_error_recurrence",
+      "passed": true
+    },
+    {
+      "name": "candidate_occupancy_performance_difference",
+      "passed": true
+    },
+    {
+      "name": "reference_occupancy_can_reverse_sign",
+      "passed": true
+    },
+    {
+      "name": "occupancy_defect_bound_sharp",
+      "passed": true
+    },
+    {
+      "name": "symbolic_hurdle_variance_identity",
+      "passed": true
+    },
+    {
+      "name": "net_mean_risk_preserves_covariance",
+      "passed": true
+    },
+    {
+      "name": "common_law_LP_positive_value",
+      "passed": true
+    },
+    {
+      "name": "rectangular_enlargement_changes_problem",
+      "passed": true
+    },
+    {
+      "name": "randomized_and_deterministic_retention_classes_differ",
+      "passed": true,
+      "randomized_value": 0.04166666666666663,
+      "deterministic_value": 0.0
+    },
+    {
+      "name": "Gibbs_variational_identity_exact",
+      "passed": true
+    },
+    {
+      "name": "finite_entropic_native_form",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_entropic_joint_variance",
+      "passed": true
+    },
+    {
+      "name": "entropic_zero_temperature_parameter_limit",
+      "passed": true
+    },
+    {
+      "name": "entropic_tiny_beta_limit_regression",
+      "passed": true
+    }
+  ],
+  "named_records": 33,
+  "script_sha256": "eab972924206d9b6c91515af03e36b09067d179026fa1f23c30fcb806bc8e455",
+  "kernel_sha256": "b4db67ca3cf4c7b3c8970ccf94d2f943fe0734899e66102f12fdaa1d8aab106d"
+}

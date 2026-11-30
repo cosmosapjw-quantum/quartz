@@ -1,0 +1,146 @@
+{
+  "schema": "origin94-independent-R6-checks/v1",
+  "scope": "selected finite checks and implementation fixtures; no universal theorem proof by test",
+  "kernel_sha256": "b4db67ca3cf4c7b3c8970ccf94d2f943fe0734899e66102f12fdaa1d8aab106d",
+  "script_sha256": "22dbf26bf9dba48073226f39636a9455ef41c3d8d0b4b89424920cb9a00e767c",
+  "named_checks": 11,
+  "passed": 11,
+  "failed": 0,
+  "records": [
+    {
+      "name": "mean_posterior_not_predictive",
+      "passed": true,
+      "evidence_kind": "exact_finite_checked",
+      "mean_variance": "11/15",
+      "predictive_variance": "22/5"
+    },
+    {
+      "name": "common_law_deterministic_and_randomized_optima",
+      "passed": true,
+      "evidence_kind": "exact_finite_checked",
+      "binary_values": {
+        "(Fraction(0, 1), Fraction(0, 1))": "0",
+        "(Fraction(0, 1), Fraction(1, 1))": "-1/2",
+        "(Fraction(1, 1), Fraction(0, 1))": "-1/20",
+        "(Fraction(1, 1), Fraction(1, 1))": "0"
+      },
+      "randomized_value": "1/24",
+      "dual_value": "1/24"
+    },
+    {
+      "name": "singular_Gaussian_exact_projection",
+      "passed": true,
+      "evidence_kind": "exact_finite_checked",
+      "full": "5",
+      "compressed": "4",
+      "lost": "1"
+    },
+    {
+      "name": "singular_Gaussian_kernel_projection",
+      "passed": true,
+      "evidence_kind": "implementation_checked",
+      "result": {
+        "lost_innovation_matrix": [
+          [
+            1.0000000000000013
+          ]
+        ],
+        "lost_net_innovation": 1.0000000000000013,
+        "tau_full": 2.23606797749979,
+        "tau_compressed": 1.9999999999999993,
+        "kg_loss_bound": 0.398942280401433,
+        "numerical_rank_tolerance": 1e-12,
+        "standardized_psd_tolerance": 1e-09,
+        "observation_rank": 2,
+        "compressed_rank": 1,
+        "discarded_standardized_cross_norm": 2.7755575615628914e-16,
+        "evidence": "floating_projection_on_declared_standardized_support"
+      }
+    },
+    {
+      "name": "scaled_valid_support",
+      "passed": true,
+      "evidence_kind": "exact_fixture_and_implementation_checked",
+      "exact_loss": "0",
+      "observed": {
+        "lost_innovation_matrix": [
+          [
+            0.0
+          ]
+        ],
+        "lost_net_innovation": 0.0,
+        "tau_full": 1.0,
+        "tau_compressed": 1.0,
+        "kg_loss_bound": 0.0,
+        "numerical_rank_tolerance": 1e-12,
+        "standardized_psd_tolerance": 1e-09,
+        "observation_rank": 2,
+        "compressed_rank": 1,
+        "discarded_standardized_cross_norm": 0.0,
+        "evidence": "floating_projection_on_declared_standardized_support"
+      },
+      "error": null
+    },
+    {
+      "name": "invalid_singular_support_rejected",
+      "passed": true,
+      "evidence_kind": "exact_fixture_and_implementation_checked",
+      "exact_principal_determinant": "-1/10000000000",
+      "observed": null,
+      "error": "Zero variance requires zero joint covariance row"
+    },
+    {
+      "name": "KG_independent_positive_part_integral",
+      "passed": true,
+      "evidence_kind": "numerically_checked",
+      "integral": 0.17056441512625153,
+      "computed": 0.17056441512623421,
+      "absolute_error": 1.7319479184152442e-14
+    },
+    {
+      "name": "action_equality_requires_equal_continuation_state",
+      "passed": true,
+      "evidence_kind": "exact_finite_checked",
+      "same_action_carryover_gain": "1/50",
+      "inapplicable_change_only_formula": "-1/100"
+    },
+    {
+      "name": "finite_Gibbs_variational_identity",
+      "passed": true,
+      "evidence_kind": "exact_finite_checked",
+      "tilted": [
+        "4/5",
+        "1/5"
+      ],
+      "certainty_equivalent": "-log(5/6)/log(2)"
+    },
+    {
+      "name": "entropic_small_beta_limit",
+      "passed": true,
+      "evidence_kind": "implementation_checked",
+      "beta": 1e-20,
+      "result": {
+        "certainty_equivalent": 1.0,
+        "tilted_probability": [
+          0.5,
+          0.5
+        ]
+      },
+      "expected_float": 1.0
+    },
+    {
+      "name": "entropic_zero_mass_support",
+      "passed": true,
+      "evidence_kind": "implementation_checked",
+      "result": {
+        "certainty_equivalent": 0.5662191695169727,
+        "tilted_probability": [
+          0.0,
+          0.8807970779778823,
+          0.11920292202211755
+        ]
+      },
+      "expected": 0.5662191695169729
+    }
+  ]
+}

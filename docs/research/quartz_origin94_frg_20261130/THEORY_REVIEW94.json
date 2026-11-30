@@ -1,0 +1,73 @@
+{
+  "schema": "origin94-independent-theory-review/v1",
+  "stage": "R6",
+  "reviewer_task": "/root/review94",
+  "review_passes": 1,
+  "recursive_delegation": false,
+  "verdict": "accept_under_stated_assumptions_after_targeted_repair",
+  "parent_owns_admission": true,
+  "material_findings": [
+    {
+      "id": "R6-01",
+      "object": "contrast_projection",
+      "classification": "numerical_implementation_error",
+      "status": "fixed_targeted_regressions_verified",
+      "prior_valid_input": "D=1, S=diag(1,1e-16), C=(0,1e-8), T=(0,1), v=1: exact E=0; old code ArithmeticError",
+      "prior_invalid_input": "D=1, S=0, C=1e-5: negative determinant; old code admitted joint law",
+      "repair": "standardized covariance, exact zero-row support guard, common whitened support, residual Gram defect, explicit approximation diagnostics"
+    },
+    {
+      "id": "R6-02",
+      "object": "entropic_certainty_equivalent",
+      "classification": "numerical_implementation_error",
+      "status": "fixed_targeted_regressions_verified",
+      "prior_input": "P=(1/2,1/2), M=(0,2), beta=1e-20: old score 0; expected float 1",
+      "repair": "normalized probabilities and expm1/fsum/log1p small-beta evaluation"
+    }
+  ],
+  "remaining_material_blockers": [],
+  "proof_review_status": {
+    "net_covariance": "derived_under_stated_assumptions",
+    "common_law_retention": "derived_under_stated_assumptions",
+    "Gaussian_compression_KG": "derived_under_stated_assumptions",
+    "change_event_advantage": "derived_under_equal_continuation_and_coupling",
+    "finite_Gibbs": "derived_under_finite_support_positive_beta",
+    "Student_no_exponential_moment": "derived_for_nondegenerate_finite_df_Student",
+    "quotient_and_occupancy": "proof_reviewed_under_source_assumptions"
+  },
+  "independent_checks": {
+    "command": "python -B /workspace/scratch/1f4b176b6461/origin94_work/review/review94_checks.py",
+    "exit_code": 0,
+    "named_checks": 11,
+    "passed": 11,
+    "failed": 0,
+    "kernel_sha256": "b4db67ca3cf4c7b3c8970ccf94d2f943fe0734899e66102f12fdaa1d8aab106d",
+    "result_file": "REVIEW94_CHECKS.json"
+  },
+  "bounds_of_admission": [
+    "Numerical projection is on declared approximate support.",
+    "Deterministic policies need their own restriction, not LP rounding.",
+    "Student regression only permits the Gaussian entropic formula as an explicitly declared approximation.",
+    "No posterior calibration, empirical law-set coverage, game performance, or native implementation equivalence inferred.",
+    "C9 not executed in this task."
+  ],
+  "skill_context_used": {
+    "version": "1.3.0",
+    "package": "c43/physmath-research-loop",
+    "read": [
+      "SKILL.md",
+      "references/THEORY_LOOP.md:R6",
+      "references/POLICY_INTEGRATION.md",
+      "references/SUBAGENT_MODE.md"
+    ]
+  },
+  "files_sha256": {
+    "/workspace/scratch/1f4b176b6461/origin94_work/review/THEORY_REVIEW94.md": "043dc600d25b45b05fab97324556ad629fef995274c0ad1a07a424e0da262216",
+    "/workspace/scratch/1f4b176b6461/origin94_work/review/review94_checks.py": "22dbf26bf9dba48073226f39636a9455ef41c3d8d0b4b89424920cb9a00e767c",
+    "/workspace/scratch/1f4b176b6461/origin94_work/review/REVIEW94_CHECKS.json": "27660816b16398345dc5d38ea49cdef726d93d3a02a6bfc2fd03ad1726e6f451",
+    "/workspace/scratch/1f4b176b6461/origin94_work/theory/theory94_kernel.py": "b4db67ca3cf4c7b3c8970ccf94d2f943fe0734899e66102f12fdaa1d8aab106d",
+    "/workspace/scratch/1f4b176b6461/origin94_work/theory/THEORY94_AGENT.md": "85dfa2a932f1f52d05f58d306095d164801bccafd484eef1e839a62fe9809333",
+    "/workspace/scratch/1f4b176b6461/origin94_work/theory/check_theory94.py": "eab972924206d9b6c91515af03e36b09067d179026fa1f23c30fcb806bc8e455"
+  },
+  "source_preservation": "Raw supplied source untouched; writes confined to origin94_work/review."
+}

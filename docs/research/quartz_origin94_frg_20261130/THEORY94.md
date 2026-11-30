@@ -114,6 +114,17 @@ used and freeze beta before the applicable calibration/holdout comparisons.
 `entropic_certainty_equivalent` implements the finite law with a stable
 minimum shift; the Gaussian form directly reuses the net covariance.
 
+**Current regression-family binding.** The real policy83 lineage integrates an
+inverse-Wishart output covariance, giving a matrix-normal/inverse-Wishart model
+whose marginal conditional-mean posterior is Student-t. A nondegenerate
+Student-t has no nonzero exponential moment, so the displayed Gaussian entropic
+formula is **not** its exact certainty equivalent (the negative-tail integral
+diverges). A deployed Gaussian formula must be labeled a moment-matched
+Gaussian working approximation. An explicitly finite bootstrap posterior has
+a finite Gibbs score and uses the finite-law function directly. Posterior
+variance and Gaussian tail probability must likewise be distinguished from
+exact Student-t quantiles.
+
 ## Proposition 94B — a common-law robust retention policy
 
 Hold acquisition policy and reached population fixed. Let i index a *declared*
@@ -275,7 +286,7 @@ uncertainty remain distinguishable in the supplied-law projection fixture.
 stable Gaussian KG, covariance/contrast projection, exact finite Bellman,
 finite law posterior update, connection recurrence, mean-net risk, and finite
 common-law LP. `check_theory94.py` executed with exit0, producing
-`THEORY94_CHECKS.json`: **30 named checks**, including810 exact hurdle/cost
+`THEORY94_CHECKS.json`: **33 named checks**, including810 exact hurdle/cost
 cases,99 exact known-selection cases,204 Gaussian compression-bound grid
 cases,21 KG cases, finite witness/occupancy/covariance fixtures, and LP
 primal/dual checks. Counts describe scoped checks, not independent games.
@@ -314,6 +325,34 @@ for primary occupancy/MCTS cross-check. The exact source claims above use the
 original pages, not a generated SciSpace summary. Search and reference formulas
 do not establish novelty; no new general theorem priority or strong no-go is
 claimed.
+
+### R6 numerical repair
+
+The initial independent pseudoinverses were inconsistent for unequal variance
+units: S=diag(1,1e-16), C=(0,1e-8), T=(0,1), Var(target)=1 has exact E_T=0,
+but the initial implementation dropped the small full-coordinate variance and
+restored it after compression. Also S=0,C=1e-5 was incorrectly admitted by an
+absolute full-matrix PSD tolerance. Both pre-repair outputs are preserved in
+`PROJECTION94_FAILURES.json`.
+
+The repaired projection standardizes the joint covariance by marginal standard
+deviations, rejects nonzero covariance on an exactly zero-variance coordinate,
+and builds full and compressed projections from one whitened observation
+support. Compression rows are normalized before their SVD. E_T is computed as
+a residual Gram matrix on that common support. The function now exposes a
+relative numerical rank tolerance1e-12, standardized PSD tolerance1e-9 and the
+discarded cross-covariance norm; it reports a floating support approximation,
+not exact mathematical rank or a certified error enclosure. A cross covariance
+inconsistent with the chosen support raises rather than returning a zero-loss
+claim. The two concrete failures are new targeted regressions. No broader
+historical campaign was rerun for this repair.
+
+The same bounded review found cancellation in the finite entropic score for
+beta=1e-20 with P=(1/2,1/2), values(0,2): the initial function returned0
+instead of its mean limit1. The initial outputs for beta1e-20 and1e-16 are
+preserved in `ENTROPIC94_FAILURES.json`. The repair uses normalized mass and
+expm1/log1p when beta times support span is small, retaining the minimum-shift
+formula otherwise. A new targeted regression checks the mean limit.
 
 `skill_context_used`: PhysMath Research Loop1.3.0 c43 main instructions,
 THEORY_LOOP R4/R5 definitions and relevant R7 check contract,
