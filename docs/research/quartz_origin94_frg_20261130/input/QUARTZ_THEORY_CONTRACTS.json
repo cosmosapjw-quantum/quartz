@@ -1,0 +1,269 @@
+{
+  "format": "quartz-frg-theory-contract-catalog/v1",
+  "date": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "source_pin": {
+    "repository": "cosmosapjw-quantum/quartz",
+    "branch": "research/quartz-origin93-retain-20261130",
+    "commit": "c49e7538703ac1f163bdd1079a38a5ec975772ef",
+    "commit_time_utc": "2026-11-30T07:16:46Z",
+    "message": "research(origin93 C04): conditional retention",
+    "last_completed_node": "Origin92",
+    "latest_node_at_snapshot": "Origin93 in progress; C04 is last observed commit",
+    "default_branch_head": "3e303aef0a0a534d1ccc8b72289a72b7fd0dc901",
+    "branch_inventory_pages": [
+      100,
+      44
+    ]
+  },
+  "purpose": "Source-matched theory handoff; descriptive machine-readable catalog, not a deployed API or JSON Schema",
+  "implementation_status": "proposed; no Quartz repository mutation",
+  "scientific_objective": {
+    "P1": "posterior decision-loss reduction priced by actual compute",
+    "P2": "at least 30 percent fewer NN evaluations per move and play noninferiority against specified A1 legacy anchor",
+    "P3": "emergent human-GM signatures, no independent oracle/signature runtime labels",
+    "P4": "wired CPU cost reported separately",
+    "comparison": "same evaluator/checkpoint; small-NN and Rapfi contexts separate"
+  },
+  "units": {
+    "Y": "signed terminal payoff in {-1,0,1}",
+    "C": "own physical NN calls",
+    "lambda": "payoff per physical NN call",
+    "source_small_nn_lambda": "1/100",
+    "incremental_cost": "nonnegative; may be zero for cache/terminal work",
+    "future_cost_difference": "signed",
+    "CPU_and_wire": "separate physical units and objectives unless explicit prices supplied",
+    "offline_experiment_price": "separate from online lambda"
+  },
+  "records": {
+    "ContextIdentity": {
+      "required": [
+        "repository_commit",
+        "lane",
+        "rule_id",
+        "evaluator_checkpoint_id",
+        "opponent_id",
+        "continuation_id",
+        "family_distribution_id",
+        "reset_cache_convention",
+        "budget_policy_id"
+      ],
+      "constraints": [
+        "same name does not establish same checkpoint or continuation",
+        "offline future labels are not online observations"
+      ]
+    },
+    "ControlObservationRecord": {
+      "required": [
+        "context_id",
+        "stage_index",
+        "actual_prefix",
+        "current_action_id",
+        "previous_safe_action_id_or_null",
+        "active",
+        "base_go",
+        "enabled_stop_labels",
+        "enabled_acquire_labels",
+        "decoder_identity",
+        "policy_priority_mode",
+        "feature_schema_id",
+        "observable_ids",
+        "resident_cache_tree_identity",
+        "physical_call_receipt",
+        "logical_visit_receipt"
+      ],
+      "source_consumers": [
+        "src/mcts_server/geom89.rs:seq_features92",
+        "src/mcts_server/geom89.rs:seq_decide92",
+        "src/mcts_server/k47_nn.rs:resident prefix loop"
+      ],
+      "constraints": [
+        "20-vector is only one part of state",
+        "inactive and basego=true has forced-continuation priority in pinned native policy",
+        "theoretical always-STOP model is not automatically current native policy"
+      ]
+    },
+    "PairedContinuationLabel": {
+      "required": [
+        "context_id",
+        "reached_state_id",
+        "population_id",
+        "family_id",
+        "coupling_id",
+        "current_action_id",
+        "retained_action_id",
+        "fixed_continuation_id",
+        "payoff_current",
+        "payoff_retained",
+        "future_physical_calls_current",
+        "future_physical_calls_retained",
+        "sunk_acquisition_receipt"
+      ],
+      "derived": {
+        "D": "payoff_retained - payoff_current",
+        "F": "future_calls_retained - future_calls_current",
+        "Z": "D - lambda*F"
+      },
+      "constraints": [
+        "sunk cost cancels only in same-reached-state recommendation contrast",
+        "full-policy cost includes all acquisitions",
+        "paired covariance and shared family dependence preserved"
+      ]
+    },
+    "JointLawWitness": {
+      "required": [
+        "context_id",
+        "model_class_id",
+        "target_definition",
+        "observation_definition",
+        "coupling_identity",
+        "support",
+        "calibration_status",
+        "data_identity",
+        "duplicate_relation"
+      ],
+      "gaussian_optional": [
+        "mean",
+        "cov_DY_C",
+        "cov_YY_S",
+        "cov_DD",
+        "singular_support"
+      ],
+      "robust_optional": [
+        "law_vertices",
+        "context_probabilities",
+        "joint_polytope"
+      ],
+      "constraints": [
+        "Bayesian posterior and confidence law set are distinct",
+        "mean intervals do not determine joint covariance",
+        "row-wise enlargement requires explicit model authorization",
+        "exact duplicate is not an independent likelihood factor"
+      ]
+    },
+    "ConnectionDiagnostic": {
+      "required": [
+        "domain",
+        "context_id",
+        "map_id",
+        "protected_target",
+        "evidence_kind"
+      ],
+      "outputs_optional_or_unresolved": [
+        "lost_innovation_E_T",
+        "one_step_KG",
+        "KG_compression_bound",
+        "delta_error",
+        "tau_error",
+        "incremental_cost_error",
+        "stop_error_by_stage",
+        "backward_kernel_defect_by_stage",
+        "value_error_E",
+        "lifted_policy_loss_2E",
+        "action_intervals",
+        "strict_gap_certificate"
+      ],
+      "formulas": {
+        "E_T": "C S^dagger C^T - C T^T (T S T^T)^dagger T C^T",
+        "KG_loss": "<= sqrt(E_T/(2*pi)) for scalar contrast and supplied joint Gaussian law",
+        "KG_error": "e_delta/2 + e_tau/sqrt(2*pi) + e_cost",
+        "control": "E_H=epsilon_H; E_j=max(epsilon_j,eta_j+E_{j+1})",
+        "regret": "<=2E_j for lifted reduced-optimal policy",
+        "gap": "winner lower bound > all competitor upper bounds"
+      },
+      "constraints": [
+        "unknown bound is null/unresolved, never zero",
+        "1e-10 guard is not E",
+        "negative one-step KG net value is not nonmyopic stopping proof"
+      ]
+    },
+    "RobustRetention": {
+      "required": [
+        "fixed_population_id",
+        "fixed_acquisition_policy",
+        "law_region_id",
+        "enabled_retention",
+        "policy_class"
+      ],
+      "policy_class": [
+        "randomized p_i in [0,1]",
+        "deterministic restriction separately solved"
+      ],
+      "formula": "max_p min_l sum_i E_l[1_{I=i} Z]*p_i",
+      "output": "fixed-population robust expected gain only"
+    },
+    "PolicyTransferRecord": {
+      "required": [
+        "reference_policy_id",
+        "candidate_policy_id",
+        "context_id",
+        "initial_law",
+        "horizon",
+        "terminal_reward_convention",
+        "reference_continuation_for_labels",
+        "target_occupancy_evidence"
+      ],
+      "optional": [
+        "occupancy_TV_bound",
+        "density_ratio_with_absolute_continuity",
+        "contrast_error_bound",
+        "observable_range",
+        "sampling_error"
+      ],
+      "formula": "J(pi)-J(rho)=sum_h E_{d_h^pi,a~pi} A_h^rho",
+      "constraints": [
+        "changed acquisition requires full action advantage",
+        "reference occupancy union is not a density ratio",
+        "whole-policy bound unresolved without transfer input"
+      ]
+    },
+    "ExperimentStream": {
+      "required": [
+        "frozen_candidate_ids",
+        "target_definition",
+        "fidelity_id",
+        "family_block_definition",
+        "reveal_filtration",
+        "stream_count_M",
+        "predeclared_range_R",
+        "alpha_allocation",
+        "query_cost",
+        "bias_bridge_status"
+      ],
+      "assumptions": [
+        "constant conditional mean given all allowed pre-reveal information",
+        "bounded outcome before observation",
+        "fresh independent family blocks are sufficient but not necessary",
+        "candidate generation and final validation data identities distinguished"
+      ],
+      "radius": "min(2R, R*sqrt((2/n)*log(pi^2*M*n^2/(3*alpha))))",
+      "paired_utility_range": "R=2+lambda*B when each game cost is deterministically in [0,B]",
+      "transport_interval": "[sample_mean-radius-bias_bound, sample_mean+radius+bias_bound]",
+      "law_region_pullback": "Gamma_n={P in declared model class: Phi_s(P) in intersection of all valid target intervals}",
+      "constraints": [
+        "R=0 handled trivially",
+        "sampling shrinks radius, not certified bias bound",
+        "use limiting transported interval relative to decision boundary; b>actual gap alone is not impossibility",
+        "score and call-saving components retain separate acceptance/error budgets",
+        "finite-M statement cannot silently add adaptive new candidates"
+      ]
+    }
+  },
+  "allowed_evidence_kinds": [
+    "literature-supported",
+    "derived_under_stated_assumptions",
+    "exact_finite_checked",
+    "source_read",
+    "fitted_working_estimate",
+    "declared_high_probability_event",
+    "unresolved"
+  ],
+  "out_of_scope": [
+    "native integration",
+    "tournament",
+    "model fitting",
+    "policy promotion",
+    "P2 achievement",
+    "other project changes"
+  ]
+}
