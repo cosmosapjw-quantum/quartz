@@ -1,0 +1,259 @@
+{
+  "checks": [
+    {
+      "calls": 1,
+      "history": [
+        9,
+        8,
+        15,
+        25,
+        0
+      ],
+      "k": 0,
+      "move": 24,
+      "seed": 41,
+      "trace": [
+        {
+          "go": false,
+          "k": 0,
+          "move": 24,
+          "physical": 1,
+          "pool": [
+            24,
+            35
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "calls": 5,
+      "history": [
+        16,
+        18,
+        15,
+        40,
+        0
+      ],
+      "k": 4,
+      "move": 30,
+      "seed": 41,
+      "trace": [
+        {
+          "go": true,
+          "k": 0,
+          "move": 6,
+          "physical": 1,
+          "pool": [
+            6
+          ],
+          "target": 4
+        },
+        {
+          "go": true,
+          "k": 1,
+          "move": 6,
+          "physical": 2,
+          "pool": [
+            6
+          ],
+          "target": 4
+        },
+        {
+          "go": true,
+          "k": 2,
+          "move": 6,
+          "physical": 3,
+          "pool": [
+            6
+          ],
+          "target": 4
+        },
+        {
+          "go": false,
+          "k": 4,
+          "move": 30,
+          "physical": 5,
+          "pool": [
+            6,
+            30
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "history": [
+        9,
+        8,
+        15,
+        25,
+        5
+      ],
+      "k": 0,
+      "move": 4,
+      "seed": 101,
+      "trace": [
+        {
+          "go": false,
+          "k": 0,
+          "move": 4,
+          "physical": 1,
+          "pool": [
+            4
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "calls": 1,
+      "history": [
+        40,
+        37,
+        29,
+        25
+      ],
+      "k": 0,
+      "move": 31,
+      "seed": 211,
+      "trace": [
+        {
+          "go": false,
+          "k": 0,
+          "move": 31,
+          "physical": 1,
+          "pool": [
+            19,
+            31
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "calls": 2,
+      "history": [
+        9,
+        8,
+        15,
+        25
+      ],
+      "k": 1,
+      "move": 16,
+      "seed": 211,
+      "trace": [
+        {
+          "go": true,
+          "k": 0,
+          "move": 16,
+          "physical": 1,
+          "pool": [
+            16,
+            47
+          ],
+          "target": 1
+        },
+        {
+          "go": false,
+          "k": 1,
+          "move": 16,
+          "physical": 2,
+          "pool": [
+            16,
+            47
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "calls": 5,
+      "history": [
+        9,
+        8,
+        15,
+        25,
+        18
+      ],
+      "k": 4,
+      "move": 16,
+      "seed": 211,
+      "trace": [
+        {
+          "go": true,
+          "k": 0,
+          "move": 23,
+          "physical": 1,
+          "pool": [
+            23
+          ],
+          "target": 4
+        },
+        {
+          "go": true,
+          "k": 1,
+          "move": 23,
+          "physical": 2,
+          "pool": [
+            23
+          ],
+          "target": 4
+        },
+        {
+          "go": true,
+          "k": 2,
+          "move": 23,
+          "physical": 3,
+          "pool": [
+            23
+          ],
+          "target": 4
+        },
+        {
+          "go": false,
+          "k": 4,
+          "move": 16,
+          "physical": 5,
+          "pool": [
+            16,
+            23
+          ],
+          "target": 4
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "nn_calls": 30,
+    "nn_root_queries": 12,
+    "rapfi_calls": 360,
+    "rapfi_queries": 8
+  },
+  "model": "56a167ce8164493f31b1c8c3c11e5deadb465cbecfc14188deb566de225ef6a2",
+  "rapfi": [
+    {
+      "buy": null,
+      "calls": 0,
+      "id": 0,
+      "move": 96,
+      "route": "WIN3"
+    },
+    {
+      "buy": false,
+      "calls": 56,
+      "id": 1,
+      "move": 55,
+      "route": "VOTE_LOCK"
+    },
+    {
+      "buy": false,
+      "calls": 64,
+      "id": 2,
+      "move": 115,
+      "route": "NN_TARGET"
+    }
+  ],
+  "source": "48315e9231bbacbcbdea7e8f3eef6625f215b190f034b09b570239311760abc3"
+}
