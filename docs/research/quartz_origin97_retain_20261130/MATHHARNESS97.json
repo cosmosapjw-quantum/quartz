@@ -2,12 +2,12 @@
   "bank": {
     "ALL": 1257,
     "CORE": 1177,
-    "DIAG_LCB": 936,
-    "ENTROPIC": 1960,
+    "DIAG_LCB": 937,
+    "ENTROPIC": 1962,
     "FISH": 2365,
     "HURDLE": 1603,
     "INTERACTION": 2501,
-    "MEAN": 1871,
+    "MEAN": 1868,
     "NET_LCB": 1164,
     "SHORT": 1550
   },
@@ -735,6 +735,100 @@
         }
       },
       "id": "96:fresh_arena:427a9c334b47682868399d9b5cc2bd0f542b58af86f23cc60d8b121ec039b8b6"
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.9472948508529,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1593.8842897295697,
+        "NET_LCB": 993.3686160636039,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.1747721732567,
+        "ENTROPIC": 1672.7352335653918,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.1959416665452,
+        "NET_LCB": 993.3686160636039,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {
+        "CORE": {
+          "families": 15,
+          "mean": 0.0,
+          "no": [
+            "R1",
+            "R3"
+          ],
+          "scope": "fresh DEV eligible-root conditional contrast under fixed GEOM continuation",
+          "yes": [
+            "R0",
+            "R2"
+          ]
+        },
+        "DIAG_LCB": {
+          "families": 15,
+          "mean": 7.407407407407407e-05,
+          "no": [
+            "R0",
+            "R1",
+            "R3"
+          ],
+          "scope": "fresh DEV eligible-root conditional contrast under fixed GEOM continuation",
+          "yes": [
+            "R2"
+          ]
+        },
+        "ENTROPIC": {
+          "families": 15,
+          "mean": 7.407407407407407e-05,
+          "no": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "scope": "fresh DEV eligible-root conditional contrast under fixed GEOM continuation",
+          "yes": [
+            "R3"
+          ]
+        },
+        "INTERACTION": {
+          "families": 15,
+          "mean": 0.0,
+          "no": [
+            "R0",
+            "R2"
+          ],
+          "scope": "fresh DEV eligible-root conditional contrast under fixed GEOM continuation",
+          "yes": [
+            "R1",
+            "R3"
+          ]
+        },
+        "MEAN": {
+          "families": 15,
+          "mean": -0.00011111111111111112,
+          "no": [
+            "R2",
+            "R3"
+          ],
+          "scope": "fresh DEV eligible-root conditional contrast under fixed GEOM continuation",
+          "yes": [
+            "R0",
+            "R1"
+          ]
+        }
+      },
+      "id": "97:nn_fresh_dev:1f6cf56056fa2447ee8bfda02c89334916ea649332a31dddce133e8bafaeba77"
     }
   ],
   "history": [
@@ -2297,17 +2391,47 @@
       "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
       "retrospective": false,
       "stage": "97:C02"
+    },
+    {
+      "evidence_count": 5,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.9472948508529,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1593.8842897295697,
+        "NET_LCB": 993.3686160636039,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1257,
+        "CORE": 1177,
+        "DIAG_LCB": 937,
+        "ENTROPIC": 1962,
+        "FISH": 2365,
+        "HURDLE": 1603,
+        "INTERACTION": 2501,
+        "MEAN": 1868,
+        "NET_LCB": 1164,
+        "SHORT": 1550
+      },
+      "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
+      "retrospective": false,
+      "stage": "97:C03"
     }
   ],
   "masses": {
     "ALL": 1072.699452104978,
     "CORE": 1004.2516256808656,
-    "DIAG_LCB": 799.1747721732567,
-    "ENTROPIC": 1672.7352335653918,
+    "DIAG_LCB": 799.9472948508529,
+    "ENTROPIC": 1674.3521838828167,
     "FISH": 2017.9794326897122,
     "HURDLE": 1367.9487760996055,
     "INTERACTION": 2134.16442322395,
-    "MEAN": 1596.1959416665452,
+    "MEAN": 1593.8842897295697,
     "NET_LCB": 993.3686160636039,
     "SHORT": 1322.3470909922517
   },
@@ -2320,7 +2444,8 @@
   "origin97_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin97_parent": "e5bd0590e24750f092d9b187f7ccb12d4883972d8f1c151ef6c3b1f2f668fd0d",
   "origin97_updates": [
-    "97:rapfi_targeted_pairs:31bb20e44efd62343ae3743e4233eb1db3523a0de29dc828dd61e453a36cd933"
+    "97:rapfi_targeted_pairs:31bb20e44efd62343ae3743e4233eb1db3523a0de29dc828dd61e453a36cd933",
+    "97:nn_fresh_dev:1f6cf56056fa2447ee8bfda02c89334916ea649332a31dddce133e8bafaeba77"
   ],
   "prior_sha256": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
   "rapfi_local_pair_proposal": {
