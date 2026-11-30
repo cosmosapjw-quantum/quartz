@@ -2,6 +2,7 @@
 //! Stage four and numerically ambiguous cases explicitly use the reference callback.
 #[path="geom89_coeff.rs"] mod coeff;
 pub use coeff::SOURCE_SHA;
+#[path="teacher91_coeff.rs"] mod teacher91_coeff;
 #[repr(C)]
 #[derive(Clone,Copy,Default)]
 pub struct Cell {pub m:u16,pub safe:u16,pub n:u32,pub w:f64,pub p:f64,pub l:f64,pub u:f64,pub g:[u16;6]}
@@ -33,6 +34,12 @@ fn feats(z:&[f64;14],b:&[f64;14],ct:&[f64;13])->[f64;30]{
     x
 }
 pub fn decide(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16)->Decision{
+    decide_impl(es,hlen,k,seed,inc,None,&mut None)
+}
+pub fn decide_teacher(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16,rescued:&mut bool,tgain:&mut Option<f64>)->Decision{
+    decide_impl(es,hlen,k,seed,inc,Some(rescued),tgain)
+}
+fn decide_impl(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16,teacher:Option<&mut bool>,tgain:&mut Option<f64>)->Decision{
     let mut out=Decision{m:inc,go:0,fallback:1,gain:0.,margin:0.};
     if k==4{out.fallback=2;return out}
     let (m,g)=match k{0=>(&coeff::READ0,&coeff::GAIN0),1=>(&coeff::READ1,&coeff::GAIN1),2=>(&coeff::READ2,&coeff::GAIN2),_=>return out};
@@ -75,6 +82,19 @@ pub fn decide(es:&[Cell],hlen:usize,k:u32,seed:u32,inc:u16)->Decision{
     let mut x=[0.;43];x[..13].copy_from_slice(&ct);x[13..].copy_from_slice(&feats(&local(&es[best],n0,p0),&b,&ct));
     let gain=dot(&x,g);out=Decision{m:es[best].m,go:u16::from(gain>0.),fallback:0,gain,margin};
     if !gain.is_finite()||margin<=GUARD||gain.abs()<=GUARD{out.fallback=1}
+    if out.fallback==0 {
+        if let Some(rescued)=teacher {
+            if *rescued {out.go=1;}
+            else if out.go==0 {
+                let coeff=match k {0=>teacher91_coeff::T0,1=>teacher91_coeff::T1,2=>teacher91_coeff::T2,_=>None};
+                if let Some(m)=coeff {
+                    let tg=dot(&x,&m);*tgain=Some(tg);
+                    if !tg.is_finite()||tg.abs()<=GUARD {out.fallback=3;}
+                    else if tg>0. {*rescued=true;out.go=1;}
+                }
+            }
+        }
+    }
     out
 }
 /// Valid caller-owned array of n cells; output by value; invalid length yields fallback.
