@@ -1,0 +1,64 @@
+{
+  "arms": [
+    "FULL99",
+    "LEAN100"
+  ],
+  "comparison": "same current100 binary: target99 mode3/full vs resident100 delta1 guard compact; no original99 binary compiler confound",
+  "execution": {
+    "availability": "Both completed arena locks verified before engine creation; run only after parent signal; host not asserted reserved.",
+    "failure": "Preserve partial raw; fail on any move/root/count/pair mismatch; never impute timing.",
+    "measurement": "Python + native + external evaluator CPU; wall separately; direct JSON IPC byte counts. Receipt verification outside timed interval.",
+    "order": "Shuffle Rapfi state/repetition blocks; shuffle generic lane order; randomize arm order within each pair.",
+    "warmup": "Startup excluded; no search warmup. First-query order randomized; all114 queries metered.",
+    "workers": 1
+  },
+  "inputs": {
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/BINARY_NATIVE100.json": "07e9b4515057421d39888f112ea262eca61671a7f401078960da04d76671cecc",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/MULTIPLAN100.json": "627ba3ec019ddac489c4677d20c9fd3a00c8f100b18fdd69f288eebe8140c8f5",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/PLAN100.json": "caa89b5e26ac3f3cec0412a0d3d41c2d9af37c4638d1403cb40967d0497e8d9f",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/timing100.py": "4e0dbdd3e2d0223bda8e01c541d4c76f375976ebb0f52039b7bd7704ecff8fc0",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/mcts_native100": "806f86cbd7d91373b4c9b72ca781c1d3c0278ae4c9e2908e0a92c6de390ab80f",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/quartz_multigame_resident100": "536aacb78b9e64300d4d963e1d5a10aa988085d2a42cc10db78b018d8cab4b81"
+  },
+  "lanes": [
+    "chess",
+    "go5",
+    "go9",
+    "hex7_mohex",
+    "hex7_rollout",
+    "hex_mohex",
+    "hex_rollout"
+  ],
+  "planned_queries": 114,
+  "planned_states": 19,
+  "provenance": "reused actual checked states; no new strength, outcome, or MathHarness playing-strength credit",
+  "rapfi_job_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "repetitions": 3,
+  "schema": "timing100_v1",
+  "seed": 2026120110017,
+  "state_rule": {
+    "generic": "Each7 lanes: lowest-id locked root panel with active GUARD99 receipt; if absent, lowest-id root as proof-bypass stratum.",
+    "rapfi": "For each12 PLAN100 families: earliest own active GUARD99 row by history length,color,history in completed arena. If absent, opening included in proof-bypass stratum. No outcome consulted."
+  },
+  "statistics": {
+    "bootstrap_reps": 4000,
+    "generic": "One state per lane; conditional repetition interval only; no pooled cross-game inference.",
+    "interval": 0.95,
+    "per_state": "Paired median delta and percentile bootstrap over3 technical repetitions; conditional jitter, not generalization confidence.",
+    "rapfi": "Cluster bootstrap of per-state medians across12 families; all and active strata separate.",
+    "totals": "Summed Python/native/external/total CPU, wall, calls, bytes. Negative LEAN100-FULL99 means reduction."
+  }
+}

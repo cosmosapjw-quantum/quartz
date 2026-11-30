@@ -1,0 +1,2781 @@
+{
+  "freeze": "f39a63b39f9becab34b140b0de4dafcb06dc3170d8f1e59d5b6465f8d6d887d4",
+  "host": {
+    "cpu_count": 24,
+    "load_after": [
+      23.40625,
+      22.44580078125,
+      21.2392578125
+    ],
+    "load_before": [
+      25.443359375,
+      22.61669921875,
+      21.24365234375
+    ],
+    "wall_end": 1796054217.4942465,
+    "wall_start": 1796054185.8170335
+  },
+  "interpretation": "Timing includes native bookkeeping, serialization, transport, Python parsing; excludes later receipt verification.3rep state intervals quantify conditional jitter;1state/generic lane is not game-level speed evidence. No reserved-host assertion.",
+  "pairs": 57,
+  "per_state": [
+    {
+      "active": true,
+      "id": 4,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -210344.0,
+            190371.0
+          ],
+          "full99_median": 8056317,
+          "lean100_median": 8131651,
+          "paired_deltas": [
+            190371,
+            -210344,
+            103992
+          ],
+          "paired_median": 103992
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -572217.0,
+            1469733.0
+          ],
+          "full99_median": 5746767,
+          "lean100_median": 5174550,
+          "paired_deltas": [
+            1469733,
+            -572217,
+            -367377
+          ],
+          "paired_median": -367377
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            330000.0,
+            485820.0
+          ],
+          "full99_median": 1290870,
+          "lean100_median": 1647312,
+          "paired_deltas": [
+            485820,
+            364787,
+            330000
+          ],
+          "paired_median": 364787
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 171,
+          "lean100_median": 218,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7765.0,
+            -7763.0
+          ],
+          "full99_median": 56547,
+          "lean100_median": 48782,
+          "paired_deltas": [
+            -7763,
+            -7765,
+            -7765
+          ],
+          "paired_median": -7765
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -417774.0,
+            2145924.0
+          ],
+          "full99_median": 15221182,
+          "lean100_median": 14803408,
+          "paired_deltas": [
+            2145924,
+            -417774,
+            66615
+          ],
+          "paired_median": 66615
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -419650.0,
+            1296089.0
+          ],
+          "full99_median": 15225974,
+          "lean100_median": 14806324,
+          "paired_deltas": [
+            1296089,
+            -419650,
+            67977
+          ],
+          "paired_median": 67977
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 52,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 13,
+        "pair_new": [
+          [
+            28,
+            22.471934974193573
+          ],
+          [
+            9,
+            6.418692708015442
+          ]
+        ],
+        "pair_old": [
+          [
+            26,
+            20.81904697418213
+          ],
+          [
+            7,
+            5.048650562763214
+          ]
+        ],
+        "root_visits": 47,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 3,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            21527.0,
+            341057.0
+          ],
+          "full99_median": 10311866,
+          "lean100_median": 10333393,
+          "paired_deltas": [
+            341057,
+            21527,
+            76200
+          ],
+          "paired_median": 76200
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2888262.0,
+            77489.0
+          ],
+          "full99_median": 6950635,
+          "lean100_median": 6784710,
+          "paired_deltas": [
+            -2888262,
+            -1016995,
+            77489
+          ],
+          "paired_median": -1016995
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -152014346.0,
+            -668826.0
+          ],
+          "full99_median": 1943074,
+          "lean100_median": 1200691,
+          "paired_deltas": [
+            -668826,
+            -681657,
+            -152014346
+          ],
+          "paired_median": -681657
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 175,
+          "lean100_median": 222,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -8070.0,
+            -8067.0
+          ],
+          "full99_median": 57900,
+          "lean100_median": 49832,
+          "paired_deltas": [
+            -8067,
+            -8070,
+            -8069
+          ],
+          "paired_median": -8069
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -151860657.0,
+            -1677125.0
+          ],
+          "full99_median": 21936664,
+          "lean100_median": 18315235,
+          "paired_deltas": [
+            -3216031,
+            -1677125,
+            -151860657
+          ],
+          "paired_median": -3216031
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -169881394.0,
+            -1675403.0
+          ],
+          "full99_median": 21975685,
+          "lean100_median": 18452886,
+          "paired_deltas": [
+            -3249164,
+            -1675403,
+            -169881394
+          ],
+          "paired_median": -3249164
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 68,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 15,
+        "pair_new": [
+          [
+            27,
+            17.76093864440918
+          ],
+          [
+            18,
+            8.775162011384964
+          ]
+        ],
+        "pair_old": [
+          [
+            25,
+            16.07642376422882
+          ],
+          [
+            16,
+            7.70511120557785
+          ]
+        ],
+        "root_visits": 63,
+        "skipped": false
+      }
+    },
+    {
+      "active": false,
+      "id": 8,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "full99_median": 0,
+          "lean100_median": 0,
+          "paired_deltas": [
+            0,
+            0,
+            0
+          ],
+          "paired_median": 0
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -21441.0,
+            37480.0
+          ],
+          "full99_median": 294833,
+          "lean100_median": 299202,
+          "paired_deltas": [
+            -20929,
+            -21441,
+            37480
+          ],
+          "paired_median": -20929
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1172.0,
+            24255.0
+          ],
+          "full99_median": 204493,
+          "lean100_median": 228748,
+          "paired_deltas": [
+            24255,
+            16362,
+            -1172
+          ],
+          "paired_median": 16362
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 178,
+          "lean100_median": 225,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "full99_median": 6913,
+          "lean100_median": 6913,
+          "paired_deltas": [
+            0,
+            0,
+            0
+          ],
+          "paired_median": 0
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -5079.0,
+            36308.0
+          ],
+          "full99_median": 499326,
+          "lean100_median": 502652,
+          "paired_deltas": [
+            3326,
+            -5079,
+            36308
+          ],
+          "paired_median": 3326
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -6252.0,
+            38132.0
+          ],
+          "full99_median": 502575,
+          "lean100_median": 504529,
+          "paired_deltas": [
+            1954,
+            -6252,
+            38132
+          ],
+          "paired_median": 1954
+        }
+      },
+      "work": {
+        "active": false,
+        "calls": 0,
+        "full_snapshots_in_primitive": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "active": true,
+      "id": 1,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            62362.0,
+            173542.0
+          ],
+          "full99_median": 7678643,
+          "lean100_median": 7775880,
+          "paired_deltas": [
+            173542,
+            97237,
+            62362
+          ],
+          "paired_median": 97237
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -622293.0,
+            229126.0
+          ],
+          "full99_median": 7055225,
+          "lean100_median": 6611366,
+          "paired_deltas": [
+            229126,
+            -443859,
+            -622293
+          ],
+          "paired_median": -443859
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1746434.0,
+            191190.0
+          ],
+          "full99_median": 1950774,
+          "lean100_median": 1564235,
+          "paired_deltas": [
+            -54765,
+            191190,
+            -1746434
+          ],
+          "paired_median": -54765
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 171,
+          "lean100_median": 218,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7725.0,
+            -7724.0
+          ],
+          "full99_median": 56502,
+          "lean100_median": 48778,
+          "paired_deltas": [
+            -7724,
+            -7725,
+            -7724
+          ],
+          "paired_median": -7724
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2306365.0,
+            347903.0
+          ],
+          "full99_median": 17457394,
+          "lean100_median": 15951481,
+          "paired_deltas": [
+            347903,
+            -155432,
+            -2306365
+          ],
+          "paired_median": -155432
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -2820377.0,
+            305897.0
+          ],
+          "full99_median": 17570635,
+          "lean100_median": 15954735,
+          "paired_deltas": [
+            305897,
+            -155182,
+            -2820377
+          ],
+          "paired_median": -155182
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 52,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 13,
+        "pair_new": [
+          [
+            30,
+            29.640984177589417
+          ],
+          [
+            12,
+            11.721034109592438
+          ]
+        ],
+        "pair_old": [
+          [
+            28,
+            27.670797109603882
+          ],
+          [
+            10,
+            9.74493008852005
+          ]
+        ],
+        "root_visits": 47,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 7,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -125256.0,
+            186938.0
+          ],
+          "full99_median": 7796312,
+          "lean100_median": 7833311,
+          "paired_deltas": [
+            -125256,
+            186938,
+            84409
+          ],
+          "paired_median": 84409
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -353560.0,
+            246624.0
+          ],
+          "full99_median": 5846017,
+          "lean100_median": 5896189,
+          "paired_deltas": [
+            246624,
+            -32237,
+            -353560
+          ],
+          "paired_median": -32237
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -729276.0,
+            1383354.0
+          ],
+          "full99_median": 1800839,
+          "lean100_median": 1283376,
+          "paired_deltas": [
+            1383354,
+            -729276,
+            -155336
+          ],
+          "paired_median": -155336
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 174,
+          "lean100_median": 221,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7667.0,
+            -7666.0
+          ],
+          "full99_median": 56154,
+          "lean100_median": 48488,
+          "paired_deltas": [
+            -7666,
+            -7667,
+            -7666
+          ],
+          "paired_median": -7666
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -574575.0,
+            1504722.0
+          ],
+          "full99_median": 15273390,
+          "lean100_median": 15017813,
+          "paired_deltas": [
+            1504722,
+            -574575,
+            -424487
+          ],
+          "paired_median": -424487
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -303651.0,
+            1383794.0
+          ],
+          "full99_median": 15395893,
+          "lean100_median": 16483459,
+          "paired_deltas": [
+            1383794,
+            886487,
+            -303651
+          ],
+          "paired_median": 886487
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 52,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 13,
+        "pair_new": [
+          [
+            35,
+            34.33242964744568
+          ],
+          [
+            10,
+            8.289762422442436
+          ]
+        ],
+        "pair_old": [
+          [
+            33,
+            32.34502875804901
+          ],
+          [
+            8,
+            7.48354434967041
+          ]
+        ],
+        "root_visits": 47,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 6,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -282449.0,
+            258494.0
+          ],
+          "full99_median": 9331925,
+          "lean100_median": 9296800,
+          "paired_deltas": [
+            258494,
+            -35125,
+            -282449
+          ],
+          "paired_median": -35125
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1152711.0,
+            1163744.0
+          ],
+          "full99_median": 7339204,
+          "lean100_median": 7417541,
+          "paired_deltas": [
+            1163744,
+            -1152711,
+            -112437
+          ],
+          "paired_median": -112437
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -723468.0,
+            249747.0
+          ],
+          "full99_median": 1874430,
+          "lean100_median": 1167249,
+          "paired_deltas": [
+            249747,
+            -723468,
+            -707181
+          ],
+          "paired_median": -707181
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 177,
+          "lean100_median": 224,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7839.0,
+            -7838.0
+          ],
+          "full99_median": 56931,
+          "lean100_median": 49092,
+          "paired_deltas": [
+            -7839,
+            -7839,
+            -7838
+          ],
+          "paired_median": -7839
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1911304.0,
+            1671985.0
+          ],
+          "full99_median": 18548200,
+          "lean100_median": 17821999,
+          "paired_deltas": [
+            1671985,
+            -1911304,
+            -1102067
+          ],
+          "paired_median": -1102067
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -1910896.0,
+            1678749.0
+          ],
+          "full99_median": 18551211,
+          "lean100_median": 17826016,
+          "paired_deltas": [
+            1678749,
+            -1910896,
+            -1102415
+          ],
+          "paired_median": -1102415
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 60,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 14,
+        "pair_new": [
+          [
+            31,
+            28.69326686859131
+          ],
+          [
+            18,
+            15.828180968761444
+          ]
+        ],
+        "pair_old": [
+          [
+            29,
+            26.8514102101326
+          ],
+          [
+            16,
+            13.953751266002655
+          ]
+        ],
+        "root_visits": 55,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 2,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -298897.0,
+            -120280.0
+          ],
+          "full99_median": 7003072,
+          "lean100_median": 6836221,
+          "paired_deltas": [
+            -298897,
+            -199984,
+            -120280
+          ],
+          "paired_median": -199984
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1138289.0,
+            -115898.0
+          ],
+          "full99_median": 5709435,
+          "lean100_median": 5218546,
+          "paired_deltas": [
+            -1138289,
+            -462245,
+            -115898
+          ],
+          "paired_median": -462245
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -725783.0,
+            370800.0
+          ],
+          "full99_median": 1343939,
+          "lean100_median": 1514057,
+          "paired_deltas": [
+            170118,
+            -725783,
+            370800
+          ],
+          "paired_median": 170118
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 175,
+          "lean100_median": 222,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7844.0,
+            -7842.0
+          ],
+          "full99_median": 57947,
+          "lean100_median": 50103,
+          "paired_deltas": [
+            -7842,
+            -7844,
+            -7844
+          ],
+          "paired_median": -7844
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1388012.0,
+            134622.0
+          ],
+          "full99_median": 14396045,
+          "lean100_median": 13224558,
+          "paired_deltas": [
+            -1267068,
+            -1388012,
+            134622
+          ],
+          "paired_median": -1267068
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -2213706.0,
+            134173.0
+          ],
+          "full99_median": 14618070,
+          "lean100_median": 13228043,
+          "paired_deltas": [
+            -2213706,
+            -1390027,
+            134173
+          ],
+          "paired_median": -1390027
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 44,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 12,
+        "pair_new": [
+          [
+            37,
+            7.034627303481102
+          ],
+          [
+            3,
+            -1.2050365209579468
+          ]
+        ],
+        "pair_old": [
+          [
+            35,
+            5.838231131434441
+          ],
+          [
+            1,
+            -0.3034360408782959
+          ]
+        ],
+        "root_visits": 39,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 5,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -65722.0,
+            834683.0
+          ],
+          "full99_median": 10377849,
+          "lean100_median": 10550073,
+          "paired_deltas": [
+            172224,
+            -65722,
+            834683
+          ],
+          "paired_median": 172224
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -711167.0,
+            -499678.0
+          ],
+          "full99_median": 6630348,
+          "lean100_median": 5919181,
+          "paired_deltas": [
+            -499678,
+            -711167,
+            -685072
+          ],
+          "paired_median": -685072
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -677520.0,
+            1412931.0
+          ],
+          "full99_median": 1797648,
+          "lean100_median": 1933405,
+          "paired_deltas": [
+            -677520,
+            1412931,
+            551484
+          ],
+          "paired_median": 551484
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 171,
+          "lean100_median": 218,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -8077.0,
+            -8075.0
+          ],
+          "full99_median": 57913,
+          "lean100_median": 49837,
+          "paired_deltas": [
+            -8075,
+            -8075,
+            -8077
+          ],
+          "paired_median": -8075
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1004974.0,
+            701095.0
+          ],
+          "full99_median": 18582615,
+          "lean100_median": 19250758,
+          "paired_deltas": [
+            -1004974,
+            636042,
+            701095
+          ],
+          "paired_median": 636042
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -993480.0,
+            735284.0
+          ],
+          "full99_median": 18555529,
+          "lean100_median": 18965520,
+          "paired_deltas": [
+            -993480,
+            635525,
+            735284
+          ],
+          "paired_median": 635525
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 68,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 15,
+        "pair_new": [
+          [
+            18,
+            11.91632267832756
+          ],
+          [
+            15,
+            8.579292088747025
+          ]
+        ],
+        "pair_old": [
+          [
+            16,
+            10.084184557199478
+          ],
+          [
+            13,
+            7.4070920050144196
+          ]
+        ],
+        "root_visits": 63,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 11,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -160636.0,
+            166717.0
+          ],
+          "full99_median": 8826292,
+          "lean100_median": 8731105,
+          "paired_deltas": [
+            -101083,
+            -160636,
+            166717
+          ],
+          "paired_median": -101083
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1183680.0,
+            -142712.0
+          ],
+          "full99_median": 7408405,
+          "lean100_median": 6363960,
+          "paired_deltas": [
+            -544233,
+            -1183680,
+            -142712
+          ],
+          "paired_median": -544233
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -767183.0,
+            1671921.0
+          ],
+          "full99_median": 1354059,
+          "lean100_median": 1508168,
+          "paired_deltas": [
+            1671921,
+            -767183,
+            154109
+          ],
+          "paired_median": 154109
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 172,
+          "lean100_median": 219,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7888.0,
+            -7888.0
+          ],
+          "full99_median": 56899,
+          "lean100_median": 49011,
+          "paired_deltas": [
+            -7888,
+            -7888,
+            -7888
+          ],
+          "paired_median": -7888
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2111499.0,
+            1026605.0
+          ],
+          "full99_median": 17456063,
+          "lean100_median": 17634177,
+          "paired_deltas": [
+            1026605,
+            -2111499,
+            178114
+          ],
+          "paired_median": 178114
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -2112426.0,
+            1012075.0
+          ],
+          "full99_median": 17461110,
+          "lean100_median": 18012617,
+          "paired_deltas": [
+            1012075,
+            -2112426,
+            551507
+          ],
+          "paired_median": 551507
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 60,
+        "candidates": 219,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 14,
+        "pair_new": [
+          [
+            23,
+            21.71696776151657
+          ],
+          [
+            12,
+            10.072443842887878
+          ]
+        ],
+        "pair_old": [
+          [
+            21,
+            19.757797062397003
+          ],
+          [
+            10,
+            8.433598279953003
+          ]
+        ],
+        "root_visits": 55,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 10,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1975060.0,
+            38863.0
+          ],
+          "full99_median": 9534418,
+          "lean100_median": 9543243,
+          "paired_deltas": [
+            -1975060,
+            38863,
+            26476
+          ],
+          "paired_median": 26476
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2161696.0,
+            -346399.0
+          ],
+          "full99_median": 7126581,
+          "lean100_median": 5776441,
+          "paired_deltas": [
+            -2161696,
+            -346399,
+            -1173286
+          ],
+          "paired_median": -1173286
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -661322.0,
+            1696411.0
+          ],
+          "full99_median": 1736607,
+          "lean100_median": 1165385,
+          "paired_deltas": [
+            -661322,
+            -571222,
+            1696411
+          ],
+          "paired_median": -571222
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 177,
+          "lean100_median": 224,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -8012.0,
+            -8009.0
+          ],
+          "full99_median": 57535,
+          "lean100_median": 49525,
+          "paired_deltas": [
+            -8012,
+            -8010,
+            -8009
+          ],
+          "paired_median": -8010
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -4798078.0,
+            549601.0
+          ],
+          "full99_median": 17809615,
+          "lean100_median": 16595318,
+          "paired_deltas": [
+            -4798078,
+            -878758,
+            549601
+          ],
+          "paired_median": -878758
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -4879942.0,
+            550527.0
+          ],
+          "full99_median": 17812971,
+          "lean100_median": 16599588,
+          "paired_deltas": [
+            -4879942,
+            -872973,
+            550527
+          ],
+          "paired_median": -872973
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 63,
+        "candidates": 219,
+        "extra_calls": 3,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 15,
+        "pair_new": [
+          [
+            25,
+            24.783909738063812
+          ],
+          [
+            18,
+            17.910602927207947
+          ]
+        ],
+        "pair_old": [
+          [
+            23,
+            22.809770107269287
+          ],
+          [
+            16,
+            15.911889851093292
+          ]
+        ],
+        "root_visits": 63,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 9,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            121311.0,
+            289639.0
+          ],
+          "full99_median": 6255811,
+          "lean100_median": 6404192,
+          "paired_deltas": [
+            121311,
+            289639,
+            148381
+          ],
+          "paired_median": 148381
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -455938.0,
+            407219.0
+          ],
+          "full99_median": 5283689,
+          "lean100_median": 5275007,
+          "paired_deltas": [
+            -8682,
+            407219,
+            -455938
+          ],
+          "paired_median": -8682
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2210877.0,
+            328389.0
+          ],
+          "full99_median": 1832717,
+          "lean100_median": 1192205,
+          "paired_deltas": [
+            328389,
+            -2210877,
+            -688912
+          ],
+          "paired_median": -688912
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 172,
+          "lean100_median": 219,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7406.0,
+            -7402.0
+          ],
+          "full99_median": 55737,
+          "lean100_median": 48334,
+          "paired_deltas": [
+            -7404,
+            -7402,
+            -7406
+          ],
+          "paired_median": -7404
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1514019.0,
+            441018.0
+          ],
+          "full99_median": 12962126,
+          "lean100_median": 13245187,
+          "paired_deltas": [
+            441018,
+            -1514019,
+            -996469
+          ],
+          "paired_median": -996469
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -995986.0,
+            4115735.0
+          ],
+          "full99_median": 12965390,
+          "lean100_median": 13243132,
+          "paired_deltas": [
+            447071,
+            4115735,
+            -995986
+          ],
+          "paired_median": 447071
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 40,
+        "candidates": 219,
+        "extra_calls": 0,
+        "extra_visits": 0,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 12,
+        "pair_new": [
+          [
+            36,
+            33.9094061255455
+          ],
+          [
+            3,
+            1.6574221849441528
+          ]
+        ],
+        "pair_old": [
+          [
+            36,
+            33.9094061255455
+          ],
+          [
+            3,
+            1.6574221849441528
+          ]
+        ],
+        "root_visits": 39,
+        "skipped": true
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "rapfi",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -198163.0,
+            243056.0
+          ],
+          "full99_median": 8331099,
+          "lean100_median": 8249488,
+          "paired_deltas": [
+            243056,
+            -198163,
+            58912
+          ],
+          "paired_median": 58912
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -913452.0,
+            -265348.0
+          ],
+          "full99_median": 6370155,
+          "lean100_median": 5762117,
+          "paired_deltas": [
+            -669648,
+            -913452,
+            -265348
+          ],
+          "paired_median": -669648
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -627566.0,
+            368039.0
+          ],
+          "full99_median": 1371201,
+          "lean100_median": 1194691,
+          "paired_deltas": [
+            -192050,
+            -627566,
+            368039
+          ],
+          "paired_median": -192050
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            47.0,
+            47.0
+          ],
+          "full99_median": 170,
+          "lean100_median": 217,
+          "paired_deltas": [
+            47,
+            47,
+            47
+          ],
+          "paired_median": 47
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -7806.0,
+            -7803.0
+          ],
+          "full99_median": 57231,
+          "lean100_median": 49426,
+          "paired_deltas": [
+            -7803,
+            -7805,
+            -7806
+          ],
+          "paired_median": -7805
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1739181.0,
+            161603.0
+          ],
+          "full99_median": 16143844,
+          "lean100_median": 15525202,
+          "paired_deltas": [
+            -618642,
+            -1739181,
+            161603
+          ],
+          "paired_median": -618642
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -1739905.0,
+            159580.0
+          ],
+          "full99_median": 16398319,
+          "lean100_median": 15529515,
+          "paired_deltas": [
+            -868804,
+            -1739905,
+            159580
+          ],
+          "paired_median": -868804
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 56,
+        "candidates": 219,
+        "extra_calls": 0,
+        "extra_visits": 0,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 14,
+        "pair_new": [
+          [
+            24,
+            12.912694960832596
+          ],
+          [
+            10,
+            2.6612817645072937
+          ]
+        ],
+        "pair_old": [
+          [
+            24,
+            12.912694960832596
+          ],
+          [
+            10,
+            2.6612817645072937
+          ]
+        ],
+        "root_visits": 55,
+        "skipped": true
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "go5",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -27796367.0,
+            7073369.0
+          ],
+          "full99_median": 533180644,
+          "lean100_median": 517099374,
+          "paired_deltas": [
+            7073369,
+            -27796367,
+            -23574885
+          ],
+          "paired_median": -23574885
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -7352701.0,
+            948368.0
+          ],
+          "full99_median": 9797053,
+          "lean100_median": 10745421,
+          "paired_deltas": [
+            -7352701,
+            -847030,
+            948368
+          ],
+          "paired_median": -847030
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -4001887.0,
+            1884764.0
+          ],
+          "full99_median": 32387072,
+          "lean100_median": 30728226,
+          "paired_deltas": [
+            1884764,
+            -2510903,
+            -4001887
+          ],
+          "paired_median": -2510903
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            83.0,
+            83.0
+          ],
+          "full99_median": 37222,
+          "lean100_median": 37305,
+          "paired_deltas": [
+            83,
+            83,
+            83
+          ],
+          "paired_median": 83
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -1986.0,
+            -1985.0
+          ],
+          "full99_median": 31435,
+          "lean100_median": 29450,
+          "paired_deltas": [
+            -1985,
+            -1985,
+            -1986
+          ],
+          "paired_median": -1985
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -31154300.0,
+            1605432.0
+          ],
+          "full99_median": 577027167,
+          "lean100_median": 558573021,
+          "paired_deltas": [
+            1605432,
+            -31154300,
+            -26628404
+          ],
+          "paired_median": -26628404
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -34129770.0,
+            13406738.0
+          ],
+          "full99_median": 584379069,
+          "lean100_median": 580926155,
+          "paired_deltas": [
+            -3452914,
+            -34129770,
+            13406738
+          ],
+          "paired_median": -3452914
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 29,
+        "candidates": 12,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 12,
+        "pair_new": [
+          [
+            13,
+            -1.9123468846082687
+          ],
+          [
+            4,
+            -1.9418607950210571
+          ]
+        ],
+        "pair_old": [
+          [
+            11,
+            -2.527215674519539
+          ],
+          [
+            2,
+            -1.0574735291302204
+          ]
+        ],
+        "root_visits": 24,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "hex7_mohex",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -6022794.0,
+            14514302.0
+          ],
+          "full99_median": 74230976,
+          "lean100_median": 77852123,
+          "paired_deltas": [
+            -6022794,
+            11237959,
+            14514302
+          ],
+          "paired_median": 11237959
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -9175316.0,
+            -2101145.0
+          ],
+          "full99_median": 18503810,
+          "lean100_median": 14739588,
+          "paired_deltas": [
+            -9175316,
+            -2101145,
+            -3616299
+          ],
+          "paired_median": -3616299
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -871277.0,
+            2022889.0
+          ],
+          "full99_median": 39826602,
+          "lean100_median": 40701133,
+          "paired_deltas": [
+            -871277,
+            1134223,
+            2022889
+          ],
+          "paired_median": 1134223
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            83.0,
+            83.0
+          ],
+          "full99_median": 138963,
+          "lean100_median": 139046,
+          "paired_deltas": [
+            83,
+            83,
+            83
+          ],
+          "paired_median": 83
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -4512.0,
+            -4512.0
+          ],
+          "full99_median": 83979,
+          "lean100_median": 79467,
+          "paired_deltas": [
+            -4512,
+            -4512,
+            -4512
+          ],
+          "paired_median": -4512
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -16069387.0,
+            12920892.0
+          ],
+          "full99_median": 135974730,
+          "lean100_median": 132213066,
+          "paired_deltas": [
+            -16069387,
+            10271037,
+            12920892
+          ],
+          "paired_median": 10271037
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -10615839.0,
+            6829172.0
+          ],
+          "full99_median": 137846578,
+          "lean100_median": 127230739,
+          "paired_deltas": [
+            -10615839,
+            -4432723,
+            6829172
+          ],
+          "paired_median": -4432723
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 29,
+        "candidates": 31,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 31,
+        "pair_new": [
+          [
+            16,
+            6.531097233295441
+          ],
+          [
+            3,
+            0.0
+          ]
+        ],
+        "pair_old": [
+          [
+            14,
+            6.531097233295441
+          ],
+          [
+            1,
+            0.0
+          ]
+        ],
+        "root_visits": 24,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "hex_rollout",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "full99_median": 0,
+          "lean100_median": 0,
+          "paired_deltas": [
+            0,
+            0,
+            0
+          ],
+          "paired_median": 0
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1852107.0,
+            4249790.0
+          ],
+          "full99_median": 12381495,
+          "lean100_median": 12284222,
+          "paired_deltas": [
+            4249790,
+            788481,
+            -1852107
+          ],
+          "paired_median": 788481
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2866478.0,
+            896549.0
+          ],
+          "full99_median": 25852033,
+          "lean100_median": 25492135,
+          "paired_deltas": [
+            896549,
+            -2866478,
+            -359898
+          ],
+          "paired_median": -359898
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            83.0,
+            83.0
+          ],
+          "full99_median": 80563,
+          "lean100_median": 80646,
+          "paired_deltas": [
+            83,
+            83,
+            83
+          ],
+          "paired_median": 83
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -2753.0,
+            -2752.0
+          ],
+          "full99_median": 39468,
+          "lean100_median": 36716,
+          "paired_deltas": [
+            -2752,
+            -2753,
+            -2752
+          ],
+          "paired_median": -2752
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2212005.0,
+            5146339.0
+          ],
+          "full99_median": 38233528,
+          "lean100_median": 36021523,
+          "paired_deltas": [
+            5146339,
+            -2077997,
+            -2212005
+          ],
+          "paired_median": -2077997
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -3603422.0,
+            2577470.0
+          ],
+          "full99_median": 38366113,
+          "lean100_median": 35457599,
+          "paired_deltas": [
+            2577470,
+            -3603422,
+            -2298115
+          ],
+          "paired_median": -2298115
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 37,
+        "candidates": 19,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 19,
+        "pair_new": [
+          [
+            9,
+            0.0
+          ],
+          [
+            7,
+            0.5
+          ]
+        ],
+        "pair_old": [
+          [
+            7,
+            1.5
+          ],
+          [
+            5,
+            0.5
+          ]
+        ],
+        "root_visits": 32,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "hex7_rollout",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "full99_median": 0,
+          "lean100_median": 0,
+          "paired_deltas": [
+            0,
+            0,
+            0
+          ],
+          "paired_median": 0
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -8784528.0,
+            -1196138.0
+          ],
+          "full99_median": 20051118,
+          "lean100_median": 17345131,
+          "paired_deltas": [
+            -8784528,
+            -1196138,
+            -1743615
+          ],
+          "paired_median": -1743615
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2055859.0,
+            1408198.0
+          ],
+          "full99_median": 44620320,
+          "lean100_median": 44593099,
+          "paired_deltas": [
+            -2055859,
+            1235042,
+            1408198
+          ],
+          "paired_median": 1235042
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            83.0,
+            83.0
+          ],
+          "full99_median": 175789,
+          "lean100_median": 175872,
+          "paired_deltas": [
+            83,
+            83,
+            83
+          ],
+          "paired_median": 83
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -4537.0,
+            -4537.0
+          ],
+          "full99_median": 103768,
+          "lean100_median": 99231,
+          "paired_deltas": [
+            -4537,
+            -4537,
+            -4537
+          ],
+          "paired_median": -4537
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -10840387.0,
+            38904.0
+          ],
+          "full99_median": 65199765,
+          "lean100_median": 61810157,
+          "paired_deltas": [
+            -10840387,
+            38904,
+            -335417
+          ],
+          "paired_median": -335417
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -9118911.0,
+            885266.0
+          ],
+          "full99_median": 64823444,
+          "lean100_median": 60769014,
+          "paired_deltas": [
+            -9118911,
+            885266,
+            -285497
+          ],
+          "paired_median": -285497
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 37,
+        "candidates": 31,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 31,
+        "pair_new": [
+          [
+            9,
+            1.0
+          ],
+          [
+            7,
+            0.5
+          ]
+        ],
+        "pair_old": [
+          [
+            7,
+            1.5
+          ],
+          [
+            5,
+            0.5
+          ]
+        ],
+        "root_visits": 32,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "hex_mohex",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -3779874.0,
+            9990832.0
+          ],
+          "full99_median": 36874695,
+          "lean100_median": 40333639,
+          "paired_deltas": [
+            9990832,
+            -3779874,
+            3379972
+          ],
+          "paired_median": 3379972
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -6556587.0,
+            1124692.0
+          ],
+          "full99_median": 13320567,
+          "lean100_median": 12074124,
+          "paired_deltas": [
+            -6556587,
+            -1872143,
+            1124692
+          ],
+          "paired_median": -1872143
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1935220.0,
+            3061903.0
+          ],
+          "full99_median": 25894314,
+          "lean100_median": 27382728,
+          "paired_deltas": [
+            3061903,
+            -1935220,
+            2221431
+          ],
+          "paired_median": 2221431
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            83.0,
+            83.0
+          ],
+          "full99_median": 82221,
+          "lean100_median": 82304,
+          "paired_deltas": [
+            83,
+            83,
+            83
+          ],
+          "paired_median": 83
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -3019.0,
+            -3018.0
+          ],
+          "full99_median": 39810,
+          "lean100_median": 36792,
+          "paired_deltas": [
+            -3018,
+            -3019,
+            -3018
+          ],
+          "paired_median": -3018
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -7587237.0,
+            6726095.0
+          ],
+          "full99_median": 78768174,
+          "lean100_median": 80221909,
+          "paired_deltas": [
+            6496148,
+            -7587237,
+            6726095
+          ],
+          "paired_median": 6496148
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -26229494.0,
+            18843012.0
+          ],
+          "full99_median": 71960557,
+          "lean100_median": 83532034,
+          "paired_deltas": [
+            18843012,
+            -26229494,
+            15966578
+          ],
+          "paired_median": 15966578
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 37,
+        "candidates": 19,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 19,
+        "pair_new": [
+          [
+            7,
+            0.0
+          ],
+          [
+            6,
+            -0.9974579811096191
+          ]
+        ],
+        "pair_old": [
+          [
+            5,
+            0.0
+          ],
+          [
+            4,
+            0.0
+          ]
+        ],
+        "root_visits": 32,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "chess",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -976951.0,
+            111386.0
+          ],
+          "full99_median": 24494724,
+          "lean100_median": 24606110,
+          "paired_deltas": [
+            -976951,
+            24575,
+            111386
+          ],
+          "paired_median": 24575
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -6446563.0,
+            -41545.0
+          ],
+          "full99_median": 11342324,
+          "lean100_median": 10115542,
+          "paired_deltas": [
+            -6446563,
+            -41545,
+            -1226782
+          ],
+          "paired_median": -1226782
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -1532051.0,
+            42552.0
+          ],
+          "full99_median": 18934938,
+          "lean100_median": 18092322,
+          "paired_deltas": [
+            -354749,
+            42552,
+            -1532051
+          ],
+          "paired_median": -354749
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            83.0,
+            83.0
+          ],
+          "full99_median": 47553,
+          "lean100_median": 47636,
+          "paired_deltas": [
+            83,
+            83,
+            83
+          ],
+          "paired_median": 83
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -4310.0,
+            -4310.0
+          ],
+          "full99_median": 36699,
+          "lean100_median": 32389,
+          "paired_deltas": [
+            -4310,
+            -4310,
+            -4310
+          ],
+          "paired_median": -4310
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -7778263.0,
+            25582.0
+          ],
+          "full99_median": 54771986,
+          "lean100_median": 52124539,
+          "paired_deltas": [
+            -7778263,
+            25582,
+            -2647447
+          ],
+          "paired_median": -2647447
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -3974449.0,
+            -527993.0
+          ],
+          "full99_median": 53557053,
+          "lean100_median": 50197531,
+          "paired_deltas": [
+            -3974449,
+            -527993,
+            -3359522
+          ],
+          "paired_median": -3359522
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 29,
+        "candidates": 29,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 29,
+        "pair_new": [
+          [
+            26,
+            25.999998450279236
+          ],
+          [
+            2,
+            1.9999998807907104
+          ]
+        ],
+        "pair_old": [
+          [
+            24,
+            23.999998569488525
+          ],
+          [
+            0,
+            0.0
+          ]
+        ],
+        "root_visits": 24,
+        "skipped": false
+      }
+    },
+    {
+      "active": true,
+      "id": 0,
+      "lane": "go9",
+      "metrics": {
+        "external_cpu_ns": {
+          "conditional_bootstrap95": [
+            -29746146.0,
+            46466550.0
+          ],
+          "full99_median": 3161163904,
+          "lean100_median": 3174854175,
+          "paired_deltas": [
+            13690271,
+            -29746146,
+            46466550
+          ],
+          "paired_median": 13690271
+        },
+        "native_cpu_ns": {
+          "conditional_bootstrap95": [
+            -2033520.0,
+            3212940.0
+          ],
+          "full99_median": 30718639,
+          "lean100_median": 28685119,
+          "paired_deltas": [
+            3212940,
+            -2033520,
+            163953
+          ],
+          "paired_median": 163953
+        },
+        "python_cpu_ns": {
+          "conditional_bootstrap95": [
+            -6013186.0,
+            10928096.0
+          ],
+          "full99_median": 93471910,
+          "lean100_median": 93704924,
+          "paired_deltas": [
+            -6013186,
+            233014,
+            10928096
+          ],
+          "paired_median": 233014
+        },
+        "request_bytes": {
+          "conditional_bootstrap95": [
+            83.0,
+            83.0
+          ],
+          "full99_median": 289685,
+          "lean100_median": 289768,
+          "paired_deltas": [
+            83,
+            83,
+            83
+          ],
+          "paired_median": 83
+        },
+        "response_bytes": {
+          "conditional_bootstrap95": [
+            -6346.0,
+            -6346.0
+          ],
+          "full99_median": 239050,
+          "lean100_median": 232704,
+          "paired_deltas": [
+            -6346,
+            -6346,
+            -6346
+          ],
+          "paired_median": -6346
+        },
+        "total_cpu_ns": {
+          "conditional_bootstrap95": [
+            -31546652.0,
+            57558599.0
+          ],
+          "full99_median": 3291063192,
+          "lean100_median": 3301953217,
+          "paired_deltas": [
+            10890025,
+            -31546652,
+            57558599
+          ],
+          "paired_median": 10890025
+        },
+        "wall_ns": {
+          "conditional_bootstrap95": [
+            -39669359.0,
+            70748154.0
+          ],
+          "full99_median": 3297325623,
+          "lean100_median": 3290771947,
+          "paired_deltas": [
+            -6553676,
+            -39669359,
+            70748154
+          ],
+          "paired_median": -6553676
+        }
+      },
+      "work": {
+        "active": true,
+        "calls": 37,
+        "candidates": 43,
+        "extra_calls": 4,
+        "extra_visits": 4,
+        "full_snapshots_in_primitive": [
+          2,
+          0
+        ],
+        "materialized_edges": 43,
+        "pair_new": [
+          [
+            12,
+            -0.11702670156955719
+          ],
+          [
+            11,
+            1.0660561323165894
+          ]
+        ],
+        "pair_old": [
+          [
+            10,
+            1.7744406908750534
+          ],
+          [
+            9,
+            0.7373718917369843
+          ]
+        ],
+        "root_visits": 32,
+        "skipped": false
+      }
+    }
+  ],
+  "physical_calls": 5100,
+  "plan": "5ebc18f4e54bf19be8fca06c7959a31df308bbbcac2c1c4f84456efc565f477a",
+  "queries": 114,
+  "rapfi_cluster": {
+    "active": {
+      "external_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -35125.0,
+          103992.0
+        ],
+        "median": 76200,
+        "states": 11
+      },
+      "native_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -685072.0,
+          -112437.0
+        ],
+        "median": -462245,
+        "states": 11
+      },
+      "python_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -681657.0,
+          170118.0
+        ],
+        "median": -155336,
+        "states": 11
+      },
+      "request_bytes": {
+        "cluster_median_bootstrap95": [
+          47.0,
+          47.0
+        ],
+        "median": 47,
+        "states": 11
+      },
+      "response_bytes": {
+        "cluster_median_bootstrap95": [
+          -8010.0,
+          -7724.0
+        ],
+        "median": -7839,
+        "states": 11
+      },
+      "total_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -1102067.0,
+          66615.0
+        ],
+        "median": -618642,
+        "states": 11
+      },
+      "wall_ns": {
+        "cluster_median_bootstrap95": [
+          -1102415.0,
+          551507.0
+        ],
+        "median": -155182,
+        "states": 11
+      }
+    },
+    "all": {
+      "external_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -17562.5,
+          100614.5
+        ],
+        "median": 67556.0,
+        "states": 12
+      },
+      "native_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -677360.0,
+          -72337.0
+        ],
+        "median": -453052.0,
+        "states": 12
+      },
+      "python_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -626439.5,
+          162113.5
+        ],
+        "median": -105050.5,
+        "states": 12
+      },
+      "request_bytes": {
+        "cluster_median_bootstrap95": [
+          47.0,
+          47.0
+        ],
+        "median": 47.0,
+        "states": 12
+      },
+      "response_bytes": {
+        "cluster_median_bootstrap95": [
+          -7949.0,
+          -7695.0
+        ],
+        "median": -7822.0,
+        "states": 12
+      },
+      "total_cpu_ns": {
+        "cluster_median_bootstrap95": [
+          -1049268.0,
+          34970.5
+        ],
+        "median": -521564.5,
+        "states": 12
+      },
+      "wall_ns": {
+        "cluster_median_bootstrap95": [
+          -987694.0,
+          499289.0
+        ],
+        "median": -76614.0,
+        "states": 12
+      }
+    }
+  },
+  "raw": "274aa47588144834fe7638bf56bf8c6382fef451bd0e47867c6ac825a64276f7",
+  "scope": "reused actual checked states; no new strength, outcome, or MathHarness playing-strength credit",
+  "states": 19,
+  "totals": {
+    "FULL99": {
+      "external_cpu_ns": 11773263571,
+      "native_cpu_ns": 590713512,
+      "python_cpu_ns": 1058977949,
+      "request_bytes": 2562237,
+      "response_bytes": 3625263,
+      "total_cpu_ns": 13422955032,
+      "wall_ns": 13494303767
+    },
+    "LEAN100": {
+      "external_cpu_ns": 11787779162,
+      "native_cpu_ns": 530905391,
+      "python_cpu_ns": 906709923,
+      "request_bytes": 2565672,
+      "response_bytes": 3284615,
+      "total_cpu_ns": 13225394476,
+      "wall_ns": 13291717396
+    }
+  }
+}

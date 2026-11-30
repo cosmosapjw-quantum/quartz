@@ -1,0 +1,182 @@
+{
+  "lanes": {
+    "chess": {
+      "active_paired_moves": 160,
+      "calls_each": 4429,
+      "external_cpu_ns": {
+        "D100": 5281612794,
+        "GUARD99": 5281520730,
+        "aggregate_ratio": 1.0000174313431125
+      },
+      "python_cpu_ns": {
+        "D100": 4131845664,
+        "GUARD99": 4148114081,
+        "aggregate_ratio": 0.9960781172642971
+      },
+      "python_plus_rust_ratio": 0.9790416512586283,
+      "rust_cpu_ns": {
+        "D100": 1715286743,
+        "GUARD99": 1824187914,
+        "aggregate_ratio": 0.9403015609498222
+      },
+      "wall_ns": {
+        "D100": 14599396174,
+        "GUARD99": 16291469213,
+        "aggregate_ratio": 0.8961374804888814
+      }
+    },
+    "go5": {
+      "active_paired_moves": 46,
+      "calls_each": 1484,
+      "external_cpu_ns": {
+        "D100": 7646541842,
+        "GUARD99": 7749352544,
+        "aggregate_ratio": 0.986732994606162
+      },
+      "python_cpu_ns": {
+        "D100": 1544870953,
+        "GUARD99": 1552334461,
+        "aggregate_ratio": 0.9951920747831675
+      },
+      "python_plus_rust_ratio": 0.9890268121896943,
+      "rust_cpu_ns": {
+        "D100": 353211707,
+        "GUARD99": 366807302,
+        "aggregate_ratio": 0.962935320736881
+      },
+      "wall_ns": {
+        "D100": 10060459597,
+        "GUARD99": 10311418207,
+        "aggregate_ratio": 0.9756620665594152
+      }
+    },
+    "go9": {
+      "active_paired_moves": 68,
+      "calls_each": 2388,
+      "external_cpu_ns": {
+        "D100": 16115433577,
+        "GUARD99": 16263630166,
+        "aggregate_ratio": 0.9908878529893153
+      },
+      "python_cpu_ns": {
+        "D100": 5102894448,
+        "GUARD99": 4941755847,
+        "aggregate_ratio": 1.0326075601444014
+      },
+      "python_plus_rust_ratio": 1.0250749478186514,
+      "rust_cpu_ns": {
+        "D100": 1074020423,
+        "GUARD99": 1084061957,
+        "aggregate_ratio": 0.9907371216791071
+      },
+      "wall_ns": {
+        "D100": 22862467975,
+        "GUARD99": 22607678788,
+        "aggregate_ratio": 1.0112700286212153
+      }
+    },
+    "hex7_mohex": {
+      "active_paired_moves": 9,
+      "calls_each": 296,
+      "external_cpu_ns": {
+        "D100": 1129434381,
+        "GUARD99": 1091437088,
+        "aggregate_ratio": 1.0348140020325203
+      },
+      "python_cpu_ns": {
+        "D100": 386400598,
+        "GUARD99": 393185473,
+        "aggregate_ratio": 0.9827438309248012
+      },
+      "python_plus_rust_ratio": 0.9728816959500127,
+      "rust_cpu_ns": {
+        "D100": 103787764,
+        "GUARD99": 110666500,
+        "aggregate_ratio": 0.9378426533774901
+      },
+      "wall_ns": {
+        "D100": 2496611839,
+        "GUARD99": 2116241650,
+        "aggregate_ratio": 1.1797385421461675
+      }
+    },
+    "hex7_rollout": {
+      "active_paired_moves": 8,
+      "calls_each": 280,
+      "external_cpu_ns": {
+        "D100": 0,
+        "GUARD99": 0,
+        "aggregate_ratio": null
+      },
+      "python_cpu_ns": {
+        "D100": 152966887,
+        "GUARD99": 150680702,
+        "aggregate_ratio": 1.015172380866662
+      },
+      "python_plus_rust_ratio": 0.9876738379523513,
+      "rust_cpu_ns": {
+        "D100": 80108334,
+        "GUARD99": 85303296,
+        "aggregate_ratio": 0.939100102298509
+      },
+      "wall_ns": {
+        "D100": 239430708,
+        "GUARD99": 233586051,
+        "aggregate_ratio": 1.025021429896942
+      }
+    },
+    "hex_mohex": {
+      "active_paired_moves": 22,
+      "calls_each": 724,
+      "external_cpu_ns": {
+        "D100": 1109865421,
+        "GUARD99": 1123244475,
+        "aggregate_ratio": 0.9880889207133647
+      },
+      "python_cpu_ns": {
+        "D100": 581792157,
+        "GUARD99": 567207687,
+        "aggregate_ratio": 1.0257127509627704
+      },
+      "python_plus_rust_ratio": 1.0066600445138716,
+      "rust_cpu_ns": {
+        "D100": 203919650,
+        "GUARD99": 213305865,
+        "aggregate_ratio": 0.9559964513868383
+      },
+      "wall_ns": {
+        "D100": 2839710646,
+        "GUARD99": 2644147853,
+        "aggregate_ratio": 1.073960611838751
+      }
+    },
+    "hex_rollout": {
+      "active_paired_moves": 18,
+      "calls_each": 598,
+      "external_cpu_ns": {
+        "D100": 0,
+        "GUARD99": 0,
+        "aggregate_ratio": null
+      },
+      "python_cpu_ns": {
+        "D100": 289767081,
+        "GUARD99": 309253360,
+        "aggregate_ratio": 0.9369892731319072
+      },
+      "python_plus_rust_ratio": 0.9370109855226441,
+      "rust_cpu_ns": {
+        "D100": 163331023,
+        "GUARD99": 174303515,
+        "aggregate_ratio": 0.9370495081524891
+      },
+      "wall_ns": {
+        "D100": 469612289,
+        "GUARD99": 503582991,
+        "aggregate_ratio": 0.9325419988221961
+      }
+    }
+  },
+  "schema": "multi100_timing_descriptive_v1",
+  "scope": "Posthoc CPU description of preplanned D100 vs GUARD99 identical trajectories and evaluator calls; timings measured under concurrent workload, no general speedup guarantee.",
+  "source_audit_sha256": "b7de7acfcb6f90de7133596acba1ef150275ca1c65cba595dbc2105491093100"
+}

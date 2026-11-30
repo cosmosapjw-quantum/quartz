@@ -1,0 +1,926 @@
+{
+  "arena_lock": "7b3a7bcbe914bbdbaa573bd6983a8598e090aeda2e7ef30e70626edba054c72c",
+  "binaries": {
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/mcts_native100": "806f86cbd7d91373b4c9b72ca781c1d3c0278ae4c9e2908e0a92c6de390ab80f",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/quartz_multigame_resident100": "536aacb78b9e64300d4d963e1d5a10aa988085d2a42cc10db78b018d8cab4b81"
+  },
+  "bridge_sources": {
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/multi100.py": "6c4e8feb0a2fc3e80027e72b78a2693c856a5dd25935b76cf57053718430e477",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/verify100.py": "c6a09099136a546672f2a10e14b17d9331a5d4196fe42bb8f9bcf802f9c3b188"
+  },
+  "locks": {
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_chess.jsonl.gz": "34dc125b5bd6db0388f025ed4bf0b24bd7054bdf5f97ca7546fd38139f80f9c5",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_go5.jsonl.gz": "11ea04feadcc13431a73e46ca9c8567e0479e459d338dedfb73a8eb11b81f1f1",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_go9.jsonl.gz": "7febd6cf27f155bf05436a0bfa259fbd2e3ee2ee66f2f15e2d59302c54bb8346",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex7_mohex.jsonl.gz": "160f5ab9b7faec2a3b87a0341122cbb0ed0068239efec07ff9f02450123c11f9",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex7_rollout.jsonl.gz": "0a8c79bff2c13ebbb004debed2dfe975eac17e51f01e9f02fb8c9c031635e8b3",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex_mohex.jsonl.gz": "4bf50b639e348348c628174e97ea2d39c231d07f00126e03468022af7085f5fa",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex_rollout.jsonl.gz": "1819ffb37e393929f8806e1fd5584dbc92f0749d80c27a54ecae89380140e737",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_0.jsonl.gz": "dcf51b86eaa890cc57fc1e79b59d56e2eefd0ccd7d16093fc2f7857d7705f563",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz": "29defbc852f3b830e21c04145f1bc22e3a10a8682cbafe97eb2e3bfcc0af40ee"
+  },
+  "multi_lock": "a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388",
+  "plan": "5ebc18f4e54bf19be8fca06c7959a31df308bbbcac2c1c4f84456efc565f477a",
+  "selected": [
+    {
+      "active_expected": true,
+      "history": [
+        37,
+        35,
+        95,
+        84,
+        39,
+        66
+      ],
+      "id": 0,
+      "job": {
+        "color_order": [
+          -1,
+          1
+        ],
+        "family": "f0573338d1a6804bcc274e943aa12344208b9baeabefb57dcda15ce081eaf1de",
+        "id": 0,
+        "opening": [
+          37,
+          35,
+          95,
+          84,
+          39,
+          66
+        ],
+        "seed": 6375160229726796833,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          37,
+          35,
+          95,
+          84,
+          39,
+          66
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 992472850827781279,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_0.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        66,
+        32,
+        93,
+        92,
+        34,
+        77
+      ],
+      "id": 1,
+      "job": {
+        "color_order": [
+          1,
+          -1
+        ],
+        "family": "639e19a23c768837ebcb7091f56e357df23410e42ca756e090d5adcdc6c7c8e8",
+        "id": 1,
+        "opening": [
+          66,
+          32,
+          93,
+          92,
+          34,
+          77
+        ],
+        "seed": 6905600630075441111,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          66,
+          32,
+          93,
+          92,
+          34,
+          77
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 1522913251176425557,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        98,
+        158,
+        162,
+        160,
+        113,
+        128
+      ],
+      "id": 2,
+      "job": {
+        "color_order": [
+          1,
+          -1
+        ],
+        "family": "91f8372fc2c927334f7231df5f3924429b54eed9d7c53a9f3fbcfb979713dd8f",
+        "id": 2,
+        "opening": [
+          98,
+          158,
+          162,
+          160,
+          113,
+          128
+        ],
+        "seed": 6144535013686768084,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          98,
+          158,
+          162,
+          160,
+          113,
+          128
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 761847634787752530,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_0.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        155,
+        125,
+        95,
+        139,
+        97,
+        94
+      ],
+      "id": 3,
+      "job": {
+        "color_order": [
+          1,
+          -1
+        ],
+        "family": "6f36256f5195f66c798e917559161d8f3f3137d43a9c6fde2fa48836c591c919",
+        "id": 3,
+        "opening": [
+          155,
+          125,
+          95,
+          139,
+          97,
+          94
+        ],
+        "seed": 2972200722094510403,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          155,
+          125,
+          95,
+          139,
+          97,
+          94
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 16036257416905046465,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        83,
+        53,
+        81,
+        52,
+        37,
+        82
+      ],
+      "id": 4,
+      "job": {
+        "color_order": [
+          1,
+          -1
+        ],
+        "family": "ea39331a4bd678b544bd3a47ef4f0ff5e1a08ae9468eddb26e2c2f3666da4233",
+        "id": 4,
+        "opening": [
+          83,
+          53,
+          81,
+          52,
+          37,
+          82
+        ],
+        "seed": 7045413847182719435,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          83,
+          53,
+          81,
+          52,
+          37,
+          82
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 1662726468283703881,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_0.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        80,
+        67,
+        82,
+        52,
+        97,
+        68
+      ],
+      "id": 5,
+      "job": {
+        "color_order": [
+          1,
+          -1
+        ],
+        "family": "bc36e9cae75df413c1cf15ba671af375aca83d6e0236879f7a1e9c58381374b0",
+        "id": 5,
+        "opening": [
+          80,
+          67,
+          82,
+          52,
+          97,
+          68
+        ],
+        "seed": 8627366592539457831,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          80,
+          67,
+          82,
+          52,
+          97,
+          68
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 3244679213640442277,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        160,
+        175,
+        191,
+        176,
+        172,
+        173
+      ],
+      "id": 6,
+      "job": {
+        "color_order": [
+          -1,
+          1
+        ],
+        "family": "c9ce026b870a4c384572fa61182bb580a5841817ba5a9da8e46fc93ecfe3a815",
+        "id": 6,
+        "opening": [
+          160,
+          175,
+          191,
+          176,
+          172,
+          173
+        ],
+        "seed": 7629512451798442204,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          160,
+          175,
+          191,
+          176,
+          172,
+          173
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 2246825072899426650,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_0.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        53,
+        70,
+        100,
+        87,
+        101,
+        56
+      ],
+      "id": 7,
+      "job": {
+        "color_order": [
+          -1,
+          1
+        ],
+        "family": "28dd7ce880d5751d583855f31edcf747bdd367d11b3b7a9d930acbbfa6187844",
+        "id": 7,
+        "opening": [
+          53,
+          70,
+          100,
+          87,
+          101,
+          56
+        ],
+        "seed": 2864421480309204093,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          53,
+          70,
+          100,
+          87,
+          101,
+          56
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 15928478175119740155,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz"
+    },
+    {
+      "active_expected": false,
+      "history": [
+        159,
+        130,
+        145,
+        190,
+        131,
+        191
+      ],
+      "id": 8,
+      "job": {
+        "color_order": [
+          1,
+          -1
+        ],
+        "family": "7a846739a5e9818110d7865b8d1a0ed7cfcadd933e2df004a27ff6ebbb0dcfa5",
+        "id": 8,
+        "opening": [
+          159,
+          130,
+          145,
+          190,
+          131,
+          191
+        ],
+        "seed": 2846121763657473147,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          159,
+          130,
+          145,
+          190,
+          131,
+          191
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 15910178458468009209,
+        "trace": false
+      },
+      "source": "PLAN100 opening: no paid GUARD99 state"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        52,
+        51,
+        98,
+        83,
+        37,
+        66
+      ],
+      "id": 9,
+      "job": {
+        "color_order": [
+          -1,
+          1
+        ],
+        "family": "7b7e6161081ebe84e7ff564ec3208be7162ddca44e6f7fa9fe860ac6d2a5df4d",
+        "id": 9,
+        "opening": [
+          52,
+          51,
+          98,
+          83,
+          37,
+          66
+        ],
+        "seed": 1692020490129879214,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          52,
+          51,
+          98,
+          83,
+          37,
+          66
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 14756077184940415276,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        157,
+        113,
+        158,
+        130,
+        142,
+        160
+      ],
+      "id": 10,
+      "job": {
+        "color_order": [
+          -1,
+          1
+        ],
+        "family": "d23cd96e23986b2861661a3650a90afaa146f90e9319298cf6b864293da29e4b",
+        "id": 10,
+        "opening": [
+          157,
+          113,
+          158,
+          130,
+          142,
+          160
+        ],
+        "seed": 7340159925291782808,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          157,
+          113,
+          158,
+          130,
+          142,
+          160
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 1957472546392767254,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_0.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        62,
+        65,
+        77,
+        63,
+        94,
+        64
+      ],
+      "id": 11,
+      "job": {
+        "color_order": [
+          -1,
+          1
+        ],
+        "family": "5a4db76fef531f62e786a103a8b1e84fb2035fe47ee656d1a6d1a77045af27c3",
+        "id": 11,
+        "opening": [
+          62,
+          65,
+          77,
+          63,
+          94,
+          64
+        ],
+        "seed": 3372710530198046658,
+        "split": "ARENA"
+      },
+      "lane": "rapfi",
+      "request": {
+        "budget88": true,
+        "cap": 64,
+        "cmd": "research_rapfi_k48",
+        "history": [
+          62,
+          65,
+          77,
+          63,
+          94,
+          64
+        ],
+        "horizons": null,
+        "lock": true,
+        "seed": 16436767225008582720,
+        "trace": false
+      },
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [],
+      "id": 0,
+      "job": {
+        "fen": "8/8/8/4K2k/8/8/8/6Q1 w - - 0 1",
+        "h": [],
+        "id": 0,
+        "seed": 6872253079025914607
+      },
+      "lane": "chess",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_chess.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        20,
+        13,
+        1,
+        25,
+        3,
+        0,
+        15,
+        10,
+        4,
+        8,
+        5,
+        16,
+        21,
+        6,
+        17,
+        0
+      ],
+      "id": 0,
+      "job": {
+        "fen": null,
+        "h": [
+          20,
+          13,
+          1,
+          25,
+          3,
+          0,
+          15,
+          10,
+          4,
+          8,
+          5,
+          16,
+          21,
+          6,
+          17,
+          0
+        ],
+        "id": 0,
+        "seed": 2790820610422060959
+      },
+      "lane": "go5",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_go5.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        42,
+        58,
+        43,
+        7,
+        37,
+        50,
+        6,
+        55,
+        19,
+        27,
+        35,
+        69,
+        29,
+        3,
+        76,
+        57,
+        12,
+        2,
+        81,
+        54,
+        46,
+        78,
+        66,
+        71,
+        25,
+        49,
+        1,
+        80,
+        59,
+        52,
+        9,
+        16,
+        56,
+        41,
+        23,
+        13,
+        68,
+        67,
+        53,
+        24
+      ],
+      "id": 0,
+      "job": {
+        "fen": null,
+        "h": [
+          42,
+          58,
+          43,
+          7,
+          37,
+          50,
+          6,
+          55,
+          19,
+          27,
+          35,
+          69,
+          29,
+          3,
+          76,
+          57,
+          12,
+          2,
+          81,
+          54,
+          46,
+          78,
+          66,
+          71,
+          25,
+          49,
+          1,
+          80,
+          59,
+          52,
+          9,
+          16,
+          56,
+          41,
+          23,
+          13,
+          68,
+          67,
+          53,
+          24
+        ],
+        "id": 0,
+        "seed": 4425990308996705446
+      },
+      "lane": "go9",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_go9.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        17,
+        30,
+        13,
+        42,
+        9,
+        23,
+        28,
+        3,
+        18,
+        29,
+        46,
+        32,
+        11,
+        44,
+        8,
+        16,
+        26,
+        48
+      ],
+      "id": 0,
+      "job": {
+        "fen": null,
+        "h": [
+          17,
+          30,
+          13,
+          42,
+          9,
+          23,
+          28,
+          3,
+          18,
+          29,
+          46,
+          32,
+          11,
+          44,
+          8,
+          16,
+          26,
+          48
+        ],
+        "id": 0,
+        "seed": 4845315254016354091
+      },
+      "lane": "hex7_mohex",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex7_mohex.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        17,
+        30,
+        13,
+        42,
+        9,
+        23,
+        28,
+        3,
+        18,
+        29,
+        46,
+        32,
+        11,
+        44,
+        8,
+        16,
+        26,
+        48
+      ],
+      "id": 0,
+      "job": {
+        "fen": null,
+        "h": [
+          17,
+          30,
+          13,
+          42,
+          9,
+          23,
+          28,
+          3,
+          18,
+          29,
+          46,
+          32,
+          11,
+          44,
+          8,
+          16,
+          26,
+          48
+        ],
+        "id": 0,
+        "seed": 4845315254016354091
+      },
+      "lane": "hex7_rollout",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex7_rollout.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        0,
+        5,
+        17,
+        12,
+        24,
+        16
+      ],
+      "id": 0,
+      "job": {
+        "fen": null,
+        "h": [
+          0,
+          5,
+          17,
+          12,
+          24,
+          16
+        ],
+        "id": 0,
+        "seed": 2337831258391151656
+      },
+      "lane": "hex_mohex",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex_mohex.jsonl.gz"
+    },
+    {
+      "active_expected": true,
+      "history": [
+        0,
+        5,
+        17,
+        12,
+        24,
+        16
+      ],
+      "id": 0,
+      "job": {
+        "fen": null,
+        "h": [
+          0,
+          5,
+          17,
+          12,
+          24,
+          16
+        ],
+        "id": 0,
+        "seed": 2337831258391151656
+      },
+      "lane": "hex_rollout",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex_rollout.jsonl.gz"
+    }
+  ],
+  "source": "4e0dbdd3e2d0223bda8e01c541d4c76f375976ebb0f52039b7bd7704ecff8fc0"
+}
