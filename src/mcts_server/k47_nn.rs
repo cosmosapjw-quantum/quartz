@@ -882,7 +882,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                         let cells=&cells[..es.len()];
                         let d=geom89::decide(cells,q.history.len(),k,seed,inc);
                         let before=state96;
-                        let choice=if d.fallback==0{options96::decide(model,cells,q.history.len(),k,seed,ev.physical,d.m,&mut state96)}else{None};
+                        let choice=if d.fallback==0{options96::decide(model,cells,q.history.len(),k,seed,ev.physical,d.m,d.go!=0,&mut state96)}else{None};
                         let native=choice.is_some();
                         let snapshot=||{
                             let targets:Vec<(u8,u16)>=[5u8,6].into_iter().filter_map(|op|origin66_target(es,&safe,bd,inc,op).map(|i|es[i].m).filter(|&m|m!=inc).map(|m|(op,m))).collect();
