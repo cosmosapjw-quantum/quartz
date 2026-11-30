@@ -1542,6 +1542,36 @@
       "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
       "retrospective": false,
       "stage": "96:C01"
+    },
+    {
+      "evidence_count": 3,
+      "mass": {
+        "ALL": 1028.3505405245337,
+        "CORE": 1047.5612412221974,
+        "DIAG_LCB": 895.0799051793457,
+        "ENTROPIC": 1672.7352335653918,
+        "FISH": 2260.1474698130132,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 1899.1540165181627,
+        "MEAN": 1571.121866179858,
+        "NET_LCB": 905.8553065604026,
+        "SHORT": 1379.3749739038124
+      },
+      "multiplicity": {
+        "ALL": 1201,
+        "CORE": 1224,
+        "DIAG_LCB": 1045,
+        "ENTROPIC": 1954,
+        "FISH": 2640,
+        "HURDLE": 1598,
+        "INTERACTION": 2218,
+        "MEAN": 1835,
+        "NET_LCB": 1058,
+        "SHORT": 1611
+      },
+      "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
+      "retrospective": false,
+      "stage": "96:C02"
     }
   ],
   "masses": {
@@ -1558,8 +1588,24 @@
   },
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
-  "origin96_updates": [],
+  "origin96_updates": [
+    "96:rapfi_local_pair:62ec01aa4e307cee294f44833aaabefdd753f173099262badb874e6e40cbae57"
+  ],
   "prior_sha256": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
+  "rapfi_local_pair_proposal": {
+    "evidence": "96:rapfi_local_pair:62ec01aa4e307cee294f44833aaabefdd753f173099262badb874e6e40cbae57",
+    "families": 15,
+    "masses": {
+      "BUY96": 0.5613608777938606,
+      "STOP64": 1.7813852720374534
+    },
+    "mean_purchase_net": -0.04426666666666667,
+    "probabilities": {
+      "BUY96": 0.23961660457078568,
+      "STOP64": 0.7603833954292143
+    },
+    "scope": "same prefix local pair contrast; separate from existing whole-game policy weights"
+  },
   "rapfi_policy_proposal": {
     "credits": {
       "OPTIONS": {
