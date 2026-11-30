@@ -1111,6 +1111,79 @@
         }
       },
       "id": "98:fresh_arena:40cc0c30755ddeb4d469f82cd1005785507a81b1171b12ecd4ab0a881e3a7195"
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {
+        "CORE": {
+          "families": 16,
+          "mean": 0.0,
+          "no": [
+            "N0"
+          ],
+          "scope": "fresh NN challenger phenotype association",
+          "yes": [
+            "N1"
+          ]
+        },
+        "DIAG_LCB": {
+          "families": 16,
+          "mean": 0.0,
+          "no": [
+            "N1"
+          ],
+          "scope": "fresh NN challenger phenotype association",
+          "yes": [
+            "N0"
+          ]
+        },
+        "INTERACTION": {
+          "families": 16,
+          "mean": 0.0,
+          "no": [
+            "N1"
+          ],
+          "scope": "fresh NN challenger phenotype association",
+          "yes": [
+            "N0"
+          ]
+        },
+        "NET_LCB": {
+          "families": 16,
+          "mean": 0.0,
+          "no": [
+            "N0"
+          ],
+          "scope": "fresh NN challenger phenotype association",
+          "yes": [
+            "N1"
+          ]
+        }
+      },
+      "id": "99:fresh_arena:63e5c7273909f7c0f4b35fc5c86334da350b4833f7ad0187a4972547595e5775"
     }
   ],
   "history": [
@@ -3993,6 +4066,36 @@
       "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
       "retrospective": false,
       "stage": "99:C06"
+    },
+    {
+      "evidence_count": 9,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2134.16442322395,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1257,
+        "CORE": 1177,
+        "DIAG_LCB": 936,
+        "ENTROPIC": 1962,
+        "FISH": 2365,
+        "HURDLE": 1603,
+        "INTERACTION": 2501,
+        "MEAN": 1871,
+        "NET_LCB": 1163,
+        "SHORT": 1549
+      },
+      "reason": "new evidence consumed if present; otherwise numeric weights carried forward, no duplicate credit",
+      "retrospective": false,
+      "stage": "99:C07"
     }
   ],
   "masses": {
@@ -4006,6 +4109,412 @@
     "MEAN": 1596.7108777644723,
     "NET_LCB": 992.1959249730078,
     "SHORT": 1322.3470909922517
+  },
+  "multigame_resident_proposal": {
+    "evidence": "99:multigame_resident:77e37d77c4a12df4e0c1ce2261d2489674965e28a8eaefdf984997911fadcd5a",
+    "lanes": {
+      "chess": {
+        "alias": {
+          "RES_POOL": "RES_GUARD"
+        },
+        "credits": {
+          "BROAD": {
+            "families": 4,
+            "mass": 0.7133868197541774,
+            "mean": 0.07156250000000003,
+            "prior_mass": 0.44272130519746483
+          },
+          "FRESH": {
+            "families": 4,
+            "mass": 0.10574122567735936,
+            "mean": -0.6409375000000002,
+            "prior_mass": 0.28743445227775294
+          },
+          "RES_GUARD": {
+            "families": 4,
+            "mass": 0.4396569844852416,
+            "mean": 0.06375000000000003,
+            "prior_mass": 0.28743445227775294
+          },
+          "RES_INC": {
+            "families": 4,
+            "mass": 0.6531639537626014,
+            "mean": 0.12312499999999993,
+            "prior_mass": 0.28743445227775294
+          },
+          "STOP": {
+            "families": 4,
+            "mass": 6.3245851557851935,
+            "mean": 0.38250000000000006,
+            "prior_mass": 2.3266848527514568
+          }
+        },
+        "probabilities": {
+          "BROAD": 0.08661250080128387,
+          "FRESH": 0.012838072894120632,
+          "RES_GUARD": 0.0533788820686928,
+          "RES_INC": 0.07930082516540884,
+          "STOP": 0.7678697190704937
+        },
+        "scope": "complete paired subset only, no pooling; prior TARGET mass split across three variants, old DIRECT inactive preserved in prior"
+      },
+      "go5": {
+        "alias": {
+          "RES_POOL": "RES_GUARD"
+        },
+        "credits": {
+          "BROAD": {
+            "families": 6,
+            "mass": 0.1446651766389951,
+            "mean": -0.25979166666666664,
+            "prior_mass": 0.3932407208685984
+          },
+          "FRESH": {
+            "families": 6,
+            "mass": 2.4630186996435497,
+            "mean": 0.1797916666666667,
+            "prior_mass": 0.9060939428196817
+          },
+          "RES_GUARD": {
+            "families": 6,
+            "mass": 0.3333333333333333,
+            "mean": -0.25562499999999994,
+            "prior_mass": 0.9060939428196817
+          },
+          "RES_INC": {
+            "families": 6,
+            "mass": 0.4115198577865778,
+            "mean": -0.0920833333333334,
+            "prior_mass": 0.9060939428196817
+          },
+          "STOP": {
+            "families": 6,
+            "mass": 7.3890560989306495,
+            "mean": 0.42770833333333336,
+            "prior_mass": 2.718281828459045
+          }
+        },
+        "probabilities": {
+          "BROAD": 0.013467757938590777,
+          "FRESH": 0.22929733620551548,
+          "RES_GUARD": 0.031032019940774248,
+          "RES_INC": 0.03831087729857299,
+          "STOP": 0.6878920086165465
+        },
+        "scope": "complete paired subset only, no pooling; prior TARGET mass split across three variants, old DIRECT inactive preserved in prior"
+      },
+      "hex7_mohex": {
+        "alias": {
+          "RES_POOL": "RES_GUARD"
+        },
+        "credits": {
+          "BROAD": {
+            "families": 2,
+            "mass": 2.4473357894623122,
+            "mean": 0.22375000000000014,
+            "prior_mass": 1.0
+          },
+          "FRESH": {
+            "families": 2,
+            "mass": 0.36787944117144233,
+            "mean": -0.3731250000000001,
+            "prior_mass": 1.0
+          },
+          "RES_GUARD": {
+            "families": 2,
+            "mass": 0.36787944117144233,
+            "mean": -0.5168750000000001,
+            "prior_mass": 1.0
+          },
+          "RES_INC": {
+            "families": 2,
+            "mass": 2.327977814570236,
+            "mean": 0.21125000000000016,
+            "prior_mass": 1.0
+          },
+          "STOP": {
+            "families": 2,
+            "mass": 2.718281828459045,
+            "mean": 0.45499999999999996,
+            "prior_mass": 1.0
+          }
+        },
+        "probabilities": {
+          "BROAD": 0.29739098546901455,
+          "FRESH": 0.04470331779351048,
+          "RES_GUARD": 0.04470331779351048,
+          "RES_INC": 0.2828870559593909,
+          "STOP": 0.3303153229845736
+        },
+        "scope": "complete paired subset only, no pooling; prior TARGET mass split across three variants, old DIRECT inactive preserved in prior"
+      },
+      "hex7_rollout": {
+        "alias": {
+          "RES_POOL": "RES_GUARD"
+        },
+        "credits": {
+          "BROAD": {
+            "families": 2,
+            "mass": 0.36787944117144233,
+            "mean": -0.2512500000000001,
+            "prior_mass": 1.0
+          },
+          "FRESH": {
+            "families": 2,
+            "mass": 2.718281828459045,
+            "mean": 0.620625,
+            "prior_mass": 1.0
+          },
+          "RES_GUARD": {
+            "families": 2,
+            "mass": 0.6424283409681191,
+            "mean": -0.11062499999999996,
+            "prior_mass": 1.0
+          },
+          "RES_INC": {
+            "families": 2,
+            "mass": 0.559898366565402,
+            "mean": -0.14500000000000002,
+            "prior_mass": 1.0
+          },
+          "STOP": {
+            "families": 2,
+            "mass": 0.6344479679482282,
+            "mean": -0.11375,
+            "prior_mass": 1.0
+          }
+        },
+        "probabilities": {
+          "BROAD": 0.07472765140011489,
+          "FRESH": 0.5521668083367824,
+          "RES_GUARD": 0.1304969936905146,
+          "RES_INC": 0.11373261257264583,
+          "STOP": 0.12887593399994232
+        },
+        "scope": "complete paired subset only, no pooling; prior TARGET mass split across three variants, old DIRECT inactive preserved in prior"
+      },
+      "hex_mohex": {
+        "alias": {
+          "RES_POOL": "RES_GUARD"
+        },
+        "credits": {
+          "BROAD": {
+            "families": 6,
+            "mass": 1.088552122063202,
+            "mean": 0.5772916666666666,
+            "prior_mass": 0.4004559463505984
+          },
+          "FRESH": {
+            "families": 6,
+            "mass": 0.2847373660398099,
+            "mean": -0.30499999999999994,
+            "prior_mass": 0.773996407989307
+          },
+          "RES_GUARD": {
+            "families": 6,
+            "mass": 0.6842702534861024,
+            "mean": -0.014375000000000046,
+            "prior_mass": 0.773996407989307
+          },
+          "RES_INC": {
+            "families": 6,
+            "mass": 0.2847373660398099,
+            "mean": -0.21125000000000005,
+            "prior_mass": 0.773996407989307
+          },
+          "STOP": {
+            "families": 6,
+            "mass": 1.8221188003905089,
+            "mean": -0.04666666666666667,
+            "prior_mass": 2.718281828459045
+          }
+        },
+        "probabilities": {
+          "BROAD": 0.2613937094916415,
+          "FRESH": 0.06837390220594682,
+          "RES_GUARD": 0.164313620108981,
+          "RES_INC": 0.06837390220594682,
+          "STOP": 0.4375448659874839
+        },
+        "scope": "complete paired subset only, no pooling; prior TARGET mass split across three variants, old DIRECT inactive preserved in prior"
+      },
+      "hex_rollout": {
+        "alias": {
+          "RES_POOL": "RES_GUARD"
+        },
+        "credits": {
+          "BROAD": {
+            "families": 6,
+            "mass": 1.8417464622475201,
+            "mean": -0.04541666666666672,
+            "prior_mass": 2.718281828459045
+          },
+          "FRESH": {
+            "families": 6,
+            "mass": 0.39637362980129826,
+            "mean": -0.09645833333333337,
+            "prior_mass": 0.9060939428196817
+          },
+          "RES_GUARD": {
+            "families": 6,
+            "mass": 1.0489779222926023,
+            "mean": 0.017083333333333357,
+            "prior_mass": 0.9060939428196817
+          },
+          "RES_INC": {
+            "families": 6,
+            "mass": 2.4630186996435497,
+            "mean": 0.17125,
+            "prior_mass": 0.9060939428196817
+          },
+          "STOP": {
+            "families": 6,
+            "mass": 0.45562140177324373,
+            "mean": -0.04645833333333333,
+            "prior_mass": 0.6784945800472344
+          }
+        },
+        "probabilities": {
+          "BROAD": 0.2967812092441958,
+          "FRESH": 0.06387211680666766,
+          "RES_GUARD": 0.1690335464896489,
+          "RES_INC": 0.3968937544091996,
+          "STOP": 0.07341937305028802
+        },
+        "scope": "complete paired subset only, no pooling; prior TARGET mass split across three variants, old DIRECT inactive preserved in prior"
+      }
+    },
+    "prior": {
+      "evidence": "98:multigame_target_pilot:1acd894d78353b4d6b92044330ca403344a7bed89b3fd8b03a641c7250b0faf8",
+      "lanes": {
+        "chess": {
+          "credits": {
+            "BROAD": {
+              "families": 1,
+              "mass": 0.44272130519746483,
+              "mean": -0.3666666666666667
+            },
+            "DIRECT": {
+              "families": 1,
+              "mass": 1.1258277225704723,
+              "mean": 0.05333333333333323
+            },
+            "STOP": {
+              "families": 1,
+              "mass": 2.3266848527514568,
+              "mean": 0.3800000000000001
+            },
+            "TARGET": {
+              "families": 1,
+              "mass": 0.8623033568332588,
+              "mean": -0.06666666666666665
+            }
+          },
+          "probabilities": {
+            "BROAD": 0.09305682396378227,
+            "DIRECT": 0.2366408640443859,
+            "STOP": 0.4890523682051406,
+            "TARGET": 0.1812499437866913
+          },
+          "scope": "complete-family subset, pilot only; censoring may select states; neutral prior new lane, no cross-game pooling"
+        },
+        "go5": {
+          "credits": {
+            "BROAD": {
+              "families": 3,
+              "mass": 0.3932407208685984,
+              "mean": -0.17111111111111107
+            },
+            "DIRECT": {
+              "families": 3,
+              "mass": 0.36787944117144233,
+              "mean": -1.0244444444444445
+            },
+            "STOP": {
+              "families": 3,
+              "mass": 2.718281828459045,
+              "mean": 0.7022222222222223
+            },
+            "TARGET": {
+              "families": 3,
+              "mass": 2.718281828459045,
+              "mean": 0.49333333333333335
+            }
+          },
+          "probabilities": {
+            "BROAD": 0.06344962607897357,
+            "DIRECT": 0.05935756839452406,
+            "STOP": 0.4385964027632512,
+            "TARGET": 0.4385964027632512
+          },
+          "scope": "complete-family subset, pilot only; censoring may select states; neutral prior new lane, no cross-game pooling"
+        },
+        "hex_mohex": {
+          "credits": {
+            "BROAD": {
+              "families": 3,
+              "mass": 0.4004559463505984,
+              "mean": -0.1677777777777778
+            },
+            "DIRECT": {
+              "families": 3,
+              "mass": 0.36787944117144233,
+              "mean": -0.37
+            },
+            "STOP": {
+              "families": 3,
+              "mass": 2.718281828459045,
+              "mean": 0.3833333333333333
+            },
+            "TARGET": {
+              "families": 3,
+              "mass": 2.321989223967921,
+              "mean": 0.15444444444444444
+            }
+          },
+          "probabilities": {
+            "BROAD": 0.06894182804268521,
+            "DIRECT": 0.06333351122591667,
+            "STOP": 0.4679748673905524,
+            "TARGET": 0.3997497933408457
+          },
+          "scope": "complete-family subset, pilot only; censoring may select states; neutral prior new lane, no cross-game pooling"
+        },
+        "hex_rollout": {
+          "credits": {
+            "BROAD": {
+              "families": 3,
+              "mass": 2.718281828459045,
+              "mean": 0.2488888888888889
+            },
+            "DIRECT": {
+              "families": 3,
+              "mass": 0.36787944117144233,
+              "mean": -0.6333333333333333
+            },
+            "STOP": {
+              "families": 3,
+              "mass": 0.6784945800472344,
+              "mean": -0.07111111111111111
+            },
+            "TARGET": {
+              "families": 3,
+              "mass": 2.718281828459045,
+              "mean": 0.45555555555555555
+            }
+          },
+          "probabilities": {
+            "BROAD": 0.4192978497427565,
+            "DIRECT": 0.05674579325543863,
+            "STOP": 0.10465850725904828,
+            "TARGET": 0.4192978497427565
+          },
+          "scope": "complete-family subset, pilot only; censoring may select states; neutral prior new lane, no cross-game pooling"
+        }
+      },
+      "scope": "separate new lane-specific proposal weights; no alteration of NN bank, not independent across Hex evaluators"
+    },
+    "scope": "separate evaluator/size lanes, no duplicate pooled twin credit"
   },
   "multigame_target_proposal": {
     "evidence": "98:multigame_target_pilot:1acd894d78353b4d6b92044330ca403344a7bed89b3fd8b03a641c7250b0faf8",
@@ -4161,7 +4670,9 @@
   "origin99_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin99_parent": "c28a558f246f73ab118ef64b9c711a8b468fa11b6ae2fc9826d63a58fdb45210",
   "origin99_updates": [
-    "99:resident_first_dev:199a12b00a76fa2c1bca420f6916ff7fb390d0804e6cfbe69d08f943ab75dc37"
+    "99:resident_first_dev:199a12b00a76fa2c1bca420f6916ff7fb390d0804e6cfbe69d08f943ab75dc37",
+    "99:fresh_arena:63e5c7273909f7c0f4b35fc5c86334da350b4833f7ad0187a4972547595e5775",
+    "99:multigame_resident:77e37d77c4a12df4e0c1ce2261d2489674965e28a8eaefdf984997911fadcd5a"
   ],
   "prior_sha256": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",
   "rapfi_continuation_alignment": {
@@ -4200,164 +4711,251 @@
   },
   "rapfi_policy_proposal": {
     "alias": {
-      "TARGET_LEARN": "TARGET_COMPILED has same realized actions and lower evaluator cost"
+      "RES_POOL": "RES_GUARD preserves pooled moves and costs no more"
     },
     "credits": {
-      "H97": {
+      "BROAD4": {
         "families": 16,
-        "mass": 1.0,
-        "mean": -0.13104687500000003,
-        "prior_mass": 2.718281828459045,
-        "probability": 0.017336152674126262
+        "mass": 0.00673794699908547,
+        "mean": -0.14437499999999998,
+        "prior_mass": 0.018315638888734186,
+        "probability": 0.0002561268463215122
       },
       "Q64": {
         "families": 16,
-        "mass": 54.59815003314423,
-        "mean": 0.273171875,
-        "prior_mass": 20.085536923187664,
-        "probability": 0.9465218646994402
+        "mass": 20.085536923187664,
+        "mean": -0.6089249999999999,
+        "prior_mass": 54.59815003314423,
+        "probability": 0.7635033682379208
       },
-      "Q96": {
+      "RES_GUARD": {
         "families": 16,
-        "mass": 0.018315638888734186,
-        "mean": -0.2877656249999999,
-        "prior_mass": 0.04978706836786395,
-        "probability": 0.00031752271209926013
+        "mass": 4.587389873529899,
+        "mean": 0.43117500000000003,
+        "prior_mass": 1.6876064231097128,
+        "probability": 0.17437859058759714
+      },
+      "RES_INC": {
+        "families": 16,
+        "mass": 0.6208357078509378,
+        "mean": 0.405675,
+        "prior_mass": 0.22839269326347983,
+        "probability": 0.02359957594757378
+      },
+      "RES_LEARN": {
+        "families": 16,
+        "mass": 0.3857343248189054,
+        "mean": 0.0013499999999999415,
+        "prior_mass": 0.3788532226801685,
+        "probability": 0.014662762433013142
       },
       "TARGET_ALWAYS": {
         "families": 16,
-        "mass": 1.6876064231097128,
-        "mean": 0.43309375000000006,
-        "prior_mass": 0.6208357078509378,
-        "probability": 0.029256602604866105
-      },
-      "TARGET_COMPILED": {
-        "families": 16,
-        "mass": 0.3788532226801685,
-        "mean": -0.28745312500000003,
-        "prior_mass": 1.0298298308646503,
-        "probability": 0.006567857309468156
+        "mass": 0.6208357078509378,
+        "mean": -0.08490000000000007,
+        "prior_mass": 1.6876064231097128,
+        "probability": 0.02359957594757378
       }
     },
-    "evidence": "98:fresh_arena:40cc0c30755ddeb4d469f82cd1005785507a81b1171b12ecd4ab0a881e3a7195",
+    "evidence": "99:fresh_arena:63e5c7273909f7c0f4b35fc5c86334da350b4833f7ad0187a4972547595e5775",
+    "local_prior": {
+      "credits": {
+        "GUARD": {
+          "families": 8,
+          "mass": 1.6876064231097128,
+          "mean": 0.5429166666666666,
+          "prior_mass": 0.6208357078509378
+        },
+        "INC": {
+          "families": 8,
+          "mass": 0.22839269326347983,
+          "mean": -0.5014166666666666,
+          "prior_mass": 0.6208357078509378
+        },
+        "LEARN": {
+          "families": 8,
+          "mass": 0.3788532226801685,
+          "mean": -0.5007499999999999,
+          "prior_mass": 1.0298298308646503
+        },
+        "STOP": {
+          "families": 8,
+          "mass": 3.0271074186687996,
+          "mean": 0.4592499999999999,
+          "prior_mass": 1.1136105855458054
+        }
+      },
+      "evidence": "99:resident_first_dev:199a12b00a76fa2c1bca420f6916ff7fb390d0804e6cfbe69d08f943ab75dc37",
+      "probabilities": {
+        "GUARD": 0.31710243969075425,
+        "INC": 0.04291514849056913,
+        "LEARN": 0.0711867883124168,
+        "STOP": 0.5687956235062598
+      },
+      "scope": "new first eligible paired DEV, not natural occupancy; pooled twin excluded"
+    },
     "prior": {
       "alias": {
-        "H96_STATIC": "Q64"
+        "TARGET_LEARN": "TARGET_COMPILED has same realized actions and lower evaluator cost"
       },
       "credits": {
         "H97": {
           "families": 16,
-          "mass": 2.718281828459045,
-          "mean": -0.11764583333333335,
-          "prior_mass": 7.3890560989306495,
-          "probability": 0.06330545173469679
-        },
-        "OPTIONS95": {
-          "families": 16,
-          "mass": 20.085536923187664,
-          "mean": 0.20002083333333331,
-          "prior_mass": 7.3890560989306495,
-          "probability": 0.4677675342358211
+          "mass": 1.0,
+          "mean": -0.13104687500000003,
+          "prior_mass": 2.718281828459045,
+          "probability": 0.017336152674126262
         },
         "Q64": {
           "families": 16,
-          "mass": 20.085536923187664,
-          "mean": 0.2429375,
-          "prior_mass": 7.3890560989306495,
-          "probability": 0.4677675342358211
+          "mass": 54.59815003314423,
+          "mean": 0.273171875,
+          "prior_mass": 20.085536923187664,
+          "probability": 0.9465218646994402
         },
         "Q96": {
           "families": 16,
-          "mass": 0.04978706836786395,
-          "mean": -0.3253125,
-          "prior_mass": 0.1353352832366127,
-          "probability": 0.0011594797936608974
+          "mass": 0.018315638888734186,
+          "mean": -0.2877656249999999,
+          "prior_mass": 0.04978706836786395,
+          "probability": 0.00031752271209926013
+        },
+        "TARGET_ALWAYS": {
+          "families": 16,
+          "mass": 1.6876064231097128,
+          "mean": 0.43309375000000006,
+          "prior_mass": 0.6208357078509378,
+          "probability": 0.029256602604866105
+        },
+        "TARGET_COMPILED": {
+          "families": 16,
+          "mass": 0.3788532226801685,
+          "mean": -0.28745312500000003,
+          "prior_mass": 1.0298298308646503,
+          "probability": 0.006567857309468156
         }
       },
-      "evidence": "97:fresh_arena:3b8d10a5820f2da7333dc48b28f1e2cec7d0c4bc3a3f6cd5d3e5b3a9a729a72a",
+      "evidence": "98:fresh_arena:40cc0c30755ddeb4d469f82cd1005785507a81b1171b12ecd4ab0a881e3a7195",
       "prior": {
         "alias": {
-          "HURDLE96": "Q64"
+          "H96_STATIC": "Q64"
         },
         "credits": {
+          "H97": {
+            "families": 16,
+            "mass": 2.718281828459045,
+            "mean": -0.11764583333333335,
+            "prior_mass": 7.3890560989306495,
+            "probability": 0.06330545173469679
+          },
           "OPTIONS95": {
             "families": 16,
-            "mass": 7.3890560989306495,
-            "mean": 0.12249999999999996,
-            "prior_mass": 2.718281828459045,
-            "probability": 0.4954626425778431
+            "mass": 20.085536923187664,
+            "mean": 0.20002083333333331,
+            "prior_mass": 7.3890560989306495,
+            "probability": 0.4677675342358211
           },
           "Q64": {
             "families": 16,
-            "mass": 7.3890560989306495,
-            "mean": 0.24625000000000005,
-            "prior_mass": 2.718281828459045,
-            "probability": 0.4954626425778431
+            "mass": 20.085536923187664,
+            "mean": 0.2429375,
+            "prior_mass": 7.3890560989306495,
+            "probability": 0.4677675342358211
           },
           "Q96": {
             "families": 16,
-            "mass": 0.1353352832366127,
-            "mean": -0.36875,
-            "prior_mass": 0.36787944117144233,
-            "probability": 0.009074714844313748
+            "mass": 0.04978706836786395,
+            "mean": -0.3253125,
+            "prior_mass": 0.1353352832366127,
+            "probability": 0.0011594797936608974
           }
         },
-        "evidence": "96:fresh_arena:427a9c334b47682868399d9b5cc2bd0f542b58af86f23cc60d8b121ec039b8b6",
+        "evidence": "97:fresh_arena:3b8d10a5820f2da7333dc48b28f1e2cec7d0c4bc3a3f6cd5d3e5b3a9a729a72a",
         "prior": {
+          "alias": {
+            "HURDLE96": "Q64"
+          },
           "credits": {
-            "OPTIONS": {
-              "families": 12,
-              "mass": 2.718281828459045,
-              "mean": 0.1943333333333333,
-              "probability": 0.46831053083348123
+            "OPTIONS95": {
+              "families": 16,
+              "mass": 7.3890560989306495,
+              "mean": 0.12249999999999996,
+              "prior_mass": 2.718281828459045,
+              "probability": 0.4954626425778431
             },
             "Q64": {
-              "families": 12,
-              "mass": 2.718281828459045,
-              "mean": 0.11370833333333331,
-              "probability": 0.46831053083348123
+              "families": 16,
+              "mass": 7.3890560989306495,
+              "mean": 0.24625000000000005,
+              "prior_mass": 2.718281828459045,
+              "probability": 0.4954626425778431
             },
             "Q96": {
-              "families": 12,
-              "mass": 0.36787944117144233,
-              "mean": -0.3080416666666667,
-              "probability": 0.06337893833303763
+              "families": 16,
+              "mass": 0.1353352832366127,
+              "mean": -0.36875,
+              "prior_mass": 0.36787944117144233,
+              "probability": 0.009074714844313748
             }
           },
-          "evidence": "C07_fresh_arena:1aecafd7d6b213de55a2bcbff22646539ad0046e5f8614f7181bad13f89bfb68",
-          "scope": "separate lane, policy association, not used for current frozen arena"
+          "evidence": "96:fresh_arena:427a9c334b47682868399d9b5cc2bd0f542b58af86f23cc60d8b121ec039b8b6",
+          "prior": {
+            "credits": {
+              "OPTIONS": {
+                "families": 12,
+                "mass": 2.718281828459045,
+                "mean": 0.1943333333333333,
+                "probability": 0.46831053083348123
+              },
+              "Q64": {
+                "families": 12,
+                "mass": 2.718281828459045,
+                "mean": 0.11370833333333331,
+                "probability": 0.46831053083348123
+              },
+              "Q96": {
+                "families": 12,
+                "mass": 0.36787944117144233,
+                "mean": -0.3080416666666667,
+                "probability": 0.06337893833303763
+              }
+            },
+            "evidence": "C07_fresh_arena:1aecafd7d6b213de55a2bcbff22646539ad0046e5f8614f7181bad13f89bfb68",
+            "scope": "separate lane, policy association, not used for current frozen arena"
+          },
+          "scope": "whole-game family association only; local paid prefix weights separate"
         },
-        "scope": "whole-game family association only; local paid prefix weights separate"
+        "scope": "whole-game family association; H97 uses prior OPTIONS95 mass as declared new-operator prior; separate local prefix distribution"
       },
-      "scope": "whole-game family association; H97 uses prior OPTIONS95 mass as declared new-operator prior; separate local prefix distribution"
+      "scope": "whole-game family association; duplicate readout twin not counted again",
+      "target_prior": {
+        "credits": {
+          "ALWAYS": {
+            "families": 12,
+            "mass": 0.6208357078509378,
+            "mean": -0.01141675767424559
+          },
+          "LEARN": {
+            "families": 12,
+            "mass": 1.0298298308646503,
+            "mean": 0.030756773035516993
+          },
+          "STOP": {
+            "families": 12,
+            "mass": 1.1136105855458054,
+            "mean": -0.019340015361271404
+          }
+        },
+        "evidence": "98:rapfi_target_oof:0b69b8c2f6938fbc299c566f38b82bf5b7b7ed55f35812088dea17c48a66aa19",
+        "probabilities": {
+          "ALWAYS": 0.2245925081080036,
+          "LEARN": 0.37254955169857273,
+          "STOP": 0.4028579401934237
+        },
+        "scope": "new targeted computation options, prior mapping broad STOP64/BUY96; not pooled with cap extension"
+      }
     },
-    "scope": "whole-game family association; duplicate readout twin not counted again",
-    "target_prior": {
-      "credits": {
-        "ALWAYS": {
-          "families": 12,
-          "mass": 0.6208357078509378,
-          "mean": -0.01141675767424559
-        },
-        "LEARN": {
-          "families": 12,
-          "mass": 1.0298298308646503,
-          "mean": 0.030756773035516993
-        },
-        "STOP": {
-          "families": 12,
-          "mass": 1.1136105855458054,
-          "mean": -0.019340015361271404
-        }
-      },
-      "evidence": "98:rapfi_target_oof:0b69b8c2f6938fbc299c566f38b82bf5b7b7ed55f35812088dea17c48a66aa19",
-      "probabilities": {
-        "ALWAYS": 0.2245925081080036,
-        "LEARN": 0.37254955169857273,
-        "STOP": 0.4028579401934237
-      },
-      "scope": "new targeted computation options, prior mapping broad STOP64/BUY96; not pooled with cap extension"
-    }
+    "scope": "whole-game family association, previous mass mapping recorded; no duplicate pooled twin"
   },
   "rapfi_resident_proposal": {
     "credits": {
