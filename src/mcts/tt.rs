@@ -298,6 +298,8 @@ pub struct TranspositionTable<M: Copy + Send + Sync + 'static> {
     /// +1; every mover move allows an immediate opponent win: -1) as
     /// terminal, so no NN evaluation is spent on them.  Off by default.
     decided_leaf: std::sync::atomic::AtomicBool,
+    proof111_mode: std::sync::atomic::AtomicU32,
+    proof111_stats: [AtomicU64;7],
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -346,6 +348,21 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         self.decided_leaf.load(std::sync::atomic::Ordering::Relaxed)
     }
 
+    pub fn set_proof111_mode(&self, mode: u32) {
+        self.proof111_mode.store(mode, Ordering::Relaxed);
+    }
+    #[inline]
+    pub fn proof111_mode(&self) -> u32 {
+        self.proof111_mode.load(Ordering::Relaxed)
+    }
+    pub fn record_proof111(&self, r: crate::mcts::proof111::Receipt) {
+        for (a,v) in self.proof111_stats.iter().zip([1,r.profiles,r.candidates,r.screened,r.probes,u64::from(r.value==Some(1.)),u64::from(r.value==Some(-1.))]) {
+            if v!=0 { a.fetch_add(v,Ordering::Relaxed); }
+        }
+    }
+    pub fn proof111_snapshot(&self) -> [u64;7] {
+        std::array::from_fn(|i|self.proof111_stats[i].load(Ordering::Relaxed))
+    }
     pub fn new_enabled(enabled: bool) -> Self {
         let buckets = (0..NUM_BUCKETS)
             .map(|_| RwLock::new(TtBucket::new()))
@@ -359,6 +376,8 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
             buckets,
             stats,
             decided_leaf: std::sync::atomic::AtomicBool::new(false),
+            proof111_mode: std::sync::atomic::AtomicU32::new(0),
+            proof111_stats: std::array::from_fn(|_|AtomicU64::new(0)),
             lock_wait_nanos: AtomicU64::new(0),
             max_lock_wait_nanos: AtomicU64::new(0),
             read_lock_wait_nanos: AtomicU64::new(0),

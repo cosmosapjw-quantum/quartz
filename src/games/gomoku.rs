@@ -414,6 +414,16 @@ impl fmt::Display for Gomoku {
 impl Gomoku {
     /// BQ++ Phase 5: dimension accessor for the tactical sentinel.
     /// Returns the board size (e.g. 7 for 7×7, 15 for 15×15).
+    pub(crate) fn proof111_masks(&self) -> Option<(u64,u64)> {
+        if self.size != 7 || self.win_len != 4 { return None; }
+        let mut a=0u64; let mut b=0u64;
+        for &m in &self.occupied[..self.move_count as usize] {
+            let i=m as usize;
+            if self.board[i]==self.current_player { a|=1u64<<i; }
+            else { debug_assert_eq!(self.board[i],-self.current_player); b|=1u64<<i; }
+        }
+        Some((a,b))
+    }
     pub fn size_dim(&self) -> usize {
         self.size
     }

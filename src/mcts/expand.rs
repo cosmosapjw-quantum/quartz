@@ -347,7 +347,17 @@ fn prepare_edge_slots<G: GameState>(
         let tv = if state.is_terminal() {
             Some(state.outcome())
         } else if tt.decided_leaf() {
-            crate::mcts::meta::decided_value(state)
+            let mode=tt.proof111_mode();
+            if mode!=0 {
+                if let Some(r)=crate::mcts::proof111::evaluate(state,mode) {
+                    tt.record_proof111(r);
+                    r.value
+                } else {
+                    crate::mcts::meta::decided_value(state)
+                }
+            } else {
+                crate::mcts::meta::decided_value(state)
+            }
         } else {
             None
         };

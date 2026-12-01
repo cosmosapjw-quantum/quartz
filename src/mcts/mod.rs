@@ -9,6 +9,7 @@ pub mod gvoc;
 /// P2 rebuild (2026-12-01): native metalevel computation control
 /// (exact root certificates + budget lock), consumed by the run loops below.
 pub mod meta;
+pub mod proof111;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;
@@ -581,8 +582,9 @@ impl<G: GameState> MctsEngine<G> {
         mut config: MctsConfig,
     ) -> Self {
         let tt = Arc::new(TranspositionTable::new_enabled(config.tt_enabled));
-        if config.meta.map_or(false, |m| m.internal()) {
+        if let Some(m) = config.meta.filter(|m| m.internal()) {
             tt.set_decided_leaf(true);
+            tt.set_proof111_mode(m.proof111_mode());
         }
         let hash = root_state.tt_hash();
         let tv = if root_state.is_terminal() {

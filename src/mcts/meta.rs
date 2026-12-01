@@ -44,6 +44,11 @@ pub const META_LOCK: u32 = 4;
 pub const META_SHADOW: u32 = 8;
 /// Decided-leaf certificates inside the tree (multi-depth extension of FORCED).
 pub const META_INTERNAL: u32 = 16;
+// Origin111: flags for the opt-in graph-proof variants; base INTERNAL required.
+pub const META_F2: u32 = 32;
+pub const META_F3: u32 = 64;
+pub const META_F5: u32 = 128;
+pub const META_M5: u32 = 256;
 
 /// Exact value of a non-terminal state from the side to move's perspective
 /// when it is decided by terminal semantics within two plies:
@@ -114,6 +119,12 @@ impl MetaConfig {
     #[inline]
     pub fn internal(&self) -> bool {
         self.flags & META_INTERNAL != 0
+    }
+    pub fn proof111_mode(&self) -> u32 {
+        if !self.internal() { return 0; }
+        match self.flags & (META_F2|META_F3|META_F5|META_M5) {
+            META_F2=>1, META_F3=>2, META_F5=>3, META_M5=>4, _=>0
+        }
     }
     /// Whether the search loop evaluates the lock predicate at all.
     #[inline]

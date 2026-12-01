@@ -2990,6 +2990,10 @@ fn meta_search_json<G: GameState>(engine: &MctsEngine<G>) -> serde_json::Value {
                 "first_exact_lock": exact,
                 "first_kappa_lock": relaxed,
                 "lock_stopped": stopped,
+                "proof111": if m.proof111_mode()!=0 {
+                    let [states,profiles,candidates,screened,probes,positive,negative]=engine.tt.proof111_snapshot();
+                    serde_json::json!({"states":states,"profiles":profiles,"candidates":candidates,"screened":screened,"probes":probes,"positive":positive,"negative":negative})
+                } else {serde_json::Value::Null},
                 "acted": false,
             })
         }

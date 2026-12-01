@@ -73,6 +73,10 @@ ARM_BASES = {
     "I": {"meta_cert": 16},                      # decided-leaf certificates inside the tree
     "C3I": {"meta_cert": 19},                    # root certificates + internal certificates
     "C3LI": {"meta_cert": 23},                   # root certificates + lock + internal certificates
+    "F2": {"meta_cert": 55},
+    "F3": {"meta_cert": 87},
+    "F5": {"meta_cert": 151},
+    "M5": {"meta_cert": 279},
 }
 
 # Rust server binary; P2_RUST_BINARY lets a second build (separate target dir)
