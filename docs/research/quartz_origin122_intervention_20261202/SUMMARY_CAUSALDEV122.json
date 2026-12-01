@@ -1,0 +1,195 @@
+{
+  "best_fixed": "V",
+  "counts": {
+    "proof_branches": 411,
+    "proof_certificates": 116,
+    "proof_queries": 8781,
+    "root_requests": 384,
+    "root_rows": 3439,
+    "tail_moves": 1294,
+    "tail_rows": 6171,
+    "tails": 182
+  },
+  "headroom": 0.16780598958333337,
+  "means": {
+    "D": {
+      "U": 0.3529154459635417,
+      "U_zero_proof_price": 0.3555501302083333,
+      "Y": {
+        "OPP": 0.9166666666666666,
+        "TAIL": 0.041666666666666664
+      },
+      "proof_certificates": 23,
+      "proof_ms": 0.735481,
+      "queries": 518,
+      "root_cpu": 1201.919,
+      "root_rows": 399
+    },
+    "F": {
+      "U": 0.254486083984375,
+      "U_zero_proof_price": 0.2569986979166667,
+      "Y": {
+        "OPP": 0.875,
+        "TAIL": -0.125
+      },
+      "proof_certificates": 15,
+      "proof_ms": 0.658224,
+      "queries": 494,
+      "root_cpu": 1195.564,
+      "root_rows": 399
+    },
+    "L": {
+      "U": 0.2998860677083333,
+      "U_zero_proof_price": 0.2998860677083333,
+      "Y": {
+        "OPP": 0.8333333333333334,
+        "TAIL": 0.08333333333333333
+      },
+      "proof_certificates": 0,
+      "proof_ms": 0,
+      "queries": 0,
+      "root_cpu": 1622.407,
+      "root_rows": 646
+    },
+    "R": {
+      "U": 0.2555440266927083,
+      "U_zero_proof_price": 0.2569986979166667,
+      "Y": {
+        "OPP": 0.875,
+        "TAIL": -0.125
+      },
+      "proof_certificates": 15,
+      "proof_ms": 0.49778,
+      "queries": 286,
+      "root_cpu": 1188.484,
+      "root_rows": 399
+    },
+    "S": {
+      "U": 0.318603515625,
+      "U_zero_proof_price": 0.318603515625,
+      "Y": {
+        "OPP": 0.9166666666666666,
+        "TAIL": -0.041666666666666664
+      },
+      "proof_certificates": 0,
+      "proof_ms": 0,
+      "queries": 0,
+      "root_cpu": 1203.751,
+      "root_rows": 399
+    },
+    "T": {
+      "U": 0.2994333902994792,
+      "U_zero_proof_price": 0.31298828125,
+      "Y": {
+        "OPP": 0.8333333333333334,
+        "TAIL": 0.041666666666666664
+      },
+      "proof_certificates": 31,
+      "proof_ms": 2.218088,
+      "queries": 2665,
+      "root_cpu": 1256.945,
+      "root_rows": 399
+    },
+    "V": {
+      "U": 0.3543701171875,
+      "U_zero_proof_price": 0.3557942708333333,
+      "Y": {
+        "OPP": 0.9166666666666666,
+        "TAIL": 0.041666666666666664
+      },
+      "proof_certificates": 15,
+      "proof_ms": 0.434401,
+      "queries": 280,
+      "root_cpu": 1195.84,
+      "root_rows": 399
+    },
+    "X": {
+      "U": 0.22862752278645834,
+      "U_zero_proof_price": 0.251708984375,
+      "Y": {
+        "OPP": 0.7916666666666666,
+        "TAIL": -0.041666666666666664
+      },
+      "proof_certificates": 17,
+      "proof_ms": 1.235122,
+      "queries": 4538,
+      "root_cpu": 1216.362,
+      "root_rows": 399
+    }
+  },
+  "oracle": 0.5221761067708334,
+  "pairs": {
+    "D__R": {
+      "ci": [
+        0.0142822265625,
+        0.2027130126953125
+      ],
+      "mean": 0.09737141927083333,
+      "negative": 34,
+      "positive": 4,
+      "same": 42
+    },
+    "D__V": {
+      "ci": [
+        -0.058446248372395836,
+        0.050577799479166664
+      ],
+      "mean": -0.0014546712239583333,
+      "negative": 37,
+      "positive": 10,
+      "same": 36
+    },
+    "F__R": {
+      "ci": [
+        -0.0012613932291666667,
+        -0.0008138020833333334
+      ],
+      "mean": -0.0010579427083333333,
+      "negative": 26,
+      "positive": 0,
+      "same": 48
+    },
+    "L__S": {
+      "ci": [
+        -0.173828125,
+        0.1416015625
+      ],
+      "mean": -0.018717447916666668,
+      "negative": 27,
+      "positive": 10,
+      "same": 24
+    },
+    "R__S": {
+      "ci": [
+        -0.1433563232421875,
+        -0.00250244140625
+      ],
+      "mean": -0.06305948893229167,
+      "negative": 48,
+      "positive": 0,
+      "same": 43
+    },
+    "T__X": {
+      "ci": [
+        -0.026448567708333332,
+        0.17873128255208334
+      ],
+      "mean": 0.07080586751302083,
+      "negative": 4,
+      "positive": 36,
+      "same": 35
+    },
+    "V__S": {
+      "ci": [
+        -0.009175618489583334,
+        0.09920247395833333
+      ],
+      "mean": 0.0357666015625,
+      "negative": 45,
+      "positive": 3,
+      "same": 39
+    }
+  },
+  "scope": "paired full-panel finite root utilities; two opponents averaged; actual macro costs",
+  "source_sha": "fa44d15c6afd72f153e4491be7ef18fd915009de76365b304381f43f60ff8310"
+}
