@@ -126,9 +126,10 @@ component):
 Readings (development data; they shaped `PREREG.json` and are not the
 confirmatory test):
 
-* The stopping-only arms (`L`, and the A1 VOC halt itself) leave A1's cost
-  and strength unchanged; plain PUCT at the same cap is indistinguishable
-  from A1.  The strength gap is produced by the certificate arms, and the
+* The stopping-only arm `L` leaves A1's cost and strength unchanged, and
+  A1's own VOC halt rarely stops before the cap: plain PUCT at the same cap
+  uses 0.986 of A1's evaluations and is indistinguishable in strength.  The
+  strength gap is produced by the certificate arms, and the
   3-ply Win3 proof is the larger part of it (C: +278 Elo at 0.83 cost; C3:
   +479 Elo at 0.68 cost).  The lock adds nothing on top (CL vs C, C3L vs C3).
 * The cost criterion of P2 passes on the pooled bank (ub95 0.687) but not
@@ -145,3 +146,61 @@ confirmatory test):
   so this is either chance among eight development comparisons or an X/Y
   asymmetry of the runner; the confirmatory S1 comparison and an `A1@64` vs
   `A1@64` control (section 8) test this.
+
+## 5. Budget frontier (development split, every arm against A1@64)
+
+Same 636 dev games per row, opponent always `A1@64`; "ratio" is the arm's
+NN evaluations per move over A1's in the same games.
+
+| Arm | NN evals/move (A1) | ratio [95% CI] | ub95 | score [95% CI] | lb95 | Elo vs A1@64 [95% CI] | CPU ms/move (A1) |
+|---|---|---|---|---|---|---|---|
+| C3@1 | 3.2 (66.9) | 0.049 [0.048, 0.049] | 0.049 | 0.951 [0.936, 0.965] | 0.937 | +516 [+465, +578] | 20 (191) |
+| C3L@16 | 12.9 (67.1) | 0.192 [0.189, 0.196] | 0.195 | 0.954 [0.939, 0.969] | 0.942 | +528 [+474, +595] | 49 (203) |
+| A1@16 | 19.5 (64.6) | 0.302 [0.300, 0.304] | 0.304 | 0.513 [0.475, 0.552] | 0.480 | +9 [-17, +36] | 68 (184) |
+| C3L@32 | 23.2 (67.1) | 0.345 [0.339, 0.352] | 0.351 | 0.940 [0.920, 0.958] | 0.925 | +479 [+424, +541] | 79 (210) |
+| A1@32 | 34.7 (64.4) | 0.538 [0.535, 0.542] | 0.541 | 0.484 [0.448, 0.520] | 0.453 | -11 [-36, +14] | 103 (177) |
+| C3L@64 | 45.6 (67.1) | 0.680 [0.670, 0.689] | 0.687 | 0.934 [0.914, 0.953] | 0.917 | +460 [+410, +522] | 118 (174) |
+| PUCT@64 | 63.7 (64.6) | 0.986 [0.980, 0.992] | 0.991 | 0.516 [0.476, 0.558] | 0.481 | +11 [-16, +41] | 183 (185) |
+
+Per checkpoint, score against A1@64 (per-checkpoint cost ratios lie within
+0.05 of the pooled ratio; the largest spread is C3L@64, 0.631-0.726):
+
+| Arm | model 41 | model 101 | model 211 |
+|---|---|---|---|
+| C3@1 | 0.986 [0.972, 1.000] | 0.910 [0.868, 0.948] | 0.958 [0.929, 0.981] |
+| C3L@16 | 1.000 (212/212 points) | 0.896 [0.849, 0.939] | 0.967 [0.943, 0.991] |
+| C3L@32 | 0.986 [0.967, 1.000] | 0.882 [0.835, 0.929] | 0.953 [0.925, 0.976] |
+| C3L@64 | 0.934 [0.896, 0.967] | 0.920 [0.882, 0.953] | 0.948 [0.915, 0.976] |
+| A1@32 | 0.542 [0.476, 0.613] | 0.396 [0.330, 0.462] | 0.514 [0.448, 0.580] |
+| A1@16 | 0.670 [0.599, 0.736] | 0.363 [0.297, 0.429] | 0.505 [0.439, 0.566] |
+
+Readings:
+
+* Equal-strength cost.  The cheapest arm that is non-inferior to A1@64 is
+  `C3@1`: exact probes followed by a single root search step, 4.9% of A1's
+  NN evaluations and 10% of its CPU per move, and it wins 95% of the points.
+  Every certificate arm dominates every A1 budget: it is cheaper and its
+  score interval lies far above.
+* Equal-budget strength.  At about half of A1's NN cost, `A1@32` plays at
+  A1's level (0.484) while `C3L@32` (0.345 of the cost) scores 0.940.
+* Pooling hides opposite budget effects.  `A1@16` is non-inferior to
+  `A1@64` on the pooled bank (0.513, lb95 0.480) at 0.302 of the cost, i.e.
+  it would pass the literal P2 test on development data, but only because
+  checkpoint 41 plays better with less search (0.670) while checkpoint 101
+  plays clearly worse (0.363).  The certificate arms win against every
+  checkpoint separately (0.88-1.00), so their result is not a pooling
+  artefact; a budget cut's is.
+* On this evaluator the value of NN search beyond the certificates is
+  small and not monotone in budget: checkpoint 41 plays best with the least
+  search (C3L@16 took every point; C3L@64 0.934), checkpoint 101 is the
+  only one where more search helps both A1 (A1@32 loses) and the
+  certificate arms.  Head to head, `C3L@32` beats `C3L@64`:
+  0.568 [0.533, 0.601] (+47 Elo [+23, +71]) at 0.513 of its NN cost; the
+  effect comes from checkpoint 41 alone (0.717 [0.656, 0.778]; 101: 0.519
+  [0.458, 0.580]; 211: 0.467 [0.406, 0.528]).  Explanation not established
+  (a value head that misleads deeper search is one candidate): Unresolved.
+* Consequence for P2 as a scientific test: the literal criterion (30% fewer
+  NN evaluations at non-inferior play) is met by exact symbolic computation
+  replacing uninformative NN search, with a margin so large that the
+  benchmark no longer distinguishes better or worse allocation of NN
+  computation.  See section 13.

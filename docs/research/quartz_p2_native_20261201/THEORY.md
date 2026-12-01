@@ -63,6 +63,19 @@ earlier than the lock is unaffected.  [Derived; Implementation-verified:
 `exact_lock_preserves_serial_quartz_decision`, 120 deterministic positions,
 identical decisions, never more evaluator calls]
 
+How much can the lock save?  Suppose that from the start the leader
+receives a fraction `f > 1/2` of the root visits and the runner-up the
+rest of the contested visits, so after `t` visits `n1 - n2 ~ (2f - 1) t`,
+while `R = N - t` for a cap `N`.  The lock fires at `t* = N / (2f)`, a
+saving of `1 - 1/(2f)` of the budget: 0 for `f -> 1/2`, 22% for `f = 0.64`,
+50% only when the leader takes every visit.  Virtual loss in the parallel
+A1 loop pushes in-flight visits away from the leader, i.e. towards
+`f = 1/2`, which is the likely reason the same lock saves 22% in the serial
+configuration and about 1% in A1's 4-thread configuration (RESULTS.md
+section 2; leader shares were not logged, so this explanation is not
+measured directly).  [Derived under the constant-share idealisation;
+consistent with the measurements.]
+
 Relation to prior work: this is the "unreachable leader" / futile-search
 pruning used in practical engines (e.g. Leela Chess Zero's smart pruning with
 factor 1) and the every-prefix SAFE certificate of Origin110 (Hex7); here it

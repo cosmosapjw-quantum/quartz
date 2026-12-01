@@ -34,6 +34,17 @@ from `65e7d3e9` (`research/quartz-p2-native-20261201`).
 | MathHarness bank (16,384 mass, 15 operators) | Not consumed by any runtime path; operators are labels of BUY/SKIP signal variants (INTERACTION, FISH, ENTROPIC, ...); Origin94-style credits recorded with family mean 0.0 | `docs/research/quartz_origin110_sequential_20261201/MATHHARNESS110.json` |
 | P2 benchmark itself | The A1 arena in `controller_sweep.py` starts every game from the empty board (deterministic engines give at most 2 distinct games; variety only from 4-thread nondeterminism); no NN7 P2 run with the restored A1 exists in either lineage | `scripts/controller_sweep.py:_arena_dual_cfg_with_clients`; `NEXT110.md` item 1 |
 
+After this rebuild the following arrows are connected and exercised by
+the benchmark (all switched per request through `meta_cert`, all in the
+production loops of one binary):
+
+| Formal result | Consumed by | Exercised by |
+|---|---|---|
+| Lemma 1 + Prop. 2 (exact lock) | `MctsEngine::meta_lock_halt` in `run`, `run_quartz`, `run_par_quartz` | arms `L`, `CL`, `C3L`, `C3LI`; serial identity test (80/80 games) |
+| Prop. 3 (root certificates) | `meta_root_certificate` / `meta_cert_reply` in gomoku7 `search_nn` | arms `C`, `C3`, `CL`, `C3L`, `C3@1`, shadow `SH` |
+| Prop. 4 (decided-leaf values) | `prepare_edge_slots` via `TranspositionTable::decided_leaf` | arms `I`, `C3LI` (build `6d79ea3d`) |
+| Pre-existing halt-only policies (KL-LUCB, KG) | `apply_search_profile` hook, one server per side | arms `KLS`, `KGS` (`scripts/p2/p2bench_ext.py`) |
+
 ## 3. Root causes of the repeated failures (competing hypotheses)
 
 The task listed hypotheses A-J.  The discriminating evidence obtained here:
@@ -69,7 +80,19 @@ The task listed hypotheses A-J.  The discriminating evidence obtained here:
    research scripts live in `docs/research` rather than in the engine.
 6. Hypothesis J (cheaper fixed policy) is tested directly in `RESULTS.md`
    (A1 at reduced budgets and certificate arms at reduced budgets).
-7. Latent runtime issue (not a cause of the weakness above): `search_nn`
+7. **The P2 benchmark on the NN7 bank cannot discriminate NN-allocation
+   intelligence (development data, `RESULTS.md` sections 4-5).**  A
+   controller that spends 4.9% of A1's NN evaluations (`C3@1`: exact probes,
+   then a single root search step) scores 0.951 [0.936, 0.965] against
+   `A1@64`; halving A1's own budget is non-inferior on the pooled bank.
+   On this evaluator NN search beyond the prior is worth little and exact
+   2-3-ply tactics decide games, so a metacontroller confined to stopping or
+   re-allocating NN search inside A1 (the action space of every earlier
+   QUARTZ controller) has almost nothing to gain, and its measured effect is
+   dominated by sampling noise unless the benchmark is large.  The earlier
+   4-48-game panels could not have established non-inferiority even for a
+   neutral intervention (hypotheses A, F, I and J together).
+8. Latent runtime issue (not a cause of the weakness above): `search_nn`
    requests carry only the board, so the engine encodes every stone in all 8
    history planes, while training (`encode_board_with_history`) uses true
    history; Origin Python engines used a t=0-only encoding.  Harmless for the
