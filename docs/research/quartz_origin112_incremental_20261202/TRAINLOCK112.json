@@ -1,0 +1,96 @@
+{
+  "epochs": 2,
+  "matched_train": 208,
+  "matched_val": 73,
+  "models": {
+    "A1": {
+      "logs": [
+        {
+          "epoch": 0,
+          "train_ce": 3.8654790841616116,
+          "train_mse": 0.8328430790167588,
+          "val_ce": 3.879140853881836,
+          "val_mse": 0.966140627861023
+        },
+        {
+          "epoch": 1,
+          "train_ce": 3.6178883956028867,
+          "train_mse": 0.456724613904953,
+          "val_ce": 3.8570008277893066,
+          "val_mse": 0.8735584020614624
+        }
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/A1_scratch112.pt",
+      "sha256": "0ac0ce75736dd66bed6adcafdcfc44a8dac0169ba7c415aa94b0cacc45cc5117"
+    },
+    "C3L": {
+      "logs": [
+        {
+          "epoch": 0,
+          "train_ce": 3.859654114796565,
+          "train_mse": 0.8615036560938909,
+          "val_ce": 3.8851394653320312,
+          "val_mse": 0.9997318983078003
+        },
+        {
+          "epoch": 1,
+          "train_ce": 3.5529118317824144,
+          "train_mse": 0.4802203659827893,
+          "val_ce": 3.8675620555877686,
+          "val_mse": 1.0723570585250854
+        }
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/C3L_scratch112.pt",
+      "sha256": "c1698292037b3a9d15d38a49fe5dfffb88fa971f25061658c99120851f481d74"
+    }
+  },
+  "scope": "new scratch evaluators, same init seed and matched sample budget; different teacher search distributions; not multiple independent seeds",
+  "sources": {
+    "A1": {
+      "forward_rows": 15510,
+      "games": 48,
+      "moves": 295,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/A1_teacher.jsonl",
+      "raw_train": 222,
+      "raw_val": 73,
+      "sha256": "4acf0cd412d99e9ad36bc9a139da315d39a76eb33c5e551d825694738bb429c9"
+    },
+    "C3L": {
+      "forward_rows": 9027,
+      "games": 48,
+      "moves": 290,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/C3L_teacher.jsonl",
+      "raw_train": 208,
+      "raw_val": 82,
+      "sha256": "ee8e44edf2ad4de4226f044c84df4251c503dee2e3ceba32541f4708b5cd36ea"
+    }
+  },
+  "train_openings": [
+    "O4_00_07_34_17",
+    "O4_00_20_04_29",
+    "O4_00_22_11_47",
+    "O4_00_36_25_42",
+    "O4_01_11_13_12",
+    "O4_01_11_38_35",
+    "O4_01_13_16_19",
+    "O4_01_14_12_29",
+    "O4_02_01_26_20",
+    "O4_02_01_31_24",
+    "O4_02_13_15_39",
+    "O4_02_16_23_17",
+    "O4_02_24_34_35",
+    "O4_03_22_37_31",
+    "O4_09_03_18_24",
+    "O4_09_13_38_19",
+    "O4_09_35_25_40",
+    "O4_10_03_38_24"
+  ],
+  "val_openings": [
+    "O4_01_21_28_45",
+    "O4_02_00_36_29",
+    "O4_02_21_32_33",
+    "O4_08_11_24_33",
+    "O4_09_33_25_38",
+    "O4_09_46_10_48"
+  ]
+}
