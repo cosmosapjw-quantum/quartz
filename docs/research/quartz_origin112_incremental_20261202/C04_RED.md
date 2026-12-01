@@ -1,0 +1,1 @@
+Actual original binary through Python-Rust NN request lacks delta/cache telemetry, same smoke to rerun after edit. Two game workers, bounded native build jobs, isolated target, no other processes modified. Training pilot bounded to two small models and two epochs; validation by whole opening family. Preserve data, no independent generality assertion.
