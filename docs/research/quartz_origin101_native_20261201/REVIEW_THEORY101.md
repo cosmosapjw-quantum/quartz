@@ -172,3 +172,9 @@ The remaining obligations are finite and concrete:
 4. Measure controller CPU and fresh-family payoff separately with the evaluator assets fixed on both sides. Historical replay and arithmetic savings add no win/sample credit.
 
 No additional mathematical audit loop is requested. The parent can integrate the forced local restrictions, preserve this audited digest as provenance, and continue to R10/C05 under the existing authorization.
+
+## Parent integration after the audited snapshot
+
+The parent adopted F01 and F02 in THEORY101.md and recorded R06_RESPONSE101.md. Targeted readback confirmed that A1 now names the symmetric covariance factors and the floating-point certificate now explicitly encloses the actual finite Python score, including native-to-real, real-to-Python and outward-endpoint errors. The corrected THEORY101.md SHA256 is ae3c46d8c01da6ab9577c699392a25081ea06a642a16a827152cb805bc144cb5. The originally audited digest and independent-check input identities above are intentionally preserved.
+
+F01 and F02 are **closed as local mathematical/semantic restrictions** in that follow-on text. No numerical formula, coefficients or check fixture changed; no optional rerun or second audit was performed. The implementation and empirical obligations listed above remain the next work. The primary verdict describes the originally audited claim together with its now-adopted restrictions and does not assert universal native equivalence.

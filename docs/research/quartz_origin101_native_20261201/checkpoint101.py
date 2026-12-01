@@ -26,7 +26,9 @@ def main():
  if receipt.exists():shutil.copy2(receipt,D/'PUBLICATION_PREVIOUS101.jsonl')
  git('add',str(D.relative_to(ROOT)))
  if stage.startswith('C') and (D/'SOURCE_PATHS101.json').exists():
-  for p in read(D/'SOURCE_PATHS101.json')['paths']:git('add','--',p)
+  for p in read(D/'SOURCE_PATHS101.json')['paths']:
+   if (ROOT/p).exists():git('add','--',p)
+   else:assert stage in ('C01','C02','C03','C04') and read(D/'BASELINE101.json')['source_before'].get(p,'required') is None, p
  git('commit','-m',f'research(origin101 {stage}): native metacontrol and evidence')
  head=git('rev-parse','HEAD');tree=git('rev-parse','HEAD^{tree}')
  bundle=BACKUP/(stage+'-'+head[:12]+'.bundle')

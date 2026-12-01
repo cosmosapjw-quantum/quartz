@@ -1,0 +1,62 @@
+{
+  "parent": "409efc35a4dbc7f94d221257ab9b6cf9c580d779",
+  "theory_head": "06fb12ffb6792df6edb055c428d5f3ac97ef29c9",
+  "models": {
+    "101": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
+      "sha256": "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211"
+    },
+    "211": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
+      "sha256": "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"
+    },
+    "41": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
+      "sha256": "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b"
+    }
+  },
+  "rapfi_assets": [
+    {
+      "bytes": 1807152,
+      "name": "Rapfi_executable",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+      "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+    },
+    {
+      "bytes": 6709,
+      "name": "Rapfi_config",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml",
+      "sha256": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c"
+    },
+    {
+      "bytes": 23204,
+      "name": "Rapfi_classical_model",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin",
+      "sha256": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015"
+    },
+    {
+      "bytes": 10030398,
+      "name": "Rapfi_NNUE_freestyle",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4",
+      "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+    }
+  ],
+  "nn_reference_binary": "451900233f31b936ea6b73aed2a78d96d87a2ae271f83160a5aec9fd92406bdd",
+  "rapfi_binary": "3732ced263c7afc24853bf93102fd1ee1ea2e9e9c7c43243cb24b5dc59bf4927",
+  "head_model_sha256": "c78299e4b9fcfe441abd44d8824b60459cd9358695c3336409dbc518347fb4af",
+  "reference_runtime_sha256": "2fddaec3786caf86169387c899bd0ed0c1b1381864dc2010887d36e480ee3d22",
+  "source_before": {
+    "src/mcts_server/k47_nn.rs": "0b786e8b380926efb9e2e1f301e1676f7704edf0597f6baaa5160a392d7522f4",
+    "src/mcts_server/readout101.rs": null,
+    "src/mcts/four_axis.rs": "afa1cc2ce54f72781b6284c061d5fbdd5582d16cac171b66226ea9d58c736c0c",
+    "src/mcts_server/rapfi_k36.rs": "9dea8ec6fb1b615dfdd339dae98ffe78a12be3ad1b194d8c9e117508acd3c94a",
+    "src/bin/quartz_multigame_decomp.rs": "e650c95d7ca7111c45f7fb453cd7aac1d3bafbb977852a0728cfb830a1fcb20e"
+  },
+  "initial_scientific_scope": "behavior-preserving native inference plus independently tested H50 mutation",
+  "protected": [
+    "Origin100 frozen code/models",
+    "original P2/A1",
+    "default search behavior",
+    "existing default.log"
+  ]
+}
