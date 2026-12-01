@@ -1,0 +1,1109 @@
+{
+  "bootstrap_draws": 8192,
+  "code": "3d68875841ec396332d82554ffd050b86eb63203dfc3bc77f3f90e3005279bc8",
+  "execution_adapter": {
+    "adapter_file": "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin101_native_20261201/timing_adapter101.py",
+    "adapter_sha256": "259069c3b1007185f4a56185de7f32a1bb60c87d09369b50e4e55a7a93d44452",
+    "change": "Normalize full callback paths from prefix87.trace[-1].paths when compact prefix87.paths is absent.",
+    "frozen_plan_sha256": "191f22f6924e639da75cbd6268798e13e2b46d3111f30584261fcfe3f9a96810",
+    "frozen_source_sha256": "3d68875841ec396332d82554ffd050b86eb63203dfc3bc77f3f90e3005279bc8",
+    "measurement_scope": "Normalization runs after original reference CPU/wall values were measured; no timing values, decisions, calls or cache are altered.",
+    "selection_scope": "Same112contexts/3heads/4modes/2repetitions; no new games or selected timing cases."
+  },
+  "parity_mismatches": 0,
+  "physical_calls": 2568,
+  "plan": "191f22f6924e639da75cbd6268798e13e2b46d3111f30584261fcfe3f9a96810",
+  "production_claim": "Workload paired CPU only; fresh arena audit serialization excluded.",
+  "queries": 2688,
+  "raw": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/TIMING_RAW101.jsonl.gz",
+    "sha256": "aecfa5e6c51fc7c5074a4dd896d6cade065dbea96534c909b29f2dc6a5fde17e"
+  },
+  "scope": "Serial paired workload microbenchmark, not population speed or strength.",
+  "summaries": {
+    "PAID_PRIOR:fresh_early": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.09456238014449408,
+            -0.022609566983845204
+          ],
+          "mean_cpu_delta_ms": -0.048858541666666366,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.9815339707138783,
+            0.9943948644385817
+          ],
+          "ratio_of_family_means": 0.9892870279837241
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -1.2163382303897856,
+            -0.8345787909346654
+          ],
+          "mean_cpu_delta_ms": -1.0620198333333333,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.8042072747205817,
+            0.8208153805493839
+          ],
+          "ratio_of_family_means": 0.8094639010991989
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -3.24997183250387,
+            -2.227615185944741
+          ],
+          "mean_cpu_delta_ms": -2.698140583333333,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.6081743364673372,
+            0.6423378703298636
+          ],
+          "ratio_of_family_means": 0.6257765409773361
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 4.56068975,
+          "mean_response_bytes": 5659.583333333333,
+          "mean_wall_ms": 4.492371458333333,
+          "physical_calls": 28,
+          "quadratics": 1056,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 4.511831208333334,
+          "mean_response_bytes": 5651.916666666667,
+          "mean_wall_ms": 4.438344416666666,
+          "physical_calls": 28,
+          "quadratics": 126,
+          "queries": 24,
+          "screened": 930
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 24,
+          "mean_cpu_ms": 5.573851041666667,
+          "mean_response_bytes": 11791.333333333334,
+          "mean_wall_ms": 5.442529375,
+          "physical_calls": 28,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 7.209971791666667,
+          "mean_response_bytes": 15376.833333333334,
+          "mean_wall_ms": 7.0318895,
+          "physical_calls": 28,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PAID_PRIOR:fresh_mid": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.012012289258685268,
+            -0.0032892475666078083
+          ],
+          "mean_cpu_delta_ms": -0.007438750000000001,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.8882198122792565,
+            0.9667359100373781
+          ],
+          "ratio_of_family_means": 0.9265243027875328
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -0.011133945797206736,
+            0.0018490176140383138
+          ],
+          "mean_cpu_delta_ms": -0.004876166666666671,
+          "probability_lower_cpu": 0.9227294921875,
+          "ratio_credible95": [
+            0.8978068176728401,
+            1.0218627508012001
+          ],
+          "ratio_of_family_means": 0.9505852557192325
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -0.14310736988802913,
+            -0.10978309596723505
+          ],
+          "mean_cpu_delta_ms": -0.12408345833333333,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.40051883807648403,
+            0.46307057667010376
+          ],
+          "ratio_of_family_means": 0.43051114728366713
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.10124095833333334,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09838558333333333,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.09380220833333333,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09141691666666667,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.098678375,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09587329166666667,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.21788566666666667,
+          "mean_response_bytes": 457.5,
+          "mean_wall_ms": 0.21302941666666667,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PAID_PRIOR:fresh_proof": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            0.0031967206457254324,
+            0.00561239912557441
+          ],
+          "mean_cpu_delta_ms": 0.004711083333333331,
+          "probability_lower_cpu": 0.0,
+          "ratio_credible95": [
+            1.0305102838143896,
+            1.063307955912339
+          ],
+          "ratio_of_family_means": 1.0497663009438192
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            0.010768797886309543,
+            0.019556892416707387
+          ],
+          "mean_cpu_delta_ms": 0.014917208333333334,
+          "probability_lower_cpu": 0.0,
+          "ratio_credible95": [
+            1.1378298126257371,
+            1.2199922686130351
+          ],
+          "ratio_of_family_means": 1.1766227987086282
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -0.12236313930038645,
+            -0.0962198657204072
+          ],
+          "mean_cpu_delta_ms": -0.10987470833333332,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.42811534501412907,
+            0.5092686278936931
+          ],
+          "ratio_of_family_means": 0.474911579016957
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.094664125,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.09233791666666666,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.09937520833333334,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.096316125,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.084458,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.082209875,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.20924991666666667,
+          "mean_response_bytes": 440.75,
+          "mean_wall_ms": 0.20554916666666667,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PAID_PRIOR:historical_active": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.10655655966042235,
+            0.034096872276430976
+          ],
+          "mean_cpu_delta_ms": -0.03847676601292221,
+          "probability_lower_cpu": 0.8685302734375,
+          "ratio_credible95": [
+            0.9789279219379413,
+            1.0065543501491208
+          ],
+          "ratio_of_family_means": 0.9926611404275143
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -1.2361981399289232,
+            -0.9685994917448469
+          ],
+          "mean_cpu_delta_ms": -1.0847590773580589,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.7998942996047923,
+            0.8498273713610375
+          ],
+          "ratio_of_family_means": 0.8275193286305872
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -2.8338570482189147,
+            -2.352705821719304
+          ],
+          "mean_cpu_delta_ms": -2.593376162456756,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.6498194823264338,
+            0.6866442319417906
+          ],
+          "ratio_of_family_means": 0.6674212283351415
+        }
+      },
+      "families": 9,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 5.382493888157895,
+          "mean_response_bytes": 5869.4276315789475,
+          "mean_wall_ms": 5.337626355263158,
+          "physical_calls": 186,
+          "quadratics": 5578,
+          "queries": 152,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 5.341303085526316,
+          "mean_response_bytes": 5865.8223684210525,
+          "mean_wall_ms": 5.280577144736842,
+          "physical_calls": 186,
+          "quadratics": 972,
+          "queries": 152,
+          "screened": 4606
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 152,
+          "mean_cpu_ms": 6.396166388157895,
+          "mean_response_bytes": 11523.782894736842,
+          "mean_wall_ms": 6.283874947368421,
+          "physical_calls": 186,
+          "quadratics": 0,
+          "queries": 152,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 8.006285111842105,
+          "mean_response_bytes": 15267.828947368422,
+          "mean_wall_ms": 7.867664368421052,
+          "physical_calls": 186,
+          "quadratics": 0,
+          "queries": 152,
+          "screened": 0
+        }
+      }
+    },
+    "PC_ADD:fresh_early": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.30577517309996993,
+            -0.00021970812656474733
+          ],
+          "mean_cpu_delta_ms": -0.19749458333333358,
+          "probability_lower_cpu": 0.9749755859375,
+          "ratio_credible95": [
+            0.9315515846877287,
+            0.9999557991749836
+          ],
+          "ratio_of_family_means": 0.9578203215304474
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -1.3984810746640897,
+            -1.1224133131174099
+          ],
+          "mean_cpu_delta_ms": -1.2470390416666668,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.7615443184164834,
+            0.808723683478484
+          ],
+          "ratio_of_family_means": 0.7824336996217169
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -3.243871813569894,
+            -2.3585240982524156
+          ],
+          "mean_cpu_delta_ms": -2.763495416666667,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.6087678249327424,
+            0.6338369647280486
+          ],
+          "ratio_of_family_means": 0.6187347163667631
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 1080,
+          "fallbacks": 0,
+          "mean_cpu_ms": 4.682221166666666,
+          "mean_response_bytes": 5660.25,
+          "mean_wall_ms": 4.619564166666667,
+          "physical_calls": 28,
+          "quadratics": 1056,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 1080,
+          "fallbacks": 0,
+          "mean_cpu_ms": 4.484726583333333,
+          "mean_response_bytes": 5652.5,
+          "mean_wall_ms": 4.4213500833333335,
+          "physical_calls": 28,
+          "quadratics": 128,
+          "queries": 24,
+          "screened": 928
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 24,
+          "mean_cpu_ms": 5.7317656249999995,
+          "mean_response_bytes": 11791.333333333334,
+          "mean_wall_ms": 5.6266915,
+          "physical_calls": 28,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 7.248222,
+          "mean_response_bytes": 15376.833333333334,
+          "mean_wall_ms": 7.0791609583333335,
+          "physical_calls": 28,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PC_ADD:fresh_mid": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.010961646137831809,
+            0.0031387240680580534
+          ],
+          "mean_cpu_delta_ms": -0.0038712916666666687,
+          "probability_lower_cpu": 0.846435546875,
+          "ratio_credible95": [
+            0.9030192982720296,
+            1.037467040829786
+          ],
+          "ratio_of_family_means": 0.9611166283528753
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -0.009721705087547642,
+            -0.002648761796616095
+          ],
+          "mean_cpu_delta_ms": -0.006316291666666668,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.9091514442905096,
+            0.9713967778149186
+          ],
+          "ratio_of_family_means": 0.9380795936865213
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -0.1665845030151603,
+            -0.1422791577891972
+          ],
+          "mean_cpu_delta_ms": -0.15477129166666667,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.3703038147945302,
+            0.39775803795589293
+          ],
+          "ratio_of_family_means": 0.38205586717459544
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.099561625,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09593245833333333,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.09569033333333334,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09336520833333334,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.102006625,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09909675,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.250461625,
+          "mean_response_bytes": 457.5,
+          "mean_wall_ms": 0.24589641666666667,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PC_ADD:fresh_proof": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.0013151890605458895,
+            0.015809706901586576
+          ],
+          "mean_cpu_delta_ms": 0.005554666666666663,
+          "probability_lower_cpu": 0.0750732421875,
+          "ratio_credible95": [
+            0.9859975582596902,
+            1.162185815030015
+          ],
+          "ratio_of_family_means": 1.0600341709140133
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            0.0027864128814481075,
+            0.018869242019622156
+          ],
+          "mean_cpu_delta_ms": 0.009144166666666665,
+          "probability_lower_cpu": 0.0,
+          "ratio_credible95": [
+            1.0309717059584687,
+            1.1999214074250257
+          ],
+          "ratio_of_family_means": 1.1028178634910848
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -0.1684614592193524,
+            -0.10412123596672022
+          ],
+          "mean_cpu_delta_ms": -0.13041904166666668,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.35930982291929814,
+            0.5111776318884157
+          ],
+          "ratio_of_family_means": 0.4292353114194076
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.09252508333333333,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.09025854166666666,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.09807975,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.09538808333333333,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.08893558333333333,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.086535625,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.22849879166666667,
+          "mean_response_bytes": 440.75,
+          "mean_wall_ms": 0.22430491666666666,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PC_ADD:historical_active": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.04416171103799069,
+            0.06326142511649174
+          ],
+          "mean_cpu_delta_ms": 0.00578951954110697,
+          "probability_lower_cpu": 0.435302734375,
+          "ratio_credible95": [
+            0.9915537025162771,
+            1.0120583754364474
+          ],
+          "ratio_of_family_means": 1.0011041157531015
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -1.1103883649886126,
+            -0.9750165971489527
+          ],
+          "mean_cpu_delta_ms": -1.0423717863578552,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.8178161166689798,
+            0.8502790398461927
+          ],
+          "ratio_of_family_means": 0.8343269857108211
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -2.9574924025375386,
+            -2.5514949976085255
+          ],
+          "mean_cpu_delta_ms": -2.7454308856074485,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.6411713773836929,
+            0.6708201738901507
+          ],
+          "ratio_of_family_means": 0.6565979554871986
+        }
+      },
+      "families": 9,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 5730,
+          "fallbacks": 0,
+          "mean_cpu_ms": 5.413626092105263,
+          "mean_response_bytes": 5868.565789473684,
+          "mean_wall_ms": 5.376679796052631,
+          "physical_calls": 186,
+          "quadratics": 5578,
+          "queries": 152,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 5730,
+          "fallbacks": 0,
+          "mean_cpu_ms": 5.409860269736842,
+          "mean_response_bytes": 5864.8421052631575,
+          "mean_wall_ms": 5.37212302631579,
+          "physical_calls": 186,
+          "quadratics": 750,
+          "queries": 152,
+          "screened": 4828
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 152,
+          "mean_cpu_ms": 6.424101118421053,
+          "mean_response_bytes": 11523.842105263158,
+          "mean_wall_ms": 6.313147539473684,
+          "physical_calls": 186,
+          "quadratics": 0,
+          "queries": 152,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 8.225999986842105,
+          "mean_response_bytes": 15267.822368421053,
+          "mean_wall_ms": 8.296698019736843,
+          "physical_calls": 186,
+          "quadratics": 0,
+          "queries": 152,
+          "screened": 0
+        }
+      }
+    },
+    "PC_JOINT:fresh_early": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.02764043567552702,
+            0.3710213089503719
+          ],
+          "mean_cpu_delta_ms": 0.181548416666667,
+          "probability_lower_cpu": 0.0457763671875,
+          "ratio_credible95": [
+            0.9939895888454968,
+            1.0727307757907714
+          ],
+          "ratio_of_family_means": 1.0390835247916814
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -1.1777606912074872,
+            -0.7652341831540634
+          ],
+          "mean_cpu_delta_ms": -0.9728773750000002,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.8007010789419271,
+            0.8762795685499011
+          ],
+          "ratio_of_family_means": 0.8322499427076294
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -2.8568838649277226,
+            -2.1749166680124636
+          ],
+          "mean_cpu_delta_ms": -2.5220800833333334,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.6473690899749901,
+            0.6631275390582582
+          ],
+          "ratio_of_family_means": 0.656802316411016
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 1080,
+          "fallbacks": 0,
+          "mean_cpu_ms": 4.645139291666666,
+          "mean_response_bytes": 5659.833333333333,
+          "mean_wall_ms": 4.576111291666667,
+          "physical_calls": 28,
+          "quadratics": 1056,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 1080,
+          "fallbacks": 0,
+          "mean_cpu_ms": 4.826687708333333,
+          "mean_response_bytes": 5652.166666666667,
+          "mean_wall_ms": 4.7594373333333335,
+          "physical_calls": 28,
+          "quadratics": 114,
+          "queries": 24,
+          "screened": 942
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 24,
+          "mean_cpu_ms": 5.799565083333333,
+          "mean_response_bytes": 11791.333333333334,
+          "mean_wall_ms": 5.758598833333333,
+          "physical_calls": 28,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 7.348767791666667,
+          "mean_response_bytes": 15376.833333333334,
+          "mean_wall_ms": 7.182666791666667,
+          "physical_calls": 28,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PC_JOINT:fresh_mid": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.012708309180574966,
+            0.007300775084080436
+          ],
+          "mean_cpu_delta_ms": -0.003563458333333335,
+          "probability_lower_cpu": 0.7474365234375,
+          "ratio_credible95": [
+            0.8853918053228218,
+            1.082851339754061
+          ],
+          "ratio_of_family_means": 0.9648966762193175
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -0.007986249340947642,
+            0.0027230156873064232
+          ],
+          "mean_cpu_delta_ms": -0.0023440833333333334,
+          "probability_lower_cpu": 0.7637939453125,
+          "ratio_credible95": [
+            0.9258569616401668,
+            1.0286029433451993
+          ],
+          "ratio_of_family_means": 0.9766278904072484
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -0.22937105388083007,
+            -0.18428693234395152
+          ],
+          "mean_cpu_delta_ms": -0.21031950000000002,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.29573634214425043,
+            0.34076591278537793
+          ],
+          "ratio_of_family_means": 0.3177413645286246
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.10151341666666666,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09909970833333333,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.09794995833333334,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.095770875,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.10029404166666667,
+          "mean_response_bytes": 459.5,
+          "mean_wall_ms": 0.09727374999999999,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.30826945833333336,
+          "mean_response_bytes": 457.5,
+          "mean_wall_ms": 0.303569875,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PC_JOINT:fresh_proof": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.008288757478103858,
+            -0.002245652788076286
+          ],
+          "mean_cpu_delta_ms": -0.005165458333333334,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.9101836961978337,
+            0.9774449465338049
+          ],
+          "ratio_of_family_means": 0.9457404139399224
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -0.007013649925110941,
+            0.00026154363861991724
+          ],
+          "mean_cpu_delta_ms": -0.0026075833333333333,
+          "probability_lower_cpu": 0.9564208984375,
+          "ratio_credible95": [
+            0.9250772121681957,
+            1.0027359288797704
+          ],
+          "ratio_of_family_means": 0.9718528533269287
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -0.23020032301592053,
+            -0.20902896963747297
+          ],
+          "mean_cpu_delta_ms": -0.2183247083333333,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.28524982614677497,
+            0.29793621581972823
+          ],
+          "ratio_of_family_means": 0.2919770807710404
+        }
+      },
+      "families": 4,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.095199,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.09256745833333334,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.09003354166666666,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.08746358333333333,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.092641125,
+          "mean_response_bytes": 442.75,
+          "mean_wall_ms": 0.09013787499999999,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 0.30835825,
+          "mean_response_bytes": 440.75,
+          "mean_wall_ms": 0.30430454166666665,
+          "physical_calls": 0,
+          "quadratics": 0,
+          "queries": 24,
+          "screened": 0
+        }
+      }
+    },
+    "PC_JOINT:historical_active": {
+      "contrasts": {
+        "NATIVE_LAZY-NATIVE_FULL": {
+          "delta_credible95": [
+            -0.10676072213281534,
+            0.0931451541911131
+          ],
+          "mean_cpu_delta_ms": 0.005016384116809134,
+          "probability_lower_cpu": 0.42919921875,
+          "ratio_credible95": [
+            0.9795401103598615,
+            1.0187557880138787
+          ],
+          "ratio_of_family_means": 1.0009643654737377
+        },
+        "NATIVE_LAZY-NATIVE_REFERENCE": {
+          "delta_credible95": [
+            -1.227084159973208,
+            -1.109048148630206
+          ],
+          "mean_cpu_delta_ms": -1.1728979582036019,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.8041865891000439,
+            0.8320432084485123
+          ],
+          "ratio_of_family_means": 0.8161504030289579
+        },
+        "NATIVE_LAZY-PYTHON": {
+          "delta_credible95": [
+            -3.011646144765632,
+            -2.577779497214359
+          ],
+          "mean_cpu_delta_ms": -2.792948408966727,
+          "probability_lower_cpu": 1.0,
+          "ratio_credible95": [
+            0.6359907537149576,
+            0.6655422359271406
+          ],
+          "ratio_of_family_means": 0.650868821659038
+        }
+      },
+      "families": 9,
+      "modes": {
+        "NATIVE_FULL": {
+          "auxiliary_quadratics": 5730,
+          "fallbacks": 0,
+          "mean_cpu_ms": 5.379703032894737,
+          "mean_response_bytes": 5868.460526315789,
+          "mean_wall_ms": 5.308065019736842,
+          "physical_calls": 186,
+          "quadratics": 5578,
+          "queries": 152,
+          "screened": 0
+        },
+        "NATIVE_LAZY": {
+          "auxiliary_quadratics": 5730,
+          "fallbacks": 0,
+          "mean_cpu_ms": 5.37428340131579,
+          "mean_response_bytes": 5864.671052631579,
+          "mean_wall_ms": 5.307779223684211,
+          "physical_calls": 186,
+          "quadratics": 752,
+          "queries": 152,
+          "screened": 4826
+        },
+        "NATIVE_REFERENCE": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 152,
+          "mean_cpu_ms": 6.532810394736842,
+          "mean_response_bytes": 11523.822368421053,
+          "mean_wall_ms": 6.419296986842105,
+          "physical_calls": 186,
+          "quadratics": 0,
+          "queries": 152,
+          "screened": 0
+        },
+        "PYTHON": {
+          "auxiliary_quadratics": 0,
+          "fallbacks": 0,
+          "mean_cpu_ms": 8.241736934210527,
+          "mean_response_bytes": 15267.782894736842,
+          "mean_wall_ms": 8.07758675,
+          "physical_calls": 186,
+          "quadratics": 0,
+          "queries": 152,
+          "screened": 0
+        }
+      }
+    }
+  },
+  "warmup": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/TIMING_WARMUP101.json",
+    "sha256": "3798381efc99bec4b2a46a8d7b1726431464371dacfba70e3d855b90034e9ea0"
+  }
+}
