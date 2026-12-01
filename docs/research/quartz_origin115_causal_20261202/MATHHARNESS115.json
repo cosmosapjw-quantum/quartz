@@ -26238,16 +26238,17 @@
   ],
   "seq115_proposal": {
     "evidence_ids": [
-      "115:dev:798e00f288ad8b3f52ee92752cc105194f07858a6a91f95581a23d6cf2664d09"
+      "115:dev:798e00f288ad8b3f52ee92752cc105194f07858a6a91f95581a23d6cf2664d09",
+      "115:arena:b1332bde8a75eb549a75ef2cfd4ecbec3f2fe4805211141c5ae3bd902bb548e8"
     ],
     "masses": {
       "F0": 17.37042036008095,
-      "F1": 94.43539603500614,
+      "F1": 256.70202100529053,
       "K": 30.617090499717044,
-      "N0": 24.400005895399435,
-      "N1": 23.142491161602788,
-      "PF": 16.95211584512698,
-      "PN": 27.12685866806041
+      "N0": 40.69765216971621,
+      "N1": 34.5801759805176,
+      "PF": 17.499073144165294,
+      "PN": 29.73762928420905
     },
     "scope": "exact readout/resource factorial and known-loss exclusion; K historical proposal retained, not activated in this bounded causal study",
     "updates": [
@@ -26270,6 +26271,27 @@
           "N1": -0.06770759813716808,
           "PF": -0.09602478935459903,
           "PN": -0.017669509824464337
+        }
+      },
+      {
+        "evidence": "115:arena:b1332bde8a75eb549a75ef2cfd4ecbec3f2fe4805211141c5ae3bd902bb548e8",
+        "families": 20,
+        "prior": {
+          "F0": 17.37042036008095,
+          "F1": 94.43539603500614,
+          "K": 30.617090499717044,
+          "N0": 24.400005895399435,
+          "N1": 23.142491161602788,
+          "PF": 16.95211584512698,
+          "PN": 27.12685866806041
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "F1": 0.1617436759917763,
+          "N0": 0.07162218428722235,
+          "N1": 0.056225427619029066,
+          "PF": 0.0044457366350933985,
+          "PN": 0.012864444781457839
         }
       }
     ]
@@ -26516,6 +26538,24 @@
       "note": "Execute actual development factorial and evidence-weighted candidate credit",
       "prior_sha": "b4838e979c70e38221fb34e22fff61c71591267932e03952f8de62abd4cf9ede",
       "stage": "C06"
+    },
+    {
+      "evidence_ids": [
+        "115:dev:798e00f288ad8b3f52ee92752cc105194f07858a6a91f95581a23d6cf2664d09",
+        "115:arena:b1332bde8a75eb549a75ef2cfd4ecbec3f2fe4805211141c5ae3bd902bb548e8"
+      ],
+      "masses": {
+        "F0": 17.37042036008095,
+        "F1": 256.70202100529053,
+        "K": 30.617090499717044,
+        "N0": 40.69765216971621,
+        "N1": 34.5801759805176,
+        "PF": 17.499073144165294,
+        "PN": 29.73762928420905
+      },
+      "note": "Complete independent factorial and fit common-tail causal development model",
+      "prior_sha": "de3393b56345fdfc6873b78b9ec23ee74fabacd577c7e380b4d0b58ad47cf8cf",
+      "stage": "C07"
     }
   ]
 }

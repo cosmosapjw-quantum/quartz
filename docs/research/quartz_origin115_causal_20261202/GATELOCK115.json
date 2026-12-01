@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "far_low": 3,
+    "near_high": 7,
+    "near_low": 3,
+    "solved": 3
+  },
+  "feature": "prefix visit gap<=4, root rows>=8; solved STOP",
+  "global_mean": -0.14794921875,
+  "means": {
+    "far_low": -0.08900669642857142,
+    "near_high": -0.244140625,
+    "near_low": -0.119140625,
+    "solved": -0.08454241071428571
+  },
+  "rule": "continue iff conditional mean DeltaU>0 and unresolved; otherwise STOP",
+  "scope": "frozen before causaltest; offline only, actual paired continuation labels",
+  "shrink": 4,
+  "source_sha": "0cd0c2a499c5a2c96f1a28c85e02ec2579b71b3fbb8d3209decca3f9dd449bb2"
+}
