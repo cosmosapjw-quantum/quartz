@@ -1,17 +1,18 @@
 {
   "bank": {
-    "ALL": 1087,
-    "CORE": 1017,
-    "DIAG_LCB": 809,
-    "ENTROPIC": 1696,
-    "FISH": 2044,
-    "HURDLE": 1386,
-    "INTERACTION": 2160,
-    "MEAN": 1617,
-    "NET_LCB": 1005,
-    "PAID_ALL": 1204,
-    "PREDCODING": 1020,
-    "SHORT": 1339
+    "ALL": 1023,
+    "CORE": 958,
+    "DIAG_LCB": 762,
+    "ENTROPIC": 1597,
+    "FISH": 1924,
+    "GUARD_REUSE": 958,
+    "HURDLE": 1305,
+    "INTERACTION": 2034,
+    "MEAN": 1523,
+    "NET_LCB": 946,
+    "PAID_ALL": 1133,
+    "PREDCODING": 960,
+    "SHORT": 1261
   },
   "discount100_design_proposal": {
     "evidence": "100:discount_design:56670fcae4a0b3e50e57dfaa7b5f5157635f589b6abe29c49b599e924dd99846",
@@ -5546,6 +5547,42 @@
       "reason": "Discriminated552savedretentionstates and76NNcontexts; exactchecks andmodelprojection avoid82to87percent quadraticwork with no fresh payoff credit",
       "retrospective": false,
       "stage": "101:R07"
+    },
+    {
+      "evidence_count": 12,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1004.2516256808656,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2132.3866936947784,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1188.362068997363,
+        "PREDCODING": 1006.765395648272,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1023,
+        "CORE": 958,
+        "DIAG_LCB": 762,
+        "ENTROPIC": 1597,
+        "FISH": 1924,
+        "GUARD_REUSE": 958,
+        "HURDLE": 1305,
+        "INTERACTION": 2034,
+        "MEAN": 1523,
+        "NET_LCB": 946,
+        "PAID_ALL": 1133,
+        "PREDCODING": 960,
+        "SHORT": 1261
+      },
+      "reason": "Selected native compilation andguard-preservingH50; retainedminimaxalternative; addedGUARD_REUSE prior fromCORE without outcome likelihood",
+      "retrospective": false,
+      "stage": "101:R08"
     }
   ],
   "masses": {
@@ -5554,6 +5591,7 @@
     "DIAG_LCB": 799.0029414150303,
     "ENTROPIC": 1674.3521838828167,
     "FISH": 2017.9794326897122,
+    "GUARD_REUSE": 1004.2516256808656,
     "HURDLE": 1367.9487760996055,
     "INTERACTION": 2132.3866936947784,
     "MEAN": 1596.7108777644723,
@@ -6821,8 +6859,38 @@
     "100:fresh_multi:a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388",
     "100:measured_cost:d49d7bd1a3f54fc6ad5463db566bd5622a34f69811b3a5e143eb654d9c485f48"
   ],
+  "origin101_design": {
+    "independent_observations": 0,
+    "new_gene": "GUARD_REUSE",
+    "parent_state_sha256": "cd3ee08ae405980b919daccadbd5ee1f6cc3c4280c4010ab9b69a5a0e39c809b",
+    "prior_rule": "same raw mass as inherited CORE, no payoff likelihood",
+    "screening": "exact mechanism, actual CPU to be measured",
+    "selected_nn": [
+      "COMPACT_GEOM",
+      "PAID_PRIOR",
+      "PC_ADD",
+      "PC_JOINT"
+    ],
+    "source_sha256": {
+      "RETENTION_DIAG101.json": "bf98bb1ccd5b3f7f0087c5c644c94f00dee5de3928b7782269fa0aeedbf62b4c",
+      "THEORY101.md": "ae3c46d8c01da6ab9577c699392a25081ea06a642a16a827152cb805bc144cb5"
+    },
+    "variants": [
+      "D100",
+      "H50",
+      "D50",
+      "BROAD4"
+    ]
+  },
   "origin101_parent": "2895ddb2909b2c45a37afc0099e22cf5029d266599db2de62e964db7e0c7e4c7",
-  "origin101_updates": [],
+  "origin101_updates": [
+    {
+      "id": "101:guard-reuse-design",
+      "independent_observations": 0,
+      "kind": "structural_prior",
+      "source": "bf98bb1ccd5b3f7f0087c5c644c94f00dee5de3928b7782269fa0aeedbf62b4c"
+    }
+  ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
   "origin96_updates": [
