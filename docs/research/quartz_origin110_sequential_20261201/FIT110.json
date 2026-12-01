@@ -1,0 +1,2421 @@
+{
+  "admitted": false,
+  "aggregates": {
+    "B1": {
+      "changed_vs_skip": 1,
+      "mean_utility": -1.7613333333333334,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 350,
+      "same_as_seq": 12,
+      "steps": 15,
+      "tail_calls": 2192,
+      "total_calls": 2542
+    },
+    "KG1": {
+      "changed_vs_skip": 1,
+      "mean_utility": -1.7573333333333332,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 344,
+      "same_as_seq": 12,
+      "steps": 9,
+      "tail_calls": 2192,
+      "total_calls": 2536
+    },
+    "KG2": {
+      "changed_vs_skip": 1,
+      "mean_utility": -1.7613333333333334,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 350,
+      "same_as_seq": 12,
+      "steps": 15,
+      "tail_calls": 2192,
+      "total_calls": 2542
+    },
+    "KG3": {
+      "changed_vs_skip": 2,
+      "mean_utility": -1.7653333333333334,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 356,
+      "same_as_seq": 13,
+      "steps": 21,
+      "tail_calls": 2192,
+      "total_calls": 2548
+    },
+    "PAIR1": {
+      "changed_vs_skip": 1,
+      "mean_utility": -1.7713333333333334,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 365,
+      "same_as_seq": 12,
+      "steps": 30,
+      "tail_calls": 2192,
+      "total_calls": 2557
+    },
+    "Q0": {
+      "changed_vs_skip": 1,
+      "mean_utility": -1.7513333333333334,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 335,
+      "same_as_seq": 12,
+      "steps": 0,
+      "tail_calls": 2192,
+      "total_calls": 2527
+    },
+    "R1": {
+      "changed_vs_skip": 1,
+      "mean_utility": -1.7613333333333334,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 350,
+      "same_as_seq": 12,
+      "steps": 15,
+      "tail_calls": 2192,
+      "total_calls": 2542
+    },
+    "SAFE": {
+      "changed_vs_skip": 4,
+      "mean_utility": -1.7846666666666668,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 385,
+      "same_as_seq": 15,
+      "steps": 50,
+      "tail_calls": 2192,
+      "total_calls": 2577
+    },
+    "SEQ": {
+      "changed_vs_skip": 4,
+      "mean_utility": -1.7873333333333334,
+      "opp_calls": 3059,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 389,
+      "same_as_seq": 15,
+      "steps": 0,
+      "tail_calls": 2192,
+      "total_calls": 2581
+    },
+    "SKIP": {
+      "changed_vs_skip": 0,
+      "mean_utility": -1.8026666666666666,
+      "opp_calls": 3158,
+      "payoff": -1.0,
+      "roles": 15,
+      "root_calls": 335,
+      "same_as_seq": 11,
+      "steps": 0,
+      "tail_calls": 2269,
+      "total_calls": 2604
+    }
+  },
+  "aliases": [
+    [
+      "Q0"
+    ],
+    [
+      "SKIP"
+    ],
+    [
+      "KG3"
+    ],
+    [
+      "SEQ"
+    ],
+    [
+      "PAIR1"
+    ],
+    [
+      "KG2"
+    ],
+    [
+      "R1",
+      "B1"
+    ],
+    [
+      "SAFE"
+    ],
+    [
+      "KG1"
+    ]
+  ],
+  "contrasts": {
+    "B1": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.01000000000000012,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.009999999999999898,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.009999999999999898,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.01000000000000012,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.010000000000000231,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.010000000000000009,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.010000000000000009
+        },
+        "mean": -0.010000000000000037,
+        "negative": 8,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.029999999999999916,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.01000000000000012,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.030000000000000027,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.030000000000000082,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.029999999999999916,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.02000000000000024,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.030000000000000027,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.030000000000000027
+        },
+        "mean": 0.026250000000000044,
+        "negative": 0,
+        "positive": 8
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.01000000000000012,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.009999999999999898,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.009999999999999898,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.01000000000000012,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.010000000000000231,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.010000000000000009,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.375
+        },
+        "mean": 0.038124999999999964,
+        "negative": 7,
+        "positive": 1
+      }
+    },
+    "KG1": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.004999999999999893,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.004999999999999893,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.01000000000000012,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.0,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.010000000000000009,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.010000000000000009
+        },
+        "mean": -0.006249999999999992,
+        "negative": 6,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.015000000000000124,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.030000000000000027,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.03500000000000009,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.029999999999999916,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.03000000000000047,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.030000000000000027,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.030000000000000027
+        },
+        "mean": 0.03000000000000009,
+        "negative": 0,
+        "positive": 8
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.004999999999999893,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.004999999999999893,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.01000000000000012,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.0,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.010000000000000009,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.375
+        },
+        "mean": 0.04187500000000001,
+        "negative": 5,
+        "positive": 1
+      }
+    },
+    "KG2": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.004999999999999893,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.010000000000000009,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.020000000000000018,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.010000000000000231,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.015000000000000124,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.010000000000000009
+        },
+        "mean": -0.010000000000000037,
+        "negative": 7,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.015000000000000124,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.030000000000000027,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.02999999999999997,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.020000000000000018,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.02000000000000024,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.02499999999999991,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.030000000000000027
+        },
+        "mean": 0.026250000000000044,
+        "negative": 0,
+        "positive": 8
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.004999999999999893,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.010000000000000009,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.020000000000000018,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.010000000000000231,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.015000000000000124,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.375
+        },
+        "mean": 0.038124999999999964,
+        "negative": 6,
+        "positive": 1
+      }
+    },
+    "KG3": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.004999999999999893,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.020000000000000018,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.010000000000000009,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.030000000000000138,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.015000000000000346,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.020000000000000018,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.014999999999999902
+        },
+        "mean": -0.01437500000000004,
+        "negative": 7,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.015000000000000124,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.020000000000000018,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.02999999999999997,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.009999999999999898,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.015000000000000124,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.020000000000000018,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.025000000000000133
+        },
+        "mean": 0.02187500000000004,
+        "negative": 0,
+        "positive": 8
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.004999999999999893,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.020000000000000018,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.010000000000000009,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.030000000000000138,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.015000000000000346,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.020000000000000018,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.3700000000000001
+        },
+        "mean": 0.03374999999999996,
+        "negative": 6,
+        "positive": 1
+      }
+    },
+    "PAIR1": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.02000000000000024,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.020000000000000018,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.020000000000000018,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.020000000000000018,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.02000000000000024,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.020000000000000018,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.020000000000000018
+        },
+        "mean": -0.020000000000000073,
+        "negative": 8,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.019999999999999796,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.020000000000000018,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.019999999999999962,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.020000000000000018,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.010000000000000231,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.020000000000000018,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.020000000000000018
+        },
+        "mean": 0.016250000000000007,
+        "negative": 0,
+        "positive": 7
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.02000000000000024,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.020000000000000018,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.020000000000000018,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.020000000000000018,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.02000000000000024,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.020000000000000018,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.365
+        },
+        "mean": 0.028124999999999928,
+        "negative": 7,
+        "positive": 1
+      }
+    },
+    "Q0": {
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.040000000000000036,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.03999999999999998,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.040000000000000036,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.03000000000000047,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.040000000000000036,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.040000000000000036
+        },
+        "mean": 0.03625000000000008,
+        "negative": 0,
+        "positive": 8
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.0,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.0,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.0,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.0,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.0,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.385
+        },
+        "mean": 0.048125,
+        "negative": 0,
+        "positive": 1
+      }
+    },
+    "R1": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.01000000000000012,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.009999999999999898,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.009999999999999898,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.01000000000000012,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.010000000000000231,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.010000000000000009,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.010000000000000009
+        },
+        "mean": -0.010000000000000037,
+        "negative": 8,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.029999999999999916,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.01000000000000012,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.030000000000000027,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.030000000000000082,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.029999999999999916,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.02000000000000024,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.030000000000000027,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.030000000000000027
+        },
+        "mean": 0.026250000000000044,
+        "negative": 0,
+        "positive": 8
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.01000000000000012,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.009999999999999898,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.009999999999999898,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.01000000000000012,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.010000000000000231,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.010000000000000009,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.375
+        },
+        "mean": 0.038124999999999964,
+        "negative": 7,
+        "positive": 1
+      }
+    },
+    "SAFE": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.030000000000000027,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.03999999999999998,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.040000000000000036,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.025000000000000577,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.03500000000000014,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.03500000000000014
+        },
+        "mean": -0.03312500000000012,
+        "negative": 8,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.010000000000000009,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.0,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.0,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.004999999999999893,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.004999999999999893,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.004999999999999893
+        },
+        "mean": 0.003124999999999961,
+        "negative": 0,
+        "positive": 4
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.030000000000000027,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.03999999999999998,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.040000000000000036,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.025000000000000577,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.03500000000000014,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.34999999999999987
+        },
+        "mean": 0.014999999999999881,
+        "negative": 7,
+        "positive": 1
+      }
+    },
+    "SEQ": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.040000000000000036,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.03999999999999998,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.040000000000000036,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.03000000000000047,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.040000000000000036,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.040000000000000036
+        },
+        "mean": -0.03625000000000008,
+        "negative": 8,
+        "positive": 0
+      },
+      "SKIP": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": -0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": -0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.040000000000000036,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.03999999999999998,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.040000000000000036,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.03000000000000047,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.040000000000000036,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.345
+        },
+        "mean": 0.01187499999999992,
+        "negative": 7,
+        "positive": 1
+      }
+    },
+    "SKIP": {
+      "Q0": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.0,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.0,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.0,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.0,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.0,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.385
+        },
+        "mean": -0.048125,
+        "negative": 1,
+        "positive": 0
+      },
+      "SEQ": {
+        "families": {
+          "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.040000000000000036,
+          "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.020000000000000018,
+          "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.040000000000000036,
+          "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.03999999999999998,
+          "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.040000000000000036,
+          "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.03000000000000047,
+          "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.040000000000000036,
+          "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.345
+        },
+        "mean": -0.01187499999999992,
+        "negative": 1,
+        "positive": 7
+      }
+    }
+  },
+  "kg2_vs_kg1": {
+    "KG1": {
+      "families": {
+        "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+        "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+        "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.0,
+        "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": -0.0050000000000001155,
+        "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.009999999999999898,
+        "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.010000000000000231,
+        "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.0050000000000001155,
+        "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.0
+      },
+      "mean": -0.003750000000000045,
+      "negative": 4,
+      "positive": 0
+    }
+  },
+  "kg3_vs_kg2": {
+    "KG2": {
+      "families": {
+        "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+        "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+        "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": -0.010000000000000009,
+        "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.0,
+        "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": -0.01000000000000012,
+        "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": -0.0050000000000001155,
+        "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": -0.004999999999999893,
+        "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.004999999999999893
+      },
+      "mean": -0.004375000000000004,
+      "negative": 5,
+      "positive": 0
+    }
+  },
+  "nested": {
+    "Q0": {
+      "families": {
+        "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+        "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+        "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.0,
+        "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.0,
+        "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.0,
+        "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.0,
+        "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.0,
+        "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.385
+      },
+      "mean": -0.048125,
+      "positive": 0
+    },
+    "SEQ": {
+      "families": {
+        "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.040000000000000036,
+        "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.020000000000000018,
+        "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.040000000000000036,
+        "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.03999999999999998,
+        "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.040000000000000036,
+        "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.03000000000000047,
+        "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.040000000000000036,
+        "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": -0.345
+      },
+      "mean": -0.01187499999999992,
+      "positive": 7
+    },
+    "SKIP": {
+      "families": {
+        "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1": 0.0,
+        "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067": 0.0,
+        "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853": 0.0,
+        "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0": 0.0,
+        "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6": 0.0,
+        "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff": 0.0,
+        "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6": 0.0,
+        "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414": 0.0
+      },
+      "mean": 0.0,
+      "positive": 0
+    }
+  },
+  "nested_rows": [
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1",
+      "role": 0,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1",
+      "role": 1,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.020000000000000018,
+        "SKIP": 0.0
+      },
+      "family": "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067",
+      "role": 0,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.020000000000000018,
+        "SKIP": 0.0
+      },
+      "family": "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067",
+      "role": 1,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853",
+      "role": 0,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0",
+      "role": 0,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.039999999999999925,
+        "SKIP": 0.0
+      },
+      "family": "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0",
+      "role": 1,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6",
+      "role": 0,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6",
+      "role": 1,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.020000000000000018,
+        "SKIP": 0.0
+      },
+      "family": "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff",
+      "role": 0,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000924,
+        "SKIP": 0.0
+      },
+      "family": "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff",
+      "role": 1,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6",
+      "role": 0,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6",
+      "role": 1,
+      "selected": "Q0"
+    },
+    {
+      "contrasts": {
+        "Q0": -0.77,
+        "SEQ": -0.73,
+        "SKIP": 0.0
+      },
+      "family": "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414",
+      "role": 0,
+      "selected": "SKIP"
+    },
+    {
+      "contrasts": {
+        "Q0": 0.0,
+        "SEQ": 0.040000000000000036,
+        "SKIP": 0.0
+      },
+      "family": "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414",
+      "role": 1,
+      "selected": "SKIP"
+    }
+  ],
+  "rows": [
+    {
+      "arms": {
+        "B1": {
+          "Y": 1.0,
+          "calls": 285,
+          "local": 26,
+          "move": 31,
+          "opp": 330,
+          "steps": 1,
+          "tail": 259,
+          "utility": -1.85
+        },
+        "KG1": {
+          "Y": 1.0,
+          "calls": 285,
+          "local": 26,
+          "move": 31,
+          "opp": 330,
+          "steps": 1,
+          "tail": 259,
+          "utility": -1.85
+        },
+        "KG2": {
+          "Y": 1.0,
+          "calls": 286,
+          "local": 27,
+          "move": 31,
+          "opp": 330,
+          "steps": 2,
+          "tail": 259,
+          "utility": -1.8599999999999999
+        },
+        "KG3": {
+          "Y": 1.0,
+          "calls": 287,
+          "local": 28,
+          "move": 31,
+          "opp": 330,
+          "steps": 3,
+          "tail": 259,
+          "utility": -1.87
+        },
+        "PAIR1": {
+          "Y": 1.0,
+          "calls": 286,
+          "local": 27,
+          "move": 31,
+          "opp": 330,
+          "steps": 2,
+          "tail": 259,
+          "utility": -1.8599999999999999
+        },
+        "Q0": {
+          "Y": 1.0,
+          "calls": 284,
+          "local": 25,
+          "move": 31,
+          "opp": 330,
+          "steps": 0,
+          "tail": 259,
+          "utility": -1.8399999999999999
+        },
+        "R1": {
+          "Y": 1.0,
+          "calls": 285,
+          "local": 26,
+          "move": 31,
+          "opp": 330,
+          "steps": 1,
+          "tail": 259,
+          "utility": -1.85
+        },
+        "SAFE": {
+          "Y": 1.0,
+          "calls": 288,
+          "local": 29,
+          "move": 31,
+          "opp": 330,
+          "steps": 4,
+          "tail": 259,
+          "utility": -1.88
+        },
+        "SEQ": {
+          "Y": 1.0,
+          "calls": 288,
+          "local": 29,
+          "move": 31,
+          "opp": 330,
+          "steps": 0,
+          "tail": 259,
+          "utility": -1.88
+        },
+        "SKIP": {
+          "Y": 1.0,
+          "calls": 284,
+          "local": 25,
+          "move": 31,
+          "opp": 330,
+          "steps": 0,
+          "tail": 259,
+          "utility": -1.8399999999999999
+        }
+      },
+      "family": "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6",
+      "role": 0,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": 1.0,
+          "calls": 163,
+          "local": 18,
+          "move": 0,
+          "opp": 258,
+          "steps": 1,
+          "tail": 145,
+          "utility": -0.6300000000000001
+        },
+        "KG1": {
+          "Y": 1.0,
+          "calls": 163,
+          "local": 18,
+          "move": 0,
+          "opp": 258,
+          "steps": 1,
+          "tail": 145,
+          "utility": -0.6300000000000001
+        },
+        "KG2": {
+          "Y": 1.0,
+          "calls": 164,
+          "local": 19,
+          "move": 0,
+          "opp": 258,
+          "steps": 2,
+          "tail": 145,
+          "utility": -0.6400000000000001
+        },
+        "KG3": {
+          "Y": 1.0,
+          "calls": 165,
+          "local": 20,
+          "move": 1,
+          "opp": 258,
+          "steps": 3,
+          "tail": 145,
+          "utility": -0.6500000000000001
+        },
+        "PAIR1": {
+          "Y": 1.0,
+          "calls": 164,
+          "local": 19,
+          "move": 0,
+          "opp": 258,
+          "steps": 2,
+          "tail": 145,
+          "utility": -0.6400000000000001
+        },
+        "Q0": {
+          "Y": 1.0,
+          "calls": 162,
+          "local": 17,
+          "move": 0,
+          "opp": 258,
+          "steps": 0,
+          "tail": 145,
+          "utility": -0.6200000000000001
+        },
+        "R1": {
+          "Y": 1.0,
+          "calls": 163,
+          "local": 18,
+          "move": 0,
+          "opp": 258,
+          "steps": 1,
+          "tail": 145,
+          "utility": -0.6300000000000001
+        },
+        "SAFE": {
+          "Y": 1.0,
+          "calls": 166,
+          "local": 21,
+          "move": 1,
+          "opp": 258,
+          "steps": 4,
+          "tail": 145,
+          "utility": -0.6600000000000001
+        },
+        "SEQ": {
+          "Y": 1.0,
+          "calls": 166,
+          "local": 21,
+          "move": 1,
+          "opp": 258,
+          "steps": 0,
+          "tail": 145,
+          "utility": -0.6600000000000001
+        },
+        "SKIP": {
+          "Y": 1.0,
+          "calls": 162,
+          "local": 17,
+          "move": 0,
+          "opp": 258,
+          "steps": 0,
+          "tail": 145,
+          "utility": -0.6200000000000001
+        }
+      },
+      "family": "5a8994c5fcc388052c8a9b64bd27127b070dd54f911305e6d78c92ea7547d9f6",
+      "role": 1,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 207,
+          "local": 26,
+          "move": 12,
+          "opp": 238,
+          "steps": 1,
+          "tail": 181,
+          "utility": -3.07
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 206,
+          "local": 25,
+          "move": 12,
+          "opp": 238,
+          "steps": 0,
+          "tail": 181,
+          "utility": -3.06
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 207,
+          "local": 26,
+          "move": 12,
+          "opp": 238,
+          "steps": 1,
+          "tail": 181,
+          "utility": -3.07
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 208,
+          "local": 27,
+          "move": 12,
+          "opp": 238,
+          "steps": 2,
+          "tail": 181,
+          "utility": -3.08
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 208,
+          "local": 27,
+          "move": 12,
+          "opp": 238,
+          "steps": 2,
+          "tail": 181,
+          "utility": -3.08
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 206,
+          "local": 25,
+          "move": 12,
+          "opp": 238,
+          "steps": 0,
+          "tail": 181,
+          "utility": -3.06
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 207,
+          "local": 26,
+          "move": 12,
+          "opp": 238,
+          "steps": 1,
+          "tail": 181,
+          "utility": -3.07
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 208,
+          "local": 27,
+          "move": 12,
+          "opp": 238,
+          "steps": 2,
+          "tail": 181,
+          "utility": -3.08
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 208,
+          "local": 27,
+          "move": 12,
+          "opp": 238,
+          "steps": 0,
+          "tail": 181,
+          "utility": -3.08
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 206,
+          "local": 25,
+          "move": 12,
+          "opp": 238,
+          "steps": 0,
+          "tail": 181,
+          "utility": -3.06
+        }
+      },
+      "family": "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff",
+      "role": 0,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 328,
+          "local": 26,
+          "move": 25,
+          "opp": 403,
+          "steps": 1,
+          "tail": 302,
+          "utility": -4.28
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 327,
+          "local": 25,
+          "move": 25,
+          "opp": 403,
+          "steps": 0,
+          "tail": 302,
+          "utility": -4.27
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 328,
+          "local": 26,
+          "move": 25,
+          "opp": 403,
+          "steps": 1,
+          "tail": 302,
+          "utility": -4.28
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 328,
+          "local": 26,
+          "move": 25,
+          "opp": 403,
+          "steps": 1,
+          "tail": 302,
+          "utility": -4.28
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 329,
+          "local": 27,
+          "move": 25,
+          "opp": 403,
+          "steps": 2,
+          "tail": 302,
+          "utility": -4.29
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 327,
+          "local": 25,
+          "move": 25,
+          "opp": 403,
+          "steps": 0,
+          "tail": 302,
+          "utility": -4.27
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 328,
+          "local": 26,
+          "move": 25,
+          "opp": 403,
+          "steps": 1,
+          "tail": 302,
+          "utility": -4.28
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 330,
+          "local": 28,
+          "move": 25,
+          "opp": 403,
+          "steps": 3,
+          "tail": 302,
+          "utility": -4.300000000000001
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 331,
+          "local": 29,
+          "move": 25,
+          "opp": 403,
+          "steps": 0,
+          "tail": 302,
+          "utility": -4.3100000000000005
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 327,
+          "local": 25,
+          "move": 25,
+          "opp": 403,
+          "steps": 0,
+          "tail": 302,
+          "utility": -4.27
+        }
+      },
+      "family": "b9b89bb899e0df2ee969b3bd9938e084bcbeac481347db2b39c668cfa504afff",
+      "role": 1,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 113,
+          "local": 26,
+          "move": 31,
+          "opp": 107,
+          "steps": 1,
+          "tail": 87,
+          "utility": -2.13
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 113,
+          "local": 26,
+          "move": 31,
+          "opp": 107,
+          "steps": 1,
+          "tail": 87,
+          "utility": -2.13
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 113,
+          "local": 26,
+          "move": 31,
+          "opp": 107,
+          "steps": 1,
+          "tail": 87,
+          "utility": -2.13
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 113,
+          "local": 26,
+          "move": 31,
+          "opp": 107,
+          "steps": 1,
+          "tail": 87,
+          "utility": -2.13
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 114,
+          "local": 27,
+          "move": 31,
+          "opp": 107,
+          "steps": 2,
+          "tail": 87,
+          "utility": -2.14
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 112,
+          "local": 25,
+          "move": 31,
+          "opp": 107,
+          "steps": 0,
+          "tail": 87,
+          "utility": -2.12
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 113,
+          "local": 26,
+          "move": 31,
+          "opp": 107,
+          "steps": 1,
+          "tail": 87,
+          "utility": -2.13
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 114,
+          "local": 27,
+          "move": 31,
+          "opp": 107,
+          "steps": 2,
+          "tail": 87,
+          "utility": -2.14
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 114,
+          "local": 27,
+          "move": 31,
+          "opp": 107,
+          "steps": 0,
+          "tail": 87,
+          "utility": -2.14
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 112,
+          "local": 25,
+          "move": 31,
+          "opp": 107,
+          "steps": 0,
+          "tail": 87,
+          "utility": -2.12
+        }
+      },
+      "family": "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067",
+      "role": 0,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": 1.0,
+          "calls": 53,
+          "local": 26,
+          "move": 24,
+          "opp": 66,
+          "steps": 1,
+          "tail": 27,
+          "utility": 0.47
+        },
+        "KG1": {
+          "Y": 1.0,
+          "calls": 52,
+          "local": 25,
+          "move": 24,
+          "opp": 66,
+          "steps": 0,
+          "tail": 27,
+          "utility": 0.48
+        },
+        "KG2": {
+          "Y": 1.0,
+          "calls": 52,
+          "local": 25,
+          "move": 24,
+          "opp": 66,
+          "steps": 0,
+          "tail": 27,
+          "utility": 0.48
+        },
+        "KG3": {
+          "Y": 1.0,
+          "calls": 52,
+          "local": 25,
+          "move": 24,
+          "opp": 66,
+          "steps": 0,
+          "tail": 27,
+          "utility": 0.48
+        },
+        "PAIR1": {
+          "Y": 1.0,
+          "calls": 54,
+          "local": 27,
+          "move": 24,
+          "opp": 66,
+          "steps": 2,
+          "tail": 27,
+          "utility": 0.45999999999999996
+        },
+        "Q0": {
+          "Y": 1.0,
+          "calls": 52,
+          "local": 25,
+          "move": 24,
+          "opp": 66,
+          "steps": 0,
+          "tail": 27,
+          "utility": 0.48
+        },
+        "R1": {
+          "Y": 1.0,
+          "calls": 53,
+          "local": 26,
+          "move": 24,
+          "opp": 66,
+          "steps": 1,
+          "tail": 27,
+          "utility": 0.47
+        },
+        "SAFE": {
+          "Y": 1.0,
+          "calls": 54,
+          "local": 27,
+          "move": 24,
+          "opp": 66,
+          "steps": 2,
+          "tail": 27,
+          "utility": 0.45999999999999996
+        },
+        "SEQ": {
+          "Y": 1.0,
+          "calls": 54,
+          "local": 27,
+          "move": 24,
+          "opp": 66,
+          "steps": 0,
+          "tail": 27,
+          "utility": 0.45999999999999996
+        },
+        "SKIP": {
+          "Y": 1.0,
+          "calls": 52,
+          "local": 25,
+          "move": 24,
+          "opp": 66,
+          "steps": 0,
+          "tail": 27,
+          "utility": 0.48
+        }
+      },
+      "family": "14ac0e90df0da03c23ed10f6b459266582c7436cd45464c35f6f7a337802c067",
+      "role": 1,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 105,
+          "local": 26,
+          "move": 32,
+          "opp": 109,
+          "steps": 1,
+          "tail": 79,
+          "utility": -2.05
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 105,
+          "local": 26,
+          "move": 32,
+          "opp": 109,
+          "steps": 1,
+          "tail": 79,
+          "utility": -2.05
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 106,
+          "local": 27,
+          "move": 32,
+          "opp": 109,
+          "steps": 2,
+          "tail": 79,
+          "utility": -2.06
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 106,
+          "local": 27,
+          "move": 32,
+          "opp": 109,
+          "steps": 2,
+          "tail": 79,
+          "utility": -2.06
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 106,
+          "local": 27,
+          "move": 32,
+          "opp": 109,
+          "steps": 2,
+          "tail": 79,
+          "utility": -2.06
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 104,
+          "local": 25,
+          "move": 32,
+          "opp": 109,
+          "steps": 0,
+          "tail": 79,
+          "utility": -2.04
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 105,
+          "local": 26,
+          "move": 32,
+          "opp": 109,
+          "steps": 1,
+          "tail": 79,
+          "utility": -2.05
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 108,
+          "local": 29,
+          "move": 32,
+          "opp": 109,
+          "steps": 4,
+          "tail": 79,
+          "utility": -2.08
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 108,
+          "local": 29,
+          "move": 32,
+          "opp": 109,
+          "steps": 0,
+          "tail": 79,
+          "utility": -2.08
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 104,
+          "local": 25,
+          "move": 32,
+          "opp": 109,
+          "steps": 0,
+          "tail": 79,
+          "utility": -2.04
+        }
+      },
+      "family": "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0",
+      "role": 0,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": 1.0,
+          "calls": 68,
+          "local": 18,
+          "move": 5,
+          "opp": 99,
+          "steps": 1,
+          "tail": 50,
+          "utility": 0.31999999999999995
+        },
+        "KG1": {
+          "Y": 1.0,
+          "calls": 67,
+          "local": 17,
+          "move": 5,
+          "opp": 99,
+          "steps": 0,
+          "tail": 50,
+          "utility": 0.32999999999999996
+        },
+        "KG2": {
+          "Y": 1.0,
+          "calls": 67,
+          "local": 17,
+          "move": 5,
+          "opp": 99,
+          "steps": 0,
+          "tail": 50,
+          "utility": 0.32999999999999996
+        },
+        "KG3": {
+          "Y": 1.0,
+          "calls": 67,
+          "local": 17,
+          "move": 5,
+          "opp": 99,
+          "steps": 0,
+          "tail": 50,
+          "utility": 0.32999999999999996
+        },
+        "PAIR1": {
+          "Y": 1.0,
+          "calls": 69,
+          "local": 19,
+          "move": 5,
+          "opp": 99,
+          "steps": 2,
+          "tail": 50,
+          "utility": 0.30999999999999994
+        },
+        "Q0": {
+          "Y": 1.0,
+          "calls": 67,
+          "local": 17,
+          "move": 5,
+          "opp": 99,
+          "steps": 0,
+          "tail": 50,
+          "utility": 0.32999999999999996
+        },
+        "R1": {
+          "Y": 1.0,
+          "calls": 68,
+          "local": 18,
+          "move": 5,
+          "opp": 99,
+          "steps": 1,
+          "tail": 50,
+          "utility": 0.31999999999999995
+        },
+        "SAFE": {
+          "Y": 1.0,
+          "calls": 71,
+          "local": 21,
+          "move": 8,
+          "opp": 99,
+          "steps": 4,
+          "tail": 50,
+          "utility": 0.29000000000000004
+        },
+        "SEQ": {
+          "Y": 1.0,
+          "calls": 71,
+          "local": 21,
+          "move": 8,
+          "opp": 99,
+          "steps": 0,
+          "tail": 50,
+          "utility": 0.29000000000000004
+        },
+        "SKIP": {
+          "Y": 1.0,
+          "calls": 67,
+          "local": 17,
+          "move": 5,
+          "opp": 99,
+          "steps": 0,
+          "tail": 50,
+          "utility": 0.32999999999999996
+        }
+      },
+      "family": "3922566b4cdf2bf9308954c83d52ffaaa794d65ab97e16f1280ff96c0a0078d0",
+      "role": 1,
+      "stratum": "representative"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": 1.0,
+          "calls": 218,
+          "local": 18,
+          "move": 1,
+          "opp": 297,
+          "steps": 1,
+          "tail": 200,
+          "utility": -1.1800000000000002
+        },
+        "KG1": {
+          "Y": 1.0,
+          "calls": 218,
+          "local": 18,
+          "move": 1,
+          "opp": 297,
+          "steps": 1,
+          "tail": 200,
+          "utility": -1.1800000000000002
+        },
+        "KG2": {
+          "Y": 1.0,
+          "calls": 218,
+          "local": 18,
+          "move": 1,
+          "opp": 297,
+          "steps": 1,
+          "tail": 200,
+          "utility": -1.1800000000000002
+        },
+        "KG3": {
+          "Y": 1.0,
+          "calls": 219,
+          "local": 19,
+          "move": 1,
+          "opp": 297,
+          "steps": 2,
+          "tail": 200,
+          "utility": -1.19
+        },
+        "PAIR1": {
+          "Y": 1.0,
+          "calls": 219,
+          "local": 19,
+          "move": 1,
+          "opp": 297,
+          "steps": 2,
+          "tail": 200,
+          "utility": -1.19
+        },
+        "Q0": {
+          "Y": 1.0,
+          "calls": 217,
+          "local": 17,
+          "move": 1,
+          "opp": 297,
+          "steps": 0,
+          "tail": 200,
+          "utility": -1.17
+        },
+        "R1": {
+          "Y": 1.0,
+          "calls": 218,
+          "local": 18,
+          "move": 1,
+          "opp": 297,
+          "steps": 1,
+          "tail": 200,
+          "utility": -1.1800000000000002
+        },
+        "SAFE": {
+          "Y": 1.0,
+          "calls": 220,
+          "local": 20,
+          "move": 1,
+          "opp": 297,
+          "steps": 3,
+          "tail": 200,
+          "utility": -1.2000000000000002
+        },
+        "SEQ": {
+          "Y": 1.0,
+          "calls": 221,
+          "local": 21,
+          "move": 1,
+          "opp": 297,
+          "steps": 0,
+          "tail": 200,
+          "utility": -1.21
+        },
+        "SKIP": {
+          "Y": 1.0,
+          "calls": 294,
+          "local": 17,
+          "move": 0,
+          "opp": 396,
+          "steps": 0,
+          "tail": 277,
+          "utility": -1.94
+        }
+      },
+      "family": "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414",
+      "role": 0,
+      "stratum": "conditional"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": 1.0,
+          "calls": 259,
+          "local": 18,
+          "move": 8,
+          "opp": 330,
+          "steps": 1,
+          "tail": 241,
+          "utility": -1.5899999999999999
+        },
+        "KG1": {
+          "Y": 1.0,
+          "calls": 259,
+          "local": 18,
+          "move": 8,
+          "opp": 330,
+          "steps": 1,
+          "tail": 241,
+          "utility": -1.5899999999999999
+        },
+        "KG2": {
+          "Y": 1.0,
+          "calls": 259,
+          "local": 18,
+          "move": 8,
+          "opp": 330,
+          "steps": 1,
+          "tail": 241,
+          "utility": -1.5899999999999999
+        },
+        "KG3": {
+          "Y": 1.0,
+          "calls": 259,
+          "local": 18,
+          "move": 8,
+          "opp": 330,
+          "steps": 1,
+          "tail": 241,
+          "utility": -1.5899999999999999
+        },
+        "PAIR1": {
+          "Y": 1.0,
+          "calls": 260,
+          "local": 19,
+          "move": 8,
+          "opp": 330,
+          "steps": 2,
+          "tail": 241,
+          "utility": -1.6
+        },
+        "Q0": {
+          "Y": 1.0,
+          "calls": 258,
+          "local": 17,
+          "move": 8,
+          "opp": 330,
+          "steps": 0,
+          "tail": 241,
+          "utility": -1.58
+        },
+        "R1": {
+          "Y": 1.0,
+          "calls": 259,
+          "local": 18,
+          "move": 8,
+          "opp": 330,
+          "steps": 1,
+          "tail": 241,
+          "utility": -1.5899999999999999
+        },
+        "SAFE": {
+          "Y": 1.0,
+          "calls": 262,
+          "local": 21,
+          "move": 8,
+          "opp": 330,
+          "steps": 4,
+          "tail": 241,
+          "utility": -1.62
+        },
+        "SEQ": {
+          "Y": 1.0,
+          "calls": 262,
+          "local": 21,
+          "move": 8,
+          "opp": 330,
+          "steps": 0,
+          "tail": 241,
+          "utility": -1.62
+        },
+        "SKIP": {
+          "Y": 1.0,
+          "calls": 258,
+          "local": 17,
+          "move": 8,
+          "opp": 330,
+          "steps": 0,
+          "tail": 241,
+          "utility": -1.58
+        }
+      },
+      "family": "fabae97bcdedb7daa93cf4605f47977edbef98a86662c41f7d9e7e98cb712414",
+      "role": 1,
+      "stratum": "conditional"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": 1.0,
+          "calls": 271,
+          "local": 26,
+          "move": 19,
+          "opp": 330,
+          "steps": 1,
+          "tail": 245,
+          "utility": -1.71
+        },
+        "KG1": {
+          "Y": 1.0,
+          "calls": 271,
+          "local": 26,
+          "move": 19,
+          "opp": 330,
+          "steps": 1,
+          "tail": 245,
+          "utility": -1.71
+        },
+        "KG2": {
+          "Y": 1.0,
+          "calls": 272,
+          "local": 27,
+          "move": 19,
+          "opp": 330,
+          "steps": 2,
+          "tail": 245,
+          "utility": -1.7200000000000002
+        },
+        "KG3": {
+          "Y": 1.0,
+          "calls": 272,
+          "local": 27,
+          "move": 19,
+          "opp": 330,
+          "steps": 2,
+          "tail": 245,
+          "utility": -1.7200000000000002
+        },
+        "PAIR1": {
+          "Y": 1.0,
+          "calls": 272,
+          "local": 27,
+          "move": 19,
+          "opp": 330,
+          "steps": 2,
+          "tail": 245,
+          "utility": -1.7200000000000002
+        },
+        "Q0": {
+          "Y": 1.0,
+          "calls": 270,
+          "local": 25,
+          "move": 19,
+          "opp": 330,
+          "steps": 0,
+          "tail": 245,
+          "utility": -1.7000000000000002
+        },
+        "R1": {
+          "Y": 1.0,
+          "calls": 271,
+          "local": 26,
+          "move": 19,
+          "opp": 330,
+          "steps": 1,
+          "tail": 245,
+          "utility": -1.71
+        },
+        "SAFE": {
+          "Y": 1.0,
+          "calls": 274,
+          "local": 29,
+          "move": 19,
+          "opp": 330,
+          "steps": 4,
+          "tail": 245,
+          "utility": -1.7400000000000002
+        },
+        "SEQ": {
+          "Y": 1.0,
+          "calls": 274,
+          "local": 29,
+          "move": 19,
+          "opp": 330,
+          "steps": 0,
+          "tail": 245,
+          "utility": -1.7400000000000002
+        },
+        "SKIP": {
+          "Y": 1.0,
+          "calls": 270,
+          "local": 25,
+          "move": 19,
+          "opp": 330,
+          "steps": 0,
+          "tail": 245,
+          "utility": -1.7000000000000002
+        }
+      },
+      "family": "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6",
+      "role": 0,
+      "stratum": "conditional"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 218,
+          "local": 26,
+          "move": 28,
+          "opp": 233,
+          "steps": 1,
+          "tail": 192,
+          "utility": -3.18
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 218,
+          "local": 26,
+          "move": 28,
+          "opp": 233,
+          "steps": 1,
+          "tail": 192,
+          "utility": -3.18
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 218,
+          "local": 26,
+          "move": 28,
+          "opp": 233,
+          "steps": 1,
+          "tail": 192,
+          "utility": -3.18
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 219,
+          "local": 27,
+          "move": 28,
+          "opp": 233,
+          "steps": 2,
+          "tail": 192,
+          "utility": -3.19
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 219,
+          "local": 27,
+          "move": 28,
+          "opp": 233,
+          "steps": 2,
+          "tail": 192,
+          "utility": -3.19
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 217,
+          "local": 25,
+          "move": 28,
+          "opp": 233,
+          "steps": 0,
+          "tail": 192,
+          "utility": -3.17
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 218,
+          "local": 26,
+          "move": 28,
+          "opp": 233,
+          "steps": 1,
+          "tail": 192,
+          "utility": -3.18
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 220,
+          "local": 28,
+          "move": 28,
+          "opp": 233,
+          "steps": 3,
+          "tail": 192,
+          "utility": -3.2
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 221,
+          "local": 29,
+          "move": 28,
+          "opp": 233,
+          "steps": 0,
+          "tail": 192,
+          "utility": -3.21
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 217,
+          "local": 25,
+          "move": 28,
+          "opp": 233,
+          "steps": 0,
+          "tail": 192,
+          "utility": -3.17
+        }
+      },
+      "family": "d1f1d5d8acb9d250f537a816c271713a323c34fc2fb91c86a2ac027c5b9c94f6",
+      "role": 1,
+      "stratum": "conditional"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 97,
+          "local": 18,
+          "move": 0,
+          "opp": 111,
+          "steps": 1,
+          "tail": 79,
+          "utility": -1.97
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 96,
+          "local": 17,
+          "move": 0,
+          "opp": 111,
+          "steps": 0,
+          "tail": 79,
+          "utility": -1.96
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 96,
+          "local": 17,
+          "move": 0,
+          "opp": 111,
+          "steps": 0,
+          "tail": 79,
+          "utility": -1.96
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 96,
+          "local": 17,
+          "move": 0,
+          "opp": 111,
+          "steps": 0,
+          "tail": 79,
+          "utility": -1.96
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 98,
+          "local": 19,
+          "move": 0,
+          "opp": 111,
+          "steps": 2,
+          "tail": 79,
+          "utility": -1.98
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 96,
+          "local": 17,
+          "move": 0,
+          "opp": 111,
+          "steps": 0,
+          "tail": 79,
+          "utility": -1.96
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 97,
+          "local": 18,
+          "move": 0,
+          "opp": 111,
+          "steps": 1,
+          "tail": 79,
+          "utility": -1.97
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 100,
+          "local": 21,
+          "move": 1,
+          "opp": 111,
+          "steps": 4,
+          "tail": 79,
+          "utility": -2.0
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 100,
+          "local": 21,
+          "move": 1,
+          "opp": 111,
+          "steps": 0,
+          "tail": 79,
+          "utility": -2.0
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 96,
+          "local": 17,
+          "move": 0,
+          "opp": 111,
+          "steps": 0,
+          "tail": 79,
+          "utility": -1.96
+        }
+      },
+      "family": "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1",
+      "role": 0,
+      "stratum": "conditional"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 131,
+          "local": 26,
+          "move": 45,
+          "opp": 134,
+          "steps": 1,
+          "tail": 105,
+          "utility": -2.31
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 130,
+          "local": 25,
+          "move": 45,
+          "opp": 134,
+          "steps": 0,
+          "tail": 105,
+          "utility": -2.3
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 130,
+          "local": 25,
+          "move": 45,
+          "opp": 134,
+          "steps": 0,
+          "tail": 105,
+          "utility": -2.3
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 130,
+          "local": 25,
+          "move": 45,
+          "opp": 134,
+          "steps": 0,
+          "tail": 105,
+          "utility": -2.3
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 132,
+          "local": 27,
+          "move": 45,
+          "opp": 134,
+          "steps": 2,
+          "tail": 105,
+          "utility": -2.3200000000000003
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 130,
+          "local": 25,
+          "move": 45,
+          "opp": 134,
+          "steps": 0,
+          "tail": 105,
+          "utility": -2.3
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 131,
+          "local": 26,
+          "move": 45,
+          "opp": 134,
+          "steps": 1,
+          "tail": 105,
+          "utility": -2.31
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 134,
+          "local": 29,
+          "move": 45,
+          "opp": 134,
+          "steps": 4,
+          "tail": 105,
+          "utility": -2.34
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 134,
+          "local": 29,
+          "move": 45,
+          "opp": 134,
+          "steps": 0,
+          "tail": 105,
+          "utility": -2.34
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 130,
+          "local": 25,
+          "move": 45,
+          "opp": 134,
+          "steps": 0,
+          "tail": 105,
+          "utility": -2.3
+        }
+      },
+      "family": "088ab3b17163ce3082bb3574fad85237ff6354640c625bad2c2623dad466b3f1",
+      "role": 1,
+      "stratum": "conditional"
+    },
+    {
+      "arms": {
+        "B1": {
+          "Y": -1.0,
+          "calls": 26,
+          "local": 26,
+          "move": 4,
+          "opp": 14,
+          "steps": 1,
+          "tail": 0,
+          "utility": -1.26
+        },
+        "KG1": {
+          "Y": -1.0,
+          "calls": 26,
+          "local": 26,
+          "move": 4,
+          "opp": 14,
+          "steps": 1,
+          "tail": 0,
+          "utility": -1.26
+        },
+        "KG2": {
+          "Y": -1.0,
+          "calls": 26,
+          "local": 26,
+          "move": 4,
+          "opp": 14,
+          "steps": 1,
+          "tail": 0,
+          "utility": -1.26
+        },
+        "KG3": {
+          "Y": -1.0,
+          "calls": 27,
+          "local": 27,
+          "move": 4,
+          "opp": 14,
+          "steps": 2,
+          "tail": 0,
+          "utility": -1.27
+        },
+        "PAIR1": {
+          "Y": -1.0,
+          "calls": 27,
+          "local": 27,
+          "move": 4,
+          "opp": 14,
+          "steps": 2,
+          "tail": 0,
+          "utility": -1.27
+        },
+        "Q0": {
+          "Y": -1.0,
+          "calls": 25,
+          "local": 25,
+          "move": 4,
+          "opp": 14,
+          "steps": 0,
+          "tail": 0,
+          "utility": -1.25
+        },
+        "R1": {
+          "Y": -1.0,
+          "calls": 26,
+          "local": 26,
+          "move": 4,
+          "opp": 14,
+          "steps": 1,
+          "tail": 0,
+          "utility": -1.26
+        },
+        "SAFE": {
+          "Y": -1.0,
+          "calls": 28,
+          "local": 28,
+          "move": 4,
+          "opp": 14,
+          "steps": 3,
+          "tail": 0,
+          "utility": -1.28
+        },
+        "SEQ": {
+          "Y": -1.0,
+          "calls": 29,
+          "local": 29,
+          "move": 4,
+          "opp": 14,
+          "steps": 0,
+          "tail": 0,
+          "utility": -1.29
+        },
+        "SKIP": {
+          "Y": -1.0,
+          "calls": 25,
+          "local": 25,
+          "move": 4,
+          "opp": 14,
+          "steps": 0,
+          "tail": 0,
+          "utility": -1.25
+        }
+      },
+      "family": "1c363011e558d3ecfb1f825ef192bae36d2e93e68a95ed48b657d577a35a3853",
+      "role": 0,
+      "stratum": "conditional"
+    }
+  ],
+  "scope": "paired actual terminal continuation utility; family-clustered; enriched design not population estimate",
+  "selected": "Q0"
+}

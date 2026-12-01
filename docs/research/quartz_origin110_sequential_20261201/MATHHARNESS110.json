@@ -22377,7 +22377,9 @@
     "temperature": 0.1
   },
   "seq110_proposal": {
-    "evidence_ids": [],
+    "evidence_ids": [
+      "110:dev:2c59b539b4f41e07bf8f0feedf0974241ffffe3fc1de7632a3df9f454ad8d0eb"
+    ],
     "mapping": {
       "B1": "GUARD_REUSE",
       "KG1": "MEAN",
@@ -22389,18 +22391,49 @@
       "SAFE": "SEQ_CERT"
     },
     "masses": {
-      "B1": 0.8681640625,
-      "KG1": 1.3173828125,
-      "KG2": 2.516231147391741,
-      "KG3": 1.3818359375,
-      "PAIR1": 1.0908203125,
-      "Q0": 1.1279296875,
-      "R1": 0.771484375,
-      "SAFE": 0.939453125,
-      "SEQ": 0.7951959897951257,
-      "SKIP": 1.0
+      "B1": 0.8258232015440767,
+      "KG1": 1.276851204402918,
+      "KG2": 2.3935131062442165,
+      "KG3": 1.286001772961142,
+      "PAIR1": 0.9870150351036783,
+      "Q0": 1.3520660329351268,
+      "R1": 0.7338586380425429,
+      "SAFE": 0.7960586977744971,
+      "SEQ": 0.6633737867992906,
+      "SKIP": 0.786136372259638
     },
-    "scope": "Origin109 global bank and lane proposals initialize computation-action mutations, no repeated historical credit"
+    "scope": "Origin109 global bank and lane proposals initialize computation-action mutations, no repeated historical credit",
+    "updates": [
+      {
+        "evidence": "110:dev:2c59b539b4f41e07bf8f0feedf0974241ffffe3fc1de7632a3df9f454ad8d0eb",
+        "families": 8,
+        "prior": {
+          "B1": 0.8681640625,
+          "KG1": 1.3173828125,
+          "KG2": 2.516231147391741,
+          "KG3": 1.3818359375,
+          "PAIR1": 1.0908203125,
+          "Q0": 1.1279296875,
+          "R1": 0.771484375,
+          "SAFE": 0.939453125,
+          "SEQ": 0.7951959897951257,
+          "SKIP": 1.0
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "B1": -0.010000000000000037,
+          "KG1": -0.006249999999999992,
+          "KG2": -0.010000000000000037,
+          "KG3": -0.01437500000000004,
+          "PAIR1": -0.020000000000000073,
+          "Q0": 0.03625000000000008,
+          "R1": -0.010000000000000037,
+          "SAFE": -0.03312500000000012,
+          "SEQ": -0.03625000000000008,
+          "SKIP": -0.048125
+        }
+      }
+    ]
   },
   "seq110_stage_history": [
     {
@@ -22672,6 +22705,26 @@
       "note": "Implement native asymmetric micro-scheduler and observe real green",
       "prior_sha": "ff5ccbf9a22677843af8e1e4b41cb36d2ab2f5fdcb8be82056e26a39f1a2be78",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "110:dev:2c59b539b4f41e07bf8f0feedf0974241ffffe3fc1de7632a3df9f454ad8d0eb"
+      ],
+      "masses": {
+        "B1": 0.8258232015440767,
+        "KG1": 1.276851204402918,
+        "KG2": 2.3935131062442165,
+        "KG3": 1.286001772961142,
+        "PAIR1": 0.9870150351036783,
+        "Q0": 1.3520660329351268,
+        "R1": 0.7338586380425429,
+        "SAFE": 0.7960586977744971,
+        "SEQ": 0.6633737867992906,
+        "SKIP": 0.786136372259638
+      },
+      "note": "Execute real paired development, nested selection and evidence-weight update",
+      "prior_sha": "45396ea899cd220b0785c39b4ae42e880cf87f41644c5b7c7727bf00e0b628a7",
+      "stage": "C06"
     }
   ]
 }

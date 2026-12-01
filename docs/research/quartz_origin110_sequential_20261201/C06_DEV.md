@@ -1,0 +1,2 @@
+# C06
+Development inputs frozen before new outcomes. Executed all ten policies per selected role on actual same-evaluator paid root, native step receipt checked against independent Python recurrence and exact certificate. Identical action tails reused, distinct actions evaluated separately with fixed continuation. Fit110 uses family nested selection and comparison to both SEQ/SKIP plus Q0; all raw data/call counts preserved. New evidence ID applied once to candidate proposal; global operator bank preserved. No claim of production strength.
