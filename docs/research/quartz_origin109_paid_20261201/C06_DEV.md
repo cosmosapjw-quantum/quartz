@@ -1,0 +1,2 @@
+# C06
+DEVFREEZE109 seals inputs before fresh outcomes. Actual native feature/certificate parity on 3 roots x 7 features x 2 masks, plus baseline requests. Fresh development acquired paired fixed-tail interventions from pre-decision uncertain or representative roots with both roles; labels audited for exact shared paid prefix, action identity, own suffix accounting. FIT109 uses nested family-out validation and updates proposal once from DEVLOCK109 evidence. See actual counts and selected/fallback runtime.
