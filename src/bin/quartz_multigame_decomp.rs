@@ -76,8 +76,31 @@ fn resident_mask100()->u8{15}
 impl Resident100Req {
     fn valid(&self)->bool{matches!(self.completion102.as_deref(),None|Some("early"|"full"))&&self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x))&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
 }
+#[derive(Clone,Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Paid109{feature:String,buy_mask:u8}
+fn paid109_stats(root:&Value,b:usize,r:usize)->[(u64,f64);2]{
+ [b,r].map(|m| root["edges"].as_array().unwrap().iter().find(|x|x["move"].as_u64()==Some(m as u64)).map(|x|(x["n"].as_u64().unwrap(),x["w"].as_f64().unwrap())).unwrap_or((0,0.)))
+}
+fn paid109_cell(old:[(u64,f64);2],legal:usize,feature:&str)->usize {
+ let [(n,w),(k,v)]=old;
+ let x=if n==0{0.}else{w/n as f64};let y=if k==0{0.}else{v/k as f64};
+ let p=if n+k==0{0.5}else{n as f64/(n+k) as f64};
+ let ent=-(if p>0.{p*p.ln()}else{0.})-(if p<1.{(1.-p)*(1.-p).ln()}else{0.});
+ let q=usize::from(y>x);let vote=usize::from(n>=2*k);
+ match feature{"global"=>0,"qsign"=>q,"vote"=>vote,"gap"=>usize::from(x-y>=0.25),"joint"=>q+2*vote,"legal"=>usize::from(legal<=16),"entropy"=>usize::from(ent>=0.5),_=>panic!("invalid feature")}
+}
+fn paid109_cert(old:[(u64,f64);2],d:f64,gd:f64)->(Option<usize>,&'static str){
+ let [(n,w),(k,v)]=old;
+ if (gd*w-2.)/(gd*n as f64+2.)-(gd*v+2.)/(gd*k as f64+2.)>1e-10{return (Some(0),"legacy_guard")}
+ let ints=old.map(|(n,w)|{
+  let f=|s:f64|{(if d==0.{(s-w)/2.}else if d==1.{s/(n+2) as f64}else{(d*w+(s-w))/(d*n as f64+2.)}).clamp(-1.,1.)};
+  [f((w-1.)-1.),f((w+1.)+1.)]
+ });
+ if ints[0][0]>=ints[1][1]{(Some(0),"exact")}else if ints[1][0]>ints[0][1]{(Some(1),"exact")}else{(None,"uncertain")}
+}
 #[derive(Deserialize)]
-struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>,#[serde(default)]cap107:bool}
+struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>,#[serde(default)]cap107:bool,#[serde(default)]paid109:Option<Paid109>}
 fn search(q:Req)->Value{
  let t=Instant::now();assert!(q.cap<=64);assert!(!q.lock||q.cap>0);
  let mode=q.target98.as_deref().unwrap_or("none");
@@ -85,6 +108,7 @@ fn search(q:Req)->Value{
  assert!(mode=="none"||(q.cap==32&&q.lock&&q.proof=="generic"&&!q.post));
  assert!(!q.cap107||(q.resident100.as_ref().is_some_and(|z|matches!(z.completion102.as_deref(),Some("early"|"full")))&&matches!(q.cap,16|24|32)&&q.lock&&q.proof=="generic"&&!q.post&&mode=="none"),"invalid cap107 request");
  if let Some(z)=&q.resident100{assert!(z.valid()&&z.mask==15&&z.cell_deltas.is_none()&&mode=="none"&&(q.cap==32||q.cap107)&&q.lock&&q.proof=="generic"&&!q.post,"invalid resident100 request");}
+ if let Some(p)=&q.paid109{assert!(q.cap107&&p.buy_mask<=15&&matches!(p.feature.as_str(),"global"|"qsign"|"vote"|"gap"|"joint"|"legal"|"entropy")&&q.resident100.as_ref().is_some_and(|z|z.guard&&z.guard_delta==Some(1.)&&z.completion102.as_deref()==Some("early")),"invalid paid109 request");}
  let s=State::get(q.h.clone(),Arc::new(Mutex::new(HashMap::new())),q.n);assert!(!s.is_terminal());
  let pt=Instant::now();let mut receipt=Value::Null;let mut certified=None;let mut route="CAP";
  match q.proof.as_str(){
@@ -133,7 +157,7 @@ fn search(q:Req)->Value{
    a=mcts_server::replace(original as u16,&votes,&receipt["bounds"]) as usize;
  }
  let base_calls=e.evaluator_call_count();assert!(base_calls<=visits+1);
- let mut extra=0u64;let mut target=Value::Null;let mut resident=Value::Null;let mut resident100=Value::Null;
+ let mut extra=0u64;let mut target=Value::Null;let mut resident=Value::Null;let mut resident100=Value::Null;let mut paid109=Value::Null;
  if mode!="none"||q.resident100.is_some(){
    let b=a;let cs=r["candidates"].as_array().unwrap();let es=r["edges"].as_array().unwrap();
    let votes=|m:usize|es.iter().find(|x|x["move"].as_u64()==Some(m as u64)).map(|x|x["n"].as_u64().unwrap()).unwrap_or(0);
@@ -144,8 +168,20 @@ fn search(q:Req)->Value{
    if let Some(c)=rival{
      let mut vals=Vec::new();let mut children=Vec::new();
      if let Some(z)=&q.resident100{
-         resident100=e.resident_pair102(b,c,z.delta,z.guard_delta,z.guard,z.audit,[[-1.,1.];2],false,z.completion102.as_deref());
-         a=resident100["chosen"].as_u64().unwrap() as usize;extra=resident100["extra"].as_u64().unwrap();
+         let mut buy=true;
+         if let Some(p)=&q.paid109{
+           let started=Instant::now();
+           let old=paid109_stats(&r,b,c);
+           let cell=paid109_cell(old,s.info.legal.len(),&p.feature);
+           let (certificate,reason)=paid109_cert(old,z.delta,z.guard_delta.unwrap_or(z.delta));
+           buy=certificate.is_none()&&(p.buy_mask&(1<<cell)!=0);
+           if let Some(i)=certificate{a=[b,c][i];}
+           paid109=json!({"old":old,"incumbent":b,"rival":c,"cell":cell,"feature":p.feature,"mask":p.buy_mask,"certificate":certificate,"reason":reason,"buy":buy,"controller_ns":started.elapsed().as_nanos() as u64});
+         }
+         if buy{
+           resident100=e.resident_pair102(b,c,z.delta,z.guard_delta,z.guard,z.audit,[[-1.,1.];2],false,z.completion102.as_deref());
+           a=resident100["chosen"].as_u64().unwrap() as usize;extra=resident100["extra"].as_u64().unwrap();
+         }
      }else if matches!(mode,"inc"|"pool"|"guard"|"broad"){
          let k=match mode{"inc"=>1,"pool"=>2,"guard"=>3,_=>4};
          resident=e.resident_pair99(b,c,k,[[-1.,1.];2],false);
@@ -176,6 +212,7 @@ fn search(q:Req)->Value{
  if !target.is_null(){out["target98"]=target;}
  if !resident.is_null(){out["resident99"]=resident;}
  if !resident100.is_null(){out["resident100"]=resident100;}
+ if !paid109.is_null(){out["paid109"]=paid109;}
  out
 }
 fn main(){loop{let v=read();if v["cmd"]=="quit"{break}assert_eq!(v["cmd"],"search");let q:Req=serde_json::from_value(v).unwrap();let mut r=search(q);r["type"]=json!("result");emit(&r);}}

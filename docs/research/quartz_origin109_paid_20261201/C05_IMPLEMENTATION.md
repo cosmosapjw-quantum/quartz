@@ -1,0 +1,2 @@
+# C05
+Native Rust research binary successfully compiled with release thin LTO and 16 codegen units; old default paths unchanged by opt-in field. New binary native smoke checks identical paid root, exact matching SEQ choice for mask15, no extra calls for mask0; actual external evaluator. Python tests include 20,000 machine endpoint cases, exact certificate/tie, hurdle moment and feature checks. Old-binary negative observed; new green in logs. Build warnings inherited, no full Rust regression claimed.
