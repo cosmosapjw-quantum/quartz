@@ -581,6 +581,9 @@ impl<G: GameState> MctsEngine<G> {
         mut config: MctsConfig,
     ) -> Self {
         let tt = Arc::new(TranspositionTable::new_enabled(config.tt_enabled));
+        if config.meta.map_or(false, |m| m.internal()) {
+            tt.set_decided_leaf(true);
+        }
         let hash = root_state.tt_hash();
         let tv = if root_state.is_terminal() {
             Some(root_state.outcome())

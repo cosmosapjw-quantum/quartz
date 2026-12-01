@@ -346,6 +346,8 @@ fn prepare_edge_slots<G: GameState>(
         tt.prefetch(child_hash);
         let tv = if state.is_terminal() {
             Some(state.outcome())
+        } else if tt.decided_leaf() {
+            crate::mcts::meta::decided_value(state)
         } else {
             None
         };

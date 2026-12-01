@@ -293,6 +293,11 @@ pub struct TranspositionTable<M: Copy + Send + Sync + 'static> {
     pub max_read_lock_wait_nanos: AtomicU64,
     pub write_lock_wait_nanos: AtomicU64,
     pub max_write_lock_wait_nanos: AtomicU64,
+    /// P2 rebuild (meta_cert bit 16): mark newly materialised children whose
+    /// value is decided by 1-2 ply terminal semantics (mover wins at once:
+    /// +1; every mover move allows an immediate opponent win: -1) as
+    /// terminal, so no NN evaluation is spent on them.  Off by default.
+    decided_leaf: std::sync::atomic::AtomicBool,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -330,6 +335,17 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         Self::new_enabled(true)
     }
 
+    /// P2 rebuild: enable decided-leaf certificates for nodes created from now on.
+    pub fn set_decided_leaf(&self, on: bool) {
+        self.decided_leaf
+            .store(on, std::sync::atomic::Ordering::Relaxed);
+    }
+
+    #[inline]
+    pub fn decided_leaf(&self) -> bool {
+        self.decided_leaf.load(std::sync::atomic::Ordering::Relaxed)
+    }
+
     pub fn new_enabled(enabled: bool) -> Self {
         let buckets = (0..NUM_BUCKETS)
             .map(|_| RwLock::new(TtBucket::new()))
@@ -342,6 +358,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
             enabled,
             buckets,
             stats,
+            decided_leaf: std::sync::atomic::AtomicBool::new(false),
             lock_wait_nanos: AtomicU64::new(0),
             max_lock_wait_nanos: AtomicU64::new(0),
             read_lock_wait_nanos: AtomicU64::new(0),

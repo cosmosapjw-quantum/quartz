@@ -42,6 +42,37 @@ pub const META_FORCED: u32 = 1;
 pub const META_WIN3: u32 = 2;
 pub const META_LOCK: u32 = 4;
 pub const META_SHADOW: u32 = 8;
+/// Decided-leaf certificates inside the tree (multi-depth extension of FORCED).
+pub const META_INTERNAL: u32 = 16;
+
+/// Exact value of a non-terminal state from the side to move's perspective
+/// when it is decided by terminal semantics within two plies:
+/// `+1` if the mover has an immediate win; `-1` if the mover has none and
+/// every mover move leaves the opponent an immediate win.  `None` otherwise.
+/// Cost: O(L) probes for the win test, O(L) per examined reply for the loss
+/// test with early exit at the first non-losing reply.
+pub fn decided_value<G: crate::game::GameState>(state: &G) -> Option<f32> {
+    if state.is_terminal() {
+        return Some(state.outcome());
+    }
+    let legal = state.legal_moves();
+    if legal.is_empty() {
+        return None;
+    }
+    if legal.iter().any(|&m| state.is_winning_move(m)) {
+        return Some(1.0);
+    }
+    for &m in &legal {
+        let next = state.apply_move(m);
+        if next.is_terminal() {
+            return None; // draw by full board: not a forced loss
+        }
+        if !next.legal_moves().into_iter().any(|r| next.is_winning_move(r)) {
+            return None;
+        }
+    }
+    Some(-1.0)
+}
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct MetaConfig {
@@ -79,6 +110,10 @@ impl MetaConfig {
     #[inline]
     pub fn shadow(&self) -> bool {
         self.flags & META_SHADOW != 0
+    }
+    #[inline]
+    pub fn internal(&self) -> bool {
+        self.flags & META_INTERNAL != 0
     }
     /// Whether the search loop evaluates the lock predicate at all.
     #[inline]
@@ -328,6 +363,52 @@ mod tests {
         }
         assert!(total > 0);
         eprintln!("exact lock saved {saved}/{total} evaluator calls");
+    }
+
+    /// Multi-depth extension: with decided-leaf certificates the plain A1-style
+    /// search finds the unique block without a root certificate and spends
+    /// fewer evaluator calls, because every non-blocking child is decided.
+    #[test]
+    fn internal_certificates_make_search_block() {
+        use crate::mcts::quartz::{QuartzConfig, QuartzController};
+        use crate::mcts::{MctsConfig, MctsEngine};
+        // White (2) holds 0,1,2 and threatens 3; black stones scattered.
+        let s = board(&[(0, 2), (1, 2), (2, 2), (24, 1), (30, 1), (46, 1)], 1);
+        let base = MctsConfig::evaluation(2.0).with_quartz(QuartzConfig {
+            min_visits: 15,
+            check_interval: 20,
+            ..Default::default()
+        });
+        let mut with_int = base.clone();
+        with_int.meta = Some(MetaConfig::from_flags(META_INTERNAL, 1.0, 0));
+        let e0 = MctsEngine::new(s.clone(), std::sync::Arc::new(HashEval), base);
+        let mut c0 = QuartzController::new(64, e0.config.quartz.clone().unwrap());
+        e0.run_quartz(&mut c0);
+        let e1 = MctsEngine::new(s.clone(), std::sync::Arc::new(HashEval), with_int);
+        let mut c1 = QuartzController::new(64, e1.config.quartz.clone().unwrap());
+        e1.run_quartz(&mut c1);
+        assert_eq!(e1.best_move(), Some(3), "internal certificates must find the block");
+        assert!(e1.evaluator_call_count() < e0.evaluator_call_count());
+        eprintln!(
+            "plain best {:?} calls {} | internal best {:?} calls {}",
+            e0.best_move(),
+            e0.evaluator_call_count(),
+            e1.best_move(),
+            e1.evaluator_call_count()
+        );
+    }
+
+    #[test]
+    fn decided_value_cases() {
+        // mover (black) has an immediate win at 3
+        let w = board(&[(0, 1), (1, 1), (2, 1), (8, 2), (9, 2), (10, 2)], 1);
+        assert_eq!(decided_value(&w), Some(1.0));
+        // mover (black) faces two threats (3 and 21) and has no win
+        let l = board(&[(0, 2), (1, 2), (2, 2), (7, 2), (14, 2), (30, 1), (31, 1), (40, 1)], 1);
+        assert_eq!(decided_value(&l), Some(-1.0));
+        // single threat: not decided (the block exists)
+        let b = board(&[(0, 2), (1, 2), (2, 2), (16, 1), (24, 1)], 1);
+        assert_eq!(decided_value(&b), None);
     }
 
     #[test]

@@ -70,7 +70,14 @@ ARM_BASES = {
     "L": {"meta_cert": 4},                       # exact budget lock only
     "CL": {"meta_cert": 5},                      # certificate + lock
     "C3L": {"meta_cert": 7},                     # certificate + win3 + lock
+    "I": {"meta_cert": 16},                      # decided-leaf certificates inside the tree
+    "C3I": {"meta_cert": 19},                    # root certificates + internal certificates
+    "C3LI": {"meta_cert": 23},                   # root certificates + lock + internal certificates
 }
+
+# Rust server binary; P2_RUST_BINARY lets a second build (separate target dir)
+# run while experiments on the main build are still in progress.
+RUST_BINARY = os.environ.get("P2_RUST_BINARY", str(ROOT / "target/release/mcts_demo"))
 
 
 def sha256_file(path: str) -> str:
@@ -187,7 +194,7 @@ class Side:
         self.spec = spec
         self.cfg, device = arm_cfg(spec, path)
         self.manifest_hash = support_mod.search_manifest_hash(self.cfg)
-        self.client = cs._new_search_client(path, self.cfg, device, str(ROOT / "target/release/mcts_demo"))
+        self.client = cs._new_search_client(path, self.cfg, device, RUST_BINARY)
         self.rows = 0
         self.batches = 0
         self.restarts = 0
@@ -386,7 +393,8 @@ def main():
         "argv": sys.argv, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "nn_cache_disabled": os.environ.get("QUARTZ_DISABLE_NN_CACHE"),
         "models_resolved": {m: {"path": MODELS[m][0], "sha256": MODELS[m][1]} for m in models},
-        "binary_sha256": sha256_file(str(ROOT / "target/release/mcts_demo")),
+        "binary": RUST_BINARY,
+        "binary_sha256": sha256_file(RUST_BINARY),
     }
     with open(out.with_suffix(".manifest.json"), "w") as f:
         json.dump(manifest, f, indent=1)
