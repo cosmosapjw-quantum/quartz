@@ -1,0 +1,18 @@
+# Origin108 trajectory-cost controller
+
+## Scope and scientific result
+R01-R10/C01-C10 develop and test a fixed-continuation, joint payoff/local-cost/tail-cost metacontroller, using existing Rapfi15, GNU Go9 and Hex7 MoHex evaluators with same-evaluator baselines. Original branch and native binaries unchanged. No literal FEP/IIT model or new neural training. Theory: finite own-epoch performance difference identity; coherent finite empirical atom distribution; 4096 exact arithmetic tests. Generalization remains empirical, not theorem.
+
+Development: 24 opening families, 23 selected complete interventions, 22 exposed. 26 scan queries (793 physical calls), 23 paired queries (700), 32 suffix runs (14 same-action suffix reuses), 1080 suffix moves, 16003 own and 28560 opponent calls. Total development physical calls 46056. Rapfi (7 labels) sums payoff/local/tail = 0/-21/+31; Go9 (8) +3/-26/-537; Hex7 (8) 0/-23/+196. Nested LOFO means -0.009,-0.24875,+0.01375, respectively. Only Hex7 progress/diag/shrink8 qualified. Rapfi and Go9 use SEQ fallback. 64 weighted proposal draws, 23 distinct configs. No training from Origin107 divergent whole-policy tails. Old Rapfi total +199 call difference changes sign under leave-one-family-out.
+
+Prospective arena: 10 new families, 70 actual terminal games, 1730 moves, 78523 physical calls. Go9 reduced from four to two fixed late families before prospective results because of execution cost; unused IDs remain reserved. All lanes include paired roles versus fixed same-evaluator baseline and a mirror per family.
+- Rapfi15 (28 games): SEQ and CTG 4W4L, 629.875 own calls/game; SKIP 3W5L, 463.875. SKIP utility +0.082/game versus SEQ at price .002, but score loss; CTG alias verified 8/8.
+- Go9 (14): SEQ/CTG 1W3L, 529.5 calls/game; SKIP 1W3L, 285.5; SKIP utility +2.44 at .01; CTG alias 4/4.
+- Hex7 MoHex (28): SEQ/SKIP/CTG each 3W5L. Own calls/game 124.875/104.125/110.5, own calls/move 23.232558/20.317073/21.047619. CTG vs SEQ all eight payoff differences zero, -115 calls total, +.14375 net/game, 7/8 paired savings, one tie, all four families positive, 6/8 identical histories. CTG vs SKIP all eight payoff differences zero, +51 calls, -.06375 net/game, family means -.225,-.03,0,0. CTG selected skip on 30 of 42 own decisions. This is improvement over SEQ, not SKIP, and score is not certified noninferior to baseline.
+Serial timing: 27 queries, 18 measured after warmup; shared host and single historical root per lane. Four Python behavioral tests rerun green. Reused native binaries, no fresh Rust regression. Development generic metadata alias in 794 rows reconstructed via immutable per-row histories; stored raw data unchanged; actual wire requests not captured verbatim. Arena fixed metadata history copy verified. Initial smoke active-state terminal bug fixed before development. Native subagent unavailable; separate arithmetic and legal replay audits.
+
+## Weights and custody
+Six unique evidence locks (three development and three fresh external) incorporated once; 15 global operator slots totaling 16384 preserved, since lane-specific evidence does not identify global operator effect. CTG fallback aliases not separate strength evidence. Each stage snapshots state. FRESH_WEIGHT108.json and DEV_WEIGHT108.json are proposal distributions, not posterior optimal-arm probabilities. No default-policy promotion.
+
+## Next
+See NEXT108.md and DRIFT108.md. Main remaining question is selective computational value beyond both fixed readout arms; not another threshold-only iteration or more expensive search. Original P2 A1_legacy_base exact anchor, normalized budget and NI gate remain unresolved.
