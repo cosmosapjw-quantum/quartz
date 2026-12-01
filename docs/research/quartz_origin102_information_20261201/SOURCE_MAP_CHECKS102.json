@@ -1,0 +1,196 @@
+{
+  "base": "2188cb28e1c8f15d422b67bcc34aeef3bbedbdb3",
+  "by_arm": {
+    "PAID_PRIOR": {
+      "0": 48,
+      "1": 3
+    },
+    "PC_ADD": {
+      "0": 48,
+      "1": 3
+    },
+    "PC_JOINT": {
+      "0": 49,
+      "1": 3
+    }
+  },
+  "counts": {
+    "active_roots": 154,
+    "pair_eligible_k0_by_safe_unresolved": 154,
+    "stages": 163
+  },
+  "evaluator_calls": 0,
+  "geom_continuation_gain": {
+    "positive_count": 9,
+    "range": [
+      0.00010043909388088468,
+      0.0015300798041564024
+    ]
+  },
+  "geom_stopping_gain": {
+    "all_negative": true,
+    "count": 154,
+    "range": [
+      -0.012994935860506675,
+      -0.00044673322070136023
+    ]
+  },
+  "paid_edge_histogram": {
+    "0": 145,
+    "1": 9
+  },
+  "raw_sha256": {
+    "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/evidence/NN101_101.jsonl.gz": "619cefd5c3c5d24abf468293f69a6f4db71e4d2cf009b90283436f5bbd346245",
+    "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/evidence/NN101_211.jsonl.gz": "62107ebff485b06bc69b5f0181604e71f6fd961557a17754c276c06a6622dc68",
+    "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/evidence/NN101_41.jsonl.gz": "eaa443857bf04f0b95c26f5759bf4668df3076fe14043a0e49396f5f391a47c0"
+  },
+  "skill_context_used": {
+    "resources": [
+      "SKILL.md",
+      "references/THEORY_LOOP.md",
+      "references/POLICY_INTEGRATION.md",
+      "references/SUBAGENT_MODE.md"
+    ],
+    "scope": "Read-only source/history and existing raw evidence; no production implementation or fresh fitting/game.",
+    "selected": "R01-R03",
+    "skill": "physmath-research-loop1.3.0"
+  },
+  "source_sha256": {
+    "docs/research/quartz_origin100_divergent_20261201/DECISIONS100.md": "11a176795b63eff6f9cd95114e7d42af04826434a0228ba623b5aa50749ed1df",
+    "docs/research/quartz_origin100_divergent_20261201/NEURAL_MUTATION100.json": "6b82d1d4ed48cbe05c2711feeb28aa6d0e18b434c62a5fb2514a12c0a1ef4a19",
+    "docs/research/quartz_origin100_divergent_20261201/NN_MODELS100.json": "c78299e4b9fcfe441abd44d8824b60459cd9358695c3336409dbc518347fb4af",
+    "docs/research/quartz_origin100_divergent_20261201/fit_neural100.py": "6596acce5036a687dead431ac8920e5598cd51142ea8e9e71883446a59e70d40",
+    "docs/research/quartz_origin100_divergent_20261201/neural100.py": "2fddaec3786caf86169387c899bd0ed0c1b1381864dc2010887d36e480ee3d22",
+    "docs/research/quartz_origin101_native_20261201/MAIN_ANALYSIS101.json": "92781ca00bc71e476f2d985b68e663efc4182d2c8a8a52ba9b2ecb29d831f05d",
+    "docs/research/quartz_origin101_native_20261201/MATHHARNESS101.json": "ccd7aec4a0df6b65351fc69da35f0a66e59beb720df09f410aaf8fc77c8acbe1",
+    "docs/research/quartz_origin101_native_20261201/REPORT101.md": "3111de0416a648b857f4899501448dc7bf1012808873557acdd713a5abe16d15",
+    "docs/research/quartz_origin101_native_20261201/arena101.py": "728d7a297304ac0e8fa5f5113cef46f6ebb00783b345ccc73ce82f65bc62a6ac",
+    "docs/research/quartz_origin101_native_20261201/native101.py": "bb0df68f8507f250438203ad2c7ae61fdc77416bc86e165cd7cc939b11c75dcf",
+    "docs/research/quartz_origin101_native_20261201/plan101.py": "4c7a3ef7abd26a2f5b4d386aee591c9aa6de445423aaebc0b86e7a9fa6024e1d",
+    "src/mcts/four_axis.rs": "7239c1363c14505d60fe4aa5a0339df9bbdb29d2de8b7800c03da2608f313cd0",
+    "src/mcts_server/geom89.rs": "31d2057bd3b4a8a34c7d27596a08ce96384832d93dcf8de8da1ec006aee373bb",
+    "src/mcts_server/k47_nn.rs": "b0279dfd3049cdeeb7b896783e94fec9a5a6e999d98159a5d761ac6559b42708",
+    "src/mcts_server/readout101.rs": "2dd91afe5b05bc5e623b17b39673979464b5ded3ca89eb6d2d0ba9172c1e5980"
+  },
+  "stage1_examples": [
+    {
+      "arm": "PAID_PRIOR",
+      "decisions": [
+        {
+          "fallback": 0,
+          "gain": 0.0009828056568557334,
+          "go": true,
+          "k": 0,
+          "margin": 0.0055174580507517355,
+          "move": 35,
+          "native": true
+        },
+        {
+          "fallback": 0,
+          "gain": -0.009082621771920542,
+          "go": false,
+          "k": 1,
+          "margin": 7.606857100363185e-07,
+          "move": 45,
+          "native": true
+        }
+      ],
+      "history": [
+        29,
+        47,
+        43,
+        9
+      ],
+      "paid_edges": [
+        [
+          35,
+          1,
+          -0.10129337757825851,
+          0.02456763589327284
+        ]
+      ],
+      "seed": 41
+    },
+    {
+      "arm": "PC_ADD",
+      "decisions": [
+        {
+          "fallback": 0,
+          "gain": 0.0009828056568557334,
+          "go": true,
+          "k": 0,
+          "margin": 0.0055174580507517355,
+          "move": 35,
+          "native": true
+        },
+        {
+          "fallback": 0,
+          "gain": -0.009082621771920542,
+          "go": false,
+          "k": 1,
+          "margin": 7.606857100363185e-07,
+          "move": 45,
+          "native": true
+        }
+      ],
+      "history": [
+        29,
+        47,
+        43,
+        9
+      ],
+      "paid_edges": [
+        [
+          35,
+          1,
+          -0.10129337757825851,
+          0.02456763589327284
+        ]
+      ],
+      "seed": 41
+    },
+    {
+      "arm": "PC_JOINT",
+      "decisions": [
+        {
+          "fallback": 0,
+          "gain": 0.0009828056568557334,
+          "go": true,
+          "k": 0,
+          "margin": 0.0055174580507517355,
+          "move": 35,
+          "native": true
+        },
+        {
+          "fallback": 0,
+          "gain": -0.009082621771920542,
+          "go": false,
+          "k": 1,
+          "margin": 7.606857100363185e-07,
+          "move": 45,
+          "native": true
+        }
+      ],
+      "history": [
+        29,
+        47,
+        43,
+        9
+      ],
+      "paid_edges": [
+        [
+          35,
+          1,
+          -0.10129337757825851,
+          0.02456763589327284
+        ]
+      ],
+      "seed": 41
+    }
+  ],
+  "stop_histogram": {
+    "0": 145,
+    "1": 9
+  },
+  "strength_observations_added": 0
+}
