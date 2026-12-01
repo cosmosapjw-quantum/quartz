@@ -1,0 +1,65 @@
+{
+  "arena_and_transfer": {
+    "cpu": 24289.994000000006,
+    "ec": 6660,
+    "forced": 0,
+    "forced_skips": 80332,
+    "games": 192,
+    "moves": 1769,
+    "proof_branches": 1253,
+    "proof_certificates": 318,
+    "proof_losses": 218,
+    "proof_queries": 69468,
+    "proof_wins": 100,
+    "receipts": 965,
+    "resumes": 1861,
+    "root_certs": 804,
+    "slices": 2856,
+    "steps": 13056,
+    "visits": 13056,
+    "wall": 60265.43600000001,
+    "window_work": 1770619
+  },
+  "causal": {
+    "causaldev": {
+      "forced_visits": 0,
+      "proof_branches": 174,
+      "proof_certificates": 43,
+      "proof_losses": 11,
+      "proof_queries": 8680,
+      "proof_wins": 32,
+      "root_requests": 120,
+      "root_rows": 825,
+      "tail_moves": 506,
+      "tail_rows": 2419,
+      "tails": 62
+    },
+    "causaltest": {
+      "forced_visits": 0,
+      "proof_branches": 179,
+      "proof_certificates": 40,
+      "proof_losses": 12,
+      "proof_queries": 9264,
+      "proof_wins": 28,
+      "root_requests": 120,
+      "root_rows": 725,
+      "tail_moves": 464,
+      "tail_rows": 2199,
+      "tails": 64
+    }
+  },
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPT116": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s",
+    "ADAPT117": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s",
+    "CAUSAL": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s",
+    "META": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 665 filtered out; finished in 0.16s",
+    "PROOF": "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 0.04s",
+    "REINVEST": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s",
+    "SELECT": "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 661 filtered out; finished in 0.00s"
+  },
+  "scope": "orthogonal reference and raw replay, no full CI/native subagent",
+  "source_unchanged": true,
+  "theory_rechecked": true,
+  "timing_requests": 90
+}
