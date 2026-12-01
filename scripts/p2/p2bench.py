@@ -354,15 +354,23 @@ def main():
     ap.add_argument("--dump-openings", action="store_true")
     ap.add_argument("--record-policy", action="store_true",
                     help="store the root visit policy per move (training data)")
+    ap.add_argument("--openings-file", default=None,
+                    help="JSON with an 'openings' list (e.g. heldout_openings.py output); "
+                         "replaces the 2-ply bank and the --split filter")
     args = ap.parse_args()
     if args.record_policy:
         os.environ["P2_RECORD_POLICY"] = "1"
 
     bank = opening_bank()
+    if args.openings_file:
+        bank = json.loads(Path(args.openings_file).read_text())["openings"]
     if args.dump_openings:
         print(json.dumps({"n": len(bank), "dev": sum(o["split"] == "dev" for o in bank), "openings": bank}))
         return
-    sel = [o for o in bank if args.split == "all" or o["split"] == args.split]
+    if args.openings_file:
+        sel = list(bank)
+    else:
+        sel = [o for o in bank if args.split == "all" or o["split"] == args.split]
     sel = sel[args.offset:]
     if args.limit:
         sel = sel[: args.limit]
@@ -388,7 +396,10 @@ def main():
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "x": args.x, "y": args.y, "models": models, "split": args.split,
+        "x": args.x, "y": args.y, "models": models,
+        "split": "file" if args.openings_file else args.split,
+        "openings_file": args.openings_file,
+        "openings_file_sha256": sha256_file(args.openings_file) if args.openings_file else None,
         "n_openings": len(sel), "first": sel[0]["opening_id"] if sel else None,
         "argv": sys.argv, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "nn_cache_disabled": os.environ.get("QUARTZ_DISABLE_NN_CACHE"),

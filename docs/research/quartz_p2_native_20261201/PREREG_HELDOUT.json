@@ -1,0 +1,57 @@
+{
+ "schema": "quartz.p2.prereg.v2-heldout",
+ "written": "2026-12-01T23:34+09:00",
+ "status": "frozen (committed and pushed) before any held-out game is played",
+ "question": "Does the decided-leaf + certificate + lock controller C3LI@64 meet the P2 criteria (>= 30% fewer NN evaluations per move at non-inferior play) against A1@64 when the shared evaluator is tactically literate (EXIT1), on openings that no design run and no evaluator-training game ever reached?",
+ "exploratory_evidence_used": [
+  "results_p2/transfer/*.jsonl (EXIT1 evaluator, all 315 2-ply openings x 2 colours; C3LI@64 vs A1@64: score 0.549 [0.522, 0.576], ratio 0.601, ub95 0.612)",
+  "results_p2/m1/*.jsonl (NN7 bank, development split; selection of C3LI)",
+  "every other results_p2 run (design of the arms, PREREG.json)"
+ ],
+ "evaluator": {
+  "name": "X1",
+  "path": "results_p2/exit/exit1.pt",
+  "sha256": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+  "provenance": "one expert-iteration round (scripts/p2/exit_train.py) on 1,644 C3L@64 self-play games with NN7 checkpoints 101 and 211 from all 315 2-ply openings (RESULTS.md section 9)"
+ },
+ "openings": {
+  "file": "results_p2/heldout/heldout_openings.json (committed copy: docs/research/quartz_p2_native_20261201/heldout_openings.json)",
+  "sha256": "46efd7af770d42d6fb0c745375e65c29c0da6350cffbc4ef8717f4d27a5933bc",
+  "generator": "scripts/p2/heldout_openings.py --n 300 --seed 20261201",
+  "definition": "300 positions with two black and two white stones (black to move), D4-canonical, drawn uniformly at random over stone placements with the fixed seed, excluding every 4-stone position (up to symmetry) that occurs in any game recorded under results_p2/ (27,276 games, including the EXIT1 training self-play and the failed attempts kept as evidence; 16,003 distinct excluded positions)",
+  "pairing": "each opening played twice with colours swapped"
+ },
+ "runtime": {
+  "binary": "target_m1/release/mcts_demo (M1 build, every arm of every comparison)",
+  "binary_sha256": "e2a60993e1af9e2074cf54aff8d5be40b38351c0a40f3ffef2ec9b45f78dbab4",
+  "path": "quartz NNSearchClient (torch CPU) <-> Rust search_nn, QUARTZ_DISABLE_NN_CACHE=1, A1 built by scripts/controller_sweep.py as in PREREG.json",
+  "runner": "scripts/p2/p2bench.py --models X1=<exit1.pt> --openings-file <heldout_openings.json> --workers 6 --block 6 (scripts/p2/queue_heldout.sh)"
+ },
+ "sample": {"openings": 300, "games_per_comparison": 600},
+ "primary": {
+  "id": "H-P2",
+  "x": "C3LI@64",
+  "y": "A1@64",
+  "x_definition": "A1 cfg + meta_cert=23: exact 2-ply certificate, exact 3-ply Win3 certificate, exact budget lock, decided-leaf values inside the tree (M1)",
+  "cost_endpoint": "R = (X evaluator_calls per X move) / (Y evaluator_calls per Y move) over the same games; one-sided 95% upper bound = 95th percentile of an opening-cluster bootstrap (4000 resamples, seed 6789)",
+  "cost_success": "R_ub95 <= 0.70",
+  "quality_endpoint": "X score rate (win 1, draw 0.5); one-sided 95% lower bound = 5th percentile of an opening-cluster bootstrap (4000 resamples, seed 12345)",
+  "quality_success": "score_lb95 > 0.45 (non-inferiority margin 0.05, as in PREREG.json)",
+  "verdict": "achieved iff both succeed; otherwise reported as not achieved with both numbers",
+  "analysis_code": "scripts/p2/prereg_verdict_heldout.py (p2analyze.summarize)"
+ },
+ "secondary": [
+  {"id": "H1-replication", "x": "C3L@64", "y": "A1@64", "purpose": "certificate controller without decided leaves; exploratory transfer result was 0.490 at ratio 0.689 (ub95 0.701)"},
+  {"id": "H2-cheap-fixed", "x": "A1@32", "y": "A1@64", "purpose": "discrimination control: with EXIT1 a halved A1 budget lost in the exploratory study (0.430); if it is non-inferior here the benchmark does not discriminate"},
+  {"id": "H3-null", "x": "A1@64", "y": "A1@64", "purpose": "runner symmetry on the M1 build with EXIT1 (expected 0.5)"},
+  {"id": "H4-mechanism", "x": "I@64", "y": "A1@64", "purpose": "decided-leaf values alone (no root certificate, no lock)"}
+ ],
+ "multiplicity": "single primary; secondaries are descriptive and do not enter the verdict",
+ "claim_supported_if_achieved": "P2 criteria met against A1@64 on held-out openings for one tactically literate evaluator (EXIT1). Not a claim about other evaluators, other games or GPU cost.",
+ "validity_threats_declared_in_advance": [
+  "one evaluator, trained in this session from C3L@64 self-play targets (C3L-family search distribution)",
+  "held-out openings are 4-ply random placements, a different distribution from the 2-ply design openings; later positions of a game can coincide with positions seen in design or training (unavoidable on 7x7)",
+  "CPU time is measured on a host shared with unrelated jobs and is descriptive only"
+ ],
+ "stopping": "fixed sample (300 openings x 2 colours = 600 games per comparison); no interim looks at scores; progress counters only"
+}
