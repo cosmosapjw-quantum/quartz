@@ -1,0 +1,140 @@
+{
+  "counts": {
+    "baseline_suffix_parity": 24,
+    "proof_branches": 194,
+    "proof_certificates": 40,
+    "proof_queries": 8289,
+    "root_requests": 120,
+    "root_rows": 835,
+    "tail_moves": 439,
+    "tail_queries": 8629,
+    "tail_rows": 946,
+    "tails": 56
+  },
+  "means": {
+    "I": {
+      "U": 0.0721588134765625,
+      "checks": 25,
+      "cut_bound": 0,
+      "cut_readout": 1,
+      "cut_suffix": 0,
+      "guard_ms": 0.021761,
+      "proof_certificates": 8,
+      "proof_ms": 1.387909,
+      "queries": 1469,
+      "root_cpu": 588.076,
+      "root_rows": 167,
+      "work_table_nodes": 4643
+    },
+    "K": {
+      "U": 0.0719451904296875,
+      "checks": 25,
+      "cut_bound": 0,
+      "cut_readout": 0,
+      "cut_suffix": 0,
+      "guard_ms": 0.006583,
+      "proof_certificates": 9,
+      "proof_ms": 1.255057,
+      "queries": 1490,
+      "root_cpu": 580.957,
+      "root_rows": 167,
+      "work_table_nodes": 4722
+    },
+    "T": {
+      "U": 0.0719451904296875,
+      "checks": 0,
+      "cut_bound": 0,
+      "cut_readout": 0,
+      "cut_suffix": 0,
+      "guard_ms": 0.0,
+      "proof_certificates": 9,
+      "proof_ms": 1.291608,
+      "queries": 1490,
+      "root_cpu": 555.526,
+      "root_rows": 167,
+      "work_table_nodes": 42512
+    },
+    "W": {
+      "U": 0.0719451904296875,
+      "checks": 0,
+      "cut_bound": 0,
+      "cut_readout": 0,
+      "cut_suffix": 0,
+      "guard_ms": 0.0,
+      "proof_certificates": 9,
+      "proof_ms": 1.335221,
+      "queries": 1490,
+      "root_cpu": 568.008,
+      "root_rows": 167,
+      "work_table_nodes": 4722
+    },
+    "X": {
+      "U": 0.10357666015625,
+      "checks": 0,
+      "cut_bound": 0,
+      "cut_readout": 0,
+      "cut_suffix": 0,
+      "guard_ms": 0.0,
+      "proof_certificates": 5,
+      "proof_ms": 0.660428,
+      "queries": 2350,
+      "root_cpu": 562.09,
+      "root_rows": 167,
+      "work_table_nodes": 0
+    }
+  },
+  "pairs": {
+    "I__K": {
+      "ci": [
+        0.0,
+        0.000640869140625
+      ],
+      "mean": 0.000213623046875,
+      "negative": 0,
+      "positive": 1,
+      "same": 24
+    },
+    "I__T": {
+      "ci": [
+        0.0,
+        0.000640869140625
+      ],
+      "mean": 0.000213623046875,
+      "negative": 0,
+      "positive": 1,
+      "same": 24
+    },
+    "I__X": {
+      "ci": [
+        -0.11266581217447917,
+        0.010823567708333334
+      ],
+      "mean": -0.0314178466796875,
+      "negative": 1,
+      "positive": 19,
+      "same": 20
+    },
+    "K__W": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "negative": 0,
+      "positive": 0,
+      "same": 24
+    },
+    "W__T": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "negative": 0,
+      "positive": 0,
+      "same": 24
+    }
+  },
+  "scope": "actual reached root T readout parity; identical T continuation costs, full physical NN and logical proof counts",
+  "source_sha": "b21b1e8ee9286b07adc1652731e5ca5da3aff4bf524ee5713f0ee2e9cecc87e5"
+}
