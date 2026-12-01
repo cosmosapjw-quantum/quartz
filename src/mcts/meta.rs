@@ -34,7 +34,9 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use crate::mcts::node::{ArenaRef, MctsNode};
 
-pub use crate::mcts::policy::tactical::{tactical_certificate, CertKind, TacticalCertificate};
+pub use crate::mcts::policy::tactical::{
+    is_forced_win_move, is_safe_move, tactical_certificate, CertKind, TacticalCertificate,
+};
 
 pub const META_FORCED: u32 = 1;
 pub const META_WIN3: u32 = 2;

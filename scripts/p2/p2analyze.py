@@ -127,6 +127,8 @@ def summarize(rows, margin=0.05):
                 sh[f"cert_{kind}"] += 1
                 sh[f"cert_{kind}_agree"] += int(cert["move"] == m["best"])
                 sh[f"cert_{kind}_ec"] += int(m.get("ec") or 0)
+                sh[f"cert_{kind}_search_safe"] += int(bool(cert.get("search_best_safe")))
+                sh[f"cert_{kind}_search_forced_win"] += int(bool(cert.get("search_best_forced_win")))
             fl = meta.get("first_exact_lock")
             it = int(m.get("it") or 0)
             if fl is not None and it:

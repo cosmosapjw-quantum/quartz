@@ -121,6 +121,38 @@ pub fn tactical_sentinel<G: GameState>(state: &G) -> TacticalResult {
     }
 }
 
+/// Exact check that `mv` is a 3-ply forced win: no immediate opponent win
+/// after it, and every opponent reply leaves us an immediate win (also true
+/// for an immediate win itself).  Diagnostic companion of
+/// [`tactical_certificate`] used to audit whether a searched decision found a
+/// forced win that a certificate would have certified.
+pub fn is_forced_win_move<G: GameState>(state: &G, mv: G::Move) -> bool {
+    if state.is_winning_move(mv) {
+        return true;
+    }
+    let next = state.apply_move(mv);
+    if next.is_terminal() {
+        return false;
+    }
+    let replies = next.legal_moves();
+    if replies.is_empty() || replies.iter().any(|&r| next.is_winning_move(r)) {
+        return false;
+    }
+    replies.iter().all(|&r| {
+        let after = next.apply_move(r);
+        !after.is_terminal() && after.legal_moves().into_iter().any(|w| after.is_winning_move(w))
+    })
+}
+
+/// Whether `mv` leaves the opponent without an immediate winning reply.
+pub fn is_safe_move<G: GameState>(state: &G, mv: G::Move) -> bool {
+    if state.is_winning_move(mv) {
+        return true;
+    }
+    let next = state.apply_move(mv);
+    next.is_terminal() || !next.legal_moves().into_iter().any(|r| next.is_winning_move(r))
+}
+
 /// Kind of an exact shallow root certificate (P2 rebuild, 2026-12-01).
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum CertKind {

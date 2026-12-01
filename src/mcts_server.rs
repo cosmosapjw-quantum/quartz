@@ -5326,10 +5326,24 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
                 engine.config.quartz.clone(),
                 search_profile,
             );
-            if let (Some(sc), Some(meta)) = (
+            if let (Some(mut sc), Some(meta)) = (
                 shadow_cert,
                 result.get_mut("meta").and_then(|v| v.as_object_mut()),
             ) {
+                // Audit what the searched decision did in a certified position:
+                // was it non-losing (safe) and was it itself a forced win?
+                let root_state = engine.root_state();
+                let best = engine.best_move();
+                if let (Some(obj), Some(b)) = (sc.as_object_mut(), best) {
+                    obj.insert(
+                        "search_best_safe".to_string(),
+                        serde_json::json!(crate::mcts::meta::is_safe_move(root_state, b)),
+                    );
+                    obj.insert(
+                        "search_best_forced_win".to_string(),
+                        serde_json::json!(crate::mcts::meta::is_forced_win_move(root_state, b)),
+                    );
+                }
                 meta.insert("shadow_certificate".to_string(), sc);
             }
             if let Some(meta) = result.get("meta").cloned() {
