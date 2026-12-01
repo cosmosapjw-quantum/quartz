@@ -1,0 +1,2 @@
+# Origin112
+Parent d72842d2d1f941eb0a2352e94b42dba73a67b3da. Native exact incremental forcing proof D5/E5 and full-key bounded reuse R5; matched F5/M5/F3, actual receipts. Theory exact delta and caching identity. All stages preserve baseline. REPORT112.json is numerical SSOT for this cycle. New scratch A1/C3L-target pilot is actually executed but too small and single init seed for generality. Distinguish deterministic exactness, CPU economics, performance and evaluator competence. No production promotion. P2 EXIT1 prior remains scoped.
