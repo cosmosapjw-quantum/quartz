@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""P2 benchmark runner (QUARTZ P2 rebuild, 2026-12-01).
+
+Paired, colour-swapped games between two search arms that share one NN7
+checkpoint, played through the ORIGINAL runtime: Python ``NNSearchClient``
+(torch evaluator) <-> Rust ``mcts_demo`` ``search_nn`` server.  Every arm is
+derived from the A1_legacy_base configuration built by
+``scripts/controller_sweep.py`` (``build_base_cfg`` -> ``build_anchor_candidates``
+-> ``apply_runtime_overrides``), so A1 here is the historical anchor, not a
+relabelled bridge.
+
+Cost receipts per move: engine ``evaluator_calls`` (logical NN requests),
+physical NN rows (forward-pre-hook on the torch module; the process-wide
+Python NN cache is disabled so cross-game reuse cannot leak into the metric),
+wall time, Rust-server CPU time and Python CPU time.
+
+Openings: all 2-ply openings (black a, white b) deduplicated under the eight
+board symmetries (D4); black to move.  Split by a SHA-256 of the canonical
+position: ``dev`` (hash % 3 == 0) for exploration/calibration, ``confirm``
+otherwise.  The split is a pure function of the position.
+
+Arm grammar: ``BASE[_k<kappa>][_m<min>][_t1]@<iters>`` with BASE in ARM_BASES.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import multiprocessing as mp
+import os
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("QUARTZ_NO_COMPILE", "1")
+os.environ.setdefault("QUARTZ_DISABLE_NN_CACHE", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+N = 7
+WIN = 4
+
+MODELS = {
+    "41": ("/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
+           "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b"),
+    "101": ("/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
+            "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211"),
+    "211": ("/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
+            "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"),
+}
+
+# Overrides applied on top of the A1_legacy_base cfg.
+ARM_BASES = {
+    "A1": {},                                   # historical anchor (VOC halt, 4 threads, batch 8)
+    "FIX": {"halt_mode": "fixed"},               # same shaping, no adaptive halt
+    "PUCT": {"search_profile": "baseline"},      # plain PUCT, VL off, fixed iterations
+    "SH": {"meta_cert": 8},                      # A1 behaviour + shadow certificate/lock telemetry
+    "C": {"meta_cert": 1},                       # exact 2-ply certificate (win/block/lost)
+    "C3": {"meta_cert": 3},                      # + exact 3-ply win certificate
+    "L": {"meta_cert": 4},                       # exact budget lock only
+    "CL": {"meta_cert": 5},                      # certificate + lock
+    "C3L": {"meta_cert": 7},                     # certificate + win3 + lock
+}
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# ---------------------------------------------------------------- openings
+def _transforms():
+    out = []
+    for k in range(4):
+        for flip in (False, True):
+            def t(i, k=k, flip=flip):
+                r, c = divmod(i, N)
+                if flip:
+                    c = N - 1 - c
+                for _ in range(k):
+                    r, c = c, N - 1 - r
+                return r * N + c
+            out.append(t)
+    return out
+
+
+TRANSFORMS = _transforms()
+
+
+def canonical(black, white):
+    forms = []
+    for t in TRANSFORMS:
+        forms.append((tuple(sorted(t(i) for i in black)), tuple(sorted(t(i) for i in white))))
+    return min(forms)
+
+
+def opening_bank():
+    seen = {}
+    for a in range(N * N):
+        for b in range(N * N):
+            if a == b:
+                continue
+            key = canonical([a], [b])
+            if key not in seen:
+                seen[key] = [key[0][0], key[1][0]]
+    rows = []
+    for key in sorted(seen):
+        moves = seen[key]
+        h = hashlib.sha256(json.dumps(key).encode()).hexdigest()
+        rows.append({
+            "opening_id": f"O2_{moves[0]:02d}_{moves[1]:02d}",
+            "moves": moves,
+            "sha": h[:16],
+            "split": "dev" if int(h, 16) % 3 == 0 else "confirm",
+        })
+    return rows
+
+
+# ---------------------------------------------------------------- arms
+def parse_arm(spec: str):
+    name, iters = spec.split("@")
+    parts = name.split("_")
+    base = parts[0]
+    over = dict(ARM_BASES[base])
+    for p in parts[1:]:
+        if p.startswith("k"):
+            over["meta_kappa"] = float(p[1:])
+        elif p.startswith("m"):
+            over["meta_kappa_min"] = int(p[1:])
+        elif p == "t1":
+            over.update({"n_threads": 1, "batch_size": 1, "batch_timeout_us": 0})
+        else:
+            raise ValueError(f"bad arm token {p!r} in {spec!r}")
+    return base, int(iters), over
+
+
+def arm_cfg(spec: str, model_path: str):
+    import controller_sweep as cs
+    from quartz.eval_runtime_profile import load_eval_runtime_overrides_from_model
+
+    _base, iters, over = parse_arm(spec)
+    base_cfg, device = cs.build_base_cfg("gomoku7", "cpu", iters_override=iters)
+    cand = [c for c in cs.build_anchor_candidates(base_cfg) if c["id"] == "A1_legacy_base"][0]
+    cfg = cs.apply_runtime_overrides(base_cfg, cand["overrides"])
+    cfg.update(load_eval_runtime_overrides_from_model(model_path, str(device)))
+    cfg["iters"] = int(iters)
+    cfg.update(over)
+    return cfg, device
+
+
+# ---------------------------------------------------------------- game
+def winner_after(board, mv, player):
+    r0, c0 = divmod(mv, N)
+    for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
+        cnt = 1
+        for sgn in (1, -1):
+            r, c = r0 + sgn * dr, c0 + sgn * dc
+            while 0 <= r < N and 0 <= c < N and board[r * N + c] == player:
+                cnt += 1
+                r += sgn * dr
+                c += sgn * dc
+        if cnt >= WIN:
+            return True
+    return False
+
+
+class Side:
+    def __init__(self, spec, model_id):
+        import psutil
+        import controller_sweep as cs
+        from quartz import runtime_support as support_mod
+
+        path, _want = MODELS[model_id]
+        self.spec = spec
+        self.cfg, device = arm_cfg(spec, path)
+        self.manifest_hash = support_mod.search_manifest_hash(self.cfg)
+        self.client = cs._new_search_client(path, self.cfg, device, str(ROOT / "target/release/mcts_demo"))
+        self.rows = 0
+        self.batches = 0
+
+        def hook(_m, x):
+            self.rows += int(x[0].shape[0])
+            self.batches += 1
+
+        self.client.model.register_forward_pre_hook(hook)
+        self.proc = psutil.Process(self.client.proc.pid)
+
+    def server_cpu(self):
+        t = self.proc.cpu_times()
+        return t.user + t.system
+
+    def move(self, board, player):
+        r0, b0 = self.rows, self.batches
+        s0 = self.server_cpu()
+        p0 = time.process_time()
+        t0 = time.perf_counter()
+        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"))
+        wall = time.perf_counter() - t0
+        rec = {
+            "best": int(res.get("best_move", -1)),
+            "it": res.get("iterations"),
+            "ec": res.get("evaluator_calls"),
+            "rows": self.rows - r0,
+            "nb": self.batches - b0,
+            "stop": res.get("stop_reason"),
+            "v": res.get("value"),
+            "wall_ms": round(wall * 1e3, 3),
+            "srv_cpu_ms": round((self.server_cpu() - s0) * 1e3, 3),
+            "py_cpu_ms": round((time.process_time() - p0) * 1e3, 3),
+        }
+        meta = res.get("meta")
+        if meta:
+            rec["meta"] = meta
+        return rec
+
+    def close(self):
+        try:
+            self.client.stop()
+        except Exception:
+            pass
+
+
+def play(sides, opening, x_black, max_plies=N * N):
+    import numpy as np
+
+    board = np.zeros(N * N, dtype=np.int8)
+    player = 1
+    for m in opening["moves"]:
+        board[m] = player
+        player = -player
+    moves = []
+    winner = 0
+    while len(moves) + len(opening["moves"]) < max_plies:
+        side = "X" if ((player == 1) == x_black) else "Y"
+        rec = sides[side].move(board, player)
+        rec["side"] = side
+        mv = rec["best"]
+        if mv < 0 or mv >= N * N or board[mv] != 0:
+            rec["illegal"] = True
+            moves.append(rec)
+            winner = -player  # illegal move forfeits (recorded, never silently skipped)
+            break
+        board[mv] = player
+        moves.append(rec)
+        if winner_after(board, mv, player):
+            winner = player
+            break
+        if not (board == 0).any():
+            break
+        player = -player
+    if winner == 0:
+        x_score = 0.5
+    else:
+        x_score = 1.0 if ((winner == 1) == x_black) else 0.0
+    return x_score, moves
+
+
+def run_block(block):
+    """One worker task: fixed (model, X arm, Y arm), many (opening, colour) games."""
+    import torch
+
+    torch.set_num_threads(1)
+    model_id, x_spec, y_spec, games = block
+    sides = {"X": Side(x_spec, model_id), "Y": Side(y_spec, model_id)}
+    out = []
+    try:
+        for opening, x_black in games:
+            t0 = time.time()
+            x_score, moves = play(sides, opening, x_black)
+            agg = {}
+            for side in ("X", "Y"):
+                ms = [m for m in moves if m["side"] == side]
+                agg[side] = {
+                    "moves": len(ms),
+                    "ec": sum(int(m["ec"] or 0) for m in ms),
+                    "rows": sum(int(m["rows"]) for m in ms),
+                    "wall_ms": round(sum(m["wall_ms"] for m in ms), 3),
+                    "srv_cpu_ms": round(sum(m["srv_cpu_ms"] for m in ms), 3),
+                    "py_cpu_ms": round(sum(m["py_cpu_ms"] for m in ms), 3),
+                }
+            out.append({
+                "model": model_id,
+                "x": x_spec,
+                "y": y_spec,
+                "x_manifest": sides["X"].manifest_hash,
+                "y_manifest": sides["Y"].manifest_hash,
+                "opening_id": opening["opening_id"],
+                "split": opening["split"],
+                "x_black": bool(x_black),
+                "x_score": x_score,
+                "plies": len(moves),
+                "agg": agg,
+                "moves": moves,
+                "t": round(time.time() - t0, 3),
+            })
+    finally:
+        for s in sides.values():
+            s.close()
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--x", help="X arm spec, e.g. C3L@64")
+    ap.add_argument("--y", help="Y arm spec, e.g. A1@64")
+    ap.add_argument("--models", default="101")
+    ap.add_argument("--split", default="dev", choices=["dev", "confirm", "all"])
+    ap.add_argument("--limit", type=int, default=0, help="max openings (0 = all in split)")
+    ap.add_argument("--offset", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--block", type=int, default=8, help="openings per worker task")
+    ap.add_argument("--out")
+    ap.add_argument("--dump-openings", action="store_true")
+    args = ap.parse_args()
+
+    bank = opening_bank()
+    if args.dump_openings:
+        print(json.dumps({"n": len(bank), "dev": sum(o["split"] == "dev" for o in bank), "openings": bank}))
+        return
+    sel = [o for o in bank if args.split == "all" or o["split"] == args.split]
+    sel = sel[args.offset:]
+    if args.limit:
+        sel = sel[: args.limit]
+    models = [m for m in args.models.split(",") if m]
+    for m in models:
+        got = sha256_file(MODELS[m][0])
+        assert got == MODELS[m][1], (m, got)
+    blocks = []
+    for m in models:
+        for i in range(0, len(sel), args.block):
+            chunk = sel[i: i + args.block]
+            games = [(o, xb) for o in chunk for xb in (True, False)]
+            blocks.append((m, args.x, args.y, games))
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "x": args.x, "y": args.y, "models": models, "split": args.split,
+        "n_openings": len(sel), "first": sel[0]["opening_id"] if sel else None,
+        "argv": sys.argv, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "nn_cache_disabled": os.environ.get("QUARTZ_DISABLE_NN_CACHE"),
+        "binary_sha256": sha256_file(str(ROOT / "target/release/mcts_demo")),
+    }
+    with open(out.with_suffix(".manifest.json"), "w") as f:
+        json.dump(manifest, f, indent=1)
+    n = 0
+    t0 = time.time()
+    ctx = mp.get_context("spawn")
+    with ctx.Pool(args.workers) as pool, open(out, "a") as f:
+        for rows in pool.imap_unordered(run_block, blocks):
+            for r in rows:
+                f.write(json.dumps(r, separators=(",", ":")) + "\n")
+            f.flush()
+            n += len(rows)
+            print(f"[{time.time() - t0:7.1f}s] games={n}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

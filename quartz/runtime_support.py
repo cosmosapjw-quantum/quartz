@@ -194,6 +194,11 @@ SEARCH_MANIFEST_KEYS = (
     "foundry_evaluator_id",
     "foundry_risk_limit",
     "foundry_min_visits",
+    # P2 rebuild (2026-12-01): native metalevel controller switches
+    # (src/mcts/meta.rs). Absent keys leave legacy manifest hashes unchanged.
+    "meta_cert",
+    "meta_kappa",
+    "meta_kappa_min",
 )
 
 SEARCH_RUNTIME_KEYS = tuple(

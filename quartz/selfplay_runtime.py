@@ -65,6 +65,11 @@ _SEARCH_MANIFEST_KEYS = (
     "foundry_evaluator_id",
     "foundry_risk_limit",
     "foundry_min_visits",
+    # P2 rebuild (2026-12-01): native metalevel controller switches
+    # (src/mcts/meta.rs). Absent keys leave legacy manifest hashes unchanged.
+    "meta_cert",
+    "meta_kappa",
+    "meta_kappa_min",
 )
 
 
@@ -3028,6 +3033,22 @@ def rust_search_options(cfg, penalty_mode=None):
         **(
             {"foundry_min_visits": int(cfg["foundry_min_visits"])}
             if cfg.get("foundry_min_visits") is not None
+            else {}
+        ),
+        # P2 rebuild: native metalevel controller (src/mcts/meta.rs).
+        **(
+            {"meta_cert": int(cfg["meta_cert"])}
+            if cfg.get("meta_cert") is not None
+            else {}
+        ),
+        **(
+            {"meta_kappa": float(cfg["meta_kappa"])}
+            if cfg.get("meta_kappa") is not None
+            else {}
+        ),
+        **(
+            {"meta_kappa_min": int(cfg["meta_kappa_min"])}
+            if cfg.get("meta_kappa_min") is not None
             else {}
         ),
     }

@@ -6,6 +6,9 @@ pub mod expand;
 #[cfg(feature = "idea-foundry")]
 pub mod foundry;
 pub mod gvoc;
+/// P2 rebuild (2026-12-01): native metalevel computation control
+/// (exact root certificates + budget lock), consumed by the run loops below.
+pub mod meta;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;
@@ -141,6 +144,9 @@ pub struct MctsConfig {
     /// `None` when no policy is attached.
     pub policy_halt_counts:
         Option<std::sync::Arc<[AtomicU32; crate::mcts::quartz::HALT_REASON_COUNT]>>,
+    /// P2 rebuild: native metalevel control (exact certificates + budget
+    /// lock).  `None` keeps every legacy search path bit-for-bit unchanged.
+    pub meta: Option<meta::MetaConfig>,
 }
 
 // BQ++ Phase 8b: manual Debug impl because the new `search_policy`
@@ -190,6 +196,7 @@ impl std::fmt::Debug for MctsConfig {
                     .as_ref()
                     .map(|_| "<Arc<[AtomicU32; HALT_REASON_COUNT]>>"),
             )
+            .field("meta", &self.meta)
             .finish()
     }
 }
@@ -225,6 +232,7 @@ impl Default for MctsConfig {
             policy_halt_counts: Some(std::sync::Arc::new(std::array::from_fn(|_| {
                 AtomicU32::new(0)
             }))),
+            meta: None,
         }
     }
 }
@@ -357,6 +365,8 @@ pub struct MctsEngine<G: GameState> {
     /// Per-search root selection telemetry. This records the actual selected
     /// root edge on each MCTS iteration, complementing root-snapshot summaries.
     pub selection_telemetry: SelectionTelemetry,
+    /// P2 rebuild: per-search metalevel (lock) telemetry.
+    pub meta_tel: meta::MetaTelemetry,
 }
 
 pub struct AsyncPendingIteration<G: GameState> {
@@ -498,6 +508,18 @@ impl<G: GameState> MctsEngine<G> {
     /// reason surfaces in the per-search controller_summary.extended
     /// telemetry. Without this, KLLUCBStop / PolicyConverged firings
     /// are invisible to the replay aggregator.
+    /// P2 rebuild: metalevel budget-lock check.  `cap` is the largest committed
+    /// root total the calling loop can reach (see `meta` module docs for the
+    /// per-loop bounds).  Returns `true` when the loop must stop.  No-op (and
+    /// no atomic traffic) when `config.meta` is `None`.
+    #[inline]
+    pub fn meta_lock_halt(&self, cap: u32) -> bool {
+        match self.config.meta {
+            Some(ref m) if m.lock_active() => self.meta_tel.check_lock(m, &self.root, cap),
+            _ => false,
+        }
+    }
+
     pub fn policy_halt_check(&self, iteration: u64, elapsed_ms: u64) -> bool {
         let Some(ref policy) = self.config.search_policy else {
             return false;
@@ -605,6 +627,7 @@ impl<G: GameState> MctsEngine<G> {
             quartz_cache: RwLock::new(None),
             quartz_cache_epoch: AtomicU64::new(0),
             selection_telemetry: SelectionTelemetry::new(),
+            meta_tel: meta::MetaTelemetry::default(),
         };
         engine.expand_root();
         engine
@@ -991,6 +1014,7 @@ impl<G: GameState> MctsEngine<G> {
         self.par_ctrl.set_n_threads(1);
         self.par_ctrl.reset_for_search();
         self.selection_telemetry.reset();
+        self.meta_tel.reset();
         let start = Instant::now();
         let mut it = 0u32;
         let qcfg = self.config.quartz.clone();
@@ -1013,6 +1037,9 @@ impl<G: GameState> MctsEngine<G> {
                 // KLLUCBStop firing a PAC certificate before the iter
                 // cap is reached).
                 if self.policy_halt_check(it as u64, 0) {
+                    break;
+                }
+                if self.meta_lock_halt(limit) {
                     break;
                 }
 
@@ -1135,6 +1162,7 @@ impl<G: GameState> MctsEngine<G> {
         self.par_ctrl.set_n_threads(1);
         self.par_ctrl.reset_for_search();
         self.selection_telemetry.reset();
+        self.meta_tel.reset();
         let start = Instant::now();
         let mut it = 0u32;
         let mut scratch = self.make_select_scratch();
@@ -1156,6 +1184,9 @@ impl<G: GameState> MctsEngine<G> {
                 // same config worked only when n_threads > 1 because
                 // run_par_quartz polled the policy while this branch did not.
                 if self.policy_halt_check(it as u64, 0) {
+                    break;
+                }
+                if self.meta_lock_halt(limit) {
                     break;
                 }
                 self.iterate_with_cached_quartz_snapshot(
@@ -1231,6 +1262,9 @@ impl<G: GameState> MctsEngine<G> {
                 break;
             }
             if self.policy_halt_check(it as u64, ms) {
+                break;
+            }
+            if self.meta_lock_halt(ctrl.max_visits) {
                 break;
             }
             self.iterate_with_cached_quartz_snapshot(
@@ -1541,6 +1575,14 @@ impl<G: GameState> MctsEngine<G> {
         self.par_ctrl.set_n_threads(n_threads as u32);
         self.par_ctrl.reset_for_search();
         self.selection_telemetry.reset();
+        self.meta_tel.reset();
+        // P2 rebuild: shared stop flag for the metalevel budget lock.
+        let meta_halted = AtomicBool::new(false);
+        let meta_on = self.config.meta.map_or(false, |m| m.lock_active());
+        // Adaptive loop: every worker checks `should_stop` before starting an
+        // iteration and has at most one iteration in flight, so the committed
+        // root total can exceed `max_visits` by at most `n_threads - 1`.
+        let meta_adaptive_cap = ctrl.max_visits.saturating_add(n_threads as u32 - 1);
 
         let start = Instant::now();
         let check_interval = self.config.quartz.as_ref().map_or(20, |q| q.check_interval);
@@ -1560,6 +1602,7 @@ impl<G: GameState> MctsEngine<G> {
                 for tid in 0..n_threads {
                     let next_visit_ref = &next_visit;
                     let policy_halted_ref = &policy_halted;
+                    let meta_halted_ref = &meta_halted;
                     s.spawn(move |_| {
                         let mut local_it = 0u32;
                         let mut scratch = self.make_select_scratch();
@@ -1572,6 +1615,9 @@ impl<G: GameState> MctsEngine<G> {
                             if has_policy && policy_halted_ref.load(Ordering::Relaxed) {
                                 break;
                             }
+                            if meta_on && meta_halted_ref.load(Ordering::Relaxed) {
+                                break;
+                            }
                             let chunk_start =
                                 next_visit_ref.fetch_add(ticket_chunk, Ordering::Relaxed);
                             if chunk_start >= limit {
@@ -1579,6 +1625,17 @@ impl<G: GameState> MctsEngine<G> {
                             }
                             let chunk_end = chunk_start.saturating_add(ticket_chunk).min(limit);
                             for _ticket in chunk_start..chunk_end {
+                                // Issued tickets count against `limit`, so
+                                // `limit` bounds the committed root total.
+                                if meta_on {
+                                    if meta_halted_ref.load(Ordering::Relaxed) {
+                                        break;
+                                    }
+                                    if self.meta_lock_halt(limit) {
+                                        meta_halted_ref.store(true, Ordering::Relaxed);
+                                        break;
+                                    }
+                                }
                                 self.iterate_with_cached_quartz_snapshot(
                                     &mut scratch,
                                     use_quartz,
@@ -1617,6 +1674,7 @@ impl<G: GameState> MctsEngine<G> {
             rayon::scope(|s| {
                 for tid in 0..n_threads {
                     let policy_halted_ref = &policy_halted;
+                    let meta_halted_ref = &meta_halted;
                     s.spawn(move |_| {
                         let mut local_it = 0u32;
                         let mut scratch = self.make_select_scratch();
@@ -1629,9 +1687,16 @@ impl<G: GameState> MctsEngine<G> {
                             if has_policy && policy_halted_ref.load(Ordering::Relaxed) {
                                 break;
                             }
+                            if meta_on && meta_halted_ref.load(Ordering::Relaxed) {
+                                break;
+                            }
                             let rv = self.root.n_total.load(Ordering::Relaxed);
                             let ms = start.elapsed().as_millis() as u64;
                             if ctrl_ref.should_stop(rv, ms) {
+                                break;
+                            }
+                            if meta_on && self.meta_lock_halt(meta_adaptive_cap) {
+                                meta_halted_ref.store(true, Ordering::Relaxed);
                                 break;
                             }
                             self.iterate_with_cached_quartz_snapshot(

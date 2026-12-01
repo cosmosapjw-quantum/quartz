@@ -121,6 +121,161 @@ pub fn tactical_sentinel<G: GameState>(state: &G) -> TacticalResult {
     }
 }
 
+/// Kind of an exact shallow root certificate (P2 rebuild, 2026-12-01).
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum CertKind {
+    /// Immediate win (1 ply).
+    Win,
+    /// Safe move after which every opponent reply leaves an immediate win
+    /// (3-ply forced win).
+    Win3,
+    /// Unique move that does not allow an immediate opponent win.
+    Block,
+    /// Every legal move allows an immediate opponent win (loss is forced
+    /// against any opponent that plays immediate wins).
+    Lost,
+}
+
+impl CertKind {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            CertKind::Win => "win",
+            CertKind::Win3 => "win3",
+            CertKind::Block => "block",
+            CertKind::Lost => "lost",
+        }
+    }
+}
+
+/// Exact shallow root certificate with cost receipt.
+#[derive(Clone, Debug)]
+pub struct TacticalCertificate<M> {
+    pub mv: M,
+    pub kind: CertKind,
+    /// `is_winning_move` probes spent (CPU cost receipt).
+    pub probes: u64,
+    /// Number of legal moves that do not allow an immediate opponent win.
+    pub safe: usize,
+}
+
+/// Wired extension of [`tactical_sentinel`] consumed by the live engine's
+/// metalevel controller (`crate::mcts::meta`).  Same generic contract (only
+/// `legal_moves` / `apply_move` / `is_terminal` / `is_winning_move`), plus:
+///
+/// * `Lost`: no legal move defuses the opponent's immediate wins.  The move
+///   with the fewest immediate opponent wins is returned so that a fallible
+///   opponent still has to find a win; against any opponent that plays
+///   immediate wins the outcome is the same for every move.
+/// * `Win3` (only when `win3 = true`): a safe move after which *every*
+///   opponent reply leaves us an immediate win.  This is an exact 3-ply
+///   minimax proof over terminal semantics; it is a separate switch so the
+///   shallow-proof contribution can be ablated from pure computation control.
+///
+/// Precedence: `Win` (first legal winning move, identical to the engine's
+/// `root_forced_win` choice) > `Win3` > `Block` > `Lost`.  Returns `None`
+/// when the decision is not settled exactly and NN search is required.
+pub fn tactical_certificate<G: GameState>(
+    state: &G,
+    win3: bool,
+) -> Option<TacticalCertificate<G::Move>> {
+    if state.is_terminal() {
+        return None;
+    }
+    let legal = state.legal_moves();
+    if legal.is_empty() {
+        return None;
+    }
+    let mut probes = 0u64;
+    for &mv in &legal {
+        probes += 1;
+        if state.is_winning_move(mv) {
+            return Some(TacticalCertificate {
+                mv,
+                kind: CertKind::Win,
+                probes,
+                safe: legal.len(),
+            });
+        }
+    }
+    let mut safe: Vec<G::Move> = Vec::with_capacity(legal.len());
+    let mut least_bad: Option<(usize, G::Move)> = None;
+    for &mv in &legal {
+        let next = state.apply_move(mv);
+        if next.is_terminal() {
+            // Non-winning terminal (draw): the opponent has no reply.
+            safe.push(mv);
+            continue;
+        }
+        let mut opp_wins = 0usize;
+        for opp_mv in next.legal_moves() {
+            probes += 1;
+            if next.is_winning_move(opp_mv) {
+                opp_wins += 1;
+            }
+        }
+        if opp_wins == 0 {
+            safe.push(mv);
+        } else if least_bad.map_or(true, |(k, _)| opp_wins < k) {
+            least_bad = Some((opp_wins, mv));
+        }
+    }
+    if safe.is_empty() {
+        return least_bad.map(|(_, mv)| TacticalCertificate {
+            mv,
+            kind: CertKind::Lost,
+            probes,
+            safe: 0,
+        });
+    }
+    if win3 {
+        for &mv in &safe {
+            let next = state.apply_move(mv);
+            if next.is_terminal() {
+                continue;
+            }
+            let replies = next.legal_moves();
+            let mut all_win = !replies.is_empty();
+            for &reply in &replies {
+                let after = next.apply_move(reply);
+                if after.is_terminal() {
+                    // `mv` is safe, so this terminal is a draw: no forced win.
+                    all_win = false;
+                    break;
+                }
+                let mut found = false;
+                for win_mv in after.legal_moves() {
+                    probes += 1;
+                    if after.is_winning_move(win_mv) {
+                        found = true;
+                        break;
+                    }
+                }
+                if !found {
+                    all_win = false;
+                    break;
+                }
+            }
+            if all_win {
+                return Some(TacticalCertificate {
+                    mv,
+                    kind: CertKind::Win3,
+                    probes,
+                    safe: safe.len(),
+                });
+            }
+        }
+    }
+    if safe.len() == 1 {
+        return Some(TacticalCertificate {
+            mv: safe[0],
+            kind: CertKind::Block,
+            probes,
+            safe: 1,
+        });
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

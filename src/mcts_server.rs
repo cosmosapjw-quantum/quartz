@@ -699,6 +699,9 @@ fn decode_arena_eval_request_payload(payload: &[u8]) -> Result<ArenaEvalFrameReq
                 foundry_evaluator_id: None,
                 foundry_risk_limit: None,
                 foundry_min_visits: None,
+                meta_cert: None,
+                meta_kappa: None,
+                meta_kappa_min: None,
             },
             n_threads: cap_search_threads(n_threads.max(1) as usize),
             batch_size: (batch_size as usize).max(1),
@@ -988,6 +991,11 @@ struct SearchOverrides {
     foundry_evaluator_id: Option<String>,
     foundry_risk_limit: Option<f32>,
     foundry_min_visits: Option<u32>,
+    /// P2 rebuild: metalevel switches (`crate::mcts::meta::META_*` bit flags),
+    /// relaxed-lock factor and its minimum root total.
+    meta_cert: Option<u32>,
+    meta_kappa: Option<f32>,
+    meta_kappa_min: Option<u32>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1097,6 +1105,9 @@ fn parse_search_overrides(line: &str) -> SearchOverrides {
         foundry_evaluator_id: jstr(line, "foundry_evaluator_id").map(str::to_string),
         foundry_risk_limit: jfloat(line, "foundry_risk_limit").map(|value| value as f32),
         foundry_min_visits: jint(line, "foundry_min_visits").map(|value| value.max(1) as u32),
+        meta_cert: jint(line, "meta_cert").map(|v| v.max(0) as u32).filter(|v| *v != 0),
+        meta_kappa: jfloat(line, "meta_kappa").map(|v| v as f32),
+        meta_kappa_min: jint(line, "meta_kappa_min").map(|v| v.max(0) as u32),
     }
 }
 
@@ -1824,7 +1835,101 @@ fn apply_search_overrides(mut cfg: MctsConfig, ov: &SearchOverrides) -> MctsConf
             }
         }
     }
+    if let Some(flags) = ov.meta_cert {
+        cfg.meta = Some(crate::mcts::meta::MetaConfig::from_flags(
+            flags,
+            ov.meta_kappa.unwrap_or(1.0),
+            ov.meta_kappa_min.unwrap_or(0),
+        ));
+    }
     cfg
+}
+
+/// P2 rebuild: exact shallow root certificate for a search request.  Returns
+/// the certificate (if any) and its CPU cost in nanoseconds.  Computed before
+/// the engine exists, so a certified decision spends zero NN evaluations.
+fn meta_root_certificate<G: GameState>(
+    state: &G,
+    cfg: &MctsConfig,
+) -> (Option<crate::mcts::meta::TacticalCertificate<G::Move>>, u64) {
+    match cfg.meta {
+        Some(m) if m.forced() || m.shadow() => {
+            let t0 = std::time::Instant::now();
+            // Shadow mode always evaluates Win3 so its headroom is measured.
+            let cert = crate::mcts::meta::tactical_certificate(state, m.win3() || m.shadow());
+            (cert, t0.elapsed().as_nanos() as u64)
+        }
+        _ => (None, 0),
+    }
+}
+
+fn meta_cert_json<G: GameState>(
+    state: &G,
+    cert: &crate::mcts::meta::TacticalCertificate<G::Move>,
+    cert_ns: u64,
+) -> serde_json::Value {
+    serde_json::json!({
+        "kind": cert.kind.as_str(),
+        "move": state.move_to_idx(cert.mv),
+        "probes": cert.probes,
+        "safe_moves": cert.safe,
+        "cpu_ns": cert_ns,
+    })
+}
+
+/// Whether the certificate is acted on (non-shadow, and Win3 only if enabled).
+fn meta_cert_acts<M>(cfg: &MctsConfig, cert: &crate::mcts::meta::TacticalCertificate<M>) -> bool {
+    match cfg.meta {
+        Some(m) if m.forced() => {
+            cert.kind != crate::mcts::meta::CertKind::Win3 || m.win3()
+        }
+        _ => false,
+    }
+}
+
+/// Reply for a certified decision: no engine, no NN evaluation.
+fn meta_cert_reply<G: GameState>(
+    state: &G,
+    cfg: &MctsConfig,
+    cert: &crate::mcts::meta::TacticalCertificate<G::Move>,
+    cert_ns: u64,
+    profile: SearchProfile,
+    iters: u32,
+) -> serde_json::Value {
+    let idx = state.move_to_idx(cert.mv);
+    let value = match cert.kind {
+        crate::mcts::meta::CertKind::Win | crate::mcts::meta::CertKind::Win3 => 1.0,
+        crate::mcts::meta::CertKind::Lost => -1.0,
+        crate::mcts::meta::CertKind::Block => 0.0,
+    };
+    let mut result = serde_json::json!({
+        "best_move": idx,
+        "policy": [[idx, 1.0]],
+        "p_flip": 0.0,
+        "value": value,
+        "sigma_q": 0.0,
+        "hbar_eff": 0.0,
+        "stop_reason": format!("MetaCert({})", cert.kind.as_str()),
+        "iterations": 0,
+        "requested_threads": 0,
+        "effective_threads": 0,
+        "n_threads": 0,
+        "evaluator_calls": 0,
+        "meta": {
+            "flags": cfg.meta.map(|m| m.flags).unwrap_or(0),
+            "certificate": meta_cert_json(state, cert, cert_ns),
+            "acted": true,
+        },
+    });
+    attach_search_metadata(
+        &mut result,
+        profile,
+        iters,
+        0,
+        "meta_certificate",
+        cfg.quartz.as_ref(),
+    );
+    result
 }
 
 /// Run one self-play game with tree reuse via advance_root().
@@ -2852,7 +2957,27 @@ fn build_result_value<G: GameState>(
         "halt_reason_count": outcome.halt_reason_count.to_vec(),
         "search_policy_telemetry": engine.policy_telemetry_snapshot(),
         "evaluator_calls": engine.evaluator_call_count(),
+        "meta": meta_search_json(engine),
     })
+}
+
+/// P2 rebuild: per-search metalevel lock telemetry (`null` when meta is off).
+fn meta_search_json<G: GameState>(engine: &MctsEngine<G>) -> serde_json::Value {
+    match engine.config.meta {
+        None => serde_json::Value::Null,
+        Some(m) => {
+            let (exact, relaxed, stopped) = engine.meta_tel.snapshot();
+            serde_json::json!({
+                "flags": m.flags,
+                "kappa": m.kappa,
+                "kappa_min_visits": m.kappa_min_visits,
+                "first_exact_lock": exact,
+                "first_kappa_lock": relaxed,
+                "lock_stopped": stopped,
+                "acted": false,
+            })
+        }
+    }
 }
 
 struct SearchExecutionOutcome {
@@ -5166,7 +5291,6 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
                 vec![0i64; 49]
             };
             let state = Gomoku::from_board_12(7, 4, &board_12, player_12);
-            let eval = make_eval!(Gomoku);
             let cfg = apply_search_profile(
                 apply_search_overrides(
                     MctsConfig::evaluation(2.0).with_quartz(QuartzConfig {
@@ -5178,17 +5302,33 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
                 ),
                 search_profile,
             );
+            // P2 rebuild: exact root certificate before any NN evaluation.
+            let (cert, cert_ns) = meta_root_certificate(&state, &cfg);
+            if let Some(ref c) = cert {
+                if meta_cert_acts(&cfg, c) {
+                    return SearchCommandReply::Search(SearchResponsePayload::Single {
+                        result: meta_cert_reply(&state, &cfg, c, cert_ns, search_profile, iters),
+                    });
+                }
+            }
+            let shadow_cert = cert.as_ref().map(|c| meta_cert_json(&state, c, cert_ns));
+            let eval = make_eval!(Gomoku);
             let engine = MctsEngine::new(state, eval, cfg);
-            SearchCommandReply::Search(SearchResponsePayload::Single {
-                result: run_and_extract(
-                    &engine,
-                    thread_spec,
-                    49,
-                    iters,
-                    engine.config.quartz.clone(),
-                    search_profile,
-                ),
-            })
+            let mut result = run_and_extract(
+                &engine,
+                thread_spec,
+                49,
+                iters,
+                engine.config.quartz.clone(),
+                search_profile,
+            );
+            if let (Some(sc), Some(meta)) = (
+                shadow_cert,
+                result.get_mut("meta").and_then(|v| v.as_object_mut()),
+            ) {
+                meta.insert("shadow_certificate".to_string(), sc);
+            }
+            SearchCommandReply::Search(SearchResponsePayload::Single { result })
         }
         _ if parse_gomoku15_variant(game).is_some() => {
             let board_raw = jarr(line, "board");
