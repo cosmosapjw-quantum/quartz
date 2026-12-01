@@ -72,7 +72,7 @@ def check():
    assert l<=v<=u and x.queries<=64
    assert (p==0)==(l==u==1) and (m==0)==(l==u==-1)
    ct["partition_checks"]+=1;ct["exact"]+=l==u
-   traces.append(x.trace)
+   traces.append(x.trace.copy())
    x.run(-g,16);ll,uu=x.result();assert l<=ll<=v<=uu<=u
    ct["switch_checks"]+=1
   if traces[0]!=traces[2]:
