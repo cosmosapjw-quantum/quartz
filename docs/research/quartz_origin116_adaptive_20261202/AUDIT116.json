@@ -1,0 +1,63 @@
+{
+  "causal": {
+    "causaldev": {
+      "focus_visits": 56,
+      "root_requests": 180,
+      "root_rows": 1552,
+      "tail_moves": 641,
+      "tail_rows": 1067,
+      "tails": 87
+    },
+    "causaltest": {
+      "focus_visits": 30,
+      "native_C": 12,
+      "native_F": 2,
+      "native_P": 10,
+      "root_requests": 144,
+      "root_rows": 996,
+      "tail_moves": 374,
+      "tail_rows": 546,
+      "tails": 55
+    }
+  },
+  "counts": {
+    "exact_independent": 117,
+    "forced": 186,
+    "games": 160,
+    "pre_root_cert": 699,
+    "receipts": 1325,
+    "requests": 2024,
+    "rows": 12499,
+    "steps": 34112
+  },
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPTREG116": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.00s",
+      ""
+    ],
+    "CAUSALREG116": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.00s",
+      ""
+    ],
+    "METAREG116": [
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 661 filtered out; finished in 0.16s",
+      ""
+    ],
+    "PROOFREG116": [
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 667 filtered out; finished in 0.04s",
+      ""
+    ],
+    "REINVESTREG116": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.00s",
+      ""
+    ],
+    "SELECTREG116": [
+      "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 657 filtered out; finished in 0.00s",
+      ""
+    ]
+  },
+  "scope": "orthogonal raw replay, same-context reference, no full CI or external subagent",
+  "source_unchanged": true,
+  "theory_rechecked": true
+}
