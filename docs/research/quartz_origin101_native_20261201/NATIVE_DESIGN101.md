@@ -52,3 +52,11 @@ After implementation, release build the main binary; run focused readout101 test
 Timing belongs to the parent's C08 paired schedule but NativeResident exposes cpu_ns/wall_ns/request_bytes/wire_bytes with process clock. Model load cold-start is measured separately or warmed identically; never compare Python full/audited vs native compact without naming that full-path change.
 
 Status: design/read-only source mapping complete; no production code or scientific result changed. Next event: parent C05 authorization, then complete implementation and one direct verification pass, followed by parent-owned C09 independent review.
+
+## Additional read-only census and split guard contract
+
+The second census counted exactly211active candidate actor occurrences and472proof-bypass occurrences,683total;253unique(seed,history) contexts are76active+177proof-bypass. These are different counting units. Requested parity covers all683occurrences, reusing deterministic per-policy/context outputs where identical, plus all253unique contexts on all3readout arms if runtime remains modest. No historical replay increases strength sample size.
+
+Parent accepted optional split-guard implementation for C05. Add `guard_delta: Option<f64>` to both Rapfi and generic Resident100Req (finite in[0,1]); omitted means the effective readout delta, including Rapfi cell_deltas. Preserve public resident_pair100 as an old-semantics wrapper and add resident_pair101 with explicit guard_delta; only call the new path for an explicitly supplied option. Existing `intervals` remain computed from readout delta. New opt-in receipts add `guard_delta`, `guard_intervals`, and a policy description, including inactive Rapfi receipts where applicable. Compute skipped from guard intervals. If skipped choose incumbent with no forced visit; otherwise force the same2+2 visits and compute values with readout delta. No global-discount safety claim is made when guard_delta differs. New verifiers must validate this conditional policy explicitly; frozen verify100.py is untouched.
+
+Extended native source ownership, after C05 only: src/mcts/four_axis.rs; src/mcts_server/rapfi_k36.rs; src/bin/quartz_multigame_decomp.rs. Combined with k47_nn.rs and newreadout101.rs this is five source files. Multigame agent owns all adapter and independent verifier changes; native worker does not edit those files.

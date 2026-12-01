@@ -1,0 +1,182 @@
+{
+  "by_lane": {
+    "chess": {
+      "contexts": 160,
+      "guard1": 10,
+      "guard1_only": 9,
+      "guard50": 1,
+      "half_paid_but_pooled_guard_skips": 9,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 0,
+      "observed_calls_avoided_vs_half_at_same_state": 21,
+      "paid_observed": 159,
+      "same_stats_readout_difference": 0
+    },
+    "go5": {
+      "contexts": 49,
+      "guard1": 8,
+      "guard1_only": 7,
+      "guard50": 1,
+      "half_paid_but_pooled_guard_skips": 5,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 3,
+      "observed_calls_avoided_vs_half_at_same_state": 18,
+      "paid_observed": 46,
+      "same_stats_readout_difference": 3
+    },
+    "go9": {
+      "contexts": 70,
+      "guard1": 6,
+      "guard1_only": 6,
+      "guard50": 0,
+      "half_paid_but_pooled_guard_skips": 6,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 0,
+      "observed_calls_avoided_vs_half_at_same_state": 24,
+      "paid_observed": 70,
+      "same_stats_readout_difference": 0
+    },
+    "hex7_mohex": {
+      "contexts": 11,
+      "guard1": 1,
+      "guard1_only": 1,
+      "guard50": 0,
+      "half_paid_but_pooled_guard_skips": 1,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 0,
+      "observed_calls_avoided_vs_half_at_same_state": 4,
+      "paid_observed": 11,
+      "same_stats_readout_difference": 0
+    },
+    "hex7_rollout": {
+      "contexts": 10,
+      "guard1": 2,
+      "guard1_only": 2,
+      "guard50": 0,
+      "half_paid_but_pooled_guard_skips": 2,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 1,
+      "observed_calls_avoided_vs_half_at_same_state": 8,
+      "paid_observed": 10,
+      "same_stats_readout_difference": 1
+    },
+    "hex_mohex": {
+      "contexts": 23,
+      "guard1": 2,
+      "guard1_only": 2,
+      "guard50": 0,
+      "half_paid_but_pooled_guard_skips": 2,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 2,
+      "observed_calls_avoided_vs_half_at_same_state": 8,
+      "paid_observed": 23,
+      "same_stats_readout_difference": 2
+    },
+    "hex_rollout": {
+      "contexts": 20,
+      "guard1": 1,
+      "guard1_only": 1,
+      "guard50": 0,
+      "half_paid_but_pooled_guard_skips": 1,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 2,
+      "observed_calls_avoided_vs_half_at_same_state": 4,
+      "paid_observed": 20,
+      "same_stats_readout_difference": 2
+    },
+    "rapfi": {
+      "contexts": 209,
+      "guard1": 30,
+      "guard1_only": 24,
+      "guard50": 6,
+      "half_paid_but_pooled_guard_skips": 22,
+      "half_readout_differs_in_pooled_certified_state": 0,
+      "hybrid_vs_pooled_recommendation_difference": 11,
+      "observed_calls_avoided_vs_half_at_same_state": 86,
+      "paid_observed": 201,
+      "same_stats_readout_difference": 11
+    }
+  },
+  "constructive_lemma": "For |w|<=n,k>0 and fixed monotone clamps, L_delta nondecreasing and U_delta nonincreasing; guard eligibility nondecreasing in delta.",
+  "counts": {
+    "raw_receipts": 1581
+  },
+  "elapsed_s": 2.0644603989785537,
+  "historical_runtime": {
+    "chess": {
+      "calls": 54695,
+      "cpu_ns": 137595459597,
+      "games": 44,
+      "moves": 2084,
+      "wall_ns": 178799409680
+    },
+    "go5": {
+      "calls": 16122,
+      "cpu_ns": 105488688497,
+      "games": 44,
+      "moves": 545,
+      "wall_ns": 109979756062
+    },
+    "go9": {
+      "calls": 28184,
+      "cpu_ns": 255930509426,
+      "games": 22,
+      "moves": 857,
+      "wall_ns": 261679587996
+    },
+    "hex7_mohex": {
+      "calls": 3280,
+      "cpu_ns": 17763978803,
+      "games": 22,
+      "moves": 121,
+      "wall_ns": 26754425736
+    },
+    "hex7_rollout": {
+      "calls": 3554,
+      "cpu_ns": 2841502143,
+      "games": 22,
+      "moves": 123,
+      "wall_ns": 2880838368
+    },
+    "hex_mohex": {
+      "calls": 8382,
+      "cpu_ns": 21243929016,
+      "games": 44,
+      "moves": 305,
+      "wall_ns": 27699656778
+    },
+    "hex_rollout": {
+      "calls": 6836,
+      "cpu_ns": 5193887286,
+      "games": 44,
+      "moves": 254,
+      "wall_ns": 5330969327
+    },
+    "rapfi": {
+      "calls": 180812,
+      "cpu_ns": 58163416762,
+      "games": 132,
+      "moves": 2739,
+      "wall_ns": 61177501626
+    }
+  },
+  "proposed_mutation": "GUARD1_READ50: if fixed pooled guard certifies b, stop with b; otherwise identical two+two forced backups and delta=.5 readout.",
+  "rows": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/multi101/retention_rows101.jsonl",
+  "rows_sha256": "061cf5326bb74faab8a861890d3d69156b3c1b57685806005c3956742b47ea3e",
+  "schema": "retention_diag101_v1",
+  "scope": "Same-context sufficient-statistic replay, zero new engine calls. Policy combines pooled guard with half readout; no claim that skipped half readout is invariant. Retrospective diagnostic, not new strength evidence.",
+  "script_sha256": "c0d8de4d5b6eaa0097bd8f49aeed2656cac5c58e028dfc169a97137dd455ebb2",
+  "source_sha256": {
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_chess.jsonl.gz": "34dc125b5bd6db0388f025ed4bf0b24bd7054bdf5f97ca7546fd38139f80f9c5",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_go5.jsonl.gz": "11ea04feadcc13431a73e46ca9c8567e0479e459d338dedfb73a8eb11b81f1f1",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_go9.jsonl.gz": "7febd6cf27f155bf05436a0bfa259fbd2e3ee2ee66f2f15e2d59302c54bb8346",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex7_mohex.jsonl.gz": "160f5ab9b7faec2a3b87a0341122cbb0ed0068239efec07ff9f02450123c11f9",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex7_rollout.jsonl.gz": "0a8c79bff2c13ebbb004debed2dfe975eac17e51f01e9f02fb8c9c031635e8b3",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex_mohex.jsonl.gz": "4bf50b639e348348c628174e97ea2d39c231d07f00126e03468022af7085f5fa",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/MULTI100_hex_rollout.jsonl.gz": "1819ffb37e393929f8806e1fd5584dbc92f0749d80c27a54ecae89380140e737",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_0.jsonl.gz": "dcf51b86eaa890cc57fc1e79b59d56e2eefd0ccd7d16093fc2f7857d7705f563",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/RAPFI100_1.jsonl.gz": "29defbc852f3b830e21c04145f1bc22e3a10a8682cbafe97eb2e3bfcc0af40ee"
+  },
+  "status": "PASS",
+  "unique_contexts": 552
+}
