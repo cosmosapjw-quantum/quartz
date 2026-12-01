@@ -1,0 +1,2 @@
+# R06
+Check terminal sign, reward counted once, same reference continuation not SKIP tail, same state/seed, conditional exposure not future payoff, no implicit independence of leaves. PDL requires full new occupancy and true advantage; finite empirical kernel model uncertainty not population error. Censor bound uses truncated cost; no assumption on unseen tail. Opponent work reported separately. Native subagent unavailable; independent Fraction check and Wolfram identity, not independent reviewer.
