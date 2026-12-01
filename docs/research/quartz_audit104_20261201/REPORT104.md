@@ -61,7 +61,7 @@ PAID_PRIOR의 primary 120경기 자기 호출 합계는 73회다. 같은 수순�
 
 ### 평가 노출 부족 — implementation/data verified
 
-Primary PAID 120경기 중 59경기는 자기 evaluator 호출이 0이고, 20 family 중 8개는 여섯 체크포인트×역할 조건에서 모두 0이다. Early는 72경기 중 14개, mid는 48경기 중 45개가 zero-call이다. 이 표본은 현재 정보 구매의 차이를 많이 발생시키지 않는다. 기존 표본을 사후 제거하지 않고, 다음에는 대표 평가와 unresolved tactical diagnostic panel을 별도로 사전 정의해야 한다.
+Primary PAID 120경기 중 59경기는 자기 evaluator 호출이 0이고, 20 family 중 8개는 세 체크포인트와 양 역할의 여섯 조건에서 모두 0이다. Early는 72경기 중 14개, mid는 48경기 중 45개가 zero-call이다. 이 표본은 현재 정보 구매의 차이를 많이 발생시키지 않는다. 기존 표본을 사후 제거하지 않고, 다음에는 대표 평가와 unresolved tactical diagnostic panel을 별도로 사전 정의해야 한다.
 
 ## 4. 관측 부족과 모델 부족을 구분한 결과
 

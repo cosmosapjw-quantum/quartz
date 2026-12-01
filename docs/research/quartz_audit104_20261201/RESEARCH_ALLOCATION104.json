@@ -1,0 +1,76 @@
+{
+  "schema": "quartz_audit104_research_allocation_v1",
+  "authority": "User-requested audit and research-plan reformulation; planning decisions, not new strength evidence",
+  "source_revision": "b5ee773ab90f71bdb8c023a5384a186d46048143",
+  "strength_credit": 0,
+  "strength_weights_file": "MATHHARNESS103_FROZEN.json",
+  "strength_weights_sha256": "eb7e2fcc28302f2e26c7dec86ea2f42ba088f7d071711b12d9f595ff3f70f059",
+  "preserve_incumbent": "PAID_PRIOR",
+  "same_evaluator_required": true,
+  "same_free_comparator_required": true,
+  "primary_research_order": [
+    "resolve_reference_protocol",
+    "observation_channel_discrimination",
+    "estimator_discrimination",
+    "candidate_set_discrimination",
+    "fresh_confirmation_and_original_P2"
+  ],
+  "pilot": {
+    "historical_context_cap": 96,
+    "maximum_contexts_per_canonical_family": 1,
+    "checkpoints": [41, 101, 211],
+    "selection": "canonical-family hash order, seed/ply stratification using pre-query features only; report any unmet quota",
+    "pair": "same parent b and highest-prior rival r as Origin103",
+    "channels": ["first_return", "opponent_reply", "joint"],
+    "extra_physical_evaluations_per_context_cap": 4,
+    "common_parent_root_evaluation_cap": 1,
+    "reply_policy": "one legal proof-safe opponent reply per child, selected deterministically from that same child's frozen evaluator prior; tie by action ID",
+    "cost_includes": ["all unique evaluated nodes", "cache misses", "controller CPU", "wall time"],
+    "implementation_status": "new opponent-reply native endpoint not implemented in this audit",
+    "strength_status": "development diagnostics only; reuse locked continuations, not new strength evidence"
+  },
+  "estimator_control": {
+    "registered": "Origin103 linear mean/global covariance",
+    "alternatives": ["train-family standardized shrinkage", "one prespecified low-complexity interaction estimator"],
+    "validation": "nested canonical-family folds; fixed free-choice baseline for channel contrasts; no test-family scale selection",
+    "primary_metrics": ["net utility relative to best free action", "decision regret", "calibration near action boundary", "actual incremental cost"],
+    "secondary_metrics": ["MSE", "conditional mutual information", "resolved variance"]
+  },
+  "candidate_control": {
+    "run_after": "observation/estimator discrimination",
+    "change_one_axis": "keep the chosen channel and estimator fixed while replacing rival selection",
+    "proposal": "highest-prior rival versus one deterministic tactical rival"
+  },
+  "archive_mutations": {
+    "proposal_slots": 64,
+    "minimum_per_retained_gene": 1,
+    "remaining_allocation": "Hamilton largest-remainder apportionment of unchanged positive historical masses",
+    "physical_compute_budget": "not implied by proposal count; each accepted proposal needs the same separately frozen experiment cap",
+    "mode": "single-component mutations only after parent compatibility and observation contract are specified"
+  },
+  "external": {
+    "operators": ["SEQ100", "SEQ50"],
+    "parent_selection": "lane specific; D100 and H50 compared separately",
+    "diagnostic_priority": ["rapfi", "go9", "hex7_mohex"],
+    "remaining_lanes": ["chess", "go5", "hex_mohex", "hex7_rollout", "hex_rollout"],
+    "budgets": ["equal declared cap", "actual physical-evaluation matched"],
+    "chess_censoring": "retain unresolved outcomes as intervals; no draw imputation",
+    "strength_claim": "trajectory-preserving completion savings alone do not establish stronger play"
+  },
+  "confirmation": {
+    "reference_population": "fresh frozen opening distribution with fixed baseline/evaluator/utility/budget; historical sentinel reuse has zero independent credit",
+    "diagnostic_population": "separate preregistered unresolved tactical stratum; never silently pooled into representative strength",
+    "original_P2": "Gomoku7 short-budget A1_legacy_base / legacy_quartz, >=30% nn_evals_per_move reduction plus noninferiority under effective-budget normalization",
+    "noninferiority_margin": null,
+    "effective_budget_matching_contract": null,
+    "unresolved_gate_action": "resolve and freeze these fields before any confirmatory outcomes; audit itself is complete",
+    "uncertainty": "family-cluster inference, leave-one-family-out influence, and signed model sensitivity with support for unseen harms; correlated checkpoints and contrasts are not independent replicates",
+    "promotion": "independent confirmation against same free comparator and original P2; no single-family-only promotion"
+  },
+  "classification": {
+    "bottleneck": "a one-axis intervention has a simultaneous lower gain bound exceeding a preregistered practical threshold",
+    "local_operational_convergence": "all simultaneous upper gain bounds in the declared finite intervention set are below that threshold",
+    "otherwise": "unresolved; do not turn limited power into futility",
+    "practical_threshold": null
+  }
+}
