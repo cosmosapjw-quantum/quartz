@@ -64,7 +64,7 @@ The task listed hypotheses A-J.  The discriminating evidence obtained here:
    confirms the opponent won on the next ply in 115 of 118 sampled block
    positions (`scripts/p2/audit_blocks.py`).  38% of A1's NN evaluations are
    spent in certified positions; the exact budget lock would save only 2.6%
-   of visits because visits are nearly uniform.
+   of visits (0.9% of NN evaluations) because visits are nearly uniform.
 3. Hypotheses A and I (headroom / restrictive action space) are supported:
    the Origin controllers chose between buying or skipping more NN
    computation after a paid root readout; with a near-uniform evaluator that
@@ -84,7 +84,9 @@ The task listed hypotheses A-J.  The discriminating evidence obtained here:
    intelligence (development data, `RESULTS.md` sections 4-5).**  A
    controller that spends 4.9% of A1's NN evaluations (`C3@1`: exact probes,
    then a single root search step) scores 0.951 [0.936, 0.965] against
-   `A1@64`; halving A1's own budget is non-inferior on the pooled bank.
+   `A1@64`; halving or quartering A1's own budget is non-inferior on the
+   pooled bank (A1@32 0.484, A1@16 0.513), the latter only because
+   checkpoints 41 and 101 move in opposite directions.
    On this evaluator NN search beyond the prior is worth little and exact
    2-3-ply tactics decide games, so a metacontroller confined to stopping or
    re-allocating NN search inside A1 (the action space of every earlier
@@ -98,6 +100,22 @@ The task listed hypotheses A-J.  The discriminating evidence obtained here:
    history; Origin Python engines used a t=0-only encoding.  Harmless for the
    near-uniform NN7 bank (item 1) but a train/inference mismatch for any
    competent checkpoint.
+
+Summary of the task's competing hypotheses A-J against the evidence of
+this rebuild (numbers in `RESULTS.md`):
+
+| Hypothesis | Verdict | Discriminating evidence |
+|---|---|---|
+| A. too little oracle headroom in the candidate computations | Supported for stop/buy-more-NN actions; refuted for exact-proof actions | lock headroom 0.9% of NN calls (NN7, A1 configuration); certificates cover 39% of A1's NN calls |
+| B. enough headroom, poor value estimation/selection | Not the binding cause on NN7 | the exact lock has no estimation error and still saves about 1%; the oracle bound itself is small |
+| C. weak link between the VOC proxy and play/economy | Supported on NN7 | NN priors uniform on tactics; outcomes decided by 2-3-ply blunders |
+| D. computation bought too late (paid prefix) | Supported | the pre-search certificate gate saves 31% with EXIT1, the in-search lock 7% |
+| E. probability model ignores nonstationarity/correlation | Not tested (the controllers here are exact, model-free) | — |
+| F. independent-unit count and variance dominate | Supported | foundry 960 games = 320 distinct games on 16 openings; NI not supported once replicates are collapsed |
+| G. structural limits of research implementations | Supported | Origin controllers ran in research-only servers, never in gomoku7 `search_nn`; here they run in the production loops |
+| H. process overhead | Supported | 2,841 stage commits without an NN7 P2 run |
+| I. action space too restrictive | Supported | changing the computation action (proof instead of NN search) produced the effect |
+| J. cheaper fixed MCTS is as good | Supported on NN7 (pooled), refuted with EXIT1 | A1@32 vs A1@64: 0.479 (lb95 0.455) on the confirm split at 0.539 cost, through opposite per-checkpoint effects (41: 0.586, 101: 0.371); with EXIT1 0.430 |
 
 ## 4. Environment facts (2026-12-01)
 

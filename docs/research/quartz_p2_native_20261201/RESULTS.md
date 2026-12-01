@@ -22,6 +22,26 @@ games; "ub95" its one-sided 95% upper bound; "lb95" the one-sided 95% lower
 bound of X's score.  Elo differences are the logistic transform of the score
 and its interval.
 
+## At a glance
+
+* Pre-registered P2 test on the confirm split (`C3L@64` vs `A1@64`, 1,254
+  games, locked NN7 bank): NN evaluations 0.681 of A1's (ub95 0.687 <=
+  0.70), score 0.931 (lb95 0.919 > 0.45).  **P2 literal achieved.**
+* The NN7 evaluator is uninformative on tactics, so on this bank NN search
+  has little decision value: `C3@1` (4.9% of A1's NN cost) scores 0.951 and
+  budget cuts of A1 itself are non-inferior on the pooled bank (confirm S2:
+  `A1@32` 0.479, lb95 0.455, at 0.539 of the cost).  The
+  benchmark rewards replacing NN search by exact computation; it cannot
+  show better allocation of NN search.
+* With a tactically literate evaluator (EXIT1, exploratory): a budget cut
+  loses (`A1@32` 0.430), the certificate controller saves 31% at equal
+  strength (0.490, lb95 0.468; cost ub95 0.701).
+* The exact lock is decision-preserving (80/80 identical serial games) and
+  saves 22% serially, about 1% in A1's virtual-loss configuration (7% with
+  EXIT1).
+* Foundry 960-game factorial: 320 distinct games; its non-inferiority claim
+  does not survive the opening-level analysis.
+
 ## 1. Benchmark integrity
 
 | Check | Result | Status |
@@ -246,17 +266,48 @@ Secondary comparisons (descriptive; they do not enter the verdict), same
 | ID | Comparison | score [95% CI] | lb95 | ratio [95% CI] | ub95 | restarts |
 |---|---|---|---|---|---|---|
 | S1-null | SH@64 vs A1@64 | 0.507 [0.480, 0.533] | 0.484 | 0.998 [0.993, 1.004] | 1.003 | 4 |
-S2_ROW
+| S2-cheap-fixed | A1@32 vs A1@64 | 0.479 [0.450, 0.510] | 0.455 | 0.539 [0.536, 0.542] | 0.541 | 2 |
 S3_ROW
 
 S1 puts the null where it belongs (per checkpoint 0.510 / 0.522 / 0.490 for
-41 / 101 / 211); the development value 0.465 was chance.  S2_READING
+41 / 101 / 211); the development value 0.465 was chance.  S2 replicates hypothesis J on
+independent openings: halving A1's budget is non-inferior on the pooled bank
+(lb95 0.455 > 0.45) with a 46% saving, so the literal P2 criterion is also
+met by a plain budget cut, without any metacontroller.  It holds only in the
+pool: per checkpoint the half budget scores 0.586 [0.541, 0.632] (41), 0.371
+[0.321, 0.419] (101) and 0.481 [0.435, 0.526] (211), the same opposite
+effects as on the development split.  The certificate controller, by
+contrast, wins against every checkpoint (0.902-0.950).
 
 Same-position counterfactual on the confirm split (S1's shadow records,
 8,744 A1 searches): C3L would spend 0.607 [0.594, 0.619] of A1's NN
 evaluations on A1's own positions (C3 0.609, L 0.992); certified decisions:
 Win3 2,444, Win 636, Block 475, Lost 153, holding 220,155 of A1's 562,515
 NN evaluations (39%).
+
+## 7. Mutation M1: decided-leaf certificates inside the tree
+
+Development split, 636 games per row; both arms of every row ran on the M1
+build (`6d79ea3d`, `CARGO_TARGET_DIR=target_m1`, SHA-256 in
+`evidence/m1/BINARY.txt`).
+
+M1_TABLE
+
+M1_READINGS
+
+## 8. Controls and the engine's pre-existing metareasoning
+
+All on the development split, 636 games per row, against `A1@64`.
+
+CONTROLS_TABLE
+
+* Runner symmetry: `A1@64` vs `A1@64` (same binary, same configuration on
+  both sides) scores A1A1_SCORE, so the runner has no detectable X/Y
+  asymmetry; the development null `SH@64` at 0.465 is therefore best read as
+  chance among the eight development comparisons (the confirmatory S1
+  null is in section 6).
+* `FIX@64` (A1 shaping without the adaptive halt) and the two pre-existing
+  halt-only policies attached through the engine hook: EXT_READING
 
 ## 9. Transfer study: a more tactically literate evaluator (exploratory)
 
@@ -387,7 +438,7 @@ earlier non-inferiority claim is not supported; the compute reduction is.
 | 6 | A1@64 is tactically blind on NN7 (3% blocks, 6% forced wins) | Empirically supported | section 3 |
 | 7 | Certificate-first selection: +460-530 Elo vs A1@64 at 5-68% of its NN cost (dev) | Empirically supported | sections 4-5 |
 | 8 | P2 literal (C3L@64 vs A1@64, confirm split): ratio ub95 0.687 <= 0.70, score lb95 0.919 > 0.45 | Empirically supported (pre-registered confirmatory test passed) | section 6 |
-| 9 | Halving A1's budget is non-inferior on the pooled bank (hypothesis J) | CONFIRM_J_STATUS | sections 4, 6 |
+| 9 | Halving A1's budget is non-inferior on the pooled NN7 bank (hypothesis J), through opposite per-checkpoint effects | Empirically supported (dev and confirm S2: 0.479, lb95 0.455, ratio 0.539); refuted with EXIT1 (0.430) | sections 4, 6, 9 |
 | 10 | On NN7, more search can lower strength (C3L@32 beats C3L@64) | Empirically supported (dev); mechanism Unresolved | section 5 |
 | 11 | Decided-leaf certificates inside the tree (M1) | M1_STATUS | section 7 |
 | 12 | Pre-existing halt-only metareasoning (KL-LUCB, KG) cannot exploit this headroom | EXT_STATUS | section 8 |
@@ -433,8 +484,10 @@ the pre-registered benchmark; the result means less than the aim.**
 Why this is not the result the original question asked for.  The question
 was whether intelligent control of MCTS computation gives better decisions
 with less computation.  On the NN7 bank, NN search has almost no decision
-value: `C3@1` (4.9% of A1's NN cost) wins 95% of the points, and cutting A1's
-own budget fourfold is non-inferior on the pooled bank (development data).
+value: `C3@1` (4.9% of A1's NN cost) wins 95% of the points, cutting A1's
+own budget fourfold is non-inferior on the pooled bank (development data),
+and halving it passes the same non-inferiority test on the confirm split
+(S2: 0.479, lb95 0.455, at 0.539 of the cost).
 The benchmark therefore rewards replacing NN search with exact computation,
 and passing it says nothing about allocating NN computation better.  The
 exploratory transfer study is the only evidence on the intended question:
