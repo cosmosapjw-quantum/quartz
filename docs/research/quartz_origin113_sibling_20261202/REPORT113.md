@@ -1,0 +1,2 @@
+# Origin113
+Parent 77a139d3bed49af86d803b3a2580b7a8d4fabed0. Exact sibling shared window classification, sparse continuation and combined S5/B5/T5. Same E5 certificate family and serial semantic parity; separate work proxy and CPU result, parallel arena not deterministic parity. Four actual new scratch models on two matched teacher regimes and two seeds, small diagnostic only. Numerical SSOT REPORT113.json. Prior P2 frozen and scoped; no automatic promotion.
