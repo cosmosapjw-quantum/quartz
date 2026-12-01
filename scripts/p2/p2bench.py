@@ -42,6 +42,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 N = 7
 WIN = 4
+# Set by --record-policy (propagated to spawn workers via the environment).
+RECORD_POLICY = os.environ.get("P2_RECORD_POLICY") == "1"
 
 MODELS = {
     "41": ("/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
@@ -51,6 +53,11 @@ MODELS = {
     "211": ("/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
             "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"),
 }
+
+# Additional evaluators (not the locked NN7 bank), registered as name=path on
+# the command line and propagated to spawn workers through the environment.
+for _name, (_path, _sha) in json.loads(os.environ.get("P2_EXTRA_MODELS", "{}")).items():
+    MODELS[_name] = (_path, _sha)
 
 # Overrides applied on top of the A1_legacy_base cfg.
 ARM_BASES = {
@@ -218,6 +225,8 @@ class Side:
         meta = rb.get("meta") or res.get("meta")
         if meta:
             rec["meta"] = meta
+        if RECORD_POLICY:
+            rec["pi"] = [[int(e[0]), round(float(e[1]), 5)] for e in (res.get("policy") or [])]
         return rec
 
     def close(self):
@@ -318,7 +327,11 @@ def main():
     ap.add_argument("--block", type=int, default=8, help="openings per worker task")
     ap.add_argument("--out")
     ap.add_argument("--dump-openings", action="store_true")
+    ap.add_argument("--record-policy", action="store_true",
+                    help="store the root visit policy per move (training data)")
     args = ap.parse_args()
+    if args.record_policy:
+        os.environ["P2_RECORD_POLICY"] = "1"
 
     bank = opening_bank()
     if args.dump_openings:
@@ -328,7 +341,16 @@ def main():
     sel = sel[args.offset:]
     if args.limit:
         sel = sel[: args.limit]
-    models = [m for m in args.models.split(",") if m]
+    models = []
+    extra = json.loads(os.environ.get("P2_EXTRA_MODELS", "{}"))
+    for spec in [m for m in args.models.split(",") if m]:
+        if "=" in spec:
+            name, path = spec.split("=", 1)
+            extra[name] = (path, sha256_file(path))
+            MODELS[name] = extra[name]
+            spec = name
+        models.append(spec)
+    os.environ["P2_EXTRA_MODELS"] = json.dumps(extra)
     for m in models:
         got = sha256_file(MODELS[m][0])
         assert got == MODELS[m][1], (m, got)
@@ -345,6 +367,7 @@ def main():
         "n_openings": len(sel), "first": sel[0]["opening_id"] if sel else None,
         "argv": sys.argv, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "nn_cache_disabled": os.environ.get("QUARTZ_DISABLE_NN_CACHE"),
+        "models_resolved": {m: {"path": MODELS[m][0], "sha256": MODELS[m][1]} for m in models},
         "binary_sha256": sha256_file(str(ROOT / "target/release/mcts_demo")),
     }
     with open(out.with_suffix(".manifest.json"), "w") as f:
