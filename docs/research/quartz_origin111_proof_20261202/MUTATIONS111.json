@@ -1,0 +1,18 @@
+{
+  "order": [
+    "M5",
+    "C3LI",
+    "F2",
+    "F5",
+    "F3"
+  ],
+  "scope": "all feasible finite variants, weight determines candidate exploration order, not data mining",
+  "seed": 11120261202,
+  "variants": {
+    "C3LI": "frozen exact leaf baseline",
+    "F2": "fast equivalent 2-ply graph",
+    "F3": "all 3-ply direct forks",
+    "F5": "fixed lexicographic forcing continuation cap4",
+    "M5": "screen/rank same continuation cap4"
+  }
+}
