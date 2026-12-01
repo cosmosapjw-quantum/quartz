@@ -112,6 +112,9 @@ ARM_BASES = {
     "G119": {"meta_cert": 1781571607},
     "D119": {"meta_cert": 1915789335},
     "J119": {"meta_cert": 2016452631},
+    "N120": {"meta_cert": 1680908311},
+    "T120": {"meta_cert": 1714462743},
+    "A120": {"meta_cert": 1815126039},
 }
 
 # Rust server binary; P2_RUST_BINARY lets a second build (separate target dir)
