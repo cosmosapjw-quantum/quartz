@@ -1,0 +1,2 @@
+# R10
+Derived expectation and coverage identities verified, numerical risk and proposal models scoped. No new outcome, masses unchanged. C1 begins from 105 native binary and actual 103 labels. New code is Python opt-in metacontroller at parent readout boundary; Rust 105 endpoint preserved. Distinct tactical coverage and estimator experiments. Candidate and model risks to be tested, no production promotion or confirmatory P2. Full coding cycle authorized here; stop after C10.
