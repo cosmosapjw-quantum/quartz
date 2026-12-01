@@ -1,0 +1,58 @@
+{
+  "assertion_tested": "Reproduce independent audit outputs; finite moment checks; immutable source hashes",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/cosmosapjw/quantum/research/quartz_audit104_20261201/docs/research/quartz_audit104_20261201/statistical_audit104.py"
+      ],
+      "comparison": "canonical keys and numerical tolerance 1e-12",
+      "exit_code": 0,
+      "output_sha256": "682fdfdab1b71ba69cbada02bf0f1dd9f065789425448ad872010ccf71b4831b",
+      "script_sha256": "6fd28d22602557b47c2b8e4383085d926f99d40da6c41a5a6d8e255a7f804c06"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/cosmosapjw/quantum/research/quartz_audit104_20261201/docs/research/quartz_audit104_20261201/mechanism104.py",
+        "--docs",
+        "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin103_anchor_20261201"
+      ],
+      "comparison": "canonical keys and numerical tolerance 1e-12",
+      "exit_code": 0,
+      "output_sha256": "5cd86b1a1cc0b2d23432cb85fefc600d0a883918f1641f590ca24492487f90b7",
+      "script_sha256": "63a2256d11b90ad7039fd459a4e3163b2b84a6ed0ffa37951f1179ce8d1151ff"
+    }
+  ],
+  "exact_bootstrap": {
+    "bb95": [
+      0.0004438762680598248,
+      0.05882230393565513
+    ],
+    "one_sided_signflip": 0.5,
+    "ordinary95": [
+      0.0,
+      0.05
+    ],
+    "ordinary_zero_mass": 0.3584859224085419
+  },
+  "exit_code": 0,
+  "finite_moment_bound_cases": 270,
+  "input_files_unchanged": 32,
+  "non_claims": [
+    "no new arena",
+    "no global convergence bound",
+    "no production policy change",
+    "no whole-repo CI"
+  ],
+  "parent_cost_headroom": {
+    "calls": 73,
+    "games": 120,
+    "lambda_calls": 0.01,
+    "max_delta_U_same_trajectories": 0.006083333333333333
+  },
+  "python": "3.12.3",
+  "robust_moment_cases": 810,
+  "status": "completed",
+  "strength_credit": 0
+}

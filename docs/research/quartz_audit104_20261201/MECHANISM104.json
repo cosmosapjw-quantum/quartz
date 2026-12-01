@@ -1,0 +1,205 @@
+{
+  "finite_examples": {
+    "arithmetic": "fractions.Fraction",
+    "assertion_tested": "Finite exact counterexamples to inference from single-query or low raw-amplitude saturation to all-policy saturation",
+    "scope": "Constructed finite metalevel problems, not observed Quartz game mechanisms",
+    "small_amplitude_exact_evsi": "1/2",
+    "small_amplitude_raw_variance": "1/1000000000000000000000000",
+    "small_amplitude_signal": "1/1000000000000",
+    "xor_joint_evsi": "1/2",
+    "xor_joint_net_at_01_per_query": "3/10",
+    "xor_single_query_evsi": [
+      "0",
+      "0"
+    ],
+    "xor_states": [
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        -1
+      ]
+    ]
+  },
+  "historical_sensitivity": {
+    "assertion_tested": "Reconstruct 260 parent-continuation pairs and evaluate same three family folds at four covariance-prior scales; no model deployment",
+    "checks": {
+      "families_disjoint_per_fold": true,
+      "model_reproduces_below_1e-12": true,
+      "raw_hashes_match_lock": true
+    },
+    "families": 126,
+    "input_sha256": {
+      "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin103_anchor_20261201/CAL_LOCK103.json": "65145a51e262c8b9f88baa4f11b038274e7155cff2758777ea2b79bb333f8403",
+      "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin103_anchor_20261201/FIT103.json": "e7b0ba90839d824e42a5093b648c478fba909a4714a1a2b9635c3b5e4012fe39",
+      "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin103_anchor_20261201/MODEL103.json": "6bf581e9fc510d4a4663c39ad3d6b2993ec542a4db0e8f8d5e5e1fd8a2c500fc",
+      "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin103_anchor_20261201/anchor103.py": "57faf5209fd1ded5b5f443c467d48327243e7085e9df29ae04a7e7554a5111f1",
+      "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/CAL103_101.jsonl.gz": "326c62b5b6d13d2912481d55141821c8ec7b776755520497a305cd2a0d9542e8",
+      "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/CAL103_211.jsonl.gz": "f3db83a7ce221c6230d0a45fafd929398a4cef85858acfeebbaa1d9eb004f89d",
+      "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/CAL103_41.jsonl.gz": "2329449815e88806c2d858de422f0d608a1003c757e04935bdbc7bba85192639"
+    },
+    "inputs_unchanged": true,
+    "model_reproduction_max_abs_error": 1.096345236817342e-15,
+    "oracle_gain_after_fixed_02": 0.0011385109599395295,
+    "oracle_pair_gain_vs_parent": 0.02113851095993953,
+    "pairs": 260,
+    "prior_diag": [
+      1,
+      0.01,
+      0.01
+    ],
+    "prior_fraction_Sdiag": [
+      0.01596074842934982,
+      0.004147228336533778,
+      0.975328061562859
+    ],
+    "range_D": [
+      -2.05,
+      1.99
+    ],
+    "raw_covariance": [
+      [
+        0.6067441874698626,
+        -0.027982723801337213,
+        -0.00005422835459979785
+      ],
+      [
+        -0.027982723801337213,
+        0.06891479464961912,
+        0.00006440454147308772
+      ],
+      [
+        -0.00005422835459979784,
+        0.00006440454147308772,
+        0.0000020490171703748295
+      ]
+    ],
+    "raw_mean": [
+      -0.3175432728647014,
+      -0.2765617666427878,
+      -0.000060526690286546405
+    ],
+    "residual_diag": [
+      57.905647841851874,
+      1.542027705090949,
+      0.0002512355386767991
+    ],
+    "ridge_diag": [
+      3.7480556750286356,
+      0.8592212516901298,
+      0.0000017248693074336376
+    ],
+    "scope": "Historical development post-hoc sensitivity only; zero prospective strength credit",
+    "sensitivity": {
+      "0": {
+        "DIFF": {
+          "fixed_net": -0.020449735449735416,
+          "mean_evsi": 0.0006565607433225855,
+          "mean_posterior_delta": 0.00022924148953993169,
+          "mse_post": 0.5078359668100508,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0,
+          "threeway_net": -0.0004497354497354501
+        },
+        "FULL": {
+          "fixed_net": -0.020436507936507902,
+          "mean_evsi": 0.0011719722888264724,
+          "mean_posterior_delta": 0.004845731036351309,
+          "mse_post": 0.5140156953859533,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0.0026455026455026454,
+          "threeway_net": -0.0004894179894179898
+        }
+      },
+      "1": {
+        "DIFF": {
+          "fixed_net": -0.020449735449735416,
+          "mean_evsi": 0.0000035702820536977963,
+          "mean_posterior_delta": 0.0000035944950351909042,
+          "mse_post": 0.507290437930022,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0,
+          "threeway_net": -0.0004497354497354501
+        },
+        "FULL": {
+          "fixed_net": -0.020317460317460283,
+          "mean_evsi": 0.0005041544925492042,
+          "mean_posterior_delta": 0.004500464493813093,
+          "mse_post": 0.5123265695708639,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0.0026455026455026454,
+          "threeway_net": -0.0004894179894179898
+        }
+      },
+      "0.01": {
+        "DIFF": {
+          "fixed_net": -0.020449735449735416,
+          "mean_evsi": 0.0004077789938512788,
+          "mean_posterior_delta": 0.00014091497176765838,
+          "mse_post": 0.5074350365725185,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0,
+          "threeway_net": -0.0004497354497354501
+        },
+        "FULL": {
+          "fixed_net": -0.020436507936507902,
+          "mean_evsi": 0.0009223885217523612,
+          "mean_posterior_delta": 0.0047153791744084725,
+          "mse_post": 0.5131711395988795,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0.0026455026455026454,
+          "threeway_net": -0.0004894179894179898
+        }
+      },
+      "0.1": {
+        "DIFF": {
+          "fixed_net": -0.020449735449735416,
+          "mean_evsi": 0.00008106450084648108,
+          "mean_posterior_delta": 0.000031508511271898865,
+          "mse_post": 0.5072686231858946,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0,
+          "threeway_net": -0.0004497354497354501
+        },
+        "FULL": {
+          "fixed_net": -0.020317460317460283,
+          "mean_evsi": 0.0005948968210775715,
+          "mean_posterior_delta": 0.004559835918044614,
+          "mse_post": 0.5124691586287778,
+          "mse_prior": 0.5072952667680058,
+          "prior_net": -0.0004497354497354501,
+          "threeway_buy": 0.0026455026455026454,
+          "threeway_net": -0.0004894179894179898
+        }
+      }
+    },
+    "software": {
+      "numpy": "2.4.2",
+      "python": "3.12.3"
+    },
+    "zero_feature_columns": [
+      9
+    ]
+  }
+}
