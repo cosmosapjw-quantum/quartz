@@ -1,0 +1,27 @@
+{
+  "metrics": {
+    "global": {
+      "brier": 0.14607994900746676,
+      "logloss": 0.46778769934604314
+    },
+    "joint": {
+      "brier": 0.11604173209389824,
+      "logloss": 0.33138331998552006
+    },
+    "potential": {
+      "brier": 0.11740704981760912,
+      "logloss": 0.3354487579785915
+    },
+    "pressure": {
+      "brier": 0.1452399472865349,
+      "logloss": 0.4631670864558278
+    }
+  },
+  "pressure_screen_additional": 2,
+  "scope": "root trajectories only, candidate labels from exact shallow checks; no game-utility or internal-state generalization claim; exact board overlap removed, D4 orbit not excluded; within-board dependence retained, descriptive",
+  "structural_screen": 73,
+  "test_candidates": 152,
+  "test_positive": 27,
+  "train_positive": 257,
+  "training_candidates": 1460
+}

@@ -23055,6 +23055,54 @@
       "M5": 1.556229596070973
     },
     "scope": "native P2 evidence and Origin110 component hypotheses; weights proposal only; vector evidence retained",
+    "separate_regimes": {
+      "historical101": {
+        "M5__C3LI": {
+          "counts": {
+            "X": {
+              "candidates": 27402,
+              "cpu": 1528.524,
+              "ec": 632,
+              "moves": 43,
+              "negative": 3,
+              "positive": 12955,
+              "probes": 9661,
+              "profiles": 37415,
+              "rows": 632,
+              "screened": 14540,
+              "states": 27527,
+              "wall": 2342.707
+            },
+            "Y": {
+              "cpu": 3116.1899999999996,
+              "ec": 1399,
+              "moves": 39,
+              "rows": 1399,
+              "wall": 4076.446999999999
+            }
+          },
+          "cpu_ratio": 0.4448816410200381,
+          "ec_ratio": 0.4097278787173563,
+          "ec_ratio_ci": [
+            0.3228998021226839,
+            0.49805195662796997
+          ],
+          "games": 12,
+          "manifest_sha": "b2a1db86c6dba1cc26da1dd87c56ab10dc0f13ae4019f830c634242dba5741b5",
+          "restarts": 0,
+          "scope": "exploratory, not noninferiority",
+          "score": 0.8333333333333334,
+          "score_ci": [
+            0.6666666666666666,
+            1.0
+          ],
+          "sha256": "2cdab9084bab47daa6e2c179edc05f0550aa231126371bb79f0f5189dbdc5b9a",
+          "wall_ratio": 0.5212335073758744,
+          "x": "M5",
+          "y": "C3LI"
+        }
+      }
+    },
     "updates": [
       {
         "evidence": "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003",
@@ -23318,6 +23366,22 @@
       "note": "Complete independent solver-matched EXIT1 arena and credit actual effects",
       "prior_sha": "613b3b8f5c6b4fe9a655b0af58fd2eb733fc501890af8562953ffd666ae1212d",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003",
+        "111:arena:e0a2a3b1439b58ad71f90bac27d5503fc9c80683cf4f001005871be5990b5373"
+      ],
+      "masses": {
+        "C3LI": 1.0,
+        "F2": 1.4942120512798058,
+        "F3": 9.672158979498674,
+        "F5": 3.6792369279728874,
+        "M5": 1.556229596070973
+      },
+      "note": "Measure transfer diagnostic, actual CPU timing and joint-information prediction",
+      "prior_sha": "87ac4442836da99e80faab1a177fd7caf6d699ed178cb71ab9d7e2769b683779",
+      "stage": "C08"
     }
   ]
 }
