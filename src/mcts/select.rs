@@ -999,6 +999,7 @@ fn select_core<G, F>(
     // Parallelism controller (1st-class runtime object)
     par_ctrl: &super::parallel::ParallelismController,
     forced_root: Option<usize>,
+    prune_root_loss:bool,
     mut apply_selected_move: F,
 ) -> SelectCoreResult<G::Move>
 where
@@ -1087,8 +1088,11 @@ where
         let mut best_has_pending = false;
         let mut best_root_detail = None;
 
+        let exclude_loss=depth==0&&prune_root_loss&&forced_root.is_none()&&edges.iter().any(|e|e.child.terminal_value!=Some(1.));
+        let mut selected_any=false;
         for (idx, edge) in edges.iter().enumerate() {
             if depth==0 && forced_root.is_some_and(|i|i<n_edges&&i!=idx){continue;}
+            if exclude_loss&&edge.child.terminal_value==Some(1.){continue;}
             let noise_adj = if depth == 0 {
                 root_prior_noise
                     .and_then(|noise| noise.get(idx).copied())
@@ -1149,7 +1153,8 @@ where
                     None,
                 )
             };
-            if (depth==0&&forced_root==Some(idx))||idx == 0 || should_replace_best(best_score, best_idx, score, idx) {
+            if !selected_any||(depth==0&&forced_root==Some(idx))||idx == 0 || should_replace_best(best_score, best_idx, score, idx) {
+                selected_any=true;
                 best_idx = idx;
                 best_score = score;
                 best_has_pending = snapshot.o_a > 0;
@@ -1248,6 +1253,7 @@ pub fn select<G: GameState>(
         reserve_virtual_loss,
         par_ctrl,
         None,
+        false,
         |state, mv| state.apply_move_in_place_no_undo(mv),
     );
 
@@ -1293,6 +1299,26 @@ pub fn select_in_place_forced<G: GameState>(
     par_ctrl: &super::parallel::ParallelismController,
     forced_root: Option<usize>,
 ) -> SelectInPlaceResult<G> {
+    select_in_place_filtered(root,scratch,c_puct,root_prior_noise,pw,max_depth,tt,quartz,exact_terminal_value,fpu_reduction,reserve_virtual_loss,par_ctrl,forced_root,false)
+}
+
+#[inline(always)]
+pub fn select_in_place_filtered<G: GameState>(
+    root: &ArenaRef<MctsNode<G::Move>>,
+    scratch: &mut SelectScratch<G>,
+    c_puct: f32,
+    root_prior_noise: Option<&[f32]>,
+    pw: Option<&PwConfig>,
+    max_depth: usize,
+    tt: &TranspositionTable<G::Move>,
+    quartz: Option<(&QuartzStats, &QuartzConfig)>,
+    exact_terminal_value: bool,
+    fpu_reduction: f32,
+    reserve_virtual_loss: bool,
+    par_ctrl: &super::parallel::ParallelismController,
+    forced_root: Option<usize>,
+    prune_root_loss:bool,
+) -> SelectInPlaceResult<G> {
     scratch.reset_to_root();
     let SelectScratch { state, undos } = scratch;
     let result = select_core(
@@ -1309,6 +1335,7 @@ pub fn select_in_place_forced<G: GameState>(
         reserve_virtual_loss,
         par_ctrl,
         forced_root,
+        prune_root_loss,
         |state, mv| {
             let undo = state.apply_move_in_place(mv);
             undos.push(undo);

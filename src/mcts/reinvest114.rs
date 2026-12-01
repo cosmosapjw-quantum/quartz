@@ -155,6 +155,7 @@ pub struct Step {
     pub recommend_before: Option<usize>,
     pub recommend_after: Option<usize>,
     pub visible: usize,
+    pub eligible_nonloss115:bool,
 }
 #[derive(Debug, Serialize)]
 pub struct Receipt {
@@ -172,6 +173,7 @@ pub struct Receipt {
     pub materialized: usize,
     pub legal: usize,
     pub steps: Vec<Step>,
+    pub policy115:Option<crate::mcts::causal115::Policy>,
 }
 
 #[cfg(test)]

@@ -11,6 +11,7 @@ pub mod gvoc;
 pub mod meta;
 pub mod proof111;
 pub mod reinvest114;
+pub mod causal115;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;
@@ -1310,8 +1311,14 @@ impl<G: GameState> MctsEngine<G> {
     pub fn run_reinvest114(&self, ctrl:&mut QuartzController, cap:u32, mode:u32)-> &'static str {
         use reinvest114::{Arm,Cost,Receipt,Step};
         assert!((1..=5).contains(&mode));
-        let cap=u64::from(cap.max(1));
-        let visit_cap=(cap as u32).saturating_mul(4);
+        let policy115=self.config.meta.and_then(|m|causal115::Policy::from_flags(m.flags));
+        let fixed=policy115.is_some_and(|p|p.fixed);
+        let raw=policy115.is_some_and(|p|p.raw);
+        let prune=policy115.is_some_and(|p|p.prune);
+        let requested=cap.max(1);
+        let cap=u64::from(requested)+u64::from(fixed);
+        let visit_cap=if fixed{requested}else{requested.saturating_mul(4)};
+        let rec=|arms:&[Arm]|if policy115.is_some(){causal115::recommend(arms,raw)}else{reinvest114::recommend(arms,mode)};
         ctrl.reset();
         self.par_ctrl.set_n_threads(1);
         self.par_ctrl.reset_for_search();
@@ -1331,20 +1338,24 @@ impl<G: GameState> MctsEngine<G> {
             arms.clear();
             arms.extend(self.root.read_edges().iter().map(Arm::from_edge));
             if arms.is_empty(){break "no_edges";}
-            if reinvest114::exact_win(&arms).is_some(){break "exact_win";}
-            if arms.len()==legal&&arms.iter().all(|a|a.exact.is_some()){break "all_exact";}
+            if !raw&&reinvest114::exact_win(&arms).is_some(){break "exact_win";}
+            if !raw&&arms.len()==legal&&arms.iter().all(|a|a.exact.is_some()){break "all_exact";}
             let paid=self.evaluator_call_count();
             let t=self.root.n_total.load(Ordering::Acquire);
-            if paid>=cap {break "nn_cap";}
+            if !fixed&&paid>=cap {break "nn_cap";}
             if t>=visit_cap {break "visit_cap";}
             let visible=self.config.pw.as_ref().map_or(arms.len(),|p|p.k(t).max(1).min(arms.len()));
-            let before=reinvest114::recommend(&arms,mode);
+            let before=rec(&arms);
             let forced=reinvest114::choose(&arms,&costs,visible,mode,t);
             self.refresh_quartz_snapshot_if_changed(&mut epoch,&mut snapshot);
             let qstate=self.qstate_from_snapshot(&snapshot);
-            let sel=select::select_in_place_forced(&self.root,&mut scratch,self.config.c_puct,self.root_noise.as_deref(),self.config.pw.as_ref(),self.config.max_depth,&self.tt,qstate,self.config.exact_terminal_value,self.config.fpu_reduction,false,&self.par_ctrl,forced);
+            let sel=select::select_in_place_filtered(&self.root,&mut scratch,self.config.c_puct,self.root_noise.as_deref(),self.config.pw.as_ref(),self.config.max_depth,&self.tt,qstate,self.config.exact_terminal_value,self.config.fpu_reduction,false,&self.par_ctrl,forced,prune);
             if sel.path.is_empty(){scratch.reset_to_root();break "no_edges";}
             let idx=sel.path[0].edge_idx;
+            let edges=self.root.read_edges();
+            let actual_visible=self.config.pw.as_ref().map_or(edges.len(),|p|p.k(t).max(1).min(edges.len()));
+            let eligible_nonloss115=edges[..actual_visible].iter().any(|e|e.child.terminal_value!=Some(1.));
+            if prune&&eligible_nonloss115{assert_ne!(edges[idx].child.terminal_value,Some(1.));}
             if let Some(i)=forced{assert_eq!(i,idx);}
             if let Some(trace)=sel.root_selection_trace {self.selection_telemetry.record_root(trace);}
             let e=&self.root.read_edges()[idx];
@@ -1369,8 +1380,8 @@ impl<G: GameState> MctsEngine<G> {
             assert_eq!(self.root.n_total.load(Ordering::Acquire),t+1);
             costs[idx].attempts+=1;costs[idx].paid+=nn as u32;
             arms.clear();arms.extend(self.root.read_edges().iter().map(Arm::from_edge));
-            let after_rec=reinvest114::recommend(&arms,mode);
-            steps.push(Step{t,arm:idx,move_idx:mv,forced:u32::from(forced.is_some()),n_before:prior.n,n_after:after.n,w_before:prior.w,w_after:after.w,reward:after.w-prior.w,paid_before:paid,nn,q:prior.q(),cost_est:cost.estimate(),kg,info,score,exact:prior.exact.is_some(),recommend_before:before,recommend_after:after_rec,visible});
+            let after_rec=rec(&arms);
+            steps.push(Step{t,arm:idx,move_idx:mv,forced:u32::from(forced.is_some()),n_before:prior.n,n_after:after.n,w_before:prior.w,w_after:after.w,reward:after.w-prior.w,paid_before:paid,nn,q:prior.q(),cost_est:cost.estimate(),kg,info,score,exact:prior.exact.is_some(),recommend_before:before,recommend_after:after_rec,visible,eligible_nonloss115});
             if (t+1)%ctrl.cfg.check_interval.max(1)==0 {
                 ctrl.update_elapsed(start.elapsed().as_millis() as u64);
                 ctrl.update_stats(&self.root,None);
@@ -1384,9 +1395,9 @@ impl<G: GameState> MctsEngine<G> {
         ctrl.update_stats(&self.root,None);
         self.store_quartz_stats(ctrl.last_stats());
         arms.clear();arms.extend(self.root.read_edges().iter().map(Arm::from_edge));
-        if let Some(idx)=reinvest114::recommend(&arms,mode){
+        if let Some(idx)=rec(&arms){
             let mv=self.root_state.move_to_idx(self.root.read_edges()[idx].mv);
-            *self.meta_tel.reinvest114.lock()=Some(Receipt{mode,cap,visit_cap,initial_paid,paid:self.evaluator_call_count(),visits:self.root.n_total.load(Ordering::Acquire),reason,recommended_idx:idx,move_idx:mv,known:arms.iter().filter(|a|a.exact.is_some()).count(),materialized:arms.len(),legal,steps});
+            *self.meta_tel.reinvest114.lock()=Some(Receipt{mode,cap,visit_cap,initial_paid,paid:self.evaluator_call_count(),visits:self.root.n_total.load(Ordering::Acquire),reason,recommended_idx:idx,move_idx:mv,known:arms.iter().filter(|a|a.exact.is_some()).count(),materialized:arms.len(),legal,steps,policy115});
         }
         reason
     }
