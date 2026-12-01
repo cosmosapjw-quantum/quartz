@@ -55,11 +55,18 @@ scripts/p2/queue_m1.sh; scripts/p2/queue_ext.sh; scripts/p2/queue_transfer.sh
 scripts/p2/queue_ext2.sh      # KLS/KGS re-run sized for the cap (build fda4adf3 in target_ext)
 scripts/p2/queue_ext3.sh      # theory anchors A3/A4 vs A1
 scripts/p2/finalize.sh        # all reports, meta unit tests on the M1 build, evidence package
+# held-out confirmatory test (plan PREREG_HELDOUT.json, frozen in 9a97b1f9 before the games)
+$PY scripts/p2/heldout_openings.py results_p2/heldout/heldout_openings.json --n 300 --seed 20261201
+scripts/p2/queue_heldout.sh   # EXIT1 evaluator, M1 build, p2bench.py --openings-file
+scripts/p2/final_reports.sh heldout   # report + prereg_verdict_heldout.py -> results_p2/heldout/VERDICT.json
 # report tables (markdown) and evidence package
 $PY scripts/p2/p2report.py [--by-model] results_p2/confirm/*.jsonl
-scripts/p2/package_evidence.sh      # gzip JSONL, summaries, ledger, checksums
-scripts/p2/backup.sh                # verified local backup (bundle, tarball, binaries)
+bash scripts/p2/package_evidence.sh # gzip JSONL, summaries, ledger, checksums
+bash scripts/p2/backup.sh           # verified local backup (bundle, tarball, binaries)
 ```
+
+`package_evidence.sh` and `backup.sh` are tracked without the executable
+bit; call them through `bash`.
 
 The Python NN cache is disabled (`QUARTZ_DISABLE_NN_CACHE=1`, set by the
 runner) so evaluator calls equal physical forward rows; both are recorded.

@@ -8,8 +8,9 @@ the same openings (no pooled scalar): each operator keeps a Pareto vector
 (dev / confirm / transfer), with its independent-unit count.  Behaviourally
 identical arms are canonicalised so one observation is never credited twice.
 
-Usage: build_ledger.py OUT.json dev1_dir dev2_dir confirm_dir transfer_dir [m1_dir ext_dir]
-(the optional m1 / ext directories hold the mutation-M1 and comparator-arm runs)
+Usage: build_ledger.py OUT.json dev1_dir dev2_dir confirm_dir transfer_dir [m1_dir ext_dir heldout_dir]
+(the optional m1 / ext directories hold the mutation-M1 and comparator-arm runs;
+heldout_dir the pre-registered held-out test with the EXIT1 evaluator)
 """
 import json
 import sys
@@ -48,6 +49,7 @@ def main():
     out, d1, d2, cf, tr = sys.argv[1:6]
     m1 = sys.argv[6] if len(sys.argv) > 6 else "results_p2/m1"
     ext = sys.argv[7] if len(sys.argv) > 7 else "results_p2/ext"
+    ho = sys.argv[8] if len(sys.argv) > 8 else "results_p2/heldout"
     S = {}
     for stratum, root, names in (
         ("dev", d1, ["SH_64__vs__A1_64", "C_64__vs__A1_64", "C3_64__vs__A1_64", "L_64__vs__A1_64",
@@ -61,6 +63,8 @@ def main():
                     "C3LI_32__vs__A1_64"]),
         ("ext", ext, ["FIX_64__vs__A1_64", "KLS_64__vs__A1_64", "KGS_64__vs__A1_64",
                       "A3_64__vs__A1_64", "A4_64__vs__A1_64"]),
+        ("heldout", ho, ["C3LI_64__vs__A1_64", "C3L_64__vs__A1_64", "A1_32__vs__A1_64",
+                         "A1_64__vs__A1_64", "I_64__vs__A1_64"]),
     ):
         for n in names:
             S[f"{stratum}:{n}"] = summ(Path(root) / f"{n}.jsonl")
@@ -73,6 +77,8 @@ def main():
         "exact_serial_lock_vs_a1": side_json("results_p2/exact/compare_run1_lock.json"),
         "same_position_counterfactual_dev": side_json("results_p2/counterfactual_sh_dev.json"),
         "same_position_counterfactual_confirm": side_json("results_p2/counterfactual_sh_confirm.json"),
+        "same_position_counterfactual_transfer": side_json("results_p2/counterfactual_sh_transfer.json"),
+        "heldout_preregistered_verdict": side_json(f"{ho}/VERDICT.json"),
         "foundry960_reanalysis": side_json("results_p2/foundry960_reanalysis.json"),
     }
     null = {"d_score": 0.0, "d_ratio_ec": 0.0, "d_srv_cpu_ms": 0.0}
@@ -110,7 +116,10 @@ def main():
                     "dev_C3LI_minus_C3L": diff(S.get("m1:C3LI_64__vs__A1_64"), S.get("dev:C3L_64__vs__A1_64")),
                     "dev_C3LI_vs_C3L_head_to_head": S.get("m1:C3LI_64__vs__C3L_64"),
                     "transfer_C3LI_minus_C3L": diff(S.get("transfer:C3LI_64__vs__A1_64"),
-                                                    S.get("transfer:C3L_64__vs__A1_64"))}},
+                                                    S.get("transfer:C3L_64__vs__A1_64")),
+                    "heldout_I_vs_A1": diff(S.get("heldout:I_64__vs__A1_64"), a1),
+                    "heldout_C3LI_minus_C3L": diff(S.get("heldout:C3LI_64__vs__A1_64"),
+                                                   S.get("heldout:C3L_64__vs__A1_64"))}},
         {"id": "HALT_KLLUCB", "type": "computation_action.stop (pre-existing engine policy)",
          "consumed_by": "QUARTZ_SEARCH_POLICY=kl_lucb_stop (apply_search_profile), via scripts/p2/bin wrapper",
          "math_status": "Literature-supported (KL-LUCB best-arm identification)", "impl_status": "pre-existing",
@@ -128,13 +137,18 @@ def main():
          "semantics": "fixed cap reduction (comparator for hypothesis J, not a metacontroller)",
          "credit": {"dev_A1_32_vs_A1_64": diff(S.get("dev:A1_32__vs__A1_64"), a1),
                     "confirm_A1_32_vs_A1_64": diff(S.get("confirm:A1_32__vs__A1_64"), a1),
-                    "transfer_A1_32_vs_A1_64": diff(S.get("transfer:A1_32__vs__A1_64"), a1)}},
+                    "transfer_A1_32_vs_A1_64": diff(S.get("transfer:A1_32__vs__A1_64"), a1),
+                    "heldout_A1_32_vs_A1_64": diff(S.get("heldout:A1_32__vs__A1_64"), a1)}},
     ]
     compositions = [
         {"id": "C3L", "ops": ["CERT2", "WIN3", "LOCK"],
          "order": "pre-search certificate gate -> search loop with lock -> argmax readout",
          "dev": S.get("dev:C3L_64__vs__A1_64"), "confirm": S.get("confirm:C3L_64__vs__A1_64"),
          "transfer": S.get("transfer:C3L_64__vs__A1_64")},
+        {"id": "C3LI", "ops": ["CERT2", "WIN3", "LOCK", "INTERNAL"],
+         "order": "pre-search certificate gate -> search loop with lock, decided leaves as terminal nodes -> argmax readout",
+         "dev": S.get("m1:C3LI_64__vs__A1_64"), "transfer": S.get("transfer:C3LI_64__vs__A1_64"),
+         "heldout_preregistered": S.get("heldout:C3LI_64__vs__A1_64")},
         {"id": "C3L_half_cap", "ops": ["CERT2", "WIN3", "LOCK", "BUDGET_HALF"],
          "dev": S.get("dev2:C3L_32__vs__A1_64"), "confirm": S.get("confirm:C3L_32__vs__A1_64"),
          "transfer": S.get("transfer:C3L_32__vs__A1_64")},
