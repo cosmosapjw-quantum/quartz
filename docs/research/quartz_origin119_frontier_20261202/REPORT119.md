@@ -1,0 +1,2 @@
+# Origin119
+Parent 9736a7f92681556634d3c5fc3077095bb5d5aa30. Retained exact interval frontier with fixed-goal partition identity, G sign-agnostic and D fixed mixed goals same kernel/cap, J actual incumbent-centered shared proof budget and fallback. Numerical SSOT REPORT119.json. Same NN prefix and upper proof cap, not identical realized CPU. Reference restart work is not measured CPU savings. Only exact collapsed intervals applied to existing root readout. No new training or default promotion, prior P2 unchanged.
