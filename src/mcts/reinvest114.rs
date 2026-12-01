@@ -174,6 +174,8 @@ pub struct Receipt {
     pub legal: usize,
     pub steps: Vec<Step>,
     pub policy115:Option<crate::mcts::causal115::Policy>,
+    pub policy116:Option<crate::mcts::adaptive116::Policy>,
+    pub decision116:Option<crate::mcts::adaptive116::Decision>,
 }
 
 #[cfg(test)]
