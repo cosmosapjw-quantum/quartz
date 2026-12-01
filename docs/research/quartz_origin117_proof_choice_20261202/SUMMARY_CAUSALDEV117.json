@@ -1,0 +1,145 @@
+{
+  "best_fixed": "F",
+  "counts": {
+    "fixed_F_alias": 8,
+    "forced_visits": 32,
+    "proof_branches": 45,
+    "proof_certificates": 5,
+    "proof_losses": 0,
+    "proof_queries": 2747,
+    "proof_wins": 5,
+    "root_requests": 96,
+    "root_rows": 830,
+    "tail_moves": 718,
+    "tail_rows": 3301,
+    "tails": 96
+  },
+  "headroom": 0.14751180013020831,
+  "means": {
+    "B": {
+      "U": 0.2923685709635417,
+      "U_zero_proof_price": 0.3203125,
+      "Y": {
+        "OPP": 0.6666666666666666,
+        "TAIL": 0.16666666666666666
+      },
+      "by_opp": {
+        "OPP": 0.549530029296875,
+        "TAIL": 0.035207112630208336
+      },
+      "proof_certificates": 5,
+      "proof_ms": 1.619126,
+      "queries": 2747,
+      "root_cpu": 1049.003,
+      "root_rows": 160,
+      "root_visits": 384
+    },
+    "C": {
+      "U": 0.115234375,
+      "U_zero_proof_price": 0.115234375,
+      "Y": {
+        "OPP": 0.5,
+        "TAIL": 0.0
+      },
+      "by_opp": {
+        "OPP": 0.3697916666666667,
+        "TAIL": -0.13932291666666666
+      },
+      "proof_certificates": 0,
+      "proof_ms": 0,
+      "queries": 0,
+      "root_cpu": 1441.897,
+      "root_rows": 274,
+      "root_visits": 768
+    },
+    "F": {
+      "U": 0.4143880208333333,
+      "U_zero_proof_price": 0.4143880208333333,
+      "Y": {
+        "OPP": 0.8333333333333334,
+        "TAIL": 0.25
+      },
+      "by_opp": {
+        "OPP": 0.7203776041666666,
+        "TAIL": 0.1083984375
+      },
+      "proof_certificates": 0,
+      "proof_ms": 0,
+      "queries": 0,
+      "root_cpu": 1327.926,
+      "root_rows": 236,
+      "root_visits": 768
+    },
+    "P": {
+      "U": 0.14827473958333334,
+      "U_zero_proof_price": 0.14827473958333334,
+      "Y": {
+        "OPP": 0.5,
+        "TAIL": 0.0
+      },
+      "by_opp": {
+        "OPP": 0.4052734375,
+        "TAIL": -0.10872395833333333
+      },
+      "proof_certificates": 0,
+      "proof_ms": 0,
+      "queries": 0,
+      "root_cpu": 1000.313,
+      "root_rows": 160,
+      "root_visits": 384
+    }
+  },
+  "oracle": 0.5618998209635416,
+  "pairs": {
+    "B__C": {
+      "ci": [
+        -0.06608072916666667,
+        0.4732564290364583
+      ],
+      "headroom": 0.09258015950520833,
+      "mean": 0.17713419596354166,
+      "negative": 15,
+      "positive": 9,
+      "same": 14,
+      "zero_proof_price": 0.205078125
+    },
+    "B__P": {
+      "ci": [
+        -0.02935791015625,
+        0.399139404296875
+      ],
+      "headroom": 0.025828043619791668,
+      "mean": 0.14409383138020834,
+      "negative": 22,
+      "positive": 2,
+      "same": 22,
+      "zero_proof_price": 0.17203776041666666
+    },
+    "C__P": {
+      "ci": [
+        -0.3782552083333333,
+        0.30419921875
+      ],
+      "headroom": 0.24479166666666666,
+      "mean": -0.033040364583333336,
+      "negative": 15,
+      "positive": 5,
+      "same": 13,
+      "zero_proof_price": -0.033040364583333336
+    },
+    "F__C": {
+      "ci": [
+        0.01416015625,
+        0.6227213541666666
+      ],
+      "headroom": 0.039713541666666664,
+      "mean": 0.2991536458333333,
+      "negative": 4,
+      "positive": 9,
+      "same": 12,
+      "zero_proof_price": 0.2991536458333333
+    }
+  },
+  "scope": "two fixed tail opponents averaged per root, stratified conditional pilot, no independent opponent-sample counting",
+  "source_sha": "b932dc1c85800606309e37c00ab25e2fcb6678975bbcdb21a915683564840193"
+}

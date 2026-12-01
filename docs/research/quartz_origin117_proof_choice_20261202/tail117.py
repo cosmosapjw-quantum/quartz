@@ -65,14 +65,15 @@ def same(z,y):
   assert p(ex.decision(z))==p(ex.decision(y))
  else:assert not r and not s
 def tail(board,first,own,opp):
- b=board.copy();assert b[first]==0;b[first]=1;pl=-1
+ b=board.copy();assert b[first]==0;b[first]=1
  moves=[];win=1 if ex.b.winner_after(b,first,1) else 0
  while not win and any(v==0 for v in b):
+  pl=1 if len(moves)%2==1 else -1
+  assert sum(v==1 for v in b)==sum(v==-1 for v in b)+(1 if pl==-1 else 0)
   z=(own if pl==1 else opp).move(b,pl);m=z["best"]
   assert 0<=m<49 and b[m]==0 and z["rows"]==z["ec"] and not z.get("server_restart") and z["rows"]<=16 and z["it"]<=64
   b[m]=pl;moves.append(dict(player=pl,receipt=z))
   if ex.b.winner_after(b,m,pl):win=pl;break
-  pl=-1
  return dict(first=first,Y=win,moves=moves,own=sum(x["receipt"]["rows"] for x in moves if x["player"]==1),opp=sum(x["receipt"]["rows"] for x in moves if x["player"]==-1))
 def run(split):
  import numpy as np,torch
@@ -134,12 +135,13 @@ def verify(rows,split):
     m=int(m);bb=b.copy();bb[m]=1;assert m==t["first"];pl=-1;win=1 if ex.b.winner_after(bb,m,1) else 0
     own=opp=0
     for i,x in enumerate(t["moves"]):
+     pl=1 if i%2==1 else -1
+     assert sum(v==1 for v in bb)==sum(v==-1 for v in bb)+(1 if pl==-1 else 0)
      z=x["receipt"];mv=z["best"];assert not win and x["player"]==pl and bb[mv]==0 and z["rows"]==z["ec"] and not z.get("server_restart") and z["rows"]<=16 and z["it"]<=64
      if pl==1:own+=z["rows"]
      else:opp+=z["rows"]
      bb[mv]=pl
      if ex.b.winner_after(bb,mv,pl):win=pl;assert i==len(t["moves"])-1
-     pl=-pl
     assert win or all(bb);assert (win,own,opp)==(t["Y"],t["own"],t["opp"])
     ct.update(tails=1,tail_moves=len(t["moves"]),tail_rows=own+opp)
  return dict(ct)
