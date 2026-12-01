@@ -23417,17 +23417,39 @@
     }
   ],
   "seq112_proposal": {
-    "evidence_ids": [],
+    "evidence_ids": [
+      "112:dev:51df63e917caa46cf8ab225421adf7c54843d7c7c8c189d4080847ff5e79c9d1"
+    ],
     "masses": {
-      "D5": 3.6792369279728874,
-      "E5": 2.6177332620219302,
+      "D5": 4.865043165998446,
+      "E5": 5.604788101233013,
       "F3": 9.672158979498674,
       "F5": 3.6792369279728874,
       "M5": 1.556229596070973,
-      "R5": 3.1941812782889616
+      "R5": 1.5355330367130853
     },
     "p2_ledger_sha": "e43dfe8f0108b6de154ea8396e6af8f9f5bd852f539f4aad7c68bc8d4d349467",
-    "scope": "conditional proposal scores, not probabilities; exact-kernel, horizon and reuse distinct"
+    "scope": "conditional proposal scores, not probabilities; exact-kernel, horizon and reuse distinct",
+    "updates": [
+      {
+        "evidence": "112:dev:51df63e917caa46cf8ab225421adf7c54843d7c7c8c189d4080847ff5e79c9d1",
+        "families": 12,
+        "prior": {
+          "D5": 3.6792369279728874,
+          "E5": 2.6177332620219302,
+          "F3": 9.672158979498674,
+          "F5": 3.6792369279728874,
+          "M5": 1.556229596070973,
+          "R5": 3.1941812782889616
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "D5": 0.04656170236875603,
+          "E5": 0.12688541239433446,
+          "R5": -0.12207553801952285
+        }
+      }
+    ]
   },
   "seq112_stage_history": [
     {
@@ -23639,6 +23661,22 @@
       "note": "Implement exact delta and collision-safe cache, actual native GREEN",
       "prior_sha": "cb988ad063d48ff30a636648e11899d0bb44ed0a7ee35477ddaa1fe0f30326e8",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "112:dev:51df63e917caa46cf8ab225421adf7c54843d7c7c8c189d4080847ff5e79c9d1"
+      ],
+      "masses": {
+        "D5": 4.865043165998446,
+        "E5": 5.604788101233013,
+        "F3": 9.672158979498674,
+        "F5": 3.6792369279728874,
+        "M5": 1.556229596070973,
+        "R5": 1.5355330367130853
+      },
+      "note": "Execute native paired development panel and evidence-weight update",
+      "prior_sha": "5796410b7f8fc4cea6dfef2522bb5f3795b4c5b93da5ffff767dbc73944827c0",
+      "stage": "C06"
     }
   ]
 }
