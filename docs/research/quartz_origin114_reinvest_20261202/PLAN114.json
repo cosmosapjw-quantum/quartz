@@ -1,0 +1,516 @@
+{
+  "arena": [
+    [
+      "V32",
+      "AV32"
+    ],
+    [
+      "K32",
+      "Q32"
+    ],
+    [
+      "H32",
+      "Q32"
+    ],
+    [
+      "V32",
+      "B64"
+    ],
+    [
+      "V16",
+      "B32"
+    ],
+    [
+      "V64",
+      "B128"
+    ]
+  ],
+  "block": 4,
+  "budget": {
+    "nn": [
+      16,
+      32,
+      64
+    ],
+    "serial": true,
+    "visit_multiplier": 4
+  },
+  "dev": [
+    [
+      "V32",
+      "B64"
+    ],
+    [
+      "Q32",
+      "V32"
+    ],
+    [
+      "J32",
+      "Q32"
+    ],
+    [
+      "K32",
+      "Q32"
+    ],
+    [
+      "H32",
+      "Q32"
+    ],
+    [
+      "K32",
+      "J32"
+    ]
+  ],
+  "models": {
+    "A1_11331": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/A1_11331_scratch113.pt",
+      "sha256": "d0a5fd7e357881941f379b383af44ca694002cc76c153d3175019245d83cde1f"
+    },
+    "A1_11332": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/A1_11332_scratch113.pt",
+      "sha256": "78e21f5ffa0e5f32f9b1c6c7df970afab00dc99f82970fa3b03a07efd743d1cf"
+    },
+    "C3L_11331": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/C3L_11331_scratch113.pt",
+      "sha256": "aa2d5682a10f7003b6e6abf6133c3bd4a16e6fc0bddd7fb64c50b0537424c79d"
+    },
+    "C3L_11332": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/C3L_11332_scratch113.pt",
+      "sha256": "40406d98b0e352c4367b22220789cca4c69fae3165f06b4844e7fd89b9a5e34a"
+    },
+    "X1": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exit/exit1.pt",
+      "sha256": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0"
+    }
+  },
+  "panels": {
+    "arena": {
+      "n": 24,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin114_reinvest_20261202/docs/research/quartz_origin114_reinvest_20261202/OPEN_ARENA114.json",
+      "sha256": "6419673c500bef183b1e696426c182a0a0749408eada3d95bc92bf986b7fd678"
+    },
+    "dev": {
+      "n": 12,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin114_reinvest_20261202/docs/research/quartz_origin114_reinvest_20261202/OPEN_DEV114.json",
+      "sha256": "86b147689d4a917d7731da0b35bc8d635f73e62611be4331352852d641e4e688"
+    },
+    "transfer": {
+      "n": 12,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin114_reinvest_20261202/docs/research/quartz_origin114_reinvest_20261202/OPEN_TRANSFER114.json",
+      "sha256": "b137817414bf3476f6b3dc5de89c906630d34678fbca193518543b29a048a068"
+    }
+  },
+  "prior_positions": 16525,
+  "scope": "fresh exploratory paired native actual NN upper-cap and fixed visit controls; transfer frozen four previous scratch models, not N1 confirmation",
+  "source_games": 30276,
+  "sources": {
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/arena/F3__C3LI.jsonl": {
+      "games": 32,
+      "sha256": "0d9297fb555dd2e0d3a46f0d780408bda0afb8a29cb0d798f6df2cdfbb05207c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/arena/M5__C3LI.jsonl": {
+      "games": 32,
+      "sha256": "6aefc20fe43ed1151cfa5014c5369efd611ccdad45a1a8e2aaf4d365ffe5b0ad"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/arena/M5__F5.jsonl": {
+      "games": 32,
+      "sha256": "a326407ee8de68ec80c9c4467f56e0f1865a6f58bb473a36448da6d677372ec0"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/dev/F2__C3LI.jsonl": {
+      "games": 24,
+      "sha256": "ff9a389c75a8e2737e5e610b3d2c8ab4b800bc27a4a4cb320eff3d5245833b5b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/dev/F3__F2.jsonl": {
+      "games": 24,
+      "sha256": "2c348c707c0c732fb7e270b318a3e8c3c209c3d6ee6fc98f91d7023fcfd34267"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/dev/F5__F3.jsonl": {
+      "games": 24,
+      "sha256": "69e2c688a77402364fdfbe33e5685b8c794985f2d533e3ab1785ae0545717041"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/dev/M5__C3LI.jsonl": {
+      "games": 24,
+      "sha256": "9f1143a9894e7695a17d45108e3891720781fbf7e9da05c1c48cce7352769925"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/dev/M5__F5.jsonl": {
+      "games": 24,
+      "sha256": "cd673e71285ba80284f60ae98ac01b8c2490092603c5126bd5f24dccb13f99c5"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin111_proof_run_20261202/transfer/M5__C3LI.jsonl": {
+      "games": 12,
+      "sha256": "2cdab9084bab47daa6e2c179edc05f0550aa231126371bb79f0f5189dbdc5b9a"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/arena/R5__E5.jsonl": {
+      "games": 40,
+      "sha256": "ee6d17fe5335ac4016e3db2d387e17080c3f041412f7535270f6c67c9d94901d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/arena/R5__F3.jsonl": {
+      "games": 40,
+      "sha256": "d00004f3e0ea0fb1bb45ac367549b701f43198b026427d5330514b69f217703a"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/arena/R5__M5.jsonl": {
+      "games": 40,
+      "sha256": "2808b3db4074203fab303dda1e5205cd0e489f6518d8b2be25fadd563bb154e6"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/dev/D5__F5.jsonl": {
+      "games": 24,
+      "sha256": "eb498fcfb07a85d953aa97118eded294bd48872c3adfb6b542039ce2899896a4"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/dev/E5__D5.jsonl": {
+      "games": 24,
+      "sha256": "f3425dba3fbd52cd04a203159c08db06478a105e642de89785555c2a6fb3432b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/dev/R5__E5.jsonl": {
+      "games": 24,
+      "sha256": "0b145337d4c785078d75304615daec66bbeffca1c753b0dc9f44c045fe05a94b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/dev/R5__F3.jsonl": {
+      "games": 24,
+      "sha256": "c13de162a3fd6e8f5a78372e530bee53729d60663446f710acdc8fc0c6a8cf6e"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/dev/R5__M5.jsonl": {
+      "games": 24,
+      "sha256": "bb4d952ccbebf26570fac59aff9d73fd9cdb1bf3dc4efc1d57f6d44932d11241"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/A1_teacher.jsonl": {
+      "games": 48,
+      "sha256": "4acf0cd412d99e9ad36bc9a139da315d39a76eb33c5e551d825694738bb429c9"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/A1_train.jsonl": {
+      "games": 36,
+      "sha256": "801a2181fe312c29b55778fd8176127f061c224431396e47a4a6dd1954ed7675"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/A1_val.jsonl": {
+      "games": 12,
+      "sha256": "5a508f6c75e65c0a0c6fa9b571cac4ffd6e1b74ede55f22d7fcbc87409bdb96e"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/C3L_teacher.jsonl": {
+      "games": 48,
+      "sha256": "ee8e44edf2ad4de4226f044c84df4251c503dee2e3ceba32541f4708b5cd36ea"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/C3L_train.jsonl": {
+      "games": 36,
+      "sha256": "b43aa9e7c4941e49c481ac12a15d07927de94b439033d5301ea8b20a2abb8ad2"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/train/C3L_val.jsonl": {
+      "games": 12,
+      "sha256": "022b5e74bdc6e70f2c307e8b0c05f673085bd2f3b55c7e0b37682ea284d54a6b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/transfer/A1_A1_32__A1_64.jsonl": {
+      "games": 16,
+      "sha256": "0ff5c0e1c040afda66253b1cecc995a9892ac94ef6b9ae698f248b3ef8cb4ae9"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/transfer/A1_R5_64__A1_64.jsonl": {
+      "games": 16,
+      "sha256": "2c8ef832b0c20ab43099545f9515ee75d08355e8e339750697ca30f0e1ffcfe9"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/transfer/C3L_A1_32__A1_64.jsonl": {
+      "games": 16,
+      "sha256": "0285aebf9ce8735428c9c90bbd9ada572ddabdbf83c4d0103f60bf1fc08f9f8d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin112_incremental_run_20261202/transfer/C3L_R5_64__A1_64.jsonl": {
+      "games": 16,
+      "sha256": "35cf045ebae23e27684658d893cd20bcbac9a7d035d8f8bf48ba08c1061834c9"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/arena/T5__E5.jsonl": {
+      "games": 40,
+      "sha256": "1b1d0996c5b2f9e380a09b10913ccf1fa50ab44bde25f5d87e68d3b8fa663510"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/arena/T5__F3.jsonl": {
+      "games": 40,
+      "sha256": "9328fd3c3c851f1ce5f56cb529d2d4d821f49e098e08122491b729d87d29886f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/arena/T5__M5.jsonl": {
+      "games": 40,
+      "sha256": "cb40095ab6e82e1f903700c7b8c79184ce0d3135b6a53d602b7a4a1d2fc02db7"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/dev/B5__E5.jsonl": {
+      "games": 24,
+      "sha256": "6eedbec9d99405b45f996829d941a01d8cae3bd959697d29a67ab91c2d116ead"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/dev/S5__E5.jsonl": {
+      "games": 24,
+      "sha256": "7a85ae9c3fb56525729a7a79092bf84f636788fe41698a20c1037349902ec5e7"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/dev/T5__B5.jsonl": {
+      "games": 24,
+      "sha256": "25136e742bccb256e515dc0bdb0a7acd131b49ad147055d48cdc9f232beba6f5"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/dev/T5__M5.jsonl": {
+      "games": 24,
+      "sha256": "17c49c12647475d107db8e80cc4df6463683d347c66bb094e8d80f8c6f4daa2f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/dev/T5__S5.jsonl": {
+      "games": 24,
+      "sha256": "81570ba80a71afd0c1291577b423135d76e559790e1520ccdd0fd80736405945"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/A1_teacher.jsonl": {
+      "games": 160,
+      "sha256": "2ced8030691c6f2c8d8275fc5822c97693bcde6c305a92f2e2fe6fca74c6f50f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/A1_train.jsonl": {
+      "games": 128,
+      "sha256": "335c105ad65600fe40ee80f80d9fc1223015c74eadf8d55921cc6af440ebdfee"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/A1_val.jsonl": {
+      "games": 32,
+      "sha256": "fedd3ee9192541bafb1d3ec18a0a2fdca71d14fe73df08405e963cc81e74d387"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/C3L_teacher.jsonl": {
+      "games": 160,
+      "sha256": "6d7799b2b35fcfb426e6cec372ae7a29b7319d6cd81a4bac5d5293c313eac79c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/C3L_train.jsonl": {
+      "games": 128,
+      "sha256": "e07affc4ed809a70ee1a3867e621a23b6d5e57fe35019cabfea276cf04351e77"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/train/C3L_val.jsonl": {
+      "games": 32,
+      "sha256": "1de117a23017220b69e3869f81baeea07157dc1f239106b66b5e0d1f41252773"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/A1_11331_A1_32__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "d0c8b0a575aeecf606d9b0b49be2b686928e2132d50b866e15a51a149bfd1c31"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/A1_11331_T5_64__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "d4cc8d0a18f0791afbd7e3d5d302588e0195843794728ef738beda35d05f1e8f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/A1_11332_A1_32__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "e7276eb4ecbea3bfa2796eff0d572f8fa6649b78b7a45c6c193eef2d5e74dba3"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/A1_11332_T5_64__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "4ecfc72c88e78dfdef2b4134019c6d42421ffa37c291ebe206f4d83c878dd116"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/C3L_11331_A1_32__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "45ff43b9cfab994b727c35ddf6b75deaab47e119295e712ed1c1e34c88acb7dc"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/C3L_11331_T5_64__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "90db0a21370dcd7166b6a740ffd791d69b5f89f641805c2506bde6003ee48d93"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/C3L_11332_A1_32__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "0fa65817f25fafacdb05d700e56299ec12176dcefcd742fffcd1afffd08dca16"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin113_sibling_run_20261202/transfer/C3L_11332_T5_64__A1_64.jsonl": {
+      "games": 24,
+      "sha256": "7094f734b466d6e12ddabd73303d399519fd92a3f38f1ce8c9e97e32b7b972e6"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/confirm/A1_32__vs__A1_64.jsonl": {
+      "games": 1254,
+      "sha256": "edbd4157400a90b2fbeb20791059183a52e14360e1858026cc694f4bd528e57b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/confirm/C3L_32__vs__A1_64.jsonl": {
+      "games": 1254,
+      "sha256": "cecf77f1646f608e10982ea8534bcd093da4b00a8a19885748581218ae8c39a3"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/confirm/C3L_64__vs__A1_64.jsonl": {
+      "games": 1254,
+      "sha256": "5270ce8becbdf7adaf8866125939f2ede7f149a04073a6364f5e04c4dfcfdaca"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/confirm/SH_64__vs__A1_64.jsonl": {
+      "games": 1254,
+      "sha256": "9b497054c9d5c1569e67ac408c389f2911f2c422b03778a8c804efdd35d081f5"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/A1_32__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "5bd2a8f8e235ed990649984c3fbeaed2ee366612fb79001cddcaf00b320f77fe"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/C3L_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "d297d4de688404a9f000ff1bde42246078a11e1cb8ead46389639a87df658cb7"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/C3_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "f5114b03a38ddc26f4c0c7bdd1a32932e9bc3b2433305781a65f6aef888f0725"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/CL_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "afd291994c873e71dcbe98873260fddcab60b4b8cae10db8afcad316ffdae59c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/C_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "2ae5ae5136ad7c9cd60f799e060c6d3db38de5da02563eb3ee6a7e199776620c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/L_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "102e99b8184bbf8d6b00376d447e313089743f98976522a7d2da0b3c8d6250cf"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/PUCT_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "881c3728562911ba5305376405051a16fb82a5254b051d64adbfaa67868616c8"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev1/SH_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "ce55723dfa0932f2430a0da3e97bc1e8bd2fd9ef043834a749c7f207f5fc9f67"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev2/A1_16__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "0214b10cbb315cef55fd44a6971ddc01e2bed7a9542f5892475f643e70d74a3d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev2/C3L_16__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "d640f6c85cb4f0a08e2a8ce8c5ca63a725877b82b2886216af3a882840a27c21"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev2/C3L_32__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "04efbbed592d19e9aa00c98f9a1404f7aefe6d53851845bc42d8060baa3fc02f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev2/C3L_32__vs__C3L_64.jsonl": {
+      "games": 636,
+      "sha256": "b15247acee3418ae77c230592b3fca39cd3c5766ebadd7ecfa31c1b896389311"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/dev2/C3_1__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "0a1f5ce324944fea60c70577cb9c28ea2cc4c0733ad33580b642cbd7f9515f26"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exact/A1t1_vs_A1t1_run1.jsonl": {
+      "games": 80,
+      "sha256": "22fdbd1a7f3fb10b6425f2b0b2a3346c25df5b0082b4d2b7c28d751f2b4109c0"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exact/A1t1_vs_A1t1_run2.jsonl": {
+      "games": 80,
+      "sha256": "2012cacf9b25248e2dd68e132a276afe4785c2fae2667be1a8d8beb4078e5f40"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exact/Lt1_vs_A1t1.jsonl": {
+      "games": 80,
+      "sha256": "476ea812ad3ced3682d18cba89729b1dabb05a05432b81a7d2201eda82ad464d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exit/r1_selfplay_C3L64.jsonl": {
+      "games": 384,
+      "sha256": "748cdca9f9c179b5df6a29085dad695ebdc98301f04790bbb6e28e40e1c40b56"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exit/r1b_selfplay_C3L64.jsonl": {
+      "games": 1260,
+      "sha256": "5e02ab2104ceedfacff7672df4d8641831eb5e7ec83853df041c2826fe63ac67"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/ext/A3_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "a40942496bee37f5c334d310a79f861a0ff0c61203b453c44f9f5e2fe3730d91"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/ext/A4_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "59a3f82b31630358d14f6c844e2800cb42e802bf603347ba0b938eda2e3d3070"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/ext/FIX_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "6ba98adcc9539b14c505e4abbf474f6cd0260ccd9fe3a4ace28ddaa7e6f1eadf"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/ext/KGS_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "9c55fa6f04f2b2cfdc50b7ac8e6f7358cf9150a31ea05502cc18b91b742f50e6"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/ext/KGS_64__vs__A1_64.stalled_attempt1.jsonl.txt": {
+      "games": 72,
+      "sha256": "42b2a6787ebbe1d6268bf50c657d4c2d6ddcb38385e5ff7b122151fc1f798243"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/ext/KLS_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "563ea70bb20f730939851fed0ffff1d981603d90059445d9e24d803e36968bfb"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/ext/KLS_64__vs__A1_64.missized_min_total_200.jsonl.txt": {
+      "games": 636,
+      "sha256": "2e3a73f6a08fdec9ed24c2d39e5bb93a353beae912e781028add684aee0a12f4"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/heldout/A1_32__vs__A1_64.jsonl": {
+      "games": 600,
+      "sha256": "14cbed6bcaaa52af3f7e17c626dcaf5a5efac31b8bdbbc4d94b62795b45efbd3"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/heldout/A1_64__vs__A1_64.jsonl": {
+      "games": 600,
+      "sha256": "cbb60b57caf1a63dc5eb54bd453b2e61e70581414c5fc408ef9e4156c4f37c8f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/heldout/C3LI_64__vs__A1_64.jsonl": {
+      "games": 600,
+      "sha256": "8f447ac39346f569d0bdb4693408dba49a8ab681acdca28cec942a14ae2e656b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/heldout/C3L_64__vs__A1_64.jsonl": {
+      "games": 600,
+      "sha256": "aceb8c9018d0a6ce66b1851e495ae0a523f2d7badf9a50f328d8fd771b9df555"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/heldout/I_64__vs__A1_64.jsonl": {
+      "games": 600,
+      "sha256": "d0f0adb28797ae66153a3eaef5c44130ff301d155b387e698e19d59202558913"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/m1/A1_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "54a78159e821c5b14eceed3b0a55306be2d9d8584439fe0dcd381c94fae02bee"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/m1/C3LI_32__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "a5f6ca1d958a5100a4765b6d34f417b0ecf703037a73a91c9f2cdcfa7813a885"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/m1/C3LI_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "9b8ac885341b2c6a29c0f91e3f95b16dea1364b140039e1e64994a9201c566f4"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/m1/C3LI_64__vs__C3L_64.jsonl": {
+      "games": 636,
+      "sha256": "258f739541444fe71a573c22e1fedebb49f8642a266c8b78c34b6673c370696b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/m1/I_64__vs__A1_64.jsonl": {
+      "games": 636,
+      "sha256": "9f13f8ced8aae29444dbae50d8318d82be9d6d8b4713cebb66313bd931884cf9"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/A1_32__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "738983d4cc0285cfac6e4056e2df1c876d4a4fe86ec8d21889a9b548afc9f75f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/C3LI_64__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "953be484d790fd0e6235df4b0cf0fb451ab55184b718ebacb6fcc0d4c64d9590"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/C3L_16__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "a03e030da506def9f57214c202a4d89d409211a5985d37f9243d5177481b9718"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/C3L_32__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "d609635d5e6c40825393d36a17b38862986e50322ed8e77614dd4ed5996901bb"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/C3L_64__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "08ee67601b38e0cb3558c6b48f13890e08196d4717986006be8a48e0bdb2d3d4"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/C3_1__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "a9e1b015f162f3b2b4ab93ae4fd9e223c27e4672f1043368284dab9204a2fab8"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/L_64__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "98c96df03da8a30ad991528c4003a9d0cc990f4c2e176a36b16d9846a649132d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/transfer/SH_64__vs__A1_64.jsonl": {
+      "games": 630,
+      "sha256": "fac5f9defc4610febd326e9885edde00303789b5a70b2d412942cb9707f53e79"
+    }
+  },
+  "specs": {
+    "AV32": "A1V_t1@32",
+    "B128": "B5_t1@128",
+    "B32": "B5_t1@32",
+    "B64": "B5_t1@64",
+    "H32": "B5H_t1@32",
+    "J32": "B5J_t1@32",
+    "K32": "B5K_t1@32",
+    "Q32": "B5Q_t1@32",
+    "V16": "B5V_t1@16",
+    "V32": "B5V_t1@32",
+    "V64": "B5V_t1@64"
+  },
+  "transfer": [
+    [
+      "K32",
+      "Q32"
+    ],
+    [
+      "V32",
+      "AV32"
+    ]
+  ],
+  "workers": 2
+}
