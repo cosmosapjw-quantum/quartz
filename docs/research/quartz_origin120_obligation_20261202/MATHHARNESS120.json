@@ -30922,17 +30922,270 @@
       "source_sha": "c3ccd063d3c996033a954b560f823592e3f661e29f97113001de3a41159d2fe6"
     },
     "evidence_ids": [
-      "120:dev:c3ccd063d3c996033a954b560f823592e3f661e29f97113001de3a41159d2fe6"
+      "120:dev:c3ccd063d3c996033a954b560f823592e3f661e29f97113001de3a41159d2fe6",
+      "120:test:4e7a675200a9a0264d6dfdf59b81bf3ffc5dbf99052c88bff9cd9cb9392d325f"
     ],
     "masses": {
-      "A": 14.900277393819145,
+      "A": 15.064879259867407,
       "G": 9.808551174876296,
       "J": 13.924234432372854,
-      "N": 9.947215472673863,
-      "T": 14.063794666179602,
+      "N": 10.157346136857939,
+      "T": 14.560574304698157,
       "X": 13.608467256709304
     },
     "scope": "inherited proposal masses; D and G alias evidence not duplicated. N work-min sign, T fixed mixed, A decision-priced shared obligations",
+    "test": {
+      "best_fixed": "T",
+      "counts": {
+        "forced_visits": 0,
+        "proof_branches": 281,
+        "proof_certificates": 75,
+        "proof_losses": 61,
+        "proof_queries": 13615,
+        "proof_wins": 14,
+        "root_requests": 144,
+        "root_rows": 1128,
+        "tail_moves": 482,
+        "tail_rows": 2346,
+        "tails": 60
+      },
+      "headroom": 0.042572021484375,
+      "means": {
+        "A": {
+          "U": 0.13170369466145834,
+          "U_zero_proof_price": 0.15380859375,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": -0.25
+          },
+          "by_opp": {
+            "OPP": 0.706085205078125,
+            "TAIL": -0.4426778157552083
+          },
+          "forced_skips": 6047,
+          "proof_certificates": 14,
+          "proof_losses": 12,
+          "proof_ms": 1.98931,
+          "proof_wins": 2,
+          "queries": 2173,
+          "root_cpu": 558.934,
+          "root_rows": 188,
+          "root_visits": 384,
+          "window_work": 72264
+        },
+        "G": {
+          "U": 0.130035400390625,
+          "U_zero_proof_price": 0.1552734375,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": -0.25
+          },
+          "by_opp": {
+            "OPP": 0.7029520670572916,
+            "TAIL": -0.4428812662760417
+          },
+          "forced_skips": 4153,
+          "proof_certificates": 13,
+          "proof_losses": 11,
+          "proof_ms": 1.741325,
+          "proof_wins": 2,
+          "queries": 2481,
+          "root_cpu": 536.668,
+          "root_rows": 188,
+          "root_visits": 384,
+          "window_work": 72031
+        },
+        "J": {
+          "U": 0.13023885091145834,
+          "U_zero_proof_price": 0.15592447916666666,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": -0.25
+          },
+          "by_opp": {
+            "OPP": 0.703155517578125,
+            "TAIL": -0.4426778157552083
+          },
+          "forced_skips": 4186,
+          "proof_certificates": 14,
+          "proof_losses": 11,
+          "proof_ms": 1.858853,
+          "proof_wins": 3,
+          "queries": 2525,
+          "root_cpu": 547.4780000000001,
+          "root_rows": 188,
+          "root_visits": 384,
+          "window_work": 73107
+        },
+        "N": {
+          "U": 0.13282267252604166,
+          "U_zero_proof_price": 0.1552734375,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": -0.25
+          },
+          "by_opp": {
+            "OPP": 0.7057393391927084,
+            "TAIL": -0.440093994140625
+          },
+          "forced_skips": 6339,
+          "proof_certificates": 14,
+          "proof_losses": 11,
+          "proof_ms": 1.933956,
+          "proof_wins": 3,
+          "queries": 2207,
+          "root_cpu": 550.133,
+          "root_rows": 188,
+          "root_visits": 384,
+          "window_work": 74989
+        },
+        "T": {
+          "U": 0.137451171875,
+          "U_zero_proof_price": 0.1552734375,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": -0.25
+          },
+          "by_opp": {
+            "OPP": 0.7103678385416666,
+            "TAIL": -0.4354654947916667
+          },
+          "forced_skips": 4980,
+          "proof_certificates": 13,
+          "proof_losses": 11,
+          "proof_ms": 1.367657,
+          "proof_wins": 2,
+          "queries": 1752,
+          "root_cpu": 550.03,
+          "root_rows": 188,
+          "root_visits": 384,
+          "window_work": 59334
+        },
+        "X": {
+          "U": 0.08857218424479167,
+          "U_zero_proof_price": 0.11376953125,
+          "Y": {
+            "OPP": 0.75,
+            "TAIL": -0.25
+          },
+          "by_opp": {
+            "OPP": 0.619659423828125,
+            "TAIL": -0.4425150553385417
+          },
+          "forced_skips": 1386,
+          "proof_certificates": 7,
+          "proof_losses": 5,
+          "proof_ms": 0.630053,
+          "proof_wins": 2,
+          "queries": 2477,
+          "root_cpu": 550.245,
+          "root_rows": 188,
+          "root_visits": 384,
+          "window_work": 72113
+        }
+      },
+      "oracle": 0.180023193359375,
+      "pairs": {
+        "A__J": {
+          "ci": [
+            -0.121734619140625,
+            0.12554931640625
+          ],
+          "headroom": 0.043314615885416664,
+          "mean": 0.00146484375,
+          "negative": 3,
+          "positive": 9,
+          "same": 20,
+          "zero_proof_price": -0.0021158854166666665
+        },
+        "A__N": {
+          "ci": [
+            -0.124114990234375,
+            0.12333170572916667
+          ],
+          "headroom": 0.0433349609375,
+          "mean": -0.0011189778645833333,
+          "negative": 5,
+          "positive": 6,
+          "same": 21,
+          "zero_proof_price": -0.00146484375
+        },
+        "A__T": {
+          "ci": [
+            -0.12868245442708334,
+            0.11971028645833333
+          ],
+          "headroom": 0.041656494140625,
+          "mean": -0.005747477213541667,
+          "negative": 10,
+          "positive": 1,
+          "same": 21,
+          "zero_proof_price": -0.00146484375
+        },
+        "A__X": {
+          "ci": [
+            -0.0831298828125,
+            0.17023722330729166
+          ],
+          "headroom": 0.043558756510416664,
+          "mean": 0.043131510416666664,
+          "negative": 5,
+          "positive": 9,
+          "same": 19,
+          "zero_proof_price": 0.0400390625
+        },
+        "G__X": {
+          "ci": [
+            -0.001312255859375,
+            0.125152587890625
+          ],
+          "headroom": 0.0006917317708333334,
+          "mean": 0.041463216145833336,
+          "negative": 4,
+          "positive": 2,
+          "same": 21,
+          "zero_proof_price": 0.04150390625
+        },
+        "J__X": {
+          "ci": [
+            -0.000823974609375,
+            0.125396728515625
+          ],
+          "headroom": 0.0006917317708333334,
+          "mean": 0.041666666666666664,
+          "negative": 6,
+          "positive": 3,
+          "same": 22,
+          "zero_proof_price": 0.042154947916666664
+        },
+        "N__G": {
+          "ci": [
+            0.0010172526041666667,
+            0.004781087239583333
+          ],
+          "headroom": 0.0,
+          "mean": 0.0027872721354166665,
+          "negative": 0,
+          "positive": 6,
+          "same": 24,
+          "zero_proof_price": 0.0
+        },
+        "T__N": {
+          "ci": [
+            0.0024617513020833335,
+            0.006927490234375
+          ],
+          "headroom": 0.0004069010416666667,
+          "mean": 0.004628499348958333,
+          "negative": 1,
+          "positive": 14,
+          "same": 24,
+          "zero_proof_price": 0.0
+        }
+      },
+      "scope": "two fixed tail opponents averaged per root, stratified conditional pilot, no independent opponent-sample counting",
+      "source_sha": "4e7a675200a9a0264d6dfdf59b81bf3ffc5dbf99052c88bff9cd9cb9392d325f"
+    },
     "updates": [
       {
         "evidence": "120:dev:c3ccd063d3c996033a954b560f823592e3f661e29f97113001de3a41159d2fe6",
@@ -30950,6 +31203,24 @@
           "A": 0.009033203125,
           "N": 0.0018717447916666667,
           "T": 0.003977457682291667
+        }
+      },
+      {
+        "evidence": "120:test:4e7a675200a9a0264d6dfdf59b81bf3ffc5dbf99052c88bff9cd9cb9392d325f",
+        "families": 24,
+        "prior": {
+          "A": 14.900277393819145,
+          "G": 9.808551174876296,
+          "J": 13.924234432372854,
+          "N": 9.947215472673863,
+          "T": 14.063794666179602,
+          "X": 13.608467256709304
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "A": 0.00146484375,
+          "N": 0.0027872721354166665,
+          "T": 0.004628499348958333
         }
       }
     ]
@@ -31180,6 +31451,23 @@
       "note": "Execute actual development proof-obligation interventions",
       "prior_sha": "931bd64ce880f241156f20edf5c67acce3414aa77053c2bbcb2fc2e3d65391ae",
       "stage": "C06"
+    },
+    {
+      "evidence_ids": [
+        "120:dev:c3ccd063d3c996033a954b560f823592e3f661e29f97113001de3a41159d2fe6",
+        "120:test:4e7a675200a9a0264d6dfdf59b81bf3ffc5dbf99052c88bff9cd9cb9392d325f"
+      ],
+      "masses": {
+        "A": 15.064879259867407,
+        "G": 9.808551174876296,
+        "J": 13.924234432372854,
+        "N": 10.157346136857939,
+        "T": 14.560574304698157,
+        "X": 13.608467256709304
+      },
+      "note": "Execute held-out frontier choices and actual terminal utilities",
+      "prior_sha": "b6d3c55d4a2e04f5b88bacce38529afb4810b434b1b154faa39fc46f357cf55f",
+      "stage": "C07"
     }
   ]
 }
