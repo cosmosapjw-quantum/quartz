@@ -1,0 +1,742 @@
+{
+  "arms": {
+    "BASE": {
+      "calls_per_game": 218.25,
+      "calls_per_move": 30.103448275862068,
+      "games": 4,
+      "opponent_calls": 827,
+      "own_calls": 873,
+      "own_moves": 29,
+      "payoff": 2.0,
+      "reasons": {
+        "other": 29
+      },
+      "score": 0.75,
+      "steps": 0,
+      "total_calls": 1700,
+      "wins": 3
+    },
+    "Q0": {
+      "calls_per_game": 131.375,
+      "calls_per_move": 21.02,
+      "games": 8,
+      "opponent_calls": 1536,
+      "own_calls": 1051,
+      "own_moves": 50,
+      "payoff": -2.0,
+      "reasons": {
+        "legacy_guard": 1,
+        "other": 3,
+        "partial": 46
+      },
+      "score": 0.375,
+      "steps": 0,
+      "total_calls": 2587,
+      "wins": 3
+    },
+    "SAFE": {
+      "calls_per_game": 148.875,
+      "calls_per_move": 24.8125,
+      "games": 8,
+      "opponent_calls": 1492,
+      "own_calls": 1191,
+      "own_moves": 48,
+      "payoff": -4.0,
+      "reasons": {
+        "certificate": 45,
+        "legacy_guard": 1,
+        "other": 2
+      },
+      "score": 0.25,
+      "steps": 153,
+      "total_calls": 2683,
+      "wins": 2
+    },
+    "SEQ": {
+      "calls_per_game": 150.0,
+      "calls_per_move": 25.0,
+      "games": 8,
+      "opponent_calls": 1492,
+      "own_calls": 1200,
+      "own_moves": 48,
+      "payoff": -4.0,
+      "reasons": {
+        "other": 48
+      },
+      "score": 0.25,
+      "steps": 0,
+      "total_calls": 2692,
+      "wins": 2
+    },
+    "SKIP": {
+      "calls_per_game": 124.0,
+      "calls_per_move": 21.106382978723403,
+      "games": 8,
+      "opponent_calls": 1442,
+      "own_calls": 992,
+      "own_moves": 47,
+      "payoff": -2.0,
+      "reasons": {
+        "other": 47
+      },
+      "score": 0.375,
+      "steps": 0,
+      "total_calls": 2434,
+      "wins": 3
+    }
+  },
+  "contrasts": {
+    "Q0-SAFE": {
+      "calls": -140,
+      "family_means": {
+        "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058": 0.1,
+        "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db": 0.12,
+        "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d": 0.039999999999999994,
+        "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097": 1.44
+      },
+      "mean_utility": {
+        "0.005": 0.3375,
+        "0.01": 0.425,
+        "0.02": 0.6
+      },
+      "opp": 44,
+      "payoff": 2.0,
+      "rows": [
+        {
+          "actor": 1,
+          "calls": -46,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": -42,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 17,
+          "payoff": 2.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": 4,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 27,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": -12,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": -10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": -10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": -11,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": -13,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        }
+      ],
+      "same_call_path": 0,
+      "same_history": 4
+    },
+    "SEQ-Q0": {
+      "calls": 149,
+      "family_means": {
+        "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058": -0.1,
+        "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db": -0.13,
+        "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d": -0.05500000000000001,
+        "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097": -1.46
+      },
+      "mean_utility": {
+        "0.005": -0.343125,
+        "0.01": -0.43624999999999997,
+        "0.02": -0.6224999999999999
+      },
+      "opp": -44,
+      "payoff": -2.0,
+      "rows": [
+        {
+          "actor": 1,
+          "calls": 48,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 44,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": -17,
+          "payoff": -2.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": 14,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": -3,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": -27,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": 10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 12,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": 14,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        }
+      ],
+      "same_call_path": 0,
+      "same_history": 4
+    },
+    "SEQ-SAFE": {
+      "calls": 9,
+      "family_means": {
+        "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058": 0.0,
+        "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db": -0.01,
+        "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d": -0.015,
+        "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097": -0.02
+      },
+      "mean_utility": {
+        "0.005": -0.005625,
+        "0.01": -0.01125,
+        "0.02": -0.0225
+      },
+      "opp": 0,
+      "payoff": 0.0,
+      "rows": [
+        {
+          "actor": 1,
+          "calls": 2,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 2,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 2,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 1,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 1,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 1,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        }
+      ],
+      "same_call_path": 2,
+      "same_history": 8
+    },
+    "SEQ-SKIP": {
+      "calls": 208,
+      "family_means": {
+        "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058": -0.1,
+        "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db": -0.13,
+        "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d": -0.05500000000000001,
+        "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097": -1.755
+      },
+      "mean_utility": {
+        "0.005": -0.38,
+        "0.01": -0.51,
+        "0.02": -0.77
+      },
+      "opp": 50,
+      "payoff": -2.0,
+      "rows": [
+        {
+          "actor": 1,
+          "calls": 107,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 96,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": 44,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": -17,
+          "payoff": -2.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": 14,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": -3,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": -27,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": 10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 12,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": 14,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": -2,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        }
+      ],
+      "same_call_path": 0,
+      "same_history": 2
+    },
+    "SKIP-Q0": {
+      "calls": -59,
+      "family_means": {
+        "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058": 0.0,
+        "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db": 0.0,
+        "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d": 0.0,
+        "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097": 0.295
+      },
+      "mean_utility": {
+        "0.005": 0.036875,
+        "0.01": 0.07375,
+        "0.02": 0.1475
+      },
+      "opp": -94,
+      "payoff": 0.0,
+      "rows": [
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": -59,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": -96,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": true,
+          "same_history": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 2,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        }
+      ],
+      "same_call_path": 6,
+      "same_history": 6
+    },
+    "SKIP-SAFE": {
+      "calls": -199,
+      "family_means": {
+        "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058": 0.1,
+        "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db": 0.12,
+        "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d": 0.039999999999999994,
+        "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097": 1.7349999999999999
+      },
+      "mean_utility": {
+        "0.005": 0.374375,
+        "0.01": 0.49874999999999997,
+        "0.02": 0.7474999999999999
+      },
+      "opp": -50,
+      "payoff": 2.0,
+      "rows": [
+        {
+          "actor": 0,
+          "calls": -42,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": 17,
+          "payoff": 2.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": -105,
+          "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+          "opp": -96,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 0,
+          "calls": -12,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": 4,
+          "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+          "opp": 27,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": -10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": -10,
+          "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": true
+        },
+        {
+          "actor": 0,
+          "calls": -11,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 0,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        },
+        {
+          "actor": 1,
+          "calls": -13,
+          "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+          "opp": 2,
+          "payoff": 0.0,
+          "same_call_path": false,
+          "same_history": false
+        }
+      ],
+      "same_call_path": 0,
+      "same_history": 2
+    }
+  },
+  "counts": {
+    "calls": 12096,
+    "censored": 0,
+    "games": 36,
+    "moves": 447,
+    "terminal": 36
+  },
+  "safe_vs_seq": {
+    "calls": -9,
+    "family_means": {
+      "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058": 0.0,
+      "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db": 0.01,
+      "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d": 0.015,
+      "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097": 0.02
+    },
+    "mean_utility": {
+      "0.005": 0.005625,
+      "0.01": 0.01125,
+      "0.02": 0.0225
+    },
+    "opp": 0,
+    "payoff": 0.0,
+    "rows": [
+      {
+        "actor": 1,
+        "calls": -2,
+        "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": false,
+        "same_history": true
+      },
+      {
+        "actor": 0,
+        "calls": -2,
+        "family": "a4e7e53b49e9558520b48528af1bb95d45e01e7c417d707afe864fa25e5ad097",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": false,
+        "same_history": true
+      },
+      {
+        "actor": 1,
+        "calls": -1,
+        "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": false,
+        "same_history": true
+      },
+      {
+        "actor": 0,
+        "calls": -2,
+        "family": "955f19eaa43792771e1d77a5e4dd27154676051376fd1113eb8cef7c2e109a5d",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": false,
+        "same_history": true
+      },
+      {
+        "actor": 1,
+        "calls": 0,
+        "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": true,
+        "same_history": true
+      },
+      {
+        "actor": 0,
+        "calls": 0,
+        "family": "27d5af11e7d5c054d593314816d677511b23ae5e505f958ae522407c09f3e058",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": true,
+        "same_history": true
+      },
+      {
+        "actor": 0,
+        "calls": -1,
+        "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": false,
+        "same_history": true
+      },
+      {
+        "actor": 1,
+        "calls": -1,
+        "family": "83b8dd56cfab11bf3f4ef5df9652bd4d87c78b8202df746e639582245df288db",
+        "opp": 0,
+        "payoff": 0.0,
+        "same_call_path": false,
+        "same_history": true
+      }
+    ],
+    "same_call_path": 2,
+    "same_history": 8
+  },
+  "scope": "four independent opening families, two roles per arm; descriptive, not NI"
+}

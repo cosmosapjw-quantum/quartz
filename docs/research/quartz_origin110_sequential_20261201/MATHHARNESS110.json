@@ -22377,8 +22377,32 @@
     "temperature": 0.1
   },
   "seq110_proposal": {
+    "arena_credit": {
+      "aliases": [],
+      "evidence": "110:arena:6f4354187c187ca691ae1e31f3271b1d8240510532361e8da359985f36a0cb8a",
+      "masses": {
+        "Q0": 1.057386697149879,
+        "SAFE": 0.2928536288769481,
+        "SEQ": 0.24404157797550655,
+        "SKIP": 1.0052219202795958
+      },
+      "prior": {
+        "Q0": 1.3520660329351268,
+        "SAFE": 0.7960586977744971,
+        "SEQ": 0.6633737867992906,
+        "SKIP": 0.786136372259638
+      },
+      "scope": "whole-game prospective proposal, separate from root local credit; aliases not additional independent strength",
+      "signals": {
+        "Q0": -0.07375,
+        "SAFE": -0.49874999999999997,
+        "SEQ": -0.51,
+        "SKIP": 0.07375
+      }
+    },
     "evidence_ids": [
-      "110:dev:2c59b539b4f41e07bf8f0feedf0974241ffffe3fc1de7632a3df9f454ad8d0eb"
+      "110:dev:2c59b539b4f41e07bf8f0feedf0974241ffffe3fc1de7632a3df9f454ad8d0eb",
+      "110:arena:6f4354187c187ca691ae1e31f3271b1d8240510532361e8da359985f36a0cb8a"
     ],
     "mapping": {
       "B1": "GUARD_REUSE",
@@ -22396,11 +22420,11 @@
       "KG2": 2.3935131062442165,
       "KG3": 1.286001772961142,
       "PAIR1": 0.9870150351036783,
-      "Q0": 1.3520660329351268,
+      "Q0": 1.057386697149879,
       "R1": 0.7338586380425429,
-      "SAFE": 0.7960586977744971,
-      "SEQ": 0.6633737867992906,
-      "SKIP": 0.786136372259638
+      "SAFE": 0.2928536288769481,
+      "SEQ": 0.24404157797550655,
+      "SKIP": 1.0052219202795958
     },
     "scope": "Origin109 global bank and lane proposals initialize computation-action mutations, no repeated historical credit",
     "updates": [
@@ -22725,6 +22749,27 @@
       "note": "Execute real paired development, nested selection and evidence-weight update",
       "prior_sha": "45396ea899cd220b0785c39b4ae42e880cf87f41644c5b7c7727bf00e0b628a7",
       "stage": "C06"
+    },
+    {
+      "evidence_ids": [
+        "110:dev:2c59b539b4f41e07bf8f0feedf0974241ffffe3fc1de7632a3df9f454ad8d0eb",
+        "110:arena:6f4354187c187ca691ae1e31f3271b1d8240510532361e8da359985f36a0cb8a"
+      ],
+      "masses": {
+        "B1": 0.8258232015440767,
+        "KG1": 1.276851204402918,
+        "KG2": 2.3935131062442165,
+        "KG3": 1.286001772961142,
+        "PAIR1": 0.9870150351036783,
+        "Q0": 1.057386697149879,
+        "R1": 0.7338586380425429,
+        "SAFE": 0.2928536288769481,
+        "SEQ": 0.24404157797550655,
+        "SKIP": 1.0052219202795958
+      },
+      "note": "Complete 36 prospective games, matched SAFE comparison and policy evidence credit",
+      "prior_sha": "1935a368c4d9fb7e1629c4136930923229ef245b5856e26e27382787749c59c8",
+      "stage": "C07"
     }
   ]
 }

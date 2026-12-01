@@ -1,0 +1,2 @@
+# C07
+36 completed terminal games, no censor; 4 BASE mirrors and 8 each SEQ/SKIP/Q0/SAFE, 4 distinct opening families. Actual prospective outcomes frozen after development. SAFE identical complete histories in all 8 pairs and nonincreased physical calls in every pair. All own and opponent calls, score and price sensitivity separately measured. Arena evidence applied once to tested policy proposal; no promotion of KG. No population-level noninferiority claim.
