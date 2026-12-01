@@ -124,3 +124,62 @@ lock uses only the current visit counts and the budget; certificates use only
 terminal semantics of the current position.  Shadow mode (`meta_cert = 8`)
 records what the controller *would* have done inside unmodified A1 searches;
 those records are analysis data and are never fed back into the controller.
+
+## 6. Decided-leaf certificates inside the tree (mutation M1)
+
+The root certificates of Proposition 3 act once per decision.  The same
+blindness exists below the root: a leaf at depth 1-3 where the side to move
+has an immediate win, or where every move concedes one, is evaluated by the
+(near-uniform) NN like any other leaf.  M1 replaces those evaluations by
+exact values.
+
+**Proposition 4 (exact decided-leaf values).**  Let `s` be a non-terminal
+leaf with player `p` to move.  (a) If `p` has a legal move `m` with
+`is_winning_move(s, m)`, the game value of `s` for `p` is `+1`.  (b) If no
+such move exists and every legal move `m` leaves the opponent a legal move
+`m'` with `is_winning_move(apply(s, m), m')`, the game value of `s` for `p`
+is `-1` (forced loss in two plies).  Both statements are game-theoretic
+(they do not assume a fallible opponent).  [Derived]
+
+Implementation (`meta_cert` bit 16): `TranspositionTable::set_decided_leaf`
+is set when the engine is built; `prepare_edge_slots` (expansion) asks
+`meta::decided_value(state)` for every new child and, when it returns a
+value, creates the child as a terminal node with that value, so selection
+and backup treat it exactly like a terminal state and no NN request is
+issued for it.  Draw-by-full-board and states with an early exit return
+`None` (no claim).  Unit tests: `decided_value_cases` (value table) and
+`internal_certificates_make_search_block` (with a uniform evaluator the
+plain search picks a losing move in a must-block position after 65 calls,
+the M1 search blocks after 21).  [Implementation-verified]
+
+Scope.  M1 changes the backed-up values of the tree, so it is a strength
+intervention like Proposition 3, not a decision-preserving one, and its
+effect on cost is indirect: a decided child costs zero NN calls, but the
+search may spend the saved visits elsewhere up to the same cap.  Its
+empirical effect is in `RESULTS.md` section 7.  [Empirical part pending at
+the time of writing; see RESULTS.md]
+
+## 7. Why probe first: the certificate gate as a satisficing-search order
+
+Treat "the decision is settled" as an all-or-none goal.  Two kinds of
+computation can settle it: the exact probe suite (Win, Lost, Block, Win3) and
+NN search.  The probe suite settles the decision with probability `p_P`
+(the fraction of positions that carry a certificate) at cost `c_P`; NN
+search never settles it exactly at any budget, it only reduces expected
+decision loss.  For satisficing search over alternative methods, Simon and
+Kadane (Artificial Intelligence 6:235-247, 1975) show that methods should be
+tried in decreasing order of success probability per unit cost.  With the
+measured `p_P` of about 0.4 of A1's searched positions (RESULTS.md section 3)
+and `c_P` of a few percent of one NN evaluation (section 10), the probe suite
+dominates every NN iteration in that order, so it goes first; when it
+fails, the remaining problem is the ordinary NN-search budget question.
+[Literature-supported for the ordering rule; Derived for its application,
+under the idealisation that NN search has no exact settling event.]
+
+The same idealisation marks the limit of the result: the gate is valuable
+when certificates are frequent and the evaluator misses them.  With an
+evaluator that already ranks the certified move first, the probe still
+saves the NN calls of a settled decision, but no longer changes the move,
+so its benefit shrinks to the stopping part (Lemma 1).  The transfer study
+(RESULTS.md section 9) measures where a better evaluator sits between the
+two.

@@ -8,7 +8,8 @@ the same openings (no pooled scalar): each operator keeps a Pareto vector
 (dev / confirm / transfer), with its independent-unit count.  Behaviourally
 identical arms are canonicalised so one observation is never credited twice.
 
-Usage: build_ledger.py OUT.json dev1_dir dev2_dir confirm_dir transfer_dir
+Usage: build_ledger.py OUT.json dev1_dir dev2_dir confirm_dir transfer_dir [m1_dir ext_dir]
+(the optional m1 / ext directories hold the mutation-M1 and comparator-arm runs)
 """
 import json
 import sys
@@ -45,6 +46,8 @@ def diff(a, b):
 
 def main():
     out, d1, d2, cf, tr = sys.argv[1:6]
+    m1 = sys.argv[6] if len(sys.argv) > 6 else "results_p2/m1"
+    ext = sys.argv[7] if len(sys.argv) > 7 else "results_p2/ext"
     S = {}
     for stratum, root, names in (
         ("dev", d1, ["SH_64__vs__A1_64", "C_64__vs__A1_64", "C3_64__vs__A1_64", "L_64__vs__A1_64",
@@ -54,9 +57,23 @@ def main():
         ("confirm", cf, ["C3L_64__vs__A1_64", "SH_64__vs__A1_64", "A1_32__vs__A1_64", "C3L_32__vs__A1_64"]),
         ("transfer", tr, ["SH_64__vs__A1_64", "C3L_64__vs__A1_64", "L_64__vs__A1_64", "A1_32__vs__A1_64",
                           "C3L_32__vs__A1_64"]),
+        ("m1", m1, ["A1_64__vs__A1_64", "I_64__vs__A1_64", "C3LI_64__vs__A1_64", "C3LI_64__vs__C3L_64",
+                    "C3LI_32__vs__A1_64"]),
+        ("ext", ext, ["FIX_64__vs__A1_64", "KLS_64__vs__A1_64", "KGS_64__vs__A1_64"]),
     ):
         for n in names:
             S[f"{stratum}:{n}"] = summ(Path(root) / f"{n}.jsonl")
+    def side_json(path):
+        q = Path(path)
+        return json.loads(q.read_text()) if q.exists() else None
+
+    side_evidence = {
+        "exact_serial_repeat": side_json("results_p2/exact/compare_run1_run2.json"),
+        "exact_serial_lock_vs_a1": side_json("results_p2/exact/compare_run1_lock.json"),
+        "same_position_counterfactual_dev": side_json("results_p2/counterfactual_sh_dev.json"),
+        "same_position_counterfactual_confirm": side_json("results_p2/counterfactual_sh_confirm.json"),
+        "foundry960_reanalysis": side_json("results_p2/foundry960_reanalysis.json"),
+    }
     null = {"d_score": 0.0, "d_ratio_ec": 0.0, "d_srv_cpu_ms": 0.0}
     a1 = {"score": 0.5, "ratio_ec": 1.0,
           "srv_cpu_ms_x": (S.get("dev:SH_64__vs__A1_64") or {}).get("srv_cpu_ms_y", 0.0)}
@@ -82,6 +99,25 @@ def main():
          "credit": {"dev_vs_A1": diff(S.get("dev:L_64__vs__A1_64"), a1),
                     "dev_CL_minus_C": diff(S.get("dev:CL_64__vs__A1_64"), S.get("dev:C_64__vs__A1_64")),
                     "transfer_vs_A1": diff(S.get("transfer:L_64__vs__A1_64"), a1)}},
+        {"id": "INTERNAL", "type": "computation_action.exact_value",
+         "consumed_by": "src/mcts/expand.rs prepare_edge_slots -> src/mcts/meta.rs::decided_value (meta_cert bit 16)",
+         "semantics": "decided leaves (mover wins at once: +1; every move concedes an immediate win: -1) become terminal nodes; no NN request",
+         "assumptions": ["none beyond terminal semantics (game-theoretic values)"],
+         "math_status": "Derived (THEORY.md Prop. 4)",
+         "impl_status": "Implementation-verified (decided_value_cases, internal_certificates_make_search_block)",
+         "credit": {"dev_I_vs_A1": diff(S.get("m1:I_64__vs__A1_64"), a1),
+                    "dev_C3LI_minus_C3L": diff(S.get("m1:C3LI_64__vs__A1_64"), S.get("dev:C3L_64__vs__A1_64")),
+                    "dev_C3LI_vs_C3L_head_to_head": S.get("m1:C3LI_64__vs__C3L_64")}},
+        {"id": "HALT_KLLUCB", "type": "computation_action.stop (pre-existing engine policy)",
+         "consumed_by": "QUARTZ_SEARCH_POLICY=kl_lucb_stop (apply_search_profile), via scripts/p2/bin wrapper",
+         "math_status": "Literature-supported (KL-LUCB best-arm identification)", "impl_status": "pre-existing",
+         "credit": {"dev_vs_A1": diff(S.get("ext:KLS_64__vs__A1_64"), a1),
+                    "dev_minus_FIX": diff(S.get("ext:KLS_64__vs__A1_64"), S.get("ext:FIX_64__vs__A1_64"))}},
+        {"id": "HALT_KG", "type": "computation_action.stop (pre-existing engine policy)",
+         "consumed_by": "QUARTZ_SEARCH_POLICY=kg_stop (apply_search_profile), via scripts/p2/bin wrapper",
+         "math_status": "Literature-supported (knowledge-gradient stopping)", "impl_status": "pre-existing",
+         "credit": {"dev_vs_A1": diff(S.get("ext:KGS_64__vs__A1_64"), a1),
+                    "dev_minus_FIX": diff(S.get("ext:KGS_64__vs__A1_64"), S.get("ext:FIX_64__vs__A1_64"))}},
         {"id": "KLOCK", "type": "computation_action.stop", "consumed_by": "meta_kappa > 1 (wired, not evaluated)",
          "math_status": "Conjectural (model assumption on future PUCT allocation)", "impl_status": "Implemented, untested",
          "credit": None},
@@ -117,6 +153,7 @@ def main():
         "compositions": compositions,
         "canonical_aliases": canonical_aliases,
         "runs": S,
+        "side_evidence": side_evidence,
         "null_reference": null,
         "next_mutation_proposals": [
             {"id": "M1_internal_certificates", "mass": 0.30,

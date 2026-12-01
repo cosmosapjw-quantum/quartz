@@ -102,3 +102,33 @@ unaffected, wall/CPU times are noisy.
   (`PREREG.json`).
 * No stage-numbered document chain: one theory file, one audit, one results
   file, raw JSONL and the code.
+
+## 6. Re-analysis of the foundry 960-game confirmatory factorial
+
+Source (read-only): `results/metacontroller_factorial_runs/factorial-confirmatory-frontier-r2-20260818/games.jsonl`
+in the main checkout; script `scripts/p2/reanalyze_foundry960.py`; output
+`evidence/foundry960_reanalysis.json`.
+
+* The 960 games are 10 blocks (4 cell-vs-anchor, 6 round-robin) x 3
+  training seeds x 16 openings x 2 colours.  Every one of the 320 game
+  fingerprints (opening, colour, agents, score, both sides' NN evaluations
+  and visits per move) is identical for seeds 41, 42 and 43: the seeds are
+  exact replicates of deterministic games, so the "seed-level standard
+  error 0.0" in the evidence file reflects determinism, not precision.
+* The training factor has no behavioural effect: the M00 and M10 primary
+  games are identical, and so are M01 and M11 (fraction identical 1.0).  The
+  "interaction equivalence passed" verdict is therefore vacuous.
+* The runtime contrast thus rests on 32 distinct M01-vs-anchor games against
+  32 distinct M00-vs-anchor games.  With the opening as the unit
+  (16 clusters): M01 score 0.469 [0.313, 0.625], one-sided lower bound 0.344,
+  far below the 0.45 non-inferiority bound; score difference M01 - M00
+  -0.031 [-0.188, +0.125].  The compute reduction itself is real: NN
+  evaluations per move 0.722 [0.674, 0.773] of M00.
+* The anchor of that study was quartz/Fixed-64/single-thread, not
+  `A1_legacy_base`.
+
+Conclusion: the foundry result supports a 28% compute reduction of the A01
+stop council at unknown quality; it does not support non-inferiority, and it
+was not a P2 test (different anchor).  This agrees with the later withdrawal
+in the Origin claim ledger.  Status: Refuted as a non-inferiority claim;
+compute reduction Empirically supported on 16 openings.

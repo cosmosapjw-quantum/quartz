@@ -29,7 +29,14 @@ cargo test --bin mcts_demo meta::        # certificate + lock semantic regressio
 Arms are `BASE[_k<kappa>][_m<min>][_t1]@<iters>`; `BASE` in `A1` (historical
 anchor built by `scripts/controller_sweep.py`), `FIX`, `PUCT`, `SH` (A1 +
 shadow telemetry), `C` (2-ply certificate), `C3` (+ 3-ply Win3), `L` (exact
-lock), `CL`, `C3L`.  `_t1` = single thread, batch 1 (deterministic).
+lock), `CL`, `C3L`, `I` (decided-leaf certificates inside the tree, mutation
+M1), `C3I`, `C3LI`.  `_t1` = single thread, batch 1 (deterministic).
+`scripts/p2/p2bench_ext.py` adds `KLS` and `KGS`: the engine's pre-existing
+halt-only KL-LUCB and KG stopping policies (fixed cap = iterations), attached
+per side through `scripts/p2/bin/mcts_demo_<policy>` wrappers that set
+`QUARTZ_SEARCH_POLICY` for that server only.  `P2_RUST_BINARY` selects a
+second build (the M1 runs used `CARGO_TARGET_DIR=target_m1`, commit
+`6d79ea3d`; both arms of every M1 comparison ran on that build).
 
 ```bash
 PY=~/quantum/research/quartz_p2_env_20261201/bin/python
@@ -39,8 +46,13 @@ $PY scripts/p2/p2bench.py --x C3L@64 --y A1@64 --models 41,101,211 \
 # summaries (opening-cluster bootstrap)
 $PY scripts/p2/summ.py results_p2/confirm/*.jsonl
 $PY scripts/p2/p2analyze.py results_p2/confirm/C3L_64__vs__A1_64.jsonl
-# queues actually executed
+# queues actually executed (each waits for its predecessor)
 scripts/p2/queue_dev1.sh; scripts/p2/queue_dev2.sh; scripts/p2/queue_confirm.sh
+scripts/p2/queue_m1.sh; scripts/p2/queue_ext.sh; scripts/p2/queue_transfer.sh
+# report tables (markdown) and evidence package
+$PY scripts/p2/p2report.py [--by-model] results_p2/confirm/*.jsonl
+scripts/p2/package_evidence.sh      # gzip JSONL, summaries, ledger, checksums
+scripts/p2/backup.sh                # verified local backup (bundle, tarball, binaries)
 ```
 
 The Python NN cache is disabled (`QUARTZ_DISABLE_NN_CACHE=1`, set by the
@@ -53,3 +65,6 @@ runner) so evaluator calls equal physical forward rows; both are recorded.
 * `scripts/p2/probe_history.py`: evaluator prior on certified moves under three input encodings.
 * `scripts/p2/probe_models.py`: tactical-literacy scan of gomoku7 checkpoints on disk.
 * `scripts/p2/exit_train.py`: same-architecture expert-iteration evaluator (transfer study only).
+* `scripts/p2/counterfactual_sh.py`: same-position cost of L / C3 / C3L on A1's own searches (shadow runs).
+* `scripts/p2/compare_runs.py`: move-by-move identity of two runs (determinism, lock decision preservation).
+* `scripts/p2/reanalyze_foundry960.py`: replicate structure and cluster re-analysis of the foundry 960-game factorial.
