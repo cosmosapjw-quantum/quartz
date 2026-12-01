@@ -35,7 +35,14 @@ and its interval.
   show better allocation of NN search.
 * With a tactically literate evaluator (EXIT1, exploratory): a budget cut
   loses (`A1@32` 0.430), the certificate controller saves 31% at equal
-  strength (0.490, lb95 0.468; cost ub95 0.701).
+  strength (0.490, lb95 0.468; cost ub95 0.701), and with decided leaves
+  added (`C3LI@64`) it saves 40% and is stronger (0.549, lb95 0.525).
+* Pre-registered held-out test with EXIT1 (`PREREG_HELDOUT.json`, frozen
+  before the games; 300 openings that no earlier game reached, 600 games):
+  `C3LI@64` vs `A1@64` uses 0.484 of A1's NN evaluations (ub95 0.500) and
+  0.53 of its CPU per move, score 0.553 (lb95 0.527).  **Achieved**, on a
+  benchmark that discriminates: halving A1's budget loses (0.415, lb95
+  0.392).  One evaluator, one game, CPU costs.
 * The exact lock is decision-preserving (80/80 identical serial games) and
   saves 22% serially, about 1% in A1's virtual-loss configuration (7% with
   EXIT1).
@@ -56,6 +63,7 @@ and its interval.
 | A1 path | `quartz` NNSearchClient -> Rust `search_nn`, original `controller_sweep` constructors; physical forward rows recorded by a torch pre-hook equal `evaluator_calls` in every move record | Implementation-verified |
 | Determinism of the serial path | `A1_t1@64` vs `A1_t1@64`, model 101, 40 dev openings x 2 colours, run twice: 80/80 games identical move by move, identical evaluator calls (31,689 per side) | Empirically supported |
 | Censoring | server restarts after the pre-existing 120 s search stall are recorded per move (`server_restart`); counts are listed per comparison below; no game was dropped, no illegal move occurred | Implementation-verified |
+| Whole-study receipts (`evidence/integrity.json`) | 29,568 recorded games (27,924 paired benchmark games, 1,644 EXIT1 training self-play games) with 324,651 move records: 0 illegal moves; physical NN rows equal the engine's evaluator calls in every move record; 29 censored searches (none in the held-out runs) | Implementation-verified |
 | Machine load | host shared with unrelated jobs (load average 30-90 on 24 threads during the runs); NN counts are unaffected, CPU and wall times are paired within games but noisy | — |
 
 ## 2. Exact, decision-preserving stopping (family 1: lock)
@@ -331,7 +339,14 @@ pass on this tree (9 of 9, `evidence/logs/test_meta_m1_first.log`).
 * At half the cap `C3LI@32` keeps 0.972 [0.959, 0.983] at 0.337 of A1's
   cost, and the decided leaves lift the hardest checkpoint (101) from
   0.882 (`C3L@32`, section 5) to 0.953.
-* With the EXIT1 evaluator (transfer design, section 9): M1_TRANSFER.
+* With the EXIT1 evaluator (transfer design, section 9; both arms on the M1
+  build): `C3LI@64` vs `A1@64` scores 0.549 [0.522, 0.576] (lb95 0.525,
+  +34 Elo [+15, +53]) at 0.601 [0.588, 0.616] of A1's NN evaluations
+  (ub95 0.612) and 0.64 of its CPU per move (67 vs 105 ms).  Unlike the root
+  certificates alone (`C3L@64` 0.490 with EXIT1), the decided leaves add
+  strength even when the evaluator already finds the one-ply tactics, and
+  the arm meets both P2 criteria on this exploratory design.  The
+  pre-registered held-out test of this finding is section 9b.
 
 ## 8. Controls and the engine's pre-existing metareasoning
 
@@ -345,7 +360,7 @@ All on the development split, 636 games per row, against `A1@64`.
 | KLS@64, re-run (min_total 20) | 636 | 0.517 [0.476, 0.557] | 0.484 | 0.955 [0.947, 0.962] | 0.962 | 0 |
 | KGS@64, re-run (min_total 20) | 636 | 0.505 [0.467, 0.541] | 0.472 | 0.956 [0.948, 0.963] | 0.962 | 0 |
 | A3@64 (theory anchor: GatedRefresh, root-only shaping) | 636 | 0.473 [0.439, 0.509] | 0.443 | 1.007 [0.999, 1.014] | 1.013 | 1 |
-A4_ROW
+| A4@64 (theory anchor: A3 + prior refresh rate 0.5, temperature 0) | 636 | 0.505 [0.465, 0.542] | 0.473 | 0.999 [0.992, 1.007] | 1.005 | 1 |
 
 * Runner symmetry: `A1@64` vs `A1@64` (same binary, same configuration on
   both sides) scores 0.495 [0.459, 0.533], so the runner has no detectable X/Y
@@ -354,7 +369,14 @@ A4_ROW
   null is in section 6).
 * "Latest Quartz": the theory anchors of `controller_sweep.py`, built by the
   same constructor path as A1 (`p2bench_ext.py`), play at A1's level and
-  cost on NN7 (A3_A4_READING).
+  cost on NN7: `A3@64` 0.473 [0.439, 0.509] at 1.007 of A1's NN
+  evaluations, `A4@64` 0.505 [0.465, 0.542] at 0.999.  Neither changes the
+  NN cost; A3's lower bound (0.443) misses the 0.05 non-inferiority margin
+  while its interval contains 0.5, so its strength is undetermined at this
+  sample, not shown to be worse.  The penalty-mode and prior-refresh
+  variations that separate the historical anchors act on how visits are
+  shaped, not on how many evaluations are bought, so on the P2 cost axis
+  they coincide with A1.
 * `FIX@64` (A1 shaping, fixed 64-visit cap through the ticket loop) plays
   at A1's level (0.502 [0.467, 0.538]) with 0.957 [0.950, 0.964] of its NN
   evaluations: A1's adaptive loop commits up to 67 visits with 4 threads and
@@ -413,7 +435,7 @@ evaluator).
 | C3L@32 | 630 | 0.406 [0.376, 0.438] | 0.381 | -66 [-88, -43] | 21.0 / 53.4 | 0.392 [0.382, 0.401] | 0.400 | 48 / 110 | 1 |
 | C3L@16 | 630 | 0.437 [0.406, 0.468] | 0.410 | -44 [-66, -22] | 11.7 / 54.4 | 0.216 [0.211, 0.221] | 0.220 | 31 / 105 | 0 |
 | C3@1 | 630 | 0.322 [0.290, 0.354] | 0.295 | -129 [-155, -105] | 3.1 / 53.3 | 0.058 [0.056, 0.059] | 0.059 | 18 / 111 | 0 |
-C3LI_TRANSFER_ROW
+| C3LI@64 (M1 build, both arms) | 630 | 0.549 [0.522, 0.576] | 0.525 | +34 [+15, +53] | 33.6 / 55.9 | 0.601 [0.588, 0.616] | 0.612 | 67 / 105 | 0 |
 
 Shadow records of the null arm with EXIT1 (`SH@64` vs `A1@64`, 630 games,
 score 0.506 [0.484, 0.530]): A1 now plays the unique block in 44 of 46
@@ -469,7 +491,120 @@ cost with EXIT1, against 0.951 with NN7.  The value of NN search, and
 therefore the room for a controller that allocates it, depends on the
 evaluator; the NN7 bank is a degenerate point of that range.
 
-TRANSFER_REST5
+Decided leaves with EXIT1 (`C3LI@64`, M1 build for both arms; appended to
+the M1 queue at 22:16 KST after the NN7 development results of the M1 arms
+had been seen; the only M1 arm run with EXIT1, so there was no selection
+among EXIT1 variants):
+0.549 [0.522, 0.576] against `A1@64` (lb95 0.525, so the interval lies
+above 0.5, +34 Elo [+15, +53]) at 0.601 [0.588, 0.616] of A1's NN
+evaluations (ub95 0.612) and 67 against 105 ms of CPU per move.  It is
+the only arm of the transfer frontier that is both cheaper and stronger
+than A1:
+
+| Arm (EXIT1, vs A1@64) | ratio | ub95 | score [95% CI] | lb95 |
+|---|---|---|---|---|
+| C3@1 | 0.058 | 0.059 | 0.322 [0.290, 0.354] | 0.295 |
+| C3L@16 | 0.216 | 0.220 | 0.437 [0.406, 0.468] | 0.410 |
+| C3L@32 | 0.392 | 0.400 | 0.406 [0.376, 0.438] | 0.381 |
+| A1@32 | 0.572 | 0.579 | 0.430 [0.400, 0.459] | 0.405 |
+| C3LI@64 | 0.601 | 0.612 | 0.549 [0.522, 0.576] | 0.525 |
+| C3L@64 | 0.689 | 0.701 | 0.490 [0.465, 0.516] | 0.468 |
+| L@64 | 0.931 | 0.944 | 0.500 [0.471, 0.529] | 0.475 |
+
+Equal-strength cost: the cheapest non-inferior arm is `C3LI@64` (0.601,
+ub95 0.612), and it dominates `C3L@64` (cheaper, score interval strictly
+above).  Equal-budget strength at the 64 cap: `C3LI@64` 0.549, `C3L@64`
+0.490, `L@64` 0.500, `A1@64` 0.5 by definition.  Reading: with an
+evaluator that already sees one-ply tactics, exact values deeper in the
+tree still pay, both as saved NN calls (a decided leaf is never evaluated)
+and as strength (a proven win or loss below the root is not averaged with
+value-head estimates).  This was exploratory: the arm was chosen on NN7
+development data, EXIT1 was trained on games from the same 315 openings,
+and there was no frozen plan.  Section 9b tests it on held-out openings
+under a plan frozen before the games.
+
+## 9b. Held-out confirmatory test with EXIT1 (pre-registered)
+
+Plan: `PREREG_HELDOUT.json`, committed and pushed in `9a97b1f9`
+(2026-12-01 23:35 KST) before the first held-out game; the queue started at
+23:36:10 and `evidence/heldout/HEAD.txt` records that commit with the
+hashes of the binary, the opening file and the evaluator.  The test asks
+whether the exploratory result of section 9 holds on openings that no
+earlier run reached:
+
+* Openings: 300 D4-canonical 4-ply positions (two stones each, black to
+  move) drawn with seed 20261201 by `scripts/p2/heldout_openings.py`,
+  excluding all 16,003 four-stone positions that occurred in any of the
+  27,276 games recorded before the plan (every design, confirmation,
+  transfer and comparator run, the EXIT1 training self-play and the failed
+  attempts kept as evidence).  File SHA-256 `46efd7af...`, committed as
+  `heldout_openings.json`.  Each opening is played with colours swapped:
+  600 games per comparison.
+* Evaluator EXIT1 (`08e179a2...`, unchanged); M1 build (`e2a60993...`) for
+  every arm of every comparison; runner, endpoints, bootstrap seeds and the
+  0.05 margin as in `PREREG.json`.
+* Primary `C3LI@64` vs `A1@64`; four descriptive secondaries.
+
+**Primary: achieved** (`evidence/heldout/VERDICT.json`, computed by
+`scripts/p2/prereg_verdict_heldout.py`, which also checks the opening file,
+evaluator and binary hashes of every run against the plan).
+
+| Endpoint | Estimate [95% CI] | One-sided bound | Criterion | Result |
+|---|---|---|---|---|
+| NN evaluations per move, X/Y | 0.484 [0.466, 0.503] | ub95 0.500 | <= 0.70 | pass |
+| Score of X | 0.553 [0.522, 0.583] (332 W, 268 L) | lb95 0.527 | > 0.45 | pass |
+
+All five comparisons (EXIT1, held-out openings, M1 build, 600 games each):
+
+| ID | X vs A1@64 | score X [95% CI] | lb95 | Elo [95% CI] | NN evals/move X / A1 | ratio [95% CI] | ub95 | CPU ms/move X / A1 | restarts |
+|---|---|---|---|---|---|---|---|---|---|
+| primary | C3LI@64 | 0.553 [0.522, 0.583] | 0.527 | +37 [+15, +58] | 26.2 / 54.1 | 0.484 [0.466, 0.503] | 0.500 | 48 / 91 | 0 |
+| H1-replication | C3L@64 | 0.513 [0.488, 0.538] | 0.492 | +9 [-8, +27] | 31.4 / 53.0 | 0.593 [0.572, 0.614] | 0.610 | 49 / 84 | 0 |
+| H2-cheap-fixed | A1@32 | 0.415 [0.387, 0.442] | 0.392 | -60 [-80, -41] | 30.0 / 51.7 | 0.580 [0.572, 0.589] | 0.588 | 54 / 81 | 0 |
+| H3-null | A1@64 | 0.532 [0.503, 0.558] | 0.508 | +22 [+2, +41] | 52.2 / 53.3 | 0.979 [0.962, 0.996] | 0.993 | 84 / 85 | 0 |
+| H4-mechanism | I@64 | 0.547 [0.520, 0.575] | 0.523 | +33 [+14, +53] | 29.3 / 54.1 | 0.542 [0.526, 0.557] | 0.555 | 57 / 85 | 0 |
+
+Readings:
+
+* The benchmark discriminates here.  Halving A1's budget saves 42% of the
+  NN evaluations and loses clearly (0.415, lb95 0.392, -60 Elo), so the
+  NN7 objection (a budget cut passes the same test, section 6, S2) does not
+  apply: with this evaluator, NN search has decision value, and the
+  controller keeps it while removing about half of the NN calls.
+* The controller is cheaper and at least as strong.  `C3LI@64` uses 0.484
+  of A1's NN evaluations and 0.53 of its CPU per move and scores 0.553; its
+  interval lies above 0.5.  The point estimates of the exploratory study
+  replicate (0.549 there, 0.553 here); the saving is larger on these
+  openings (0.601 there, 0.484 here), so its size depends on the opening
+  distribution: a root certificate settled 52% of `C3LI`'s moves here
+  (1,072 of 2,069: Win 332, Win3 314, Lost 268, Block 158) against 43% in
+  the transfer games (1,072 of 2,509), and the games are shorter (6.8
+  against 7.9 plies after the opening).
+* Mechanism.  Decided leaves alone (`I@64`) give most of both effects
+  (0.547 at 0.542).  The root certificates and the lock add a further 6
+  points of saving at the same strength (`C3LI@64` 0.484 vs `I@64` 0.542),
+  and without decided leaves the root certificates keep the saving but not
+  the strength gain (`C3L@64` 0.513 at 0.593, non-inferior, interval
+  includes 0.5), as in section 9.
+* The null comparison `A1@64` vs `A1@64` scores 0.532 [0.503, 0.558]; its
+  interval narrowly excludes 0.5 (the evaluation-ratio difference, 0.979,
+  points the same way as the score: a side heading for a win meets
+  terminal nodes earlier and asks for fewer evaluations).
+  Over the five null comparisons of this study (sections 4, 6, 8, 9 and
+  here; 3,756 games) the X side scores 0.502, and the development null went
+  the other way (0.465), so we read it as chance.  Sensitivity: subtracting
+  the whole null deviation (0.032) from the primary leaves the
+  non-inferiority bound at 0.495 > 0.45, so the P2 verdict does not depend
+  on it; the superiority reading (interval above 0.5) would not survive
+  such a correction and is not claimed.
+* Scope.  One tactically literate evaluator, trained in this session on
+  `C3L@64` self-play targets; one game (Gomoku 7x7, four in a row); the
+  64-visit cap; CPU costs on a shared host; held-out openings are random
+  4-ply placements, and later positions of a game can coincide with
+  positions seen in design or training.  Status of "the controller meets P2
+  against A1 with a competent evaluator": Empirically supported
+  (pre-registered confirmatory test, one evaluator); generality across
+  evaluators and games: Unresolved.
 
 ## 10. Computation economy beyond NN counts (P4)
 
@@ -521,13 +656,16 @@ earlier non-inferiority claim is not supported; the compute reduction is.
 | 8 | P2 literal (C3L@64 vs A1@64, confirm split): ratio ub95 0.687 <= 0.70, score lb95 0.919 > 0.45 | Empirically supported (pre-registered confirmatory test passed) | section 6 |
 | 9 | Halving A1's budget is non-inferior on the pooled NN7 bank (hypothesis J), through opposite per-checkpoint effects | Empirically supported (dev and confirm S2: 0.479, lb95 0.455, ratio 0.539); refuted with EXIT1 (0.430) | sections 4, 6, 9 |
 | 10 | On NN7, more search can lower strength (C3L@32 beats C3L@64) | Empirically supported (dev); mechanism Unresolved | section 5 |
-| 11 | Decided-leaf certificates inside the tree (M1) | M1_STATUS | section 7 |
+| 11 | Decided-leaf certificates inside the tree (M1): exact values from one-ply terminal semantics, no NN call for a decided leaf | Derived (Prop. 4); Implementation-verified; Empirically supported (NN7 dev 0.981 at 0.722; EXIT1 transfer and held-out, rows 18-19) | sections 7, 9, 9b |
 | 12 | The engine's pre-existing halt-only metareasoning (KL-LUCB, KG stops), sized for a 64-visit cap, almost never halts on NN7 (0 of 4,527 and 9 of 4,437 decisions) and plays like a fixed cap | Empirically supported (dev) | section 8 |
 | 13 | With a tactically literate evaluator (EXIT1) the strength gain disappears (0.490) and about 31% of the NN saving remains at non-inferior strength, while halving A1's budget loses (0.430) | Empirically supported (exploratory, one evaluator); the 30% bound is not met (ub95 0.701) | section 9 |
 | 14 | Computation economy holds in CPU time (certificate cost << one NN evaluation) | Empirically supported | section 10 |
 | 15 | GPU batching efficiency of the controller | Blocked (no usable GPU) | AUDIT.md section 4 |
 | 16 | Foundry A01 non-inferiority | Refuted (as a claim of the 960-game study) | section 11 |
 | 17 | Engine encodes every stone in all history planes at inference while training uses true history | Established by code reading | AUDIT.md item 8 |
+| 18 | With EXIT1 (exploratory, all 315 2-ply openings), `C3LI@64` vs `A1@64`: 0.549 [0.522, 0.576] at 0.601 of A1's NN evaluations (ub95 0.612) | Empirically supported (exploratory, one evaluator) | section 9 |
+| 19 | Pre-registered held-out test with EXIT1 (300 openings unseen by any design or training game): `C3LI@64` vs `A1@64` uses 0.484 of A1's NN evaluations (ub95 0.500) and 0.53 of its CPU per move at score 0.553 (lb95 0.527), while halving A1's budget loses (0.415, lb95 0.392) | Empirically supported (pre-registered confirmatory test passed; one evaluator, one game, CPU only); generality across evaluators and games Unresolved | section 9b; `PREREG_HELDOUT.json`; `evidence/heldout/VERDICT.json` |
+| 20 | The historical theory anchors A3/A4 (`controller_sweep.py`) cost the same NN evaluations as A1 (1.007, 0.999) and are not distinguishable from it in strength at this sample on NN7 | Empirically supported (dev) | section 8 |
 
 ## 13. Success levels (task section 13)
 
@@ -551,33 +689,44 @@ improvement is identified (exact 2-3-ply proofs replace search that the
 evaluator cannot guide) and so is its weakness (its size depends on how
 blind the evaluator is; per-checkpoint spread).
 
-**Level 3 (original scientific aim): the specified conditions are met on
-the pre-registered benchmark; the result means less than the aim.**
+**Level 3 (original scientific aim): met for a scoped claim, on two
+pre-registered confirmatory tests; generality is open.**
 
-| Level-3 condition | Evidence | Met? |
+| Level-3 condition | NN7 bank, confirm split (`PREREG.json`, `C3L@64`) | EXIT1, held-out openings (`PREREG_HELDOUT.json`, `C3LI@64`) |
 |---|---|---|
-| at least 30% fewer NN evaluations, as in the original P2 | confirm ratio 0.681, one-sided ub95 0.687 | yes |
-| pre-defined non-inferiority | confirm score 0.931, lb95 0.919 > 0.45 | yes |
-| independent data | 209 confirm openings disjoint from the 106 design openings; plan frozen before the confirm games | yes (evaluators and engine are shared) |
-| sound computation economy with real overhead | CPU per move falls with NN calls; a certificate costs a few percent of one NN evaluation (section 10) | yes for CPU; GPU Blocked; wall time not usable on the shared host |
-| clear mathematical and algorithmic counterpart of the original principle | zero value of computation after an exact certificate or lock (Lemma 1, Props. 2-4), probe-first order as satisficing search, all consumed by the production loops | yes |
+| at least 30% fewer NN evaluations, as in the original P2 | ratio 0.681, ub95 0.687: yes | ratio 0.484, ub95 0.500: yes |
+| pre-defined non-inferiority | score 0.931, lb95 0.919 > 0.45: yes | score 0.553, lb95 0.527 > 0.45: yes |
+| independent data | 209 openings disjoint from the 106 design openings, plan frozen first: yes (evaluators and engine shared) | 300 openings unseen by every recorded game incl. the evaluator's training games, plan frozen first: yes (evaluator shared with the exploratory study) |
+| the benchmark can tell better allocation from less computation | no: halving A1's budget also passes (S2 0.479, lb95 0.455) | yes: halving A1's budget loses (H2 0.415, lb95 0.392) |
+| sound computation economy with real overhead | CPU 0.68 of A1's per move; certificate cost a few percent of one NN evaluation: yes (CPU) | CPU 0.53 of A1's per move: yes (CPU) |
+| clear mathematical and algorithmic counterpart | Lemma 1, Props. 2-3, probe-first order as satisficing search, consumed by the production loops: yes | as left, plus Prop. 4 (decided leaves become terminal nodes in `expand.rs`): yes |
 
-Why this is not the result the original question asked for.  The question
+Why the first test was not enough, and what the second adds.  The question
 was whether intelligent control of MCTS computation gives better decisions
 with less computation.  On the NN7 bank, NN search has almost no decision
 value: `C3@1` (4.9% of A1's NN cost) wins 95% of the points, cutting A1's
 own budget fourfold is non-inferior on the pooled bank (development data),
 and halving it passes the same non-inferiority test on the confirm split
-(S2: 0.479, lb95 0.455, at 0.539 of the cost).
-The benchmark therefore rewards replacing NN search with exact computation,
-and passing it says nothing about allocating NN computation better.  The
-exploratory transfer study is the only evidence on the intended question:
-with a tactically literate evaluator a budget cut loses strength
-(`A1@32` 0.430) while the certificate controller keeps a 31% saving at equal
-strength (0.490, lb95 0.468), but its one-sided cost bound is 0.701, just
-outside the 0.70 line, and the study is one evaluator and not
-pre-registered.  Status of the intended claim: Unresolved, with
-encouraging exploratory evidence.
+(S2: 0.479, lb95 0.455, at 0.539 of the cost).  That benchmark rewards
+replacing NN search with exact computation and cannot show better
+allocation.  With the EXIT1 evaluator, NN search has decision value (a
+halved budget loses 60 Elo), and the controller that spends exact
+computation where it settles the decision (root certificates, decided
+leaves inside the tree) and stops when the decision cannot change (lock)
+plays at least as well as A1 with about half of its NN evaluations, on
+openings frozen before the games and never seen in design or training.
+
+What the claim does not cover: other evaluators (EXIT1 is one network,
+trained in this session on `C3L@64` self-play targets), other games or
+board sizes, budgets other than the 64-visit cap, GPU inference cost
+(Blocked), and wall-clock latency on an unshared host.  The saving comes
+from exact computation actions chosen in place of NN evaluations; the
+engine's pre-existing statistical stop rules save nothing measurable
+against a fixed 64-visit cap on NN7 (KL-LUCB and KG at 0.955-0.956 of A1's
+NN evaluations, the fixed cap at 0.957; A1's VOC halt with its adaptive
+loop spends about 4% more than the fixed cap; section 8).  Status of the
+intended claim: Empirically supported for one tactically literate evaluator
+(pre-registered); generality across evaluators and games: Unresolved.
 
 ## 14. Limitations and next steps
 
@@ -585,9 +734,14 @@ encouraging exploratory evidence.
   primary result measures how much exact symbolic computation can replace
   uninformative NN search.  It does not show better allocation of NN
   computation; that question needs evaluators for which search has value.
-  One expert-iteration round (EXIT1) already gives a tactically literate
-  prior on CPU; further rounds and a GPU would make the competent-evaluator
-  study confirmatory (proposal N1 in `MATHHARNESS_P2.json`).
+  One expert-iteration round (EXIT1) gives a tactically literate prior on
+  CPU, and the held-out test (section 9b) confirms the controller against
+  A1 for that one evaluator.  The next step is several independently
+  trained evaluators (further EXIT rounds, other seeds, a GPU-trained
+  network), each with its own pre-registered held-out test, and an
+  evaluator trained on A1's own search targets to remove the possibility
+  that EXIT1's C3L-generated training data favours the certificate family
+  (proposal N1 in `MATHHARNESS_P2.json`).
 * Pooling.  The plan pooled three fixed checkpoints; per-checkpoint effects
   differ (checkpoint 41 fails the cost bound alone, and budget cuts help 41
   while hurting 101).  Future plans should pre-register per-evaluator

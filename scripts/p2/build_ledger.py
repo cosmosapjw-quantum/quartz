@@ -178,8 +178,8 @@ def main():
         ],
         "next_mutation_proposals": [
             {"id": "N1_competent_evaluator", "mass": 0.35,
-             "what": "iterate expert iteration with the certificate operator (EXIT2, EXIT3, ...) and re-run the P2 frontier per evaluator; GPU when available",
-             "why": "binding constraint: on NN7 search adds almost nothing, so no NN-allocation controller can be tested; one EXIT round already made the prior tactically literate (win top-1 0.845, block top-1 0.67)"},
+             "what": "several independently trained competent evaluators (further EXIT rounds, other seeds, one trained on A1's own search targets, GPU when available), each with its own pre-registered held-out P2 test and frontier",
+             "why": "on NN7 search adds almost nothing, so NN allocation cannot be tested there; with one EXIT round (win top-1 0.845, block top-1 0.67) the pre-registered held-out test confirmed C3LI@64 against A1 (0.484 of A1's NN evaluations, score 0.553, while A1@32 loses); generality across evaluators is the open question"},
             {"id": "N2_deeper_exact_actions", "mass": 0.20,
              "what": "extend the certificate family (threat-space / VCF-style forcing sequences, proof-number search with a probe budget) as further computation actions",
              "why": "Win3 added about +200 Elo over the 2-ply certificate at lower NN cost; the probe suite costs a few percent of one NN evaluation"},
