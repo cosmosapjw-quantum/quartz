@@ -1,0 +1,384 @@
+{
+  "bank_sum": 16384,
+  "bank_unchanged": true,
+  "evidence": "102:cost:4e940d3c7b57143cb26e9540051d1c33adf34bb383ee7dbf4a351eca7dbf345f",
+  "external_deltas": {
+    "chess": {
+      "calls": 0,
+      "cpu_ns": 170586546,
+      "external_cpu_ns": 73318301,
+      "forced_visits": 0,
+      "python_cpu_ns": 83598950,
+      "rust_cpu_ns": 13669295,
+      "wall_ns": 199114765,
+      "wire_bytes": 14,
+      "wire_read": 6,
+      "wire_write": 8
+    },
+    "go5": {
+      "calls": 0,
+      "cpu_ns": -286801949,
+      "external_cpu_ns": -244630799,
+      "forced_visits": 0,
+      "python_cpu_ns": -16451454,
+      "rust_cpu_ns": -25719696,
+      "wall_ns": -308481754,
+      "wire_bytes": 16,
+      "wire_read": 8,
+      "wire_write": 8
+    },
+    "go9": {
+      "calls": -8,
+      "cpu_ns": -648017553,
+      "external_cpu_ns": -579343602,
+      "forced_visits": -8,
+      "python_cpu_ns": -57772353,
+      "rust_cpu_ns": -10901598,
+      "wall_ns": -645846742,
+      "wire_bytes": -156148,
+      "wire_read": -47624,
+      "wire_write": -108524
+    },
+    "hex7_mohex": {
+      "calls": 0,
+      "cpu_ns": -92765535,
+      "external_cpu_ns": -19455062,
+      "forced_visits": 0,
+      "python_cpu_ns": -68993070,
+      "rust_cpu_ns": -4317403,
+      "wall_ns": -86947545,
+      "wire_bytes": 16,
+      "wire_read": 8,
+      "wire_write": 8
+    },
+    "hex7_rollout": {
+      "calls": 0,
+      "cpu_ns": 62654382,
+      "external_cpu_ns": 0,
+      "forced_visits": 0,
+      "python_cpu_ns": 20032326,
+      "rust_cpu_ns": 42622056,
+      "wall_ns": 67389679,
+      "wire_bytes": 15,
+      "wire_read": 7,
+      "wire_write": 8
+    },
+    "hex_mohex": {
+      "calls": -8,
+      "cpu_ns": -121359441,
+      "external_cpu_ns": -75908871,
+      "forced_visits": -8,
+      "python_cpu_ns": -19962701,
+      "rust_cpu_ns": -25487869,
+      "wall_ns": -127335670,
+      "wire_bytes": -26439,
+      "wire_read": -7203,
+      "wire_write": -19236
+    },
+    "hex_rollout": {
+      "calls": -8,
+      "cpu_ns": -37955258,
+      "external_cpu_ns": 0,
+      "forced_visits": -8,
+      "python_cpu_ns": -20124780,
+      "rust_cpu_ns": -17830478,
+      "wall_ns": -44192551,
+      "wire_bytes": -27075,
+      "wire_read": -7223,
+      "wire_write": -19852
+    },
+    "rapfi": {
+      "calls": -8,
+      "cpu_ns": -81468047,
+      "external_cpu_ns": -45605457,
+      "forced_visits": -8,
+      "python_cpu_ns": -7522436,
+      "rust_cpu_ns": -28340154,
+      "wall_ns": -78592054,
+      "wire_bytes": -165,
+      "wire_read": -181,
+      "wire_write": 16
+    }
+  },
+  "external_measured_queries": 144,
+  "external_total_queries": 180,
+  "independent_strength_observations": 0,
+  "limitations": [
+    "NN24historicalfamilies cover checkpoints41/101 only, repeated roots do not add strength evidence.",
+    "External18historical lane positions; Hex evaluator twins share openings. CPU/wall signs are workload-specific.",
+    "Physical-call savings do not alone establish end-to-end latency savings or original P2/A1."
+  ],
+  "nn_contrasts": {
+    "FIXED_FULL-CAL_PRIOR": {
+      "calls": {
+        "mean": 2.0,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          1.9999999999999996,
+          2.0,
+          2.0000000000000004
+        ]
+      },
+      "cpu_ns": {
+        "mean": 11521381.458333334,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          9233785.442066407,
+          11472242.076051824,
+          14156133.545143407
+        ]
+      },
+      "visits": {
+        "mean": 2.0,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          1.9999999999999996,
+          2.0,
+          2.0000000000000004
+        ]
+      },
+      "wall_ns": {
+        "mean": 11352320.875,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          9003372.836799204,
+          11299152.576073032,
+          14062179.666921388
+        ]
+      },
+      "wire_bytes": {
+        "mean": 12806.833333333334,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          12600.761410693542,
+          12806.06021363677,
+          13025.639979022024
+        ]
+      },
+      "wire_read_bytes": {
+        "mean": 10771.75,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          10563.841199946664,
+          10770.69828041703,
+          10989.434041069668
+        ]
+      },
+      "wire_write_bytes": {
+        "mean": 2035.0833333333333,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          2014.8022999670184,
+          2036.298674426997,
+          2049.3794365295826
+        ]
+      }
+    },
+    "KG_FULL-CAL_PRIOR": {
+      "calls": {
+        "mean": 0.0,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cpu_ns": {
+        "mean": 1047871.5833333334,
+        "probability_lower": 0.0057373046875,
+        "q025_q50_q975": [
+          223257.8853084016,
+          1026649.7641137631,
+          2058511.4102191254
+        ]
+      },
+      "visits": {
+        "mean": 0.0,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "wall_ns": {
+        "mean": 944198.4166666666,
+        "probability_lower": 0.01708984375,
+        "q025_q50_q975": [
+          70585.5642629603,
+          929098.5036629714,
+          1975332.5068049869
+        ]
+      },
+      "wire_bytes": {
+        "mean": 0.1250000000000379,
+        "probability_lower": 0.0206298828125,
+        "q025_q50_q975": [
+          0.003347591826523392,
+          0.12034834973913575,
+          0.28148856771694974
+        ]
+      },
+      "wire_read_bytes": {
+        "mean": 0.125,
+        "probability_lower": 0.0206298828125,
+        "q025_q50_q975": [
+          0.0033475918265316565,
+          0.12034834973906722,
+          0.2814885677169422
+        ]
+      },
+      "wire_write_bytes": {
+        "mean": 0.0,
+        "probability_lower": 0.0,
+        "q025_q50_q975": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "KG_FULL-FIXED_FULL": {
+      "calls": {
+        "mean": -2.0,
+        "probability_lower": 1.0,
+        "q025_q50_q975": [
+          -2.0000000000000004,
+          -2.0,
+          -1.9999999999999996
+        ]
+      },
+      "cpu_ns": {
+        "mean": -10473509.875,
+        "probability_lower": 1.0,
+        "q025_q50_q975": [
+          -13111485.453849606,
+          -10392750.505898975,
+          -8275926.405246103
+        ]
+      },
+      "visits": {
+        "mean": -2.0,
+        "probability_lower": 1.0,
+        "q025_q50_q975": [
+          -2.0000000000000004,
+          -2.0,
+          -1.9999999999999996
+        ]
+      },
+      "wall_ns": {
+        "mean": -10408122.458333334,
+        "probability_lower": 1.0,
+        "q025_q50_q975": [
+          -13050902.786064517,
+          -10326638.218441404,
+          -8190476.759432735
+        ]
+      },
+      "wire_bytes": {
+        "mean": -12806.708333333334,
+        "probability_lower": 1.0,
+        "q025_q50_q975": [
+          -13025.548960402964,
+          -12805.924393396359,
+          -12600.704776585693
+        ]
+      },
+      "wire_read_bytes": {
+        "mean": -10771.625,
+        "probability_lower": 1.0,
+        "q025_q50_q975": [
+          -10989.308690882139,
+          -10770.5607838598,
+          -10563.821566605202
+        ]
+      },
+      "wire_write_bytes": {
+        "mean": -2035.0833333333333,
+        "probability_lower": 1.0,
+        "q025_q50_q975": [
+          -2049.3794365295826,
+          -2036.298674426997,
+          -2014.8022999670184
+        ]
+      }
+    }
+  },
+  "nn_means": {
+    "B32": {
+      "calls": 33,
+      "cpu_ns": 156024699.55555555,
+      "visits": 32,
+      "wall_ns": 154438636.69444445,
+      "wire_bytes": 152138.19444444444,
+      "wire_read_bytes": 119232.15277777778,
+      "wire_write_bytes": 32906.041666666664
+    },
+    "CAL_PRIOR": {
+      "calls": 1,
+      "cpu_ns": 6255151.680555556,
+      "visits": 0,
+      "wall_ns": 6251814.375,
+      "wire_bytes": 8275.833333333334,
+      "wire_read_bytes": 7000.541666666667,
+      "wire_write_bytes": 1275.2916666666667
+    },
+    "FIXED_ADD": {
+      "calls": 3,
+      "cpu_ns": 17515204.083333332,
+      "visits": 2,
+      "wall_ns": 17272794.208333332,
+      "wire_bytes": 21082.652777777777,
+      "wire_read_bytes": 17772.277777777777,
+      "wire_write_bytes": 3310.375
+    },
+    "FIXED_FULL": {
+      "calls": 3,
+      "cpu_ns": 17776533.138888888,
+      "visits": 2,
+      "wall_ns": 17604135.25,
+      "wire_bytes": 21082.666666666668,
+      "wire_read_bytes": 17772.291666666668,
+      "wire_write_bytes": 3310.375
+    },
+    "KG_ADD": {
+      "calls": 1,
+      "cpu_ns": 6944411.125,
+      "visits": 0,
+      "wall_ns": 6891144.527777778,
+      "wire_bytes": 8275.888888888889,
+      "wire_read_bytes": 7000.597222222222,
+      "wire_write_bytes": 1275.2916666666667
+    },
+    "KG_FULL": {
+      "calls": 1,
+      "cpu_ns": 7303023.263888889,
+      "visits": 0,
+      "wall_ns": 7196012.791666667,
+      "wire_bytes": 8275.958333333334,
+      "wire_read_bytes": 7000.666666666667,
+      "wire_write_bytes": 1275.2916666666667
+    },
+    "PAID_PRIOR": {
+      "calls": 1.0416666666666667,
+      "cpu_ns": 6277337.875,
+      "visits": 0.041666666666666664,
+      "wall_ns": 6158091.527777778,
+      "wire_bytes": 9244.111111111111,
+      "wire_read_bytes": 7902.444444444444,
+      "wire_write_bytes": 1341.6666666666667
+    }
+  },
+  "nn_measured_queries": 504,
+  "nn_raw_queries": 672,
+  "raw_masses_unchanged": true,
+  "scope": "Measured cost ledger; frozen candidate and prior mass weights unchanged.",
+  "source_sha": "60a60f743f778f63edc9eaf1252d25450548bb1b24f1c2ad441c25312e2b2e74",
+  "sources": {
+    "EXTERNAL_TIMING102.json": "3c8f7be2f8946c6e6355dd649d8af69a24658e9e61f0110672e9213851278620",
+    "INTEGRATION102.json": "eee54b97c93e06abf2626a964b8c821a051e0f71fbd65caee85fc30f2219d29c",
+    "TIMING102.json": "cfd76dd7ecfb00ea6cefceae4ba996e4d1ab8e924563417c47e737d52433db95",
+    "TIMING_EXECUTION102.json": "0c2666602ba8e21f55664227e54206eb0737d41b41f09e89571a47072644f62c"
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "file_hashes": {
+    "EXTERNAL_TIMING_chess102.json": "6ad1422e7315e6976508d62839d8c0a50d425f4c671b913baa0b45404724c4c9",
+    "EXTERNAL_TIMING_go5102.json": "2b777ad88234492bed83ec9abca6a1da8ef8da7eda8a99bbf4a7fca9156618d7",
+    "EXTERNAL_TIMING_go9102.json": "3951ff2b42ca6bf3b714aec90438c523df4618d1e6748dbb00f05beffc7c2618",
+    "EXTERNAL_TIMING_hex7_mohex102.json": "70371879d659629c1fe7bacee1b1e2605d05077dac9c92352ee5a403a7b94360",
+    "EXTERNAL_TIMING_hex7_rollout102.json": "b5daf828c791f0d55f0a1e85a0baea166ffe8ba1788b8f1d102f3105d9137cb1",
+    "EXTERNAL_TIMING_hex_mohex102.json": "39835df34617053b7b475ddbe884897f8ce4ef8751c98ba5a8be9a9c3bc7eb1f",
+    "EXTERNAL_TIMING_hex_rollout102.json": "7f19adb61c19c94ec3e8bd2ec22cb3adbb00cc89538e650d53ae4e012672fcf4",
+    "EXTERNAL_TIMING_rapfi102.json": "49060c073f1bcdcae8b1e937d0b3474b730ab9891ee59d942b3579c99cd30da9"
+  },
+  "freeze_sha256": "da61dc90274c915c62a1f6135eceb020888ae48c888b91e02729f9b27d69a4e5",
+  "lanes": {
+    "chess": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/chess.log",
+      "log_sha256": "b9477a6d92945483c20fd6a371a5deea2007d4000b191dcd4e6750596b4b7c98",
+      "measured_queries": 16,
+      "roots": [
+        {
+          "early_calls": 29,
+          "early_forced_visits": 4,
+          "full_calls": 29,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 672
+        },
+        {
+          "early_calls": 29,
+          "early_forced_visits": 4,
+          "full_calls": 29,
+          "full_forced_visits": 4,
+          "id": 4,
+          "move": 2789
+        }
+      ],
+      "seq_minus_full": {
+        "calls": 0,
+        "cpu_ns": 170586546,
+        "external_cpu_ns": 73318301,
+        "forced_visits": 0,
+        "python_cpu_ns": 83598950,
+        "rust_cpu_ns": 13669295,
+        "wall_ns": 199114765,
+        "wire_bytes": 14,
+        "wire_read": 6,
+        "wire_write": 8
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 232,
+          "cpu_ns": 1546607860,
+          "external_cpu_ns": 987894431,
+          "forced_visits": 32,
+          "median_wall_ns": 190647131.5,
+          "python_cpu_ns": 368156118,
+          "rust_cpu_ns": 190557311,
+          "wall_ns": 1532050973,
+          "wire_bytes": 705128,
+          "wire_read": 227344,
+          "wire_write": 477784
+        },
+        "SEQ100": {
+          "calls": 232,
+          "cpu_ns": 1717194406,
+          "external_cpu_ns": 1061212732,
+          "forced_visits": 32,
+          "median_wall_ns": 207471499.0,
+          "python_cpu_ns": 451755068,
+          "rust_cpu_ns": 204226606,
+          "wall_ns": 1731165738,
+          "wire_bytes": 705142,
+          "wire_read": 227350,
+          "wire_write": 477792
+        }
+      },
+      "warmup_queries": 4
+    },
+    "go5": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/go5.log",
+      "log_sha256": "7f139e1a3fe283633cad7c4d7d9a3132aa8998a0e6c98e3cd4d6047a15e80488",
+      "measured_queries": 16,
+      "roots": [
+        {
+          "early_calls": 29,
+          "early_forced_visits": 4,
+          "full_calls": 29,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 2
+        },
+        {
+          "early_calls": 37,
+          "early_forced_visits": 4,
+          "full_calls": 37,
+          "full_forced_visits": 4,
+          "id": 4,
+          "move": 24
+        }
+      ],
+      "seq_minus_full": {
+        "calls": 0,
+        "cpu_ns": -286801949,
+        "external_cpu_ns": -244630799,
+        "forced_visits": 0,
+        "python_cpu_ns": -16451454,
+        "rust_cpu_ns": -25719696,
+        "wall_ns": -308481754,
+        "wire_bytes": 16,
+        "wire_read": 8,
+        "wire_write": 8
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 264,
+          "cpu_ns": 3620259544,
+          "external_cpu_ns": 3059677328,
+          "forced_visits": 32,
+          "median_wall_ns": 418596917.5,
+          "python_cpu_ns": 374066225,
+          "rust_cpu_ns": 186515991,
+          "wall_ns": 3616703579,
+          "wire_bytes": 573021,
+          "wire_read": 259945,
+          "wire_write": 313076
+        },
+        "SEQ100": {
+          "calls": 264,
+          "cpu_ns": 3333457595,
+          "external_cpu_ns": 2815046529,
+          "forced_visits": 32,
+          "median_wall_ns": 409139709.0,
+          "python_cpu_ns": 357614771,
+          "rust_cpu_ns": 160796295,
+          "wall_ns": 3308221825,
+          "wire_bytes": 573037,
+          "wire_read": 259953,
+          "wire_write": 313084
+        }
+      },
+      "warmup_queries": 4
+    },
+    "go9": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/go9.log",
+      "log_sha256": "6d6ea929901ecde5f5fd3f0e7235101afc6dce70b801494da8cfc71bb2778508",
+      "measured_queries": 16,
+      "roots": [
+        {
+          "early_calls": 27,
+          "early_forced_visits": 2,
+          "full_calls": 29,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 19
+        },
+        {
+          "early_calls": 29,
+          "early_forced_visits": 4,
+          "full_calls": 29,
+          "full_forced_visits": 4,
+          "id": 4,
+          "move": 1
+        }
+      ],
+      "seq_minus_full": {
+        "calls": -8,
+        "cpu_ns": -648017553,
+        "external_cpu_ns": -579343602,
+        "forced_visits": -8,
+        "python_cpu_ns": -57772353,
+        "rust_cpu_ns": -10901598,
+        "wall_ns": -645846742,
+        "wire_bytes": -156148,
+        "wire_read": -47624,
+        "wire_write": -108524
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 232,
+          "cpu_ns": 9537641417,
+          "external_cpu_ns": 8293023244,
+          "forced_visits": 32,
+          "median_wall_ns": 1135948821.5,
+          "python_cpu_ns": 927820926,
+          "rust_cpu_ns": 316797247,
+          "wall_ns": 9495528718,
+          "wire_bytes": 3361304,
+          "wire_read": 1331908,
+          "wire_write": 2029396
+        },
+        "SEQ100": {
+          "calls": 224,
+          "cpu_ns": 8889623864,
+          "external_cpu_ns": 7713679642,
+          "forced_visits": 24,
+          "median_wall_ns": 1110633116.0,
+          "python_cpu_ns": 870048573,
+          "rust_cpu_ns": 305895649,
+          "wall_ns": 8849681976,
+          "wire_bytes": 3205156,
+          "wire_read": 1284284,
+          "wire_write": 1920872
+        }
+      },
+      "warmup_queries": 4
+    },
+    "hex7_mohex": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/hex7_mohex.log",
+      "log_sha256": "760950f2d802019df1a566777d852bfe15133fe5de475635b87f7681c44c112b",
+      "measured_queries": 16,
+      "roots": [
+        {
+          "early_calls": 29,
+          "early_forced_visits": 4,
+          "full_calls": 29,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 2
+        },
+        {
+          "early_calls": 37,
+          "early_forced_visits": 4,
+          "full_calls": 37,
+          "full_forced_visits": 4,
+          "id": 4,
+          "move": 17
+        }
+      ],
+      "seq_minus_full": {
+        "calls": 0,
+        "cpu_ns": -92765535,
+        "external_cpu_ns": -19455062,
+        "forced_visits": 0,
+        "python_cpu_ns": -68993070,
+        "rust_cpu_ns": -4317403,
+        "wall_ns": -86947545,
+        "wire_bytes": 16,
+        "wire_read": 8,
+        "wire_write": 8
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 264,
+          "cpu_ns": 2321492584,
+          "external_cpu_ns": 1412678588,
+          "forced_visits": 32,
+          "median_wall_ns": 285274705.0,
+          "python_cpu_ns": 639110267,
+          "rust_cpu_ns": 269703729,
+          "wall_ns": 2226462787,
+          "wire_bytes": 1920755,
+          "wire_read": 666111,
+          "wire_write": 1254644
+        },
+        "SEQ100": {
+          "calls": 264,
+          "cpu_ns": 2228727049,
+          "external_cpu_ns": 1393223526,
+          "forced_visits": 32,
+          "median_wall_ns": 274411822.5,
+          "python_cpu_ns": 570117197,
+          "rust_cpu_ns": 265386326,
+          "wall_ns": 2139515242,
+          "wire_bytes": 1920771,
+          "wire_read": 666119,
+          "wire_write": 1254652
+        }
+      },
+      "warmup_queries": 4
+    },
+    "hex7_rollout": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/hex7_rollout.log",
+      "log_sha256": "3072947b43d821f21147638601addb7ac660bf54e442d2a98d19d46395a15b7b",
+      "measured_queries": 16,
+      "roots": [
+        {
+          "early_calls": 29,
+          "early_forced_visits": 4,
+          "full_calls": 29,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 6
+        },
+        {
+          "early_calls": 33,
+          "early_forced_visits": 0,
+          "full_calls": 33,
+          "full_forced_visits": 0,
+          "id": 4,
+          "move": 3
+        }
+      ],
+      "seq_minus_full": {
+        "calls": 0,
+        "cpu_ns": 62654382,
+        "external_cpu_ns": 0,
+        "forced_visits": 0,
+        "python_cpu_ns": 20032326,
+        "rust_cpu_ns": 42622056,
+        "wall_ns": 67389679,
+        "wire_bytes": 15,
+        "wire_read": 7,
+        "wire_write": 8
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 248,
+          "cpu_ns": 763071539,
+          "external_cpu_ns": 0,
+          "forced_visits": 16,
+          "median_wall_ns": 97685824.0,
+          "python_cpu_ns": 505828830,
+          "rust_cpu_ns": 257242709,
+          "wall_ns": 735122617,
+          "wire_bytes": 1803107,
+          "wire_read": 621963,
+          "wire_write": 1181144
+        },
+        "SEQ100": {
+          "calls": 248,
+          "cpu_ns": 825725921,
+          "external_cpu_ns": 0,
+          "forced_visits": 16,
+          "median_wall_ns": 89085900.5,
+          "python_cpu_ns": 525861156,
+          "rust_cpu_ns": 299864765,
+          "wall_ns": 802512296,
+          "wire_bytes": 1803122,
+          "wire_read": 621970,
+          "wire_write": 1181152
+        }
+      },
+      "warmup_queries": 4
+    },
+    "hex_mohex": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/hex_mohex.log",
+      "log_sha256": "42d3414dd1d2b4ef020e1af7f9da492fc71dca8baa599ae92f680a8a56de0f78",
+      "measured_queries": 16,
+      "roots": [
+        {
+          "early_calls": 35,
+          "early_forced_visits": 2,
+          "full_calls": 37,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 4
+        },
+        {
+          "early_calls": 37,
+          "early_forced_visits": 4,
+          "full_calls": 37,
+          "full_forced_visits": 4,
+          "id": 4,
+          "move": 7
+        }
+      ],
+      "seq_minus_full": {
+        "calls": -8,
+        "cpu_ns": -121359441,
+        "external_cpu_ns": -75908871,
+        "forced_visits": -8,
+        "python_cpu_ns": -19962701,
+        "rust_cpu_ns": -25487869,
+        "wall_ns": -127335670,
+        "wire_bytes": -26439,
+        "wire_read": -7203,
+        "wire_write": -19236
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 296,
+          "cpu_ns": 953810753,
+          "external_cpu_ns": 533156761,
+          "forced_visits": 32,
+          "median_wall_ns": 116029757.0,
+          "python_cpu_ns": 260384700,
+          "rust_cpu_ns": 160269292,
+          "wall_ns": 898253171,
+          "wire_bytes": 832190,
+          "wire_read": 273418,
+          "wire_write": 558772
+        },
+        "SEQ100": {
+          "calls": 288,
+          "cpu_ns": 832451312,
+          "external_cpu_ns": 457247890,
+          "forced_visits": 24,
+          "median_wall_ns": 93772898.5,
+          "python_cpu_ns": 240421999,
+          "rust_cpu_ns": 134781423,
+          "wall_ns": 770917501,
+          "wire_bytes": 805751,
+          "wire_read": 266215,
+          "wire_write": 539536
+        }
+      },
+      "warmup_queries": 4
+    },
+    "hex_rollout": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/hex_rollout.log",
+      "log_sha256": "103c3c175ef590bc4838e7a80f1656901eb4189e1ec8ba5bce91184bf5595f97",
+      "measured_queries": 16,
+      "roots": [
+        {
+          "early_calls": 35,
+          "early_forced_visits": 2,
+          "full_calls": 37,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 2
+        },
+        {
+          "early_calls": 37,
+          "early_forced_visits": 4,
+          "full_calls": 37,
+          "full_forced_visits": 4,
+          "id": 4,
+          "move": 7
+        }
+      ],
+      "seq_minus_full": {
+        "calls": -8,
+        "cpu_ns": -37955258,
+        "external_cpu_ns": 0,
+        "forced_visits": -8,
+        "python_cpu_ns": -20124780,
+        "rust_cpu_ns": -17830478,
+        "wall_ns": -44192551,
+        "wire_bytes": -27075,
+        "wire_read": -7223,
+        "wire_write": -19852
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 296,
+          "cpu_ns": 338582860,
+          "external_cpu_ns": 0,
+          "forced_visits": 32,
+          "median_wall_ns": 35910608.0,
+          "python_cpu_ns": 194270436,
+          "rust_cpu_ns": 144312424,
+          "wall_ns": 335434129,
+          "wire_bytes": 827372,
+          "wire_read": 271884,
+          "wire_write": 555488
+        },
+        "SEQ100": {
+          "calls": 288,
+          "cpu_ns": 300627602,
+          "external_cpu_ns": 0,
+          "forced_visits": 24,
+          "median_wall_ns": 35675454.0,
+          "python_cpu_ns": 174145656,
+          "rust_cpu_ns": 126481946,
+          "wall_ns": 291241578,
+          "wire_bytes": 800297,
+          "wire_read": 264661,
+          "wire_write": 535636
+        }
+      },
+      "warmup_queries": 4
+    },
+    "rapfi": {
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/external/timing/rapfi.log",
+      "log_sha256": "f33ebb7acccd3d4ba1670eafb5e48b69c0435ece26ddf04b77f90c03dff7f141",
+      "measured_queries": 32,
+      "roots": [
+        {
+          "early_calls": 58,
+          "early_forced_visits": 4,
+          "full_calls": 58,
+          "full_forced_visits": 4,
+          "id": 0,
+          "move": 140
+        },
+        {
+          "early_calls": 50,
+          "early_forced_visits": 2,
+          "full_calls": 52,
+          "full_forced_visits": 4,
+          "id": 4,
+          "move": 64
+        },
+        {
+          "early_calls": 68,
+          "early_forced_visits": 4,
+          "full_calls": 68,
+          "full_forced_visits": 4,
+          "id": 8,
+          "move": 115
+        },
+        {
+          "early_calls": 68,
+          "early_forced_visits": 4,
+          "full_calls": 68,
+          "full_forced_visits": 4,
+          "id": 12,
+          "move": 85
+        }
+      ],
+      "seq_minus_full": {
+        "calls": -8,
+        "cpu_ns": -81468047,
+        "external_cpu_ns": -45605457,
+        "forced_visits": -8,
+        "python_cpu_ns": -7522436,
+        "rust_cpu_ns": -28340154,
+        "wall_ns": -78592054,
+        "wire_bytes": -165,
+        "wire_read": -181,
+        "wire_write": 16
+      },
+      "totals": {
+        "IFULL100": {
+          "calls": 984,
+          "cpu_ns": 604783408,
+          "external_cpu_ns": 262738780,
+          "forced_visits": 64,
+          "median_wall_ns": 36430176.0,
+          "python_cpu_ns": 43105685,
+          "rust_cpu_ns": 298938943,
+          "wall_ns": 594493225,
+          "wire_bytes": 795444,
+          "wire_read": 791520,
+          "wire_write": 3924
+        },
+        "SEQ100": {
+          "calls": 976,
+          "cpu_ns": 523315361,
+          "external_cpu_ns": 217133323,
+          "forced_visits": 56,
+          "median_wall_ns": 30819498.0,
+          "python_cpu_ns": 35583249,
+          "rust_cpu_ns": 270598789,
+          "wall_ns": 515901171,
+          "wire_bytes": 795279,
+          "wire_read": 791339,
+          "wire_write": 3940
+        }
+      },
+      "warmup_queries": 8
+    }
+  },
+  "measured_queries": 144,
+  "protocol": "One warmup query per mode per selected historical position, then four measured queries per mode in counterbalanced order.",
+  "route_order": [
+    "rapfi",
+    "chess",
+    "go5",
+    "go9",
+    "hex_rollout",
+    "hex_mohex",
+    "hex7_rollout",
+    "hex7_mohex"
+  ],
+  "scope": "Eighteen fixed historical lane positions, including evaluator-twin shared openings. Timings summarize matched replays only. Component CPU and wall are reported by lane; native bridge bytes exclude internal evaluator IPC.",
+  "sequential_execution": true,
+  "total_queries_including_warmups": 180,
+  "warmup_queries": 36,
+  "zero_strength_credit": true
+}

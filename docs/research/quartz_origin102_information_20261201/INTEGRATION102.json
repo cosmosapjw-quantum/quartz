@@ -1,0 +1,48 @@
+{
+  "binary_source": "d262db8a69791d80fb22ed2d130c611eff81f56ca60af9aa33a164f161495b0b",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "-j1",
+        "--bin",
+        "mcts_demo",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/INTEGRATION_mcts_demo102.log",
+      "log_sha256": "91ec1b2f093aa667b151e7da9b99cecbd621711d3a3ea28c8eddaa04fdccac95",
+      "seconds": 4.1949708461761475,
+      "test_summary": [
+        "test result: ok. 690 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 3.71s"
+      ]
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "-j1",
+        "--bin",
+        "quartz_multigame_decomp",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/INTEGRATION_quartz_multigame_decomp102.log",
+      "log_sha256": "439ec7aff92c9e9d1c71205042ba66f42d2783e350d9ecb2a2c067b9dc505838",
+      "seconds": 0.8807017803192139,
+      "test_summary": [
+        "test result: ok. 555 passed; 0 failed; 16 ignored; 0 measured; 0 filtered out; finished in 0.76s"
+      ]
+    }
+  ],
+  "scope": "Two affected native binaries, full Rust tests. Whole-repo Ruff gate not asserted.",
+  "source": "bd214e3911ed86ed69e3f100245295b7d6e1a52493d0648aaa7c177fb4695f6b",
+  "status": "implementation-verified-scoped"
+}
