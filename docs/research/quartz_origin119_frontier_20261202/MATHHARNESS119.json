@@ -29644,15 +29644,254 @@
     }
   ],
   "seq119_proposal": {
-    "evidence_ids": [],
+    "dev": {
+      "best_fixed": "J",
+      "counts": {
+        "forced_visits": 0,
+        "proof_branches": 174,
+        "proof_certificates": 43,
+        "proof_losses": 11,
+        "proof_queries": 8680,
+        "proof_wins": 32,
+        "root_requests": 120,
+        "root_rows": 825,
+        "tail_moves": 506,
+        "tail_rows": 2419,
+        "tails": 62
+      },
+      "headroom": 0.02187093098958337,
+      "means": {
+        "D": {
+          "U": 0.5105692545572916,
+          "U_zero_proof_price": 0.5319010416666666,
+          "Y": {
+            "OPP": 1.0,
+            "TAIL": 0.3333333333333333
+          },
+          "by_opp": {
+            "OPP": 0.8647359212239584,
+            "TAIL": 0.156402587890625
+          },
+          "forced_skips": 3367,
+          "proof_certificates": 12,
+          "proof_losses": 3,
+          "proof_ms": 1.626807,
+          "proof_wins": 9,
+          "queries": 2097,
+          "root_cpu": 558.236,
+          "root_rows": 165,
+          "root_visits": 384,
+          "window_work": 64598
+        },
+        "G": {
+          "U": 0.5105692545572916,
+          "U_zero_proof_price": 0.5319010416666666,
+          "Y": {
+            "OPP": 1.0,
+            "TAIL": 0.3333333333333333
+          },
+          "by_opp": {
+            "OPP": 0.8647359212239584,
+            "TAIL": 0.156402587890625
+          },
+          "forced_skips": 3367,
+          "proof_certificates": 12,
+          "proof_losses": 3,
+          "proof_ms": 1.466868,
+          "proof_wins": 9,
+          "queries": 2097,
+          "root_cpu": 555.361,
+          "root_rows": 165,
+          "root_visits": 384,
+          "window_work": 64598
+        },
+        "J": {
+          "U": 0.5571695963541666,
+          "U_zero_proof_price": 0.5794270833333334,
+          "Y": {
+            "OPP": 1.0,
+            "TAIL": 0.4166666666666667
+          },
+          "by_opp": {
+            "OPP": 0.8690185546875,
+            "TAIL": 0.24532063802083334
+          },
+          "forced_skips": 3835,
+          "proof_certificates": 12,
+          "proof_losses": 3,
+          "proof_ms": 1.739737,
+          "proof_wins": 9,
+          "queries": 2188,
+          "root_cpu": 556.104,
+          "root_rows": 165,
+          "root_visits": 384,
+          "window_work": 69252
+        },
+        "P": {
+          "U": 0.4957682291666667,
+          "U_zero_proof_price": 0.4957682291666667,
+          "Y": {
+            "OPP": 1.0,
+            "TAIL": 0.25
+          },
+          "by_opp": {
+            "OPP": 0.8919270833333334,
+            "TAIL": 0.099609375
+          },
+          "forced_skips": 0,
+          "proof_certificates": 0,
+          "proof_losses": 0,
+          "proof_ms": 0,
+          "proof_wins": 0,
+          "queries": 0,
+          "root_cpu": 535.102,
+          "root_rows": 165,
+          "root_visits": 384,
+          "window_work": 0
+        },
+        "X": {
+          "U": 0.5550740559895834,
+          "U_zero_proof_price": 0.5784505208333334,
+          "Y": {
+            "OPP": 1.0,
+            "TAIL": 0.4166666666666667
+          },
+          "by_opp": {
+            "OPP": 0.8665974934895834,
+            "TAIL": 0.24355061848958334
+          },
+          "forced_skips": 1881,
+          "proof_certificates": 7,
+          "proof_losses": 2,
+          "proof_ms": 0.586751,
+          "proof_wins": 5,
+          "queries": 2298,
+          "root_cpu": 572.06,
+          "root_rows": 165,
+          "root_visits": 384,
+          "window_work": 72633
+        }
+      },
+      "oracle": 0.57904052734375,
+      "pairs": {
+        "D__G": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "headroom": 0.0,
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0,
+          "same": 24,
+          "zero_proof_price": 0.0
+        },
+        "G__X": {
+          "ci": [
+            -0.13170369466145834,
+            0.004791259765625
+          ],
+          "headroom": 0.0032755533854166665,
+          "mean": -0.044504801432291664,
+          "negative": 3,
+          "positive": 6,
+          "same": 20,
+          "zero_proof_price": -0.046549479166666664
+        },
+        "J__D": {
+          "ci": [
+            -0.00201416015625,
+            0.13426717122395834
+          ],
+          "headroom": 0.0015970865885416667,
+          "mean": 0.046600341796875,
+          "negative": 6,
+          "positive": 3,
+          "same": 22,
+          "zero_proof_price": 0.047526041666666664
+        },
+        "J__G": {
+          "ci": [
+            -0.00201416015625,
+            0.13426717122395834
+          ],
+          "headroom": 0.0015970865885416667,
+          "mean": 0.046600341796875,
+          "negative": 6,
+          "positive": 3,
+          "same": 22,
+          "zero_proof_price": 0.047526041666666664
+        },
+        "J__P": {
+          "ci": [
+            -0.018391927083333332,
+            0.14075724283854166
+          ],
+          "headroom": 0.021870930989583332,
+          "mean": 0.0614013671875,
+          "negative": 20,
+          "positive": 4,
+          "same": 19,
+          "zero_proof_price": 0.08365885416666667
+        },
+        "J__X": {
+          "ci": [
+            0.0,
+            0.00439453125
+          ],
+          "headroom": 0.0005696614583333334,
+          "mean": 0.0020955403645833335,
+          "negative": 3,
+          "positive": 9,
+          "same": 22,
+          "zero_proof_price": 0.0009765625
+        },
+        "X__P": {
+          "ci": [
+            -0.02056884765625,
+            0.138702392578125
+          ],
+          "headroom": 0.023274739583333332,
+          "mean": 0.059305826822916664,
+          "negative": 20,
+          "positive": 4,
+          "same": 17,
+          "zero_proof_price": 0.08268229166666667
+        }
+      },
+      "scope": "two fixed tail opponents averaged per root, stratified conditional pilot, no independent opponent-sample counting",
+      "source_sha": "1039013a01a1e16e59cbdd15df9030fd185081a068c1662eceb244421a9cd958"
+    },
+    "evidence_ids": [
+      "119:dev:1039013a01a1e16e59cbdd15df9030fd185081a068c1662eceb244421a9cd958"
+    ],
     "masses": {
       "D": 13.608467256709304,
-      "G": 8.971644140953744,
-      "J": 10.7424588276861,
+      "G": 6.425554572473416,
+      "J": 15.236693541184785,
       "P": 4.002739454038627,
       "X": 13.608467256709304
     },
-    "scope": "inherited prior; G sign-agnostic, D same-frontier fixed mixed, J incumbent-directed shared budget; no global bank change"
+    "scope": "inherited prior; G sign-agnostic, D same-frontier fixed mixed, J incumbent-directed shared budget; no global bank change",
+    "updates": [
+      {
+        "evidence": "119:dev:1039013a01a1e16e59cbdd15df9030fd185081a068c1662eceb244421a9cd958",
+        "families": 24,
+        "prior": {
+          "D": 13.608467256709304,
+          "G": 8.971644140953744,
+          "J": 10.7424588276861,
+          "P": 4.002739454038627,
+          "X": 13.608467256709304
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "D": 0.0,
+          "G": -0.044504801432291664,
+          "J": 0.046600341796875
+        }
+      }
+    ]
   },
   "seq119_stage_history": [
     {
@@ -29849,6 +30088,21 @@
       "note": "Integrate retained frontier and incumbent-directed proof allocation",
       "prior_sha": "73528120a3305aee08b63a113702d6b9fca1945f3ce9889675a066e11936bb14",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "119:dev:1039013a01a1e16e59cbdd15df9030fd185081a068c1662eceb244421a9cd958"
+      ],
+      "masses": {
+        "D": 13.608467256709304,
+        "G": 6.425554572473416,
+        "J": 15.236693541184785,
+        "P": 4.002739454038627,
+        "X": 13.608467256709304
+      },
+      "note": "Execute valid development frontier interventions",
+      "prior_sha": "e4ca0a68b33d64a6af3e20266c7ccc43155d96bf6b5686439bc0d1cf797814b2",
+      "stage": "C06"
     }
   ]
 }
