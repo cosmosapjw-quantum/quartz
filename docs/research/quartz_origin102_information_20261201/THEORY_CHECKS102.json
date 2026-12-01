@@ -1,0 +1,109 @@
+{
+  "Gaussian_reference_examples": [
+    {
+      "delta": 0,
+      "kg": 0.07978845608028655,
+      "s": 0.2
+    },
+    {
+      "delta": 0.1,
+      "kg": 0.03955931148026122,
+      "s": 0.2
+    },
+    {
+      "delta": 0.3,
+      "kg": 0.005861358752520921,
+      "s": 0.2
+    }
+  ],
+  "evaluator_calls": 0,
+  "fit_performed": false,
+  "full_vs_partition_example": {
+    "Sigma": [
+      [
+        0.5,
+        0.3,
+        0.25,
+        0.25
+      ],
+      [
+        0.3,
+        0.3,
+        0.25,
+        0.25
+      ],
+      [
+        0.25,
+        0.25,
+        0.5,
+        0.3
+      ],
+      [
+        0.25,
+        0.25,
+        0.3,
+        0.3
+      ]
+    ],
+    "charge": 0.02,
+    "full": {
+      "delta": -0.1,
+      "kg": 0.019964122837424554,
+      "mean_shift_variance": 0.01999999999999999,
+      "posterior_mean": -0.020000000000000018,
+      "posterior_variance": 0.07999999999999999,
+      "target_MI": 0.11157177565710488,
+      "variance": 0.09999999999999998
+    },
+    "mu": [
+      0.2,
+      0.2,
+      0.1,
+      0.1
+    ],
+    "observation": [
+      0.0,
+      0.30000000000000004
+    ],
+    "partition": {
+      "delta": -0.1,
+      "kg": 0.19268221292225432,
+      "mean_shift_variance": 0.36,
+      "posterior_mean": 0.14,
+      "posterior_variance": 0.24,
+      "target_MI": 0.45814536593707755,
+      "variance": 0.6
+    }
+  },
+  "integration_cases": 18,
+  "max_FEP_equivalence_error": 7.105427357601002e-15,
+  "max_MI_variance_error": 2.220446049250313e-15,
+  "max_quadrature_error": 5.551115123125783e-17,
+  "max_schur_residual": 0.0,
+  "max_swap_error": 2.6645352591003757e-15,
+  "minimum_partition_eigenvalue": 0.20462810122933395,
+  "nuisance_example": {
+    "V": [
+      [
+        100.0,
+        0
+      ],
+      [
+        0,
+        100.0
+      ]
+    ],
+    "c": [
+      0.0,
+      0.0
+    ],
+    "kg": 0.0,
+    "mean_shift_variance": 0.0,
+    "v": 1.0
+  },
+  "random_spd_cases": 500,
+  "scope": "Authors finite model checks, not independent review or empirical game validation.",
+  "script_sha256": "993985eef6616f54d6e534e117a461799980a5a218d94f316a972ec4d26da406",
+  "seconds": 0.4095757007598877,
+  "status": "finite_checks_passed"
+}
