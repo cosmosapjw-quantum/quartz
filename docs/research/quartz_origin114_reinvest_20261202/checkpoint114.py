@@ -1,0 +1,65 @@
+from pathlib import Path
+import os,json,sys,hashlib,subprocess,shutil,datetime
+D=Path(__file__).resolve().parent;ROOT=D.parents[2];RUN=ROOT.parent/"quartz_origin114_reinvest_run_20261202";BACKUP=Path.home()/"Dropbox/personal_projects/quartz_origin114_reinvest_backups"
+BASE="7a2cac7d80a67ad2ee43ef90824247704ac92789";BR="research/quartz-origin114-reinvest-20261202"
+P113=ROOT.parent/"quartz_origin113_sibling_20261202/docs/research/quartz_origin113_sibling_20261202"
+RUN113=ROOT.parent/"quartz_origin113_sibling_run_20261202"
+P112=ROOT.parent/"quartz_origin112_incremental_20261202/docs/research/quartz_origin112_incremental_20261202"
+RUN112=ROOT.parent/"quartz_origin112_incremental_run_20261202"
+P111=ROOT.parent/"quartz_origin111_proof_20261202/docs/research/quartz_origin111_proof_20261202"
+RUN111=ROOT.parent/"quartz_origin111_proof_run_20261202"
+P109=ROOT.parent/"quartz_origin109_paid_20261201/docs/research/quartz_origin109_paid_20261201"
+P110=ROOT.parent/"quartz_origin110_sequential_20261201/docs/research/quartz_origin110_sequential_20261201"
+P2=ROOT.parent/"quartz_p2_native_20261201"
+P2D=P2/"docs/research/quartz_p2_native_20261201"
+P108=ROOT.parent/"quartz_audit104_20261201/docs/research/quartz_origin108_ctg_20261201"
+RUN.mkdir(exist_ok=True);BACKUP.mkdir(exist_ok=True)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def write(p,v):Path(p).write_text(json.dumps(v,indent=2,sort_keys=True,allow_nan=False)+"\n")
+def git(*a):return subprocess.check_output(["git",*a],cwd=ROOT,text=True).strip()
+def md(name,s):
+    p=D/name;p.write_text(s.strip()+"\n");return p
+def commit(stage,note,files):
+    assert git("branch","--show-current")==BR
+    st=D/"STAGES114.jsonl";prior=[json.loads(l) for l in st.read_text().splitlines()] if st.exists() else []
+    assert stage==[f"{k}{i:02}" for k in "RC" for i in range(1,11)][len(prior)],(stage,len(prior))
+    wp=D/"MATHHARNESS114.json";w=read(wp);assert sum(w["bank"].values())==16384
+    q=w["seq114_proposal"];w.setdefault("seq114_stage_history",[]).append(dict(stage=stage,note=note,masses=q["masses"].copy(),evidence_ids=q["evidence_ids"].copy(),prior_sha=sha(wp)))
+    write(wp,w)
+    e={str(p.relative_to(ROOT)):sha(p) for p in files}
+    with st.open("a") as f:f.write(json.dumps(dict(stage=stage,note=note,evidence=e,weights=sha(wp),utc=datetime.datetime.now(datetime.timezone.utc).isoformat()),sort_keys=True)+"\n")
+    for p in files+[wp,st]:git("add","--",str(p.relative_to(ROOT)))
+    git("diff","--cached","--check");git("commit","-m",f"research(origin114 {stage}): {note[:76]}")
+    head=git("rev-parse","HEAD");tree=git("rev-parse","HEAD^{tree}");bundle=BACKUP/f"{stage}-{head[:12]}.bundle"
+    git("bundle","create",str(bundle),"HEAD","^"+BASE)
+    subprocess.run(["git","bundle","verify",str(bundle)],cwd=ROOT,check=True,capture_output=True)
+    data={}
+    # Content-addressed copies retain old versions even when a log grows.
+    for f in RUN.rglob("*"):
+        if not f.is_file() or "__pycache__" in f.parts or f.suffix==".partial":continue
+        h=sha(f);dest=BACKUP/"objects"/h;dest.parent.mkdir(exist_ok=True)
+        if not dest.exists():shutil.copy2(f,dest)
+        assert sha(dest)==h;data[str(f.relative_to(RUN))]=h
+    man=BACKUP/f"MANIFEST-{stage}.json";write(man,dict(stage=stage,head=head,base=BASE,tree=tree,bundle_sha=sha(bundle),data=data))
+    git("push","origin","HEAD:refs/heads/"+BR);assert git("ls-remote","origin","refs/heads/"+BR).split()[0]==head
+    pub=BACKUP/"PUBLICATION114.jsonl";old=[json.loads(l) for l in pub.read_text().splitlines()] if pub.exists() else []
+    removed=[]
+    for z in old:
+        f=BACKUP/z["bundle"]
+        if f.exists():
+            assert sha(f)==z["bundle_sha"];m=read(BACKUP/z["manifest"]);assert sha(BACKUP/z["manifest"])==z["manifest_sha"]
+            assert all(sha(BACKUP/"objects"/h)==h for h in set(m["data"].values()))
+            subprocess.run(["git","merge-base","--is-ancestor",z["head"],head],cwd=ROOT,check=True)
+            f.unlink();removed.append(f.name)
+    rec=dict(stage=stage,head=head,tree=tree,remote=head,bundle=bundle.name,bundle_sha=sha(bundle),manifest=man.name,manifest_sha=sha(man),data_files=len(data),removed=removed)
+    with pub.open("a") as f:f.write(json.dumps(rec,sort_keys=True)+"\n")
+    print("PUBLISHED114",stage,head,len(data),len(removed),flush=True)
+def credit(name,signals,n):
+    w=read(D/"MATHHARNESS114.json");q=w["seq114_proposal"];assert name not in q["evidence_ids"]
+    import math
+    prior=q["masses"].copy()
+    for k,v in signals.items():
+        if k in prior:q["masses"][k]*=math.exp(max(-1.,min(1.,v/.1*n/(n+8))))
+    q["evidence_ids"].append(name);q.setdefault("updates",[]).append(dict(evidence=name,signals=signals,families=n,prior=prior,rule="clipped family-level proposal credit; not posterior best probability"))
+    write(D/"MATHHARNESS114.json",w)
