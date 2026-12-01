@@ -1,0 +1,62 @@
+{
+  "arena_and_transfer": {
+    "cache_hits": 0,
+    "cpu": 28037.549000000003,
+    "ec": 8738,
+    "forced": 0,
+    "forced_skips": 63868,
+    "games": 192,
+    "moves": 2222,
+    "physical_queries": 52042,
+    "proof_branches": 1356,
+    "proof_certificates": 295,
+    "proof_losses": 189,
+    "proof_queries": 52042,
+    "proof_wins": 106,
+    "receipts": 1258,
+    "resumes": 379,
+    "root_certs": 964,
+    "slices": 1178,
+    "steps": 21872,
+    "visits": 21872,
+    "wall": 76960.06599999999,
+    "window_work": 1527034
+  },
+  "causal": {
+    "causaldev": {
+      "proof_branches": 411,
+      "proof_certificates": 116,
+      "proof_queries": 8781,
+      "root_requests": 384,
+      "root_rows": 3439,
+      "tail_moves": 1294,
+      "tail_rows": 6171,
+      "tails": 182
+    },
+    "causaltest": {
+      "proof_branches": 245,
+      "proof_certificates": 68,
+      "proof_queries": 4955,
+      "root_requests": 240,
+      "root_rows": 1790,
+      "tail_moves": 612,
+      "tail_rows": 2805,
+      "tails": 84
+    }
+  },
+  "model_rechecked": true,
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPT116": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 676 filtered out; finished in 0.00s",
+    "ADAPT117": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 675 filtered out; finished in 0.00s",
+    "CAUSAL": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 676 filtered out; finished in 0.00s",
+    "META": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 0.21s",
+    "PROOF": "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.04s",
+    "REINVEST": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 676 filtered out; finished in 0.00s",
+    "SELECT": "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 664 filtered out; finished in 0.00s"
+  },
+  "scope": "independent Python replay plus focused Rust tests; no full CI/native subagent",
+  "source_unchanged": true,
+  "theory_rechecked": true,
+  "timing_requests": 180
+}
