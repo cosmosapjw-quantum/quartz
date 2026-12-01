@@ -100,7 +100,7 @@ fn paid109_cert(old:[(u64,f64);2],d:f64,gd:f64)->(Option<usize>,&'static str){
  if ints[0][0]>=ints[1][1]{(Some(0),"exact")}else if ints[1][0]>ints[0][1]{(Some(1),"exact")}else{(None,"uncertain")}
 }
 #[derive(Deserialize)]
-struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>,#[serde(default)]cap107:bool,#[serde(default)]paid109:Option<Paid109>}
+struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>,#[serde(default)]cap107:bool,#[serde(default)]paid109:Option<Paid109>,#[serde(default)]seq110:Option<String>}
 fn search(q:Req)->Value{
  let t=Instant::now();assert!(q.cap<=64);assert!(!q.lock||q.cap>0);
  let mode=q.target98.as_deref().unwrap_or("none");
@@ -109,6 +109,7 @@ fn search(q:Req)->Value{
  assert!(!q.cap107||(q.resident100.as_ref().is_some_and(|z|matches!(z.completion102.as_deref(),Some("early"|"full")))&&matches!(q.cap,16|24|32)&&q.lock&&q.proof=="generic"&&!q.post&&mode=="none"),"invalid cap107 request");
  if let Some(z)=&q.resident100{assert!(z.valid()&&z.mask==15&&z.cell_deltas.is_none()&&mode=="none"&&(q.cap==32||q.cap107)&&q.lock&&q.proof=="generic"&&!q.post,"invalid resident100 request");}
  if let Some(p)=&q.paid109{assert!(q.cap107&&p.buy_mask<=15&&matches!(p.feature.as_str(),"global"|"qsign"|"vote"|"gap"|"joint"|"legal"|"entropy")&&q.resident100.as_ref().is_some_and(|z|z.guard&&z.guard_delta==Some(1.)&&z.completion102.as_deref()==Some("early")),"invalid paid109 request");}
+ if let Some(m)=&q.seq110{assert!(q.paid109.is_none()&&q.cap107&&matches!(m.as_str(),"SAFE"|"PAIR1"|"B1"|"R1"|"Q0"|"KG1"|"KG2"|"KG3")&&q.resident100.as_ref().is_some_and(|z|z.guard&&z.guard_delta==Some(1.)&&z.completion102.as_deref()==Some("early")),"invalid seq110 request");}
  let s=State::get(q.h.clone(),Arc::new(Mutex::new(HashMap::new())),q.n);assert!(!s.is_terminal());
  let pt=Instant::now();let mut receipt=Value::Null;let mut certified=None;let mut route="CAP";
  match q.proof.as_str(){
@@ -157,7 +158,7 @@ fn search(q:Req)->Value{
    a=mcts_server::replace(original as u16,&votes,&receipt["bounds"]) as usize;
  }
  let base_calls=e.evaluator_call_count();assert!(base_calls<=visits+1);
- let mut extra=0u64;let mut target=Value::Null;let mut resident=Value::Null;let mut resident100=Value::Null;let mut paid109=Value::Null;
+ let mut extra=0u64;let mut target=Value::Null;let mut resident=Value::Null;let mut resident100=Value::Null;let mut paid109=Value::Null;let mut seq110=Value::Null;
  if mode!="none"||q.resident100.is_some(){
    let b=a;let cs=r["candidates"].as_array().unwrap();let es=r["edges"].as_array().unwrap();
    let votes=|m:usize|es.iter().find(|x|x["move"].as_u64()==Some(m as u64)).map(|x|x["n"].as_u64().unwrap()).unwrap_or(0);
@@ -178,7 +179,10 @@ fn search(q:Req)->Value{
            if let Some(i)=certificate{a=[b,c][i];}
            paid109=json!({"old":old,"incumbent":b,"rival":c,"cell":cell,"feature":p.feature,"mask":p.buy_mask,"certificate":certificate,"reason":reason,"buy":buy,"controller_ns":started.elapsed().as_nanos() as u64});
          }
-         if buy{
+         if let Some(m)=&q.seq110{
+           seq110=e.resident_pair110(b,c,z.delta,m,z.audit);
+           a=seq110["chosen"].as_u64().unwrap() as usize;extra=seq110["extra"].as_u64().unwrap();
+         }else if buy{
            resident100=e.resident_pair102(b,c,z.delta,z.guard_delta,z.guard,z.audit,[[-1.,1.];2],false,z.completion102.as_deref());
            a=resident100["chosen"].as_u64().unwrap() as usize;extra=resident100["extra"].as_u64().unwrap();
          }
@@ -204,7 +208,7 @@ fn search(q:Req)->Value{
        if vals[1]>vals[0]{a=c;}
      }
      assert!(extra<=6);
-     if resident.is_null()&&resident100.is_null(){target=json!({"mode":mode,"incumbent":b,"rival":c,"extra":extra,"base_calls":base_calls,"values":vals,"children":children,"switched":a!=b});}
+     if resident.is_null()&&resident100.is_null()&&seq110.is_null(){target=json!({"mode":mode,"incumbent":b,"rival":c,"extra":extra,"base_calls":base_calls,"values":vals,"children":children,"switched":a!=b});}
    }
  }
  assert!(s.info.legal.binary_search(&a).is_ok());let calls=base_calls+extra;
@@ -213,6 +217,7 @@ fn search(q:Req)->Value{
  if !resident.is_null(){out["resident99"]=resident;}
  if !resident100.is_null(){out["resident100"]=resident100;}
  if !paid109.is_null(){out["paid109"]=paid109;}
+ if !seq110.is_null(){out["seq110"]=seq110;}
  out
 }
 fn main(){loop{let v=read();if v["cmd"]=="quit"{break}assert_eq!(v["cmd"],"search");let q:Req=serde_json::from_value(v).unwrap();let mut r=search(q);r["type"]=json!("result");emit(&r);}}

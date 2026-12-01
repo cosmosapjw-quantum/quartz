@@ -1,0 +1,2 @@
+# C05
+Native research-only resident_pair110 implemented and release binary built. Old binary differential RED before Rust change, identical external smoke green for all eight new modes, shared paid prefix, SAFE same action and no more calls. Native step receipts include physical evaluator counts, root state, per-arm backup and decision cost. Original production search path unchanged; new opt-in request exclusive with paid109. Implementation script and exact source published.
