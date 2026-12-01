@@ -1,0 +1,119 @@
+{
+  "version": "Origin102 R02 source-to-formula map",
+  "status": "literature-supported context; forthcoming constructions are derived separately",
+  "base_commit": "2188cb28e1c8f15d422b67bcc34aeef3bbedbdb3",
+  "sources": [
+    {
+      "id": "KG2009",
+      "title": "The Knowledge-Gradient Policy for Correlated Normal Beliefs",
+      "authors": [
+        "Peter Frazier",
+        "Warren Powell",
+        "Savas Dayanik"
+      ],
+      "year": 2009,
+      "url": "https://people.orie.cornell.edu/pfrazier/pub/CorrelatedKG.pdf",
+      "publication": "https://pubsonline.informs.org/doi/10.1287/ijoc.1080.0314",
+      "locations": [
+        "Section 2 Model, equation (1)",
+        "Section 2.1 equations (5)-(8)",
+        "Section 3 equations (11)-(13)"
+      ],
+      "read": "Exa search and direct full author PDF extraction",
+      "reuse": "Correlated Gaussian posterior mean update and knowledge-gradient max posterior mean functional. Our two-action pair-observation formula follows by direct Gaussian conditioning.",
+      "assumptions": "Normal latent alternative values, conditional independent normal measurement errors in original paper; shared coefficient covariance allowed. Quartz uses a joint cross-context observation/terminal-utility working model and does not identify adaptive visits with IID observations.",
+      "exclusion": "Do not transfer global optimality or MCTS convergence to new forced-pair controller."
+    },
+    {
+      "id": "VOC2020",
+      "title": "Static and Dynamic Values of Computation in MCTS",
+      "authors": [
+        "Eren Sezener",
+        "Peter Dayan"
+      ],
+      "year": 2020,
+      "url": "https://proceedings.mlr.press/v124/sezener20a/sezener20a.pdf",
+      "landing": "https://proceedings.mlr.press/v124/sezener20a.html",
+      "locations": [
+        "Definition 3",
+        "Definition 4 and Proposition 2",
+        "Section 5 Value of Computation in MCTS"
+      ],
+      "read": "Parallel excerpt and Exa full primary PDF",
+      "reuse": "Define value of a computation by expected terminal decision value and distinguish static/dynamic continuation targets.",
+      "assumptions": "Section5 explicitly recognizes UCT returns are nonstationary in practice but treats them as IID. Quartz will instead fit a joint across-context predictive model for first backups and continuation utilities; this is a separate approximation.",
+      "scispace_support": "Search found primary record; extract_data could not recover full assumptions/equations. Primary PDF, not the incomplete extracted summary, supplies those details.",
+      "scispace_url": "https://scispace.com/papers/static-and-dynamic-values-of-computation-in-mcts-2vpb9zrroh"
+    },
+    {
+      "id": "FEP2025",
+      "title": "Boosting MCTS with Free Energy Minimization",
+      "authors": [
+        "Mawaba Pascal Dao",
+        "Adrian M. Peter"
+      ],
+      "year": 2025,
+      "url": "https://arxiv.org/html/2501.13083v2",
+      "locations": [
+        "Section3.1 equation(1) variational free energy identity",
+        "Section4 planner with information gain and root CEM"
+      ],
+      "read": "Exa full arXiv v2 HTML",
+      "reuse": "Reference for precise generative-model/perception/action distinction. Quartz uses Gaussian precision-weighted prediction error as an exact inference computation under its declared working model.",
+      "exclusion": "Continuous-control CEM planner and its empirical results do not establish game strength; arbitrary information bonus is not identified with terminal regret reduction."
+    },
+    {
+      "id": "VOC2026",
+      "title": "Search as Computation Allocation",
+      "authors": [
+        "Alexander Tuisov"
+      ],
+      "version": "arXiv2607.27871v1, 2026-07-30",
+      "url": "https://arxiv.org/html/2607.27871",
+      "locations": [
+        "Abstract and introduction statement on terminal decision loss, information, and knowledge gradient"
+      ],
+      "read": "Parallel primary HTML/PDF excerpts",
+      "reuse": "Recent context distinguishing information gain under log loss from knowledge-gradient decision value under simple regret.",
+      "exclusion": "No dependence on unverified theorem details, no novelty claim."
+    }
+  ],
+  "source_searches": {
+    "exa_numResults": 4,
+    "scispace_query": "How does Bayesian value of computation guide Monte Carlo tree search and how do predictive uncertainty and observation costs enter the computation allocation policy? limit:6",
+    "parallel_search_queries": [
+      "MCTS Bayesian value computation Gaussian",
+      "knowledge gradient two alternatives normal",
+      "metareasoning value information cost MCTS"
+    ],
+    "raw": "LITERATURE_RAW102.json"
+  },
+  "CAS": {
+    "tool": "Wolfram Language evaluator",
+    "input": "Clear[d,s,z]; phi[x_]:=Exp[-x^2/2]/Sqrt[2 Pi]; cdf[x_]:=(1+Erf[x/Sqrt[2]])/2; g[d_,s_]:=s phi[d/s]-d cdf[-d/s]; {FullSimplify[D[g[d,s],s]-phi[d/s],Assumptions->s>0&&d>=0],FullSimplify[D[g[d,s],d]+cdf[-d/s],Assumptions->s>0&&d>=0],FullSimplify[Integrate[(d+s z) phi[z],{z,-d/s,Infinity},Assumptions->s>0&&d>=0]-d-g[d,s],Assumptions->s>0&&d>=0],N[{g[0,1/5],g[1/10,1/5],g[3/10,1/5]},12]}",
+    "observed": "{0,0,0,{0.0797884560802865,0.0395593114802612,0.00586135875252093}}",
+    "claim": "For d>=0,s>0, g_s=phi(d/s), g_d=-Phi(-d/s), Gaussian positive-part expectation minusd equals g.",
+    "context_search": "Retrieved general Wolfram documentation; not counted as mathematical verification."
+  },
+  "reuse": {
+    "neural100_sha256": "2fddaec3786caf86169387c899bd0ed0c1b1381864dc2010887d36e480ee3d22",
+    "NN_MODELS100_sha256": "c78299e4b9fcfe441abd44d8824b60459cd9358695c3336409dbc518347fb4af",
+    "observation_target": "aux predicts first backed evaluator return, not terminal utility",
+    "utility_target": "readout fits payoff and future actor-cost differences, projected v=(1,-.16)",
+    "available_paired_roots": 192,
+    "available_unordered_pairs": 238,
+    "canonical_families": 115,
+    "source_contexts": 4078,
+    "first_return_conflicts": 0,
+    "label_conflicts": 0,
+    "fit_performed": false,
+    "evaluator_calls": 0,
+    "paired_data_sha256": "6a709e3d19a4e45d47712e39d9f50aa3215380197778fa60610ca1e73ea8949a"
+  },
+  "skill_context_used": [
+    "physmath-research-loop1.3.0 SKILL.md, THEORY_LOOP.md R02-R05 and POLICY_INTEGRATION.md inherited full instructions",
+    "Mathbox research-program supplied full instructions",
+    "Exa Search SKILL.md and references/searching.md",
+    "Parallel parallel-web-search SKILL.md"
+  ]
+}
