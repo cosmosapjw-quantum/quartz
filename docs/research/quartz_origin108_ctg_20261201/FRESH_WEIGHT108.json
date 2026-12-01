@@ -1,0 +1,441 @@
+{
+  "bank": {
+    "ALL": 906,
+    "CORE": 849,
+    "DIAG_LCB": 675,
+    "ENTROPIC": 1415,
+    "FISH": 1705,
+    "GUARD_REUSE": 889,
+    "HURDLE": 1253,
+    "INFO_PAIR": 790,
+    "INTERACTION": 1804,
+    "MEAN": 1349,
+    "NET_LCB": 838,
+    "PAID_ALL": 1155,
+    "PREDCODING": 677,
+    "SEQ_CERT": 962,
+    "SHORT": 1117
+  },
+  "lanes": {
+    "go9": {
+      "CTG_vs_SEQ": {
+        "families": 2,
+        "family_bounds": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "mean": 0.0,
+        "mean_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      "SKIP_vs_SEQ": {
+        "families": 2,
+        "family_bounds": [
+          [
+            0.43999999999999995,
+            0.43999999999999995
+          ],
+          [
+            4.4399999999999995,
+            4.4399999999999995
+          ]
+        ],
+        "mean": 2.4399999999999995,
+        "mean_bounds": [
+          2.4399999999999995,
+          2.4399999999999995
+        ]
+      },
+      "alias": {
+        "CTG": "SEQ"
+      },
+      "aliases": {},
+      "evidence": "108:fresh:go9:37df0b7b90bdb8bdd43329bedf5a634e26997cfc0fce798f790bbe4a1fccae64",
+      "masses": {
+        "BASE": 1.0,
+        "SEQ": 32.950287953004604,
+        "SKIP": 20.085536923187664
+      },
+      "max_abs_log_step": 1,
+      "prior": {
+        "BASE": 1.0,
+        "SEQ": 12.121733518589442,
+        "SKIP": 7.3890560989306495
+      },
+      "probabilities": {
+        "BASE": 0.018506241040850507,
+        "SEQ": 0.6097859712237358,
+        "SKIP": 0.37170778773541374
+      },
+      "scope": "Fresh lane-specific proposal, same evaluator; no pooled operator attribution; CTG fallback alias not credited separately.",
+      "shrink": "n/(n+8)",
+      "signals": {
+        "BASE": {
+          "families": 2,
+          "family_values": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "SEQ": {
+          "families": 2,
+          "family_bounds": [
+            [
+              3.265,
+              3.265
+            ],
+            [
+              4.845,
+              4.845
+            ]
+          ],
+          "mean": 4.055,
+          "mean_bounds": [
+            4.055,
+            4.055
+          ]
+        },
+        "SKIP": {
+          "families": 2,
+          "family_bounds": [
+            [
+              3.705,
+              3.705
+            ],
+            [
+              9.285,
+              9.285
+            ]
+          ],
+          "mean": 6.495,
+          "mean_bounds": [
+            6.495,
+            6.495
+          ]
+        }
+      },
+      "temperature": 0.1
+    },
+    "hex7_mohex": {
+      "CTG_vs_SEQ": {
+        "families": 4,
+        "family_bounds": [
+          [
+            0.185,
+            0.185
+          ],
+          [
+            0.22,
+            0.22
+          ],
+          [
+            0.13,
+            0.13
+          ],
+          [
+            0.04,
+            0.04
+          ]
+        ],
+        "mean": 0.14375,
+        "mean_bounds": [
+          0.14375,
+          0.14375
+        ]
+      },
+      "SKIP_vs_SEQ": {
+        "families": 4,
+        "family_bounds": [
+          [
+            0.41000000000000003,
+            0.41000000000000003
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.13,
+            0.13
+          ],
+          [
+            0.04,
+            0.04
+          ]
+        ],
+        "mean": 0.20750000000000002,
+        "mean_bounds": [
+          0.20750000000000002,
+          0.20750000000000002
+        ]
+      },
+      "alias": {},
+      "aliases": {},
+      "evidence": "108:fresh:hex7_mohex:a7ec38c2107c17c78b6f60a637f223728f04a51b1187b2e8d6b00eec940e1b02",
+      "masses": {
+        "BASE": 1.0,
+        "CTG": 4.337354286436151,
+        "SEQ": 4.968534860662103,
+        "SKIP": 3.7061737122101985
+      },
+      "max_abs_log_step": 1,
+      "prior": {
+        "BASE": 1.0,
+        "CTG": 1.5956234710566912,
+        "SEQ": 1.8278218279812046,
+        "SKIP": 1.3634251141321778
+      },
+      "probabilities": {
+        "BASE": 0.07136707921172955,
+        "CTG": 0.3095443069294235,
+        "SEQ": 0.354589820967112,
+        "SKIP": 0.264498792891735
+      },
+      "scope": "Fresh lane-specific proposal, same evaluator; no pooled operator attribution; CTG fallback alias not credited separately.",
+      "shrink": "n/(n+8)",
+      "signals": {
+        "BASE": {
+          "families": 4,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "CTG": {
+          "families": 4,
+          "family_bounds": [
+            [
+              0.28,
+              0.28
+            ],
+            [
+              0.795,
+              0.795
+            ],
+            [
+              0.6900000000000001,
+              0.6900000000000001
+            ],
+            [
+              0.61,
+              0.61
+            ]
+          ],
+          "mean": 0.59375,
+          "mean_bounds": [
+            0.59375,
+            0.59375
+          ]
+        },
+        "SEQ": {
+          "families": 4,
+          "family_bounds": [
+            [
+              0.09499999999999997,
+              0.09499999999999997
+            ],
+            [
+              0.5750000000000001,
+              0.5750000000000001
+            ],
+            [
+              0.56,
+              0.56
+            ],
+            [
+              0.5700000000000001,
+              0.5700000000000001
+            ]
+          ],
+          "mean": 0.45000000000000007,
+          "mean_bounds": [
+            0.45000000000000007,
+            0.45000000000000007
+          ]
+        },
+        "SKIP": {
+          "families": 4,
+          "family_bounds": [
+            [
+              0.5050000000000001,
+              0.5050000000000001
+            ],
+            [
+              0.8250000000000001,
+              0.8250000000000001
+            ],
+            [
+              0.6900000000000001,
+              0.6900000000000001
+            ],
+            [
+              0.61,
+              0.61
+            ]
+          ],
+          "mean": 0.6575000000000001,
+          "mean_bounds": [
+            0.6575000000000001,
+            0.6575000000000001
+          ]
+        }
+      },
+      "temperature": 0.1
+    },
+    "rapfi": {
+      "CTG_vs_SEQ": {
+        "families": 4,
+        "family_bounds": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "mean": 0.0,
+        "mean_bounds": [
+          0.0,
+          0.0
+        ]
+      },
+      "SKIP_vs_SEQ": {
+        "families": 4,
+        "family_bounds": [
+          [
+            -0.236,
+            -0.236
+          ],
+          [
+            0.41000000000000003,
+            0.41000000000000003
+          ],
+          [
+            0.22100000000000003,
+            0.22100000000000003
+          ],
+          [
+            -0.067,
+            -0.067
+          ]
+        ],
+        "mean": 0.08200000000000002,
+        "mean_bounds": [
+          0.08200000000000002,
+          0.08200000000000002
+        ]
+      },
+      "alias": {
+        "CTG": "SEQ"
+      },
+      "aliases": {},
+      "evidence": "108:fresh:rapfi:ada91ea1e7190b896096cb22df2367efc8dbcfcebc0dd87106da2b68a6071eb6",
+      "masses": {
+        "BASE": 1.0,
+        "SEQ": 56.32534101159319,
+        "SKIP": 53.24006462251618
+      },
+      "max_abs_log_step": 1,
+      "prior": {
+        "BASE": 1.0,
+        "SEQ": 20.720934975135826,
+        "SKIP": 19.58592522126273
+      },
+      "probabilities": {
+        "BASE": 0.009044420307281906,
+        "SEQ": 0.5094300580598318,
+        "SKIP": 0.4815255216328863
+      },
+      "scope": "Fresh lane-specific proposal, same evaluator; no pooled operator attribution; CTG fallback alias not credited separately.",
+      "shrink": "n/(n+8)",
+      "signals": {
+        "BASE": {
+          "families": 4,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "SEQ": {
+          "families": 4,
+          "family_bounds": [
+            [
+              0.195,
+              0.195
+            ],
+            [
+              1.37,
+              1.37
+            ],
+            [
+              0.033,
+              0.033
+            ],
+            [
+              0.47200000000000003,
+              0.47200000000000003
+            ]
+          ],
+          "mean": 0.5175000000000001,
+          "mean_bounds": [
+            0.5175000000000001,
+            0.5175000000000001
+          ]
+        },
+        "SKIP": {
+          "families": 4,
+          "family_bounds": [
+            [
+              -0.040999999999999925,
+              -0.040999999999999925
+            ],
+            [
+              1.78,
+              1.78
+            ],
+            [
+              0.254,
+              0.254
+            ],
+            [
+              0.405,
+              0.405
+            ]
+          ],
+          "mean": 0.5995,
+          "mean_bounds": [
+            0.5995,
+            0.5995
+          ]
+        }
+      },
+      "temperature": 0.1
+    }
+  },
+  "scope": "Lane-specific next proposal; not probability of optimal play."
+}
