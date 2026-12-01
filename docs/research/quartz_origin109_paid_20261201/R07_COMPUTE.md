@@ -1,0 +1,2 @@
+# R07
+The exact Fraction enumeration checks n,k=0..4; all integer stored sums w,v within visit bounds; delta in {0,1/2,1}; two-backup sums a,b=-2..2; certificates and exact completion choice. Separate 7^4 four-cell utility vectors test the oracle-dominance identity. Results in THEORY_CHECK109.json. These are finite checks of stated domains, not proof of calibration or speed. Wolfram independently checked the one-arm enclosure symbolically over reals.
