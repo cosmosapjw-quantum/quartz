@@ -1,0 +1,288 @@
+{
+  "groups": {
+    "chess": {
+      "arms": {
+        "IFULL50": {
+          "calls": 29,
+          "controller_cpu_ms": null,
+          "cpu_ms": 39.721293,
+          "n": 2,
+          "wall_ms": 37.706182
+        },
+        "SEQ50": {
+          "calls": 29,
+          "controller_cpu_ms": null,
+          "cpu_ms": 40.747465,
+          "n": 2,
+          "wall_ms": 38.7120305
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": 1.026172,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": 1.0058485
+        }
+      },
+      "queries": 6,
+      "used": 4
+    },
+    "go5": {
+      "arms": {
+        "IFULL50": {
+          "calls": 29,
+          "controller_cpu_ms": null,
+          "cpu_ms": 76.254118,
+          "n": 2,
+          "wall_ms": 71.225784
+        },
+        "SEQ50": {
+          "calls": 29,
+          "controller_cpu_ms": null,
+          "cpu_ms": 74.6997375,
+          "n": 2,
+          "wall_ms": 69.6557695
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": -1.5543805,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": -1.5700145
+        }
+      },
+      "queries": 6,
+      "used": 4
+    },
+    "go9": {
+      "arms": {
+        "IFULL50": {
+          "calls": 29,
+          "controller_cpu_ms": null,
+          "cpu_ms": 173.1000635,
+          "n": 2,
+          "wall_ms": 165.3531755
+        },
+        "SEQ50": {
+          "calls": 27,
+          "controller_cpu_ms": null,
+          "cpu_ms": 149.1118575,
+          "n": 2,
+          "wall_ms": 143.250057
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": -23.988205999999998,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 4,
+          "wall_delta_ms": -22.1031185
+        }
+      },
+      "queries": 6,
+      "used": 4
+    },
+    "hex7_mohex": {
+      "arms": {
+        "IFULL50": {
+          "calls": 20,
+          "controller_cpu_ms": null,
+          "cpu_ms": 58.645302,
+          "n": 2,
+          "wall_ms": 49.819898
+        },
+        "SEQ50": {
+          "calls": 20,
+          "controller_cpu_ms": null,
+          "cpu_ms": 55.3307025,
+          "n": 2,
+          "wall_ms": 46.8948425
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": -3.3145995,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": -2.9250555
+        }
+      },
+      "queries": 6,
+      "used": 4
+    },
+    "hex7_rollout": {
+      "arms": {
+        "IFULL50": {
+          "calls": 27,
+          "controller_cpu_ms": null,
+          "cpu_ms": 13.3303595,
+          "n": 2,
+          "wall_ms": 12.2063605
+        },
+        "SEQ50": {
+          "calls": 27,
+          "controller_cpu_ms": null,
+          "cpu_ms": 11.7283315,
+          "n": 2,
+          "wall_ms": 10.7137355
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": -1.602028,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": -1.4926249999999999
+        }
+      },
+      "queries": 6,
+      "used": 4
+    },
+    "hex_mohex": {
+      "arms": {
+        "IFULL50": {
+          "calls": 36,
+          "controller_cpu_ms": null,
+          "cpu_ms": 45.6298995,
+          "n": 2,
+          "wall_ms": 39.322019
+        },
+        "SEQ50": {
+          "calls": 36,
+          "controller_cpu_ms": null,
+          "cpu_ms": 46.1623575,
+          "n": 2,
+          "wall_ms": 39.065737
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": 0.5324579999999999,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": -0.256282
+        }
+      },
+      "queries": 6,
+      "used": 4
+    },
+    "hex_rollout": {
+      "arms": {
+        "IFULL50": {
+          "calls": 36,
+          "controller_cpu_ms": null,
+          "cpu_ms": 8.6218725,
+          "n": 2,
+          "wall_ms": 7.847952
+        },
+        "SEQ50": {
+          "calls": 36,
+          "controller_cpu_ms": null,
+          "cpu_ms": 9.326974,
+          "n": 2,
+          "wall_ms": 8.4273825
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": 0.7051015,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": 0.5794305
+        }
+      },
+      "queries": 6,
+      "used": 4
+    },
+    "nn": {
+      "arms": {
+        "HURDLE_R": {
+          "calls": 1,
+          "controller_cpu_ms": 0.1531725,
+          "cpu_ms": 3.084072,
+          "n": 12,
+          "wall_ms": 3.0208465
+        },
+        "HURDLE_T": {
+          "calls": 1,
+          "controller_cpu_ms": 0.249062,
+          "cpu_ms": 3.1851975,
+          "n": 12,
+          "wall_ms": 3.120002
+        },
+        "PAID_PRIOR": {
+          "calls": 1,
+          "controller_cpu_ms": 0.02657,
+          "cpu_ms": 3.01063,
+          "n": 12,
+          "wall_ms": 2.9410555
+        }
+      },
+      "contrasts": {
+        "HURDLE_R": {
+          "cpu_delta_ms": -0.0291895,
+          "n": 12,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": -0.02409
+        },
+        "HURDLE_T": {
+          "cpu_delta_ms": 0.079701,
+          "n": 12,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": 0.101131
+        }
+      },
+      "queries": 54,
+      "used": 36
+    },
+    "rapfi": {
+      "arms": {
+        "IFULL50": {
+          "calls": 56,
+          "controller_cpu_ms": null,
+          "cpu_ms": 10.0210175,
+          "n": 2,
+          "wall_ms": 9.583368
+        },
+        "SEQ50": {
+          "calls": 56,
+          "controller_cpu_ms": null,
+          "cpu_ms": 10.137106,
+          "n": 2,
+          "wall_ms": 9.715978
+        }
+      },
+      "contrasts": {
+        "SEQ50": {
+          "cpu_delta_ms": 0.11608850000000004,
+          "n": 2,
+          "same_move": true,
+          "saved_calls": 0,
+          "wall_delta_ms": 0.13261
+        }
+      },
+      "queries": 6,
+      "used": 4
+    }
+  },
+  "measured": 68,
+  "plan": "49a5dce6f73265c6aac7da81ff30cc4ea259f1f03cb2e6b8e4b500d7133ad6e0",
+  "raw": {
+    "TIMING_MULTI106.json": "538e73080846fc72e7d28c25b7d85c00949d42d1dcbfd2cd43051132429c75a5",
+    "TIMING_NN106.json": "5f460bf0f4df16b1c0319a571d7e0b9eb07ff6fd1ec8b2e364af7dddd65fa41c",
+    "TIMING_RAPFI106.json": "a9a3599112f0bd29bd1bd2e6069951ec2e115484ee135d40119776a8964bf26a"
+  },
+  "scope": "Serial paired timing at fixed historical roots; warmup excluded; small panel, shared host; no weight update.",
+  "total_queries": 102
+}
