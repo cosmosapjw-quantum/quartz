@@ -1,0 +1,2 @@
+# Origin116
+Parent c2315d4c117c847671bccbf7ec55685eb094aa1d. Native STOP/CONTINUE/FOCUS gate trained on actual paired fixed-tail terminal utility; independent deeper roots and actual arena. Readout-only R versus raw U and exact early stop C versus R. REPORT116.json is numerical SSOT; actual results may be negative, and no promotion based on model weights or oracle alone. Root action focus is a two-step endpoint surrogate, not exact minimax gain. Price1/128 only on NN calls; CPU measured separately. No default changes, no P2 expansion, no N1 training.

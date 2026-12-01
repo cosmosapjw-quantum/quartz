@@ -1,0 +1,788 @@
+{
+  "audit": {
+    "causal": {
+      "causaldev": {
+        "focus_visits": 56,
+        "root_requests": 180,
+        "root_rows": 1552,
+        "tail_moves": 641,
+        "tail_rows": 1067,
+        "tails": 87
+      },
+      "causaltest": {
+        "focus_visits": 30,
+        "native_C": 12,
+        "native_F": 2,
+        "native_P": 10,
+        "root_requests": 144,
+        "root_rows": 996,
+        "tail_moves": 374,
+        "tail_rows": 546,
+        "tails": 55
+      }
+    },
+    "counts": {
+      "exact_independent": 117,
+      "forced": 186,
+      "games": 160,
+      "pre_root_cert": 699,
+      "receipts": 1325,
+      "requests": 2024,
+      "rows": 12499,
+      "steps": 34112
+    },
+    "python_compile": true,
+    "rust_tests": {
+      "ADAPTREG116": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.00s",
+        ""
+      ],
+      "CAUSALREG116": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.00s",
+        ""
+      ],
+      "METAREG116": [
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 661 filtered out; finished in 0.16s",
+        ""
+      ],
+      "PROOFREG116": [
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 667 filtered out; finished in 0.04s",
+        ""
+      ],
+      "REINVESTREG116": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.00s",
+        ""
+      ],
+      "SELECTREG116": [
+        "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 657 filtered out; finished in 0.00s",
+        ""
+      ]
+    },
+    "scope": "orthogonal raw replay, same-context reference, no full CI or external subagent",
+    "source_unchanged": true,
+    "theory_rechecked": true
+  },
+  "historical": {
+    "by": {
+      "CAUSALDEV": {
+        "changed": 7,
+        "negative": 9,
+        "positive": 3,
+        "roots": 16,
+        "signed128": -303
+      },
+      "CAUSALTEST": {
+        "changed": 7,
+        "negative": 10,
+        "positive": 3,
+        "roots": 16,
+        "signed128": -321
+      }
+    },
+    "counts": {
+      "changed": 14,
+      "negative": 19,
+      "positive": 6,
+      "roots": 32,
+      "signed128": -624
+    },
+    "scope": "actual prior paired utility, not fit to new outcomes",
+    "sources": {
+      "/home/cosmosapjw/quantum/research/quartz_origin115_causal_run_20261202/CAUSALDEV115.jsonl": "0cd0c2a499c5a2c96f1a28c85e02ec2579b71b3fbb8d3209decca3f9dd449bb2",
+      "/home/cosmosapjw/quantum/research/quartz_origin115_causal_run_20261202/CAUSALTEST115.jsonl": "b87707517a9a4eed0781b3e6bdfbb2f54257a268cf784790c7a2412c5197b8c6"
+    }
+  },
+  "prediction": {
+    "constant": {
+      "U": 0.15657552083333334,
+      "choices": {
+        "P": 24
+      },
+      "mse": 0.6262769460054414
+    },
+    "joint": {
+      "U": 0.07747395833333333,
+      "choices": {
+        "C": 12,
+        "F": 2,
+        "P": 10
+      },
+      "mse": 0.6180404393363389
+    },
+    "resource": {
+      "U": 0.07682291666666667,
+      "choices": {
+        "C": 17,
+        "P": 7
+      },
+      "mse": 0.6185399535109362
+    },
+    "scope": "joint actual native replay parity; constant/resource variants offline on real paired actions, chosen observation dependent, small stratified sample"
+  },
+  "scope": "bounded native causal adaptation, same evaluator and proof backend; no NI or independent evaluator generalization",
+  "summaries": {
+    "arena": {
+      "A__C": {
+        "counts": {
+          "X": {
+            "action_C": 41,
+            "action_F": 7,
+            "action_P": 62,
+            "cpu": 2794.234,
+            "ec": 811,
+            "forced": 0,
+            "moves": 184,
+            "receipts": 110,
+            "root_certs": 74,
+            "steps": 2224,
+            "visits": 2224,
+            "wall": 6903.659
+          },
+          "Y": {
+            "cpu": 3766.515,
+            "ec": 1361,
+            "forced": 0,
+            "moves": 186,
+            "receipts": 112,
+            "root_certs": 74,
+            "steps": 3104,
+            "visits": 3104,
+            "wall": 7713.631000000001
+          }
+        },
+        "cpu_ratio": 0.7499256232075677,
+        "ec_ratio": 0.6023623933808261,
+        "ec_ratio_ci": [
+          0.545863309352518,
+          0.6629218106995884
+        ],
+        "games": 32,
+        "scope": "paired exploratory, no NI",
+        "score": 0.4375,
+        "score_ci": [
+          0.28125,
+          0.59375
+        ],
+        "sha": "150ad93dc6094381c57cc21efb99a846581e9934be5e63c58c8ee7fb10335948",
+        "wall_ratio": 0.9047229212467033
+      },
+      "A__F": {
+        "counts": {
+          "X": {
+            "action_C": 41,
+            "action_F": 7,
+            "action_P": 51,
+            "cpu": 2287.327,
+            "ec": 689,
+            "forced": 0,
+            "moves": 180,
+            "receipts": 99,
+            "root_certs": 81,
+            "steps": 2128,
+            "visits": 2128,
+            "wall": 6092.222000000001
+          },
+          "Y": {
+            "cpu": 3130.7030000000004,
+            "ec": 1131,
+            "forced": 100,
+            "moves": 180,
+            "receipts": 110,
+            "root_certs": 70,
+            "steps": 2912,
+            "visits": 2912,
+            "wall": 7221.015
+          }
+        },
+        "cpu_ratio": 0.7306113035953905,
+        "ec_ratio": 0.6091954022988506,
+        "ec_ratio_ci": [
+          0.5586569624238384,
+          0.6785547380930127
+        ],
+        "games": 32,
+        "scope": "paired exploratory, no NI",
+        "score": 0.5,
+        "score_ci": [
+          0.34375,
+          0.65625
+        ],
+        "sha": "5c7f5e1754aabed37a5083dc619fab6f4e3649384a65f05e5304f8b533e0f5b3",
+        "wall_ratio": 0.8436794550350608
+      },
+      "A__P": {
+        "counts": {
+          "X": {
+            "action_C": 26,
+            "action_F": 13,
+            "action_P": 68,
+            "cpu": 2720.1510000000007,
+            "ec": 821,
+            "forced": 0,
+            "moves": 174,
+            "receipts": 107,
+            "root_certs": 67,
+            "steps": 2032,
+            "visits": 2032,
+            "wall": 6747.125
+          },
+          "Y": {
+            "cpu": 2572.742,
+            "ec": 786,
+            "forced": 0,
+            "moves": 173,
+            "receipts": 100,
+            "root_certs": 73,
+            "steps": 1360,
+            "visits": 1360,
+            "wall": 6323.714999999999
+          }
+        },
+        "cpu_ratio": 1.051220040049046,
+        "ec_ratio": 1.0385262203503844,
+        "ec_ratio_ci": [
+          0.9959349593495935,
+          1.1121321289963277
+        ],
+        "games": 32,
+        "scope": "paired exploratory, no NI",
+        "score": 0.53125,
+        "score_ci": [
+          0.5,
+          0.59375
+        ],
+        "sha": "9fb4149433de540cdf03f9db371a849d8596a6b7fa6b91d1fac2c34497ea6c75",
+        "wall_ratio": 1.0608239649541815
+      },
+      "C__R": {
+        "counts": {
+          "X": {
+            "cpu": 3456.095,
+            "ec": 1204,
+            "forced": 0,
+            "moves": 187,
+            "receipts": 113,
+            "root_certs": 74,
+            "steps": 3104,
+            "visits": 3104,
+            "wall": 7537.320999999998
+          },
+          "Y": {
+            "cpu": 3480.6649999999995,
+            "ec": 1209,
+            "forced": 0,
+            "moves": 187,
+            "receipts": 113,
+            "root_certs": 74,
+            "steps": 3616,
+            "visits": 3616,
+            "wall": 7553.6269999999995
+          }
+        },
+        "cpu_ratio": 0.9929410040897358,
+        "ec_ratio": 0.9958643507030605,
+        "ec_ratio_ci": [
+          0.9854368932038835,
+          1.0
+        ],
+        "games": 32,
+        "scope": "paired exploratory, no NI",
+        "score": 0.5,
+        "score_ci": [
+          0.5,
+          0.5
+        ],
+        "sha": "199785c9e70b31e264bc899ac55f9c1b4b6a03a16a1b8fca6c03bf2dcd57d92b",
+        "wall_ratio": 0.9978413019334947
+      },
+      "R__U": {
+        "counts": {
+          "X": {
+            "cpu": 2286.125,
+            "ec": 924,
+            "forced": 0,
+            "moves": 129,
+            "receipts": 67,
+            "root_certs": 62,
+            "steps": 2144,
+            "visits": 2144,
+            "wall": 4684.875999999999
+          },
+          "Y": {
+            "cpu": 2476.8100000000004,
+            "ec": 1015,
+            "forced": 0,
+            "moves": 120,
+            "receipts": 70,
+            "root_certs": 50,
+            "steps": 2240,
+            "visits": 2240,
+            "wall": 4948.153
+          }
+        },
+        "cpu_ratio": 0.85861568185559,
+        "ec_ratio": 0.846832397754611,
+        "ec_ratio_ci": [
+          0.7470324554146867,
+          0.9202497854895604
+        ],
+        "games": 32,
+        "scope": "paired exploratory, no NI",
+        "score": 0.78125,
+        "score_ci": [
+          0.65625,
+          0.90625
+        ],
+        "sha": "d43df06ddb6e492e89a11a5f292fb4aa0d9d35a49b86033acc1d269930abb71d",
+        "wall_ratio": 0.8807375572352979
+      }
+    },
+    "causaldev": {
+      "best_fixed": "P",
+      "counts": {
+        "focus_visits": 56,
+        "root_requests": 180,
+        "root_rows": 1552,
+        "tail_moves": 641,
+        "tail_rows": 1067,
+        "tails": 87
+      },
+      "headroom": 0.17252604166666669,
+      "means": {
+        "C": {
+          "U": 0.034722222222222224,
+          "Y": 0.16666666666666666,
+          "own_tail": 274,
+          "root_rows": 334,
+          "root_visits": 1152
+        },
+        "F": {
+          "U": -0.142578125,
+          "Y": 0.0,
+          "own_tail": 312,
+          "root_rows": 345,
+          "root_visits": 1152
+        },
+        "P": {
+          "U": 0.06684027777777778,
+          "Y": 0.16666666666666666,
+          "own_tail": 255,
+          "root_rows": 205,
+          "root_visits": 576
+        },
+        "R": {
+          "U": 0.034722222222222224,
+          "Y": 0.16666666666666666,
+          "own_tail": 274,
+          "root_rows": 334,
+          "root_visits": 1152
+        },
+        "U": {
+          "U": -0.330078125,
+          "Y": -0.2222222222222222,
+          "own_tail": 163,
+          "root_rows": 334,
+          "root_visits": 1152
+        }
+      },
+      "oracle": 0.23936631944444445,
+      "pairs": {
+        "C__P": {
+          "ci": [
+            -0.263671875,
+            0.20182291666666666
+          ],
+          "headroom": 0.1675347222222222,
+          "mean": -0.03211805555555555,
+          "negative": 20,
+          "positive": 4,
+          "same": 19,
+          "sensitivity": {
+            "0": 0.0,
+            "1/128": -0.03211805555555555,
+            "1/256": -0.016059027777777776,
+            "1/64": -0.0642361111111111
+          }
+        },
+        "C__R": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "headroom": 0.0,
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0,
+          "same": 36,
+          "sensitivity": {
+            "0": 0.0,
+            "1/128": 0.0,
+            "1/256": 0.0,
+            "1/64": 0.0
+          }
+        },
+        "F__C": {
+          "ci": [
+            -0.3470052083333333,
+            -0.018663194444444444
+          ],
+          "headroom": 0.006944444444444444,
+          "mean": -0.1773003472222222,
+          "negative": 16,
+          "positive": 5,
+          "same": 20,
+          "sensitivity": {
+            "0": -0.16666666666666666,
+            "1/128": -0.1773003472222222,
+            "1/256": -0.17198350694444445,
+            "1/64": -0.1879340277777778
+          }
+        },
+        "F__P": {
+          "ci": [
+            -0.4969618055555556,
+            0.07118055555555555
+          ],
+          "headroom": 0.1723090277777778,
+          "mean": -0.2094184027777778,
+          "negative": 22,
+          "positive": 7,
+          "same": 9,
+          "sensitivity": {
+            "0": -0.16666666666666666,
+            "1/128": -0.2094184027777778,
+            "1/256": -0.1880425347222222,
+            "1/64": -0.2521701388888889
+          }
+        },
+        "R__U": {
+          "ci": [
+            0.14171006944444445,
+            0.5924479166666666
+          ],
+          "headroom": 0.018229166666666668,
+          "mean": 0.3648003472222222,
+          "negative": 10,
+          "positive": 7,
+          "same": 18,
+          "sensitivity": {
+            "0": 0.3888888888888889,
+            "1/128": 0.3648003472222222,
+            "1/256": 0.3768446180555556,
+            "1/64": 0.3407118055555556
+          }
+        }
+      },
+      "scope": "fixed-tail terminal utility, stratified sample descriptive bootstrap, no NI or true minimax utility claim",
+      "source_sha": "9309f96d8996b8332831e262cb6dd9b1371ee467f2938e93ad1a3e863d32cd3e"
+    },
+    "causaltest": {
+      "best_fixed": "P",
+      "counts": {
+        "focus_visits": 30,
+        "native_C": 12,
+        "native_F": 2,
+        "native_P": 10,
+        "root_requests": 144,
+        "root_rows": 996,
+        "tail_moves": 374,
+        "tail_rows": 546,
+        "tails": 55
+      },
+      "headroom": 0.08430989583333331,
+      "means": {
+        "A": {
+          "U": 0.07747395833333333,
+          "Y": 0.16666666666666666,
+          "own_tail": 140,
+          "root_rows": 134,
+          "root_visits": 608
+        },
+        "C": {
+          "U": -0.030598958333333332,
+          "Y": 0.08333333333333333,
+          "own_tail": 165,
+          "root_rows": 185,
+          "root_visits": 768
+        },
+        "F": {
+          "U": -0.031575520833333336,
+          "Y": 0.08333333333333333,
+          "own_tail": 166,
+          "root_rows": 187,
+          "root_visits": 768
+        },
+        "P": {
+          "U": 0.15657552083333334,
+          "Y": 0.25,
+          "own_tail": 167,
+          "root_rows": 120,
+          "root_visits": 384
+        },
+        "R": {
+          "U": -0.030598958333333332,
+          "Y": 0.08333333333333333,
+          "own_tail": 165,
+          "root_rows": 185,
+          "root_visits": 768
+        },
+        "U": {
+          "U": -0.4391276041666667,
+          "Y": -0.3333333333333333,
+          "own_tail": 140,
+          "root_rows": 185,
+          "root_visits": 768
+        }
+      },
+      "oracle": 0.24088541666666666,
+      "pairs": {
+        "A__C": {
+          "ci": [
+            -0.1455078125,
+            0.3642578125
+          ],
+          "headroom": 0.07975260416666667,
+          "mean": 0.10807291666666667,
+          "negative": 1,
+          "positive": 8,
+          "same": 19,
+          "sensitivity": {
+            "0": 0.08333333333333333,
+            "1/128": 0.10807291666666667,
+            "1/256": 0.095703125,
+            "1/64": 0.1328125
+          }
+        },
+        "A__F": {
+          "ci": [
+            -0.14485677083333334,
+            0.3675130208333333
+          ],
+          "headroom": 0.08170572916666667,
+          "mean": 0.10904947916666667,
+          "negative": 2,
+          "positive": 14,
+          "same": 16,
+          "sensitivity": {
+            "0": 0.08333333333333333,
+            "1/128": 0.10904947916666667,
+            "1/256": 0.09619140625,
+            "1/64": 0.134765625
+          }
+        },
+        "A__P": {
+          "ci": [
+            -0.23600260416666666,
+            0.0032552083333333335
+          ],
+          "headroom": 0.0029296875,
+          "mean": -0.0791015625,
+          "negative": 7,
+          "positive": 3,
+          "same": 14,
+          "sensitivity": {
+            "0": -0.08333333333333333,
+            "1/128": -0.0791015625,
+            "1/256": -0.08121744791666667,
+            "1/64": -0.07486979166666667
+          }
+        },
+        "C__P": {
+          "ci": [
+            -0.5126953125,
+            0.1220703125
+          ],
+          "headroom": 0.08268229166666667,
+          "mean": -0.18717447916666666,
+          "negative": 15,
+          "positive": 4,
+          "same": 9,
+          "sensitivity": {
+            "0": -0.16666666666666666,
+            "1/128": -0.18717447916666666,
+            "1/256": -0.17692057291666666,
+            "1/64": -0.20768229166666666
+          }
+        },
+        "C__R": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "headroom": 0.0,
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0,
+          "same": 24,
+          "sensitivity": {
+            "0": 0.0,
+            "1/128": 0.0,
+            "1/256": 0.0,
+            "1/64": 0.0
+          }
+        },
+        "F__C": {
+          "ci": [
+            -0.004231770833333333,
+            0.0029296875
+          ],
+          "headroom": 0.001953125,
+          "mean": -0.0009765625,
+          "negative": 6,
+          "positive": 2,
+          "same": 19,
+          "sensitivity": {
+            "0": 0.0,
+            "1/128": -0.0009765625,
+            "1/256": -0.00048828125,
+            "1/64": -0.001953125
+          }
+        },
+        "F__P": {
+          "ci": [
+            -0.5146484375,
+            0.12337239583333333
+          ],
+          "headroom": 0.08333333333333333,
+          "mean": -0.18815104166666666,
+          "negative": 18,
+          "positive": 3,
+          "same": 8,
+          "sensitivity": {
+            "0": -0.16666666666666666,
+            "1/128": -0.18815104166666666,
+            "1/256": -0.17740885416666666,
+            "1/64": -0.20963541666666666
+          }
+        },
+        "R__U": {
+          "ci": [
+            0.1611328125,
+            0.6565755208333334
+          ],
+          "headroom": 0.0035807291666666665,
+          "mean": 0.4085286458333333,
+          "negative": 5,
+          "positive": 5,
+          "same": 13,
+          "sensitivity": {
+            "0": 0.4166666666666667,
+            "1/128": 0.4085286458333333,
+            "1/256": 0.41259765625,
+            "1/64": 0.400390625
+          }
+        }
+      },
+      "scope": "fixed-tail terminal utility, stratified sample descriptive bootstrap, no NI or true minimax utility claim",
+      "source_sha": "fe17ab09c9565fe8c4f325a009d3cab6bac4c73ab9bf45e98e99ae7f029af846"
+    }
+  },
+  "theory": {
+    "counts": {
+      "alias_identity": 192,
+      "decision_bound": 2000,
+      "pairs": 2025,
+      "strict_nonmyopic": 244
+    },
+    "scope": "rational beta endpoint surrogate and finite policy error bound; not iid MCTS",
+    "witness": {
+      "g1": "0",
+      "g2": "1/18",
+      "n": 0,
+      "other": [
+        1,
+        -1
+      ],
+      "w": 0
+    }
+  },
+  "weights": {
+    "columns": {
+      "constant": [
+        0
+      ],
+      "joint": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "resource": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "models": {
+      "constant": [
+        [
+          -0.03189655172413793,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.20797413793103448,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "joint": [
+        [
+          -0.017800805402000575,
+          -0.03273344998210048,
+          -0.27354415887150135,
+          0.05508335713826464,
+          0.12934823534406048,
+          0.030411392357518895,
+          -0.03103348794602215
+        ],
+        [
+          -0.14900376972638457,
+          -0.11038069209071638,
+          -0.2235474967436625,
+          0.18239107457137543,
+          -0.029623099541524287,
+          0.05858689941838425,
+          -0.014252756661680362
+        ]
+      ],
+      "resource": [
+        [
+          0.08978895597774629,
+          -0.014454283769746808,
+          -0.3581875711050271,
+          0.0004247631106021633,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.1701668900532419,
+          -0.11526263132699267,
+          -0.20921378812317598,
+          0.2142102558035689,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "n": 36,
+    "plan_sha": "d43b587918541701c418231c617d48474552946b820ea687d1e2999148282be3",
+    "scope": "development paired utility ridge, no outcome-derived model selection; joint frozen native",
+    "source_sha": "9309f96d8996b8332831e262cb6dd9b1371ee467f2938e93ad1a3e863d32cd3e",
+    "total": 36
+  }
+}
