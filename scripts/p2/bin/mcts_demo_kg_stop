@@ -1,0 +1,6 @@
+#!/bin/sh
+# P2 comparator: Rust server with the halt-only kg_stop SearchPolicy attached via the
+# engine hook QUARTZ_SEARCH_POLICY (see scripts/p2/p2bench_ext.py).
+QUARTZ_SEARCH_POLICY=kg_stop
+export QUARTZ_SEARCH_POLICY
+exec "${P2_RUST_BINARY_REAL:?P2_RUST_BINARY_REAL not set}" "$@"
