@@ -83,6 +83,12 @@ ARM_BASES = {
     "S5": {"meta_cert": 4119},
     "B5": {"meta_cert": 8215},
     "T5": {"meta_cert": 16407},
+    "A1V": {"meta_cert": 32768},
+    "B5V": {"meta_cert": 40983},
+    "B5Q": {"meta_cert": 73751},
+    "B5J": {"meta_cert": 139287},
+    "B5K": {"meta_cert": 270359},
+    "B5H": {"meta_cert": 532503},
 }
 
 # Rust server binary; P2_RUST_BINARY lets a second build (separate target dir)

@@ -55,6 +55,11 @@ pub const META_R5:u32=2048;
 pub const META_S5:u32=4096;
 pub const META_B5:u32=8192;
 pub const META_T5:u32=16384;
+pub const META_V114:u32=32768;
+pub const META_Q114:u32=65536;
+pub const META_J114:u32=131072;
+pub const META_K114:u32=262144;
+pub const META_H114:u32=524288;
 
 /// Exact value of a non-terminal state from the side to move's perspective
 /// when it is decided by terminal semantics within two plies:
@@ -132,6 +137,11 @@ impl MetaConfig {
             META_F2=>1, META_F3=>2, META_F5=>3, META_M5=>4, META_D5=>5,META_E5=>6,META_R5=>7,META_S5=>8,META_B5=>9,META_T5=>10,_=>0
         }
     }
+    pub fn reinvest114_mode(&self)->u32{
+        match self.flags&(META_V114|META_Q114|META_J114|META_K114|META_H114){
+            META_V114=>1,META_Q114=>2,META_J114=>3,META_K114=>4,META_H114=>5,_=>0
+        }
+    }
     /// Whether the search loop evaluates the lock predicate at all.
     #[inline]
     pub fn lock_active(&self) -> bool {
@@ -177,6 +187,7 @@ pub struct MetaTelemetry {
     pub first_kappa_lock: AtomicU32,
     /// 1 if the loop stopped because of a lock.
     pub lock_stopped: AtomicU32,
+    pub reinvest114: parking_lot::Mutex<Option<crate::mcts::reinvest114::Receipt>>,
 }
 
 impl Default for MetaTelemetry {
@@ -185,12 +196,14 @@ impl Default for MetaTelemetry {
             first_exact_lock: AtomicU32::new(u32::MAX),
             first_kappa_lock: AtomicU32::new(u32::MAX),
             lock_stopped: AtomicU32::new(0),
+            reinvest114:parking_lot::Mutex::new(None),
         }
     }
 }
 
 impl MetaTelemetry {
     pub fn reset(&self) {
+        *self.reinvest114.lock()=None;
         self.first_exact_lock.store(u32::MAX, Ordering::Relaxed);
         self.first_kappa_lock.store(u32::MAX, Ordering::Relaxed);
         self.lock_stopped.store(0, Ordering::Relaxed);

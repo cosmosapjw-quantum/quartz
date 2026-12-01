@@ -2994,6 +2994,7 @@ fn meta_search_json<G: GameState>(engine: &MctsEngine<G>) -> serde_json::Value {
                     let [states,profiles,candidates,screened,probes,positive,negative,delta_checks,pressure_rejects,triple_checks,cache_hits,cache_misses,window_visits,shared_children,shared_parents]=engine.tt.proof111_snapshot();
                     serde_json::json!({"states":states,"profiles":profiles,"candidates":candidates,"screened":screened,"probes":probes,"positive":positive,"negative":negative,"delta_checks":delta_checks,"pressure_rejects":pressure_rejects,"triple_checks":triple_checks,"cache_hits":cache_hits,"cache_misses":cache_misses,"window_visits":window_visits,"shared_children":shared_children,"shared_parents":shared_parents})
                 } else {serde_json::Value::Null},
+                "reinvest114": &*engine.meta_tel.reinvest114.lock(),
                 "acted": false,
             })
         }
@@ -3220,8 +3221,13 @@ where
     match profile {
         SearchProfile::Quartz => {
             let mut ctrl = QuartzController::new(iters, qcfg.clone().unwrap_or_default());
+            let reinvest_mode=engine.config.meta.map_or(0,|m|m.reinvest114_mode());
+            let mut reinvest_stop=None;
             let (effective_threads, auto_thread_reason) =
-                if let Some(policy) = thread_spec.auto_policy {
+                if reinvest_mode!=0 {
+                    reinvest_stop=Some(engine.run_reinvest114(&mut ctrl,iters,reinvest_mode));
+                    (1,Some("Origin114SerialResourceContract".to_string()))
+                } else if let Some(policy) = thread_spec.auto_policy {
                     let (_stats, decision) = engine.run_quartz_auto(&mut ctrl, policy);
                     (decision.threads, Some(format!("{:?}", decision.reason)))
                 } else if thread_spec.requested_threads > 1 {
@@ -3255,7 +3261,7 @@ where
                 });
             SearchExecutionOutcome {
                 iterations: engine.root.n_total.load(Ordering::Relaxed),
-                stop_reason: policy_stop_reason
+                stop_reason: reinvest_stop.map(|s|format!("Reinvest114({s})")).or(policy_stop_reason)
                     .unwrap_or_else(|| format!("{:?}", ctrl.last_stop_reason())),
                 requested_threads: thread_spec.requested_threads,
                 effective_threads,
