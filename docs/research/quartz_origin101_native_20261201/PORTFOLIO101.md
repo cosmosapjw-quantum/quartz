@@ -1,0 +1,11 @@
+# Origin101 constructive portfolio
+
+RouteA: exact compilation of frozen Bayesianheads. betak=Mkv,rhok=v^TSgatekv replace repeatedmultioutputproducts; PAID_PRIORomits unusedauxiliarypredictions. Goal: same decision/callpaths atlowerCPU. Failuremechanism: tie-rounding differences, hiddenGEOM/drift, IPCdomination. Discriminator: allsaved actualprefixes plusserialpairedCPU; numericalfallbackwhenuncertified.
+
+RouteB: conditionalmemory hybrid. Theguardinterval nesting theorem separates purchasing frompost-purchase readout. H50usespooledguardthenhalfreadoutonunprotectedstates. Goal: retainusefulfractionofoldD50gene withoutitslostskipcost. Failuremechanism: halfreadoutstillharmsdecisions evenatmatchedcost. Discriminator: savedstatspaircounterfactuals now; prospectivelyD100,H50,D50,BROAD4vsidenticalevaluatorbaseline, freshfamilies.
+
+RouteC: robustactiongame and lazyquadratic evaluation. LCBscore=maximinlinearutility overanellipsoid; uncertainty penalty is nonnegative. The roundedmeanlexkey upperbound can rejectcandidatebeforequadraticvariancework once itcannotbeatcurrentbest. Goal: preserve exactimplementedargmaxwhile reducingmatrixwork; no game-strength claimfromalgebra. Failuremechanism: unsafe floatingroundingorbase-relative comparisons mistakenfortransitiverank. Discriminator: projectedscoreandwinnerparityplusquadraticcount; nativeintegrationonlyafterproofandcontract.
+
+RepresentativeexactexamplesinROUTE_EXAMPLES101: pooledguardcanholdwhilehalfguardfails; anunguarded fixedforcedbatchcanreverseonlydiscountedreadout. Thus thetwo mechanismsare mathematically distinct andthehybridisnotmerelyrenamingD50. Historical552stateanalysis inRETENTION_DIAG101makes thediscriminator operational beforefreshmatches.
+
+Allthree routesstay withinseparatemetacontroller/frozen evaluator/statisticalphysicsmission. Actualmutationskeep useful existinggenes andretainnegativeevidence. No universalconvergence orneuroscientificvalidityassertion.
