@@ -1,0 +1,2 @@
+# Origin120
+Parent 685a0e3b56981bc8e601e36b9a61e53f9e337278. Constructive win and loss obligations, exact abstract exposed-leaf min/sum recurrence, native work-directed N/T, decision-priced A. Numerical SSOT REPORT120.json. Work counts and latent endpoint sign probability are scheduling surrogates, not calibrated future oracle success or CPU cost. Actual paired roots and arena decide candidate usefulness, no default promotion. Corrected small-game path diagnostic preserved separately from original R07. No cross-path sharing or new strong evaluator training.
