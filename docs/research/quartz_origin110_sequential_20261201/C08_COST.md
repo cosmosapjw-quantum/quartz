@@ -1,0 +1,2 @@
+# C08
+Measured 63 timed serial requests (7 arms x3 roots x3 repetitions), 21 warmups excluded, same binary/evaluator. Timing separates CPU/wall and scheduler decision cost; shared host, descriptive only. Cognitive diagnostic predicts actual SEQ action flip from prior 108/109 locked labels, tests fresh110 Q, visit, joint and entropy features (family weighting). Endpoint model first-backup mean compared against actual increments and zero baseline. No literal FEP/IIT or new independent game-strength credit. Preserve diagnostics for future feature/transition model work.
