@@ -1,20 +1,20 @@
 {
   "bank": {
-    "ALL": 908,
-    "CORE": 851,
-    "DIAG_LCB": 677,
-    "ENTROPIC": 1418,
-    "FISH": 1709,
-    "GUARD_REUSE": 891,
-    "HURDLE": 1255,
-    "INFO_PAIR": 792,
-    "INTERACTION": 1808,
-    "MEAN": 1352,
-    "NET_LCB": 840,
-    "PAID_ALL": 1157,
-    "PREDCODING": 678,
-    "SEQ_CERT": 928,
-    "SHORT": 1120
+    "ALL": 906,
+    "CORE": 849,
+    "DIAG_LCB": 675,
+    "ENTROPIC": 1415,
+    "FISH": 1705,
+    "GUARD_REUSE": 889,
+    "HURDLE": 1253,
+    "INFO_PAIR": 790,
+    "INTERACTION": 1804,
+    "MEAN": 1349,
+    "NET_LCB": 838,
+    "PAID_ALL": 1155,
+    "PREDCODING": 677,
+    "SEQ_CERT": 962,
+    "SHORT": 1117
   },
   "calibration103_diagnostic": {
     "independent_strength_observations": 0,
@@ -3235,6 +3235,319 @@
       "credits": {},
       "id": "103:cost:56ca833a8edf6698f23af3f7751a238f97c21c5bd0fe4f06c45fb9f90538774c:7d3861b494f74ba72eb13ea4769c9560dc8184c1910883a63e1618792e65eab2",
       "scope": "Cost only, zero independent strength observations."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1096.0826684036394,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1096.0826684036394,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {
+        "HURDLE": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "id": "106:fresh_nn:6d8956af6e407ba5afcda4c74b9b964ab965f635d492032cd53ade2d64702d78",
+      "nn_signals": {
+        "HURDLE_R": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "HURDLE_T": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "PAID_PRIOR": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "scope": "Fresh family-clustered exploratory comparison. No switch; zero signal. Tactical candidate extension recorded as separate arm, not attributed to a different gene."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1096.0826684036394,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {
+        "SEQ_CERT": {
+          "families": 2,
+          "family_values": [
+            0.028,
+            0.01
+          ],
+          "mean": 0.019
+        }
+      },
+      "id": "106:fresh_rapfi:fe91e98288e2f33e33232e4242447d6d1cf56b3089a606f71e2498e314eb265f",
+      "scope": "One fresh Rapfi paired economy contrast; matched histories. Credit is proposal weight, not playing-strength probability."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+      "lanes": {
+        "chess": {
+          "IFULL50": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ50": {
+            "families": 2,
+            "family_values": [
+              0.02,
+              0.0
+            ],
+            "mean": 0.01
+          }
+        },
+        "go5": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.05,
+              0.0
+            ],
+            "mean": 0.025
+          }
+        },
+        "go9": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.01,
+              0.01
+            ],
+            "mean": 0.01
+          }
+        },
+        "hex7_mohex": {
+          "IFULL50": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ50": {
+            "families": 2,
+            "family_values": [
+              0.04,
+              0.0
+            ],
+            "mean": 0.02
+          }
+        },
+        "hex7_rollout": {
+          "IFULL50": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ50": {
+            "families": 2,
+            "family_values": [
+              0.025,
+              0.0
+            ],
+            "mean": 0.0125
+          }
+        },
+        "hex_mohex": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.02,
+              0.01
+            ],
+            "mean": 0.015
+          }
+        },
+        "hex_rollout": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.01,
+              0.0
+            ],
+            "mean": 0.005
+          }
+        }
+      },
+      "scope": "Per-lane proposal only. Matched trajectories, no pooled evidence."
     }
   ],
   "handoff100": {
@@ -9558,6 +9871,35 @@
       ],
       "scope": "Four unit tests, 18 NN smoke queries, 16 external preflight queries; frozen 248 new games",
       "stage": "106:C06"
+    },
+    {
+      "bank": {
+        "ALL": 906,
+        "CORE": 849,
+        "DIAG_LCB": 675,
+        "ENTROPIC": 1415,
+        "FISH": 1705,
+        "GUARD_REUSE": 889,
+        "HURDLE": 1253,
+        "INFO_PAIR": 790,
+        "INTERACTION": 1804,
+        "MEAN": 1349,
+        "NET_LCB": 838,
+        "PAID_ALL": 1155,
+        "PREDCODING": 677,
+        "SEQ_CERT": 962,
+        "SHORT": 1117
+      },
+      "evidence": [
+        "C07_RESULTS106.json",
+        "NN_AUDIT106.json",
+        "RAPFIAUDIT106.json",
+        "MULTIAUDIT106.json",
+        "WEIGHT_UPDATE106.json",
+        "weights106.py"
+      ],
+      "scope": "Fresh NN and eight external lanes audited; unique fresh weights assimilated",
+      "stage": "106:C07"
     }
   ],
   "masses": {
@@ -9574,7 +9916,7 @@
     "NET_LCB": 992.1959249730078,
     "PAID_ALL": 1366.3723111019558,
     "PREDCODING": 801.0524803549469,
-    "SEQ_CERT": 1096.0826684036394,
+    "SEQ_CERT": 1138.535301487666,
     "SHORT": 1322.3470909922517
   },
   "measured_cost100": {
@@ -13369,6 +13711,299 @@
     },
     "scope": "Each game/size/evaluator separate; censor bound kept; no pooled Hex evidence."
   },
+  "multigame106_proposal": {
+    "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+    "lanes": {
+      "chess": {
+        "aliases": {},
+        "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+        "masses": {
+          "IFULL50": 1.1951115916813326,
+          "SEQ50": 1.4753047272263244
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "IFULL50": 1.1951115916813326,
+          "SEQ50": 1.4460917363504278
+        },
+        "prior_evidence": "103:fresh_multi:6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b",
+        "probabilities": {
+          "IFULL50": 0.4475375555562052,
+          "SEQ50": 0.5524624444437948
+        },
+        "reference": "same selected retention FULL",
+        "retention": 0.5,
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "IFULL50": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ50": {
+            "families": 2,
+            "family_values": [
+              0.02,
+              0.0
+            ],
+            "mean": 0.01
+          }
+        },
+        "temperature": 0.1
+      },
+      "go5": {
+        "aliases": {},
+        "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+        "masses": {
+          "IFULL100": 0.3761456079632528,
+          "SEQ100": 0.4370188475835556
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "IFULL100": 0.3761456079632528,
+          "SEQ100": 0.4157051868828708
+        },
+        "prior_evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "probabilities": {
+          "IFULL100": 0.4625701546562504,
+          "SEQ100": 0.5374298453437496
+        },
+        "reference": "same selected retention FULL",
+        "retention": 1.0,
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.05,
+              0.0
+            ],
+            "mean": 0.025
+          }
+        },
+        "temperature": 0.1
+      },
+      "go9": {
+        "aliases": {},
+        "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+        "masses": {
+          "IFULL100": 2.718281828459045,
+          "SEQ100": 4.459336552847826
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "IFULL100": 2.718281828459045,
+          "SEQ100": 4.371035772929758
+        },
+        "prior_evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "probabilities": {
+          "IFULL100": 0.3787164048089321,
+          "SEQ100": 0.6212835951910678
+        },
+        "reference": "same selected retention FULL",
+        "retention": 1.0,
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.01,
+              0.01
+            ],
+            "mean": 0.01
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_mohex": {
+        "aliases": {},
+        "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+        "masses": {
+          "IFULL50": 0.5015760690660556,
+          "SEQ50": 0.6724180726386898
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "IFULL50": 0.5015760690660556,
+          "SEQ50": 0.6460521828864129
+        },
+        "prior_evidence": "103:fresh_multi:6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b",
+        "probabilities": {
+          "IFULL50": 0.4272389880393457,
+          "SEQ50": 0.5727610119606544
+        },
+        "reference": "same selected retention FULL",
+        "retention": 0.5,
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "IFULL50": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ50": {
+            "families": 2,
+            "family_values": [
+              0.04,
+              0.0
+            ],
+            "mean": 0.02
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_rollout": {
+        "aliases": {},
+        "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+        "masses": {
+          "IFULL50": 1.7463012853407296,
+          "SEQ50": 2.180109271312315
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "IFULL50": 1.7463012853407296,
+          "SEQ50": 2.1262821816157667
+        },
+        "prior_evidence": "103:fresh_multi:6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b",
+        "probabilities": {
+          "IFULL50": 0.44475768902509105,
+          "SEQ50": 0.555242310974909
+        },
+        "reference": "same selected retention FULL",
+        "retention": 0.5,
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "IFULL50": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ50": {
+            "families": 2,
+            "family_values": [
+              0.025,
+              0.0
+            ],
+            "mean": 0.0125
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_mohex": {
+        "aliases": {},
+        "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+        "masses": {
+          "IFULL100": 1.2520276219670168,
+          "SEQ100": 1.3436493862054095
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "IFULL100": 1.2520276219670168,
+          "SEQ100": 1.303938545498234
+        },
+        "prior_evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "probabilities": {
+          "IFULL100": 0.4823510852949107,
+          "SEQ100": 0.5176489147050892
+        },
+        "reference": "same selected retention FULL",
+        "retention": 1.0,
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.02,
+              0.01
+            ],
+            "mean": 0.015
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_rollout": {
+        "aliases": {},
+        "evidence": "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9",
+        "masses": {
+          "IFULL100": 1.8719542701664353,
+          "SEQ100": 1.9877094575243666
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "IFULL100": 1.8719542701664353,
+          "SEQ100": 1.9679314179636485
+        },
+        "prior_evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "probabilities": {
+          "IFULL100": 0.48500449838058995,
+          "SEQ100": 0.51499550161941
+        },
+        "reference": "same selected retention FULL",
+        "retention": 1.0,
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "IFULL100": {
+            "families": 2,
+            "family_values": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "SEQ100": {
+            "families": 2,
+            "family_values": [
+              0.01,
+              0.0
+            ],
+            "mean": 0.005
+          }
+        },
+        "temperature": 0.1
+      }
+    },
+    "scope": "Separate evaluator/board-size signals; no pooled gene update; retention-specific prior authority."
+  },
   "multigame_resident_proposal": {
     "evidence": "99:multigame_resident:77e37d77c4a12df4e0c1ce2261d2489674965e28a8eaefdf984997911fadcd5a",
     "lanes": {
@@ -14598,6 +15233,73 @@
     },
     "temperature": 0.1
   },
+  "nn106_proposal": {
+    "aliases": {},
+    "evidence": "106:fresh_nn:6d8956af6e407ba5afcda4c74b9b964ab965f635d492032cd53ade2d64702d78",
+    "masses": {
+      "HURDLE_R": 0.7662989625532012,
+      "HURDLE_T": 0.7662989625532012,
+      "PAID_PRIOR": 2.255279268754958
+    },
+    "max_abs_log_step": 1,
+    "prior": {
+      "HURDLE_R": 0.7662989625532012,
+      "HURDLE_T": 0.7662989625532012,
+      "PAID_PRIOR": 2.255279268754958
+    },
+    "probabilities": {
+      "HURDLE_R": 0.20230301124731984,
+      "HURDLE_T": 0.20230301124731984,
+      "PAID_PRIOR": 0.5953939775053603
+    },
+    "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+    "shrink": "n/(n+8)",
+    "signals": {
+      "HURDLE_R": {
+        "families": 8,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "HURDLE_T": {
+        "families": 8,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "PAID_PRIOR": {
+        "families": 8,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      }
+    },
+    "temperature": 0.1
+  },
   "origin100_parent": "1a321c906eb5a9a4cf2f280b62f062789b8c42c9b5f426e56d7f0ab4a5e7dc18",
   "origin100_updates": [
     "100:handoff:72967d11b905911f6f757d874bc0431d6acb808b65e4742dee33782e1e7a72e9",
@@ -14710,7 +15412,11 @@
     "103:cost:56ca833a8edf6698f23af3f7751a238f97c21c5bd0fe4f06c45fb9f90538774c:7d3861b494f74ba72eb13ea4769c9560dc8184c1910883a63e1618792e65eab2"
   ],
   "origin106_parent": "eb7e2fcc28302f2e26c7dec86ea2f42ba088f7d071711b12d9f595ff3f70f059",
-  "origin106_updates": [],
+  "origin106_updates": [
+    "106:fresh_nn:6d8956af6e407ba5afcda4c74b9b964ab965f635d492032cd53ade2d64702d78",
+    "106:fresh_rapfi:fe91e98288e2f33e33232e4242447d6d1cf56b3089a606f71e2498e314eb265f",
+    "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9"
+  ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
   "origin96_updates": [
@@ -15240,6 +15946,47 @@
           0.0020000000000000018
         ],
         "mean": 0.00331250000000001
+      }
+    },
+    "temperature": 0.1
+  },
+  "rapfi106_proposal": {
+    "aliases": {},
+    "evidence": "106:fresh_rapfi:fe91e98288e2f33e33232e4242447d6d1cf56b3089a606f71e2498e314eb265f",
+    "masses": {
+      "IFULL100": 7.2052592252237915,
+      "SEQ100": 7.622805979202762
+    },
+    "max_abs_log_step": 1,
+    "prior": {
+      "IFULL100": 7.2052592252237915,
+      "SEQ100": 7.338573962081312
+    },
+    "prior_evidence": "102:fresh_rapfi:e6db35682b0211a25f10e8fdf4e552c5318cda5bb8d4684468435e8c6ef24ce7",
+    "probabilities": {
+      "IFULL100": 0.4859203898747922,
+      "SEQ100": 0.5140796101252078
+    },
+    "reference": "same selected retention FULL",
+    "retention": 1.0,
+    "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+    "shrink": "n/(n+8)",
+    "signals": {
+      "IFULL100": {
+        "families": 2,
+        "family_values": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "SEQ100": {
+        "families": 2,
+        "family_values": [
+          0.028,
+          0.01
+        ],
+        "mean": 0.019
       }
     },
     "temperature": 0.1
