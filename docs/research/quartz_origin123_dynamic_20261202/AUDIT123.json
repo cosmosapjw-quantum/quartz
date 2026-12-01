@@ -1,0 +1,81 @@
+{
+  "arena_and_transfer": {
+    "cache_hits": 0,
+    "cpu": 26231.416999999998,
+    "ec": 6819,
+    "forced": 0,
+    "forced_skips": 55538,
+    "games": 192,
+    "moves": 1970,
+    "physical_queries": 48007,
+    "proof_branches": 1140,
+    "proof_certificates": 288,
+    "proof_losses": 191,
+    "proof_queries": 48007,
+    "proof_wins": 97,
+    "receipts": 1049,
+    "resumes": 437,
+    "root_certs": 921,
+    "slices": 1123,
+    "steps": 14176,
+    "visits": 14176,
+    "wall": 65314.78600000001,
+    "window_work": 1300210
+  },
+  "baseline_games": 144,
+  "causal": {
+    "causaldev": {
+      "baseline_suffix_parity": 48,
+      "proof_branches": 470,
+      "proof_certificates": 36,
+      "proof_queries": 10825,
+      "root_requests": 432,
+      "root_rows": 3483,
+      "tail_moves": 710,
+      "tail_queries": 15750,
+      "tail_rows": 1392,
+      "tails": 102
+    },
+    "causaltest": {
+      "baseline_suffix_parity": 24,
+      "proof_branches": 351,
+      "proof_certificates": 48,
+      "proof_queries": 7523,
+      "root_requests": 312,
+      "root_rows": 2769,
+      "tail_moves": 437,
+      "tail_queries": 9346,
+      "tail_rows": 1031,
+      "tails": 58
+    }
+  },
+  "model_rechecked": true,
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPT116": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 677 filtered out; finished in 0.00s",
+    "ADAPT117": "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 675 filtered out; finished in 0.00s",
+    "CAUSAL": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 677 filtered out; finished in 0.00s",
+    "META": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 669 filtered out; finished in 0.15s",
+    "PROOF": "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 0.04s",
+    "REINVEST": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 677 filtered out; finished in 0.00s",
+    "SELECT": "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 665 filtered out; finished in 0.00s"
+  },
+  "scope": "independent Python proof replay, exact baseline suffix parity and focused Rust tests; no full CI/native subagent",
+  "source_unchanged": true,
+  "telescope": {
+    "baseline_proof_queries": 3026,
+    "baseline_rows": 279,
+    "counts": {
+      "negative_adv": 1,
+      "own_turns": 42,
+      "positive_adv": 7
+    },
+    "games": 8,
+    "mean_actual_difference": -0.242767333984375,
+    "raw_sha": "60744240b01b3bdcf9f551d76183f2095d98a6aa5bb265b0d681531a2d4da7af",
+    "scope": "first8 sorted B/X black games, exact memoized baseline value replays at actual target states, fixed X opponent; no population generalization or target optimality",
+    "unique_actual_baseline_requests": 91
+  },
+  "theory_rechecked": true,
+  "timing_requests": 234
+}
