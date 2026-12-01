@@ -24107,17 +24107,40 @@
     }
   ],
   "seq113_proposal": {
-    "evidence_ids": [],
+    "evidence_ids": [
+      "113:dev:212b9d7106b868f1c8147d656bbd29ebb937bc73259d10a7238767765a37a424"
+    ],
     "masses": {
-      "B5": 5.604788101233013,
+      "B5": 5.7284951959702415,
       "E5": 5.604788101233013,
       "F3": 9.672158979498674,
       "M5": 1.556229596070973,
       "R5": 0.8777955965127165,
-      "S5": 4.865043165998446,
-      "T5": 9.222449026408961
+      "S5": 4.870876562147164,
+      "T5": 9.323055682256967
     },
-    "scope": "component mutations, proposal mass not posterior; old regimes kept separate"
+    "scope": "component mutations, proposal mass not posterior; old regimes kept separate",
+    "updates": [
+      {
+        "evidence": "113:dev:212b9d7106b868f1c8147d656bbd29ebb937bc73259d10a7238767765a37a424",
+        "families": 12,
+        "prior": {
+          "B5": 5.604788101233013,
+          "E5": 5.604788101233013,
+          "F3": 9.672158979498674,
+          "M5": 1.556229596070973,
+          "R5": 0.8777955965127165,
+          "S5": 4.865043165998446,
+          "T5": 9.222449026408961
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "B5": 0.0036386045388927535,
+          "S5": 0.00019972079370883522,
+          "T5": 0.0018083024137121484
+        }
+      }
+    ]
   },
   "seq113_stage_history": [
     {
@@ -24344,6 +24367,23 @@
       "note": "Implement exact shared class and sparse proof, verify native GREEN",
       "prior_sha": "466088c4e74724c993c10a5d5e1f76631ac4523a0812e4d7cc8a2e3b5a37e1af",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "113:dev:212b9d7106b868f1c8147d656bbd29ebb937bc73259d10a7238767765a37a424"
+      ],
+      "masses": {
+        "B5": 5.7284951959702415,
+        "E5": 5.604788101233013,
+        "F3": 9.672158979498674,
+        "M5": 1.556229596070973,
+        "R5": 0.8777955965127165,
+        "S5": 4.870876562147164,
+        "T5": 9.323055682256967
+      },
+      "note": "Execute native paired development experiment and update kernel credit",
+      "prior_sha": "a2226349c2072082b206157e362fdd41e204b2150c9296ed3d0e92036e5d4e0a",
+      "stage": "C06"
     }
   ]
 }
