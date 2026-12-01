@@ -1,0 +1,62 @@
+{
+  "external_candidate_arms": [
+    "D100",
+    "H50",
+    "IFULL100",
+    "SEQ100"
+  ],
+  "fixed_nn_and_external_evaluators": true,
+  "historical_operator_bank_preserved": 13,
+  "new_strength_observations": 0,
+  "nn_candidate_arms": [
+    "PAID_PRIOR",
+    "CAL_PRIOR",
+    "FIXED_ADD",
+    "FIXED_FULL",
+    "KG_ADD",
+    "KG_FULL"
+  ],
+  "routes": [
+    {
+      "equation": "g(m,s)=s phi(|m|/s)-|m| Phi(-|m|/s); s2=c^T V^-1 c",
+      "examples": [
+        {
+          "buy": true,
+          "evsi": 0.050372478465344935,
+          "mean_gap": 0.02,
+          "pair_charge_upper": 0.02,
+          "posterior_mean_sd": 0.15
+        },
+        {
+          "buy": false,
+          "evsi": 0.0012736053925244432,
+          "mean_gap": 0.3,
+          "pair_charge_upper": 0.02,
+          "posterior_mean_sd": 0.15
+        },
+        {
+          "buy": true,
+          "evsi": 0.05984134206021491,
+          "mean_gap": 0.0,
+          "pair_charge_upper": 0.02,
+          "posterior_mean_sd": 0.15
+        }
+      ],
+      "failure_mode": "Historical continuation target/support/calibration may not transfer to new controller games.",
+      "id": "A",
+      "mechanism": "Joint predictive Gaussian over first-return and labelled future utility; exact2action expected-max gain buys max2physicalcalls"
+    },
+    {
+      "equation": "Li=clamp((delta wi+xi-1)/(delta ni+2)), Ui=clamp((delta wi+xi+1)/(delta ni+2)); strict separation suffices",
+      "failure_mode": "No certificate in overlapping intervals; old blockedorder is not interchangeable; fullgameequivalence requires evaluator purity.",
+      "id": "B",
+      "mechanism": "Interleaved b,r,b,r control; after first2returns prove final pair choice using bounded-return endpoints"
+    },
+    {
+      "equation": "S_ADD=diag(S[(Rb,Ub),(Rb,Ub)],S[(Rr,Ur),(Rr,Ur)]); both PSD; common map to(D,Rb,Rr)",
+      "failure_mode": "Cross-arm covariance may be estimationnoise or irrelevant; test fixedpair ablation and adaptive policies separately.",
+      "id": "C",
+      "mechanism": "Preserve means and paidobservations; compare FULL4targetcovariance to principal2x2armblockdiag ADD before Schur transform"
+    }
+  ]
+}

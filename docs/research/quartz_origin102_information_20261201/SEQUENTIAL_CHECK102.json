@@ -1,0 +1,34 @@
+{
+  "arithmetic": "Python IEEE double; actual Rust operation/update order requires source/implementation check",
+  "elapsed_seconds": 5.642607080982998,
+  "evaluator_calls": 0,
+  "exact_certificate_counts": {
+    "0": 9387,
+    "1": 3071,
+    "None": 21292
+  },
+  "exact_continuations": 303750,
+  "exact_prefix_cases": 33750,
+  "float_certificates": 16273,
+  "float_continuations": 1080000,
+  "float_prefix_cases": 30000,
+  "order_counterexample": {
+    "interleaved_values": [
+      "-1/2",
+      "1/2"
+    ],
+    "old_values": [
+      "1/2",
+      "-1/2"
+    ],
+    "stream": [
+      "0",
+      "1",
+      "-1",
+      "0"
+    ]
+  },
+  "scope": "Finite checks of derived interval lemma, not a new theorem proof or engine strength experiment.",
+  "source_sha256": "b5a82006f55c15c92b2b115a2e97083421af564606ae1d16e3e2ef1c613346fd",
+  "status": "PASS_FINITE"
+}
