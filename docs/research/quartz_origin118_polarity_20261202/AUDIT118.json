@@ -1,0 +1,63 @@
+{
+  "arena_and_transfer": {
+    "cpu": 27850.107999999997,
+    "ec": 6977,
+    "forced": 0,
+    "forced_skips": 28186,
+    "games": 192,
+    "moves": 2077,
+    "proof_branches": 1540,
+    "proof_certificates": 144,
+    "proof_losses": 84,
+    "proof_queries": 89562,
+    "proof_wins": 60,
+    "receipts": 1155,
+    "root_certs": 922,
+    "steps": 15424,
+    "visits": 15424,
+    "wall": 70788.281,
+    "window_work": 8175100
+  },
+  "causal": {
+    "causaldev": {
+      "forced_visits": 0,
+      "proof_branches": 175,
+      "proof_certificates": 34,
+      "proof_losses": 8,
+      "proof_queries": 8615,
+      "proof_wins": 26,
+      "root_requests": 120,
+      "root_rows": 625,
+      "tail_moves": 373,
+      "tail_rows": 1732,
+      "tails": 56
+    },
+    "causaltest": {
+      "forced_visits": 0,
+      "proof_branches": 178,
+      "proof_certificates": 34,
+      "proof_losses": 11,
+      "proof_queries": 8785,
+      "proof_wins": 23,
+      "root_requests": 120,
+      "root_rows": 655,
+      "tail_moves": 473,
+      "tail_rows": 1965,
+      "tails": 70
+    }
+  },
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPT116": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 672 filtered out; finished in 0.00s",
+    "ADAPT117": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 672 filtered out; finished in 0.00s",
+    "CAUSAL": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 672 filtered out; finished in 0.00s",
+    "META": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 664 filtered out; finished in 0.16s",
+    "PROOF": "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 0.03s",
+    "REINVEST": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 672 filtered out; finished in 0.00s",
+    "SELECT": "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 660 filtered out; finished in 0.00s"
+  },
+  "scope": "orthogonal reference and raw replay, no full CI/native subagent",
+  "source_unchanged": true,
+  "theory_rechecked": true,
+  "timing_requests": 90
+}
