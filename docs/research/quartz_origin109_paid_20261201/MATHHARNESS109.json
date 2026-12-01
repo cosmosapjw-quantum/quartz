@@ -19343,8 +19343,18 @@
     "99:multigame_resident:77e37d77c4a12df4e0c1ce2261d2489674965e28a8eaefdf984997911fadcd5a"
   ],
   "paid109_proposal": {
+    "arena_policy_credit": {
+      "alias": "CERT_ONLY=SKIP on observed trajectories",
+      "evidence": "109:arena:cf307ff445c59bba995db1878e267fc46c77e0e68fd67c582b5e0e06ea4da33a",
+      "masses": {
+        "SEQ": 0.7951959897951257,
+        "SKIP": 1.0
+      },
+      "scope": "Hex7 arena-only policy proposal; no learning-candidate credit because no candidate admitted; no independent credit for an alias"
+    },
     "evidence_ids": [
-      "109:dev:4eb76959972ca12cada213cbccde72f3dcac12a06eb1d53a609d0eb17e224855"
+      "109:dev:4eb76959972ca12cada213cbccde72f3dcac12a06eb1d53a609d0eb17e224855",
+      "109:arena:cf307ff445c59bba995db1878e267fc46c77e0e68fd67c582b5e0e06ea4da33a"
     ],
     "mapping": {
       "features": {
@@ -20930,6 +20940,76 @@
         "vote:mean:8": 0.7492713479250106
       },
       "stage": "109:C06"
+    },
+    {
+      "bank": {
+        "ALL": 906,
+        "CORE": 849,
+        "DIAG_LCB": 675,
+        "ENTROPIC": 1415,
+        "FISH": 1705,
+        "GUARD_REUSE": 889,
+        "HURDLE": 1253,
+        "INFO_PAIR": 790,
+        "INTERACTION": 1804,
+        "MEAN": 1349,
+        "NET_LCB": 838,
+        "PAID_ALL": 1155,
+        "PREDCODING": 677,
+        "SEQ_CERT": 962,
+        "SHORT": 1117
+      },
+      "evidence_ids": [
+        "109:dev:4eb76959972ca12cada213cbccde72f3dcac12a06eb1d53a609d0eb17e224855",
+        "109:arena:cf307ff445c59bba995db1878e267fc46c77e0e68fd67c582b5e0e06ea4da33a"
+      ],
+      "note": "Complete frozen full games after BASE dispatch repair; credit policy evidence once",
+      "prior_weights": "48772a0dec01917e2a408172ba28f6583546c0cf7bf93986ad46310e586a1258",
+      "proposal": {
+        "entropy:ce:4": 0.7397937986744553,
+        "entropy:ce:8": 0.6058635081450872,
+        "entropy:lcb:4": 0.7286542777298288,
+        "entropy:lcb:8": 0.28901616112928186,
+        "entropy:mean:4": 0.7052875154853994,
+        "entropy:mean:8": 0.5776041501680019,
+        "gap:ce:4": 0.9082839741508175,
+        "gap:ce:8": 0.743850672926677,
+        "gap:lcb:4": 0.4332803410260085,
+        "gap:lcb:8": 0.3548404270144925,
+        "gap:mean:4": 0.8659187852504968,
+        "gap:mean:8": 0.7091551645074821,
+        "global:ce:4": 0.7746067979022397,
+        "global:ce:8": 0.6343740551096465,
+        "global:lcb:4": 0.3695120767378175,
+        "global:lcb:8": 0.30261659872721647,
+        "global:mean:4": 0.6356128103460201,
+        "global:mean:8": 0.5205431672828307,
+        "joint:ce:4": 1.829409264564256,
+        "joint:ce:8": 1.4982179045674333,
+        "joint:lcb:4": 0.8726863982903694,
+        "joint:lcb:8": 0.7146975869844646,
+        "joint:mean:4": 1.7440799278425307,
+        "joint:mean:8": 1.4283363627289523,
+        "legal:ce:4": 0.4875027215856201,
+        "legal:ce:8": 0.750567136561176,
+        "legal:lcb:4": 0.43719256663789735,
+        "legal:lcb:8": 0.19045329304626152,
+        "legal:mean:4": 0.41015285992181894,
+        "legal:mean:8": 0.3358998832285754,
+        "qsign:ce:4": 0.7813472179711335,
+        "qsign:ce:8": 0.6984075829014478,
+        "qsign:lcb:4": 0.4068105154816713,
+        "qsign:lcb:8": 0.2831935943647491,
+        "qsign:mean:4": 0.6910786780589405,
+        "qsign:mean:8": 0.5659676426637725,
+        "vote:ce:4": 0.516891983027227,
+        "vote:ce:8": 0.7859295458220088,
+        "vote:lcb:4": 0.4577905674217795,
+        "vote:lcb:8": 0.3749133875829371,
+        "vote:mean:4": 0.49278253364221153,
+        "vote:mean:8": 0.7492713479250106
+      },
+      "stage": "109:C07"
     }
   ],
   "prior_sha256": "7da7435c4a0b5953d3f634ca87f901e69ff307c849bece7e178ae55fc04c9816",

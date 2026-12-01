@@ -1,0 +1,358 @@
+{
+  "arena_counts": {
+    "calls": 8477,
+    "censored": 0,
+    "games": 28,
+    "moves": 312,
+    "terminal": 28
+  },
+  "arms": {
+    "ADAPT": {
+      "chosen": {
+        "CERT0": 4,
+        "SKIP": 42
+      },
+      "draws": 0,
+      "n": 8,
+      "opponent_calls": 1413,
+      "own_calls": 994,
+      "own_calls_per_game": 124.25,
+      "own_calls_per_move": 21.608695652173914,
+      "own_moves": 46,
+      "paid_reasons": {
+        "legacy_guard": 4,
+        "uncertain": 38
+      },
+      "payoff": 0.0,
+      "score": 0.5,
+      "wins": 4
+    },
+    "BASE": {
+      "chosen": {
+        "BASE": 22
+      },
+      "draws": 0,
+      "n": 4,
+      "opponent_calls": 611,
+      "own_calls": 679,
+      "own_calls_per_game": 169.75,
+      "own_calls_per_move": 30.863636363636363,
+      "own_moves": 22,
+      "paid_reasons": {},
+      "payoff": 0.0,
+      "score": 0.5,
+      "wins": 2
+    },
+    "SEQ": {
+      "chosen": {
+        "SEQ": 43
+      },
+      "draws": 0,
+      "n": 8,
+      "opponent_calls": 1324,
+      "own_calls": 1049,
+      "own_calls_per_game": 131.125,
+      "own_calls_per_move": 24.3953488372093,
+      "own_moves": 43,
+      "paid_reasons": {},
+      "payoff": 0.0,
+      "score": 0.5,
+      "wins": 4
+    },
+    "SKIP": {
+      "chosen": {
+        "SKIP": 46
+      },
+      "draws": 0,
+      "n": 8,
+      "opponent_calls": 1413,
+      "own_calls": 994,
+      "own_calls_per_game": 124.25,
+      "own_calls_per_move": 21.608695652173914,
+      "own_moves": 46,
+      "paid_reasons": {},
+      "payoff": 0.0,
+      "score": 0.5,
+      "wins": 4
+    }
+  },
+  "contrasts": {
+    "ADAPT-SEQ": {
+      "calls": -55,
+      "families": {
+        "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e": 0.11,
+        "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3": 0.12000000000000001,
+        "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965": 0.02,
+        "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c": 0.025
+      },
+      "opponent_calls": 89,
+      "payoff": 0.0,
+      "rows": [
+        {
+          "actor": 0,
+          "calls": 4,
+          "family": "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e",
+          "opponent_calls": 56,
+          "payoff": 0.0,
+          "same_history": false,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 1,
+          "calls": -26,
+          "family": "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": false,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 0,
+          "calls": 5,
+          "family": "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c",
+          "opponent_calls": 33,
+          "payoff": 0.0,
+          "same_history": false,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 1,
+          "calls": -10,
+          "family": "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 1,
+          "calls": -20,
+          "family": "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 0,
+          "calls": -4,
+          "family": "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 0,
+          "calls": -4,
+          "family": "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        }
+      ],
+      "same_history": 5,
+      "same_receipt_costs": 1,
+      "utility_per_game": {
+        "0.005": 0.034375,
+        "0.01": 0.06875,
+        "0.02": 0.1375
+      }
+    },
+    "ADAPT-SKIP": {
+      "calls": 0,
+      "families": {
+        "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e": 0.0,
+        "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3": 0.0,
+        "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965": 0.0,
+        "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c": 0.0
+      },
+      "opponent_calls": 0,
+      "payoff": 0.0,
+      "rows": [
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 0,
+          "calls": 0,
+          "family": "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        }
+      ],
+      "same_history": 8,
+      "same_receipt_costs": 8,
+      "utility_per_game": {
+        "0.005": 0.0,
+        "0.01": 0.0,
+        "0.02": 0.0
+      }
+    },
+    "SEQ-SKIP": {
+      "calls": 55,
+      "families": {
+        "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e": -0.11,
+        "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3": -0.12000000000000001,
+        "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965": -0.02,
+        "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c": -0.025
+      },
+      "opponent_calls": -89,
+      "payoff": 0.0,
+      "rows": [
+        {
+          "actor": 1,
+          "calls": 26,
+          "family": "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": false,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 0,
+          "calls": -4,
+          "family": "4258a5088a591d85e96c211c38f4be4583369aa44f95a92820575d2f73e24a9e",
+          "opponent_calls": -56,
+          "payoff": 0.0,
+          "same_history": false,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 1,
+          "calls": 10,
+          "family": "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 0,
+          "calls": -5,
+          "family": "d76c7e569b2917a7c0c829002f0fcaea80afbaa24a83bcde54b921688870bb2c",
+          "opponent_calls": -33,
+          "payoff": 0.0,
+          "same_history": false,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 1,
+          "calls": 20,
+          "family": "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 0,
+          "calls": 4,
+          "family": "6a02abb881f5eb86f8ecd3637d15604842c49e0719eaa488d60c8a2b6ab856b3",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        },
+        {
+          "actor": 1,
+          "calls": 0,
+          "family": "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": true
+        },
+        {
+          "actor": 0,
+          "calls": 4,
+          "family": "a4dc80d52486a5d0d309477c2c9db32d3f1bb33f2be731ba86589b6a9f28a965",
+          "opponent_calls": 0,
+          "payoff": 0.0,
+          "same_history": true,
+          "same_receipt_costs": false
+        }
+      ],
+      "same_history": 5,
+      "same_receipt_costs": 1,
+      "utility_per_game": {
+        "0.005": -0.034375,
+        "0.01": -0.06875,
+        "0.02": -0.1375
+      }
+    }
+  },
+  "scope": "4 independent opening families, 2 roles per arm, BASE mirror 1 per family; descriptive, no noninferiority inference"
+}
