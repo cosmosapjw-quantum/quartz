@@ -267,7 +267,7 @@ Secondary comparisons (descriptive; they do not enter the verdict), same
 |---|---|---|---|---|---|---|
 | S1-null | SH@64 vs A1@64 | 0.507 [0.480, 0.533] | 0.484 | 0.998 [0.993, 1.004] | 1.003 | 4 |
 | S2-cheap-fixed | A1@32 vs A1@64 | 0.479 [0.450, 0.510] | 0.455 | 0.539 [0.536, 0.542] | 0.541 | 2 |
-S3_ROW
+| S3-frontier | C3L@32 vs A1@64 | 0.952 [0.940, 0.963] | 0.943 | 0.345 [0.341, 0.350] | 0.349 | 1 |
 
 S1 puts the null where it belongs (per checkpoint 0.510 / 0.522 / 0.490 for
 41 / 101 / 211); the development value 0.465 was chance.  S2 replicates hypothesis J on
@@ -277,7 +277,12 @@ met by a plain budget cut, without any metacontroller.  It holds only in the
 pool: per checkpoint the half budget scores 0.586 [0.541, 0.632] (41), 0.371
 [0.321, 0.419] (101) and 0.481 [0.435, 0.526] (211), the same opposite
 effects as on the development split.  The certificate controller, by
-contrast, wins against every checkpoint (0.902-0.950).
+contrast, wins against every checkpoint (0.902-0.950).  S3: at half its
+cap the certificate controller still wins 95% of the points at 0.345 of
+A1's NN evaluations (per checkpoint 0.995 / 0.900 / 0.962 for 41 / 101 /
+211, ratio 0.344-0.346); as a secondary it does not change the verdict,
+and it shows that the pre-registered primary sat well inside the
+controller's operating range rather than at its edge.
 
 Same-position counterfactual on the confirm split (S1's shadow records,
 8,744 A1 searches): C3L would spend 0.607 [0.594, 0.619] of A1's NN
@@ -299,15 +304,28 @@ M1_READINGS
 
 All on the development split, 636 games per row, against `A1@64`.
 
-CONTROLS_TABLE
+| X vs A1@64 (dev) | games | score X [95% CI] | lb95 | ratio [95% CI] | ub95 | restarts |
+|---|---|---|---|---|---|---|
+A1A1_ROW
+| FIX@64 | 636 | 0.502 [0.467, 0.538] | 0.472 | 0.957 [0.950, 0.964] | 0.963 | 4 |
+| KLS@64 (KL-LUCB stop) | 636 | 0.469 [0.432, 0.503] | 0.439 | 0.963 [0.956, 0.969] | 0.968 | 0 |
+KGS_ROW
 
 * Runner symmetry: `A1@64` vs `A1@64` (same binary, same configuration on
   both sides) scores A1A1_SCORE, so the runner has no detectable X/Y
   asymmetry; the development null `SH@64` at 0.465 is therefore best read as
   chance among the eight development comparisons (the confirmatory S1
   null is in section 6).
-* `FIX@64` (A1 shaping without the adaptive halt) and the two pre-existing
-  halt-only policies attached through the engine hook: EXT_READING
+* `FIX@64` (A1 shaping, fixed 64-visit cap through the ticket loop) plays
+  at A1's level (0.502 [0.467, 0.538]) with 0.957 [0.950, 0.964] of its NN
+  evaluations: A1's adaptive loop commits up to 67 visits with 4 threads and
+  its VOC halt saves nothing measurable against a fixed cap.
+* The two pre-existing halt-only policies attached through the engine hook:
+  the KL-LUCB stop never fired within 64 visits (all 4,484 of its decisions
+  ended at the cap), so `KLS@64` is `FIX@64` in behaviour and its score
+  differs from FIX's by noise.  KGS_READING  Neither policy can see that a
+  position is tactically settled, so neither touches the headroom that the
+  certificates use.
 
 ## 9. Transfer study: a more tactically literate evaluator (exploratory)
 
@@ -332,7 +350,16 @@ uniform; it is kept in the evidence and not used.  Every arm then uses
 EXIT1 as its evaluator; all 315 openings x 2 colours (630 games per row, one
 evaluator).
 
-TRANSFER_TABLE
+| X vs A1@64 (EXIT1) | games | score X [95% CI] | lb95 | Elo [95% CI] | NN evals/move X / A1 | ratio [95% CI] | ub95 | CPU ms/move X / A1 | restarts |
+|---|---|---|---|---|---|---|---|---|---|
+| SH@64 (null) | 630 | 0.506 [0.484, 0.530] | 0.487 | +4 [-11, +21] | 54.1 / 54.2 | 0.998 [0.985, 1.010] | 1.008 | 116 / 116 | 0 |
+| L@64 | 630 | 0.500 [0.471, 0.529] | 0.475 | 0 [-20, +20] | 50.9 / 54.7 | 0.931 [0.915, 0.947] | 0.944 | 105 / 111 | 3 |
+| C3L@64 | 630 | 0.490 [0.465, 0.516] | 0.468 | -7 [-24, +11] | 37.4 / 54.3 | 0.689 [0.673, 0.704] | 0.701 | 77 / 114 | 0 |
+| A1@32 | 630 | 0.430 [0.400, 0.459] | 0.405 | -49 [-70, -29] | 30.9 / 54.1 | 0.572 [0.564, 0.581] | 0.579 | 70 / 108 | 1 |
+| C3L@32 | 630 | 0.406 [0.376, 0.438] | 0.381 | -66 [-88, -43] | 21.0 / 53.4 | 0.392 [0.382, 0.401] | 0.400 | 48 / 110 | 1 |
+| C3L@16 | 630 | 0.437 [0.406, 0.468] | 0.410 | -44 [-66, -22] | 11.7 / 54.4 | 0.216 [0.211, 0.221] | 0.220 | 31 / 105 | 0 |
+| C3@1 | 630 | 0.322 [0.290, 0.354] | 0.295 | -129 [-155, -105] | 3.1 / 53.3 | 0.058 [0.056, 0.059] | 0.059 | 18 / 111 | 0 |
+C3LI_TRANSFER_ROW
 
 Shadow records of the null arm with EXIT1 (`SH@64` vs `A1@64`, 630 games,
 score 0.506 [0.484, 0.530]): A1 now plays the unique block in 44 of 46

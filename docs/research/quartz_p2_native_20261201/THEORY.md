@@ -196,3 +196,33 @@ saves the NN calls of a settled decision, but no longer changes the move,
 so its benefit shrinks to the stopping part (Lemma 1).  The transfer study
 (RESULTS.md section 9) measures where a better evaluator sits between the
 two.
+
+## 8. Controller architecture as implemented
+
+One request to the gomoku7 `search_nn` handler, with the per-request flags
+`meta_cert` (bits: 1 certificate, 2 Win3, 4 exact lock, 8 shadow, 16
+decided leaves), `meta_kappa`, `meta_kappa_min`:
+
+```
+request (board, player, A1 configuration + meta flags)
+  -> meta_root_certificate: exact probes on terminal semantics (CPU only)
+       certificate acts (bit 1, Win3 also needs bit 2)
+         -> reply: best move, policy one-hot, 0 iterations, 0 NN calls,
+            stop_reason MetaCert(kind)
+       otherwise (or shadow, bit 8: record only)
+         -> MctsEngine with the unchanged A1 configuration
+              expansion: decided_value(child) when bit 16 is set
+                         -> terminal child with exact value, no NN request
+              each iteration: legacy halt test, then exact lock test (bit 4)
+              readout: first legal immediate win, else argmax of visits
+reply.realized_budget.meta: flags, certificate or shadow_certificate,
+                            first_exact_lock, lock_stopped, kappa fields
+```
+
+Nothing in this path reads an oracle, a reference search, a game outcome or
+any learned VOC estimate; every decision of the controller is a theorem
+about the current position or tree (Lemma 1, Props. 2-4).  The evaluation
+side (shadow records, counterfactual cost, head-to-head games) only reads
+the telemetry.  [Implementation-verified: `src/mcts_server.rs`,
+`src/mcts/meta.rs`, `src/mcts/policy/tactical.rs`, `src/mcts/mod.rs`,
+`src/mcts/expand.rs`, `src/mcts/tt.rs`]
