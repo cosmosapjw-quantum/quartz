@@ -1,0 +1,44 @@
+{
+  "schema": "quartz.p2.prereg.v1",
+  "written": "2026-12-01T21:16+09:00",
+  "status": "frozen before any confirmatory-split game is played",
+  "development_evidence_used": [
+    "results_p2/dev1/*.jsonl (dev split, 106 openings x 2 colours x 3 models)",
+    "results_p2/dev2/*.jsonl (budget frontier, dev split)"
+  ],
+  "evaluator_bank": {
+    "41": "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b",
+    "101": "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211",
+    "211": "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"
+  },
+  "openings": {
+    "bank": "all 2-ply openings (black a, white b), D4-canonical, 315 total",
+    "split_rule": "sha256(json(canonical)) % 3 == 0 -> dev (106), else confirm (209)",
+    "confirmatory_split": "confirm",
+    "pairing": "each opening played twice per model with colours swapped"
+  },
+  "runtime": {
+    "path": "quartz NNSearchClient (torch 2.11.0+cpu) <-> Rust mcts_demo search_nn, release build of this branch",
+    "nn_cache": "QUARTZ_DISABLE_NN_CACHE=1 (no cross-search reuse in either arm)",
+    "a1_construction": "scripts/controller_sweep.py build_base_cfg('gomoku7') + build_anchor_candidates()[A1_legacy_base] + apply_runtime_overrides + load_eval_runtime_overrides_from_model (empty on CPU); manifest hash d7963b7859d8d84a at iters 64"
+  },
+  "primary": {
+    "id": "P2-literal",
+    "x": "C3L@64 (A1 cfg + meta_cert=7: exact 2-ply certificate, exact 3-ply Win3 certificate, exact budget lock; kappa=1)",
+    "y": "A1@64",
+    "cost_endpoint": "R = (sum X evaluator_calls / sum X moves) / (sum Y evaluator_calls / sum Y moves) over the same games; one-sided 95% upper bound = 95th percentile of an opening-cluster bootstrap (4000 resamples, seed 6789)",
+    "cost_success": "R_ub95 <= 0.70",
+    "quality_endpoint": "X score rate (win 1, draw 0.5); one-sided 95% lower bound = 5th percentile of an opening-cluster bootstrap (4000 resamples, seed 12345)",
+    "quality_success": "score_lb95 > 0.45 (non-inferiority margin delta = 0.05, carried from the foundry factorial contract)",
+    "verdict": "P2 literal achieved iff both succeed; otherwise reported as failed with both numbers",
+    "analysis_code": "scripts/p2/p2analyze.py (summarize: score_x_lb95_one_sided, ratio_ec_ub95_one_sided)"
+  },
+  "secondary": [
+    {"id": "S1-null", "x": "SH@64", "y": "A1@64", "purpose": "A1 vs A1 with analysis-only shadow telemetry; calibrates the noise floor (expected score 0.5)"},
+    {"id": "S2-cheap-fixed", "x": "A1@32", "y": "A1@64", "purpose": "hypothesis J: does halving the A1 budget alone stay non-inferior? If yes, P2 is attainable without any metacontroller"},
+    {"id": "S3-frontier", "x": "C3L@32", "y": "A1@64", "purpose": "certificate controller at half cap"}
+  ],
+  "multiplicity": "single primary; secondaries are descriptive and do not enter the P2 verdict",
+  "validity_threat_declared_in_advance": "The NN7 bank has near-uniform priors (probe_history.py): the primary test measures metalevel substitution of exact symbolic computation for uninformative NN search. It does not establish savings with a competent evaluator; that is a separate, exploratory transfer study with an expert-iteration evaluator of the same architecture (scripts/p2/exit_train.py), never pooled with the primary.",
+  "stopping": "fixed sample (all confirm openings x 2 colours x 3 models = 1254 games per comparison); no interim looks"
+}
