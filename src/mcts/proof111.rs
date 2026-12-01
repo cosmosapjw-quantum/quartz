@@ -36,6 +36,11 @@ pub struct Receipt {
     pub candidates: u64,
     pub screened: u64,
     pub probes: u64,
+    pub delta_checks: u64,
+    pub pressure_rejects: u64,
+    pub triple_checks: u64,
+    pub cache_hits: u64,
+    pub cache_misses: u64,
 }
 
 struct Profile {
@@ -43,6 +48,7 @@ struct Profile {
     own: u64,
     opp: u64,
     adj: [u64; 49],
+    opp_adj: [u64; 49],
     triples: [u64; 88],
     n_triples: usize,
 }
@@ -54,7 +60,7 @@ fn pop(mask: &mut u64) -> usize {
     i
 }
 
-fn profile(a: u64, b: u64, pairs: bool, triples: bool) -> Profile {
+fn profile(a: u64, b: u64, pairs: bool, triples: bool, opp_pairs: bool) -> Profile {
     debug_assert_eq!(a & b, 0);
     let empty = BOARD & !(a | b);
     let mut p = Profile {
@@ -62,6 +68,7 @@ fn profile(a: u64, b: u64, pairs: bool, triples: bool) -> Profile {
         own: 0,
         opp: 0,
         adj: [0; 49],
+        opp_adj: [0; 49],
         triples: [0; 88],
         n_triples: 0,
     };
@@ -76,12 +83,21 @@ fn profile(a: u64, b: u64, pairs: bool, triples: bool) -> Profile {
                     p.opp |= e;
                 }
             }
-            2 if pairs && w & b == 0 => {
-                let mut z = e;
-                let i = pop(&mut z);
-                let j = pop(&mut z);
-                p.adj[i] |= 1 << j;
-                p.adj[j] |= 1 << i;
+            2 => {
+                if pairs && w & b == 0 {
+                    let mut z = e;
+                    let i = pop(&mut z);
+                    let j = pop(&mut z);
+                    p.adj[i] |= 1 << j;
+                    p.adj[j] |= 1 << i;
+                }
+                if opp_pairs && w & a == 0 {
+                    let mut z = e;
+                    let i = pop(&mut z);
+                    let j = pop(&mut z);
+                    p.opp_adj[i] |= 1 << j;
+                    p.opp_adj[j] |= 1 << i;
+                }
             }
             3 if triples && w & b == 0 => {
                 p.triples[p.n_triples] = e;
@@ -141,10 +157,51 @@ fn score(p: &Profile, m: usize, r: u64) -> u16 {
     s
 }
 
-/// modes 1=F2, 2=F3, 3=F5 lexical, 4=M5 screened/ranked, equal probe cap.
+/// Exact continuation after an eligible own single-threat move m and reply r.
+/// The new mover win set is empty. Opponent pressure comes from old pairs,
+/// and new own edges arise only from old triples containing m, not r.
+fn delta_win(p: &Profile, m: usize, r: u64, out: &mut Receipt) -> bool {
+    out.delta_checks += 1;
+    let mb = 1u64 << m;
+    let remain = p.empty & !(mb | r);
+    let pressure = p.opp_adj[r.trailing_zeros() as usize] & !mb;
+    if pressure.count_ones() >= 2 {
+        out.pressure_rejects += 1;
+        return false;
+    }
+    let allowed = if pressure != 0 { pressure } else { remain };
+    let mut xs = allowed;
+    while xs != 0 {
+        if (p.adj[pop(&mut xs)] & remain).count_ones() >= 2 {
+            return true;
+        }
+    }
+    let mut added = [0u64; 49];
+    for &t in &p.triples[..p.n_triples] {
+        out.triple_checks += 1;
+        if t & mb == 0 || t & r != 0 {
+            continue;
+        }
+        let mut e = t & !mb;
+        let i = pop(&mut e);
+        let j = pop(&mut e);
+        for (x, y) in [(i, j), (j, i)] {
+            if allowed & (1u64 << x) != 0 {
+                added[x] |= 1u64 << y;
+                if ((p.adj[x] & remain) | added[x]).count_ones() >= 2 {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
+/// modes 1=F2, 2=F3, 3=F5 lexical, 4=M5 screened/ranked,
+/// 5=D5 cap4 exact delta, 6=E5 full forcing candidates, 7=R5 cached E5.
 fn prove(a: u64, b: u64, mode: u32, cap: u64) -> Receipt {
-    assert!((1..=4).contains(&mode));
-    let p = profile(a, b, mode >= 2, mode == 4);
+    assert!((1..=6).contains(&mode));
+    let p = profile(a, b, mode >= 2, mode >= 4, mode >= 5);
     let mut out = Receipt {
         value: shallow(&p, mode >= 2),
         profiles: 1,
@@ -157,7 +214,7 @@ fn prove(a: u64, b: u64, mode: u32, cap: u64) -> Receipt {
     // every initial legal move loses. Mandatory check shared by F5/M5.
     if p.opp != 0 {
         out.profiles += 1;
-        if shallow(&profile(b, a | p.opp, true, false), true) == Some(1.) {
+        if shallow(&profile(b, a | p.opp, true, false, false), true) == Some(1.) {
             out.value = Some(-1.);
             return out;
         }
@@ -186,9 +243,14 @@ fn prove(a: u64, b: u64, mode: u32, cap: u64) -> Receipt {
         cs[..n].sort_unstable_by(|x, y| y.2.cmp(&x.2).then(x.0.cmp(&y.0)));
     }
     for &(m, r, _) in cs[..n].iter().take(cap as usize) {
-        out.probes += 1;
-        out.profiles += 1;
-        if shallow(&profile(a | (1 << m), b | r, true, false), true) == Some(1.) {
+        let success = if mode >= 5 {
+            delta_win(&p, m, r, &mut out)
+        } else {
+            out.probes += 1;
+            out.profiles += 1;
+            shallow(&profile(a | (1 << m), b | r, true, false, false), true) == Some(1.)
+        };
+        if success {
             out.value = Some(1.);
             break;
         }
@@ -203,7 +265,73 @@ pub fn evaluate<G: GameState>(s: &G, mode: u32) -> Option<Receipt> {
         return None;
     }
     let (a, b) = g.proof111_masks()?;
-    Some(prove(a, b, mode, CAP))
+    Some(prove(a, b, mode, if mode == 6 { 49 } else { CAP }))
+}
+
+// Bounded deterministic procedure cache. Full ordered pair of masks is
+// compared; a hash collision causes eviction, never a false proof.
+#[derive(Clone, Copy, Default)]
+struct CacheEntry {
+    a: u64,
+    b: u64,
+    code: i8,
+    valid: bool,
+}
+pub struct ProofCache {
+    shards: Box<[parking_lot::Mutex<[CacheEntry; 64]>]>,
+}
+impl ProofCache {
+    pub fn new() -> Self {
+        Self {
+            shards: (0..64)
+                .map(|_| parking_lot::Mutex::new([CacheEntry::default(); 64]))
+                .collect(),
+        }
+    }
+    fn index(a: u64, b: u64) -> usize {
+        (crate::game::tt_mix64(a ^ crate::game::tt_mix64(b)) as usize) & 4095
+    }
+    fn cached(&self, a: u64, b: u64) -> Receipt {
+        let i = Self::index(a, b);
+        let hit = {
+            let lock = self.shards[i >> 6].lock();
+            let e = lock[i & 63];
+            if e.valid && e.a == a && e.b == b {
+                Some(e.code)
+            } else {
+                None
+            }
+        };
+        if let Some(code) = hit {
+            return Receipt {
+                value: match code {
+                    1 => Some(1.),
+                    -1 => Some(-1.),
+                    _ => None,
+                },
+                cache_hits: 1,
+                ..Receipt::default()
+            };
+        }
+        let mut r = prove(a, b, 6, 49);
+        r.cache_misses = 1;
+        let e = CacheEntry {
+            a,
+            b,
+            code: r.value.unwrap_or(0.) as i8,
+            valid: true,
+        };
+        self.shards[i >> 6].lock()[i & 63] = e;
+        r
+    }
+    pub fn evaluate<G: GameState>(&self, s: &G) -> Option<Receipt> {
+        let g = (s as &dyn std::any::Any).downcast_ref::<Gomoku>()?;
+        if g.is_terminal() {
+            return None;
+        }
+        let (a, b) = g.proof111_masks()?;
+        Some(self.cached(a, b))
+    }
 }
 
 #[cfg(test)]
@@ -256,6 +384,66 @@ mod tests {
             }
         }
         None
+    }
+    #[test]
+    fn origin112_delta_and_cache() {
+        let mut rng = rand::rngs::StdRng::seed_from_u64(112);
+        let cache = ProofCache::new();
+        let mut seen = std::collections::HashMap::new();
+        let mut collision = None;
+        let mut states = Vec::new();
+        for _ in 0..768 {
+            let mut g = Gomoku::new_with_win(7, 4);
+            for _ in 0..rng.gen_range(2..30) {
+                let legal = g.legal_moves();
+                if legal.is_empty() {
+                    break;
+                }
+                let next = g.apply_move(legal[rng.gen_range(0..legal.len())]);
+                if next.is_terminal() {
+                    break;
+                }
+                g = next;
+            }
+            let (a, b) = g.proof111_masks().unwrap();
+            for cap in [0, 1, 4, 49] {
+                assert_eq!(prove(a, b, 3, cap).value, prove(a, b, 5, cap).value);
+            }
+            let r = prove(a, b, 6, 49);
+            assert_eq!(r.value, prove(a, b, 3, 49).value);
+            assert_eq!(r.probes, 0);
+            assert_eq!(cache.cached(a, b).value, r.value);
+            let h = cache.cached(a, b);
+            assert_eq!(h.value, r.value);
+            assert_eq!(h.cache_hits, 1);
+            assert_eq!(h.profiles, 0);
+            let idx = ProofCache::index(a, b);
+            if let Some(&(x, y)) = seen.get(&idx) {
+                if (x, y) != (a, b) && collision.is_none() {
+                    collision = Some(((x, y), (a, b)));
+                }
+            }
+            seen.insert(idx, (a, b));
+            states.push((a, b, r.value));
+        }
+        let ((a, b), (x, y)) = collision.expect("fixed RNG yields collision");
+        cache.cached(a, b);
+        cache.cached(x, y);
+        let r = cache.cached(a, b);
+        assert_eq!(r.cache_misses, 1);
+        assert_eq!(r.value, prove(a, b, 6, 49).value);
+        std::thread::scope(|scope| {
+            for _ in 0..4 {
+                let c = &cache;
+                let ss = &states;
+                scope.spawn(move || {
+                    for &(a, b, v) in ss {
+                        assert_eq!(c.cached(a, b).value, v);
+                    }
+                });
+            }
+        });
+        assert!(cache.evaluate(&Gomoku::new_with_win(9, 5)).is_none());
     }
     #[test]
     fn origin111_matches_old_and_reference() {

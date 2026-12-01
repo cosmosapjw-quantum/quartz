@@ -349,7 +349,7 @@ fn prepare_edge_slots<G: GameState>(
         } else if tt.decided_leaf() {
             let mode=tt.proof111_mode();
             if mode!=0 {
-                if let Some(r)=crate::mcts::proof111::evaluate(state,mode) {
+                if let Some(r)=tt.evaluate_proof111(state,mode) {
                     tt.record_proof111(r);
                     r.value
                 } else {

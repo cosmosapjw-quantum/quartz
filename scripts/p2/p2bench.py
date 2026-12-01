@@ -77,6 +77,9 @@ ARM_BASES = {
     "F3": {"meta_cert": 87},
     "F5": {"meta_cert": 151},
     "M5": {"meta_cert": 279},
+    "D5": {"meta_cert": 535},
+    "E5": {"meta_cert": 1047},
+    "R5": {"meta_cert": 2071},
 }
 
 # Rust server binary; P2_RUST_BINARY lets a second build (separate target dir)

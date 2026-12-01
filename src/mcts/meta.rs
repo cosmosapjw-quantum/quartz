@@ -49,6 +49,9 @@ pub const META_F2: u32 = 32;
 pub const META_F3: u32 = 64;
 pub const META_F5: u32 = 128;
 pub const META_M5: u32 = 256;
+pub const META_D5:u32=512;
+pub const META_E5:u32=1024;
+pub const META_R5:u32=2048;
 
 /// Exact value of a non-terminal state from the side to move's perspective
 /// when it is decided by terminal semantics within two plies:
@@ -122,8 +125,8 @@ impl MetaConfig {
     }
     pub fn proof111_mode(&self) -> u32 {
         if !self.internal() { return 0; }
-        match self.flags & (META_F2|META_F3|META_F5|META_M5) {
-            META_F2=>1, META_F3=>2, META_F5=>3, META_M5=>4, _=>0
+        match self.flags & (META_F2|META_F3|META_F5|META_M5|META_D5|META_E5|META_R5) {
+            META_F2=>1, META_F3=>2, META_F5=>3, META_M5=>4, META_D5=>5,META_E5=>6,META_R5=>7,_=>0
         }
     }
     /// Whether the search loop evaluates the lock predicate at all.
