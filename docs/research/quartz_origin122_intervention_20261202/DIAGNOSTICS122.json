@@ -1,0 +1,174 @@
+{
+  "causaldev": {
+    "I_nats": {
+      "depth": 0.03480669445072923,
+      "gap": 0.04760208232782244,
+      "joint": 0.10760470011128366
+    },
+    "best_class_headroom": 0.035588582356770836,
+    "best_class_in_sample": 0.3899586995442708,
+    "best_fixed": "V",
+    "best_fixed_value": 0.3543701171875,
+    "bin_counts": {
+      "0": 12,
+      "1": 12,
+      "2": 18,
+      "3": 6
+    },
+    "distortion": {
+      "D": 0.16926066080729166,
+      "F": 0.2676900227864583,
+      "L": 0.2222900390625,
+      "R": 0.266632080078125,
+      "S": 0.20357259114583334,
+      "T": 0.22274271647135416,
+      "V": 0.16780598958333334,
+      "X": 0.293548583984375
+    },
+    "fitted_E": 0.3899586995442708,
+    "gibbs_expected": 0.32773190177425926,
+    "interaction_D_R_V_S": 0.061604817708333336,
+    "n": 48,
+    "oracle": 0.5221761067708334,
+    "oracle_action_counts": {
+      "D": 3,
+      "L": 9,
+      "S": 34,
+      "V": 2
+    },
+    "oracle_headroom": 0.16780598958333334,
+    "scope": "empirical plugin MI over finite root and tie-chosen macro oracle; no bias correction, no population or IIT Phi inference; fixed recipe interaction includes readout, feasibility and costs",
+    "sequence_counts": {
+      "D_changes_when_both_single_same": 0,
+      "D_improved_over_R": 4,
+      "D_second": 38,
+      "F_improved_over_R": 0,
+      "F_resumed": 26,
+      "R_V_same_as_STOP": 34,
+      "R_admitted": 48,
+      "joint_D_beats_both_single": 3
+    }
+  },
+  "causaltest": {
+    "I_nats": {
+      "depth": 0.08763583633205571,
+      "gap": 0.07368192176363611,
+      "joint": 0.1562490818704427
+    },
+    "actual_E": 0.580169677734375,
+    "actual_E_choices": {
+      "L": 12,
+      "V": 12
+    },
+    "actual_G": 0.4037882486979167,
+    "actual_G_choices": {
+      "D": 7,
+      "F": 1,
+      "L": 4,
+      "R": 2,
+      "T": 4,
+      "V": 6
+    },
+    "best_class_headroom": 0.047953287760416664,
+    "best_class_in_sample": 0.58123779296875,
+    "best_fixed": "V",
+    "best_fixed_value": 0.5332845052083334,
+    "bin_counts": {
+      "0": 6,
+      "1": 6,
+      "2": 8,
+      "3": 4
+    },
+    "distortion": {
+      "D": 0.12224324544270833,
+      "F": 0.12897745768229166,
+      "L": 0.1573486328125,
+      "R": 0.12775675455729166,
+      "S": 0.08426920572916667,
+      "T": 0.13698323567708334,
+      "V": 0.0804443359375,
+      "X": 0.14555867513020834
+    },
+    "fitted_E": 0.580169677734375,
+    "gibbs_expected": 0.5022434169672364,
+    "interaction_D_R_V_S": 0.0016886393229166667,
+    "n": 24,
+    "oracle": 0.6137288411458334,
+    "oracle_action_counts": {
+      "L": 1,
+      "S": 21,
+      "V": 2
+    },
+    "oracle_headroom": 0.0804443359375,
+    "scope": "empirical plugin MI over finite root and tie-chosen macro oracle; no bias correction, no population or IIT Phi inference; fixed recipe interaction includes readout, feasibility and costs",
+    "sequence_counts": {
+      "D_changes_when_both_single_same": 0,
+      "D_improved_over_R": 1,
+      "D_second": 18,
+      "F_improved_over_R": 0,
+      "F_resumed": 15,
+      "R_V_same_as_STOP": 18,
+      "R_admitted": 24,
+      "joint_D_beats_both_single": 0
+    }
+  },
+  "masking": {
+    "contrasts": {
+      "E__S": {
+        "conditional_AIPW_variance": 0.24351329401528926,
+        "conditional_IPW_variance": 0.41864523467504317,
+        "exact_expectation_checks": 24,
+        "known_e": 0.125,
+        "same_policy": 0,
+        "target": 0.050710042317708336,
+        "variance_ratio": 0.5816698097717673
+      },
+      "E__T": {
+        "conditional_AIPW_variance": 0.23814388934285885,
+        "conditional_IPW_variance": 0.4055152824148536,
+        "exact_expectation_checks": 24,
+        "known_e": 0.125,
+        "same_policy": 0,
+        "target": 0.103424072265625,
+        "variance_ratio": 0.5872624280019881
+      },
+      "E__X": {
+        "conditional_AIPW_variance": 0.24995548953350114,
+        "conditional_IPW_variance": 0.4026081034292777,
+        "exact_expectation_checks": 24,
+        "known_e": 0.125,
+        "same_policy": 0,
+        "target": 0.11199951171875,
+        "variance_ratio": 0.6208406820540023
+      },
+      "G__S": {
+        "conditional_AIPW_variance": 0.27979630578005243,
+        "conditional_IPW_variance": 0.4305494986474514,
+        "exact_expectation_checks": 24,
+        "known_e": 0.125,
+        "same_policy": 0,
+        "target": -0.12567138671875,
+        "variance_ratio": 0.6498586263809801
+      },
+      "G__T": {
+        "conditional_AIPW_variance": 0.24104773707765145,
+        "conditional_IPW_variance": 0.3582300500323375,
+        "exact_expectation_checks": 24,
+        "known_e": 0.125,
+        "same_policy": 4,
+        "target": -0.07295735677083333,
+        "variance_ratio": 0.6728853066790238
+      },
+      "G__X": {
+        "conditional_AIPW_variance": 0.28841196820130305,
+        "conditional_IPW_variance": 0.4181089141509599,
+        "exact_expectation_checks": 24,
+        "known_e": 0.125,
+        "same_policy": 0,
+        "target": -0.06438191731770833,
+        "variance_ratio": 0.6898010504917643
+      }
+    },
+    "scope": "all actual potential outcomes retained, hypothetical independent uniform logger per fixed root; exact conditional expectations and variances with held-out nuisance, NOT a population confidence interval or missing-data experiment"
+  }
+}
