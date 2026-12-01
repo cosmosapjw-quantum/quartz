@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "all_exact": 156,
+    "exact_win": 39,
+    "games": 384,
+    "independent_exact_checks": 195,
+    "nn_cap": 290,
+    "paid_steps": 15009,
+    "prune_eligible_steps": 13309,
+    "receipts": 1810,
+    "repeat_loss": 3611,
+    "requests": 3370,
+    "root_certs": 1560,
+    "rows": 16819,
+    "steps": 66378,
+    "visit_cap": 1325
+  },
+  "python_compile": true,
+  "rust_tests": {
+    "CAUSALREG115": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 0.00s",
+      ""
+    ],
+    "METAREG115": [
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 660 filtered out; finished in 0.17s",
+      ""
+    ],
+    "PROOFREG115": [
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 666 filtered out; finished in 0.03s",
+      ""
+    ],
+    "REINVESTREG115": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 0.00s",
+      ""
+    ],
+    "SELECTREG115": [
+      "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 656 filtered out; finished in 0.00s",
+      ""
+    ]
+  },
+  "scope": "raw replay and separate Python root proof reference, no fresh native subagent/full CI",
+  "source_unchanged": true,
+  "tail": {
+    "causaldev": {
+      "root_requests": 112,
+      "root_rows": 1285,
+      "tail_moves": 270,
+      "tail_rows": 1055,
+      "tails": 32
+    },
+    "causaltest": {
+      "root_requests": 112,
+      "root_rows": 1698,
+      "tail_moves": 312,
+      "tail_rows": 1184,
+      "tails": 32
+    }
+  },
+  "theory_rechecked": true
+}
