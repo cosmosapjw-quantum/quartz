@@ -1,0 +1,141 @@
+{
+  "Gaussian": {
+    "cases": 500,
+    "example": {
+      "Sigma": [
+        [
+          0.5,
+          0.3,
+          0.25,
+          0.25
+        ],
+        [
+          0.3,
+          0.3,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.5,
+          0.3
+        ],
+        [
+          0.25,
+          0.25,
+          0.3,
+          0.3
+        ]
+      ],
+      "charge": 0.02,
+      "full": {
+        "delta": -0.1,
+        "kg": 0.019964122837424554,
+        "mean_shift_variance": 0.01999999999999999,
+        "posterior_mean": -0.020000000000000018,
+        "posterior_variance": 0.07999999999999999,
+        "target_MI": 0.11157177565710488,
+        "variance": 0.09999999999999998
+      },
+      "mu": [
+        0.2,
+        0.2,
+        0.1,
+        0.1
+      ],
+      "observation": [
+        0.0,
+        0.30000000000000004
+      ],
+      "partition": {
+        "delta": -0.1,
+        "kg": 0.19268221292225432,
+        "mean_shift_variance": 0.36,
+        "posterior_mean": 0.14,
+        "posterior_variance": 0.24,
+        "target_MI": 0.45814536593707755,
+        "variance": 0.6
+      }
+    },
+    "max_FEP_error": 7.105427357601002e-15,
+    "max_quadrature_error": 5.551115123125783e-17,
+    "quadratures": 18,
+    "source_sha256": "710091a4767557fc31fc2a22c416362e69ab01923561f6d265f2b74b0f2100a9"
+  },
+  "bounded_completion": {
+    "checks": {
+      "arithmetic": "Python IEEE double; actual Rust operation/update order requires source/implementation check",
+      "elapsed_seconds": 5.642607080982998,
+      "evaluator_calls": 0,
+      "exact_certificate_counts": {
+        "0": 9387,
+        "1": 3071,
+        "None": 21292
+      },
+      "exact_continuations": 303750,
+      "exact_prefix_cases": 33750,
+      "float_certificates": 16273,
+      "float_continuations": 1080000,
+      "float_prefix_cases": 30000,
+      "order_counterexample": {
+        "interleaved_values": [
+          "-1/2",
+          "1/2"
+        ],
+        "old_values": [
+          "1/2",
+          "-1/2"
+        ],
+        "stream": [
+          "0",
+          "1",
+          "-1",
+          "0"
+        ]
+      },
+      "scope": "Finite checks of derived interval lemma, not a new theorem proof or engine strength experiment.",
+      "source_sha256": "b5a82006f55c15c92b2b115a2e97083421af564606ae1d16e3e2ef1c613346fd",
+      "status": "PASS_FINITE"
+    },
+    "source_sha256": "586b042a22bc89672b77e5df15299682b24f654f4891e34e4ad4631f45457f5c"
+  },
+  "decision": "Proceed to actual joint-target calibration and forced-query code. Constructed examples discriminate FULL/ADD and midpoint stopping; no empirical game claim.",
+  "evaluator_calls": 0,
+  "implementation_obligations": [
+    "frozen feature/target order",
+    "same-request cache and direct rootreturns",
+    "midpoint enclosure sameRustarithmetic",
+    "sameevaluatorfreshgames",
+    "separatephysicalcallsandCPU"
+  ],
+  "independent_check": {
+    "checks": {
+      "bad_edited_schur": "-3/5",
+      "examples": [
+        0.050372478465344935,
+        0.0012736053925244432,
+        0.05984134206021491
+      ],
+      "f64_certified_outcomes": 1600,
+      "f64_tested": 3600,
+      "full": {
+        "post": "-1/50",
+        "s2": "1/50",
+        "v": "1/10"
+      },
+      "full_schur": "1/9",
+      "games": 0,
+      "partition": {
+        "post": "7/50",
+        "s2": "9/25",
+        "v": "3/5"
+      },
+      "python": "3.12.3",
+      "source": "eb71be0e34bcc951a8ac3aa32bdf24e91c6aa6d70882f57235bc2f9b10164977",
+      "stored_delta_w": "0x1.0000000000001p+0"
+    },
+    "source_sha256": "fd3b959b33eb6a1322d7e7301b0909d4b138c564a4f6876d63733d739d24a3b7"
+  },
+  "new_strength_observations": 0
+}
