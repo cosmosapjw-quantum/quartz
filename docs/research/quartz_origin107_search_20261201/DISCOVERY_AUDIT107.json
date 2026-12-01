@@ -1,0 +1,1484 @@
+{
+  "counts": {
+    "continuation_calls": 1699,
+    "eligible": 10,
+    "games": 37,
+    "nomination_calls": 1070,
+    "root_calls": 10,
+    "roots": 32
+  },
+  "gate_pass": false,
+  "phenotypes": [
+    {
+      "buy": 10,
+      "cap": 8,
+      "gate": "all",
+      "net_vs_parent": -0.03,
+      "oracle_increment_net": -0.028124999999999997,
+      "payoff_improved": 0,
+      "total_calls": 90
+    },
+    {
+      "buy": 8,
+      "cap": 8,
+      "gate": "disagree",
+      "net_vs_parent": -0.024375,
+      "oracle_increment_net": -0.0225,
+      "payoff_improved": 0,
+      "total_calls": 72
+    },
+    {
+      "buy": 10,
+      "cap": 8,
+      "gate": "entropy",
+      "net_vs_parent": -0.03,
+      "oracle_increment_net": -0.028124999999999997,
+      "payoff_improved": 0,
+      "total_calls": 90
+    },
+    {
+      "buy": 7,
+      "cap": 8,
+      "gate": "geometry",
+      "net_vs_parent": -0.02125,
+      "oracle_increment_net": -0.0196875,
+      "payoff_improved": 0,
+      "total_calls": 63
+    },
+    {
+      "buy": 10,
+      "cap": 8,
+      "gate": "uncertain",
+      "net_vs_parent": -0.03,
+      "oracle_increment_net": -0.028124999999999997,
+      "payoff_improved": 0,
+      "total_calls": 90
+    },
+    {
+      "buy": 10,
+      "cap": 32,
+      "gate": "all",
+      "net_vs_parent": -0.10500000000000001,
+      "oracle_increment_net": -0.10312500000000001,
+      "payoff_improved": 0,
+      "total_calls": 330
+    },
+    {
+      "buy": 8,
+      "cap": 32,
+      "gate": "disagree",
+      "net_vs_parent": -0.084375,
+      "oracle_increment_net": -0.0825,
+      "payoff_improved": 0,
+      "total_calls": 264
+    },
+    {
+      "buy": 10,
+      "cap": 32,
+      "gate": "entropy",
+      "net_vs_parent": -0.10500000000000001,
+      "oracle_increment_net": -0.10312500000000001,
+      "payoff_improved": 0,
+      "total_calls": 330
+    },
+    {
+      "buy": 7,
+      "cap": 32,
+      "gate": "geometry",
+      "net_vs_parent": -0.07375000000000001,
+      "oracle_increment_net": -0.0721875,
+      "payoff_improved": 0,
+      "total_calls": 231
+    },
+    {
+      "buy": 10,
+      "cap": 32,
+      "gate": "uncertain",
+      "net_vs_parent": -0.10500000000000001,
+      "oracle_increment_net": -0.10312500000000001,
+      "payoff_improved": 0,
+      "total_calls": 330
+    },
+    {
+      "buy": 10,
+      "cap": 64,
+      "gate": "all",
+      "net_vs_parent": -0.20500000000000002,
+      "oracle_increment_net": -0.203125,
+      "payoff_improved": 0,
+      "total_calls": 650
+    },
+    {
+      "buy": 10,
+      "cap": 64,
+      "gate": "entropy",
+      "net_vs_parent": -0.20500000000000002,
+      "oracle_increment_net": -0.203125,
+      "payoff_improved": 0,
+      "total_calls": 650
+    },
+    {
+      "buy": 7,
+      "cap": 64,
+      "gate": "geometry",
+      "net_vs_parent": -0.1440625,
+      "oracle_increment_net": -0.1421875,
+      "payoff_improved": 0,
+      "total_calls": 455
+    },
+    {
+      "buy": 10,
+      "cap": 64,
+      "gate": "uncertain",
+      "net_vs_parent": -0.20500000000000002,
+      "oracle_increment_net": -0.203125,
+      "payoff_improved": 0,
+      "total_calls": 650
+    }
+  ],
+  "rows": [
+    {
+      "C": {
+        "0": 0,
+        "25": 0,
+        "32": 0
+      },
+      "U": {
+        "0": 1.0,
+        "25": 1.0,
+        "32": 1.0
+      },
+      "Y": {
+        "0": 1,
+        "25": 1,
+        "32": 1
+      },
+      "base": [
+        32,
+        0,
+        25
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": true,
+          "follow_net": -0.33,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.33,
+          "novel": false,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": true,
+          "follow_net": -0.65,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": true,
+          "follow_net": -0.09,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.09,
+          "novel": false,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[2,9,20,24]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": true,
+        "uncertain": true
+      },
+      "history": [
+        4,
+        33,
+        24,
+        34
+      ],
+      "route": "CAP",
+      "seed": 41,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[2,9,10,39]",
+      "history": [
+        34,
+        33,
+        15,
+        26,
+        48,
+        31,
+        9,
+        19,
+        17,
+        25
+      ],
+      "route": "CERTIFICATE",
+      "seed": 41,
+      "stratum": "representative"
+    },
+    {
+      "C": {
+        "0": 2,
+        "17": 0,
+        "27": 0
+      },
+      "U": {
+        "0": 0.98,
+        "17": 1.0,
+        "27": 1.0
+      },
+      "Y": {
+        "0": 1,
+        "17": 1,
+        "27": 1
+      },
+      "base": [
+        27,
+        0,
+        17
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": true,
+          "follow_net": -0.35000000000000003,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.33,
+          "novel": false,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": true,
+          "follow_net": -0.67,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": true,
+          "follow_net": -0.11000000000000001,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.09,
+          "novel": false,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[1,29,37,39]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": true,
+        "uncertain": true
+      },
+      "history": [
+        33,
+        39,
+        35,
+        19,
+        20,
+        21,
+        10,
+        11
+      ],
+      "route": "CAP",
+      "seed": 41,
+      "stratum": "representative"
+    },
+    {
+      "C": {
+        "1": 1,
+        "6": 1,
+        "28": 0,
+        "35": 0,
+        "45": 0
+      },
+      "U": {
+        "1": 0.99,
+        "6": 0.99,
+        "28": 1.0,
+        "35": 1.0,
+        "45": 1.0
+      },
+      "Y": {
+        "1": 1,
+        "6": 1,
+        "28": 1,
+        "35": 1,
+        "45": 1
+      },
+      "base": [
+        28,
+        35,
+        45
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": false,
+          "follow_net": -0.34,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 1,
+          "net": -0.33,
+          "novel": true,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": true,
+          "follow_net": -0.65,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 35,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": false,
+          "follow_net": -0.1,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 6,
+          "net": -0.09,
+          "novel": true,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[0,5,27,35]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": false,
+        "uncertain": true
+      },
+      "history": [
+        21,
+        48,
+        43,
+        13,
+        40,
+        0
+      ],
+      "route": "CAP",
+      "seed": 41,
+      "stratum": "representative"
+    },
+    {
+      "C": {
+        "2": 1,
+        "6": 1,
+        "22": 0,
+        "35": 1,
+        "38": 0
+      },
+      "U": {
+        "2": 0.99,
+        "6": 0.99,
+        "22": 1.0,
+        "35": 0.99,
+        "38": 1.0
+      },
+      "Y": {
+        "2": 1,
+        "6": 1,
+        "22": 1,
+        "35": 1,
+        "38": 1
+      },
+      "base": [
+        22,
+        35,
+        38
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": false,
+          "follow_net": -0.34,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 2,
+          "net": -0.33,
+          "novel": true,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": true,
+          "follow_net": -0.66,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 35,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": false,
+          "follow_net": -0.1,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 6,
+          "net": -0.09,
+          "novel": true,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[0,1,12,36]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": true,
+        "uncertain": true
+      },
+      "history": [
+        36,
+        0,
+        1,
+        12
+      ],
+      "route": "CAP",
+      "seed": 41,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[2,22,27,31]",
+      "history": [
+        2,
+        31,
+        22,
+        27,
+        15,
+        13,
+        6,
+        42,
+        19,
+        40
+      ],
+      "route": "CERTIFICATE",
+      "seed": 41,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[2,3,37,45]",
+      "history": [
+        11,
+        45,
+        3,
+        46,
+        48,
+        35,
+        13,
+        12,
+        28,
+        9
+      ],
+      "route": "PARTIAL47",
+      "seed": 41,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[2,21,25,26]",
+      "history": [
+        45,
+        10,
+        17,
+        34,
+        26,
+        22,
+        14,
+        37
+      ],
+      "route": "PARTIAL47",
+      "seed": 41,
+      "stratum": "hard"
+    },
+    {
+      "C": {
+        "10": 0,
+        "23": 1,
+        "37": 0
+      },
+      "U": {
+        "10": 1.0,
+        "23": 0.99,
+        "37": 1.0
+      },
+      "Y": {
+        "10": 1,
+        "23": 1,
+        "37": 1
+      },
+      "base": [
+        10,
+        23,
+        37
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": false,
+          "follow_net": -0.33,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.33,
+          "novel": false,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": false
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": false,
+          "follow_net": -0.65,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 35,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": false
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": false,
+          "follow_net": -0.09,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 0,
+          "net": -0.09,
+          "novel": false,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": false
+        }
+      },
+      "eligible": true,
+      "family": "[1,11,16,18]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": false,
+        "entropy": true,
+        "geometry": false,
+        "uncertain": true
+      },
+      "history": [
+        5,
+        9,
+        16,
+        18,
+        30,
+        8
+      ],
+      "route": "CAP",
+      "seed": 41,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[0,10,32,44]",
+      "history": [
+        38,
+        16,
+        4,
+        48,
+        2,
+        7,
+        11,
+        19,
+        41,
+        44,
+        35,
+        43
+      ],
+      "route": "CERTIFICATE",
+      "seed": 41,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[0,5,13,36]",
+      "history": [
+        36,
+        0,
+        13,
+        5,
+        22,
+        42,
+        8,
+        6,
+        2,
+        38
+      ],
+      "route": "CERTIFICATE",
+      "seed": 41,
+      "stratum": "hard"
+    },
+    {
+      "C": {
+        "16": 0,
+        "24": 0,
+        "25": 1
+      },
+      "U": {
+        "16": 1.0,
+        "24": 1.0,
+        "25": 0.99
+      },
+      "Y": {
+        "16": 1,
+        "24": 1,
+        "25": 1
+      },
+      "base": [
+        24,
+        16,
+        25
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": true,
+          "follow_net": -0.33,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 16,
+          "net": -0.33,
+          "novel": false,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": true,
+          "follow_net": -0.65,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 16,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": true,
+          "follow_net": -0.09,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 16,
+          "net": -0.09,
+          "novel": false,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[0,5,13,42]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": true,
+        "uncertain": true
+      },
+      "history": [
+        0,
+        6,
+        43,
+        35,
+        31,
+        41
+      ],
+      "route": "CAP",
+      "seed": 101,
+      "stratum": "representative"
+    },
+    {
+      "C": {
+        "10": 0,
+        "18": 0,
+        "39": 1
+      },
+      "U": {
+        "10": 1.0,
+        "18": 1.0,
+        "39": 0.99
+      },
+      "Y": {
+        "10": 1,
+        "18": 1,
+        "39": 1
+      },
+      "base": [
+        10,
+        39,
+        18
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": true,
+          "follow_net": -0.34,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 39,
+          "net": -0.33,
+          "novel": false,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": true,
+          "follow_net": -0.66,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 39,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": true,
+          "follow_net": -0.1,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 39,
+          "net": -0.09,
+          "novel": false,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[1,2,11,23]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": true,
+        "uncertain": true
+      },
+      "history": [
+        2,
+        23,
+        11,
+        1
+      ],
+      "route": "CAP",
+      "seed": 101,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[1,2,29,37]",
+      "history": [
+        29,
+        1,
+        2,
+        37,
+        30,
+        27,
+        3,
+        11,
+        47,
+        9
+      ],
+      "route": "CERTIFICATE",
+      "seed": 101,
+      "stratum": "representative"
+    },
+    {
+      "C": {
+        "26": 0,
+        "32": 0,
+        "39": 0
+      },
+      "U": {
+        "26": 1.0,
+        "32": 1.0,
+        "39": 1.0
+      },
+      "Y": {
+        "26": 1,
+        "32": 1,
+        "39": 1
+      },
+      "base": [
+        26,
+        39,
+        32
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": false,
+          "follow_net": -0.33,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 17,
+          "net": -0.33,
+          "novel": false,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": false
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": false,
+          "follow_net": -0.65,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 17,
+          "net": -0.65,
+          "novel": false,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": false
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": false,
+          "follow_net": -0.09,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 17,
+          "net": -0.09,
+          "novel": false,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": false
+        }
+      },
+      "eligible": true,
+      "family": "[2,11,31,32]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": false,
+        "uncertain": true
+      },
+      "history": [
+        33,
+        20,
+        23,
+        30,
+        14,
+        38,
+        44,
+        25
+      ],
+      "route": "CAP",
+      "seed": 101,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[0,5,27,34]",
+      "history": [
+        45,
+        0,
+        46,
+        35,
+        36,
+        9
+      ],
+      "route": "CERTIFICATE",
+      "seed": 101,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[0,24,26,46]",
+      "history": [
+        6,
+        22,
+        24,
+        44,
+        10,
+        48
+      ],
+      "route": "CERTIFICATE",
+      "seed": 101,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[2,10,12,37]",
+      "history": [
+        10,
+        12,
+        37,
+        2,
+        19,
+        25,
+        20,
+        7,
+        35,
+        23,
+        43,
+        40
+      ],
+      "route": "PARTIAL47",
+      "seed": 101,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[2,9,16,22]",
+      "history": [
+        32,
+        33,
+        38,
+        34,
+        42,
+        15,
+        39,
+        20,
+        3,
+        43
+      ],
+      "route": "CERTIFICATE",
+      "seed": 101,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[1,4,9,23]",
+      "history": [
+        46,
+        43,
+        23,
+        37,
+        22,
+        27,
+        40,
+        12
+      ],
+      "route": "CERTIFICATE",
+      "seed": 101,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[2,3,9,10]",
+      "history": [
+        19,
+        20,
+        26,
+        27,
+        44,
+        46
+      ],
+      "route": "CERTIFICATE",
+      "seed": 101,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[1,14,27,46]",
+      "history": [
+        44,
+        5,
+        20,
+        21,
+        29,
+        43,
+        16,
+        4,
+        31,
+        45,
+        6,
+        1
+      ],
+      "route": "CERTIFICATE",
+      "seed": 101,
+      "stratum": "hard"
+    },
+    {
+      "C": {
+        "6": 0,
+        "16": 0,
+        "18": 0,
+        "47": 1
+      },
+      "U": {
+        "6": 1.0,
+        "16": 1.0,
+        "18": 1.0,
+        "47": 0.99
+      },
+      "Y": {
+        "6": 1,
+        "16": 1,
+        "18": 1,
+        "47": 1
+      },
+      "base": [
+        18,
+        47,
+        16
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": true,
+          "follow_net": -0.33,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 18,
+          "net": -0.33,
+          "novel": false,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": false,
+          "follow_net": -0.65,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 6,
+          "net": -0.65,
+          "novel": true,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": true,
+          "follow_net": -0.09,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 18,
+          "net": -0.09,
+          "novel": false,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[1,15,27,45]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": false,
+        "entropy": true,
+        "geometry": true,
+        "uncertain": true
+      },
+      "history": [
+        27,
+        29,
+        43,
+        3,
+        17,
+        42,
+        30,
+        32
+      ],
+      "route": "CAP",
+      "seed": 211,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[0,1,13,23]",
+      "history": [
+        23,
+        0,
+        13,
+        1,
+        26,
+        34
+      ],
+      "route": "PARTIAL47",
+      "seed": 211,
+      "stratum": "representative"
+    },
+    {
+      "C": {
+        "3": 2,
+        "17": 0,
+        "18": 1,
+        "26": 1,
+        "47": 1
+      },
+      "U": {
+        "3": 0.98,
+        "17": 1.0,
+        "18": 0.99,
+        "26": 0.99,
+        "47": 0.99
+      },
+      "Y": {
+        "3": 1,
+        "17": 1,
+        "18": 1,
+        "26": 1,
+        "47": 1
+      },
+      "base": [
+        17,
+        47,
+        26
+      ],
+      "caps": {
+        "32": {
+          "calls": 33,
+          "duplicate": false,
+          "follow_net": -0.34,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 18,
+          "net": -0.33,
+          "novel": true,
+          "oracle_vs_parent": -0.33,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "64": {
+          "calls": 65,
+          "duplicate": false,
+          "follow_net": -0.67,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 3,
+          "net": -0.65,
+          "novel": true,
+          "oracle_vs_parent": -0.65,
+          "payoff_improved": 0,
+          "valid": true
+        },
+        "8": {
+          "calls": 9,
+          "duplicate": false,
+          "follow_net": -0.1,
+          "follow_payoff": 0,
+          "gross": 0.0,
+          "move": 18,
+          "net": -0.09,
+          "novel": true,
+          "oracle_vs_parent": -0.09,
+          "payoff_improved": 0,
+          "valid": true
+        }
+      },
+      "eligible": true,
+      "family": "[0,10,29,33]",
+      "free_headroom": 0.0,
+      "gates": {
+        "all": true,
+        "disagree": true,
+        "entropy": true,
+        "geometry": true,
+        "uncertain": true
+      },
+      "history": [
+        33,
+        10,
+        29,
+        0
+      ],
+      "route": "CAP",
+      "seed": 211,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[1,13,15,36]",
+      "history": [
+        5,
+        39,
+        41,
+        36,
+        24,
+        37,
+        1,
+        17,
+        8,
+        16
+      ],
+      "route": "CERTIFICATE",
+      "seed": 211,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[8,10,16,40]",
+      "history": [
+        8,
+        22,
+        40,
+        16,
+        19,
+        29,
+        11,
+        28
+      ],
+      "route": "CERTIFICATE",
+      "seed": 211,
+      "stratum": "representative"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[0,5,43,48]",
+      "history": [
+        41,
+        6,
+        7,
+        42,
+        26,
+        19,
+        25,
+        1
+      ],
+      "route": "CERTIFICATE",
+      "seed": 211,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[3,9,24,32]",
+      "history": [
+        24,
+        15,
+        32,
+        21,
+        30,
+        35
+      ],
+      "route": "CERTIFICATE",
+      "seed": 211,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[1,4,31,39]",
+      "history": [
+        19,
+        35,
+        25,
+        14,
+        27,
+        11,
+        20,
+        31,
+        32,
+        8,
+        40,
+        23
+      ],
+      "route": "CERTIFICATE",
+      "seed": 211,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[1,11,23,24]",
+      "history": [
+        5,
+        9,
+        25,
+        24,
+        30,
+        35,
+        45,
+        12,
+        27,
+        31
+      ],
+      "route": "PARTIAL47",
+      "seed": 211,
+      "stratum": "hard"
+    },
+    {
+      "caps": {},
+      "eligible": false,
+      "family": "[0,3,12,13]",
+      "history": [
+        40,
+        42,
+        41,
+        45,
+        33,
+        47,
+        43,
+        36
+      ],
+      "route": "PARTIAL47",
+      "seed": 211,
+      "stratum": "hard"
+    }
+  ],
+  "scope": "Forced continuations, not online policy gains; actual acquisition calls including duplicated roots. Development only.",
+  "strata": {
+    "hard": {
+      "eligible": 1,
+      "proof_bypass": 15,
+      "roots": 16
+    },
+    "representative": {
+      "eligible": 9,
+      "proof_bypass": 7,
+      "roots": 16
+    }
+  },
+  "summary": {
+    "32": {
+      "calls": 33,
+      "duplicate": 5,
+      "eligible": 10,
+      "follow_net": -0.336,
+      "follow_payoff": 0,
+      "gate_pass": false,
+      "gross": 0.0,
+      "invalid": 2,
+      "net": -0.33,
+      "novel": 3,
+      "oracle_vs_parent": -0.33,
+      "payoff_improved": 0,
+      "positive_net": 0,
+      "unconditional_gross": 0.0,
+      "unconditional_net": -0.10312500000000001
+    },
+    "64": {
+      "calls": 65,
+      "duplicate": 6,
+      "eligible": 10,
+      "follow_net": -0.656,
+      "follow_payoff": 0,
+      "gate_pass": false,
+      "gross": 0.0,
+      "invalid": 2,
+      "net": -0.65,
+      "novel": 2,
+      "oracle_vs_parent": -0.65,
+      "payoff_improved": 0,
+      "positive_net": 0,
+      "unconditional_gross": 0.0,
+      "unconditional_net": -0.203125
+    },
+    "8": {
+      "calls": 9,
+      "duplicate": 5,
+      "eligible": 10,
+      "follow_net": -0.096,
+      "follow_payoff": 0,
+      "gate_pass": false,
+      "gross": 0.0,
+      "invalid": 2,
+      "net": -0.09,
+      "novel": 3,
+      "oracle_vs_parent": -0.09,
+      "payoff_improved": 0,
+      "positive_net": 0,
+      "unconditional_gross": 0.0,
+      "unconditional_net": -0.028124999999999997
+    }
+  }
+}

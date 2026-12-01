@@ -3548,6 +3548,45 @@
         }
       },
       "scope": "Per-lane proposal only. Matched trajectories, no pooled evidence."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "107:development:7a7b9c83397b6b86de504e5cec224169e8e0ab7a59d6e094c3b329fb8a02f2aa",
+      "scope": "Development proposal update only. New forced continuation labels, no fresh online NN strength."
     }
   ],
   "handoff100": {
@@ -10353,6 +10392,39 @@
       ],
       "scope": "Native cap extension, live B32 receipt parity and coherent joint posterior",
       "stage": "107:C05"
+    },
+    {
+      "bank": {
+        "ALL": 906,
+        "CORE": 849,
+        "DIAG_LCB": 675,
+        "ENTROPIC": 1415,
+        "FISH": 1705,
+        "GUARD_REUSE": 889,
+        "HURDLE": 1253,
+        "INFO_PAIR": 790,
+        "INTERACTION": 1804,
+        "MEAN": 1349,
+        "NET_LCB": 838,
+        "PAID_ALL": 1155,
+        "PREDCODING": 677,
+        "SEQ_CERT": 962,
+        "SHORT": 1117
+      },
+      "evidence": [
+        "DEV_FREEZE107.json",
+        "DISCOVERY_LOCK107.json",
+        "DISCOVERY_AUDIT107.json",
+        "DEV_WEIGHT107.json",
+        "ARENA_FREEZE107.json",
+        "MULTIPLAN107.json",
+        "RAPFIPLAN107.json",
+        "GENERIC_SMOKE107.json",
+        "RAPFI_SMOKE107.json",
+        "external107.py"
+      ],
+      "scope": "37 actual forced continuations; failed NN gate; freeze distinct 80-game external pilot",
+      "stage": "107:C06"
     }
   ],
   "masses": {
@@ -15871,7 +15943,9 @@
     "106:fresh_multi:949b9ca75872f57f47d714e8fec6a013d1282f8ed558e3e76001ea532991d3c9"
   ],
   "origin107_parent": "174d594fb10e84159a48e7af31bdf604d7e50bcfcc583df6822941a3849c6d29",
-  "origin107_updates": [],
+  "origin107_updates": [
+    "107:development:7a7b9c83397b6b86de504e5cec224169e8e0ab7a59d6e094c3b329fb8a02f2aa"
+  ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
   "origin96_updates": [
@@ -16790,5 +16864,155 @@
     },
     "scope": "new targeted computation options, prior mapping broad STOP64/BUY96; not pooled with cap extension"
   },
-  "scope": "proposal association only; historical94 mapping HURDLE<-WITNESS, ALL/SHORT neutral MEAN-scale prior; no causal effect claim"
+  "scope": "proposal association only; historical94 mapping HURDLE<-WITNESS, ALL/SHORT neutral MEAN-scale prior; no causal effect claim",
+  "search107_proposal": {
+    "aliases": {},
+    "evidence": "107:development:7a7b9c83397b6b86de504e5cec224169e8e0ab7a59d6e094c3b329fb8a02f2aa",
+    "masses": {
+      "32:all": 0.4317105234290796,
+      "32:disagree": 0.5091564206075492,
+      "32:entropy": 1.2951315702872388,
+      "32:geometry": 1.662981854203521,
+      "32:uncertain": 0.8634210468581592,
+      "64:all": 0.36787944117144233,
+      "64:entropy": 1.4715177646857693,
+      "64:geometry": 1.103638323514327,
+      "64:uncertain": 1.4715177646857693,
+      "8:all": 5.506395027465874,
+      "8:disagree": 4.9370079483361105,
+      "8:entropy": 6.293022888532428,
+      "8:geometry": 5.905653716174686,
+      "8:uncertain": 8.652906471732088,
+      "STOP": 1.0
+    },
+    "max_abs_log_step": 1,
+    "prior": {
+      "32:all": 1.0,
+      "32:disagree": 1.0,
+      "32:entropy": 3.0,
+      "32:geometry": 3.0,
+      "32:uncertain": 2.0,
+      "64:all": 1.0,
+      "64:entropy": 4.0,
+      "64:geometry": 3.0,
+      "64:uncertain": 4.0,
+      "8:all": 7.0,
+      "8:disagree": 6.0,
+      "8:entropy": 8.0,
+      "8:geometry": 7.0,
+      "8:uncertain": 11.0,
+      "STOP": 1.0
+    },
+    "probabilities": {
+      "32:all": 0.01040970148732314,
+      "32:disagree": 0.012277130301988643,
+      "32:entropy": 0.03122910446196942,
+      "32:geometry": 0.0400989638695653,
+      "32:uncertain": 0.02081940297464628,
+      "64:all": 0.00887056246741475,
+      "64:entropy": 0.035482249869659,
+      "64:geometry": 0.026611687402244247,
+      "64:uncertain": 0.035482249869659,
+      "8:all": 0.13277398950553182,
+      "8:disagree": 0.11904453608058332,
+      "8:entropy": 0.15174170229203635,
+      "8:geometry": 0.14240119000244433,
+      "8:uncertain": 0.20864484065154998,
+      "STOP": 0.024112688763384342
+    },
+    "scope": "Development candidate-search mutation priority only; not independent game strength or global operator credit.",
+    "shrink": "n/(n+8)",
+    "signals": {
+      "32:all": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.10500000000000001,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "32:disagree": {
+        "eligible_purchases": 8,
+        "families": 32,
+        "mean": -0.084375,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "32:entropy": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.10500000000000001,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "32:geometry": {
+        "eligible_purchases": 7,
+        "families": 32,
+        "mean": -0.07375000000000001,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "32:uncertain": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.10500000000000001,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "64:all": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.20500000000000002,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "64:entropy": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.20500000000000002,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "64:geometry": {
+        "eligible_purchases": 7,
+        "families": 32,
+        "mean": -0.1440625,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "64:uncertain": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.20500000000000002,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "8:all": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.03,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "8:disagree": {
+        "eligible_purchases": 8,
+        "families": 32,
+        "mean": -0.024375,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "8:entropy": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.03,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "8:geometry": {
+        "eligible_purchases": 7,
+        "families": 32,
+        "mean": -0.02125,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "8:uncertain": {
+        "eligible_purchases": 10,
+        "families": 32,
+        "mean": -0.03,
+        "scope": "Development forced-action actual labels; cost charged; not online strength"
+      },
+      "STOP": {
+        "families": 32,
+        "mean": 0.0,
+        "source": "fixed parent"
+      }
+    },
+    "temperature": 0.1
+  }
 }
