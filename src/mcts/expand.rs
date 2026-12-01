@@ -333,8 +333,14 @@ fn prepare_edge_slots<G: GameState>(
     let mut move_priors = SmallVec::<[(G::Move, f32); 64]>::with_capacity(n_pending);
     let mut lookups = SmallVec::<[TtLookup<G::Move>; 64]>::with_capacity(n_pending);
 
+    let mode=tt.proof111_mode();
+    let shared=if n_pending>=2&&(mode==9||mode==10) {
+        crate::mcts::proof111::SiblingProfile::new(state)
+    }else{None};
+    if shared.is_some(){tt.record_proof113_parent();}
     for i in planned_start..actual {
         let (mv, prior) = candidates[i];
+        let move_idx=if shared.is_some(){state.move_to_idx(mv)}else{0};
         let undo = state.apply_move_in_place(mv);
         let child_hash = state.tt_hash();
         // Hint the prefetcher to start fetching the TT bucket cache line
@@ -347,8 +353,11 @@ fn prepare_edge_slots<G: GameState>(
         let tv = if state.is_terminal() {
             Some(state.outcome())
         } else if tt.decided_leaf() {
-            let mode=tt.proof111_mode();
-            if mode!=0 {
+            if let Some(s)=&shared {
+                let r=s.evaluate_child(move_idx,mode);
+                tt.record_proof111(r);
+                r.value
+            } else if mode!=0 {
                 if let Some(r)=tt.evaluate_proof111(state,mode) {
                     tt.record_proof111(r);
                     r.value

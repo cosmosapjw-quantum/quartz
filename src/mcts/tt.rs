@@ -299,7 +299,7 @@ pub struct TranspositionTable<M: Copy + Send + Sync + 'static> {
     /// terminal, so no NN evaluation is spent on them.  Off by default.
     decided_leaf: std::sync::atomic::AtomicBool,
     proof111_mode: std::sync::atomic::AtomicU32,
-    proof111_stats: [AtomicU64;12],
+    proof111_stats: [AtomicU64;15],
     proof112_cache: std::sync::OnceLock<crate::mcts::proof111::ProofCache>,
 }
 
@@ -362,11 +362,15 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         }else{crate::mcts::proof111::evaluate(state,mode)}
     }
     pub fn record_proof111(&self, r: crate::mcts::proof111::Receipt) {
-        for (a,v) in self.proof111_stats.iter().zip([1,r.profiles,r.candidates,r.screened,r.probes,u64::from(r.value==Some(1.)),u64::from(r.value==Some(-1.)),r.delta_checks,r.pressure_rejects,r.triple_checks,r.cache_hits,r.cache_misses]) {
+        for (a,v) in self.proof111_stats.iter().zip([1,r.profiles,r.candidates,r.screened,r.probes,u64::from(r.value==Some(1.)),u64::from(r.value==Some(-1.)),r.delta_checks,r.pressure_rejects,r.triple_checks,r.cache_hits,r.cache_misses,r.window_visits,r.shared_children,0]) {
             if v!=0 { a.fetch_add(v,Ordering::Relaxed); }
         }
     }
-    pub fn proof111_snapshot(&self) -> [u64;12] {
+    pub fn record_proof113_parent(&self) {
+        self.proof111_stats[12].fetch_add(88,Ordering::Relaxed);
+        self.proof111_stats[14].fetch_add(1,Ordering::Relaxed);
+    }
+    pub fn proof111_snapshot(&self) -> [u64;15] {
         std::array::from_fn(|i|self.proof111_stats[i].load(Ordering::Relaxed))
     }
     pub fn new_enabled(enabled: bool) -> Self {

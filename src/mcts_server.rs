@@ -2991,8 +2991,8 @@ fn meta_search_json<G: GameState>(engine: &MctsEngine<G>) -> serde_json::Value {
                 "first_kappa_lock": relaxed,
                 "lock_stopped": stopped,
                 "proof111": if m.proof111_mode()!=0 {
-                    let [states,profiles,candidates,screened,probes,positive,negative,delta_checks,pressure_rejects,triple_checks,cache_hits,cache_misses]=engine.tt.proof111_snapshot();
-                    serde_json::json!({"states":states,"profiles":profiles,"candidates":candidates,"screened":screened,"probes":probes,"positive":positive,"negative":negative,"delta_checks":delta_checks,"pressure_rejects":pressure_rejects,"triple_checks":triple_checks,"cache_hits":cache_hits,"cache_misses":cache_misses})
+                    let [states,profiles,candidates,screened,probes,positive,negative,delta_checks,pressure_rejects,triple_checks,cache_hits,cache_misses,window_visits,shared_children,shared_parents]=engine.tt.proof111_snapshot();
+                    serde_json::json!({"states":states,"profiles":profiles,"candidates":candidates,"screened":screened,"probes":probes,"positive":positive,"negative":negative,"delta_checks":delta_checks,"pressure_rejects":pressure_rejects,"triple_checks":triple_checks,"cache_hits":cache_hits,"cache_misses":cache_misses,"window_visits":window_visits,"shared_children":shared_children,"shared_parents":shared_parents})
                 } else {serde_json::Value::Null},
                 "acted": false,
             })

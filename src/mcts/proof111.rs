@@ -41,6 +41,9 @@ pub struct Receipt {
     pub triple_checks: u64,
     pub cache_hits: u64,
     pub cache_misses: u64,
+    /// Full-window scans plus active window enumerations; not CPU cycles.
+    pub window_visits: u64,
+    pub shared_children: u64,
 }
 
 struct Profile {
@@ -51,6 +54,7 @@ struct Profile {
     opp_adj: [u64; 49],
     triples: [u64; 88],
     n_triples: usize,
+    triple_ids: u128,
 }
 
 #[inline]
@@ -71,8 +75,9 @@ fn profile(a: u64, b: u64, pairs: bool, triples: bool, opp_pairs: bool) -> Profi
         opp_adj: [0; 49],
         triples: [0; 88],
         n_triples: 0,
+        triple_ids: 0,
     };
-    for &w in WINDOWS.iter() {
+    for (i, &w) in WINDOWS.iter().enumerate() {
         let e = w & empty;
         match e.count_ones() {
             1 => {
@@ -102,6 +107,7 @@ fn profile(a: u64, b: u64, pairs: bool, triples: bool, opp_pairs: bool) -> Profi
             3 if triples && w & b == 0 => {
                 p.triples[p.n_triples] = e;
                 p.n_triples += 1;
+                p.triple_ids |= 1u128 << i;
             }
             _ => {}
         }
@@ -109,6 +115,121 @@ fn profile(a: u64, b: u64, pairs: bool, triples: bool, opp_pairs: bool) -> Profi
     p
 }
 
+// Each bit identifies one geometric window, not an already deduplicated threat.
+static INCIDENCE: LazyLock<[u128; 49]> = LazyLock::new(|| {
+    let mut out = [0u128; 49];
+    for (i, &w) in WINDOWS.iter().enumerate() {
+        let mut e = w;
+        while e != 0 {
+            out[pop(&mut e)] |= 1u128 << i;
+        }
+    }
+    out
+});
+fn pop128(x: &mut u128) -> usize {
+    let i = x.trailing_zeros() as usize;
+    *x &= *x - 1;
+    i
+}
+type Classes = [[u128; 5]; 2];
+fn classify(a: u64, b: u64) -> Classes {
+    let mut c = [[0u128; 5]; 2];
+    let e = BOARD & !(a | b);
+    for (i, &w) in WINDOWS.iter().enumerate() {
+        let j = (w & e).count_ones() as usize;
+        if w & b == 0 {
+            c[0][j] |= 1u128 << i;
+        }
+        if w & a == 0 {
+            c[1][j] |= 1u128 << i;
+        }
+    }
+    c
+}
+fn child_classes(c: &Classes, m: usize) -> Classes {
+    let i = INCIDENCE[m];
+    let mut out = [[0u128; 5]; 2];
+    for j in 0..5 {
+        out[0][j] = c[1][j] & !i;
+        out[1][j] = (c[0][j] & !i) | if j < 4 { c[0][j + 1] & i } else { 0 };
+    }
+    out
+}
+fn materialize(c: &Classes, a: u64, b: u64) -> (Profile, u64) {
+    let e = BOARD & !(a | b);
+    let mut p = Profile {
+        empty: e,
+        own: 0,
+        opp: 0,
+        adj: [0; 49],
+        opp_adj: [0; 49],
+        triples: [0; 88],
+        n_triples: 0,
+        triple_ids: c[0][3],
+    };
+    let mut work = 0;
+    for side in 0..2 {
+        let mut w = c[side][1];
+        while w != 0 {
+            let mask = WINDOWS[pop128(&mut w)] & e;
+            if side == 0 {
+                p.own |= mask;
+            } else {
+                p.opp |= mask;
+            }
+            work += 1;
+        }
+        let mut w = c[side][2];
+        while w != 0 {
+            let mut mask = WINDOWS[pop128(&mut w)] & e;
+            let i = pop(&mut mask);
+            let j = pop(&mut mask);
+            let adj = if side == 0 {
+                &mut p.adj
+            } else {
+                &mut p.opp_adj
+            };
+            adj[i] |= 1 << j;
+            adj[j] |= 1 << i;
+            work += 1;
+        }
+    }
+    let mut w = p.triple_ids;
+    while w != 0 {
+        p.triples[p.n_triples] = WINDOWS[pop128(&mut w)] & e;
+        p.n_triples += 1;
+        work += 1;
+    }
+    (p, work)
+}
+/// Local immutable parent classification, one per expansion batch.
+pub struct SiblingProfile {
+    a: u64,
+    b: u64,
+    classes: Classes,
+}
+impl SiblingProfile {
+    pub fn new<G: GameState>(s: &G) -> Option<Self> {
+        let g = (s as &dyn std::any::Any).downcast_ref::<Gomoku>()?;
+        if g.is_terminal() {
+            return None;
+        }
+        let (a, b) = g.proof111_masks()?;
+        Some(Self {
+            a,
+            b,
+            classes: classify(a, b),
+        })
+    }
+    pub fn evaluate_child(&self, m: usize, mode: u32) -> Receipt {
+        assert!(mode == 9 || mode == 10);
+        let mb = 1u64 << m;
+        debug_assert_eq!((self.a | self.b) & mb, 0);
+        let (a, b) = (self.b, self.a | mb);
+        let (p, work) = materialize(&child_classes(&self.classes, m), a, b);
+        prove_profile(a, b, mode, 49, p, work, true)
+    }
+}
 #[inline]
 fn allowed(p: &Profile) -> u64 {
     if p.opp == 0 {
@@ -197,14 +318,67 @@ fn delta_win(p: &Profile, m: usize, r: u64, out: &mut Receipt) -> bool {
     false
 }
 
+/// Sparse continuation: vertex deletion cannot create a fork, and only
+/// triple windows incident to m can add an edge.
+fn delta_sparse(p: &Profile, m: usize, r: u64, forks: u64, out: &mut Receipt) -> bool {
+    out.delta_checks += 1;
+    let mb = 1u64 << m;
+    let remain = p.empty & !(mb | r);
+    let pressure = p.opp_adj[r.trailing_zeros() as usize] & !mb;
+    if pressure.count_ones() >= 2 {
+        out.pressure_rejects += 1;
+        return false;
+    }
+    let allowed = if pressure != 0 { pressure } else { remain };
+    let mut xs = allowed & forks;
+    while xs != 0 {
+        if (p.adj[pop(&mut xs)] & remain).count_ones() >= 2 {
+            return true;
+        }
+    }
+    let mut ts = p.triple_ids & INCIDENCE[m];
+    let mut added = [0u64; 49];
+    while ts != 0 {
+        out.triple_checks += 1;
+        let t = WINDOWS[pop128(&mut ts)] & p.empty;
+        if t & r != 0 {
+            continue;
+        }
+        let mut e = t & !mb;
+        let i = pop(&mut e);
+        let j = pop(&mut e);
+        for (x, y) in [(i, j), (j, i)] {
+            if allowed & (1u64 << x) != 0 {
+                added[x] |= 1u64 << y;
+                if ((p.adj[x] & remain) | added[x]).count_ones() >= 2 {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
 /// modes 1=F2, 2=F3, 3=F5 lexical, 4=M5 screened/ranked,
 /// 5=D5 cap4 exact delta, 6=E5 full forcing candidates, 7=R5 cached E5.
 fn prove(a: u64, b: u64, mode: u32, cap: u64) -> Receipt {
-    assert!((1..=6).contains(&mode));
+    assert!((1..=6).contains(&mode) || mode == 8);
     let p = profile(a, b, mode >= 2, mode >= 4, mode >= 5);
+    prove_profile(a, b, mode, cap, p, 88, false)
+}
+fn prove_profile(
+    a: u64,
+    b: u64,
+    mode: u32,
+    cap: u64,
+    p: Profile,
+    work: u64,
+    shared: bool,
+) -> Receipt {
     let mut out = Receipt {
         value: shallow(&p, mode >= 2),
         profiles: 1,
+        window_visits: work,
+        shared_children: u64::from(shared),
         ..Receipt::default()
     };
     if out.value.is_some() || mode <= 2 {
@@ -214,6 +388,7 @@ fn prove(a: u64, b: u64, mode: u32, cap: u64) -> Receipt {
     // every initial legal move loses. Mandatory check shared by F5/M5.
     if p.opp != 0 {
         out.profiles += 1;
+        out.window_visits += 88;
         if shallow(&profile(b, a | p.opp, true, false, false), true) == Some(1.) {
             out.value = Some(-1.);
             return out;
@@ -242,12 +417,23 @@ fn prove(a: u64, b: u64, mode: u32, cap: u64) -> Receipt {
     if mode == 4 {
         cs[..n].sort_unstable_by(|x, y| y.2.cmp(&x.2).then(x.0.cmp(&y.0)));
     }
+    let sparse = mode == 8 || mode == 10;
+    let forks = if sparse && n > 0 {
+        p.adj.iter().enumerate().fold(0u64, |z, (i, v)| {
+            z | if v.count_ones() >= 2 { 1 << i } else { 0 }
+        })
+    } else {
+        0
+    };
     for &(m, r, _) in cs[..n].iter().take(cap as usize) {
-        let success = if mode >= 5 {
+        let success = if sparse {
+            delta_sparse(&p, m, r, forks, &mut out)
+        } else if mode >= 5 {
             delta_win(&p, m, r, &mut out)
         } else {
             out.probes += 1;
             out.profiles += 1;
+            out.window_visits += 88;
             shallow(&profile(a | (1 << m), b | r, true, false, false), true) == Some(1.)
         };
         if success {
@@ -265,7 +451,17 @@ pub fn evaluate<G: GameState>(s: &G, mode: u32) -> Option<Receipt> {
         return None;
     }
     let (a, b) = g.proof111_masks()?;
-    Some(prove(a, b, mode, if mode == 6 { 49 } else { CAP }))
+    let mode = match mode {
+        9 => 6,
+        10 => 8,
+        x => x,
+    };
+    Some(prove(
+        a,
+        b,
+        mode,
+        if mode == 6 || mode == 8 { 49 } else { CAP },
+    ))
 }
 
 // Bounded deterministic procedure cache. Full ordered pair of masks is
@@ -444,6 +640,60 @@ mod tests {
             }
         });
         assert!(cache.evaluate(&Gomoku::new_with_win(9, 5)).is_none());
+    }
+    #[test]
+    fn origin113_sibling_and_sparse_exact() {
+        let mut rng = rand::rngs::StdRng::seed_from_u64(113);
+        let mut checked = 0;
+        let mut sparse_checks = 0;
+        for _ in 0..600 {
+            let mut g = Gomoku::new_with_win(7, 4);
+            for _ in 0..rng.gen_range(2..30) {
+                let legal = g.legal_moves();
+                if legal.is_empty() {
+                    break;
+                }
+                let next = g.apply_move(legal[rng.gen_range(0..legal.len())]);
+                if next.is_terminal() {
+                    break;
+                }
+                g = next;
+            }
+            let s = SiblingProfile::new(&g).unwrap();
+            for m in g.legal_moves() {
+                let child = g.apply_move(m);
+                let (a, b) = child.proof111_masks().unwrap();
+                assert_eq!(child_classes(&s.classes, m), classify(a, b));
+                if child.is_terminal() {
+                    continue;
+                }
+                let (p, _) = materialize(&child_classes(&s.classes, m), a, b);
+                let q = profile(a, b, true, true, true);
+                assert_eq!(
+                    (p.empty, p.own, p.opp, p.adj, p.opp_adj, p.triple_ids),
+                    (q.empty, q.own, q.opp, q.adj, q.opp_adj, q.triple_ids)
+                );
+                assert_eq!(p.triples[..p.n_triples], q.triples[..q.n_triples]);
+                let e = prove(a, b, 6, 49);
+                let v = prove(a, b, 8, 49);
+                let w = s.evaluate_child(m, 9);
+                let t = s.evaluate_child(m, 10);
+                for z in [v, w, t] {
+                    assert_eq!(
+                        (z.value, z.candidates, z.delta_checks, z.pressure_rejects),
+                        (e.value, e.candidates, e.delta_checks, e.pressure_rejects)
+                    );
+                }
+                assert_eq!(w.triple_checks, e.triple_checks);
+                assert_eq!(t.triple_checks, v.triple_checks);
+                assert!(v.triple_checks <= e.triple_checks);
+                sparse_checks += t.delta_checks;
+                checked += 1;
+            }
+        }
+        assert!(checked > 10000 && sparse_checks > 0);
+        eprintln!("origin113 checked children={checked} actual_sparse_checks={sparse_checks}");
+        assert!(SiblingProfile::new(&Gomoku::new_with_win(9, 5)).is_none());
     }
     #[test]
     fn origin111_matches_old_and_reference() {
