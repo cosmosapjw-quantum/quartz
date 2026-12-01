@@ -1,0 +1,471 @@
+[
+  {
+    "commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+    "path": "docs/QUARTZ_THEORY.md",
+    "sha256": "f0e69d54e2e947b6be70f05babc5a58e00f09ce8e377364a6c1c6b272c3cfed3",
+    "matches": [
+      {
+        "line": 5,
+        "text": "QUARTZ (Q-value Uncertainty\u2013Adaptive Root-risk Tree search, Zero-tunable)"
+      },
+      {
+        "line": 8,
+        "text": "AlphaZero-style PUCT search and modulates three aspects:"
+      },
+      {
+        "line": 21,
+        "text": "In AlphaZero, the selection rule at each node is:"
+      },
+      {
+        "line": 23,
+        "text": "    a* = argmax_a [ Q(a) + c_puct \u00b7 \u03c0(a) \u00b7 \u221aN_parent / (1 + N_a) ]"
+      },
+      {
+        "line": 176,
+        "text": "      vvalue = \u03c3_Q \u00d7 depth_decay \u00d7 entropy_factor \u00d7 contention_amplifier"
+      },
+      {
+        "line": 181,
+        "text": "    entropy_factor = clamp(root_entropy, 0.5, 2.0) / 2.0"
+      },
+      {
+        "line": 185,
+        "text": "    vvalue = \u03c3_Q \u00d7 depth_decay \u00d7 entropy_factor \u00d7 amplifier"
+      },
+      {
+        "line": 189,
+        "text": "- **root_entropy**: Policy entropy at root (high = uncertain)"
+      },
+      {
+        "line": 231,
+        "text": "   - Reads: \u03c3_Q, root_entropy, dup_rate, max_pending (one-way from QUARTZ)"
+      },
+      {
+        "line": 240,
+        "text": "1. Compute root statistics (\u03c3_Q, entropy, visit distribution)"
+      },
+      {
+        "line": 243,
+        "text": "4. Update ParallelismController (\u03c3_Q, root_entropy)"
+      },
+      {
+        "line": 274,
+        "text": "| entropy clamp | [0.5, 2.0] | VL entropy factor range |"
+      },
+      {
+        "line": 276,
+        "text": "| vvalue floor | 0.01 | Minimum vvalue (prevents zero) |"
+      }
+    ]
+  },
+  {
+    "commit": "3bcaa435b6bdca2f821f8990230ea05ddf251a2f",
+    "path": "docs/legacy/mcts_study/tai-omoknuni-prd.md",
+    "sha256": "ab5ca3a4efe3dbd9a6739a45834d20da29a98f296de491c7f53ddd7fe8e8e014",
+    "matches": [
+      {
+        "line": 2,
+        "text": "## AlphaZero-Style Game AI with Thermodynamically-Efficient MCTS"
+      },
+      {
+        "line": 25,
+        "text": "**Omoknuni** is an AlphaZero-style game AI engine that incorporates Thermodynamics & Active Inference (TAI) principles into Monte Carlo Tree Search (MCTS) to achieve 30-50% computational efficiency gains while maintaining competitive playing strength."
+      },
+      {
+        "line": 29,
+        "text": "- **Entropy-Aware Search**: Tracks configuration and policy entropy during search"
+      },
+      {
+        "line": 30,
+        "text": "- **Active Inference Integration**: Uses free energy minimization for principled exploration"
+      },
+      {
+        "line": 31,
+        "text": "- **Self-Play Training**: AlphaZero-style iterative improvement through self-play"
+      },
+      {
+        "line": 139,
+        "text": "\u2502   \u2502   \u251c\u2500\u2500 entropy_tracker.py      # Entropy computation & tracking"
+      },
+      {
+        "line": 160,
+        "text": "\u2502   \u2502   \u251c\u2500\u2500 visualization.py        # Entropy/metric visualization"
+      },
+      {
+        "line": 173,
+        "text": "\u2502   \u251c\u2500\u2500 entropy_analysis.ipynb      # Entropy pattern analysis"
+      },
+      {
+        "line": 178,
+        "text": "\u2502   \u251c\u2500\u2500 test_entropy.py             # Entropy calculation tests"
+      },
+      {
+        "line": 197,
+        "text": "        self.entropy_tracker = EntropyTracker()"
+      },
+      {
+        "line": 212,
+        "text": "        \"\"\"Propagate values with entropy tracking\"\"\""
+      },
+      {
+        "line": 215,
+        "text": "#### 4.2.2 entropy_tracker.py"
+      },
+      {
+        "line": 216,
+        "text": "**Purpose**: Track and compute entropy metrics"
+      },
+      {
+        "line": 218,
+        "text": "class EntropyTracker:"
+      },
+      {
+        "line": 219,
+        "text": "    \"\"\"Tracks configuration and policy entropy during search\"\"\""
+      },
+      {
+        "line": 222,
+        "text": "        self.config_entropy_model = self._load_entropy_model() if use_neural_approx else None"
+      },
+      {
+        "line": 223,
+        "text": "        self.entropy_history = deque(maxlen=1000)"
+      },
+      {
+        "line": 226,
+        "text": "    def compute_config_entropy(self, position: Position) -> float:"
+      },
+      {
+        "line": 230,
+        "text": "        \"\"\"Record entropy along search path\"\"\""
+      },
+      {
+        "line": 232,
+        "text": "    def compute_entropy_production(self) -> float:"
+      },
+      {
+        "line": 233,
+        "text": "        \"\"\"Calculate entropy production rate \u03c3\"\"\""
+      },
+      {
+        "line": 271,
+        "text": "        \"\"\"Compute expected free energy F\u0303\"\"\""
+      },
+      {
+        "line": 284,
+        "text": "    \"\"\"AlphaZero-style policy-value network\"\"\""
+      },
+      {
+        "line": 337,
+        "text": "   - entropy_tracker \u2190 EntropyTracker()"
+      },
+      {
+        "line": 345,
+        "text": "   e. entropy_tracker.track_trajectory(path)"
+      },
+      {
+        "line": 347,
+        "text": "      - UPDATE_SELECTION_PARAMS(entropy_tracker.metrics)"
+      },
+      {
+        "line": 389,
+        "text": "5. Return argmax(scores)"
+      },
+      {
+        "line": 392,
+        "text": "### 5.3 Entropy Computation"
+      },
+      {
+        "line": 395,
+        "text": "Algorithm: COMPUTE_CONFIG_ENTROPY"
+      },
+      {
+        "line": 397,
+        "text": "Output: entropy_value"
+      },
+      {
+        "line": 399,
+        "text": "1. If method == 'neural' and entropy_model exists:"
+      },
+      {
+        "line": 402,
+        "text": "      - entropy \u2190 entropy_model(features).item()"
+      },
+      {
+        "line": 403,
+        "text": "   c. Return entropy"
+      },
+      {
+        "line": 410,
+        "text": "   e. entropy \u2190 -sum(p * log(p) for p in probabilities if p > 0)"
+      },
+      {
+        "line": 411,
+        "text": "   f. Return entropy"
+      },
+      {
+        "line": 413,
+        "text": "Algorithm: TRACK_ENTROPY_PRODUCTION"
+      },
+      {
+        "line": 415,
+        "text": "Output: entropy_metrics"
+      },
+      {
+        "line": 419,
+        "text": "   a. s_config \u2190 compute_config_entropy(node.position)"
+      },
+      {
+        "line": 420,
+        "text": "   b. # Policy entropy from visit distribution"
+      },
+      {
+        "line": 429,
+        "text": "3. # Compute entropy production"
+      },
+      {
+        "line": 430,
+        "text": "   sigma \u2190 0"
+      },
+      {
+        "line": 434,
+        "text": "      sigma += max(0, ds_config - dh_policy)"
+      },
+      {
+        "line": 437,
+        "text": "      'avg_config_entropy': mean([e[0] for e in entropies]),"
+      },
+      {
+        "line": 438,
+        "text": "      'avg_policy_entropy': mean([e[1] for e in entropies]),"
+      },
+      {
+        "line": 439,
+        "text": "      'entropy_production': sigma / len(trajectory)"
+      },
+      {
+        "line": 454,
+        "text": "      expected_entropy \u2190 log(len(node.legal_actions))"
+      },
+      {
+        "line": 458,
+        "text": "      # Entropy from child's action distribution"
+      },
+      {
+        "line": 462,
+        "text": "         expected_entropy \u2190 -sum(p * log(p) for p in probs if p > 0)"
+      },
+      {
+        "line": 464,
+        "text": "         expected_entropy \u2190 log(len(child.legal_actions))"
+      },
+      {
+        "line": 468,
+        "text": "2. # Free energy calculation"
+      },
+      {
+        "line": 469,
+        "text": "   free_energy \u2190 -expected_value + temperature * expected_entropy - 0.1 * epistemic_value"
+      },
+      {
+        "line": 558,
+        "text": "         action \u2190 argmax(action_probs)"
+      },
+      {
+        "line": 619,
+        "text": "    Backup --> TrackEntropy[Track Entropy<br/>Metrics]"
+      },
+      {
+        "line": 620,
+        "text": "    TrackEntropy --> CheckTime{Time Limit<br/>Reached?}"
+      },
+      {
+        "line": 653,
+        "text": "    AnalyzePos --> ShowMetrics[Display Entropy<br/>& Thermodynamic<br/>Metrics]"
+      },
+      {
+        "line": 654,
+        "text": "    ShowMetrics --> PlotGraphs[Plot Entropy<br/>Evolution]"
+      },
+      {
+        "line": 667,
+        "text": "        EntropyCalc[Entropy<br/>Computation]"
+      },
+      {
+        "line": 669,
+        "text": "        FreeEnergy[Free Energy<br/>Minimization]"
+      },
+      {
+        "line": 673,
+        "text": "    SelectLeaf -.-> EntropyCalc"
+      },
+      {
+        "line": 783,
+        "text": "1. **Entropy System**"
+      },
+      {
+        "line": 785,
+        "text": "   - [ ] Create configuration entropy calculator"
+      },
+      {
+        "line": 786,
+        "text": "   - [ ] Build entropy tracking system"
+      },
+      {
+        "line": 787,
+        "text": "   - [ ] Train neural entropy approximator"
+      },
+      {
+        "line": 796,
+        "text": "   - [ ] Build entropy visualization"
+      },
+      {
+        "line": 813,
+        "text": "1. **Free Energy Framework**"
+      },
+      {
+        "line": 814,
+        "text": "   - [ ] Implement free energy computation"
+      },
+      {
+        "line": 874,
+        "text": "   - [ ] Analyze entropy patterns"
+      },
+      {
+        "line": 895,
+        "text": "The system combines AlphaZero-style self-play with Thermodynamic & Active "
+      },
+      {
+        "line": 919,
+        "text": "1. Entropy Tracking:"
+      },
+      {
+        "line": 922,
+        "text": "   - Ensure entropy values are non-negative"
+      },
+      {
+        "line": 934,
+        "text": "   - Keep free energy computation simple initially"
+      },
+      {
+        "line": 952,
+        "text": "class EntropyTracker:"
+      },
+      {
+        "line": 953,
+        "text": "    \"\"\"Tracks configuration and policy entropy during MCTS."
+      },
+      {
+        "line": 955,
+        "text": "    This class maintains a history of entropy measurements and"
+      },
+      {
+        "line": 956,
+        "text": "    computes thermodynamic metrics like entropy production rate."
+      },
+      {
+        "line": 962,
+        "text": "        \"\"\"Initialize entropy tracker."
+      },
+      {
+        "line": 970,
+        "text": "        self.history: deque[EntropyMeasurement] = deque(maxlen=window_size)"
+      },
+      {
+        "line": 973,
+        "text": "    def compute_config_entropy(self, "
+      },
+      {
+        "line": 975,
+        "text": "        \"\"\"Compute configuration entropy of a position."
+      },
+      {
+        "line": 981,
+        "text": "            Configuration entropy in bits"
+      },
+      {
+        "line": 1010,
+        "text": "- test_entropy.py: Entropy computation correctness"
+      },
+      {
+        "line": 1012,
+        "text": "- test_active_inference.py: Free energy minimization"
+      },
+      {
+        "line": 1027,
+        "text": "- \u2713 Configuration and policy entropy tracking"
+      },
+      {
+        "line": 1029,
+        "text": "- \u2713 Active inference with free energy"
+      },
+      {
+        "line": 1100,
+        "text": "  lambda_entropy: 0.1"
+      },
+      {
+        "line": 1103,
+        "text": "  use_neural_entropy: true"
+      },
+      {
+        "line": 1139,
+        "text": "3. **M3**: Entropy tracking functional"
+      }
+    ]
+  },
+  {
+    "commit": "7241ad0cfe1e92f28bd8cded5ad5f9fe7d4b4eab",
+    "path": "docs/THESIS.md",
+    "sha256": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f",
+    "matches": [
+      {
+        "line": 15,
+        "text": "> step-back \u2192 metacognitive self-ask \u2192 CoVe \u2192 adversarial self-ask \u2192"
+      },
+      {
+        "line": 37,
+        "text": "from one objective, `E[\u0394R(B_t) | c] / cost(c)`, where `R(B_t) ="
+      },
+      {
+        "line": 41,
+        "text": "*approximation of this one objective* applied to a sub-problem \u2014 not an"
+      },
+      {
+        "line": 63,
+        "text": "## P2 \u2014 Efficiency claim (the only performance number)"
+      },
+      {
+        "line": 65,
+        "text": "**Claim (verbatim from the repo objective).** \u226530% reduction in"
+      },
+      {
+        "line": 68,
+        "text": "(`A1_legacy_base` / `legacy_quartz`). Source: README \"Current Controller"
+      },
+      {
+        "line": 69,
+        "text": "Status\" and objective (README:235-236); `docs/BQ_PLUS_PLUS_DESIGN.md`"
+      },
+      {
+        "line": 84,
+        "text": "**Falsifier.** Any of: (a) the 30% reduction is achieved but the"
+      },
+      {
+        "line": 86,
+        "text": "<30%; (c) the reduction depends on a comparison that is not"
+      },
+      {
+        "line": 90,
+        "text": "**Current status:** `SPECIFIED` target (CLAIM_LEDGER row: \"BQ++ \u226530%"
+      },
+      {
+        "line": 95,
+        "text": "## P3 \u2014 Human-GM statistical signatures are *emergent predictions*, not targets"
+      },
+      {
+        "line": 150,
+        "text": "gate**, not a scientific result and not part of the efficiency claim P2."
+      }
+    ]
+  }
+]
