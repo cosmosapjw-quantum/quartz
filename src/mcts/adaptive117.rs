@@ -15,7 +15,15 @@ impl Policy {
             return None;
         }
         Some(Self {
-            kind: if f & (1 << 25) != 0 {
+            kind: if f & (1 << 30) != 0 {
+                if f & (1 << 25) != 0 {
+                    4
+                } else if f & (1 << 27) != 0 {
+                    5
+                } else {
+                    6
+                }
+            } else if f & (1 << 25) != 0 {
                 3
             } else if f & (1 << 28) != 0 {
                 2
@@ -44,6 +52,7 @@ pub struct Branch {
     pub index: usize,
     pub move_idx: usize,
     pub value: Option<i8>,
+    pub goal118: Option<i8>,
     pub work: proof111::LocalProofWork117,
     pub elapsed_ns: u64,
 }
@@ -56,6 +65,7 @@ pub struct Decision {
     pub features: [f64; 9],
     pub values: [f64; 3],
     pub proofs: Vec<Branch>,
+    pub polarity118: Option<u32>,
 }
 pub fn decide(
     arms: &[Arm],
@@ -105,7 +115,7 @@ pub fn decide(
                 1
             }
         }
-        3 => {
+        3..=6 => {
             if available[3] {
                 3
             } else {
@@ -122,21 +132,34 @@ pub fn decide(
         features,
         values,
         proofs: Vec::new(),
+        polarity118: if policy.kind >= 4 {
+            Some(policy.kind)
+        } else {
+            None
+        },
     }
 }
 impl Decision {
     pub fn prove(&mut self, a: u64, b: u64, moves: &[usize]) {
         assert_eq!(self.action, 3);
-        for &i in &self.candidates {
+        for (j, &i) in self.candidates.iter().enumerate() {
             let m = moves[i];
             assert_eq!((a | b) & (1 << m), 0);
             let start = std::time::Instant::now();
-            let (v, work) = proof111::local_proof117(b, a | (1 << m), 2, 64);
+            let goal118 = self
+                .polarity118
+                .map(|p| if p == 4 || (p == 6 && j == 1) { -1 } else { 1 });
+            let (v, work) = if let Some(goal) = goal118 {
+                proof111::local_goal118(b, a | (1 << m), goal, 3, 64)
+            } else {
+                proof111::local_proof117(b, a | (1 << m), 2, 64)
+            };
             let value = v.map(|x| -x);
             self.proofs.push(Branch {
                 index: i,
                 move_idx: m,
                 value,
+                goal118,
                 work,
                 elapsed_ns: start.elapsed().as_nanos().min(u64::MAX as u128) as u64,
             });
