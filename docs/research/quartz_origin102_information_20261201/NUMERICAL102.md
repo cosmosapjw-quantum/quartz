@@ -1,0 +1,11 @@
+# C03 numerical and statistical design
+
+Model arrays are float64. Fit family-balanced ridge with alpha2; covariance I4 regularization preservesSPD. Symmetrize onlynewdeclaredmodelmatrices, neveroldfrozenarrays. ComputeP/M bysolves. Compile FULL/ADD slope andprior/posterior coefficients once, using sharedmeans andmode-specificPSD outputcovariance. Directcomparison tolerances rtol5e-12/atol5e-13 are fixedbeforefit; large violations requirediagnosis. Test n=0,zeroresolvablevariance,sign/playernormalization,pair swap,nearprice andtailcases. Runtimeassertfinite andpositiveobservationcovariance; materiallynegativeSchurvariance is anerror ratherthan silentclamping. Roundoffscale isreportedwithactualcondition/residualchecks.
+
+KG uses erfc for Gaussianlower tail, exacts=0limit andnonnegativeworkingresult; quantifyhighprecisionerror ondeclaredfixtures andrealpredictions. The acquisitioncomparisonisstrictG>.02 anduses nooutcome-tunedthreshold. Scalarprojectedruntime anddirect4targetconditioner areindependentlycomputed inverification. Twoobservationsareactualfirstreturns; k4revisitdiagnostics do notfit orclaimthefirst-returnlaw.
+
+Externalmidpointintervals useactualrounded storedW, positive fixedcounts, fixedoldW/n andtheexactfullreadoutarithmetic. Neverinferboundedreturn fromroundedcumulativeWdifferences. Fulltiegoestob. Certifyb withLb>=Ur, rwithLr>Ub. Ifunresolved, completeidenticalinterleavedsuffix. Checkzero-visits,δ0/.5/1,fixedbounds andbinadeedgefixtures.
+
+FitCV splits115canonicalfamilies into3fixedfolds; swappedrows carryhalfweightanddonotdoubleN. Reportobservationandutilitypredictioncalibration independentlyofprospectivepayoff. ProspectiveprimaryNN20families,proof4separate;Rapfi16;otherlanes8each. Allroles/checkpoints remainwithinopeningfamily. Bayesianbootstrap8192sharedDirichletdraws withseed2026120110271 andfixedutilityprices. Keepallplannedcensoredgames as payoffintervals, noimputation/nooutcome-basedexclusion.
+
+Scientificfailure, numericerror, implementationerror, runtimeerrorandCIformatfailure remainseparate. Performanceclaims requireactualsame-evaluatorgamesorserialmatched-rootmeasurements; operationcounts orGaussianEVSI alone areinsufficient.
