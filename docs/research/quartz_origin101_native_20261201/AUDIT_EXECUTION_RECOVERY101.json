@@ -1,0 +1,56 @@
+{
+  "analysis_contract_sha": "4da3ac93fbb23b7262d3e23510a447ffa568275e8e024785cfa4210faf07e462",
+  "command": [
+    "/home/cosmosapjw/quantum/research/quartz_kinetic33_env_20261126/bin/python",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin101_native_20261201/audit_main101.py"
+  ],
+  "core_paths": "D,ROOT,RUN,P100 and setup94 assets are absolute or resolved from module __file__; no core data path or metric depends on cwd",
+  "elapsed_seconds": 8.334312955965288,
+  "evaluator_calls": 0,
+  "exit": 0,
+  "failure_class": "runtime_metadata_path_resolution",
+  "freeze_modified": false,
+  "freeze_sha": "dbb573b0ac0a09047b81310c6297bd9d6b5ea424f5aabb883ec08a722e2bff47",
+  "freeze_unchanged_after": true,
+  "frozen_source_sha": "532432b01cfc683fe5db295db87f00e249db03a1774aba62d334219ba6808465",
+  "lock_sha": "c74fdf9d36e41fccca88db8e4aeef65efa1e71d9232f5e1c373f9c650d38054f",
+  "log": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/AUDIT_MAIN101_RECOVERED.log",
+    "sha256": "7a01d90346ea058247c95434b5d72ca0845c3b90c5c75b2d092e5872aab0cd1a"
+  },
+  "models_estimands_prices_and_games_modified": false,
+  "original_cwd": "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130",
+  "outputs": {
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin101_native_20261201/MAIN_ANALYSIS101.json": "92781ca00bc71e476f2d985b68e663efc4182d2c8a8a52ba9b2ecb29d831f05d",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin101_native_20261201/MAIN_ANALYSIS101.md": "a42c095d1a61113fab1bb83a4237e47af8de9682e3fc282403e7b6972a0337b1"
+  },
+  "preserved_failure_log": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/analysis101/AUDIT_MAIN101_FAILED_CWD_REPO.log",
+    "sha256": "f4bee0863f7d49b572c55563e4fedff49800a6e5bef6715d5373e785d315dfac"
+  },
+  "preserved_source": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/analysis101/frozen_audit_main101.py",
+    "sha256": "532432b01cfc683fe5db295db87f00e249db03a1774aba62d334219ba6808465"
+  },
+  "reason": "Torch synthetic module relative __file__ values _ops.py and _classes.py were resolved under repository CWD and misclassified as project files by the unchanged source provenance collector. Run the same frozen source outside repository so existing is_relative_to(ROOT) predicate correctly excludes these nonfilesystem metadata identities.",
+  "recovery_cwd": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201",
+  "relative_synthetic_metadata": [
+    {
+      "exists": false,
+      "file": "_ops.py",
+      "module": "torch.ops",
+      "type": "_Ops"
+    },
+    {
+      "exists": false,
+      "file": "_classes.py",
+      "module": "torch.classes",
+      "type": "_Classes"
+    }
+  ],
+  "schema": "origin101_audit_execution_recovery_v1",
+  "source_bytes_modified": false,
+  "source_unchanged_after": true,
+  "started_utc": "2026-12-01T00:58:33.087019+00:00",
+  "status": "completed"
+}

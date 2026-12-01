@@ -1,0 +1,38 @@
+{
+  "cargo_release": {
+    "conclusion": "success",
+    "failed": 0,
+    "ignored": 210,
+    "passed": 2840,
+    "test_result_sections": 28
+  },
+  "head": "c48230162633a92be54b263d2d663e357f4dcefc",
+  "overall": "failure",
+  "python_job": {
+    "already_formatted": 227,
+    "conclusion": "failure",
+    "current_cycle_would_reformat": 19,
+    "exit_code": 2,
+    "failed_step": "Check Ruff formatting",
+    "parse_failures": [
+      "docs/research/quartz_kinetic21_20261126/audit_k21.py:136:12",
+      "docs/research/quartz_origin97_retain_20261130/audit97.py:92:32"
+    ],
+    "prior_would_reformat": 1626,
+    "pytest_executed": false,
+    "would_reformat": 1645
+  },
+  "raw": {
+    "CI_C06_LATEST101.json": "7c7dd07cc68bcee9c556608b9a6b7f44eb80940dd2421b81e60cdfe9a5e457db",
+    "CI_RUFF_JOB101.log": "6e20faef66f4bdcbe0bd1e70b4d83e46aa89634055be5e146b8c9f2095d55eb9",
+    "CI_RUST101.log": "23788bfa6df8d7b13c2fe84c04ea49f0b2f8a6d78ad46f56526f2de71b7bb471",
+    "CI_SMOKE101.log": "aa83820b5584aea692c0f36e7ccdc08a86d95b7170f340ce02bff3d314d87c0c"
+  },
+  "real_loop_smoke": {
+    "conclusion": "success",
+    "passed": 2
+  },
+  "run_id": 46549022940,
+  "source": "Observed C06 GitHub jobs and direct job logs; new101 formatting debt is included, not all attributed to prior work.",
+  "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/46549022940"
+}

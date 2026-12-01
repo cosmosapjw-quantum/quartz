@@ -1,0 +1,1024 @@
+{
+  "code": "570a63cf9e9c40af125803dc73f0f5fde36a35cf160920e2864dd0c5249811e3",
+  "inputs": {
+    "ARENA_LOCK101.json": "c74fdf9d36e41fccca88db8e4aeef65efa1e71d9232f5e1c373f9c650d38054f",
+    "MAIN_ANALYSIS101.json": "92781ca00bc71e476f2d985b68e663efc4182d2c8a8a52ba9b2ecb29d831f05d",
+    "MULTIAUDIT101.json": "1490de60af4b7df0b4eb5db6a50cdcfd5b28d3825d9d038655bbfaa76bcd407b",
+    "MULTILOCK101.json": "61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265"
+  },
+  "model_unchanged": "c78299e4b9fcfe441abd44d8824b60459cd9358695c3336409dbc518347fb4af",
+  "multigame": {
+    "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+    "lanes": {
+      "chess": {
+        "aliases": {},
+        "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+        "masses": {
+          "BROAD4": 0.6191559198284903,
+          "D100": 1.1951115916813326,
+          "D50": 4.826265096151206,
+          "H50": 3.2486501226481326
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "BROAD4": 1.6830402858526305,
+          "D100": 1.1951115916813326,
+          "D50": 1.7754837065173432,
+          "H50": 1.1951115916813326
+        },
+        "probabilities": {
+          "BROAD4": 0.0626094123967243,
+          "D100": 0.12085039019639697,
+          "D50": 0.48803477777382764,
+          "H50": 0.328505419633051
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "BROAD4": {
+            "censor_included": true,
+            "contrast": [
+              "BROAD4",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -1.7875000000000003,
+            "mean_interval": [
+              -2.7875,
+              -1.7875000000000003
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D50": {
+            "censor_included": true,
+            "contrast": [
+              "D50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.355,
+            "mean_interval": [
+              0.355,
+              0.73
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.3681249999999999,
+            "mean_interval": [
+              0.3681249999999999,
+              0.7431249999999999
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          }
+        },
+        "temperature": 0.1
+      },
+      "go5": {
+        "aliases": {},
+        "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+        "masses": {
+          "BROAD4": 0.23335174389009888,
+          "D100": 0.3761456079632528,
+          "D50": 0.2325310914364005,
+          "H50": 0.13837623605661387
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "BROAD4": 0.2355497033256105,
+          "D100": 0.3761456079632528,
+          "D50": 0.6320850404033161,
+          "H50": 0.3761456079632528
+        },
+        "probabilities": {
+          "BROAD4": 0.23801573860874883,
+          "D100": 0.38366361961269746,
+          "D50": 0.23717868379762175,
+          "H50": 0.14114195798093196
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "BROAD4": {
+            "censor_included": true,
+            "contrast": [
+              "BROAD4",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.0018750000000001127,
+            "mean_interval": [
+              -0.0018750000000001127,
+              -0.0018750000000001127
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D50": {
+            "censor_included": true,
+            "contrast": [
+              "D50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.2618750000000001,
+            "mean_interval": [
+              -0.2618750000000001,
+              -0.2618750000000001
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.24437500000000006,
+            "mean_interval": [
+              -0.24437500000000006,
+              -0.24437500000000006
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          }
+        },
+        "temperature": 0.1
+      },
+      "go9": {
+        "aliases": {},
+        "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+        "masses": {
+          "BROAD4": 1.0,
+          "D100": 2.718281828459045,
+          "D50": 1.6538815834602805,
+          "H50": 2.6929170196357273
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "BROAD4": 0.36787944117144233,
+          "D100": 2.718281828459045,
+          "D50": 2.718281828459045,
+          "H50": 2.718281828459045
+        },
+        "probabilities": {
+          "BROAD4": 0.1239913238915073,
+          "D100": 0.33704336262086415,
+          "D50": 0.20506696709302258,
+          "H50": 0.33389834639460597
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "BROAD4": {
+            "censor_included": true,
+            "contrast": [
+              "BROAD4",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 2.7931249999999994,
+            "mean_interval": [
+              2.7931249999999994,
+              2.7931249999999994
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D50": {
+            "censor_included": true,
+            "contrast": [
+              "D50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.0993750000000001,
+            "mean_interval": [
+              -0.0993750000000001,
+              -0.0993750000000001
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.0018750000000007372,
+            "mean_interval": [
+              -0.0018750000000007372,
+              -0.0018750000000007372
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_mohex": {
+        "aliases": {},
+        "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+        "masses": {
+          "BROAD4": 9.405080293150839,
+          "D100": 0.5015760690660556,
+          "D50": 1.7616484675917146,
+          "H50": 0.2911985331301719
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "BROAD4": 3.799995946419271,
+          "D100": 0.5015760690660556,
+          "D50": 3.1111735429051284,
+          "H50": 0.5015760690660556
+        },
+        "probabilities": {
+          "BROAD4": 0.786410606505298,
+          "D100": 0.04193953994949205,
+          "D50": 0.14730113902980907,
+          "H50": 0.024348714515400778
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "BROAD4": {
+            "censor_included": true,
+            "contrast": [
+              "BROAD4",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.18125000000000002,
+            "mean_interval": [
+              0.18125000000000002,
+              0.18125000000000002
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D50": {
+            "censor_included": true,
+            "contrast": [
+              "D50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.11374999999999996,
+            "mean_interval": [
+              -0.11374999999999996,
+              -0.11374999999999996
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.10875000000000001,
+            "mean_interval": [
+              -0.10875000000000001,
+              -0.10875000000000001
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_rollout": {
+        "aliases": {},
+        "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+        "masses": {
+          "BROAD4": 0.36787944117144233,
+          "D100": 1.7463012853407296,
+          "D50": 0.5488116360940264,
+          "H50": 0.6424283409681191
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "BROAD4": 1.0,
+          "D100": 1.7463012853407296,
+          "D50": 1.4918246976412701,
+          "H50": 1.7463012853407296
+        },
+        "probabilities": {
+          "BROAD4": 0.11129579988823687,
+          "D100": 0.5283143786968982,
+          "D50": 0.16603382301701228,
+          "H50": 0.19435599839785267
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "BROAD4": {
+            "censor_included": true,
+            "contrast": [
+              "BROAD4",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.31625,
+            "mean_interval": [
+              -0.31625,
+              -0.31625
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D50": {
+            "censor_included": true,
+            "contrast": [
+              "D50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.35187499999999994,
+            "mean_interval": [
+              -0.35187499999999994,
+              -0.35187499999999994
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.34312499999999996,
+            "mean_interval": [
+              -0.34312499999999996,
+              -0.34312499999999996
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_mohex": {
+        "aliases": {},
+        "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+        "masses": {
+          "BROAD4": 2.711083810049393,
+          "D100": 1.2520276219670168,
+          "D50": 0.48739127149824474,
+          "H50": 1.2520276219670168
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "BROAD4": 2.958991452734934,
+          "D100": 1.2520276219670168,
+          "D50": 0.4997296402787775,
+          "H50": 1.2520276219670168
+        },
+        "probabilities": {
+          "BROAD4": 0.4754176927275521,
+          "D100": 0.21955650395620874,
+          "D50": 0.08546929936003043,
+          "H50": 0.21955650395620874
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "BROAD4": {
+            "censor_included": true,
+            "contrast": [
+              "BROAD4",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.017499999999999995,
+            "mean_interval": [
+              -0.017499999999999995,
+              -0.017499999999999995
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D50": {
+            "censor_included": true,
+            "contrast": [
+              "D50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.0050000000000000044,
+            "mean_interval": [
+              -0.0050000000000000044,
+              -0.0050000000000000044
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_rollout": {
+        "aliases": {},
+        "evidence": "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265",
+        "masses": {
+          "BROAD4": 5.006385940956166,
+          "D100": 1.8719542701664353,
+          "D50": 2.37731344305886,
+          "H50": 0.8026054340830538
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "BROAD4": 5.006385940956167,
+          "D100": 1.8719542701664353,
+          "D50": 5.73863309185747,
+          "H50": 1.8719542701664353
+        },
+        "probabilities": {
+          "BROAD4": 0.4977388131508138,
+          "D100": 0.18611116036477326,
+          "D50": 0.23635436532278165,
+          "H50": 0.0797956611616313
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "BROAD4": {
+            "censor_included": true,
+            "contrast": [
+              "BROAD4",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -2.0816681711721685e-17,
+            "mean_interval": [
+              -2.0816681711721685e-17,
+              -2.0816681711721685e-17
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "D50": {
+            "censor_included": true,
+            "contrast": [
+              "D50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.17625,
+            "mean_interval": [
+              -0.17625,
+              -0.17625
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.169375,
+            "mean_interval": [
+              -0.169375,
+              -0.169375
+            ],
+            "signal_rule": "closest endpoint to zero, or zero if unresolved sign"
+          }
+        },
+        "temperature": 0.1
+      }
+    },
+    "scope": "Separate game/size/evaluator; all8families; no pooled gene update or independent twin credit."
+  },
+  "new_bank": {
+    "ALL": 1010,
+    "CORE": 945,
+    "DIAG_LCB": 752,
+    "ENTROPIC": 1576,
+    "FISH": 1900,
+    "GUARD_REUSE": 991,
+    "HURDLE": 1288,
+    "INTERACTION": 2006,
+    "MEAN": 1503,
+    "NET_LCB": 934,
+    "PAID_ALL": 1286,
+    "PREDCODING": 948,
+    "SHORT": 1245
+  },
+  "new_evidence": [
+    "101:fresh_main:c74fdf9d36e41fccca88db8e4aeef65efa1e71d9232f5e1c373f9c650d38054f",
+    "101:fresh_multi:61f765083c745995b3a6e5072fe07b8ca9fde903185ae5cc7f6c1964d3f17265"
+  ],
+  "nn": {
+    "aliases": {},
+    "evidence": "101:fresh_main:c74fdf9d36e41fccca88db8e4aeef65efa1e71d9232f5e1c373f9c650d38054f",
+    "masses": {
+      "COMPACT_GEOM": 1.0,
+      "PAID_PRIOR": 1.3605876019125969,
+      "PC_ADD": 1.363993326299047,
+      "PC_JOINT": 1.3619110386475135
+    },
+    "max_abs_log_step": 1,
+    "prior": {
+      "COMPACT_GEOM": 1.0,
+      "PAID_PRIOR": 1.1833309885773633,
+      "PC_ADD": 1.1862930170416641,
+      "PC_JOINT": 1.1853048513203654
+    },
+    "probabilities": {
+      "COMPACT_GEOM": 0.19659915055709545,
+      "PAID_PRIOR": 0.2674903667945321,
+      "PC_ADD": 0.26815992931593974,
+      "PC_JOINT": 0.26775055333243275
+    },
+    "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+    "shrink": "n/(n+8)",
+    "signals": {
+      "COMPACT_GEOM": {
+        "contrast": [
+          "COMPACT_GEOM",
+          "COMPACT_GEOM"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "scope": "matched frozen phenotype association"
+      },
+      "PAID_PRIOR": {
+        "contrast": [
+          "PAID_PRIOR",
+          "COMPACT_GEOM"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.33499999999999996,
+          0.0
+        ],
+        "mean": 0.020937499999999998,
+        "scope": "matched frozen phenotype association"
+      },
+      "PC_ADD": {
+        "contrast": [
+          "PC_ADD",
+          "COMPACT_GEOM"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.33499999999999996,
+          0.0
+        ],
+        "mean": 0.020937499999999998,
+        "scope": "matched frozen phenotype association"
+      },
+      "PC_JOINT": {
+        "contrast": [
+          "PC_JOINT",
+          "COMPACT_GEOM"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0016666666666667052,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.33499999999999996,
+          0.0
+        ],
+        "mean": 0.02083333333333333,
+        "scope": "matched frozen phenotype association"
+      }
+    },
+    "temperature": 0.1
+  },
+  "old_bank": {
+    "ALL": 1023,
+    "CORE": 958,
+    "DIAG_LCB": 762,
+    "ENTROPIC": 1597,
+    "FISH": 1924,
+    "GUARD_REUSE": 958,
+    "HURDLE": 1305,
+    "INTERACTION": 2034,
+    "MEAN": 1523,
+    "NET_LCB": 946,
+    "PAID_ALL": 1133,
+    "PREDCODING": 960,
+    "SHORT": 1261
+  },
+  "operator_credits": {
+    "GUARD_REUSE": {
+      "contrast": [
+        "H50",
+        "D50"
+      ],
+      "families": 16,
+      "family_values": [
+        0.0039999999999995595,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.016000000000000014,
+        0.028000000000000025,
+        0.0,
+        0.014000000000000012,
+        0.007000000000000117,
+        0.028000000000000025,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.016000000000000014
+      ],
+      "mean": 0.0070624999999999855,
+      "scope": "matched frozen phenotype association"
+    },
+    "INTERACTION": {
+      "contrast": [
+        "PC_JOINT",
+        "PC_ADD"
+      ],
+      "families": 16,
+      "family_values": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0016666666666667052,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": -0.00010416666666666907,
+      "scope": "matched frozen phenotype association"
+    },
+    "PAID_ALL": {
+      "contrast": [
+        "PAID_PRIOR",
+        "COMPACT_GEOM"
+      ],
+      "families": 16,
+      "family_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.33499999999999996,
+        0.0
+      ],
+      "mean": 0.020937499999999998,
+      "scope": "matched frozen phenotype association"
+    },
+    "PREDCODING": {
+      "contrast": [
+        "PC_ADD",
+        "PAID_PRIOR"
+      ],
+      "families": 16,
+      "family_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "scope": "matched frozen phenotype association"
+    }
+  },
+  "plan": "5e515d0fb28d447d9bdeb56cbb3e42acc6c2d8a352ed25795ab93cb1b9261ba7",
+  "prior_weights_sha256": "9183aaf779e2a4e8ee5eb23bd198cca7b7155ecca565618c89bc211e39b942fc",
+  "rapfi": {
+    "aliases": {},
+    "evidence": "101:fresh_main:c74fdf9d36e41fccca88db8e4aeef65efa1e71d9232f5e1c373f9c650d38054f",
+    "masses": {
+      "BROAD4": 0.022573017543306685,
+      "D100": 7.2052592252237915,
+      "D50": 0.3104178539254689,
+      "H50": 19.58592522126273
+    },
+    "max_abs_log_step": 1,
+    "prior": {
+      "BROAD4": 0.008304149079384827,
+      "D100": 7.2052592252237915,
+      "D50": 0.11419634663173991,
+      "H50": 7.2052592252237915
+    },
+    "prior_mapping": "Inherited active100masses; H50 <- D100; conditional four-arm proposal.",
+    "probabilities": {
+      "BROAD4": 0.0008322102802647828,
+      "D100": 0.26563975275790785,
+      "D50": 0.011444324123652993,
+      "H50": 0.7220837128381743
+    },
+    "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+    "shrink": "n/(n+8)",
+    "signals": {
+      "BROAD4": {
+        "contrast": [
+          "BROAD4",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          6.444,
+          -1.241,
+          0.32300000000000006,
+          -0.04300000000000015,
+          -0.0029999999999998916,
+          0.052000000000000046,
+          -0.5150000000000001,
+          -0.10299999999999998,
+          -1.077,
+          -1.0459999999999998,
+          -0.23699999999999966,
+          0.0,
+          0.802,
+          -0.08699999999999991,
+          -0.393,
+          0.603
+        ],
+        "mean": 0.21743750000000003,
+        "scope": "matched frozen phenotype association"
+      },
+      "D100": {
+        "contrast": [
+          "D100",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "scope": "matched frozen phenotype association"
+      },
+      "D50": {
+        "contrast": [
+          "D50",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          -0.07699999999999907,
+          0.04800000000000004,
+          0.0,
+          0.0,
+          0.0,
+          -0.5540000000000003,
+          1.154,
+          0.0,
+          -0.014000000000000012,
+          0.722,
+          1.1440000000000001,
+          0.0,
+          -0.01200000000000001,
+          0.0,
+          -0.15100000000000002,
+          1.3820000000000001
+        ],
+        "mean": 0.22762500000000005,
+        "scope": "matched frozen phenotype association"
+      },
+      "H50": {
+        "contrast": [
+          "H50",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          -0.07299999999999951,
+          0.04800000000000004,
+          0.0,
+          0.0,
+          0.0,
+          -0.5380000000000003,
+          1.182,
+          0.0,
+          0.0,
+          0.7290000000000001,
+          1.1720000000000002,
+          0.0,
+          -0.01200000000000001,
+          0.0,
+          -0.15100000000000002,
+          1.3980000000000001
+        ],
+        "mean": 0.23468750000000005,
+        "scope": "matched frozen phenotype association"
+      }
+    },
+    "temperature": 0.1
+  },
+  "scope": "Fresh evidence assimilated once; no inference refit or default promotion."
+}
