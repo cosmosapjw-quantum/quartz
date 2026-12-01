@@ -1,0 +1,2 @@
+# R10
+Theory scoped completion; next actual coding. Recover A1 override code and checkpoint identities; separate P2 execution gap. Construct reference and tests, old binary negative, native implementation, fresh development and prospective paired games. Preserve original authority, derive actual feature/decision gain. Publish each phase and verify content-addressed backups; no fake weight learning before fresh evidence.
