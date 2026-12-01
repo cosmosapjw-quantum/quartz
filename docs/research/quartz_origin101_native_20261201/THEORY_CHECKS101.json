@@ -1,0 +1,218 @@
+{
+  "exact": {
+    "exact_gap_polynomial_cases": 12500,
+    "exact_snapshots": 2500,
+    "hybrid_purchase_equivalence": 12500,
+    "monotone_comparisons": 40000,
+    "scaled_rounding_counterexamples": [
+      {
+        "python": 7e-12,
+        "scaled": 6e-12,
+        "x": "6.5e-12"
+      },
+      {
+        "python": 7e-12,
+        "scaled": 8e-12,
+        "x": "7.5e-12"
+      },
+      {
+        "python": 9e-12,
+        "scaled": 1e-11,
+        "x": "9.5e-12"
+      },
+      {
+        "python": 1.3e-11,
+        "scaled": 1.2e-11,
+        "x": "1.25e-11"
+      },
+      {
+        "python": 1.5e-11,
+        "scaled": 1.4e-11,
+        "x": "1.45e-11"
+      }
+    ]
+  },
+  "excluded_no_controller_or_proof_rows": 2495,
+  "historical_rows": 211,
+  "inputs": {
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/DISCOUNT_FIT100.json": "56670fcae4a0b3e50e57dfaa7b5f5157635f589b6abe29c49b599e924dd99846",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/NN_MODELS100.json": "c78299e4b9fcfe441abd44d8824b60459cd9358695c3336409dbc518347fb4af",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/THEORY100.md": "425d34c899942107deb8ee705d30bae58d04e4ecc9b66b9d9d457ed17bf64160",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin100_divergent_20261201/neural100.py": "2fddaec3786caf86169387c899bd0ed0c1b1381864dc2010887d36e480ee3d22",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/NN100_101.jsonl.gz": "3decdaadd3bfb2c2ee14af974841b3168061d090b234bd30e88ff2953c56c475",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/NN100_211.jsonl.gz": "31c513af68ef1dcfb0ba4147b6acd868427410d8479ff5f96bf9a544a82faedc",
+    "/home/cosmosapjw/quantum/research/quartz_origin100_divergent_run_20261201/evidence/NN100_41.jsonl.gz": "2e45f4512c718d88d9a569354e161bef74b8b4eeb00c66c4e40988fd61074ac5"
+  },
+  "model_checks": {
+    "PAID_PRIOR": {
+      "kind": "PAID_PRIOR",
+      "spec": {
+        "features": "CORE",
+        "gate": "DIAG_LCB"
+      },
+      "stages": {
+        "0": {
+          "dimension": 12,
+          "max_asymmetry": 1.3877787807814457e-17,
+          "min_eigenvalue": 0.011749224232227129,
+          "rho": 0.33425073520336723
+        },
+        "1": {
+          "dimension": 12,
+          "max_asymmetry": 3.920475055707584e-16,
+          "min_eigenvalue": 0.002989975263608502,
+          "rho": 0.3310663781849711
+        },
+        "2": {
+          "dimension": 12,
+          "max_asymmetry": 9.215718466126788e-17,
+          "min_eigenvalue": 0.0037768094916681497,
+          "rho": 0.3264776226323432
+        },
+        "4": {
+          "dimension": 12,
+          "max_asymmetry": 1.1709383462843448e-16,
+          "min_eigenvalue": 0.00500509298548707,
+          "rho": 0.33197501621717046
+        }
+      }
+    },
+    "PC_ADD": {
+      "kind": "PC_ADD",
+      "spec": {
+        "features": "CORE",
+        "gate": "DIAG_LCB"
+      },
+      "stages": {
+        "0": {
+          "dimension": 17,
+          "max_asymmetry": 1.5612511283791264e-17,
+          "min_eigenvalue": 0.011715564701762849,
+          "rho": 0.3342167591292857
+        },
+        "1": {
+          "dimension": 17,
+          "max_asymmetry": 4.0939474033052647e-16,
+          "min_eigenvalue": 0.002981970839421167,
+          "rho": 0.3265956547958859
+        },
+        "2": {
+          "dimension": 17,
+          "max_asymmetry": 9.71445146547012e-17,
+          "min_eigenvalue": 0.0037568169183921996,
+          "rho": 0.323123012914844
+        },
+        "4": {
+          "dimension": 17,
+          "max_asymmetry": 1.3877787807814457e-16,
+          "min_eigenvalue": 0.004937767048666171,
+          "rho": 0.32675840281076257
+        }
+      }
+    },
+    "PC_JOINT": {
+      "kind": "PC_JOINT",
+      "spec": {
+        "features": "CORE",
+        "gate": "DIAG_LCB"
+      },
+      "stages": {
+        "0": {
+          "dimension": 27,
+          "max_asymmetry": 2.0816681711721685e-17,
+          "min_eigenvalue": 0.01168794563539721,
+          "rho": 0.3333097082888246
+        },
+        "1": {
+          "dimension": 27,
+          "max_asymmetry": 4.0245584642661925e-16,
+          "min_eigenvalue": 0.0029790958018838173,
+          "rho": 0.32556884509821193
+        },
+        "2": {
+          "dimension": 27,
+          "max_asymmetry": 1.0234868508263162e-16,
+          "min_eigenvalue": 0.003745494936699128,
+          "rho": 0.322518665163393
+        },
+        "4": {
+          "dimension": 27,
+          "max_asymmetry": 2.0122792321330962e-16,
+          "min_eigenvalue": 0.004893608325753676,
+          "rho": 0.32514769109905867
+        }
+      }
+    }
+  },
+  "native_compilation": {
+    "PAID_PRIOR": {
+      "actions": 2789,
+      "contexts": 76,
+      "maximum_mean_error": 1.1102230246251565e-16,
+      "maximum_score_error": 2.220446049250313e-16,
+      "maximum_var_error": 3.469446951953614e-17,
+      "minimax_regret_policy_differences": 37,
+      "near_raw_top_ties_1e_10": 0,
+      "robust_regret_example": {
+        "context": "2dfe2dc165d61ed5a588f3727b23ee951665b44447a5f12f1443ed891e05f38d",
+        "minimax_action": 16,
+        "minimax_predicted_regret": 0.13165776780712374,
+        "reference_action": 25,
+        "reference_predicted_regret": 0.15866605068759437
+      },
+      "robust_support_max_residual": 1.1102230246251565e-16,
+      "selection_mismatches": 0,
+      "variance_computed": 486,
+      "variance_skip_fraction": 0.8257439942631768,
+      "variance_skipped": 2303
+    },
+    "PC_ADD": {
+      "actions": 2789,
+      "contexts": 76,
+      "maximum_mean_error": 2.220446049250313e-16,
+      "maximum_score_error": 2.220446049250313e-16,
+      "maximum_var_error": 6.245004513516506e-17,
+      "minimax_regret_policy_differences": 38,
+      "near_raw_top_ties_1e_10": 0,
+      "robust_regret_example": {
+        "context": "2dfe2dc165d61ed5a588f3727b23ee951665b44447a5f12f1443ed891e05f38d",
+        "minimax_action": 16,
+        "minimax_predicted_regret": 0.13402267598818773,
+        "reference_action": 25,
+        "reference_predicted_regret": 0.1548210924202315
+      },
+      "robust_support_max_residual": 1.1102230246251565e-16,
+      "selection_mismatches": 0,
+      "variance_computed": 375,
+      "variance_skip_fraction": 0.8655432054499821,
+      "variance_skipped": 2414
+    },
+    "PC_JOINT": {
+      "actions": 2789,
+      "contexts": 76,
+      "maximum_mean_error": 1.6653345369377348e-16,
+      "maximum_score_error": 2.220446049250313e-16,
+      "maximum_var_error": 8.326672684688674e-17,
+      "minimax_regret_policy_differences": 39,
+      "near_raw_top_ties_1e_10": 0,
+      "robust_regret_example": {
+        "context": "2dfe2dc165d61ed5a588f3727b23ee951665b44447a5f12f1443ed891e05f38d",
+        "minimax_action": 16,
+        "minimax_predicted_regret": 0.13397472983678133,
+        "reference_action": 25,
+        "reference_predicted_regret": 0.15625731130590387
+      },
+      "robust_support_max_residual": 1.1102230246251565e-16,
+      "selection_mismatches": 0,
+      "variance_computed": 376,
+      "variance_skip_fraction": 0.8651846539978487,
+      "variance_skipped": 2413
+    }
+  },
+  "parent_head": "409efc35a4dbc7f94d221257ab9b6cf9c580d779",
+  "scope": "finite exact/numerical algebra and historical NN fixture replay; zero new engine calls, no fresh payoff evidence",
+  "seconds": 1.4502041599480435,
+  "source_sha256": "c0dfcb2978c41c60f3f9f86ad6ab360124d02aceb0cbfb76f83bc365c495da20",
+  "status": "PASS",
+  "unique_contexts": 76
+}

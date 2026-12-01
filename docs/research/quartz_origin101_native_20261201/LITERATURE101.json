@@ -1,0 +1,65 @@
+{
+  "scope": "Origin101 R02 primary-source verification; searched2026-12-01 KST. All mathematical new statements are derived locally; no novelty claim.",
+  "tools": [
+    "Exa web_search_exa and web_fetch_exa",
+    "SciSpace search",
+    "Parallel web_search",
+    "Wolfram context and language evaluator"
+  ],
+  "sources": [
+    {
+      "id": "L1",
+      "url": "https://arxiv.org/html/2607.27871v1",
+      "title": "Search as Computation Allocation",
+      "author": "Alexander Tuisov",
+      "version": "v1;2026-07-30",
+      "location": "Introduction; root computation value equations41–46 as returned by primary-page extraction",
+      "use": "Separate terminal simple-regret decision value from generic information gain; retain explicit latent-model assumptions. Recent independent contextual support for fixed-budget metareasoning, not a proof dependency of our algebra."
+    },
+    {
+      "id": "L2",
+      "url": "https://proceedings.mlr.press/v124/sezener20a.html",
+      "title": "Static and Dynamic Values of Computation in MCTS",
+      "author": "Eren Sezener and Peter Dayan",
+      "version": "UAI2020 PMLR124 pp31–40",
+      "location": "Definitions1–2 and VOC definition in primary PDF excerpt",
+      "use": "Declare target continuation and Bayesian posterior rather than treat action visit counts as IID epistemic sample sizes. Their Gaussian/observation model is not assumed for deterministic Quartz visits."
+    },
+    {
+      "id": "L3",
+      "url": "https://pubsonline.informs.org/doi/10.1287/moor.28.1.1.14260",
+      "title": "Robust Portfolio Selection Problems",
+      "author": "D. Goldfarb and G. Iyengar",
+      "version": "Mathematics of Operations Research28(1),2003",
+      "location": "Primary abstract and author technical report sections2–3",
+      "use": "Ellipsoidal uncertainty and tractable robust optimization as context. Our support-function identity is explicitly derived for a controller coefficient ball; no financial inference or statistical confidence transfer."
+    },
+    {
+      "id": "L4",
+      "url": "https://arxiv.org/abs/2501.13083",
+      "title": "Boosting MCTS with Free Energy Minimization",
+      "author": "Mawaba Pascal Dao and Adrian M. Peter",
+      "version": "arXiv2025-01-22;publisher DOI10.1162/neco.a.31",
+      "location": "arXiv v1 sections4.2 and combined objectiveEq22 returned by Exa",
+      "use": "Active-inference-inspired MCTS comparator. Its reward/information sign and generative-model conventions are not imported; our predictive head and posterior robust criterion have explicitly stated utility signs."
+    },
+    {
+      "id": "L5",
+      "url": "https://proceedings.mlr.press/v267/dam25c.html",
+      "title": "Monte-Carlo Tree Search with Uncertainty Propagation via Optimal Transport",
+      "version": "ICML2025 PMLR267 pp12377–12401",
+      "location": "Primary abstract and algorithm scope",
+      "use": "Alternative Gaussian uncertainty backup for stochastic/partially observable MDPs; deferred since Origin101 preserves the native backup and evaluator."
+    }
+  ],
+  "scispace_discovery_urls": [
+    "https://scispace.com/papers/heuristics-for-meta-planning-from-a-normative-model-of-0ok1fu2ba7nk",
+    "https://scispace.com/papers/a-bayesian-approach-to-online-planning-3nnl1p7p3l",
+    "https://scispace.com/papers/boosting-mcts-with-free-energy-minimization-ikyiqx6644cf"
+  ],
+  "wolfram": {
+    "context": "Completed; mathematical model queries returned no results and documentation snippets; not a theorem source.",
+    "symbolic_evaluator": "Actual {0,0,0} for lower/upper derivative identities and discounted readout-gap numerator.",
+    "artifact": "theory101/literature_raw101.json"
+  }
+}
