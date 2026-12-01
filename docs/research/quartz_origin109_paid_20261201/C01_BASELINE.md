@@ -1,0 +1,2 @@
+# C01
+Locked same evaluator Hex7 MoHex lane, 16 or 24 visit budget according to prior108 legal-count rule; SEQ and SKIP share paid prefix, BASE B32 reference. Freeze eight dev and four prospective arena families; representative and conditional strata, both roles. Compare both fixed arms. Per-move calls and outcome NI reported separately; no P2 claim. Existing evaluator assets and exclusion source hashes verified. Binary109 opt-in only, old binary107 used for negative comparison.
