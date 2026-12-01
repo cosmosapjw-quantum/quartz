@@ -3587,6 +3587,84 @@
       "credits": {},
       "id": "107:development:7a7b9c83397b6b86de504e5cec224169e8e0ab7a59d6e094c3b329fb8a02f2aa",
       "scope": "Development proposal update only. New forced continuation labels, no fresh online NN strength."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "107:fresh_rapfi:01ac85728cdcf52d0695b90678683f8d9c2ab8aeda5f898d627aae783f2d332e",
+      "scope": "Fresh lane-specific proposal update only. New cap or mask phenotype, no unjustified global gene attribution."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+      "scope": "Fresh lane-specific proposal update only. New cap or mask phenotype, no unjustified global gene attribution."
     }
   ],
   "handoff100": {
@@ -10425,6 +10503,36 @@
       ],
       "scope": "37 actual forced continuations; failed NN gate; freeze distinct 80-game external pilot",
       "stage": "107:C06"
+    },
+    {
+      "bank": {
+        "ALL": 906,
+        "CORE": 849,
+        "DIAG_LCB": 675,
+        "ENTROPIC": 1415,
+        "FISH": 1705,
+        "GUARD_REUSE": 889,
+        "HURDLE": 1253,
+        "INFO_PAIR": 790,
+        "INTERACTION": 1804,
+        "MEAN": 1349,
+        "NET_LCB": 838,
+        "PAID_ALL": 1155,
+        "PREDCODING": 677,
+        "SEQ_CERT": 962,
+        "SHORT": 1117
+      },
+      "evidence": [
+        "C07_RESULTS107.json",
+        "MULTIAUDIT107.json",
+        "RAPFIAUDIT107.json",
+        "MULTILOCK107.json",
+        "RAPFILOCK107.json",
+        "WEIGHT_UPDATE107.json",
+        "weights107.py"
+      ],
+      "scope": "New external games audited, game-specific proposal weights updated once",
+      "stage": "107:C07"
     }
   ],
   "masses": {
@@ -14529,6 +14637,761 @@
     },
     "scope": "Separate evaluator/board-size signals; no pooled gene update; retention-specific prior authority."
   },
+  "multigame107_proposal": {
+    "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+    "lanes": {
+      "chess": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 4,
+          "saved_calls": 3
+        },
+        "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+        "masses": {
+          "ADAPT_FULL": 0.4396569844852416,
+          "ADAPT_SEQ": 0.5427342786096074,
+          "B32": 1.0
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.005,
+              0.005
+            ],
+            [
+              -0.99,
+              1.01
+            ]
+          ],
+          "mean": 0.0,
+          "mean_bounds": [
+            -0.4925,
+            0.5075
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "ADAPT_FULL": 1.1951115916813326,
+          "ADAPT_SEQ": 1.4753047272263244,
+          "B32": 1.0
+        },
+        "probabilities": {
+          "ADAPT_FULL": 0.22178113507162175,
+          "ADAPT_SEQ": 0.27377757797535246,
+          "B32": 0.5044412869530258
+        },
+        "reference": "B32",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "ADAPT_FULL": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.71,
+                0.71
+              ],
+              [
+                -3.325,
+                -2.325
+              ]
+            ],
+            "mean": -0.8075000000000001,
+            "mean_bounds": [
+              -1.3075,
+              -0.8075000000000001
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "ADAPT_SEQ": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.715,
+                0.715
+              ],
+              [
+                -3.315,
+                -2.315
+              ]
+            ],
+            "mean": -0.8,
+            "mean_bounds": [
+              -1.3,
+              -0.8
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "B32": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      },
+      "go5": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 4,
+          "saved_calls": 6
+        },
+        "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+        "masses": {
+          "ADAPT_FULL": 0.7727660290375425,
+          "ADAPT_SEQ": 0.9251689075944391,
+          "B32": 1.0
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.01,
+              0.01
+            ],
+            [
+              0.02,
+              0.02
+            ]
+          ],
+          "mean": 0.015,
+          "mean_bounds": [
+            0.015,
+            0.015
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "ADAPT_FULL": 0.3761456079632528,
+          "ADAPT_SEQ": 0.4370188475835556,
+          "B32": 1.0
+        },
+        "probabilities": {
+          "ADAPT_FULL": 0.28642871202900083,
+          "ADAPT_SEQ": 0.3429174273377368,
+          "B32": 0.37065386063326233
+        },
+        "reference": "B32",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "ADAPT_FULL": {
+            "families": 2,
+            "family_bounds": [
+              [
+                1.375,
+                1.375
+              ],
+              [
+                -0.655,
+                -0.655
+              ]
+            ],
+            "mean": 0.36,
+            "mean_bounds": [
+              0.36,
+              0.36
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "ADAPT_SEQ": {
+            "families": 2,
+            "family_bounds": [
+              [
+                1.385,
+                1.385
+              ],
+              [
+                -0.635,
+                -0.635
+              ]
+            ],
+            "mean": 0.375,
+            "mean_bounds": [
+              0.375,
+              0.375
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "B32": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      },
+      "go9": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 4,
+          "saved_calls": 4
+        },
+        "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+        "masses": {
+          "ADAPT_FULL": 7.3890560989306495,
+          "ADAPT_SEQ": 12.121733518589442,
+          "B32": 1.0
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.02,
+              0.02
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": 0.01,
+          "mean_bounds": [
+            0.01,
+            0.01
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "ADAPT_FULL": 2.718281828459045,
+          "ADAPT_SEQ": 4.459336552847826,
+          "B32": 1.0
+        },
+        "probabilities": {
+          "ADAPT_FULL": 0.3602521519999892,
+          "ADAPT_SEQ": 0.590993020972493,
+          "B32": 0.048754827027517794
+        },
+        "reference": "B32",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "ADAPT_FULL": {
+            "families": 2,
+            "family_bounds": [
+              [
+                8.5,
+                8.5
+              ],
+              [
+                0.6,
+                0.6
+              ]
+            ],
+            "mean": 4.55,
+            "mean_bounds": [
+              4.55,
+              4.55
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "ADAPT_SEQ": {
+            "families": 2,
+            "family_bounds": [
+              [
+                8.52,
+                8.52
+              ],
+              [
+                0.6,
+                0.6
+              ]
+            ],
+            "mean": 4.56,
+            "mean_bounds": [
+              4.56,
+              4.56
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "B32": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_mohex": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 4,
+          "saved_calls": 8
+        },
+        "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+        "masses": {
+          "ADAPT_FULL": 1.3634251141321778,
+          "ADAPT_SEQ": 1.8278218279812046,
+          "B32": 1.0
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.03,
+              0.03
+            ],
+            [
+              0.01,
+              0.01
+            ]
+          ],
+          "mean": 0.02,
+          "mean_bounds": [
+            0.02,
+            0.02
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "ADAPT_FULL": 0.5015760690660556,
+          "ADAPT_SEQ": 0.6724180726386898,
+          "B32": 1.0
+        },
+        "probabilities": {
+          "ADAPT_FULL": 0.3253029785557537,
+          "ADAPT_SEQ": 0.43610454197183357,
+          "B32": 0.23859247947241277
+        },
+        "reference": "B32",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "ADAPT_FULL": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.73,
+                0.73
+              ],
+              [
+                0.615,
+                0.615
+              ]
+            ],
+            "mean": 0.6725,
+            "mean_bounds": [
+              0.6725,
+              0.6725
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "ADAPT_SEQ": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.76,
+                0.76
+              ],
+              [
+                0.625,
+                0.625
+              ]
+            ],
+            "mean": 0.6925,
+            "mean_bounds": [
+              0.6925,
+              0.6925
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "B32": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_rollout": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 4,
+          "saved_calls": 6
+        },
+        "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+        "masses": {
+          "ADAPT_FULL": 3.8286030585923516,
+          "ADAPT_SEQ": 4.925249828812817,
+          "B32": 1.0
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.01,
+              0.01
+            ],
+            [
+              0.02,
+              0.02
+            ]
+          ],
+          "mean": 0.015,
+          "mean_bounds": [
+            0.015,
+            0.015
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "ADAPT_FULL": 1.7463012853407296,
+          "ADAPT_SEQ": 2.180109271312315,
+          "B32": 1.0
+        },
+        "probabilities": {
+          "ADAPT_FULL": 0.39252212461970815,
+          "ADAPT_SEQ": 0.5049542868513662,
+          "B32": 0.10252358852892557
+        },
+        "reference": "B32",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "ADAPT_FULL": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.385,
+                0.385
+              ],
+              [
+                0.4,
+                0.4
+              ]
+            ],
+            "mean": 0.3925,
+            "mean_bounds": [
+              0.3925,
+              0.3925
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "ADAPT_SEQ": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.395,
+                0.395
+              ],
+              [
+                0.42,
+                0.42
+              ]
+            ],
+            "mean": 0.4075,
+            "mean_bounds": [
+              0.4075,
+              0.4075
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "B32": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_mohex": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 4,
+          "saved_calls": 2
+        },
+        "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+        "masses": {
+          "ADAPT_FULL": 2.422413445441389,
+          "ADAPT_SEQ": 2.625809776372184,
+          "B32": 1.0
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.01,
+              0.01
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": 0.005,
+          "mean_bounds": [
+            0.005,
+            0.005
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "ADAPT_FULL": 1.2520276219670168,
+          "ADAPT_SEQ": 1.3436493862054095,
+          "B32": 1.0
+        },
+        "probabilities": {
+          "ADAPT_FULL": 0.40051654123887026,
+          "ADAPT_SEQ": 0.43414564576616754,
+          "B32": 0.16533781299496214
+        },
+        "reference": "B32",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "ADAPT_FULL": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.615,
+                0.615
+              ],
+              [
+                0.045,
+                0.045
+              ]
+            ],
+            "mean": 0.33,
+            "mean_bounds": [
+              0.33,
+              0.33
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "ADAPT_SEQ": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.625,
+                0.625
+              ],
+              [
+                0.045,
+                0.045
+              ]
+            ],
+            "mean": 0.335,
+            "mean_bounds": [
+              0.335,
+              0.335
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "B32": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_rollout": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 4,
+          "saved_calls": 4
+        },
+        "evidence": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
+        "masses": {
+          "ADAPT_FULL": 3.1173489634495177,
+          "ADAPT_SEQ": 3.376983817534799,
+          "B32": 1.0
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.02,
+              0.02
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": 0.01,
+          "mean_bounds": [
+            0.01,
+            0.01
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "ADAPT_FULL": 1.8719542701664353,
+          "ADAPT_SEQ": 1.9877094575243666,
+          "B32": 1.0
+        },
+        "probabilities": {
+          "ADAPT_FULL": 0.415960840618033,
+          "ADAPT_SEQ": 0.45060499930071973,
+          "B32": 0.13343416008124723
+        },
+        "reference": "B32",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "ADAPT_FULL": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.355,
+                0.355
+              ],
+              [
+                0.155,
+                0.155
+              ]
+            ],
+            "mean": 0.255,
+            "mean_bounds": [
+              0.255,
+              0.255
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "ADAPT_SEQ": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.375,
+                0.375
+              ],
+              [
+                0.155,
+                0.155
+              ]
+            ],
+            "mean": 0.265,
+            "mean_bounds": [
+              0.265,
+              0.265
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "B32": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      }
+    },
+    "scope": "Separate lane proposals; no pooled cross-game raw gene signal"
+  },
   "multigame_resident_proposal": {
     "evidence": "99:multigame_resident:77e37d77c4a12df4e0c1ce2261d2489674965e28a8eaefdf984997911fadcd5a",
     "lanes": {
@@ -15944,7 +16807,9 @@
   ],
   "origin107_parent": "174d594fb10e84159a48e7af31bdf604d7e50bcfcc583df6822941a3849c6d29",
   "origin107_updates": [
-    "107:development:7a7b9c83397b6b86de504e5cec224169e8e0ab7a59d6e094c3b329fb8a02f2aa"
+    "107:development:7a7b9c83397b6b86de504e5cec224169e8e0ab7a59d6e094c3b329fb8a02f2aa",
+    "107:fresh_rapfi:01ac85728cdcf52d0695b90678683f8d9c2ab8aeda5f898d627aae783f2d332e",
+    "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81"
   ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
@@ -16519,6 +17384,119 @@
       }
     },
     "temperature": 0.1
+  },
+  "rapfi107_proposal": {
+    "evidence": "107:fresh_rapfi:01ac85728cdcf52d0695b90678683f8d9c2ab8aeda5f898d627aae783f2d332e",
+    "lanes": {
+      "rapfi": {
+        "aliases": {},
+        "cost_only_observed": {
+          "pairs": 4,
+          "same_histories": 1,
+          "saved_calls": -199
+        },
+        "evidence": "107:fresh_rapfi:01ac85728cdcf52d0695b90678683f8d9c2ab8aeda5f898d627aae783f2d332e",
+        "masses": {
+          "B128": 1.0,
+          "SEQ64": 20.720934975135826,
+          "SKIP64": 19.58592522126273
+        },
+        "max_abs_log_step": 1,
+        "paired_policy_contrast": {
+          "families": 2,
+          "family_bounds": [
+            [
+              0.034,
+              0.034
+            ],
+            [
+              -0.233,
+              -0.233
+            ]
+          ],
+          "mean": -0.0995,
+          "mean_bounds": [
+            -0.0995,
+            -0.0995
+          ],
+          "scope": "Conservative interval signal; no censor imputation"
+        },
+        "prior": {
+          "B128": 1.0,
+          "SEQ64": 7.622805979202762,
+          "SKIP64": 7.2052592252237915
+        },
+        "probabilities": {
+          "B128": 0.024209053780543395,
+          "SEQ64": 0.5016342291962058,
+          "SKIP64": 0.47415671702325074
+        },
+        "reference": "B128",
+        "scope": "Fresh two-family per-lane proposal. Actual payoff+call utility against mirror, not independent posterior. Map old retention-specific masses to new cap policy; all histories preserved.",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "B128": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "mean": 0.0,
+            "mean_bounds": [
+              0.0,
+              0.0
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "SEQ64": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.11,
+                0.11
+              ],
+              [
+                1.191,
+                1.191
+              ]
+            ],
+            "mean": 0.6505000000000001,
+            "mean_bounds": [
+              0.6505000000000001,
+              0.6505000000000001
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          },
+          "SKIP64": {
+            "families": 2,
+            "family_bounds": [
+              [
+                0.14400000000000002,
+                0.14400000000000002
+              ],
+              [
+                0.9580000000000001,
+                0.9580000000000001
+              ]
+            ],
+            "mean": 0.551,
+            "mean_bounds": [
+              0.551,
+              0.551
+            ],
+            "scope": "Conservative interval signal; no censor imputation"
+          }
+        },
+        "temperature": 0.1
+      }
+    },
+    "scope": "Separate lane proposals; no pooled cross-game raw gene signal"
   },
   "rapfi_continuation_alignment": {
     "q64": -0.08543711372438809,

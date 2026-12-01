@@ -1,0 +1,154 @@
+{
+  "lanes": {
+    "rapfi": {
+      "arms": {
+        "SEQ64": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 391.75,
+          "cpu_ms_game": 183.775362,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        },
+        "SKIP64": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 441.5,
+          "cpu_ms_game": 195.47916425,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        }
+      },
+      "cap_counts": {},
+      "counts": {
+        "calls": 12938,
+        "censored": 0,
+        "games": 10,
+        "moves": 184,
+        "terminal": 10
+      },
+      "equal_history": 1,
+      "mean_utility_bounds": [
+        -0.0995,
+        -0.0995
+      ],
+      "pairs": [
+        {
+          "color": 1,
+          "cpu_delta_ms": 0.945987,
+          "equal": true,
+          "family": 0,
+          "saved": 8,
+          "terminal": true,
+          "utility_bounds": [
+            0.016,
+            0.016
+          ]
+        },
+        {
+          "color": -1,
+          "cpu_delta_ms": -7.803257,
+          "equal": false,
+          "family": 0,
+          "saved": 26,
+          "terminal": true,
+          "utility_bounds": [
+            0.052000000000000005,
+            0.052000000000000005
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": 132.340038,
+          "equal": false,
+          "family": 1,
+          "saved": -253,
+          "terminal": true,
+          "utility_bounds": [
+            -0.506,
+            -0.506
+          ]
+        },
+        {
+          "color": -1,
+          "cpu_delta_ms": -78.667559,
+          "equal": false,
+          "family": 1,
+          "saved": 20,
+          "terminal": true,
+          "utility_bounds": [
+            0.04,
+            0.04
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": -199,
+      "vs_mirror": {
+        "SEQ64": [
+          {
+            "calls_delta": -55.0,
+            "family": 0,
+            "net_bounds": [
+              0.11,
+              0.11
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -595.5,
+            "family": 1,
+            "net_bounds": [
+              1.191,
+              1.191
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "SKIP64": [
+          {
+            "calls_delta": -72.0,
+            "family": 0,
+            "net_bounds": [
+              0.14400000000000002,
+              0.14400000000000002
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -479.0,
+            "family": 1,
+            "net_bounds": [
+              0.9580000000000001,
+              0.9580000000000001
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Same evaluator, exploratory two families per lane; generic lower cap FULL/SEQ equality, Rapfi different decision policy; actual cost and payoff intervals separate."
+}

@@ -1,0 +1,1068 @@
+{
+  "lanes": {
+    "chess": {
+      "arms": {
+        "IFULL50": {
+          "D": 3,
+          "L": 0,
+          "W": 0,
+          "calls_game": 415,
+          "cpu_ms_game": 1631.08808275,
+          "games": 4,
+          "score_bounds": [
+            0.375,
+            0.625
+          ],
+          "terminal": 3
+        },
+        "SEQ50": {
+          "D": 3,
+          "L": 0,
+          "W": 0,
+          "calls_game": 414.25,
+          "cpu_ms_game": 1652.71546075,
+          "games": 4,
+          "score_bounds": [
+            0.375,
+            0.625
+          ],
+          "terminal": 3
+        }
+      },
+      "cap_counts": {
+        "16": 130,
+        "24": 40
+      },
+      "counts": {
+        "calls": 9690,
+        "censored": 2,
+        "games": 10,
+        "moves": 380,
+        "terminal": 8
+      },
+      "equal_history": 4,
+      "mean_utility_bounds": [
+        -0.4925,
+        0.5075
+      ],
+      "pairs": [
+        {
+          "color": 0,
+          "cpu_delta_ms": 198.119071,
+          "equal": true,
+          "family": 0,
+          "saved": 1,
+          "terminal": true,
+          "utility_bounds": [
+            0.01,
+            0.01
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": 13.759618,
+          "equal": true,
+          "family": 0,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": -407.987286,
+          "equal": true,
+          "family": 1,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": 282.618109,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": false,
+          "utility_bounds": [
+            -2.0,
+            2.0
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": 3,
+      "vs_mirror": {
+        "IFULL50": [
+          {
+            "calls_delta": -71.0,
+            "family": 0,
+            "net_bounds": [
+              0.71,
+              0.71
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": 282.5,
+            "family": 1,
+            "net_bounds": [
+              -3.325,
+              -2.325
+            ],
+            "payoff_bounds": [
+              -0.5,
+              0.5
+            ]
+          }
+        ],
+        "SEQ50": [
+          {
+            "calls_delta": -71.5,
+            "family": 0,
+            "net_bounds": [
+              0.715,
+              0.715
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": 281.5,
+            "family": 1,
+            "net_bounds": [
+              -3.315,
+              -2.315
+            ],
+            "payoff_bounds": [
+              -0.5,
+              0.5
+            ]
+          }
+        ]
+      }
+    },
+    "go5": {
+      "arms": {
+        "IFULL50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 158.5,
+          "cpu_ms_game": 973.54703125,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        },
+        "SEQ50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 157,
+          "cpu_ms_game": 958.5427055,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        }
+      },
+      "cap_counts": {
+        "16": 70
+      },
+      "counts": {
+        "calls": 4250,
+        "censored": 0,
+        "games": 10,
+        "moves": 166,
+        "terminal": 10
+      },
+      "equal_history": 4,
+      "mean_utility_bounds": [
+        0.015,
+        0.015
+      ],
+      "pairs": [
+        {
+          "color": 1,
+          "cpu_delta_ms": 24.568187,
+          "equal": true,
+          "family": 0,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": 157.698188,
+          "equal": true,
+          "family": 0,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": -226.442872,
+          "equal": true,
+          "family": 1,
+          "saved": 4,
+          "terminal": true,
+          "utility_bounds": [
+            0.04,
+            0.04
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": -15.840806,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": 6,
+      "vs_mirror": {
+        "IFULL50": [
+          {
+            "calls_delta": -137.5,
+            "family": 0,
+            "net_bounds": [
+              1.375,
+              1.375
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": 65.5,
+            "family": 1,
+            "net_bounds": [
+              -0.655,
+              -0.655
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "SEQ50": [
+          {
+            "calls_delta": -138.5,
+            "family": 0,
+            "net_bounds": [
+              1.385,
+              1.385
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": 63.5,
+            "family": 1,
+            "net_bounds": [
+              -0.635,
+              -0.635
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "go9": {
+      "arms": {
+        "IFULL50": {
+          "D": 0,
+          "L": 1,
+          "W": 3,
+          "calls_game": 150.25,
+          "cpu_ms_game": 2053.56064825,
+          "games": 4,
+          "score_bounds": [
+            0.75,
+            0.75
+          ],
+          "terminal": 4
+        },
+        "SEQ50": {
+          "D": 0,
+          "L": 1,
+          "W": 3,
+          "calls_game": 149.25,
+          "cpu_ms_game": 1861.98020475,
+          "games": 4,
+          "score_bounds": [
+            0.75,
+            0.75
+          ],
+          "terminal": 4
+        }
+      },
+      "cap_counts": {
+        "16": 38,
+        "24": 20
+      },
+      "counts": {
+        "calls": 5227,
+        "censored": 0,
+        "games": 10,
+        "moves": 183,
+        "terminal": 10
+      },
+      "equal_history": 4,
+      "mean_utility_bounds": [
+        0.01,
+        0.01
+      ],
+      "pairs": [
+        {
+          "color": 0,
+          "cpu_delta_ms": -950.363617,
+          "equal": true,
+          "family": 0,
+          "saved": 4,
+          "terminal": true,
+          "utility_bounds": [
+            0.04,
+            0.04
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": 50.484015,
+          "equal": true,
+          "family": 0,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": 137.116035,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": -3.558207,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": 4,
+      "vs_mirror": {
+        "IFULL50": [
+          {
+            "calls_delta": -750.0,
+            "family": 0,
+            "net_bounds": [
+              8.5,
+              8.5
+            ],
+            "payoff_bounds": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "calls_delta": -60.0,
+            "family": 1,
+            "net_bounds": [
+              0.6,
+              0.6
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "SEQ50": [
+          {
+            "calls_delta": -752.0,
+            "family": 0,
+            "net_bounds": [
+              8.52,
+              8.52
+            ],
+            "payoff_bounds": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "calls_delta": -60.0,
+            "family": 1,
+            "net_bounds": [
+              0.6,
+              0.6
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "hex7_mohex": {
+      "arms": {
+        "IFULL50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 118.75,
+          "cpu_ms_game": 600.34412175,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        },
+        "SEQ50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 116.75,
+          "cpu_ms_game": 586.26452325,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        }
+      },
+      "cap_counts": {
+        "16": 20,
+        "24": 22
+      },
+      "counts": {
+        "calls": 2888,
+        "censored": 0,
+        "games": 10,
+        "moves": 109,
+        "terminal": 10
+      },
+      "equal_history": 4,
+      "mean_utility_bounds": [
+        0.02,
+        0.02
+      ],
+      "pairs": [
+        {
+          "color": 1,
+          "cpu_delta_ms": -8.375568,
+          "equal": true,
+          "family": 0,
+          "saved": 6,
+          "terminal": true,
+          "utility_bounds": [
+            0.06,
+            0.06
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": 57.884847,
+          "equal": true,
+          "family": 0,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": -40.496924,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": -65.330749,
+          "equal": true,
+          "family": 1,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": 8,
+      "vs_mirror": {
+        "IFULL50": [
+          {
+            "calls_delta": -73.0,
+            "family": 0,
+            "net_bounds": [
+              0.73,
+              0.73
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -61.5,
+            "family": 1,
+            "net_bounds": [
+              0.615,
+              0.615
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "SEQ50": [
+          {
+            "calls_delta": -76.0,
+            "family": 0,
+            "net_bounds": [
+              0.76,
+              0.76
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -62.5,
+            "family": 1,
+            "net_bounds": [
+              0.625,
+              0.625
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "hex7_rollout": {
+      "arms": {
+        "IFULL50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 93,
+          "cpu_ms_game": 137.56917125,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        },
+        "SEQ50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 91.5,
+          "cpu_ms_game": 129.41726075,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        }
+      },
+      "cap_counts": {
+        "16": 18,
+        "24": 18
+      },
+      "counts": {
+        "calls": 2321,
+        "censored": 0,
+        "games": 10,
+        "moves": 90,
+        "terminal": 10
+      },
+      "equal_history": 4,
+      "mean_utility_bounds": [
+        0.015,
+        0.015
+      ],
+      "pairs": [
+        {
+          "color": 1,
+          "cpu_delta_ms": -7.224216,
+          "equal": true,
+          "family": 0,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": -16.058235,
+          "equal": true,
+          "family": 0,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": 5.715972,
+          "equal": true,
+          "family": 1,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": -15.041163,
+          "equal": true,
+          "family": 1,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": 6,
+      "vs_mirror": {
+        "IFULL50": [
+          {
+            "calls_delta": -38.5,
+            "family": 0,
+            "net_bounds": [
+              0.385,
+              0.385
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -40.0,
+            "family": 1,
+            "net_bounds": [
+              0.4,
+              0.4
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "SEQ50": [
+          {
+            "calls_delta": -39.5,
+            "family": 0,
+            "net_bounds": [
+              0.395,
+              0.395
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -42.0,
+            "family": 1,
+            "net_bounds": [
+              0.42,
+              0.42
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "hex_mohex": {
+      "arms": {
+        "IFULL50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 57.5,
+          "cpu_ms_game": 172.907045,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        },
+        "SEQ50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 57,
+          "cpu_ms_game": 189.97328475,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        }
+      },
+      "cap_counts": {
+        "16": 24,
+        "24": 2
+      },
+      "counts": {
+        "calls": 1558,
+        "censored": 0,
+        "games": 10,
+        "moves": 65,
+        "terminal": 10
+      },
+      "equal_history": 4,
+      "mean_utility_bounds": [
+        0.005,
+        0.005
+      ],
+      "pairs": [
+        {
+          "color": 1,
+          "cpu_delta_ms": 29.418603,
+          "equal": true,
+          "family": 0,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": 49.185034,
+          "equal": true,
+          "family": 0,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": -10.484442,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": 0.145764,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": 2,
+      "vs_mirror": {
+        "IFULL50": [
+          {
+            "calls_delta": -61.5,
+            "family": 0,
+            "net_bounds": [
+              0.615,
+              0.615
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -4.5,
+            "family": 1,
+            "net_bounds": [
+              0.045,
+              0.045
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "SEQ50": [
+          {
+            "calls_delta": -62.5,
+            "family": 0,
+            "net_bounds": [
+              0.625,
+              0.625
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -4.5,
+            "family": 1,
+            "net_bounds": [
+              0.045,
+              0.045
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "hex_rollout": {
+      "arms": {
+        "IFULL50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 32.5,
+          "cpu_ms_game": 39.557225,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        },
+        "SEQ50": {
+          "D": 0,
+          "L": 2,
+          "W": 2,
+          "calls_game": 31.5,
+          "cpu_ms_game": 38.690573,
+          "games": 4,
+          "score_bounds": [
+            0.5,
+            0.5
+          ],
+          "terminal": 4
+        }
+      },
+      "cap_counts": {
+        "16": 14,
+        "24": 2
+      },
+      "counts": {
+        "calls": 946,
+        "censored": 0,
+        "games": 10,
+        "moves": 40,
+        "terminal": 10
+      },
+      "equal_history": 4,
+      "mean_utility_bounds": [
+        0.01,
+        0.01
+      ],
+      "pairs": [
+        {
+          "color": 1,
+          "cpu_delta_ms": -0.862055,
+          "equal": true,
+          "family": 0,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": 8.217971,
+          "equal": true,
+          "family": 0,
+          "saved": 2,
+          "terminal": true,
+          "utility_bounds": [
+            0.02,
+            0.02
+          ]
+        },
+        {
+          "color": 0,
+          "cpu_delta_ms": -10.984347,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "color": 1,
+          "cpu_delta_ms": 0.161823,
+          "equal": true,
+          "family": 1,
+          "saved": 0,
+          "terminal": true,
+          "utility_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "role_pairs": 4,
+      "saved_calls": 4,
+      "vs_mirror": {
+        "IFULL50": [
+          {
+            "calls_delta": -35.5,
+            "family": 0,
+            "net_bounds": [
+              0.355,
+              0.355
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -15.5,
+            "family": 1,
+            "net_bounds": [
+              0.155,
+              0.155
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "SEQ50": [
+          {
+            "calls_delta": -37.5,
+            "family": 0,
+            "net_bounds": [
+              0.375,
+              0.375
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "calls_delta": -15.5,
+            "family": 1,
+            "net_bounds": [
+              0.155,
+              0.155
+            ],
+            "payoff_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Same evaluator, exploratory two families per lane; generic lower cap FULL/SEQ equality, Rapfi different decision policy; actual cost and payoff intervals separate."
+}
