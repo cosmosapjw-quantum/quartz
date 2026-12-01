@@ -656,6 +656,162 @@ pub(crate) fn local_goal118(
     (if yes { Some(goal) } else { None }, w)
 }
 
+// Origin119: a bounded, resumable exact interval frontier. No TT mutation.
+// Nodes are path identities (not a deduplicated transposition graph).
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Node119 {
+    a: u64,
+    b: u64,
+    c: Classes,
+    depth: u8,
+    lo: i8,
+    hi: i8,
+    queried: bool,
+    order: Vec<usize>,
+    children: Vec<usize>,
+}
+impl Node119 {
+    fn new(a: u64, b: u64, c: Classes, depth: u8) -> Self {
+        Self {
+            a,
+            b,
+            c,
+            depth,
+            lo: -1,
+            hi: 1,
+            queried: false,
+            order: Vec::new(),
+            children: Vec::new(),
+        }
+    }
+}
+pub(crate) struct Frontier119 {
+    nodes: Vec<Node119>,
+    pub work: LocalProofWork117,
+}
+impl Frontier119 {
+    pub fn new(a: u64, b: u64, depth: u8) -> Self {
+        debug_assert_eq!(a & b, 0);
+        let mut work = LocalProofWork117::default();
+        work.classification_window_visits = 88;
+        Self {
+            nodes: vec![Node119::new(a, b, classify(a, b), depth)],
+            work,
+        }
+    }
+    pub fn bounds(&self) -> [i8; 2] {
+        [self.nodes[0].lo, self.nodes[0].hi]
+    }
+    pub fn root_bounds(&self) -> [i8; 2] {
+        let [l, u] = self.bounds();
+        [-u, -l]
+    }
+    fn query(&mut self, i: usize, cap: u32) {
+        let t = &mut self.nodes[i];
+        assert!(!t.queried && self.work.queries < cap);
+        t.queried = true;
+        let v = goal_leaf118(t.a, t.b, &t.c, cap, &mut self.work).expect("admitted query");
+        if let Some(v) = v {
+            t.lo = v;
+            t.hi = v;
+            return;
+        }
+        if t.depth == 0 {
+            return;
+        }
+        let e = BOARD & !(t.a | t.b);
+        let mut ids = t.c[1][1];
+        let mut opp = 0;
+        while ids != 0 {
+            opp |= WINDOWS[pop128(&mut ids)] & e;
+        }
+        debug_assert_eq!(t.c[0][1], 0);
+        debug_assert!(opp.count_ones() <= 1);
+        let mut mask = if opp != 0 {
+            self.work.forced_skips += u64::from(e.count_ones() - 1);
+            opp
+        } else {
+            e
+        };
+        let mut order = [(0usize, 0u32, 0u32); 49];
+        let mut n = 0;
+        while mask != 0 {
+            let m = pop(&mut mask);
+            let x = INCIDENCE[m];
+            order[n] = (
+                m,
+                (t.c[0][2] & x).count_ones(),
+                (t.c[0][3] & x).count_ones(),
+            );
+            n += 1;
+        }
+        self.work.ordering_candidates += n as u64;
+        order[..n].sort_unstable_by(|x, y| y.1.cmp(&x.1).then(y.2.cmp(&x.2)).then(x.0.cmp(&y.0)));
+        t.order.extend(order[..n].iter().map(|x| x.0));
+    }
+    fn refresh(&mut self, i: usize) {
+        let t = &self.nodes[i];
+        if t.order.is_empty() {
+            return;
+        }
+        let mut lo = -1i8;
+        let mut hi = if t.children.len() < t.order.len() {
+            1
+        } else {
+            -1
+        };
+        for &j in &t.children {
+            let c = &self.nodes[j];
+            lo = lo.max(-c.hi);
+            hi = hi.max(-c.lo);
+        }
+        assert!(t.lo <= lo && lo <= hi && hi <= t.hi);
+        self.nodes[i].lo = lo;
+        self.nodes[i].hi = hi;
+    }
+    fn step(&mut self, i: usize, g: i8, cap: u32) -> bool {
+        let t = &self.nodes[i];
+        if t.lo == t.hi || (g != 0 && (g < t.lo || g > t.hi)) {
+            return false;
+        }
+        if !t.queried {
+            self.query(i, cap);
+            return true;
+        }
+        if t.children.len() < t.order.len() {
+            let m = t.order[t.children.len()];
+            let c = Node119::new(t.b, t.a | (1 << m), child_classes(&t.c, m), t.depth - 1);
+            let j = self.nodes.len();
+            self.nodes.push(c);
+            self.nodes[i].children.push(j);
+            self.query(j, cap);
+            self.refresh(i);
+            return true;
+        }
+        for k in 0..self.nodes[i].children.len() {
+            let j = self.nodes[i].children[k];
+            if self.step(j, -g, cap) {
+                self.refresh(i);
+                return true;
+            }
+        }
+        false
+    }
+    pub fn run(&mut self, g: i8, budget: u32) -> u32 {
+        assert!((-1..=1).contains(&g));
+        let before = self.work.queries;
+        let cap = before.checked_add(budget).unwrap();
+        while self.work.queries < cap {
+            if !self.step(0, g, cap) {
+                break;
+            }
+        }
+        assert!(self.work.queries <= cap);
+        debug_assert!(self.work.queries == 0 || self.nodes.len() == self.work.queries as usize);
+        self.work.queries - before
+    }
+}
+
 /// Unsupported game/rule/terminal returns None to the original generic path.
 pub fn evaluate<G: GameState>(s: &G, mode: u32) -> Option<Receipt> {
     let g = (s as &dyn std::any::Any).downcast_ref::<Gomoku>()?;
@@ -906,6 +1062,45 @@ mod tests {
         assert!(checked > 10000 && sparse_checks > 0);
         eprintln!("origin113 checked children={checked} actual_sparse_checks={sparse_checks}");
         assert!(SiblingProfile::new(&Gomoku::new_with_win(9, 5)).is_none());
+    }
+    #[test]
+    fn origin119_frontier_resume() {
+        let mut rng = rand::rngs::StdRng::seed_from_u64(119);
+        for _ in 0..192 {
+            let mut g = Gomoku::new_with_win(7, 4);
+            for _ in 0..rng.gen_range(4..30) {
+                let ms = g.legal_moves();
+                if ms.is_empty() {
+                    break;
+                }
+                let c = g.apply_move(ms[rng.gen_range(0..ms.len())]);
+                if c.is_terminal() {
+                    break;
+                }
+                g = c;
+            }
+            let (a, b) = g.proof111_masks().unwrap();
+            let old = prove(a, b, 8, 49).value.map(|x| x as i8);
+            for goal in [-1, 0, 1] {
+                let mut x = Frontier119::new(a, b, 3);
+                let mut y = Frontier119::new(a, b, 3);
+                x.run(goal, 64);
+                y.run(goal, 16);
+                y.run(goal, 48);
+                assert_eq!(x.nodes, y.nodes);
+                assert_eq!(x.work.queries, y.work.queries);
+                assert_eq!(x.work.forced_skips, y.work.forced_skips);
+                assert_eq!(x.work.e5_window_visits, y.work.e5_window_visits);
+                assert!(x.work.queries <= 64);
+                if let Some(v) = old {
+                    assert_eq!(x.bounds(), [v, v]);
+                }
+                let [l, u] = y.bounds();
+                y.run(-goal, 16);
+                let [ll, uu] = y.bounds();
+                assert!(l <= ll && ll <= uu && uu <= u);
+            }
+        }
     }
     #[test]
     fn origin118_goal_polarity_bounds() {

@@ -16,7 +16,13 @@ impl Policy {
         }
         Some(Self {
             kind: if f & (1 << 30) != 0 {
-                if f & (1 << 25) != 0 {
+                if f & (1 << 25) != 0 && f & (1 << 27) != 0 {
+                    7
+                } else if f & (1 << 25) != 0 && f & (1 << 28) != 0 {
+                    8
+                } else if f & (1 << 27) != 0 && f & (1 << 28) != 0 {
+                    9
+                } else if f & (1 << 25) != 0 {
                     4
                 } else if f & (1 << 27) != 0 {
                     5
@@ -48,11 +54,22 @@ pub fn choose(values: [f64; 3], available: [bool; 4]) -> u32 {
     best as u32
 }
 #[derive(Debug, Serialize)]
+pub struct Slice119 {
+    pub ordinal: usize,
+    pub goal: i8,
+    pub budget: u32,
+    pub before: u32,
+    pub paid: u32,
+    pub interval: [i8; 2],
+}
+#[derive(Debug, Serialize)]
 pub struct Branch {
     pub index: usize,
     pub move_idx: usize,
     pub value: Option<i8>,
     pub goal118: Option<i8>,
+    pub interval119: Option<[i8; 2]>,
+    pub slices119: Vec<Slice119>,
     pub work: proof111::LocalProofWork117,
     pub elapsed_ns: u64,
 }
@@ -66,6 +83,7 @@ pub struct Decision {
     pub values: [f64; 3],
     pub proofs: Vec<Branch>,
     pub polarity118: Option<u32>,
+    pub incumbent119: Option<usize>,
 }
 pub fn decide(
     arms: &[Arm],
@@ -93,6 +111,18 @@ pub fn decide(
         .map(|(i, _)| i)
         .collect();
     candidates.sort_unstable_by(|&i, &j| arms[j].n.cmp(&arms[i].n).then(j.cmp(&i)));
+    let incumbent119 = if policy.kind >= 7 {
+        crate::mcts::causal115::recommend(arms, false)
+    } else {
+        None
+    };
+    if policy.kind == 9 {
+        if let Some(i) = incumbent119 {
+            if let Some(j) = candidates.iter().position(|&x| x == i) {
+                candidates.swap(0, j);
+            }
+        }
+    }
     candidates.truncate(2);
     let available = [true, true, base.focus.is_some(), !candidates.is_empty()];
     let mut features = [0.; 9];
@@ -115,7 +145,7 @@ pub fn decide(
                 1
             }
         }
-        3..=6 => {
+        3..=9 => {
             if available[3] {
                 3
             } else {
@@ -132,6 +162,7 @@ pub fn decide(
         features,
         values,
         proofs: Vec::new(),
+        incumbent119,
         polarity118: if policy.kind >= 4 {
             Some(policy.kind)
         } else {
@@ -142,6 +173,10 @@ pub fn decide(
 impl Decision {
     pub fn prove(&mut self, a: u64, b: u64, moves: &[usize]) {
         assert_eq!(self.action, 3);
+        if let Some(k) = self.polarity118.filter(|k| *k >= 7) {
+            self.prove119(a, b, moves, k);
+            return;
+        }
         for (j, &i) in self.candidates.iter().enumerate() {
             let m = moves[i];
             assert_eq!((a | b) & (1 << m), 0);
@@ -160,11 +195,144 @@ impl Decision {
                 move_idx: m,
                 value,
                 goal118,
+                interval119: None,
+                slices119: Vec::new(),
                 work,
                 elapsed_ns: start.elapsed().as_nanos().min(u64::MAX as u128) as u64,
             });
             if value == Some(1) {
                 break;
+            }
+        }
+    }
+    fn prove119(&mut self, a: u64, b: u64, moves: &[usize], kind: u32) {
+        use proof111::Frontier119;
+        let n = self.candidates.len();
+        let mut trees: Vec<Option<Frontier119>> = (0..n).map(|_| None).collect();
+        let mut slices: Vec<Vec<Slice119>> = (0..n).map(|_| Vec::new()).collect();
+        let mut elapsed = vec![0u64; n];
+        let mut ordinal = 0;
+        let mut goals: Vec<i8> = (0..n)
+            .map(|j| match kind {
+                7 => 0,
+                8 => {
+                    if j == 0 {
+                        1
+                    } else {
+                        -1
+                    }
+                }
+                _ => {
+                    if Some(self.candidates[j]) == self.incumbent119 {
+                        1
+                    } else {
+                        -1
+                    }
+                }
+            })
+            .collect();
+        let mut done = vec![false; n];
+        let mut budget = 128u32;
+        let mut turn = 0usize;
+        while budget > 0 && done.iter().any(|x| !*x) {
+            let j = if kind == 9 {
+                let j = turn % n;
+                turn += 1;
+                j
+            } else {
+                done.iter().position(|x| !*x).unwrap()
+            };
+            if done[j] {
+                continue;
+            }
+            let i = self.candidates[j];
+            let m = moves[i];
+            assert_eq!((a | b) & (1 << m), 0);
+            // Upper bound exclusion is exact, not a probability cutoff.
+            if kind == 9 {
+                let best_lower = self
+                    .base
+                    .arms
+                    .iter()
+                    .map(|x| x.exact.map_or(-1, |v| v as i8))
+                    .chain(
+                        trees
+                            .iter()
+                            .filter_map(|t| t.as_ref().map(|x| x.root_bounds()[0])),
+                    )
+                    .max()
+                    .unwrap_or(-1);
+                if trees[j]
+                    .as_ref()
+                    .is_some_and(|t| t.root_bounds()[1] < best_lower)
+                {
+                    done[j] = true;
+                    continue;
+                }
+            }
+            let start = std::time::Instant::now();
+            let t = trees[j].get_or_insert_with(|| Frontier119::new(b, a | (1 << m), 3));
+            let before = t.work.queries;
+            let quantum = if kind == 9 {
+                budget.min(16)
+            } else {
+                (64 - before).min(if before == 0 { 16 } else { 48 })
+            };
+            if quantum == 0 {
+                done[j] = true;
+                continue;
+            }
+            let paid = t.run(goals[j], quantum);
+            let bounds = t.root_bounds();
+            elapsed[j] =
+                elapsed[j].saturating_add(start.elapsed().as_nanos().min(u64::MAX as u128) as u64);
+            slices[j].push(Slice119 {
+                ordinal,
+                goal: goals[j],
+                budget: quantum,
+                before,
+                paid,
+                interval: bounds,
+            });
+            ordinal += 1;
+            budget -= paid;
+            if bounds == [1, 1] {
+                break;
+            }
+            if bounds[0] == bounds[1] {
+                done[j] = true;
+                continue;
+            }
+            if kind == 9 {
+                if paid < quantum {
+                    if goals[j] != 0 {
+                        goals[j] = 0;
+                    } else {
+                        done[j] = true;
+                    }
+                }
+            } else if paid < quantum || t.work.queries >= 64 {
+                done[j] = true;
+            }
+        }
+        for (j, t) in trees.into_iter().enumerate() {
+            if let Some(t) = t {
+                let i = self.candidates[j];
+                let bounds = t.root_bounds();
+                self.proofs.push(Branch {
+                    index: i,
+                    move_idx: moves[i],
+                    value: if bounds[0] == bounds[1] {
+                        Some(bounds[0])
+                    } else {
+                        None
+                    },
+                    goal118: None,
+                    interval119: Some(bounds),
+                    slices119: std::mem::take(&mut slices[j]),
+                    work: t.work,
+                    elapsed_ns: elapsed[j],
+                });
             }
         }
     }
