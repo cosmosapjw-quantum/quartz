@@ -126,7 +126,8 @@ NVIDIA GF114 (GTX 560) with no driver loaded: no usable CUDA device; the
 Origin studies used a uv-cache-backed CPU env (`quartz_kinetic33_env`).  This
 rebuild uses `~/quantum/research/quartz_p2_env_20261201` (uv, Python 3.12.13,
 torch 2.11.0+cpu = the project pin, numpy 2.5.5, scipy 1.18.1).  The host was
-shared with other users' jobs (load average 12-30); NN-evaluation counts are
+shared with unrelated jobs (load average 12-30 at the start, 20-95 during the
+benchmark queues); NN-evaluation counts are
 unaffected, wall/CPU times are noisy.
 
 ## 5. Methodology changes made here

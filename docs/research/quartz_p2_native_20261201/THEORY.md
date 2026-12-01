@@ -165,12 +165,20 @@ issued for it.  Draw-by-full-board and states with an early exit return
 plain search picks a losing move in a must-block position after 65 calls,
 the M1 search blocks after 21).  [Implementation-verified]
 
+Relation to prior work: MCTS-Solver (Winands, Björnsson and Saito,
+Computers and Games 2008, LNCS 5131, 25-36) marks proven wins and losses in
+the tree and propagates them with minimax-style backups.  M1 is the shallow
+end of that idea: it proves values only at newly created leaves, from
+one-ply terminal semantics, and lets the ordinary averaging backup carry
+them; it adds no solver backup.  [Literature-supported]
+
 Scope.  M1 changes the backed-up values of the tree, so it is a strength
 intervention like Proposition 3, not a decision-preserving one, and its
 effect on cost is indirect: a decided child costs zero NN calls, but the
 search may spend the saved visits elsewhere up to the same cap.  Its
-empirical effect is in `RESULTS.md` section 7.  [Empirical part pending at
-the time of writing; see RESULTS.md]
+empirical effect is in `RESULTS.md` section 7: on the NN7 development
+split `I@64` scores 0.981 against A1 at 0.722 of its NN evaluations
+(exploratory, not pre-registered).
 
 ## 7. Why probe first: the certificate gate as a satisficing-search order
 

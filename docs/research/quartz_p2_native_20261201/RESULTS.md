@@ -296,9 +296,21 @@ Development split, 636 games per row; both arms of every row ran on the M1
 build (`6d79ea3d`, `CARGO_TARGET_DIR=target_m1`, SHA-256 in
 `evidence/m1/BINARY.txt`).
 
-M1_TABLE
+| X vs Y (dev, M1 build) | games | score X [95% CI] | lb95 | Elo [95% CI] | NN evals/move X / Y | ratio [95% CI] | ub95 | CPU ms/move X / Y | restarts |
+|---|---|---|---|---|---|---|---|---|---|
+| A1@64 vs A1@64 (control) | 636 | 0.495 [0.459, 0.533] | 0.464 | -3 [-28, +23] | 64.5 / 64.4 | 1.001 [0.994, 1.009] | 1.008 | 165 / 165 | 1 |
+| I@64 vs A1@64 | 636 | 0.981 [0.970, 0.991] | 0.973 | +686 [+605, +808] | 48.7 / 67.5 | 0.722 [0.713, 0.730] | 0.728 | 141 / 181 | 2 |
+M1_ROWS
 
-M1_READINGS
+* Decided-leaf certificates alone (`I@64`, no root certificate) lift A1
+  from 0.5 to 0.981 [0.970, 0.991] against unmodified A1 (+686 Elo) and
+  cut NN evaluations by 28%: one-ply terminal knowledge at the leaves lets
+  the existing search find the wins and avoid the immediate losses that the
+  NN7 prior cannot show, and a decided leaf costs no NN call.  On this
+  evaluator that is a larger strength effect than the root certificates
+  (`C3L@64` 0.934) at a smaller saving (0.722 against 0.680).
+
+M1_READINGS_REST
 
 ## 8. Controls and the engine's pre-existing metareasoning
 
@@ -306,13 +318,14 @@ All on the development split, 636 games per row, against `A1@64`.
 
 | X vs A1@64 (dev) | games | score X [95% CI] | lb95 | ratio [95% CI] | ub95 | restarts |
 |---|---|---|---|---|---|---|
-A1A1_ROW
+| A1@64 (same arm both sides, M1 build) | 636 | 0.495 [0.459, 0.533] | 0.464 | 1.001 [0.994, 1.009] | 1.008 | 1 |
 | FIX@64 | 636 | 0.502 [0.467, 0.538] | 0.472 | 0.957 [0.950, 0.964] | 0.963 | 4 |
-| KLS@64 (KL-LUCB stop) | 636 | 0.469 [0.432, 0.503] | 0.439 | 0.963 [0.956, 0.969] | 0.968 | 0 |
+| KLS@64, first attempt (min_total 200, never halts) | 636 | 0.469 [0.432, 0.503] | 0.439 | 0.963 [0.956, 0.969] | 0.968 | 0 |
+| KLS@64, re-run (min_total 20) | 636 | 0.517 [0.476, 0.557] | 0.484 | 0.955 [0.947, 0.962] | 0.962 | 0 |
 KGS_ROW
 
 * Runner symmetry: `A1@64` vs `A1@64` (same binary, same configuration on
-  both sides) scores A1A1_SCORE, so the runner has no detectable X/Y
+  both sides) scores 0.495 [0.459, 0.533], so the runner has no detectable X/Y
   asymmetry; the development null `SH@64` at 0.465 is therefore best read as
   chance among the eight development comparisons (the confirmatory S1
   null is in section 6).
@@ -320,11 +333,23 @@ KGS_ROW
   at A1's level (0.502 [0.467, 0.538]) with 0.957 [0.950, 0.964] of its NN
   evaluations: A1's adaptive loop commits up to 67 visits with 4 threads and
   its VOC halt saves nothing measurable against a fixed cap.
-* The two pre-existing halt-only policies attached through the engine hook:
-  the KL-LUCB stop never fired within 64 visits (all 4,484 of its decisions
-  ended at the cap), so `KLS@64` is `FIX@64` in behaviour and its score
-  differs from FIX's by noise.  KGS_READING  Neither policy can see that a
-  position is tactically settled, so neither touches the headroom that the
+* The two pre-existing halt-only policies attached through the engine
+  hook.  First attempt (`queue_ext.sh`): the hook sizes a policy from the
+  halt mode, which is `u32::MAX` under `halt_mode = fixed`, so both policies
+  got `min_total = 200` and could not halt in a 64-visit search (the KL-LUCB
+  arm ended all 4,484 of its decisions at the cap, i.e. it was a second
+  `FIX@64` run, and its score differs from FIX's by noise), and the KG
+  servers blocked on their undrained stderr pipe after 72 games (the
+  engine prints one attachment line per search; kept as
+  `evidence/ext/*.stalled_attempt1*`).  Second attempt (`queue_ext2.sh`,
+  build `fda4adf3` with a `QUARTZ_KL_MIN_TOTAL` override, `min_total = 20`
+  as `default_for_budget(64)` would give, server stderr to a log that also
+  records the attachment): the KL-LUCB stop, now sized for the cap
+  (`min_total = 20` confirmed in the attachment log for every search),
+  still ended all 4,527 of its decisions at the cap and plays at A1's level
+  (0.517) at FIX's cost (0.955): with NN7 values its confidence bounds never
+  separate within 64 visits.  KGS_READING  Neither policy can see that a
+  position is tactically settled, so neither reaches the headroom that the
   certificates use.
 
 ## 9. Transfer study: a more tactically literate evaluator (exploratory)

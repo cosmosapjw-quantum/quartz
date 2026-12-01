@@ -34,7 +34,8 @@ M1), `C3I`, `C3LI`.  `_t1` = single thread, batch 1 (deterministic).
 `scripts/p2/p2bench_ext.py` adds `KLS` and `KGS`: the engine's pre-existing
 halt-only KL-LUCB and KG stopping policies (fixed cap = iterations), attached
 per side through `scripts/p2/bin/mcts_demo_<policy>` wrappers that set
-`QUARTZ_SEARCH_POLICY` for that server only.  `P2_RUST_BINARY` selects a
+`QUARTZ_SEARCH_POLICY` for that server only, size the policy for the cap
+(`QUARTZ_{KL,KG}_MIN_TOTAL`) and send its stderr to a log.  `P2_RUST_BINARY` selects a
 second build (the M1 runs used `CARGO_TARGET_DIR=target_m1`, commit
 `6d79ea3d`; both arms of every M1 comparison ran on that build).
 
@@ -49,6 +50,8 @@ $PY scripts/p2/p2analyze.py results_p2/confirm/C3L_64__vs__A1_64.jsonl
 # queues actually executed (each waits for its predecessor)
 scripts/p2/queue_dev1.sh; scripts/p2/queue_dev2.sh; scripts/p2/queue_confirm.sh
 scripts/p2/queue_m1.sh; scripts/p2/queue_ext.sh; scripts/p2/queue_transfer.sh
+scripts/p2/queue_ext2.sh      # KLS/KGS re-run sized for the cap (build fda4adf3 in target_ext)
+scripts/p2/finalize.sh        # all reports, meta unit tests on the M1 build, evidence package
 # report tables (markdown) and evidence package
 $PY scripts/p2/p2report.py [--by-model] results_p2/confirm/*.jsonl
 scripts/p2/package_evidence.sh      # gzip JSONL, summaries, ledger, checksums

@@ -59,7 +59,8 @@ def main():
                           "C3L_32__vs__A1_64", "C3_1__vs__A1_64", "C3L_16__vs__A1_64", "C3LI_64__vs__A1_64"]),
         ("m1", m1, ["A1_64__vs__A1_64", "I_64__vs__A1_64", "C3LI_64__vs__A1_64", "C3LI_64__vs__C3L_64",
                     "C3LI_32__vs__A1_64"]),
-        ("ext", ext, ["FIX_64__vs__A1_64", "KLS_64__vs__A1_64", "KGS_64__vs__A1_64"]),
+        ("ext", ext, ["FIX_64__vs__A1_64", "KLS_64__vs__A1_64", "KGS_64__vs__A1_64",
+                      "A3_64__vs__A1_64", "A4_64__vs__A1_64"]),
     ):
         for n in names:
             S[f"{stratum}:{n}"] = summ(Path(root) / f"{n}.jsonl")
