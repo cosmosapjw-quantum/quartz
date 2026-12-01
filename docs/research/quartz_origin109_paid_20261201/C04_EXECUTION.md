@@ -1,0 +1,2 @@
+# C04
+Actual old-binary negative control: old interface silently ignores paid109 and fails receipt assertion, as expected (RED109.log). Native implementation was already prepared in parallel, so this is differential old-vs-new rather than a strict TDD chronology. Bounded serial dev (8 families, 2 roles, maximum 3 exposure attempts), prospective 4 families, 7 games each. No resource-heavy cross-game expansion. Separate files freeze dev and arena before respective observations.
