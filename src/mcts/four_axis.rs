@@ -8,6 +8,39 @@ use std::sync::Mutex;
 use super::proof_graph::{Graph,Key,I,Frontier};
 use crate::games::connect4::Connect4;
 use crate::games::gomoku15::Gomoku15;
+// Full two-visit readout. Midpoint bounds and the completed control must
+// perform these floating-point operations in exactly the same order.
+fn retained102((n,w):(u64,f64), sum:f64, delta:f64, [l,u]:[f64;2])->f64 {
+    let value=if delta==0. { (sum-w)/2. }
+        else if delta==1. { sum/(n+2) as f64 }
+        else { (delta*w+(sum-w))/(delta*n as f64+2.) };
+    value.clamp(l,u)
+}
+fn certificate102([[lb,ub],[lr,ur]]:[[f64;2];2])->Option<usize>{
+    if lb>=ur {Some(0)} else if lr>ub {Some(1)} else {None}
+}
+#[cfg(test)]
+#[test]
+fn interleaved102_machine_endpoints(){
+    // Exact f32 backups 1,1,-2^-52 followed by 1 round the sum to 3.
+    let z=2.-2f64.powi(-52);
+    assert_eq!((z+1.)-z,1.+2f64.powi(-52));
+    for old in [(0,0.),(2,2.),(3,z)] {
+        for delta in [0.,0.5,1.] {
+            for bounds in [[-1.,1.],[0.25,0.25],[-0.3,0.7]] {
+                let lo=retained102(old,z-1.,delta,bounds);
+                let hi=retained102(old,z+1.,delta,bounds);
+                for y in [-1.,-0.5,0.,0.5,1.] {
+                    let v=retained102(old,z+y,delta,bounds);
+                    assert!(lo<=v && v<=hi);
+                }
+            }
+        }
+    }
+    assert_eq!(certificate102([[0.,0.],[0.,0.]]),Some(0));
+    assert_eq!(certificate102([[-1.,0.],[0.,1.]]),None);
+    assert_eq!(certificate102([[-1.,-0.1],[0.,1.]]),Some(1));
+}
 fn exact_key<G:GameState>(s:&G)->Key{
     let c=(s as &dyn std::any::Any).downcast_ref::<Connect4>().expect("proof research is unrestricted Connect4 only");
     assert!(c.active_root_gate_mask().is_none());
@@ -979,6 +1012,11 @@ impl<G:GameState> MctsEngine<G>{
     /// the discounted readout on skipped states.
     pub fn resident_pair101(&self,b:usize,r:usize,delta:f64,guard_delta:Option<f64>,guard:bool,audit:bool,
         bounds:[[f64;2];2],rapfi:bool)->Value {
+        self.resident_pair102(b,r,delta,guard_delta,guard,audit,bounds,rapfi,None)
+    }
+    pub fn resident_pair102(&self,b:usize,r:usize,delta:f64,guard_delta:Option<f64>,guard:bool,audit:bool,
+        bounds:[[f64;2];2],rapfi:bool,completion:Option<&str>)->Value {
+        assert!(matches!(completion,None|Some("early"|"full")));
         assert!(b!=r && delta.is_finite() && (0.0..=1.0).contains(&delta));
         assert!(guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x)));
         let ca=self.root.candidates.get().expect("initialized candidates");
@@ -1012,43 +1050,71 @@ impl<G:GameState> MctsEngine<G>{
         let skipped=guard&&guard_intervals[0][0]-guard_intervals[1][1]>1e-10;
         let root_before=self.root.n_total.load(Ordering::Acquire);
         let nn_before=self.evaluator_call_count();let mut block_calls=[0u64;2];
+        let mut order=Vec::new();
+        let mut step_calls=Vec::new();
+        let mut mid_stats=None;
+        let mut mid_intervals=None;
+        let mut certified_action=None;
+        let mut early=false;
         if !skipped {
             let mut h=Hooks::new_modes(0,0,0,false);
             if rapfi{h=h.with_k34_rapfi(false);h.set_k25_mask(0);}
-            for i in 0..2 {
-                let lo=root_before+2*i as u32;
-                h.set_decision_force(Some((ranks[i],[b,r][i])),lo,lo+2);
+            let mut run_step=|i:usize,lo:u32,count:u32|{
+                h.set_decision_force(Some((ranks[i],[b,r][i])),lo,lo+count);
                 let c=self.evaluator_call_count();
-                if rapfi{self.four_axis_k25_block(2,1,&h);}else{self.four_axis_block(2,1,&h);}
-                block_calls[i]=self.evaluator_call_count()-c;
+                if rapfi{self.four_axis_k25_block(count,1,&h);}else{self.four_axis_block(count,1,&h);}
+                let calls=self.evaluator_call_count()-c;
+                block_calls[i]+=calls;
+                calls
+            };
+            if completion.is_some(){
+                let mut last=old;
+                for step in 0..4{
+                    let i=step%2;
+                    let calls=run_step(i,root_before+step as u32,1);
+                    let now=pair();
+                    let w=last[i].1;
+                    assert_eq!(now[1-i],last[1-i]);
+                    assert_eq!(now[i].0,last[i].0+1);
+                    // Absolute stored-sum enclosure, including IEEE addition rounding.
+                    assert!(w-1.<=now[i].1 && now[i].1<=w+1.);
+                    assert!(calls<=1);
+                    order.push([b,r][i]);step_calls.push(calls);last=now;
+                    if step==1 {
+                        let ints=std::array::from_fn(|j|
+                            [now[j].1-1.,now[j].1+1.].map(|sum|retained102(old[j],sum,delta,bounds[j])));
+                        mid_stats=Some(now);mid_intervals=Some(ints);
+                        certified_action=certificate102(ints).map(|j|[b,r][j]);
+                        early=completion==Some("early") && certified_action.is_some();
+                        if early{break}
+                    }
+                }
+            }else{
+                for i in 0..2 {run_step(i,root_before+2*i as u32,2);}
             }
             h.set_decision_force(None,0,0);
         }
+        let visits=if skipped{0}else if early{2}else{4};
         let new=pair();let root_after=self.root.n_total.load(Ordering::Acquire);
         let extra=self.evaluator_call_count()-nn_before;
-        assert_eq!(root_after,root_before+if skipped{0}else{4});
-        assert_eq!(extra,block_calls.iter().sum::<u64>());assert!(extra<=4);
+        assert_eq!(root_after,root_before+visits);
+        assert_eq!(extra,block_calls.iter().sum::<u64>());assert!(extra<=u64::from(visits));
         let mut values=Vec::with_capacity(2);let mut chosen=b;
         for i in 0..2 {
-            assert_eq!(new[i].0,old[i].0+if skipped{0}else{2});
-            assert!((new[i].1-old[i].1).abs()<=if skipped{0.}else{2.+1e-10});
-            if !skipped {
-                let[l,u]=bounds[i];
-                // Match the historical endpoints byte-for-byte in arithmetic order.
-                let v=if delta==0.{(new[i].1-old[i].1)/2.}
-                    else if delta==1.{new[i].1/new[i].0 as f64}
-                    else{(delta*old[i].1+(new[i].1-old[i].1))/(delta*old[i].0 as f64+2.)};
-                values.push(v.clamp(l,u));
-            }
+            assert_eq!(new[i].0,old[i].0+u64::from(visits/2));
+            if completion.is_none(){assert!((new[i].1-old[i].1).abs()<=if skipped{0.}else{2.+1e-10});}
+            if visits==4 {values.push(retained102(old[i],new[i].1,delta,bounds[i]));}
         }
-        if !skipped&&values[1]>values[0]{chosen=r;}
+        if early {chosen=certified_action.unwrap();}
+        else if visits==4 && values[1]>values[0] {chosen=r;}
+        if let Some(a)=certified_action{assert_eq!(chosen,a);}
         if let Some(before)=audit_before {
             let after=all();
             for (i,&(mv,_)) in ca.iter().enumerate() {
                 let m=self.root_state.move_to_idx(mv);
                 let get=|z:&Vec<(usize,u32,f64)>|z.get(i).map(|&(mm,n,w)|{assert_eq!(mm,m);(n,w)}).unwrap_or((0,0.));
                 let (n,w)=get(&before);let(nn,ww)=get(&after);
-                if m==b||m==r{assert_eq!(nn,n+if skipped{0}else{2});assert!((ww-w).abs()<=if skipped{0.}else{2.+1e-10});}
+                if m==b||m==r{assert_eq!(nn,n+visits/2);}
                 else{assert_eq!((nn,ww),(n,w));}
             }
         }
@@ -1056,6 +1122,13 @@ impl<G:GameState> MctsEngine<G>{
             "old":old,"new":new,"bounds":bounds,"intervals":intervals,"skipped":skipped,"values":values,
             "extra":extra,"block_calls":block_calls,"chosen":chosen,"root_n_before":root_before,"root_n_after":root_after,
             "nn_before":nn_before,"nn_after":self.evaluator_call_count()});
+        if let Some(mode)=completion{
+            out["completion102"]=json!(mode);out["order"]=json!(order);
+            out["step_calls"]=json!(step_calls);out["mid_stats"]=json!(mid_stats);
+            out["mid_intervals"]=json!(mid_intervals);out["certified_action"]=json!(certified_action);
+            out["early"]=json!(early);out["forced_visits"]=json!(visits);
+            out["nonpair_unchanged"]=json!(audit.then_some(true));
+        }
         if guard_delta.is_some(){out["guard_delta"]=json!(gd);out["guard_intervals"]=json!(guard_intervals);out["policy"]=json!("guard returns incumbent; purchased states use readout delta");}
         if audit{out["after"]=self.four_axis_snapshot();}
         out

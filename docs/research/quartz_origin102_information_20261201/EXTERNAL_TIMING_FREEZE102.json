@@ -1,0 +1,36 @@
+{
+  "external_lane_execution": "All eight external lanes serial; coordinate with NN timing to prevent overlap.",
+  "files": {
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin101_native_20261201/MULTIPLAN101.json": "a654a6164e7bbce91a99b8d1c5c8d549b74f07df53aa0265668990c2e70e0adb",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin101_native_20261201/PLAN101.json": "e61f2062169eb0a6603d27c9b813867099b2d3437aa85ff888d49a59c7f1be1a",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin102_information_20261201/EXTERNAL_TIMING102.py": "888eac8dbbbe3d38ab17935fca60c68d6c22e42d0257f846302386e21bd4fae0",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin102_information_20261201/MULTIFREEZE102.json": "3b0fe7d58e4b34bccc266f3ee2ac7aaf072c52d54b66eb2bec05b9d09c66e902",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_decomp_20261130/docs/research/quartz_origin102_information_20261201/RAPFIFREEZE102.json": "6332982bbf9aae782d0cb2b91c0d8852a4a021773c56ce5cb0cc41d6d4e219be"
+  },
+  "measured_pairs": 4,
+  "measures": [
+    "actual call and forced/base visit counts",
+    "query elapsed ns",
+    "Python/Rust/external process CPU ns",
+    "bidirectional Python/native raw wire bytes"
+  ],
+  "modes": [
+    "IFULL100",
+    "SEQ100"
+  ],
+  "repeated_order": "Early-full warmup; full-early,early-full,full-early,early-full measured",
+  "root_ids": {
+    "all_seven_generic_lanes": [
+      0,
+      4
+    ],
+    "rapfi": [
+      0,
+      4,
+      8,
+      12
+    ]
+  },
+  "scope": "post-arena serial matching of actual full and early controls, no strength update",
+  "warmup_pairs": 1
+}

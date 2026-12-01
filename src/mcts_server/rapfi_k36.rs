@@ -7,10 +7,11 @@ struct Resident100Req {
     #[serde(default="resident_mask100")]mask:u8,
     #[serde(default)]cell_deltas:Option<[f64;4]>,
     #[serde(default)]guard_delta:Option<f64>,
+    #[serde(default)]completion102:Option<String>,
 }
 fn resident_mask100()->u8{15}
 impl Resident100Req {
-    fn valid(&self)->bool{self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x))&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
+    fn valid(&self)->bool{matches!(self.completion102.as_deref(),None|Some("early"|"full"))&&self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x))&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -188,7 +189,7 @@ fn inner(line:&str)->Result<Value,String>{
         let cell=usize::from(prior!=incumbent)+2*usize::from(d.is_some_and(|v|v<=8));
         let delta=z.cell_deltas.map(|x|x[cell]).unwrap_or(z.delta);
         if let Some(r)=rival.filter(|_|z.mask&(1<<cell)!=0){
-            let mut v=engine.resident_pair101(incumbent as usize,r as usize,delta,z.guard_delta,z.guard,z.audit,[bound(incumbent),bound(r)],true);
+            let mut v=engine.resident_pair102(incumbent as usize,r as usize,delta,z.guard_delta,z.guard,z.audit,[bound(incumbent),bound(r)],true,z.completion102.as_deref());
             chosen=v["chosen"].as_u64().unwrap();v["played"]=json!(chosen);v["cell"]=json!(cell);v["mask"]=json!(z.mask);
             assert_eq!(eval.0.lock().unwrap().calls-calls,v["extra"].as_u64().unwrap());out["resident100"]=v;
         }else{out["resident100"]=json!({"delta":delta,"guard":z.guard,"audit":z.audit,"mask":z.mask,"cell":cell,"incumbent":incumbent,"rival":rival,"played":incumbent,"extra":0,"inactive":true});}

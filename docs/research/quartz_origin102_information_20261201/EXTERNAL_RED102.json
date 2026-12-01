@@ -1,0 +1,47 @@
+{
+  "quartz_multigame_resident101": {
+    "command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/quartz_multigame_resident101"
+    ],
+    "request": {
+      "cmd": "search",
+      "h": [],
+      "n": 25,
+      "cap": 32,
+      "lock": true,
+      "proof": "generic",
+      "post": false,
+      "seed": 1,
+      "resident100": {
+        "delta": 1,
+        "guard": true,
+        "completion102": "full"
+      }
+    },
+    "sha256": "c4e78eb5caa54484ca056928b7edbfbe5d190e3900ff979f3cdb10bd335409e8",
+    "exit": 101,
+    "output": "\nthread 'main' (3458755) panicked at src/bin/quartz_multigame_decomp.rs:179:121:\ncalled `Result::unwrap()` on an `Err` value: Error(\"unknown field `completion102`, expected one of `delta`, `guard`, `audit`, `mask`, `cell_deltas`, `guard_delta`\", line: 0, column: 0)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "mcts_native101": {
+    "command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/mcts_native101",
+      "--server"
+    ],
+    "request": {
+      "cmd": "research_rapfi_k48",
+      "history": [],
+      "cap": 64,
+      "lock": true,
+      "seed": 1,
+      "budget88": true,
+      "resident100": {
+        "delta": 1,
+        "guard": true,
+        "completion102": "full"
+      }
+    },
+    "sha256": "0b06a7d82023bf85da736d892d571bf57bd6e786cc88c3ac9686dee8bb7209d9",
+    "exit": 0,
+    "output": "{\"error\":\"unknown field `completion102`, expected one of `delta`, `guard`, `audit`, `mask`, `cell_deltas`, `guard_delta` at line 1 column 157\"}\nMCTS server ready (selfplay + move + search_nn protocols)\n"
+  }
+}

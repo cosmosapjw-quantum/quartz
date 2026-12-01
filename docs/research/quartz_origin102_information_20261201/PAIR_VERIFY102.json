@@ -1,0 +1,236 @@
+{
+  "atol": 5e-13,
+  "checks": [
+    "new-context variance",
+    "exact feature tie, equal-return posterior tie",
+    "pair sort by action ID under equal priors",
+    "single eligible bypass",
+    "Gaussian s=0 and uncorrelated observation",
+    "full/partition finite reference",
+    "40+ digit high-precision strict gate on real rows, 0-50 sigma tails, and near price",
+    "serialized historical callback trace; synthetic k2 envelope with logged actual historical returns"
+  ],
+  "direct_real_pairs": 238,
+  "evaluator_calls": 0,
+  "fit_sha256": "2dd882e2d9384b1d6f35035d6e80b97cd79c93303fbe8a38af10ed3179d194b5",
+  "fresh_strength_credit": 0,
+  "historical_callback_fixture": {
+    "events": {
+      "CAL_PRIOR": [
+        {
+          "arm": "CAL_PRIOR",
+          "bought": false,
+          "gain": 0.0,
+          "k": 0,
+          "m": -0.0881970312600922,
+          "mO": [
+            -0.3790195791423513,
+            -0.37887259827361497
+          ],
+          "move": 4,
+          "pair": [
+            4,
+            6
+          ],
+          "post_variance": 0.7084873693627141,
+          "prior": 4,
+          "s2": 9.160232700539751e-07,
+          "t": 1.0729534757164405,
+          "v": 0.7084882853859841
+        }
+      ],
+      "FIXED_ADD": [
+        {
+          "arm": "FIXED_ADD",
+          "bought": true,
+          "gain": 4.8460605109047876e-29,
+          "k": 0,
+          "m": -0.0881970312600922,
+          "mO": [
+            -0.3790195791423513,
+            -0.37887259827361497
+          ],
+          "pair": [
+            4,
+            6
+          ],
+          "post_variance": 0.8014802183819177,
+          "prior": 4,
+          "s2": 7.100159987775255e-05,
+          "t": 1.0729534757164405,
+          "v": 0.8015512199817956
+        },
+        {
+          "arm": "FIXED_ADD",
+          "k": 2,
+          "move": 4,
+          "observation": [
+            -0.41505393385887146,
+            -0.4132968187332154
+          ],
+          "pair": [
+            4,
+            6
+          ],
+          "posterior": -0.08828450168488829
+        }
+      ],
+      "FIXED_FULL": [
+        {
+          "arm": "FIXED_FULL",
+          "bought": true,
+          "gain": 0.0,
+          "k": 0,
+          "m": -0.0881970312600922,
+          "mO": [
+            -0.3790195791423513,
+            -0.37887259827361497
+          ],
+          "pair": [
+            4,
+            6
+          ],
+          "post_variance": 0.7084873693627141,
+          "prior": 4,
+          "s2": 9.160232700539751e-07,
+          "t": 1.0729534757164405,
+          "v": 0.7084882853859841
+        },
+        {
+          "arm": "FIXED_FULL",
+          "k": 2,
+          "move": 4,
+          "observation": [
+            -0.41505393385887146,
+            -0.4132968187332154
+          ],
+          "pair": [
+            4,
+            6
+          ],
+          "posterior": -0.0881856538365224
+        }
+      ],
+      "KG_ADD": [
+        {
+          "arm": "KG_ADD",
+          "bought": false,
+          "gain": 4.8460605109047876e-29,
+          "k": 0,
+          "m": -0.0881970312600922,
+          "mO": [
+            -0.3790195791423513,
+            -0.37887259827361497
+          ],
+          "move": 4,
+          "pair": [
+            4,
+            6
+          ],
+          "post_variance": 0.8014802183819177,
+          "prior": 4,
+          "s2": 7.100159987775255e-05,
+          "t": 1.0729534757164405,
+          "v": 0.8015512199817956
+        }
+      ],
+      "KG_FULL": [
+        {
+          "arm": "KG_FULL",
+          "bought": false,
+          "gain": 0.0,
+          "k": 0,
+          "m": -0.0881970312600922,
+          "mO": [
+            -0.3790195791423513,
+            -0.37887259827361497
+          ],
+          "move": 4,
+          "pair": [
+            4,
+            6
+          ],
+          "post_variance": 0.7084873693627141,
+          "prior": 4,
+          "s2": 9.160232700539751e-07,
+          "t": 1.0729534757164405,
+          "v": 0.7084882853859841
+        }
+      ]
+    },
+    "history": [
+      9,
+      8,
+      15,
+      25,
+      5
+    ],
+    "seed": 101
+  },
+  "historical_only": true,
+  "max_abs_error": {
+    "condition": 4.440892098500626e-16,
+    "fixed_example_condition": 0,
+    "fixed_example_gain": 0,
+    "fixed_example_m": 0,
+    "fixed_example_post_variance": 0,
+    "fixed_example_s2": 0,
+    "fixed_example_v": 0,
+    "m": 4.440892098500626e-16,
+    "mO": 1.6653345369377348e-16,
+    "mp_gain": 1.3877787807814457e-17,
+    "post_variance": 2.220446049250313e-16,
+    "s2": 2.710505431213761e-20,
+    "swap_condition": 4.440892098500626e-16,
+    "swap_gain": 8.673617379884035e-19,
+    "swap_m": 0,
+    "swap_observation": 1.6653345369377348e-16,
+    "swap_s2": 4.0657581468206416e-20,
+    "theory_gain_examples": 0
+  },
+  "mode_pairs": 476,
+  "model_eigen_min": {
+    "ADD": 0.011210353174860235,
+    "FULL": 0.00854931600401082
+  },
+  "model_sha256": "1e213d3fbee8ae37303c29fbabbc8bdb76b13990a748420e0f520772530dec18",
+  "mp_digits": 50,
+  "near_strict_gate": [
+    {
+      "buy": false,
+      "gain": 0.01999999999998,
+      "m": 0.0,
+      "s": 0.05013256549256987
+    },
+    {
+      "buy": true,
+      "gain": 0.020000000000020002,
+      "m": 0.0,
+      "s": 0.050132565492670145
+    }
+  ],
+  "negative_receipts_rejected": [
+    "root_return",
+    "action",
+    "after",
+    "before",
+    "order",
+    "n",
+    "k4"
+  ],
+  "prior_defect": "R06/source contract: old terminal readout had no forced-information purchase; no fabricated failing native run.",
+  "rtol": 5e-12,
+  "source_sha256": {
+    "COMPUTATIONAL_CONTRACT102.md": "3f5466a34a0e40ca517d6e2929affd57b117d6e544ff3aa9e93e157c08507572",
+    "DATA_AVAILABILITY102.json": "d76965f2651aea00c0a61728b6275140926d15696c925054418f67dd41ca3f7f",
+    "LABEL_CONTRACT102.json": "73fa550fb2a733ce683ad312b019190a32ab5f75f7245502df02f4eeb6c4ce39",
+    "NUMERICAL102.md": "a0b23c6b0ff22c470e564e24a0a7efa0811741d7ff1a331c56007ec613efb506",
+    "PAIRED_HISTORICAL_ROOTS102.jsonl": "6a709e3d19a4e45d47712e39d9f50aa3215380197778fa60610ca1e73ea8949a",
+    "THEORY102.md": "d4be6dd7e636bcbb533563faed66d7b88f5f6192b40ddc09ce14a9b10161d61d",
+    "neural100.py": "2fddaec3786caf86169387c899bd0ed0c1b1381864dc2010887d36e480ee3d22",
+    "pair102.py": "cf880e2827a80e9fd93cf199c127e13672b81b507adc9edd6693caa3b7f1ee6e",
+    "paths102.py": "ae83d87692c58efb24f6ea52fe5fe143dffe96a569cb8dbc1b4c6fbf06f135b8"
+  },
+  "status": "pass_scoped",
+  "theory_checks_sha256": "710091a4767557fc31fc2a22c416362e69ab01923561f6d265f2b74b0f2100a9"
+}

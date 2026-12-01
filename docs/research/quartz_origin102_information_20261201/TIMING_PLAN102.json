@@ -1,0 +1,1635 @@
+{
+  "arms": [
+    "B32",
+    "PAID_PRIOR",
+    "CAL_PRIOR",
+    "FIXED_ADD",
+    "FIXED_FULL",
+    "KG_ADD",
+    "KG_FULL"
+  ],
+  "bootstrap": "Average three repeats within each family/arm. Equal weight for 24 families; common normalized random.Random(bootstrap_seed).expovariate(1) draws for every paired metric/contrast. Report 2.5%, median, 97.5% linear quantiles.",
+  "bootstrap_seed": 2026120110281,
+  "code_sha256": "e7ae53141b684bf8e3610c597b56eed9dcfdaba600a772b38aa7faf4514d22de",
+  "contexts": [
+    {
+      "family": "[8,12,30,37]",
+      "family_sha256": "009644eb88d48494d93df4fcb826ebbc4b58d8b0d560d5ee78ee27ab12943c1a",
+      "history": [
+        40,
+        29,
+        12,
+        30
+      ],
+      "rank": 0,
+      "rounds": [
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "B32",
+            "PAID_PRIOR",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "KG_ADD",
+            "KG_FULL",
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "CAL_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "B32",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_ADD"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "B32",
+            "KG_FULL",
+            "KG_ADD",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[8,11,31,39]",
+      "family_sha256": "046e2916950f618ff9e87eaa96010d5d518a58703bb70eea2d6d42c01cb95052",
+      "history": [
+        23,
+        40,
+        19,
+        15,
+        10
+      ],
+      "rank": 1,
+      "rounds": [
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "KG_ADD",
+            "CAL_PRIOR",
+            "B32",
+            "KG_FULL",
+            "FIXED_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "KG_FULL",
+            "FIXED_ADD",
+            "B32",
+            "KG_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "FIXED_ADD",
+            "B32",
+            "KG_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "PAID_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "B32",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "KG_FULL"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[8,25,26,31]",
+      "family_sha256": "06405d73766902d40c2c1d997c6d8fd8258c0e35f726b787bf5f44c693a76ee0",
+      "history": [
+        26,
+        25,
+        31,
+        8,
+        0
+      ],
+      "rank": 2,
+      "rounds": [
+        {
+          "arms": [
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "KG_FULL",
+            "FIXED_FULL",
+            "B32",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "KG_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "KG_ADD",
+            "KG_FULL",
+            "PAID_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "B32",
+            "KG_ADD",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "KG_FULL",
+            "CAL_PRIOR"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[0,4,19,41]",
+      "family_sha256": "064830b923b6a23faddb48496c976dadd24ab3f2843ce59d3a9cbedc1e7dd8f6",
+      "history": [
+        34,
+        6,
+        39,
+        43,
+        10,
+        18,
+        48
+      ],
+      "rank": 3,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "KG_FULL",
+            "B32"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "B32",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_ADD",
+            "FIXED_FULL"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "FIXED_ADD",
+            "B32",
+            "PAID_PRIOR",
+            "KG_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_ADD",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "B32",
+            "KG_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[9,15,18,33]",
+      "family_sha256": "0bfab2198da431df2bfc47734c5d96298ddd4d4a3520cfeb3b03d616fab63340",
+      "history": [
+        33,
+        18,
+        9,
+        15,
+        10
+      ],
+      "rank": 4,
+      "rounds": [
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "B32",
+            "KG_FULL",
+            "FIXED_FULL",
+            "FIXED_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "B32",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "KG_ADD",
+            "FIXED_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "FIXED_FULL",
+            "KG_ADD"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "B32",
+            "FIXED_FULL",
+            "PAID_PRIOR"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[10,22,24,25]",
+      "family_sha256": "0cd7bebdc8cd2a0b8880ab4deaf851c05812f7b084a22a4c71d4f9a1dfa9bc57",
+      "history": [
+        24,
+        26,
+        10,
+        31,
+        0
+      ],
+      "rank": 5,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_ADD",
+            "B32",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "KG_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "KG_FULL",
+            "KG_ADD",
+            "FIXED_ADD",
+            "B32",
+            "CAL_PRIOR",
+            "PAID_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "B32",
+            "KG_ADD",
+            "FIXED_FULL",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "B32",
+            "KG_ADD",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[1,16,25,33]",
+      "family_sha256": "0eaf7a71a345429bd78b82b5640fdb488f54263e84691ea1fa2d7dc4420d4a13",
+      "history": [
+        9,
+        17,
+        41,
+        32,
+        10
+      ],
+      "rank": 6,
+      "rounds": [
+        {
+          "arms": [
+            "KG_FULL",
+            "B32",
+            "KG_ADD",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "FIXED_FULL"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "B32",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "FIXED_ADD",
+            "FIXED_FULL"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "FIXED_ADD",
+            "KG_FULL",
+            "FIXED_FULL",
+            "B32",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "KG_ADD"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_ADD",
+            "KG_ADD",
+            "PAID_PRIOR",
+            "B32",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "FIXED_FULL"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[1,8,11,46]",
+      "family_sha256": "139a5155285539c7e98cf3aff2d022e30423ac65b8ad8dd2ca9cf23a3fe1feeb",
+      "history": [
+        19,
+        41,
+        14,
+        40,
+        26
+      ],
+      "rank": 7,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_FULL",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "B32",
+            "KG_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "KG_FULL",
+            "B32",
+            "PAID_PRIOR",
+            "KG_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "FIXED_ADD",
+            "KG_ADD",
+            "B32",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "PAID_PRIOR",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "KG_ADD",
+            "FIXED_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[1,8,13,36]",
+      "family_sha256": "18dae908238f35b529a97db3670f21e798920db5e6af0e23412f5a73cd97d8d4",
+      "history": [
+        7,
+        12,
+        40,
+        5,
+        0,
+        41,
+        6,
+        8,
+        22
+      ],
+      "rank": 8,
+      "rounds": [
+        {
+          "arms": [
+            "B32",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "KG_ADD",
+            "FIXED_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "B32",
+            "CAL_PRIOR",
+            "KG_FULL",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "KG_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "KG_ADD",
+            "KG_FULL",
+            "B32"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[1,20,29,36]",
+      "family_sha256": "1c12dd5c3de7a4c7f10637f3b44122af7563f2999984b138b8841986c0141044",
+      "history": [
+        33,
+        40,
+        14,
+        5,
+        48
+      ],
+      "rank": 9,
+      "rounds": [
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_FULL",
+            "PAID_PRIOR",
+            "B32"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "B32",
+            "KG_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "PAID_PRIOR",
+            "B32",
+            "CAL_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "B32",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "FIXED_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[8,10,25,36]",
+      "family_sha256": "1df1f73ef9c2b200995d1332fb9e1031de688cd3226523e8e17cf50927a3224f",
+      "history": [
+        12,
+        22,
+        31,
+        8
+      ],
+      "rank": 10,
+      "rounds": [
+        {
+          "arms": [
+            "B32",
+            "FIXED_ADD",
+            "KG_ADD",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "KG_FULL"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "B32",
+            "KG_FULL",
+            "KG_ADD",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "FIXED_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "B32",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "KG_ADD",
+            "CAL_PRIOR",
+            "B32"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[8,9,33,37]",
+      "family_sha256": "1e57ceb2c13b026a95202630c78636a052ce6647e6725079872106f3f51e30a6",
+      "history": [
+        8,
+        19,
+        39,
+        15,
+        10
+      ],
+      "rank": 11,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "B32",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "KG_FULL"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_ADD",
+            "KG_ADD",
+            "FIXED_FULL",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "KG_ADD",
+            "CAL_PRIOR",
+            "KG_FULL"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[1,8,14,47]",
+      "family_sha256": "25cbd4ea7e6d64b8f799eba21af53b2e65803753025ea92c63a5a1d1830b830d",
+      "history": [
+        13,
+        35,
+        4,
+        12
+      ],
+      "rank": 12,
+      "rounds": [
+        {
+          "arms": [
+            "B32",
+            "KG_ADD",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "FIXED_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "B32",
+            "FIXED_ADD",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "KG_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "KG_ADD",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "PAID_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "B32",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "KG_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[0,3,26,30]",
+      "family_sha256": "2685ebf05c8f33018f6e882858b91d8ec40a4129aaf64afb73726b6a6442c0bf",
+      "history": [
+        0,
+        21,
+        38,
+        18,
+        1
+      ],
+      "rank": 13,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_ADD",
+            "KG_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "PAID_PRIOR",
+            "KG_FULL"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "B32",
+            "FIXED_FULL",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "PAID_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "B32",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "FIXED_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "B32",
+            "CAL_PRIOR",
+            "KG_FULL",
+            "KG_ADD",
+            "FIXED_FULL",
+            "PAID_PRIOR",
+            "FIXED_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[9,18,23,31]",
+      "family_sha256": "2ea66938597eb861993f84d3c65216ec2196ce74c32503ecca28875dece70e59",
+      "history": [
+        30,
+        17,
+        25,
+        39,
+        10
+      ],
+      "rank": 14,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "FIXED_ADD",
+            "KG_FULL",
+            "KG_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "KG_ADD",
+            "B32",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "KG_FULL",
+            "FIXED_FULL"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "B32",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "B32"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[8,10,29,30]",
+      "family_sha256": "2f79d820d8d78057933a07058097fdd4c0a52636023ad3a9a1ca318e10be5bdf",
+      "history": [
+        8,
+        11,
+        18,
+        22,
+        0
+      ],
+      "rank": 15,
+      "rounds": [
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "KG_FULL"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "B32",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "B32",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "KG_FULL",
+            "FIXED_ADD",
+            "KG_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[1,22,28,37]",
+      "family_sha256": "302ecc6f6c2eb3c263145652f40415ed67f35e97e88370a8b08582d325126ecf",
+      "history": [
+        1,
+        28,
+        22,
+        37,
+        0
+      ],
+      "rank": 16,
+      "rounds": [
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "B32",
+            "KG_FULL",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "PAID_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "B32",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "B32",
+            "KG_ADD",
+            "PAID_PRIOR",
+            "CAL_PRIOR"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[1,29,30,45]",
+      "family_sha256": "304dbb4f558cbe9da8d43f97168091a7f4307dd3953e77943819dea94d69a7d6",
+      "history": [
+        3,
+        16,
+        15,
+        43,
+        10
+      ],
+      "rank": 17,
+      "rounds": [
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_ADD",
+            "KG_FULL",
+            "FIXED_FULL",
+            "KG_ADD",
+            "CAL_PRIOR"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "KG_FULL",
+            "CAL_PRIOR",
+            "B32",
+            "FIXED_FULL",
+            "KG_ADD",
+            "FIXED_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_FULL",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "B32",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "KG_FULL"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[2,10,12,32]",
+      "family_sha256": "311030e2e5fb9d7ec409342139be4463c9ac5d1821f2addae8bb4e07fbe47db6",
+      "history": [
+        30,
+        4,
+        10,
+        8,
+        26,
+        18,
+        20
+      ],
+      "rank": 18,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_ADD",
+            "KG_ADD",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_FULL",
+            "KG_FULL"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "B32",
+            "CAL_PRIOR",
+            "KG_ADD",
+            "FIXED_ADD",
+            "PAID_PRIOR",
+            "KG_FULL"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "B32",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_ADD",
+            "KG_ADD",
+            "B32",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "FIXED_FULL",
+            "CAL_PRIOR"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    },
+    {
+      "family": "[1,2,17,36]",
+      "family_sha256": "33fd6a8ca79cb8163afee74e43e790634d455499eda3433043b0b5c368fb981e",
+      "history": [
+        12,
+        7,
+        23,
+        14
+      ],
+      "rank": 19,
+      "rounds": [
+        {
+          "arms": [
+            "B32",
+            "PAID_PRIOR",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "KG_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "B32",
+            "KG_FULL",
+            "FIXED_FULL",
+            "CAL_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "B32",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "KG_ADD"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_FULL",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "KG_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[1,4,10,41]",
+      "family_sha256": "369b4693910c677836fa776f5cf50d5ad7ed865ac4e27ec7872ed16eec3b3c97",
+      "history": [
+        4,
+        41,
+        1,
+        10
+      ],
+      "rank": 20,
+      "rounds": [
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "KG_ADD",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "KG_FULL",
+            "FIXED_FULL",
+            "B32"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "B32",
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "KG_FULL",
+            "KG_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_FULL",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_ADD",
+            "CAL_PRIOR"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_FULL",
+            "CAL_PRIOR"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[10,23,24,38]",
+      "family_sha256": "36d6ff38109a21be22ff8835e3bd466fab2d850d8da185f3064259b9ead675bb",
+      "history": [
+        25,
+        10,
+        38,
+        24
+      ],
+      "rank": 21,
+      "rounds": [
+        {
+          "arms": [
+            "KG_ADD",
+            "PAID_PRIOR",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "B32",
+            "FIXED_ADD"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "KG_FULL",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "B32",
+            "FIXED_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "B32",
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "KG_ADD",
+            "FIXED_ADD",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "CAL_PRIOR",
+            "FIXED_FULL",
+            "KG_FULL",
+            "B32",
+            "KG_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[10,16,17,18]",
+      "family_sha256": "3849ce16e9c2542889e77c36120db8ed0f018aaac9eb005a23c796e005b2d8c1",
+      "history": [
+        17,
+        18,
+        16,
+        10
+      ],
+      "rank": 22,
+      "rounds": [
+        {
+          "arms": [
+            "B32",
+            "FIXED_FULL",
+            "KG_FULL",
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "KG_ADD",
+            "PAID_PRIOR"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "B32",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "KG_FULL",
+            "KG_ADD"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "CAL_PRIOR",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "CAL_PRIOR",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "KG_FULL",
+            "B32",
+            "KG_ADD"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 41
+    },
+    {
+      "family": "[8,16,17,18]",
+      "family_sha256": "3944678380e2f344651128f4797e2e7591b94acdf64330d489ac160afa96c526",
+      "history": [
+        25,
+        12,
+        18,
+        32,
+        39
+      ],
+      "rank": 23,
+      "rounds": [
+        {
+          "arms": [
+            "FIXED_FULL",
+            "FIXED_ADD",
+            "KG_FULL",
+            "B32",
+            "KG_ADD",
+            "CAL_PRIOR",
+            "PAID_PRIOR"
+          ],
+          "rep": -1
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "PAID_PRIOR",
+            "B32",
+            "CAL_PRIOR",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "KG_FULL"
+          ],
+          "rep": 0
+        },
+        {
+          "arms": [
+            "KG_ADD",
+            "CAL_PRIOR",
+            "B32",
+            "PAID_PRIOR",
+            "FIXED_ADD",
+            "FIXED_FULL",
+            "KG_FULL"
+          ],
+          "rep": 1
+        },
+        {
+          "arms": [
+            "FIXED_FULL",
+            "KG_ADD",
+            "FIXED_ADD",
+            "KG_FULL",
+            "PAID_PRIOR",
+            "CAL_PRIOR",
+            "B32"
+          ],
+          "rep": 2
+        }
+      ],
+      "seed": 101
+    }
+  ],
+  "contrasts": [
+    [
+      "PAID_PRIOR",
+      "B32"
+    ],
+    [
+      "CAL_PRIOR",
+      "B32"
+    ],
+    [
+      "FIXED_ADD",
+      "B32"
+    ],
+    [
+      "FIXED_FULL",
+      "B32"
+    ],
+    [
+      "KG_ADD",
+      "B32"
+    ],
+    [
+      "KG_FULL",
+      "B32"
+    ],
+    [
+      "CAL_PRIOR",
+      "PAID_PRIOR"
+    ],
+    [
+      "FIXED_ADD",
+      "PAID_PRIOR"
+    ],
+    [
+      "FIXED_FULL",
+      "PAID_PRIOR"
+    ],
+    [
+      "KG_ADD",
+      "PAID_PRIOR"
+    ],
+    [
+      "KG_FULL",
+      "PAID_PRIOR"
+    ],
+    [
+      "FIXED_ADD",
+      "CAL_PRIOR"
+    ],
+    [
+      "FIXED_FULL",
+      "CAL_PRIOR"
+    ],
+    [
+      "KG_ADD",
+      "CAL_PRIOR"
+    ],
+    [
+      "KG_FULL",
+      "CAL_PRIOR"
+    ],
+    [
+      "FIXED_FULL",
+      "FIXED_ADD"
+    ],
+    [
+      "KG_FULL",
+      "KG_ADD"
+    ],
+    [
+      "KG_ADD",
+      "FIXED_ADD"
+    ],
+    [
+      "KG_FULL",
+      "FIXED_FULL"
+    ]
+  ],
+  "cpu": "Python process CPU plus resident native process CPU around common nn_move boundary, including NN callbacks; wall uses monotonic performance clock. Setup and first queries excluded from repeat summaries.",
+  "draws": 8192,
+  "first_query": "rep=-1: one first query per context and arm; separate from measured repetitions 0..2. First-in-process and first-in-process-arm also marked.",
+  "historical": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/theory/PAIRED_HISTORICAL_ROOTS102.jsonl",
+    "sha256": "6a709e3d19a4e45d47712e39d9f50aa3215380197778fa60610ca1e73ea8949a"
+  },
+  "independent_strength_observations": 0,
+  "measured_queries": 504,
+  "measured_repetitions": 3,
+  "metrics": [
+    "calls",
+    "visits",
+    "cpu_ns",
+    "wall_ns",
+    "wire_read_bytes",
+    "wire_write_bytes",
+    "wire_bytes"
+  ],
+  "order": "Checkpoint ascending, then family rank ascending. The four round orders for each family are allocated by SHA rank with random.Random(order_seed).shuffle.",
+  "order_seed": 2026120110281,
+  "prospective_games": 0,
+  "raw_queries": 672,
+  "schema": "origin102-historical-timing-v1",
+  "scope": "Historical matched root calls through the frozen nn_arena102.nn_move audited production path, real checkpoint evaluator. One synchronous worker, after all arenas. Workload-specific cost only.",
+  "selection": "First 24 distinct UTF-8 family strings by SHA-256 then string; lexicographically minimum (integer seed, integer history tuple) for each family. Uses no model or outcome.",
+  "validation": "Validate complete NN freeze and launch identity before measurements. Retain compact receipt signatures and require repeat identity per family/arm. Record startup costs separately.",
+  "wire": "Native JSON-line request plus response bytes, including NN callback IPC; summed and separate direction counters."
+}

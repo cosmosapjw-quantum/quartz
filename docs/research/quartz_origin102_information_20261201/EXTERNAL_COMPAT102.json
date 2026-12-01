@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "invalid": "bad",
+      "message": "invalid resident100 request"
+    },
+    {
+      "invalid": 3,
+      "message": "invalid type: integer `3`, expected a string at line 1 column 292"
+    },
+    {
+      "invalid": true,
+      "message": "invalid type: boolean `true`, expected a string at line 1 column 295"
+    },
+    {
+      "invalid": {},
+      "message": "invalid type: map, expected a string at line 1 column 291"
+    },
+    {
+      "arm": "B128",
+      "calls": 126,
+      "move": 125,
+      "root": 0
+    },
+    {
+      "arm": "B128",
+      "calls": 126,
+      "move": 110,
+      "root": 1
+    },
+    {
+      "arm": "D100",
+      "calls": 58,
+      "move": 140,
+      "root": 0
+    },
+    {
+      "arm": "D100",
+      "calls": 60,
+      "move": 110,
+      "root": 1
+    },
+    {
+      "arm": "H50",
+      "calls": 58,
+      "move": 140,
+      "root": 0
+    },
+    {
+      "arm": "H50",
+      "calls": 60,
+      "move": 110,
+      "root": 1
+    }
+  ],
+  "first_query_calls": 0,
+  "first_query_proof": "BLOCK",
+  "first_query_visits": 0,
+  "legacy_sha256": "0b06a7d82023bf85da736d892d571bf57bd6e786cc88c3ac9686dee8bb7209d9",
+  "new_sha256": "bb7f43b4fb9fbd46831bdc54f507bd0df920dec62d9ea0c648cbc42b3a20c340",
+  "status": "PASS"
+}

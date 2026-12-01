@@ -1,0 +1,67 @@
+{
+  "binaries": {
+    "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/mcts_native102": "bb7f43b4fb9fbd46831bdc54f507bd0df920dec62d9ea0c648cbc42b3a20c340",
+    "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/quartz_multigame_resident102": "89dd3ba10ad2941f4563267a4dcb551448e7e469a8df51820756becd3cd59332"
+  },
+  "cargo_lock": "4368560c374c1272000fdd17a48fbe8449c6e471c848698b088d0b6092b2bb36",
+  "checks": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "-j1",
+        "--bin",
+        "mcts_demo",
+        "information102",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/RUST_information102102.log",
+      "seconds": 56.53433418273926,
+      "sha256": "7f4be5118fff9fb9b4fa47335296c534e8218c785a6f9243b5b2eca50e447f28"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "-j1",
+        "--bin",
+        "quartz_multigame_decomp",
+        "interleaved102_machine_endpoints",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/RUST_interleaved102_machine_endpoints102.log",
+      "seconds": 31.309200286865234,
+      "sha256": "3bacbdc86fc4f0aaf15670b7a474c72037e7d5c1077f125b73151b439b9df31e"
+    }
+  ],
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "-j1",
+    "--bin",
+    "mcts_demo",
+    "--bin",
+    "quartz_multigame_decomp"
+  ],
+  "exit_code": 0,
+  "log_sha256": "0a4cf9856f3e774c6d71067f9dcb8b8130907bf47f3fec6055dfd1e30da78e9a",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "seconds": 92.56374144554138,
+  "source": {
+    "src/bin/quartz_multigame_decomp.rs": "8ceea64fd413662186b958f09cb38f0b6da40302ccf77b44eac2ccbc1deb78ca",
+    "src/mcts/four_axis.rs": "e0e05a81ef52df59179daa8dd4ec73fb0af1c7d3a2f5821312e14304e848f6b1",
+    "src/mcts_server/info102.rs": "f5c6dbfe4cf8d020a7fc268bce9d0b7d6dd5d3c4727f894dfd0da785982490d6",
+    "src/mcts_server/k47_nn.rs": "727ad28cc78de367a9bb555e293fc543fcdf6cfa76244e2ee0cba5fd62656fe8",
+    "src/mcts_server/rapfi_k36.rs": "c58fbc4ae8ccd1039c74b026adc34eabe2481af66bd76195218034a532a939bc"
+  }
+}

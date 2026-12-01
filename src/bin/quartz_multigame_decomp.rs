@@ -70,10 +70,11 @@ struct Resident100Req {
     #[serde(default="resident_mask100")]mask:u8,
     #[serde(default)]cell_deltas:Option<[f64;4]>,
     #[serde(default)]guard_delta:Option<f64>,
+    #[serde(default)]completion102:Option<String>,
 }
 fn resident_mask100()->u8{15}
 impl Resident100Req {
-    fn valid(&self)->bool{self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x))&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
+    fn valid(&self)->bool{matches!(self.completion102.as_deref(),None|Some("early"|"full"))&&self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x))&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
 }
 #[derive(Deserialize)]
 struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>}
@@ -142,7 +143,7 @@ fn search(q:Req)->Value{
    if let Some(c)=rival{
      let mut vals=Vec::new();let mut children=Vec::new();
      if let Some(z)=&q.resident100{
-         resident100=e.resident_pair101(b,c,z.delta,z.guard_delta,z.guard,z.audit,[[-1.,1.];2],false);
+         resident100=e.resident_pair102(b,c,z.delta,z.guard_delta,z.guard,z.audit,[[-1.,1.];2],false,z.completion102.as_deref());
          a=resident100["chosen"].as_u64().unwrap() as usize;extra=resident100["extra"].as_u64().unwrap();
      }else if matches!(mode,"inc"|"pool"|"guard"|"broad"){
          let k=match mode{"inc"=>1,"pool"=>2,"guard"=>3,_=>4};

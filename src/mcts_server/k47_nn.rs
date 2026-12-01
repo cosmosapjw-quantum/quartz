@@ -16,6 +16,8 @@ mod geom89;
 mod options96;
 #[path="readout101.rs"]
 mod readout101;
+#[path="info102.rs"]
+mod info102;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,#[serde(default)]trace:bool,#[serde(default)]atlas:bool,#[serde(default)]mask:Option<u8>,#[serde(default)]cache:bool,#[serde(default)]table:Option<[u8;4]>,#[serde(default)]voc:Option<Voc56>,#[serde(default)]early:Option<Early57>,#[serde(default)]stop60:Option<[bool;16]>,#[serde(default)]extend61:Option<[bool;5]>,#[serde(default)]table63:Option<[u8;6]>,#[serde(default)]table64:Option<[u8;6]>,#[serde(default)]history_encoding:bool}
@@ -796,7 +798,7 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>,#[serde(default)]seq93_id:Option<u8>,#[serde(default)]options96_id:Option<u8>,#[serde(default)]options96_audit:bool,#[serde(default)]readout101_id:Option<u8>,#[serde(default)]readout101_audit:bool,#[serde(default)]readout101_full_variance:bool,#[serde(default)]readout101_reference:bool}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>,#[serde(default)]seq93_id:Option<u8>,#[serde(default)]options96_id:Option<u8>,#[serde(default)]options96_audit:bool,#[serde(default)]readout101_id:Option<u8>,#[serde(default)]readout101_audit:bool,#[serde(default)]readout101_full_variance:bool,#[serde(default)]readout101_reference:bool,#[serde(default,deserialize_with="info102::present")]information102:Option<info102::Request>}
 #[derive(Deserialize,Clone,Copy)]#[serde(deny_unknown_fields)]
 struct Seq92Req{teacher:bool,retention:bool,buy:[[f64;20];3],retain:[[f64;20];3]}
 // Process-local immutable slots in the single server command thread. No hot-loop JSON coefficient parsing.
@@ -825,6 +827,7 @@ struct Origin70Choice{cmd:String,op:u8}
 struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16,#[serde(default)]target84:Option<u16>,#[serde(default)]trace85:bool,#[serde(default)]pair86:Option<[u16;2]>}
 fn origin65_inner(line:&str)->Result<Value,String>{
     let mut q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
+    if let Some(request)=&q.information102{request.validate(&q)?;}
     let registered93=q.seq93_id.is_some();
     if let Some(id)=q.seq93_id{
         if q.seq92.is_some(){return Err("seq93 dynamic/registered conflict".into())}
@@ -869,7 +872,14 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         if !safe.iter().any(|&x|x){safe.fill(true)}
         let mut steps=Vec::with_capacity(q.cap as usize);let mut terminal=0;let mut paths:Vec<Vec<u16>>=vec![];
         let mut stop87=None;
-        if q.prefix87{
+        if let Some(request)=&q.information102{
+            let result=info102::run(&q,request,&mut root,&safe,bd,&mut ev)?;
+            stop87=Some(result.chosen);
+            steps=result.steps;
+            terminal=result.terminal;
+            out["cap"]=json!(steps.len());
+            out["information102"]=result.receipt;
+        }else if q.prefix87{
             let mask=root.edges.as_ref().unwrap().iter().zip(&safe).filter(|(_,ok)|**ok).fold(0u64,|v,(e,_)|v|1u64<<e.m);
             let(own,opp)=if p==1{(a,bb)}else{(bb,a)};let g=geometry7::geometry(own,opp,mask);
             let mut trace87=Vec::new();let mut chosen87=None;let mut decisions89=Vec::new();let mut rescued91=false;let mut teacher_trace91=Vec::new();let mut seq_active92=false;let mut seq_prev92:Option<u16>=None;let mut seq_trace92=Vec::new();let mut state96=options96::State::default();let mut trace96=Vec::new();
