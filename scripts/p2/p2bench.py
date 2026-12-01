@@ -190,6 +190,7 @@ class Side:
         self.client = cs._new_search_client(path, self.cfg, device, str(ROOT / "target/release/mcts_demo"))
         self.rows = 0
         self.batches = 0
+        self.restarts = 0
 
         def hook(_m, x):
             self.rows += int(x[0].shape[0])
@@ -199,11 +200,24 @@ class Side:
         self.proc = psutil.Process(self.client.proc.pid)
 
     def server_cpu(self):
-        t = self.proc.cpu_times()
-        return t.user + t.system
+        # NNSearchClient restarts the Rust server after a stalled search
+        # (QUARTZ_SEARCH_STALL_TIMEOUT_S); follow the new pid and record it.
+        import psutil
+
+        try:
+            if self.client.proc is not None and self.proc.pid != self.client.proc.pid:
+                self.proc = psutil.Process(self.client.proc.pid)
+                self.restarts += 1
+            t = self.proc.cpu_times()
+            return t.user + t.system
+        except psutil.NoSuchProcess:
+            self.restarts += 1
+            if self.client.proc is not None:
+                self.proc = psutil.Process(self.client.proc.pid)
+            return 0.0
 
     def move(self, board, player):
-        r0, b0 = self.rows, self.batches
+        r0, b0, k0 = self.rows, self.batches, self.restarts
         s0 = self.server_cpu()
         p0 = time.process_time()
         t0 = time.perf_counter()
@@ -222,6 +236,10 @@ class Side:
             "srv_cpu_ms": round((self.server_cpu() - s0) * 1e3, 3),
             "py_cpu_ms": round((time.process_time() - p0) * 1e3, 3),
         }
+        if self.restarts != k0 or wall > 60.0:
+            # Censoring record: the search stalled and the server was restarted
+            # (rows include the abandoned attempt; ec covers the retry only).
+            rec["server_restart"] = True
         meta = rb.get("meta") or res.get("meta")
         if meta:
             rec["meta"] = meta
