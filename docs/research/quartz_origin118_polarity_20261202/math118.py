@@ -14,7 +14,7 @@ def solve_goal(a,b,goal,n=7,k=4,depth=3,cap=64):
   if v is None:v=dec(a,b,n,k,49)[0]
   return v,True
  def expand(a,b,g,d):
-  if not d:return False
+  if not d or ct["queries"]>=cap:return False
   e=full^(a|b)
   opp=0;own=0;twos=[];threes=[]
   for w in W:

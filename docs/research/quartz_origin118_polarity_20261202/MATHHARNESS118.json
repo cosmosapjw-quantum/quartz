@@ -28628,13 +28628,233 @@
     }
   ],
   "seq118_proposal": {
-    "evidence_ids": [],
+    "dev": {
+      "best_fixed": "V",
+      "counts": {
+        "forced_visits": 0,
+        "proof_branches": 175,
+        "proof_certificates": 34,
+        "proof_losses": 8,
+        "proof_queries": 8615,
+        "proof_wins": 26,
+        "root_requests": 120,
+        "root_rows": 625,
+        "tail_moves": 373,
+        "tail_rows": 1732,
+        "tails": 56
+      },
+      "headroom": 0.016021728515625,
+      "means": {
+        "B": {
+          "U": 0.5161031087239584,
+          "U_zero_proof_price": 0.5406901041666666,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": 0.4166666666666667
+          },
+          "by_opp": {
+            "OPP": 0.728668212890625,
+            "TAIL": 0.3035380045572917
+          },
+          "forced_skips": 0,
+          "proof_certificates": 9,
+          "proof_losses": 0,
+          "proof_ms": 1.048011,
+          "proof_wins": 9,
+          "queries": 2417,
+          "root_cpu": 463.624,
+          "root_rows": 125,
+          "root_visits": 384,
+          "window_work": 434720
+        },
+        "P": {
+          "U": 0.3738606770833333,
+          "U_zero_proof_price": 0.3738606770833333,
+          "Y": {
+            "OPP": 0.6666666666666666,
+            "TAIL": 0.25
+          },
+          "by_opp": {
+            "OPP": 0.5862630208333334,
+            "TAIL": 0.16145833333333334
+          },
+          "forced_skips": 0,
+          "proof_certificates": 0,
+          "proof_losses": 0,
+          "proof_ms": 0,
+          "proof_wins": 0,
+          "queries": 0,
+          "root_cpu": 477.447,
+          "root_rows": 125,
+          "root_visits": 384,
+          "window_work": 0
+        },
+        "R": {
+          "U": 0.5178934733072916,
+          "U_zero_proof_price": 0.5406901041666666,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": 0.4166666666666667
+          },
+          "by_opp": {
+            "OPP": 0.7304585774739584,
+            "TAIL": 0.305328369140625
+          },
+          "forced_skips": 1660,
+          "proof_certificates": 6,
+          "proof_losses": 6,
+          "proof_ms": 0.583487,
+          "proof_wins": 0,
+          "queries": 2241,
+          "root_cpu": 479.31,
+          "root_rows": 125,
+          "root_visits": 384,
+          "window_work": 70796
+        },
+        "V": {
+          "U": 0.5649312337239584,
+          "U_zero_proof_price": 0.58251953125,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": 0.5
+          },
+          "by_opp": {
+            "OPP": 0.7366434733072916,
+            "TAIL": 0.393218994140625
+          },
+          "forced_skips": 1777,
+          "proof_certificates": 13,
+          "proof_losses": 0,
+          "proof_ms": 0.438707,
+          "proof_wins": 13,
+          "queries": 1729,
+          "root_cpu": 466.844,
+          "root_rows": 125,
+          "root_visits": 384,
+          "window_work": 54651
+        },
+        "X": {
+          "U": 0.5588785807291666,
+          "U_zero_proof_price": 0.58154296875,
+          "Y": {
+            "OPP": 0.8333333333333334,
+            "TAIL": 0.5
+          },
+          "by_opp": {
+            "OPP": 0.7305908203125,
+            "TAIL": 0.3871663411458333
+          },
+          "forced_skips": 1812,
+          "proof_certificates": 6,
+          "proof_losses": 2,
+          "proof_ms": 0.56148,
+          "proof_wins": 4,
+          "queries": 2228,
+          "root_cpu": 462.599,
+          "root_rows": 125,
+          "root_visits": 384,
+          "window_work": 70211
+        }
+      },
+      "oracle": 0.5809529622395834,
+      "pairs": {
+        "B__P": {
+          "ci": [
+            -0.02587890625,
+            0.3102823893229167
+          ],
+          "headroom": 0.022491455078125,
+          "mean": 0.142242431640625,
+          "negative": 22,
+          "positive": 2,
+          "same": 22,
+          "zero_proof_price": 0.16682942708333334
+        },
+        "R__B": {
+          "ci": [
+            -0.0007527669270833334,
+            0.00433349609375
+          ],
+          "headroom": 0.0033162434895833335,
+          "mean": 0.0017903645833333333,
+          "negative": 7,
+          "positive": 9,
+          "same": 24,
+          "zero_proof_price": 0.0
+        },
+        "R__P": {
+          "ci": [
+            -0.024241129557291668,
+            0.3122762044270833
+          ],
+          "headroom": 0.021962483723958332,
+          "mean": 0.14403279622395834,
+          "negative": 22,
+          "positive": 2,
+          "same": 22,
+          "zero_proof_price": 0.16682942708333334
+        },
+        "V__B": {
+          "ci": [
+            0.006072998046875,
+            0.132049560546875
+          ],
+          "headroom": 0.0,
+          "mean": 0.048828125,
+          "negative": 0,
+          "positive": 12,
+          "same": 23,
+          "zero_proof_price": 0.041829427083333336
+        },
+        "V__P": {
+          "ci": [
+            0.021708170572916668,
+            0.3607889811197917
+          ],
+          "headroom": 0.016011555989583332,
+          "mean": 0.191070556640625,
+          "negative": 21,
+          "positive": 3,
+          "same": 21,
+          "zero_proof_price": 0.20865885416666666
+        },
+        "X__B": {
+          "ci": [
+            -0.0016988118489583333,
+            0.12724812825520834
+          ],
+          "headroom": 0.00372314453125,
+          "mean": 0.042775472005208336,
+          "negative": 8,
+          "positive": 9,
+          "same": 22,
+          "zero_proof_price": 0.040852864583333336
+        },
+        "X__P": {
+          "ci": [
+            0.01593017578125,
+            0.3541768391927083
+          ],
+          "headroom": 0.022074381510416668,
+          "mean": 0.18501790364583334,
+          "negative": 21,
+          "positive": 3,
+          "same": 20,
+          "zero_proof_price": 0.20768229166666666
+        }
+      },
+      "scope": "two fixed tail opponents averaged per root, stratified conditional pilot, no independent opponent-sample counting",
+      "source_sha": "ced115ed043443de7f5fbbfffab8836e49ba46a43669c062c48d18b32a77259f"
+    },
+    "evidence_ids": [
+      "118:dev:ced115ed043443de7f5fbbfffab8836e49ba46a43669c062c48d18b32a77259f"
+    ],
     "masses": {
       "B": 8.971644140953744,
       "P": 4.002739454038627,
-      "R": 6.343910410460951,
-      "V": 8.971644140953744,
-      "X": 7.76967173977976
+      "R": 6.429669239186158,
+      "V": 12.939438429225072,
+      "X": 10.708565726459316
     },
     "raw_prior": {
       "B": 80.49039859190965,
@@ -28643,7 +28863,26 @@
       "V": 80.49039859190965,
       "X": 60.36779894393224
     },
-    "scope": "tempered per-operator proposal mass, old exact-readout and failed adaptive evidence retained"
+    "scope": "tempered per-operator proposal mass, old exact-readout and failed adaptive evidence retained",
+    "updates": [
+      {
+        "evidence": "118:dev:ced115ed043443de7f5fbbfffab8836e49ba46a43669c062c48d18b32a77259f",
+        "families": 24,
+        "prior": {
+          "B": 8.971644140953744,
+          "P": 4.002739454038627,
+          "R": 6.343910410460951,
+          "V": 8.971644140953744,
+          "X": 7.76967173977976
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "R": 0.0017903645833333333,
+          "V": 0.048828125,
+          "X": 0.042775472005208336
+        }
+      }
+    ]
   },
   "seq118_stage_history": [
     {
@@ -28840,6 +29079,21 @@
       "note": "Integrate native polarity-targeted local proof and existing overlay",
       "prior_sha": "0cb389a38182e04bd87dde8620a971ba062b4e7dd92c1adfd606db8b73debff8",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "118:dev:ced115ed043443de7f5fbbfffab8836e49ba46a43669c062c48d18b32a77259f"
+      ],
+      "masses": {
+        "B": 8.971644140953744,
+        "P": 4.002739454038627,
+        "R": 6.429669239186158,
+        "V": 12.939438429225072,
+        "X": 10.708565726459316
+      },
+      "note": "Repair reference work accounting and execute paired development",
+      "prior_sha": "a2513433491adc34a3217ba9f6d7e14c3c7aef49895123ca808469fcdd5bfcfa",
+      "stage": "C06"
     }
   ]
 }
