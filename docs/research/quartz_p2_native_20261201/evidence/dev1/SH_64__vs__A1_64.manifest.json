@@ -1,0 +1,32 @@
+{
+ "x": "SH@64",
+ "y": "A1@64",
+ "models": [
+  "41",
+  "101",
+  "211"
+ ],
+ "split": "dev",
+ "n_openings": 106,
+ "first": "O2_00_01",
+ "argv": [
+  "scripts/p2/p2bench.py",
+  "--x",
+  "SH@64",
+  "--y",
+  "A1@64",
+  "--models",
+  "41,101,211",
+  "--split",
+  "dev",
+  "--workers",
+  "8",
+  "--block",
+  "6",
+  "--out",
+  "results_p2/dev1/SH_64__vs__A1_64.jsonl"
+ ],
+ "started": "2026-12-01T20:58:29+0900",
+ "nn_cache_disabled": "1",
+ "binary_sha256": "d8d88bf83041c882b6e2995265de63e8ed7dedfae1e1d67f4bc5f91745628056"
+}

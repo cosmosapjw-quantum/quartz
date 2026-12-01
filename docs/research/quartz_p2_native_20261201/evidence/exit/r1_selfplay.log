@@ -1,0 +1,75 @@
+[   24.4s] games=16
+[   26.2s] games=32
+[   31.4s] games=48
+[   31.8s] games=64
+[   52.4s] games=80
+[   54.8s] games=96
+[   59.9s] games=112
+[   62.6s] games=128
+[   80.5s] games=144
+[   85.3s] games=160
+[   91.1s] games=176
+[  106.5s] games=192
+[  113.5s] games=208
+[  121.0s] games=224
+[  137.1s] games=240
+[  138.3s] games=256
+[  147.7s] games=272
+[  152.5s] games=288
+[  161.1s] games=304
+[  163.4s] games=320
+[  166.9s] games=336
+[  179.1s] games=352
+[  185.7s] games=368
+[  187.2s] games=384
+search_move timed out on attempt 1/2 for gomoku7; restarting Rust server
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/cosmosapjw/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/scripts/p2/p2bench.py", line 285, in run_block
+    x_score, moves = play(sides, opening, x_black)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/scripts/p2/p2bench.py", line 251, in play
+    rec = sides[side].move(board, player)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/scripts/p2/p2bench.py", line 222, in move
+    "srv_cpu_ms": round((self.server_cpu() - s0) * 1e3, 3),
+                         ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/scripts/p2/p2bench.py", line 202, in server_cpu
+    t = self.proc.cpu_times()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/lib/python3.12/site-packages/psutil/_common.py", line 377, in wrapper
+    raise err from None
+  File "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/lib/python3.12/site-packages/psutil/_common.py", line 375, in wrapper
+    return fun(self)
+           ^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/lib/python3.12/site-packages/psutil/__init__.py", line 1127, in cpu_times
+    return self._proc.cpu_times()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/lib/python3.12/site-packages/psutil/_pslinux.py", line 1593, in wrapper
+    return fun(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/lib/python3.12/site-packages/psutil/_pslinux.py", line 1829, in cpu_times
+    values = self._parse_stat_file()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/lib/python3.12/site-packages/psutil/_pslinux.py", line 1605, in wrapper
+    raise NoSuchProcess(pid, name) from err
+psutil.NoSuchProcess: process no longer exists (pid=815282)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/scripts/p2/p2bench.py", line 388, in <module>
+    main()
+  File "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/scripts/p2/p2bench.py", line 379, in main
+    for rows in pool.imap_unordered(run_block, blocks):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+psutil.NoSuchProcess: process no longer exists (pid=815282)
+/home/cosmosapjw/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 18 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

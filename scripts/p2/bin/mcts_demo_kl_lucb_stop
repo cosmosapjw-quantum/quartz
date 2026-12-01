@@ -1,6 +1,19 @@
 #!/bin/sh
 # P2 comparator: Rust server with the halt-only kl_lucb_stop SearchPolicy attached via the
 # engine hook QUARTZ_SEARCH_POLICY (see scripts/p2/p2bench_ext.py).
+# The engine prints one "[bqpp] attached SearchPolicy" line per search on
+# stderr, which the Python client never drains; server stderr therefore goes
+# to a log file (it is the attachment receipt), otherwise the 64 KiB pipe
+# fills and the server blocks (observed in the first KGS attempt).
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+mkdir -p "$ROOT/results_p2/ext"
 QUARTZ_SEARCH_POLICY=kl_lucb_stop
 export QUARTZ_SEARCH_POLICY
-exec "${P2_RUST_BINARY_REAL:?P2_RUST_BINARY_REAL not set}" "$@"
+# Size the policy for the request cap (p2bench_ext sets P2_POLICY_MIN_TOTAL to
+# clamp(iters/4, 20, 200), the value default_for_budget(iters) would use).
+if [ -n "${P2_POLICY_MIN_TOTAL:-}" ]; then
+  QUARTZ_KL_MIN_TOTAL=$P2_POLICY_MIN_TOTAL
+  QUARTZ_KG_MIN_TOTAL=$P2_POLICY_MIN_TOTAL
+  export QUARTZ_KL_MIN_TOTAL QUARTZ_KG_MIN_TOTAL
+fi
+exec "${P2_RUST_BINARY_REAL:?P2_RUST_BINARY_REAL not set}" "$@" 2>>"$ROOT/results_p2/ext/server_stderr_kl_lucb_stop.log"

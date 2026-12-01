@@ -1,0 +1,38 @@
+{
+ "x": "SH_t1@64",
+ "y": "SH_t1@64",
+ "models": [
+  "101"
+ ],
+ "split": "dev",
+ "n_openings": 40,
+ "first": "O2_00_01",
+ "argv": [
+  "scripts/p2/p2bench.py",
+  "--x",
+  "SH_t1@64",
+  "--y",
+  "SH_t1@64",
+  "--models",
+  "101",
+  "--split",
+  "dev",
+  "--limit",
+  "40",
+  "--workers",
+  "2",
+  "--block",
+  "5",
+  "--out",
+  "results_p2/exact/A1t1_vs_A1t1_run2.jsonl"
+ ],
+ "started": "2026-12-01T21:21:08+0900",
+ "nn_cache_disabled": "1",
+ "models_resolved": {
+  "101": {
+   "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
+   "sha256": "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211"
+  }
+ },
+ "binary_sha256": "d8d88bf83041c882b6e2995265de63e8ed7dedfae1e1d67f4bc5f91745628056"
+}

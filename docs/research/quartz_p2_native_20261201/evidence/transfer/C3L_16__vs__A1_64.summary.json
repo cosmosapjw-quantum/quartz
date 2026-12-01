@@ -1,0 +1,66 @@
+{
+ "C3L@16 vs A1@64": {
+  "games": 630,
+  "openings": 315,
+  "models": [
+   "X1"
+  ],
+  "x_manifest": [
+   "b315264a89300eb8"
+  ],
+  "y_manifest": [
+   "d7963b7859d8d84a"
+  ],
+  "score_x": 0.4365079365079365,
+  "score_x_ci95": [
+   0.40634920634920635,
+   0.46825396825396826
+  ],
+  "score_x_lb95_one_sided": 0.4095238095238095,
+  "ni_margin": 0.05,
+  "noninferior_vs_y": false,
+  "X_ec_per_move": 11.748784440842787,
+  "Y_ec_per_move": 54.438197767145134,
+  "X_rows_per_move": 11.748784440842787,
+  "Y_rows_per_move": 54.438197767145134,
+  "X_wall_ms_per_move": 55.69744935170178,
+  "Y_wall_ms_per_move": 155.48246291866027,
+  "X_srv_cpu_ms_per_move": 6.260129659643436,
+  "Y_srv_cpu_ms_per_move": 19.657097288676237,
+  "X_py_cpu_ms_per_move": 24.499532820097244,
+  "Y_py_cpu_ms_per_move": 85.84017384370016,
+  "ratio_ec": 0.21581876187557192,
+  "ratio_ec_ci95": [
+   0.21072824639022042,
+   0.22097247265890144
+  ],
+  "ratio_rows": 0.21581876187557192,
+  "ratio_rows_ci95": [
+   0.21072824639022042,
+   0.22097247265890144
+  ],
+  "ratio_wall_ms": 0.3582233539794103,
+  "ratio_wall_ms_ci95": [
+   0.35040098672214853,
+   0.36606024647095914
+  ],
+  "ratio_ec_ub95_one_sided": 0.22009250016032572,
+  "x_wld": {
+   "loss": 355,
+   "win": 275
+  },
+  "x_stop_reasons": {
+   "BudgetExhausted": 1450,
+   "MetaCert(lost)": 355,
+   "MetaCert(win)": 275,
+   "MetaCert(win3)": 270,
+   "MetaCert(block)": 111,
+   "Unknown": 7
+  },
+  "shadow": {
+   "searched_moves": 2468,
+   "searched_ec": 28996
+  },
+  "shadow_exact_lock_visit_saving_frac": 0.003883847549909256
+ }
+}

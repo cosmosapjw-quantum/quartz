@@ -1,0 +1,32 @@
+{
+ "x": "SH@64",
+ "y": "A1@64",
+ "models": [
+  "101"
+ ],
+ "split": "dev",
+ "n_openings": 4,
+ "first": "O2_00_01",
+ "argv": [
+  "scripts/p2/p2bench.py",
+  "--x",
+  "SH@64",
+  "--y",
+  "A1@64",
+  "--models",
+  "101",
+  "--split",
+  "dev",
+  "--limit",
+  "4",
+  "--workers",
+  "2",
+  "--block",
+  "2",
+  "--out",
+  "results_p2/smoke_sh_a1.jsonl"
+ ],
+ "started": "2026-12-01T20:56:09+0900",
+ "nn_cache_disabled": "1",
+ "binary_sha256": "6402ae7084021ac809e999955cf0d2a6359daa06b167eadba4aa8d3b67efdc58"
+}

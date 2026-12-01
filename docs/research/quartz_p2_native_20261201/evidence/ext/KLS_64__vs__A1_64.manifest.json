@@ -1,0 +1,47 @@
+{
+ "x": "KLS@64",
+ "y": "A1@64",
+ "models": [
+  "41",
+  "101",
+  "211"
+ ],
+ "split": "dev",
+ "n_openings": 106,
+ "first": "O2_00_01",
+ "argv": [
+  "scripts/p2/p2bench_ext.py",
+  "--x",
+  "KLS@64",
+  "--y",
+  "A1@64",
+  "--models",
+  "41,101,211",
+  "--split",
+  "dev",
+  "--workers",
+  "6",
+  "--block",
+  "6",
+  "--out",
+  "results_p2/ext/KLS_64__vs__A1_64.jsonl"
+ ],
+ "started": "2026-12-01T22:43:27+0900",
+ "nn_cache_disabled": "1",
+ "models_resolved": {
+  "41": {
+   "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
+   "sha256": "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b"
+  },
+  "101": {
+   "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
+   "sha256": "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211"
+  },
+  "211": {
+   "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
+   "sha256": "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"
+  }
+ },
+ "binary": "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/target_ext/release/mcts_demo",
+ "binary_sha256": "c317b40494f7bd041cf0e653c67fa5f6a40db0aa1161dd9fc9023ad4c6ede1f6"
+}

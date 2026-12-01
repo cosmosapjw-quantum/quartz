@@ -1,0 +1,37 @@
+{
+ "x": "C3L@32",
+ "y": "A1@64",
+ "models": [
+  "X1"
+ ],
+ "split": "all",
+ "n_openings": 315,
+ "first": "O2_00_01",
+ "argv": [
+  "scripts/p2/p2bench.py",
+  "--x",
+  "C3L@32",
+  "--y",
+  "A1@64",
+  "--models",
+  "X1=results_p2/exit/exit1.pt",
+  "--split",
+  "all",
+  "--workers",
+  "6",
+  "--block",
+  "8",
+  "--out",
+  "results_p2/transfer/C3L_32__vs__A1_64.jsonl"
+ ],
+ "started": "2026-12-01T22:16:13+0900",
+ "nn_cache_disabled": "1",
+ "models_resolved": {
+  "X1": {
+   "path": "results_p2/exit/exit1.pt",
+   "sha256": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0"
+  }
+ },
+ "binary": "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/target/release/mcts_demo",
+ "binary_sha256": "d8d88bf83041c882b6e2995265de63e8ed7dedfae1e1d67f4bc5f91745628056"
+}
