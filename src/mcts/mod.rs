@@ -13,6 +13,7 @@ pub mod proof111;
 pub mod reinvest114;
 pub mod causal115;
 pub mod adaptive116;
+pub mod adaptive117;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;
@@ -1319,6 +1320,9 @@ impl<G: GameState> MctsEngine<G> {
         let raw=policy116.map_or(policy115.is_some_and(|p|p.raw),|p|p.kind==4);
         let early=policy116.map_or(!raw,|p|p.kind<3);
         let mut decision116:Option<adaptive116::Decision>=None;
+        let root_masks117=(&self.root_state as &dyn std::any::Any).downcast_ref::<crate::games::Gomoku>().and_then(|g|g.proof111_masks());
+        let policy117=self.config.meta.and_then(|m|adaptive117::Policy::from_flags(m.flags)).filter(|_|root_masks117.is_some());
+        let mut decision117:Option<adaptive117::Decision>=None;
         let prune=policy115.is_some_and(|p|p.prune);
         let requested=cap.max(1);
         let cap=u64::from(requested)+u64::from(fixed);
@@ -1348,6 +1352,22 @@ impl<G: GameState> MctsEngine<G> {
             let paid=self.evaluator_call_count();
             let t=self.root.n_total.load(Ordering::Acquire);
             let visible=self.config.pw.as_ref().map_or(arms.len(),|p|p.k(t).max(1).min(arms.len()));
+            if t==16&&decision117.is_none(){
+                if let Some(p)=policy117{
+                    let mut d=adaptive117::decide(&arms,&costs,visible,legal,paid,p,requested);
+                    let action=d.action;
+                    if action==3{
+                        let (a,b)=root_masks117.unwrap();
+                        let moves:Vec<usize>=self.root.read_edges().iter().map(|e|self.root_state.move_to_idx(e.mv)).collect();
+                        d.prove(a,b,&moves);
+                        decision117=Some(d);
+                        assert_eq!(self.evaluator_call_count(),paid);
+                        break "proof117";
+                    }
+                    decision117=Some(d);
+                    if action==0&&requested>16{break "adaptive117_stop";}
+                }
+            }
             if t==16&&decision116.is_none(){
                 if let Some(p)=policy116{
                     let d=adaptive116::decide(&arms,&costs,visible,legal,paid,p,requested);
@@ -1361,7 +1381,9 @@ impl<G: GameState> MctsEngine<G> {
             let before=rec(&arms);
             let focused=decision116.as_ref().filter(|d|d.action==2&&(16..18).contains(&t))
                 .and_then(|d|d.focus).filter(|&i|i<visible&&arms[i].exact.is_none());
-            let forced=focused.or_else(||reinvest114::choose(&arms,&costs,visible,mode,t));
+            let focused117=decision117.as_ref().filter(|d|d.action==2&&(16..18).contains(&t))
+                .and_then(|d|d.base.focus).filter(|&i|i<visible&&arms[i].exact.is_none());
+            let forced=focused117.or(focused).or_else(||reinvest114::choose(&arms,&costs,visible,mode,t));
             self.refresh_quartz_snapshot_if_changed(&mut epoch,&mut snapshot);
             let qstate=self.qstate_from_snapshot(&snapshot);
             let sel=select::select_in_place_filtered(&self.root,&mut scratch,self.config.c_puct,self.root_noise.as_deref(),self.config.pw.as_ref(),self.config.max_depth,&self.tt,qstate,self.config.exact_terminal_value,self.config.fpu_reduction,false,&self.par_ctrl,forced,prune);
@@ -1410,9 +1432,10 @@ impl<G: GameState> MctsEngine<G> {
         ctrl.update_stats(&self.root,None);
         self.store_quartz_stats(ctrl.last_stats());
         arms.clear();arms.extend(self.root.read_edges().iter().map(Arm::from_edge));
+        if let Some(d)=&decision117{d.overlay(&mut arms);}
         if let Some(idx)=rec(&arms){
             let mv=self.root_state.move_to_idx(self.root.read_edges()[idx].mv);
-            *self.meta_tel.reinvest114.lock()=Some(Receipt{mode,cap,visit_cap,initial_paid,paid:self.evaluator_call_count(),visits:self.root.n_total.load(Ordering::Acquire),reason,recommended_idx:idx,move_idx:mv,known:arms.iter().filter(|a|a.exact.is_some()).count(),materialized:arms.len(),legal,steps,policy115,policy116,decision116});
+            *self.meta_tel.reinvest114.lock()=Some(Receipt{mode,cap,visit_cap,initial_paid,paid:self.evaluator_call_count(),visits:self.root.n_total.load(Ordering::Acquire),reason,recommended_idx:idx,move_idx:mv,known:arms.iter().filter(|a|a.exact.is_some()).count(),materialized:arms.len(),legal,steps,policy115,policy116,decision116,policy117,decision117});
         }
         reason
     }

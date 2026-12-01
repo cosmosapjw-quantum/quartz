@@ -176,6 +176,8 @@ pub struct Receipt {
     pub policy115:Option<crate::mcts::causal115::Policy>,
     pub policy116:Option<crate::mcts::adaptive116::Policy>,
     pub decision116:Option<crate::mcts::adaptive116::Decision>,
+    pub policy117:Option<crate::mcts::adaptive117::Policy>,
+    pub decision117:Option<crate::mcts::adaptive117::Decision>,
 }
 
 #[cfg(test)]
