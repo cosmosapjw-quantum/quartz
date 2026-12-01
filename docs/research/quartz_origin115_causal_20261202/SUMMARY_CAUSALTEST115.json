@@ -1,0 +1,237 @@
+{
+  "best_fixed": "PREFIX",
+  "counts": {
+    "root_requests": 112,
+    "root_rows": 1698,
+    "tail_moves": 312,
+    "tail_rows": 1184,
+    "tails": 32
+  },
+  "interaction_mean": 0.125,
+  "means": {
+    "F0": {
+      "mean_payoff": 0.125,
+      "mean_u": -0.1083984375,
+      "root_rows": 294,
+      "root_visits": 480,
+      "tail_opp": 216,
+      "tail_own": 184
+    },
+    "F1": {
+      "mean_payoff": 0.125,
+      "mean_u": -0.1162109375,
+      "root_rows": 294,
+      "root_visits": 480,
+      "tail_opp": 247,
+      "tail_own": 200
+    },
+    "N0": {
+      "mean_payoff": 0.0,
+      "mean_u": -0.2421875,
+      "root_rows": 203,
+      "root_visits": 515,
+      "tail_opp": 333,
+      "tail_own": 293
+    },
+    "N1": {
+      "mean_payoff": 0.125,
+      "mean_u": -0.125,
+      "root_rows": 203,
+      "root_visits": 515,
+      "tail_opp": 367,
+      "tail_own": 309
+    },
+    "PF": {
+      "mean_payoff": 0.25,
+      "mean_u": -0.001953125,
+      "root_rows": 319,
+      "root_visits": 480,
+      "tail_opp": 238,
+      "tail_own": 197
+    },
+    "PN": {
+      "mean_payoff": 0.125,
+      "mean_u": -0.12939453125,
+      "root_rows": 215,
+      "root_visits": 466,
+      "tail_opp": 355,
+      "tail_own": 306
+    },
+    "PREFIX": {
+      "mean_payoff": 0.25,
+      "mean_u": 0.04052734375,
+      "root_rows": 170,
+      "root_visits": 240,
+      "tail_opp": 311,
+      "tail_own": 259
+    }
+  },
+  "oracle_headroom": 0.13232421875,
+  "oracle_mean": 0.1728515625,
+  "pairs": {
+    "F1__F0": {
+      "delta_payoff": 0,
+      "delta_root_rows": 0,
+      "delta_tail_opp": 31,
+      "delta_tail_own": 16,
+      "mean_delta_u": -0.0078125,
+      "n": 16,
+      "negative": 1,
+      "oracle_headroom_vs_best_fixed": 0.0,
+      "positive": 0,
+      "same_action": 15,
+      "sensitivity": {
+        "0": 0.0,
+        "1/128": -0.0078125,
+        "1/256": -0.00390625,
+        "1/64": -0.015625
+      }
+    },
+    "F1__PREFIX": {
+      "delta_payoff": -2,
+      "delta_root_rows": 124,
+      "delta_tail_opp": -64,
+      "delta_tail_own": -59,
+      "mean_delta_u": -0.15673828125,
+      "n": 16,
+      "negative": 10,
+      "oracle_headroom_vs_best_fixed": 0.12890625,
+      "positive": 3,
+      "same_action": 9,
+      "sensitivity": {
+        "0": -0.125,
+        "1/128": -0.15673828125,
+        "1/256": -0.140869140625,
+        "1/64": -0.1884765625
+      }
+    },
+    "N0__F0": {
+      "delta_payoff": -2,
+      "delta_root_rows": -91,
+      "delta_tail_opp": 117,
+      "delta_tail_own": 109,
+      "mean_delta_u": -0.1337890625,
+      "n": 16,
+      "negative": 9,
+      "oracle_headroom_vs_best_fixed": 0.13525390625,
+      "positive": 6,
+      "same_action": 9,
+      "sensitivity": {
+        "0": -0.125,
+        "1/128": -0.1337890625,
+        "1/256": -0.12939453125,
+        "1/64": -0.142578125
+      }
+    },
+    "N1__F1": {
+      "delta_payoff": 0,
+      "delta_root_rows": -91,
+      "delta_tail_opp": 120,
+      "delta_tail_own": 109,
+      "mean_delta_u": -0.0087890625,
+      "n": 16,
+      "negative": 8,
+      "oracle_headroom_vs_best_fixed": 0.259765625,
+      "positive": 7,
+      "same_action": 9,
+      "sensitivity": {
+        "0": 0.0,
+        "1/128": -0.0087890625,
+        "1/256": -0.00439453125,
+        "1/64": -0.017578125
+      }
+    },
+    "N1__N0": {
+      "delta_payoff": 2,
+      "delta_root_rows": 0,
+      "delta_tail_opp": 34,
+      "delta_tail_own": 16,
+      "mean_delta_u": 0.1171875,
+      "n": 16,
+      "negative": 0,
+      "oracle_headroom_vs_best_fixed": 0.0,
+      "positive": 1,
+      "same_action": 15,
+      "sensitivity": {
+        "0": 0.125,
+        "1/128": 0.1171875,
+        "1/256": 0.12109375,
+        "1/64": 0.109375
+      }
+    },
+    "N1__PREFIX": {
+      "delta_payoff": -2,
+      "delta_root_rows": 33,
+      "delta_tail_opp": 56,
+      "delta_tail_own": 50,
+      "mean_delta_u": -0.16552734375,
+      "n": 16,
+      "negative": 10,
+      "oracle_headroom_vs_best_fixed": 0.00537109375,
+      "positive": 4,
+      "same_action": 10,
+      "sensitivity": {
+        "0": -0.125,
+        "1/128": -0.16552734375,
+        "1/256": -0.145263671875,
+        "1/64": -0.2060546875
+      }
+    },
+    "PF__F1": {
+      "delta_payoff": 2,
+      "delta_root_rows": 25,
+      "delta_tail_opp": -9,
+      "delta_tail_own": -3,
+      "mean_delta_u": 0.1142578125,
+      "n": 16,
+      "negative": 0,
+      "oracle_headroom_vs_best_fixed": 0.0,
+      "positive": 1,
+      "same_action": 15,
+      "sensitivity": {
+        "0": 0.125,
+        "1/128": 0.1142578125,
+        "1/256": 0.11962890625,
+        "1/64": 0.103515625
+      }
+    },
+    "PN__N1": {
+      "delta_payoff": 0,
+      "delta_root_rows": 12,
+      "delta_tail_opp": -12,
+      "delta_tail_own": -3,
+      "mean_delta_u": -0.00439453125,
+      "n": 16,
+      "negative": 1,
+      "oracle_headroom_vs_best_fixed": 0.0,
+      "positive": 0,
+      "same_action": 15,
+      "sensitivity": {
+        "0": 0.0,
+        "1/128": -0.00439453125,
+        "1/256": -0.002197265625,
+        "1/64": -0.0087890625
+      }
+    },
+    "PN__PREFIX": {
+      "delta_payoff": -2,
+      "delta_root_rows": 45,
+      "delta_tail_opp": 44,
+      "delta_tail_own": 47,
+      "mean_delta_u": -0.169921875,
+      "n": 16,
+      "negative": 10,
+      "oracle_headroom_vs_best_fixed": 0.00537109375,
+      "positive": 4,
+      "same_action": 9,
+      "sensitivity": {
+        "0": -0.125,
+        "1/128": -0.169921875,
+        "1/256": -0.1474609375,
+        "1/64": -0.21484375
+      }
+    }
+  },
+  "scope": "actual terminal common-tail counterfactuals for fixed policies, one tail per unique action within root, not minimax or independent arms",
+  "source_sha": "b87707517a9a4eed0781b3e6bdfbb2f54257a268cf784790c7a2412c5197b8c6"
+}
