@@ -1,0 +1,1 @@
+Fixed independent 16-opening, both-role EXIT1 panel. Direct M5-F5 (same proof backend and cap), M5-C3LI and F3-C3LI comparisons. Complete actual games, compare cost/score/CPU and raw computation receipts; no selection from these outcomes, no claim of statistical noninferiority. Separate scheduler benefit from proof-depth benefit. New evidence credit from these runs only.

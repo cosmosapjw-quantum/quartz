@@ -23044,14 +23044,15 @@
   ],
   "seq111_proposal": {
     "evidence_ids": [
-      "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003"
+      "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003",
+      "111:arena:e0a2a3b1439b58ad71f90bac27d5503fc9c80683cf4f001005871be5990b5373"
     ],
     "masses": {
       "C3LI": 1.0,
       "F2": 1.4942120512798058,
-      "F3": 3.55818844029932,
+      "F3": 9.672158979498674,
       "F5": 3.6792369279728874,
-      "M5": 1.5415099659226683
+      "M5": 1.556229596070973
     },
     "scope": "native P2 evidence and Origin110 component hypotheses; weights proposal only; vector evidence retained",
     "updates": [
@@ -23071,6 +23072,22 @@
           "F3": 0.3171645147470626,
           "F5": 0.1914008990681393,
           "M5": -0.04430816973545026
+        }
+      },
+      {
+        "evidence": "111:arena:e0a2a3b1439b58ad71f90bac27d5503fc9c80683cf4f001005871be5990b5373",
+        "families": 16,
+        "prior": {
+          "C3LI": 1.0,
+          "F2": 1.4942120512798058,
+          "F3": 3.55818844029932,
+          "F5": 3.6792369279728874,
+          "M5": 1.5415099659226683
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "F3": 0.30273668022317884,
+          "M5": 0.0014255305173227761
         }
       }
     ]
@@ -23285,6 +23302,22 @@
       "note": "Run fresh native development panel and update evidence-weighted mutations",
       "prior_sha": "6c514db9947fd06aa7b2ce5396d2d4ebe39353a1dc94b8e0aa689c9ed399b5df",
       "stage": "C06"
+    },
+    {
+      "evidence_ids": [
+        "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003",
+        "111:arena:e0a2a3b1439b58ad71f90bac27d5503fc9c80683cf4f001005871be5990b5373"
+      ],
+      "masses": {
+        "C3LI": 1.0,
+        "F2": 1.4942120512798058,
+        "F3": 9.672158979498674,
+        "F5": 3.6792369279728874,
+        "M5": 1.556229596070973
+      },
+      "note": "Complete independent solver-matched EXIT1 arena and credit actual effects",
+      "prior_sha": "613b3b8f5c6b4fe9a655b0af58fd2eb733fc501890af8562953ffd666ae1212d",
+      "stage": "C07"
     }
   ]
 }
