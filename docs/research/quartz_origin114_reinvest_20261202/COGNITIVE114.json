@@ -1,0 +1,69 @@
+{
+  "by_mode": {
+    "1": {
+      "flips": 312,
+      "forced": 0,
+      "kg_positive": 8185,
+      "paid": 10329,
+      "steps": 27405
+    },
+    "2": {
+      "flips": 1261,
+      "forced": 0,
+      "kg_positive": 2651,
+      "paid": 2700,
+      "steps": 12098
+    },
+    "4": {
+      "flips": 1045,
+      "forced": 1882,
+      "kg_positive": 2593,
+      "paid": 2366,
+      "steps": 10420
+    },
+    "5": {
+      "flips": 1613,
+      "forced": 8121,
+      "kg_positive": 2999,
+      "paid": 2999,
+      "steps": 9432
+    }
+  },
+  "cost_brier": {
+    "smoothed": 0.12604900493977575,
+    "train_mean": 0.22709610985871118
+  },
+  "flip_predictors": {
+    "cost": {
+      "brier": 0.06625800105881208,
+      "logloss": 0.257368113704972
+    },
+    "global": {
+      "brier": 0.06637928105479433,
+      "logloss": 0.2581508468560406
+    },
+    "info": {
+      "brier": 0.06349851801017621,
+      "logloss": 0.2262420049491261
+    },
+    "joint": {
+      "brier": 0.06916176013172552,
+      "logloss": 0.20009412226809994
+    },
+    "kg": {
+      "brier": 0.06450890693597981,
+      "logloss": 0.19264020280679933
+    }
+  },
+  "reward_mse": {
+    "endpoint": 0.4592717684283161,
+    "train_mean": 0.8408712522984798,
+    "zero": 0.8454742418598565
+  },
+  "scope": "observed chosen unknown-arm backups only, D4 board-policy dedup, within-tree dependence, no unobserved counterfactual or biological IIT/FEP claim",
+  "test_flips": 4231,
+  "test_searches": 849,
+  "test_steps": 59355,
+  "train_searches": 257,
+  "train_steps": 19204
+}
