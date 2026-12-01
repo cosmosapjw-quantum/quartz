@@ -1,0 +1,2 @@
+# R08
+Use costed B8/B32/B64 separate nominations before fitting. B32 and B64 are deeper reference sources, not a higher-quality evaluator. Cohesive joint finite table evaluated on old matched 93; if paid headroom fails do not train on its new labels merely to generate more heads. External low-cap risk is a distinct experiment that may actually change game moves. No broad no-go from this finite trial.
