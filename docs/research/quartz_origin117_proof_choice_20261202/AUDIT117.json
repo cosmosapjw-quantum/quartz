@@ -1,0 +1,69 @@
+{
+  "arena_counts": {
+    "action_B": 22,
+    "action_C": 18,
+    "action_F": 76,
+    "action_P": 39,
+    "cpu": 13287.981000000003,
+    "ec": 3043,
+    "forced": 198,
+    "games": 120,
+    "moves": 1000,
+    "proof_branches": 191,
+    "proof_certificates": 22,
+    "proof_losses": 0,
+    "proof_queries": 11727,
+    "proof_wins": 22,
+    "receipts": 518,
+    "root_certs": 482,
+    "steps": 10320,
+    "visits": 10320,
+    "wall": 32424.664
+  },
+  "causal": {
+    "causaldev": {
+      "fixed_F_alias": 8,
+      "forced_visits": 32,
+      "proof_branches": 45,
+      "proof_certificates": 5,
+      "proof_losses": 0,
+      "proof_queries": 2747,
+      "proof_wins": 5,
+      "root_requests": 96,
+      "root_rows": 830,
+      "tail_moves": 718,
+      "tail_rows": 3301,
+      "tails": 96
+    },
+    "causaltest": {
+      "A_B": 5,
+      "A_C": 2,
+      "A_F": 17,
+      "fixed_F_alias": 7,
+      "forced_visits": 68,
+      "proof_branches": 57,
+      "proof_certificates": 2,
+      "proof_losses": 0,
+      "proof_queries": 3598,
+      "proof_wins": 2,
+      "root_requests": 120,
+      "root_rows": 1026,
+      "tail_moves": 753,
+      "tail_rows": 3431,
+      "tails": 94
+    }
+  },
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPT116": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 671 filtered out; finished in 0.00s",
+    "ADAPT117": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 671 filtered out; finished in 0.00s",
+    "CAUSAL": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 671 filtered out; finished in 0.00s",
+    "META": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 663 filtered out; finished in 0.24s",
+    "PROOF": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 668 filtered out; finished in 0.03s",
+    "REINVEST": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 671 filtered out; finished in 0.00s",
+    "SELECT": "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 659 filtered out; finished in 0.00s"
+  },
+  "scope": "same-context orthogonal exact reference and raw replay; no full CI/native subagent",
+  "source_unchanged": true,
+  "theory_rechecked": true
+}
