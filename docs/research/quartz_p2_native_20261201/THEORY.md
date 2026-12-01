@@ -203,7 +203,9 @@ evaluator that already ranks the certified move first, the probe still
 saves the NN calls of a settled decision, but no longer changes the move,
 so its benefit shrinks to the stopping part (Lemma 1).  The transfer study
 (RESULTS.md section 9) measures where a better evaluator sits between the
-two.
+two: with EXIT1, which ranks most certified moves first, the strength gain
+vanished (score 0.490 against A1) and the saving stayed at 31% of A1's NN
+calls, as this argument predicts.  [Empirically supported, exploratory]
 
 ## 8. Controller architecture as implemented
 
@@ -229,7 +231,9 @@ reply.realized_budget.meta: flags, certificate or shadow_certificate,
 
 Nothing in this path reads an oracle, a reference search, a game outcome or
 any learned VOC estimate; every decision of the controller is a theorem
-about the current position or tree (Lemma 1, Props. 2-4).  The evaluation
+about the current position or tree (Lemma 1, Props. 2-4); the relaxed
+kappa-lock of section 3 is the exception and is off in every reported arm.
+The evaluation
 side (shadow records, counterfactual cost, head-to-head games) only reads
 the telemetry.  [Implementation-verified: `src/mcts_server.rs`,
 `src/mcts/meta.rs`, `src/mcts/policy/tactical.rs`, `src/mcts/mod.rs`,

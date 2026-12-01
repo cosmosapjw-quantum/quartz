@@ -39,6 +39,13 @@ and its interval.
 * The exact lock is decision-preserving (80/80 identical serial games) and
   saves 22% serially, about 1% in A1's virtual-loss configuration (7% with
   EXIT1).
+* Mutation M1 (exact values at decided leaves inside the tree, exploratory,
+  development split): `I@64` scores 0.981 at 0.722 of A1's NN cost, and
+  combined with the root certificates and the lock `C3LI@64` scores 0.987 at
+  0.654.
+* The engine's pre-existing halt-only metareasoning (KL-LUCB and KG stops),
+  sized for the 64-visit cap, almost never halts on NN7 and plays like a
+  fixed cap.
 * Foundry 960-game factorial: 320 distinct games; its non-inferiority claim
   does not survive the opening-level analysis.
 
@@ -303,7 +310,8 @@ pass on this tree (9 of 9, `evidence/logs/test_meta_m1_first.log`).
 | A1@64 vs A1@64 (control) | 636 | 0.495 [0.459, 0.533] | 0.464 | -3 [-28, +23] | 64.5 / 64.4 | 1.001 [0.994, 1.009] | 1.008 | 165 / 165 | 1 |
 | I@64 vs A1@64 | 636 | 0.981 [0.970, 0.991] | 0.973 | +686 [+605, +808] | 48.7 / 67.5 | 0.722 [0.713, 0.730] | 0.728 | 141 / 181 | 2 |
 | C3LI@64 vs A1@64 | 636 | 0.987 [0.978, 0.995] | 0.980 | +758 [+659, +930] | 44.2 / 67.5 | 0.654 [0.646, 0.663] | 0.662 | 121 / 179 | 1 |
-M1_ROWS2
+| C3LI@64 vs C3L@64 | 636 | 0.535 [0.494, 0.572] | 0.502 | +24 [-4, +51] | 45.0 / 43.3 | 1.038 [1.014, 1.064] | 1.058 | 125 / 115 | 1 |
+| C3LI@32 vs A1@64 | 636 | 0.972 [0.959, 0.983] | 0.961 | +614 [+548, +702] | 22.7 / 67.5 | 0.337 [0.332, 0.342] | 0.342 | 74 / 192 | 0 |
 
 * Decided-leaf certificates alone (`I@64`, no root certificate) lift A1
   from 0.5 to 0.981 [0.970, 0.991] against unmodified A1 (+686 Elo) and
@@ -313,7 +321,17 @@ M1_ROWS2
   evaluator that is a larger strength effect than the root certificates
   (`C3L@64` 0.934) at a smaller saving (0.722 against 0.680).
 
-M1_READINGS_REST
+* Root certificates, lock and decided leaves together (`C3LI@64`) score
+  0.987 [0.978, 0.995] against A1 (+758 Elo) at 0.654 of its NN
+  evaluations, the cheapest and strongest 64-cap arm on this evaluator.
+  Head to head, adding the decided leaves to `C3L@64` gains little:
+  `C3LI@64` vs `C3L@64` 0.535 [0.494, 0.572] (+24 Elo, interval includes
+  0) at a similar cost (1.038).  Against A1 the two mechanisms overlap: both
+  repair the same blindness, at the root or one ply below.
+* At half the cap `C3LI@32` keeps 0.972 [0.959, 0.983] at 0.337 of A1's
+  cost, and the decided leaves lift the hardest checkpoint (101) from
+  0.882 (`C3L@32`, section 5) to 0.953.
+* With the EXIT1 evaluator (transfer design, section 9): M1_TRANSFER.
 
 ## 8. Controls and the engine's pre-existing metareasoning
 
@@ -326,12 +344,17 @@ All on the development split, 636 games per row, against `A1@64`.
 | KLS@64, first attempt (min_total 200, never halts) | 636 | 0.469 [0.432, 0.503] | 0.439 | 0.963 [0.956, 0.969] | 0.968 | 0 |
 | KLS@64, re-run (min_total 20) | 636 | 0.517 [0.476, 0.557] | 0.484 | 0.955 [0.947, 0.962] | 0.962 | 0 |
 | KGS@64, re-run (min_total 20) | 636 | 0.505 [0.467, 0.541] | 0.472 | 0.956 [0.948, 0.963] | 0.962 | 0 |
+| A3@64 (theory anchor: GatedRefresh, root-only shaping) | 636 | 0.473 [0.439, 0.509] | 0.443 | 1.007 [0.999, 1.014] | 1.013 | 1 |
+A4_ROW
 
 * Runner symmetry: `A1@64` vs `A1@64` (same binary, same configuration on
   both sides) scores 0.495 [0.459, 0.533], so the runner has no detectable X/Y
   asymmetry; the development null `SH@64` at 0.465 is therefore best read as
   chance among the eight development comparisons (the confirmatory S1
   null is in section 6).
+* "Latest Quartz": the theory anchors of `controller_sweep.py`, built by the
+  same constructor path as A1 (`p2bench_ext.py`), play at A1's level and
+  cost on NN7 (A3_A4_READING).
 * `FIX@64` (A1 shaping, fixed 64-visit cap through the ticket loop) plays
   at A1's level (0.502 [0.467, 0.538]) with 0.957 [0.950, 0.964] of its NN
   evaluations: A1's adaptive loop commits up to 67 visits with 4 threads and

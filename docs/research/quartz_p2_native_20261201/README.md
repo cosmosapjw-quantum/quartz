@@ -10,7 +10,7 @@ Branch `research/quartz-p2-native-20261201`, based on foundry `65e7d3e9`
 | `PREREG.json` | confirmatory plan, committed (`2505be2b`) before any confirm-split game |
 | `RESULTS.md` | development, confirmatory and transfer results with claim status |
 | `MATHHARNESS_P2.json` | component-level operator ledger for consumed computation actions |
-| `evidence/` | raw per-game JSONL (gzip), run manifests, logs |
+| `evidence/` | raw per-game JSONL (gzip), run manifests, logs, verdict, reports (`evidence/README.md`) |
 
 ## Environment
 
@@ -21,7 +21,7 @@ uv pip install --python ~/quantum/research/quartz_p2_env_20261201/bin/python \
 uv pip install --python ~/quantum/research/quartz_p2_env_20261201/bin/python \
     "numpy>=2,<3" tqdm "scipy>=1.14,<2" "psutil>=7,<8" "pytest>=9,<10" pytest-timeout
 cargo build --release --bin mcts_demo
-cargo test --bin mcts_demo meta::        # certificate + lock semantic regression
+cargo test --release --bin mcts_demo meta::   # certificate, lock and decided-leaf regression (9 tests)
 ```
 
 ## Benchmark
@@ -31,7 +31,9 @@ anchor built by `scripts/controller_sweep.py`), `FIX`, `PUCT`, `SH` (A1 +
 shadow telemetry), `C` (2-ply certificate), `C3` (+ 3-ply Win3), `L` (exact
 lock), `CL`, `C3L`, `I` (decided-leaf certificates inside the tree, mutation
 M1), `C3I`, `C3LI`.  `_t1` = single thread, batch 1 (deterministic).
-`scripts/p2/p2bench_ext.py` adds `KLS` and `KGS`: the engine's pre-existing
+`scripts/p2/p2bench_ext.py` adds `A2`/`A3`/`A4` (the other historical
+anchors of `controller_sweep.py`; A3/A4 are the theory configurations, i.e.
+the "latest Quartz") and `KLS`/`KGS`: the engine's pre-existing
 halt-only KL-LUCB and KG stopping policies (fixed cap = iterations), attached
 per side through `scripts/p2/bin/mcts_demo_<policy>` wrappers that set
 `QUARTZ_SEARCH_POLICY` for that server only, size the policy for the cap
@@ -51,6 +53,7 @@ $PY scripts/p2/p2analyze.py results_p2/confirm/C3L_64__vs__A1_64.jsonl
 scripts/p2/queue_dev1.sh; scripts/p2/queue_dev2.sh; scripts/p2/queue_confirm.sh
 scripts/p2/queue_m1.sh; scripts/p2/queue_ext.sh; scripts/p2/queue_transfer.sh
 scripts/p2/queue_ext2.sh      # KLS/KGS re-run sized for the cap (build fda4adf3 in target_ext)
+scripts/p2/queue_ext3.sh      # theory anchors A3/A4 vs A1
 scripts/p2/finalize.sh        # all reports, meta unit tests on the M1 build, evidence package
 # report tables (markdown) and evidence package
 $PY scripts/p2/p2report.py [--by-model] results_p2/confirm/*.jsonl
@@ -66,7 +69,7 @@ runner) so evaluator calls equal physical forward rows; both are recorded.
 * `scripts/p2/a1_smoke.py`: A1 reconstruction smoke with physical receipts.
 * `scripts/p2/audit_blocks.py`: independent pure-Python replay of shadow certificates.
 * `scripts/p2/probe_history.py`: evaluator prior on certified moves under three input encodings.
-* `scripts/p2/probe_models.py`: tactical-literacy scan of gomoku7 checkpoints on disk.
+* `scripts/p2/probe_models.py`: tactical-literacy scan of gomoku7 checkpoints (`--engine-encoding` for EXIT1).
 * `scripts/p2/exit_train.py`: same-architecture expert-iteration evaluator (transfer study only).
 * `scripts/p2/counterfactual_sh.py`: same-position cost of L / C3 / C3L on A1's own searches (shadow runs).
 * `scripts/p2/compare_runs.py`: move-by-move identity of two runs (determinism, lock decision preservation).
