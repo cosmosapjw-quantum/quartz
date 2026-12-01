@@ -1,0 +1,1 @@
+Before editing Rust, old M1 binary run through actual A1-derived client with new flag: expected failure missing proof111 receipt. Preserve exact same smoke for green. Budget 2 parallel worker processes, existing CPU venv, no dependency install or training. Explicit fresh dev/arena/transfer panel freeze; no unrelated process changes.
