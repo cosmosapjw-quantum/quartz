@@ -5478,6 +5478,40 @@
       "reason": "Derived compiled Bayesian utility heads, auxiliary elimination, fixed-clamp guard nesting, guard-preserving hybrid and robust lazy variance with actual finite checks",
       "retrospective": false,
       "stage": "101:R05"
+    },
+    {
+      "evidence_count": 12,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "HURDLE": 1367.9487760996055,
+        "INTERACTION": 2132.3866936947784,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1188.362068997363,
+        "PREDCODING": 1006.765395648272,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 1087,
+        "CORE": 1017,
+        "DIAG_LCB": 809,
+        "ENTROPIC": 1696,
+        "FISH": 2044,
+        "HURDLE": 1386,
+        "INTERACTION": 2160,
+        "MEAN": 1617,
+        "NET_LCB": 1005,
+        "PAID_ALL": 1204,
+        "PREDCODING": 1020,
+        "SHORT": 1339
+      },
+      "reason": "Independent exact guard/projection/lazy/LDLT checks completed; adopted symmetric-covariance and actual-Python-score enclosure corrections",
+      "retrospective": false,
+      "stage": "101:R06"
     }
   ],
   "masses": {

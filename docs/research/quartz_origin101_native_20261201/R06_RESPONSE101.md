@@ -1,0 +1,5 @@
+# R06 response
+
+Adopted both concrete findings from independentreview_theory101. THEORY101A1 covarianceuses symmetricparts Ps,Sgs ofstoreddecimalmatrixvalues; antisymmetricparts cancel inrealquadratics, while nativeimplementation preservesstoredP,Sforparity. Conditionalround-keycertificate nowrequires anenclosureofactualPythonscore, includingnative-real,real-Pythonandoutwardendpointerrors. Empiricalmaximumscoreerrorand1e-10guard remain workloadchecks,notuniversalproof.
+
+No numericalformula,modelcoefficients,sourcefreeze orfinite fixture changed bytheseprosecorrections. Existingexact/numericalchecksremainapplicable; independentLDLTchecks additionallycertifypositivepivots forfixedsymmetrized modelmatrices. Fullnativefeature/tie/fallback evidence belongs toC06,CPUtoC08, freshpayofftoC07. No defaultpromotion.

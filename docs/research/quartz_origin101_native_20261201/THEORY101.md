@@ -24,7 +24,7 @@ Define once per model/stage
 
 β=Mv,  ρ=v^T S_gv.
 
-Then μ_a=d_a^Tβ and z_a=ρ d_a^TPd_a exactly over the reals. If the two-output coefficient uncertainty has working covariance S_g⊗P, these are also the mean and variance of the same scalar utility projection. No Gaussian assumption is needed for the two moment identities. In particular any declared squared-error Bayes risk, Var(U)+(E[U]-t)^2, is unchanged by the projection.
+Then μ_a=d_a^Tβ and z_a=ρ d_a^TPd_a exactly over the reals. Put P_s=(P+P^T)/2 and S_{g,s}=(S_g+S_g^T)/2. If column-stacked two-output coefficient uncertainty has working covariance S_{g,s}⊗P_s, these are also the mean and variance of the same scalar utility projection, because antisymmetric parts vanish in real scalar quadratic forms. The stored floating matrices have tiny asymmetry; this covariance interpretation uses symmetric parts mathematically and does not instruct the implementation to symmetrize its numerical inputs. No Gaussian assumption is needed for the two moment identities. In particular any declared squared-error Bayes risk, Var(U)+(E[U]-t)^2, is unchanged by the projection.
 
 Proof: associativity gives d^T(Mv)=(d^TM)v. The covariance identity follows by expanding the scalar variance sum Σ_ijrs d_i v_r d_j v_s P_ij (S_g)_rs and factoring the two sums. This preserves the already fitted model; it does not re-estimate M,P,S, change output normalization, or establish that the working covariance is calibrated under adaptive game trajectories.
 
@@ -44,7 +44,7 @@ n_a=0 means an unobserved empirical return, encoded by observed_a=0 with the dec
 
 ### Conditional floating-point decision certificate
 
-Associativity over R is not bitwise associativity. Let ŝ_a enclose its reference real score with certified bound e_a, so s_a∈[ŝ_a-e_a,ŝ_a+e_a]. Let Q be the reference monotone decimal rounding map and t_a=(a=b,-a) its fixed tie priority. Define lower/upper keys
+Associativity over R is not bitwise associativity. Let s_a^Py denote the actual finite Python reference score immediately before round(score,12). A native approximation ŝ_a certifies reference parity only when a bound e_a encloses s_a^Py, not merely the ideal real score: e_total must include native-to-real error, real-to-Python error, and outward endpoint computation. Thus s_a^Py∈[ŝ_a-e_a,ŝ_a+e_a] must be justified with outward-enclosing endpoints. Let Q be the actual reference monotone rounding operation on these finite score bounds, with NaN/overflow excluded, and t_a=(a=b,-a) its fixed tie priority. Define lower/upper keys
 
 K_a^-=(Q(ŝ_a-e_a),t_a),  K_a^+=(Q(ŝ_a+e_a),t_a).
 
@@ -199,3 +199,6 @@ B: adopt H50 as a prospective failed-component mutation only after the coding AP
 C: adopt safe screening as behavior-preserving optimization; retain minimax surrogate regret as an explicitly different future candidate. Its observed surrogate improvement is not game evidence.
 
 These routes preserve a separate controller, historical failure provenance, fixed evaluator comparisons and a statistical-physics/information-theoretic interpretation. They produce callable computational forms rather than a broad no-go. Remaining obligations are actual implementation parity, cost measurement, independent review and fresh-family payoff experiments.
+
+## R06 adopted precision corrections
+Independent proof review reconstructed the main claims and exposed two precision obligations. The covariance interpretation now uses symmetric parts of stored matrices, without changing frozen production coefficients or numerical operations. Reference-parity enclosures now explicitly target the implemented Python score, including both arithmetic paths and outward endpoint error. Independent exact-rational LDLT and boundary fixtures are in REVIEW_THEORY101/independent_theory101. These corrections add no new game evidence.
