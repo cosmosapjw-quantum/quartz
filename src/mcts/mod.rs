@@ -1354,7 +1354,7 @@ impl<G: GameState> MctsEngine<G> {
             let visible=self.config.pw.as_ref().map_or(arms.len(),|p|p.k(t).max(1).min(arms.len()));
             if t==16&&decision117.is_none(){
                 if let Some(p)=policy117{
-                    let mut d=adaptive117::decide(&arms,&costs,visible,legal,paid,p,requested);
+                    let mut d=adaptive117::decide(&arms,&costs,visible,legal,paid,p,requested,root_masks117);
                     let action=d.action;
                     if action==3{
                         let (a,b)=root_masks117.unwrap();
