@@ -1,0 +1,218 @@
+{
+  "best_fixed": "R",
+  "counts": {
+    "forced_visits": 0,
+    "proof_branches": 178,
+    "proof_certificates": 34,
+    "proof_losses": 11,
+    "proof_queries": 8785,
+    "proof_wins": 23,
+    "root_requests": 120,
+    "root_rows": 655,
+    "tail_moves": 473,
+    "tail_rows": 1965,
+    "tails": 70
+  },
+  "headroom": 0.060801188151041685,
+  "means": {
+    "B": {
+      "U": 0.472686767578125,
+      "U_zero_proof_price": 0.4988606770833333,
+      "Y": {
+        "OPP": 0.9166666666666666,
+        "TAIL": 0.25
+      },
+      "by_opp": {
+        "OPP": 0.8211568196614584,
+        "TAIL": 0.12421671549479167
+      },
+      "forced_skips": 0,
+      "proof_certificates": 7,
+      "proof_losses": 0,
+      "proof_ms": 1.052254,
+      "proof_wins": 7,
+      "queries": 2573,
+      "root_cpu": 485.224,
+      "root_rows": 131,
+      "root_visits": 384,
+      "window_work": 463848
+    },
+    "P": {
+      "U": 0.45654296875,
+      "U_zero_proof_price": 0.45654296875,
+      "Y": {
+        "OPP": 0.9166666666666666,
+        "TAIL": 0.16666666666666666
+      },
+      "by_opp": {
+        "OPP": 0.8466796875,
+        "TAIL": 0.06640625
+      },
+      "forced_skips": 0,
+      "proof_certificates": 0,
+      "proof_losses": 0,
+      "proof_ms": 0,
+      "proof_wins": 0,
+      "queries": 0,
+      "root_cpu": 483.028,
+      "root_rows": 131,
+      "root_visits": 384,
+      "window_work": 0
+    },
+    "R": {
+      "U": 0.4829203287760417,
+      "U_zero_proof_price": 0.5048828125,
+      "Y": {
+        "OPP": 0.8333333333333334,
+        "TAIL": 0.3333333333333333
+      },
+      "by_opp": {
+        "OPP": 0.7482198079427084,
+        "TAIL": 0.217620849609375
+      },
+      "forced_skips": 1841,
+      "proof_certificates": 7,
+      "proof_losses": 7,
+      "proof_ms": 0.603301,
+      "proof_wins": 0,
+      "queries": 2159,
+      "root_cpu": 489.422,
+      "root_rows": 131,
+      "root_visits": 384,
+      "window_work": 68690
+    },
+    "V": {
+      "U": 0.479217529296875,
+      "U_zero_proof_price": 0.4982096354166667,
+      "Y": {
+        "OPP": 0.9166666666666666,
+        "TAIL": 0.25
+      },
+      "by_opp": {
+        "OPP": 0.8276875813802084,
+        "TAIL": 0.13074747721354166
+      },
+      "forced_skips": 1537,
+      "proof_certificates": 10,
+      "proof_losses": 0,
+      "proof_ms": 0.503918,
+      "proof_wins": 10,
+      "queries": 1867,
+      "root_cpu": 487.259,
+      "root_rows": 131,
+      "root_visits": 384,
+      "window_work": 58395
+    },
+    "X": {
+      "U": 0.4793904622395833,
+      "U_zero_proof_price": 0.5016276041666666,
+      "Y": {
+        "OPP": 0.9166666666666666,
+        "TAIL": 0.25
+      },
+      "by_opp": {
+        "OPP": 0.82965087890625,
+        "TAIL": 0.12913004557291666
+      },
+      "forced_skips": 1907,
+      "proof_certificates": 10,
+      "proof_losses": 4,
+      "proof_ms": 0.620566,
+      "proof_wins": 6,
+      "queries": 2186,
+      "root_cpu": 482.149,
+      "root_rows": 131,
+      "root_visits": 384,
+      "window_work": 69706
+    }
+  },
+  "oracle": 0.5437215169270834,
+  "pairs": {
+    "B__P": {
+      "ci": [
+        -0.028432210286458332,
+        0.099945068359375
+      ],
+      "headroom": 0.024454752604166668,
+      "mean": 0.016143798828125,
+      "negative": 23,
+      "positive": 1,
+      "same": 22,
+      "zero_proof_price": 0.042317708333333336
+    },
+    "R__B": {
+      "ci": [
+        -0.07630411783854167,
+        0.10237630208333333
+      ],
+      "headroom": 0.039286295572916664,
+      "mean": 0.010233561197916666,
+      "negative": 6,
+      "positive": 10,
+      "same": 20,
+      "zero_proof_price": 0.006022135416666667
+    },
+    "R__P": {
+      "ci": [
+        -0.09705607096354167,
+        0.11824544270833333
+      ],
+      "headroom": 0.059173583984375,
+      "mean": 0.026377360026041668,
+      "negative": 22,
+      "positive": 2,
+      "same": 20,
+      "zero_proof_price": 0.04833984375
+    },
+    "V__B": {
+      "ci": [
+        0.004069010416666667,
+        0.009226481119791666
+      ],
+      "headroom": 1.0172526041666666e-05,
+      "mean": 0.00653076171875,
+      "negative": 1,
+      "positive": 13,
+      "same": 23,
+      "zero_proof_price": -0.0006510416666666666
+    },
+    "V__P": {
+      "ci": [
+        -0.021891276041666668,
+        0.10645548502604167
+      ],
+      "headroom": 0.018147786458333332,
+      "mean": 0.022674560546875,
+      "negative": 23,
+      "positive": 1,
+      "same": 23,
+      "zero_proof_price": 0.041666666666666664
+    },
+    "X__B": {
+      "ci": [
+        -0.00146484375,
+        0.015869140625
+      ],
+      "headroom": 0.0031229654947916665,
+      "mean": 0.006703694661458333,
+      "negative": 5,
+      "positive": 10,
+      "same": 17,
+      "zero_proof_price": 0.0027669270833333335
+    },
+    "X__P": {
+      "ci": [
+        -0.025004069010416668,
+        0.103973388671875
+      ],
+      "headroom": 0.022501627604166668,
+      "mean": 0.022847493489583332,
+      "negative": 20,
+      "positive": 4,
+      "same": 15,
+      "zero_proof_price": 0.045084635416666664
+    }
+  },
+  "scope": "two fixed tail opponents averaged per root, stratified conditional pilot, no independent opponent-sample counting",
+  "source_sha": "db8e2f782b93c278bebd45a7cfc9f0f3f0eeb1cede3cc67b632f1bd69232b2e1"
+}
