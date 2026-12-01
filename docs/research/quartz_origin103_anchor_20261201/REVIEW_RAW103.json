@@ -1,0 +1,904 @@
+{
+  "multi": {
+    "chess": {
+      "paired": {
+        "calls_saved_matched_histories": 17,
+        "equal_history": 16,
+        "equal_status": 16,
+        "own_calls_saved_matched_histories": 17,
+        "pairs": 16
+      },
+      "totals": {
+        "calls": 68133,
+        "censored": 7,
+        "games": 72,
+        "moves": 2284,
+        "terminal": 65
+      }
+    },
+    "go5": {
+      "paired": {
+        "calls_saved_matched_histories": 7,
+        "equal_history": 16,
+        "equal_status": 16,
+        "own_calls_saved_matched_histories": 7,
+        "pairs": 16
+      },
+      "totals": {
+        "calls": 32069,
+        "censored": 0,
+        "games": 72,
+        "moves": 1110,
+        "terminal": 72
+      }
+    },
+    "go9": {
+      "paired": {
+        "calls_saved_matched_histories": 92,
+        "equal_history": 16,
+        "equal_status": 16,
+        "own_calls_saved_matched_histories": 92,
+        "pairs": 16
+      },
+      "totals": {
+        "calls": 118708,
+        "censored": 0,
+        "games": 72,
+        "moves": 3681,
+        "terminal": 72
+      }
+    },
+    "hex7_mohex": {
+      "paired": {
+        "calls_saved_matched_histories": 36,
+        "equal_history": 16,
+        "equal_status": 16,
+        "own_calls_saved_matched_histories": 36,
+        "pairs": 16
+      },
+      "totals": {
+        "calls": 22525,
+        "censored": 0,
+        "games": 72,
+        "moves": 730,
+        "terminal": 72
+      }
+    },
+    "hex7_rollout": {
+      "paired": {
+        "calls_saved_matched_histories": 16,
+        "equal_history": 16,
+        "equal_status": 16,
+        "own_calls_saved_matched_histories": 16,
+        "pairs": 16
+      },
+      "totals": {
+        "calls": 22080,
+        "censored": 0,
+        "games": 72,
+        "moves": 723,
+        "terminal": 72
+      }
+    },
+    "hex_mohex": {
+      "paired": {
+        "calls_saved_matched_histories": 9,
+        "equal_history": 16,
+        "equal_status": 16,
+        "own_calls_saved_matched_histories": 9,
+        "pairs": 16
+      },
+      "totals": {
+        "calls": 15348,
+        "censored": 0,
+        "games": 72,
+        "moves": 539,
+        "terminal": 72
+      }
+    },
+    "hex_rollout": {
+      "paired": {
+        "calls_saved_matched_histories": 6,
+        "equal_history": 16,
+        "equal_status": 16,
+        "own_calls_saved_matched_histories": 6,
+        "pairs": 16
+      },
+      "totals": {
+        "calls": 12762,
+        "censored": 0,
+        "games": 72,
+        "moves": 445,
+        "terminal": 72
+      }
+    }
+  },
+  "nn": {
+    "kg_buys": [
+      {
+        "Y": 1,
+        "anchored_gain": 0.13220543482956082,
+        "arm": "KG_DIFF",
+        "chosen": 18,
+        "color": 1,
+        "extra_calls": 2,
+        "family": "[0,1,14,17]",
+        "free_choice": 18,
+        "history": [
+          48,
+          25,
+          41,
+          46,
+          40,
+          36,
+          37,
+          7,
+          10,
+          24,
+          2,
+          28,
+          27,
+          34
+        ],
+        "posterior": 0.13298582941461945,
+        "prior_mean": 0.13220543482956082,
+        "pure_evsi": 0.0,
+        "seed": 101
+      },
+      {
+        "Y": 1,
+        "anchored_gain": 0.13220543482956082,
+        "arm": "KG_FULL",
+        "chosen": 18,
+        "color": 1,
+        "extra_calls": 2,
+        "family": "[0,1,14,17]",
+        "free_choice": 18,
+        "history": [
+          48,
+          25,
+          41,
+          46,
+          40,
+          36,
+          37,
+          7,
+          10,
+          24,
+          2,
+          28,
+          27,
+          34
+        ],
+        "posterior": 0.0735552175834207,
+        "prior_mean": 0.13220543482956082,
+        "pure_evsi": 0.0,
+        "seed": 101
+      }
+    ],
+    "parent_trajectory_pairs": {
+      "ANCH_PRIOR": {
+        "counts": {
+          "equal_history": 143,
+          "equal_payoff": 143,
+          "pairs": 144
+        },
+        "divergences": [
+          {
+            "Y": 1,
+            "calls": 2,
+            "color": 1,
+            "family": "[0,1,14,17]",
+            "first": {
+              "anchor": {
+                "bought": false,
+                "chosen": 18,
+                "pair": [
+                  39,
+                  18
+                ],
+                "parent": 39,
+                "physical_after": 1,
+                "physical_before": 1,
+                "visits": []
+              },
+              "arm": "ANCH_PRIOR",
+              "model": [
+                {
+                  "buy": false,
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "pair": [
+                    39,
+                    18
+                  ],
+                  "posterior": 0.13220543482956082,
+                  "s2": 0.00028679548424777687,
+                  "v": 0.559972017414075
+                }
+              ],
+              "move": 18,
+              "parent_move": 39,
+              "ply": 14,
+              "state": [
+                48,
+                25,
+                41,
+                46,
+                40,
+                36,
+                37,
+                7,
+                10,
+                24,
+                2,
+                28,
+                27,
+                34
+              ]
+            },
+            "parent_Y": -1,
+            "parent_calls": 2,
+            "primary": true,
+            "seed": 101
+          }
+        ]
+      },
+      "FIXED_DIFF": {
+        "counts": {
+          "equal_history": 143,
+          "equal_payoff": 143,
+          "pairs": 144
+        },
+        "divergences": [
+          {
+            "Y": 1,
+            "calls": 6,
+            "color": 1,
+            "family": "[0,1,14,17]",
+            "first": {
+              "anchor": {
+                "bought": true,
+                "chosen": 18,
+                "pair": [
+                  39,
+                  18
+                ],
+                "parent": 39,
+                "physical_after": 3,
+                "physical_before": 1,
+                "visits": [
+                  {
+                    "action": 39,
+                    "after": [
+                      1,
+                      0.16249676048755646
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      39
+                    ],
+                    "physical": 1,
+                    "root_return": 0.16249676048755646,
+                    "terminal": false
+                  },
+                  {
+                    "action": 18,
+                    "after": [
+                      1,
+                      0.15958866477012634
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      18
+                    ],
+                    "physical": 1,
+                    "root_return": 0.15958866477012634,
+                    "terminal": false
+                  }
+                ]
+              },
+              "arm": "FIXED_DIFF",
+              "model": [
+                {
+                  "buy": true,
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "pair": [
+                    39,
+                    18
+                  ],
+                  "posterior": 0.13220543482956082,
+                  "s2": 1.4585321968289235e-05,
+                  "v": 0.559972017414075
+                },
+                {
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "move": 18,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "observation": [
+                    0.2277487883210604,
+                    -0.002056334202134392
+                  ],
+                  "posterior": 0.13298582941461945,
+                  "s2": 1.4585321968289235e-05,
+                  "v": 0.559972017414075
+                }
+              ],
+              "move": 18,
+              "parent_move": 39,
+              "ply": 14,
+              "state": [
+                48,
+                25,
+                41,
+                46,
+                40,
+                36,
+                37,
+                7,
+                10,
+                24,
+                2,
+                28,
+                27,
+                34
+              ]
+            },
+            "parent_Y": -1,
+            "parent_calls": 2,
+            "primary": true,
+            "seed": 101
+          }
+        ]
+      },
+      "FIXED_FULL": {
+        "counts": {
+          "equal_history": 142,
+          "equal_payoff": 143,
+          "pairs": 144
+        },
+        "divergences": [
+          {
+            "Y": 1,
+            "calls": 6,
+            "color": 1,
+            "family": "[2,29,37,38]",
+            "first": {
+              "anchor": {
+                "bought": true,
+                "chosen": 35,
+                "pair": [
+                  21,
+                  35
+                ],
+                "parent": 21,
+                "physical_after": 3,
+                "physical_before": 1,
+                "visits": [
+                  {
+                    "action": 21,
+                    "after": [
+                      1,
+                      -0.1013566479086876
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      21
+                    ],
+                    "physical": 1,
+                    "root_return": -0.1013566479086876,
+                    "terminal": false
+                  },
+                  {
+                    "action": 35,
+                    "after": [
+                      1,
+                      -0.10138508677482604
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      35
+                    ],
+                    "physical": 1,
+                    "root_return": -0.10138508677482604,
+                    "terminal": false
+                  }
+                ]
+              },
+              "arm": "FIXED_FULL",
+              "model": [
+                {
+                  "buy": true,
+                  "evsi": 0.0036300492355097707,
+                  "gain": 0.0036300492355097707,
+                  "m": -0.006773301539557637,
+                  "mu_o": [
+                    -0.07991378773695487,
+                    7.146143725801524e-05
+                  ],
+                  "pair": [
+                    21,
+                    35
+                  ],
+                  "posterior": -0.006773301539557637,
+                  "s2": 0.000262176814208617,
+                  "v": 0.5119037350140301
+                },
+                {
+                  "evsi": 0.0036300492355097707,
+                  "gain": 0.0036300492355097707,
+                  "m": -0.006773301539557637,
+                  "move": 35,
+                  "mu_o": [
+                    -0.07991378773695487,
+                    7.146143725801524e-05
+                  ],
+                  "observation": [
+                    -0.14336005542423635,
+                    -2.0109315095740688e-05
+                  ],
+                  "posterior": 0.00039229815653366636,
+                  "s2": 0.000262176814208617,
+                  "v": 0.5119037350140301
+                }
+              ],
+              "move": 35,
+              "parent_move": 21,
+              "ply": 4,
+              "state": [
+                14,
+                26,
+                19,
+                11
+              ]
+            },
+            "parent_Y": 1,
+            "parent_calls": 1,
+            "primary": true,
+            "seed": 41
+          },
+          {
+            "Y": 1,
+            "calls": 6,
+            "color": 1,
+            "family": "[0,1,14,17]",
+            "first": {
+              "anchor": {
+                "bought": true,
+                "chosen": 18,
+                "pair": [
+                  39,
+                  18
+                ],
+                "parent": 39,
+                "physical_after": 3,
+                "physical_before": 1,
+                "visits": [
+                  {
+                    "action": 39,
+                    "after": [
+                      1,
+                      0.16249676048755646
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      39
+                    ],
+                    "physical": 1,
+                    "root_return": 0.16249676048755646,
+                    "terminal": false
+                  },
+                  {
+                    "action": 18,
+                    "after": [
+                      1,
+                      0.15958866477012634
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      18
+                    ],
+                    "physical": 1,
+                    "root_return": 0.15958866477012634,
+                    "terminal": false
+                  }
+                ]
+              },
+              "arm": "FIXED_FULL",
+              "model": [
+                {
+                  "buy": true,
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "pair": [
+                    39,
+                    18
+                  ],
+                  "posterior": 0.13220543482956082,
+                  "s2": 0.00028679548424777687,
+                  "v": 0.559972017414075
+                },
+                {
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "move": 18,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "observation": [
+                    0.2277487883210604,
+                    -0.002056334202134392
+                  ],
+                  "posterior": 0.0735552175834207,
+                  "s2": 0.00028679548424777687,
+                  "v": 0.559972017414075
+                }
+              ],
+              "move": 18,
+              "parent_move": 39,
+              "ply": 14,
+              "state": [
+                48,
+                25,
+                41,
+                46,
+                40,
+                36,
+                37,
+                7,
+                10,
+                24,
+                2,
+                28,
+                27,
+                34
+              ]
+            },
+            "parent_Y": -1,
+            "parent_calls": 2,
+            "primary": true,
+            "seed": 101
+          }
+        ]
+      },
+      "KG_DIFF": {
+        "counts": {
+          "equal_history": 143,
+          "equal_payoff": 143,
+          "pairs": 144
+        },
+        "divergences": [
+          {
+            "Y": 1,
+            "calls": 4,
+            "color": 1,
+            "family": "[0,1,14,17]",
+            "first": {
+              "anchor": {
+                "bought": true,
+                "chosen": 18,
+                "pair": [
+                  39,
+                  18
+                ],
+                "parent": 39,
+                "physical_after": 3,
+                "physical_before": 1,
+                "visits": [
+                  {
+                    "action": 39,
+                    "after": [
+                      1,
+                      0.16249676048755646
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      39
+                    ],
+                    "physical": 1,
+                    "root_return": 0.16249676048755646,
+                    "terminal": false
+                  },
+                  {
+                    "action": 18,
+                    "after": [
+                      1,
+                      0.15958866477012634
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      18
+                    ],
+                    "physical": 1,
+                    "root_return": 0.15958866477012634,
+                    "terminal": false
+                  }
+                ]
+              },
+              "arm": "KG_DIFF",
+              "model": [
+                {
+                  "buy": true,
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "pair": [
+                    39,
+                    18
+                  ],
+                  "posterior": 0.13220543482956082,
+                  "s2": 1.4585321968289235e-05,
+                  "v": 0.559972017414075
+                },
+                {
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "move": 18,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "observation": [
+                    0.2277487883210604,
+                    -0.002056334202134392
+                  ],
+                  "posterior": 0.13298582941461945,
+                  "s2": 1.4585321968289235e-05,
+                  "v": 0.559972017414075
+                }
+              ],
+              "move": 18,
+              "parent_move": 39,
+              "ply": 14,
+              "state": [
+                48,
+                25,
+                41,
+                46,
+                40,
+                36,
+                37,
+                7,
+                10,
+                24,
+                2,
+                28,
+                27,
+                34
+              ]
+            },
+            "parent_Y": -1,
+            "parent_calls": 2,
+            "primary": true,
+            "seed": 101
+          }
+        ]
+      },
+      "KG_FULL": {
+        "counts": {
+          "equal_history": 143,
+          "equal_payoff": 143,
+          "pairs": 144
+        },
+        "divergences": [
+          {
+            "Y": 1,
+            "calls": 4,
+            "color": 1,
+            "family": "[0,1,14,17]",
+            "first": {
+              "anchor": {
+                "bought": true,
+                "chosen": 18,
+                "pair": [
+                  39,
+                  18
+                ],
+                "parent": 39,
+                "physical_after": 3,
+                "physical_before": 1,
+                "visits": [
+                  {
+                    "action": 39,
+                    "after": [
+                      1,
+                      0.16249676048755646
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      39
+                    ],
+                    "physical": 1,
+                    "root_return": 0.16249676048755646,
+                    "terminal": false
+                  },
+                  {
+                    "action": 18,
+                    "after": [
+                      1,
+                      0.15958866477012634
+                    ],
+                    "before": [
+                      0,
+                      0.0
+                    ],
+                    "cache_hits": 0,
+                    "logical": 1,
+                    "path": [
+                      18
+                    ],
+                    "physical": 1,
+                    "root_return": 0.15958866477012634,
+                    "terminal": false
+                  }
+                ]
+              },
+              "arm": "KG_FULL",
+              "model": [
+                {
+                  "buy": true,
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "pair": [
+                    39,
+                    18
+                  ],
+                  "posterior": 0.13220543482956082,
+                  "s2": 0.00028679548424777687,
+                  "v": 0.559972017414075
+                },
+                {
+                  "evsi": 0.0,
+                  "gain": 0.13220543482956082,
+                  "m": 0.13220543482956082,
+                  "move": 18,
+                  "mu_o": [
+                    -0.2999347528175934,
+                    -0.0001002359455861623
+                  ],
+                  "observation": [
+                    0.2277487883210604,
+                    -0.002056334202134392
+                  ],
+                  "posterior": 0.0735552175834207,
+                  "s2": 0.00028679548424777687,
+                  "v": 0.559972017414075
+                }
+              ],
+              "move": 18,
+              "parent_move": 39,
+              "ply": 14,
+              "state": [
+                48,
+                25,
+                41,
+                46,
+                40,
+                36,
+                37,
+                7,
+                10,
+                24,
+                2,
+                28,
+                27,
+                34
+              ]
+            },
+            "parent_Y": -1,
+            "parent_calls": 2,
+            "primary": true,
+            "seed": 101
+          }
+        ]
+      }
+    },
+    "totals": {
+      "calls": 28367,
+      "games": 936,
+      "moves": 3644
+    }
+  },
+  "rapfi": {
+    "paired": {
+      "calls_saved": 53,
+      "equal_history": 32,
+      "own_calls_saved": 53,
+      "pairs": 32
+    },
+    "totals": {
+      "calls": 272507,
+      "games": 144,
+      "moves": 3890
+    }
+  },
+  "scope": "Separate raw aggregate and matched trajectory audit, same-context. No native reviewer.",
+  "weights": {
+    "bank_sum": 16384,
+    "ids": [
+      "103:fresh_nn:27559d34f77f42defc8ac810e9ccfa369704cfe94b0ab3e2cc7d01f4c1b60d5b",
+      "103:fresh_rapfi:9a4436da732ef73339bfa4621018020c721266d1d2c485b1421157acd00ff009",
+      "103:fresh_multi:6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b"
+    ],
+    "masses": 15,
+    "unique_evidence": true
+  }
+}
