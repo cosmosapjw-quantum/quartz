@@ -1,0 +1,104 @@
+# Independent audit of QUARTZ (P2 rebuild, 2026-12-01)
+
+Scope: original research question -> formalisation -> algorithm -> consumed
+code -> results -> conclusions, for the main lineage (`main`, foundry) and the
+Origin/kinetic research lineage.  Every judgement cites a path, commit, run
+artefact or derivation.  Numbers from this rebuild's own runs are in
+`RESULTS.md`; this file records the audit findings that motivated them.
+
+## 1. Lineage and sources of truth
+
+| Item | Evidence |
+|---|---|
+| Original question | `15f3a198` (2026-04-09) `docs/QUARTZ_THEORY.md`: root score shaping + adaptive stopping (P_flip) + parallel VL control derived from search statistics |
+| Frozen thesis / P2 | `7241ad0c` (2026-07-10) `docs/THESIS.md`: one principle `E[dR]/cost`; P2 = >=30% fewer `nn_evals_per_move` at non-inferior play, Gomoku 7x7 short budget, vs `A1_legacy_base` |
+| A1 definition | `scripts/controller_sweep.py:build_anchor_candidates` + `build_base_cfg` (search_profile quartz, vl adaptive, `GatedRefreshLegacy`, root_only_shaping false, prior_refresh 0, gomoku7 cfg: min_visits 15, check_interval 20, c_puct 2, n_threads 4, batch 8, VOC halt) |
+| Common ancestor | `5399114` (2026-07-22) |
+| Foundry lineage | `agent/local-experiment-foundry` `65e7d3e9`: 12 commits after the ancestor (all 2026-08-18); engine core identical to the ancestor except one line of `src/mcts_server.rs` |
+| Origin/kinetic lineage | `research/quartz-origin110-sequential-20261201` `4e9521f9`: 2,841 commits after the ancestor, all 2026-11-20..12-01 (773 on 2026-11-26); 117 study prefixes, ~20-30 stage commits each (R01-R10/C01-C10) |
+| Engine drift in Origin lineage | `src/mcts/select.rs` (research `axes`/`proof_plan`/`k25_clock` hooks in `select_core`), `src/mcts/backup.rs` (striped exact moments replace the documented A3-b approximation), `node.rs`, `mod.rs`, `eval.rs`; 23 research-only `mcts_server` commands (`research_connect4_k25_cpu` ... `research_gomoku15_tactical_ladder`); 1,771 Python and 17 Rust/C++ files under `docs/research` |
+
+Consequence: the Origin HEAD is not an A1 reference engine (its legacy
+selection/backup path changed); the foundry HEAD is.  This rebuild branches
+from `65e7d3e9` (`research/quartz-p2-native-20261201`).
+
+## 2. Are the arrows connected?
+
+| Formal/algorithmic result | Consumed by the A1 runtime path before this rebuild? | Evidence |
+|---|---|---|
+| Tactical sentinel (1-ply win, 2-ply unique block) | No; module doc: "not yet wired into the live engine" | `src/mcts/policy/tactical.rs` |
+| KLLUCBStop / KgStop halt policies | Only through process env `QUARTZ_SEARCH_POLICY`, budget defaulting to 200 unless `halt_mode=fixed`; not part of A1 | `src/mcts_server.rs` (`apply_search_profile`) |
+| ArcSwap PolicyCache | Specified, not wired | `docs/CLAIM_LEDGER.md` A4-b |
+| Foundry A01 stop council (-27.78% evals) | Feature-gated `idea-foundry`; its anchor was quartz/Fixed-64/single-thread, not A1; quality NI and "first confirmation" withdrawn | `configs/metacontroller_factorial.v1.json`; Origin `docs/CLAIM_LEDGER.md` rows 136-137 |
+| Origin SAFE prefix certificate, KG/CTG/Q0 controllers | Research CPU servers on Hex7/Go9/Rapfi lanes; not consumed by gomoku7 `search_nn`; "no NN7 P2 result" | `docs/research/quartz_origin110_sequential_20261201/REPORT110.md` |
+| MathHarness bank (16,384 mass, 15 operators) | Not consumed by any runtime path; operators are labels of BUY/SKIP signal variants (INTERACTION, FISH, ENTROPIC, ...); Origin94-style credits recorded with family mean 0.0 | `docs/research/quartz_origin110_sequential_20261201/MATHHARNESS110.json` |
+| P2 benchmark itself | The A1 arena in `controller_sweep.py` starts every game from the empty board (deterministic engines give at most 2 distinct games; variety only from 4-thread nondeterminism); no NN7 P2 run with the restored A1 exists in either lineage | `scripts/controller_sweep.py:_arena_dual_cfg_with_clients`; `NEXT110.md` item 1 |
+
+## 3. Root causes of the repeated failures (competing hypotheses)
+
+The task listed hypotheses A-J.  The discriminating evidence obtained here:
+
+1. **The evaluator of the P2 benchmark is uninformative (new, decisive).**  For
+   all three locked NN7 checkpoints (41, 101, 211) the policy prior mass on the
+   unique non-losing move in must-block positions and on immediate wins equals
+   the uniform baseline (0.029 vs 0.029; 0.036-0.037 vs 0.036), under the
+   training-time 8-step history encoding, the engine's no-history encoding and
+   the t=0-only encoding (`scripts/p2/probe_history.py`, 402 positions from
+   real games per model).  The NN7 "bank" is effectively untrained.
+2. **A1 at 64 visits cannot see 2-ply tactics with this evaluator.**  In 636
+   A1-vs-A1 dev games (shadow certificates, `results_p2/dev1/SH_64__vs__A1_64`)
+   41% of A1's searched moves are settled by an exact <=3-ply certificate; A1
+   plays the unique block in 8 of 247 must-block positions (3%) and a forced
+   win in 69 of 1,186 Win3 positions (6%); an independent pure-Python replay
+   confirms the opponent won on the next ply in 115 of 118 sampled block
+   positions (`scripts/p2/audit_blocks.py`).  38% of A1's NN evaluations are
+   spent in certified positions; the exact budget lock would save only 2.6%
+   of visits because visits are nearly uniform.
+3. Hypotheses A and I (headroom / restrictive action space) are supported:
+   the Origin controllers chose between buying or skipping more NN
+   computation after a paid root readout; with a near-uniform evaluator that
+   action space has almost no headroom, while a different computation action
+   (cheap exact symbolic proof) has very large headroom.  Hypothesis C is
+   supported in the sense that game outcomes are dominated by 2-ply blunders,
+   not by refinements of NN value estimates.
+4. Hypothesis F/E: Origin development panels were 4-48 games over 4-8
+   families (e.g. Origin110 arena: 4-8 games per arm); here 315 D4-deduplicated
+   openings, colour-swapped pairs and opening-cluster bootstrap are used.
+5. Hypothesis H (process overhead) is supported by the commit record: 2,841
+   stage commits in 12 days, ~20 per study, without an NN7 P2 run; 1,771
+   research scripts live in `docs/research` rather than in the engine.
+6. Hypothesis J (cheaper fixed policy) is tested directly in `RESULTS.md`
+   (A1 at reduced budgets and certificate arms at reduced budgets).
+7. Latent runtime issue (not a cause of the weakness above): `search_nn`
+   requests carry only the board, so the engine encodes every stone in all 8
+   history planes, while training (`encode_board_with_history`) uses true
+   history; Origin Python engines used a t=0-only encoding.  Harmless for the
+   near-uniform NN7 bank (item 1) but a train/inference mismatch for any
+   competent checkpoint.
+
+## 4. Environment facts (2026-12-01)
+
+Host `cosmosapjw`: Ubuntu 24.04, kernel 7.0, 24 hardware threads, 31 GB RAM,
+NVIDIA GF114 (GTX 560) with no driver loaded: no usable CUDA device; the
+`AGENTS.md` hardware line (RTX 5070 Ti, 64 GB) is stale.  `./venv` and
+`venv-cuda` referenced by AGENTS.md and earlier receipts no longer exist; the
+Origin studies used a uv-cache-backed CPU env (`quartz_kinetic33_env`).  This
+rebuild uses `~/quantum/research/quartz_p2_env_20261201` (uv, Python 3.12.13,
+torch 2.11.0+cpu = the project pin, numpy 2.5.5, scipy 1.18.1).  The host was
+shared with other users' jobs (load average 12-30); NN-evaluation counts are
+unaffected, wall/CPU times are noisy.
+
+## 5. Methodology changes made here
+
+* One native vertical slice instead of a new research binary: the controller
+  lives in `src/mcts/meta.rs` + `src/mcts/policy/tactical.rs`, is consumed by
+  the production loops and the `search_nn` handler, and is switched per
+  request (`meta_cert`), so every arm runs in the same binary and runner.
+* A1 is built by the original `controller_sweep` functions; its manifest hash
+  (`d7963b7859d8d84a`) is unchanged by the new keys.
+* Shadow mode measures headroom inside unmodified A1 searches; analysis-only.
+* Development / confirmatory split fixed by a hash of the canonical opening;
+  the confirmatory plan is committed before the confirmatory games
+  (`PREREG.json`).
+* No stage-numbered document chain: one theory file, one audit, one results
+  file, raw JSONL and the code.

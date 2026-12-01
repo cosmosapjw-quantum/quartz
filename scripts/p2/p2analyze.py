@@ -51,6 +51,13 @@ def boot(clusters, stat, n=4000, seed=12345):
     return q(0.025), q(0.975), q(0.05)
 
 
+def boot_quantile(clusters, stat, q, n=4000, seed=6789):
+    rng = random.Random(seed)
+    keys = list(clusters)
+    vals = sorted(stat([clusters[keys[rng.randrange(len(keys))]] for _ in keys]) for _ in range(n))
+    return vals[min(len(vals) - 1, int(q * len(vals)))]
+
+
 def summarize(rows, margin=0.05):
     by_open = collections.defaultdict(list)
     for r in rows:
@@ -102,6 +109,9 @@ def summarize(rows, margin=0.05):
         out[f"ratio_{key}"] = ratio(key)(all_c)
         rlo, rhi, _ = boot(clusters, ratio(key), n=2000)
         out[f"ratio_{key}_ci95"] = (rlo, rhi)
+    # One-sided 95% upper bound of the NN-evaluation ratio (95th percentile),
+    # the pre-registered P2 cost endpoint.
+    out["ratio_ec_ub95_one_sided"] = boot_quantile(clusters, ratio("ec"), 0.95, n=4000)
     wld = collections.Counter()
     for r in rows:
         wld["win" if r["x_score"] == 1 else "loss" if r["x_score"] == 0 else "draw"] += 1
