@@ -5,6 +5,7 @@ def cp(stage,note,*refs):
     assert git("branch","--show-current")==BR
     p=D/"STAGES107.jsonl";hist=[json.loads(l) for l in p.read_text().splitlines()] if p.exists() else []
     assert stage==[f"{c}{i:02}" for c in "RC" for i in range(1,11)][len(hist)]
+    if stage=="C05":git("add","--","src/mcts_server/k47_nn.rs","src/bin/quartz_multigame_decomp.rs")
     git("add","--",str(D.relative_to(ROOT)));git("diff","--cached","--check")
     w=read(D/"MATHHARNESS107.json");assert sum(w["bank"].values())==16384
     # New evidence is incorporated before this stage only when available. Snapshot even if unchanged.

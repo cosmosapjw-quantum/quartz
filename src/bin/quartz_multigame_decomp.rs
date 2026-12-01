@@ -77,13 +77,14 @@ impl Resident100Req {
     fn valid(&self)->bool{matches!(self.completion102.as_deref(),None|Some("early"|"full"))&&self.delta.is_finite()&&(0.0..=1.0).contains(&self.delta)&&self.mask<=15&&self.guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x))&&self.cell_deltas.is_none_or(|x|x.iter().all(|d|d.is_finite()&&(0.0..=1.0).contains(d)))}
 }
 #[derive(Deserialize)]
-struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>}
+struct Req{h:Vec<usize>,n:usize,cap:u32,lock:bool,proof:String,post:bool,seed:u64,#[serde(default)]target98:Option<String>,#[serde(default)]resident100:Option<Resident100Req>,#[serde(default)]cap107:bool}
 fn search(q:Req)->Value{
  let t=Instant::now();assert!(q.cap<=64);assert!(!q.lock||q.cap>0);
  let mode=q.target98.as_deref().unwrap_or("none");
  assert!(matches!(mode,"none"|"paired"|"direct"|"inc"|"pool"|"guard"|"broad"));
  assert!(mode=="none"||(q.cap==32&&q.lock&&q.proof=="generic"&&!q.post));
- if let Some(z)=&q.resident100{assert!(z.valid()&&z.mask==15&&z.cell_deltas.is_none()&&mode=="none"&&q.cap==32&&q.lock&&q.proof=="generic"&&!q.post,"invalid resident100 request");}
+ assert!(!q.cap107||(q.resident100.as_ref().is_some_and(|z|matches!(z.completion102.as_deref(),Some("early"|"full")))&&matches!(q.cap,16|24|32)&&q.lock&&q.proof=="generic"&&!q.post&&mode=="none"),"invalid cap107 request");
+ if let Some(z)=&q.resident100{assert!(z.valid()&&z.mask==15&&z.cell_deltas.is_none()&&mode=="none"&&(q.cap==32||q.cap107)&&q.lock&&q.proof=="generic"&&!q.post,"invalid resident100 request");}
  let s=State::get(q.h.clone(),Arc::new(Mutex::new(HashMap::new())),q.n);assert!(!s.is_terminal());
  let pt=Instant::now();let mut receipt=Value::Null;let mut certified=None;let mut route="CAP";
  match q.proof.as_str(){
