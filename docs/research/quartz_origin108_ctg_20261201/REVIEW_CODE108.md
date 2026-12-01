@@ -1,0 +1,11 @@
+# C09 independent arithmetic and change review
+
+Scope: research-directory-only changes, frozen native evaluators and engine binaries. No production mutation, native rebuild, or new full Rust suite. Native subagent unavailable; separate standard-library review is not an independent researcher.
+
+- review108.py verified all source and arena freeze file hashes, original Git blobs, 13 raw shards, 24 development families and all 70 arena games, with exact raw call accounting and terminal flags. Independently recalculated the selected Hex7 diagonal-risk decision using explicit zero atoms, and confirmed all 30 skip decisions. Rapfi and Go9 fallback arms are aliases, not additional strength evidence.
+- Prior audit108.py performed actual legal-history and receipt replay. C09 checks arithmetic independently, not a second evaluator run.
+- Hex7 CTG-SEQ: all eight payoff differences zero, call delta -115, mean net +0.14375. Four family means 0.185, 0.22, 0.13, 0.04; leave-one-family-out range [0.118333,0.178333]. CTG-SKIP: all eight payoff differences zero, call delta +51, mean net -0.06375; family means -0.225,-0.03,0,0. No population or NI inference.
+- Generic developmental request metadata had mutable history aliases in 794 tail rows. Immutable row histories and receipt replay recover prefix; exact wire request was not recorded. Arena copy fix checked all stored request histories. No retrospective rewriting of raw inputs. Original active-state smoke bug repaired before data collection; repair record frozen.
+- The joint empirical distribution and its risk score are valid finite estimators, not calibrated population confidence. Local-only comparator omits tail cost, not payoff. Reference continuation advantage is one intervention, not an assertion about every subsequent adaptive policy.
+- Go9 arena reduced to two preselected late families before outcomes due measured execution load; cannot extrapolate to early games. No new 7x7 neural game; previous reserved families preserved. Hex7 CTG improved SEQ but not SKIP. Do not promote either on this evidence.
+- No critical unresolved implementation issue in tested scope. Scientific verdict: bounded exploratory result, no universal CTG or original P2 certification. Next target actual conditional action-change information and comparison with both incumbent arms.
