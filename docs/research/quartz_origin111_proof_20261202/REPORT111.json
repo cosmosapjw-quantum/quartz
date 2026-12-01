@@ -1,0 +1,558 @@
+{
+  "audit": {
+    "counts": {
+      "games": 228,
+      "moves": 1662,
+      "proof_states": 631282,
+      "restarts": 0,
+      "rows": 27281
+    },
+    "python_compile": true,
+    "rust_meta_regression": [
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 656 filtered out; finished in 0.17s",
+      ""
+    ],
+    "scope": "same-context orthogonal rule replay and reference algorithms; no fresh native subagent or full CI; exact fast2 identity in serial not parallel game equality",
+    "source_unchanged": true,
+    "theory_rechecked": true
+  },
+  "cognition": {
+    "metrics": {
+      "global": {
+        "brier": 0.14607994900746676,
+        "logloss": 0.46778769934604314
+      },
+      "joint": {
+        "brier": 0.11604173209389824,
+        "logloss": 0.33138331998552006
+      },
+      "potential": {
+        "brier": 0.11740704981760912,
+        "logloss": 0.3354487579785915
+      },
+      "pressure": {
+        "brier": 0.1452399472865349,
+        "logloss": 0.4631670864558278
+      }
+    },
+    "pressure_screen_additional": 2,
+    "scope": "root trajectories only, candidate labels from exact shallow checks; no game-utility or internal-state generalization claim; exact board overlap removed, D4 orbit not excluded; within-board dependence retained, descriptive",
+    "structural_screen": 73,
+    "test_candidates": 152,
+    "test_positive": 27,
+    "train_positive": 257,
+    "training_candidates": 1460
+  },
+  "comparisons": {
+    "arena": {
+      "F3__C3LI": {
+        "counts": {
+          "X": {
+            "candidates": 0,
+            "cpu": 2487.568,
+            "ec": 1563,
+            "moves": 120,
+            "negative": 0,
+            "positive": 13736,
+            "probes": 0,
+            "profiles": 67106,
+            "rows": 1563,
+            "screened": 0,
+            "states": 67106,
+            "wall": 4973.986999999999
+          },
+          "Y": {
+            "cpu": 4601.665000000001,
+            "ec": 3310,
+            "moves": 112,
+            "rows": 3310,
+            "wall": 7467.261999999998
+          }
+        },
+        "cpu_ratio": 0.5045413200077219,
+        "ec_ratio": 0.44072507552870094,
+        "ec_ratio_ci": [
+          0.34368756540766815,
+          0.5239812815940145
+        ],
+        "games": 32,
+        "manifest_sha": "6d10e53e8980ba6119b7dd3091639c153eaf7b7acdcb815932a64f1c687d1ffa",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.75,
+        "score_ci": [
+          0.625,
+          0.875
+        ],
+        "sha256": "0d9297fb555dd2e0d3a46f0d780408bda0afb8a29cb0d798f6df2cdfbb05207c",
+        "wall_ratio": 0.6216988056220162,
+        "x": "F3",
+        "y": "C3LI"
+      },
+      "M5__C3LI": {
+        "counts": {
+          "X": {
+            "candidates": 33722,
+            "cpu": 1919.2169999999996,
+            "ec": 1153,
+            "moves": 112,
+            "negative": 6,
+            "positive": 12366,
+            "probes": 13669,
+            "profiles": 64371,
+            "rows": 1153,
+            "screened": 18333,
+            "states": 50228,
+            "wall": 4099.238
+          },
+          "Y": {
+            "cpu": 4398.535,
+            "ec": 3221,
+            "moves": 105,
+            "rows": 3221,
+            "wall": 7236.052
+          }
+        },
+        "cpu_ratio": 0.40906027518253235,
+        "ec_ratio": 0.33559065507606334,
+        "ec_ratio_ci": [
+          0.2636764450992287,
+          0.4009587399417908
+        ],
+        "games": 32,
+        "manifest_sha": "3cedc3bf1a110fff17969da1811c546d5aa5556cc2e1e94792ec3b2cd4b5e0e2",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.71875,
+        "score_ci": [
+          0.59375,
+          0.84375
+        ],
+        "sha256": "6aefc20fe43ed1151cfa5014c5369efd611ccdad45a1a8e2aaf4d365ffe5b0ad",
+        "wall_ratio": 0.5310956340556978,
+        "x": "M5",
+        "y": "C3LI"
+      },
+      "M5__F5": {
+        "counts": {
+          "X": {
+            "candidates": 48676,
+            "cpu": 2488.323,
+            "ec": 1414,
+            "moves": 139,
+            "negative": 21,
+            "positive": 16978,
+            "probes": 21231,
+            "profiles": 83785,
+            "rows": 1414,
+            "screened": 23212,
+            "states": 61165,
+            "wall": 5614.0109999999995
+          },
+          "Y": {
+            "candidates": 53642,
+            "cpu": 2532.185,
+            "ec": 1430,
+            "moves": 139,
+            "negative": 45,
+            "positive": 18555,
+            "probes": 44835,
+            "profiles": 107653,
+            "rows": 1430,
+            "screened": 0,
+            "states": 61328,
+            "wall": 5892.234000000001
+          }
+        },
+        "cpu_ratio": 0.9826782008423556,
+        "ec_ratio": 0.9888111888111889,
+        "ec_ratio_ci": [
+          0.8941349671999826,
+          1.151088929219601
+        ],
+        "games": 32,
+        "manifest_sha": "c2fcb0d0a7a65270087a71a4670e495c744f13e021065f9d8f3611b8bb96409f",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.5,
+        "score_ci": [
+          0.375,
+          0.625
+        ],
+        "sha256": "a326407ee8de68ec80c9c4467f56e0f1865a6f58bb473a36448da6d677372ec0",
+        "wall_ratio": 0.952781406848404,
+        "x": "M5",
+        "y": "F5"
+      }
+    },
+    "dev": {
+      "F2__C3LI": {
+        "counts": {
+          "X": {
+            "candidates": 0,
+            "cpu": 3668.3670000000006,
+            "ec": 2575,
+            "moves": 92,
+            "negative": 1419,
+            "positive": 4341,
+            "probes": 0,
+            "profiles": 106538,
+            "rows": 2575,
+            "screened": 0,
+            "states": 106538,
+            "wall": 6063.382999999999
+          },
+          "Y": {
+            "cpu": 4076.172,
+            "ec": 2580,
+            "moves": 90,
+            "rows": 2580,
+            "wall": 6438.036999999999
+          }
+        },
+        "cpu_ratio": 0.8803897115490584,
+        "ec_ratio": 0.9763650151668352,
+        "ec_ratio_ci": [
+          0.8524920548794667,
+          1.1497963584091997
+        ],
+        "games": 24,
+        "manifest_sha": "83868e15025f325c1b130d5d89e7c74ce8a892e80bd6f46dc9cc6c70e271cdf4",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.5833333333333334,
+        "score_ci": [
+          0.4166666666666667,
+          0.75
+        ],
+        "sha256": "ff9a389c75a8e2737e5e610b3d2c8ab4b800bc27a4a4cb320eff3d5245833b5b",
+        "wall_ratio": 0.9213321274927367,
+        "x": "F2",
+        "y": "C3LI"
+      },
+      "F3__F2": {
+        "counts": {
+          "X": {
+            "candidates": 0,
+            "cpu": 1158.0280000000002,
+            "ec": 649,
+            "moves": 82,
+            "negative": 0,
+            "positive": 6274,
+            "probes": 0,
+            "profiles": 27962,
+            "rows": 649,
+            "screened": 0,
+            "states": 27962,
+            "wall": 2412.964
+          },
+          "Y": {
+            "candidates": 0,
+            "cpu": 2865.369,
+            "ec": 2132,
+            "moves": 76,
+            "negative": 1705,
+            "positive": 3004,
+            "probes": 0,
+            "profiles": 91792,
+            "rows": 2132,
+            "screened": 0,
+            "states": 91792,
+            "wall": 4946.376000000001
+          }
+        },
+        "cpu_ratio": 0.3745745291103656,
+        "ec_ratio": 0.2821351759483824,
+        "ec_ratio_ci": [
+          0.18895634318364432,
+          0.36690503652441364
+        ],
+        "games": 24,
+        "manifest_sha": "62f42b924b46f103ee569fc1f02ed915ce993d78ed0339e2824cf388103d5522",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.75,
+        "score_ci": [
+          0.625,
+          0.875
+        ],
+        "sha256": "2c348c707c0c732fb7e270b318a3e8c3c209c3d6ee6fc98f91d7023fcfd34267",
+        "wall_ratio": 0.4521301370006212,
+        "x": "F3",
+        "y": "F2"
+      },
+      "F5__F3": {
+        "counts": {
+          "X": {
+            "candidates": 21414,
+            "cpu": 1537.7499999999998,
+            "ec": 596,
+            "moves": 94,
+            "negative": 14,
+            "positive": 10553,
+            "probes": 18773,
+            "profiles": 44646,
+            "rows": 596,
+            "screened": 0,
+            "states": 25332,
+            "wall": 3630.969999999999
+          },
+          "Y": {
+            "candidates": 0,
+            "cpu": 1718.2609999999997,
+            "ec": 880,
+            "moves": 90,
+            "negative": 0,
+            "positive": 10434,
+            "probes": 0,
+            "profiles": 37810,
+            "rows": 880,
+            "screened": 0,
+            "states": 37810,
+            "wall": 3617.864
+          }
+        },
+        "cpu_ratio": 0.8568627407519778,
+        "ec_ratio": 0.6484526112185686,
+        "ec_ratio_ci": [
+          0.572780531771068,
+          0.7862562323867331
+        ],
+        "games": 24,
+        "manifest_sha": "b73958a6c3718e0bd0ed3541a5ecbbcea81ebfe1f2105572e6018e55e37dad1b",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.6666666666666666,
+        "score_ci": [
+          0.5,
+          0.8333333333333334
+        ],
+        "sha256": "69e2c688a77402364fdfbe33e5685b8c794985f2d533e3ab1785ae0545717041",
+        "wall_ratio": 0.9609152357020251,
+        "x": "F5",
+        "y": "F3"
+      },
+      "M5__C3LI": {
+        "counts": {
+          "X": {
+            "candidates": 21299,
+            "cpu": 1244.4660000000001,
+            "ec": 564,
+            "moves": 75,
+            "negative": 0,
+            "positive": 7164,
+            "probes": 8318,
+            "profiles": 33124,
+            "rows": 564,
+            "screened": 11861,
+            "states": 24459,
+            "wall": 2570.249
+          },
+          "Y": {
+            "cpu": 3136.2650000000003,
+            "ec": 2023,
+            "moves": 73,
+            "rows": 2023,
+            "wall": 4720.680000000001
+          }
+        },
+        "cpu_ratio": 0.38621744017166915,
+        "ec_ratio": 0.27135936727632226,
+        "ec_ratio_ci": [
+          0.16404358353510898,
+          0.37060872485766444
+        ],
+        "games": 24,
+        "manifest_sha": "d113e27425b23261dedb0bc28753b87bd9c4887dfa34ea56565a32410776f7d9",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.5833333333333334,
+        "score_ci": [
+          0.5,
+          0.7083333333333334
+        ],
+        "sha256": "9f1143a9894e7695a17d45108e3891720781fbf7e9da05c1c48cce7352769925",
+        "wall_ratio": 0.5299467506093753,
+        "x": "M5",
+        "y": "C3LI"
+      },
+      "M5__F5": {
+        "counts": {
+          "X": {
+            "candidates": 22972,
+            "cpu": 1446.0990000000002,
+            "ec": 584,
+            "moves": 90,
+            "negative": 7,
+            "positive": 9483,
+            "probes": 8747,
+            "profiles": 34550,
+            "rows": 584,
+            "screened": 11810,
+            "states": 25285,
+            "wall": 3346.5989999999997
+          },
+          "Y": {
+            "candidates": 25171,
+            "cpu": 1422.79,
+            "ec": 576,
+            "moves": 91,
+            "negative": 13,
+            "positive": 9114,
+            "probes": 20903,
+            "profiles": 46225,
+            "rows": 576,
+            "screened": 0,
+            "states": 24750,
+            "wall": 3206.337
+          }
+        },
+        "cpu_ratio": 1.027675740388017,
+        "ec_ratio": 1.0251543209876544,
+        "ec_ratio_ci": [
+          0.9724570654255164,
+          1.0930591641303542
+        ],
+        "games": 24,
+        "manifest_sha": "41f0c48f9b75022681d15f2930ae0804ab8364b4861b44f56afee7c9d7129d0e",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.4583333333333333,
+        "score_ci": [
+          0.375,
+          0.5
+        ],
+        "sha256": "cd673e71285ba80284f60ae98ac01b8c2490092603c5126bd5f24dccb13f99c5",
+        "wall_ratio": 1.0553424151401842,
+        "x": "M5",
+        "y": "F5"
+      }
+    },
+    "transfer": {
+      "M5__C3LI": {
+        "counts": {
+          "X": {
+            "candidates": 27402,
+            "cpu": 1528.524,
+            "ec": 632,
+            "moves": 43,
+            "negative": 3,
+            "positive": 12955,
+            "probes": 9661,
+            "profiles": 37415,
+            "rows": 632,
+            "screened": 14540,
+            "states": 27527,
+            "wall": 2342.707
+          },
+          "Y": {
+            "cpu": 3116.1899999999996,
+            "ec": 1399,
+            "moves": 39,
+            "rows": 1399,
+            "wall": 4076.446999999999
+          }
+        },
+        "cpu_ratio": 0.4448816410200381,
+        "ec_ratio": 0.4097278787173563,
+        "ec_ratio_ci": [
+          0.3228998021226839,
+          0.49805195662796997
+        ],
+        "games": 12,
+        "manifest_sha": "b2a1db86c6dba1cc26da1dd87c56ab10dc0f13ae4019f830c634242dba5741b5",
+        "restarts": 0,
+        "scope": "exploratory, not noninferiority",
+        "score": 0.8333333333333334,
+        "score_ci": [
+          0.6666666666666666,
+          1.0
+        ],
+        "sha256": "2cdab9084bab47daa6e2c179edc05f0550aa231126371bb79f0f5189dbdc5b9a",
+        "wall_ratio": 0.5212335073758744,
+        "x": "M5",
+        "y": "C3LI"
+      }
+    }
+  },
+  "historical": {
+    "F2": 289,
+    "F3": 434,
+    "F5": 488,
+    "M5": 489,
+    "states": 1029
+  },
+  "scope": "exploratory CPU pilot after scoped P2 success, not generalization or release; no N1 training",
+  "theory": {
+    "big": {
+      "F2": 559,
+      "F2_profiles": 1100,
+      "F3": 722,
+      "F3_profiles": 1100,
+      "F5": 808,
+      "F5_candidates": 414,
+      "F5_probes": 289,
+      "F5_profiles": 1470,
+      "M5": 813,
+      "M5_candidates": 414,
+      "M5_probes": 138,
+      "M5_profiles": 1319,
+      "M5_screened": 197
+    },
+    "checked": {
+      "graph_transitions": 1304,
+      "random_states": 1100,
+      "small_claims": 18080
+    },
+    "scope": "exhaustive reachable 3x3 k3 minimax for soundness; 1100 reachable 7x7 k4 random states and graph transitions, full forcing-family parity",
+    "small_certificates": {
+      "F2": 2866,
+      "F3": 3222,
+      "F5": 3452,
+      "M5": 3452
+    },
+    "small_nonterminal": 4520,
+    "witness": {
+      "a": 290271359713304,
+      "b": 158733436977184,
+      "v": -1
+    }
+  },
+  "timing": {
+    "C3LI": {
+      "calls": 519,
+      "median_cpu_ms": 115.812,
+      "median_wall_ms": 128.741,
+      "n": 9,
+      "profiles": 0
+    },
+    "F2": {
+      "calls": 519,
+      "median_cpu_ms": 109.889,
+      "median_wall_ms": 126.479,
+      "n": 9,
+      "profiles": 22242
+    },
+    "F3": {
+      "calls": 387,
+      "median_cpu_ms": 102.413,
+      "median_wall_ms": 117.974,
+      "n": 9,
+      "profiles": 16695
+    },
+    "F5": {
+      "calls": 312,
+      "median_cpu_ms": 70.021,
+      "median_wall_ms": 91.994,
+      "n": 9,
+      "profiles": 26586
+    },
+    "M5": {
+      "calls": 312,
+      "median_cpu_ms": 67.148,
+      "median_wall_ms": 91.329,
+      "n": 9,
+      "profiles": 18144
+    }
+  }
+}
