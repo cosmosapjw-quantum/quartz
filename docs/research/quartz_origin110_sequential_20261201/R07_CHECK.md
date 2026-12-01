@@ -1,0 +1,2 @@
+# R07
+Actual exact Fraction enumeration of all positive pseudo-count pairs 1..5, sums integer within bounds, both endpoint outcomes; check martingale, W2>=W1>=W0 and witness of nonmyopic buying. Separate exact canonical prefix checks for visit counts 0..2, all integer sums and four ternary outcomes, discount 0,1/2,1. THEORY_CHECK110 records actual counts. CAS real bound for one sample checked separately.
