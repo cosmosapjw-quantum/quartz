@@ -1618,6 +1618,10 @@ fn attach_search_metadata(
             "realized_iterations": realized_iterations,
             "evaluator_calls": obj.get("evaluator_calls").and_then(|v| v.as_u64()).unwrap_or(0),
             "stop_reason": stop_reason,
+            // P2 rebuild: the SHM search frame only transports a fixed field
+            // set; realized_budget is one of them, so metalevel telemetry
+            // rides here.
+            "meta": obj.get("meta").cloned().unwrap_or(serde_json::Value::Null),
         }),
     );
     obj.insert("controller_summary".to_string(), controller_summary);
@@ -5327,6 +5331,11 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
                 result.get_mut("meta").and_then(|v| v.as_object_mut()),
             ) {
                 meta.insert("shadow_certificate".to_string(), sc);
+            }
+            if let Some(meta) = result.get("meta").cloned() {
+                if let Some(rb) = result.get_mut("realized_budget").and_then(|v| v.as_object_mut()) {
+                    rb.insert("meta".to_string(), meta);
+                }
             }
             SearchCommandReply::Search(SearchResponsePayload::Single { result })
         }

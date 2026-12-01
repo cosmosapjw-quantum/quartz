@@ -202,10 +202,11 @@ class Side:
         t0 = time.perf_counter()
         res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"))
         wall = time.perf_counter() - t0
+        rb = res.get("realized_budget") or {}
         rec = {
             "best": int(res.get("best_move", -1)),
             "it": res.get("iterations"),
-            "ec": res.get("evaluator_calls"),
+            "ec": rb.get("evaluator_calls", res.get("evaluator_calls")),
             "rows": self.rows - r0,
             "nb": self.batches - b0,
             "stop": res.get("stop_reason"),
@@ -214,7 +215,7 @@ class Side:
             "srv_cpu_ms": round((self.server_cpu() - s0) * 1e3, 3),
             "py_cpu_ms": round((time.process_time() - p0) * 1e3, 3),
         }
-        meta = res.get("meta")
+        meta = rb.get("meta") or res.get("meta")
         if meta:
             rec["meta"] = meta
         return rec
