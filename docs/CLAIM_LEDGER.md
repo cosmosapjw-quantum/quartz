@@ -115,3 +115,18 @@ Before promoting any candidate above `ABLATION-PENDING`, the run must record:
 - artifact hashes for configs, checkpoints, position suite, and search manifest;
 - separate `reference_policy` and `oracle_policy` fields;
 - failure/non-improvement rows preserved in the output.
+
+## P2 native rebuild (2026-12-01, branch `research/quartz-p2-native-20261201`)
+
+Status vocabulary of this section follows the rebuild contract (Derived,
+Implementation-verified, Empirically supported, Unresolved, Refuted, ...);
+full numbers in `docs/research/quartz_p2_native_20261201/RESULTS.md`.
+
+| Claim | Status | Evidence | Risk | Required Fix |
+|---|---|---|---|---|
+| `A1_legacy_base` runs through the real Python-Rust NN path on the locked NN7 checkpoints (41/101/211) with physical receipts; the serial path is bit-reproducible. | Implementation-verified; Empirically supported | `scripts/p2/p2bench.py`; manifest `d7963b7859d8d84a`; 80/80 identical serial games | The 4-thread path is nondeterministic (verified in distribution only) | none for P2 use |
+| The exact budget lock (`meta_cert` bit 4) never changes the emitted move; it saves 22% of NN calls serially and about 1% in A1's 4-thread virtual-loss configuration (7% with the EXIT1 evaluator). | Derived; Implementation-verified; Empirically supported | `src/mcts/meta.rs`; RESULTS sections 2 and 9 | Savings depend on the leader's visit share, which virtual loss flattens | Robust lock under VL (proposal N4) |
+| Exact root certificates (Win / Lost / unique Block / 3-ply Win3) as a zero-NN computation action: on NN7, C3L@64 vs A1@64 passed the pre-registered P2 test on the confirm split (ratio 0.681, ub95 0.687; score 0.931, lb95 0.919). | Empirically supported (pre-registered confirmatory) | `docs/research/quartz_p2_native_20261201/{PREREG.json,RESULTS.md}`; `evidence/confirm/` | NN7 priors are uniform on tactics, so the test rewards replacing NN search, not allocating it; checkpoint 41 alone fails the cost bound | Repeat with competent evaluators, per-evaluator criteria (N1, N3) |
+| On NN7 the P2 benchmark cannot discriminate NN-allocation quality (C3@1 at 4.9% of A1's cost scores 0.951; A1@16 is non-inferior on the pooled bank). | Empirically supported (development split) | RESULTS section 5 | Pooled fixed bank hides opposite per-checkpoint budget effects | Evaluator-stratified protocol |
+| With a tactically literate evaluator (EXIT1, one expert-iteration round), C3L@64 keeps about 31% NN saving at equal strength while halving A1's budget loses strength. | Empirically supported (exploratory, one evaluator); 30% bound not met (ub95 0.701) | RESULTS section 9 | Single evaluator, not pre-registered | Confirmatory study with further EXIT rounds (N1) |
+| Foundry 960-game factorial: A01 stop-council non-inferiority. | Refuted as stated (320 distinct games; seeds are exact replicates; opening-level lb95 0.344) | `scripts/p2/reanalyze_foundry960.py`; AUDIT section 6 | — | — |
