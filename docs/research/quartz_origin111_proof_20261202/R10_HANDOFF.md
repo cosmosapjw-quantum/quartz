@@ -1,0 +1,1 @@
+R01-R10 completed scoped theory; next C01-C10. No global novelty or P2 generalization claimed. Preserve P2 and Origin110 lineages and weights, independent fresh pilot. Focused Rust tests must compare F2 to original, verify certificates and graph identities, then actual engine test. Use existing CPU env, 2–3 workers, no broad training or unrelated job changes.
