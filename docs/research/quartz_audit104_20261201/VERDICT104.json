@@ -1,0 +1,83 @@
+{
+  "schema": "quartz_audit104_verdict_v1",
+  "date_local": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "source_revision": "b5ee773ab90f71bdb8c023a5384a186d46048143",
+  "scope": "Requested R6 audit and R1 reformulation; not a fresh research campaign",
+  "overall": "restricted_local_saturation_with_evaluation_and_possible_structural_bottlenecks",
+  "global_convergence": "unresolved",
+  "comparable_diminishing_rate": "not_identified",
+  "findings": [
+    {
+      "id": "rate",
+      "status": "implementation_verified",
+      "confidence": "high",
+      "finding": "100/101/103 one-extra-win percentages use different denominators and 103 a different contrast",
+      "evidence": "STATISTICAL_AUDIT104.json"
+    },
+    {
+      "id": "single_family",
+      "status": "numerically_checked",
+      "confidence": "high_on_observed_sample",
+      "finding": "ANCH gain disappears when one family is removed; ordinary empirical bootstrap includes zero",
+      "evidence": "STATISTICAL_AUDIT104.json"
+    },
+    {
+      "id": "paid_information",
+      "status": "numerically_checked",
+      "confidence": "high_on_observed_sample",
+      "finding": "KG and fixed acquisition do not improve terminal payoff over free ANCH; fixed purchase costs across twelve families",
+      "evidence": "STATISTICAL_AUDIT104.json"
+    },
+    {
+      "id": "cost_ceiling",
+      "status": "derived_and_numerically_checked",
+      "confidence": "conditional_on_identical_realized_trajectories",
+      "finding": "73 calls /120 games at lambda .01 bounds remaining cost-only gain by .0060833333",
+      "evidence": "VERIFICATION104.json"
+    },
+    {
+      "id": "prior_floor",
+      "status": "numerically_checked",
+      "confidence": "historical_development_only",
+      "finding": "97.53% DIFF variance denominator prior; four prior scales fail to improve threeway net",
+      "evidence": "MECHANISM104.json"
+    },
+    {
+      "id": "channel_bottleneck",
+      "status": "conjectural",
+      "confidence": "unresolved_causal_mechanism",
+      "finding": "Restricted channel and actions leave reply/joint/alternate rivals untested; logical counterexamples rule out inference to global convergence",
+      "evidence": "THEORY_AUDIT104.md"
+    },
+    {
+      "id": "meta",
+      "status": "implementation_verified",
+      "confidence": "high_within_inspected_paths",
+      "finding": "No duplicate stage evidence; existing masses not direct fit/acquisition inputs; a separate plan consumer is needed",
+      "evidence": "META_AUDIT104.md"
+    },
+    {
+      "id": "P2",
+      "status": "unresolved",
+      "confidence": "high_for_missing_contract_in_inspected_SSOT",
+      "finding": "30% target retained; numeric NI margin and complete actual-budget matching not found",
+      "evidence": "PLAN104.md"
+    }
+  ],
+  "scientific_action": "Keep PAID incumbent; de-prioritize unchanged first-return tuning; first discriminate observation at fixed b/r, then estimator and rival axes; retain exact SEQ operator",
+  "strength_credit": 0,
+  "production_promotion": false,
+  "strong_no_go_admitted": false,
+  "native_review": {
+    "tasks": [
+      "/root/audit104_statistics",
+      "/root/audit104_mechanism",
+      "/root/audit104_meta"
+    ],
+    "shared_parent_context": true,
+    "blinded": false,
+    "review_passes": 1,
+    "root_rerun": "VERIFICATION104.json"
+  }
+}
