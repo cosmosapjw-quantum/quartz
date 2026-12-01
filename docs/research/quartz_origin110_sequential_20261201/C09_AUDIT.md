@@ -1,0 +1,2 @@
+# C09
+Independently replay actual rules from all 36 arena games and dev setup, scan, distinct root requests and suffixes. Verify every recorded legal action, side, terminal outcome, physical call accounting, shared paid-root equality, each sequence receipt and exact SAFE equivalence. Targeted Rust test actually passed, Python modules compile, exact theory check reproduced. Baseline request metadata reconstructed by inherited wrapper, not verbatim wire capture. Native generic research-only; actual CPU measurement no production performance guarantee.
