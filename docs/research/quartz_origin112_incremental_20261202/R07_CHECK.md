@@ -1,0 +1,1 @@
+Run exact small game minimax and direct full profile comparison at caps 0/1/4/49 on all reachable nonterminal 3x3 states and 1600 sampled reachable 7x7 states. Exact count, work, cap-headroom and witnesses recorded. Small game proves only finite tested domain; analytic identity supplies general scope.
