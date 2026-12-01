@@ -1,0 +1,112 @@
+{
+  "arena": {
+    "E__T.jsonl": {
+      "counts": {
+        "L": 63,
+        "V": 36,
+        "early": 98
+      },
+      "sha": "cfb918826d531287004b72281b3762ddfa4f948e35e8df4bd63fece9f5ca993e"
+    },
+    "E__X.jsonl": {
+      "counts": {
+        "L": 63,
+        "V": 26,
+        "early": 95
+      },
+      "sha": "33beb77e31efeb2edca869199a378b4b63702693004fd3c4f2aaf9e078392b7b"
+    },
+    "G__T.jsonl": {
+      "counts": {
+        "D": 20,
+        "F": 8,
+        "L": 15,
+        "R": 13,
+        "S": 3,
+        "T": 11,
+        "V": 22,
+        "X": 4,
+        "early": 93
+      },
+      "sha": "e2261061f303d4c6416f8084e1d6ccb7f4af6b2e02238a8e1a093fb9c0945299"
+    },
+    "G__X.jsonl": {
+      "counts": {
+        "D": 20,
+        "F": 7,
+        "L": 17,
+        "R": 12,
+        "S": 4,
+        "T": 9,
+        "V": 25,
+        "X": 4,
+        "early": 95
+      },
+      "sha": "2fb54115d6d7c4d489282786d21e4d69e83f1ce8ca1ef4e514591bfc046f3945"
+    }
+  },
+  "random_root": {
+    "I_nats": {
+      "depth": 0.08763583633205571,
+      "gap": 0.07368192176363611,
+      "joint": 0.1562490818704427
+    },
+    "actual_E": 0.580169677734375,
+    "actual_E_choices": {
+      "L": 12,
+      "V": 12
+    },
+    "actual_G": 0.4037882486979167,
+    "actual_G_choices": {
+      "D": 7,
+      "F": 1,
+      "L": 4,
+      "R": 2,
+      "T": 4,
+      "V": 6
+    },
+    "best_class_headroom": 0.047953287760416664,
+    "best_class_in_sample": 0.58123779296875,
+    "best_fixed": "V",
+    "best_fixed_value": 0.5332845052083334,
+    "bin_counts": {
+      "0": 6,
+      "1": 6,
+      "2": 8,
+      "3": 4
+    },
+    "distortion": {
+      "D": 0.12224324544270833,
+      "F": 0.12897745768229166,
+      "L": 0.1573486328125,
+      "R": 0.12775675455729166,
+      "S": 0.08426920572916667,
+      "T": 0.13698323567708334,
+      "V": 0.0804443359375,
+      "X": 0.14555867513020834
+    },
+    "fitted_E": 0.580169677734375,
+    "gibbs_expected": 0.5022434169672364,
+    "interaction_D_R_V_S": 0.0016886393229166667,
+    "n": 24,
+    "oracle": 0.6137288411458334,
+    "oracle_action_counts": {
+      "L": 1,
+      "S": 21,
+      "V": 2
+    },
+    "oracle_headroom": 0.0804443359375,
+    "scope": "empirical plugin MI over finite root and tie-chosen macro oracle; no bias correction, no population or IIT Phi inference; fixed recipe interaction includes readout, feasibility and costs",
+    "sequence_counts": {
+      "D_changes_when_both_single_same": 0,
+      "D_improved_over_R": 1,
+      "D_second": 18,
+      "F_improved_over_R": 0,
+      "F_resumed": 15,
+      "R_V_same_as_STOP": 18,
+      "R_admitted": 24,
+      "joint_D_beats_both_single": 0
+    }
+  },
+  "scope": "actual previous data reused for diagnosis only; no new evidence credit"
+}
