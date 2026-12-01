@@ -37,6 +37,8 @@ def main():
  bsha=sha(bundle);data={};dest=BACKUP/'data';dest.mkdir(exist_ok=True)
  for p in sorted(RUN.rglob('*')):
   if not p.is_file() or p.suffix=='.partial' or '__pycache__' in p.parts or p.name in ('STATE103.json','PUBLICATION103.jsonl'):continue
+  # Only completed evidence belongs in a checkpoint; full Rust regression is bound at C08.
+  if stage in ('C05','C06','C07') and p.name=='RUST_TEST103.log':continue
   rel=p.relative_to(RUN);q=dest/rel;q.parent.mkdir(parents=True,exist_ok=True);h=sha(p)
   if not q.exists() or sha(q)!=h:shutil.copy2(p,q)
   assert sha(q)==h,(str(p),'changed during backup')

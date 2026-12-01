@@ -137,6 +137,59 @@ pub(super) fn run(q: &Origin65Req, request: &Request, root: &mut Node, safe: &[b
     }
 }
 
+pub(super) struct Anchor103 {
+    pub(super) chosen:u16,
+    pub(super) steps:Vec<Value>,
+    pub(super) paths:Vec<Vec<u16>>,
+    pub(super) terminal:u32,
+    pub(super) receipt:Value,
+}
+
+// This function is reachable only after the parent has actually elected to stop at k=0.
+pub(super) fn anchor103(mut snapshot:Value,b:u16,root:&mut Node,safe:&[bool],
+    bd:&Value,ev:&mut External)->Result<Option<Anchor103>,String>{
+    let es=root.edges.as_ref().unwrap();
+    if es.iter().any(|e|e.n!=0){return Err("anchor103 requires first returns".into())}
+    let eligible=|e:&Edge,ok:bool| {let(l,u)=k52_bound(bd,e.m);ok&&l<u};
+    if !es.iter().zip(safe).any(|(e,&ok)|e.m==b&&eligible(e,ok)){return Ok(None)}
+    let r=match es.iter().zip(safe).filter(|(e,ok)|e.m!=b&&eligible(e,**ok))
+        .map(|(e,_)|e).max_by(|a,b|a.prior.total_cmp(&b.prior).then_with(||b.m.cmp(&a.m))){
+        Some(e)=>e.m,None=>return Ok(None)
+    };
+    let pair=[b,r];
+    let indices=validate_pair(es,safe,bd,pair,0,2)?;
+    let before=ev.physical;
+    snapshot["type"]=json!("anchor103_mid");snapshot["pair"]=json!(pair);
+    emit_stdout_json_value(&snapshot);
+    let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing anchor103 choice".into())};
+    #[derive(Deserialize)]#[serde(deny_unknown_fields)]
+    struct Buy{cmd:String,buy:bool,#[serde(default,rename="move")]action:Option<u16>}
+    let q:Buy=serde_json::from_str(&line).map_err(|e|e.to_string())?;
+    if q.cmd!="anchor103_choice"{return Err("invalid anchor103 command".into())}
+    let mut steps=vec![];let mut paths=vec![];let mut visits=vec![];let mut terminal=0;
+    let chosen=if q.buy{
+        if q.action.is_some(){return Err("anchor103 buy cannot also choose".into())}
+        for idx in indices{
+            let v=visit(root,idx,ev)?;
+            terminal+=u32::from(v["terminal"].as_bool().unwrap());
+            paths.push(serde_json::from_value::<Vec<u16>>(v["path"].clone()).map_err(|e|e.to_string())?);
+            steps.push(json!([v["action"],v["root_return"],v["terminal"],ev.calls,ev.physical]));
+            visits.push(v);
+        }
+        emit_stdout_json_value(&json!({"type":"anchor103_observed","pair":pair,"history":snapshot["history"],"visits":visits,"physical":ev.physical}));
+        let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing anchor103 readout".into())};
+        #[derive(Deserialize)]#[serde(deny_unknown_fields)]
+        struct Readout{cmd:String,#[serde(rename="move")]action:u16}
+        let x:Readout=serde_json::from_str(&line).map_err(|e|e.to_string())?;
+        if x.cmd!="anchor103_readout"||!pair.contains(&x.action){return Err("invalid anchor103 readout".into())}
+        x.action
+    }else{
+        q.action.filter(|m|pair.contains(m)).ok_or("invalid anchor103 stop")?
+    };
+    Ok(Some(Anchor103{chosen,steps,paths,terminal,receipt:json!({"pair":pair,"parent":b,"chosen":chosen,
+        "bought":q.buy,"physical_before":before,"physical_after":ev.physical,"visits":visits})}))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
