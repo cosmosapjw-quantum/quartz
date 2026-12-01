@@ -449,6 +449,8 @@ fn prove_profile(
 #[derive(Clone, Copy, Debug, Default, serde::Serialize)]
 pub struct LocalProofWork117 {
     pub queries: u32,
+    pub cache_hits121: u32,
+    pub cache_misses121: u32,
     pub classification_window_visits: u64,
     pub forced_skips: u64,
     pub ordering_candidates: u64,
@@ -685,9 +687,14 @@ impl Node119 {
         }
     }
 }
+// Frozen exact ordered-mask leaf procedure. Per-root request, shared across
+// branch trees; a cached UNKNOWN is a value, not a missing key.
+pub(crate) type Memo121 =
+    std::rc::Rc<std::cell::RefCell<std::collections::HashMap<(u64, u64), Option<i8>>>>;
 pub(crate) struct Frontier119 {
     nodes: Vec<Node119>,
     pub work: LocalProofWork117,
+    cache121: Option<Memo121>,
 }
 impl Frontier119 {
     pub fn new(a: u64, b: u64, depth: u8) -> Self {
@@ -697,7 +704,13 @@ impl Frontier119 {
         Self {
             nodes: vec![Node119::new(a, b, classify(a, b), depth)],
             work,
+            cache121: None,
         }
+    }
+    pub fn with_cache121(a: u64, b: u64, depth: u8, memo: Memo121) -> Self {
+        let mut s = Self::new(a, b, depth);
+        s.cache121 = Some(memo);
+        s
     }
     pub fn bounds(&self) -> [i8; 2] {
         [self.nodes[0].lo, self.nodes[0].hi]
@@ -710,7 +723,22 @@ impl Frontier119 {
         let t = &mut self.nodes[i];
         assert!(!t.queried && self.work.queries < cap);
         t.queried = true;
-        let v = goal_leaf118(t.a, t.b, &t.c, cap, &mut self.work).expect("admitted query");
+        let v = if let Some(cache) = &self.cache121 {
+            let key = (t.a, t.b);
+            let hit = cache.borrow().get(&key).copied();
+            if let Some(v) = hit {
+                self.work.queries += 1;
+                self.work.cache_hits121 += 1;
+                v
+            } else {
+                let v = goal_leaf118(t.a, t.b, &t.c, cap, &mut self.work).expect("admitted query");
+                self.work.cache_misses121 += 1;
+                cache.borrow_mut().insert(key, v);
+                v
+            }
+        } else {
+            goal_leaf118(t.a, t.b, &t.c, cap, &mut self.work).expect("admitted query")
+        };
         if let Some(v) = v {
             t.lo = v;
             t.hi = v;
@@ -1162,6 +1190,44 @@ mod tests {
         assert!(checked > 10000 && sparse_checks > 0);
         eprintln!("origin113 checked children={checked} actual_sparse_checks={sparse_checks}");
         assert!(SiblingProfile::new(&Gomoku::new_with_win(9, 5)).is_none());
+    }
+    #[test]
+    fn origin121_cache_exact_identity() {
+        let memo: Memo121 = Default::default();
+        let mut rng = rand::rngs::StdRng::seed_from_u64(121);
+        let mut unknown = 0;
+        for _ in 0..128 {
+            let mut g = Gomoku::new_with_win(7, 4);
+            for _ in 0..rng.gen_range(4..20) {
+                let ms = g.legal_moves();
+                if ms.is_empty() {
+                    break;
+                }
+                let c = g.apply_move(ms[rng.gen_range(0..ms.len())]);
+                if c.is_terminal() {
+                    break;
+                }
+                g = c;
+            }
+            let (a, b) = g.proof111_masks().unwrap();
+            let mut plain = Frontier119::new(a, b, 3);
+            let mut cached = Frontier119::with_cache121(a, b, 3, memo.clone());
+            plain.run120(1, 32);
+            cached.run120(1, 32);
+            assert_eq!(plain.nodes, cached.nodes);
+            assert_eq!(plain.pair120(), cached.pair120());
+            assert_eq!(
+                cached.work.cache_hits121 + cached.work.cache_misses121,
+                cached.work.queries
+            );
+            let mut again = Frontier119::with_cache121(a, b, 3, memo.clone());
+            again.run120(1, 32);
+            assert_eq!(plain.nodes, again.nodes);
+            assert_eq!(again.work.cache_hits121, again.work.queries);
+            assert_eq!(again.work.cache_misses121, 0);
+            unknown += usize::from(memo.borrow().get(&(a, b)) == Some(&None));
+        }
+        assert!(unknown > 0);
     }
     #[test]
     fn origin120_obligation_resume() {

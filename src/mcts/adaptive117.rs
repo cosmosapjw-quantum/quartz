@@ -17,7 +17,15 @@ impl Policy {
         Some(Self {
             kind: if f & (1 << 30) != 0 {
                 if f & (1 << 26) != 0 {
-                    if f & (1 << 25) != 0 {
+                    if f & (1 << 28) != 0 {
+                        if f & (1 << 25) != 0 {
+                            13
+                        } else if f & (1 << 27) != 0 {
+                            15
+                        } else {
+                            14
+                        }
+                    } else if f & (1 << 25) != 0 {
                         11
                     } else if f & (1 << 27) != 0 {
                         12
@@ -50,6 +58,7 @@ impl Policy {
     }
 }
 include!("adaptive117_weights.rs");
+include!("calibration121_table.rs");
 pub fn choose(values: [f64; 3], available: [bool; 4]) -> u32 {
     let mut best = 0;
     let mut score = 0.;
@@ -72,6 +81,8 @@ pub struct Slice119 {
     pub work_before120: Option<[u32; 2]>,
     pub work_after120: Option<[u32; 2]>,
     pub score120: Option<f64>,
+    pub prob121: Option<[f64; 4]>,
+    pub cost121: Option<f64>,
 }
 #[derive(Debug, Serialize)]
 pub struct Branch {
@@ -128,7 +139,7 @@ pub fn decide(
     } else {
         None
     };
-    if policy.kind == 9 || policy.kind == 12 {
+    if policy.kind == 9 || policy.kind == 12 || policy.kind >= 14 {
         if let Some(i) = incumbent119 {
             if let Some(j) = candidates.iter().position(|&x| x == i) {
                 candidates.swap(0, j);
@@ -157,7 +168,7 @@ pub fn decide(
                 1
             }
         }
-        3..=12 => {
+        3..=15 => {
             if available[3] {
                 3
             } else {
@@ -313,6 +324,8 @@ impl Decision {
                 work_before120: None,
                 work_after120: None,
                 score120: None,
+                prob121: None,
+                cost121: None,
             });
             ordinal += 1;
             budget -= paid;
@@ -371,9 +384,58 @@ impl Decision {
         let rp = crate::mcts::causal115::recommend(&hypo, false).unwrap();
         p * (hypo[rp].q() - hypo[r].q()).max(0.) / (work as f64)
     }
+    fn predict121(
+        arms: &[Arm],
+        i: usize,
+        g: i8,
+        work: u32,
+        before: u32,
+        occ: usize,
+    ) -> (f64, [f64; 4], f64) {
+        if work == 0 || work >= proof111::INF120 || arms[i].exact.is_some() {
+            return (0., [0., 0., 0., 1.], 8.);
+        }
+        let q = arms[i].q();
+        let idx = ((((usize::from(g == -1) * 2 + usize::from(occ > 8)) * 3
+            + if before == 0 {
+                0
+            } else if before < 32 {
+                1
+            } else {
+                2
+            })
+            * 3
+            + if work == 1 {
+                0
+            } else if work <= 8 {
+                1
+            } else {
+                2
+            })
+            * 2
+            + usize::from(-(g as f64) * q >= 0.0));
+        let row = MODEL121[idx];
+        let prob = [row[0], row[1], row[2], row[3]];
+        let cost = row[4];
+        let r = crate::mcts::causal115::recommend(arms, false).unwrap();
+        let mut gain = 0.;
+        for (j, s) in [-1., 0., 1.].into_iter().enumerate() {
+            let mut hypo = arms.to_vec();
+            hypo[i].exact = Some(s);
+            let rp = crate::mcts::causal115::recommend(&hypo, false).unwrap();
+            gain += prob[j] * (hypo[rp].q() - hypo[r].q()).max(0.);
+        }
+        (gain / cost, prob, cost)
+    }
     fn prove120(&mut self, a: u64, b: u64, moves: &[usize], kind: u32) {
         use proof111::{Frontier119, INF120};
         let n = self.candidates.len();
+        let memo: Option<proof111::Memo121> = if kind == 13 || kind == 15 {
+            Some(Default::default())
+        } else {
+            None
+        };
+        let occ = (a | b).count_ones() as usize;
         let mut trees: Vec<Option<Frontier119>> = (0..n).map(|_| None).collect();
         let mut slices: Vec<Vec<Slice119>> = (0..n).map(|_| Vec::new()).collect();
         let mut elapsed = vec![0u64; n];
@@ -404,7 +466,23 @@ impl Decision {
                 break;
             }
             let mut pick = None::<(usize, i8, u32, Option<f64>)>;
-            if kind == 12 {
+            if kind >= 14 {
+                if budget < 8 {
+                    break;
+                }
+                let mut best = 1. / 4096.;
+                for (j, &i) in self.candidates.iter().enumerate() {
+                    let pair = trees[j].as_ref().map_or([1, 1], |t| t.pair120());
+                    let before = trees[j].as_ref().map_or(0, |t| t.work.queries);
+                    for (k, g) in [1, -1].into_iter().enumerate() {
+                        let (s, _, _) = Self::predict121(&arms, i, g, pair[k], before, occ);
+                        if s > best {
+                            best = s;
+                            pick = Some((j, g, 8, Some(s)));
+                        }
+                    }
+                }
+            } else if kind == 12 {
                 let mut best = 1. / 4096.;
                 for (j, &i) in self.candidates.iter().enumerate() {
                     let pair = trees[j].as_ref().map_or([1, 1], |t| t.pair120());
@@ -455,9 +533,22 @@ impl Decision {
             let m = moves[i];
             assert_eq!((a | b) & (1 << m), 0);
             let start = std::time::Instant::now();
-            let t = trees[j].get_or_insert_with(|| Frontier119::new(b, a | (1 << m), 3));
+            let t = trees[j].get_or_insert_with(|| {
+                if let Some(c) = &memo {
+                    Frontier119::with_cache121(b, a | (1 << m), 3, c.clone())
+                } else {
+                    Frontier119::new(b, a | (1 << m), 3)
+                }
+            });
             let before = t.work.queries;
             let wb = t.pair120();
+            let (prob121, cost121) = if kind >= 14 {
+                let (_, p, c) =
+                    Self::predict121(&arms, i, g, wb[usize::from(g == -1)], before, occ);
+                (Some(p), Some(c))
+            } else {
+                (None, None)
+            };
             let paid = t.run120(g, quantum);
             assert!(paid > 0 && paid <= budget);
             let bounds = t.root_bounds();
@@ -474,6 +565,8 @@ impl Decision {
                 work_before120: Some(wb),
                 work_after120: Some(wa),
                 score120: score,
+                prob121,
+                cost121,
             });
             ordinal += 1;
             budget -= paid;
