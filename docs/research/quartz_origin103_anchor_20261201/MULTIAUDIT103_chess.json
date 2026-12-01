@@ -1,0 +1,4785 @@
+{
+  "arms": {
+    "D100": {
+      "bayesian_bootstrap": {
+        "draws": 8192,
+        "independent_units": 8,
+        "lower_quantiles": {
+          "0.025": -0.774461222157365,
+          "0.5": 2.0034110655888338,
+          "0.975": 6.209193791771505
+        },
+        "method": "Bayesian bootstrap Dirichlet(1) on opening families; commonweights across paired contrasts.",
+        "probability_positive_bounds": [
+          0.9031982421875,
+          0.951171875
+        ],
+        "scope": "Empirical-family support only; censor payoff uncertainty propagated, unseen-family risk not identified.",
+        "upper_quantiles": {
+          "0.025": -0.3614868607288927,
+          "0.5": 2.249079456185962,
+          "0.975": 6.337673360780924
+        }
+      },
+      "families": [
+        {
+          "baseline_paired_cost": 1208.5,
+          "baseline_utility_high": -12.085,
+          "baseline_utility_low": -12.085,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 1241.5,
+          "family": "ed26c419e175f38d31b72b5e8d564cd5bc73a9147708a35f59a322326bc7e6fa",
+          "family_group": "chess",
+          "id": 0,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.8299999999999998,
+            0.17000000000000015
+          ],
+          "mean_call_delta": 33.0,
+          "net_delta_high": 0.16999999999999993,
+          "net_delta_low": -0.8300000000000001,
+          "payoff_delta_bounds": [
+            -0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -11.81,
+              "baseline_utility_low": -11.81,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1181,
+                "external_cpu_ns": 2913770157,
+                "inner_work": 37870,
+                "python_cpu_ns": 1824443605,
+                "rule_requests": 24035,
+                "rust_cpu_ns": 702540159,
+                "wall_ns": 8254121085
+              },
+              "net_delta_high": 3.56,
+              "net_delta_low": 3.56,
+              "own_cost": {
+                "calls": 825,
+                "external_cpu_ns": 943240070,
+                "inner_work": 26277,
+                "python_cpu_ns": 720240776,
+                "rule_requests": 16804,
+                "rust_cpu_ns": 273389662,
+                "wall_ns": 2021445281
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -356,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.56,
+                3.56
+              ],
+              "utility_high": -8.25,
+              "utility_low": -8.25
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -12.36,
+              "baseline_utility_low": -12.36,
+              "censor": "new_ply_horizon",
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1236,
+                "external_cpu_ns": 3069364778,
+                "inner_work": 39358,
+                "python_cpu_ns": 1847261332,
+                "rule_requests": 24636,
+                "rust_cpu_ns": 699733364,
+                "wall_ns": 7892302999
+              },
+              "net_delta_high": -3.2199999999999998,
+              "net_delta_low": -5.22,
+              "own_cost": {
+                "calls": 1658,
+                "external_cpu_ns": 6553241313,
+                "inner_work": 50526,
+                "python_cpu_ns": 3698028350,
+                "rule_requests": 32093,
+                "rust_cpu_ns": 1321425092,
+                "wall_ns": 15316447226
+              },
+              "payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": 422,
+              "terminal": false,
+              "utility_delta_bounds": [
+                -5.22,
+                -3.2199999999999998
+              ],
+              "utility_high": -15.580000000000002,
+              "utility_low": -17.580000000000002
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.8300000000000001,
+            0.16999999999999993
+          ],
+          "utility_high": -11.915000000000001,
+          "utility_low": -12.915000000000001
+        },
+        {
+          "baseline_paired_cost": 129.5,
+          "baseline_utility_high": -1.295,
+          "baseline_utility_low": -1.295,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 145.0,
+          "family": "13ccf19038101ddb06819952305cae30948c781d3c07807a8e7c2e997f679b73",
+          "family_group": "chess",
+          "id": 1,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.155,
+            -0.155
+          ],
+          "mean_call_delta": 15.5,
+          "net_delta_high": -0.15500000000000025,
+          "net_delta_low": -0.15500000000000025,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.36,
+              "baseline_utility_low": -1.36,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 136,
+                "external_cpu_ns": 512529126,
+                "inner_work": 4655,
+                "python_cpu_ns": 302100028,
+                "rule_requests": 3196,
+                "rust_cpu_ns": 105216710,
+                "wall_ns": 1417448527
+              },
+              "net_delta_high": -0.19,
+              "net_delta_low": -0.19,
+              "own_cost": {
+                "calls": 155,
+                "external_cpu_ns": 191010296,
+                "inner_work": 5341,
+                "python_cpu_ns": 150590607,
+                "rule_requests": 3705,
+                "rust_cpu_ns": 61339104,
+                "wall_ns": 412662489
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 19,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.19,
+                -0.19
+              ],
+              "utility_high": -1.55,
+              "utility_low": -1.55
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.23,
+              "baseline_utility_low": -1.23,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 123,
+                "external_cpu_ns": 260541657,
+                "inner_work": 4174,
+                "python_cpu_ns": 156640468,
+                "rule_requests": 2850,
+                "rust_cpu_ns": 66728736,
+                "wall_ns": 615845271
+              },
+              "net_delta_high": -0.12,
+              "net_delta_low": -0.12,
+              "own_cost": {
+                "calls": 135,
+                "external_cpu_ns": 928119900,
+                "inner_work": 4578,
+                "python_cpu_ns": 464305056,
+                "rule_requests": 3115,
+                "rust_cpu_ns": 192184928,
+                "wall_ns": 2217154684
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 12,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.12,
+                -0.12
+              ],
+              "utility_high": -1.35,
+              "utility_low": -1.35
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.15500000000000025,
+            -0.15500000000000025
+          ],
+          "utility_high": -1.4500000000000002,
+          "utility_low": -1.4500000000000002
+        },
+        {
+          "baseline_paired_cost": 543.0,
+          "baseline_utility_high": -5.43,
+          "baseline_utility_low": -5.43,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 629.5,
+          "family": "d7070626cae32ec85cba7f2c3ff3657413084bbdb20cca6a21bf305903f43542",
+          "family_group": "chess",
+          "id": 2,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.865,
+            -0.865
+          ],
+          "mean_call_delta": 86.5,
+          "net_delta_high": -0.8650000000000002,
+          "net_delta_low": -0.8650000000000002,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.42,
+              "baseline_utility_low": -5.42,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 542,
+                "external_cpu_ns": 2804422895,
+                "inner_work": 18081,
+                "python_cpu_ns": 1351280906,
+                "rule_requests": 10765,
+                "rust_cpu_ns": 537861043,
+                "wall_ns": 5674557757
+              },
+              "net_delta_high": 3.22,
+              "net_delta_low": 3.22,
+              "own_cost": {
+                "calls": 220,
+                "external_cpu_ns": 1052283695,
+                "inner_work": 7489,
+                "python_cpu_ns": 488220874,
+                "rule_requests": 4694,
+                "rust_cpu_ns": 204904811,
+                "wall_ns": 2471773682
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -322,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.22,
+                3.22
+              ],
+              "utility_high": -2.2,
+              "utility_low": -2.2
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.44,
+              "baseline_utility_low": -5.44,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 544,
+                "external_cpu_ns": 2815658288,
+                "inner_work": 17879,
+                "python_cpu_ns": 1363239459,
+                "rule_requests": 10301,
+                "rust_cpu_ns": 522397206,
+                "wall_ns": 5669808432
+              },
+              "net_delta_high": -4.95,
+              "net_delta_low": -4.95,
+              "own_cost": {
+                "calls": 1039,
+                "external_cpu_ns": 4895432044,
+                "inner_work": 33912,
+                "python_cpu_ns": 2389060475,
+                "rule_requests": 19537,
+                "rust_cpu_ns": 947576095,
+                "wall_ns": 10612108234
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 495,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -4.95,
+                -4.95
+              ],
+              "utility_high": -10.39,
+              "utility_low": -10.39
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.8650000000000002,
+            -0.8650000000000002
+          ],
+          "utility_high": -6.295,
+          "utility_low": -6.295
+        },
+        {
+          "baseline_paired_cost": 491.0,
+          "baseline_utility_high": -4.91,
+          "baseline_utility_low": -4.91,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 277.0,
+          "family": "67b27e55546ffbf8cd9fc5434e657971a52db5dddfaf44d97c4211cd2db21b2b",
+          "family_group": "chess",
+          "id": 3,
+          "loose_rolemean_utility_delta_bounds": [
+            2.14,
+            2.14
+          ],
+          "mean_call_delta": -214.0,
+          "net_delta_high": 2.14,
+          "net_delta_low": 2.14,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.97,
+              "baseline_utility_low": -4.97,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 497,
+                "external_cpu_ns": 2621984370,
+                "inner_work": 15820,
+                "python_cpu_ns": 1263588519,
+                "rule_requests": 9672,
+                "rust_cpu_ns": 488080027,
+                "wall_ns": 5181557656
+              },
+              "net_delta_high": 2.16,
+              "net_delta_low": 2.16,
+              "own_cost": {
+                "calls": 281,
+                "external_cpu_ns": 323525974,
+                "inner_work": 8892,
+                "python_cpu_ns": 242967090,
+                "rule_requests": 5962,
+                "rust_cpu_ns": 112371763,
+                "wall_ns": 719757953
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -216,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.16,
+                2.16
+              ],
+              "utility_high": -2.81,
+              "utility_low": -2.81
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.8500000000000005,
+              "baseline_utility_low": -4.8500000000000005,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 485,
+                "external_cpu_ns": 2542505982,
+                "inner_work": 15528,
+                "python_cpu_ns": 1263582822,
+                "rule_requests": 9613,
+                "rust_cpu_ns": 477521593,
+                "wall_ns": 5338738727
+              },
+              "net_delta_high": 2.12,
+              "net_delta_low": 2.12,
+              "own_cost": {
+                "calls": 273,
+                "external_cpu_ns": 565119339,
+                "inner_work": 8498,
+                "python_cpu_ns": 313449096,
+                "rule_requests": 5586,
+                "rust_cpu_ns": 119062587,
+                "wall_ns": 1102354790
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -212,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.12,
+                2.12
+              ],
+              "utility_high": -2.73,
+              "utility_low": -2.73
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            2.14,
+            2.14
+          ],
+          "utility_high": -2.77,
+          "utility_low": -2.77
+        },
+        {
+          "baseline_paired_cost": 1485.5,
+          "baseline_utility_high": -14.855,
+          "baseline_utility_low": -14.855,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 428.0,
+          "family": "b341679883bbbd7ab5809e65834f67c0f5cbcecb388d3369c241d4afd401fa14",
+          "family_group": "chess",
+          "id": 4,
+          "loose_rolemean_utility_delta_bounds": [
+            10.075,
+            12.075
+          ],
+          "mean_call_delta": -1057.5,
+          "net_delta_high": 11.075,
+          "net_delta_low": 11.075,
+          "payoff_delta_bounds": [
+            0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.59,
+              "baseline_utility_low": -15.59,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1459,
+                "external_cpu_ns": 1247933464,
+                "inner_work": 42649,
+                "python_cpu_ns": 969517523,
+                "rule_requests": 22362,
+                "rust_cpu_ns": 342022390,
+                "wall_ns": 3884281094
+              },
+              "net_delta_high": 16.59,
+              "net_delta_low": 14.59,
+              "own_cost": {
+                "calls": 0,
+                "external_cpu_ns": 0,
+                "inner_work": 0,
+                "python_cpu_ns": 1005406,
+                "rule_requests": 13,
+                "rust_cpu_ns": 559469,
+                "wall_ns": 2558686
+              },
+              "payoff_bounds": [
+                1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                2.0
+              ],
+              "realized_call_delta": -1459,
+              "terminal": true,
+              "utility_delta_bounds": [
+                14.59,
+                16.59
+              ],
+              "utility_high": 1.0,
+              "utility_low": 1.0
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.120000000000001,
+              "baseline_utility_low": -16.12,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1512,
+                "external_cpu_ns": 1286170208,
+                "inner_work": 44192,
+                "python_cpu_ns": 1064087694,
+                "rule_requests": 23281,
+                "rust_cpu_ns": 361621479,
+                "wall_ns": 8622393558
+              },
+              "net_delta_high": 7.5600000000000005,
+              "net_delta_low": 5.5600000000000005,
+              "own_cost": {
+                "calls": 856,
+                "external_cpu_ns": 3436512920,
+                "inner_work": 26963,
+                "python_cpu_ns": 1446914458,
+                "rule_requests": 13044,
+                "rust_cpu_ns": 601888347,
+                "wall_ns": 6390938876
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -656,
+              "terminal": true,
+              "utility_delta_bounds": [
+                5.5600000000000005,
+                7.5600000000000005
+              ],
+              "utility_high": -8.56,
+              "utility_low": -8.56
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.075,
+            11.075
+          ],
+          "utility_high": -3.7800000000000002,
+          "utility_low": -3.7800000000000002
+        },
+        {
+          "baseline_paired_cost": 365.5,
+          "baseline_utility_high": -3.6550000000000002,
+          "baseline_utility_low": -3.6550000000000002,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 752.0,
+          "family": "ddd60cb258a5a46a1b33bec6b0974d080b8664719d542ac88891d881c9a5a4bb",
+          "family_group": "chess",
+          "id": 5,
+          "loose_rolemean_utility_delta_bounds": [
+            -4.365,
+            -3.365
+          ],
+          "mean_call_delta": 386.5,
+          "net_delta_high": -3.3649999999999993,
+          "net_delta_low": -4.364999999999999,
+          "payoff_delta_bounds": [
+            -0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.5700000000000003,
+              "baseline_utility_low": -3.5700000000000003,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 357,
+                "external_cpu_ns": 2302884173,
+                "inner_work": 9979,
+                "python_cpu_ns": 928570394,
+                "rule_requests": 5596,
+                "rust_cpu_ns": 388898090,
+                "wall_ns": 4190958607
+              },
+              "net_delta_high": 1.8900000000000001,
+              "net_delta_low": 1.8900000000000001,
+              "own_cost": {
+                "calls": 168,
+                "external_cpu_ns": 929257611,
+                "inner_work": 4930,
+                "python_cpu_ns": 357214037,
+                "rule_requests": 2530,
+                "rust_cpu_ns": 155574760,
+                "wall_ns": 1982672264
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -189,
+              "terminal": true,
+              "utility_delta_bounds": [
+                1.8900000000000001,
+                1.8900000000000001
+              ],
+              "utility_high": -1.68,
+              "utility_low": -1.68
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.74,
+              "baseline_utility_low": -3.74,
+              "censor": "new_ply_horizon",
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 374,
+                "external_cpu_ns": 2357035521,
+                "inner_work": 10365,
+                "python_cpu_ns": 944426972,
+                "rule_requests": 5895,
+                "rust_cpu_ns": 374708628,
+                "wall_ns": 4342788476
+              },
+              "net_delta_high": -8.620000000000001,
+              "net_delta_low": -10.620000000000001,
+              "own_cost": {
+                "calls": 1336,
+                "external_cpu_ns": 6098488853,
+                "inner_work": 37787,
+                "python_cpu_ns": 2536881648,
+                "rule_requests": 18545,
+                "rust_cpu_ns": 1064836650,
+                "wall_ns": 11112279573
+              },
+              "payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": 962,
+              "terminal": false,
+              "utility_delta_bounds": [
+                -10.620000000000001,
+                -8.620000000000001
+              ],
+              "utility_high": -12.36,
+              "utility_low": -14.36
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -4.364999999999999,
+            -3.3649999999999993
+          ],
+          "utility_high": -7.02,
+          "utility_low": -8.02
+        },
+        {
+          "baseline_paired_cost": 1486.5,
+          "baseline_utility_high": -14.865,
+          "baseline_utility_low": -14.865,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 334.0,
+          "family": "d7d33a0f69e44a3ad31649ef315e74bcddae28e26097a61eaf21e8a8619c50a7",
+          "family_group": "chess",
+          "id": 6,
+          "loose_rolemean_utility_delta_bounds": [
+            10.524999999999999,
+            12.524999999999999
+          ],
+          "mean_call_delta": -1152.5,
+          "net_delta_high": 11.525,
+          "net_delta_low": 11.525,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.73,
+              "baseline_utility_low": -15.73,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1473,
+                "external_cpu_ns": 2075421017,
+                "inner_work": 41255,
+                "python_cpu_ns": 1173146162,
+                "rule_requests": 19091,
+                "rust_cpu_ns": 460726787,
+                "wall_ns": 4083320296
+              },
+              "net_delta_high": 14.02,
+              "net_delta_low": 12.02,
+              "own_cost": {
+                "calls": 171,
+                "external_cpu_ns": 491799469,
+                "inner_work": 5878,
+                "python_cpu_ns": 168809863,
+                "rule_requests": 2392,
+                "rust_cpu_ns": 87382553,
+                "wall_ns": 829149877
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -1302,
+              "terminal": true,
+              "utility_delta_bounds": [
+                12.02,
+                14.02
+              ],
+              "utility_high": -1.71,
+              "utility_low": -1.71
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.0,
+              "baseline_utility_low": -16.0,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1500,
+                "external_cpu_ns": 2050342690,
+                "inner_work": 42275,
+                "python_cpu_ns": 1184512543,
+                "rule_requests": 19595,
+                "rust_cpu_ns": 451231349,
+                "wall_ns": 3800070668
+              },
+              "net_delta_high": 11.03,
+              "net_delta_low": 9.03,
+              "own_cost": {
+                "calls": 497,
+                "external_cpu_ns": 3497283817,
+                "inner_work": 15060,
+                "python_cpu_ns": 1316046389,
+                "rule_requests": 7143,
+                "rust_cpu_ns": 536217162,
+                "wall_ns": 7266844605
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -1003,
+              "terminal": true,
+              "utility_delta_bounds": [
+                9.03,
+                11.03
+              ],
+              "utility_high": -4.97,
+              "utility_low": -4.97
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.525,
+            11.525
+          ],
+          "utility_high": -3.34,
+          "utility_low": -3.34
+        },
+        {
+          "baseline_paired_cost": 212.0,
+          "baseline_utility_high": -2.12,
+          "baseline_utility_low": -2.12,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 275.5,
+          "family": "e165204a4507ec164c6250e7bb5a5b66df758a928a9044848a5734fc0d985aed",
+          "family_group": "chess",
+          "id": 7,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.635,
+            -0.635
+          ],
+          "mean_call_delta": 63.5,
+          "net_delta_high": -0.6349999999999998,
+          "net_delta_low": -0.6349999999999998,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.08,
+              "baseline_utility_low": -2.08,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 208,
+                "external_cpu_ns": 834693862,
+                "inner_work": 5908,
+                "python_cpu_ns": 344200153,
+                "rule_requests": 3493,
+                "rust_cpu_ns": 159876830,
+                "wall_ns": 1495974319
+              },
+              "net_delta_high": -1.21,
+              "net_delta_low": -1.21,
+              "own_cost": {
+                "calls": 329,
+                "external_cpu_ns": 1757483283,
+                "inner_work": 8970,
+                "python_cpu_ns": 726137623,
+                "rule_requests": 5605,
+                "rust_cpu_ns": 311045708,
+                "wall_ns": 3319763494
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 121,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -1.21,
+                -1.21
+              ],
+              "utility_high": -3.29,
+              "utility_low": -3.29
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.16,
+              "baseline_utility_low": -2.16,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 216,
+                "external_cpu_ns": 942554411,
+                "inner_work": 6118,
+                "python_cpu_ns": 438374778,
+                "rule_requests": 3772,
+                "rust_cpu_ns": 183010439,
+                "wall_ns": 1812631063
+              },
+              "net_delta_high": -0.06,
+              "net_delta_low": -0.06,
+              "own_cost": {
+                "calls": 222,
+                "external_cpu_ns": 1657608245,
+                "inner_work": 6048,
+                "python_cpu_ns": 633605359,
+                "rule_requests": 4025,
+                "rust_cpu_ns": 261418928,
+                "wall_ns": 3123007895
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 6,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.06,
+                -0.06
+              ],
+              "utility_high": -2.22,
+              "utility_low": -2.22
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.6349999999999998,
+            -0.6349999999999998
+          ],
+          "utility_high": -2.755,
+          "utility_low": -2.755
+        }
+      ],
+      "mean_payoff_delta_bounds": [
+        -0.0625,
+        0.1875
+      ],
+      "mean_realized_own_call_delta": -229.875,
+      "mean_utility_delta_bounds": [
+        2.23625,
+        2.48625
+      ],
+      "outcomes": {
+        "censored": 2,
+        "draw": 13,
+        "win": 1
+      }
+    },
+    "H50": {
+      "bayesian_bootstrap": {
+        "draws": 8192,
+        "independent_units": 8,
+        "lower_quantiles": {
+          "0.025": 0.645774818345864,
+          "0.5": 2.877855669977273,
+          "0.975": 6.633379827517416
+        },
+        "method": "Bayesian bootstrap Dirichlet(1) on opening families; commonweights across paired contrasts.",
+        "probability_positive_bounds": [
+          0.998779296875,
+          1.0
+        ],
+        "scope": "Empirical-family support only; censor payoff uncertainty propagated, unseen-family risk not identified.",
+        "upper_quantiles": {
+          "0.025": 0.8401861164666377,
+          "0.5": 2.9982988430050215,
+          "0.975": 6.696709354232125
+        }
+      },
+      "families": [
+        {
+          "baseline_paired_cost": 1208.5,
+          "baseline_utility_high": -12.085,
+          "baseline_utility_low": -12.085,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 1241.5,
+          "family": "ed26c419e175f38d31b72b5e8d564cd5bc73a9147708a35f59a322326bc7e6fa",
+          "family_group": "chess",
+          "id": 0,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.8299999999999998,
+            0.17000000000000015
+          ],
+          "mean_call_delta": 33.0,
+          "net_delta_high": 0.16999999999999993,
+          "net_delta_low": -0.8300000000000001,
+          "payoff_delta_bounds": [
+            -0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -11.81,
+              "baseline_utility_low": -11.81,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1181,
+                "external_cpu_ns": 2913770157,
+                "inner_work": 37870,
+                "python_cpu_ns": 1824443605,
+                "rule_requests": 24035,
+                "rust_cpu_ns": 702540159,
+                "wall_ns": 8254121085
+              },
+              "net_delta_high": 3.56,
+              "net_delta_low": 3.56,
+              "own_cost": {
+                "calls": 825,
+                "external_cpu_ns": 4262592713,
+                "inner_work": 26277,
+                "python_cpu_ns": 2173289874,
+                "rule_requests": 16804,
+                "rust_cpu_ns": 831027489,
+                "wall_ns": 9000310122
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -356,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.56,
+                3.56
+              ],
+              "utility_high": -8.25,
+              "utility_low": -8.25
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -12.36,
+              "baseline_utility_low": -12.36,
+              "censor": "new_ply_horizon",
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1236,
+                "external_cpu_ns": 3069364778,
+                "inner_work": 39358,
+                "python_cpu_ns": 1847261332,
+                "rule_requests": 24636,
+                "rust_cpu_ns": 699733364,
+                "wall_ns": 7892302999
+              },
+              "net_delta_high": -3.2199999999999998,
+              "net_delta_low": -5.22,
+              "own_cost": {
+                "calls": 1658,
+                "external_cpu_ns": 7031339695,
+                "inner_work": 50526,
+                "python_cpu_ns": 3990681102,
+                "rule_requests": 32093,
+                "rust_cpu_ns": 1446377033,
+                "wall_ns": 17153756151
+              },
+              "payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": 422,
+              "terminal": false,
+              "utility_delta_bounds": [
+                -5.22,
+                -3.2199999999999998
+              ],
+              "utility_high": -15.580000000000002,
+              "utility_low": -17.580000000000002
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.8300000000000001,
+            0.16999999999999993
+          ],
+          "utility_high": -11.915000000000001,
+          "utility_low": -12.915000000000001
+        },
+        {
+          "baseline_paired_cost": 129.5,
+          "baseline_utility_high": -1.295,
+          "baseline_utility_low": -1.295,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 145.0,
+          "family": "13ccf19038101ddb06819952305cae30948c781d3c07807a8e7c2e997f679b73",
+          "family_group": "chess",
+          "id": 1,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.155,
+            -0.155
+          ],
+          "mean_call_delta": 15.5,
+          "net_delta_high": -0.15500000000000025,
+          "net_delta_low": -0.15500000000000025,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.36,
+              "baseline_utility_low": -1.36,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 136,
+                "external_cpu_ns": 512529126,
+                "inner_work": 4655,
+                "python_cpu_ns": 302100028,
+                "rule_requests": 3196,
+                "rust_cpu_ns": 105216710,
+                "wall_ns": 1417448527
+              },
+              "net_delta_high": -0.19,
+              "net_delta_low": -0.19,
+              "own_cost": {
+                "calls": 155,
+                "external_cpu_ns": 1105754992,
+                "inner_work": 5341,
+                "python_cpu_ns": 629141365,
+                "rule_requests": 3705,
+                "rust_cpu_ns": 234977616,
+                "wall_ns": 2441223487
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 19,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.19,
+                -0.19
+              ],
+              "utility_high": -1.55,
+              "utility_low": -1.55
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.23,
+              "baseline_utility_low": -1.23,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 123,
+                "external_cpu_ns": 260541657,
+                "inner_work": 4174,
+                "python_cpu_ns": 156640468,
+                "rule_requests": 2850,
+                "rust_cpu_ns": 66728736,
+                "wall_ns": 615845271
+              },
+              "net_delta_high": -0.12,
+              "net_delta_low": -0.12,
+              "own_cost": {
+                "calls": 135,
+                "external_cpu_ns": 147622830,
+                "inner_work": 4578,
+                "python_cpu_ns": 120812773,
+                "rule_requests": 3115,
+                "rust_cpu_ns": 51323131,
+                "wall_ns": 320758551
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 12,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.12,
+                -0.12
+              ],
+              "utility_high": -1.35,
+              "utility_low": -1.35
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.15500000000000025,
+            -0.15500000000000025
+          ],
+          "utility_high": -1.4500000000000002,
+          "utility_low": -1.4500000000000002
+        },
+        {
+          "baseline_paired_cost": 543.0,
+          "baseline_utility_high": -5.43,
+          "baseline_utility_low": -5.43,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 386.5,
+          "family": "d7070626cae32ec85cba7f2c3ff3657413084bbdb20cca6a21bf305903f43542",
+          "family_group": "chess",
+          "id": 2,
+          "loose_rolemean_utility_delta_bounds": [
+            1.5650000000000002,
+            1.5650000000000002
+          ],
+          "mean_call_delta": -156.5,
+          "net_delta_high": 1.5649999999999995,
+          "net_delta_low": 1.5649999999999995,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.42,
+              "baseline_utility_low": -5.42,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 542,
+                "external_cpu_ns": 2804422895,
+                "inner_work": 18081,
+                "python_cpu_ns": 1351280906,
+                "rule_requests": 10765,
+                "rust_cpu_ns": 537861043,
+                "wall_ns": 5674557757
+              },
+              "net_delta_high": 3.22,
+              "net_delta_low": 3.22,
+              "own_cost": {
+                "calls": 220,
+                "external_cpu_ns": 1449507504,
+                "inner_work": 7489,
+                "python_cpu_ns": 721685687,
+                "rule_requests": 4694,
+                "rust_cpu_ns": 278970993,
+                "wall_ns": 3196005481
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -322,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.22,
+                3.22
+              ],
+              "utility_high": -2.2,
+              "utility_low": -2.2
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.44,
+              "baseline_utility_low": -5.44,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 544,
+                "external_cpu_ns": 2815658288,
+                "inner_work": 17879,
+                "python_cpu_ns": 1363239459,
+                "rule_requests": 10301,
+                "rust_cpu_ns": 522397206,
+                "wall_ns": 5669808432
+              },
+              "net_delta_high": -0.09,
+              "net_delta_low": -0.09,
+              "own_cost": {
+                "calls": 553,
+                "external_cpu_ns": 1930722913,
+                "inner_work": 17754,
+                "python_cpu_ns": 860801162,
+                "rule_requests": 10092,
+                "rust_cpu_ns": 384113430,
+                "wall_ns": 4457615894
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 9,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.09,
+                -0.09
+              ],
+              "utility_high": -5.53,
+              "utility_low": -5.53
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            1.5649999999999995,
+            1.5649999999999995
+          ],
+          "utility_high": -3.865,
+          "utility_low": -3.865
+        },
+        {
+          "baseline_paired_cost": 491.0,
+          "baseline_utility_high": -4.91,
+          "baseline_utility_low": -4.91,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 277.0,
+          "family": "67b27e55546ffbf8cd9fc5434e657971a52db5dddfaf44d97c4211cd2db21b2b",
+          "family_group": "chess",
+          "id": 3,
+          "loose_rolemean_utility_delta_bounds": [
+            2.14,
+            2.14
+          ],
+          "mean_call_delta": -214.0,
+          "net_delta_high": 2.14,
+          "net_delta_low": 2.14,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.97,
+              "baseline_utility_low": -4.97,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 497,
+                "external_cpu_ns": 2621984370,
+                "inner_work": 15820,
+                "python_cpu_ns": 1263588519,
+                "rule_requests": 9672,
+                "rust_cpu_ns": 488080027,
+                "wall_ns": 5181557656
+              },
+              "net_delta_high": 2.16,
+              "net_delta_low": 2.16,
+              "own_cost": {
+                "calls": 281,
+                "external_cpu_ns": 270201851,
+                "inner_work": 8892,
+                "python_cpu_ns": 220521587,
+                "rule_requests": 5962,
+                "rust_cpu_ns": 88478178,
+                "wall_ns": 574622466
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -216,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.16,
+                2.16
+              ],
+              "utility_high": -2.81,
+              "utility_low": -2.81
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.8500000000000005,
+              "baseline_utility_low": -4.8500000000000005,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 485,
+                "external_cpu_ns": 2542505982,
+                "inner_work": 15528,
+                "python_cpu_ns": 1263582822,
+                "rule_requests": 9613,
+                "rust_cpu_ns": 477521593,
+                "wall_ns": 5338738727
+              },
+              "net_delta_high": 2.12,
+              "net_delta_low": 2.12,
+              "own_cost": {
+                "calls": 273,
+                "external_cpu_ns": 254442546,
+                "inner_work": 8498,
+                "python_cpu_ns": 213394044,
+                "rule_requests": 5586,
+                "rust_cpu_ns": 78786002,
+                "wall_ns": 536305600
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -212,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.12,
+                2.12
+              ],
+              "utility_high": -2.73,
+              "utility_low": -2.73
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            2.14,
+            2.14
+          ],
+          "utility_high": -2.77,
+          "utility_low": -2.77
+        },
+        {
+          "baseline_paired_cost": 1485.5,
+          "baseline_utility_high": -14.855,
+          "baseline_utility_low": -14.855,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 428.0,
+          "family": "b341679883bbbd7ab5809e65834f67c0f5cbcecb388d3369c241d4afd401fa14",
+          "family_group": "chess",
+          "id": 4,
+          "loose_rolemean_utility_delta_bounds": [
+            10.075,
+            12.075
+          ],
+          "mean_call_delta": -1057.5,
+          "net_delta_high": 11.075,
+          "net_delta_low": 11.075,
+          "payoff_delta_bounds": [
+            0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.59,
+              "baseline_utility_low": -15.59,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1459,
+                "external_cpu_ns": 1247933464,
+                "inner_work": 42649,
+                "python_cpu_ns": 969517523,
+                "rule_requests": 22362,
+                "rust_cpu_ns": 342022390,
+                "wall_ns": 3884281094
+              },
+              "net_delta_high": 16.59,
+              "net_delta_low": 14.59,
+              "own_cost": {
+                "calls": 0,
+                "external_cpu_ns": 0,
+                "inner_work": 0,
+                "python_cpu_ns": 1202106,
+                "rule_requests": 13,
+                "rust_cpu_ns": 333894,
+                "wall_ns": 1536564
+              },
+              "payoff_bounds": [
+                1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                2.0
+              ],
+              "realized_call_delta": -1459,
+              "terminal": true,
+              "utility_delta_bounds": [
+                14.59,
+                16.59
+              ],
+              "utility_high": 1.0,
+              "utility_low": 1.0
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.120000000000001,
+              "baseline_utility_low": -16.12,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1512,
+                "external_cpu_ns": 1286170208,
+                "inner_work": 44192,
+                "python_cpu_ns": 1064087694,
+                "rule_requests": 23281,
+                "rust_cpu_ns": 361621479,
+                "wall_ns": 8622393558
+              },
+              "net_delta_high": 7.5600000000000005,
+              "net_delta_low": 5.5600000000000005,
+              "own_cost": {
+                "calls": 856,
+                "external_cpu_ns": 4621274473,
+                "inner_work": 26963,
+                "python_cpu_ns": 1789348752,
+                "rule_requests": 13044,
+                "rust_cpu_ns": 745458150,
+                "wall_ns": 8560533439
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -656,
+              "terminal": true,
+              "utility_delta_bounds": [
+                5.5600000000000005,
+                7.5600000000000005
+              ],
+              "utility_high": -8.56,
+              "utility_low": -8.56
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.075,
+            11.075
+          ],
+          "utility_high": -3.7800000000000002,
+          "utility_low": -3.7800000000000002
+        },
+        {
+          "baseline_paired_cost": 365.5,
+          "baseline_utility_high": -3.6550000000000002,
+          "baseline_utility_low": -3.6550000000000002,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 311.5,
+          "family": "ddd60cb258a5a46a1b33bec6b0974d080b8664719d542ac88891d881c9a5a4bb",
+          "family_group": "chess",
+          "id": 5,
+          "loose_rolemean_utility_delta_bounds": [
+            0.54,
+            0.54
+          ],
+          "mean_call_delta": -54.0,
+          "net_delta_high": 0.5400000000000005,
+          "net_delta_low": 0.5400000000000005,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.5700000000000003,
+              "baseline_utility_low": -3.5700000000000003,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 357,
+                "external_cpu_ns": 2302884173,
+                "inner_work": 9979,
+                "python_cpu_ns": 928570394,
+                "rule_requests": 5596,
+                "rust_cpu_ns": 388898090,
+                "wall_ns": 4190958607
+              },
+              "net_delta_high": 1.8900000000000001,
+              "net_delta_low": 1.8900000000000001,
+              "own_cost": {
+                "calls": 168,
+                "external_cpu_ns": 819284029,
+                "inner_work": 4930,
+                "python_cpu_ns": 331324321,
+                "rule_requests": 2530,
+                "rust_cpu_ns": 138474671,
+                "wall_ns": 1644798751
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -189,
+              "terminal": true,
+              "utility_delta_bounds": [
+                1.8900000000000001,
+                1.8900000000000001
+              ],
+              "utility_high": -1.68,
+              "utility_low": -1.68
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.74,
+              "baseline_utility_low": -3.74,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 374,
+                "external_cpu_ns": 2357035521,
+                "inner_work": 10365,
+                "python_cpu_ns": 944426972,
+                "rule_requests": 5895,
+                "rust_cpu_ns": 374708628,
+                "wall_ns": 4342788476
+              },
+              "net_delta_high": -0.81,
+              "net_delta_low": -0.81,
+              "own_cost": {
+                "calls": 455,
+                "external_cpu_ns": 2628529954,
+                "inner_work": 13843,
+                "python_cpu_ns": 998810910,
+                "rule_requests": 6809,
+                "rust_cpu_ns": 398229050,
+                "wall_ns": 4582430667
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 81,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.81,
+                -0.81
+              ],
+              "utility_high": -4.55,
+              "utility_low": -4.55
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.5400000000000005,
+            0.5400000000000005
+          ],
+          "utility_high": -3.1149999999999998,
+          "utility_low": -3.1149999999999998
+        },
+        {
+          "baseline_paired_cost": 1486.5,
+          "baseline_utility_high": -14.865,
+          "baseline_utility_low": -14.865,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 364.5,
+          "family": "d7d33a0f69e44a3ad31649ef315e74bcddae28e26097a61eaf21e8a8619c50a7",
+          "family_group": "chess",
+          "id": 6,
+          "loose_rolemean_utility_delta_bounds": [
+            10.219999999999999,
+            12.219999999999999
+          ],
+          "mean_call_delta": -1122.0,
+          "net_delta_high": 11.22,
+          "net_delta_low": 11.22,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.73,
+              "baseline_utility_low": -15.73,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1473,
+                "external_cpu_ns": 2075421017,
+                "inner_work": 41255,
+                "python_cpu_ns": 1173146162,
+                "rule_requests": 19091,
+                "rust_cpu_ns": 460726787,
+                "wall_ns": 4083320296
+              },
+              "net_delta_high": 14.02,
+              "net_delta_low": 12.02,
+              "own_cost": {
+                "calls": 171,
+                "external_cpu_ns": 638076703,
+                "inner_work": 5878,
+                "python_cpu_ns": 264628048,
+                "rule_requests": 2392,
+                "rust_cpu_ns": 112953319,
+                "wall_ns": 1141044704
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -1302,
+              "terminal": true,
+              "utility_delta_bounds": [
+                12.02,
+                14.02
+              ],
+              "utility_high": -1.71,
+              "utility_low": -1.71
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.0,
+              "baseline_utility_low": -16.0,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1500,
+                "external_cpu_ns": 2050342690,
+                "inner_work": 42275,
+                "python_cpu_ns": 1184512543,
+                "rule_requests": 19595,
+                "rust_cpu_ns": 451231349,
+                "wall_ns": 3800070668
+              },
+              "net_delta_high": 10.42,
+              "net_delta_low": 8.42,
+              "own_cost": {
+                "calls": 558,
+                "external_cpu_ns": 648974273,
+                "inner_work": 16803,
+                "python_cpu_ns": 385785304,
+                "rule_requests": 8172,
+                "rust_cpu_ns": 154900526,
+                "wall_ns": 1214787891
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -942,
+              "terminal": true,
+              "utility_delta_bounds": [
+                8.42,
+                10.42
+              ],
+              "utility_high": -5.58,
+              "utility_low": -5.58
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.22,
+            11.22
+          ],
+          "utility_high": -3.645,
+          "utility_low": -3.645
+        },
+        {
+          "baseline_paired_cost": 212.0,
+          "baseline_utility_high": -2.12,
+          "baseline_utility_low": -2.12,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 282.5,
+          "family": "e165204a4507ec164c6250e7bb5a5b66df758a928a9044848a5734fc0d985aed",
+          "family_group": "chess",
+          "id": 7,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.705,
+            -0.705
+          ],
+          "mean_call_delta": 70.5,
+          "net_delta_high": -0.7050000000000001,
+          "net_delta_low": -0.7050000000000001,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.08,
+              "baseline_utility_low": -2.08,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 208,
+                "external_cpu_ns": 834693862,
+                "inner_work": 5908,
+                "python_cpu_ns": 344200153,
+                "rule_requests": 3493,
+                "rust_cpu_ns": 159876830,
+                "wall_ns": 1495974319
+              },
+              "net_delta_high": -1.21,
+              "net_delta_low": -1.21,
+              "own_cost": {
+                "calls": 329,
+                "external_cpu_ns": 399735427,
+                "inner_work": 8970,
+                "python_cpu_ns": 240473431,
+                "rule_requests": 5605,
+                "rust_cpu_ns": 103561789,
+                "wall_ns": 742770063
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 121,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -1.21,
+                -1.21
+              ],
+              "utility_high": -3.29,
+              "utility_low": -3.29
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.16,
+              "baseline_utility_low": -2.16,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 216,
+                "external_cpu_ns": 942554411,
+                "inner_work": 6118,
+                "python_cpu_ns": 438374778,
+                "rule_requests": 3772,
+                "rust_cpu_ns": 183010439,
+                "wall_ns": 1812631063
+              },
+              "net_delta_high": -0.2,
+              "net_delta_low": -0.2,
+              "own_cost": {
+                "calls": 236,
+                "external_cpu_ns": 335439502,
+                "inner_work": 6651,
+                "python_cpu_ns": 197516622,
+                "rule_requests": 4082,
+                "rust_cpu_ns": 83308213,
+                "wall_ns": 616204304
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 20,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.2,
+                -0.2
+              ],
+              "utility_high": -2.36,
+              "utility_low": -2.36
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.7050000000000001,
+            -0.7050000000000001
+          ],
+          "utility_high": -2.825,
+          "utility_low": -2.825
+        }
+      ],
+      "mean_payoff_delta_bounds": [
+        0.0,
+        0.125
+      ],
+      "mean_realized_own_call_delta": -310.625,
+      "mean_utility_delta_bounds": [
+        3.10625,
+        3.23125
+      ],
+      "outcomes": {
+        "censored": 1,
+        "draw": 14,
+        "win": 1
+      }
+    },
+    "IFULL50": {
+      "bayesian_bootstrap": {
+        "draws": 8192,
+        "independent_units": 8,
+        "lower_quantiles": {
+          "0.025": 0.645774818345864,
+          "0.5": 2.877855669977273,
+          "0.975": 6.633379827517416
+        },
+        "method": "Bayesian bootstrap Dirichlet(1) on opening families; commonweights across paired contrasts.",
+        "probability_positive_bounds": [
+          0.998779296875,
+          1.0
+        ],
+        "scope": "Empirical-family support only; censor payoff uncertainty propagated, unseen-family risk not identified.",
+        "upper_quantiles": {
+          "0.025": 0.8401861164666377,
+          "0.5": 2.9982988430050215,
+          "0.975": 6.696709354232125
+        }
+      },
+      "families": [
+        {
+          "baseline_paired_cost": 1208.5,
+          "baseline_utility_high": -12.085,
+          "baseline_utility_low": -12.085,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 1241.5,
+          "family": "ed26c419e175f38d31b72b5e8d564cd5bc73a9147708a35f59a322326bc7e6fa",
+          "family_group": "chess",
+          "id": 0,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.8299999999999998,
+            0.17000000000000015
+          ],
+          "mean_call_delta": 33.0,
+          "net_delta_high": 0.16999999999999993,
+          "net_delta_low": -0.8300000000000001,
+          "payoff_delta_bounds": [
+            -0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -11.81,
+              "baseline_utility_low": -11.81,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1181,
+                "external_cpu_ns": 2913770157,
+                "inner_work": 37870,
+                "python_cpu_ns": 1824443605,
+                "rule_requests": 24035,
+                "rust_cpu_ns": 702540159,
+                "wall_ns": 8254121085
+              },
+              "net_delta_high": 3.56,
+              "net_delta_low": 3.56,
+              "own_cost": {
+                "calls": 825,
+                "external_cpu_ns": 1038120293,
+                "inner_work": 26277,
+                "python_cpu_ns": 788668037,
+                "rule_requests": 16804,
+                "rust_cpu_ns": 308215159,
+                "wall_ns": 2909332607
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -356,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.56,
+                3.56
+              ],
+              "utility_high": -8.25,
+              "utility_low": -8.25
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -12.36,
+              "baseline_utility_low": -12.36,
+              "censor": "new_ply_horizon",
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1236,
+                "external_cpu_ns": 3069364778,
+                "inner_work": 39358,
+                "python_cpu_ns": 1847261332,
+                "rule_requests": 24636,
+                "rust_cpu_ns": 699733364,
+                "wall_ns": 7892302999
+              },
+              "net_delta_high": -3.2199999999999998,
+              "net_delta_low": -5.22,
+              "own_cost": {
+                "calls": 1658,
+                "external_cpu_ns": 7929103228,
+                "inner_work": 50526,
+                "python_cpu_ns": 4666327069,
+                "rule_requests": 32093,
+                "rust_cpu_ns": 1637921766,
+                "wall_ns": 17833672986
+              },
+              "payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": 422,
+              "terminal": false,
+              "utility_delta_bounds": [
+                -5.22,
+                -3.2199999999999998
+              ],
+              "utility_high": -15.580000000000002,
+              "utility_low": -17.580000000000002
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.8300000000000001,
+            0.16999999999999993
+          ],
+          "utility_high": -11.915000000000001,
+          "utility_low": -12.915000000000001
+        },
+        {
+          "baseline_paired_cost": 129.5,
+          "baseline_utility_high": -1.295,
+          "baseline_utility_low": -1.295,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 145.0,
+          "family": "13ccf19038101ddb06819952305cae30948c781d3c07807a8e7c2e997f679b73",
+          "family_group": "chess",
+          "id": 1,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.155,
+            -0.155
+          ],
+          "mean_call_delta": 15.5,
+          "net_delta_high": -0.15500000000000025,
+          "net_delta_low": -0.15500000000000025,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.36,
+              "baseline_utility_low": -1.36,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 136,
+                "external_cpu_ns": 512529126,
+                "inner_work": 4655,
+                "python_cpu_ns": 302100028,
+                "rule_requests": 3196,
+                "rust_cpu_ns": 105216710,
+                "wall_ns": 1417448527
+              },
+              "net_delta_high": -0.19,
+              "net_delta_low": -0.19,
+              "own_cost": {
+                "calls": 155,
+                "external_cpu_ns": 215835623,
+                "inner_work": 5341,
+                "python_cpu_ns": 164552194,
+                "rule_requests": 3705,
+                "rust_cpu_ns": 69001867,
+                "wall_ns": 502339211
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 19,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.19,
+                -0.19
+              ],
+              "utility_high": -1.55,
+              "utility_low": -1.55
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.23,
+              "baseline_utility_low": -1.23,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 123,
+                "external_cpu_ns": 260541657,
+                "inner_work": 4174,
+                "python_cpu_ns": 156640468,
+                "rule_requests": 2850,
+                "rust_cpu_ns": 66728736,
+                "wall_ns": 615845271
+              },
+              "net_delta_high": -0.12,
+              "net_delta_low": -0.12,
+              "own_cost": {
+                "calls": 135,
+                "external_cpu_ns": 260455441,
+                "inner_work": 4578,
+                "python_cpu_ns": 165351886,
+                "rule_requests": 3115,
+                "rust_cpu_ns": 62169096,
+                "wall_ns": 607998478
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 12,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.12,
+                -0.12
+              ],
+              "utility_high": -1.35,
+              "utility_low": -1.35
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.15500000000000025,
+            -0.15500000000000025
+          ],
+          "utility_high": -1.4500000000000002,
+          "utility_low": -1.4500000000000002
+        },
+        {
+          "baseline_paired_cost": 543.0,
+          "baseline_utility_high": -5.43,
+          "baseline_utility_low": -5.43,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 386.5,
+          "family": "d7070626cae32ec85cba7f2c3ff3657413084bbdb20cca6a21bf305903f43542",
+          "family_group": "chess",
+          "id": 2,
+          "loose_rolemean_utility_delta_bounds": [
+            1.5650000000000002,
+            1.5650000000000002
+          ],
+          "mean_call_delta": -156.5,
+          "net_delta_high": 1.5649999999999995,
+          "net_delta_low": 1.5649999999999995,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.42,
+              "baseline_utility_low": -5.42,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 542,
+                "external_cpu_ns": 2804422895,
+                "inner_work": 18081,
+                "python_cpu_ns": 1351280906,
+                "rule_requests": 10765,
+                "rust_cpu_ns": 537861043,
+                "wall_ns": 5674557757
+              },
+              "net_delta_high": 3.22,
+              "net_delta_low": 3.22,
+              "own_cost": {
+                "calls": 220,
+                "external_cpu_ns": 1447908404,
+                "inner_work": 7489,
+                "python_cpu_ns": 765107082,
+                "rule_requests": 4694,
+                "rust_cpu_ns": 296170228,
+                "wall_ns": 3602260946
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -322,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.22,
+                3.22
+              ],
+              "utility_high": -2.2,
+              "utility_low": -2.2
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.44,
+              "baseline_utility_low": -5.44,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 544,
+                "external_cpu_ns": 2815658288,
+                "inner_work": 17879,
+                "python_cpu_ns": 1363239459,
+                "rule_requests": 10301,
+                "rust_cpu_ns": 522397206,
+                "wall_ns": 5669808432
+              },
+              "net_delta_high": -0.09,
+              "net_delta_low": -0.09,
+              "own_cost": {
+                "calls": 553,
+                "external_cpu_ns": 1133253370,
+                "inner_work": 17754,
+                "python_cpu_ns": 649917136,
+                "rule_requests": 10092,
+                "rust_cpu_ns": 245341524,
+                "wall_ns": 2602542226
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 9,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.09,
+                -0.09
+              ],
+              "utility_high": -5.53,
+              "utility_low": -5.53
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            1.5649999999999995,
+            1.5649999999999995
+          ],
+          "utility_high": -3.865,
+          "utility_low": -3.865
+        },
+        {
+          "baseline_paired_cost": 491.0,
+          "baseline_utility_high": -4.91,
+          "baseline_utility_low": -4.91,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 277.0,
+          "family": "67b27e55546ffbf8cd9fc5434e657971a52db5dddfaf44d97c4211cd2db21b2b",
+          "family_group": "chess",
+          "id": 3,
+          "loose_rolemean_utility_delta_bounds": [
+            2.14,
+            2.14
+          ],
+          "mean_call_delta": -214.0,
+          "net_delta_high": 2.14,
+          "net_delta_low": 2.14,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.97,
+              "baseline_utility_low": -4.97,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 497,
+                "external_cpu_ns": 2621984370,
+                "inner_work": 15820,
+                "python_cpu_ns": 1263588519,
+                "rule_requests": 9672,
+                "rust_cpu_ns": 488080027,
+                "wall_ns": 5181557656
+              },
+              "net_delta_high": 2.16,
+              "net_delta_low": 2.16,
+              "own_cost": {
+                "calls": 281,
+                "external_cpu_ns": 1978335470,
+                "inner_work": 8892,
+                "python_cpu_ns": 992440511,
+                "rule_requests": 5962,
+                "rust_cpu_ns": 403074138,
+                "wall_ns": 4201120214
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -216,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.16,
+                2.16
+              ],
+              "utility_high": -2.81,
+              "utility_low": -2.81
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.8500000000000005,
+              "baseline_utility_low": -4.8500000000000005,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 485,
+                "external_cpu_ns": 2542505982,
+                "inner_work": 15528,
+                "python_cpu_ns": 1263582822,
+                "rule_requests": 9613,
+                "rust_cpu_ns": 477521593,
+                "wall_ns": 5338738727
+              },
+              "net_delta_high": 2.12,
+              "net_delta_low": 2.12,
+              "own_cost": {
+                "calls": 273,
+                "external_cpu_ns": 270130766,
+                "inner_work": 8498,
+                "python_cpu_ns": 209907884,
+                "rule_requests": 5586,
+                "rust_cpu_ns": 79600008,
+                "wall_ns": 559944011
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -212,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.12,
+                2.12
+              ],
+              "utility_high": -2.73,
+              "utility_low": -2.73
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            2.14,
+            2.14
+          ],
+          "utility_high": -2.77,
+          "utility_low": -2.77
+        },
+        {
+          "baseline_paired_cost": 1485.5,
+          "baseline_utility_high": -14.855,
+          "baseline_utility_low": -14.855,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 428.0,
+          "family": "b341679883bbbd7ab5809e65834f67c0f5cbcecb388d3369c241d4afd401fa14",
+          "family_group": "chess",
+          "id": 4,
+          "loose_rolemean_utility_delta_bounds": [
+            10.075,
+            12.075
+          ],
+          "mean_call_delta": -1057.5,
+          "net_delta_high": 11.075,
+          "net_delta_low": 11.075,
+          "payoff_delta_bounds": [
+            0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.59,
+              "baseline_utility_low": -15.59,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1459,
+                "external_cpu_ns": 1247933464,
+                "inner_work": 42649,
+                "python_cpu_ns": 969517523,
+                "rule_requests": 22362,
+                "rust_cpu_ns": 342022390,
+                "wall_ns": 3884281094
+              },
+              "net_delta_high": 16.59,
+              "net_delta_low": 14.59,
+              "own_cost": {
+                "calls": 0,
+                "external_cpu_ns": 0,
+                "inner_work": 0,
+                "python_cpu_ns": 1257816,
+                "rule_requests": 13,
+                "rust_cpu_ns": 291869,
+                "wall_ns": 2634889
+              },
+              "payoff_bounds": [
+                1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                2.0
+              ],
+              "realized_call_delta": -1459,
+              "terminal": true,
+              "utility_delta_bounds": [
+                14.59,
+                16.59
+              ],
+              "utility_high": 1.0,
+              "utility_low": 1.0
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.120000000000001,
+              "baseline_utility_low": -16.12,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1512,
+                "external_cpu_ns": 1286170208,
+                "inner_work": 44192,
+                "python_cpu_ns": 1064087694,
+                "rule_requests": 23281,
+                "rust_cpu_ns": 361621479,
+                "wall_ns": 8622393558
+              },
+              "net_delta_high": 7.5600000000000005,
+              "net_delta_low": 5.5600000000000005,
+              "own_cost": {
+                "calls": 856,
+                "external_cpu_ns": 3634917039,
+                "inner_work": 26963,
+                "python_cpu_ns": 1537611936,
+                "rule_requests": 13044,
+                "rust_cpu_ns": 673130931,
+                "wall_ns": 7113210526
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -656,
+              "terminal": true,
+              "utility_delta_bounds": [
+                5.5600000000000005,
+                7.5600000000000005
+              ],
+              "utility_high": -8.56,
+              "utility_low": -8.56
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.075,
+            11.075
+          ],
+          "utility_high": -3.7800000000000002,
+          "utility_low": -3.7800000000000002
+        },
+        {
+          "baseline_paired_cost": 365.5,
+          "baseline_utility_high": -3.6550000000000002,
+          "baseline_utility_low": -3.6550000000000002,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 311.5,
+          "family": "ddd60cb258a5a46a1b33bec6b0974d080b8664719d542ac88891d881c9a5a4bb",
+          "family_group": "chess",
+          "id": 5,
+          "loose_rolemean_utility_delta_bounds": [
+            0.54,
+            0.54
+          ],
+          "mean_call_delta": -54.0,
+          "net_delta_high": 0.5400000000000005,
+          "net_delta_low": 0.5400000000000005,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.5700000000000003,
+              "baseline_utility_low": -3.5700000000000003,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 357,
+                "external_cpu_ns": 2302884173,
+                "inner_work": 9979,
+                "python_cpu_ns": 928570394,
+                "rule_requests": 5596,
+                "rust_cpu_ns": 388898090,
+                "wall_ns": 4190958607
+              },
+              "net_delta_high": 1.8900000000000001,
+              "net_delta_low": 1.8900000000000001,
+              "own_cost": {
+                "calls": 168,
+                "external_cpu_ns": 1105860277,
+                "inner_work": 4930,
+                "python_cpu_ns": 405869216,
+                "rule_requests": 2530,
+                "rust_cpu_ns": 172856583,
+                "wall_ns": 2038752540
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -189,
+              "terminal": true,
+              "utility_delta_bounds": [
+                1.8900000000000001,
+                1.8900000000000001
+              ],
+              "utility_high": -1.68,
+              "utility_low": -1.68
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.74,
+              "baseline_utility_low": -3.74,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 374,
+                "external_cpu_ns": 2357035521,
+                "inner_work": 10365,
+                "python_cpu_ns": 944426972,
+                "rule_requests": 5895,
+                "rust_cpu_ns": 374708628,
+                "wall_ns": 4342788476
+              },
+              "net_delta_high": -0.81,
+              "net_delta_low": -0.81,
+              "own_cost": {
+                "calls": 455,
+                "external_cpu_ns": 2062192903,
+                "inner_work": 13843,
+                "python_cpu_ns": 797662406,
+                "rule_requests": 6809,
+                "rust_cpu_ns": 359960825,
+                "wall_ns": 3829298838
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 81,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.81,
+                -0.81
+              ],
+              "utility_high": -4.55,
+              "utility_low": -4.55
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.5400000000000005,
+            0.5400000000000005
+          ],
+          "utility_high": -3.1149999999999998,
+          "utility_low": -3.1149999999999998
+        },
+        {
+          "baseline_paired_cost": 1486.5,
+          "baseline_utility_high": -14.865,
+          "baseline_utility_low": -14.865,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 364.5,
+          "family": "d7d33a0f69e44a3ad31649ef315e74bcddae28e26097a61eaf21e8a8619c50a7",
+          "family_group": "chess",
+          "id": 6,
+          "loose_rolemean_utility_delta_bounds": [
+            10.219999999999999,
+            12.219999999999999
+          ],
+          "mean_call_delta": -1122.0,
+          "net_delta_high": 11.22,
+          "net_delta_low": 11.22,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.73,
+              "baseline_utility_low": -15.73,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1473,
+                "external_cpu_ns": 2075421017,
+                "inner_work": 41255,
+                "python_cpu_ns": 1173146162,
+                "rule_requests": 19091,
+                "rust_cpu_ns": 460726787,
+                "wall_ns": 4083320296
+              },
+              "net_delta_high": 14.02,
+              "net_delta_low": 12.02,
+              "own_cost": {
+                "calls": 171,
+                "external_cpu_ns": 1121828830,
+                "inner_work": 5878,
+                "python_cpu_ns": 415999325,
+                "rule_requests": 2392,
+                "rust_cpu_ns": 175512373,
+                "wall_ns": 1852822352
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -1302,
+              "terminal": true,
+              "utility_delta_bounds": [
+                12.02,
+                14.02
+              ],
+              "utility_high": -1.71,
+              "utility_low": -1.71
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.0,
+              "baseline_utility_low": -16.0,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1500,
+                "external_cpu_ns": 2050342690,
+                "inner_work": 42275,
+                "python_cpu_ns": 1184512543,
+                "rule_requests": 19595,
+                "rust_cpu_ns": 451231349,
+                "wall_ns": 3800070668
+              },
+              "net_delta_high": 10.42,
+              "net_delta_low": 8.42,
+              "own_cost": {
+                "calls": 558,
+                "external_cpu_ns": 3309672141,
+                "inner_work": 16803,
+                "python_cpu_ns": 1290985517,
+                "rule_requests": 8172,
+                "rust_cpu_ns": 521108265,
+                "wall_ns": 6590761201
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -942,
+              "terminal": true,
+              "utility_delta_bounds": [
+                8.42,
+                10.42
+              ],
+              "utility_high": -5.58,
+              "utility_low": -5.58
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.22,
+            11.22
+          ],
+          "utility_high": -3.645,
+          "utility_low": -3.645
+        },
+        {
+          "baseline_paired_cost": 212.0,
+          "baseline_utility_high": -2.12,
+          "baseline_utility_low": -2.12,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 282.5,
+          "family": "e165204a4507ec164c6250e7bb5a5b66df758a928a9044848a5734fc0d985aed",
+          "family_group": "chess",
+          "id": 7,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.705,
+            -0.705
+          ],
+          "mean_call_delta": 70.5,
+          "net_delta_high": -0.7050000000000001,
+          "net_delta_low": -0.7050000000000001,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.08,
+              "baseline_utility_low": -2.08,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 208,
+                "external_cpu_ns": 834693862,
+                "inner_work": 5908,
+                "python_cpu_ns": 344200153,
+                "rule_requests": 3493,
+                "rust_cpu_ns": 159876830,
+                "wall_ns": 1495974319
+              },
+              "net_delta_high": -1.21,
+              "net_delta_low": -1.21,
+              "own_cost": {
+                "calls": 329,
+                "external_cpu_ns": 395241482,
+                "inner_work": 8970,
+                "python_cpu_ns": 250294301,
+                "rule_requests": 5605,
+                "rust_cpu_ns": 101623436,
+                "wall_ns": 742330704
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 121,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -1.21,
+                -1.21
+              ],
+              "utility_high": -3.29,
+              "utility_low": -3.29
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.16,
+              "baseline_utility_low": -2.16,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 216,
+                "external_cpu_ns": 942554411,
+                "inner_work": 6118,
+                "python_cpu_ns": 438374778,
+                "rule_requests": 3772,
+                "rust_cpu_ns": 183010439,
+                "wall_ns": 1812631063
+              },
+              "net_delta_high": -0.2,
+              "net_delta_low": -0.2,
+              "own_cost": {
+                "calls": 236,
+                "external_cpu_ns": 347748005,
+                "inner_work": 6651,
+                "python_cpu_ns": 209299015,
+                "rule_requests": 4082,
+                "rust_cpu_ns": 88366249,
+                "wall_ns": 650568015
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 20,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.2,
+                -0.2
+              ],
+              "utility_high": -2.36,
+              "utility_low": -2.36
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.7050000000000001,
+            -0.7050000000000001
+          ],
+          "utility_high": -2.825,
+          "utility_low": -2.825
+        }
+      ],
+      "mean_payoff_delta_bounds": [
+        0.0,
+        0.125
+      ],
+      "mean_realized_own_call_delta": -310.625,
+      "mean_utility_delta_bounds": [
+        3.10625,
+        3.23125
+      ],
+      "outcomes": {
+        "censored": 1,
+        "draw": 14,
+        "win": 1
+      }
+    },
+    "SEQ50": {
+      "bayesian_bootstrap": {
+        "draws": 8192,
+        "independent_units": 8,
+        "lower_quantiles": {
+          "0.025": 0.6611627441841603,
+          "0.5": 2.8906412244007287,
+          "0.975": 6.639747574816314
+        },
+        "method": "Bayesian bootstrap Dirichlet(1) on opening families; commonweights across paired contrasts.",
+        "probability_positive_bounds": [
+          0.9989013671875,
+          1.0
+        ],
+        "scope": "Empirical-family support only; censor payoff uncertainty propagated, unseen-family risk not identified.",
+        "upper_quantiles": {
+          "0.025": 0.8531676528347125,
+          "0.5": 3.0111971764892633,
+          "0.975": 6.701759326894875
+        }
+      },
+      "families": [
+        {
+          "baseline_paired_cost": 1208.5,
+          "baseline_utility_high": -12.085,
+          "baseline_utility_low": -12.085,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 1236.5,
+          "family": "ed26c419e175f38d31b72b5e8d564cd5bc73a9147708a35f59a322326bc7e6fa",
+          "family_group": "chess",
+          "id": 0,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.78,
+            0.21999999999999997
+          ],
+          "mean_call_delta": 28.0,
+          "net_delta_high": 0.22000000000000242,
+          "net_delta_low": -0.7799999999999976,
+          "payoff_delta_bounds": [
+            -0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -11.81,
+              "baseline_utility_low": -11.81,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1181,
+                "external_cpu_ns": 2913770157,
+                "inner_work": 37870,
+                "python_cpu_ns": 1824443605,
+                "rule_requests": 24035,
+                "rust_cpu_ns": 702540159,
+                "wall_ns": 8254121085
+              },
+              "net_delta_high": 3.64,
+              "net_delta_low": 3.64,
+              "own_cost": {
+                "calls": 817,
+                "external_cpu_ns": 2638722563,
+                "inner_work": 26029,
+                "python_cpu_ns": 1441352253,
+                "rule_requests": 16658,
+                "rust_cpu_ns": 570774648,
+                "wall_ns": 6075714720
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -364,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.64,
+                3.64
+              ],
+              "utility_high": -8.17,
+              "utility_low": -8.17
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -12.36,
+              "baseline_utility_low": -12.36,
+              "censor": "new_ply_horizon",
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1236,
+                "external_cpu_ns": 3069364778,
+                "inner_work": 39358,
+                "python_cpu_ns": 1847261332,
+                "rule_requests": 24636,
+                "rust_cpu_ns": 699733364,
+                "wall_ns": 7892302999
+              },
+              "net_delta_high": -3.2,
+              "net_delta_low": -5.2,
+              "own_cost": {
+                "calls": 1656,
+                "external_cpu_ns": 3698467275,
+                "inner_work": 50464,
+                "python_cpu_ns": 2492046301,
+                "rule_requests": 32061,
+                "rust_cpu_ns": 897297258,
+                "wall_ns": 8214506991
+              },
+              "payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": 420,
+              "terminal": false,
+              "utility_delta_bounds": [
+                -5.2,
+                -3.2
+              ],
+              "utility_high": -15.559999999999999,
+              "utility_low": -17.56
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.7799999999999976,
+            0.22000000000000242
+          ],
+          "utility_high": -11.864999999999998,
+          "utility_low": -12.864999999999998
+        },
+        {
+          "baseline_paired_cost": 129.5,
+          "baseline_utility_high": -1.295,
+          "baseline_utility_low": -1.295,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 144.0,
+          "family": "13ccf19038101ddb06819952305cae30948c781d3c07807a8e7c2e997f679b73",
+          "family_group": "chess",
+          "id": 1,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.145,
+            -0.145
+          ],
+          "mean_call_delta": 14.5,
+          "net_delta_high": -0.14500000000000002,
+          "net_delta_low": -0.14500000000000002,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.36,
+              "baseline_utility_low": -1.36,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 136,
+                "external_cpu_ns": 512529126,
+                "inner_work": 4655,
+                "python_cpu_ns": 302100028,
+                "rule_requests": 3196,
+                "rust_cpu_ns": 105216710,
+                "wall_ns": 1417448527
+              },
+              "net_delta_high": -0.18,
+              "net_delta_low": -0.18,
+              "own_cost": {
+                "calls": 154,
+                "external_cpu_ns": 895252980,
+                "inner_work": 5310,
+                "python_cpu_ns": 459282624,
+                "rule_requests": 3702,
+                "rust_cpu_ns": 203269219,
+                "wall_ns": 2147245847
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 18,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.18,
+                -0.18
+              ],
+              "utility_high": -1.54,
+              "utility_low": -1.54
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -1.23,
+              "baseline_utility_low": -1.23,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 123,
+                "external_cpu_ns": 260541657,
+                "inner_work": 4174,
+                "python_cpu_ns": 156640468,
+                "rule_requests": 2850,
+                "rust_cpu_ns": 66728736,
+                "wall_ns": 615845271
+              },
+              "net_delta_high": -0.11,
+              "net_delta_low": -0.11,
+              "own_cost": {
+                "calls": 134,
+                "external_cpu_ns": 162065365,
+                "inner_work": 4537,
+                "python_cpu_ns": 115838980,
+                "rule_requests": 3084,
+                "rust_cpu_ns": 49228698,
+                "wall_ns": 353610641
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 11,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.11,
+                -0.11
+              ],
+              "utility_high": -1.34,
+              "utility_low": -1.34
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.14500000000000002,
+            -0.14500000000000002
+          ],
+          "utility_high": -1.44,
+          "utility_low": -1.44
+        },
+        {
+          "baseline_paired_cost": 543.0,
+          "baseline_utility_high": -5.43,
+          "baseline_utility_low": -5.43,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 386.5,
+          "family": "d7070626cae32ec85cba7f2c3ff3657413084bbdb20cca6a21bf305903f43542",
+          "family_group": "chess",
+          "id": 2,
+          "loose_rolemean_utility_delta_bounds": [
+            1.5650000000000002,
+            1.5650000000000002
+          ],
+          "mean_call_delta": -156.5,
+          "net_delta_high": 1.5649999999999995,
+          "net_delta_low": 1.5649999999999995,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.42,
+              "baseline_utility_low": -5.42,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 542,
+                "external_cpu_ns": 2804422895,
+                "inner_work": 18081,
+                "python_cpu_ns": 1351280906,
+                "rule_requests": 10765,
+                "rust_cpu_ns": 537861043,
+                "wall_ns": 5674557757
+              },
+              "net_delta_high": 3.22,
+              "net_delta_low": 3.22,
+              "own_cost": {
+                "calls": 220,
+                "external_cpu_ns": 1427272528,
+                "inner_work": 7489,
+                "python_cpu_ns": 662066374,
+                "rule_requests": 4694,
+                "rust_cpu_ns": 284879205,
+                "wall_ns": 3413508628
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -322,
+              "terminal": true,
+              "utility_delta_bounds": [
+                3.22,
+                3.22
+              ],
+              "utility_high": -2.2,
+              "utility_low": -2.2
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -5.44,
+              "baseline_utility_low": -5.44,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 544,
+                "external_cpu_ns": 2815658288,
+                "inner_work": 17879,
+                "python_cpu_ns": 1363239459,
+                "rule_requests": 10301,
+                "rust_cpu_ns": 522397206,
+                "wall_ns": 5669808432
+              },
+              "net_delta_high": -0.09,
+              "net_delta_low": -0.09,
+              "own_cost": {
+                "calls": 553,
+                "external_cpu_ns": 2106734826,
+                "inner_work": 17754,
+                "python_cpu_ns": 905777491,
+                "rule_requests": 10092,
+                "rust_cpu_ns": 393909111,
+                "wall_ns": 4191861240
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 9,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.09,
+                -0.09
+              ],
+              "utility_high": -5.53,
+              "utility_low": -5.53
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            1.5649999999999995,
+            1.5649999999999995
+          ],
+          "utility_high": -3.865,
+          "utility_low": -3.865
+        },
+        {
+          "baseline_paired_cost": 491.0,
+          "baseline_utility_high": -4.91,
+          "baseline_utility_low": -4.91,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 276.5,
+          "family": "67b27e55546ffbf8cd9fc5434e657971a52db5dddfaf44d97c4211cd2db21b2b",
+          "family_group": "chess",
+          "id": 3,
+          "loose_rolemean_utility_delta_bounds": [
+            2.145,
+            2.145
+          ],
+          "mean_call_delta": -214.5,
+          "net_delta_high": 2.145,
+          "net_delta_low": 2.145,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.97,
+              "baseline_utility_low": -4.97,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 497,
+                "external_cpu_ns": 2621984370,
+                "inner_work": 15820,
+                "python_cpu_ns": 1263588519,
+                "rule_requests": 9672,
+                "rust_cpu_ns": 488080027,
+                "wall_ns": 5181557656
+              },
+              "net_delta_high": 2.16,
+              "net_delta_low": 2.16,
+              "own_cost": {
+                "calls": 281,
+                "external_cpu_ns": 279059481,
+                "inner_work": 8892,
+                "python_cpu_ns": 234227020,
+                "rule_requests": 5962,
+                "rust_cpu_ns": 89773251,
+                "wall_ns": 586439988
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -216,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.16,
+                2.16
+              ],
+              "utility_high": -2.81,
+              "utility_low": -2.81
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -4.8500000000000005,
+              "baseline_utility_low": -4.8500000000000005,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 485,
+                "external_cpu_ns": 2542505982,
+                "inner_work": 15528,
+                "python_cpu_ns": 1263582822,
+                "rule_requests": 9613,
+                "rust_cpu_ns": 477521593,
+                "wall_ns": 5338738727
+              },
+              "net_delta_high": 2.13,
+              "net_delta_low": 2.13,
+              "own_cost": {
+                "calls": 272,
+                "external_cpu_ns": 1697633088,
+                "inner_work": 8464,
+                "python_cpu_ns": 756296547,
+                "rule_requests": 5557,
+                "rust_cpu_ns": 318794972,
+                "wall_ns": 3060582679
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -213,
+              "terminal": true,
+              "utility_delta_bounds": [
+                2.13,
+                2.13
+              ],
+              "utility_high": -2.72,
+              "utility_low": -2.72
+            }
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            2.145,
+            2.145
+          ],
+          "utility_high": -2.765,
+          "utility_low": -2.765
+        },
+        {
+          "baseline_paired_cost": 1485.5,
+          "baseline_utility_high": -14.855,
+          "baseline_utility_low": -14.855,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 428.0,
+          "family": "b341679883bbbd7ab5809e65834f67c0f5cbcecb388d3369c241d4afd401fa14",
+          "family_group": "chess",
+          "id": 4,
+          "loose_rolemean_utility_delta_bounds": [
+            10.075,
+            12.075
+          ],
+          "mean_call_delta": -1057.5,
+          "net_delta_high": 11.075,
+          "net_delta_low": 11.075,
+          "payoff_delta_bounds": [
+            0.5,
+            0.5
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.59,
+              "baseline_utility_low": -15.59,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1459,
+                "external_cpu_ns": 1247933464,
+                "inner_work": 42649,
+                "python_cpu_ns": 969517523,
+                "rule_requests": 22362,
+                "rust_cpu_ns": 342022390,
+                "wall_ns": 3884281094
+              },
+              "net_delta_high": 16.59,
+              "net_delta_low": 14.59,
+              "own_cost": {
+                "calls": 0,
+                "external_cpu_ns": 0,
+                "inner_work": 0,
+                "python_cpu_ns": 450454,
+                "rule_requests": 13,
+                "rust_cpu_ns": 150182,
+                "wall_ns": 575658
+              },
+              "payoff_bounds": [
+                1.0,
+                1.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                2.0
+              ],
+              "realized_call_delta": -1459,
+              "terminal": true,
+              "utility_delta_bounds": [
+                14.59,
+                16.59
+              ],
+              "utility_high": 1.0,
+              "utility_low": 1.0
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.120000000000001,
+              "baseline_utility_low": -16.12,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1512,
+                "external_cpu_ns": 1286170208,
+                "inner_work": 44192,
+                "python_cpu_ns": 1064087694,
+                "rule_requests": 23281,
+                "rust_cpu_ns": 361621479,
+                "wall_ns": 8622393558
+              },
+              "net_delta_high": 7.5600000000000005,
+              "net_delta_low": 5.5600000000000005,
+              "own_cost": {
+                "calls": 856,
+                "external_cpu_ns": 5104016209,
+                "inner_work": 26963,
+                "python_cpu_ns": 2031742144,
+                "rule_requests": 13044,
+                "rust_cpu_ns": 842171449,
+                "wall_ns": 9294203304
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -656,
+              "terminal": true,
+              "utility_delta_bounds": [
+                5.5600000000000005,
+                7.5600000000000005
+              ],
+              "utility_high": -8.56,
+              "utility_low": -8.56
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.075,
+            11.075
+          ],
+          "utility_high": -3.7800000000000002,
+          "utility_low": -3.7800000000000002
+        },
+        {
+          "baseline_paired_cost": 365.5,
+          "baseline_utility_high": -3.6550000000000002,
+          "baseline_utility_low": -3.6550000000000002,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 311.0,
+          "family": "ddd60cb258a5a46a1b33bec6b0974d080b8664719d542ac88891d881c9a5a4bb",
+          "family_group": "chess",
+          "id": 5,
+          "loose_rolemean_utility_delta_bounds": [
+            0.545,
+            0.545
+          ],
+          "mean_call_delta": -54.5,
+          "net_delta_high": 0.5450000000000004,
+          "net_delta_low": 0.5450000000000004,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.5700000000000003,
+              "baseline_utility_low": -3.5700000000000003,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 357,
+                "external_cpu_ns": 2302884173,
+                "inner_work": 9979,
+                "python_cpu_ns": 928570394,
+                "rule_requests": 5596,
+                "rust_cpu_ns": 388898090,
+                "wall_ns": 4190958607
+              },
+              "net_delta_high": 1.8900000000000001,
+              "net_delta_low": 1.8900000000000001,
+              "own_cost": {
+                "calls": 168,
+                "external_cpu_ns": 1077816287,
+                "inner_work": 4930,
+                "python_cpu_ns": 414048099,
+                "rule_requests": 2530,
+                "rust_cpu_ns": 192001374,
+                "wall_ns": 2027941370
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": -189,
+              "terminal": true,
+              "utility_delta_bounds": [
+                1.8900000000000001,
+                1.8900000000000001
+              ],
+              "utility_high": -1.68,
+              "utility_low": -1.68
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -3.74,
+              "baseline_utility_low": -3.74,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 374,
+                "external_cpu_ns": 2357035521,
+                "inner_work": 10365,
+                "python_cpu_ns": 944426972,
+                "rule_requests": 5895,
+                "rust_cpu_ns": 374708628,
+                "wall_ns": 4342788476
+              },
+              "net_delta_high": -0.8,
+              "net_delta_low": -0.8,
+              "own_cost": {
+                "calls": 454,
+                "external_cpu_ns": 2483782506,
+                "inner_work": 13806,
+                "python_cpu_ns": 957803062,
+                "rule_requests": 6792,
+                "rust_cpu_ns": 419291966,
+                "wall_ns": 4532205454
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 80,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.8,
+                -0.8
+              ],
+              "utility_high": -4.54,
+              "utility_low": -4.54
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.5450000000000004,
+            0.5450000000000004
+          ],
+          "utility_high": -3.11,
+          "utility_low": -3.11
+        },
+        {
+          "baseline_paired_cost": 1486.5,
+          "baseline_utility_high": -14.865,
+          "baseline_utility_low": -14.865,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 364.0,
+          "family": "d7d33a0f69e44a3ad31649ef315e74bcddae28e26097a61eaf21e8a8619c50a7",
+          "family_group": "chess",
+          "id": 6,
+          "loose_rolemean_utility_delta_bounds": [
+            10.225,
+            12.225
+          ],
+          "mean_call_delta": -1122.5,
+          "net_delta_high": 11.225,
+          "net_delta_low": 11.225,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -13.73,
+              "baseline_utility_low": -15.73,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 1473,
+                "external_cpu_ns": 2075421017,
+                "inner_work": 41255,
+                "python_cpu_ns": 1173146162,
+                "rule_requests": 19091,
+                "rust_cpu_ns": 460726787,
+                "wall_ns": 4083320296
+              },
+              "net_delta_high": 14.02,
+              "net_delta_low": 12.02,
+              "own_cost": {
+                "calls": 171,
+                "external_cpu_ns": 686442008,
+                "inner_work": 5878,
+                "python_cpu_ns": 251418469,
+                "rule_requests": 2392,
+                "rust_cpu_ns": 118790878,
+                "wall_ns": 1337786409
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -1302,
+              "terminal": true,
+              "utility_delta_bounds": [
+                12.02,
+                14.02
+              ],
+              "utility_high": -1.71,
+              "utility_low": -1.71
+            },
+            {
+              "baseline_payoff_bounds": [
+                -1.0,
+                1.0
+              ],
+              "baseline_utility_high": -14.0,
+              "baseline_utility_low": -16.0,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 1500,
+                "external_cpu_ns": 2050342690,
+                "inner_work": 42275,
+                "python_cpu_ns": 1184512543,
+                "rule_requests": 19595,
+                "rust_cpu_ns": 451231349,
+                "wall_ns": 3800070668
+              },
+              "net_delta_high": 10.43,
+              "net_delta_low": 8.43,
+              "own_cost": {
+                "calls": 557,
+                "external_cpu_ns": 3494048313,
+                "inner_work": 16778,
+                "python_cpu_ns": 1355499139,
+                "rule_requests": 8150,
+                "rust_cpu_ns": 582957679,
+                "wall_ns": 6699297029
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                -1.0,
+                1.0
+              ],
+              "realized_call_delta": -943,
+              "terminal": true,
+              "utility_delta_bounds": [
+                8.43,
+                10.43
+              ],
+              "utility_high": -5.57,
+              "utility_low": -5.57
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            11.225,
+            11.225
+          ],
+          "utility_high": -3.64,
+          "utility_low": -3.64
+        },
+        {
+          "baseline_paired_cost": 212.0,
+          "baseline_utility_high": -2.12,
+          "baseline_utility_low": -2.12,
+          "baseline_zero_sum_cancellation": true,
+          "candidate_paired_cost": 281.5,
+          "family": "e165204a4507ec164c6250e7bb5a5b66df758a928a9044848a5734fc0d985aed",
+          "family_group": "chess",
+          "id": 7,
+          "loose_rolemean_utility_delta_bounds": [
+            -0.695,
+            -0.695
+          ],
+          "mean_call_delta": 69.5,
+          "net_delta_high": -0.6950000000000003,
+          "net_delta_low": -0.6950000000000003,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "roles": [
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.08,
+              "baseline_utility_low": -2.08,
+              "censor": null,
+              "color": 1,
+              "mirror_own_cost": {
+                "calls": 208,
+                "external_cpu_ns": 834693862,
+                "inner_work": 5908,
+                "python_cpu_ns": 344200153,
+                "rule_requests": 3493,
+                "rust_cpu_ns": 159876830,
+                "wall_ns": 1495974319
+              },
+              "net_delta_high": -1.2,
+              "net_delta_low": -1.2,
+              "own_cost": {
+                "calls": 328,
+                "external_cpu_ns": 1771586419,
+                "inner_work": 8945,
+                "python_cpu_ns": 746054757,
+                "rule_requests": 5583,
+                "rust_cpu_ns": 320920544,
+                "wall_ns": 3654833201
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 120,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -1.2,
+                -1.2
+              ],
+              "utility_high": -3.2800000000000002,
+              "utility_low": -3.2800000000000002
+            },
+            {
+              "baseline_payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "baseline_utility_high": -2.16,
+              "baseline_utility_low": -2.16,
+              "censor": null,
+              "color": 0,
+              "mirror_own_cost": {
+                "calls": 216,
+                "external_cpu_ns": 942554411,
+                "inner_work": 6118,
+                "python_cpu_ns": 438374778,
+                "rule_requests": 3772,
+                "rust_cpu_ns": 183010439,
+                "wall_ns": 1812631063
+              },
+              "net_delta_high": -0.19,
+              "net_delta_low": -0.19,
+              "own_cost": {
+                "calls": 235,
+                "external_cpu_ns": 317045273,
+                "inner_work": 6625,
+                "python_cpu_ns": 189323631,
+                "rule_requests": 4060,
+                "rust_cpu_ns": 83337868,
+                "wall_ns": 590884658
+              },
+              "payoff_bounds": [
+                0.0,
+                0.0
+              ],
+              "payoff_delta_bounds": [
+                0.0,
+                0.0
+              ],
+              "realized_call_delta": 19,
+              "terminal": true,
+              "utility_delta_bounds": [
+                -0.19,
+                -0.19
+              ],
+              "utility_high": -2.35,
+              "utility_low": -2.35
+            }
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.6950000000000003,
+            -0.6950000000000003
+          ],
+          "utility_high": -2.8150000000000004,
+          "utility_low": -2.8150000000000004
+        }
+      ],
+      "mean_payoff_delta_bounds": [
+        0.0,
+        0.125
+      ],
+      "mean_realized_own_call_delta": -311.6875,
+      "mean_utility_delta_bounds": [
+        3.1168750000000003,
+        3.2418750000000003
+      ],
+      "outcomes": {
+        "censored": 1,
+        "draw": 14,
+        "win": 1
+      }
+    }
+  },
+  "caveat": "Fresh eightfamily pilot perlane; Hex evaluators sharefamilies and remainseparate.",
+  "censor_counts": {
+    "new_ply_horizon": 7
+  },
+  "contrasts": {
+    "H50-D100": {
+      "bayesian_bootstrap": {
+        "draws": 8192,
+        "independent_units": 8,
+        "lower_quantiles": {
+          "0.025": -0.16595384702877192,
+          "0.5": 0.5603320663338955,
+          "0.975": 1.8313154832135083
+        },
+        "method": "Bayesian bootstrap Dirichlet(1) on opening families; commonweights across paired contrasts.",
+        "probability_positive_bounds": [
+          0.9169921875,
+          0.99853515625
+        ],
+        "scope": "Empirical-family support only; censor payoff uncertainty propagated, unseen-family risk not identified.",
+        "upper_quantiles": {
+          "0.025": 0.16849277953937414,
+          "0.5": 0.9194842427985421,
+          "0.975": 2.355733877444602
+        }
+      },
+      "families": [
+        {
+          "family": "ed26c419e175f38d31b72b5e8d564cd5bc73a9147708a35f59a322326bc7e6fa",
+          "id": 0,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            -1.0,
+            1.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -1.0,
+            1.0
+          ]
+        },
+        {
+          "family": "13ccf19038101ddb06819952305cae30948c781d3c07807a8e7c2e997f679b73",
+          "id": 1,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "d7070626cae32ec85cba7f2c3ff3657413084bbdb20cca6a21bf305903f43542",
+          "id": 2,
+          "own_call_delta": -243.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            2.4299999999999997,
+            2.4299999999999997
+          ]
+        },
+        {
+          "family": "67b27e55546ffbf8cd9fc5434e657971a52db5dddfaf44d97c4211cd2db21b2b",
+          "id": 3,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "b341679883bbbd7ab5809e65834f67c0f5cbcecb388d3369c241d4afd401fa14",
+          "id": 4,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "ddd60cb258a5a46a1b33bec6b0974d080b8664719d542ac88891d881c9a5a4bb",
+          "id": 5,
+          "own_call_delta": -440.5,
+          "payoff_delta_bounds": [
+            -0.5,
+            0.5
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            3.905,
+            4.904999999999999
+          ]
+        },
+        {
+          "family": "d7d33a0f69e44a3ad31649ef315e74bcddae28e26097a61eaf21e8a8619c50a7",
+          "id": 6,
+          "own_call_delta": 30.5,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.30500000000000016,
+            -0.30500000000000016
+          ]
+        },
+        {
+          "family": "e165204a4507ec164c6250e7bb5a5b66df758a928a9044848a5734fc0d985aed",
+          "id": 7,
+          "own_call_delta": 7.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.07000000000000028,
+            -0.07000000000000028
+          ]
+        }
+      ],
+      "mean_own_call_delta": -80.75,
+      "mean_utility_delta_bounds": [
+        0.6199999999999999,
+        0.9949999999999999
+      ]
+    },
+    "IFULL50-D100": {
+      "bayesian_bootstrap": {
+        "draws": 8192,
+        "independent_units": 8,
+        "lower_quantiles": {
+          "0.025": -0.16595384702877192,
+          "0.5": 0.5603320663338955,
+          "0.975": 1.8313154832135083
+        },
+        "method": "Bayesian bootstrap Dirichlet(1) on opening families; commonweights across paired contrasts.",
+        "probability_positive_bounds": [
+          0.9169921875,
+          0.99853515625
+        ],
+        "scope": "Empirical-family support only; censor payoff uncertainty propagated, unseen-family risk not identified.",
+        "upper_quantiles": {
+          "0.025": 0.16849277953937414,
+          "0.5": 0.9194842427985421,
+          "0.975": 2.355733877444602
+        }
+      },
+      "families": [
+        {
+          "family": "ed26c419e175f38d31b72b5e8d564cd5bc73a9147708a35f59a322326bc7e6fa",
+          "id": 0,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            -1.0,
+            1.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -1.0,
+            1.0
+          ]
+        },
+        {
+          "family": "13ccf19038101ddb06819952305cae30948c781d3c07807a8e7c2e997f679b73",
+          "id": 1,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "d7070626cae32ec85cba7f2c3ff3657413084bbdb20cca6a21bf305903f43542",
+          "id": 2,
+          "own_call_delta": -243.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            2.4299999999999997,
+            2.4299999999999997
+          ]
+        },
+        {
+          "family": "67b27e55546ffbf8cd9fc5434e657971a52db5dddfaf44d97c4211cd2db21b2b",
+          "id": 3,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "b341679883bbbd7ab5809e65834f67c0f5cbcecb388d3369c241d4afd401fa14",
+          "id": 4,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "ddd60cb258a5a46a1b33bec6b0974d080b8664719d542ac88891d881c9a5a4bb",
+          "id": 5,
+          "own_call_delta": -440.5,
+          "payoff_delta_bounds": [
+            -0.5,
+            0.5
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            3.905,
+            4.904999999999999
+          ]
+        },
+        {
+          "family": "d7d33a0f69e44a3ad31649ef315e74bcddae28e26097a61eaf21e8a8619c50a7",
+          "id": 6,
+          "own_call_delta": 30.5,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.30500000000000016,
+            -0.30500000000000016
+          ]
+        },
+        {
+          "family": "e165204a4507ec164c6250e7bb5a5b66df758a928a9044848a5734fc0d985aed",
+          "id": 7,
+          "own_call_delta": 7.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            -0.07000000000000028,
+            -0.07000000000000028
+          ]
+        }
+      ],
+      "mean_own_call_delta": -80.75,
+      "mean_utility_delta_bounds": [
+        0.6199999999999999,
+        0.9949999999999999
+      ]
+    },
+    "SEQ50-IFULL50": {
+      "bayesian_bootstrap": {
+        "draws": 8192,
+        "independent_units": 8,
+        "lower_quantiles": {
+          "0.025": -0.3789730274597724,
+          "0.5": -0.08534971149154828,
+          "0.975": 0.0014559837320951613
+        },
+        "method": "Bayesian bootstrap Dirichlet(1) on opening families; commonweights across paired contrasts.",
+        "probability_positive_bounds": [
+          0.0362548828125,
+          1.0
+        ],
+        "scope": "Empirical-family support only; censor payoff uncertainty propagated, unseen-family risk not identified.",
+        "upper_quantiles": {
+          "0.025": 0.008545221573791699,
+          "0.5": 0.10347246212373062,
+          "0.975": 0.42558330111898873
+        }
+      },
+      "families": [
+        {
+          "family": "ed26c419e175f38d31b72b5e8d564cd5bc73a9147708a35f59a322326bc7e6fa",
+          "id": 0,
+          "own_call_delta": -5.0,
+          "payoff_delta_bounds": [
+            -1.0,
+            1.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            -0.9499999999999975,
+            1.0500000000000025
+          ]
+        },
+        {
+          "family": "13ccf19038101ddb06819952305cae30948c781d3c07807a8e7c2e997f679b73",
+          "id": 1,
+          "own_call_delta": -1.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            0.010000000000000231,
+            0.010000000000000231
+          ]
+        },
+        {
+          "family": "d7070626cae32ec85cba7f2c3ff3657413084bbdb20cca6a21bf305903f43542",
+          "id": 2,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "67b27e55546ffbf8cd9fc5434e657971a52db5dddfaf44d97c4211cd2db21b2b",
+          "id": 3,
+          "own_call_delta": -0.5,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KQK",
+          "utility_delta_bounds": [
+            0.004999999999999893,
+            0.004999999999999893
+          ]
+        },
+        {
+          "family": "b341679883bbbd7ab5809e65834f67c0f5cbcecb388d3369c241d4afd401fa14",
+          "id": 4,
+          "own_call_delta": 0.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "family": "ddd60cb258a5a46a1b33bec6b0974d080b8664719d542ac88891d881c9a5a4bb",
+          "id": 5,
+          "own_call_delta": -0.5,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.004999999999999893,
+            0.004999999999999893
+          ]
+        },
+        {
+          "family": "d7d33a0f69e44a3ad31649ef315e74bcddae28e26097a61eaf21e8a8619c50a7",
+          "id": 6,
+          "own_call_delta": -0.5,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.004999999999999893,
+            0.004999999999999893
+          ]
+        },
+        {
+          "family": "e165204a4507ec164c6250e7bb5a5b66df758a928a9044848a5734fc0d985aed",
+          "id": 7,
+          "own_call_delta": -1.0,
+          "payoff_delta_bounds": [
+            0.0,
+            0.0
+          ],
+          "stratum": "KRK",
+          "utility_delta_bounds": [
+            0.009999999999999787,
+            0.009999999999999787
+          ]
+        }
+      ],
+      "mean_own_call_delta": -1.0625,
+      "mean_utility_delta_bounds": [
+        -0.11437499999999973,
+        0.13562500000000027
+      ]
+    }
+  },
+  "controller_events": {
+    "D100:active": 267,
+    "D100:extra_calls": 903,
+    "D100:forced_visits": 1024,
+    "D100:midpoint_stop": 0,
+    "D100:skip": 11,
+    "D100:switch": 100,
+    "H50:active": 224,
+    "H50:extra_calls": 754,
+    "H50:forced_visits": 844,
+    "H50:midpoint_stop": 0,
+    "H50:skip": 13,
+    "H50:switch": 99,
+    "IFULL50:active": 224,
+    "IFULL50:extra_calls": 754,
+    "IFULL50:forced_visits": 844,
+    "IFULL50:midpoint_stop": 0,
+    "IFULL50:skip": 13,
+    "IFULL50:switch": 99,
+    "SEQ50:active": 224,
+    "SEQ50:extra_calls": 737,
+    "SEQ50:forced_visits": 810,
+    "SEQ50:midpoint_stop": 17,
+    "SEQ50:skip": 13,
+    "SEQ50:switch": 99
+  },
+  "cost_scope": "Realized costs to terminal or frozenhorizon; futurecensor costs unobserved.",
+  "counts": {
+    "censored": 7,
+    "diagnostic_calls": 1251,
+    "game_calls": 68133,
+    "games": 72,
+    "moves": 2284,
+    "root_queries": 48,
+    "roots": 8,
+    "terminal": 65
+  },
+  "independent_family_group": "chess",
+  "lane": "chess",
+  "locks": [
+    {
+      "counts": {
+        "censored": 4,
+        "diagnostic_calls": 174,
+        "game_calls": 21827,
+        "games": 9,
+        "moves": 700,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 5
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s0.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        0
+      ],
+      "lane": "chess",
+      "sha256": "e5b6bbbd725e293275352996914113aec5f4769af73f8d2c6e4f48888308c77d",
+      "shard": 0,
+      "status": "completed"
+    },
+    {
+      "counts": {
+        "censored": 0,
+        "diagnostic_calls": 174,
+        "game_calls": 2689,
+        "games": 9,
+        "moves": 106,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 9
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s1.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        1
+      ],
+      "lane": "chess",
+      "sha256": "baad15e5ed71c521f7a2a6eb80ca66fce43cc5a29d0258a914dff64225eb9896",
+      "shard": 1,
+      "status": "completed"
+    },
+    {
+      "counts": {
+        "censored": 0,
+        "diagnostic_calls": 174,
+        "game_calls": 7949,
+        "games": 9,
+        "moves": 274,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 9
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s2.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        2
+      ],
+      "lane": "chess",
+      "sha256": "d6d233fb487cb48bb39d5bdbcc464a3f82f31ace4b1afd7a35f822d4767829aa",
+      "shard": 2,
+      "status": "completed"
+    },
+    {
+      "counts": {
+        "censored": 0,
+        "diagnostic_calls": 174,
+        "game_calls": 5485,
+        "games": 9,
+        "moves": 200,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 9
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s3.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        3
+      ],
+      "lane": "chess",
+      "sha256": "57bbf2f9cf5677504788aeeab84d88384a25166dc1b92710dd7290af26c8126c",
+      "shard": 3,
+      "status": "completed"
+    },
+    {
+      "counts": {
+        "censored": 1,
+        "diagnostic_calls": 33,
+        "game_calls": 9463,
+        "games": 9,
+        "moves": 300,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 8
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s4.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        4
+      ],
+      "lane": "chess",
+      "sha256": "8d3c192424c6654d7731f17469cc6c9a4b366c26efdeca8209d27f1b29df9b27",
+      "shard": 4,
+      "status": "completed"
+    },
+    {
+      "counts": {
+        "censored": 1,
+        "diagnostic_calls": 174,
+        "game_calls": 7284,
+        "games": 9,
+        "moves": 254,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 8
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s5.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        5
+      ],
+      "lane": "chess",
+      "sha256": "65e91da3549874f870262962b581c883af968efb0d110aa5385e345e0fb87164",
+      "shard": 5,
+      "status": "completed"
+    },
+    {
+      "counts": {
+        "censored": 1,
+        "diagnostic_calls": 174,
+        "game_calls": 8503,
+        "games": 9,
+        "moves": 276,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 8
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s6.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        6
+      ],
+      "lane": "chess",
+      "sha256": "53868ccd34a981ee617dad9581dd78cd471a91bc5a72a7e8e1835b0649b262a4",
+      "shard": 6,
+      "status": "completed"
+    },
+    {
+      "counts": {
+        "censored": 0,
+        "diagnostic_calls": 174,
+        "game_calls": 4933,
+        "games": 9,
+        "moves": 174,
+        "root_queries": 6,
+        "roots": 1,
+        "terminal": 9
+      },
+      "file": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/multigame/MULTI103_chess_s7.jsonl.gz",
+      "freeze": "d77703cf7ba52e3b03f885dc7c6fce9af67e09be17d3d8fdd84fbef1206daed4",
+      "game_ids": [
+        7
+      ],
+      "lane": "chess",
+      "sha256": "077c1ed8dccb214484eadfaf97fac38b8efc3033fdf192a20523f8450793e7f3",
+      "shard": 7,
+      "status": "completed"
+    }
+  ],
+  "price": 0.01,
+  "price_unit": "signedpayoff perown evaluatorcall",
+  "root_changes": {
+    "H50_vs_D100": 0,
+    "SEQ50_calls_saved": 0,
+    "SEQ50_vs_IFULL50": 0
+  },
+  "routes": {
+    "CAP": 1908,
+    "SOLE": 2,
+    "VOTE_LOCK": 370,
+    "WIN1": 4
+  },
+  "same_evaluator_per_pair": true,
+  "strata": {
+    "D100": {
+      "KQK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          0.0724999999999999,
+          0.3224999999999999
+        ]
+      },
+      "KRK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          4.4,
+          4.65
+        ]
+      }
+    },
+    "H50": {
+      "KQK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          0.6799999999999998,
+          0.9299999999999998
+        ]
+      },
+      "KRK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          5.5325,
+          5.5325
+        ]
+      }
+    },
+    "IFULL50": {
+      "KQK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          0.6799999999999998,
+          0.9299999999999998
+        ]
+      },
+      "KRK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          5.5325,
+          5.5325
+        ]
+      }
+    },
+    "SEQ50": {
+      "KQK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          0.6962500000000005,
+          0.9462500000000005
+        ]
+      },
+      "KRK": {
+        "families": 4,
+        "mean_utility_delta_bounds": [
+          5.5375,
+          5.5375
+        ]
+      }
+    }
+  },
+  "trajectory_checks": {
+    "equal_histories": 16,
+    "equal_status": 16,
+    "matched_roots": 449,
+    "matched_tree_states": 449,
+    "role_pairs": 16
+  }
+}

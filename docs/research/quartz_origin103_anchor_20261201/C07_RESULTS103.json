@@ -1,0 +1,156 @@
+{
+  "calibration_games": 520,
+  "censored_games": 7,
+  "evidence_scope": "Fresh 1584 scheduled games, plus historical counterfactual labels separately. Censor not draws. No new strength credit for shadow/smoke.",
+  "external_extra_calls_saved": 236,
+  "external_forced_visits_saved": 260,
+  "external_pairs": 144,
+  "external_same_history": 144,
+  "external_same_outcome_or_censor": 144,
+  "locks": {
+    "CAL_LOCK103.json": "65145a51e262c8b9f88baa4f11b038274e7155cff2758777ea2b79bb333f8403",
+    "MULTILOCK103.json": "6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b",
+    "NN_LOCK103.json": "27559d34f77f42defc8ac810e9ccfa369704cfe94b0ab3e2cc7d01f4c1b60d5b",
+    "RAPFILOCK103.json": "9a4436da732ef73339bfa4621018020c721266d1d2c485b1421157acd00ff009"
+  },
+  "multi_lanes": {
+    "chess": {
+      "calls": 68133,
+      "censored": 7,
+      "extra_calls_saved": 17,
+      "forced_visits_saved": 34,
+      "games": 72,
+      "moves": 2284,
+      "pairs": 16,
+      "same_history": 16,
+      "same_status": 16,
+      "terminal": 65,
+      "utility_delta_bounds": [
+        -0.11437499999999973,
+        0.13562500000000027
+      ]
+    },
+    "go5": {
+      "calls": 32069,
+      "censored": 0,
+      "extra_calls_saved": 7,
+      "forced_visits_saved": 8,
+      "games": 72,
+      "moves": 1110,
+      "pairs": 16,
+      "same_history": 16,
+      "same_status": 16,
+      "terminal": 72,
+      "utility_delta_bounds": [
+        0.004374999999999962,
+        0.004374999999999962
+      ]
+    },
+    "go9": {
+      "calls": 118708,
+      "censored": 0,
+      "extra_calls_saved": 92,
+      "forced_visits_saved": 94,
+      "games": 72,
+      "moves": 3681,
+      "pairs": 16,
+      "same_history": 16,
+      "same_status": 16,
+      "terminal": 72,
+      "utility_delta_bounds": [
+        0.05749999999999983,
+        0.05749999999999983
+      ]
+    },
+    "hex7_mohex": {
+      "calls": 22525,
+      "censored": 0,
+      "extra_calls_saved": 36,
+      "forced_visits_saved": 36,
+      "games": 72,
+      "moves": 730,
+      "pairs": 16,
+      "same_history": 16,
+      "same_status": 16,
+      "terminal": 72,
+      "utility_delta_bounds": [
+        0.02249999999999991,
+        0.02249999999999991
+      ]
+    },
+    "hex7_rollout": {
+      "calls": 22080,
+      "censored": 0,
+      "extra_calls_saved": 16,
+      "forced_visits_saved": 16,
+      "games": 72,
+      "moves": 723,
+      "pairs": 16,
+      "same_history": 16,
+      "same_status": 16,
+      "terminal": 72,
+      "utility_delta_bounds": [
+        0.009999999999999981,
+        0.009999999999999981
+      ]
+    },
+    "hex_mohex": {
+      "calls": 15348,
+      "censored": 0,
+      "extra_calls_saved": 9,
+      "forced_visits_saved": 10,
+      "games": 72,
+      "moves": 539,
+      "pairs": 16,
+      "same_history": 16,
+      "same_status": 16,
+      "terminal": 72,
+      "utility_delta_bounds": [
+        0.005624999999999977,
+        0.005624999999999977
+      ]
+    },
+    "hex_rollout": {
+      "calls": 12762,
+      "censored": 0,
+      "extra_calls_saved": 6,
+      "forced_visits_saved": 6,
+      "games": 72,
+      "moves": 445,
+      "pairs": 16,
+      "same_history": 16,
+      "same_status": 16,
+      "terminal": 72,
+      "utility_delta_bounds": [
+        0.0037499999999999617,
+        0.0037499999999999617
+      ]
+    }
+  },
+  "nn": {
+    "calls": 28367,
+    "games": 936,
+    "moves": 3644
+  },
+  "posthoc_mutations": {
+    "moment_bound": "63dfc54f3c45533d3ec73aa0c4054b6d6d4abac50eddbd44f423f740aebe9f88",
+    "threeway": "4c65dec2479ac82424ed3a5cad79fe1a058a4171c6061dde6d0bb550f43b1f62"
+  },
+  "rapfi": {
+    "calls": 272507,
+    "games": 144,
+    "moves": 3890
+  },
+  "rapfi_extra_calls_saved": 53,
+  "rapfi_forced_visits_saved": 56,
+  "rapfi_pairs": {
+    "equal_history": 32,
+    "equal_payoff": 32,
+    "role_pairs": 32
+  },
+  "terminal_games": 1577,
+  "total_game_calls": 592499,
+  "total_games": 1584,
+  "total_moves": 17046,
+  "weights": "b962fc2d37f385cb3cb7c231c0c478e45a328478f138ca1aefad8adea045f345"
+}
