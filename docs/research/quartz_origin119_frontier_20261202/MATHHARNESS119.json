@@ -29864,16 +29864,259 @@
     },
     "evidence_ids": [
       "119:dev:1039013a01a1e16e59cbdd15df9030fd185081a068c1662eceb244421a9cd958",
-      "119:test:ef0fbdbec364b229c7a4356690a8e45f31959ee9f8ce3bbbcd5c9ef06fa46e40"
+      "119:test:ef0fbdbec364b229c7a4356690a8e45f31959ee9f8ce3bbbcd5c9ef06fa46e40",
+      "119:arena:f4fed6495a430a577304f58e6ad55537227fa655e003ac6be5ba6baed06666b4"
     ],
     "masses": {
-      "D": 13.608467256709304,
-      "G": 12.089072976522042,
-      "J": 13.903683890335463,
+      "D": 13.650454370052076,
+      "G": 9.808551174876296,
+      "J": 13.924234432372854,
       "P": 4.002739454038627,
       "X": 13.608467256709304
     },
     "scope": "inherited prior; G sign-agnostic, D same-frontier fixed mixed, J incumbent-directed shared budget; no global bank change",
+    "separate_transfer": {
+      "A1_11331": {
+        "J__P": {
+          "counts": {
+            "X": {
+              "cpu": 1206.6480000000001,
+              "ec": 358,
+              "forced": 0,
+              "forced_skips": 6321,
+              "moves": 90,
+              "proof_branches": 73,
+              "proof_certificates": 24,
+              "proof_losses": 16,
+              "proof_queries": 4046,
+              "proof_wins": 8,
+              "receipts": 48,
+              "resumes": 197,
+              "root_certs": 42,
+              "slices": 270,
+              "steps": 640,
+              "visits": 640,
+              "wall": 2988.8600000000006,
+              "window_work": 104933
+            },
+            "Y": {
+              "cpu": 1219.078,
+              "ec": 367,
+              "forced": 0,
+              "forced_skips": 0,
+              "moves": 86,
+              "proof_branches": 0,
+              "proof_certificates": 0,
+              "proof_losses": 0,
+              "proof_queries": 0,
+              "proof_wins": 0,
+              "receipts": 47,
+              "resumes": 0,
+              "root_certs": 39,
+              "slices": 0,
+              "steps": 656,
+              "visits": 656,
+              "wall": 2968.2179999999994,
+              "window_work": 0
+            }
+          },
+          "cpu_ratio": 0.945812491079324,
+          "ec_ratio": 0.9321223130487437,
+          "ec_ratio_ci": [
+            0.7945238095238095,
+            1.0717351598173517
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.75,
+          "score_ci": [
+            0.5625,
+            0.9375
+          ],
+          "sha": "e0e8a0d639beb8fce7957f71a22d0961133ba281e24791ad2bbdf00f9753b915",
+          "wall_ratio": 0.9622008146900863
+        },
+        "J__X": {
+          "counts": {
+            "X": {
+              "cpu": 1122.8040000000003,
+              "ec": 324,
+              "forced": 0,
+              "forced_skips": 5768,
+              "moves": 78,
+              "proof_branches": 68,
+              "proof_certificates": 20,
+              "proof_losses": 13,
+              "proof_queries": 3711,
+              "proof_wins": 7,
+              "receipts": 43,
+              "resumes": 182,
+              "root_certs": 35,
+              "slices": 250,
+              "steps": 592,
+              "visits": 592,
+              "wall": 2700.5229999999997,
+              "window_work": 94538
+            },
+            "Y": {
+              "cpu": 1112.014,
+              "ec": 333,
+              "forced": 0,
+              "forced_skips": 2039,
+              "moves": 76,
+              "proof_branches": 65,
+              "proof_certificates": 9,
+              "proof_losses": 8,
+              "proof_queries": 3587,
+              "proof_wins": 1,
+              "receipts": 42,
+              "resumes": 0,
+              "root_certs": 34,
+              "slices": 0,
+              "steps": 560,
+              "visits": 560,
+              "wall": 2651.3019999999997,
+              "window_work": 91664
+            }
+          },
+          "cpu_ratio": 0.9838132917806379,
+          "ec_ratio": 0.9480249480249481,
+          "ec_ratio_ci": [
+            0.8654176365093295,
+            1.0084821428571429
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.625,
+          "score_ci": [
+            0.5,
+            0.8125
+          ],
+          "sha": "c9742bd853fe5fb38753c70ba792a236a0c6e82bc746f43c4dc1a043288e9e4a",
+          "wall_ratio": 0.9924477937680507
+        }
+      },
+      "C3L_11331": {
+        "J__P": {
+          "counts": {
+            "X": {
+              "cpu": 807.3829999999999,
+              "ec": 207,
+              "forced": 0,
+              "forced_skips": 3476,
+              "moves": 69,
+              "proof_branches": 55,
+              "proof_certificates": 16,
+              "proof_losses": 12,
+              "proof_queries": 3184,
+              "proof_wins": 4,
+              "receipts": 36,
+              "resumes": 155,
+              "root_certs": 33,
+              "slices": 210,
+              "steps": 448,
+              "visits": 448,
+              "wall": 2186.1859999999997,
+              "window_work": 73679
+            },
+            "Y": {
+              "cpu": 826.9319999999998,
+              "ec": 210,
+              "forced": 0,
+              "forced_skips": 0,
+              "moves": 68,
+              "proof_branches": 0,
+              "proof_certificates": 0,
+              "proof_losses": 0,
+              "proof_queries": 0,
+              "proof_wins": 0,
+              "receipts": 39,
+              "resumes": 0,
+              "root_certs": 29,
+              "slices": 0,
+              "steps": 512,
+              "visits": 512,
+              "wall": 2339.4049999999997,
+              "window_work": 0
+            }
+          },
+          "cpu_ratio": 0.9622094647461332,
+          "ec_ratio": 0.9714285714285714,
+          "ec_ratio_ci": [
+            0.9360379346680715,
+            1.0
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5625,
+          "score_ci": [
+            0.5,
+            0.6875
+          ],
+          "sha": "66eccce2d1bc8c65c55538edd09b1622e9fbd30333307ac0bcd756149024d1ed",
+          "wall_ratio": 0.9209615884926022
+        },
+        "J__X": {
+          "counts": {
+            "X": {
+              "cpu": 824.4870000000002,
+              "ec": 210,
+              "forced": 0,
+              "forced_skips": 3973,
+              "moves": 67,
+              "proof_branches": 62,
+              "proof_certificates": 19,
+              "proof_losses": 14,
+              "proof_queries": 3528,
+              "proof_wins": 5,
+              "receipts": 38,
+              "resumes": 174,
+              "root_certs": 29,
+              "slices": 236,
+              "steps": 512,
+              "visits": 512,
+              "wall": 2281.1119999999996,
+              "window_work": 83769
+            },
+            "Y": {
+              "cpu": 779.641,
+              "ec": 206,
+              "forced": 0,
+              "forced_skips": 1468,
+              "moves": 67,
+              "proof_branches": 61,
+              "proof_certificates": 7,
+              "proof_losses": 7,
+              "proof_queries": 3432,
+              "proof_wins": 0,
+              "receipts": 37,
+              "resumes": 0,
+              "root_certs": 30,
+              "slices": 0,
+              "steps": 496,
+              "visits": 496,
+              "wall": 2218.121,
+              "window_work": 80672
+            }
+          },
+          "cpu_ratio": 1.0575213463632624,
+          "ec_ratio": 1.0194174757281553,
+          "ec_ratio_ci": [
+            0.9804878048780489,
+            1.0677966101694916
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "9a3136be465713bc3fd225d24e20e75e84cf07c24a04c42a51611022bc3104a7",
+          "wall_ratio": 1.0283983605943947
+        }
+      }
+    },
     "test": {
       "best_fixed": "G",
       "counts": {
@@ -30126,6 +30369,23 @@
           "G": 0.08426920572916667,
           "J": -0.01220703125
         }
+      },
+      {
+        "evidence": "119:arena:f4fed6495a430a577304f58e6ad55537227fa655e003ac6be5ba6baed06666b4",
+        "families": 16,
+        "prior": {
+          "D": 13.608467256709304,
+          "G": 12.089072976522042,
+          "J": 13.903683890335463,
+          "P": 4.002739454038627,
+          "X": 13.608467256709304
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "D": 0.00046209252651126524,
+          "G": -0.031357111609864964,
+          "J": 0.00022154599062970128
+        }
       }
     ]
   },
@@ -30355,6 +30615,23 @@
       "note": "Execute held-out frontier choices and actual terminal utilities",
       "prior_sha": "866a9e850b3b70865d647ac03a2936c1587664d3296530e24cce9ed18bf3c6e5",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "119:dev:1039013a01a1e16e59cbdd15df9030fd185081a068c1662eceb244421a9cd958",
+        "119:test:ef0fbdbec364b229c7a4356690a8e45f31959ee9f8ce3bbbcd5c9ef06fa46e40",
+        "119:arena:f4fed6495a430a577304f58e6ad55537227fa655e003ac6be5ba6baed06666b4"
+      ],
+      "masses": {
+        "D": 13.650454370052076,
+        "G": 9.808551174876296,
+        "J": 13.924234432372854,
+        "P": 4.002739454038627,
+        "X": 13.608467256709304
+      },
+      "note": "Execute native arena, evaluator transfer and matched-root timing",
+      "prior_sha": "399dc0229537cada058a37e0f711d55c80177c4dbb15e8c9306b6bfe30369b72",
+      "stage": "C08"
     }
   ]
 }
