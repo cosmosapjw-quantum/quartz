@@ -1,0 +1,1211 @@
+{
+  "bootstrap_draws": 8192,
+  "bootstrap_seed": 2026120110171,
+  "models": {
+    "101": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
+      "sha256": "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211"
+    },
+    "211": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
+      "sha256": "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"
+    },
+    "41": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
+      "sha256": "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b"
+    }
+  },
+  "nn": [
+    {
+      "board_family": [
+        1,
+        15,
+        5,
+        37
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[1,5,15,37]",
+      "id": 0,
+      "immediate_wins": [],
+      "opening": [
+        29,
+        47,
+        43,
+        9
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        1,
+        4,
+        6,
+        36
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[0,2,5,40]",
+      "id": 1,
+      "immediate_wins": [],
+      "opening": [
+        5,
+        0,
+        2,
+        40
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        9,
+        38,
+        16,
+        31
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[9,16,31,38]",
+      "id": 2,
+      "immediate_wins": [],
+      "opening": [
+        38,
+        16,
+        9,
+        31
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        2,
+        39,
+        8,
+        45
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[2,8,39,45]",
+      "id": 3,
+      "immediate_wins": [],
+      "opening": [
+        37,
+        12,
+        4,
+        45
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        2,
+        19,
+        6,
+        31
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "[0,4,15,31]",
+      "id": 4,
+      "immediate_wins": [],
+      "opening": [
+        33,
+        17,
+        44,
+        48
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        2,
+        19,
+        31,
+        48
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[0,11,23,34]",
+      "id": 5,
+      "immediate_wins": [],
+      "opening": [
+        34,
+        23,
+        11,
+        0
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        0,
+        27,
+        6,
+        29
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[0,3,39,42]",
+      "id": 6,
+      "immediate_wins": [],
+      "opening": [
+        42,
+        0,
+        3,
+        39
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        3,
+        29,
+        10,
+        39
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[3,10,29,39]",
+      "id": 7,
+      "immediate_wins": [],
+      "opening": [
+        45,
+        11,
+        15,
+        38
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "early"
+    },
+    {
+      "board_family": [
+        0,
+        9,
+        16,
+        31,
+        34,
+        39,
+        13,
+        18,
+        30,
+        37,
+        41,
+        45
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[0,18,25,47]",
+      "id": 8,
+      "immediate_wins": [],
+      "opening": [
+        0,
+        41,
+        31,
+        30,
+        9,
+        18,
+        39,
+        37,
+        16,
+        13,
+        34,
+        45
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        1,
+        5,
+        14,
+        18,
+        25,
+        32,
+        34,
+        44,
+        2,
+        4,
+        7,
+        16,
+        17,
+        20,
+        28,
+        46
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[1,2,4,30]",
+      "id": 9,
+      "immediate_wins": [
+        15,
+        19
+      ],
+      "opening": [
+        13,
+        20,
+        16,
+        34,
+        28,
+        4,
+        46,
+        44,
+        18,
+        47,
+        17,
+        32,
+        2,
+        25,
+        41,
+        14
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        0,
+        1,
+        14,
+        15,
+        21,
+        31,
+        4,
+        17,
+        38,
+        42,
+        43,
+        44
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "[2,21,29,31]",
+      "id": 10,
+      "immediate_wins": [
+        7
+      ],
+      "opening": [
+        15,
+        17,
+        21,
+        44,
+        0,
+        4,
+        1,
+        42,
+        14,
+        38,
+        31,
+        43
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        1,
+        17,
+        23,
+        27,
+        37,
+        39,
+        40,
+        45,
+        0,
+        2,
+        6,
+        13,
+        19,
+        25,
+        42,
+        43
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[0,3,12,44]",
+      "id": 11,
+      "immediate_wins": [
+        29,
+        38
+      ],
+      "opening": [
+        45,
+        48,
+        36,
+        4,
+        39,
+        23,
+        5,
+        15,
+        17,
+        6,
+        21,
+        7,
+        25,
+        47,
+        37,
+        0
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        1,
+        12,
+        27,
+        31,
+        36,
+        39,
+        9,
+        11,
+        14,
+        18,
+        41,
+        43
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "[1,3,12,19]",
+      "id": 12,
+      "immediate_wins": [],
+      "opening": [
+        12,
+        41,
+        27,
+        11,
+        39,
+        14,
+        31,
+        9,
+        1,
+        43,
+        36,
+        18
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        0,
+        6,
+        8,
+        11,
+        18,
+        29,
+        45,
+        46,
+        4,
+        17,
+        20,
+        26,
+        33,
+        34,
+        37,
+        44
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[2,12,33,39]",
+      "id": 13,
+      "immediate_wins": [],
+      "opening": [
+        36,
+        46,
+        15,
+        9,
+        3,
+        19,
+        42,
+        31,
+        48,
+        20,
+        32,
+        26,
+        4,
+        34,
+        39,
+        2
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        1,
+        3,
+        7,
+        11,
+        20,
+        21,
+        15,
+        22,
+        28,
+        40,
+        44,
+        47
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[1,4,29,41]",
+      "id": 14,
+      "immediate_wins": [],
+      "opening": [
+        35,
+        14,
+        39,
+        5,
+        21,
+        29,
+        34,
+        22,
+        43,
+        2,
+        45,
+        12
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        0,
+        2,
+        13,
+        15,
+        16,
+        26,
+        33,
+        47,
+        1,
+        4,
+        5,
+        6,
+        7,
+        23,
+        29,
+        38
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[0,1,26,37]",
+      "id": 15,
+      "immediate_wins": [
+        8
+      ],
+      "opening": [
+        33,
+        42,
+        35,
+        10,
+        15,
+        19,
+        32,
+        44,
+        22,
+        43,
+        46,
+        41,
+        48,
+        47,
+        1,
+        25
+      ],
+      "primary": true,
+      "split": "ARENA",
+      "stratum": "mid"
+    },
+    {
+      "board_family": [
+        1,
+        17,
+        25,
+        33,
+        12,
+        31,
+        37,
+        45
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "[3,15,23,36]",
+      "id": 16,
+      "immediate_wins": [
+        7,
+        39
+      ],
+      "opening": [
+        15,
+        36,
+        23,
+        3,
+        47,
+        11,
+        31,
+        17
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    },
+    {
+      "board_family": [
+        2,
+        9,
+        16,
+        30,
+        6,
+        17,
+        18,
+        46
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[2,17,18,30]",
+      "id": 17,
+      "immediate_wins": [
+        23
+      ],
+      "opening": [
+        16,
+        32,
+        44,
+        31,
+        30,
+        48,
+        37,
+        4
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    },
+    {
+      "board_family": [
+        0,
+        8,
+        16,
+        32,
+        1,
+        12,
+        34,
+        35
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "[1,12,30,40]",
+      "id": 18,
+      "immediate_wins": [
+        24
+      ],
+      "opening": [
+        12,
+        41,
+        30,
+        8,
+        6,
+        28,
+        18,
+        5
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    },
+    {
+      "board_family": [
+        2,
+        16,
+        23,
+        30,
+        5,
+        28,
+        45,
+        48
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "[2,17,18,21]",
+      "id": 19,
+      "immediate_wins": [
+        9,
+        37
+      ],
+      "opening": [
+        16,
+        28,
+        23,
+        45,
+        30,
+        48,
+        2,
+        5
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    },
+    {
+      "board_family": [
+        3,
+        10,
+        24,
+        31,
+        1,
+        21,
+        25,
+        30
+      ],
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "[3,16,23,26]",
+      "id": 20,
+      "immediate_wins": [
+        23
+      ],
+      "opening": [
+        22,
+        3,
+        25,
+        18,
+        21,
+        31,
+        24,
+        7
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    },
+    {
+      "board_family": [
+        1,
+        9,
+        17,
+        33,
+        2,
+        12,
+        22,
+        23
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[2,12,17,33]",
+      "id": 21,
+      "immediate_wins": [
+        31
+      ],
+      "opening": [
+        23,
+        36,
+        39,
+        14,
+        7,
+        17,
+        15,
+        10
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    },
+    {
+      "board_family": [
+        1,
+        9,
+        25,
+        33,
+        8,
+        11,
+        21,
+        42
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[0,13,31,33]",
+      "id": 22,
+      "immediate_wins": [
+        17
+      ],
+      "opening": [
+        25,
+        42,
+        1,
+        11,
+        33,
+        8,
+        9,
+        21
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    },
+    {
+      "board_family": [
+        9,
+        16,
+        23,
+        37,
+        18,
+        41,
+        42,
+        48
+      ],
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "[1,18,31,32]",
+      "id": 23,
+      "immediate_wins": [
+        4,
+        32
+      ],
+      "opening": [
+        18,
+        35,
+        25,
+        16,
+        11,
+        42,
+        39,
+        48
+      ],
+      "primary": false,
+      "split": "ARENA",
+      "stratum": "proof"
+    }
+  ],
+  "nn_arms": [
+    "COMPACT_GEOM",
+    "PAID_PRIOR",
+    "PC_ADD",
+    "PC_JOINT"
+  ],
+  "nn_reference_binary": "451900233f31b936ea6b73aed2a78d96d87a2ae271f83160a5aec9fd92406bdd",
+  "price_nn": 0.01,
+  "price_rapfi": 0.002,
+  "primary_nn_families": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "rapfi": [
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "09c35a5909fd4cee5b7d7395475854fdc8a43ea9f33ed8bce84ac8928822a1f9",
+      "id": 0,
+      "opening": [
+        156,
+        171,
+        139,
+        157,
+        153,
+        123
+      ],
+      "seed": 7672157926413132399,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "df0b2148ea43e0b9d3c11cb99a150477e23e5517563083c46e68d1465434f66a",
+      "id": 1,
+      "opening": [
+        93,
+        127,
+        138,
+        157,
+        125,
+        94
+      ],
+      "seed": 7442572391166605156,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "b5c6f71239f81d2a2b4ba4f2d7d160c976b2ef43fe87fb37733131f89c0b9f00",
+      "id": 2,
+      "opening": [
+        156,
+        126,
+        109,
+        124,
+        171,
+        108
+      ],
+      "seed": 2720284128859067046,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "60f3a8db2341a91852199d6a337280fc98f8085dc3294581d3251e3332446861",
+      "id": 3,
+      "opening": [
+        168,
+        141,
+        126,
+        140,
+        153,
+        138
+      ],
+      "seed": 5206898857925482630,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "4981d6ad5798afe77bbf7be56ce46eb72b6fd0f2e57401aa02fcb3babe81b39b",
+      "id": 4,
+      "opening": [
+        81,
+        97,
+        36,
+        68,
+        34,
+        65
+      ],
+      "seed": 4382648708907941468,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "141a05cfd30187134d3910bcabfce5589b23ec3164b4123e51e34b860d14d67c",
+      "id": 5,
+      "opening": [
+        113,
+        159,
+        128,
+        141,
+        112,
+        127
+      ],
+      "seed": 8162578355791963706,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "9acb7bf897a63d93b4a514c88d62cf48f2c6bba779bc9277eeedc5581f5d63d3",
+      "id": 6,
+      "opening": [
+        112,
+        51,
+        68,
+        110,
+        83,
+        80
+      ],
+      "seed": 4793512933510097046,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "52d0110806cfaa9275e87f883d87402d1829990e77bd2ca5971509416ad0c996",
+      "id": 7,
+      "opening": [
+        35,
+        51,
+        65,
+        50,
+        66,
+        80
+      ],
+      "seed": 6538136513229134146,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "f86d76d82efec451a5203a820f836d43c0b181031720ca0a07b739b3dcfb5c47",
+      "id": 8,
+      "opening": [
+        146,
+        132,
+        102,
+        116,
+        85,
+        114
+      ],
+      "seed": 2642763719523125913,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "46f595127fcd08c5de636de70d574a9d42e18a8c01d1fe35ca32df2769884355",
+      "id": 9,
+      "opening": [
+        156,
+        114,
+        142,
+        175,
+        174,
+        159
+      ],
+      "seed": 409025991141187558,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "05607136d43979d485a891d17888701e63decf08f897a67a09216e46d6413cb2",
+      "id": 10,
+      "opening": [
+        175,
+        144,
+        172,
+        157,
+        128,
+        158
+      ],
+      "seed": 1962982139404247110,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "abd64ddef5d9d4cbaaf98d78a625b33856de2d90897705e759bc546e9f267f7f",
+      "id": 11,
+      "opening": [
+        66,
+        53,
+        49,
+        81,
+        51,
+        64
+      ],
+      "seed": 203068226776351207,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "ca6ddf059449b706ee69c20d7d2f66a6249d8a4253457ae2d858eb9bcb15c3f2",
+      "id": 12,
+      "opening": [
+        116,
+        101,
+        102,
+        115,
+        84,
+        70
+      ],
+      "seed": 8966539718254317452,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "cecbd1a1f0de38a5bb8c8f0a19a2ef16feac8d05a1825a4274b90a55f6c542a9",
+      "id": 13,
+      "opening": [
+        127,
+        114,
+        95,
+        110,
+        143,
+        80
+      ],
+      "seed": 78033794303712977,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        -1,
+        1
+      ],
+      "family": "dcc3750d3ed413dfbbe35ad7bf375394c6c242959f5bd9188cf587ef923099af",
+      "id": 14,
+      "opening": [
+        141,
+        169,
+        128,
+        156,
+        170,
+        188
+      ],
+      "seed": 3486121600485263911,
+      "split": "ARENA"
+    },
+    {
+      "color_order": [
+        1,
+        -1
+      ],
+      "family": "e94f2212e3fb82ed01688fd2c4d31afefb26ee1dd187fd1a313954ea39f5f2cb",
+      "id": 15,
+      "opening": [
+        67,
+        51,
+        80,
+        52,
+        98,
+        109
+      ],
+      "seed": 1466626463886662741,
+      "split": "ARENA"
+    }
+  ],
+  "rapfi_arms": [
+    "D100",
+    "H50",
+    "D50",
+    "BROAD4"
+  ],
+  "rapfi_assets": [
+    {
+      "bytes": 1807152,
+      "name": "Rapfi_executable",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+      "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+    },
+    {
+      "bytes": 6709,
+      "name": "Rapfi_config",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml",
+      "sha256": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c"
+    },
+    {
+      "bytes": 23204,
+      "name": "Rapfi_classical_model",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin",
+      "sha256": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015"
+    },
+    {
+      "bytes": 10030398,
+      "name": "Rapfi_NNUE_freestyle",
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4",
+      "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+    }
+  ],
+  "rapfi_binary": "3732ced263c7afc24853bf93102fd1ee1ea2e9e9c7c43243cb24b5dc59bf4927",
+  "scope": "Frozen native head; 16 early/mid strength families, 8 proof structural families. Same evaluators, mirrored roles; no outcome refit.",
+  "structural_nn_families": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "workers": 3
+}

@@ -1,0 +1,31 @@
+{
+  "status": "implementation-verified on declared NN parity/fallback workload; external split-guard checks owned by multigame lane",
+  "command": "cargo build --release --locked -j1 --bin mcts_demo --bin quartz_multigame_decomp",
+  "exit": 0,
+  "files": {
+    "src/mcts_server/k47_nn.rs": "b0279dfd3049cdeeb7b896783e94fec9a5a6e999d98159a5d761ac6559b42708",
+    "src/mcts_server/readout101.rs": "2dd91afe5b05bc5e623b17b39673979464b5ded3ca89eb6d2d0ba9172c1e5980",
+    "src/mcts/four_axis.rs": "7239c1363c14505d60fe4aa5a0339df9bbdb29d2de8b7800c03da2608f313cd0",
+    "src/mcts_server/rapfi_k36.rs": "34f1c5191c56e5ce2661b960597bc2e6f56677b4ee53bd5210a11ddb24353953",
+    "src/bin/quartz_multigame_decomp.rs": "cd4664e997ca3f97a4554f03b7bfe4328d2a7cbd3f13c11fadb48f89077399a5",
+    "Cargo.lock": "4368560c374c1272000fdd17a48fbe8449c6e471c848698b088d0b6092b2bb36",
+    "docs/research/quartz_origin101_native_20261201/PROJECTED101.json": "b9a8a74025fa1191e2b4a38b54e15b9ff9d138af52a5d27b5636b9dd50e77bda",
+    "docs/research/quartz_origin101_native_20261201/native101.py": "bb0df68f8507f250438203ad2c7ae61fdc77416bc86e165cd7cc939b11c75dcf"
+  },
+  "binaries": {
+    "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/mcts_native101": "0b06a7d82023bf85da736d892d571bf57bd6e786cc88c3ac9686dee8bb7209d9",
+    "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/quartz_multigame_resident101": "c4e78eb5caa54484ca056928b7edbfbe5d190e3900ff979f3cdb10bd335409e8"
+  },
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "build_log_sha256": "b131e304acde1aac91308e0c0a21f9c7e3c09635169cbd5f3dfaa0a4edc2866a",
+  "checks": {
+    "build_exit": 0,
+    "parity_exit": 0,
+    "regression_exit": 0,
+    "regression_passed": 31,
+    "regression_failed": 0,
+    "regression_log_sha256": "808ea83ccd24cd3a379f1546d7a7d85c7f33ff29820ad19edc8d472b7f878dad",
+    "verification_sha256": "ec8270b3d5e36a47f4fb648cfe6074a54decb3c3441ea259fb7dfd7aecffbff5",
+    "boundary_sha256": "703c2c75312cc43330e435ff43868f7bc98bd8b260c8022cfc747528cf87c136"
+  }
+}

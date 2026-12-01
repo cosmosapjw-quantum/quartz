@@ -972,7 +972,15 @@ impl<G:GameState> MctsEngine<G>{
     /// Full nonpair invariants and snapshot are enabled by audit; bounds are fixed proofs.
     pub fn resident_pair100(&self, b:usize, r:usize, delta:f64, guard:bool, audit:bool,
         bounds:[[f64;2];2], rapfi:bool)->Value {
+        self.resident_pair101(b,r,delta,None,guard,audit,bounds,rapfi)
+    }
+    /// Explicit conditional guard/readout policy. An omitted guard discount
+    /// retains Origin100 behavior; a distinct discount is not a certificate for
+    /// the discounted readout on skipped states.
+    pub fn resident_pair101(&self,b:usize,r:usize,delta:f64,guard_delta:Option<f64>,guard:bool,audit:bool,
+        bounds:[[f64;2];2],rapfi:bool)->Value {
         assert!(b!=r && delta.is_finite() && (0.0..=1.0).contains(&delta));
+        assert!(guard_delta.is_none_or(|x|x.is_finite()&&(0.0..=1.0).contains(&x)));
         let ca=self.root.candidates.get().expect("initialized candidates");
         let ranks=[b,r].map(|m|ca.iter().position(|&(mv,_)|self.root_state.move_to_idx(mv)==m).expect("pair in candidates"));
         let pair=|| {
@@ -996,7 +1004,12 @@ impl<G:GameState> MctsEngine<G>{
             let den=delta*n as f64+2.;
             [((delta*w-2.)/den).clamp(l,u),((delta*w+2.)/den).clamp(l,u)]
         });
-        let skipped=guard&&intervals[0][0]-intervals[1][1]>1e-10;
+        let gd=guard_delta.unwrap_or(delta);
+        let guard_intervals=if gd==delta{intervals}else{std::array::from_fn::<_,2,_>(|i|{
+            let(n,w)=old[i];let[l,u]=bounds[i];let den=gd*n as f64+2.;
+            [((gd*w-2.)/den).clamp(l,u),((gd*w+2.)/den).clamp(l,u)]
+        })};
+        let skipped=guard&&guard_intervals[0][0]-guard_intervals[1][1]>1e-10;
         let root_before=self.root.n_total.load(Ordering::Acquire);
         let nn_before=self.evaluator_call_count();let mut block_calls=[0u64;2];
         if !skipped {
@@ -1043,6 +1056,7 @@ impl<G:GameState> MctsEngine<G>{
             "old":old,"new":new,"bounds":bounds,"intervals":intervals,"skipped":skipped,"values":values,
             "extra":extra,"block_calls":block_calls,"chosen":chosen,"root_n_before":root_before,"root_n_after":root_after,
             "nn_before":nn_before,"nn_after":self.evaluator_call_count()});
+        if guard_delta.is_some(){out["guard_delta"]=json!(gd);out["guard_intervals"]=json!(guard_intervals);out["policy"]=json!("guard returns incumbent; purchased states use readout delta");}
         if audit{out["after"]=self.four_axis_snapshot();}
         out
     }

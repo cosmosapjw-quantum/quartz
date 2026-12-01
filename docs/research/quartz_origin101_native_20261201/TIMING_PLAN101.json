@@ -1,0 +1,1669 @@
+{
+  "arms": [
+    "PAID_PRIOR",
+    "PC_ADD",
+    "PC_JOINT"
+  ],
+  "bootstrap_draws": 8192,
+  "cold_scope": "First query per mode/arm is marked; model load and server spawn separately. Not a universal cold-start benchmark.",
+  "comparators": {
+    "NATIVE_FULL": "New native scalar projection; all candidate quadratics",
+    "NATIVE_LAZY": "New native scalar projection with mean upper-bound screening",
+    "NATIVE_REFERENCE": "New integrated GEOM but forced Python frozen selector",
+    "PYTHON": "Frozen arena100 callback path, same new binary"
+  },
+  "contexts": [
+    {
+      "family": "[8,11,16,32]",
+      "history": [
+        18,
+        36,
+        30,
+        15,
+        19,
+        22,
+        29
+      ],
+      "id": "historical:0a8e131f30d7429e83b183d82a8c88b00692724a5a219bd437b8984a7deea8c1",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27,
+        0
+      ],
+      "id": "historical:0f2b8e1f8020d8c10ac1f6299e80a167477028051163e00b39af3ae0108b07d3",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,16,32]",
+      "history": [
+        18,
+        36,
+        30,
+        15
+      ],
+      "id": "historical:1391d04f6a66dd9172713bc3a6d1ef7deb77693796793eeadd3b147e288cf472",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        18
+      ],
+      "id": "historical:13a44a555d4e84d3fbd3b855f520d1a65ba6c80835d6b0dbc34e20bad2d77970",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,16,32]",
+      "history": [
+        18,
+        36,
+        30,
+        15
+      ],
+      "id": "historical:1910993b443c8256882e841bddc18a77896ac6371093a1dd1dc777e21acfe980",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        18
+      ],
+      "id": "historical:1bbb6b2b679977553ece12ae59cf37899110409344cdb29bd630b2efaffa5a72",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,24,32]",
+      "history": [
+        29,
+        8,
+        32,
+        24,
+        39
+      ],
+      "id": "historical:1c622210a263f65baf2e3d4370f805da1d62d6ddd96d01a3d203dc1f4c1edd5a",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,24,32]",
+      "history": [
+        29,
+        8,
+        32,
+        24,
+        10
+      ],
+      "id": "historical:1fdebf3881b52a747b62e9c28f3493096b00acd6086fac97e04fd15796f7a455",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,24,32]",
+      "history": [
+        29,
+        8,
+        32,
+        24
+      ],
+      "id": "historical:2dfe2dc165d61ed5a588f3727b23ee951665b44447a5f12f1443ed891e05f38d",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,24,32]",
+      "history": [
+        29,
+        8,
+        32,
+        24,
+        25,
+        18
+      ],
+      "id": "historical:2e2956468d47040c45262bba398447680f4fe0a0e00d483d4f98ecc1f8578d74",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,16,32]",
+      "history": [
+        18,
+        36,
+        30,
+        15
+      ],
+      "id": "historical:38bfac2895edc47201f3651b63fa13eb4ef24eb1c168f794614ba3ae45f87591",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,24,32]",
+      "history": [
+        29,
+        8,
+        32,
+        24
+      ],
+      "id": "historical:3ba07f300326521db9258b2a7097096b4aa63716dc7b6a917251da798d88be7f",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        0,
+        35,
+        1,
+        2,
+        3
+      ],
+      "id": "historical:424395f36cdf2bdd06d0745187be5c8ce770e37c713361f1f5de96d0f6eb1bca",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        0,
+        35,
+        1,
+        2,
+        3,
+        47,
+        4,
+        6,
+        5,
+        14,
+        7
+      ],
+      "id": "historical:438d0e37e16ab51d205f25b6f84d1b9bc4ba5d6e94ae540e32186f3be0817e37",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27,
+        26,
+        0
+      ],
+      "id": "historical:45a729b4a07d5053ac19a1007b67eb9a879d8215a4b28029332d1e5f07596597",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35
+      ],
+      "id": "historical:4709e077b80e02b0ead4d067532823e3a999e351f4d30bac62527d86ac50a286",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,16,32]",
+      "history": [
+        18,
+        36,
+        30,
+        15,
+        10
+      ],
+      "id": "historical:4f81c07c49da23dec191abd8b491e0507a2f87840add698ee2f12c4062354307",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,16,32]",
+      "history": [
+        18,
+        36,
+        30,
+        15,
+        19
+      ],
+      "id": "historical:545a7c36a5c1189a3388d0188d537233f5c35da5a0731d69bb99334c3fed347b",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        0,
+        35,
+        1,
+        2,
+        3,
+        47,
+        4
+      ],
+      "id": "historical:5488fd9480253ef2eb1151b9f3769bbb6c6c4b83684661f7004e13378eefff78",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42
+      ],
+      "id": "historical:558b696ec1ff416f27b687f63fc401c44bf4d1df395d74a9a0edf227f7be8077",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27
+      ],
+      "id": "historical:5680174a64a2f701e9f4fbf351eb57a2889775c3acc9eef96d9eba6bbbf7849b",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        0
+      ],
+      "id": "historical:58ccea86a0dd6f9a26ddd90f2c67877e6aa9cc462c93e55303aa6ff61bf287b3",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        10,
+        20,
+        13
+      ],
+      "id": "historical:5b9e1b618a15341b9959f16010e1995bcc6f02a34270cd5af643c7b9e01722bf",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27,
+        26,
+        18
+      ],
+      "id": "historical:5bdaea1698f82e0524193d1508a17eaed483e5c2c36e31e8e57fd7da654fc20b",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27,
+        16
+      ],
+      "id": "historical:5d5fcd6989f558dbee6720f913037a51636dbbf10bc6ee3c49a69bf9c1ba267b",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,25,34,40]",
+      "history": [
+        23,
+        8,
+        48,
+        14
+      ],
+      "id": "historical:5da25560e9130049c86cd3abed453cd26ff1adc7e8335e5d7d12d28475a5c7d1",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27,
+        26,
+        1
+      ],
+      "id": "historical:5f7b7c9bf76fb7b1dc7ccb3e5441d05dc5594250c924cfb8b60c5a3f0f423027",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,25,26,38]",
+      "history": [
+        38,
+        8,
+        25,
+        26
+      ],
+      "id": "historical:622deb47c5928548c7e4e69ae3b5a2059f1414bb674df0115d35b847825a8db8",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,25,34,40]",
+      "history": [
+        23,
+        8,
+        48,
+        14
+      ],
+      "id": "historical:6314e087f08085f36bbca1aa84009aaf380101068a16649608640cbe3f2e9b71",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,18,40]",
+      "history": [
+        8,
+        40,
+        30,
+        37,
+        18
+      ],
+      "id": "historical:638dc0b5d25b02164e5dca47926c89c6fde272f478a75d1446dcbef70c6e6cb4",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,8,21,41]",
+      "history": [
+        43,
+        36,
+        21,
+        13
+      ],
+      "id": "historical:68657c0fd1f252474db903291cfb80896016a7c807362f90912c9f74b60ae5bc",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        26,
+        0
+      ],
+      "id": "historical:6c52f9caa32f3189fc80b9b8a41c62c44286287f2596ca78bcb23e163cb45d9c",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,25,34,40]",
+      "history": [
+        23,
+        8,
+        48,
+        14,
+        0
+      ],
+      "id": "historical:6d5de1acf8291443cf695fa822c4294eb9dc0cb986d928c72bc2e02e31867083",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,25,26,38]",
+      "history": [
+        38,
+        8,
+        25,
+        26,
+        0
+      ],
+      "id": "historical:6eeb406e7f28d8f2d0b7aa0c0a2f6bb8f32869b3ae80857330b78b3237dfa43a",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,8,21,41]",
+      "history": [
+        43,
+        36,
+        21,
+        13
+      ],
+      "id": "historical:7896b800d4ab47956e56e2abab83eb7c14239b18848692d8181db20490c98997",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42
+      ],
+      "id": "historical:7a18a97a963060d490322a2af2fa0afba1a862f9a63ccbede6749da294354d3c",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35
+      ],
+      "id": "historical:7b03f7d9426188ac7667da20d819a9bbf7a1db6f43a2b2b725177fd0d1a4ec20",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,25,26,38]",
+      "history": [
+        38,
+        8,
+        25,
+        26
+      ],
+      "id": "historical:7c3354cae2e45a70f936b07996d15958fad05eb452668f83179cf5e6901e2a80",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,24,32]",
+      "history": [
+        29,
+        8,
+        32,
+        24,
+        0
+      ],
+      "id": "historical:7f9f5b7b44984eb41142e5ca44b68a827aedc96ab5e4988e8cc6f1e061cb7c3a",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27,
+        26
+      ],
+      "id": "historical:7fd8f3088f3b89403eb01dea3d7122e587ca28028bc5641be906b0c38b5b5e9a",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,8,21,41]",
+      "history": [
+        43,
+        36,
+        21,
+        13
+      ],
+      "id": "historical:81e17f53c6078d67df6812ec74a219f43410ff4cb32f13ec8390660bf5402305",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,18,40]",
+      "history": [
+        8,
+        40,
+        30,
+        37,
+        0
+      ],
+      "id": "historical:8950b052819efa7c51cb048a76fca3a6332f16113113e7c6cc6dc3000f35f048",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35
+      ],
+      "id": "historical:8a27b09dad22664ace6cc122ff0219db2e3ee7d49d86ec2f3cab8aeb5f4e14ee",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        0,
+        35,
+        1,
+        2,
+        3,
+        47,
+        4,
+        6,
+        5
+      ],
+      "id": "historical:8ff10a3c493324a606a3923e7e960d59a066fe571d2566d0b25573f519494a61",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        10,
+        20,
+        13,
+        18,
+        16
+      ],
+      "id": "historical:9092203f7ab2f9121293938a58f5a7a2d54987545c90e6fbd30716df41f1fef9",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,18,40]",
+      "history": [
+        8,
+        40,
+        30,
+        37
+      ],
+      "id": "historical:94ec0cab4986b64a380c01966b58fd86ccfef3bfcedefa60c4114dafb6a4bd60",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        48,
+        46,
+        39
+      ],
+      "id": "historical:992205190bbe2b2358703f2a161b6b18623d1da75d410819176e921f24ee9e54",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27
+      ],
+      "id": "historical:9d2e95ccdfe6a525d5fa2bb03755262d90932a15da9c6e5af5c74900f5023dbf",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        26,
+        18
+      ],
+      "id": "historical:9ea38648ce214c9290a7fc5ed8325d908530df8769bd3857422cceeb9ca97929",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        0,
+        35,
+        1,
+        47,
+        2,
+        3,
+        4
+      ],
+      "id": "historical:a4786e99642f47435da1bf5cc36ec52f6608ca98bfb2bdd33f0b8a530e514ba3",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27,
+        16,
+        1
+      ],
+      "id": "historical:ac2dde12c2360aa1878c90af099962381f3e30c27327025aa0f02367b63235fd",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        0
+      ],
+      "id": "historical:ad9e20eccae02064970e31f590ccc5d35a3c40b7037c6d83f3582f96613be64b",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,25,26,38]",
+      "history": [
+        38,
+        8,
+        25,
+        26
+      ],
+      "id": "historical:b2aaf27a1bce7b7c5f6797573b8b6419011a148d44ce70082acd879228587c8b",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,8,21,41]",
+      "history": [
+        43,
+        36,
+        21,
+        13,
+        17
+      ],
+      "id": "historical:b6531d764fc1bb67730676eebd1efce871a95c1c6d3ae924d1db53f5e4d01e88",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,2,3,24]",
+      "history": [
+        6,
+        24,
+        20,
+        27
+      ],
+      "id": "historical:b91d29cb05ac3c3ffe3116334007c83ebe2467250155dab167eb0db1db18c549",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        10
+      ],
+      "id": "historical:bc155909e75c1a4103caf3b46020717cf38e06ee8ea80df0f939076b64f1e76d",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        18,
+        32,
+        14
+      ],
+      "id": "historical:bda4de2dcd2b39c49961ab478670020e0530d41cc9cb93a10cab7424b8118fe0",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        48
+      ],
+      "id": "historical:beef21b51e267a77a41622a5697e19558561ab9658dd43fa35c22915e98fbcff",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,8,21,41]",
+      "history": [
+        43,
+        36,
+        21,
+        13,
+        0
+      ],
+      "id": "historical:bfc5677f7c3877db7173e5392d3b60a2a72f5fd6c6aca726e3e513e862373ef9",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        48,
+        1,
+        39,
+        3,
+        2,
+        4
+      ],
+      "id": "historical:c07277694e975b1d2c42a42744f1b12c0b4f61f03adba9f186df0d0f1f49c530",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        10,
+        20,
+        13,
+        18,
+        16,
+        4,
+        26
+      ],
+      "id": "historical:c27cba29c553256712fe6e548f28b356ff17a9f792f4318debb81eeae51e20da",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        48,
+        1,
+        39,
+        3
+      ],
+      "id": "historical:c34a6d07f09941b1bd9e42945eb3439f5dc15a2535fe99a9fd01617b8fd25c06",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,1,14,35]",
+      "history": [
+        42,
+        44,
+        47,
+        35,
+        48,
+        1
+      ],
+      "id": "historical:c379c04499bb0efb55dc5a19648fcf55bf3c2caf34feafe03b92905e8d283afc",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        18,
+        36,
+        26
+      ],
+      "id": "historical:c54071e3bac1c196f1c586607d0a81f81347c35dbe352a4af9c34fdc7e3d13d0",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,25,34,40]",
+      "history": [
+        23,
+        8,
+        48,
+        14
+      ],
+      "id": "historical:c718c0e87ac428a98f23a0e41c5dda23513317e1dc48a52a2837e626695a029e",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,16,32]",
+      "history": [
+        18,
+        36,
+        30,
+        15,
+        0
+      ],
+      "id": "historical:cb0b3e0b13b00b2779deb9a0d7347f83b26c5805035c3421ac44d46c8adeb467",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42
+      ],
+      "id": "historical:cc9d6345ee03d12bf566de8fd022c0156cf0488367f82d3eaafff6742767f9f0",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,18,40]",
+      "history": [
+        8,
+        40,
+        30,
+        37
+      ],
+      "id": "historical:d4470a1b72b7c3b664f25a476705c2a666ddfe12e802b8d084189c20a5a48a21",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,25,34,40]",
+      "history": [
+        23,
+        8,
+        48,
+        14,
+        39
+      ],
+      "id": "historical:d662a9feb209d15bc9988c1e5586d7034d2f3c8d6179b2cace2f63c715153d4b",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,18,40]",
+      "history": [
+        8,
+        40,
+        30,
+        37,
+        7
+      ],
+      "id": "historical:db0e6b0e2962b847773d13713eaca5fb80410123f8d07bdced9f77a8168aa582",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,24,32]",
+      "history": [
+        29,
+        8,
+        32,
+        24
+      ],
+      "id": "historical:e5c6dff866ca846a514781e59e601b482dca1279ae9462c6e67540bb29786300",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,25,34,40]",
+      "history": [
+        23,
+        8,
+        48,
+        14,
+        10
+      ],
+      "id": "historical:e7013a70b413add114b020ebacf384172eddd3a28b065bba0fd6559877485f96",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,8,21,41]",
+      "history": [
+        43,
+        36,
+        21,
+        13,
+        0,
+        35,
+        1
+      ],
+      "id": "historical:eaf2b64068c0a2f33643202ccf95361f11064e20971fa744a3aff6f59880edd1",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[0,3,13,20]",
+      "history": [
+        45,
+        34,
+        41,
+        42,
+        0,
+        35,
+        1
+      ],
+      "id": "historical:efaa567af405a2b42c83f7dac2e22f938d7be16270aa58dc0ebaec707a1c3ce7",
+      "seed": 41,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,8,21,41]",
+      "history": [
+        43,
+        36,
+        21,
+        13,
+        18
+      ],
+      "id": "historical:f2421c5f2fc0b786f2e522b3d50da66666dcdfc0f3331d3c402f1cf876a4aa09",
+      "seed": 211,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[8,11,18,40]",
+      "history": [
+        8,
+        40,
+        30,
+        37
+      ],
+      "id": "historical:fbbea59ef0d3b978f13bdf4a005e5b1a603749cb5bb247d31ea6b488348a9855",
+      "seed": 101,
+      "stratum": "historical_active"
+    },
+    {
+      "family": "[1,5,15,37]",
+      "history": [
+        29,
+        47,
+        43,
+        9
+      ],
+      "id": "fresh:0:41",
+      "seed": 41,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[1,5,15,37]",
+      "history": [
+        29,
+        47,
+        43,
+        9
+      ],
+      "id": "fresh:0:101",
+      "seed": 101,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[1,5,15,37]",
+      "history": [
+        29,
+        47,
+        43,
+        9
+      ],
+      "id": "fresh:0:211",
+      "seed": 211,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[0,2,5,40]",
+      "history": [
+        5,
+        0,
+        2,
+        40
+      ],
+      "id": "fresh:1:41",
+      "seed": 41,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[0,2,5,40]",
+      "history": [
+        5,
+        0,
+        2,
+        40
+      ],
+      "id": "fresh:1:101",
+      "seed": 101,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[0,2,5,40]",
+      "history": [
+        5,
+        0,
+        2,
+        40
+      ],
+      "id": "fresh:1:211",
+      "seed": 211,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[9,16,31,38]",
+      "history": [
+        38,
+        16,
+        9,
+        31
+      ],
+      "id": "fresh:2:41",
+      "seed": 41,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[9,16,31,38]",
+      "history": [
+        38,
+        16,
+        9,
+        31
+      ],
+      "id": "fresh:2:101",
+      "seed": 101,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[9,16,31,38]",
+      "history": [
+        38,
+        16,
+        9,
+        31
+      ],
+      "id": "fresh:2:211",
+      "seed": 211,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[2,8,39,45]",
+      "history": [
+        37,
+        12,
+        4,
+        45
+      ],
+      "id": "fresh:3:41",
+      "seed": 41,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[2,8,39,45]",
+      "history": [
+        37,
+        12,
+        4,
+        45
+      ],
+      "id": "fresh:3:101",
+      "seed": 101,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[2,8,39,45]",
+      "history": [
+        37,
+        12,
+        4,
+        45
+      ],
+      "id": "fresh:3:211",
+      "seed": 211,
+      "stratum": "fresh_early"
+    },
+    {
+      "family": "[0,18,25,47]",
+      "history": [
+        0,
+        41,
+        31,
+        30,
+        9,
+        18,
+        39,
+        37,
+        16,
+        13,
+        34,
+        45
+      ],
+      "id": "fresh:8:41",
+      "seed": 41,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[0,18,25,47]",
+      "history": [
+        0,
+        41,
+        31,
+        30,
+        9,
+        18,
+        39,
+        37,
+        16,
+        13,
+        34,
+        45
+      ],
+      "id": "fresh:8:101",
+      "seed": 101,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[0,18,25,47]",
+      "history": [
+        0,
+        41,
+        31,
+        30,
+        9,
+        18,
+        39,
+        37,
+        16,
+        13,
+        34,
+        45
+      ],
+      "id": "fresh:8:211",
+      "seed": 211,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[1,2,4,30]",
+      "history": [
+        13,
+        20,
+        16,
+        34,
+        28,
+        4,
+        46,
+        44,
+        18,
+        47,
+        17,
+        32,
+        2,
+        25,
+        41,
+        14
+      ],
+      "id": "fresh:9:41",
+      "seed": 41,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[1,2,4,30]",
+      "history": [
+        13,
+        20,
+        16,
+        34,
+        28,
+        4,
+        46,
+        44,
+        18,
+        47,
+        17,
+        32,
+        2,
+        25,
+        41,
+        14
+      ],
+      "id": "fresh:9:101",
+      "seed": 101,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[1,2,4,30]",
+      "history": [
+        13,
+        20,
+        16,
+        34,
+        28,
+        4,
+        46,
+        44,
+        18,
+        47,
+        17,
+        32,
+        2,
+        25,
+        41,
+        14
+      ],
+      "id": "fresh:9:211",
+      "seed": 211,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[2,21,29,31]",
+      "history": [
+        15,
+        17,
+        21,
+        44,
+        0,
+        4,
+        1,
+        42,
+        14,
+        38,
+        31,
+        43
+      ],
+      "id": "fresh:10:41",
+      "seed": 41,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[2,21,29,31]",
+      "history": [
+        15,
+        17,
+        21,
+        44,
+        0,
+        4,
+        1,
+        42,
+        14,
+        38,
+        31,
+        43
+      ],
+      "id": "fresh:10:101",
+      "seed": 101,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[2,21,29,31]",
+      "history": [
+        15,
+        17,
+        21,
+        44,
+        0,
+        4,
+        1,
+        42,
+        14,
+        38,
+        31,
+        43
+      ],
+      "id": "fresh:10:211",
+      "seed": 211,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[0,3,12,44]",
+      "history": [
+        45,
+        48,
+        36,
+        4,
+        39,
+        23,
+        5,
+        15,
+        17,
+        6,
+        21,
+        7,
+        25,
+        47,
+        37,
+        0
+      ],
+      "id": "fresh:11:41",
+      "seed": 41,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[0,3,12,44]",
+      "history": [
+        45,
+        48,
+        36,
+        4,
+        39,
+        23,
+        5,
+        15,
+        17,
+        6,
+        21,
+        7,
+        25,
+        47,
+        37,
+        0
+      ],
+      "id": "fresh:11:101",
+      "seed": 101,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[0,3,12,44]",
+      "history": [
+        45,
+        48,
+        36,
+        4,
+        39,
+        23,
+        5,
+        15,
+        17,
+        6,
+        21,
+        7,
+        25,
+        47,
+        37,
+        0
+      ],
+      "id": "fresh:11:211",
+      "seed": 211,
+      "stratum": "fresh_mid"
+    },
+    {
+      "family": "[3,15,23,36]",
+      "history": [
+        15,
+        36,
+        23,
+        3,
+        47,
+        11,
+        31,
+        17
+      ],
+      "id": "fresh:16:41",
+      "seed": 41,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[3,15,23,36]",
+      "history": [
+        15,
+        36,
+        23,
+        3,
+        47,
+        11,
+        31,
+        17
+      ],
+      "id": "fresh:16:101",
+      "seed": 101,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[3,15,23,36]",
+      "history": [
+        15,
+        36,
+        23,
+        3,
+        47,
+        11,
+        31,
+        17
+      ],
+      "id": "fresh:16:211",
+      "seed": 211,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[2,17,18,30]",
+      "history": [
+        16,
+        32,
+        44,
+        31,
+        30,
+        48,
+        37,
+        4
+      ],
+      "id": "fresh:17:41",
+      "seed": 41,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[2,17,18,30]",
+      "history": [
+        16,
+        32,
+        44,
+        31,
+        30,
+        48,
+        37,
+        4
+      ],
+      "id": "fresh:17:101",
+      "seed": 101,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[2,17,18,30]",
+      "history": [
+        16,
+        32,
+        44,
+        31,
+        30,
+        48,
+        37,
+        4
+      ],
+      "id": "fresh:17:211",
+      "seed": 211,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[1,12,30,40]",
+      "history": [
+        12,
+        41,
+        30,
+        8,
+        6,
+        28,
+        18,
+        5
+      ],
+      "id": "fresh:18:41",
+      "seed": 41,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[1,12,30,40]",
+      "history": [
+        12,
+        41,
+        30,
+        8,
+        6,
+        28,
+        18,
+        5
+      ],
+      "id": "fresh:18:101",
+      "seed": 101,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[1,12,30,40]",
+      "history": [
+        12,
+        41,
+        30,
+        8,
+        6,
+        28,
+        18,
+        5
+      ],
+      "id": "fresh:18:211",
+      "seed": 211,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[2,17,18,21]",
+      "history": [
+        16,
+        28,
+        23,
+        45,
+        30,
+        48,
+        2,
+        5
+      ],
+      "id": "fresh:19:41",
+      "seed": 41,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[2,17,18,21]",
+      "history": [
+        16,
+        28,
+        23,
+        45,
+        30,
+        48,
+        2,
+        5
+      ],
+      "id": "fresh:19:101",
+      "seed": 101,
+      "stratum": "fresh_proof"
+    },
+    {
+      "family": "[2,17,18,21]",
+      "history": [
+        16,
+        28,
+        23,
+        45,
+        30,
+        48,
+        2,
+        5
+      ],
+      "id": "fresh:19:211",
+      "seed": 211,
+      "stratum": "fresh_proof"
+    }
+  ],
+  "cpu_definition": "Python process CPU + native child CPU; includes synchronous NN callbacks.",
+  "historical_source": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin101_native_run_20261201/theory101/NN_CONTEXTS101.jsonl.gz",
+    "sha256": "cc8d3dbbfb097af8616c794cb9a11716beafed6f63924c149045d33d01be7cee"
+  },
+  "modes": [
+    "PYTHON",
+    "NATIVE_REFERENCE",
+    "NATIVE_FULL",
+    "NATIVE_LAZY"
+  ],
+  "order": "Contexts by checkpoint then seeded shuffle; arm/mode order randomized within each matched repetition.",
+  "parity": "Each matched context/arm compares move, cap, visits, physical calls, paths and full cache receipt across all modes.",
+  "repetitions": 2,
+  "scope": "Serial paired workload microbenchmark, not population speed or strength.",
+  "seed": 2026120110181,
+  "warmup": "Before measured pairs: each arm/mode once per checkpoint; recorded separately. First native lazy call initializes projection per child process."
+}

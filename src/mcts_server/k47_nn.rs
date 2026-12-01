@@ -14,6 +14,8 @@ mod evolve_native76;
 mod geom89;
 #[path="options96.rs"]
 mod options96;
+#[path="readout101.rs"]
+mod readout101;
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,#[serde(default)]trace:bool,#[serde(default)]atlas:bool,#[serde(default)]mask:Option<u8>,#[serde(default)]cache:bool,#[serde(default)]table:Option<[u8;4]>,#[serde(default)]voc:Option<Voc56>,#[serde(default)]early:Option<Early57>,#[serde(default)]stop60:Option<[bool;16]>,#[serde(default)]extend61:Option<[bool;5]>,#[serde(default)]table63:Option<[u8;6]>,#[serde(default)]table64:Option<[u8;6]>,#[serde(default)]history_encoding:bool}
@@ -794,7 +796,7 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>,#[serde(default)]seq93_id:Option<u8>,#[serde(default)]options96_id:Option<u8>,#[serde(default)]options96_audit:bool}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>,#[serde(default)]seq93_id:Option<u8>,#[serde(default)]options96_id:Option<u8>,#[serde(default)]options96_audit:bool,#[serde(default)]readout101_id:Option<u8>,#[serde(default)]readout101_audit:bool,#[serde(default)]readout101_full_variance:bool,#[serde(default)]readout101_reference:bool}
 #[derive(Deserialize,Clone,Copy)]#[serde(deny_unknown_fields)]
 struct Seq92Req{teacher:bool,retention:bool,buy:[[f64;20];3],retain:[[f64;20];3]}
 // Process-local immutable slots in the single server command thread. No hot-loop JSON coefficient parsing.
@@ -842,6 +844,10 @@ fn origin65_inner(line:&str)->Result<Value,String>{
         if q.geom89_seed.is_none()||!q.compact90||q.teacher91||q.seq92.is_some(){return Err("options96 requires compact geom89 and excludes other controllers".into())}
         Some(options96::model(id).ok_or("unknown options96 model")?)
     }else{if q.options96_audit{return Err("options96 audit without model".into())}None};
+    let model101=if let Some(id)=q.readout101_id{
+        if q.geom89_seed.is_none()||!q.compact90||q.teacher91||q.seq92.is_some()||q.options96_id.is_some(){return Err("readout101 requires compact geom89 and excludes other controllers".into())}
+        Some(readout101::model(id).ok_or("unknown readout101 model")?)
+    }else{if q.readout101_audit||q.readout101_full_variance||q.readout101_reference{return Err("readout101 flags without model".into())}None};
     let started=Instant::now();let b=parse_history(&q.history,7)?;
     let p=1-2*(q.history.len()%2) as i8;let ob=oriented(&b,if p==1{1}else{2});
     let mut a=0;let mut bb=0;for(m,&x) in b.iter().enumerate(){if x==1{a|=1u64<<m}else if x==2{bb|=1u64<<m}}
@@ -867,6 +873,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             let mask=root.edges.as_ref().unwrap().iter().zip(&safe).filter(|(_,ok)|**ok).fold(0u64,|v,(e,_)|v|1u64<<e.m);
             let(own,opp)=if p==1{(a,bb)}else{(bb,a)};let g=geometry7::geometry(own,opp,mask);
             let mut trace87=Vec::new();let mut chosen87=None;let mut decisions89=Vec::new();let mut rescued91=false;let mut teacher_trace91=Vec::new();let mut seq_active92=false;let mut seq_prev92:Option<u16>=None;let mut seq_trace92=Vec::new();let mut state96=options96::State::default();let mut trace96=Vec::new();
+            let mut initial101=[geom89::Cell::default();49];let mut count101=0usize;let mut trace101=Vec::new();
             for k in 0..=4{
                 if matches!(k,0|1|2|4){
                     let es=root.edges.as_ref().unwrap();
@@ -875,7 +882,43 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                     let fallback=if k==0{prior}else{pf::replace(es[leader(es)].m,&vs,bd,7)};
                     let inc=origin65_read(es,&safe,bd,fallback);
                     let inc=if es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==inc){inc}else{prior};
-                    if let Some(model)=model96{
+                    if let Some(model)=model101{
+                        let seed=q.geom89_seed.unwrap();
+                        let mut cells=[geom89::Cell::default();49];
+                        for (i,e) in es.iter().enumerate(){let(l,u)=k52_bound(bd,e.m);let mut gg=[0;6];gg.copy_from_slice(&g[e.m as usize][..6]);cells[i]=geom89::Cell{m:e.m,safe:u16::from(safe[i]),n:e.n,w:e.w,p:e.prior,l,u,g:gg};}
+                        let cells=&cells[..es.len()];
+                        if k==0{count101=cells.len();initial101[..count101].copy_from_slice(cells);}
+                        let d=geom89::decide(cells,q.history.len(),k,seed,inc);
+                        let selected=if d.fallback==0&&d.go==0&&!q.readout101_reference{readout101::select(model,cells,&initial101[..count101],q.history.len(),k,seed,d.m,q.readout101_full_variance)}else{None};
+                        let accepted=d.fallback==0&&(d.go!=0||selected.is_some());
+                        let snapshot=||{
+                            let targets:Vec<(u8,u16)>=[5u8,6].into_iter().filter_map(|op|origin66_target(es,&safe,bd,inc,op).map(|i|es[i].m).filter(|&m|m!=inc).map(|m|(op,m))).collect();
+                            let pair_ok=targets.len()==2&&es.iter().any(|e|e.m==inc&&e.n>0&&{let(l,u)=k52_bound(bd,e.m);l!=u});
+                            json!({"type":"prefix87_mid","k":k,"history":q.history,"edges":es.iter().map(|e|json!([e.m,e.n,e.w,e.prior])).collect::<Vec<_>>(),"bounds":bd,"safe":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some(e.m)).collect::<Vec<_>>(),"incumbent":inc,"targets":targets,"geometry":es.iter().zip(&safe).filter_map(|(e,&ok)|ok.then_some((e.m,g[e.m as usize]))).collect::<Vec<_>>(),"logical":ev.calls,"physical":ev.physical,"pair_ok":pair_ok,"paths":paths,"steps":steps})
+                        };
+                        let (base,go,played,detail)=if accepted{
+                            if q.readout101_audit{trace87.push(snapshot());}
+                            (d.m,d.go!=0,selected.as_ref().map_or(d.m,|x|x.m),selected.as_ref().map_or(Value::Null,|x|x.receipt()))
+                        }else{
+                            let mut snap=snapshot();if q.readout101_audit{trace87.push(snap.clone());}
+                            snap["type"]=json!("readout101_mid");
+                            snap["initial"]=json!({"k":0,"history":q.history,"edges":initial101[..count101].iter().map(|e|json!([e.m,e.n,e.w,e.p])).collect::<Vec<_>>(),"bounds":bd,"safe":initial101[..count101].iter().filter(|e|e.safe!=0).map(|e|e.m).collect::<Vec<_>>(),"geometry":initial101[..count101].iter().filter(|e|e.safe!=0).map(|e|json!([e.m,e.g])).collect::<Vec<_>>()});
+                            snap["base"]=if d.fallback==0{json!(d.m)}else{Value::Null};
+                            snap["basego"]=if d.fallback==0{json!(d.go!=0)}else{Value::Null};
+                            snap["reason"]=json!(if d.fallback!=0{"GEOM_REFERENCE"}else if q.readout101_reference{"FORCED_REFERENCE"}else{"READOUT_BOUNDARY"});
+                            emit_stdout_json_value(&snap);
+                            let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing readout101 choice".into())};
+                            #[derive(Deserialize)]#[serde(deny_unknown_fields)]
+                            struct Reply101{cmd:String,base:u16,go:bool,#[serde(rename="move")]m:u16}
+                            let r:Reply101=serde_json::from_str(&line).map_err(|e|e.to_string())?;
+                            let allowed=|m:u16|es.iter().zip(&safe).any(|(e,&ok)|ok&&e.m==m);
+                            if r.cmd!="readout101_choice"||!allowed(r.base)||!allowed(r.m)||(k==4&&r.go)||(r.go&&r.m!=r.base)||(d.fallback==0&&(r.base!=d.m||r.go!=(d.go!=0))){return Err("invalid readout101 choice".into())}
+                            (r.base,r.go,r.m,json!({"extra_calls":0,"reason":snap["reason"]}))
+                        };
+                        trace101.push(json!({"k":k,"base":base,"move":played,"go":go,"native":accepted,"physical":ev.physical,"detail":detail}));
+                        decisions89.push(json!({"k":k,"native":d.fallback==0,"move":base,"go":go,"gain":d.gain,"margin":d.margin,"fallback":d.fallback}));
+                        if !go{chosen87=Some(played);break}
+                    }else if let Some(model)=model96{
                         let seed=q.geom89_seed.unwrap();
                         let mut cells=[geom89::Cell::default();49];
                         for (i,e) in es.iter().enumerate(){let(l,u)=k52_bound(bd,e.m);let mut gg=[0;6];gg.copy_from_slice(&g[e.m as usize][..6]);cells[i]=geom89::Cell{m:e.m,safe:u16::from(safe[i]),n:e.n,w:e.w,p:e.prior,l,u,g:gg};}
@@ -967,6 +1010,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
             }
             stop87=chosen87;out["cap"]=json!(steps.len());out["prefix87"]=json!({"trace":trace87,"chosen":stop87});
             if q.compact90{out["prefix87"]["paths"]=json!(paths);}
+            if let Some(id)=q.readout101_id{out["readout101"]=json!({"id":id,"trace":trace101,"full_variance":q.readout101_full_variance,"audit":q.readout101_audit,"reference":q.readout101_reference,"roundoff_scope":"empirical 1e-10 near-tie guard; reference fallback; no universal libm bound"});}
             if let Some(id)=q.options96_id{out["options96"]=json!({"id":id,"trace":trace96});}
             else if let Some(seed)=q.geom89_seed{out["geom89"]=json!({"source":geom89::SOURCE_SHA,"seed":seed,"decisions":decisions89});}
             if q.teacher91{out["teacher91"]=json!({"rescued":rescued91,"trace":teacher_trace91});}
