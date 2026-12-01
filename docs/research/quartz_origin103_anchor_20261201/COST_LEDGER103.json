@@ -1,0 +1,161 @@
+{
+  "external_timing": {
+    "lanes": {
+      "chess": {
+        "calls_saved": 0,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": -12600655.625,
+        "mean_wall_delta_ns": -50849106.5,
+        "measured_queries": 16,
+        "pairs": 8,
+        "roots": 2,
+        "sha256": "b0f185d7d4f6c4f68addba79976135d02c9501f71bd6225b14f8a1be74369250",
+        "total_queries": 20
+      },
+      "go5": {
+        "calls_saved": 0,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": 82246378.375,
+        "mean_wall_delta_ns": 81501483.375,
+        "measured_queries": 16,
+        "pairs": 8,
+        "roots": 2,
+        "sha256": "520e7180a9aad8fabde60324f584858054dd9c8d3a267ef5179d394c21e0904c",
+        "total_queries": 20
+      },
+      "go9": {
+        "calls_saved": 8,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": -214479257.625,
+        "mean_wall_delta_ns": -231971287.875,
+        "measured_queries": 16,
+        "pairs": 8,
+        "roots": 2,
+        "sha256": "fe030f5dd9cdd54ceb5dbb13e1ed7e3246631fbadf38b1aa41b776606c756526",
+        "total_queries": 20
+      },
+      "hex7_mohex": {
+        "calls_saved": 0,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": 34876661.125,
+        "mean_wall_delta_ns": 9538044,
+        "measured_queries": 16,
+        "pairs": 8,
+        "roots": 2,
+        "sha256": "2a27e149b0ead906810420eb6afe44c30a90bbe7055934f6df17ba3a430221b2",
+        "total_queries": 20
+      },
+      "hex7_rollout": {
+        "calls_saved": 0,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": -5302972.625,
+        "mean_wall_delta_ns": -13092102.5,
+        "measured_queries": 16,
+        "pairs": 8,
+        "roots": 2,
+        "sha256": "eb071783e6775d0b2daae69f34ac0703900e19182161b80ea481b00c809d193d",
+        "total_queries": 20
+      },
+      "hex_mohex": {
+        "calls_saved": 0,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": -14013814.75,
+        "mean_wall_delta_ns": -35943174.875,
+        "measured_queries": 16,
+        "pairs": 8,
+        "roots": 2,
+        "sha256": "f7d4adf255f55b7658b4f540351840b07fd0e04b60810300aec2632aff140452",
+        "total_queries": 20
+      },
+      "hex_rollout": {
+        "calls_saved": 0,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": 14840724.875,
+        "mean_wall_delta_ns": 14120223.25,
+        "measured_queries": 16,
+        "pairs": 8,
+        "roots": 2,
+        "sha256": "107bcd2d120848822a75b6bf6ab3f6a77633d956833ae4ae34d9e0ca61d8bcd6",
+        "total_queries": 20
+      },
+      "rapfi": {
+        "calls_saved": 0,
+        "exit_code": 0,
+        "mean_cpu_delta_ns": 1466815.8125,
+        "mean_wall_delta_ns": 1259874.75,
+        "measured_queries": 32,
+        "pairs": 16,
+        "roots": 4,
+        "sha256": "215cb1b29d99e955358bde2b1ee2cf897dcf5bc605705082f179f4739ad6a5b2",
+        "total_queries": 40
+      }
+    },
+    "measured_queries": 144,
+    "scope": "Historical fixed roots; own timing runs serialized, unrelated workloads remain. No general latency guarantee.",
+    "sequential_execution": true,
+    "total_queries_including_warmups": 180,
+    "zero_strength_credit": true
+  },
+  "id": "103:cost:56ca833a8edf6698f23af3f7751a238f97c21c5bd0fe4f06c45fb9f90538774c:7d3861b494f74ba72eb13ea4769c9560dc8184c1910883a63e1618792e65eab2",
+  "independent_strength_observations": 0,
+  "nn_timing": {
+    "means": {
+      "ANCH_PRIOR": {
+        "calls": 1.0,
+        "cpu_ns": 10187258.097222222,
+        "wall_ns": 10477838.777777778
+      },
+      "B32": {
+        "calls": 33.0,
+        "cpu_ns": 274317102.3472222,
+        "wall_ns": 286000125.5277778
+      },
+      "FIXED_DIFF": {
+        "calls": 3.0,
+        "cpu_ns": 26503596.958333332,
+        "wall_ns": 27105690.361111112
+      },
+      "FIXED_FULL": {
+        "calls": 3.0,
+        "cpu_ns": 26102587.263888888,
+        "wall_ns": 26621051.944444444
+      },
+      "KG_DIFF": {
+        "calls": 1.0,
+        "cpu_ns": 10611417.152777778,
+        "wall_ns": 10927744.833333334
+      },
+      "KG_FULL": {
+        "calls": 1.0,
+        "cpu_ns": 10276448.027777778,
+        "wall_ns": 10836674.055555556
+      },
+      "PAID_PRIOR": {
+        "calls": 1.0,
+        "cpu_ns": 10095269.625,
+        "wall_ns": 10472330.208333334
+      }
+    },
+    "measured": 504,
+    "queries": 672,
+    "raw_sha": "b0a71305faa59789013043a53d9bbfff375a16855178d2d37327f072c2bf4c48",
+    "scope": "Fixed historical roots, repeated measurements not new strength evidence; within-host CPU/wall."
+  },
+  "unchanged_masses": {
+    "ALL": 1072.699452104978,
+    "CORE": 1004.2516256808656,
+    "DIAG_LCB": 799.0029414150303,
+    "ENTROPIC": 1674.3521838828167,
+    "FISH": 2017.9794326897122,
+    "GUARD_REUSE": 1052.6659500376536,
+    "HURDLE": 1482.4105562017546,
+    "INFO_PAIR": 934.8821804049694,
+    "INTERACTION": 2134.714973143048,
+    "MEAN": 1596.7108777644723,
+    "NET_LCB": 992.1959249730078,
+    "PAID_ALL": 1366.3723111019558,
+    "PREDCODING": 801.0524803549469,
+    "SEQ_CERT": 1096.0826684036394,
+    "SHORT": 1322.3470909922517
+  }
+}

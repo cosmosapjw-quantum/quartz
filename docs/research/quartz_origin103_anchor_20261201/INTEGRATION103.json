@@ -1,0 +1,34 @@
+{
+  "external_reused": {
+    "binary": "89dd3ba10ad2941f4563267a4dcb551448e7e469a8df51820756becd3cd59332",
+    "new_smoke": "1a403ed6c0749da625ecc24fb9353edc6997868149307b3de8c2ecb4505db167",
+    "note": "External binary unchanged; prior Rust regression not rerun this cycle.",
+    "prior_regression": "eee54b97c93e06abf2626a964b8c821a051e0f71fbd65caee85fc30f2219d29c"
+  },
+  "native_smoke": {
+    "bought": 24,
+    "matched_no_buy": 27,
+    "new_binary": "f1e19f34bda3ab2adc32d1ab1729bca9fc1d324534c1229ed22d95f51523c678",
+    "old_binary": "bb7f43b4fb9fbd46831bdc54f507bd0df920dec62d9ea0c648cbc42b3a20c340",
+    "raw": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/SMOKE103.json",
+    "roots": 27,
+    "sha256": "013dd8f4269f6f6fd5b2f5658bdb54cdfe58ef449cb6eaa698b5e42bd8647524"
+  },
+  "rust_new": {
+    "command": "cargo test --release --locked -j1 --bin mcts_demo -- --test-threads=1",
+    "exit_code": 0,
+    "failed": 0,
+    "ignored": 89,
+    "passed": 690,
+    "sha256": "373e2142b1874b1907e7a48c6de144db0bea661a89861b33f5dfe21d2a5f10b2"
+  },
+  "scope": "Scoped actual regression and protocol smoke; no whole-repository CI claim.",
+  "threeway_smoke": {
+    "buy": 0,
+    "queries": 48,
+    "raw": "/home/cosmosapjw/quantum/research/quartz_origin103_anchor_run_20261201/THREEWAY_SMOKE103_RAW.json",
+    "same_calls": 48,
+    "same_move": 48,
+    "sha256": "ccf1fea8cb9370fc0e62dbc5d871449bb753f26703d837038a7a85906a23b4ab"
+  }
+}

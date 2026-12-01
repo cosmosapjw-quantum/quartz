@@ -3196,6 +3196,45 @@
       "credits": {},
       "id": "103:fresh_multi:6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b",
       "scope": "Game-specific proposals only."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1096.0826684036394,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1096.0826684036394,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "103:cost:56ca833a8edf6698f23af3f7751a238f97c21c5bd0fe4f06c45fb9f90538774c:7d3861b494f74ba72eb13ea4769c9560dc8184c1910883a63e1618792e65eab2",
+      "scope": "Cost only, zero independent strength observations."
     }
   ],
   "handoff100": {
@@ -8988,6 +9027,46 @@
       "reason": "1584 fresh same-evaluator games audited plus separately labelled parent continuations; once-only evidence weighting; exploratory three-way and moment-bound verification",
       "retrospective": false,
       "stage": "103:C07"
+    },
+    {
+      "evidence_count": 21,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1096.0826684036394,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 908,
+        "CORE": 851,
+        "DIAG_LCB": 677,
+        "ENTROPIC": 1418,
+        "FISH": 1709,
+        "GUARD_REUSE": 891,
+        "HURDLE": 1255,
+        "INFO_PAIR": 792,
+        "INTERACTION": 1808,
+        "MEAN": 1352,
+        "NET_LCB": 840,
+        "PAID_ALL": 1157,
+        "PREDCODING": 678,
+        "SEQ_CERT": 928,
+        "SHORT": 1120
+      },
+      "reason": "Serialized historical timing; scoped 690 Rust regression and cost-only ledger",
+      "retrospective": false,
+      "stage": "103:C08"
     }
   ],
   "masses": {
@@ -10571,6 +10650,11 @@
       "TIMING102.json": "cfd76dd7ecfb00ea6cefceae4ba996e4d1ab8e924563417c47e737d52433db95",
       "TIMING_EXECUTION102.json": "0c2666602ba8e21f55664227e54206eb0737d41b41f09e89571a47072644f62c"
     }
+  },
+  "measured_cost103": {
+    "external": "7d3861b494f74ba72eb13ea4769c9560dc8184c1910883a63e1618792e65eab2",
+    "independent_strength_observations": 0,
+    "nn": "56ca833a8edf6698f23af3f7751a238f97c21c5bd0fe4f06c45fb9f90538774c"
   },
   "multigame100_proposal": {
     "evidence": "100:fresh_multi:a6a439042d80b3032c10e96538516593eb2abdfe83990277ae71a4e092634388",
@@ -14131,7 +14215,8 @@
   "origin103_updates": [
     "103:fresh_nn:27559d34f77f42defc8ac810e9ccfa369704cfe94b0ab3e2cc7d01f4c1b60d5b",
     "103:fresh_rapfi:9a4436da732ef73339bfa4621018020c721266d1d2c485b1421157acd00ff009",
-    "103:fresh_multi:6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b"
+    "103:fresh_multi:6869bb96f047a67b387f02f16fb3807f638959261b5f52bd40c8db648f9e0c8b",
+    "103:cost:56ca833a8edf6698f23af3f7751a238f97c21c5bd0fe4f06c45fb9f90538774c:7d3861b494f74ba72eb13ea4769c9560dc8184c1910883a63e1618792e65eab2"
   ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
