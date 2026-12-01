@@ -207,6 +207,16 @@ two: with EXIT1, which ranks most certified moves first, the strength gain
 vanished (score 0.490 against A1) and the saving stayed at 31% of A1's NN
 calls, as this argument predicts.  [Empirically supported, exploratory]
 
+Decided leaves (Proposition 4) are not limited in the same way: a proven
+win or loss below the root replaces a value-head estimate inside the
+backed-up averages, so it can change the root choice even when the prior
+already ranks the root tactic first, and a decided leaf is never sent to
+the evaluator.  With EXIT1, adding them to the root gate and the lock
+raised the score against A1 from 0.490 to 0.549 at 0.601 of A1's NN calls
+(exploratory), and the pre-registered held-out test gave 0.553 at 0.484
+(RESULTS.md sections 9 and 9b).  [Mechanism Derived; effect Empirically
+supported, one evaluator]
+
 ## 8. Controller architecture as implemented
 
 One request to the gomoku7 `search_nn` handler, with the per-request flags

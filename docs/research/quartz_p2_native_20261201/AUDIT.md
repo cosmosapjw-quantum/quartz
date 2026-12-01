@@ -115,7 +115,7 @@ this rebuild (numbers in `RESULTS.md`):
 | G. structural limits of research implementations | Supported | Origin controllers ran in research-only servers, never in gomoku7 `search_nn`; here they run in the production loops |
 | H. process overhead | Supported | 2,841 stage commits without an NN7 P2 run |
 | I. action space too restrictive | Supported | changing the computation action (proof instead of NN search) produced the effect |
-| J. cheaper fixed MCTS is as good | Supported on NN7 (pooled), refuted with EXIT1 | A1@32 vs A1@64: 0.479 (lb95 0.455) on the confirm split at 0.539 cost, through opposite per-checkpoint effects (41: 0.586, 101: 0.371); with EXIT1 0.430 |
+| J. cheaper fixed MCTS is as good | Supported on NN7 (pooled), refuted with EXIT1 | A1@32 vs A1@64: 0.479 (lb95 0.455) on the confirm split at 0.539 cost, through opposite per-checkpoint effects (41: 0.586, 101: 0.371); with EXIT1 0.430, and 0.415 (lb95 0.392) in the pre-registered held-out test (RESULTS.md section 9b) |
 
 ## 4. Environment facts (2026-12-01)
 
