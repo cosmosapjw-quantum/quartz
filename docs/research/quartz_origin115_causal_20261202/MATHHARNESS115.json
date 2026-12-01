@@ -26237,17 +26237,42 @@
     }
   ],
   "seq115_proposal": {
-    "evidence_ids": [],
+    "evidence_ids": [
+      "115:dev:798e00f288ad8b3f52ee92752cc105194f07858a6a91f95581a23d6cf2664d09"
+    ],
     "masses": {
       "F0": 17.37042036008095,
-      "F1": 34.7408407201619,
+      "F1": 94.43539603500614,
       "K": 30.617090499717044,
-      "N0": 17.37042036008095,
-      "N1": 34.7408407201619,
-      "PF": 30.16074941428118,
-      "PN": 30.16074941428118
+      "N0": 24.400005895399435,
+      "N1": 23.142491161602788,
+      "PF": 16.95211584512698,
+      "PN": 27.12685866806041
     },
-    "scope": "exact readout/resource factorial and known-loss exclusion; K historical proposal retained, not activated in this bounded causal study"
+    "scope": "exact readout/resource factorial and known-loss exclusion; K historical proposal retained, not activated in this bounded causal study",
+    "updates": [
+      {
+        "evidence": "115:dev:798e00f288ad8b3f52ee92752cc105194f07858a6a91f95581a23d6cf2664d09",
+        "families": 12,
+        "prior": {
+          "F0": 17.37042036008095,
+          "F1": 34.7408407201619,
+          "K": 30.617090499717044,
+          "N0": 17.37042036008095,
+          "N1": 34.7408407201619,
+          "PF": 30.16074941428118,
+          "PN": 30.16074941428118
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "F1": 0.21807944660418824,
+          "N0": 0.05663576560059746,
+          "N1": -0.06770759813716808,
+          "PF": -0.09602478935459903,
+          "PN": -0.017669509824464337
+        }
+      }
+    ]
   },
   "seq115_stage_history": [
     {
@@ -26474,6 +26499,23 @@
       "note": "Integrate native factorial and proof-aware root loss exclusion",
       "prior_sha": "21226e7e887e7d3e3e0004b4b1c04c381b6dc885b2ba302dfa2d5bd991f4917f",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "115:dev:798e00f288ad8b3f52ee92752cc105194f07858a6a91f95581a23d6cf2664d09"
+      ],
+      "masses": {
+        "F0": 17.37042036008095,
+        "F1": 94.43539603500614,
+        "K": 30.617090499717044,
+        "N0": 24.400005895399435,
+        "N1": 23.142491161602788,
+        "PF": 16.95211584512698,
+        "PN": 27.12685866806041
+      },
+      "note": "Execute actual development factorial and evidence-weighted candidate credit",
+      "prior_sha": "b4838e979c70e38221fb34e22fff61c71591267932e03952f8de62abd4cf9ede",
+      "stage": "C06"
     }
   ]
 }
