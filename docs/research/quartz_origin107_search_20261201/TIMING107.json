@@ -1,0 +1,164 @@
+{
+  "files": {
+    "generic": "ff55be38a7e15b5eeee0f6de43f01782c355cfdae043643747f6bbdb2af49c7b",
+    "nn": "c86290ae4e7988b33d17c3767ed9bd0c77f3b21f87e3ec7ae3d7da11146be13a",
+    "rapfi": "56a959c57aa944536e50116cee8a100124635303fb75b31f8b35a7913506ba3b"
+  },
+  "measured": 82,
+  "queries": 123,
+  "scope": "One warm-up per root/arm, two measured repetitions, deterministic randomized ordering, shared host; separate timing from game strength, no strength weight.",
+  "summary": {
+    "chess": {
+      "IFULL50": {
+        "calls": 21,
+        "median_cpu_ms": 48.926797,
+        "median_wall_ms": 50.2391805,
+        "n": 2
+      },
+      "SEQ50": {
+        "calls": 21,
+        "median_cpu_ms": 50.8719385,
+        "median_wall_ms": 51.311185,
+        "n": 2
+      },
+      "paired_wall_delta_ms": 1.0720044999999998
+    },
+    "go5": {
+      "IFULL50": {
+        "calls": 21,
+        "median_cpu_ms": 199.977469,
+        "median_wall_ms": 198.3289305,
+        "n": 2
+      },
+      "SEQ50": {
+        "calls": 21,
+        "median_cpu_ms": 225.4831405,
+        "median_wall_ms": 223.17322,
+        "n": 2
+      },
+      "paired_wall_delta_ms": 24.8442895
+    },
+    "go9": {
+      "IFULL50": {
+        "calls": 21,
+        "median_cpu_ms": 461.60372,
+        "median_wall_ms": 455.8095355,
+        "n": 2
+      },
+      "SEQ50": {
+        "calls": 21,
+        "median_cpu_ms": 587.8021205,
+        "median_wall_ms": 582.4122035,
+        "n": 2
+      },
+      "paired_wall_delta_ms": 126.602668
+    },
+    "hex7_mohex": {
+      "IFULL50": {
+        "calls": 29,
+        "median_cpu_ms": 99.772442,
+        "median_wall_ms": 91.484595,
+        "n": 2
+      },
+      "SEQ50": {
+        "calls": 29,
+        "median_cpu_ms": 102.4524775,
+        "median_wall_ms": 94.3392265,
+        "n": 2
+      },
+      "paired_wall_delta_ms": 2.8546315
+    },
+    "hex7_rollout": {
+      "IFULL50": {
+        "calls": 29,
+        "median_cpu_ms": 51.379688,
+        "median_wall_ms": 48.4941675,
+        "n": 2
+      },
+      "SEQ50": {
+        "calls": 29,
+        "median_cpu_ms": 52.197082,
+        "median_wall_ms": 49.2900725,
+        "n": 2
+      },
+      "paired_wall_delta_ms": 0.7959050000000001
+    },
+    "hex_mohex": {
+      "IFULL50": {
+        "calls": 29,
+        "median_cpu_ms": 60.193197,
+        "median_wall_ms": 57.4996665,
+        "n": 2
+      },
+      "SEQ50": {
+        "calls": 27,
+        "median_cpu_ms": 48.3680555,
+        "median_wall_ms": 43.2903325,
+        "n": 2
+      },
+      "paired_wall_delta_ms": -14.209334
+    },
+    "hex_rollout": {
+      "IFULL50": {
+        "calls": 29,
+        "median_cpu_ms": 23.4719945,
+        "median_wall_ms": 21.814405,
+        "n": 2
+      },
+      "SEQ50": {
+        "calls": 29,
+        "median_cpu_ms": 25.63207,
+        "median_wall_ms": 24.110943,
+        "n": 2
+      },
+      "paired_wall_delta_ms": 2.296538
+    },
+    "nn": {
+      "B32": {
+        "calls": 33,
+        "median_cpu_ms": 120.8291145,
+        "median_wall_ms": 119.931449,
+        "n": 12
+      },
+      "B64": {
+        "calls": 65,
+        "median_cpu_ms": 244.0495415,
+        "median_wall_ms": 241.2867265,
+        "n": 12
+      },
+      "B8": {
+        "calls": 9,
+        "median_cpu_ms": 34.067011,
+        "median_wall_ms": 33.6948365,
+        "n": 12
+      },
+      "PAID_PRIOR": {
+        "calls": 1,
+        "median_cpu_ms": 4.2258645,
+        "median_wall_ms": 4.1454115,
+        "n": 12
+      }
+    },
+    "rapfi": {
+      "B128": {
+        "calls": 128,
+        "median_cpu_ms": 30.210329,
+        "median_wall_ms": 29.4258775,
+        "n": 2
+      },
+      "SEQ64": {
+        "calls": 42,
+        "median_cpu_ms": 13.074674,
+        "median_wall_ms": 12.432241,
+        "n": 2
+      },
+      "SKIP64": {
+        "calls": 40,
+        "median_cpu_ms": 12.190573,
+        "median_wall_ms": 11.6732855,
+        "n": 2
+      }
+    }
+  },
+  "warmup": 41
+}
