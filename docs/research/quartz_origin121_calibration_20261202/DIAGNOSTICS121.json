@@ -1,0 +1,215 @@
+{
+  "causaldev": {
+    "cache": {
+      "H": {
+        "hit_rate": 0.0005793742757821553,
+        "hits": 1,
+        "logical": 1726,
+        "mean_physical_utility_gain": 1.0172526041666666e-05,
+        "physical": 1725,
+        "root_parity": 24
+      },
+      "K": {
+        "hit_rate": 0.0007680491551459293,
+        "hits": 1,
+        "logical": 1302,
+        "mean_physical_utility_gain": 1.0172526041666666e-05,
+        "physical": 1301,
+        "root_parity": 24
+      }
+    },
+    "policy": {
+      "A": {
+        "exact": 13,
+        "goal_-1": 46,
+        "goal_1": 172,
+        "move_changed_vs_T": 2,
+        "no_purchase": 0,
+        "queries": 1620,
+        "roots": 24,
+        "slices": 218,
+        "target": 8
+      },
+      "C": {
+        "exact": 15,
+        "goal_-1": 110,
+        "goal_1": 121,
+        "move_changed_vs_T": 2,
+        "no_purchase": 0,
+        "queries": 1726,
+        "roots": 24,
+        "slices": 231,
+        "target": 12
+      }
+    },
+    "predictions": {
+      "A": {
+        "global": {
+          "brier": 0.03587526664341323,
+          "logloss": 0.1597706586028869,
+          "n": 215,
+          "paid_mae": 0.5255813953488372,
+          "target_success": 8
+        },
+        "goal": {
+          "brier": 0.03584610551915108,
+          "logloss": 0.1580955045258498,
+          "n": 215,
+          "paid_mae": 0.8331572798412876,
+          "target_success": 8
+        },
+        "joint": {
+          "brier": 0.028417417997319155,
+          "logloss": 0.09226756667530987,
+          "n": 215,
+          "paid_mae": 0.6841819871036572,
+          "target_success": 8
+        },
+        "latent": {
+          "brier": 0.2554297944219764,
+          "logloss": 0.6958574421551349,
+          "n": 215,
+          "paid_mae": 0.5255813953488372,
+          "target_success": 8
+        }
+      },
+      "C": {
+        "global": {
+          "brier": 0.04977873977873978,
+          "logloss": 0.21187077298450627,
+          "n": 231,
+          "paid_mae": 0.5281385281385281,
+          "target_success": 12
+        },
+        "goal": {
+          "brier": 0.05035220217901796,
+          "logloss": 0.2279271859846911,
+          "n": 231,
+          "paid_mae": 0.9138965142282679,
+          "target_success": 12
+        },
+        "joint": {
+          "brier": 0.04538949825245501,
+          "logloss": 0.18501611387675554,
+          "n": 231,
+          "paid_mae": 0.8498233315069845,
+          "target_success": 12
+        },
+        "latent": {
+          "brier": 0.31941920059631806,
+          "logloss": 0.8886201952327848,
+          "n": 231,
+          "paid_mae": 0.5281385281385281,
+          "target_success": 12
+        }
+      }
+    }
+  },
+  "causaltest": {
+    "cache": {
+      "H": {
+        "hit_rate": 0.0,
+        "hits": 0,
+        "logical": 1727,
+        "mean_physical_utility_gain": 0.0,
+        "physical": 1727,
+        "root_parity": 24
+      },
+      "K": {
+        "hit_rate": 0.0,
+        "hits": 0,
+        "logical": 1290,
+        "mean_physical_utility_gain": 0.0,
+        "physical": 1290,
+        "root_parity": 24
+      }
+    },
+    "policy": {
+      "A": {
+        "exact": 14,
+        "goal_-1": 37,
+        "goal_1": 208,
+        "move_changed_vs_T": 2,
+        "no_purchase": 0,
+        "queries": 1856,
+        "roots": 24,
+        "slices": 245,
+        "target": 3
+      },
+      "C": {
+        "exact": 15,
+        "goal_-1": 73,
+        "goal_1": 156,
+        "move_changed_vs_T": 3,
+        "no_purchase": 0,
+        "queries": 1727,
+        "roots": 24,
+        "slices": 229,
+        "target": 11
+      }
+    },
+    "predictions": {
+      "A": {
+        "global": {
+          "brier": 0.012625204060810124,
+          "logloss": 0.07347922397387567,
+          "n": 240,
+          "paid_mae": 0.3458333333333333,
+          "target_success": 3
+        },
+        "goal": {
+          "brier": 0.012557292520834614,
+          "logloss": 0.07288756083780638,
+          "n": 240,
+          "paid_mae": 0.6589068588730913,
+          "target_success": 3
+        },
+        "joint": {
+          "brier": 0.012378746215020877,
+          "logloss": 0.0561830248346771,
+          "n": 240,
+          "paid_mae": 0.5466633871044578,
+          "target_success": 3
+        },
+        "latent": {
+          "brier": 0.2583931203367668,
+          "logloss": 0.6945783849691586,
+          "n": 240,
+          "paid_mae": 0.3458333333333333,
+          "target_success": 3
+        }
+      },
+      "C": {
+        "global": {
+          "brier": 0.04611323414552209,
+          "logloss": 0.19850053194915915,
+          "n": 229,
+          "paid_mae": 0.4585152838427948,
+          "target_success": 11
+        },
+        "goal": {
+          "brier": 0.04686570216056228,
+          "logloss": 0.2204254091073674,
+          "n": 229,
+          "paid_mae": 0.7907605703760427,
+          "target_success": 11
+        },
+        "joint": {
+          "brier": 0.041506606232292444,
+          "logloss": 0.19188651963083098,
+          "n": 229,
+          "paid_mae": 0.7054514709733527,
+          "target_success": 11
+        },
+        "latent": {
+          "brier": 0.31570564890290853,
+          "logloss": 0.908043637720036,
+          "n": 229,
+          "paid_mae": 0.4585152838427948,
+          "target_success": 11
+        }
+      }
+    }
+  },
+  "scope": "actual prospective on-policy paid full8 slice labels; different policy distributions not a randomized per-slice comparison; K/T H/C parity with fixed logical cap, physical cost sensitivity"
+}
