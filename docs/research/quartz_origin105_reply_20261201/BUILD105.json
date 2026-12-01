@@ -1,0 +1,9 @@
+{
+  "build_log_sha": "4e98840ce71de37cd286710266919e21397c159b6f8f6d824c58b3d2cac32523",
+  "test_log_sha": "883a70132f77b261dc27f8044de5236ce4dcd7506cf0ba9204f0ca2387cf379b",
+  "binary_sha": "fc7298a4bef55d1716500ff5d05b04f859f6ab58721b68003519f67289ac832d",
+  "build": "cargo build --offline --release --locked -j2 --bin mcts_demo",
+  "test": "cargo test --offline --release --locked -j2 --bin mcts_demo reply105_depth_two_sign_and_cache -- --test-threads=1",
+  "test_result": "1 passed, 0 failed",
+  "warning_scope": "122 existing/build warnings not individually audited"
+}

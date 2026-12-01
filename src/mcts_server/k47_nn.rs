@@ -798,7 +798,7 @@ fn origin65_read(es:&[Edge],safe:&[bool],bounds:&Value,fallback:u16)->u16{
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>,#[serde(default)]seq93_id:Option<u8>,#[serde(default)]options96_id:Option<u8>,#[serde(default)]options96_audit:bool,#[serde(default)]readout101_id:Option<u8>,#[serde(default)]readout101_audit:bool,#[serde(default)]readout101_full_variance:bool,#[serde(default)]readout101_reference:bool,#[serde(default,deserialize_with="info102::present")]information102:Option<info102::Request>,#[serde(default)]anchor103:bool}
+struct Origin65Req{cmd:String,history:Vec<u16>,cap:u32,quartz:bool,cache:bool,allocation:u8,#[serde(default)]history_encoding:bool,#[serde(default)]prefix87:bool,#[serde(default)]geom89_seed:Option<u32>,#[serde(default)]compact90:bool,#[serde(default)]teacher91:bool,#[serde(default)]seq92:Option<Seq92Req>,#[serde(default)]seq93_id:Option<u8>,#[serde(default)]options96_id:Option<u8>,#[serde(default)]options96_audit:bool,#[serde(default)]readout101_id:Option<u8>,#[serde(default)]readout101_audit:bool,#[serde(default)]readout101_full_variance:bool,#[serde(default)]readout101_reference:bool,#[serde(default,deserialize_with="info102::present")]information102:Option<info102::Request>,#[serde(default)]anchor103:bool,#[serde(default)]reply105:bool}
 #[derive(Deserialize,Clone,Copy)]#[serde(deny_unknown_fields)]
 struct Seq92Req{teacher:bool,retention:bool,buy:[[f64;20];3],retain:[[f64;20];3]}
 // Process-local immutable slots in the single server command thread. No hot-loop JSON coefficient parsing.
@@ -828,6 +828,7 @@ struct Origin76Choice{cmd:String,visits:u32,genes:Vec<String>,anchor:u16,#[serde
 fn origin65_inner(line:&str)->Result<Value,String>{
     let mut q:Origin65Req=serde_json::from_str(line).map_err(|e|e.to_string())?;
     if let Some(request)=&q.information102{request.validate(&q)?;}
+    if q.reply105 && !q.anchor103 {return Err("reply105 requires anchor103".into())}
     if q.anchor103 && (q.readout101_id!=Some(0)||!q.readout101_audit||q.information102.is_some()||q.readout101_reference||q.readout101_full_variance){
         return Err("anchor103 requires audited parent readout101_id=0 and no conflicting controller".into())
     }
@@ -934,7 +935,7 @@ fn origin65_inner(line:&str)->Result<Value,String>{
                             chosen87=Some(played);
                             if q.anchor103 && k==0 {
                                 let snap=snapshot();
-                                if let Some(result)=info102::anchor103(snap,played,&mut root,&safe,bd,&mut ev)?{
+                                if let Some(result)=info102::anchor103(snap,played,&mut root,&safe,bd,&mut ev,q.reply105)?{
                                     chosen87=Some(result.chosen);
                                     terminal+=result.terminal;
                                     paths.extend(result.paths);

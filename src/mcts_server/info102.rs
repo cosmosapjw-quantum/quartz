@@ -145,9 +145,48 @@ pub(super) struct Anchor103 {
     pub(super) receipt:Value,
 }
 
+// First child visit already exists. Select one legal opponent reply using its
+// frozen prior and zero-query shallow proof intervals. No new evaluator call
+// is hidden in reply selection. Two plies preserve the root-actor sign.
+fn reply_visit105(root: &mut Node, idx: usize, ev: &mut External) -> Result<Value, String> {
+    let e = &mut root.edges.as_mut().unwrap()[idx];
+    let child = e.child.as_mut().ok_or("reply105 requires expanded child")?;
+    let Some(edges) = child.edges.as_mut() else {
+        return Ok(json!({"action":e.m,"status":"terminal_child","physical":0,"logical":0}));
+    };
+    let t = Instant::now();
+    let board:Vec<u8>=(0..49).map(|m| {
+        let (own,opp)=if child.p==1 {(child.a,child.b)} else {(child.b,child.a)};
+        if own>>m&1!=0 {1} else if opp>>m&1!=0 {2} else {0}
+    }).collect();
+    let proof=pf::probe(&board,7,3,0)?;
+    let ns=t.elapsed().as_nanos() as u64;
+    let bounds=&proof["bounds"];
+    let safe:Vec<_>=edges.iter().filter(|x| k52_bound(bounds,x.m).1 > -1.0).map(|x|x.m).collect();
+    let priors:Vec<_>=edges.iter().map(|x|json!([x.m,x.prior])).collect();
+    let Some(j)=edges.iter().enumerate().filter(|(_,x)|safe.contains(&x.m))
+        .max_by(|(_,a),(_,b)|a.prior.total_cmp(&b.prior).then_with(||b.m.cmp(&a.m))).map(|(j,_)|j) else {
+        return Ok(json!({"action":e.m,"status":"all_proven_losing","physical":0,"logical":0,
+          "proof":proof,"proof_ns":ns,"safe":safe,"priors":priors}));
+    };
+    let r=&mut edges[j];
+    if r.n!=0 || r.child.is_some() || e.n!=1 {return Err("reply105 requires a fresh reply after one visit".into())}
+    let before=(e.n,e.w);let rb=(r.n,r.w);
+    let (logical,physical)=(ev.calls,ev.physical);
+    let grand=r.child.insert(Box::new(Node::child(child.a,child.b,child.p,r.m,&child.recent)));
+    let (value,terminal)=grand.expand(ev)?;
+    r.n+=1;r.w-=value;
+    e.n+=1;e.w+=value;
+    let calls=ev.calls-logical;let evals=ev.physical-physical;
+    Ok(json!({"action":e.m,"status":"observed","reply":r.m,"root_return":value,
+      "terminal":terminal,"path":[e.m,r.m],"before":before,"after":[e.n,e.w],
+      "reply_before":rb,"reply_after":[r.n,r.w],"logical":calls,"physical":evals,
+      "cache_hits":calls-evals,"proof":proof,"proof_ns":ns,"safe":safe,"priors":priors}))
+}
+
 // This function is reachable only after the parent has actually elected to stop at k=0.
 pub(super) fn anchor103(mut snapshot:Value,b:u16,root:&mut Node,safe:&[bool],
-    bd:&Value,ev:&mut External)->Result<Option<Anchor103>,String>{
+    bd:&Value,ev:&mut External,reply105:bool)->Result<Option<Anchor103>,String>{
     let es=root.edges.as_ref().unwrap();
     if es.iter().any(|e|e.n!=0){return Err("anchor103 requires first returns".into())}
     let eligible=|e:&Edge,ok:bool| {let(l,u)=k52_bound(bd,e.m);ok&&l<u};
@@ -167,6 +206,7 @@ pub(super) fn anchor103(mut snapshot:Value,b:u16,root:&mut Node,safe:&[bool],
     let q:Buy=serde_json::from_str(&line).map_err(|e|e.to_string())?;
     if q.cmd!="anchor103_choice"{return Err("invalid anchor103 command".into())}
     let mut steps=vec![];let mut paths=vec![];let mut visits=vec![];let mut terminal=0;
+    let mut replies105=vec![];
     let chosen=if q.buy{
         if q.action.is_some(){return Err("anchor103 buy cannot also choose".into())}
         for idx in indices{
@@ -176,7 +216,20 @@ pub(super) fn anchor103(mut snapshot:Value,b:u16,root:&mut Node,safe:&[bool],
             steps.push(json!([v["action"],v["root_return"],v["terminal"],ev.calls,ev.physical]));
             visits.push(v);
         }
-        emit_stdout_json_value(&json!({"type":"anchor103_observed","pair":pair,"history":snapshot["history"],"visits":visits,"physical":ev.physical}));
+        if reply105 {
+            for idx in indices {
+                let v=reply_visit105(root,idx,ev)?;
+                if v["status"]=="observed" {
+                    terminal+=u32::from(v["terminal"].as_bool().unwrap());
+                    paths.push(serde_json::from_value::<Vec<u16>>(v["path"].clone()).map_err(|e|e.to_string())?);
+                    steps.push(json!([v["action"],v["root_return"],v["terminal"],ev.calls,ev.physical]));
+                }
+                replies105.push(v);
+            }
+        }
+        let mut observation=json!({"type":"anchor103_observed","pair":pair,"history":snapshot["history"],"visits":visits,"physical":ev.physical});
+        if reply105 {observation["replies105"]=json!(replies105);}
+        emit_stdout_json_value(&observation);
         let Some(ServerCommandInput::Json(line))=read_stdin_command() else{return Err("missing anchor103 readout".into())};
         #[derive(Deserialize)]#[serde(deny_unknown_fields)]
         struct Readout{cmd:String,#[serde(rename="move")]action:u16}
@@ -186,13 +239,35 @@ pub(super) fn anchor103(mut snapshot:Value,b:u16,root:&mut Node,safe:&[bool],
     }else{
         q.action.filter(|m|pair.contains(m)).ok_or("invalid anchor103 stop")?
     };
-    Ok(Some(Anchor103{chosen,steps,paths,terminal,receipt:json!({"pair":pair,"parent":b,"chosen":chosen,
-        "bought":q.buy,"physical_before":before,"physical_after":ev.physical,"visits":visits})}))
+    let mut receipt=json!({"pair":pair,"parent":b,"chosen":chosen,
+        "bought":q.buy,"physical_before":before,"physical_after":ev.physical,"visits":visits});
+    if reply105 {receipt["replies105"]=json!(replies105);}
+    Ok(Some(Anchor103{chosen,steps,paths,terminal,receipt}))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reply105_depth_two_sign_and_cache() {
+        let mut ev=External {calls:0,physical:0,traced:false,trace:vec![],keys:vec![],hits:vec![],cache:Some(ExactCache54::default())};
+        let mut root=Node::new(0,0,1);root.recent=Some(Recent82::new());
+        let mut child=Node::child(0,0,1,0,&root.recent);
+        child.edges=Some((1..49).map(|m|Edge{m,n:0,w:0.0,prior:1.0/48.0,child:None}).collect());
+        let grand=Node::child(child.a,child.b,child.p,1,&child.recent);
+        let key=(grand.a,grand.b,grand.p,(2..49).collect(),grand.recent);
+        ev.cache.as_mut().unwrap().insert(key,(vec![1.0/47.0;47],0.375));
+        root.edges=Some(vec![Edge{m:0,n:1,w:-0.125,prior:1.0,child:Some(Box::new(child))}]);
+        let v=reply_visit105(&mut root,0,&mut ev).unwrap();
+        assert_eq!(v["path"],json!([0,1]));
+        assert_eq!(v["root_return"],0.375);
+        assert_eq!(v["reply_after"],json!([1,-0.375]));
+        assert_eq!(v["after"],json!([2,0.25]));
+        assert_eq!((ev.calls,ev.physical),(1,0));
+        assert_eq!(v["cache_hits"],1);
+        assert!(reply_visit105(&mut root,0,&mut ev).is_err());
+    }
 
     #[test]
     fn information102_rejects_unsafe_and_fixed_pair_before_search() {
