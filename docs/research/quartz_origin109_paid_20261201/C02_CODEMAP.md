@@ -1,0 +1,2 @@
+# C02
+src/bin/quartz_multigame_decomp.rs uses existing four_axis_snapshot and rival selection after paid prefix; paid109_stats maps exact (n,w) for both root arms; paid109_cert mirrors retained102; paid109_cell consumes only root statistics. experiment109.py reads locked original108 bridge, uses one actual native request per decision; devrole first runs SKIP to determine uncertain status before SEQ or terminal outcomes. Historical labels were already credited in previous weights, use only as training.
