@@ -1,0 +1,26 @@
+{
+  "anchor": "A1_legacy_base",
+  "models": {
+    "101": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
+      "sha256": "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211"
+    },
+    "211": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
+      "sha256": "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"
+    },
+    "41": {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
+      "sha256": "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b"
+    }
+  },
+  "nn_plan_sha": "56fce792bda3aa8d8b3092be30090c17ba44870a6c0c887512f6b5f375ec2471",
+  "overrides": {
+    "penalty_mode": "GatedRefreshLegacy",
+    "prior_refresh_rate": 0.0,
+    "root_only_shaping": false
+  },
+  "source": "scripts/controller_sweep.py:build_anchor_candidates; build_base_cfg search_profile quartz, vl_mode adaptive",
+  "source_sha": "7d63b269e16d8b1cd997e949dd9227cac0f44c5c854139d532f77c3b1ec9dea0",
+  "status": "definition and 3 evaluator byte identities verified; no claim of exact historic instantiated run or P2"
+}
