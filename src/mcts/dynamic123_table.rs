@@ -1,3 +1,3 @@
-// Fixed-panel placeholder. Learned modes not tested until actual fit.
-const SECOND123:[[usize;5];2]=[[0;5];2];
-const FIRST123:[[usize;4];2]=[[0;4];2];
+// Frozen actual two-fold causal training.
+const SECOND123:[[usize;5];2]=[[0,0,0,0,0],[0,0,0,0,0]];
+const FIRST123:[[usize;4];2]=[[0,1,1,0],[0,1,1,0]];
