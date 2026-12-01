@@ -1,0 +1,47 @@
+--- timing102.py
++++ timing_run102.py
+@@ -158,16 +158,22 @@
+     p = read(PLAN)
+     freeze = D/"NN_FREEZE102.json"
+     fr = read(freeze)
+-    if sha(DATA)!=EXPECTED_DATA or p["code_sha256"]!=sha(__file__):
+-        raise ValueError("timing input or code identity changed")
++    amendment = read(D/"TIMING_EXECUTION102.json")
++    original = D/"timing102.py"
++    assert sha(__file__) == amendment["corrected_source_sha256"]
++    assert sha(original) == amendment["original_source_sha256"] == p["code_sha256"]
++    assert sha(PLAN) == amendment["original_plan_sha256"]
++    assert sha(freeze) == amendment["original_nn_freeze_sha256"]
++    if sha(DATA)!=EXPECTED_DATA:
++        raise ValueError("timing historical input changed")
+     for path,digest in fr["files"].items():
+         if sha(path)!=digest:
+             raise ValueError(f"frozen input changed: {path}")
+-    for path in (PLAN,Path(__file__).resolve()):
++    for path in (PLAN,original):
+         assert str(path) in fr["files"]
+     assert read(D/"ARENA_LAUNCH102.json")["nn_freeze"]==sha(freeze)
+-    for lane in ("NN","MULTI","RAPFI"):
+-        assert (D/(lane+"LOCK102.json")).is_file(), "serial measurement follows arena completion"
++    for name in ("NN_LOCK102.json","MULTILOCK102.json","RAPFILOCK102.json"):
++        assert (D/name).is_file(), "serial measurement follows arena completion"
+     state = read(RUN/"STATE102.json")["stage"]
+     assert state in ("C07","C08","C09","C10"), "serial run follows C07"
+     TARGET.parent.mkdir(parents=True,exist_ok=True)
+@@ -210,6 +216,8 @@
+     summary=summaries(measured,p)
+     partial.rename(TARGET)
+     out = dict(schema=p["schema"],plan_sha256=sha(PLAN),code_sha256=sha(__file__),
++               execution_amendment_sha256=sha(D/"TIMING_EXECUTION102.json"),
++               original_code_sha256=sha(original),
+                nn_freeze_sha256=sha(freeze),frozen_files_validated=len(fr["files"]),historical_sha256=EXPECTED_DATA,
+                physical_calls_including_first=sum(r["calls"] for r in rows),raw_queries=len(rows),
+                measured_queries=len(measured),first_queries=len(first),families=len(p["contexts"]),
+@@ -228,4 +236,6 @@
+     mode.add_argument("--plan",action="store_true")
+     mode.add_argument("--run",action="store_true")
+     args=parser.parse_args()
+-    plan() if args.plan else run()
++    if args.plan:
++        raise ValueError("Original selection plan is immutable; this entry point only executes it.")
++    run()

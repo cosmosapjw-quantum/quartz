@@ -1,20 +1,20 @@
 {
   "bank": {
-    "ALL": 895,
-    "CORE": 838,
-    "DIAG_LCB": 667,
-    "ENTROPIC": 1397,
-    "FISH": 1684,
-    "GUARD_REUSE": 879,
-    "HURDLE": 1142,
-    "INFO_PAIR": 979,
-    "INTERACTION": 1779,
-    "MEAN": 1333,
-    "NET_LCB": 828,
-    "PAID_ALL": 1140,
-    "PREDCODING": 840,
-    "SEQ_CERT": 879,
-    "SHORT": 1104
+    "ALL": 908,
+    "CORE": 850,
+    "DIAG_LCB": 676,
+    "ENTROPIC": 1417,
+    "FISH": 1708,
+    "GUARD_REUSE": 891,
+    "HURDLE": 1158,
+    "INFO_PAIR": 859,
+    "INTERACTION": 1810,
+    "MEAN": 1351,
+    "NET_LCB": 840,
+    "PAID_ALL": 1156,
+    "PREDCODING": 734,
+    "SEQ_CERT": 907,
+    "SHORT": 1119
   },
   "discount100_design_proposal": {
     "evidence": "100:discount_design:56670fcae4a0b3e50e57dfaa7b5f5157635f589b6abe29c49b599e924dd99846",
@@ -2264,6 +2264,649 @@
         }
       },
       "scope": "Game-specific exploration proposals only."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1367.9487760996055,
+        "INFO_PAIR": 1014.3143339376707,
+        "INTERACTION": 2138.530369756767,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 867.5632052368032,
+        "SEQ_CERT": 1052.6659500376536,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1367.9487760996055,
+        "INFO_PAIR": 1172.8667274628453,
+        "INTERACTION": 2130.9063836579658,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 1006.765395648272,
+        "SEQ_CERT": 1052.6659500376536,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {
+        "INFO_PAIR": {
+          "contrast": [
+            "FIXED_FULL",
+            "CAL_PRIOR"
+          ],
+          "families": 20,
+          "family_values": [
+            -0.040000000000000036,
+            -0.04999999999999999,
+            0.0,
+            -0.050000000000000044,
+            -0.040000000000000036,
+            0.0,
+            0.0,
+            0.0,
+            -0.030000000000000027,
+            -0.026666666666666727,
+            0.0,
+            0.0,
+            0.0,
+            -0.03333333333333355,
+            -0.030000000000000027,
+            -0.040000000000000036,
+            0.0,
+            -0.010000000000000009,
+            -0.04666666666666652,
+            -0.010000000000000009
+          ],
+          "mean": -0.02033333333333335
+        },
+        "INTERACTION": {
+          "contrast": [
+            "FIXED_FULL",
+            "FIXED_ADD"
+          ],
+          "families": 20,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.009999999999999898,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.010000000000000009,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.01000000000000012,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0004999999999999894
+        },
+        "PREDCODING": {
+          "contrast": [
+            "FIXED_ADD",
+            "CAL_PRIOR"
+          ],
+          "families": 20,
+          "family_values": [
+            -0.040000000000000036,
+            -0.04999999999999999,
+            0.0,
+            -0.05999999999999994,
+            -0.040000000000000036,
+            0.0,
+            0.0,
+            0.0,
+            -0.040000000000000036,
+            -0.026666666666666727,
+            0.0,
+            0.0,
+            0.0,
+            -0.03333333333333355,
+            -0.030000000000000027,
+            -0.029999999999999916,
+            0.0,
+            -0.010000000000000009,
+            -0.04666666666666652,
+            -0.010000000000000009
+          ],
+          "mean": -0.02083333333333334
+        }
+      },
+      "id": "102:fresh_nn:6142a56e7ffe4bd07d396c470f8e4c3d88f0f6f360e5beaf952089bf968d66d3",
+      "scope": "Correlated exploration credits from one NN family dataset; not likelihood factors."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1367.9487760996055,
+        "INFO_PAIR": 1014.3143339376707,
+        "INTERACTION": 2138.530369756767,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 867.5632052368032,
+        "SEQ_CERT": 1072.1428182170607,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1367.9487760996055,
+        "INFO_PAIR": 1014.3143339376707,
+        "INTERACTION": 2138.530369756767,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 867.5632052368032,
+        "SEQ_CERT": 1052.6659500376536,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {
+        "SEQ_CERT": {
+          "contrast": [
+            "SEQ100",
+            "IFULL100"
+          ],
+          "families": 16,
+          "family_values": [
+            0.0,
+            0.007000000000000006,
+            0.0020000000000000018,
+            0.0040000000000000036,
+            0.0,
+            0.010000000000000009,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0020000000000000018,
+            0.0,
+            0.0030000000000000027,
+            0.0,
+            0.008000000000000007,
+            0.008000000000000007
+          ],
+          "mean": 0.0027500000000000024
+        }
+      },
+      "id": "102:fresh_rapfi:e6db35682b0211a25f10e8fdf4e552c5318cda5bb8d4684468435e8c6ef24ce7",
+      "scope": "Sixteen paired Rapfi families; interleaved full control."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1367.9487760996055,
+        "INFO_PAIR": 1014.3143339376707,
+        "INTERACTION": 2138.530369756767,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 867.5632052368032,
+        "SEQ_CERT": 1072.1428182170607,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1367.9487760996055,
+        "INFO_PAIR": 1014.3143339376707,
+        "INTERACTION": 2138.530369756767,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 867.5632052368032,
+        "SEQ_CERT": 1072.1428182170607,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+      "lane_signals": {
+        "chess": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.31812500000000005,
+            "mean_interval": [
+              -0.31812500000000005,
+              -0.31812500000000005
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.038124999999999964,
+            "mean_interval": [
+              0.038124999999999964,
+              0.038124999999999964
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "go5": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.10125000000000006,
+            "mean_interval": [
+              -0.10125000000000006,
+              -0.10125000000000006
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.020000000000000004,
+            "mean_interval": [
+              0.020000000000000004,
+              0.020000000000000004
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "go9": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.3681249999999996,
+            "mean_interval": [
+              -0.3681249999999996,
+              -0.3681249999999996
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.09500000000000003,
+            "mean_interval": [
+              0.09500000000000003,
+              0.09500000000000003
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "hex7_mohex": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.08250000000000007,
+            "mean_interval": [
+              0.08250000000000007,
+              0.08250000000000007
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.028125000000000108,
+            "mean_interval": [
+              0.028125000000000108,
+              0.028125000000000108
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "hex7_rollout": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.18375000000000002,
+            "mean_interval": [
+              -0.18375000000000002,
+              -0.18375000000000002
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.029374999999999915,
+            "mean_interval": [
+              0.029374999999999915,
+              0.029374999999999915
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "hex_mohex": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.07937499999999997,
+            "mean_interval": [
+              -0.07937499999999997,
+              -0.07937499999999997
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.008125000000000021,
+            "mean_interval": [
+              0.008125000000000021,
+              0.008125000000000021
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "hex_rollout": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.01000000000000003,
+            "mean_interval": [
+              0.01000000000000003,
+              0.01000000000000003
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        }
+      },
+      "scope": "All eight families per lane, including unresolved censor bounds; no pooled operator credit."
     }
   ],
   "handoff100": {
@@ -7216,6 +7859,46 @@
       "reason": "Verified direct backups, full Gaussian conditioning, external machine endpoints and legacy paths; froze 1584 same-evaluator games.",
       "retrospective": false,
       "stage": "102:C06"
+    },
+    {
+      "evidence_count": 17,
+      "mass": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1367.9487760996055,
+        "INFO_PAIR": 1014.3143339376707,
+        "INTERACTION": 2138.530369756767,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 867.5632052368032,
+        "SEQ_CERT": 1072.1428182170607,
+        "SHORT": 1322.3470909922517
+      },
+      "multiplicity": {
+        "ALL": 908,
+        "CORE": 850,
+        "DIAG_LCB": 676,
+        "ENTROPIC": 1417,
+        "FISH": 1708,
+        "GUARD_REUSE": 891,
+        "HURDLE": 1158,
+        "INFO_PAIR": 859,
+        "INTERACTION": 1810,
+        "MEAN": 1351,
+        "NET_LCB": 840,
+        "PAID_ALL": 1156,
+        "PREDCODING": 734,
+        "SEQ_CERT": 907,
+        "SHORT": 1119
+      },
+      "reason": "Completed1584 prospective same-evaluator games; exact external completion saved410physicalcalls with144matchedpaths; NN fixed observations lostcost; freshMathHarness updatedonce.",
+      "retrospective": false,
+      "stage": "102:C07"
     }
   ],
   "masses": {
@@ -7226,13 +7909,13 @@
     "FISH": 2017.9794326897122,
     "GUARD_REUSE": 1052.6659500376536,
     "HURDLE": 1367.9487760996055,
-    "INFO_PAIR": 1172.8667274628453,
-    "INTERACTION": 2130.9063836579658,
+    "INFO_PAIR": 1014.3143339376707,
+    "INTERACTION": 2138.530369756767,
     "MEAN": 1596.7108777644723,
     "NET_LCB": 992.1959249730078,
     "PAID_ALL": 1366.3723111019558,
-    "PREDCODING": 1006.765395648272,
-    "SEQ_CERT": 1052.6659500376536,
+    "PREDCODING": 867.5632052368032,
+    "SEQ_CERT": 1072.1428182170607,
     "SHORT": 1322.3470909922517
   },
   "measured_cost100": {
@@ -9510,6 +10193,600 @@
     },
     "scope": "Separate game/size/evaluator; all8families; no pooled gene update or independent twin credit."
   },
+  "multigame102_proposal": {
+    "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+    "lanes": {
+      "chess": {
+        "aliases": {},
+        "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "masses": {
+          "D100": 1.1951115916813326,
+          "H50": 1.1951115916813326,
+          "IFULL100": 1.1951115916813326,
+          "SEQ100": 1.4460917363504278
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "D100": 1.1951115916813326,
+          "H50": 3.2486501226481326,
+          "IFULL100": 1.1951115916813326,
+          "SEQ100": 1.1951115916813326
+        },
+        "probabilities": {
+          "D100": 0.23752937441793534,
+          "H50": 0.23752937441793534,
+          "IFULL100": 0.23752937441793534,
+          "SEQ100": 0.28741187674619406
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.31812500000000005,
+            "mean_interval": [
+              -0.31812500000000005,
+              -0.31812500000000005
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.038124999999999964,
+            "mean_interval": [
+              0.038124999999999964,
+              0.038124999999999964
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "temperature": 0.1
+      },
+      "go5": {
+        "aliases": {},
+        "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "masses": {
+          "D100": 0.3761456079632528,
+          "H50": 0.08340650664497615,
+          "IFULL100": 0.3761456079632528,
+          "SEQ100": 0.4157051868828708
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "D100": 0.3761456079632528,
+          "H50": 0.13837623605661387,
+          "IFULL100": 0.3761456079632528,
+          "SEQ100": 0.3761456079632528
+        },
+        "probabilities": {
+          "D100": 0.3005791381188837,
+          "H50": 0.06665040173299881,
+          "IFULL100": 0.3005791381188837,
+          "SEQ100": 0.3321913220292337
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.10125000000000006,
+            "mean_interval": [
+              -0.10125000000000006,
+              -0.10125000000000006
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.020000000000000004,
+            "mean_interval": [
+              0.020000000000000004,
+              0.020000000000000004
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "temperature": 0.1
+      },
+      "go9": {
+        "aliases": {},
+        "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "masses": {
+          "D100": 2.718281828459045,
+          "H50": 0.9906688083046573,
+          "IFULL100": 2.718281828459045,
+          "SEQ100": 4.371035772929758
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "D100": 2.718281828459045,
+          "H50": 2.6929170196357273,
+          "IFULL100": 2.718281828459045,
+          "SEQ100": 2.718281828459045
+        },
+        "probabilities": {
+          "D100": 0.25173312687814103,
+          "H50": 0.09174330424617722,
+          "IFULL100": 0.25173312687814103,
+          "SEQ100": 0.4047904419975407
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.3681249999999996,
+            "mean_interval": [
+              -0.3681249999999996,
+              -0.3681249999999996
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.09500000000000003,
+            "mean_interval": [
+              0.09500000000000003,
+              0.09500000000000003
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_mohex": {
+        "aliases": {},
+        "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "masses": {
+          "D100": 0.5015760690660556,
+          "H50": 0.4398814588817722,
+          "IFULL100": 0.5015760690660556,
+          "SEQ100": 0.5773105167209645
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "D100": 0.5015760690660556,
+          "H50": 0.2911985331301719,
+          "IFULL100": 0.5015760690660556,
+          "SEQ100": 0.5015760690660556
+        },
+        "probabilities": {
+          "D100": 0.24826269230880285,
+          "H50": 0.2177260081049256,
+          "IFULL100": 0.24826269230880285,
+          "SEQ100": 0.28574860727746865
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.08250000000000007,
+            "mean_interval": [
+              0.08250000000000007,
+              0.08250000000000007
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.028125000000000108,
+            "mean_interval": [
+              0.028125000000000108,
+              0.028125000000000108
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex7_rollout": {
+        "aliases": {},
+        "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "masses": {
+          "D100": 1.7463012853407296,
+          "H50": 0.25634015141507366,
+          "IFULL100": 1.7463012853407296,
+          "SEQ100": 2.0225821759444886
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "D100": 1.7463012853407296,
+          "H50": 0.6424283409681191,
+          "IFULL100": 1.7463012853407296,
+          "SEQ100": 1.7463012853407296
+        },
+        "probabilities": {
+          "D100": 0.3025719053786741,
+          "H50": 0.04441463147842972,
+          "IFULL100": 0.3025719053786741,
+          "SEQ100": 0.3504415577642221
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.18375000000000002,
+            "mean_interval": [
+              -0.18375000000000002,
+              -0.18375000000000002
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.029374999999999915,
+            "mean_interval": [
+              0.029374999999999915,
+              0.029374999999999915
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_mohex": {
+        "aliases": {},
+        "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "masses": {
+          "D100": 1.2520276219670168,
+          "H50": 0.8418860004534637,
+          "IFULL100": 1.2520276219670168,
+          "SEQ100": 1.303938545498234
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "D100": 1.2520276219670168,
+          "H50": 1.2520276219670168,
+          "IFULL100": 1.2520276219670168,
+          "SEQ100": 1.2520276219670168
+        },
+        "probabilities": {
+          "D100": 0.2692602128533273,
+          "H50": 0.18105543336511776,
+          "IFULL100": 0.2692602128533273,
+          "SEQ100": 0.28042414092822765
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": -0.07937499999999997,
+            "mean_interval": [
+              -0.07937499999999997,
+              -0.07937499999999997
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.008125000000000021,
+            "mean_interval": [
+              0.008125000000000021,
+              0.008125000000000021
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "temperature": 0.1
+      },
+      "hex_rollout": {
+        "aliases": {},
+        "evidence": "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+        "masses": {
+          "D100": 1.8719542701664353,
+          "H50": 0.8026054340830538,
+          "IFULL100": 1.8719542701664353,
+          "SEQ100": 1.9679314179636485
+        },
+        "max_abs_log_step": 1,
+        "prior": {
+          "D100": 1.8719542701664353,
+          "H50": 0.8026054340830538,
+          "IFULL100": 1.8719542701664353,
+          "SEQ100": 1.8719542701664353
+        },
+        "probabilities": {
+          "D100": 0.2873543574954513,
+          "H50": 0.12320395455642634,
+          "IFULL100": 0.2873543574954513,
+          "SEQ100": 0.30208733045267105
+        },
+        "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+        "shrink": "n/(n+8)",
+        "signals": {
+          "D100": {
+            "censor_included": true,
+            "contrast": [
+              "D100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "H50": {
+            "censor_included": true,
+            "contrast": [
+              "H50",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "IFULL100": {
+            "censor_included": true,
+            "contrast": [
+              "IFULL100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.0,
+            "mean_interval": [
+              0.0,
+              0.0
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          },
+          "SEQ100": {
+            "censor_included": true,
+            "contrast": [
+              "SEQ100",
+              "D100"
+            ],
+            "families": 8,
+            "mean": 0.01000000000000003,
+            "mean_interval": [
+              0.01000000000000003,
+              0.01000000000000003
+            ],
+            "signal_rule": "closest endpoint to zero; zero when interval straddles zero"
+          }
+        },
+        "temperature": 0.1
+      }
+    },
+    "scope": "Separate game/size/evaluator proposals; Hex twins are not independent populations."
+  },
   "multigame_resident_proposal": {
     "evidence": "99:multigame_resident:77e37d77c4a12df4e0c1ce2261d2489674965e28a8eaefdf984997911fadcd5a",
     "lanes": {
@@ -10303,6 +11580,228 @@
     },
     "temperature": 0.1
   },
+  "nn102_proposal": {
+    "aliases": {},
+    "evidence": "102:fresh_nn:6142a56e7ffe4bd07d396c470f8e4c3d88f0f6f360e5beaf952089bf968d66d3",
+    "masses": {
+      "CAL_PRIOR": 1.3605876019125969,
+      "FIXED_ADD": 1.1753983869535285,
+      "FIXED_FULL": 1.1778029470035203,
+      "KG_ADD": 1.363993326299047,
+      "KG_FULL": 1.3619110386475135,
+      "PAID_PRIOR": 2.255279268754958
+    },
+    "max_abs_log_step": 1,
+    "prior": {
+      "CAL_PRIOR": 1.3605876019125969,
+      "FIXED_ADD": 1.363993326299047,
+      "FIXED_FULL": 1.3619110386475135,
+      "KG_ADD": 1.363993326299047,
+      "KG_FULL": 1.3619110386475135,
+      "PAID_PRIOR": 1.3605876019125969
+    },
+    "prior_mapping": {
+      "CAL_PRIOR": "PAID_PRIOR",
+      "FIXED_ADD": "PC_ADD",
+      "FIXED_FULL": "PC_JOINT",
+      "KG_ADD": "PC_ADD",
+      "KG_FULL": "PC_JOINT",
+      "PAID_PRIOR": "PAID_PRIOR"
+    },
+    "probabilities": {
+      "CAL_PRIOR": 0.15647980382066934,
+      "FIXED_ADD": 0.13518137953269002,
+      "FIXED_FULL": 0.13545792555175473,
+      "KG_ADD": 0.15687149273736226,
+      "KG_FULL": 0.15663201094085602,
+      "PAID_PRIOR": 0.25937738741666766
+    },
+    "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+    "shrink": "n/(n+8)",
+    "signals": {
+      "CAL_PRIOR": {
+        "contrast": [
+          "CAL_PRIOR",
+          "CAL_PRIOR"
+        ],
+        "families": 20,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "FIXED_ADD": {
+        "contrast": [
+          "FIXED_ADD",
+          "CAL_PRIOR"
+        ],
+        "families": 20,
+        "family_values": [
+          -0.040000000000000036,
+          -0.04999999999999999,
+          0.0,
+          -0.05999999999999994,
+          -0.040000000000000036,
+          0.0,
+          0.0,
+          0.0,
+          -0.040000000000000036,
+          -0.026666666666666727,
+          0.0,
+          0.0,
+          0.0,
+          -0.03333333333333355,
+          -0.030000000000000027,
+          -0.029999999999999916,
+          0.0,
+          -0.010000000000000009,
+          -0.04666666666666652,
+          -0.010000000000000009
+        ],
+        "mean": -0.02083333333333334
+      },
+      "FIXED_FULL": {
+        "contrast": [
+          "FIXED_FULL",
+          "CAL_PRIOR"
+        ],
+        "families": 20,
+        "family_values": [
+          -0.040000000000000036,
+          -0.04999999999999999,
+          0.0,
+          -0.050000000000000044,
+          -0.040000000000000036,
+          0.0,
+          0.0,
+          0.0,
+          -0.030000000000000027,
+          -0.026666666666666727,
+          0.0,
+          0.0,
+          0.0,
+          -0.03333333333333355,
+          -0.030000000000000027,
+          -0.040000000000000036,
+          0.0,
+          -0.010000000000000009,
+          -0.04666666666666652,
+          -0.010000000000000009
+        ],
+        "mean": -0.02033333333333335
+      },
+      "KG_ADD": {
+        "contrast": [
+          "KG_ADD",
+          "CAL_PRIOR"
+        ],
+        "families": 20,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "KG_FULL": {
+        "contrast": [
+          "KG_FULL",
+          "CAL_PRIOR"
+        ],
+        "families": 20,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "PAID_PRIOR": {
+        "contrast": [
+          "PAID_PRIOR",
+          "CAL_PRIOR"
+        ],
+        "families": 20,
+        "family_values": [
+          0.009999999999999898,
+          0.6799999999999999,
+          0.0,
+          0.013333333333333308,
+          0.3416666666666667,
+          0.0,
+          0.0,
+          0.0,
+          0.004999999999999893,
+          0.0033333333333331883,
+          0.0,
+          0.0,
+          0.0,
+          0.0066666666666664876,
+          0.34,
+          0.009999999999999898,
+          0.0,
+          0.0,
+          0.006666666666666821,
+          -0.0016666666666667052
+        ],
+        "mean": 0.07074999999999997
+      }
+    },
+    "temperature": 0.1
+  },
   "origin100_parent": "1a321c906eb5a9a4cf2f280b62f062789b8c42c9b5f426e56d7f0ab4a5e7dc18",
   "origin100_updates": [
     "100:handoff:72967d11b905911f6f757d874bc0431d6acb808b65e4742dee33782e1e7a72e9",
@@ -10397,7 +11896,10 @@
           "GUARD_REUSE"
         ]
       }
-    }
+    },
+    "102:fresh_nn:6142a56e7ffe4bd07d396c470f8e4c3d88f0f6f360e5beaf952089bf968d66d3",
+    "102:fresh_rapfi:e6db35682b0211a25f10e8fdf4e552c5318cda5bb8d4684468435e8c6ef24ce7",
+    "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56"
   ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
@@ -10664,6 +12166,138 @@
         ],
         "mean": 0.23468750000000005,
         "scope": "matched frozen phenotype association"
+      }
+    },
+    "temperature": 0.1
+  },
+  "rapfi102_proposal": {
+    "aliases": {},
+    "evidence": "102:fresh_rapfi:e6db35682b0211a25f10e8fdf4e552c5318cda5bb8d4684468435e8c6ef24ce7",
+    "masses": {
+      "D100": 7.2052592252237915,
+      "H50": 21.62776430949251,
+      "IFULL100": 7.2052592252237915,
+      "SEQ100": 7.338573962081312
+    },
+    "max_abs_log_step": 1,
+    "prior": {
+      "D100": 7.2052592252237915,
+      "H50": 19.58592522126273,
+      "IFULL100": 7.2052592252237915,
+      "SEQ100": 7.2052592252237915
+    },
+    "probabilities": {
+      "D100": 0.16610837598026904,
+      "H50": 0.4986014650183863,
+      "IFULL100": 0.16610837598026904,
+      "SEQ100": 0.16918178302107564
+    },
+    "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+    "shrink": "n/(n+8)",
+    "signals": {
+      "D100": {
+        "contrast": [
+          "D100",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "H50": {
+        "contrast": [
+          "H50",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          -0.09000000000000002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.05300000000000016,
+          0.0,
+          0.0,
+          0.0,
+          0.06,
+          0.0,
+          0.0,
+          0.0,
+          0.16400000000000003,
+          0.0,
+          0.051000000000000156
+        ],
+        "mean": 0.01487500000000002
+      },
+      "IFULL100": {
+        "contrast": [
+          "IFULL100",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "SEQ100": {
+        "contrast": [
+          "SEQ100",
+          "D100"
+        ],
+        "families": 16,
+        "family_values": [
+          0.0,
+          0.007000000000000006,
+          0.0020000000000000018,
+          0.0040000000000000036,
+          0.0,
+          0.010000000000000009,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0020000000000000018,
+          0.0,
+          0.0030000000000000027,
+          0.0,
+          0.008000000000000007,
+          0.008000000000000007
+        ],
+        "mean": 0.0027500000000000024
       }
     },
     "temperature": 0.1
