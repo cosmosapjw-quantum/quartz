@@ -23043,15 +23043,37 @@
     }
   ],
   "seq111_proposal": {
-    "evidence_ids": [],
+    "evidence_ids": [
+      "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003"
+    ],
     "masses": {
       "C3LI": 1.0,
-      "F2": 0.8681640625,
-      "F3": 1.3089843749999999,
-      "F5": 1.353515625,
-      "M5": 2.0109584552335398
+      "F2": 1.4942120512798058,
+      "F3": 3.55818844029932,
+      "F5": 3.6792369279728874,
+      "M5": 1.5415099659226683
     },
-    "scope": "native P2 evidence and Origin110 component hypotheses; weights proposal only; vector evidence retained"
+    "scope": "native P2 evidence and Origin110 component hypotheses; weights proposal only; vector evidence retained",
+    "updates": [
+      {
+        "evidence": "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003",
+        "families": 12,
+        "prior": {
+          "C3LI": 1.0,
+          "F2": 0.8681640625,
+          "F3": 1.3089843749999999,
+          "F5": 1.353515625,
+          "M5": 2.0109584552335398
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "F2": 0.09049559699753869,
+          "F3": 0.3171645147470626,
+          "F5": 0.1914008990681393,
+          "M5": -0.04430816973545026
+        }
+      }
+    ]
   },
   "seq111_stage_history": [
     {
@@ -23248,6 +23270,21 @@
       "note": "Integrate opt-in native proof solver and verify actual RED/GREEN",
       "prior_sha": "cb6c0bccc2622ee3cc5d9fb0c07b4fb01b4daddc9f590eadad53b3b2b74a8cce",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "111:dev:a8abead61a5d92c8b28b522c0d6d24b772acfa3fd9fb08e5cd85bc12740a4003"
+      ],
+      "masses": {
+        "C3LI": 1.0,
+        "F2": 1.4942120512798058,
+        "F3": 3.55818844029932,
+        "F5": 3.6792369279728874,
+        "M5": 1.5415099659226683
+      },
+      "note": "Run fresh native development panel and update evidence-weighted mutations",
+      "prior_sha": "6c514db9947fd06aa7b2ce5396d2d4ebe39353a1dc94b8e0aa689c9ed399b5df",
+      "stage": "C06"
     }
   ]
 }
