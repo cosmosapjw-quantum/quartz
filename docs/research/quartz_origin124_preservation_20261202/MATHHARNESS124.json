@@ -35841,15 +35841,176 @@
     }
   ],
   "seq124_proposal": {
-    "evidence_ids": [],
+    "dev": {
+      "counts": {
+        "baseline_suffix_parity": 24,
+        "proof_branches": 198,
+        "proof_certificates": 48,
+        "proof_queries": 8723,
+        "root_requests": 120,
+        "root_rows": 1035,
+        "tail_moves": 359,
+        "tail_queries": 6395,
+        "tail_rows": 512,
+        "tails": 50
+      },
+      "means": {
+        "I": {
+          "U": 0.16931660970052084,
+          "checks": 27,
+          "cut_bound": 0,
+          "cut_readout": 2,
+          "cut_suffix": 0,
+          "guard_ms": 0.017992,
+          "proof_certificates": 11,
+          "proof_ms": 1.083863,
+          "queries": 1529,
+          "root_cpu": 573.696,
+          "root_rows": 207,
+          "work_table_nodes": 5250
+        },
+        "K": {
+          "U": 0.16878763834635416,
+          "checks": 27,
+          "cut_bound": 0,
+          "cut_readout": 0,
+          "cut_suffix": 0,
+          "guard_ms": 0.00666,
+          "proof_certificates": 11,
+          "proof_ms": 1.091794,
+          "queries": 1581,
+          "root_cpu": 581.663,
+          "root_rows": 207,
+          "work_table_nodes": 5487
+        },
+        "T": {
+          "U": 0.16878763834635416,
+          "checks": 0,
+          "cut_bound": 0,
+          "cut_readout": 0,
+          "cut_suffix": 0,
+          "guard_ms": 0.0,
+          "proof_certificates": 11,
+          "proof_ms": 1.236059,
+          "queries": 1581,
+          "root_cpu": 578.149,
+          "root_rows": 207,
+          "work_table_nodes": 44747
+        },
+        "W": {
+          "U": 0.16878763834635416,
+          "checks": 0,
+          "cut_bound": 0,
+          "cut_readout": 0,
+          "cut_suffix": 0,
+          "guard_ms": 0.0,
+          "proof_certificates": 11,
+          "proof_ms": 1.141598,
+          "queries": 1581,
+          "root_cpu": 573.181,
+          "root_rows": 207,
+          "work_table_nodes": 5487
+        },
+        "X": {
+          "U": 0.2418975830078125,
+          "checks": 0,
+          "cut_bound": 0,
+          "cut_readout": 0,
+          "cut_suffix": 0,
+          "guard_ms": 0.0,
+          "proof_certificates": 4,
+          "proof_ms": 0.603128,
+          "queries": 2451,
+          "root_cpu": 565.576,
+          "root_rows": 207,
+          "work_table_nodes": 0
+        }
+      },
+      "pairs": {
+        "I__K": {
+          "ci": [
+            0.0,
+            0.0015462239583333333
+          ],
+          "mean": 0.0005289713541666666,
+          "negative": 0,
+          "positive": 2,
+          "same": 24
+        },
+        "I__T": {
+          "ci": [
+            0.0,
+            0.0015462239583333333
+          ],
+          "mean": 0.0005289713541666666,
+          "negative": 0,
+          "positive": 2,
+          "same": 24
+        },
+        "I__X": {
+          "ci": [
+            -0.23685709635416666,
+            0.010904947916666666
+          ],
+          "mean": -0.07258097330729167,
+          "negative": 1,
+          "positive": 18,
+          "same": 23
+        },
+        "K__W": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0,
+          "same": 24
+        },
+        "W__T": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0,
+          "same": 24
+        }
+      },
+      "scope": "actual reached root T readout parity; identical T continuation costs, full physical NN and logical proof counts",
+      "source_sha": "ebcb6ffb9dd91526e7ad37f927fa645f37bc4a6a1ee9acf7976ac197dddcf71e"
+    },
+    "evidence_ids": [
+      "124:dev:ebcb6ffb9dd91526e7ad37f927fa645f37bc4a6a1ee9acf7976ac197dddcf71e"
+    ],
     "masses": {
-      "I": 14.767054932052574,
+      "I": 15.00819007385459,
       "K": 14.767054932052574,
       "T": 14.767054932052574,
-      "W": 14.767054932052574,
+      "W": 20.52031050031139,
       "X": 13.608467256709304
     },
-    "scope": "equal inherited prior T for three semantic refinements, no duplicate historical credit"
+    "scope": "equal inherited prior T for three semantic refinements, no duplicate historical credit",
+    "updates": [
+      {
+        "evidence": "124:dev:ebcb6ffb9dd91526e7ad37f927fa645f37bc4a6a1ee9acf7976ac197dddcf71e",
+        "families": 24,
+        "prior": {
+          "I": 14.767054932052574,
+          "K": 14.767054932052574,
+          "T": 14.767054932052574,
+          "W": 14.767054932052574,
+          "X": 13.608467256709304
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "I": 0.002159650082012027,
+          "K": 0.0,
+          "W": 0.04386886271705366
+        }
+      }
+    ]
   },
   "seq124_stage_history": [
     {
@@ -36046,6 +36207,21 @@
       "note": "Implement incremental proof table and certified omission",
       "prior_sha": "16c732b241578d2878575263e834f3c1424aa279473085616756d2a8a7622476",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "124:dev:ebcb6ffb9dd91526e7ad37f927fa645f37bc4a6a1ee9acf7976ac197dddcf71e"
+      ],
+      "masses": {
+        "I": 15.00819007385459,
+        "K": 14.767054932052574,
+        "T": 14.767054932052574,
+        "W": 20.52031050031139,
+        "X": 13.608467256709304
+      },
+      "note": "Measure actual development and preserve rare-loss witness",
+      "prior_sha": "200e0240efb440de72ae6f68bd2f774be828731f4771b8548f121106476f431e",
+      "stage": "C06"
     }
   ]
 }
