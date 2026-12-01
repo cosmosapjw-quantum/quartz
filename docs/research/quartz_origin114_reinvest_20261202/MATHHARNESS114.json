@@ -25300,14 +25300,15 @@
   ],
   "seq114_proposal": {
     "evidence_ids": [
-      "114:dev:306735f51eed128c2ec4d18c2f7d7cc47f26893898954ab7f1cd7def83665bba"
+      "114:dev:306735f51eed128c2ec4d18c2f7d7cc47f26893898954ab7f1cd7def83665bba",
+      "114:arena:211a24fd34e12b80afce16e9d7cca5b9bb9254632508f1671187b72d917c7346"
     ],
     "masses": {
-      "H": 8.169588109069963,
+      "H": 6.393868689912044,
       "J": 7.205548660404768,
-      "K": 13.396219708684468,
+      "K": 30.617090499717044,
       "Q": 9.882413194372539,
-      "V": 15.615671010950539
+      "V": 34.7408407201619
     },
     "scope": "proposal weights for same B5 backend; Q readout, unpriced KG, cost-aware KG and predictive entropy; actual causal comparisons not prior score transfer",
     "updates": [
@@ -25328,6 +25329,23 @@
           "K": -0.004344101958624147,
           "Q": 0.08111354772335709,
           "V": 0.18063194966335577
+        }
+      },
+      {
+        "evidence": "114:arena:211a24fd34e12b80afce16e9d7cca5b9bb9254632508f1671187b72d917c7346",
+        "families": 24,
+        "prior": {
+          "H": 8.169588109069963,
+          "J": 7.205548660404768,
+          "K": 13.396219708684468,
+          "Q": 9.882413194372539,
+          "V": 15.615671010950539
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "H": -0.03267719714425456,
+          "K": 0.11021144136624357,
+          "V": 0.10661879984738815
         }
       }
     ]
@@ -25542,6 +25560,22 @@
       "note": "Run actual six paired development contrasts, credit current policy evidence",
       "prior_sha": "bed77ef4c6bd999f873b0db518e029a9d75805bf79fe5781268f91cfc805020c",
       "stage": "C06"
+    },
+    {
+      "evidence_ids": [
+        "114:dev:306735f51eed128c2ec4d18c2f7d7cc47f26893898954ab7f1cd7def83665bba",
+        "114:arena:211a24fd34e12b80afce16e9d7cca5b9bb9254632508f1671187b72d917c7346"
+      ],
+      "masses": {
+        "H": 6.393868689912044,
+        "J": 7.205548660404768,
+        "K": 30.617090499717044,
+        "Q": 9.882413194372539,
+        "V": 34.7408407201619
+      },
+      "note": "Execute prospective native budget panel and update policy evidence",
+      "prior_sha": "464c3f9250fc3c9056d4a1d801ed1b8d670de4fa6add9fc8580b0250354e1cbc",
+      "stage": "C07"
     }
   ]
 }
