@@ -15,7 +15,9 @@ impl Policy {
             return None;
         }
         Some(Self {
-            kind: if f & (1 << 31) != 0 {
+            kind: if f & (1 << 31) != 0 && f & (1 << 30) != 0 {
+                32 + ((f >> 25) & 7)
+            } else if f & (1 << 31) != 0 {
                 16 + 8 * u32::from(f & (1 << 28) != 0) + ((f >> 25) & 7)
             } else if f & (1 << 30) != 0 {
                 if f & (1 << 26) != 0 {
@@ -150,6 +152,57 @@ pub struct Branch {
     pub elapsed_ns: u64,
 }
 #[derive(Debug, Serialize)]
+pub struct Check124 {
+    pub index: usize,
+    pub before: u32,
+    pub work: [u32; 2],
+    pub possible: u8,
+    pub suffix: Option<usize>,
+    pub suffix_possible: u8,
+    pub reason: u8,
+    pub stop_suffix: bool,
+}
+const VALUES124: [Option<f64>; 4] = [None, Some(-1.), Some(0.), Some(1.)];
+// Enumerate a conservative superset, including the baseline early win.
+// A return of 2 is decision irrelevance, not proof-result equivalence.
+fn redundant124(arms: &mut [Arm], i: usize, vs: u8, j: Option<usize>, ws: u8) -> u8 {
+    if vs == 1 {
+        return 1;
+    }
+    assert!(arms[i].exact.is_none() && j.is_none_or(|k| arms[k].exact.is_none()));
+    for (b, w) in VALUES124.into_iter().enumerate() {
+        if ws & (1 << b) == 0 {
+            continue;
+        }
+        if let Some(k) = j {
+            arms[k].exact = w;
+        }
+        let omit = crate::mcts::causal115::recommend(arms, false);
+        for (a, v) in VALUES124.into_iter().enumerate() {
+            if vs & (1 << a) == 0 {
+                continue;
+            }
+            arms[i].exact = v;
+            if let Some(k) = j {
+                arms[k].exact = if v == Some(1.) { None } else { w };
+            }
+            let r = crate::mcts::causal115::recommend(arms, false);
+            if r != omit {
+                arms[i].exact = None;
+                if let Some(k) = j {
+                    arms[k].exact = None;
+                }
+                return 0;
+            }
+        }
+        arms[i].exact = None;
+        if let Some(k) = j {
+            arms[k].exact = None;
+        }
+    }
+    2
+}
+#[derive(Debug, Serialize)]
 pub struct Decision {
     pub base: adaptive116::Decision,
     pub available: [bool; 4],
@@ -165,6 +218,8 @@ pub struct Decision {
     pub choice123: Option<u32>,
     pub bin123: Option<usize>,
     pub second123: Option<Second123>,
+    pub checks124: Vec<Check124>,
+    pub guard_ns124: u64,
 }
 pub fn decide(
     arms: &[Arm],
@@ -203,7 +258,7 @@ pub fn decide(
     } else {
         None
     };
-    let bin123 = if policy.kind >= 24 {
+    let bin123 = if (24..=29).contains(&policy.kind) {
         Some(2 * usize::from(base.features[4] > 0.) + usize::from(base.features[3] > 0.125))
     } else {
         None
@@ -291,7 +346,7 @@ pub fn decide(
                 0
             }
         }
-        3..=15 => {
+        3..=15 | 32..=34 => {
             if available[3] {
                 3
             } else {
@@ -314,6 +369,8 @@ pub fn decide(
         choice123,
         bin123,
         second123: None,
+        checks124: Vec::new(),
+        guard_ns124: 0,
         polarity118: if policy.kind >= 4 {
             Some(policy.kind)
         } else {
@@ -324,6 +381,10 @@ pub fn decide(
 impl Decision {
     pub fn prove(&mut self, a: u64, b: u64, moves: &[usize]) {
         assert_eq!(self.action, 3);
+        if let Some(k) = self.polarity118.filter(|k| (32..=34).contains(k)) {
+            self.prove124(a, b, moves, k);
+            return;
+        }
         if let Some(k) = self.polarity118.filter(|k| (24..=27).contains(k)) {
             self.prove123(a, b, moves, k);
             return;
@@ -451,6 +512,122 @@ impl Decision {
         });
         if action == 2 {
             self.buy122(a, b, moves, other.expect("switch available"), -g, false, 1);
+        }
+    }
+    fn prove124(&mut self, a: u64, b: u64, moves: &[usize], kind: u32) {
+        let mut arms: Vec<Arm> = self
+            .base
+            .arms
+            .iter()
+            .map(|x| Arm {
+                n: x.n,
+                w: x.w,
+                exact: x.exact,
+                prior: x.prior,
+            })
+            .collect();
+        let draw = (a | b).count_ones() + 4 >= 49;
+        let mut ordinal = 0usize;
+        for (j, &i) in self.candidates.iter().enumerate() {
+            if arms.iter().any(|x| x.exact == Some(1.)) {
+                break;
+            }
+            let m = moves[i];
+            assert_eq!((a | b) & (1 << m), 0);
+            let start = std::time::Instant::now();
+            let mut t = proof111::Frontier119::new(b, a | (1 << m), 3);
+            let mut slices = Vec::new();
+            let mut stop_suffix = false;
+            let g = if j == 0 { 1 } else { -1 };
+            for quantum in [16u32, 48] {
+                let before = t.work.queries;
+                let wb = t.pair120();
+                let need = wb[usize::from(g == -1)];
+                if need == 0 || need >= proof111::INF120 {
+                    break;
+                }
+                if before > 0 && kind >= 33 {
+                    let tick = std::time::Instant::now();
+                    let possible = t.possible124(64 - before);
+                    let suffix = self.candidates.get(j + 1).copied();
+                    let suffix_possible = if suffix.is_some() {
+                        1 | 2 | 8 | if draw { 4 } else { 0 }
+                    } else {
+                        1
+                    };
+                    let reason = if possible == 1 {
+                        1
+                    } else if kind == 34 {
+                        redundant124(&mut arms, i, possible, suffix, suffix_possible)
+                    } else {
+                        0
+                    };
+                    // If the omitted branch might end in a win, redundancy
+                    // implies all suffix completions (including NONE) give the
+                    // same move. Omit the suffix too, avoiding extra work.
+                    stop_suffix = reason == 2 && possible & 8 != 0 && suffix.is_some();
+                    self.checks124.push(Check124 {
+                        index: i,
+                        before,
+                        work: wb,
+                        possible,
+                        suffix,
+                        suffix_possible,
+                        reason,
+                        stop_suffix,
+                    });
+                    self.guard_ns124 = self
+                        .guard_ns124
+                        .saturating_add(tick.elapsed().as_nanos().min(u64::MAX as u128) as u64);
+                    if reason != 0 {
+                        break;
+                    }
+                }
+                let paid = t.run124(g, quantum);
+                assert!(paid > 0);
+                let bounds = t.root_bounds();
+                let wa = t.pair120();
+                slices.push(Slice119 {
+                    ordinal,
+                    goal: g,
+                    budget: quantum,
+                    before,
+                    paid,
+                    interval: bounds,
+                    work_before120: Some(wb),
+                    work_after120: Some(wa),
+                    score120: None,
+                    prob121: None,
+                    cost121: None,
+                });
+                ordinal += 1;
+                if bounds[0] == bounds[1] {
+                    break;
+                }
+            }
+            let bounds = t.root_bounds();
+            let value = if bounds[0] == bounds[1] {
+                Some(bounds[0])
+            } else {
+                None
+            };
+            if let Some(v) = value {
+                arms[i].exact = Some(v as f64);
+            }
+            self.proofs.push(Branch {
+                index: i,
+                move_idx: m,
+                value,
+                goal118: None,
+                interval119: Some(bounds),
+                slices119: slices,
+                trace120: t.trace120(),
+                work: t.work,
+                elapsed_ns: start.elapsed().as_nanos().min(u64::MAX as u128) as u64,
+            });
+            if stop_suffix {
+                break;
+            }
         }
     }
     // Fixed intervention recipes. No learned model observes alternative outcomes.
@@ -903,6 +1080,31 @@ impl Decision {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn preservation124_early_win_and_ties() {
+        let mut a = [
+            Arm {
+                n: 12,
+                w: 0.,
+                exact: None,
+                prior: 0.,
+            },
+            Arm {
+                n: 4,
+                w: 0.,
+                exact: None,
+                prior: 0.,
+            },
+        ];
+        assert_eq!(redundant124(&mut a, 0, 1 | 8, Some(1), 1 | 2), 2);
+        assert_eq!(redundant124(&mut a, 0, 1 | 2, Some(1), 1 | 8), 0);
+        assert_eq!(redundant124(&mut a, 1, 1 | 2, None, 1), 2);
+        assert!(a.iter().all(|x| x.exact.is_none()));
+        a[0].n = 4;
+        assert_eq!(redundant124(&mut a, 1, 1 | 2, None, 1), 0);
+        assert_eq!(redundant124(&mut a, 0, 1 | 8, None, 1), 0);
+        assert!(a.iter().all(|x| x.exact.is_none()));
+    }
     #[test]
     fn dynamic123_state_and_mask() {
         assert_eq!(second_bin123([-1, 1], 9), 0);
