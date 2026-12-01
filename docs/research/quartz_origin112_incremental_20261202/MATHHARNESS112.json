@@ -23418,7 +23418,8 @@
   ],
   "seq112_proposal": {
     "evidence_ids": [
-      "112:dev:51df63e917caa46cf8ab225421adf7c54843d7c7c8c189d4080847ff5e79c9d1"
+      "112:dev:51df63e917caa46cf8ab225421adf7c54843d7c7c8c189d4080847ff5e79c9d1",
+      "112:arena:59d19a7094012f7036e16956f4b69c41201e84d21f04f910f61c802b8138578a"
     ],
     "masses": {
       "D5": 4.865043165998446,
@@ -23426,7 +23427,7 @@
       "F3": 9.672158979498674,
       "F5": 3.6792369279728874,
       "M5": 1.556229596070973,
-      "R5": 1.5355330367130853
+      "R5": 0.8777955965127165
     },
     "p2_ledger_sha": "e43dfe8f0108b6de154ea8396e6af8f9f5bd852f539f4aad7c68bc8d4d349467",
     "scope": "conditional proposal scores, not probabilities; exact-kernel, horizon and reuse distinct",
@@ -23447,6 +23448,22 @@
           "D5": 0.04656170236875603,
           "E5": 0.12688541239433446,
           "R5": -0.12207553801952285
+        }
+      },
+      {
+        "evidence": "112:arena:59d19a7094012f7036e16956f4b69c41201e84d21f04f910f61c802b8138578a",
+        "families": 20,
+        "prior": {
+          "D5": 4.865043165998446,
+          "E5": 5.604788101233013,
+          "F3": 9.672158979498674,
+          "F5": 3.6792369279728874,
+          "M5": 1.556229596070973,
+          "R5": 1.5355330367130853
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "R5": -0.07829067318693297
         }
       }
     ]
@@ -23677,6 +23694,23 @@
       "note": "Execute native paired development panel and evidence-weight update",
       "prior_sha": "5796410b7f8fc4cea6dfef2522bb5f3795b4c5b93da5ffff767dbc73944827c0",
       "stage": "C06"
+    },
+    {
+      "evidence_ids": [
+        "112:dev:51df63e917caa46cf8ab225421adf7c54843d7c7c8c189d4080847ff5e79c9d1",
+        "112:arena:59d19a7094012f7036e16956f4b69c41201e84d21f04f910f61c802b8138578a"
+      ],
+      "masses": {
+        "D5": 4.865043165998446,
+        "E5": 5.604788101233013,
+        "F3": 9.672158979498674,
+        "F5": 3.6792369279728874,
+        "M5": 1.556229596070973,
+        "R5": 0.8777955965127165
+      },
+      "note": "Complete independent native arena and freeze bounded evaluator pilot",
+      "prior_sha": "c8297e7b288f6f066d9483462f23ef93bcaf801a56942c620eac97f4b47f34bc",
+      "stage": "C07"
     }
   ]
 }
