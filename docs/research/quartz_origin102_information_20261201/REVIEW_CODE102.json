@@ -1,0 +1,283 @@
+{
+  "all_game_freezes_preserved": true,
+  "claims_checked": {
+    "decision_mode": {
+      "information_nats": 6.464636615203951e-07,
+      "resolved_fraction": 1.2929264872106192e-06,
+      "scope": "Frozen exchange-symmetric Gaussian covariance only"
+    },
+    "generic": {
+      "per_lane_saved": {
+        "chess": 61,
+        "go5": 32,
+        "go9": 152,
+        "hex7_mohex": 45,
+        "hex7_rollout": 47,
+        "hex_mohex": 13,
+        "hex_rollout": 16
+      },
+      "physical_calls_saved": 366,
+      "seq_full_equal_histories": 112
+    },
+    "primary_NN": {
+      "additive_interval95": [
+        -0.029613794018015473,
+        -0.012608862088368686
+      ],
+      "fixed_add_minus_cal_prior": -0.02083333333333333,
+      "fixed_full_minus_cal_prior": -0.02033333333333334,
+      "fixed_full_minus_fixed_add": 0.0004999999999999894,
+      "interaction_interval95": [
+        -0.0011771468076925452,
+        0.002311323074470121
+      ],
+      "interval95": [
+        -0.028717054978766695,
+        -0.01241611791155825
+      ],
+      "kg_full_minus_cal_prior": 0.0
+    },
+    "rapfi": {
+      "delta_utility": 0.00275,
+      "interval95": [
+        0.0013024385743306503,
+        0.00453763763616166
+      ],
+      "physical_calls_saved": 44,
+      "seq_full_equal_histories": 32
+    },
+    "rapfi_original_frozen_audit_terminal_replay": true,
+    "reviewer_additional_terminal_replay_games": 1440,
+    "statistically_reconstructed_games": 1584
+  },
+  "findings": [
+    {
+      "category": "execution packaging",
+      "corrected_output_sha256": "cfd76dd7ecfb00ea6cefceae4ba996e4d1ab8e924563417c47e737d52433db95",
+      "corrected_run_exit_code": 0,
+      "corrected_source_sha256": "a167433120adb872c93eddcf0489c2ea9e317324f58c2d07d9a95af42e63db95",
+      "defect": "NNLOCK102.json did not exist; actual artifact NN_LOCK102.json.",
+      "id": "102-TIMING-LOCK-NAME",
+      "initial_relevance": "BLOCK_NOW",
+      "object": "timing102.py run lock lookup",
+      "red": {
+        "corrected_manifest": "0c2666602ba8e21f55664227e54206eb0737d41b41f09e89571a47072644f62c",
+        "evaluator_calls": 0,
+        "exit_code": 1,
+        "log_sha256": "40e0c498483e0e077eaf45fa5cdfe3ecc5297f5006d359d7f6f42ff36975f0c8",
+        "reason": "Original entrypoint checks nonexistent NNLOCK102.json and fails before evaluator setup or measurement"
+      },
+      "red_receipt_sha256": "28cfa0bc8ae28d224f5e97a75214a81f05b0b3cfd736a2201c6af0d8de235c94",
+      "repair": "Separate timing_run102.py and timing execution manifest preserve original source, plan and game freeze; explicit lock paths.",
+      "result_validity": "Unaffected game and statistical results; corrected timing verified.",
+      "status": "CLOSED",
+      "unchanged_helper_functions": 7
+    }
+  ],
+  "freeze_bindings_checked": {
+    "MULTI": 49,
+    "NN": 190,
+    "RAPFI": 118
+  },
+  "head": "4ab737947690e81af3b9c4cc7bd1a8cb4b5a96a0",
+  "independent_checks": [
+    {
+      "calls": 133867,
+      "exit_code": 0,
+      "games": 144,
+      "moves": 2262,
+      "name": "Rapfi raw family reconstruction and common-weight bootstrap",
+      "pid": 3515823,
+      "statistical_agreement_absolute": 1e-12
+    },
+    {
+      "calls": 40579,
+      "exit_code": 0,
+      "games": 936,
+      "moves": 5182,
+      "name": "NN exact game set, independent coordinate terminal replay and bootstrap",
+      "pid": 3519872,
+      "primary_families": 20,
+      "statistical_agreement_absolute": 1e-12,
+      "structural_families": 4
+    },
+    {
+      "calls": 263027,
+      "censored": 0,
+      "exit_code": 0,
+      "games": 504,
+      "moves": 8652,
+      "name": "Generic exact game set, OpenSpiel replay and per-family bootstrap",
+      "pid": 3601430,
+      "statistical_agreement_absolute": 1e-12,
+      "terminal": 504
+    },
+    {
+      "bank_total": 16384,
+      "exit_code": 0,
+      "name": "Raw mass formula, C06 Git origin and evidence dedup",
+      "pid": 3604590,
+      "unchanged_raw_masses": 11,
+      "updated_raw_masses": 4
+    },
+    {
+      "NN_families": 24,
+      "NN_measured": 504,
+      "NN_raw": 672,
+      "NN_repeat_signature_groups": 168,
+      "exit_code": 0,
+      "external_measured": 144,
+      "name": "Serial cost rows, component accounting and identity reconciliation",
+      "pid": 3611001
+    },
+    {
+      "exit_code": 0,
+      "name": "Cost-only ledger, original freezes, AST and integration log identities",
+      "pid": 3617081
+    }
+  ],
+  "independent_evaluator_calls": 0,
+  "independent_fresh_games": 0,
+  "input_stage": "C08",
+  "inputs": {
+    "BINARY102.json": "d262db8a69791d80fb22ed2d130c611eff81f56ca60af9aa33a164f161495b0b",
+    "COST_LEDGER102.json": "cd2b1e3667ea0b4fc15fd267f0218162380a7bd666f435cf9b7fbc2ec026f86e",
+    "DECISION_MODES102.json": "21eca91a2ed46e5baac337a3c5947a2dcaf08b749a16aad0ae50f79690742823",
+    "DECISION_MODES102.md": "309133202adf5c0e0458826444991bcf696489eb10be18de684bd3beb5abf8df",
+    "EXTERNAL_TIMING102.json": "3c8f7be2f8946c6e6355dd649d8af69a24658e9e61f0110672e9213851278620",
+    "EXTERNAL_TIMING_FREEZE102.json": "da61dc90274c915c62a1f6135eceb020888ae48c888b91e02729f9b27d69a4e5",
+    "INTEGRATION102.json": "eee54b97c93e06abf2626a964b8c821a051e0f71fbd65caee85fc30f2219d29c",
+    "MULTIAUDIT102.json": "945cb0c287088caa345f16be11056e3624164aa6b7fdb9b16bd221f1db7bcbf6",
+    "MULTIFREEZE102.json": "3b0fe7d58e4b34bccc266f3ee2ac7aaf072c52d54b66eb2bec05b9d09c66e902",
+    "MULTILOCK102.json": "7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56",
+    "MULTIPLAN102.json": "be21c76fd33cd5e0a8a264cd65a7d2519b6422cc4d88a4a7a2b5d4891b45d5d1",
+    "NN_ANALYSIS102.json": "9d764a5c4cf26c9b86eb4c4a4edf923ab2a448bab0597a6ae42d190929a81379",
+    "NN_FREEZE102.json": "5e97db3ef6d598afb45382917128fb3ed0fea88db3d37b279c5f8c952c0c2164",
+    "NN_LOCK102.json": "6142a56e7ffe4bd07d396c470f8e4c3d88f0f6f360e5beaf952089bf968d66d3",
+    "NN_PLAN102.json": "8de41237c3d841cc664d63955d12cb79af68669c7dc516221e3ad4ba67629cea",
+    "PAIR_FIT102.json": "2dd882e2d9384b1d6f35035d6e80b97cd79c93303fbe8a38af10ed3179d194b5",
+    "PAIR_MODEL102.json": "1e213d3fbee8ae37303c29fbabbc8bdb76b13990a748420e0f520772530dec18",
+    "PAIR_VERIFY102.json": "67c2e141014c548d6ad5377c6efcffb5b025cf81bf46b3ded73fc19dac458413",
+    "RAPFIAUDIT102.json": "10833f6c59dc0645957f251b34ed52907c32ef139c0f823c2a03533eda0423ca",
+    "RAPFIFREEZE102.json": "6332982bbf9aae782d0cb2b91c0d8852a4a021773c56ce5cb0cc41d6d4e219be",
+    "RAPFILOCK102.json": "e6db35682b0211a25f10e8fdf4e552c5318cda5bb8d4684468435e8c6ef24ce7",
+    "RAPFIPLAN102.json": "6a1288e11c477da17238275643d6c0fbe1e0c8a9e1bf15c1e3088bd11a191d56",
+    "REVIEW_CODE102.md": "6da182dc8fe6dbaf015b491e7776f552697d7b7166020fd936b40ee927337ffe",
+    "SOURCE_PATHS102.json": "5e491b311ba5096a79beff75194ca831487711f81b440397d716a981e37129da",
+    "TIMING102.json": "cfd76dd7ecfb00ea6cefceae4ba996e4d1ab8e924563417c47e737d52433db95",
+    "TIMING_EXECUTION102.json": "0c2666602ba8e21f55664227e54206eb0737d41b41f09e89571a47072644f62c",
+    "TIMING_PLAN102.json": "4aa344b8335f01d394a02bfa03bc020bae999aabdab8b37390c589f3e5a89e2e",
+    "WEIGHT_UPDATE102.json": "c587bd0943d51b82dc9f7c334745e3d98b274a45be2ca956333037d5be019d8b",
+    "WEIGHT_UPDATE_PLAN102.md": "6160500585bdcadf95d255ab63a5ba8727a5e8770e20de15832604f8766d8a2d",
+    "audit_multi102.py": "5ae8494af2dadd6c265ebafc319799e8a968fdf859cc3772cbf968e6d19d8307",
+    "audit_nn102.py": "e24afd934c519a00a4365911a2381567147aeca89dcc0fc5e3afd28c7894d4c1",
+    "multi102.py": "c3530d8774264d035096903b53267847cfe57520259b1b091f0018d561b0780c",
+    "native102.py": "e075b0e5ef6a43a2d62d759db521c6c9d2eda7d68fb3493efa9579ecdd050d79",
+    "nn_arena102.py": "5ce83454eb5dd3eca0b30a4d4e0774a17d7b9c32149feefc82aa8a6faa6c0d54",
+    "pair102.py": "cf880e2827a80e9fd93cf199c127e13672b81b507adc9edd6693caa3b7f1ee6e",
+    "rapfi102.py": "7804d6cc91e96ac60047c24d03fff363f32dfc3f48285311a7c65713de0ec434",
+    "timing102.py": "e7ae53141b684bf8e3610c597b56eed9dcfdaba600a772b38aa7faf4514d22de",
+    "timing_run102.py": "a167433120adb872c93eddcf0489c2ea9e317324f58c2d07d9a95af42e63db95",
+    "verify_external102.py": "772b7a6b7884ec6a4e7baccdade12b2aa297f1ef9c5e78eb5ee1abd7b3130250",
+    "weights102.py": "ccd04812efd86d33d5354967cc4331f051e9e99e76373e0a264c14060c9d52ff"
+  },
+  "integration": {
+    "binary_source": "d262db8a69791d80fb22ed2d130c611eff81f56ca60af9aa33a164f161495b0b",
+    "checks": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j1",
+          "--bin",
+          "mcts_demo",
+          "--",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/INTEGRATION_mcts_demo102.log",
+        "log_sha256": "91ec1b2f093aa667b151e7da9b99cecbd621711d3a3ea28c8eddaa04fdccac95",
+        "seconds": 4.1949708461761475,
+        "test_summary": [
+          "test result: ok. 690 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 3.71s"
+        ]
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j1",
+          "--bin",
+          "quartz_multigame_decomp",
+          "--",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "log": "/home/cosmosapjw/quantum/research/quartz_origin102_information_run_20261201/INTEGRATION_quartz_multigame_decomp102.log",
+        "log_sha256": "439ec7aff92c9e9d1c71205042ba66f42d2783e350d9ecb2a2c067b9dc505838",
+        "seconds": 0.8807017803192139,
+        "test_summary": [
+          "test result: ok. 555 passed; 0 failed; 16 ignored; 0 measured; 0 filtered out; finished in 0.76s"
+        ]
+      }
+    ],
+    "scope": "Two affected native binaries, full Rust tests. Whole-repo Ruff gate not asserted.",
+    "source": "bd214e3911ed86ed69e3f100245295b7d6e1a52493d0648aaa7c177fb4695f6b",
+    "status": "implementation-verified-scoped"
+  },
+  "limits": [
+    "Working predictive Gaussian; historical continuation targets differ from the repeated controller policy.",
+    "Twenty primary NN families, sixteen Rapfi families, eight per generic lane. Checkpoints and roles are within-family repeats.",
+    "IIT Phi, biological FEP, P2/A1 and universal strength or latency claims are not admitted.",
+    "Timing covers fixed historical roots; NN timing has checkpoints41/101 only. CPU signs vary by external route.",
+    "Whole-repository Ruff/CI is not claimed green."
+  ],
+  "production_sources": {
+    "src/bin/quartz_multigame_decomp.rs": "8ceea64fd413662186b958f09cb38f0b6da40302ccf77b44eac2ccbc1deb78ca",
+    "src/mcts/four_axis.rs": "e0e05a81ef52df59179daa8dd4ec73fb0af1c7d3a2f5821312e14304e848f6b1",
+    "src/mcts_server/info102.rs": "f5c6dbfe4cf8d020a7fc268bce9d0b7d6dd5d3c4727f894dfd0da785982490d6",
+    "src/mcts_server/k47_nn.rs": "727ad28cc78de367a9bb555e293fc543fcdf6cfa76244e2ee0cba5fd62656fe8",
+    "src/mcts_server/rapfi_k36.rs": "c58fbc4ae8ccd1039c74b026adc34eabe2481af66bd76195218034a532a939bc"
+  },
+  "remaining_blocking_findings": [],
+  "reviewer": "/root/review102",
+  "schema": "quartz-origin102-independent-review-v1",
+  "scope": "One fresh independent review of changed code, frozen data, statistics, weights and cost receipts. No recursive review.",
+  "stage_reviewed": "C09",
+  "status": "pass_scoped_with_closed_finding",
+  "transition": "Proceed to parent-owned C09 publication/backup and C10 closeout; no additional review gate.",
+  "weights": {
+    "cost_changes_bank": false,
+    "cost_changes_raw_masses": false,
+    "cost_id": "102:cost:4e940d3c7b57143cb26e9540051d1c33adf34bb383ee7dbf4a351eca7dbf345f",
+    "cost_strength_observations": 0,
+    "evidence_occurrences_each": 1,
+    "fresh_sources": [
+      "102:fresh_nn:6142a56e7ffe4bd07d396c470f8e4c3d88f0f6f360e5beaf952089bf968d66d3",
+      "102:fresh_rapfi:e6db35682b0211a25f10e8fdf4e552c5318cda5bb8d4684468435e8c6ef24ce7",
+      "102:fresh_multi:7085b8f89dac4d4732160d307e8f9681d3fca56b2918214b61ad80ce66d01a56"
+    ],
+    "model_unchanged": "1e213d3fbee8ae37303c29fbabbc8bdb76b13990a748420e0f520772530dec18",
+    "new_bank": {
+      "ALL": 908,
+      "CORE": 850,
+      "DIAG_LCB": 676,
+      "ENTROPIC": 1417,
+      "FISH": 1708,
+      "GUARD_REUSE": 891,
+      "HURDLE": 1158,
+      "INFO_PAIR": 859,
+      "INTERACTION": 1810,
+      "MEAN": 1351,
+      "NET_LCB": 840,
+      "PAID_ALL": 1156,
+      "PREDCODING": 734,
+      "SEQ_CERT": 907,
+      "SHORT": 1119
+    }
+  }
+}
