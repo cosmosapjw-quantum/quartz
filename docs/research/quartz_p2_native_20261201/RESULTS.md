@@ -293,14 +293,17 @@ NN evaluations (39%).
 ## 7. Mutation M1: decided-leaf certificates inside the tree
 
 Development split, 636 games per row; both arms of every row ran on the M1
-build (`6d79ea3d`, `CARGO_TARGET_DIR=target_m1`, SHA-256 in
-`evidence/m1/BINARY.txt`).
+build (`6d79ea3d`, `CARGO_TARGET_DIR=target_m1`, SHA-256 `e2a60993...` in
+`evidence/m1/BINARY.txt`, which also records the checkout head at queue
+start, `19215736`, whose Rust sources are identical).  The meta unit tests
+pass on this tree (9 of 9, `evidence/logs/test_meta_m1_first.log`).
 
 | X vs Y (dev, M1 build) | games | score X [95% CI] | lb95 | Elo [95% CI] | NN evals/move X / Y | ratio [95% CI] | ub95 | CPU ms/move X / Y | restarts |
 |---|---|---|---|---|---|---|---|---|---|
 | A1@64 vs A1@64 (control) | 636 | 0.495 [0.459, 0.533] | 0.464 | -3 [-28, +23] | 64.5 / 64.4 | 1.001 [0.994, 1.009] | 1.008 | 165 / 165 | 1 |
 | I@64 vs A1@64 | 636 | 0.981 [0.970, 0.991] | 0.973 | +686 [+605, +808] | 48.7 / 67.5 | 0.722 [0.713, 0.730] | 0.728 | 141 / 181 | 2 |
-M1_ROWS
+| C3LI@64 vs A1@64 | 636 | 0.987 [0.978, 0.995] | 0.980 | +758 [+659, +930] | 44.2 / 67.5 | 0.654 [0.646, 0.663] | 0.662 | 121 / 179 | 1 |
+M1_ROWS2
 
 * Decided-leaf certificates alone (`I@64`, no root certificate) lift A1
   from 0.5 to 0.981 [0.970, 0.991] against unmodified A1 (+686 Elo) and
@@ -322,7 +325,7 @@ All on the development split, 636 games per row, against `A1@64`.
 | FIX@64 | 636 | 0.502 [0.467, 0.538] | 0.472 | 0.957 [0.950, 0.964] | 0.963 | 4 |
 | KLS@64, first attempt (min_total 200, never halts) | 636 | 0.469 [0.432, 0.503] | 0.439 | 0.963 [0.956, 0.969] | 0.968 | 0 |
 | KLS@64, re-run (min_total 20) | 636 | 0.517 [0.476, 0.557] | 0.484 | 0.955 [0.947, 0.962] | 0.962 | 0 |
-KGS_ROW
+| KGS@64, re-run (min_total 20) | 636 | 0.505 [0.467, 0.541] | 0.472 | 0.956 [0.948, 0.963] | 0.962 | 0 |
 
 * Runner symmetry: `A1@64` vs `A1@64` (same binary, same configuration on
   both sides) scores 0.495 [0.459, 0.533], so the runner has no detectable X/Y
@@ -348,7 +351,10 @@ KGS_ROW
   (`min_total = 20` confirmed in the attachment log for every search),
   still ended all 4,527 of its decisions at the cap and plays at A1's level
   (0.517) at FIX's cost (0.955): with NN7 values its confidence bounds never
-  separate within 64 visits.  KGS_READING  Neither policy can see that a
+  separate within 64 visits.  The KG stop halted 9 of 4,437 decisions early
+  (earliest at 28 visits) and otherwise behaves like FIX (0.505 at 0.956);
+  its cost term is measured wall time per iteration, so its rare halts also
+  depend on machine load.  Neither policy can see that a
   position is tactically settled, so neither reaches the headroom that the
   certificates use.
 
@@ -493,7 +499,7 @@ earlier non-inferiority claim is not supported; the compute reduction is.
 | 9 | Halving A1's budget is non-inferior on the pooled NN7 bank (hypothesis J), through opposite per-checkpoint effects | Empirically supported (dev and confirm S2: 0.479, lb95 0.455, ratio 0.539); refuted with EXIT1 (0.430) | sections 4, 6, 9 |
 | 10 | On NN7, more search can lower strength (C3L@32 beats C3L@64) | Empirically supported (dev); mechanism Unresolved | section 5 |
 | 11 | Decided-leaf certificates inside the tree (M1) | M1_STATUS | section 7 |
-| 12 | Pre-existing halt-only metareasoning (KL-LUCB, KG) cannot exploit this headroom | EXT_STATUS | section 8 |
+| 12 | The engine's pre-existing halt-only metareasoning (KL-LUCB, KG stops), sized for a 64-visit cap, almost never halts on NN7 (0 of 4,527 and 9 of 4,437 decisions) and plays like a fixed cap | Empirically supported (dev) | section 8 |
 | 13 | With a tactically literate evaluator (EXIT1) the strength gain disappears (0.490) and about 31% of the NN saving remains at non-inferior strength, while halving A1's budget loses (0.430) | Empirically supported (exploratory, one evaluator); the 30% bound is not met (ub95 0.701) | section 9 |
 | 14 | Computation economy holds in CPU time (certificate cost << one NN evaluation) | Empirically supported | section 10 |
 | 15 | GPU batching efficiency of the controller | Blocked (no usable GPU) | AUDIT.md section 4 |

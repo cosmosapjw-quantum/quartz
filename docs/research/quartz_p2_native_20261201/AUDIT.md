@@ -174,3 +174,12 @@ stop council at unknown quality; it does not support non-inferiority, and it
 was not a P2 test (different anchor).  This agrees with the later withdrawal
 in the Origin claim ledger.  Status: Refuted as a non-inferiority claim;
 compute reduction Empirically supported on 16 openings.
+
+## 7. Runtime defects found during the rebuild
+
+| Defect | Effect | Status |
+|---|---|---|
+| `NNSearchClient` (via `quartz/qipc.py::launch_rust_server`) opens the server's stderr as a pipe and never reads it | any per-search stderr output eventually blocks the server in `pipe_write`; observed with the KG hook policy (servers blocked after one block of games); the client's 120 s stall timeout then restarts the server | worked around in the P2 comparator wrappers (stderr to a log); the client is unchanged |
+| `QUARTZ_SEARCH_POLICY` hook sizes the halt-only policy from the halt mode (`u32::MAX` under `halt_mode=fixed`, 200 otherwise), not from the request's iteration cap | `min_total = 200`: the KL-LUCB and KG stops cannot halt in a search shorter than 200 visits | `QUARTZ_KL_MIN_TOTAL` added (`fda4adf3`), `QUARTZ_KG_MIN_TOTAL` existed; the hook still does not see the request cap |
+| Rare search stall (120 s timeout, server restart) on the ordinary A1 path | about one censored search per 600 games; recovered by the client retry, no game lost | recorded per move (`server_restart`); cause not isolated |
+| `search_nn` carries no move history (item 8 of section 3) | root encoding differs from training encoding | documented; EXIT1 was trained on the engine's root encoding |
