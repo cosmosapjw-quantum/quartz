@@ -1,0 +1,257 @@
+{
+  "lanes": {
+    "go9": {
+      "best_local": {
+        "mean": 1.07875,
+        "mse": 9.99051105371901,
+        "negative": 3,
+        "payoff": 0.375,
+        "positive": 5,
+        "skips": 8
+      },
+      "best_oof": null,
+      "config": null,
+      "counts": {
+        "changed": 5,
+        "complete": 8,
+        "exposed": 8,
+        "families": 8,
+        "paired_calls": 168,
+        "paired_queries": 8,
+        "reused": 3,
+        "scan_calls": 194,
+        "scan_queries": 8,
+        "selected": 8,
+        "tail_moves": 681,
+        "tail_opponent_calls": 11163,
+        "tail_own_calls": 7780,
+        "tail_runs": 13
+      },
+      "fit_gate": false,
+      "fit_rows": 8,
+      "labels": {
+        "Y": 3.0,
+        "changed": 5,
+        "local": -26,
+        "n": 8,
+        "negative": 3,
+        "net": 8.63,
+        "oracle": 10.66,
+        "positive": 5,
+        "tail": -537
+      },
+      "nested": {
+        "mean": -0.24875,
+        "negative": 2,
+        "payoff": 0.0,
+        "positive": 0,
+        "skips": 2
+      },
+      "sensitivity": {},
+      "strata": {
+        "conditional": {
+          "Y": 1.0,
+          "changed": 3,
+          "complete": 4,
+          "exposed": 4,
+          "families": 4,
+          "local": -14,
+          "negative": 3,
+          "net": -2.0100000000000002,
+          "oracle": 0.02,
+          "positive": 1,
+          "selected": 4,
+          "tail": 315
+        },
+        "representative": {
+          "Y": 2.0,
+          "changed": 2,
+          "complete": 4,
+          "exposed": 4,
+          "families": 4,
+          "local": -12,
+          "negative": 0,
+          "net": 10.64,
+          "oracle": 10.64,
+          "positive": 4,
+          "selected": 4,
+          "tail": -852
+        }
+      }
+    },
+    "hex7_mohex": {
+      "best_local": {
+        "mean": -0.21625,
+        "mse": 0.22959644444444446,
+        "negative": 2,
+        "payoff": 0.0,
+        "positive": 6,
+        "skips": 8
+      },
+      "best_oof": {
+        "mean": 0.01375,
+        "mse": 0.19633347107438015,
+        "negative": 0,
+        "payoff": 0.0,
+        "positive": 4,
+        "skips": 4
+      },
+      "config": {
+        "mode": "progress",
+        "risk": "diag",
+        "shrink": 8
+      },
+      "counts": {
+        "changed": 2,
+        "complete": 8,
+        "exposed": 8,
+        "families": 8,
+        "paired_calls": 176,
+        "paired_queries": 8,
+        "reused": 6,
+        "scan_calls": 199,
+        "scan_queries": 8,
+        "selected": 8,
+        "tail_moves": 113,
+        "tail_opponent_calls": 1783,
+        "tail_own_calls": 1274,
+        "tail_runs": 10
+      },
+      "fit_gate": true,
+      "fit_rows": 8,
+      "labels": {
+        "Y": 0.0,
+        "changed": 2,
+        "local": -23,
+        "n": 8,
+        "negative": 2,
+        "net": -1.73,
+        "oracle": 0.15,
+        "positive": 6,
+        "tail": 196
+      },
+      "nested": {
+        "mean": 0.01375,
+        "negative": 0,
+        "payoff": 0.0,
+        "positive": 4,
+        "skips": 4
+      },
+      "sensitivity": {
+        "0.005": 0.006875,
+        "0.01": 0.01375,
+        "0.02": 0.0275
+      },
+      "strata": {
+        "conditional": {
+          "Y": 0.0,
+          "changed": 0,
+          "complete": 4,
+          "exposed": 4,
+          "families": 4,
+          "local": -9,
+          "negative": 0,
+          "net": 0.09,
+          "oracle": 0.09,
+          "positive": 4,
+          "selected": 4,
+          "tail": 0
+        },
+        "representative": {
+          "Y": 0.0,
+          "changed": 2,
+          "complete": 4,
+          "exposed": 4,
+          "families": 4,
+          "local": -14,
+          "negative": 2,
+          "net": -1.82,
+          "oracle": 0.06,
+          "positive": 2,
+          "selected": 4,
+          "tail": 196
+        }
+      }
+    },
+    "rapfi": {
+      "best_local": {
+        "mean": -0.0033333333333333327,
+        "mse": 0.000553723865877712,
+        "negative": 1,
+        "payoff": 0.0,
+        "positive": 5,
+        "skips": 6
+      },
+      "best_oof": null,
+      "config": null,
+      "counts": {
+        "changed": 2,
+        "complete": 7,
+        "exposed": 6,
+        "families": 8,
+        "paired_calls": 356,
+        "paired_queries": 7,
+        "reused": 5,
+        "scan_calls": 400,
+        "scan_queries": 10,
+        "selected": 7,
+        "tail_moves": 286,
+        "tail_opponent_calls": 15614,
+        "tail_own_calls": 6949,
+        "tail_runs": 9
+      },
+      "fit_gate": false,
+      "fit_rows": 6,
+      "labels": {
+        "Y": 0,
+        "changed": 2,
+        "local": -21,
+        "n": 7,
+        "negative": 1,
+        "net": -0.019999999999999997,
+        "oracle": 0.034,
+        "positive": 5,
+        "tail": 31
+      },
+      "nested": {
+        "mean": -0.009,
+        "negative": 1,
+        "payoff": 0.0,
+        "positive": 0,
+        "skips": 1
+      },
+      "sensitivity": {},
+      "strata": {
+        "conditional": {
+          "Y": 0,
+          "changed": 1,
+          "complete": 3,
+          "exposed": 3,
+          "families": 4,
+          "local": -12,
+          "negative": 0,
+          "net": 0.022,
+          "oracle": 0.022,
+          "positive": 3,
+          "selected": 3,
+          "tail": 1
+        },
+        "representative": {
+          "Y": 0,
+          "changed": 1,
+          "complete": 4,
+          "exposed": 3,
+          "families": 4,
+          "local": -9,
+          "negative": 1,
+          "net": -0.041999999999999996,
+          "oracle": 0.012,
+          "positive": 2,
+          "selected": 4,
+          "tail": 30
+        }
+      }
+    }
+  },
+  "scope": "Complete fixed-tail paired development labels; nested family holdout; no independent arena strength. Conditional stratum enriched; do not pool into population rate."
+}

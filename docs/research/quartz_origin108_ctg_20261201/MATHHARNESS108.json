@@ -40,6 +40,1239 @@
     },
     "source": "e7b0ba90839d824e42a5093b648c478fba909a4714a1a2b9635c3b5e4012fe39"
   },
+  "ctg108_development": {
+    "go9": {
+      "aliases": {},
+      "evidence": "108:dev:go9:988aaaea20201601c65434403749121f047096a77d813a9100c4500f9325eae9",
+      "masses": {
+        "SEQ": 1.0,
+        "cell:ce:4": 2.5751560882000963,
+        "cell:ce:8": 0.7357588823428847,
+        "cell:diag:4": 0.9048374180359596,
+        "cell:diag:8": 0.9048374180359596,
+        "cell:lcb:8": 3.6193496721438385,
+        "cell:mean:4": 5.4290245082157575,
+        "global:ce:8": 0.36787944117144233,
+        "global:diag:4": 0.9048374180359596,
+        "global:diag:8": 0.9048374180359596,
+        "global:lcb:4": 1.8096748360719193,
+        "global:lcb:8": 1.8096748360719193,
+        "global:mean:4": 3.6193496721438385,
+        "global:mean:8": 0.9048374180359596,
+        "joint:ce:4": 1.4715177646857693,
+        "joint:ce:8": 1.103638323514327,
+        "joint:diag:4": 0.36787944117144233,
+        "joint:diag:8": 0.7357588823428847,
+        "joint:lcb:8": 1.103638323514327,
+        "joint:mean:4": 1.8393972058572117,
+        "joint:mean:8": 1.8393972058572117,
+        "progress:diag:8": 0.36787944117144233,
+        "progress:mean:4": 0.7357588823428847,
+        "progress:mean:8": 0.36787944117144233
+      },
+      "max_abs_log_step": 1,
+      "prior": {
+        "SEQ": 1.0,
+        "cell:ce:4": 7.0,
+        "cell:ce:8": 2.0,
+        "cell:diag:4": 1.0,
+        "cell:diag:8": 1.0,
+        "cell:lcb:8": 4.0,
+        "cell:mean:4": 6.0,
+        "global:ce:8": 1.0,
+        "global:diag:4": 1.0,
+        "global:diag:8": 1.0,
+        "global:lcb:4": 2.0,
+        "global:lcb:8": 2.0,
+        "global:mean:4": 4.0,
+        "global:mean:8": 1.0,
+        "joint:ce:4": 4.0,
+        "joint:ce:8": 3.0,
+        "joint:diag:4": 1.0,
+        "joint:diag:8": 2.0,
+        "joint:lcb:8": 3.0,
+        "joint:mean:4": 5.0,
+        "joint:mean:8": 5.0,
+        "progress:diag:8": 1.0,
+        "progress:mean:4": 2.0,
+        "progress:mean:8": 1.0
+      },
+      "probabilities": {
+        "SEQ": 0.02823040532497357,
+        "cell:ce:4": 0.0726977001449621,
+        "cell:ce:8": 0.020770771469989173,
+        "cell:diag:4": 0.025543927064357687,
+        "cell:diag:8": 0.025543927064357687,
+        "cell:lcb:8": 0.10217570825743075,
+        "cell:mean:4": 0.15326356238614613,
+        "global:ce:8": 0.010385385734994586,
+        "global:diag:4": 0.025543927064357687,
+        "global:diag:8": 0.025543927064357687,
+        "global:lcb:4": 0.051087854128715374,
+        "global:lcb:8": 0.051087854128715374,
+        "global:mean:4": 0.10217570825743075,
+        "global:mean:8": 0.025543927064357687,
+        "joint:ce:4": 0.041541542939978346,
+        "joint:ce:8": 0.031156157204983756,
+        "joint:diag:4": 0.010385385734994586,
+        "joint:diag:8": 0.020770771469989173,
+        "joint:lcb:8": 0.031156157204983756,
+        "joint:mean:4": 0.05192692867497293,
+        "joint:mean:8": 0.05192692867497293,
+        "progress:diag:8": 0.010385385734994586,
+        "progress:mean:4": 0.020770771469989173,
+        "progress:mean:8": 0.010385385734994586
+      },
+      "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+      "selected_config": null,
+      "shrink": "n/(n+8)",
+      "signals": {
+        "SEQ": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:ce:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.78,
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "mean": -0.2225
+        },
+        "cell:ce:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.78,
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "mean": -0.2225
+        },
+        "cell:diag:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "cell:diag:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "cell:lcb:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "cell:mean:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "global:ce:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.78,
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "mean": -0.2225
+        },
+        "global:diag:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "global:diag:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "global:lcb:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "global:lcb:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "global:mean:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "global:mean:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            1.81,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.02
+        },
+        "joint:ce:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            -1.78,
+            -0.0,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24375
+        },
+        "joint:ce:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            -1.78,
+            -0.0,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24375
+        },
+        "joint:diag:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        },
+        "joint:diag:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        },
+        "joint:lcb:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        },
+        "joint:mean:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        },
+        "joint:mean:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        },
+        "progress:diag:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        },
+        "progress:mean:4": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        },
+        "progress:mean:8": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            -1.78,
+            -0.040000000000000036,
+            -0.21,
+            0.02
+          ],
+          "mean": -0.24625
+        }
+      },
+      "temperature": 0.1
+    },
+    "hex7_mohex": {
+      "aliases": {},
+      "evidence": "108:dev:hex7_mohex:5acc022b733a39032226f2702bef2f23aceeee07e7f020d7b419594016096c3f",
+      "masses": {
+        "SEQ": 1.0,
+        "cell:ce:4": 7.0,
+        "cell:ce:8": 2.0,
+        "cell:diag:4": 1.0,
+        "cell:diag:8": 1.0,
+        "cell:lcb:8": 4.0,
+        "cell:mean:4": 6.0,
+        "global:ce:8": 1.0,
+        "global:diag:4": 1.0,
+        "global:diag:8": 1.0,
+        "global:lcb:4": 2.0,
+        "global:lcb:8": 2.0,
+        "global:mean:4": 4.0,
+        "global:mean:8": 1.0,
+        "joint:ce:4": 4.0,
+        "joint:ce:8": 3.0,
+        "joint:diag:4": 1.0,
+        "joint:diag:8": 2.0,
+        "joint:lcb:8": 3.0,
+        "joint:mean:4": 5.0,
+        "joint:mean:8": 5.0,
+        "progress:diag:8": 1.0711683835756507,
+        "progress:mean:4": 2.1423367671513014,
+        "progress:mean:8": 1.0711683835756507
+      },
+      "max_abs_log_step": 1,
+      "prior": {
+        "SEQ": 1.0,
+        "cell:ce:4": 7.0,
+        "cell:ce:8": 2.0,
+        "cell:diag:4": 1.0,
+        "cell:diag:8": 1.0,
+        "cell:lcb:8": 4.0,
+        "cell:mean:4": 6.0,
+        "global:ce:8": 1.0,
+        "global:diag:4": 1.0,
+        "global:diag:8": 1.0,
+        "global:lcb:4": 2.0,
+        "global:lcb:8": 2.0,
+        "global:mean:4": 4.0,
+        "global:mean:8": 1.0,
+        "joint:ce:4": 4.0,
+        "joint:ce:8": 3.0,
+        "joint:diag:4": 1.0,
+        "joint:diag:8": 2.0,
+        "joint:lcb:8": 3.0,
+        "joint:mean:4": 5.0,
+        "joint:mean:8": 5.0,
+        "progress:diag:8": 1.0,
+        "progress:mean:4": 2.0,
+        "progress:mean:8": 1.0
+      },
+      "probabilities": {
+        "SEQ": 0.01631729341660398,
+        "cell:ce:4": 0.11422105391622785,
+        "cell:ce:8": 0.03263458683320796,
+        "cell:diag:4": 0.01631729341660398,
+        "cell:diag:8": 0.01631729341660398,
+        "cell:lcb:8": 0.06526917366641592,
+        "cell:mean:4": 0.09790376049962388,
+        "global:ce:8": 0.01631729341660398,
+        "global:diag:4": 0.01631729341660398,
+        "global:diag:8": 0.01631729341660398,
+        "global:lcb:4": 0.03263458683320796,
+        "global:lcb:8": 0.03263458683320796,
+        "global:mean:4": 0.06526917366641592,
+        "global:mean:8": 0.01631729341660398,
+        "joint:ce:4": 0.06526917366641592,
+        "joint:ce:8": 0.04895188024981194,
+        "joint:diag:4": 0.01631729341660398,
+        "joint:diag:8": 0.03263458683320796,
+        "joint:lcb:8": 0.04895188024981194,
+        "joint:mean:4": 0.08158646708301989,
+        "joint:mean:8": 0.08158646708301989,
+        "progress:diag:8": 0.01747856881339329,
+        "progress:mean:4": 0.03495713762678658,
+        "progress:mean:8": 0.01747856881339329
+      },
+      "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+      "selected_config": {
+        "mode": "progress",
+        "risk": "diag",
+        "shrink": 8
+      },
+      "shrink": "n/(n+8)",
+      "signals": {
+        "SEQ": {
+          "families": 8,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:ce:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:ce:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:diag:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:diag:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:lcb:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:mean:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "global:ce:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "global:diag:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "global:diag:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "global:lcb:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "global:lcb:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "global:mean:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "global:mean:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "joint:ce:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "joint:ce:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "joint:diag:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "joint:diag:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "joint:lcb:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "joint:mean:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "joint:mean:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "progress:diag:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.04,
+            0.02,
+            0.0,
+            0.0,
+            0.04,
+            0.01
+          ],
+          "mean": 0.01375
+        },
+        "progress:mean:4": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.04,
+            0.02,
+            0.0,
+            0.0,
+            0.04,
+            0.01
+          ],
+          "mean": 0.01375
+        },
+        "progress:mean:8": {
+          "families": 8,
+          "family_values": [
+            -0.0,
+            -0.0,
+            0.04,
+            0.02,
+            0.0,
+            0.0,
+            0.04,
+            0.01
+          ],
+          "mean": 0.01375
+        }
+      },
+      "temperature": 0.1
+    },
+    "rapfi": {
+      "aliases": {},
+      "evidence": "108:dev:rapfi:dfb490eb91c1212798f4274810507533ab606317b8edefb645f761afb3721a6a",
+      "masses": {
+        "SEQ": 1.0,
+        "cell:ce:4": 6.735140834508653,
+        "cell:ce:8": 1.924325952716758,
+        "cell:diag:4": 0.962162976358379,
+        "cell:diag:8": 0.962162976358379,
+        "cell:lcb:8": 3.848651905433516,
+        "cell:mean:4": 5.7729778581502735,
+        "global:ce:8": 0.962162976358379,
+        "global:diag:4": 0.962162976358379,
+        "global:diag:8": 0.962162976358379,
+        "global:lcb:4": 1.924325952716758,
+        "global:lcb:8": 1.924325952716758,
+        "global:mean:4": 3.848651905433516,
+        "global:mean:8": 0.962162976358379,
+        "joint:ce:4": 3.848651905433516,
+        "joint:ce:8": 2.8864889290751368,
+        "joint:diag:4": 0.962162976358379,
+        "joint:diag:8": 1.924325952716758,
+        "joint:lcb:8": 2.8864889290751368,
+        "joint:mean:4": 4.810814881791895,
+        "joint:mean:8": 4.810814881791895,
+        "progress:diag:8": 0.962162976358379,
+        "progress:mean:4": 1.924325952716758,
+        "progress:mean:8": 0.962162976358379
+      },
+      "max_abs_log_step": 1,
+      "prior": {
+        "SEQ": 1.0,
+        "cell:ce:4": 7.0,
+        "cell:ce:8": 2.0,
+        "cell:diag:4": 1.0,
+        "cell:diag:8": 1.0,
+        "cell:lcb:8": 4.0,
+        "cell:mean:4": 6.0,
+        "global:ce:8": 1.0,
+        "global:diag:4": 1.0,
+        "global:diag:8": 1.0,
+        "global:lcb:4": 2.0,
+        "global:lcb:8": 2.0,
+        "global:mean:4": 4.0,
+        "global:mean:8": 1.0,
+        "joint:ce:4": 4.0,
+        "joint:ce:8": 3.0,
+        "joint:diag:4": 1.0,
+        "joint:diag:8": 2.0,
+        "joint:lcb:8": 3.0,
+        "joint:mean:4": 5.0,
+        "joint:mean:8": 5.0,
+        "progress:diag:8": 1.0,
+        "progress:mean:4": 2.0,
+        "progress:mean:8": 1.0
+      },
+      "probabilities": {
+        "SEQ": 0.01702713724030547,
+        "cell:ce:4": 0.11468016732196436,
+        "cell:ce:8": 0.032765762091989815,
+        "cell:diag:4": 0.016382881045994908,
+        "cell:diag:8": 0.016382881045994908,
+        "cell:lcb:8": 0.06553152418397963,
+        "cell:mean:4": 0.09829728627596944,
+        "global:ce:8": 0.016382881045994908,
+        "global:diag:4": 0.016382881045994908,
+        "global:diag:8": 0.016382881045994908,
+        "global:lcb:4": 0.032765762091989815,
+        "global:lcb:8": 0.032765762091989815,
+        "global:mean:4": 0.06553152418397963,
+        "global:mean:8": 0.016382881045994908,
+        "joint:ce:4": 0.06553152418397963,
+        "joint:ce:8": 0.04914864313798472,
+        "joint:diag:4": 0.016382881045994908,
+        "joint:diag:8": 0.032765762091989815,
+        "joint:lcb:8": 0.04914864313798472,
+        "joint:mean:4": 0.08191440522997455,
+        "joint:mean:8": 0.08191440522997455,
+        "progress:diag:8": 0.016382881045994908,
+        "progress:mean:4": 0.032765762091989815,
+        "progress:mean:8": 0.016382881045994908
+      },
+      "scope": "next-cycle exploration proposal only; not posterior best probability, model refit or default promotion",
+      "selected_config": null,
+      "shrink": "n/(n+8)",
+      "signals": {
+        "SEQ": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "cell:ce:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "cell:ce:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "cell:diag:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "cell:diag:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "cell:lcb:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "cell:mean:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "global:ce:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "global:diag:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "global:diag:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "global:lcb:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "global:lcb:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "global:mean:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "global:mean:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "joint:ce:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "joint:ce:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "joint:diag:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "joint:diag:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "joint:lcb:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "joint:mean:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "joint:mean:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "progress:diag:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "progress:mean:4": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        },
+        "progress:mean:8": {
+          "families": 6,
+          "family_values": [
+            0.0,
+            0.0,
+            -0.054,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": -0.009
+        }
+      },
+      "temperature": 0.1
+    }
+  },
   "discount100_design_proposal": {
     "evidence": "100:discount_design:56670fcae4a0b3e50e57dfaa7b5f5157635f589b6abe29c49b599e924dd99846",
     "priors": {
@@ -3665,6 +4898,123 @@
       "credits": {},
       "id": "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81",
       "scope": "Fresh lane-specific proposal update only. New cap or mask phenotype, no unjustified global gene attribution."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "108:dev:go9:988aaaea20201601c65434403749121f047096a77d813a9100c4500f9325eae9",
+      "scope": "New fixed-tail developmental interventions only; no global strength credit."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "108:dev:hex7_mohex:5acc022b733a39032226f2702bef2f23aceeee07e7f020d7b419594016096c3f",
+      "scope": "New fixed-tail developmental interventions only; no global strength credit."
+    },
+    {
+      "after": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "before": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "credits": {},
+      "id": "108:dev:rapfi:dfb490eb91c1212798f4274810507533ab606317b8edefb645f761afb3721a6a",
+      "scope": "New fixed-tail developmental interventions only; no global strength credit."
     }
   ],
   "handoff100": {
@@ -10988,6 +12338,45 @@
       ],
       "scope": "Implemented finite joint prediction and actual one-request gate; red-green and smoke",
       "stage": "108:C05"
+    },
+    {
+      "bank": {
+        "ALL": 906,
+        "CORE": 849,
+        "DIAG_LCB": 675,
+        "ENTROPIC": 1415,
+        "FISH": 1705,
+        "GUARD_REUSE": 889,
+        "HURDLE": 1253,
+        "INFO_PAIR": 790,
+        "INTERACTION": 1804,
+        "MEAN": 1349,
+        "NET_LCB": 838,
+        "PAID_ALL": 1155,
+        "PREDCODING": 677,
+        "SEQ_CERT": 962,
+        "SHORT": 1117
+      },
+      "evidence": [
+        "DEV_FREEZE108.json",
+        "DEV_AUDIT108.json",
+        "MODELS108.json",
+        "DEV_WEIGHT108.json",
+        "ARENA_PLAN108.json",
+        "ARENA_FREEZE108.json",
+        "DEVREVIEW108_rapfi.json",
+        "DEVREVIEW108_go9.json",
+        "DEVREVIEW108_hex7_mohex.json",
+        "runtime108_fixed.py",
+        "experiment108.py",
+        "fit108.py",
+        "audit108.py",
+        "arena108.py",
+        "weights108.py",
+        "REPAIR108.md"
+      ],
+      "scope": "Complete 24 dev-family exposure scans and fixed-tail interventions, nested fit and 70-game freeze",
+      "stage": "108:C06"
     }
   ],
   "masses": {
@@ -17267,7 +18656,11 @@
     "107:fresh_multi:acc03516f43c7aadf96d7aa77faff833b5c113013627cae2b004c011a3ce6c81"
   ],
   "origin108_parent": "f780aee55b7d768baa3fc3a3e9a47555207578ebcf5756b46de327ee2e69e11e",
-  "origin108_updates": [],
+  "origin108_updates": [
+    "108:dev:go9:988aaaea20201601c65434403749121f047096a77d813a9100c4500f9325eae9",
+    "108:dev:hex7_mohex:5acc022b733a39032226f2702bef2f23aceeee07e7f020d7b419594016096c3f",
+    "108:dev:rapfi:dfb490eb91c1212798f4274810507533ab606317b8edefb645f761afb3721a6a"
+  ],
   "origin96_inactive_operator_authority": "docs/research/quartz_origin94_frg_20261130/CANDIDATES94.json",
   "origin96_parent": "2147ad12e7d5dac2a46a7329e2ee89a5a7e9626ad86b6ae992aadcb315f0ad61",
   "origin96_updates": [
