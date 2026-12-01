@@ -35983,16 +35983,299 @@
     },
     "evidence_ids": [
       "124:dev:ebcb6ffb9dd91526e7ad37f927fa645f37bc4a6a1ee9acf7976ac197dddcf71e",
-      "124:test:b21b1e8ee9286b07adc1652731e5ca5da3aff4bf524ee5713f0ee2e9cecc87e5"
+      "124:test:b21b1e8ee9286b07adc1652731e5ca5da3aff4bf524ee5713f0ee2e9cecc87e5",
+      "124:timing:71cd58d3f2090397ef923cd3bde6cd8a21ce2c5e01d88d40ea487030bc7622ab"
     ],
     "masses": {
-      "I": 15.10264481311795,
-      "K": 14.767054932052574,
+      "I": 15.207989753925546,
+      "K": 14.464903107150505,
       "T": 14.767054932052574,
-      "W": 28.638793268682896,
+      "W": 29.600356333408524,
       "X": 13.608467256709304
     },
     "scope": "equal inherited prior T for three semantic refinements, no duplicate historical credit",
+    "separate_transfer": {
+      "A1_11331": {
+        "I__T": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "checks": 29,
+              "cpu": 637.9240000000001,
+              "cuts": 1,
+              "ec": 169,
+              "forced": 0,
+              "forced_skips": 3043,
+              "moves": 56,
+              "physical_queries": 1567,
+              "proof_branches": 42,
+              "proof_certificates": 15,
+              "proof_losses": 11,
+              "proof_queries": 1567,
+              "proof_wins": 4,
+              "receipts": 28,
+              "resumes": 28,
+              "root_certs": 28,
+              "slices": 70,
+              "steps": 384,
+              "table_nodes": 5246,
+              "visits": 384,
+              "wall": 1719.2810000000004,
+              "window_work": 47838
+            },
+            "Y": {
+              "cache_hits": 0,
+              "checks": 0,
+              "cpu": 615.9410000000001,
+              "cuts": 0,
+              "ec": 169,
+              "forced": 0,
+              "forced_skips": 3043,
+              "moves": 56,
+              "physical_queries": 1594,
+              "proof_branches": 42,
+              "proof_certificates": 15,
+              "proof_losses": 11,
+              "proof_queries": 1594,
+              "proof_wins": 4,
+              "receipts": 28,
+              "resumes": 29,
+              "root_certs": 28,
+              "slices": 71,
+              "steps": 384,
+              "table_nodes": 42576,
+              "visits": 384,
+              "wall": 1701.226,
+              "window_work": 48388
+            }
+          },
+          "cpu_ratio": 1.0356901066822959,
+          "ec_ratio": 1.0,
+          "ec_ratio_ci": [
+            1.0,
+            1.0
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "f96526483ad3fa7a4504e35a7e5fa633096b6b6943f2de3bbb4ff0bb2dd7e502",
+          "wall_ratio": 1.0106129344366948
+        },
+        "I__X": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "checks": 29,
+              "cpu": 650.3759999999999,
+              "cuts": 1,
+              "ec": 185,
+              "forced": 0,
+              "forced_skips": 3044,
+              "moves": 57,
+              "physical_queries": 1563,
+              "proof_branches": 42,
+              "proof_certificates": 16,
+              "proof_losses": 11,
+              "proof_queries": 1563,
+              "proof_wins": 5,
+              "receipts": 30,
+              "resumes": 28,
+              "root_certs": 27,
+              "slices": 70,
+              "steps": 384,
+              "table_nodes": 5235,
+              "visits": 384,
+              "wall": 1826.5460000000003,
+              "window_work": 46970
+            },
+            "Y": {
+              "cache_hits": 0,
+              "checks": 0,
+              "cpu": 551.5590000000002,
+              "cuts": 0,
+              "ec": 163,
+              "forced": 0,
+              "forced_skips": 1149,
+              "moves": 57,
+              "physical_queries": 2313,
+              "proof_branches": 41,
+              "proof_certificates": 4,
+              "proof_losses": 4,
+              "proof_queries": 2313,
+              "proof_wins": 0,
+              "receipts": 25,
+              "resumes": 0,
+              "root_certs": 32,
+              "slices": 0,
+              "steps": 336,
+              "table_nodes": 0,
+              "visits": 336,
+              "wall": 1534.737,
+              "window_work": 56200
+            }
+          },
+          "cpu_ratio": 1.179159437159034,
+          "ec_ratio": 1.1349693251533741,
+          "ec_ratio_ci": [
+            1.0,
+            1.2876712328767124
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "b7373ea6bcb5c8d6b1d43a71733516886844bbb99080453f1b8c8fa6b1d177a4",
+          "wall_ratio": 1.1901361601368836
+        }
+      },
+      "C3L_11331": {
+        "I__T": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "checks": 47,
+              "cpu": 977.675,
+              "cuts": 0,
+              "ec": 274,
+              "forced": 0,
+              "forced_skips": 3624,
+              "moves": 78,
+              "physical_queries": 2636,
+              "proof_branches": 73,
+              "proof_certificates": 20,
+              "proof_losses": 13,
+              "proof_queries": 2636,
+              "proof_wins": 7,
+              "receipts": 46,
+              "resumes": 47,
+              "root_certs": 32,
+              "slices": 120,
+              "steps": 656,
+              "table_nodes": 8200,
+              "visits": 656,
+              "wall": 2775.705,
+              "window_work": 75500
+            },
+            "Y": {
+              "cache_hits": 0,
+              "checks": 0,
+              "cpu": 979.0130000000001,
+              "cuts": 0,
+              "ec": 274,
+              "forced": 0,
+              "forced_skips": 3624,
+              "moves": 78,
+              "physical_queries": 2636,
+              "proof_branches": 73,
+              "proof_certificates": 20,
+              "proof_losses": 13,
+              "proof_queries": 2636,
+              "proof_wins": 7,
+              "receipts": 46,
+              "resumes": 47,
+              "root_certs": 32,
+              "slices": 120,
+              "steps": 656,
+              "table_nodes": 71319,
+              "visits": 656,
+              "wall": 2770.212,
+              "window_work": 75500
+            }
+          },
+          "cpu_ratio": 0.9986333174329655,
+          "ec_ratio": 1.0,
+          "ec_ratio_ci": [
+            1.0,
+            1.0
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "c47d261ca3fcb1301fc493a18b8387668a4d980b0c9e7c10ff4ca560b81b4b6b",
+          "wall_ratio": 1.0019828807325937
+        },
+        "I__X": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "checks": 44,
+              "cpu": 996.0890000000002,
+              "cuts": 0,
+              "ec": 271,
+              "forced": 0,
+              "forced_skips": 3700,
+              "moves": 81,
+              "physical_queries": 2495,
+              "proof_branches": 72,
+              "proof_certificates": 19,
+              "proof_losses": 12,
+              "proof_queries": 2495,
+              "proof_wins": 7,
+              "receipts": 46,
+              "resumes": 44,
+              "root_certs": 35,
+              "slices": 116,
+              "steps": 640,
+              "table_nodes": 7799,
+              "visits": 640,
+              "wall": 2777.5810000000006,
+              "window_work": 72350
+            },
+            "Y": {
+              "cache_hits": 0,
+              "checks": 0,
+              "cpu": 962.783,
+              "cuts": 0,
+              "ec": 268,
+              "forced": 0,
+              "forced_skips": 1828,
+              "moves": 81,
+              "physical_queries": 4197,
+              "proof_branches": 76,
+              "proof_certificates": 10,
+              "proof_losses": 8,
+              "proof_queries": 4197,
+              "proof_wins": 2,
+              "receipts": 45,
+              "resumes": 0,
+              "root_certs": 36,
+              "slices": 0,
+              "steps": 640,
+              "table_nodes": 0,
+              "visits": 640,
+              "wall": 2708.994999999999,
+              "window_work": 101335
+            }
+          },
+          "cpu_ratio": 1.0345934649863988,
+          "ec_ratio": 1.0111940298507462,
+          "ec_ratio_ci": [
+            0.9745042492917846,
+            1.0963302752293578
+          ],
+          "games": 16,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "661faf0da8550a36139b2605782f931af136adff873477ca7db4be215dba568a",
+          "wall_ratio": 1.025317876186557
+        }
+      }
+    },
     "test": {
       "counts": {
         "baseline_suffix_parity": 24,
@@ -36166,6 +36449,23 @@
           "I": 0.00083650995340957,
           "K": 0.0,
           "W": 0.04444627399322545
+        }
+      },
+      {
+        "evidence": "124:timing:71cd58d3f2090397ef923cd3bde6cd8a21ce2c5e01d88d40ea487030bc7622ab",
+        "families": 12,
+        "prior": {
+          "I": 15.10264481311795,
+          "K": 14.767054932052574,
+          "T": 14.767054932052574,
+          "W": 28.638793268682896,
+          "X": 13.608467256709304
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "I": 0.0011585082977800475,
+          "K": -0.003445573572126637,
+          "W": 0.005504032136163828
         }
       }
     ]
@@ -36396,6 +36696,23 @@
       "note": "Execute frozen native independent reached-state parity and costs",
       "prior_sha": "b1882b931fdcf7c30073c4878c0b3eeadfdbd2bcd7832f839bd9860b49b5bdc0",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "124:dev:ebcb6ffb9dd91526e7ad37f927fa645f37bc4a6a1ee9acf7976ac197dddcf71e",
+        "124:test:b21b1e8ee9286b07adc1652731e5ca5da3aff4bf524ee5713f0ee2e9cecc87e5",
+        "124:timing:71cd58d3f2090397ef923cd3bde6cd8a21ce2c5e01d88d40ea487030bc7622ab"
+      ],
+      "masses": {
+        "I": 15.207989753925546,
+        "K": 14.464903107150505,
+        "T": 14.767054932052574,
+        "W": 29.600356333408524,
+        "X": 13.608467256709304
+      },
+      "note": "Measure exact mirror trajectories and actual runtime costs",
+      "prior_sha": "0ddc5380999de8dcd584c022e0155275ed12dea1ccf7ed5e6dc41bc4d3d75191",
+      "stage": "C08"
     }
   ]
 }

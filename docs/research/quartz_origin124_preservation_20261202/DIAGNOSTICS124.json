@@ -1,0 +1,127 @@
+{
+  "causaldev": {
+    "counts": {
+      "same_X_T": 23
+    },
+    "policies": {
+      "I": {
+        "bound_cut": 0,
+        "checks": 27,
+        "queries_saved": 52,
+        "readout_cut": 2,
+        "root_requests": 24,
+        "same_move": 24,
+        "same_nn": 24,
+        "suffix_cut": 0,
+        "table_nodes_saved": 39497
+      },
+      "K": {
+        "bound_cut": 0,
+        "checks": 27,
+        "queries_saved": 0,
+        "readout_cut": 0,
+        "root_requests": 24,
+        "same_move": 24,
+        "same_nn": 24,
+        "suffix_cut": 0,
+        "table_nodes_saved": 39260
+      },
+      "W": {
+        "queries_saved": 0,
+        "root_requests": 24,
+        "same_move": 24,
+        "same_nn": 24,
+        "table_nodes_saved": 39260
+      }
+    }
+  },
+  "causaltest": {
+    "counts": {
+      "same_X_T": 20
+    },
+    "policies": {
+      "I": {
+        "bound_cut": 0,
+        "checks": 25,
+        "queries_saved": 21,
+        "readout_cut": 1,
+        "root_requests": 24,
+        "same_move": 24,
+        "same_nn": 24,
+        "suffix_cut": 0,
+        "table_nodes_saved": 37869
+      },
+      "K": {
+        "bound_cut": 0,
+        "checks": 25,
+        "queries_saved": 0,
+        "readout_cut": 0,
+        "root_requests": 24,
+        "same_move": 24,
+        "same_nn": 24,
+        "suffix_cut": 0,
+        "table_nodes_saved": 37790
+      },
+      "W": {
+        "queries_saved": 0,
+        "root_requests": 24,
+        "same_move": 24,
+        "same_nn": 24,
+        "table_nodes_saved": 37790
+      }
+    }
+  },
+  "mirrors": {
+    "A1_11331_I__T": {
+      "families": 8,
+      "paired_move_checks": 56,
+      "sha": "f96526483ad3fa7a4504e35a7e5fa633096b6b6943f2de3bbb4ff0bb2dd7e502"
+    },
+    "C3L_11331_I__T": {
+      "families": 8,
+      "paired_move_checks": 78,
+      "sha": "c47d261ca3fcb1301fc493a18b8387668a4d980b0c9e7c10ff4ca560b81b4b6b"
+    },
+    "I__K": {
+      "families": 16,
+      "paired_move_checks": 188,
+      "queries": {
+        "I": 5534,
+        "K": 5757
+      },
+      "saved": 223,
+      "sha": "84911da9df7459ea7d3fcbc77954474038969c9743d2a0f01db4bfe740442c65"
+    },
+    "I__T": {
+      "families": 16,
+      "paired_move_checks": 188,
+      "queries": {
+        "I": 5534,
+        "T": 5757
+      },
+      "saved": 223,
+      "sha": "d0c3dbc8d479dc17d4840deb0906726296bfdaa824e28b14fe9f1a2746b1c5cf"
+    },
+    "K__W": {
+      "families": 16,
+      "paired_move_checks": 188,
+      "queries": {
+        "K": 5757,
+        "W": 5757
+      },
+      "saved": 0,
+      "sha": "df30fda10b1a59dbc8860035056e9478398b871f9af0cae651666a4687898d62"
+    },
+    "W__T": {
+      "families": 16,
+      "paired_move_checks": 188,
+      "queries": {
+        "T": 5757,
+        "W": 5757
+      },
+      "saved": 0,
+      "sha": "7d921c78495ab402ef102ab0d1e9355d3649755bdc8ab36c0e54f33b2cc3d98d"
+    }
+  },
+  "scope": "finite actual deterministic same-model move/prefix/physical-NN parity, not population NI; work_table_nodes counts recurrence node updates, not operations or CPU; X nonalias"
+}
