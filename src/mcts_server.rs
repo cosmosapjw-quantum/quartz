@@ -1708,10 +1708,22 @@ fn apply_search_profile(mut cfg: MctsConfig, profile: SearchProfile) -> MctsConf
                 eprintln!("[bqpp] attached SearchPolicy: legacy_az (budget={max_visits})");
             }
             "kl_lucb_stop" => {
-                cfg.search_policy = Some(std::sync::Arc::new(
-                    crate::mcts::policy::KLLUCBStop::default_for_budget(max_visits),
-                ));
-                eprintln!("[bqpp] attached SearchPolicy: kl_lucb_stop (max_visits={max_visits})");
+                let mut policy = crate::mcts::policy::KLLUCBStop::default_for_budget(max_visits);
+                // P2 rebuild: like QUARTZ_KG_MIN_TOTAL below.  With
+                // halt_mode=fixed the budget seen here is u32::MAX (the
+                // request's iteration cap is not visible), which sizes
+                // min_total to 200 and silences the policy below 200 visits.
+                if let Some(v) = std::env::var("QUARTZ_KL_MIN_TOTAL")
+                    .ok()
+                    .and_then(|s| s.parse::<u32>().ok())
+                {
+                    policy.min_total = v;
+                }
+                let mt = policy.min_total;
+                cfg.search_policy = Some(std::sync::Arc::new(policy));
+                eprintln!(
+                    "[bqpp] attached SearchPolicy: kl_lucb_stop (max_visits={max_visits}, min_total={mt})"
+                );
             }
             "kg_stop" => {
                 // Stage 7: KG-per-cost halt policy. Halt-only (identity
