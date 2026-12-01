@@ -1,0 +1,2 @@
+# Origin115
+Parent cacd92815a8409050fc9cb1f8006fa66dfa2124c. Same B5 proof backend, raw/exact root readout+stop crossed fixed visit/NN cap, known-loss root filter tested separately. Actual paired game and common-tail evidence preserved, REPORT115.json numerical SSOT. Exact dominance and zero conditional minimax information do not imply lower total cost or stronger play. Offline prefix gate only, not production promotion. Readout/early stop remain bundled factor; no exact realized CPU match. P2 prior scoped success unchanged. No new evaluator training.
