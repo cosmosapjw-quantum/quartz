@@ -36877,16 +36877,299 @@
     },
     "evidence_ids": [
       "125:dev:01e660c8a624e2b4127563ab2f8201e815f76ac35b7344fa06bf6e74325a6dcf",
-      "125:test:0425a436c90707fd4b2774ddabf78a86e0dc4f776d0c670ebab713d6f032ad7c"
+      "125:test:0425a436c90707fd4b2774ddabf78a86e0dc4f776d0c670ebab713d6f032ad7c",
+      "125:arena:e4ddf4da870a28072371b20ff7c7ae5fee24850db6ed530bea4edc97ae5a63c2"
     ],
     "masses": {
-      "E": 29.696868658653944,
-      "F": 29.600356333408524,
-      "H": 11.98983474257673,
+      "E": 29.692705830762627,
+      "F": 29.568759729287436,
+      "H": 8.557490387272736,
       "W": 29.600356333408524,
       "X": 13.608467256709304
     },
     "scope": "new exact prefix and short-horizon mutations of W; same prior, no old evidence repeated",
+    "separate_transfer": {
+      "A1_11331": {
+        "F__W": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "certified": 3,
+              "checks": 195,
+              "cpu": 458.169,
+              "early_purchases": 6,
+              "ec": 119,
+              "forced": 0,
+              "forced_skips": 2327,
+              "moves": 41,
+              "physical_queries": 927,
+              "proof_branches": 25,
+              "proof_certificates": 7,
+              "proof_losses": 4,
+              "proof_queries": 927,
+              "proof_wins": 3,
+              "receipts": 17,
+              "resumes": 17,
+              "root_certs": 24,
+              "slices": 42,
+              "steps": 195,
+              "visits": 195,
+              "wall": 1082.305,
+              "window_work": 27688
+            },
+            "Y": {
+              "cache_hits": 0,
+              "certified": 0,
+              "checks": 0,
+              "cpu": 467.03999999999996,
+              "early_purchases": 0,
+              "ec": 120,
+              "forced": 0,
+              "forced_skips": 2327,
+              "moves": 41,
+              "physical_queries": 927,
+              "proof_branches": 25,
+              "proof_certificates": 7,
+              "proof_losses": 4,
+              "proof_queries": 927,
+              "proof_wins": 3,
+              "receipts": 17,
+              "resumes": 17,
+              "root_certs": 24,
+              "slices": 42,
+              "steps": 224,
+              "visits": 224,
+              "wall": 1094.073,
+              "window_work": 27688
+            }
+          },
+          "cpu_ratio": 0.9810059095580678,
+          "ec_ratio": 0.9916666666666667,
+          "ec_ratio_ci": [
+            0.9642857142857143,
+            1.0
+          ],
+          "games": 12,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "2c5bc83c9149652f280ed30dae42700fc1cf9ac725cd3b7e43f99eebcb32da53",
+          "wall_ratio": 0.9892438621554502
+        },
+        "F__X": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "certified": 3,
+              "checks": 195,
+              "cpu": 449.53700000000003,
+              "early_purchases": 6,
+              "ec": 119,
+              "forced": 0,
+              "forced_skips": 2327,
+              "moves": 42,
+              "physical_queries": 927,
+              "proof_branches": 25,
+              "proof_certificates": 7,
+              "proof_losses": 4,
+              "proof_queries": 927,
+              "proof_wins": 3,
+              "receipts": 17,
+              "resumes": 17,
+              "root_certs": 25,
+              "slices": 42,
+              "steps": 195,
+              "visits": 195,
+              "wall": 1083.581,
+              "window_work": 27688
+            },
+            "Y": {
+              "cache_hits": 0,
+              "certified": 0,
+              "checks": 0,
+              "cpu": 454.966,
+              "early_purchases": 0,
+              "ec": 121,
+              "forced": 0,
+              "forced_skips": 989,
+              "moves": 42,
+              "physical_queries": 1494,
+              "proof_branches": 27,
+              "proof_certificates": 3,
+              "proof_losses": 2,
+              "proof_queries": 1494,
+              "proof_wins": 1,
+              "receipts": 18,
+              "resumes": 0,
+              "root_certs": 24,
+              "slices": 0,
+              "steps": 224,
+              "visits": 224,
+              "wall": 1134.627,
+              "window_work": 36986
+            }
+          },
+          "cpu_ratio": 0.9880672401893769,
+          "ec_ratio": 0.9834710743801653,
+          "ec_ratio_ci": [
+            0.9310344827586207,
+            1.0
+          ],
+          "games": 12,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "3290bcdc31bd5607495844883c4c1c4be24e6bbe3c305749fc2ade9291cfb8df",
+          "wall_ratio": 0.9550107656525008
+        }
+      },
+      "C3L_11331": {
+        "F__W": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "certified": 3,
+              "checks": 225,
+              "cpu": 460.472,
+              "early_purchases": 8,
+              "ec": 136,
+              "forced": 0,
+              "forced_skips": 2503,
+              "moves": 41,
+              "physical_queries": 907,
+              "proof_branches": 28,
+              "proof_certificates": 9,
+              "proof_losses": 5,
+              "proof_queries": 907,
+              "proof_wins": 4,
+              "receipts": 18,
+              "resumes": 16,
+              "root_certs": 23,
+              "slices": 44,
+              "steps": 225,
+              "visits": 225,
+              "wall": 1144.067,
+              "window_work": 27534
+            },
+            "Y": {
+              "cache_hits": 0,
+              "certified": 0,
+              "checks": 0,
+              "cpu": 463.496,
+              "early_purchases": 0,
+              "ec": 137,
+              "forced": 0,
+              "forced_skips": 2503,
+              "moves": 41,
+              "physical_queries": 907,
+              "proof_branches": 28,
+              "proof_certificates": 9,
+              "proof_losses": 5,
+              "proof_queries": 907,
+              "proof_wins": 4,
+              "receipts": 18,
+              "resumes": 16,
+              "root_certs": 23,
+              "slices": 44,
+              "steps": 240,
+              "visits": 240,
+              "wall": 1145.888,
+              "window_work": 27534
+            }
+          },
+          "cpu_ratio": 0.9934756718504583,
+          "ec_ratio": 0.9927007299270073,
+          "ec_ratio_ci": [
+            0.9865771812080537,
+            1.0
+          ],
+          "games": 12,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "2bbbf84abe3e69d9dc8449f6353dbdb7a5f1525f572ffb94b3f496d879a9c19d",
+          "wall_ratio": 0.9984108394537687
+        },
+        "F__X": {
+          "counts": {
+            "X": {
+              "cache_hits": 0,
+              "certified": 3,
+              "checks": 225,
+              "cpu": 503.02500000000003,
+              "early_purchases": 8,
+              "ec": 136,
+              "forced": 0,
+              "forced_skips": 2503,
+              "moves": 42,
+              "physical_queries": 907,
+              "proof_branches": 28,
+              "proof_certificates": 9,
+              "proof_losses": 5,
+              "proof_queries": 907,
+              "proof_wins": 4,
+              "receipts": 18,
+              "resumes": 16,
+              "root_certs": 24,
+              "slices": 44,
+              "steps": 225,
+              "visits": 225,
+              "wall": 1159.985,
+              "window_work": 27534
+            },
+            "Y": {
+              "cache_hits": 0,
+              "certified": 0,
+              "checks": 0,
+              "cpu": 515.6279999999999,
+              "early_purchases": 0,
+              "ec": 138,
+              "forced": 0,
+              "forced_skips": 1185,
+              "moves": 42,
+              "physical_queries": 1575,
+              "proof_branches": 30,
+              "proof_certificates": 6,
+              "proof_losses": 4,
+              "proof_queries": 1575,
+              "proof_wins": 2,
+              "receipts": 19,
+              "resumes": 0,
+              "root_certs": 23,
+              "slices": 0,
+              "steps": 240,
+              "visits": 240,
+              "wall": 1204.8580000000002,
+              "window_work": 40872
+            }
+          },
+          "cpu_ratio": 0.9755579603900488,
+          "ec_ratio": 0.9855072463768116,
+          "ec_ratio_ci": [
+            0.9831932773109244,
+            1.0
+          ],
+          "games": 12,
+          "scope": "paired exploratory, no NI",
+          "score": 0.5,
+          "score_ci": [
+            0.5,
+            0.5
+          ],
+          "sha": "d26ec9211d7d72fab5bb439b61c34a99f91331d882305ccdde31b93cae017bad",
+          "wall_ratio": 0.9627566070026506
+        }
+      }
+    },
     "test": {
       "counts": {
         "baseline_suffix_parity": 16,
@@ -37045,6 +37328,23 @@
           "E": 0.00048828125,
           "F": 0.0,
           "H": -0.01092529296875
+        }
+      },
+      {
+        "evidence": "125:arena:e4ddf4da870a28072371b20ff7c7ae5fee24850db6ed530bea4edc97ae5a63c2",
+        "families": 12,
+        "prior": {
+          "E": 29.696868658653944,
+          "F": 29.600356333408524,
+          "H": 11.98983474257673,
+          "W": 29.600356333408524,
+          "X": 13.608467256709304
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "E": -2.336452670872457e-05,
+          "F": -0.00017800168526536098,
+          "H": -0.05620870298256182
         }
       }
     ]
@@ -37275,6 +37575,23 @@
       "note": "Execute independent actual paid-prefix and utility comparisons",
       "prior_sha": "fbe6ce53b26659390e90744ef10977481ae2a6153beecd750d5b32fb6e5fef50",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "125:dev:01e660c8a624e2b4127563ab2f8201e815f76ac35b7344fa06bf6e74325a6dcf",
+        "125:test:0425a436c90707fd4b2774ddabf78a86e0dc4f776d0c670ebab713d6f032ad7c",
+        "125:arena:e4ddf4da870a28072371b20ff7c7ae5fee24850db6ed530bea4edc97ae5a63c2"
+      ],
+      "masses": {
+        "E": 29.692705830762627,
+        "F": 29.568759729287436,
+        "H": 8.557490387272736,
+        "W": 29.600356333408524,
+        "X": 13.608467256709304
+      },
+      "note": "Measure actual games and paid NN savings against exact and risky controls",
+      "prior_sha": "e2cab6f01516b7c52a3d6b4b8c9fef6d9a7d658fc53cc0f505a879e42290dc0c",
+      "stage": "C08"
     }
   ]
 }
