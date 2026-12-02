@@ -43303,12 +43303,13 @@
       "C03_evidence",
       "C04_evidence",
       "C05_native_contract",
-      "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8"
+      "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
+      "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066"
     ],
     "masses": {
       "B": 75.06036379722633,
-      "P": 82.44592590854397,
-      "Q": 84.64884060522014
+      "P": 88.93033710274624,
+      "Q": 97.7490631370132
     },
     "source": "Origin129 masses, B=graph baseline, P=exact support, Q=decision-relevance mutant; proposal credit only",
     "updates": [
@@ -43495,6 +43496,20 @@
         "signals": {
           "P": 0.012585135904292782,
           "Q": 0.019716426007135145
+        }
+      },
+      {
+        "evidence": "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066",
+        "families": 6,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 82.44592590854397,
+          "Q": 84.64884060522014
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "P": 0.01766582980079561,
+          "Q": 0.03357484722512158
         }
       }
     ]
@@ -43827,6 +43842,35 @@
       "note": "Validate native proof tags and development traces",
       "prior_sha": "968c78f836b2a24d9d252da5a4fba7b7853ffa4e474913155f1c1505eb96e89c",
       "stage": "C06"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_evidence",
+        "C02_evidence",
+        "C03_evidence",
+        "C04_evidence",
+        "C05_native_contract",
+        "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
+        "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 88.93033710274624,
+        "Q": 97.7490631370132
+      },
+      "note": "Measure independent arena of exact decision and value stops",
+      "prior_sha": "e686991ed5f628bb6de06f92a76b935f1096fa3faf32f0fc1386f677f87b576d",
+      "stage": "C07"
     }
   ]
 }
