@@ -5,6 +5,9 @@ sys.path.insert(0,str(ROOT/"scripts/p2"))
 sys.path.insert(0,str(ROOT/"docs/research/quartz_origin127_typed_identity_20261202"))
 import p2bench as b
 from math127 import key as exact_key
+sys.path.insert(0,str(ROOT/"docs/research/quartz_origin112_incremental_20261202"))
+from delta112 import dec,terminal as bit_terminal
+from functools import lru_cache
 plan=read(D/"PLAN130.json")
 os.environ.update(QUARTZ_DISABLE_NN_CACHE="1",QUARTZ_NO_COMPILE="1",QUARTZ_DISABLE_ASYNC_PIPELINE="1",OMP_NUM_THREADS="1",MKL_NUM_THREADS="1")
 b.RUST_BINARY=str(RUN/"mcts_demo130")
@@ -22,6 +25,13 @@ def terminal(h):
   if b.winner_after(x,h[-1],int(x[h[-1]])):return -1
   if len(h)==49:return 0
  return None
+@lru_cache(maxsize=250000)
+def oracle(a,b):
+ v=bit_terminal(a,b,7,4)
+ return v if v is not None else dec(a,b,cap=49)[0]
+def tag(h):
+ a,b,k=key(h)
+ return oracle(b,a) if k>>42 else oracle(a,b)
 def neg(v):return -v[1],-v[0]
 class IndependentGraph:
  def __init__(self,h):self.graph={};self.values={};self.add(h)
@@ -30,7 +40,7 @@ class IndependentGraph:
   children={}
   for m in range(49):
    if m in h:continue
-   c=h+[m];v=terminal(c);ck=key(c);children[m]=ck
+   c=h+[m];v=tag(c);ck=key(c);children[m]=ck
    if v is not None:self.values[ck]=(v,v)
   self.graph[k]=children
  def bounds(self):
@@ -49,6 +59,7 @@ def verify(h,z,arm,budget):
   assert r["calls"]==r["additional"]==0
   ct["root_cert"]=1;return ct
  p=r["proof130"];assert p["mode"]==mode and r["root_calls"]==1
+ assert p["decision_policy"]==[[z["best"],1.0]] and p["policy_kind"]=="empirical_visits_not_decision"
  assert r["start_n"]==0 and r["end_n"]==r["additional"]==len(r["steps"])==z["it"]<=4*budget
  assert r["loop_calls"]==sum(s["nn"] for s in r["steps"])==r["calls"]-1<=budget
  assert r["best"]==z["best"]
@@ -65,7 +76,7 @@ def verify(h,z,arm,budget):
     k=key(h+path[:i]);c=key(h+path[:i+1]);assert g.graph[k][m]==c
     a=neg(bounds.get(c,UNKNOWN));assert a[0]!=a[1] and a[1]>=bounds[k][0]
    assert s["nn"]==1
-  v=terminal(h+path)
+  v=tag(h+path)
   if s["nn"]:
    assert v is None;g.add(h+path)
   else:assert mode==3 and v==s["leaf_value"]
@@ -78,7 +89,9 @@ def verify(h,z,arm,budget):
  assert all(empirical[a["mv"]]==[a["n"],a["w"]] for a in end)
  bs=g.bounds()
  actual=[neg(bs.get(key(h+[a["mv"]]),UNKNOWN)) if mode!=3 else neg(g.values.get(key(h+[a["mv"]]),UNKNOWN)) for a in end]
- assert [list(x) for x in actual]==p["bounds"]
+ if [list(x) for x in actual]!=p["bounds"]:
+  write(RUN/"BOUND_FAILURE130.json",dict(h=h,arm=arm,actual=actual,result=z))
+  raise AssertionError((h,arm,[(a["mv"],v,w) for a,v,w in zip(end,actual,p["bounds"]) if list(v)!=w]))
  l=max(x[0] for x in actual);u=max(x[1] for x in actual)
  assert p["root"]==[l,u]
  def regret(i):return max([0]+[a[1]-actual[i][0] for j,a in enumerate(actual) if j!=i])

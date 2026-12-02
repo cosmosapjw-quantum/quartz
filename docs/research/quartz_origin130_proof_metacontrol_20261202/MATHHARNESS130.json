@@ -43302,12 +43302,13 @@
       "C02_evidence",
       "C03_evidence",
       "C04_evidence",
-      "C05_native_contract"
+      "C05_native_contract",
+      "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8"
     ],
     "masses": {
       "B": 75.06036379722633,
-      "P": 79.66413918031449,
-      "Q": 80.21731114122828
+      "P": 82.44592590854397,
+      "Q": 84.64884060522014
     },
     "source": "Origin129 masses, B=graph baseline, P=exact support, Q=decision-relevance mutant; proposal credit only",
     "updates": [
@@ -43480,6 +43481,20 @@
         "signals": {
           "P": 0.025,
           "Q": 0.025
+        }
+      },
+      {
+        "evidence": "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
+        "families": 3,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 79.66413918031449,
+          "Q": 80.21731114122828
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "P": 0.012585135904292782,
+          "Q": 0.019716426007135145
         }
       }
     ]
@@ -43784,6 +43799,34 @@
       "note": "Implement proof-sidecar controller and physical-cap experiment",
       "prior_sha": "5f64950728877d639d7549dacc77024cc3b126e0de7c02db100392777d1a3c69",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_evidence",
+        "C02_evidence",
+        "C03_evidence",
+        "C04_evidence",
+        "C05_native_contract",
+        "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 82.44592590854397,
+        "Q": 84.64884060522014
+      },
+      "note": "Validate native proof tags and development traces",
+      "prior_sha": "968c78f836b2a24d9d252da5a4fba7b7853ffa4e474913155f1c1505eb96e89c",
+      "stage": "C06"
     }
   ]
 }
