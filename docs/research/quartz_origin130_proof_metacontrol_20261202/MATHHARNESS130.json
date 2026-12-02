@@ -43296,7 +43296,8 @@
       "R06_evidence",
       "R07_evidence",
       "R08_evidence",
-      "R09_evidence"
+      "R09_evidence",
+      "R10_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43398,6 +43399,17 @@
       },
       {
         "evidence": "R09_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 77.48169843239378,
+          "Q": 78.01971595819376
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R10_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43562,6 +43574,28 @@
       "note": "Bind equations to computational contract",
       "prior_sha": "3f9a24914c7ba3b18c23cad6d8cdd1ff91ae1671a0725a77a74e66a51f5af8b1",
       "stage": "R09"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 77.48169843239378,
+        "Q": 78.01971595819376
+      },
+      "note": "Freeze theory and resume coding",
+      "prior_sha": "a312ffb1a199bef797204a54a50c9900bb2f80c4ff46a08e6c269d7d62f054b1",
+      "stage": "R10"
     }
   ]
 }
