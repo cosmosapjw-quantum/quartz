@@ -43292,7 +43292,8 @@
       "R02_evidence",
       "R03_evidence",
       "R04_evidence",
-      "R05_evidence"
+      "R05_evidence",
+      "R06_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43347,6 +43348,17 @@
       },
       {
         "evidence": "R05_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 75.35904678992495,
+          "Q": 75.88232504428507
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R06_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43433,6 +43445,24 @@
       "note": "Derive sound bounds and certificate",
       "prior_sha": "313e709804e91ccf1e22f41d43a41d9ca7054fff8245ad6de34b1659ec2c64a5",
       "stage": "R05"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 75.35904678992495,
+        "Q": 75.88232504428507
+      },
+      "note": "Independent proof audit",
+      "prior_sha": "067c3ff82bee3605607c68464991d275e466adea1f82a305c3eb6b041924cf92",
+      "stage": "R06"
     }
   ]
 }
