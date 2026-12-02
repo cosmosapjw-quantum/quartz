@@ -43297,7 +43297,8 @@
       "R07_evidence",
       "R08_evidence",
       "R09_evidence",
-      "R10_evidence"
+      "R10_evidence",
+      "C01_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43410,6 +43411,17 @@
       },
       {
         "evidence": "R10_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 77.48169843239378,
+          "Q": 78.01971595819376
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C01_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43596,6 +43608,29 @@
       "note": "Freeze theory and resume coding",
       "prior_sha": "a312ffb1a199bef797204a54a50c9900bb2f80c4ff46a08e6c269d7d62f054b1",
       "stage": "R10"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 77.48169843239378,
+        "Q": 78.01971595819376
+      },
+      "note": "Freeze equal physical NN caps",
+      "prior_sha": "deeca7052fc752050e5ff896bc84211a8fba70cfabbd7ffaa2cd00f79db7f5f8",
+      "stage": "C01"
     }
   ]
 }
