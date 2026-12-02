@@ -43304,12 +43304,13 @@
       "C04_evidence",
       "C05_native_contract",
       "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
-      "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066"
+      "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066",
+      "C08_matched:2e07f546d655e2b65b40cca83950c9001d809a8aad54eb0a7c1b7408ce5c2395"
     ],
     "masses": {
       "B": 75.06036379722633,
-      "P": 88.93033710274624,
-      "Q": 97.7490631370132
+      "P": 90.88657970381914,
+      "Q": 101.62236041828228
     },
     "source": "Origin129 masses, B=graph baseline, P=exact support, Q=decision-relevance mutant; proposal credit only",
     "updates": [
@@ -43510,6 +43511,20 @@
         "signals": {
           "P": 0.01766582980079561,
           "Q": 0.03357484722512158
+        }
+      },
+      {
+        "evidence": "C08_matched:2e07f546d655e2b65b40cca83950c9001d809a8aad54eb0a7c1b7408ce5c2395",
+        "families": 4,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 88.93033710274624,
+          "Q": 97.7490631370132
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "P": 0.006527705461498018,
+          "Q": 0.011657993773003646
         }
       }
     ]
@@ -43871,6 +43886,36 @@
       "note": "Measure independent arena of exact decision and value stops",
       "prior_sha": "e686991ed5f628bb6de06f92a76b935f1096fa3faf32f0fc1386f677f87b576d",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_evidence",
+        "C02_evidence",
+        "C03_evidence",
+        "C04_evidence",
+        "C05_native_contract",
+        "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
+        "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066",
+        "C08_matched:2e07f546d655e2b65b40cca83950c9001d809a8aad54eb0a7c1b7408ce5c2395"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 90.88657970381914,
+        "Q": 101.62236041828228
+      },
+      "note": "Verify matched-position physical costs and deterministic replay",
+      "prior_sha": "e111315c8ae75900d5b0b0cf1d42f2b3c820adfc4435eb334a0b092ac8f29e17",
+      "stage": "C08"
     }
   ]
 }
