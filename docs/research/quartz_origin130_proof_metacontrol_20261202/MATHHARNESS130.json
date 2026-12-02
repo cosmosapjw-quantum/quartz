@@ -43294,7 +43294,8 @@
       "R04_evidence",
       "R05_evidence",
       "R06_evidence",
-      "R07_evidence"
+      "R07_evidence",
+      "R08_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43382,6 +43383,17 @@
           "P": 0.025,
           "Q": 0.025
         }
+      },
+      {
+        "evidence": "R08_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 77.48169843239378,
+          "Q": 78.01971595819376
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
       }
     ]
   },
@@ -43497,6 +43509,26 @@
       "note": "Execute finite discriminating check",
       "prior_sha": "0190a3bf936ab7f5a8f3716f066d286a4436b42167c5d7d58b17297d86676610",
       "stage": "R07"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 77.48169843239378,
+        "Q": 78.01971595819376
+      },
+      "note": "Admit constructive candidate",
+      "prior_sha": "ce9e3e84f882fe6d756e855948965500a5e17f47bf1d5f24cca7e9beca212530",
+      "stage": "R08"
     }
   ]
 }
