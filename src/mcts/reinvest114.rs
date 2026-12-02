@@ -178,6 +178,7 @@ pub struct Receipt {
     pub decision116:Option<crate::mcts::adaptive116::Decision>,
     pub policy117:Option<crate::mcts::adaptive117::Policy>,
     pub decision117:Option<crate::mcts::adaptive117::Decision>,
+    pub prefix125:Option<super::prefix125::Prefix>,
 }
 
 #[cfg(test)]

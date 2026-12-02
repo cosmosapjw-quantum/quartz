@@ -14,6 +14,7 @@ pub mod reinvest114;
 pub mod causal115;
 pub mod adaptive116;
 pub mod adaptive117;
+mod prefix125;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;
@@ -1323,6 +1324,9 @@ impl<G: GameState> MctsEngine<G> {
         let root_masks117=(&self.root_state as &dyn std::any::Any).downcast_ref::<crate::games::Gomoku>().and_then(|g|g.proof111_masks());
         let policy117=self.config.meta.and_then(|m|adaptive117::Policy::from_flags(m.flags)).filter(|_|root_masks117.is_some());
         let mut decision117:Option<adaptive117::Decision>=None;
+        let prefix_kind=policy117.filter(|p|(35..=37).contains(&p.kind));
+        let mut pre125=Vec::<adaptive117::Branch>::new();
+        let mut prefix125=prefix_kind.map(|_|prefix125::Prefix::default());
         let prune=policy115.is_some_and(|p|p.prune);
         let requested=cap.max(1);
         let cap=u64::from(requested)+u64::from(fixed);
@@ -1352,7 +1356,23 @@ impl<G: GameState> MctsEngine<G> {
             let paid=self.evaluator_call_count();
             let t=self.root.n_total.load(Ordering::Acquire);
             let visible=self.config.pw.as_ref().map_or(arms.len(),|p|p.k(t).max(1).min(arms.len()));
-            if t==16&&decision117.is_none(){
+            if let Some(p)=prefix_kind{
+                let supported=fixed&&!raw&&mode==1&&requested==32&&self.root.is_expanded()
+                    &&self.root.terminal_value.is_none()&&self.root.candidate_count()==legal;
+                // Mode H is an explicit non-certified short-horizon control.
+                // E/F fall back to W at16 without any speculative work when
+                // the full immutable edge set is not available.
+                if t<=16&&t>0&&(supported||t==16){
+                    let moves:Vec<usize>=self.root.read_edges().iter().map(|e|self.root_state.move_to_idx(e.mv)).collect();
+                    let k=if p.kind==37&&(!supported||t>8){35}else{p.kind};
+                    if let Some(d)=prefix125::advance(&arms,&costs,visible,legal,paid,t,k,
+                            root_masks117.unwrap(),&moves,&mut pre125,prefix125.as_mut().unwrap(),supported){
+                        decision117=Some(d);assert_eq!(self.evaluator_call_count(),paid);
+                        break "prefix125";
+                    }
+                }
+            }
+            if t==16&&decision117.is_none()&&prefix_kind.is_none(){
                 if let Some(p)=policy117{
                     let mut d=adaptive117::decide(&arms,&costs,visible,legal,paid,p,requested,root_masks117);
                     let action=d.action;
@@ -1435,7 +1455,7 @@ impl<G: GameState> MctsEngine<G> {
         if let Some(d)=&decision117{d.overlay(&mut arms);}
         if let Some(idx)=rec(&arms){
             let mv=self.root_state.move_to_idx(self.root.read_edges()[idx].mv);
-            *self.meta_tel.reinvest114.lock()=Some(Receipt{mode,cap,visit_cap,initial_paid,paid:self.evaluator_call_count(),visits:self.root.n_total.load(Ordering::Acquire),reason,recommended_idx:idx,move_idx:mv,known:arms.iter().filter(|a|a.exact.is_some()).count(),materialized:arms.len(),legal,steps,policy115,policy116,decision116,policy117,decision117});
+            *self.meta_tel.reinvest114.lock()=Some(Receipt{mode,cap,visit_cap,initial_paid,paid:self.evaluator_call_count(),visits:self.root.n_total.load(Ordering::Acquire),reason,recommended_idx:idx,move_idx:mv,known:arms.iter().filter(|a|a.exact.is_some()).count(),materialized:arms.len(),legal,steps,policy115,policy116,decision116,policy117,decision117,prefix125});
         }
         reason
     }
