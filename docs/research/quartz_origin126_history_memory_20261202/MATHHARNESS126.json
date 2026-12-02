@@ -38164,6 +38164,159 @@
       "X": 13.608467256709304
     },
     "scope": "equal nearest-parent mass, no repeated historical reward",
+    "separate_A1": {
+      "P__A": {
+        "counts": {
+          "X": {
+            "cpu_ms": 376.96554500001605,
+            "evicted": 0,
+            "hit_moves": 0,
+            "hits": 0,
+            "logical": 77,
+            "moves": 30,
+            "peak_entries": 17,
+            "physical": 77,
+            "proof": 859,
+            "prune_ns": 186370,
+            "pruned": 77,
+            "root_input_checked": 16,
+            "visits": 208,
+            "wall_ms": 981.5794543740898
+          },
+          "Y": {
+            "board_cross_turn": 6,
+            "board_cross_turn_output_difference": 6,
+            "board_only_false_key": 6,
+            "cpu_ms": 1846.6062509999629,
+            "evicted": 0,
+            "hit_moves": 0,
+            "hits": 0,
+            "logical": 839,
+            "moves": 29,
+            "peak_entries": 0,
+            "physical": 839,
+            "proof": 0,
+            "prune_ns": 10887,
+            "pruned": 0,
+            "root_input_checked": 29,
+            "visits": 928,
+            "wall_ms": 2650.313466027468
+          }
+        },
+        "cpu_ratio": 0.19733499041066344,
+        "games": 8,
+        "logical_ratio": 0.08871672626142234,
+        "parity_moves": 0,
+        "physical_ratio": 0.08871672626142234,
+        "scope": "same-model paired actual games; alias parity or nonalias exploratory",
+        "score": 0.625,
+        "sha": "f004b123a7d7dd6922d4ae5e8a07e87de218ae3b7814a0e167cdf41ecd569bb6",
+        "wall_ratio": 0.3580180802727932
+      }
+    },
+    "separate_transfer": {
+      "A1_11331": {
+        "P__H": {
+          "counts": {
+            "X": {
+              "cpu_ms": 1246.4058309999973,
+              "evicted": 0,
+              "hit_moves": 0,
+              "hits": 0,
+              "logical": 356,
+              "moves": 71,
+              "peak_entries": 17,
+              "physical": 356,
+              "proof": 2896,
+              "prune_ns": 706370,
+              "pruned": 356,
+              "root_input_checked": 42,
+              "visits": 592,
+              "wall_ms": 2761.741868313223
+            },
+            "Y": {
+              "cpu_ms": 1292.885558999986,
+              "evicted": 0,
+              "hit_moves": 0,
+              "hits": 0,
+              "logical": 356,
+              "moves": 71,
+              "peak_entries": 0,
+              "physical": 356,
+              "proof": 2896,
+              "prune_ns": 29380,
+              "pruned": 0,
+              "root_input_checked": 42,
+              "visits": 592,
+              "wall_ms": 2795.8136318171846
+            }
+          },
+          "cpu_ratio": 0.9640496193368115,
+          "games": 16,
+          "logical_ratio": 1.0,
+          "parity_moves": 71,
+          "physical_ratio": 1.0,
+          "scope": "same-model paired actual games; alias parity or nonalias exploratory",
+          "score": 0.5,
+          "sha": "0e2324efe0f756897aaee42e925439e58058b9837b2e93946c83f46fcb010011",
+          "wall_ratio": 0.9878132923038163
+        }
+      },
+      "C3L_11331": {
+        "P__H": {
+          "counts": {
+            "X": {
+              "board_cross_turn": 15,
+              "cpu_ms": 1037.1526119999683,
+              "cross_turn_hit": 15,
+              "evicted": 0,
+              "hit_moves": 8,
+              "hits": 15,
+              "logical": 272,
+              "moves": 75,
+              "peak_entries": 17,
+              "physical": 257,
+              "proof": 2691,
+              "prune_ns": 510420,
+              "pruned": 257,
+              "root_input_checked": 43,
+              "unlimited_cross_turn": 15,
+              "unlimited_repeat": 15,
+              "visits": 656,
+              "wall_ms": 2653.7841231651228
+            },
+            "Y": {
+              "board_cross_turn": 15,
+              "cpu_ms": 1094.8442319999613,
+              "evicted": 0,
+              "hit_moves": 0,
+              "hits": 0,
+              "logical": 272,
+              "moves": 75,
+              "peak_entries": 0,
+              "physical": 272,
+              "proof": 2691,
+              "prune_ns": 28546,
+              "pruned": 0,
+              "root_input_checked": 43,
+              "unlimited_cross_turn": 15,
+              "unlimited_repeat": 15,
+              "visits": 656,
+              "wall_ms": 2692.5950499555843
+            }
+          },
+          "cpu_ratio": 0.9473060931283281,
+          "games": 16,
+          "logical_ratio": 1.0,
+          "parity_moves": 75,
+          "physical_ratio": 0.9448529411764707,
+          "scope": "same-model paired actual games; alias parity or nonalias exploratory",
+          "score": 0.5,
+          "sha": "9a65be0c43392815e60806f37a524dfba525d276ccd0a18f959ed090b7355108",
+          "wall_ratio": 0.9855860513480846
+        }
+      }
+    },
     "updates": [
       {
         "evidence": "126:dev:389ddc235b18590614304d3ddc81c436ae594450f0bfdc5f0556ded28d8fd3f8",
@@ -38468,6 +38621,24 @@
       "note": "Validate independent actual history and memory contrasts",
       "prior_sha": "aad8433a534c0249b8a4ca39006e837c5c415e6556629ab5cd72ca2da8612328",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "126:dev:389ddc235b18590614304d3ddc81c436ae594450f0bfdc5f0556ded28d8fd3f8",
+        "126:arena:d7f40b4745688102073e7b70108076e853ad30d433105450c7015b1afe65bfaa"
+      ],
+      "masses": {
+        "C": 29.3766838927503,
+        "H": 70.71390420696075,
+        "M": 29.732808255814433,
+        "P": 29.68770469137294,
+        "R": 30.565665937572422,
+        "W": 29.600356333408524,
+        "X": 13.608467256709304
+      },
+      "note": "Measure separate evaluator transfer and A1 comparator",
+      "prior_sha": "9d7b2b2d9c5e621d324c9fcab511d130f690475e20ed9aa8ba277e04475741dd",
+      "stage": "C08"
     }
   ]
 }
