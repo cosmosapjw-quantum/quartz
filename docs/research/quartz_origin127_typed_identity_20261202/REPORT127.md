@@ -1,0 +1,2 @@
+# Origin127
+Parent 1698df478dd487e91a598a9554e09c44bb955208. Scoped exact interner and actual arena-pointer binding/visit audit in Native TT; W/H legacy graph, S/J strict evaluator-state graph, K terminal quotient, Q canonical root ordering. REPORT127.json numerical SSOT. Exact identity proof is distinct from correctness of search-statistic sharing; no claim of global graph policy equivalence or new adequate evaluator. High-budget FIX128 diagnostic separate. Global fingerprint cache disabled and unchanged. No default promotion.
