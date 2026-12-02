@@ -43295,7 +43295,8 @@
       "R05_evidence",
       "R06_evidence",
       "R07_evidence",
-      "R08_evidence"
+      "R08_evidence",
+      "R09_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43386,6 +43387,17 @@
       },
       {
         "evidence": "R08_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 77.48169843239378,
+          "Q": 78.01971595819376
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R09_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43529,6 +43541,27 @@
       "note": "Admit constructive candidate",
       "prior_sha": "ce9e3e84f882fe6d756e855948965500a5e17f47bf1d5f24cca7e9beca212530",
       "stage": "R08"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 77.48169843239378,
+        "Q": 78.01971595819376
+      },
+      "note": "Bind equations to computational contract",
+      "prior_sha": "3f9a24914c7ba3b18c23cad6d8cdd1ff91ae1671a0725a77a74e66a51f5af8b1",
+      "stage": "R09"
     }
   ]
 }
