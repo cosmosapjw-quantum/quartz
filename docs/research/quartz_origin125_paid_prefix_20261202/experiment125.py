@@ -165,8 +165,10 @@ def receipt(z):return (z.get("meta") or {}).get("reinvest114")
 def decision(z):return (receipt(z) or {}).get("decision117")
 KINDS={"X":6,"T":11,"W":32,"E":35,"F":36,"H":37}
 def audit(z,a):
- assert not z.get("server_restart") and z["rows"]==z["ec"] and z["rows"]<=17 and z["it"]<=16
  r=receipt(z)
+ if a in "EFH" and not (z.get("meta") or {}).get("acted"):
+  assert r and r.get("policy117") and r["policy117"]["kind"]==KINDS[a] and r.get("prefix125") is not None,"missing paid-prefix125 receipt"
+ assert not z.get("server_restart") and z["rows"]==z["ec"] and z["rows"]<=17 and z["it"]<=16
  if (z.get("meta") or {}).get("acted"):assert not r and z["rows"]==0;return
  assert r and r.get("policy117") and r["policy117"]["kind"]==KINDS[a],"missing paid-prefix125 receipt"
  assert r["paid"]==z["rows"] and r["visits"]==z["it"] and r["move"]==z["best"] and r["visit_cap"]==32
