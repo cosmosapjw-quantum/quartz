@@ -99,6 +99,10 @@ pub trait GameState: Clone + Send + Sync + 'static {
         self.hash()
     }
 
+    /// Opt-in exact evaluator-state identity for the scoped TT127 experiment.
+    /// None leaves the existing table and all other games unchanged.
+    fn identity127(&self)->Option<(u8,[u64;3])>{None}
+
     /// 전체 행동 공간 크기 (NN 정책 출력 차원)
     fn num_actions(&self) -> usize;
 

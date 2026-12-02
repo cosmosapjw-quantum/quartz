@@ -15,6 +15,7 @@ pub mod causal115;
 pub mod adaptive116;
 pub mod adaptive117;
 mod prefix125;
+pub(crate) mod identity127;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;
@@ -591,13 +592,15 @@ impl<G: GameState> MctsEngine<G> {
             tt.set_decided_leaf(true);
             tt.set_proof111_mode(m.proof111_mode());
         }
-        let hash = root_state.tt_hash();
+        let identity=root_state.identity127();
         let tv = if root_state.is_terminal() {
             Some(root_state.outcome())
         } else {
             None
         };
+        let hash=tt.key127(root_state.tt_hash(),identity,tv);
         let root = tt.get_or_create(hash, tv);
+        tt.bind127(&root,identity,tv);
 
         #[cfg(feature = "idea-foundry")]
         if let Some(foundry_config) = config.foundry_search.clone() {

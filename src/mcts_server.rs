@@ -5357,11 +5357,16 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
             } else {
                 vec![0i64; 49]
             };
-            let state = if line.contains("\"moves126\""){
+            let mut state = if line.contains("\"moves126\""){
                 match restore_gomoku7_history126(line){
                     Ok(g)=>g,Err(e)=>return SearchCommandReply::Json(serde_json::json!({"error":e})),
                 }
             }else{Gomoku::from_board_12(7, 4, &board_12, player_12)};
+            let mode127=jint(line,"tt127").unwrap_or(0);
+            if !(0..=3).contains(&mode127)||(mode127!=0&&n_threads!=1){
+                return SearchCommandReply::Json(serde_json::json!({"error":"tt127 requires mode0..3 and serial search"}));
+            }
+            state.configure127(mode127 as u8,jbool(line,"canonical127").unwrap_or(false));
             let cfg = apply_search_profile(
                 apply_search_overrides(
                     MctsConfig::evaluation(2.0).with_quartz(QuartzConfig {
@@ -5412,6 +5417,10 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
                     );
                 }
                 meta.insert("shadow_certificate".to_string(), sc);
+            }
+            if let Some(audit)=engine.tt.snapshot127(){
+                if !result["meta"].is_object(){result["meta"]=serde_json::json!({});}
+                result["meta"]["tt127"]=serde_json::json!(audit);
             }
             if let Some(meta) = result.get("meta").cloned() {
                 if let Some(rb) = result.get_mut("realized_budget").and_then(|v| v.as_object_mut()) {

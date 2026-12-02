@@ -332,6 +332,8 @@ fn prepare_edge_slots<G: GameState>(
     let n_pending = actual.saturating_sub(planned_start);
     let mut move_priors = SmallVec::<[(G::Move, f32); 64]>::with_capacity(n_pending);
     let mut lookups = SmallVec::<[TtLookup<G::Move>; 64]>::with_capacity(n_pending);
+    let mut ids127=SmallVec::<[(u8,[u64;3]);64]>::new();
+    let track127=state.identity127().is_some();
 
     let mode=tt.proof111_mode();
     let shared=if n_pending>=2&&(mode==9||mode==10) {
@@ -342,14 +344,15 @@ fn prepare_edge_slots<G: GameState>(
         let (mv, prior) = candidates[i];
         let move_idx=if shared.is_some(){state.move_to_idx(mv)}else{0};
         let undo = state.apply_move_in_place(mv);
-        let child_hash = state.tt_hash();
+        let old_hash = state.tt_hash();
+        let id127=if track127{state.identity127()}else{None};
         // Hint the prefetcher to start fetching the TT bucket cache line
         // we're about to probe. The is_terminal + outcome + undo_move
         // sequence below gives ~30 cycles of latency hiding before
         // tt.get_or_create reads the same line under the read lock.
         // Profiling (artifacts/profiling_20260428) attributed 54.7 % of
         // all D1 read misses to TT::get_or_create on this workload.
-        tt.prefetch(child_hash);
+        if id127.is_none_or(|(mode,_)|mode==1){tt.prefetch(old_hash);}
         let tv = if state.is_terminal() {
             Some(state.outcome())
         } else if tt.decided_leaf() {
@@ -370,6 +373,9 @@ fn prepare_edge_slots<G: GameState>(
         } else {
             None
         };
+        let child_hash=tt.key127(old_hash,id127,tv);
+        if id127.is_some_and(|(mode,_)|mode>=2){tt.prefetch(child_hash);}
+        if let Some(id)=id127{ids127.push(id);}
         state.undo_move(undo);
 
         move_priors.push((mv, prior));
@@ -379,10 +385,11 @@ fn prepare_edge_slots<G: GameState>(
     tt.get_or_create_batch(&mut lookups);
 
     let mut pending = SmallVec::with_capacity(n_pending);
-    for ((mv, prior), lookup) in move_priors.into_iter().zip(lookups.into_iter()) {
+    for (idx,((mv, prior), lookup)) in move_priors.into_iter().zip(lookups.into_iter()).enumerate() {
         let child = lookup
             .node
             .expect("TT batch lookup must resolve every child node");
+        if track127{tt.bind127(&child,Some(ids127[idx]),lookup.terminal_value);}
         pending.push(PendingEdge { mv, prior, child });
     }
     pending

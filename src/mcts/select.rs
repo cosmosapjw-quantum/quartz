@@ -1017,6 +1017,7 @@ where
         reserve_virtual_loss && par_ctrl.can_publish_vvalue_without_vvisit();
 
     loop {
+        tt.visit127(&cur_node,cur_state.identity127());
         if cur_node.terminal_value.is_some()
             || !cur_node.is_expanded()
             || (max_depth > 0 && depth >= max_depth)

@@ -142,6 +142,7 @@ pub struct Gomoku {
     /// search-state clones cheap.
     recent_moves: [u16; GOMOKU_HISTORY_MOVES],
     recent_move_len: u8,
+    identity127_mode:u8,
 }
 
 impl Gomoku {
@@ -169,6 +170,7 @@ impl Gomoku {
             last_move: None,
             recent_moves: [0; GOMOKU_HISTORY_MOVES],
             recent_move_len: 0,
+            identity127_mode:0,
         }
     }
 
@@ -412,6 +414,14 @@ impl fmt::Display for Gomoku {
 // ─────────────────────────────────────────────
 
 impl Gomoku {
+    pub(crate) fn configure127(&mut self,mode:u8,canonical:bool){
+        assert!(self.size==7&&self.win_len==4&&mode<=3);
+        self.identity127_mode=mode;
+        if canonical {
+            self.occupied[..self.move_count as usize].sort_unstable();
+            self.last_move=None;
+        }
+    }
     /// BQ++ Phase 5: dimension accessor for the tactical sentinel.
     /// Returns the board size (e.g. 7 for 7×7, 15 for 15×15).
     pub(crate) fn proof111_masks(&self) -> Option<(u64,u64)> {
@@ -576,6 +586,16 @@ impl GameState for Gomoku {
 
     fn hash(&self) -> u64 {
         self.hash
+    }
+    fn identity127(&self)->Option<(u8,[u64;3])>{
+        if self.identity127_mode==0{return None;}
+        let (a,b)=self.proof111_masks().expect("scoped Gomoku7 identity");
+        let (a,b)=if self.current_player==1{(a,b)}else{(b,a)};
+        let mut h=u64::from(self.current_player==-1)<<42;
+        for (j,&m) in self.recent_moves[..self.recent_move_len as usize].iter().rev().enumerate(){
+            h|=(u64::from(m)+1)<<(6*j);
+        }
+        Some((self.identity127_mode,[a,b,h]))
     }
 
     fn num_actions(&self) -> usize {

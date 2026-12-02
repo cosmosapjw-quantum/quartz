@@ -301,6 +301,7 @@ pub struct TranspositionTable<M: Copy + Send + Sync + 'static> {
     proof111_mode: std::sync::atomic::AtomicU32,
     proof111_stats: [AtomicU64;15],
     proof112_cache: std::sync::OnceLock<crate::mcts::proof111::ProofCache>,
+    identity127:std::sync::OnceLock<parking_lot::Mutex<super::identity127::Audit>>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -336,6 +337,24 @@ impl<M: Copy + Send + Sync + 'static> TtLookup<M> {
 impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
     pub fn new() -> Self {
         Self::new_enabled(true)
+    }
+    pub(crate) fn key127(&self,old:u64,id:Option<(u8,[u64;3])>,tv:Option<f32>)->u64{
+        if let Some((mode,k))=id{
+            self.identity127.get_or_init(||parking_lot::Mutex::new(super::identity127::Audit::new(mode))).lock().resolve(mode,k,old,tv)
+        }else{old}
+    }
+    pub(crate) fn bind127(&self,node:&ArenaRef<MctsNode<M>>,id:Option<(u8,[u64;3])>,tv:Option<f32>){
+        if let Some((_,k))=id{
+            self.identity127.get().unwrap().lock().bind(ArenaRef::as_ptr(node) as usize,k,tv,node.terminal_value,node.is_expanded());
+        }
+    }
+    pub(crate) fn visit127(&self,node:&ArenaRef<MctsNode<M>>,id:Option<(u8,[u64;3])>){
+        if let Some((_,k))=id{
+            self.identity127.get().unwrap().lock().visit(ArenaRef::as_ptr(node) as usize,k,node.terminal_value,node.is_expanded());
+        }
+    }
+    pub(crate) fn snapshot127(&self)->Option<super::identity127::Stats>{
+        self.identity127.get().map(|s|s.lock().snapshot())
     }
 
     /// P2 rebuild: enable decided-leaf certificates for nodes created from now on.
@@ -389,6 +408,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
             proof111_mode: std::sync::atomic::AtomicU32::new(0),
             proof111_stats: std::array::from_fn(|_|AtomicU64::new(0)),
             proof112_cache:std::sync::OnceLock::new(),
+            identity127:std::sync::OnceLock::new(),
             lock_wait_nanos: AtomicU64::new(0),
             max_lock_wait_nanos: AtomicU64::new(0),
             read_lock_wait_nanos: AtomicU64::new(0),
