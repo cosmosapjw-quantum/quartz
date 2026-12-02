@@ -1,0 +1,70 @@
+{
+  "arena_and_transfer": {
+    "cache_hits": 0,
+    "certified": 37,
+    "checks": 4643,
+    "cpu": 16848.131,
+    "early_purchases": 214,
+    "ec": 4989,
+    "forced": 0,
+    "forced_skips": 75588,
+    "games": 144,
+    "moves": 1312,
+    "physical_queries": 45395,
+    "proof_branches": 1111,
+    "proof_certificates": 336,
+    "proof_losses": 233,
+    "proof_queries": 45395,
+    "proof_wins": 103,
+    "receipts": 700,
+    "resumes": 641,
+    "root_certs": 612,
+    "slices": 1575,
+    "steps": 8987,
+    "visits": 8987,
+    "wall": 43611.92399999999,
+    "window_work": 1332325
+  },
+  "baseline_games": 64,
+  "causal": {
+    "causaldev": {
+      "baseline_suffix_parity": 16,
+      "proof_branches": 138,
+      "proof_certificates": 44,
+      "proof_queries": 5682,
+      "root_requests": 80,
+      "root_rows": 575,
+      "tail_moves": 379,
+      "tail_queries": 6357,
+      "tail_rows": 684,
+      "tails": 46
+    },
+    "causaltest": {
+      "baseline_suffix_parity": 16,
+      "proof_branches": 102,
+      "proof_certificates": 25,
+      "proof_queries": 4886,
+      "root_requests": 80,
+      "root_rows": 479,
+      "tail_moves": 263,
+      "tail_queries": 6359,
+      "tail_rows": 605,
+      "tails": 40
+    }
+  },
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPT116": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 680 filtered out; finished in 0.00s",
+    "ADAPT117": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 677 filtered out; finished in 0.00s",
+    "CAUSAL": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 680 filtered out; finished in 0.00s",
+    "META": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 672 filtered out; finished in 0.20s",
+    "PREFIX": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 680 filtered out; finished in 0.00s",
+    "PROOF": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 672 filtered out; finished in 0.04s",
+    "REINVEST": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 680 filtered out; finished in 0.00s",
+    "SELECT": "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 668 filtered out; finished in 0.00s"
+  },
+  "scope": "independent Python replay and actual matched mirror parity; focused Rust tests; no full CI/native subagent",
+  "source_unchanged": true,
+  "theory_rechecked": true,
+  "timing_requests": 120
+}
