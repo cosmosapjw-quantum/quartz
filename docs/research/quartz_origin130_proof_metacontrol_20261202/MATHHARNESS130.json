@@ -43290,7 +43290,8 @@
     "evidence_ids": [
       "R01_contract",
       "R02_evidence",
-      "R03_evidence"
+      "R03_evidence",
+      "R04_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43323,6 +43324,17 @@
       },
       {
         "evidence": "R03_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 75.35904678992495,
+          "Q": 75.88232504428507
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R04_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43376,6 +43388,22 @@
       "note": "Establish exact and empirical domains",
       "prior_sha": "c572b693bf96c1bfb02a45417d92c355d16eb2d9d6431724869daced0d8e07eb",
       "stage": "R03"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 75.35904678992495,
+        "Q": 75.88232504428507
+      },
+      "note": "Construct regret and entropy alternatives",
+      "prior_sha": "99e32123722466e1ddbb730b4475f07cb8f4c5ff6e415e504db14ed3e91e940a",
+      "stage": "R04"
     }
   ]
 }
