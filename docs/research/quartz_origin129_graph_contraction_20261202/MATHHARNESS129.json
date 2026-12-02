@@ -42563,17 +42563,374 @@
     },
     "evidence_ids": [
       "129:dev:970e3634b6f2664883242abb593371b8be165344253d631494c111833d62718f",
-      "129:arena:77a8ef580b2af32ebba8d939dc1532e08238bde5280bbef14a584367f033f82e"
+      "129:arena:77a8ef580b2af32ebba8d939dc1532e08238bde5280bbef14a584367f033f82e",
+      "129:timing:3dbb745c2ada5e5ce2636fcb478da55901b45f100352835db751486f14f2bdb0"
     ],
     "masses": {
-      "D": 75.34289814410025,
+      "D": 75.06036379722633,
       "E": 76.10692030594657,
       "F": 71.23359492329807,
       "R": 57.74666045319691,
-      "T": 75.97322555467613,
+      "T": 75.65772978262358,
       "U": 57.93453065151019
     },
     "scope": "exact implementation mutations, credit measured cost only for semantic aliases; no reused historical reward",
+    "separate_transfer": {
+      "H128": {
+        "T__E": {
+          "counts": {
+            "X": {
+              "avoided": 3186,
+              "block_checks": 0,
+              "blocks": 0,
+              "contracted": 0,
+              "cpu_ms": 957.8459960000209,
+              "credit": 0,
+              "digest_checks": 18,
+              "free": 567,
+              "graph_walks": 960,
+              "hits": 11,
+              "inherited_visits": 0,
+              "logical": 411,
+              "loop_ns": 491480906,
+              "moves": 38,
+              "path_nodes": 1923,
+              "physical": 400,
+              "planned": 1152,
+              "proof_certificates": 7,
+              "proof_queries": 838,
+              "replayed": 660,
+              "reset": 0,
+              "reset_edges": 0,
+              "reset_nodes": 0,
+              "reset_visits": 0,
+              "root_calls": 18,
+              "root_cert": 20,
+              "visits": 960,
+              "wall_ms": 1523.1168279456722
+            },
+            "Y": {
+              "avoided": 0,
+              "block_checks": 0,
+              "blocks": 0,
+              "contracted": 0,
+              "cpu_ms": 912.6641670000157,
+              "credit": 0,
+              "digest_checks": 18,
+              "free": 567,
+              "graph_walks": 0,
+              "hits": 11,
+              "inherited_visits": 0,
+              "logical": 411,
+              "loop_ns": 497302389,
+              "moves": 38,
+              "path_nodes": 1923,
+              "physical": 400,
+              "planned": 1152,
+              "proof_certificates": 7,
+              "proof_queries": 838,
+              "replayed": 0,
+              "reset": 0,
+              "reset_edges": 0,
+              "reset_nodes": 0,
+              "reset_visits": 0,
+              "root_calls": 18,
+              "root_cert": 20,
+              "visits": 960,
+              "wall_ms": 1479.9813455833792
+            }
+          },
+          "cpu_ratio": 1.0495054266768473,
+          "games": 8,
+          "logical_ratio": 1.0,
+          "matched": {
+            "common": 38,
+            "equal": 38,
+            "identical": 4
+          },
+          "physical_ratio": 1.0,
+          "score": 0.5,
+          "sha": "aca1302509f2bfba8ef8ad1fd1ff6830a28b154f78abcf396203b70ccfe771b3",
+          "wall_ratio": 1.0291459635562432
+        }
+      },
+      "S128": {
+        "T__E": {
+          "counts": {
+            "X": {
+              "avoided": 4599,
+              "block_checks": 0,
+              "blocks": 0,
+              "contracted": 0,
+              "cpu_ms": 933.2091569999961,
+              "credit": 0,
+              "digest_checks": 23,
+              "free": 848,
+              "graph_walks": 1216,
+              "hits": 27,
+              "inherited_visits": 0,
+              "logical": 391,
+              "loop_ns": 468779480,
+              "moves": 43,
+              "path_nodes": 2574,
+              "physical": 364,
+              "planned": 1472,
+              "proof_certificates": 10,
+              "proof_queries": 1081,
+              "replayed": 549,
+              "reset": 0,
+              "reset_edges": 0,
+              "reset_nodes": 0,
+              "reset_visits": 0,
+              "root_calls": 23,
+              "root_cert": 20,
+              "visits": 1216,
+              "wall_ms": 1709.8386723714843
+            },
+            "Y": {
+              "avoided": 0,
+              "block_checks": 0,
+              "blocks": 0,
+              "contracted": 0,
+              "cpu_ms": 1014.5545229999937,
+              "credit": 0,
+              "digest_checks": 23,
+              "free": 848,
+              "graph_walks": 0,
+              "hits": 27,
+              "inherited_visits": 0,
+              "logical": 391,
+              "loop_ns": 520737376,
+              "moves": 43,
+              "path_nodes": 2574,
+              "physical": 364,
+              "planned": 1472,
+              "proof_certificates": 10,
+              "proof_queries": 1081,
+              "replayed": 0,
+              "reset": 0,
+              "reset_edges": 0,
+              "reset_nodes": 0,
+              "reset_visits": 0,
+              "root_calls": 23,
+              "root_cert": 20,
+              "visits": 1216,
+              "wall_ms": 1764.6576055296212
+            }
+          },
+          "cpu_ratio": 0.9198215924764074,
+          "games": 8,
+          "logical_ratio": 1.0,
+          "matched": {
+            "common": 43,
+            "equal": 43,
+            "identical": 4
+          },
+          "physical_ratio": 1.0,
+          "score": 0.5,
+          "sha": "92a61005724032b59f8c4e03e1cd6d14c43d139603661e3d59e71367a94a7e0e",
+          "wall_ratio": 0.9689350880384049
+        }
+      }
+    },
+    "timing": {
+      "panels": {
+        "fresh_128": {
+          "counts": {
+            "D": {
+              "avoided": 8919,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 48.465166999996484,
+              "cpu_ms": 1164.8308609999892,
+              "loop_median_ms": 24.1742875,
+              "loop_ms": 688.877184,
+              "nn": 546,
+              "requests": 18,
+              "visits": 2304,
+              "wall_ms": 1680.0744849758148
+            },
+            "E": {
+              "avoided": 0,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 46.506463999997095,
+              "cpu_ms": 1229.0734350000007,
+              "loop_median_ms": 25.6038285,
+              "loop_ms": 711.957939,
+              "nn": 546,
+              "requests": 18,
+              "visits": 2304,
+              "wall_ms": 1695.010843912199
+            },
+            "T": {
+              "avoided": 8919,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 45.363571499999836,
+              "cpu_ms": 1187.4515560000104,
+              "loop_median_ms": 23.660466,
+              "loop_ms": 687.157167,
+              "nn": 546,
+              "requests": 18,
+              "visits": 2304,
+              "wall_ms": 1670.3039570137262
+            }
+          },
+          "families": 6,
+          "ratios": {
+            "D__E": {
+              "cpu_ms": 0.9477308904654574,
+              "loop_ms": 0.9675812941528278,
+              "wall_ms": 0.9911880452033509
+            },
+            "T__D": {
+              "cpu_ms": 1.019419725006772,
+              "loop_ms": 0.9975031587052822,
+              "wall_ms": 0.9941844673855461
+            },
+            "T__E": {
+              "cpu_ms": 0.9661355637387198,
+              "loop_ms": 0.9651653972215906,
+              "wall_ms": 0.985423758799414
+            }
+          }
+        },
+        "fresh_64": {
+          "counts": {
+            "D": {
+              "avoided": 4392,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 31.73569899999892,
+              "cpu_ms": 726.9430489999842,
+              "loop_median_ms": 13.8085605,
+              "loop_ms": 356.917663,
+              "nn": 288,
+              "requests": 18,
+              "visits": 1152,
+              "wall_ms": 1337.4055794806407
+            },
+            "E": {
+              "avoided": 0,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 35.7051594999984,
+              "cpu_ms": 714.4173130000094,
+              "loop_median_ms": 13.853439999999999,
+              "loop_ms": 354.866387,
+              "nn": 288,
+              "requests": 18,
+              "visits": 1152,
+              "wall_ms": 1332.5209263221548
+            },
+            "T": {
+              "avoided": 4392,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 30.19218750000101,
+              "cpu_ms": 700.5584510000089,
+              "loop_median_ms": 13.871638999999998,
+              "loop_ms": 354.668246,
+              "nn": 288,
+              "requests": 18,
+              "visits": 1152,
+              "wall_ms": 1335.1957399123385
+            }
+          },
+          "families": 6,
+          "ratios": {
+            "D__E": {
+              "cpu_ms": 1.0175328001884167,
+              "loop_ms": 1.0057804178562566,
+              "wall_ms": 1.003665723413416
+            },
+            "T__D": {
+              "cpu_ms": 0.9637047248250449,
+              "loop_ms": 0.9936976584989015,
+              "wall_ms": 0.9983476668542385
+            },
+            "T__E": {
+              "cpu_ms": 0.9806011672060356,
+              "loop_ms": 0.9994416461878088,
+              "wall_ms": 1.0020073332713553
+            }
+          }
+        },
+        "stress_64": {
+          "counts": {
+            "D": {
+              "avoided": 2886,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 18.662351999998183,
+              "cpu_ms": 196.97178399999953,
+              "loop_median_ms": 4.881625,
+              "loop_ms": 71.69812,
+              "nn": 57,
+              "requests": 9,
+              "visits": 576,
+              "wall_ms": 559.3773789130449
+            },
+            "E": {
+              "avoided": 0,
+              "blocks": 0,
+              "checks": 0,
+              "contracted": 0,
+              "cpu_median_ms": 20.096364999999345,
+              "cpu_ms": 213.2869869999811,
+              "loop_median_ms": 4.154318,
+              "loop_ms": 63.437214,
+              "nn": 57,
+              "requests": 9,
+              "visits": 576,
+              "wall_ms": 549.2583507374749
+            },
+            "T": {
+              "avoided": 2886,
+              "blocks": 30,
+              "checks": 369,
+              "contracted": 237,
+              "cpu_median_ms": 24.8905159999996,
+              "cpu_ms": 208.60967399998117,
+              "loop_median_ms": 5.163314,
+              "loop_ms": 68.353313,
+              "nn": 57,
+              "requests": 9,
+              "visits": 576,
+              "wall_ms": 556.0865904732049
+            }
+          },
+          "families": 3,
+          "ratios": {
+            "D__E": {
+              "cpu_ms": 0.9235058677068609,
+              "loop_ms": 1.1302217654135946,
+              "wall_ms": 1.0184230757019597
+            },
+            "T__D": {
+              "cpu_ms": 1.0590840462712245,
+              "loop_ms": 0.9533487488932764,
+              "wall_ms": 0.9941170512718362
+            },
+            "T__E": {
+              "cpu_ms": 0.9780703311262006,
+              "loop_ms": 1.0774955060290006,
+              "wall_ms": 1.0124317449640263
+            }
+          }
+        }
+      },
+      "scope": "135 actual timed requests, audit digest off; full trace still present; cold roots, stress historically selected not heldout population",
+      "sha": "d7195f0e1969e578cf3811e18d428a641a8db21d06220abdcf76ebef93f867d4"
+    },
     "updates": [
       {
         "evidence": "129:dev:970e3634b6f2664883242abb593371b8be165344253d631494c111833d62718f",
@@ -42609,6 +42966,23 @@
           "D": -0.0024924915163603845,
           "T": -0.00043252359386077857,
           "U": -0.0002936618019259374
+        }
+      },
+      {
+        "evidence": "129:timing:3dbb745c2ada5e5ce2636fcb478da55901b45f100352835db751486f14f2bdb0",
+        "families": 6,
+        "prior": {
+          "D": 75.34289814410025,
+          "E": 76.10692030594657,
+          "F": 71.23359492329807,
+          "R": 57.74666045319691,
+          "T": 75.97322555467613,
+          "U": 57.93453065151019
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "D": -0.0008766400094208371,
+          "T": -0.0009709862503386014
         }
       }
     ]
@@ -42856,6 +43230,24 @@
       "note": "Verify independent exact graph and batch contractions",
       "prior_sha": "c6982b9d53a72f422b896f7ee51da732abac106ece0385b6ee2f164df41a29cf",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "129:dev:970e3634b6f2664883242abb593371b8be165344253d631494c111833d62718f",
+        "129:arena:77a8ef580b2af32ebba8d939dc1532e08238bde5280bbef14a584367f033f82e",
+        "129:timing:3dbb745c2ada5e5ce2636fcb478da55901b45f100352835db751486f14f2bdb0"
+      ],
+      "masses": {
+        "D": 75.06036379722633,
+        "E": 76.10692030594657,
+        "F": 71.23359492329807,
+        "R": 57.74666045319691,
+        "T": 75.65772978262358,
+        "U": 57.93453065151019
+      },
+      "note": "Measure exact transfer and matched cold-root timings",
+      "prior_sha": "96e05f4f097862eda5e5cee72bc35440968b97cf2ad0719e670ad662b2a290d8",
+      "stage": "C08"
     }
   ]
 }

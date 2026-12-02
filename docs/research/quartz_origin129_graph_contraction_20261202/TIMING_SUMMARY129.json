@@ -1,0 +1,198 @@
+{
+  "panels": {
+    "fresh_128": {
+      "counts": {
+        "D": {
+          "avoided": 8919,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 48.465166999996484,
+          "cpu_ms": 1164.8308609999892,
+          "loop_median_ms": 24.1742875,
+          "loop_ms": 688.877184,
+          "nn": 546,
+          "requests": 18,
+          "visits": 2304,
+          "wall_ms": 1680.0744849758148
+        },
+        "E": {
+          "avoided": 0,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 46.506463999997095,
+          "cpu_ms": 1229.0734350000007,
+          "loop_median_ms": 25.6038285,
+          "loop_ms": 711.957939,
+          "nn": 546,
+          "requests": 18,
+          "visits": 2304,
+          "wall_ms": 1695.010843912199
+        },
+        "T": {
+          "avoided": 8919,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 45.363571499999836,
+          "cpu_ms": 1187.4515560000104,
+          "loop_median_ms": 23.660466,
+          "loop_ms": 687.157167,
+          "nn": 546,
+          "requests": 18,
+          "visits": 2304,
+          "wall_ms": 1670.3039570137262
+        }
+      },
+      "families": 6,
+      "ratios": {
+        "D__E": {
+          "cpu_ms": 0.9477308904654574,
+          "loop_ms": 0.9675812941528278,
+          "wall_ms": 0.9911880452033509
+        },
+        "T__D": {
+          "cpu_ms": 1.019419725006772,
+          "loop_ms": 0.9975031587052822,
+          "wall_ms": 0.9941844673855461
+        },
+        "T__E": {
+          "cpu_ms": 0.9661355637387198,
+          "loop_ms": 0.9651653972215906,
+          "wall_ms": 0.985423758799414
+        }
+      }
+    },
+    "fresh_64": {
+      "counts": {
+        "D": {
+          "avoided": 4392,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 31.73569899999892,
+          "cpu_ms": 726.9430489999842,
+          "loop_median_ms": 13.8085605,
+          "loop_ms": 356.917663,
+          "nn": 288,
+          "requests": 18,
+          "visits": 1152,
+          "wall_ms": 1337.4055794806407
+        },
+        "E": {
+          "avoided": 0,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 35.7051594999984,
+          "cpu_ms": 714.4173130000094,
+          "loop_median_ms": 13.853439999999999,
+          "loop_ms": 354.866387,
+          "nn": 288,
+          "requests": 18,
+          "visits": 1152,
+          "wall_ms": 1332.5209263221548
+        },
+        "T": {
+          "avoided": 4392,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 30.19218750000101,
+          "cpu_ms": 700.5584510000089,
+          "loop_median_ms": 13.871638999999998,
+          "loop_ms": 354.668246,
+          "nn": 288,
+          "requests": 18,
+          "visits": 1152,
+          "wall_ms": 1335.1957399123385
+        }
+      },
+      "families": 6,
+      "ratios": {
+        "D__E": {
+          "cpu_ms": 1.0175328001884167,
+          "loop_ms": 1.0057804178562566,
+          "wall_ms": 1.003665723413416
+        },
+        "T__D": {
+          "cpu_ms": 0.9637047248250449,
+          "loop_ms": 0.9936976584989015,
+          "wall_ms": 0.9983476668542385
+        },
+        "T__E": {
+          "cpu_ms": 0.9806011672060356,
+          "loop_ms": 0.9994416461878088,
+          "wall_ms": 1.0020073332713553
+        }
+      }
+    },
+    "stress_64": {
+      "counts": {
+        "D": {
+          "avoided": 2886,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 18.662351999998183,
+          "cpu_ms": 196.97178399999953,
+          "loop_median_ms": 4.881625,
+          "loop_ms": 71.69812,
+          "nn": 57,
+          "requests": 9,
+          "visits": 576,
+          "wall_ms": 559.3773789130449
+        },
+        "E": {
+          "avoided": 0,
+          "blocks": 0,
+          "checks": 0,
+          "contracted": 0,
+          "cpu_median_ms": 20.096364999999345,
+          "cpu_ms": 213.2869869999811,
+          "loop_median_ms": 4.154318,
+          "loop_ms": 63.437214,
+          "nn": 57,
+          "requests": 9,
+          "visits": 576,
+          "wall_ms": 549.2583507374749
+        },
+        "T": {
+          "avoided": 2886,
+          "blocks": 30,
+          "checks": 369,
+          "contracted": 237,
+          "cpu_median_ms": 24.8905159999996,
+          "cpu_ms": 208.60967399998117,
+          "loop_median_ms": 5.163314,
+          "loop_ms": 68.353313,
+          "nn": 57,
+          "requests": 9,
+          "visits": 576,
+          "wall_ms": 556.0865904732049
+        }
+      },
+      "families": 3,
+      "ratios": {
+        "D__E": {
+          "cpu_ms": 0.9235058677068609,
+          "loop_ms": 1.1302217654135946,
+          "wall_ms": 1.0184230757019597
+        },
+        "T__D": {
+          "cpu_ms": 1.0590840462712245,
+          "loop_ms": 0.9533487488932764,
+          "wall_ms": 0.9941170512718362
+        },
+        "T__E": {
+          "cpu_ms": 0.9780703311262006,
+          "loop_ms": 1.0774955060290006,
+          "wall_ms": 1.0124317449640263
+        }
+      }
+    }
+  },
+  "scope": "135 actual timed requests, audit digest off; full trace still present; cold roots, stress historically selected not heldout population",
+  "sha": "d7195f0e1969e578cf3811e18d428a641a8db21d06220abdcf76ebef93f867d4"
+}
