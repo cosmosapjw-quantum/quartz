@@ -43299,7 +43299,8 @@
       "R09_evidence",
       "R10_evidence",
       "C01_evidence",
-      "C02_evidence"
+      "C02_evidence",
+      "C03_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43434,6 +43435,17 @@
       },
       {
         "evidence": "C02_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 77.48169843239378,
+          "Q": 78.01971595819376
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C03_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43667,6 +43679,31 @@
       "note": "Map proof and graph interfaces",
       "prior_sha": "d0ad2835f83b85c96a646af82e9d21bc495f29736d2175c2ec3c32cca17aad39",
       "stage": "C02"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_evidence",
+        "C02_evidence",
+        "C03_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 77.48169843239378,
+        "Q": 78.01971595819376
+      },
+      "note": "Design exact update and fallback",
+      "prior_sha": "b9b31cfab827812a1bf57f77e988c0f29c3688cfaec8464cfa22de3da02a985a",
+      "stage": "C03"
     }
   ]
 }
