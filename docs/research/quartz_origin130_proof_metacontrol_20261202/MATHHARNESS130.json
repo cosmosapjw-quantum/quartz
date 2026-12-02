@@ -43289,7 +43289,8 @@
   "seq130_proposal": {
     "evidence_ids": [
       "R01_contract",
-      "R02_evidence"
+      "R02_evidence",
+      "R03_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43311,6 +43312,17 @@
       },
       {
         "evidence": "R02_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 75.35904678992495,
+          "Q": 75.88232504428507
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R03_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43349,6 +43361,21 @@
       "note": "Read FRG and primary literature",
       "prior_sha": "fcf37abf14c2ee3dcb701595943f9a3313716f7cfe74a4ce79797c1a21bf8d24",
       "stage": "R02"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 75.35904678992495,
+        "Q": 75.88232504428507
+      },
+      "note": "Establish exact and empirical domains",
+      "prior_sha": "c572b693bf96c1bfb02a45417d92c355d16eb2d9d6431724869daced0d8e07eb",
+      "stage": "R03"
     }
   ]
 }
