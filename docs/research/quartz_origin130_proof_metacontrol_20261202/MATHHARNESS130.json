@@ -43306,7 +43306,8 @@
       "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
       "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066",
       "C08_matched:2e07f546d655e2b65b40cca83950c9001d809a8aad54eb0a7c1b7408ce5c2395",
-      "C09_review"
+      "C09_review",
+      "C10_closeout"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43530,6 +43531,17 @@
       },
       {
         "evidence": "C09_review",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 90.88657970381914,
+          "Q": 101.62236041828228
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C10_closeout",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43959,6 +43971,38 @@
       "note": "Audit proof decision telemetry and historical research alignment",
       "prior_sha": "0f0cbdcd4771bd5cc61af11e094a3b945d6cc6f332b0e143df1c92769d3cd051",
       "stage": "C09"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_evidence",
+        "C02_evidence",
+        "C03_evidence",
+        "C04_evidence",
+        "C05_native_contract",
+        "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
+        "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066",
+        "C08_matched:2e07f546d655e2b65b40cca83950c9001d809a8aad54eb0a7c1b7408ce5c2395",
+        "C09_review",
+        "C10_closeout"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 90.88657970381914,
+        "Q": 101.62236041828228
+      },
+      "note": "Close Origin130 with measured decision-certification gains",
+      "prior_sha": "5e5391b30958831ace58461f6b8a058a67eed025cfc0474aad5b44f48426fbe1",
+      "stage": "C10"
     }
   ]
 }

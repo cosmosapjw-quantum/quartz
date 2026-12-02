@@ -1,0 +1,495 @@
+{
+  "arena": {
+    "P": {
+      "bootstrap_95": [
+        0.5,
+        0.7916666666666666
+      ],
+      "means": 0.625,
+      "scope": "descriptive opening-family bootstrap; small n, not preregistered P2/noninferiority",
+      "scores": [
+        0.5,
+        0.5,
+        0.75,
+        1.0,
+        0.5,
+        0.5
+      ],
+      "stops": {
+        "B:nn_cap": 13,
+        "B:old_root_cert": 25,
+        "B:terminal_root": 7,
+        "B:visit_cap": 19,
+        "P:exact_value": 12,
+        "P:nn_cap": 20,
+        "P:old_root_cert": 34
+      },
+      "totals": {
+        "cpu_ratio": 0.9364140437147275,
+        "games": 12,
+        "physical_ratio": 0.9602693602693603,
+        "score": 0.625,
+        "totals": {
+          "B": {
+            "bound_checks": 1315,
+            "cpu_ms": 1748.3019999999997,
+            "decision": 11,
+            "free": 2627,
+            "loop_ns": 871776594,
+            "moves": 64,
+            "nodes": 0,
+            "non_singleton_stop": 0,
+            "omitted": 0,
+            "path_checks": 9433,
+            "physical": 720,
+            "regret": 56,
+            "root_cert": 25,
+            "scans": 0,
+            "stop_proof": 0,
+            "updates": 0,
+            "visits": 3308,
+            "wall_ms": 2991.893
+          },
+          "P": {
+            "bound_checks": 1129,
+            "cpu_ms": 1688.2949999999996,
+            "decision": 17,
+            "free": 0,
+            "loop_ns": 907471988,
+            "moves": 66,
+            "nodes": 21694,
+            "non_singleton_stop": 0,
+            "omitted": 40688,
+            "path_checks": 2317,
+            "physical": 713,
+            "regret": 30,
+            "root_cert": 34,
+            "scans": 25252,
+            "stop_proof": 12,
+            "updates": 141,
+            "visits": 681,
+            "wall_ms": 2647.5679999999998
+          }
+        }
+      }
+    },
+    "Q": {
+      "bootstrap_95": [
+        0.5,
+        0.7916666666666666
+      ],
+      "means": 0.625,
+      "scope": "descriptive opening-family bootstrap; small n, not preregistered P2/noninferiority",
+      "scores": [
+        0.5,
+        0.5,
+        0.75,
+        1.0,
+        0.5,
+        0.5
+      ],
+      "stops": {
+        "B:nn_cap": 13,
+        "B:old_root_cert": 25,
+        "B:terminal_root": 6,
+        "B:visit_cap": 20,
+        "Q:exact_decision": 6,
+        "Q:exact_value": 12,
+        "Q:nn_cap": 15,
+        "Q:old_root_cert": 33
+      },
+      "totals": {
+        "cpu_ratio": 0.7856016659110961,
+        "games": 12,
+        "physical_ratio": 0.7929013895864724,
+        "score": 0.625,
+        "totals": {
+          "B": {
+            "bound_checks": 1315,
+            "cpu_ms": 1825.031,
+            "decision": 10,
+            "free": 2751,
+            "loop_ns": 901113147,
+            "moves": 64,
+            "nodes": 0,
+            "non_singleton_stop": 0,
+            "omitted": 0,
+            "path_checks": 9685,
+            "physical": 724,
+            "regret": 58,
+            "root_cert": 25,
+            "scans": 0,
+            "stop_proof": 0,
+            "updates": 0,
+            "visits": 3436,
+            "wall_ms": 3070.7610000000004
+          },
+          "Q": {
+            "bound_checks": 1171,
+            "cpu_ms": 1478.552,
+            "decision": 18,
+            "free": 0,
+            "loop_ns": 743973529,
+            "moves": 66,
+            "nodes": 17049,
+            "non_singleton_stop": 6,
+            "omitted": 24575,
+            "path_checks": 1777,
+            "physical": 592,
+            "regret": 30,
+            "root_cert": 33,
+            "scans": 19911,
+            "stop_proof": 18,
+            "updates": 123,
+            "visits": 559,
+            "wall_ms": 2539.9650000000006
+          }
+        }
+      }
+    }
+  },
+  "base": "97eb06d3c0e0a33ab2d17c64dfa96c3c9ea32c72",
+  "branch": "research/quartz-origin130-proof-metacontrol-20261202",
+  "claims": {
+    "P2": "unchanged: >=30% physical nn eval/move reduction with research-grade noninferiority vs A1 legacy",
+    "decision_prefix": "on 38 non-common-certificate matched position-budget pairs, Q actual trace prefix of P; 41 physical NN rows saved, 7 non-singleton stops across repeated budget panels",
+    "improvement": "arena Q/B 20.71% fewer physical NN rows per move and 21.44% lower measured CPU/move; same score .625 P/Q vs B, six paired families only",
+    "limits": "not P2; stage baseline B not A1, small n, no formal noninferiority, CPU B64 repeat ratio 1.0019, distinct empirical traces, no universal strength/speed claim",
+    "soundness": "derived for finite WDL deterministic alternate play with sound exact oracle, full legal support, strict identity; independent finite and native checks"
+  },
+  "dev": {
+    "P": {
+      "bootstrap_95": [
+        0.5,
+        0.8333333333333334
+      ],
+      "means": 0.6666666666666666,
+      "scope": "descriptive opening-family bootstrap; small n, not preregistered P2/noninferiority",
+      "scores": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "stops": {
+        "B:nn_cap": 1,
+        "B:old_root_cert": 8,
+        "B:terminal_root": 4,
+        "B:visit_cap": 5,
+        "P:exact_value": 5,
+        "P:nn_cap": 2,
+        "P:old_root_cert": 12
+      },
+      "totals": {
+        "cpu_ratio": 0.9691904238599179,
+        "games": 6,
+        "physical_ratio": 1.1124401913875597,
+        "score": 0.6666666666666666,
+        "totals": {
+          "B": {
+            "bound_checks": 436,
+            "cpu_ms": 422.847,
+            "decision": 4,
+            "free": 588,
+            "loop_ns": 179331955,
+            "moves": 18,
+            "nodes": 0,
+            "non_singleton_stop": 0,
+            "omitted": 0,
+            "path_checks": 1722,
+            "physical": 132,
+            "regret": 12,
+            "root_cert": 8,
+            "scans": 0,
+            "stop_proof": 0,
+            "updates": 0,
+            "visits": 710,
+            "wall_ms": 733.0169999999999
+          },
+          "P": {
+            "bound_checks": 310,
+            "cpu_ms": 432.587,
+            "decision": 5,
+            "free": 0,
+            "loop_ns": 221449010,
+            "moves": 19,
+            "nodes": 6498,
+            "non_singleton_stop": 0,
+            "omitted": 11169,
+            "path_checks": 406,
+            "physical": 155,
+            "regret": 4,
+            "root_cert": 12,
+            "scans": 8887,
+            "stop_proof": 5,
+            "updates": 62,
+            "visits": 148,
+            "wall_ms": 620.8399999999999
+          }
+        }
+      }
+    },
+    "Q": {
+      "bootstrap_95": [
+        0.5,
+        0.8333333333333334
+      ],
+      "means": 0.6666666666666666,
+      "scope": "descriptive opening-family bootstrap; small n, not preregistered P2/noninferiority",
+      "scores": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "stops": {
+        "B:nn_cap": 1,
+        "B:old_root_cert": 8,
+        "B:terminal_root": 4,
+        "B:visit_cap": 6,
+        "Q:exact_decision": 2,
+        "Q:exact_value": 4,
+        "Q:nn_cap": 2,
+        "Q:old_root_cert": 12
+      },
+      "totals": {
+        "cpu_ratio": 0.8933213599532202,
+        "games": 6,
+        "physical_ratio": 1.0456834532374102,
+        "score": 0.6666666666666666,
+        "totals": {
+          "B": {
+            "bound_checks": 479,
+            "cpu_ms": 454.89799999999997,
+            "decision": 4,
+            "free": 710,
+            "loop_ns": 189819464,
+            "moves": 19,
+            "nodes": 0,
+            "non_singleton_stop": 0,
+            "omitted": 0,
+            "path_checks": 1972,
+            "physical": 139,
+            "regret": 14,
+            "root_cert": 8,
+            "scans": 0,
+            "stop_proof": 0,
+            "updates": 0,
+            "visits": 838,
+            "wall_ms": 800.136
+          },
+          "Q": {
+            "bound_checks": 352,
+            "cpu_ms": 427.7579999999999,
+            "decision": 6,
+            "free": 0,
+            "loop_ns": 201332368,
+            "moves": 20,
+            "nodes": 6413,
+            "non_singleton_stop": 2,
+            "omitted": 11040,
+            "path_checks": 402,
+            "physical": 153,
+            "regret": 4,
+            "root_cert": 12,
+            "scans": 8670,
+            "stop_proof": 6,
+            "updates": 58,
+            "visits": 145,
+            "wall_ms": 648.3140000000001
+          }
+        }
+      }
+    }
+  },
+  "mathharness": {
+    "B": 75.06036379722633,
+    "P": 90.88657970381914,
+    "Q": 101.62236041828228
+  },
+  "mathharness_evidence": [
+    "R01_contract",
+    "R02_evidence",
+    "R03_evidence",
+    "R04_evidence",
+    "R05_evidence",
+    "R06_evidence",
+    "R07_evidence",
+    "R08_evidence",
+    "R09_evidence",
+    "R10_evidence",
+    "C01_evidence",
+    "C02_evidence",
+    "C03_evidence",
+    "C04_evidence",
+    "C05_native_contract",
+    "C06_dev:c9519d84c15b5c574f0e64f04db64fa277b7fd0fe57c376055384ba2df7953a8",
+    "C07_arena:66dbd97f579f521cad41f675969c9115a08b96cbe38c6f122c5963895c9b6066",
+    "C08_matched:2e07f546d655e2b65b40cca83950c9001d809a8aad54eb0a7c1b7408ce5c2395",
+    "C09_review"
+  ],
+  "prefix": {
+    "prefix": {
+      "common_root_cert": 16,
+      "new_non_singleton": 7,
+      "noncertificate_prefix": 38,
+      "saved_nn": 41
+    },
+    "witnesses": [
+      {
+        "P_calls": 14,
+        "P_stop": "exact_value",
+        "Q_action": [
+          -1,
+          1
+        ],
+        "Q_best": 9,
+        "Q_bound": [
+          -1,
+          1
+        ],
+        "Q_calls": 8,
+        "budget": 16,
+        "h": [
+          1,
+          4,
+          11,
+          37,
+          10
+        ]
+      },
+      {
+        "P_calls": 5,
+        "P_stop": "exact_value",
+        "Q_action": [
+          -1,
+          1
+        ],
+        "Q_best": 26,
+        "Q_bound": [
+          -1,
+          1
+        ],
+        "Q_calls": 3,
+        "budget": 16,
+        "h": [
+          2,
+          5,
+          19,
+          14,
+          10
+        ]
+      },
+      {
+        "P_calls": 14,
+        "P_stop": "exact_value",
+        "Q_action": [
+          -1,
+          1
+        ],
+        "Q_best": 9,
+        "Q_bound": [
+          -1,
+          1
+        ],
+        "Q_calls": 8,
+        "budget": 32,
+        "h": [
+          1,
+          4,
+          11,
+          37,
+          10
+        ]
+      },
+      {
+        "P_calls": 5,
+        "P_stop": "exact_value",
+        "Q_action": [
+          -1,
+          1
+        ],
+        "Q_best": 26,
+        "Q_bound": [
+          -1,
+          1
+        ],
+        "Q_calls": 3,
+        "budget": 32,
+        "h": [
+          2,
+          5,
+          19,
+          14,
+          10
+        ]
+      }
+    ]
+  },
+  "repro_semantic_matches": 162,
+  "scope": "fresh serial Gomoku 7x7 k4, frozen X1, W124, no external cache, B/P/Q physical upper cap with 4B visits ceiling; actual rows measured",
+  "tests": {
+    "initial_verifier_failure": "TT terminal_value includes inherited T5 exact tactical tag; independent oracle fixed, original failure preserved",
+    "release_build": true,
+    "targeted_regression_pass": 16
+  },
+  "theory": {
+    "certificates": 5320,
+    "exact": 3954,
+    "profiles": 11110
+  },
+  "timing": {
+    "16": {
+      "P": {
+        "cpu_ratio": 0.9373902301306787,
+        "non_singleton": 0,
+        "physical_ratio": 0.9387755102040817,
+        "proof_stop": 9,
+        "regret_mean": 0.3333333333333333,
+        "repro_cpu_ratio": 0.9563607898905979
+      },
+      "Q": {
+        "cpu_ratio": 0.9035335369372688,
+        "non_singleton": 2,
+        "physical_ratio": 0.8571428571428571,
+        "proof_stop": 9,
+        "regret_mean": 0.3333333333333333,
+        "repro_cpu_ratio": 0.9222272120554371
+      }
+    },
+    "32": {
+      "P": {
+        "cpu_ratio": 0.8604244626425873,
+        "non_singleton": 0,
+        "physical_ratio": 0.8181818181818182,
+        "proof_stop": 9,
+        "regret_mean": 0.4444444444444444,
+        "repro_cpu_ratio": 0.8553562018429637
+      },
+      "Q": {
+        "cpu_ratio": 0.8151743586962413,
+        "non_singleton": 2,
+        "physical_ratio": 0.7835497835497836,
+        "proof_stop": 9,
+        "regret_mean": 0.4444444444444444,
+        "repro_cpu_ratio": 0.8104215031404441
+      }
+    },
+    "64": {
+      "P": {
+        "cpu_ratio": 1.0124305975650674,
+        "non_singleton": 0,
+        "physical_ratio": 1.0242587601078168,
+        "proof_stop": 8,
+        "regret_mean": 0.4444444444444444,
+        "repro_cpu_ratio": 1.0322808855609096
+      },
+      "Q": {
+        "cpu_ratio": 0.9526532731498601,
+        "non_singleton": 3,
+        "physical_ratio": 0.9568733153638814,
+        "proof_stop": 9,
+        "regret_mean": 0.4444444444444444,
+        "repro_cpu_ratio": 1.001898951147267
+      }
+    }
+  }
+}
