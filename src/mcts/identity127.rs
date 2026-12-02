@@ -164,6 +164,12 @@ impl Audit {
         assert_eq!(v, tv);
         self.mismatch("visit", first, k, tv, expanded);
     }
+    // Only a previously certified strict path can use this shortcut.
+    pub fn visit_repeat129(&mut self,ptr:usize,k:Key,tv:Option<f32>,expanded:bool,n:u32){
+        assert!(self.mode==2&&n>0);
+        self.visit(ptr,k,tv,expanded);
+        self.stats.visits+=u64::from(n-1);
+    }
     pub fn snapshot(&self) -> Stats {
         let mut s = self.stats.clone();
         s.interned = self.ids.len();

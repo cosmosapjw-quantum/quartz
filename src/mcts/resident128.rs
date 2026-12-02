@@ -100,7 +100,13 @@ impl MctsEngine<Gomoku> {
         self.tt.visit127(&self.root, self.root_state.identity127());
         self.expand_root();
     }
-    pub(crate) fn run128(&self, b: u32, mode: u8) -> serde_json::Value {
+    pub(crate) fn run128(
+        &self,
+        b: u32,
+        mode: u8,
+        contract: Option<u8>,
+        audit: bool,
+    ) -> serde_json::Value {
         assert!(self.config.pw.is_none() && self.config.dirichlet.is_none());
         self.par_ctrl.set_n_threads(1);
         self.par_ctrl.reset_for_search();
@@ -138,51 +144,97 @@ impl MctsEngine<Gomoku> {
         let initial = self.evaluator_call_count();
         let mut scratch = super::select::SelectScratch::new(&self.root_state);
         let mut steps = Vec::<Step>::new();
-        for _ in 0..planned {
+        let c = contract.unwrap_or(0);
+        let tick = std::time::Instant::now();
+        let root_key = self.root_state.identity127().unwrap().1;
+        let mut walks = 0u32;
+        let mut avoided = 0usize;
+        let mut replayed = 0usize;
+        let mut blocks = Vec::new();
+        let mut checks = 0u32;
+        let mut contracted = 0u32;
+        while steps.len() < (planned as usize) {
             let arms: Vec<Arm> = self.root.read_edges().iter().map(Arm::from_edge).collect();
             if arms.iter().any(|a| a.exact == Some(1.)) || arms.iter().all(|a| a.exact.is_some()) {
                 break;
             }
             let paid = self.evaluator_call_count();
-            let sel = super::select::select_in_place_filtered(
-                &self.root,
-                &mut scratch,
-                self.config.c_puct,
-                None,
-                None,
-                0,
-                &self.tt,
-                None,
-                self.config.exact_terminal_value,
-                self.config.fpu_reduction,
-                false,
-                &self.par_ctrl,
-                None,
-                true,
-            );
-            assert!(!sel.path.is_empty());
-            let i = sel.path[0].edge_idx;
-            let path = sel
-                .path
+            let (path, leaf, leaf_key) = if c == 0 {
+                let s = super::select::select_in_place_filtered(
+                    &self.root,
+                    &mut scratch,
+                    self.config.c_puct,
+                    None,
+                    None,
+                    0,
+                    &self.tt,
+                    None,
+                    self.config.exact_terminal_value,
+                    self.config.fpu_reduction,
+                    false,
+                    &self.par_ctrl,
+                    None,
+                    true,
+                );
+                (s.path, s.leaf, scratch.state_mut().identity127().unwrap().1)
+            } else {
+                walks += 1;
+                super::select::graph129(
+                    &self.root,
+                    root_key,
+                    self.config.c_puct,
+                    &self.tt,
+                    self.config.exact_terminal_value,
+                    self.config.fpu_reduction,
+                )
+            };
+            assert!(!path.is_empty());
+            let i = path[0].edge_idx;
+            let moves: Vec<usize> = path
                 .iter()
                 .map(|p| p.parent.read_edges()[p.edge_idx].mv)
                 .collect();
             let a = Arm::from_edge(&self.root.read_edges()[i]);
-            let leaf_key = scratch.state_mut().identity127().unwrap().1;
-            let v = super::expand::expand_and_evaluate_in_place(
-                &sel.leaf,
-                scratch.state_mut(),
-                self.evaluator.as_ref(),
-                &self.tt,
-                None,
-            );
-            super::backup::backprop::<Gomoku>(&sel.path, v);
-            scratch.reset_to_root();
+            let v = if c == 0 {
+                let v = super::expand::expand_and_evaluate_in_place(
+                    &leaf,
+                    scratch.state_mut(),
+                    self.evaluator.as_ref(),
+                    &self.tt,
+                    None,
+                );
+                scratch.reset_to_root();
+                v
+            } else if let Some(v) = leaf.terminal_value {
+                avoided += 2 * path.len();
+                v
+            } else {
+                let mut s = self.root_state.clone();
+                for &m in &moves {
+                    s.apply_move_in_place(m);
+                }
+                assert_eq!(s.identity127().unwrap().1, leaf_key);
+                replayed += path.len();
+                avoided += path.len();
+                super::expand::expand_and_evaluate_in_place(
+                    &leaf,
+                    &mut s,
+                    self.evaluator.as_ref(),
+                    &self.tt,
+                    None,
+                )
+            };
+            super::backup::backprop::<Gomoku>(&path, v);
             let z = Arm::from_edge(&self.root.read_edges()[i]);
             let nn = self.evaluator_call_count() - paid;
             assert!(nn <= 1 && z.n == a.n + 1);
+            let repeated = c == 2
+                && nn == 0
+                && steps
+                    .last()
+                    .is_some_and(|s| s.nn == 0 && s.path == moves && s.leaf_value == v);
             steps.push(Step {
-                path,
+                path: moves,
                 leaf_key,
                 leaf_value: v,
                 n_before: a.n,
@@ -191,7 +243,59 @@ impl MctsEngine<Gomoku> {
                 w_after: z.w,
                 nn,
             });
+            if repeated && leaf.terminal_value == Some(v) {
+                let moves = steps.last().unwrap().path.clone();
+                let mut k = (planned - steps.len() as u32).min(16);
+                // Smallest admitted block is two logical visits; avoid guards
+                // on the overwhelmingly common isolated free path.
+                while k >= 2 {
+                    checks += 1;
+                    if super::contract129::certified(
+                        &path,
+                        v,
+                        k,
+                        self.config.c_puct,
+                        self.config.exact_terminal_value,
+                        self.config.fpu_reduction,
+                    ) {
+                        let at = steps.len();
+                        let mut n = z.n;
+                        let mut w = z.w;
+                        let reward = if path.len() % 2 == 0 {
+                            v as f64
+                        } else {
+                            -(v as f64)
+                        };
+                        super::contract129::replay(&path, v, k);
+                        super::contract129::audit_repeat(&self.tt, root_key, &path, leaf, k);
+                        for _ in 0..k {
+                            let old = w;
+                            w += reward;
+                            steps.push(Step {
+                                path: moves.clone(),
+                                leaf_key,
+                                leaf_value: v,
+                                n_before: n,
+                                n_after: n + 1,
+                                w_before: old,
+                                w_after: w,
+                                nn: 0,
+                            });
+                            n += 1;
+                        }
+                        let end = Arm::from_edge(&self.root.read_edges()[i]);
+                        assert_eq!(end.n, n);
+                        assert_eq!(end.w.to_bits(), w.to_bits());
+                        blocks.push(serde_json::json!({"at":at,"k":k,"path":moves,"leaf_key":leaf_key,"value":v}));
+                        contracted += k;
+                        avoided += 2 * path.len() * k as usize;
+                        break;
+                    }
+                    k /= 2;
+                }
+            }
         }
+        let loop_ns = tick.elapsed().as_nanos().min(u64::MAX as u128) as u64;
         let end = self.snapshot128();
         let end_n = self.root.n_total.load(Relaxed);
         assert_eq!(end_n, start_n + steps.len() as u32);
@@ -225,10 +329,14 @@ impl MctsEngine<Gomoku> {
         let i = causal115::recommend(&arms, false).unwrap();
         let calls = self.evaluator_call_count() - initial;
         assert_eq!(calls, steps.iter().map(|s| s.nn).sum::<u64>());
-        serde_json::json!({"inherited":inherited,"start":start,"end":end,"old_n":old_n,"start_n":start_n,"end_n":end_n,
+        let mut receipt = serde_json::json!({"inherited":inherited,"start":start,"end":end,"old_n":old_n,"start_n":start_n,"end_n":end_n,
             "reset":clear,"reset_nodes":reset_nodes,"reset_edges":reset_edges,"reset_visits":reset_visits,
             "gap_required":d,"planned":planned,"additional":steps.len(),"loop_calls":calls,"steps":steps,
-            "best":end[i].mv,"recommended_idx":i,"value":arms[i].q(),"proof":decision})
+            "best":end[i].mv,"recommended_idx":i,"value":arms[i].q(),"proof":decision});
+        if contract.is_some() {
+            receipt["contraction129"] = serde_json::json!({"mode":c,"walks":walks,"avoided_board_actions":avoided,"replayed_board_actions":replayed,"checks":checks,"contracted":contracted,"blocks":blocks,"loop_ns":loop_ns,"digest":if audit{self.tt.digest129(self.root)}else{serde_json::Value::Null}});
+        }
+        receipt
     }
 }
 #[cfg(test)]

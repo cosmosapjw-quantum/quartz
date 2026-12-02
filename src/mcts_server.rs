@@ -5322,6 +5322,10 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
     // New common fixed-PUCT contract. Do not invoke old fresh-only W loop.
     cfg.quartz=None;cfg.gvoc=None;cfg.pw=None;cfg.dirichlet=None;cfg.max_depth=0;
     cfg.max_tt_size=None;cfg.search_policy=None;
+    let contract=if let Some(v)=req.get("contraction129"){
+        let Some(k)=v.as_u64().filter(|&k|k<=2)else{return fail("contraction129 mode");};Some(k as u8)
+    }else{None};
+    let audit=req.get("audit129").and_then(|v|v.as_bool()).unwrap_or(false);
     let b=b as u32;let mode=mode as u8;
     RESIDENT128.with(|cell|{
         let mut slot=cell.borrow_mut();
@@ -5356,7 +5360,7 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
         };
         let root_calls=engine.evaluator_call_count()-before;assert!(root_calls<=1);
         assert_eq!(engine.root_state().identity127(),state.identity127());
-        let mut r=engine.run128(b,mode);
+        let mut r=engine.run128(b,mode,contract,audit);
         let calls=engine.evaluator_call_count()-before;
         assert_eq!(calls,root_calls+r["loop_calls"].as_u64().unwrap());assert!(calls<=u64::from(b)+1);
         let best=r["best"].as_u64().unwrap();let value=r["value"].as_f64().unwrap();

@@ -353,6 +353,44 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
             self.identity127.get().unwrap().lock().visit(ArenaRef::as_ptr(node) as usize,k,node.terminal_value,node.is_expanded());
         }
     }
+    pub(crate) fn visit129_repeat(&self,node:&ArenaRef<MctsNode<M>>,k:[u64;3],n:u32){
+        self.identity127.get().unwrap().lock().visit_repeat129(ArenaRef::as_ptr(node) as usize,k,node.terminal_value,node.is_expanded(),n);
+    }
+    // Canonical slot + graph traversal, pointer IDs assigned by first encounter.
+    // Diagnostic noncryptographic fingerprint; no use for state equality.
+    pub(crate) fn digest129(&self,root:ArenaRef<MctsNode<M>>)->serde_json::Value where M:std::hash::Hash{
+        use std::hash::{Hash,Hasher};
+        let mut h=std::collections::hash_map::DefaultHasher::new();
+        let mut nodes=Vec::new();let mut ids=std::collections::HashMap::<usize,usize>::new();
+        let add=|n:ArenaRef<MctsNode<M>>,nodes:&mut Vec<ArenaRef<MctsNode<M>>>,ids:&mut std::collections::HashMap<usize,usize>|{
+            let k=ArenaRef::as_ptr(&n) as usize;
+            if let Some(i)=ids.get(&k){*i}else{let i=nodes.len();nodes.push(n);ids.insert(k,i);i}
+        };
+        add(root,&mut nodes,&mut ids).hash(&mut h);
+        for (i,b) in self.buckets.iter().enumerate(){
+            let b=b.read();
+            for (j,s) in b.slots.iter().enumerate(){
+                if let Some(n)=s.node{(i,j,s.hash,add(n,&mut nodes,&mut ids)).hash(&mut h);}
+            }
+        }
+        let mut i=0;let mut edges=0;
+        while i<nodes.len(){
+            let n=nodes[i];i+=1;
+            (n.hash,n.terminal_value.map(f32::to_bits),n.n_total.load(Ordering::Relaxed),n.w_total.load(Ordering::Relaxed),
+                n.rtt_n.load(Ordering::Relaxed),n.rtt_w.load(Ordering::Relaxed),n.rtt_m2.load(Ordering::Relaxed),n.is_expanded(),n.candidate_count(),n.materialized_count()).hash(&mut h);
+            if let Some(c)=n.candidates.get(){for (m,p) in c.iter(){(m,p.to_bits()).hash(&mut h);}}
+            for e in n.read_edges(){
+                (e.mv,e.p.to_bits(),e.n.load(Ordering::Relaxed),e.w.load(Ordering::Relaxed),e.m2.load(Ordering::Relaxed),
+                 e.virtual_losses.load(Ordering::Relaxed),e.virtual_value.load(Ordering::Relaxed),add(e.child,&mut nodes,&mut ids)).hash(&mut h);
+                edges+=1;
+            }
+        }
+        let s=self.snapshot127().unwrap();
+        (s.lookups,s.bindings,s.visits,s.unique_inputs,s.unique_games,s.interned,s.bound_nodes).hash(&mut h);
+        s.visited_inputs.hash(&mut h);
+        for a in &self.proof111_stats{a.load(Ordering::Relaxed).hash(&mut h);}
+        serde_json::json!({"hash":format!("{:016x}",h.finish()),"nodes":nodes.len(),"edges":edges,"tt_visits":s.visits})
+    }
     // Serial quiescent operation only: include the entire live TT graph,
     // not just the promoted subtree; future expansion can reconnect old nodes.
     pub(crate) fn clear_stats128(&self,root:ArenaRef<MctsNode<M>>)->(usize,usize,u64){
