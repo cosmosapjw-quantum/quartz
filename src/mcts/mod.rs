@@ -16,6 +16,7 @@ pub mod adaptive116;
 pub mod adaptive117;
 mod prefix125;
 pub(crate) mod identity127;
+pub(crate) mod resident128;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;

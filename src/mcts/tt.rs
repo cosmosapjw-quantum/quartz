@@ -353,6 +353,29 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
             self.identity127.get().unwrap().lock().visit(ArenaRef::as_ptr(node) as usize,k,node.terminal_value,node.is_expanded());
         }
     }
+    // Serial quiescent operation only: include the entire live TT graph,
+    // not just the promoted subtree; future expansion can reconnect old nodes.
+    pub(crate) fn clear_stats128(&self,root:ArenaRef<MctsNode<M>>)->(usize,usize,u64){
+        let mut todo=vec![root];
+        for b in &self.buckets{
+            let b=b.read();
+            todo.extend(b.slots.iter().filter_map(|s|s.node));
+        }
+        let mut seen=std::collections::HashSet::new();let mut edges=0;let mut visits=0u64;
+        while let Some(n)=todo.pop(){
+            if !seen.insert(ArenaRef::as_ptr(&n) as usize){continue;}
+            visits+=u64::from(n.n_total.swap(0,Ordering::Relaxed));
+            n.w_total.store(0,Ordering::Relaxed);
+            n.rtt_n.store(0,Ordering::Relaxed);n.rtt_w.store(0,Ordering::Relaxed);n.rtt_m2.store(0,Ordering::Relaxed);
+            for e in n.read_edges(){
+                assert_eq!(e.virtual_losses.load(Ordering::Relaxed),0);
+                assert_eq!(f64::from_bits(e.virtual_value.load(Ordering::Relaxed)),0.);
+                e.n.store(0,Ordering::Relaxed);e.w.store(0,Ordering::Relaxed);e.m2.store(0,Ordering::Relaxed);
+                todo.push(e.child);edges+=1;
+            }
+        }
+        (seen.len(),edges,visits)
+    }
     pub(crate) fn snapshot127(&self)->Option<super::identity127::Stats>{
         self.identity127.get().map(|s|s.lock().snapshot())
     }
