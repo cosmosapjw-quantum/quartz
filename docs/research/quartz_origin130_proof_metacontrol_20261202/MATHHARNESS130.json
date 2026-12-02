@@ -43291,7 +43291,8 @@
       "R01_contract",
       "R02_evidence",
       "R03_evidence",
-      "R04_evidence"
+      "R04_evidence",
+      "R05_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43335,6 +43336,17 @@
       },
       {
         "evidence": "R04_evidence",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 75.35904678992495,
+          "Q": 75.88232504428507
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R05_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43404,6 +43416,23 @@
       "note": "Construct regret and entropy alternatives",
       "prior_sha": "99e32123722466e1ddbb730b4475f07cb8f4c5ff6e415e504db14ed3e91e940a",
       "stage": "R04"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 75.35904678992495,
+        "Q": 75.88232504428507
+      },
+      "note": "Derive sound bounds and certificate",
+      "prior_sha": "313e709804e91ccf1e22f41d43a41d9ca7054fff8245ad6de34b1659ec2c64a5",
+      "stage": "R05"
     }
   ]
 }
