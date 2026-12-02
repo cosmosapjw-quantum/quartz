@@ -288,12 +288,12 @@ class Side:
                 self.proc = psutil.Process(self.client.proc.pid)
             return 0.0
 
-    def move(self, board, player):
+    def move(self, board, player, state_meta=None):
         r0, b0, k0 = self.rows, self.batches, self.restarts
         s0 = self.server_cpu()
         p0 = time.process_time()
         t0 = time.perf_counter()
-        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"))
+        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"), state_meta=state_meta)
         wall = time.perf_counter() - t0
         rb = res.get("realized_budget") or {}
         rec = {

@@ -202,6 +202,14 @@ def run_model_batch(
 ):
     """Run a batch through either a predictor object or a PyTorch module."""
     batch_np = coerce_batch_features(batch_features)
+    memo126 = getattr(model, "_quartz_memo126", None)
+    key126 = None
+    if memo126 is not None:
+        if not _compile_disabled() or not _is_cpu_device(device) or hasattr(model, "predict"):
+            raise ValueError("memo126 requires frozen eager CPU torch inference")
+        key126, cached126 = memo126.lookup(model, device, batch_np)
+        if cached126 is not None:
+            return cached126
     if hasattr(model, "predict"):
         probs_batch, vals_np = model.predict(batch_np)
         return np.asarray(probs_batch, dtype=np.float32), np.asarray(
@@ -222,4 +230,6 @@ def run_model_batch(
         logits_batch, vals_batch = run_model(x_batch)
         probs_batch = torch.softmax(logits_batch, dim=-1).cpu().numpy()
         vals_np = vals_batch.cpu().numpy()
+    if memo126 is not None:
+        memo126.finish(key126, probs_batch, vals_np)
     return probs_batch, vals_np

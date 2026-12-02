@@ -5254,6 +5254,47 @@ fn default_batch_timeout_us(n_threads: usize, batch_size: usize, job_count: usiz
     timeout_us.clamp(500, 8000)
 }
 
+// Origin126 optional full history contract; absent field preserves old
+// board-only reconstruction. Do not silently substitute on a bad history.
+fn restore_gomoku7_history126(line:&str)->Result<Gomoku,String>{
+    let req:serde_json::Value=serde_json::from_str(line).map_err(|_|"invalid history126 json")?;
+    let hist=req.get("moves126").and_then(|v|v.as_array()).ok_or("moves126 must be an array")?;
+    let board=req.get("board").and_then(|v|v.as_array()).ok_or("history126 board required")?;
+    let player=req.get("player").and_then(|v|v.as_i64()).ok_or("history126 player required")?;
+    if board.len()!=49||hist.len()>=49||!(player==1||player==-1){return Err("invalid history126 board length or player".into());}
+    let mut expected=Vec::with_capacity(49);
+    for x in board{
+        expected.push(match x.as_i64(){Some(0)=>0,Some(1)=>1,Some(-1)=>2,_=>return Err("invalid history126 board cell".into())});
+    }
+    let mut g=Gomoku::new_with_win(7,4);let mut seen=[false;49];
+    for x in hist{
+        let m=x.as_u64().filter(|v|*v<49).ok_or("invalid history126 move")? as usize;
+        if seen[m]||g.is_terminal(){return Err("duplicate or post-terminal history126 move".into());}
+        seen[m]=true;g.apply_move_in_place(m);
+    }
+    if g.current_player() as i64!=player||g.board_state_record()!=expected||g.is_terminal(){
+        return Err("history126 board/player mismatch or terminal root".into());
+    }
+    Ok(g)
+}
+
+#[cfg(test)]
+#[test]
+fn history126_replay_and_reject() {
+    let mut board=vec![0i64;49];
+    board[0]=1;board[7]=-1;board[1]=1;board[9]=-1;
+    let req=serde_json::json!({"board":board,"player":1,"moves126":[0,7,1,9]});
+    let g=restore_gomoku7_history126(&req.to_string()).unwrap();
+    let r=Gomoku::from_board_12(7,4,&g.board_state_record(),1);
+    let mut a=Vec::new();let mut b=Vec::new();
+    g.encode_planes_into(&mut a);r.encode_planes_into(&mut b);
+    assert_eq!(&a[..98],&b[..98]);assert_ne!(a,b);
+    for h in [serde_json::json!([0,7,0,9]),serde_json::json!([0,7,1,49]),serde_json::json!([0,7,1]),serde_json::json!([0,7,1,"9"])]{
+        let mut bad=req.clone();bad["moves126"]=h;
+        assert!(restore_gomoku7_history126(&bad.to_string()).is_err());
+    }
+}
+
 fn handle_search_nn(line: &str) -> SearchCommandReply {
     use crate::mcts::eval::{BatchConfig, BatchStdioEval, StdioCallbackEval};
 
@@ -5316,7 +5357,11 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
             } else {
                 vec![0i64; 49]
             };
-            let state = Gomoku::from_board_12(7, 4, &board_12, player_12);
+            let state = if line.contains("\"moves126\""){
+                match restore_gomoku7_history126(line){
+                    Ok(g)=>g,Err(e)=>return SearchCommandReply::Json(serde_json::json!({"error":e})),
+                }
+            }else{Gomoku::from_board_12(7, 4, &board_12, player_12)};
             let cfg = apply_search_profile(
                 apply_search_overrides(
                     MctsConfig::evaluation(2.0).with_quartz(QuartzConfig {
