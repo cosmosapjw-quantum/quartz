@@ -43301,12 +43301,13 @@
       "C01_evidence",
       "C02_evidence",
       "C03_evidence",
-      "C04_evidence"
+      "C04_evidence",
+      "C05_native_contract"
     ],
     "masses": {
       "B": 75.06036379722633,
-      "P": 77.48169843239378,
-      "Q": 78.01971595819376
+      "P": 79.66413918031449,
+      "Q": 80.21731114122828
     },
     "source": "Origin129 masses, B=graph baseline, P=exact support, Q=decision-relevance mutant; proposal credit only",
     "updates": [
@@ -43466,6 +43467,20 @@
         },
         "rule": "clipped family-level proposal credit; not posterior best probability",
         "signals": {}
+      },
+      {
+        "evidence": "C05_native_contract",
+        "families": 1,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 77.48169843239378,
+          "Q": 78.01971595819376
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {
+          "P": 0.025,
+          "Q": 0.025
+        }
       }
     ]
   },
@@ -43742,6 +43757,33 @@
       "note": "Freeze execution and independent panels",
       "prior_sha": "8a91eb502617f16216b72a9a90f01085564bc7b5e0a540e3a9a79e84e92c20e6",
       "stage": "C04"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_evidence",
+        "C02_evidence",
+        "C03_evidence",
+        "C04_evidence",
+        "C05_native_contract"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 79.66413918031449,
+        "Q": 80.21731114122828
+      },
+      "note": "Implement proof-sidecar controller and physical-cap experiment",
+      "prior_sha": "5f64950728877d639d7549dacc77024cc3b126e0de7c02db100392777d1a3c69",
+      "stage": "C05"
     }
   ]
 }

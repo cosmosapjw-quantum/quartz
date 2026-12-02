@@ -5323,8 +5323,9 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
     cfg.quartz=None;cfg.gvoc=None;cfg.pw=None;cfg.dirichlet=None;cfg.max_depth=0;
     cfg.max_tt_size=None;cfg.search_policy=None;
     let contract=if let Some(v)=req.get("contraction129"){
-        let Some(k)=v.as_u64().filter(|&k|k<=2)else{return fail("contraction129 mode");};Some(k as u8)
+        let Some(k)=v.as_u64().filter(|&k|k<=5)else{return fail("contraction129 mode");};Some(k as u8)
     }else{None};
+    if contract.is_some_and(|k|k>=3) && mode!=0 {return fail("proof130 requires fresh graph");}
     let audit=req.get("audit129").and_then(|v|v.as_bool()).unwrap_or(false);
     let b=b as u32;let mode=mode as u8;
     RESIDENT128.with(|cell|{
@@ -5360,7 +5361,7 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
         };
         let root_calls=engine.evaluator_call_count()-before;assert!(root_calls<=1);
         assert_eq!(engine.root_state().identity127(),state.identity127());
-        let mut r=engine.run128(b,mode,contract,audit);
+        let mut r=if let Some(k)=contract.filter(|&k|k>=3){engine.run130(b,k)}else{engine.run128(b,mode,contract,audit)};
         let calls=engine.evaluator_call_count()-before;
         assert_eq!(calls,root_calls+r["loop_calls"].as_u64().unwrap());assert!(calls<=u64::from(b)+1);
         let best=r["best"].as_u64().unwrap();let value=r["value"].as_f64().unwrap();
@@ -5368,6 +5369,12 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
         let mut counts=vec![0u32;49];
         for e in engine.root.read_edges(){counts[e.mv]=e.n.load(Ordering::Relaxed);}
         let (policy,_)=sparse_policy_from_visits(&counts);
+        // Experimental proof130 may select an unvisited exact witness. The raw
+        // visit policy is empirical; expose the actual decision separately.
+        if contract.is_some_and(|k|k>=3) {
+            r["proof130"]["decision_policy"]=serde_json::json!([[best,1.0]]);
+            r["proof130"]["policy_kind"]=serde_json::json!("empirical_visits_not_decision");
+        }
         let tt=engine.tt.snapshot127().unwrap();assert_eq!(tt.alias_bind,0);assert_eq!(tt.alias_visit,0);
         r["mode"]=serde_json::json!(mode);r["budget"]=serde_json::json!(b);r["calls"]=serde_json::json!(calls);
         r["retained"]=serde_json::json!(retained);r["was_expanded"]=serde_json::json!(was_expanded);

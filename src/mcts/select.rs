@@ -2086,3 +2086,30 @@ mod tests {
         );
     }
 }
+
+// Origin130: proof-filtered plain PUCT over the exact serial graph.
+pub(crate) fn graph130(root:&ArenaRef<MctsNode<usize>>,mut k:[u64;3],c:f32,tt:&TranspositionTable<usize>,exact:bool,fpu:f32,ctrl:&mut super::proof130::Controller)
+    ->(SmallVec<[PathEdge<usize>;32]>,ArenaRef<MctsNode<usize>>,[u64;3]){
+    let mut path=SmallVec::new();let mut node=*root;
+    loop{
+        tt.visit127(&node,Some((2,k)));
+        assert!(!ctrl.bound(k).exact() && node.terminal_value.is_none());
+        if !node.is_expanded(){break;}
+        let edges=node.read_edges();assert_eq!(edges.len(),node.candidate_count());
+        let N=node.n_total.load(Ordering::Acquire);
+        let parent_q=if N>=4&&fpu>1e-6{node.mean_q()}else{0.};
+        let sq=(N as f32).sqrt();let depth=path.len();
+        let lo=ctrl.bound(k).0;
+        let mut best=0;let mut score=f32::NEG_INFINITY;let mut any=false;
+        for (i,e) in edges.iter().enumerate(){
+            let a=ctrl.bound(super::contract129::next(k,e.mv)).negate();
+            if a.exact()||a.1<lo{ctrl.omitted+=1;continue;}
+            let s=score_snapshot(snapshot_edge_no_vl(e,0.,false,exact),depth,parent_q,N,sq,c,fpu,None);
+            if !any||should_replace_best(score,best,s,i){any=true;best=i;score=s;}
+        }
+        assert!(any);
+        let e=&edges[best];k=super::contract129::next(k,e.mv);
+        path.push(PathEdge{parent:node,edge_idx:best,applied_vl:(0.,0.)});node=e.child;
+    }
+    (path,node,k)
+}
