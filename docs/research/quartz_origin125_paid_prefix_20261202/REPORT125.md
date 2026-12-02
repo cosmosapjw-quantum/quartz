@@ -1,0 +1,2 @@
+# Origin125
+Parent 9f699c9df103b0364da74a61fbbd1da8162ab90d. E waits for two stable proof ranks; F buys stable ranks individually; both defer exact proof overlay and stop only with fixed reference recommendation. H fixed8+proof is an uncertified comparator. Numerical SSOT REPORT125.json. Exact result concerns W's readout at fixed16 visits, not minimax optimality or universal P1. Same-model mirror paths are cost evidence, not independent strength proof. No default change or new evaluator training.
