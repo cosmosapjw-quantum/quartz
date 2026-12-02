@@ -1,0 +1,125 @@
+{
+  "counts": {
+    "baseline_suffix_parity": 16,
+    "proof_branches": 102,
+    "proof_certificates": 25,
+    "proof_queries": 4886,
+    "root_requests": 80,
+    "root_rows": 479,
+    "tail_moves": 263,
+    "tail_queries": 6359,
+    "tail_rows": 605,
+    "tails": 40
+  },
+  "means": {
+    "E": {
+      "U": 0.33580780029296875,
+      "certified": 3,
+      "checks": 175,
+      "early_purchases": 5,
+      "proof_ms": 0.584843,
+      "queries": 877,
+      "root_cpu": 299.575,
+      "root_rows": 104,
+      "visits": 175
+    },
+    "F": {
+      "U": 0.33580780029296875,
+      "certified": 6,
+      "checks": 155,
+      "early_purchases": 9,
+      "proof_ms": 0.605944,
+      "queries": 877,
+      "root_cpu": 298.416,
+      "root_rows": 104,
+      "visits": 155
+    },
+    "H": {
+      "U": 0.32439422607421875,
+      "certified": 0,
+      "checks": 12,
+      "early_purchases": 19,
+      "proof_ms": 0.57857,
+      "queries": 870,
+      "root_cpu": 237.612,
+      "root_rows": 61,
+      "visits": 96
+    },
+    "W": {
+      "U": 0.33531951904296875,
+      "certified": 0,
+      "checks": 0,
+      "early_purchases": 0,
+      "proof_ms": 0.542113,
+      "queries": 877,
+      "root_cpu": 304.021,
+      "root_rows": 105,
+      "visits": 192
+    },
+    "X": {
+      "U": 0.32756805419921875,
+      "certified": 0,
+      "checks": 0,
+      "early_purchases": 0,
+      "proof_ms": 0.299066,
+      "queries": 1385,
+      "root_cpu": 303.244,
+      "root_rows": 105,
+      "visits": 192
+    }
+  },
+  "pairs": {
+    "E__W": {
+      "ci": [
+        0.0,
+        0.00146484375
+      ],
+      "mean": 0.00048828125,
+      "negative": 0,
+      "positive": 1,
+      "same": 16
+    },
+    "F__E": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "negative": 0,
+      "positive": 0,
+      "same": 16
+    },
+    "F__W": {
+      "ci": [
+        0.0,
+        0.00146484375
+      ],
+      "mean": 0.00048828125,
+      "negative": 0,
+      "positive": 1,
+      "same": 16
+    },
+    "F__X": {
+      "ci": [
+        0.0045928955078125,
+        0.0121002197265625
+      ],
+      "mean": 0.00823974609375,
+      "negative": 0,
+      "positive": 12,
+      "same": 16
+    },
+    "H__W": {
+      "ci": [
+        -0.39197540283203125,
+        0.36637115478515625
+      ],
+      "mean": -0.01092529296875,
+      "negative": 3,
+      "positive": 6,
+      "same": 12
+    }
+  },
+  "scope": "actual reached roots, W/X continuations and exact prefix/proof parity; H uncertified",
+  "source_sha": "0425a436c90707fd4b2774ddabf78a86e0dc4f776d0c670ebab713d6f032ad7c"
+}
