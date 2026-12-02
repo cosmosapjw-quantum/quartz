@@ -1,0 +1,43 @@
+{
+  "python_compile": true,
+  "rust_tests": {
+    "ADAPT116": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 681 filtered out; finished in 0.00s",
+    "ADAPT117": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 678 filtered out; finished in 0.00s",
+    "CAUSAL": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 681 filtered out; finished in 0.00s",
+    "GOMOKU": "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 656 filtered out; finished in 0.05s",
+    "HISTORY": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 681 filtered out; finished in 0.00s",
+    "META": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.29s",
+    "PREFIX": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 681 filtered out; finished in 0.00s",
+    "PROOF": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.08s",
+    "REINVEST": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 681 filtered out; finished in 0.00s",
+    "SELECT": "test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 669 filtered out; finished in 0.01s"
+  },
+  "scope": "independent complete per-game raw tensor, output and exact LRU replay; full default CI/GPU not run",
+  "source_unchanged": true,
+  "theory_rechecked": true,
+  "torch_runtime_regression": "PASS",
+  "total": {
+    "board_cross_turn": 197,
+    "board_cross_turn_output_difference": 29,
+    "board_only_false_key": 29,
+    "cpu_ms": 32142.63989099984,
+    "cross_turn_hit": 84,
+    "evicted": 0,
+    "games": 248,
+    "hit_moves": 63,
+    "hits": 84,
+    "logical": 7951,
+    "moves": 2379,
+    "parity_moves": 931,
+    "peak_entries": 55,
+    "physical": 7867,
+    "proof": 77702,
+    "prune_ns": 4489225,
+    "pruned": 2012,
+    "root_input_checked": 1312,
+    "unlimited_cross_turn": 168,
+    "unlimited_repeat": 168,
+    "visits": 18784,
+    "wall_ms": 82225.82151847666
+  }
+}
