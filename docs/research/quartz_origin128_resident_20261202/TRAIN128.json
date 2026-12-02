@@ -1,0 +1,171 @@
+{
+  "initial_state_sha": "ce38e0bc7054eda90ac2531cbc89ae7ac96a3d426b6e18466c16d98fcf3b5177",
+  "lock_sha": "a43c521c43742dc3f2a99b2fe08787d7d19a0c10b66c7de9b69135df92f69509",
+  "models": {
+    "H": {
+      "adequate": false,
+      "logs": [
+        {
+          "elapsed_s": 4.105595136992633,
+          "epoch": 0,
+          "train_ce": 3.856603687594895,
+          "train_mse": 0.9124586172232431,
+          "validation": {
+            "H": {
+              "ce": 3.8422127345772363,
+              "mse": 1.2997327157178231
+            },
+            "S": {
+              "ce": 3.846352442978725,
+              "mse": 1.5713922722208244
+            }
+          }
+        },
+        {
+          "elapsed_s": 8.300076088984497,
+          "epoch": 1,
+          "train_ce": 3.724364799718045,
+          "train_mse": 0.7333157943695056,
+          "validation": {
+            "H": {
+              "ce": 3.607881906870249,
+              "mse": 0.7500555360472048
+            },
+            "S": {
+              "ce": 3.708876146856799,
+              "mse": 0.852250827911152
+            }
+          }
+        },
+        {
+          "elapsed_s": 12.466282336972654,
+          "epoch": 2,
+          "train_ce": 3.4774423827819696,
+          "train_mse": 0.7039765540852503,
+          "validation": {
+            "H": {
+              "ce": 3.321352416735107,
+              "mse": 0.7523844709895124
+            },
+            "S": {
+              "ce": 3.637597889764638,
+              "mse": 0.8589228010462141
+            }
+          }
+        }
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin128_resident_run_20261202/H_history128.pt",
+      "probe": {
+        "H": {
+          "block": {
+            "mass": 0.03968021766922902,
+            "n": 128,
+            "top1": 0.0703125
+          },
+          "win": {
+            "mass": 0.0656219692018567,
+            "n": 128,
+            "top1": 0.1796875
+          }
+        },
+        "S": {
+          "block": {
+            "mass": 0.03356452514708508,
+            "n": 128,
+            "top1": 0.0546875
+          },
+          "win": {
+            "mass": 0.04588763288484188,
+            "n": 128,
+            "top1": 0.1484375
+          }
+        }
+      },
+      "sha256": "ea7dd8bf5a77e02eff40d02a90e550a28e85dda371728c14614d3ee34fed4d63",
+      "state_sha": "1304c22be8e266959dffceb1b31852f8f4a245c558f509ddd2f094fbb051d2a5"
+    },
+    "S": {
+      "adequate": false,
+      "logs": [
+        {
+          "elapsed_s": 4.1879975909832865,
+          "epoch": 0,
+          "train_ce": 3.837859104778351,
+          "train_mse": 0.8433482406113262,
+          "validation": {
+            "H": {
+              "ce": 3.8637741694077143,
+              "mse": 0.939074875472428
+            },
+            "S": {
+              "ce": 3.7807673423823327,
+              "mse": 0.8864437945477375
+            }
+          }
+        },
+        {
+          "elapsed_s": 8.72288686200045,
+          "epoch": 1,
+          "train_ce": 3.6268091345596636,
+          "train_mse": 0.7106885510527394,
+          "validation": {
+            "H": {
+              "ce": 3.82202435510541,
+              "mse": 0.9419735888089159
+            },
+            "S": {
+              "ce": 3.5083517340368537,
+              "mse": 0.7557597657428284
+            }
+          }
+        },
+        {
+          "elapsed_s": 12.897483790991828,
+          "epoch": 2,
+          "train_ce": 3.2898481318804027,
+          "train_mse": 0.6893720837531214,
+          "validation": {
+            "H": {
+              "ce": 3.7803665862747895,
+              "mse": 0.9257019233101081
+            },
+            "S": {
+              "ce": 3.1339038997501523,
+              "mse": 0.7854995205344631
+            }
+          }
+        }
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin128_resident_run_20261202/S_history128.pt",
+      "probe": {
+        "H": {
+          "block": {
+            "mass": 0.0393908798105258,
+            "n": 128,
+            "top1": 0.1015625
+          },
+          "win": {
+            "mass": 0.09114721439982532,
+            "n": 128,
+            "top1": 0.2734375
+          }
+        },
+        "S": {
+          "block": {
+            "mass": 0.05758952893302194,
+            "n": 128,
+            "top1": 0.1640625
+          },
+          "win": {
+            "mass": 0.12426053271337878,
+            "n": 128,
+            "top1": 0.3359375
+          }
+        }
+      },
+      "sha256": "119398d39a5f16892445085a3ae317de22555640dc7474a3cf53cbd5e3472762",
+      "state_sha": "6096757a252ad0f2e895f44de66a6b5ba59a03e58c3d417be1e1f4bbbc3a3179"
+    }
+  },
+  "scope": "bounded matched scratch training from actual previous P2 teacher histories; no engine performance or independent teacher generalization claim"
+}

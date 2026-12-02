@@ -1,0 +1,26 @@
+{
+  "adequacy": "prospective scoped test top1>=0.8 on both unique-win/unique-block panels, not Elo",
+  "augmentation": "one common seeded D4 per example per epoch; group split before augmentation",
+  "batch": 256,
+  "counts": {
+    "games": 1644,
+    "groups": 315,
+    "removed_crossfold": 37,
+    "samples": 14756,
+    "train": 11870,
+    "train_groups": 252,
+    "val": 2849,
+    "val_groups": 63
+  },
+  "data_sha": "7ac4358397c37bdad842b558e428e534f2b422bf263b6367a783ad3e6a7a3848",
+  "epochs": 3,
+  "lineage_sha": "55d87baeedeae84b0b37a95265a388f8c7244971e6036f2bc3b57afdc0a73e45",
+  "scope": "same previous teacher labels, two paired scratch weights, no independent teacher or population claim",
+  "seed": 12831,
+  "sources": {
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exit/r1_selfplay_C3L64.jsonl": "748cdca9f9c179b5df6a29085dad695ebdc98301f04790bbb6e28e40e1c40b56",
+    "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exit/r1b_selfplay_C3L64.jsonl": "5e02ab2104ceedfacff7672df4d8641831eb5e7ec83853df041c2826fe63ac67"
+  },
+  "tactical_sha": "eeeb5cc00486034a40f9895ec1e5ad8c2555c2797bcafd88abc2a437c6c06bc3",
+  "threads": 4
+}
