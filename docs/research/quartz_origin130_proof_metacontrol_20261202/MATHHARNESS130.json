@@ -43288,7 +43288,8 @@
   ],
   "seq130_proposal": {
     "evidence_ids": [
-      "R01_contract"
+      "R01_contract",
+      "R02_evidence"
     ],
     "masses": {
       "B": 75.06036379722633,
@@ -43299,6 +43300,17 @@
     "updates": [
       {
         "evidence": "R01_contract",
+        "families": 0,
+        "prior": {
+          "B": 75.06036379722633,
+          "P": 75.35904678992495,
+          "Q": 75.88232504428507
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R02_evidence",
         "families": 0,
         "prior": {
           "B": 75.06036379722633,
@@ -43323,6 +43335,20 @@
       "note": "Lock exact decision-value controller contract",
       "prior_sha": "2559ce2577a17524bb5a1fdbf861b5f93a35bf78a276df8fe35086b0b1e8a5dc",
       "stage": "R01"
+    },
+    {
+      "evidence_ids": [
+        "R01_contract",
+        "R02_evidence"
+      ],
+      "masses": {
+        "B": 75.06036379722633,
+        "P": 75.35904678992495,
+        "Q": 75.88232504428507
+      },
+      "note": "Read FRG and primary literature",
+      "prior_sha": "fcf37abf14c2ee3dcb701595943f9a3313716f7cfe74a4ce79797c1a21bf8d24",
+      "stage": "R02"
     }
   ]
 }
