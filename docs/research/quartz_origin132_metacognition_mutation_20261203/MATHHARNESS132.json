@@ -44799,7 +44799,8 @@
   ],
   "seq132_proposal": {
     "evidence_ids": [
-      "R01_scope"
+      "R01_scope",
+      "R02_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44813,6 +44814,19 @@
     "updates": [
       {
         "evidence": "R01_scope",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R02_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -44841,6 +44855,22 @@
       "note": "Lock native common-prefix proof-success research and harness upgrade",
       "prior_sha": "74c708feadfc052ee2814cbab319d94975a5786f1baf23f85f8c1cd2f962d5e8",
       "stage": "R01"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Reuse primary sources and archive",
+      "prior_sha": "a1b76ce8dd2c202b8bf9be79ad38fb507c73d6c2a1db78cba10e80c863cc1057",
+      "stage": "R02"
     }
   ]
 }
