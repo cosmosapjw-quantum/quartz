@@ -5297,6 +5297,12 @@ fn history126_replay_and_reject() {
 
 // Single scoped session per serial server. Caller binds one frozen evaluator
 // and explicitly resets at the start of each game; never shares across sides.
+struct Proof131Session{
+    history:Vec<usize>,signature:serde_json::Value,memory:crate::mcts::proof130::Memory131,
+}
+thread_local!{
+    static PROOF131:std::cell::RefCell<Option<Proof131Session>>=const{std::cell::RefCell::new(None)};
+}
 struct Resident128Session{
     history:Vec<usize>,signature:serde_json::Value,engine:MctsEngine<Gomoku>,
 }
@@ -5323,12 +5329,23 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
     cfg.quartz=None;cfg.gvoc=None;cfg.pw=None;cfg.dirichlet=None;cfg.max_depth=0;
     cfg.max_tt_size=None;cfg.search_policy=None;
     let contract=if let Some(v)=req.get("contraction129"){
-        let Some(k)=v.as_u64().filter(|&k|k<=5)else{return fail("contraction129 mode");};Some(k as u8)
+        let Some(k)=v.as_u64().filter(|&k|k<=9)else{return fail("contraction129 mode");};Some(k as u8)
     }else{None};
     if contract.is_some_and(|k|k>=3) && mode!=0 {return fail("proof130 requires fresh graph");}
     let audit=req.get("audit129").and_then(|v|v.as_bool()).unwrap_or(false);
     let b=b as u32;let mode=mode as u8;
-    RESIDENT128.with(|cell|{
+    PROOF131.with(|proof_cell|{
+      let mut proof_slot=proof_cell.borrow_mut();
+      if contract.is_some_and(|k|k>=6){
+          if reset{*proof_slot=Some(Proof131Session{history:history.clone(),signature:req.clone(),memory:Default::default()});}
+          else if let Some(s)=proof_slot.as_mut(){
+              if s.signature!=req || history.len()<=s.history.len() || !history.starts_with(&s.history){
+                  return fail("proof131 signature or history extension mismatch");
+              }
+              s.history=history.clone();
+          }else{return fail("proof131 reset required");}
+      }else{*proof_slot=None;}
+      RESIDENT128.with(|cell|{
         let mut slot=cell.borrow_mut();
         if reset{*slot=None;}
         if let Some(s)=slot.as_ref(){
@@ -5361,7 +5378,7 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
         };
         let root_calls=engine.evaluator_call_count()-before;assert!(root_calls<=1);
         assert_eq!(engine.root_state().identity127(),state.identity127());
-        let mut r=if let Some(k)=contract.filter(|&k|k>=3){engine.run130(b,k)}else{engine.run128(b,mode,contract,audit)};
+        let mut r=if let Some(k)=contract.filter(|&k|k>=3){engine.run130(b,k,proof_slot.as_mut().map(|s|&mut s.memory))}else{engine.run128(b,mode,contract,audit)};
         let calls=engine.evaluator_call_count()-before;
         assert_eq!(calls,root_calls+r["loop_calls"].as_u64().unwrap());assert!(calls<=u64::from(b)+1);
         let best=r["best"].as_u64().unwrap();let value=r["value"].as_f64().unwrap();
@@ -5389,7 +5406,7 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
         attach_search_metadata(&mut result,profile,b,1,search_evaluator_path(profile,1,false),None);
         if mode!=0{*slot=Some(Resident128Session{history,signature:req,engine});}
         SearchCommandReply::Search(SearchResponsePayload::Single{result})
-    })
+    })})
 }
 fn handle_search_nn(line: &str) -> SearchCommandReply {
     use crate::mcts::eval::{BatchConfig, BatchStdioEval, StdioCallbackEval};
