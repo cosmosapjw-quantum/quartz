@@ -53,6 +53,66 @@ fn width(bs: &[Bounds]) -> i32 {
     bs.iter().map(|b| i32::from(b.1 - b.0)).sum()
 }
 impl Controller {
+    // Immutable rule-state facts, not neural history or empirical returns.
+    pub(super) fn sync_index134(&mut self, k: Key) {
+        if self.index134.is_none() {
+            return;
+        }
+        let e = &self.nodes[&k];
+        let b = self.bound(k);
+        let item = if b.exact() {
+            (Some(b.0), if e.tag133 == Some(Some(b.0)) { 2 } else { 3 })
+        } else if e.tag133 == Some(None) {
+            (None, 1)
+        } else {
+            return;
+        };
+        let index = Rc::make_mut(self.index134.as_mut().unwrap());
+        let slot = index.entry(ordered(k));
+        use std::collections::hash_map::Entry as Slot;
+        match slot {
+            Slot::Vacant(e) => {
+                e.insert(item);
+                self.index_updates134 += 1;
+            }
+            Slot::Occupied(mut e) => {
+                let old = *e.get();
+                let new = match (old.0, item.0) {
+                    (Some(a), Some(b)) => {
+                        assert_eq!(a, b);
+                        (Some(a), old.1.min(item.1))
+                    }
+                    (None, Some(_)) => item,
+                    _ => old,
+                };
+                if new != old {
+                    e.insert(new);
+                    self.index_updates134 += 1;
+                }
+            }
+        }
+    }
+    // A cached nonterminal recurrence evaluates every child. An uncached
+    // vertex therefore separates the changed node from dependent cached ancestors.
+    // The caller also invalidates every independently changed interval.
+    pub(super) fn invalidate134(&mut self, k: Key) {
+        let Some(cache) = &self.need_cache134 else {
+            return;
+        };
+        let mut cache = cache.borrow_mut();
+        if cache.is_empty() {
+            return;
+        }
+        let mut todo = vec![k];
+        while let Some(x) = todo.pop() {
+            let a = cache.remove(&(x, -1)).is_some();
+            let b = cache.remove(&(x, 1)).is_some();
+            if a || b {
+                self.invalidations134 += u64::from(a) + u64::from(b);
+                todo.extend(self.nodes[&x].parents.iter().copied());
+            }
+        }
+    }
     fn need133(&self, k: Key, g: i8, m: &mut HashMap<(Key, i8), u32>) -> u32 {
         if let Some(&n) = m.get(&(k, g)) {
             return n;
@@ -81,16 +141,22 @@ impl Controller {
         let mut p = vec![k];
         loop {
             if let Some(cs) = &self.nodes[&k].children {
-                let mut candidates = cs
-                    .iter()
-                    .filter_map(|&c| {
-                        let n = self.need133(c, -g, m);
-                        (n > 0 && n < INF120).then_some((n, c))
-                    })
-                    .collect::<Vec<_>>();
-                assert!(!candidates.is_empty());
-                candidates.sort_unstable_by_key(|&(n, c)| (if g == 1 { n } else { INF120 - n }, c));
-                let c = candidates[0].1;
+                let candidates = cs.iter().filter_map(|&c| {
+                    let n = self.need133(c, -g, m);
+                    (n > 0 && n < INF120).then_some((n, c))
+                });
+                let order_key = |&(n, c): &(u32, Key)| (if g == 1 { n } else { INF120 - n }, c);
+                let c = if self.need_cache134.is_some() {
+                    candidates
+                        .min_by_key(order_key)
+                        .expect("nonempty obligation")
+                        .1
+                } else {
+                    let mut candidates = candidates.collect::<Vec<_>>();
+                    assert!(!candidates.is_empty());
+                    candidates.sort_unstable_by_key(order_key);
+                    candidates[0].1
+                };
                 assert!(rank(c) > rank(k));
                 p.push(c);
                 k = c;
@@ -202,11 +268,16 @@ fn plan133(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
     pool.sort_unstable_by_key(|&i| std::cmp::Reverse((arms[i].n, i)));
     pool.truncate(2);
     let cs = ctrl.nodes[&key].children.as_ref().unwrap();
-    let mut memo = HashMap::new();
+    let mut local = HashMap::new();
+    let mut cached = ctrl.need_cache134.as_ref().map(|c| c.borrow_mut());
+    let memo = match cached.as_mut() {
+        Some(c) => &mut **c,
+        None => &mut local,
+    };
     let mut best: Option<Plan> = None;
     for i in pool {
         for goal in [-1i8, 1] {
-            let need = ctrl.need133(cs[i], goal, &mut memo);
+            let need = ctrl.need133(cs[i], goal, memo);
             if need == 0 || need >= INF120 {
                 continue;
             }
@@ -219,7 +290,7 @@ fn plan133(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
             if best.as_ref().is_none_or(|p| {
                 i64::from(gain) * i64::from(1 + p.need) > i64::from(p.gain) * i64::from(1 + need)
             }) {
-                let path = ctrl.path133(cs[i], goal, &mut memo);
+                let path = ctrl.path133(cs[i], goal, memo);
                 best = Some(Plan {
                     i,
                     goal,
@@ -272,7 +343,8 @@ pub(super) fn purchase133(
     }
     let planner_ns = start.elapsed().as_nanos() as u64;
     let probe_start = Instant::now();
-    let seeds = if mode == 17 {
+    let lazy = ctrl.index134.is_some() && mode != 17;
+    let seeds = if mode == 17 || lazy {
         HashMap::new()
     } else {
         ctrl.seed133(target)
@@ -280,6 +352,8 @@ pub(super) fn purchase133(
     let (a, b) = ordered(target);
     let mut t = if mode == 17 {
         Frontier119::new(a, b, 3)
+    } else if lazy {
+        Frontier119::with_index134(a, b, 3, ctrl.index134.as_ref().unwrap().clone())
     } else {
         let cache: Memo121 = Rc::new(RefCell::new(
             seeds.iter().map(|(&k, &(v, _))| (k, v)).collect(),
@@ -293,7 +367,12 @@ pub(super) fn purchase133(
     let mut seen = HashSet::new();
     for q in &trace {
         let k = (q[0], q[1]);
-        let kind = if let Some(x) = seeds.get(&k) {
+        let known = if lazy {
+            ctrl.index134.as_ref().unwrap().get(&k)
+        } else {
+            seeds.get(&k)
+        };
+        let kind = if let Some(x) = known {
             x.1
         } else if mode != 17 && seen.contains(&k) {
             4
@@ -309,6 +388,9 @@ pub(super) fn purchase133(
     if mode != 17 {
         assert_eq!(paid, t.work.cache_misses121);
     }
+    let work = t.work;
+    drop(t); // release immutable index snapshot before refining the graph
+    let index_entries = ctrl.index134.as_ref().map(|m| m.len());
     let probe_ns = probe_start.elapsed().as_nanos() as u64;
     ctrl.refine132(target, Bounds(l, u));
     if ctrl.bound(target).exact() {
@@ -318,11 +400,15 @@ pub(super) fn purchase133(
     let r0 = meta132::regret(&bs);
     let r1 = meta132::regret(&after);
     assert!(r1 <= r0 && logical <= 8);
-    json!({"at":at,"mode":mode,"skipped":false,"root_index":p.i,"root_goal":p.goal,"need":p.need,"headroom":p.gain,
+    let mut receipt = json!({"at":at,"mode":mode,"skipped":false,"root_index":p.i,"root_goal":p.goal,"need":p.need,"headroom":p.gain,
            "path":p.path,"leaf_effects":effects,"pivot":pivot,"target":target,"goal":goal,
            "before":bs,"after":after,"result":[l,u],"logical":logical,"paid":paid,
-           "seed_count":seeds.len(),"kinds":kinds,"trace":trace,"work":t.work,
-           "regret_gain":r0-r1,"width_gain":width(&bs)-width(&after),"planner_ns":planner_ns,"probe_ns":probe_ns})
+           "seed_count":if lazy { None } else { Some(seeds.len()) },"kinds":kinds,"trace":trace,"work":work,
+           "regret_gain":r0-r1,"width_gain":width(&bs)-width(&after),"planner_ns":planner_ns,"probe_ns":probe_ns});
+    if lazy {
+        receipt["index_entries134"] = json!(index_entries);
+    }
+    receipt
 }
 pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) -> Value {
     let mut rows = Vec::new();
@@ -351,9 +437,15 @@ mod tests {
         let root = [0, 0, 0];
         let child = [1, 0, 1u64 << 42];
         c.register(root, vec![(child, None)]);
-        assert_eq!(c.index134.as_ref().unwrap().get(&ordered(child)), Some(&(None, 1)));
+        assert_eq!(
+            c.index134.as_ref().unwrap().get(&ordered(child)),
+            Some(&(None, 1))
+        );
         c.refine132(child, Bounds(-1, -1));
-        assert_eq!(c.index134.as_ref().unwrap().get(&ordered(child)), Some(&(Some(-1), 3)));
+        assert_eq!(
+            c.index134.as_ref().unwrap().get(&ordered(child)),
+            Some(&(Some(-1), 3))
+        );
     }
     #[test]
     fn proof134_topology_and_shared_ancestor_invalidate() {
@@ -365,7 +457,12 @@ mod tests {
             assert_eq!(x.need133(r, 1, &mut cache), 1);
         }
         x.register(a, vec![(c, None), (d, None)]);
-        assert!(!x.need_cache134.as_ref().unwrap().borrow().contains_key(&(r, 1)));
+        assert!(!x
+            .need_cache134
+            .as_ref()
+            .unwrap()
+            .borrow()
+            .contains_key(&(r, 1)));
         x.register(b, vec![(c, None)]);
         {
             let mut cache = x.need_cache134.as_ref().unwrap().borrow_mut();
@@ -373,7 +470,10 @@ mod tests {
         }
         x.refine132(c, Bounds(1, 1));
         let mut cache = x.need_cache134.as_ref().unwrap().borrow_mut();
-        assert_eq!(x.need133(r, 1, &mut cache), x.need133(r, 1, &mut HashMap::new()));
+        assert_eq!(
+            x.need133(r, 1, &mut cache),
+            x.need133(r, 1, &mut HashMap::new())
+        );
     }
     #[test]
     fn proof133_prune_orbit_memory() {

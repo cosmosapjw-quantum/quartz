@@ -693,11 +693,13 @@ impl Node119 {
 // branch trees; a cached UNKNOWN is a value, not a missing key.
 pub(crate) type Memo121 =
     std::rc::Rc<std::cell::RefCell<std::collections::HashMap<(u64, u64), Option<i8>>>>;
-pub(crate) type ProofIndex134 = std::rc::Rc<std::collections::HashMap<(u64, u64), (Option<i8>, u8)>>;
+pub(crate) type ProofIndex134 =
+    std::rc::Rc<std::collections::HashMap<(u64, u64), (Option<i8>, u8)>>;
 pub(crate) struct Frontier119 {
     nodes: Vec<Node119>,
     pub work: LocalProofWork117,
     cache121: Option<Memo121>,
+    index134: Option<ProofIndex134>,
 }
 impl Frontier119 {
     pub fn new(a: u64, b: u64, depth: u8) -> Self {
@@ -708,11 +710,17 @@ impl Frontier119 {
             nodes: vec![Node119::new(a, b, classify(a, b), depth)],
             work,
             cache121: None,
+            index134: None,
         }
     }
     pub fn with_cache121(a: u64, b: u64, depth: u8, memo: Memo121) -> Self {
         let mut s = Self::new(a, b, depth);
         s.cache121 = Some(memo);
+        s
+    }
+    pub fn with_index134(a: u64, b: u64, depth: u8, index: ProofIndex134) -> Self {
+        let mut s = Self::with_cache121(a, b, depth, Default::default());
+        s.index134 = Some(index);
         s
     }
     pub fn bounds(&self) -> [i8; 2] {
@@ -728,7 +736,11 @@ impl Frontier119 {
         t.queried = true;
         let v = if let Some(cache) = &self.cache121 {
             let key = (t.a, t.b);
-            let hit = cache.borrow().get(&key).copied();
+            let hit = self
+                .index134
+                .as_ref()
+                .and_then(|c| c.get(&key).map(|v| v.0))
+                .or_else(|| cache.borrow().get(&key).copied());
             if let Some(v) = hit {
                 self.work.queries += 1;
                 self.work.cache_hits121 += 1;

@@ -42,13 +42,19 @@ pub(crate) struct Controller {
     nodes: HashMap<Key, Entry>,
     index134: Option<super::proof111::ProofIndex134>,
     need_cache134: Option<std::cell::RefCell<HashMap<(Key, i8), u32>>>,
+    index_updates134: u64,
+    invalidations134: u64,
     updates: u64,
     scans: u64,
     pub(crate) omitted: u64,
 }
 impl Controller {
     fn new134(w: bool, h: bool) -> Self {
-        Self { index134: w.then(Default::default), need_cache134: h.then(Default::default), ..Self::default() }
+        Self {
+            index134: w.then(Default::default),
+            need_cache134: h.then(Default::default),
+            ..Self::default()
+        }
     }
     pub(crate) fn bound(&self, k: Key) -> Bounds {
         self.nodes
@@ -80,6 +86,8 @@ impl Controller {
                 e.bounds = Some(new);
                 todo.extend(e.parents.iter().copied());
                 self.updates += 1;
+                self.sync_index134(k);
+                self.invalidate134(k);
             }
         }
     }
@@ -90,6 +98,8 @@ impl Controller {
         for &(c, t) in &children {
             let ent = self.nodes.entry(c).or_default();
             let local = t.map(|v| v.0);
+            let new_tag = ent.tag133.is_none();
+            let old_bounds = ent.bounds;
             if let Some(old) = ent.tag133 {
                 assert_eq!(old, local);
             } else {
@@ -110,9 +120,17 @@ impl Controller {
             }
             assert!(!ent.parents.contains(&k));
             ent.parents.push(k);
+            let changed = ent.bounds != old_bounds;
+            if new_tag || changed {
+                self.sync_index134(c);
+            }
+            if changed {
+                self.invalidate134(c);
+            }
         }
         self.nodes.get_mut(&k).unwrap().children =
             Some(children.into_iter().map(|x| x.0).collect());
+        self.invalidate134(k);
         self.propagate(seeds);
     }
     pub(crate) fn observe(&mut self, k: Key, node: ArenaRef<MctsNode<usize>>) {
@@ -232,6 +250,8 @@ impl Controller {
         e.bounds = Some(new);
         let seeds = e.parents.clone();
         self.updates += 1;
+        self.sync_index134(k);
+        self.invalidate134(k);
         self.propagate(seeds);
         true
     }
@@ -511,7 +531,13 @@ impl MctsEngine<Gomoku> {
         assert_eq!(self.root.n_total.load(Relaxed), 0);
         assert_eq!(start.len(), self.root_state.legal_move_count());
         let tick = std::time::Instant::now();
-        let mut ctrl = Controller::default();
+        let variant = if mode == 18 {
+            std::env::var("QUARTZ_ORIGIN134").unwrap_or_default()
+        } else {
+            String::new()
+        };
+        assert!(matches!(variant.as_str(), "" | "W" | "H" | "WH"));
+        let mut ctrl = Controller::new134(variant.contains('W'), variant.contains('H'));
         let prune133 = if mode >= 15 {
             Some(memory.as_deref_mut().unwrap().prune133(key))
         } else {
@@ -715,6 +741,9 @@ impl MctsEngine<Gomoku> {
             "proof130":{"mode":mode,"stop":stop,"bounds":bounds,"root":[lo,hi],"witness":witness,
             "chosen_regret":Controller::regret(&bounds,i),"nodes":ctrl.nodes.len(),"updates":ctrl.updates,
             "scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}});
+        if !variant.is_empty() {
+            result["optimization134"] = serde_json::json!({"variant":variant,"index_entries":ctrl.index134.as_ref().map(|m|m.len()),"index_updates":ctrl.index_updates134,"invalidations":ctrl.invalidations134,"cached_obligations":ctrl.need_cache134.as_ref().map(|m|m.borrow().len())});
+        }
         if mode >= 6 {
             result["proof131"] = serde_json::json!({"imports":imports,"exports":exports,"memory_before":memory_before,
             "memory_after":memory.as_ref().unwrap().certs.len(),"probes":probes,"proof_queries":proof_queries});
