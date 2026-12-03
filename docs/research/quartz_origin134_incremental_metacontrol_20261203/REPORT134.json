@@ -1,0 +1,197 @@
+{
+  "arena": 80,
+  "arena_families": 8,
+  "arena_identical_debits": {
+    "extra_queries": 176,
+    "logical133": 339,
+    "moves": 80,
+    "physical": 841,
+    "visits": 794
+  },
+  "audit": {
+    "arena_ratios": {
+      "B": {
+        "cpu_ms": 1.0,
+        "loop_ns": 1.0,
+        "planner_ns": 1.0,
+        "probe_ns": 1.0,
+        "wall_ms": 1.0
+      },
+      "H": {
+        "cpu_ms": 1.0026030597104703,
+        "loop_ns": 1.0092179495661528,
+        "planner_ns": 0.9364600533545017,
+        "probe_ns": 1.1087247963864022,
+        "wall_ms": 1.0023119345819804
+      },
+      "W": {
+        "cpu_ms": 1.0129110358102416,
+        "loop_ns": 1.0118161091783087,
+        "planner_ns": 1.0767921835678982,
+        "probe_ns": 0.5024406078573022,
+        "wall_ms": 1.0055731626629598
+      },
+      "WH": {
+        "cpu_ms": 1.017827926374463,
+        "loop_ns": 1.0130396878015766,
+        "planner_ns": 0.9346190182858073,
+        "probe_ns": 0.49924357946634684,
+        "wall_ms": 1.0045310768491895
+      }
+    },
+    "audited": {
+      "arena": {
+        "bound_checks": 7820,
+        "fresh_proof": 704,
+        "logical_proof": 1356,
+        "nn": 3364,
+        "path_checks": 6176,
+        "prefixes": 80,
+        "receipts": 320
+      },
+      "dev": {
+        "bound_checks": 2725,
+        "fresh_proof": 165,
+        "logical_proof": 540,
+        "nn": 1040,
+        "path_checks": 3135,
+        "prefixes": 23,
+        "receipts": 115
+      },
+      "timing": {
+        "bound_checks": 12816,
+        "fresh_proof": 672,
+        "logical_proof": 2208,
+        "nn": 5808,
+        "path_checks": 13464,
+        "prefixes": 72,
+        "receipts": 288
+      }
+    },
+    "credited": 18,
+    "findings": [
+      "Index lookup halves probe wall but eagerly maintains tens of thousands of entries; whole request CPU not reduced. H planner modest effect, invalidation overhead not independently timed; keep both experimental. No measured speedup/strength promotion.",
+      "Current environment switch scoped to mode18; strict graph identity and visit accounting unchanged, old baseline 23 prefixes matched. Independent Python eager reference validates traces, exact bounds and work. Lazy global count intentionally not target-specific.",
+      "No native subagent capability; offline replay is independent implementation, not fresh-model review. Whole process CPU coarse, no thread-CPU measurement. No P2 confirmation."
+    ],
+    "first_ratios": {
+      "B": {
+        "cpu_ms": 1.0,
+        "loop_ns": 1.0,
+        "planner_ns": 1.0,
+        "probe_ns": 1.0,
+        "wall_ms": 1.0
+      },
+      "H": {
+        "cpu_ms": 1.0249745803772612,
+        "loop_ns": 1.0174744090707066,
+        "planner_ns": 0.9467382254969975,
+        "probe_ns": 1.0018287265624275,
+        "wall_ms": 1.0268789376222647
+      },
+      "W": {
+        "cpu_ms": 0.9986534125962903,
+        "loop_ns": 1.0107405719872968,
+        "planner_ns": 1.0170579202180985,
+        "probe_ns": 0.3561961558821071,
+        "wall_ms": 1.0041635104455164
+      },
+      "WH": {
+        "cpu_ms": 1.0075287924580918,
+        "loop_ns": 1.0094313293005668,
+        "planner_ns": 1.019160664323234,
+        "probe_ns": 0.3733039973501652,
+        "wall_ms": 1.0047236158822133
+      }
+    },
+    "repeat_ratios": {
+      "B": {
+        "cpu_ms": 1.0,
+        "loop_ns": 1.0,
+        "planner_ns": 1.0,
+        "probe_ns": 1.0,
+        "wall_ms": 1.0
+      },
+      "H": {
+        "cpu_ms": 1.011417476017343,
+        "loop_ns": 0.9881216868978021,
+        "planner_ns": 0.9247276530194666,
+        "probe_ns": 1.004844603946375,
+        "wall_ms": 0.9968859696349734
+      },
+      "W": {
+        "cpu_ms": 1.0174523123817467,
+        "loop_ns": 1.0050060624235775,
+        "planner_ns": 0.9901131086981354,
+        "probe_ns": 0.36650276240141505,
+        "wall_ms": 1.0009034133735328
+      },
+      "WH": {
+        "cpu_ms": 1.0142211151632943,
+        "loop_ns": 1.0040739188668664,
+        "planner_ns": 0.9235093972600613,
+        "probe_ns": 0.36610578886657186,
+        "wall_ms": 1.001831233624062
+      }
+    },
+    "weight_after": {
+      "B": 102.69786365408604,
+      "H": 96.32278628756444,
+      "W": 96.6825301328299,
+      "WH": 96.8439226032614
+    },
+    "weight_before": {
+      "B": 102.69786365408604,
+      "H": 102.69786365408604,
+      "W": 102.69786365408604,
+      "WH": 102.69786365408604
+    }
+  },
+  "base": "a5fe998fd9457317a31ffe6c80dee05a000cfa28",
+  "branch": "research/quartz-origin134-incremental-metacontrol-20261203",
+  "commands": [
+    "cargo test --bin mcts_demo proof134 -- --nocapture",
+    "cargo test --bin mcts_demo proof13",
+    "cargo build --release --bin mcts_demo",
+    "PYTHONPATH=$PWD:$PWD/scripts <p2-env>/bin/python docs/research/quartz_origin134_incremental_metacontrol_20261203/experiment134.py dev|arena|timing",
+    "PYTHONPATH=$PWD:$PWD/scripts <p2-env>/bin/python docs/research/quartz_origin134_incremental_metacontrol_20261203/audit134.py"
+  ],
+  "dev": 23,
+  "limitations": [
+    "No native subagent exposed; serial execution and independent Python replay only.",
+    "No independent strong evaluator or A1 P2 test; no play-strength or >=30% claim.",
+    "Wall and process CPU are noisy, no separate thread CPU instrumentation.",
+    "Scoped proof13 tests 11/11, not entire suite; original warnings retained.",
+    "W/H/WH opt-in only; previous worktrees and distinct prior cycle backups preserved.",
+    "Historical opening catalogue exclusion is bounded to parsed files, not full training exclusion."
+  ],
+  "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+  "previous_bank_unchanged": true,
+  "release_binary_sha": "a9a556288b8dd738d26adbcd11149086ef73f443d2f5a6727131456b3044b286",
+  "source_hashes": {
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/AUDIT134.json": "fbc6fe5fdb8584a5b3f6715e3047f8436f730c6b73a37e516a7ed94527185150",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/DRIFT134.json": "67436a0492cbcfa43e3df2a76b3c48df8b57037eed67a10331e47677a1efad1c",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/NEXT_MUTATIONS134.json": "2953d855f569a42994a32f6e037cf2ec6abc2fea63cd9d84a16f3d4fe665f00f",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/PLAN134.json": "65c5fd6a93a518c2807989ea1187e9f6fd779fdec27f10de62bfa4c8882e45c1",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/SUMMARY_ARENA134.json": "829e1594f14a9508073f92fd401c5f523a79509e6e06fb39fd5359a06d877034",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/SUMMARY_DEV134.json": "9ac421a6cd8af201dee8990c1560fd59426c8fb666e119c17e53eae3022c60b5",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/THEORY134.json": "510642a4f093ae887b83bcae27c2d1d143e25a79f6f317cb636cbb17f992fb70",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/TIMING134.json": "2af06b8f568ad3bc217213e95b1fc3b187e7a990b625ff59eac90a4df842e336",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/experiment134.py": "c96337a576aac03ba39750e02ad6d61d07504d8b7d6c88e21a6af299f08a318a",
+    "docs/research/quartz_origin134_incremental_metacontrol_20261203/reference134.py": "a052529aec60abb004a95d255ec90777f5aed949b2fd10a290713e650608a3d1",
+    "scripts/research/quartz_mutation_harness_v4.py": "648191cef9382acfd62e94e5b362236f88572c7d1ce26a9f702d85fc394a365e",
+    "src/mcts/proof111.rs": "f5aa40f562795672e0693083c346f260e9050ed8767dd658a05c9926708fadf7",
+    "src/mcts/proof130.rs": "934134984a59a4bb84669f37a27492b2f231e19638f17b9edd4f7f5e6b0e7204",
+    "src/mcts/proof130_graph133.rs": "09ff0bf59d571f757f95157f3e58457172329834d5688fff7b46f863018b253c"
+  },
+  "status": "EXPERIMENTAL_SEMANTIC_PARITY_COST_BENEFIT_NOT_ESTABLISHED",
+  "theory": {
+    "cache_mutation_checks": 36000,
+    "join_products": 768,
+    "ordered_mask_states": 2123,
+    "pruned_invalidation_steps": 3721,
+    "scope": "finite synthetic DAG/ordered masks; not game strength",
+    "seed": 134
+  },
+  "timing_repeats": 144
+}

@@ -1,0 +1,6 @@
+# Origin135 next experimental wave
+A135: activate ordered-mask index only after first admitted query, restrict to reachable target/depth band, expire after last slot. Separate build/update/lookup/thread CPU; compare B/W134 and same trace. Derived break-even condition: total avoided eager seed wall must exceed actual index maintenance cost; observed local gain alone cannot imply speedup.
+D135: avoid persistent map overhead by slot-local dense or entry-resident obligation memo; maintain deterministic order and cached dependency closure, compare same prefix and total cost.
+V135: learn pre-query joint success and debit; use posterior decision gain, exact no-buy and marginal information; test paid reinvestment under separate logical work bound, same evaluator/independent families. FEP-inspired epistemic/instrumental distinction and conditional overlap only; no literal IIT or physical free-energy claim.
+P135: inverted certificate index, capacity stress and actual byte measurements separately. I135: conditional shared-leaf information and distinct work union only if paired gain.
+Do not automatically promote Origin134. Keep original P1–P4 and A1 ≥30% NN/noninferiority target. Stronger independent evaluator and actual independent strength experiment separately. Thread CPU instrumentation and measured index update overhead remain obligations.
