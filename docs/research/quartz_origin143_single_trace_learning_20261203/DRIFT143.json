@@ -1,0 +1,55 @@
+{
+  "anchors": {
+    "15f3a198:docs/CONTROLLER_NOTES.md": "ba08e663510819341ffb2556d586db2f9fc592e0",
+    "15f3a198:docs/QUARTZ_THEORY.md": "78de060129578a72afb931ff6feb0e96a6dac8e3",
+    "3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md": "e830d4bba0ea3b90d0405bb25d742e5ab7a9e62a",
+    "7241ad0c:docs/THESIS.md": "dbb91db955d6cbc21683d27cf415f0245cf9f02d",
+    "af2f4c19:docs/research/quartz_p2_native_20261201/evidence/heldout/VERDICT.json": "b516def593b94dee4e1980487d9155235f2b38af"
+  },
+  "base": "3c46f37f55697ee869d100dcf46d09c5cfcbc6a5",
+  "findings": [
+    "Historical C3LI P2 achieved X1; Origin142 gate rejected, A4 changes 413/552 decisions but proxy gain tiny, H half payload slower, K selected all23 at equal B+J calls. Preserve original P1 posterior regret per actual cost, P3 signatures emergent, P4 real clocks.",
+    "S143 final observation and O143 actual expansion/terminal path events without extra NN or changed empirical backup. Strict dominance transfer preserves ties, no arbitrary collapse. T wall-budget ordinary teacher separately measured, not exact CPU match. A adaptive m=1/2/4/8 actual forced iteration, exact call matched C. V prices residual pseudo-interval risk, unseen arms upper1; freeze calibration before acceptance and acceptance before test, no population safety claim.",
+    "O path-local memory avoids frontier index, may lose TT alias coverage; exact proof identity typed history, do not claim E/N/H parity or allocator measurements. Separate all23 native configs, actual Rapfi, external solvers and X1 fixtures. No native delegation. Original A1 runtime not changed nor new P2 trial in this bounded round."
+  ],
+  "historical_p2": {
+    "complete_sample": true,
+    "cost_success": true,
+    "games": 600,
+    "noninferior_at_0_05": true,
+    "openings": 300,
+    "quality_success": true,
+    "ratio_ec": 0.48427984347297204,
+    "ratio_ec_ci95": [
+      0.4655034292447508,
+      0.5027501199481119
+    ],
+    "ratio_ec_ub95_one_sided": 0.4999108108009442,
+    "score_x": 0.5533333333333333,
+    "score_x_ci95": [
+      0.5216666666666666,
+      0.5833333333333334
+    ],
+    "score_x_lb95_one_sided": 0.5266666666666666,
+    "verdict": "P2 achieved on held-out openings (EXIT1)",
+    "x": "C3LI@64",
+    "x_manifest": [
+      "7cfc5ae4a527bfc0"
+    ],
+    "x_wld": {
+      "loss": 268,
+      "win": 332
+    },
+    "y": "A1@64",
+    "y_manifest": [
+      "d7963b7859d8d84a"
+    ]
+  },
+  "prior": {
+    "AUDIT142.json": "0e5b87c6f9aafeef7020534efc9f805c99adfa01f07f661913636d88dc30cb00",
+    "HISTORICAL_P2_142.json": "5460c79a7293b2908fecb3f74c8b9a1329083ef79076248db6b3ba2d2e6515f4",
+    "MATHHARNESS142.json": "462a5676c8187a5d9dddfaa3d0d366ef43318b0764dd604a41762ffd186fbfdf",
+    "NEXT142.md": "5afc4942b02ba96c38aa2ec694cf76cb128420e96c72fa1955c4e0326b8271ab",
+    "REPORT142.json": "fb59a9cc4cbefb4e16edd906f7a358256823825e63344d9763e1512a6ee6164d"
+  }
+}
