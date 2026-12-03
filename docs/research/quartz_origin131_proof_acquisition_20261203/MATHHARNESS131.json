@@ -44011,7 +44011,8 @@
       "R02_evidence",
       "R03_evidence",
       "R04_evidence",
-      "R05_evidence"
+      "R05_evidence",
+      "R06_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44077,6 +44078,19 @@
       },
       {
         "evidence": "R05_evidence",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R06_evidence",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44175,6 +44189,26 @@
       "note": "Derive proof transport and decision acquisition",
       "prior_sha": "654da699b92c8a36b4cc08622d95509dbdb82b0728f403d5ad9eb5d0587e53fd",
       "stage": "R05"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Attack identity and acquisition",
+      "prior_sha": "c1b5eac93cb47480703065b259382fade887d927a31764c6f94a699f49bb3d72",
+      "stage": "R06"
     }
   ]
 }
