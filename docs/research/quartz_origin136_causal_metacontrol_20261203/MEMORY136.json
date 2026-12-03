@@ -1,0 +1,272 @@
+{
+  "differences": [
+    {
+      "buy": {
+        "certificate": false,
+        "exports": [
+          {
+            "key": [
+              2147615752,
+              549772623872,
+              4716180321888
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": 1
+          },
+          {
+            "key": [
+              2147615752,
+              549772627968,
+              2768377845773
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": 1
+          },
+          {
+            "key": [
+              2147615752,
+              549806178304,
+              2768377845786
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": -1
+          },
+          {
+            "key": [
+              2147877896,
+              549772627968,
+              5652368196435
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": -1
+          }
+        ],
+        "fresh": 0,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "source": {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": true,
+              "value": 1
+            }
+          },
+          {
+            "at": 0,
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "source": {
+              "key": [
+                33686536,
+                549772623872,
+                4716180321882
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            }
+          }
+        ],
+        "logical": 0,
+        "move": 23,
+        "nn": 5,
+        "stop": "exact_decision"
+      },
+      "family": "((3, 17), (15, 39))",
+      "history": [
+        3,
+        39,
+        17,
+        15,
+        10,
+        24
+      ],
+      "previous_same_color": {
+        "M0300": {
+          "certificate": false,
+          "exports": [
+            {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": true,
+              "value": 1
+            },
+            {
+              "key": [
+                33686536,
+                549772623872,
+                4716180321882
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            },
+            {
+              "key": [
+                33686536,
+                551920107520,
+                2768377845408
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": -1
+            }
+          ],
+          "fresh": 2,
+          "imports": [],
+          "logical": 3,
+          "move": 10,
+          "nn": 33,
+          "stop": "nn_cap"
+        },
+        "N": {
+          "certificate": false,
+          "exports": [
+            {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            },
+            {
+              "key": [
+                4326408,
+                549772689408,
+                2768377845201
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": -1
+            }
+          ],
+          "fresh": 0,
+          "imports": [],
+          "logical": 0,
+          "move": 10,
+          "nn": 33,
+          "stop": "nn_cap"
+        }
+      },
+      "skip": {
+        "certificate": false,
+        "exports": [
+          {
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": 1
+          },
+          {
+            "key": [
+              33686536,
+              551920107520,
+              2768377845408
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": -1
+          },
+          {
+            "key": [
+              2147615752,
+              549772623872,
+              4716180321888
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": 1
+          },
+          {
+            "key": [
+              2147615752,
+              549772627968,
+              2768377845773
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": 1
+          },
+          {
+            "key": [
+              2147615752,
+              549806178304,
+              2768377845786
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": -1
+          },
+          {
+            "key": [
+              2147877896,
+              549772627968,
+              5652368196435
+            ],
+            "ply": 6,
+            "probe": false,
+            "value": -1
+          }
+        ],
+        "fresh": 0,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "source": {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            }
+          }
+        ],
+        "logical": 0,
+        "move": 23,
+        "nn": 7,
+        "stop": "exact_decision"
+      }
+    }
+  ],
+  "matching_families": 8,
+  "nn_saved": 2,
+  "paired_move_positions": 60,
+  "scope": "color-swapped equal-history resident-memory comparison, not isolated intervention on individual imported certificate; next causal reset/import ablation",
+  "source_sha": "e1a35a2db447427d5397f5805bffe7e8e68e49e998ad2d4857cdc84527b735d5"
+}
