@@ -19955,6 +19955,26 @@
         "prior_sha": "4a0fdef8bba471eee961c5bfdf39d4504b38eb29f0ae43dbf8e163ba2fcfdbc1",
         "proposal_key": "seq133_proposal",
         "stage": "R03"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R04.md": "845019fe9228297d3863dca4bd5d1fb7d11ddc6fdad7be7385214e01a2e15dec"
+        },
+        "id": "8245e2672f7c108f9672893bf67a573a40e154267c4e3a819f60a4421bd89b33",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Construct graph obligation mutations",
+        "prior_sha": "105bfa82402ca0f2d83b7376f3f86ad173bbc0dd3c87305c24ad53570e95b475",
+        "proposal_key": "seq133_proposal",
+        "stage": "R04"
       }
     ],
     "version": 2
@@ -47125,7 +47145,8 @@
     "evidence_ids": [
       "R01_evidence",
       "R02_evidence",
-      "R03_evidence"
+      "R03_evidence",
+      "R04_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47173,6 +47194,22 @@
       },
       {
         "evidence": "R03_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R04_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47246,6 +47283,27 @@
       "note": "Define exact rule support and debits",
       "prior_sha": "4a0fdef8bba471eee961c5bfdf39d4504b38eb29f0ae43dbf8e163ba2fcfdbc1",
       "stage": "R03"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Construct graph obligation mutations",
+      "prior_sha": "105bfa82402ca0f2d83b7376f3f86ad173bbc0dd3c87305c24ad53570e95b475",
+      "stage": "R04"
     }
   ]
 }
