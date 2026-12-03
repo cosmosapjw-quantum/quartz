@@ -1,11 +1,1146 @@
-fn allow_stop(_slot:u32,_share:f64,_gate:Option<(u32,f64)>)->bool{false}
+//! Opt-in game-agnostic metacontroller. Exact game facts never enter empirical N/W.
+use super::{eval::ShortRollout, node::MctsNode, search::FixedIterations, MctsConfig, MctsEngine};
+use crate::game::{Evaluator, GameState};
+use crate::games::go::GoRuleset;
+use crate::games::gomoku15::GomokuVariant;
+use crate::games::{Chess, Go, Gomoku, Gomoku15, TicTacToe};
+use rand::{rngs::StdRng, seq::SliceRandom, SeedableRng};
+use serde::Serialize;
+use serde_json::{json, Value};
+use std::{
+    collections::{HashMap, HashSet},
+    hash::Hash,
+    sync::{atomic::Ordering, Arc},
+    time::Instant,
+};
+#[path = "hetero139_gravity.rs"]
+mod gravity;
+#[path = "hetero139_rapfi.rs"]
+mod rapfi;
+use gravity::Gravity;
+#[path = "hetero139_hex.rs"]
+mod hex;
+#[path = "hetero139_nn.rs"]
+mod nn;
+use hex::Hex;
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+struct Interval(i8, i8);
+const UNKNOWN: Interval = Interval(-1, 1);
+fn root_witness(bs: &[Interval]) -> Option<usize> {
+    (0..bs.len()).find(|&i| {
+        bs[i].0
+            >= bs
+                .iter()
+                .enumerate()
+                .filter(|(j, _)| *j != i)
+                .map(|(_, b)| b.1)
+                .max()
+                .unwrap_or(-1)
+    })
+}
+fn linear_witness(bs: &[Interval]) -> Option<usize> {
+    let top = bs.iter().map(|b| b.1).max()?;
+    let count = bs.iter().filter(|b| b.1 == top).count();
+    let second = bs
+        .iter()
+        .filter(|b| b.1 < top)
+        .map(|b| b.1)
+        .max()
+        .unwrap_or(-1);
+    bs.iter().position(|b| {
+        b.0 >= if b.1 == top && count == 1 {
+            second
+        } else {
+            top
+        }
+    })
+}
+fn corrected(p: &[f32], bs: &[Interval]) -> Vec<f32> {
+    assert_eq!(p.len(), bs.len());
+    assert!(!p.is_empty());
+    if let Some(i) = linear_witness(bs) {
+        let mut q = vec![0.; p.len()];
+        q[i] = 1.;
+        return q;
+    }
+    let lb = bs.iter().map(|b| b.0).max().unwrap();
+    let b = bs.iter().position(|x| x.0 == lb).unwrap();
+    let mut q = p.to_vec();
+    let mut removed = 0.;
+    for (i, x) in bs.iter().enumerate() {
+        if x.1 < lb {
+            removed += q[i];
+            q[i] = 0.;
+        }
+    }
+    q[b] += removed;
+    q
+}
+// Approximate halt, not an exact certificate.
+fn allow_stop(slot: u32, share: f64, gate: Option<(u32, f64)>) -> bool {
+    gate.is_some_and(|(t, p)| slot == t && share >= p)
+}
+fn read_gate() -> Option<(u32, f64)> {
+    let x = std::env::var("QUARTZ140_STOP").unwrap_or_default();
+    if x.is_empty() {
+        return None;
+    }
+    let (a, b) = x.split_once(':').expect("slot:share");
+    let t = a.parse().unwrap();
+    let p: f64 = b.parse().unwrap();
+    assert!(matches!(t, 12 | 32) && [0.35, 0.5, 0.65, 0.8].contains(&p));
+    Some((t, p))
+}
+// A hint filter only. Absence is not a game-theoretic fact.
+fn terminal_hint<M: Copy + Eq + Hash + std::fmt::Debug + Send + Sync + 'static>(
+    n: &MctsNode<M>,
+    depth: u8,
+    reads: &mut u64,
+) -> bool {
+    if n.terminal_value.is_some() {
+        return true;
+    }
+    if depth == 0 || !n.is_expanded() {
+        return false;
+    }
+    for e in n.read_edges() {
+        *reads += 1;
+        if terminal_hint(&e.child, depth - 1, reads) {
+            return true;
+        }
+    }
+    false
+}
+fn gate138(replies: usize, remaining: u32, known: bool) -> bool {
+    remaining > 0 && (known || replies <= 96.min(2 * remaining as usize + 8))
+}
+#[derive(Default, Clone, Serialize)]
+struct Work {
+    nodes: u32,
+    fresh: u32,
+    hits: u32,
+    applies: u32,
+    legal_calls: u32,
+    legal_actions: u64,
+    edge_reads: u64,
+}
+#[derive(Clone)]
+struct Fact<M> {
+    path: Vec<M>,
+    value: i8,
+    terminal: bool,
+}
+struct Memory<M: Copy + Eq + Hash> {
+    facts: HashMap<Vec<M>, i8>,
+}
+impl<M: Copy + Eq + Hash> Default for Memory<M> {
+    fn default() -> Self {
+        Self {
+            facts: HashMap::new(),
+        }
+    }
+}
+impl<M: Copy + Eq + Hash> Memory<M> {
+    fn prepare(&mut self, h: &[M], retain: bool) -> usize {
+        let old = self.facts.len();
+        if !retain {
+            self.facts.clear();
+        } else {
+            self.facts.retain(|k, _| k.starts_with(h));
+        }
+        // Bound the cache without making any claim about optimal retention.
+        if self.facts.len() > 3000 {
+            self.facts.clear();
+        }
+        old - self.facts.len()
+    }
+    fn insert(&mut self, h: &[M], v: i8, terminal: bool, events: &mut Vec<Fact<M>>) {
+        assert!((-1..=1).contains(&v));
+        if let Some(old) = self.facts.get(h) {
+            assert_eq!(*old, v);
+            return;
+        }
+        self.facts.insert(h.to_vec(), v);
+        events.push(Fact {
+            path: h.to_vec(),
+            value: v,
+            terminal,
+        });
+    }
+}
+fn wdl(v: f32) -> i8 {
+    assert!([-1., 0., 1.].contains(&v));
+    v as i8
+}
+fn advance<G: GameState>(s: &G, m: G::Move, w: &mut Work) -> G {
+    w.applies += 1;
+    let x = s.apply_move(m);
+    assert_eq!(
+        x.current_player(),
+        -s.current_player(),
+        "non-alternating game unsupported"
+    );
+    x
+}
+fn moves<G: GameState>(s: &G, w: &mut Work) -> Vec<G::Move> {
+    let l = s.legal_moves();
+    w.legal_calls += 1;
+    w.legal_actions += l.len() as u64;
+    assert_eq!(l.iter().copied().collect::<HashSet<_>>().len(), l.len());
+    l
+}
+fn hint<G: GameState>(node: Option<&MctsNode<G::Move>>, m: G::Move) -> Option<&MctsNode<G::Move>> {
+    node?
+        .read_edges()
+        .iter()
+        .find(|e| e.mv == m)
+        .map(|e| &*e.child)
+}
+fn order<G: GameState>(s: &G, l: &mut [G::Move], node: Option<&MctsNode<G::Move>>, w: &mut Work) {
+    let mut rank = HashMap::new();
+    if let Some(n) = node {
+        for e in n.read_edges() {
+            w.edge_reads += 1;
+            rank.insert(
+                e.mv,
+                (
+                    e.child.terminal_value == Some(-1.),
+                    e.child.terminal_value.is_some(),
+                    e.child.is_expanded(),
+                    e.n.load(Ordering::Relaxed),
+                ),
+            );
+        }
+    }
+    l.sort_by_key(|m| {
+        (
+            std::cmp::Reverse(rank.get(m).copied().unwrap_or_default()),
+            s.move_to_idx(*m),
+        )
+    });
+}
+fn indexed<'a, G: GameState>(
+    s: &G,
+    node: Option<&'a MctsNode<G::Move>>,
+    legal: &[G::Move],
+    h: &mut Vec<G::Move>,
+    mem: &Memory<G::Move>,
+    w: &mut Work,
+    probe: bool,
+    guard: bool,
+    root: bool,
+) -> Vec<(G::Move, Option<&'a MctsNode<G::Move>>)> {
+    let mut map = HashMap::new();
+    if let Some(n) = node {
+        for e in n.read_edges() {
+            w.edge_reads += 1;
+            map.insert(
+                e.mv,
+                (
+                    &*e.child,
+                    (
+                        e.child.terminal_value == Some(-1.),
+                        e.child.terminal_value.is_some(),
+                        e.child.is_expanded(),
+                        e.n.load(Ordering::Relaxed),
+                    ),
+                ),
+            );
+        }
+    }
+    let mut out = Vec::new();
+    for &m in legal {
+        let c = map.get(&m);
+        let child = c.map(|x| x.0);
+        h.push(m);
+        let cached = mem.facts.contains_key(h.as_slice());
+        h.pop();
+        let eligible = if guard {
+            child.is_some_and(|x| x.terminal_value.is_some())
+        } else {
+            probe || cached || child.is_some_and(|x| x.terminal_value.is_some() || x.is_expanded())
+        };
+        if eligible && (!root || !cached) {
+            out.push((m, child, c.map(|x| x.1).unwrap_or_default()));
+        }
+    }
+    out.sort_by_key(|x| (std::cmp::Reverse(x.2), s.move_to_idx(x.0)));
+    out.into_iter().map(|(m, c, _)| (m, c)).collect()
+}
+// A typed history, not a TT key. Exact-only closure: win with one losing
+// child, else all legal children must be exact. Truncation is unknown.
+fn solve<G: GameState>(
+    s: &G,
+    node: Option<&MctsNode<G::Move>>,
+    h: &mut Vec<G::Move>,
+    mem: &mut Memory<G::Move>,
+    events: &mut Vec<Fact<G::Move>>,
+    w: &mut Work,
+    cap: u32,
+    depth: u8,
+    probe: bool,
+    fast: bool,
+) -> Option<i8> {
+    if w.nodes >= cap {
+        return None;
+    }
+    w.nodes += 1;
+    if let Some(&v) = mem.facts.get(h.as_slice()) {
+        w.hits += 1;
+        return Some(v);
+    }
+    w.fresh += 1;
+    if s.is_terminal() {
+        let v = wdl(s.outcome());
+        mem.insert(h, v, true, events);
+        return Some(v);
+    }
+    if depth == 0 || (!probe && !node.is_some_and(|n| n.is_expanded())) {
+        return None;
+    }
+    let mut legal = moves(s, w);
+    if legal.is_empty() {
+        return None;
+    }
+    let count = legal.len();
+    let ordered = if fast {
+        indexed(s, node, &legal, h, mem, w, probe, false, false)
+    } else {
+        order(s, &mut legal, node, w);
+        legal.iter().copied().map(|m| (m, None)).collect()
+    };
+    let mut n = 0usize;
+    let mut best = -1i8;
+    for (m, child) in ordered {
+        let child = if fast { child } else { hint::<G>(node, m) };
+        h.push(m);
+        let eligible = probe
+            || mem.facts.contains_key(h.as_slice())
+            || child.is_some_and(|c| c.terminal_value.is_some() || c.is_expanded());
+        let v = if eligible && w.nodes < cap {
+            let x = advance(s, m, w);
+            solve(&x, child, h, mem, events, w, cap, depth - 1, probe, fast)
+        } else {
+            None
+        };
+        h.pop();
+        if let Some(v) = v {
+            n += 1;
+            best = best.max(-v);
+            if best == 1 {
+                mem.insert(h, 1, false, events);
+                return Some(1);
+            }
+        }
+    }
+    if n == count {
+        mem.insert(h, best, false, events);
+        Some(best)
+    } else {
+        None
+    }
+}
+fn root_scan<G: GameState>(
+    s: &G,
+    node: &MctsNode<G::Move>,
+    legal: &[G::Move],
+    history: &[G::Move],
+    mem: &mut Memory<G::Move>,
+    events: &mut Vec<Fact<G::Move>>,
+    w: &mut Work,
+    cap: u32,
+    guard: bool,
+    fast: bool,
+) -> Vec<Interval> {
+    let mut h = history.to_vec();
+    let ordered = if fast {
+        indexed(s, Some(node), legal, &mut h, mem, w, false, guard, true)
+    } else {
+        let mut sorted = legal.to_vec();
+        order(s, &mut sorted, Some(node), w);
+        sorted.into_iter().map(|m| (m, None)).collect()
+    };
+    for (m, c) in ordered {
+        let c = if fast { c } else { hint::<G>(Some(node), m) };
+        h.push(m);
+        // Common immediate terminal guard is shared by all arms. No root hash
+        // or evaluator value is accepted as proof; replay the actual rule state.
+        let eligible = if guard {
+            c.is_some_and(|x| x.terminal_value.is_some())
+        } else {
+            mem.facts.contains_key(h.as_slice())
+                || c.is_some_and(|x| x.terminal_value.is_some() || x.is_expanded())
+        };
+        if eligible && !mem.facts.contains_key(h.as_slice()) && w.nodes < cap {
+            let x = advance(s, m, w);
+            let _ = solve(
+                &x,
+                c,
+                &mut h,
+                mem,
+                events,
+                w,
+                cap,
+                if guard { 0 } else { 2 },
+                false,
+                fast,
+            );
+        }
+        h.pop();
+    }
+    root_bounds(legal, history, mem)
+}
+fn root_bounds<M: Copy + Eq + Hash>(legal: &[M], h: &[M], mem: &Memory<M>) -> Vec<Interval> {
+    let mut path = h.to_vec();
+    legal
+        .iter()
+        .map(|&m| {
+            path.push(m);
+            let b = mem
+                .facts
+                .get(path.as_slice())
+                .map_or(UNKNOWN, |&v| Interval(-v, -v));
+            path.pop();
+            b
+        })
+        .collect()
+}
+fn thread_ns() -> u64 {
+    #[cfg(target_os = "linux")]
+    {
+        let mut t = libc::timespec {
+            tv_sec: 0,
+            tv_nsec: 0,
+        };
+        if unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t) } == 0 {
+            return (t.tv_sec as u64) * 1_000_000_000 + t.tv_nsec as u64;
+        }
+    }
+    0
+}
+// Independent logical checker: no MCTS nodes or planner consulted. Replay
+// each authentic fact's typed path using the native rules, then verify its
+// certificate from already-checked child facts. Audit cost is outside timings.
+fn verify_facts<G: GameState>(
+    root: &G,
+    h: &[G::Move],
+    mut facts: HashMap<Vec<G::Move>, i8>,
+    events: &[Fact<G::Move>],
+    legal: &[G::Move],
+    bs: &[Interval],
+    witness: Option<usize>,
+) -> usize {
+    for f in events {
+        assert!(f.path.starts_with(h));
+        let mut s = root.clone();
+        for &m in &f.path[h.len()..] {
+            assert!(!s.is_terminal() && s.legal_moves().contains(&m));
+            let t = s.apply_move(m);
+            assert_eq!(t.current_player(), -s.current_player());
+            s = t;
+        }
+        if f.terminal {
+            assert!(s.is_terminal());
+            assert_eq!(wdl(s.outcome()), f.value);
+        } else {
+            assert!(!s.is_terminal());
+            let l = s.legal_moves();
+            assert!(!l.is_empty());
+            let mut p = f.path.clone();
+            let vals = l
+                .iter()
+                .map(|&m| {
+                    p.push(m);
+                    let v = facts.get(p.as_slice()).map(|v| -*v);
+                    p.pop();
+                    v
+                })
+                .collect::<Vec<_>>();
+            if f.value == 1 {
+                assert!(vals.contains(&Some(1)))
+            } else {
+                assert!(vals.iter().all(Option::is_some));
+                assert_eq!(vals.into_iter().flatten().max(), Some(f.value))
+            }
+        }
+        assert!(facts.insert(f.path.clone(), f.value).is_none());
+    }
+    let m = Memory { facts };
+    assert_eq!(root_bounds(legal, h, &m), bs);
+    if let Some(i) = witness {
+        assert!(
+            bs[i].0
+                >= bs
+                    .iter()
+                    .enumerate()
+                    .filter(|(j, _)| *j != i)
+                    .map(|(_, b)| b.1)
+                    .max()
+                    .unwrap_or(-1)
+        )
+    }
+    m.facts.len()
+}
+fn search<G: GameState>(
+    s: &G,
+    h: &[G::Move],
+    eval: &Arc<dyn Evaluator<G>>,
+    prepare: &dyn Fn(),
+    arm: &str,
+    cap: u32,
+    seed: u64,
+    mem: &mut Memory<G::Move>,
+) -> (G::Move, Value) {
+    assert!(!s.is_terminal());
+    assert!(["B", "S", "P", "T", "R", "M", "F", "J", "V", "E"].contains(&arm));
+    let fast = matches!(arm, "F" | "J" | "E");
+    let stop_gate = if arm == "V" { read_gate() } else { None };
+    let retain = matches!(arm, "R" | "M" | "J");
+    let witness_fn = if fast { linear_witness } else { root_witness };
+    let start = Instant::now();
+    let cpu = thread_ns();
+    prepare();
+    let removed = mem.prepare(h, retain);
+    let before = mem.facts.len();
+    let audit_before = mem.facts.clone(); // bounded, included in elapsed cost
+    let mut cfg = MctsConfig::evaluation(2.0).with_seed(seed);
+    cfg.root_forced_win = false;
+    cfg.exact_terminal_value = true;
+    cfg.pw = None;
+    // TT is permitted for MCTS, never a proof identity. Rule state replay
+    // protects the certificate even if a TT hint is wrong.
+    let engine = MctsEngine::new(s.clone(), eval.clone(), cfg);
+    let mut guard = Work::default();
+    let mut obs = Work::default();
+    let mut paid = Work::default();
+    let mut events = vec![];
+    let legal = moves(s, &mut guard);
+    assert!(!legal.is_empty());
+    // Make root forced-win guard common across all arms, including B.
+    let mut bs = root_scan(
+        s,
+        &engine.root,
+        &legal,
+        h,
+        mem,
+        &mut events,
+        &mut guard,
+        legal.len() as u32,
+        true,
+        fast,
+    );
+    let mut witness = witness_fn(&bs);
+    let mut stop = if witness.is_some() {
+        "common_guard"
+    } else {
+        "visit_cap"
+    };
+    let mut prefix = vec![];
+    let mut purchase = Value::Null;
+    let mut metaprefix = vec![];
+    let mut hint_reads = 0u64;
+    let mut hint_checks = 0u32;
+    let mut skipped_scans = 0u32;
+    if witness.is_none() {
+        let mut slots = vec![4.min(cap), 12.min(cap), 32.min(cap), cap];
+        slots.sort_unstable();
+        slots.dedup();
+        for at in slots {
+            engine.run(&mut FixedIterations::new(at));
+            let visits = engine.root.n_total.load(Ordering::Relaxed);
+            assert_eq!(visits, at);
+            let ec = engine.evaluator_call_count();
+            let mut scan = !matches!(arm, "B" | "V");
+            if arm == "E" && mem.facts.is_empty() {
+                hint_checks += 1;
+                scan = terminal_hint(&engine.root, 3, &mut hint_reads);
+                if !scan {
+                    skipped_scans += 1;
+                }
+            }
+            if scan {
+                bs = root_scan(
+                    s,
+                    &engine.root,
+                    &legal,
+                    h,
+                    mem,
+                    &mut events,
+                    &mut obs,
+                    192,
+                    false,
+                    fast,
+                );
+                witness = witness_fn(&bs);
+                if witness.is_some() {
+                    stop = "observed_certificate";
+                }
+                if witness.is_none() && at == 4 && at < cap && matches!(arm, "P" | "T" | "M" | "J")
+                {
+                    let mut opts = engine
+                        .root
+                        .read_edges()
+                        .iter()
+                        .filter_map(|e| {
+                            let i = legal.iter().position(|m| *m == e.mv)?;
+                            if bs[i] != UNKNOWN {
+                                return None;
+                            }
+                            let replies = if e.child.is_expanded() {
+                                e.child.candidate_count()
+                            } else {
+                                legal.len()
+                            };
+                            let known =
+                                e.child.read_edges().iter().any(|c| {
+                                    c.child.terminal_value.is_some() || c.child.is_expanded()
+                                });
+                            Some((i, e.n.load(Ordering::Relaxed), replies, known))
+                        })
+                        .collect::<Vec<_>>();
+                    opts.sort_by_key(|x| (std::cmp::Reverse(x.1), x.0));
+                    opts.truncate(4);
+                    let chosen = if arm == "P" {
+                        opts.first().copied()
+                    } else {
+                        opts.iter()
+                            .copied()
+                            .filter(|x| gate138(x.2, cap - at, x.3))
+                            .max_by_key(|x| {
+                                (x.3, std::cmp::Reverse(x.2), x.1, std::cmp::Reverse(x.0))
+                            })
+                    };
+                    purchase = json!({"at":at,"candidates":opts,"chosen":chosen,"admitted":chosen.is_some()});
+                    if let Some((i, _, _, _)) = chosen {
+                        let m = legal[i];
+                        let child = hint::<G>(Some(&engine.root), m);
+                        let mut path = h.to_vec();
+                        path.push(m);
+                        let t = advance(s, m, &mut paid);
+                        let v = solve(
+                            &t,
+                            child,
+                            &mut path,
+                            mem,
+                            &mut events,
+                            &mut paid,
+                            96,
+                            3,
+                            true,
+                            fast,
+                        );
+                        purchase["result"] = json!(v);
+                        bs = root_bounds(&legal, h, mem);
+                        witness = witness_fn(&bs);
+                        if witness.is_some() {
+                            stop = "purchased_certificate";
+                        }
+                    }
+                }
+            }
+            prefix.push(json!({"at":at,"evals":ec,"bounds":bs,"certificate":witness.map(|i|s.move_to_idx(legal[i]))}));
+            if witness.is_some() {
+                break;
+            }
+            if matches!(arm, "B" | "V") {
+                let m = engine.best_move().expect("native move");
+                let es = engine.root.read_edges();
+                let n: u32 = es.iter().map(|e| e.n.load(Ordering::Relaxed)).sum();
+                let chosen_n = es
+                    .iter()
+                    .find(|e| e.mv == m)
+                    .map_or(0, |e| e.n.load(Ordering::Relaxed));
+                let share = if n == 0 {
+                    0.
+                } else {
+                    f64::from(chosen_n) / f64::from(n)
+                };
+                metaprefix.push(json!({"at":at,"best":s.move_to_idx(m),"best_debug":format!("{:?}",m),"share":share,"n":chosen_n,"total_n":n,"evals":ec,
+                    "thread_cpu_ns":thread_ns().saturating_sub(cpu),"wall_ns":start.elapsed().as_nanos() as u64}));
+                if arm == "V" && at < cap && allow_stop(at, share, stop_gate) {
+                    stop = "approximate_halt";
+                    break;
+                }
+            }
+        }
+    }
+    let best = witness
+        .map(|i| legal[i])
+        .unwrap_or_else(|| engine.best_move().expect("no native move"));
+    assert!(legal.contains(&best));
+    let visits = engine.root.n_total.load(Ordering::Relaxed);
+    let calls = engine.evaluator_call_count();
+    assert!(
+        visits <= cap && calls <= u64::from(visits) + 1 && obs.nodes <= 192 && paid.nodes <= 96
+    );
+    let total = mem.facts.len();
+    assert!(total <= 4096);
+    let wall = start.elapsed().as_nanos() as u64;
+    let cpu = thread_ns().saturating_sub(cpu);
+    let audited = verify_facts(s, h, audit_before, &events, &legal, &bs, witness);
+    assert_eq!(audited, total);
+    let best_i = legal.iter().position(|m| *m == best).unwrap();
+    let ids = legal.iter().map(|&m| s.move_to_idx(m)).collect::<Vec<_>>();
+    let cert = witness.is_some();
+    let mut ns = vec![0u32; legal.len()];
+    let mut qs = vec![None::<f32>; legal.len()];
+    let mut sum = 0f64;
+    for e in engine.root.read_edges() {
+        let i = legal.iter().position(|&m| m == e.mv).unwrap();
+        let n = e.n.load(Ordering::Relaxed);
+        ns[i] = n;
+        if n > 0 {
+            qs[i] = Some(e.q());
+        }
+        sum += f64::from(n) * f64::from(e.q());
+    }
+    let total_n: u32 = ns.iter().sum();
+    let empirical: Vec<f32> = if total_n == 0 {
+        (0..legal.len()).map(|i| f32::from(i == best_i)).collect()
+    } else {
+        ns.iter().map(|n| *n as f32 / total_n as f32).collect()
+    };
+    let value = if total_n == 0 {
+        let lo = bs.iter().map(|b| b.0).max().unwrap();
+        let hi = bs.iter().map(|b| b.1).max().unwrap();
+        if lo == hi {
+            f32::from(lo)
+        } else {
+            0.
+        }
+    } else {
+        (sum / f64::from(total_n)) as f32
+    };
+    let receipt = json!({"arm":arm,"cap":cap,"evals":calls,"visits":visits,"best":ids[best_i],"best_index":best_i,"legal":ids,
+        "best_debug":format!("{:?}",best),"legal_debug":legal.iter().map(|m|format!("{:?}",m)).collect::<Vec<_>>(),
+        "bounds":bs,"certificate":cert,"stop":stop,"guard":guard,"observed":obs,"paid":paid,"purchase":purchase,"prefix":prefix,
+        "memory_before":before,"memory_removed":removed,"memory_after":total,"new_facts":events.len(),"fact_audit":audited,
+        "facts":events.iter().map(|f|json!({"suffix":f.path[h.len()..].iter().map(|m|format!("{:?}",m)).collect::<Vec<_>>(),"v":f.value,"terminal":f.terminal})).collect::<Vec<_>>(),
+        "wall_ns":wall,"thread_cpu_ns":cpu,"counts":ns,"empirical":empirical,"empirical_value":value,"q_est":qs,"meta140":metaprefix,"stop_gate140":stop_gate,"hint140":{"checks":hint_checks,"reads":hint_reads,"skips":skipped_scans}});
+    (best, receipt)
+}
+fn opening<G: GameState>(initial: &G, seed: u64, plies: usize) -> (G, Vec<G::Move>, Vec<usize>) {
+    let mut rng = StdRng::seed_from_u64(seed);
+    let mut s = initial.clone();
+    let mut history = vec![];
+    let mut ids = vec![];
+    for _ in 0..plies {
+        if s.is_terminal() {
+            break;
+        }
+        let mut l = s.legal_moves();
+        l.shuffle(&mut rng);
+        let mut choice = None;
+        for m in l {
+            let t = s.apply_move(m);
+            if !t.is_terminal() {
+                choice = Some((m, t));
+                break;
+            }
+        }
+        if let Some((m, t)) = choice {
+            ids.push(s.move_to_idx(m));
+            history.push(m);
+            s = t
+        } else {
+            break;
+        }
+    }
+    assert!(!s.is_terminal() && !s.legal_moves().is_empty());
+    (s, history, ids)
+}
+fn sem(q: &Value) -> Value {
+    json!([
+        q["best_debug"],
+        q["evals"],
+        q["visits"],
+        q["bounds"],
+        q["certificate"],
+        q["stop"],
+        q["prefix"],
+        q["facts"],
+        q["counts"],
+        q["empirical_value"],
+        q["guard"],
+        q["observed"],
+        q["paid"],
+        q["purchase"],
+        q["memory_before"],
+        q["memory_after"]
+    ])
+}
+fn timed<G: GameState>(
+    s: &G,
+    h: &[G::Move],
+    eval: &Arc<dyn Evaluator<G>>,
+    prepare: &dyn Fn(),
+    child: &dyn Fn() -> u64,
+    arm: &str,
+    cap: u32,
+    seed: u64,
+    mem: &mut Memory<G::Move>,
+) -> (G::Move, Value) {
+    let c = child();
+    let (m, mut r) = search(s, h, eval, prepare, arm, cap, seed, mem);
+    r["child_cpu_ns"] = json!(child().saturating_sub(c));
+    (m, r)
+}
+fn play<G: GameState>(initial: &G, seed: u64, plies: usize) -> (G, Vec<G::Move>, Vec<usize>) {
+    opening(initial, seed, plies)
+}
+fn hist_debug<M: std::fmt::Debug>(h: &[M]) -> Vec<String> {
+    h.iter().map(|m| format!("{:?}", m)).collect()
+}
+fn plies(name: &str, i: usize) -> usize {
+    let k = i % 3;
+    if name == "tictactoe" {
+        [2, 4, 6][k]
+    } else if name == "gravity_connect4" {
+        [8, 18, 28][k]
+    } else if name == "hex5" {
+        [6, 12, 20][k]
+    } else if name == "gomoku7" {
+        [6, 12, 22][k]
+    } else if name == "gomoku9" {
+        [10, 22, 40][k]
+    } else if name.starts_with("gomoku15") || name == "rapfi15" {
+        [10, 32, 64][k]
+    } else if name.starts_with("chess") {
+        [8, 24, 50][k]
+    } else {
+        let n = name[2..]
+            .split('_')
+            .next()
+            .unwrap()
+            .parse::<usize>()
+            .unwrap();
+        [6, n * n / 3, n * n * 2 / 3][k]
+    }
+}
+fn lane<G: GameState>(
+    name: &str,
+    initial: G,
+    eval: Arc<dyn Evaluator<G>>,
+    prepare: &dyn Fn(),
+    child: &dyn Fn() -> u64,
+    split: &str,
+    model_dir: Option<&str>,
+) {
+    let seeds: Vec<u64> = match split {
+        "train" => (1401000..1401064).collect(),
+        "calibration" => (1402000..1402024).collect(),
+        "test" | "neural" => (1403000..1403024).collect(),
+        "arena" | "arena_v" => vec![1404000, 1404001],
+        _ => panic!("bad split"),
+    };
+    let networks = if matches!(split, "neural" | "arena" | "arena_v") {
+        let dir = std::path::Path::new(model_dir.unwrap());
+        Some([
+            nn::SmallNet::load(&dir.join("B.bin"), initial.num_actions()),
+            nn::SmallNet::load(&dir.join("Q.bin"), initial.num_actions()),
+        ])
+    } else {
+        None
+    };
+    for (ix, seed) in seeds.into_iter().enumerate() {
+        let (s, h, ids) = play(&initial, seed, plies(name, ix));
+        if matches!(split, "train" | "calibration" | "test") {
+            let cap = 64;
+            let (_, b) = timed(
+                &s,
+                &h,
+                &eval,
+                prepare,
+                child,
+                "B",
+                cap,
+                seed,
+                &mut Memory::default(),
+            );
+            let (_, j) = timed(
+                &s,
+                &h,
+                &eval,
+                prepare,
+                child,
+                "J",
+                cap,
+                seed,
+                &mut Memory::default(),
+            );
+            let bs: Vec<Interval> = j["bounds"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|x| Interval(x[0].as_i64().unwrap() as i8, x[1].as_i64().unwrap() as i8))
+                .collect();
+            let p: Vec<f32> = serde_json::from_value(b["empirical"].clone()).unwrap();
+            let q = corrected(&p, &bs);
+            let lo = bs.iter().map(|b| b.0).max().unwrap();
+            let hi = bs.iter().map(|b| b.1).max().unwrap();
+            let target_value = if lo == hi {
+                f32::from(lo)
+            } else {
+                b["empirical_value"].as_f64().unwrap() as f32
+            };
+            let reference = if split != "train" {
+                Some(
+                    timed(
+                        &s,
+                        &h,
+                        &eval,
+                        prepare,
+                        child,
+                        "B",
+                        128,
+                        seed,
+                        &mut Memory::default(),
+                    )
+                    .1,
+                )
+            } else {
+                None
+            };
+            let mut extra = serde_json::Map::new();
+            if split == "test" {
+                for a in ["F", "E", "V"] {
+                    let (_, r) = timed(
+                        &s,
+                        &h,
+                        &eval,
+                        prepare,
+                        child,
+                        a,
+                        cap,
+                        seed,
+                        &mut Memory::default(),
+                    );
+                    extra.insert(a.into(), r);
+                }
+            }
+            println!(
+                "{}",
+                json!({"type":"sample","lane":name,"split":split,"family":seed,"history":ids,"history_debug":hist_debug(&h),"player":s.current_player(),"n_actions":s.num_actions(),"x":nn::features(&s),"legal":b["legal"],"legal_debug":b["legal_debug"],"B":b,"J":j,"p":p,"q":q,"value_b":b["empirical_value"],"value_q":target_value,"reference":reference,"extra":extra})
+            );
+        } else if split == "neural" {
+            let nets = networks.as_ref().unwrap();
+            let mut out = serde_json::Map::new();
+            for (i, a) in ["B", "Q"].iter().enumerate() {
+                let net = Arc::new(nets[i].clone());
+                let pred = net.predict(&s);
+                let ev: Arc<dyn Evaluator<G>> = net;
+                let (_, r) = timed(
+                    &s,
+                    &h,
+                    &ev,
+                    &|| {},
+                    &|| 0,
+                    "B",
+                    32,
+                    seed,
+                    &mut Memory::default(),
+                );
+                out.insert(
+                    (*a).into(),
+                    json!({"prior":pred.0,"value":pred.1,"search":r}),
+                );
+            }
+            println!(
+                "{}",
+                json!({"type":"neural","lane":name,"family":seed,"history":ids,"legal":s.legal_moves().iter().map(|&m|s.move_to_idx(m)).collect::<Vec<_>>(),"arms":out})
+            );
+        } else {
+            let nets = networks.as_ref().unwrap();
+            let evs: [Arc<dyn Evaluator<G>>; 2] = [
+                Arc::new(nets[0].clone()),
+                Arc::new(nets[if split == "arena_v" { 0 } else { 1 }].clone()),
+            ];
+            for swap in [false, true] {
+                let mut s = s.clone();
+                let mut h = h.clone();
+                let mut ids = ids.clone();
+                let init_len = h.len();
+                let mut turns = vec![];
+                let qp = if swap { -1 } else { 1 };
+                let maxply = if name.starts_with("chess") {
+                    96
+                } else if name.starts_with("go") {
+                    96
+                } else {
+                    96
+                };
+                for _ in 0..maxply {
+                    if s.is_terminal() {
+                        break;
+                    }
+                    let side = s.current_player();
+                    let i = usize::from(side == qp);
+                    let (m, r) = timed(
+                        &s,
+                        &h,
+                        &evs[i],
+                        &|| {},
+                        &|| 0,
+                        if split == "arena_v" && i == 1 {
+                            "V"
+                        } else {
+                            "B"
+                        },
+                        if split == "arena_v" { 64 } else { 16 },
+                        seed,
+                        &mut Memory::default(),
+                    );
+                    turns.push(json!({"player":side,"network":if i==1{"Q"}else{"B"},"receipt":r}));
+                    ids.push(s.move_to_idx(m));
+                    h.push(m);
+                    s = s.apply_move(m);
+                }
+                let result = if s.is_terminal() {
+                    Some(wdl(s.outcome()) * s.current_player() * qp)
+                } else {
+                    None
+                };
+                println!(
+                    "{}",
+                    json!({"type":"game","lane":name,"family":seed,"swap":swap,"candidate_player":qp,"history":ids,"history_debug":hist_debug(&h),"initial_plies":init_len,"moves":turns,"terminal":s.is_terminal(),"candidate_wdl":result})
+                );
+            }
+        }
+    }
+}
+fn native<G: GameState>(name: &str, s: G, split: &str, dir: Option<&str>) {
+    lane(
+        name,
+        s,
+        Arc::new(ShortRollout {
+            max_depth: 6,
+            draw_value: 0.,
+            seed: Some(139),
+        }),
+        &|| {},
+        &|| 0,
+        split,
+        dir,
+    );
+}
+pub(crate) fn cli(args: &[String]) {
+    assert!(
+        args.len() == 2 || args.len() == 3,
+        "--hetero140 LANE SPLIT [MODEL_DIR]"
+    );
+    let name = args[0].as_str();
+    let split = args[1].as_str();
+    let dir = args.get(2).map(String::as_str);
+    match name {
+        "tictactoe" => native(name, TicTacToe::initial(), split, dir),
+        "gomoku7" => native(name, Gomoku::new_with_win(7, 4), split, dir),
+        "gomoku9" => native(name, Gomoku::new(9), split, dir),
+        "chess" => native(name, Chess::standard(), split, dir),
+        "chess960" => native(name, Chess::from_960(137), split, dir),
+        "gravity_connect4" => native(name, Gravity::initial(), split, dir),
+        "hex5" => native(name, Hex::initial(), split, dir),
+        "rapfi15" => {
+            if matches!(split, "neural" | "arena" | "arena_v") {
+                native(name, Gomoku15::new(GomokuVariant::Freestyle), split, dir);
+            } else {
+                let e = Arc::new(rapfi::SharedEval::open().expect("Rapfi bridge"));
+                lane(
+                    name,
+                    Gomoku15::new(GomokuVariant::Freestyle),
+                    e.clone(),
+                    &|| e.reset().unwrap(),
+                    &|| e.cpu_ns(),
+                    split,
+                    dir,
+                );
+            }
+        }
+        n if n.starts_with("gomoku15_") => {
+            let v = match n {
+                "gomoku15_free" => GomokuVariant::Freestyle,
+                "gomoku15_std" => GomokuVariant::Standard,
+                "gomoku15_omok" => GomokuVariant::Omok,
+                "gomoku15_renju" => GomokuVariant::Renju,
+                "gomoku15_caro" => GomokuVariant::Caro,
+                _ => panic!("rule"),
+            };
+            native(n, Gomoku15::new(v), split, dir);
+        }
+        n if n.starts_with("go") => {
+            let (sz, r) = n[2..].split_once('_').unwrap();
+            let sz = sz.parse().unwrap();
+            let rule = match r {
+                "cn" => GoRuleset::Chinese,
+                "jp" => GoRuleset::Japanese,
+                "kr" => GoRuleset::Korean,
+                _ => panic!("rule"),
+            };
+            native(n, Go::new_with_rules(sz, 7.5, rule), split, dir);
+        }
+        _ => panic!("unknown lane {name}"),
+    }
+}
 #[cfg(test)]
-mod tests{
- use super::*;
- #[test]fn hetero140_calibrated_gate(){
-  assert!(allow_stop(12,0.7,Some((12,0.65))));
-  assert!(!allow_stop(12,0.6,Some((12,0.65))));
-  assert!(!allow_stop(32,0.9,Some((12,0.65))));
-  assert!(!allow_stop(12,1.,None));
- }
+mod tests {
+    use super::*;
+    #[test]
+    fn hetero140_calibrated_gate() {
+        assert!(allow_stop(12, 0.7, Some((12, 0.65))));
+        assert!(!allow_stop(12, 0.6, Some((12, 0.65))));
+        assert!(!allow_stop(32, 0.9, Some((12, 0.65))));
+        assert!(!allow_stop(12, 1., None));
+    }
+    #[test]
+    fn hetero140_linear_ties() {
+        assert_eq!(linear_witness(&[Interval(0, 0), Interval(-1, 0)]), Some(0));
+        assert_eq!(linear_witness(&[Interval(-1, 1), Interval(1, 1)]), Some(1));
+        assert_eq!(linear_witness(&[Interval(0, 0), Interval(-1, 1)]), None);
+        assert_eq!(linear_witness(&[Interval(-1, 1)]), Some(0));
+    }
+    #[test]
+    fn hetero140_teacher_correction() {
+        assert_eq!(
+            corrected(
+                &[0.25, 0.25, 0.5],
+                &[Interval(0, 1), Interval(-1, -1), Interval(-1, 1)]
+            ),
+            vec![0.5, 0., 0.5]
+        );
+        assert_eq!(
+            corrected(&[0.5, 0.5], &[Interval(-1, 0), Interval(1, 1)]),
+            vec![0., 1.]
+        );
+        assert_eq!(
+            corrected(&[0.5, 0.5], &[Interval(-1, 1), Interval(-1, 1)]),
+            vec![0.5, 0.5]
+        );
+    }
+    #[test]
+    fn hetero140_sparse_native_parity() {
+        let s = TicTacToe::initial().apply_move(4).apply_move(0);
+        let eval: Arc<dyn Evaluator<TicTacToe>> = Arc::new(ShortRollout::new(6));
+        for (a, b) in [("S", "F"), ("M", "J")] {
+            let (_, x) = search(
+                &s,
+                &[4, 0],
+                &eval,
+                &|| {},
+                a,
+                32,
+                139,
+                &mut Memory::default(),
+            );
+            let (_, y) = search(
+                &s,
+                &[4, 0],
+                &eval,
+                &|| {},
+                b,
+                32,
+                139,
+                &mut Memory::default(),
+            );
+            assert_eq!(sem(&x), sem(&y));
+        }
+    }
 }
