@@ -19411,6 +19411,43 @@
             ]
           }
         }
+      },
+      {
+        "diagnostic": {
+          "matches": 345,
+          "prior_matches": 69,
+          "transport": {
+            "candidates": 214,
+            "counts": {
+              "different_strict_key": 12,
+              "imported": 12,
+              "rotated": 0,
+              "tried": 16
+            },
+            "rotated_candidates": 0,
+            "scope": "constructed alternative legal histories from shadow receipts, not population or playing-strength comparison"
+          }
+        },
+        "posterior_proposal": {
+          "F": 89.50672368110027,
+          "G": 101.6531613951257,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.49712425542386
+        },
+        "prior": {
+          "F": 89.50672368110027,
+          "G": 101.6531613951257,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.49712425542386
+        },
+        "regime": "X1_serial_wdl",
+        "role": "timing",
+        "semantic_id": "9035a5dfd9f7bb46d59ec7b90f6b6327e427f85dab0d12d1b5fe5b5be58bc18e",
+        "source": "c31766d2335496c06c34c7202744a235435d19debc5f7db2fc576f0ef0d9b832",
+        "stage": "C08",
+        "updates": {}
       }
     ],
     "version": 2
@@ -45808,7 +45845,8 @@
       "C04_contract",
       "C05_native_and_harness",
       "C06_fit_and_calibration",
-      "C07_arena_typed"
+      "C07_arena_typed",
+      "C08_repro_transport"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -46030,6 +46068,19 @@
       },
       {
         "evidence": "C07_arena_typed",
+        "families": 0,
+        "prior": {
+          "F": 89.50672368110027,
+          "G": 101.6531613951257,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.49712425542386
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C08_repro_transport",
         "families": 0,
         "prior": {
           "F": 89.50672368110027,
@@ -46434,6 +46485,38 @@
       "note": "Measure calibrated and forced acquisition in 200 native games",
       "prior_sha": "1657efb4617bf632d138862f9fdcfd82d95a4f7f21af3c5b7469bb9607ae8e5a",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_and_harness",
+        "C06_fit_and_calibration",
+        "C07_arena_typed",
+        "C08_repro_transport"
+      ],
+      "masses": {
+        "F": 89.50672368110027,
+        "G": 101.6531613951257,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.49712425542386
+      },
+      "note": "Verify native replay and cross-history certificate transport",
+      "prior_sha": "74acb10061c1515fc29c68a130cd4deae248799353edadeec2c18e8ac7608792",
+      "stage": "C08"
     }
   ]
 }
