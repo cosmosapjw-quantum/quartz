@@ -20015,6 +20015,28 @@
         "prior_sha": "5b57ae7833148a03bcec6ab00feda4c78245c76fa6c23b03669a1e729b112932",
         "proposal_key": "seq133_proposal",
         "stage": "R06"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R07.md": "061d5b2d026bbca1659c0065c42a890efc2cb7adef6bc0311402b06ab41cd045",
+          "docs/research/quartz_origin133_graph_obligation_20261203/THEORY133.json": "58b20ff153c820b7f5f4fcb481fd9f9219bc1715b2bb93f55c54e6f829a61d96",
+          "docs/research/quartz_origin133_graph_obligation_20261203/math133.py": "d554450f1f70e43708e114e94098d5597df9cd4c21e8415dba26ace7904c4c3c"
+        },
+        "id": "fd2bef3cd9eb1c932f3f4db1e086b62e398c60b03d163dbb37611ea1cd4044d4",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Execute exact finite closure and pruning checks",
+        "prior_sha": "8d7c316aa3e951748a959b74b9a4abfc4b7ae3dd34d33aa1e108b933b70f4fc0",
+        "proposal_key": "seq133_proposal",
+        "stage": "R07"
       }
     ],
     "version": 2
@@ -47188,7 +47210,8 @@
       "R03_evidence",
       "R04_evidence",
       "R05_evidence",
-      "R06_evidence"
+      "R06_evidence",
+      "R07_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47284,6 +47307,22 @@
       },
       {
         "evidence": "R06_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R07_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47423,6 +47462,30 @@
       "note": "Audit scope and failure modes",
       "prior_sha": "5b57ae7833148a03bcec6ab00feda4c78245c76fa6c23b03669a1e729b112932",
       "stage": "R06"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Execute exact finite closure and pruning checks",
+      "prior_sha": "8d7c316aa3e951748a959b74b9a4abfc4b7ae3dd34d33aa1e108b933b70f4fc0",
+      "stage": "R07"
     }
   ]
 }
