@@ -223,13 +223,16 @@ impl Controller {
                 .collect(),
         )
     }
-    fn seed_band135(&self, target: Key, _depth: u32) -> HashMap<(u64, u64), (Option<i8>, u8)> {
-        self.seed133(target)
+    fn seed_band135(&self, target: Key, depth: u32) -> HashMap<(u64, u64), (Option<i8>, u8)> {
+        self.seed_range135(target, rank(target).saturating_add(depth))
     }
     fn seed133(&self, target: Key) -> HashMap<(u64, u64), (Option<i8>, u8)> {
+        self.seed_range135(target, u32::MAX)
+    }
+    fn seed_range135(&self, target: Key, max_rank: u32) -> HashMap<(u64, u64), (Option<i8>, u8)> {
         let mut out = HashMap::new();
         for (&k, e) in &self.nodes {
-            if !contains(target, k) {
+            if !contains(target, k) || (max_rank != u32::MAX && rank(k) > max_rank) {
                 continue;
             }
             let b = self.bound(k);
@@ -254,8 +257,71 @@ impl Controller {
         out
     }
 }
-// Origin135 priced metacontrol (red stub).
-fn gate135(_variant: &str, _at: usize, _need: u32) -> bool { true }
+// Frozen historical calibration: columns robust gain, support gain, fresh, logical.
+// Scope: one-step robust surrogate on free 7x7 connect-four; not Bayesian WDL posterior.
+const TABLE135: [[f64; 4]; 4] = [
+    [
+        0.0010083128078817733,
+        0.03405933115835566,
+        3.5313007284734823,
+        7.14645834683692,
+    ],
+    [
+        0.0011246565934065933,
+        0.031578997574063364,
+        4.204143120220423,
+        6.9345112330104115,
+    ],
+    [
+        0.0011246565934065933,
+        0.05529694629201209,
+        3.4458097868870894,
+        7.003100976600155,
+    ],
+    [
+        0.19051339285714286,
+        0.0983918853847582,
+        3.131910432910981,
+        6.862812521755778,
+    ],
+];
+fn cell135(at: usize, need: u32) -> usize {
+    2 * usize::from(at == 12) + usize::from(need == 1)
+}
+fn score135(variant: &str, at: usize, need: u32) -> f64 {
+    let p = TABLE135[cell135(at, need)];
+    p[usize::from(variant == "E")] - 0.015 * p[2] - 0.005 * p[3] - 0.005
+}
+fn gate135(variant: &str, at: usize, need: u32) -> bool {
+    match variant {
+        "N" => false,
+        "V" | "AV" | "E" => score135(variant, at, need) > 0.,
+        _ => true,
+    }
+}
+pub(super) fn thread_ns135() -> Option<u64> {
+    #[cfg(target_os = "linux")]
+    {
+        let mut t = libc::timespec {
+            tv_sec: 0,
+            tv_nsec: 0,
+        };
+        // CLOCK_THREAD_CPUTIME_ID writes to an initialized, valid stack object.
+        if unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t) } == 0 {
+            return (t.tv_sec as u64)
+                .checked_mul(1_000_000_000)?
+                .checked_add(t.tv_nsec as u64);
+        }
+    }
+    None
+}
+pub(super) fn cpu_delta135(t: Option<u64>) -> Option<u64> {
+    thread_ns135()?.checked_sub(t?)
+}
+fn policy135(variant: &str, at: usize, need: Option<u32>, decision: bool, reason: &str) -> Value {
+    json!({"variant":variant,"at":at,"need":need,"cell":need.map(|n|cell135(at,n)),
+        "net":need.map(|n|score135(variant,at,n)),"buy":decision,"reason":reason})
+}
 
 #[derive(Clone)]
 struct Plan {
@@ -309,6 +375,89 @@ fn plan133(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
     }
     best
 }
+fn need135(ctrl: &Controller, k: Key, g: i8, m: &mut HashMap<Key, [u32; 2]>) -> u32 {
+    let i = usize::from(g == 1);
+    if let Some(a) = m.get(&k) {
+        if a[i] != u32::MAX {
+            return a[i];
+        }
+    }
+    let b = ctrl.bound(k);
+    let n = if g < b.0 || g > b.1 {
+        INF120
+    } else if b.exact() {
+        0
+    } else if let Some(cs) = &ctrl.nodes[&k].children {
+        if g == 1 {
+            cs.iter().map(|&c| need135(ctrl, c, -g, m)).min().unwrap()
+        } else {
+            cs.iter().fold(0u32, |s, &c| {
+                s.saturating_add(need135(ctrl, c, -g, m)).min(INF120)
+            })
+        }
+    } else {
+        1
+    };
+    m.entry(k).or_insert([u32::MAX; 2])[i] = n;
+    n
+}
+fn plan135(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
+    let bs = ctrl.actions(key);
+    let base = meta132::regret(&bs);
+    let mut pool: Vec<_> = (0..arms.len())
+        .filter(|&i| meta132::eligible(&bs, i))
+        .collect();
+    pool.sort_unstable_by_key(|&i| std::cmp::Reverse((arms[i].n, i)));
+    pool.truncate(2);
+    let cs = ctrl.nodes[&key].children.as_ref().unwrap();
+    let mut memo = HashMap::new();
+    let mut best: Option<Plan> = None;
+    for i in pool {
+        for goal in [-1i8, 1] {
+            let mut after = bs.clone();
+            after[i] = Bounds(-goal, -goal);
+            let gain = base - meta132::regret(&after);
+            if gain <= 0 {
+                continue;
+            }
+            let need = need135(ctrl, cs[i], goal, &mut memo);
+            if need == 0 || need >= INF120 {
+                continue;
+            }
+            if best.as_ref().is_none_or(|p| {
+                i64::from(gain) * i64::from(1 + p.need) > i64::from(p.gain) * i64::from(1 + need)
+            }) {
+                best = Some(Plan {
+                    i,
+                    goal,
+                    need,
+                    gain,
+                    path: Vec::new(),
+                });
+            }
+        }
+    }
+    let mut p = best?;
+    let (mut k, mut g) = (cs[p.i], p.goal);
+    p.path.push(k);
+    while let Some(cs) = &ctrl.nodes[&k].children {
+        let c = cs
+            .iter()
+            .filter_map(|&c| {
+                let n = need135(ctrl, c, -g, &mut memo);
+                (n > 0 && n < INF120).then_some((n, c))
+            })
+            .min_by_key(|&(n, c)| (if g == 1 { n } else { INF120 - n }, c))
+            .expect("nonempty obligation")
+            .1;
+        assert!(rank(c) > rank(k));
+        k = c;
+        g = -g;
+        p.path.push(k);
+    }
+    Some(p)
+}
+
 pub(super) fn purchase133(
     ctrl: &mut Controller,
     key: Key,
@@ -316,12 +465,38 @@ pub(super) fn purchase133(
     mode: u8,
     at: usize,
     proof_keys: &mut HashSet<Key>,
+    variant135: &str,
 ) -> Value {
     let start = Instant::now();
+    let active = !variant135.is_empty();
+    let plan_cpu = if active { thread_ns135() } else { None };
     let bs = ctrl.actions(key);
-    let Some(p) = plan133(ctrl, key, arms) else {
-        return json!({"at":at,"mode":mode,"skipped":true,"paid":0,"logical":0,"before":bs,"after":bs,"planner_ns":start.elapsed().as_nanos() as u64});
+    // If both possible feature cells decline the purchase, planning has zero
+    // influence on the decision. N is the exact no-buy control.
+    if active && !gate135(variant135, at, 1) && !gate135(variant135, at, 2) {
+        return json!({"at":at,"mode":mode,"skipped":true,"paid":0,"logical":0,"before":bs,"after":bs,
+            "planner_ns":start.elapsed().as_nanos() as u64,"planner_cpu135":cpu_delta135(plan_cpu),
+            "policy135":policy135(variant135,at,None,false,"slot_gate")});
+    }
+    let plan = if matches!(variant135, "D" | "AD") {
+        plan135(ctrl, key, arms)
+    } else {
+        plan133(ctrl, key, arms)
     };
+    let Some(p) = plan else {
+        let mut r = json!({"at":at,"mode":mode,"skipped":true,"paid":0,"logical":0,"before":bs,"after":bs,"planner_ns":start.elapsed().as_nanos() as u64});
+        if active {
+            r["planner_cpu135"] = json!(cpu_delta135(plan_cpu));
+            r["policy135"] = policy135(variant135, at, None, false, "no_plan");
+        }
+        return r;
+    };
+    if active && !gate135(variant135, at, p.need) {
+        return json!({"at":at,"mode":mode,"skipped":true,"paid":0,"logical":0,"before":bs,"after":bs,
+          "planner_ns":start.elapsed().as_nanos() as u64,"planner_cpu135":cpu_delta135(plan_cpu),
+          "policy135":policy135(variant135,at,Some(p.need),false,"price_gate"),
+          "root_index":p.i,"root_goal":p.goal,"need":p.need,"headroom":p.gain,"path":p.path});
+    }
     let mut target = p.path[0];
     let mut goal = p.goal;
     let leaf = *p.path.last().unwrap();
@@ -348,16 +523,30 @@ pub(super) fn purchase133(
         }
     }
     let planner_ns = start.elapsed().as_nanos() as u64;
+    let planner_cpu135 = if active { cpu_delta135(plan_cpu) } else { None };
     let probe_start = Instant::now();
+    let probe_cpu = if active { thread_ns135() } else { None };
+    let seed_start = Instant::now();
     let lazy = ctrl.index134.is_some() && mode != 17;
-    let seeds = if mode == 17 || lazy {
+    let band = matches!(variant135, "A" | "AD" | "AV");
+    let mut seeds = if mode == 17 || lazy {
         HashMap::new()
+    } else if band {
+        ctrl.seed_band135(target, 3)
     } else {
         ctrl.seed133(target)
+    };
+    let seed_count = seeds.len();
+    let slot_index = if band {
+        Some(Rc::new(std::mem::take(&mut seeds)))
+    } else {
+        None
     };
     let (a, b) = ordered(target);
     let mut t = if mode == 17 {
         Frontier119::new(a, b, 3)
+    } else if band {
+        Frontier119::with_index134(a, b, 3, slot_index.as_ref().unwrap().clone())
     } else if lazy {
         Frontier119::with_index134(a, b, 3, ctrl.index134.as_ref().unwrap().clone())
     } else {
@@ -366,6 +555,12 @@ pub(super) fn purchase133(
         ));
         Frontier119::with_cache121(a, b, 3, cache)
     };
+    let seed_ns135 = seed_start.elapsed().as_nanos() as u64;
+    let seed_cpu135 = if active {
+        cpu_delta135(probe_cpu)
+    } else {
+        None
+    };
     let logical = t.run124(goal, 8);
     let [l, u] = t.bounds();
     let trace = t.trace120();
@@ -373,7 +568,9 @@ pub(super) fn purchase133(
     let mut seen = HashSet::new();
     for q in &trace {
         let k = (q[0], q[1]);
-        let known = if lazy {
+        let known = if band {
+            slot_index.as_ref().unwrap().get(&k)
+        } else if lazy {
             ctrl.index134.as_ref().unwrap().get(&k)
         } else {
             seeds.get(&k)
@@ -398,6 +595,12 @@ pub(super) fn purchase133(
     drop(t); // release immutable index snapshot before refining the graph
     let index_entries = ctrl.index134.as_ref().map(|m| m.len());
     let probe_ns = probe_start.elapsed().as_nanos() as u64;
+    let probe_cpu135 = if active {
+        cpu_delta135(probe_cpu)
+    } else {
+        None
+    };
+    drop(slot_index);
     ctrl.refine132(target, Bounds(l, u));
     if ctrl.bound(target).exact() {
         proof_keys.insert(target);
@@ -409,10 +612,20 @@ pub(super) fn purchase133(
     let mut receipt = json!({"at":at,"mode":mode,"skipped":false,"root_index":p.i,"root_goal":p.goal,"need":p.need,"headroom":p.gain,
            "path":p.path,"leaf_effects":effects,"pivot":pivot,"target":target,"goal":goal,
            "before":bs,"after":after,"result":[l,u],"logical":logical,"paid":paid,
-           "seed_count":if lazy { None } else { Some(seeds.len()) },"kinds":kinds,"trace":trace,"work":work,
+           "seed_count":if lazy { None } else { Some(seed_count) },"kinds":kinds,"trace":trace,"work":work,
            "regret_gain":r0-r1,"width_gain":width(&bs)-width(&after),"planner_ns":planner_ns,"probe_ns":probe_ns});
     if lazy {
         receipt["index_entries134"] = json!(index_entries);
+    }
+    if active {
+        receipt["policy135"] = policy135(variant135, at, Some(p.need), true, "admitted");
+        receipt["planner_cpu135"] = json!(planner_cpu135);
+        receipt["probe_cpu135"] = json!(probe_cpu135);
+        receipt["seed_cpu135"] = json!(seed_cpu135);
+        receipt["seed_ns135"] = json!(seed_ns135);
+        if band {
+            receipt["seed_band135"] = json!(3);
+        }
     }
     receipt
 }
@@ -421,7 +634,7 @@ pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) ->
     for mode in 17..=19 {
         let mut c = ctrl.clone();
         let mut proofs = HashSet::new();
-        rows.push(purchase133(&mut c, key, arms, mode, at, &mut proofs));
+        rows.push(purchase133(&mut c, key, arms, mode, at, &mut proofs, ""));
     }
     let paid = rows
         .iter()

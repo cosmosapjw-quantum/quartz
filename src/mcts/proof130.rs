@@ -537,6 +537,24 @@ impl MctsEngine<Gomoku> {
             String::new()
         };
         assert!(matches!(variant.as_str(), "" | "W" | "H" | "WH"));
+        let variant135 = if mode == 18 {
+            std::env::var("QUARTZ_ORIGIN135").unwrap_or_default()
+        } else {
+            String::new()
+        };
+        assert!(matches!(
+            variant135.as_str(),
+            "" | "B" | "A" | "D" | "AD" | "V" | "AV" | "E" | "N"
+        ));
+        assert!(
+            variant.is_empty() || variant135.is_empty(),
+            "mutations cannot be composed across epochs"
+        );
+        let cpu135 = if variant135.is_empty() {
+            None
+        } else {
+            graph133::thread_ns135()
+        };
         let mut ctrl = Controller::new134(variant.contains('W'), variant.contains('H'));
         let prune133 = if mode >= 15 {
             Some(memory.as_deref_mut().unwrap().prune133(key))
@@ -588,7 +606,15 @@ impl MctsEngine<Gomoku> {
                 let x = if mode == 20 {
                     graph133::shadow133(&ctrl, key, &arms, steps.len())
                 } else {
-                    graph133::purchase133(&mut ctrl, key, &arms, mode, steps.len(), &mut proof_keys)
+                    graph133::purchase133(
+                        &mut ctrl,
+                        key,
+                        &arms,
+                        mode,
+                        steps.len(),
+                        &mut proof_keys,
+                        &variant135,
+                    )
                 };
                 acquisitions133.push(x);
                 continue;
@@ -741,6 +767,9 @@ impl MctsEngine<Gomoku> {
             "proof130":{"mode":mode,"stop":stop,"bounds":bounds,"root":[lo,hi],"witness":witness,
             "chosen_regret":Controller::regret(&bounds,i),"nodes":ctrl.nodes.len(),"updates":ctrl.updates,
             "scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}});
+        if !variant135.is_empty() {
+            result["optimization135"] = serde_json::json!({"variant":variant135,"loop_thread_cpu_ns":graph133::cpu_delta135(cpu135)});
+        }
         if !variant.is_empty() {
             result["optimization134"] = serde_json::json!({"variant":variant,"index_entries":ctrl.index134.as_ref().map(|m|m.len()),"index_updates":ctrl.index_updates134,"invalidations":ctrl.invalidations134,"cached_obligations":ctrl.need_cache134.as_ref().map(|m|m.borrow().len())});
         }
