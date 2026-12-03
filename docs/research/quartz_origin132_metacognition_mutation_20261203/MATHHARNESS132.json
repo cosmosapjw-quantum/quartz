@@ -44800,7 +44800,8 @@
   "seq132_proposal": {
     "evidence_ids": [
       "R01_scope",
-      "R02_evidence"
+      "R02_evidence",
+      "R03_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44827,6 +44828,19 @@
       },
       {
         "evidence": "R02_evidence",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R03_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -44871,6 +44885,23 @@
       "note": "Reuse primary sources and archive",
       "prior_sha": "a1b76ce8dd2c202b8bf9be79ad38fb507c73d6c2a1db78cba10e80c863cc1057",
       "stage": "R02"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Correct the stochastic referent",
+      "prior_sha": "8ef0d95e732243cb8445b2da161eab28c48623d1758d4fa36f43e8da7a5f960e",
+      "stage": "R03"
     }
   ]
 }
