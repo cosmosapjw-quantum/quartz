@@ -54449,19 +54449,133 @@
     }
   ],
   "seq138_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "0286025ff42b5cbb5f1fe057e30bbbb00506b53e495f1644a543b078f20eb17f": "afa5356bacd8f71c673ecc3c076d94d3185631f5092763d487c53bbaedf0e888",
+      "3d5876c03747e9daaa57bf7c092f5073b1e10cebe46f0bd777e7121fdecdd547": "1fe44e8696c4bb2cc59d9615d98fd4e81d8957f3fbb3947848b3f3e08fd65d58",
+      "5130ad3648b3e6a3f3c083e916063d547829673a7891bf60d3ff6934f4c0bb8c": "64bbcfd62b85580d68cc5409867673dedb2159c2473151ad9a64cecb89e12ecf",
+      "d2744894d0a2e288657e8cc99e5724a00e431f4c0104395998c928622c3cd127": "c1a94a629469989dc01977d69a024844ff24673529726b368ebf94134b0de4d8",
+      "f47fb5d871611fb4b7066ff0e95df704b5b0acf5c49c722f8aaa441f7c206cf3": "fff4103378cf3e8eaaf04f53a4e05212b154788a7b5d3569b09365632ca45e89"
+    },
+    "events": [
+      {
+        "after": 105.32632601191689,
+        "arm": "S",
+        "before": 103.64235484349867,
+        "blocks": {
+          "chess": -0.0030555555555555553,
+          "go": -0.0025925925925925925,
+          "gomoku": -0.0033825231481481484,
+          "gravity_connect4": 0.002934368191721133,
+          "tictactoe": 0.014477309863339274
+        },
+        "key": "0286025ff42b5cbb5f1fe057e30bbbb00506b53e495f1644a543b078f20eb17f",
+        "kind": "game_macro_root",
+        "log_gain": 0.01611732068993098,
+        "n": 5,
+        "reference": "B",
+        "scale": 0.04,
+        "signal": 0.0016762013517528222,
+        "source": "d8e93de86a8e60e9b409d1e94989ded4ca4d6f4ab014a514e0e674f8f423b20b"
+      },
+      {
+        "after": 138.58518372070222,
+        "arm": "P",
+        "before": 148.28592029454347,
+        "blocks": {
+          "chess": -0.01638888888888889,
+          "go": -0.015925925925925927,
+          "gomoku": -0.01671585648148148,
+          "gravity_connect4": 5.452812438106579e-05,
+          "tictactoe": 0.013794439492968902
+        },
+        "key": "f47fb5d871611fb4b7066ff0e95df704b5b0acf5c49c722f8aaa441f7c206cf3",
+        "kind": "game_macro_root",
+        "log_gain": -0.06765712245951218,
+        "n": 5,
+        "reference": "B",
+        "scale": 0.04,
+        "signal": -0.007036340735789266,
+        "source": "d8e93de86a8e60e9b409d1e94989ded4ca4d6f4ab014a514e0e674f8f423b20b"
+      },
+      {
+        "after": 109.27761178130947,
+        "arm": "T",
+        "before": 109.96004142087727,
+        "blocks": {
+          "chess": -0.008611111111111111,
+          "go": -0.0025925925925925925,
+          "gomoku": -0.005882523148148148,
+          "gravity_connect4": 5.452812438106579e-05,
+          "tictactoe": 0.013794439492968902
+        },
+        "key": "d2744894d0a2e288657e8cc99e5724a00e431f4c0104395998c928622c3cd127",
+        "kind": "game_macro_root",
+        "log_gain": -0.006225498527888239,
+        "n": 5,
+        "reference": "B",
+        "scale": 0.04,
+        "signal": -0.0006474518469003767,
+        "source": "d8e93de86a8e60e9b409d1e94989ded4ca4d6f4ab014a514e0e674f8f423b20b"
+      },
+      {
+        "after": 170.94332377161498,
+        "arm": "M",
+        "before": 165.87918189126137,
+        "blocks": {
+          "chess": 0.0,
+          "go": 0.0,
+          "gomoku": 0.0,
+          "gravity_connect4": 0.0,
+          "tictactoe": 0.015637626262626263
+        },
+        "key": "3d5876c03747e9daaa57bf7c092f5073b1e10cebe46f0bd777e7121fdecdd547",
+        "kind": "game_macro_memory",
+        "log_gain": 0.030072358197358196,
+        "n": 5,
+        "reference": "T_reset",
+        "scale": 0.04,
+        "signal": 0.0031275252525252524,
+        "source": "d8e93de86a8e60e9b409d1e94989ded4ca4d6f4ab014a514e0e674f8f423b20b"
+      },
+      {
+        "after": 164.45976546246567,
+        "arm": "Z",
+        "before": 165.87918189126137,
+        "blocks": {
+          "((0, 10), (6, 26))": 0.0,
+          "((0, 27), (8, 17))": -0.006874999999999992,
+          "((0, 48), (2, 9))": 0.0,
+          "((1, 17), (30, 44))": 0.0,
+          "((1, 19), (3, 7))": 0.0,
+          "((1, 41), (0, 43))": 0.0,
+          "((1, 41), (16, 38))": 0.0,
+          "((1, 47), (15, 22))": 0.0,
+          "((17, 23), (0, 48))": 0.0,
+          "((3, 9), (22, 46))": 0.0,
+          "((8, 19), (21, 31))": 0.0,
+          "((9, 25), (29, 36))": 0.0
+        },
+        "key": "5130ad3648b3e6a3f3c083e916063d547829673a7891bf60d3ff6934f4c0bb8c",
+        "kind": "specialized_root",
+        "log_gain": -0.00859374999999999,
+        "n": 12,
+        "reference": "N",
+        "scale": 0.04,
+        "signal": -0.000572916666666666,
+        "source": "e865479a41b833f2403ef94c4e1ec958b980b0247868cefff05ccb3620f93c8e"
+      }
+    ],
     "masses": {
       "B": 102.69786365408604,
       "K": 126.96336704020096,
-      "M": 165.87918189126137,
+      "M": 170.94332377161498,
       "N": 103.64235484349867,
-      "P": 148.28592029454347,
+      "P": 138.58518372070222,
       "Q": 138.6399510429613,
       "R": 110.65219625569587,
-      "S": 103.64235484349867,
-      "T": 109.96004142087727,
-      "Z": 165.87918189126137
+      "S": 105.32632601191689,
+      "T": 109.27761178130947,
+      "Z": 164.45976546246567
     },
     "scope": "game-family-balanced typed evidence; native generic proof, full-history memory and separate specialized lane; not posterior strength"
   },
@@ -54855,6 +54969,29 @@
       "note": "Run bounded color-swapped actual games across heterogeneous engines",
       "prior_sha": "1d6b62cd0c4c28b9f7321a9e8f15555aaaaaa1a2593dc36dc3f08580d9db1f9e",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/AUDIT138.json": "87613873ac9c2472e2b5cff34f66341a762ae35defac021c07696148529c82e2",
+        "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/C09.md": "28e22752f4bdfa7e3c4ad9ae2534989a37214b02140996299198a0499011d0d6",
+        "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/audit138.py": "b739a7a355fc001e1bee6ee90bdbc0d8203bfc0eacaef0a815dc84d80567d11f",
+        "scripts/research/quartz_mutation_harness_v8.py": "01dfb047c438641c2bedbce7c579d15190f45c269b666a3a7bce7f9256a466b1"
+      },
+      "masses": {
+        "B": 102.69786365408604,
+        "K": 126.96336704020096,
+        "M": 170.94332377161498,
+        "N": 103.64235484349867,
+        "P": 138.58518372070222,
+        "Q": 138.6399510429613,
+        "R": 110.65219625569587,
+        "S": 105.32632601191689,
+        "T": 109.27761178130947,
+        "Z": 164.45976546246567
+      },
+      "note": "Independent receipt and memory audit; domain-balanced mutation v8",
+      "prior_sha": "0de7a05490cb25928b897e2fabe0a1c457bf71478c6db695c2e267bc46730285",
+      "stage": "C09"
     }
   ]
 }
