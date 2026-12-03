@@ -56386,24 +56386,266 @@
     }
   ],
   "seq141_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "073be9b86f8afa78416115b5fd1e9ee6c228dddf1cd7ef439705532f5ff80ade": "68f1fd23faf046bae49ea164de7bf8242599fd90306648deb6eff30ea10cf3be",
+      "07cdd42bbc0c8541f0abb3652f4865a14e852908d562a8d00c82bd021924d82b": "f46ca95c127ad28774b4dfb51587516fff9e36b014f32466fc624d2ca6b36b85",
+      "09ccae55abf60cb28b2f293a4823a83294b8b398e13842d950c106caf7ae0efc": "3aa0453b1d1ae008996a55eb5f38902bd98aeb28edc690d7f3f21c21d195551c",
+      "13a0c290ef7e0e3ee47515848a0ae06087fac70f36bf3782ea0ac920bf92b060": "db36d5d520b2563d97117e34c0c2031017a3f48ec8e4e58434c2eeb62115b879",
+      "1d00782dbddbfccdc7f7bc6ee50123cb4ad8311921ae5c0a1d36c96d51b54094": "55a4f83dff989a428df227da785055ec7cad8f7a9595ab104aaa35370d930241",
+      "34a6101d5d6114e7e969def09b464b29205c3f18d0d3238bbf387170c59d322c": "aac9ea3d47bab7d6ec707d642714f5e0862d67e564c226e527efa54fadfdc7c6",
+      "3aaba1396e426d10f5a1ece6c44716b06273182be0fad22b0d9c755d1e98322f": "98d5bdd4b7aecee4fe82f6aac2849767eaffa0157e571a4100bd7e3841d18200",
+      "7ac43686fddf9abc51ee035ea4c3cde57193a25e1357d285e7f37cb00360c0ec": "2dcff00f7128f563b161fa2e9cafc50397a00455d94ad68f7ed72cbd0460781a",
+      "9abba0201dd8f33d2b40b5eddcc3da5e9e65c4cf20b1dddc0579fb2db29988b0": "1d8163ac618a6ff9fa2a0852b664daedc05dc13bee9768d8d5ef6dd5d9e998a7",
+      "c9d48dfe679a0b7c3d2bf18a9ae87d646a06c885bdf7933aa16370606b253751": "3fff7f82cfec9701d4ffe33e99cca239dc83fbfe2f22b7b9f8d4dd65e315c3ce",
+      "deae692d9e4b83ada977e957205273e03c4b54648baec4bf01758eeca50b9da9": "d61c46c6c5631b8facd4d977bae86997e029767badacd105bffe0b905636e890",
+      "e83f24c63b3fd9c929d64373d5860a28999aba56c043e7bd780f3034207e4ab0": "36f27110887a496ff74043d040f6e85e801a6942b3395934c5f113146a7d5d0c"
+    },
+    "events": [
+      {
+        "after": 262.6867579272078,
+        "arm": "N",
+        "before": 168.50157126663905,
+        "blocks": {
+          "chess": 0.13401150985209936,
+          "go": 0.008170346036147944,
+          "gomoku": 0.0005698369568677673,
+          "gravity_connect4": 0.2243934489530157,
+          "hex5": 0.19462871886186764,
+          "tictactoe": 0.3706622867695226
+        },
+        "key": "e83f24c63b3fd9c929d64373d5860a28999aba56c043e7bd780f3034207e4ab0",
+        "kind": "matched_event_cost",
+        "log_gain": 0.44401721306167663,
+        "n": 6,
+        "reference": "E",
+        "scale": 0.15,
+        "signal": 0.15540602457158684,
+        "source": "ff3607b99a38269257c13b4b642f720535b7ce81a8ae2bc81fa5465e5942ff68"
+      },
+      {
+        "after": 540.7209796671032,
+        "arm": "V",
+        "before": 327.96385251794953,
+        "blocks": {
+          "gomoku": 0.9582858529107583,
+          "gravity_connect4": 0.11300975690372579,
+          "tictactoe": 0.0021164029063776937
+        },
+        "key": "13a0c290ef7e0e3ee47515848a0ae06087fac70f36bf3782ea0ac920bf92b060",
+        "kind": "runtime_value_proxy",
+        "log_gain": 0.5,
+        "n": 3,
+        "reference": "B:test",
+        "scale": 0.15,
+        "signal": 0.35780400424028724,
+        "source": "ff3607b99a38269257c13b4b642f720535b7ce81a8ae2bc81fa5465e5942ff68"
+      },
+      {
+        "after": 641.1282908871897,
+        "arm": "V",
+        "before": 540.7209796671032,
+        "blocks": {
+          "gomoku": -0.1640472650527954,
+          "hex5": 0.2511174033566158,
+          "tictactoe": 0.19396806218027823
+        },
+        "key": "7ac43686fddf9abc51ee035ea4c3cde57193a25e1357d285e7f37cb00360c0ec",
+        "kind": "runtime_value_proxy",
+        "log_gain": 0.1703261821115749,
+        "n": 3,
+        "reference": "B:test_small",
+        "scale": 0.15,
+        "signal": 0.09367940016136621,
+        "source": "d16bb15140c700172367821678f3bcdc7a38e92a61adc1c7b5fb34d682f023f1"
+      },
+      {
+        "after": 327.96385251794953,
+        "arm": "A",
+        "before": 327.96385251794953,
+        "blocks": {
+          "chess": 0.0,
+          "go": 0.0,
+          "gomoku": 0.0,
+          "gravity_connect4": 0.0,
+          "hex5": 0.0,
+          "tictactoe": 0.0
+        },
+        "key": "1d00782dbddbfccdc7f7bc6ee50123cb4ad8311921ae5c0a1d36c96d51b54094",
+        "kind": "allocation_value_proxy",
+        "log_gain": 0.0,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.0,
+        "source": "ff3607b99a38269257c13b4b642f720535b7ce81a8ae2bc81fa5465e5942ff68"
+      },
+      {
+        "after": 146.11812403656154,
+        "arm": "A25",
+        "before": 149.15355102492123,
+        "blocks": {
+          "gomoku": 0.0022365645799110557,
+          "gravity_connect4": -0.015972550516592424,
+          "hex5": -0.00899141695459295,
+          "tictactoe": -0.014282317474816461
+        },
+        "key": "09ccae55abf60cb28b2f293a4823a83294b8b398e13842d950c106caf7ae0efc",
+        "kind": "natural_teacher_proxy",
+        "log_gain": -0.02056095575893932,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.009252430091522695,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      },
+      {
+        "after": 138.03209618171988,
+        "arm": "A50",
+        "before": 145.7644416217366,
+        "blocks": {
+          "gomoku": -0.012954274385330642,
+          "gravity_connect4": -0.030091121625359214,
+          "hex5": -0.016877956221671,
+          "tictactoe": -0.03818684668266416
+        },
+        "key": "3aaba1396e426d10f5a1ece6c44716b06273182be0fad22b0d9c755d1e98322f",
+        "kind": "natural_teacher_proxy",
+        "log_gain": -0.05450566606390278,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.024527549728756252,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      },
+      {
+        "after": 106.3622023014079,
+        "arm": "A100",
+        "before": 127.01306960536476,
+        "blocks": {
+          "gomoku": -0.0883305376945279,
+          "gravity_connect4": -0.07918708034190095,
+          "hex5": -0.059912026726248825,
+          "tictactoe": -0.09196184975403363
+        },
+        "key": "34a6101d5d6114e7e969def09b464b29205c3f18d0d3238bbf387170c59d322c",
+        "kind": "natural_teacher_proxy",
+        "log_gain": -0.17743971917595072,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.07984787362917782,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      },
+      {
+        "after": 134.48273597070198,
+        "arm": "W0",
+        "before": 153.88080919910638,
+        "blocks": {
+          "gomoku": -0.004665891363148168,
+          "gravity_connect4": -0.19229934512024302,
+          "hex5": -0.01557445829267819,
+          "tictactoe": -0.02999681026266119
+        },
+        "key": "deae692d9e4b83ada977e957205273e03c4b54648baec4bf01758eeca50b9da9",
+        "kind": "weighted_teacher_proxy",
+        "log_gain": -0.13474250279929476,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.06063412625968264,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      },
+      {
+        "after": 136.67117300667164,
+        "arm": "W50",
+        "before": 145.46644565144925,
+        "blocks": {
+          "gomoku": 0.007636825137967351,
+          "gravity_connect4": -0.006382483679832482,
+          "hex5": -0.030042168038510602,
+          "tictactoe": -0.08347385743444724
+        },
+        "key": "c9d48dfe679a0b7c3d2bf18a9ae87d646a06c885bdf7933aa16370606b253751",
+        "kind": "weighted_teacher_proxy",
+        "log_gain": -0.06236760223045721,
+        "n": 4,
+        "reference": "W0",
+        "scale": 0.15,
+        "signal": -0.028065421003705744,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      },
+      {
+        "after": 148.6290836930965,
+        "arm": "D",
+        "before": 149.15355102492123,
+        "blocks": {
+          "gomoku": 0.001637702451889733,
+          "gravity_connect4": 0.0005721712496798028,
+          "hex5": -0.003020350838293523,
+          "tictactoe": -0.005530001207895824
+        },
+        "key": "9abba0201dd8f33d2b40b5eddcc3da5e9e65c4cf20b1dddc0579fb2db29988b0",
+        "kind": "natural_teacher_proxy",
+        "log_gain": -0.003522487969233228,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.0015851195861549528,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      },
+      {
+        "after": 148.72960345797873,
+        "arm": "DP",
+        "before": 149.15355102492123,
+        "blocks": {
+          "gomoku": -0.0016497808481530094,
+          "gravity_connect4": -0.0005765105682970925,
+          "hex5": -0.00024691849613456285,
+          "tictactoe": -0.0026503167067401493
+        },
+        "key": "073be9b86f8afa78416115b5fd1e9ee6c228dddf1cd7ef439705532f5ff80ade",
+        "kind": "head_ablation_proxy",
+        "log_gain": -0.0028464036774026747,
+        "n": 4,
+        "reference": "D",
+        "scale": 0.15,
+        "signal": -0.0012808816548312036,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      },
+      {
+        "after": 149.51993872533626,
+        "arm": "DV",
+        "before": 149.15355102492123,
+        "blocks": {
+          "hex5": -0.002063641536972435,
+          "tictactoe": 0.005743792907343955
+        },
+        "key": "07cdd42bbc0c8541f0abb3652f4865a14e852908d562a8d00c82bd021924d82b",
+        "kind": "head_ablation_proxy",
+        "log_gain": 0.002453434246914347,
+        "n": 2,
+        "reference": "D",
+        "scale": 0.15,
+        "signal": 0.0018400756851857602,
+        "source": "aed2e242bfe15b390061a949cf7e2d89ac53f49a28bfc7aad61d8aca1e7eb7af"
+      }
+    ],
     "masses": {
       "A": 327.96385251794953,
-      "A100": 127.01306960536476,
-      "A25": 149.15355102492123,
-      "A50": 145.7644416217366,
+      "A100": 106.3622023014079,
+      "A25": 146.11812403656154,
+      "A50": 138.03209618171988,
       "B": 102.69786365408604,
-      "D": 149.15355102492123,
-      "DP": 149.15355102492123,
-      "DV": 149.15355102492123,
+      "D": 148.6290836930965,
+      "DP": 148.72960345797873,
+      "DV": 149.51993872533626,
       "E": 168.50157126663905,
       "J": 281.83789398644046,
-      "N": 168.50157126663905,
+      "N": 262.6867579272078,
       "Selected": 147.80138199816017,
-      "V": 327.96385251794953,
-      "W0": 153.88080919910638,
-      "W50": 145.46644565144925,
+      "V": 641.1282908871897,
+      "W0": 134.48273597070198,
+      "W50": 136.67117300667164,
       "Z": 164.45976546246567
     },
     "scope": "typed heldout cost/risk and matched learning contrasts; historical masses not probabilities"
@@ -56913,6 +57155,39 @@
       "note": "Execute sealed tests, reverse timing and same-evaluator native games",
       "prior_sha": "2eb86188396baacd3ebeb2e59b2303118c7f3e68fc1fea33618e99bf812af8d1",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin141_evaluator_metacontrol_20261203/AUDIT141.json": "bb10fb25a46f2b653c59b6a5277fcd25aa9fa06cdc90eb6f43cc16b880e841e0",
+        "docs/research/quartz_origin141_evaluator_metacontrol_20261203/C09.md": "50ac4e86f669c1ec7d17b2b6d052de9a161f9b7c640f051ba848d31e1dc9fcb1",
+        "docs/research/quartz_origin141_evaluator_metacontrol_20261203/DIAGNOSTIC141.json": "077b81704a95be053c755e6188348fb52245a101942cab5e06df2969f94eeed7",
+        "docs/research/quartz_origin141_evaluator_metacontrol_20261203/audit141.py": "f3daaa95f4c38d20608b85cc7b51a0765b3ac13d85f8ec8b0326345c2e2bd666",
+        "docs/research/quartz_origin141_evaluator_metacontrol_20261203/diagnostic141.py": "e01136f6e19545930c2434a67275ea0044635796a1d7c442ff590a15e4478f4f",
+        "docs/research/quartz_origin141_evaluator_metacontrol_20261203/learning_audit141.py": "5cf10fa7ae3df664991a0fc02f6281faa3f144efe23f4795d001e7ab78d53382",
+        "docs/research/quartz_origin141_evaluator_metacontrol_20261203/search_audit141.py": "6bece5ed420e019621ce26c991f6e314d4fdd4e9ad589947e445b1fc55afe1e7",
+        "scripts/research/quartz_mutation_harness_v11.py": "a8a331bd021f56483c508a146d7bd3533669c565c4b9ba7689e79ae92ea09cf9"
+      },
+      "masses": {
+        "A": 327.96385251794953,
+        "A100": 106.3622023014079,
+        "A25": 146.11812403656154,
+        "A50": 138.03209618171988,
+        "B": 102.69786365408604,
+        "D": 148.6290836930965,
+        "DP": 148.72960345797873,
+        "DV": 149.51993872533626,
+        "E": 168.50157126663905,
+        "J": 281.83789398644046,
+        "N": 262.6867579272078,
+        "Selected": 147.80138199816017,
+        "V": 641.1282908871897,
+        "W0": 134.48273597070198,
+        "W50": 136.67117300667164,
+        "Z": 164.45976546246567
+      },
+      "note": "Audit allocation, frontier events, actual halts and neural learning",
+      "prior_sha": "36ef2a7ca6e01423a0497d121d0999062caef00ed0279f6178f3ede9c2c10a11",
+      "stage": "C09"
     }
   ]
 }
