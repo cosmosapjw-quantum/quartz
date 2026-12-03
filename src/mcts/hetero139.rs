@@ -272,15 +272,12 @@ fn solve<G: GameState>(
         indexed(s, node, &legal, h, mem, w, probe, false, false)
     } else {
         order(s, &mut legal, node, w);
-        legal
-            .iter()
-            .copied()
-            .map(|m| (m, hint::<G>(node, m)))
-            .collect()
+        legal.iter().copied().map(|m| (m, None)).collect()
     };
     let mut n = 0usize;
     let mut best = -1i8;
     for (m, child) in ordered {
+        let child = if fast { child } else { hint::<G>(node, m) };
         h.push(m);
         let eligible = probe
             || mem.facts.contains_key(h.as_slice())
@@ -326,12 +323,10 @@ fn root_scan<G: GameState>(
     } else {
         let mut sorted = legal.to_vec();
         order(s, &mut sorted, Some(node), w);
-        sorted
-            .into_iter()
-            .map(|m| (m, hint::<G>(Some(node), m)))
-            .collect()
+        sorted.into_iter().map(|m| (m, None)).collect()
     };
     for (m, c) in ordered {
+        let c = if fast { c } else { hint::<G>(Some(node), m) };
         h.push(m);
         // Common immediate terminal guard is shared by all arms. No root hash
         // or evaluator value is accepted as proof; replay the actual rule state.
