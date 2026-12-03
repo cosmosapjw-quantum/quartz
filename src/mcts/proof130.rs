@@ -199,7 +199,39 @@ impl Memory131 {
             ..Self::default()
         }
     }
-    fn ablate137(&mut self, _selection: &str) -> Vec<Certificate131> { Vec::new() }
+    fn ablate137(&mut self, selection: &str) -> Vec<Certificate131> {
+        assert!(
+            !self.symmetric && self.aliases.is_empty(),
+            "scoped nonsymmetric proof memory"
+        );
+        let fields: Vec<_> = selection.split(':').collect();
+        let target = if fields[0] == "drop" {
+            assert_eq!(fields.len(), 4);
+            Some([
+                fields[1].parse::<u64>().expect("black mask"),
+                fields[2].parse::<u64>().expect("white mask"),
+                fields[3].parse::<u64>().expect("side"),
+            ])
+        } else {
+            assert!(matches!(selection, "all" | "probe" | "nonprobe"));
+            None
+        };
+        let mut gone = Vec::new();
+        self.certs.retain(|k, c| {
+            let drop = match selection {
+                "all" => true,
+                "probe" => c.probe,
+                "nonprobe" => !c.probe,
+                _ => target == Some(*k),
+            };
+            if drop {
+                gone.push(*c)
+            }
+            !drop
+        });
+        gone.sort_unstable_by_key(|c| c.key);
+        gone
+    }
     fn lookup(&self, k: RuleKey131) -> Option<&Certificate131> {
         if self.symmetric {
             self.aliases.get(&k).and_then(|r| self.certs.get(r))
@@ -574,6 +606,28 @@ impl MctsEngine<Gomoku> {
             graph133::thread_ns135()
         };
         let mut ctrl = Controller::new134(variant.contains('W'), variant.contains('H'));
+        // Research-only, deletion of authenticated facts, never injection.
+        let memory137 = if mode == 18 {
+            let spec = std::env::var("QUARTZ_MEMORY137").unwrap_or_default();
+            if spec.is_empty() {
+                None
+            } else {
+                let (ply, selection) = spec.split_once(':').expect("ply:selection");
+                let ply = ply.parse::<u32>().expect("ply");
+                if (key[0] | key[1]).count_ones() == ply {
+                    let m = memory.as_deref_mut().unwrap();
+                    let before = m.certs.len();
+                    let removed = m.ablate137(selection);
+                    Some(
+                        serde_json::json!({"ply":ply,"selection":selection,"before":before,"after":m.certs.len(),"removed":removed}),
+                    )
+                } else {
+                    None
+                }
+            }
+        } else {
+            None
+        };
         let prune133 = if mode >= 15 {
             Some(memory.as_deref_mut().unwrap().prune133(key))
         } else {
@@ -785,6 +839,9 @@ impl MctsEngine<Gomoku> {
             "proof130":{"mode":mode,"stop":stop,"bounds":bounds,"root":[lo,hi],"witness":witness,
             "chosen_regret":Controller::regret(&bounds,i),"nodes":ctrl.nodes.len(),"updates":ctrl.updates,
             "scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}});
+        if let Some(r) = memory137 {
+            result["memory137"] = r;
+        }
         if !variant135.is_empty() {
             result["optimization135"] = serde_json::json!({"variant":variant135,"loop_thread_cpu_ns":graph133::cpu_delta135(cpu135)});
             if graph133::is136(&variant135) {
@@ -823,14 +880,25 @@ mod proof137_memory_tests {
     use super::*;
     #[test]
     fn proof137_authentic_deletion_only() {
-        let mut m=Memory131::new132(false);
-        let a=Certificate131{key:[1,2,17],value:1,ply:2,probe:true};
-        let b=Certificate131{key:[1,6,1u64<<42],value:-1,ply:2,probe:false};
-        assert!(m.insert132(a));assert!(m.insert132(b));
-        assert_eq!(m.ablate137("drop:1:6:1"),vec![b]);
+        let mut m = Memory131::new132(false);
+        let a = Certificate131 {
+            key: [1, 2, 17],
+            value: 1,
+            ply: 2,
+            probe: true,
+        };
+        let b = Certificate131 {
+            key: [1, 6, 1u64 << 42],
+            value: -1,
+            ply: 2,
+            probe: false,
+        };
+        assert!(m.insert132(a));
+        assert!(m.insert132(b));
+        assert_eq!(m.ablate137("drop:1:6:1"), vec![b]);
         assert!(m.lookup(rule_key(a.key)).is_some());
         assert!(m.lookup(rule_key(b.key)).is_none());
-        assert_eq!(m.ablate137("probe"),vec![a]);
+        assert_eq!(m.ablate137("probe"), vec![a]);
         assert!(m.certs.is_empty());
     }
 }
