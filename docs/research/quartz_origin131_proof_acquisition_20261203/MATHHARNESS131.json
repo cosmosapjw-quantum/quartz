@@ -44013,7 +44013,8 @@
       "R04_evidence",
       "R05_evidence",
       "R06_evidence",
-      "R07_evidence"
+      "R07_evidence",
+      "R08_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44105,6 +44106,19 @@
       },
       {
         "evidence": "R07_evidence",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R08_evidence",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44244,6 +44258,28 @@
       "note": "Exact finite discrimination",
       "prior_sha": "93ad4f92c78e648034490b07f74933b8619318f5d30239295e8c4240bfe43ec3",
       "stage": "R07"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Select runnable scoped mutations",
+      "prior_sha": "fa3b24e3ccd100663b30a5eacdf42e7468c317df9de69f96d1470b6d19b30cd0",
+      "stage": "R08"
     }
   ]
 }
