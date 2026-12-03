@@ -20119,6 +20119,26 @@
         "prior_sha": "b2dd7a306f0e8fe69efbca567c157d4990373354339c951ab1262ee265900f71",
         "proposal_key": "seq133_proposal",
         "stage": "C01"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/C02.md": "0888884e17823871444c682505fe6a2fc4c8d1c7db1f7825d04475e00bfbc3ee"
+        },
+        "id": "5eacf35781a6cda4a561ae066440c5ab1340873b12540981121c6ab5aa2a4c9c",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Map exact facts and query accounting",
+        "prior_sha": "8b7996d7e5902b3be360592e5b2e1275d7af10f80a586d37fb199977ba2601e8",
+        "proposal_key": "seq133_proposal",
+        "stage": "C02"
       }
     ],
     "version": 2
@@ -47297,7 +47317,8 @@
       "R08_evidence",
       "R09_evidence",
       "R10_evidence",
-      "C01_contract"
+      "C01_contract",
+      "C02_contract"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47473,6 +47494,22 @@
       },
       {
         "evidence": "C01_contract",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C02_contract",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47742,6 +47779,35 @@
       "note": "Freeze baseline, cohorts and hard resource caps",
       "prior_sha": "b2dd7a306f0e8fe69efbca567c157d4990373354339c951ab1262ee265900f71",
       "stage": "C01"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Map exact facts and query accounting",
+      "prior_sha": "8b7996d7e5902b3be360592e5b2e1275d7af10f80a586d37fb199977ba2601e8",
+      "stage": "C02"
     }
   ]
 }
