@@ -292,6 +292,9 @@ fn score135(variant: &str, at: usize, need: u32) -> f64 {
     let p = TABLE135[cell135(at, need)];
     p[usize::from(variant == "E")] - 0.015 * p[2] - 0.005 * p[3] - 0.005
 }
+fn valid_model136(_v:&str)->bool { true }
+fn cap136(_v:&str,_at:usize,_need:u32)->u32 {8}
+fn need136(_ctrl:&Controller,_k:Key,_g:i8,_epoch:u32)->u32 {0}
 fn gate135(variant: &str, at: usize, need: u32) -> bool {
     match variant {
         "N" => false,
@@ -650,6 +653,32 @@ pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn proof136_intervention_caps_and_model() {
+        assert_eq!(cap136("F00",4,1),0);
+        assert_eq!(cap136("F10",4,1),8);
+        assert_eq!(cap136("F10",12,1),0);
+        assert_eq!(cap136("R01",12,2),16);
+        assert_eq!(cap136("L01",12,1),8);
+        assert!(valid_model136("M0032"));
+        assert!(!valid_model136("M1032"));
+        assert!(!valid_model136("M0040"));
+        assert_eq!(cap136("M0032",12,2),8);
+        assert_eq!(cap136("M0032",12,1),16);
+    }
+    #[test]
+    fn proof136_epoch_cache_fresh_topology() {
+        let [r,a,b,c]=[0,1,2,3].map(|i|[(1u64<<i)-1,0,0]);
+        let mut x=Controller::default();
+        x.register(r,vec![(a,None)]);
+        assert_eq!(need136(&x,r,1,1),1);
+        x.register(a,vec![(b,None),(c,None)]);
+        assert_eq!(need136(&x,r,1,2),2);
+        assert_eq!(need136(&x,r,-1,2),1);
+        x.refine132(b,Bounds(-1,-1));
+        assert_eq!(need136(&x,r,-1,3),0);
+        assert_eq!(need136(&x,r,1,3),INF120);
+    }
     #[test]
     fn proof135_priced_gate_before_query() {
         assert!(!gate135("V", 4, 1));
