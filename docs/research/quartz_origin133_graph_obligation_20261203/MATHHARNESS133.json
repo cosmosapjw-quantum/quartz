@@ -20077,6 +20077,26 @@
         "prior_sha": "f5ef84d10c41c233112ca69f3404a9c17a6b521c7c843f839bd3e5f60dc8eb0f",
         "proposal_key": "seq133_proposal",
         "stage": "R09"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R10.md": "026c669e2c280d71fed719e7f808c10fa3b2a5f7a82625312594525e0e3578fa"
+        },
+        "id": "fd54d488081b8a5266c17679f747e8dcceb0903ec0c5794003726bd3eed64e6c",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Close theory handoff",
+        "prior_sha": "91ee1560e4abb080b7d86cdd2848d3fb6211f694d9447a61a7fd122dea0f30c5",
+        "proposal_key": "seq133_proposal",
+        "stage": "R10"
       }
     ],
     "version": 2
@@ -47253,7 +47273,8 @@
       "R06_evidence",
       "R07_evidence",
       "R08_evidence",
-      "R09_evidence"
+      "R09_evidence",
+      "R10_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47397,6 +47418,22 @@
       },
       {
         "evidence": "R09_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R10_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47611,6 +47648,33 @@
       "note": "Freeze math-code and evidence contracts",
       "prior_sha": "f5ef84d10c41c233112ca69f3404a9c17a6b521c7c843f839bd3e5f60dc8eb0f",
       "stage": "R09"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Close theory handoff",
+      "prior_sha": "91ee1560e4abb080b7d86cdd2848d3fb6211f694d9447a61a7fd122dea0f30c5",
+      "stage": "R10"
     }
   ]
 }
