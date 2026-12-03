@@ -44012,7 +44012,8 @@
       "R03_evidence",
       "R04_evidence",
       "R05_evidence",
-      "R06_evidence"
+      "R06_evidence",
+      "R07_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44091,6 +44092,19 @@
       },
       {
         "evidence": "R06_evidence",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R07_evidence",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44209,6 +44223,27 @@
       "note": "Attack identity and acquisition",
       "prior_sha": "c1b5eac93cb47480703065b259382fade887d927a31764c6f94a699f49bb3d72",
       "stage": "R06"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Exact finite discrimination",
+      "prior_sha": "93ad4f92c78e648034490b07f74933b8619318f5d30239295e8c4240bfe43ec3",
+      "stage": "R07"
     }
   ]
 }
