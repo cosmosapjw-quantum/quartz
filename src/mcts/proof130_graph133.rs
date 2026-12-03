@@ -300,6 +300,7 @@ fn gate137(v: &str, need: u32, pivot: bool, goal_cert: bool, any_cert: bool) -> 
             _ => true,
         }
 }
+fn direct_gate138(_need:u32,_depth:usize,_gain:i8,_base:i8)->bool{false}
 fn valid_model136(v: &str) -> bool {
     let b = v.as_bytes();
     b.len() == 5
@@ -854,6 +855,13 @@ pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn proof138_direct_root_witness() {
+        assert!(direct_gate138(1,0,2,2));
+        assert!(!direct_gate138(2,0,2,2));
+        assert!(!direct_gate138(1,1,2,2));
+        assert!(!direct_gate138(1,0,1,2));
+    }
     #[test]
     fn proof137_conditional_witness_gate() {
         assert!(gate137("T137", 1, true, true, true));

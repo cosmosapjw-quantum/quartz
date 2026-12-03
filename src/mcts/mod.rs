@@ -10,6 +10,7 @@ pub mod gvoc;
 /// (exact root certificates + budget lock), consumed by the run loops below.
 pub mod meta;
 pub mod proof111;
+pub(crate) mod hetero138;
 pub mod reinvest114;
 pub mod causal115;
 pub mod adaptive116;
