@@ -223,6 +223,9 @@ impl Controller {
                 .collect(),
         )
     }
+    fn seed_band135(&self, target: Key, _depth: u32) -> HashMap<(u64, u64), (Option<i8>, u8)> {
+        self.seed133(target)
+    }
     fn seed133(&self, target: Key) -> HashMap<(u64, u64), (Option<i8>, u8)> {
         let mut out = HashMap::new();
         for (&k, e) in &self.nodes {
@@ -251,6 +254,9 @@ impl Controller {
         out
     }
 }
+// Origin135 priced metacontrol (red stub).
+fn gate135(_variant: &str, _at: usize, _need: u32) -> bool { true }
+
 #[derive(Clone)]
 struct Plan {
     i: usize,
@@ -431,6 +437,31 @@ pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn proof135_priced_gate_before_query() {
+        assert!(!gate135("V", 4, 1));
+        assert!(!gate135("V", 12, 2));
+        assert!(gate135("V", 12, 1));
+        assert!(!gate135("N", 12, 1));
+        assert!(gate135("B", 4, 2));
+    }
+    #[test]
+    fn proof135_banded_seed_discards_unqueryable_rank() {
+        let root = [0, 0, 0];
+        let one = [1, 0, 1u64 << 42];
+        let two = [1, 2, 0];
+        let three = [5, 2, 1u64 << 42];
+        let four = [5, 10, 0];
+        let mut c = Controller::default();
+        c.register(root, vec![(one, None)]);
+        c.register(one, vec![(two, None)]);
+        c.register(two, vec![(three, None)]);
+        c.register(three, vec![(four, None)]);
+        assert_eq!(c.seed133(root).len(), 4);
+        let band = c.seed_band135(root, 3);
+        assert_eq!(band.len(), 3);
+        assert!(!band.contains_key(&ordered(four)));
+    }
     #[test]
     fn proof134_index_materialization_and_refinement() {
         let mut c = Controller::new134(true, true);
