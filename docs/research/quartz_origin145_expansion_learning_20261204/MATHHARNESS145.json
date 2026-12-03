@@ -59342,22 +59342,196 @@
     }
   ],
   "seq145_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "218372d0be1d58430010a98b1d8bcb1144ce064cb0a7a122aafce9534af9e314": "be67fc72501813aa501b74bd374ce205f1f193a28d739e651181cc0c9c684383",
+      "33b097db3d91a3f17ea30b6b382a72ef6f05f8d3e198aa203db8ab51f8357e26": "dde824d1c1e1634e4e850b5b0a44b9b14a0f2cfe00bd9d9423dd65afc4bf1276",
+      "4a380c8c86de082a02a782afbaad23b9a9e0de40998f716a103983fb18b45dbd": "ecd2b70b3f918a8dd90c4cf0825990abc6414d8fcd02876347cbbec8ed352142",
+      "514b92f45ed57b73b4dd4aafd3a02343325493e36dfa218e220687204a8a4add": "3a1792dbacddbc064e34eca345d23ee502072f9934789495b3c0aa1f6013dd7b",
+      "682cf1e28078796b67fdb6ef65d0579ade37c8de1fc7fc1761ed930bf1a6581c": "3dc0a911ba6f7fbb1db973f27488be835e7d71403c624047f1a4f6ec90ae60c8",
+      "7295f75c929a8147df3da48175d7fc55851d0eb90e640b2f07f15a3ef9a37a88": "66f2db6fa1219adafdd6e0ad1a752034b605db6cb93a166e9bd56c13dab3a644",
+      "7fbe758935313048e8333b4d993c3efb4c9e3470c0f2d7c666d3fd1558a202f5": "3da299feef6e39d7ff7201c0d88171cfb339e79eb8fcef7af82c04fe3e32217d",
+      "d6f4b5b56422a2cb9066ec4f64825d46fc3a93108a8294347a1d158f6d5024ae": "7163aae715d3163b8e95c8ebae1d0af5eb70c85e78ca7a8503271f9cbbd60239"
+    },
+    "events": [
+      {
+        "after": 279.16173659246675,
+        "arm": "M0",
+        "before": 169.32015226195324,
+        "blocks": {
+          "chess": 0.2660662725152896,
+          "go": 0.1582355594910285,
+          "gomoku": 0.16943827037743234,
+          "gravity_connect4": 0.4649255722688499,
+          "hex5": 0.6070839967798509,
+          "tictactoe": 0.6442969169168493
+        },
+        "key": "218372d0be1d58430010a98b1d8bcb1144ce064cb0a7a122aafce9534af9e314",
+        "kind": "manual_loop_cost",
+        "log_gain": 0.5,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.3850077647248834,
+        "source": "c2376764a1f136ff0616c5b2d5b590a94f6ddb755f0550c95ac5688d2489bbc5"
+      },
+      {
+        "after": 296.72588941873113,
+        "arm": "O",
+        "before": 367.27913508822803,
+        "blocks": {
+          "chess": -0.024435701032645335,
+          "go": -0.014508440731474656,
+          "gomoku": -0.07597020261977269,
+          "gravity_connect4": -0.11927328792513447,
+          "hex5": -0.14695614888168343,
+          "tictactoe": -0.0668142824484048
+        },
+        "key": "682cf1e28078796b67fdb6ef65d0579ade37c8de1fc7fc1761ed930bf1a6581c",
+        "kind": "observer_cost",
+        "log_gain": -0.21331336363767398,
+        "n": 6,
+        "reference": "M0",
+        "scale": 0.15,
+        "signal": -0.0746596772731859,
+        "source": "c2376764a1f136ff0616c5b2d5b590a94f6ddb755f0550c95ac5688d2489bbc5"
+      },
+      {
+        "after": 389.9450078370128,
+        "arm": "OS",
+        "before": 367.27913508822803,
+        "blocks": {
+          "chess": 0.008855372127747025,
+          "go": 0.009383255982220928,
+          "gomoku": 0.03801252537687892,
+          "gravity_connect4": 0.057986882568791524,
+          "hex5": 0.07097767957128912,
+          "tictactoe": -0.05946020054944804
+        },
+        "key": "514b92f45ed57b73b4dd4aafd3a02343325493e36dfa218e220687204a8a4add",
+        "kind": "stream_cost",
+        "log_gain": 0.05988357860832356,
+        "n": 6,
+        "reference": "O",
+        "scale": 0.15,
+        "signal": 0.020959252512913244,
+        "source": "c2376764a1f136ff0616c5b2d5b590a94f6ddb755f0550c95ac5688d2489bbc5"
+      },
+      {
+        "after": 319.5473278272286,
+        "arm": "A",
+        "before": 321.03113788334474,
+        "blocks": {
+          "gomoku": -0.006949091123210059,
+          "gravity_connect4": 0.0
+        },
+        "key": "7295f75c929a8147df3da48175d7fc55851d0eb90e640b2f07f15a3ef9a37a88",
+        "kind": "equal_call_feedback",
+        "log_gain": -0.004632727415473372,
+        "n": 2,
+        "reference": "C",
+        "scale": 0.15,
+        "signal": -0.0034745455616050293,
+        "source": "c2376764a1f136ff0616c5b2d5b590a94f6ddb755f0550c95ac5688d2489bbc5"
+      },
+      {
+        "after": 94.99248474201325,
+        "arm": "J",
+        "before": 91.09461221184634,
+        "blocks": {
+          "chess": -0.0003868038902423777,
+          "go": 0.00028006040949808475,
+          "gomoku": 0.014690837983968762,
+          "gravity_connect4": 0.01787368366234322,
+          "hex5": -0.012018165078084573,
+          "tictactoe": 0.06754853775361652
+        },
+        "key": "33b097db3d91a3f17ea30b6b382a72ef6f05f8d3e198aa203db8ab51f8357e26",
+        "kind": "ordinary_states",
+        "log_gain": 0.04189911944814269,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.01466469180684994,
+        "source": "fde3b607c3aaa9364811fa13b2309d5e0029da0514f1aedeb50a8c229cc3132e"
+      },
+      {
+        "after": 91.77063493007797,
+        "arm": "E",
+        "before": 91.09461221184634,
+        "blocks": {
+          "chess": 0.0005929022188865719,
+          "go": 0.0009652865474873289,
+          "gomoku": 0.014456826172139932,
+          "gravity_connect4": 0.004956095213967249,
+          "hex5": 0.02638686440217357,
+          "tictactoe": -0.03183119516079539
+        },
+        "key": "7fbe758935313048e8333b4d993c3efb4c9e3470c0f2d7c666d3fd1558a202f5",
+        "kind": "exact_state_selection",
+        "log_gain": 0.007393704473266315,
+        "n": 6,
+        "reference": "J",
+        "scale": 0.15,
+        "signal": 0.0025877965656432105,
+        "source": "fde3b607c3aaa9364811fa13b2309d5e0029da0514f1aedeb50a8c229cc3132e"
+      },
+      {
+        "after": 153.4326817433488,
+        "arm": "X",
+        "before": 147.02752332022877,
+        "blocks": {
+          "chess": -0.0026122375708401094,
+          "go": -0.019508209273469065,
+          "gomoku": -0.002350372005043551,
+          "gravity_connect4": 0.005575513879821723,
+          "hex5": -0.0007660223728820558,
+          "tictactoe": 0.109209763995812
+        },
+        "key": "d6f4b5b56422a2cb9066ec4f64825d46fc3a93108a8294347a1d158f6d5024ae",
+        "kind": "same_state_exact_value",
+        "log_gain": 0.04264211269209474,
+        "n": 6,
+        "reference": "E",
+        "scale": 0.15,
+        "signal": 0.014924739442233157,
+        "source": "fde3b607c3aaa9364811fa13b2309d5e0029da0514f1aedeb50a8c229cc3132e"
+      },
+      {
+        "after": 117.29676646404643,
+        "arm": "P",
+        "before": 122.2942204540741,
+        "blocks": {
+          "chess": -0.00431142706667448,
+          "go": -0.06618050274576646,
+          "gomoku": -0.032367300712685,
+          "gravity_connect4": -0.02015235204644216,
+          "hex5": -0.012810850295728165,
+          "tictactoe": 0.048204982207689664
+        },
+        "key": "4a380c8c86de082a02a782afbaad23b9a9e0de40998f716a103983fb18b45dbd",
+        "kind": "same_state_exact_policy",
+        "log_gain": -0.04172259555219362,
+        "n": 6,
+        "reference": "X",
+        "scale": 0.15,
+        "signal": -0.014602908443267767,
+        "source": "fde3b607c3aaa9364811fa13b2309d5e0029da0514f1aedeb50a8c229cc3132e"
+      }
+    ],
     "masses": {
-      "A": 321.03113788334474,
+      "A": 319.5473278272286,
       "B": 102.69786365408604,
       "C3LI": 242.23813821741567,
-      "E": 91.09461221184634,
-      "J": 91.09461221184634,
-      "M0": 169.32015226195324,
-      "O": 367.27913508822803,
-      "OS": 367.27913508822803,
+      "E": 91.77063493007797,
+      "J": 94.99248474201325,
+      "M0": 279.16173659246675,
+      "O": 296.72588941873113,
+      "OS": 389.9450078370128,
       "OX": 367.27913508822803,
-      "P": 122.2942204540741,
+      "P": 117.29676646404643,
       "Selected": 147.80138199816017,
       "V": 143.05505822134774,
-      "X": 147.02752332022877
+      "X": 153.4326817433488
     },
     "scope": "matched stream observer, first-expansion same-state and ordinary paired acquisitions, actual feedback allocation"
   },
@@ -59811,6 +59985,34 @@
       "note": "Execute prospective roots, native and distinct-model games, actual external references",
       "prior_sha": "8793192de5787e11a5db10605d5a18531bf7f4330a3d27f3aeaee0da963b3ade",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin145_expansion_learning_20261204/AUDIT145.json": "283e4d0c82c62b13db87cbc0da1ef8b6930d515a8bb031dd7afb0d33daa29652",
+        "docs/research/quartz_origin145_expansion_learning_20261204/C09.md": "38ca3a7de5bb42466c454e8811a13e92979f68404de7185022c3302f2736e827",
+        "docs/research/quartz_origin145_expansion_learning_20261204/audit145.py": "2f48ee8c9b2f70b625e6be9288635a592e5cd2ac320969831650d0e928b2438d",
+        "docs/research/quartz_origin145_expansion_learning_20261204/learning_audit145.py": "99c4b6e3aead860b474f85814820c6d5616f9cdfe95c95f3d005ac825bba1d96",
+        "docs/research/quartz_origin145_expansion_learning_20261204/search_audit145.py": "7be04318d732b46ea38dd98114c451062c6863ba2359efba4f48ee6189c9d0fb",
+        "scripts/research/quartz_mutation_harness_v15.py": "5a13a48e9f6cc6e0f5de3bfa192ab2c04e69433065a9725a4735440a28ad2bd8"
+      },
+      "masses": {
+        "A": 319.5473278272286,
+        "B": 102.69786365408604,
+        "C3LI": 242.23813821741567,
+        "E": 91.77063493007797,
+        "J": 94.99248474201325,
+        "M0": 279.16173659246675,
+        "O": 296.72588941873113,
+        "OS": 389.9450078370128,
+        "OX": 367.27913508822803,
+        "P": 117.29676646404643,
+        "Selected": 147.80138199816017,
+        "V": 143.05505822134774,
+        "X": 153.4326817433488
+      },
+      "note": "Audit expansion receipt provenance, actual feedback and paired learners",
+      "prior_sha": "00680100fc4458f95c7ed105c402fe617ea9b6181fc6c883445029aa2f14964e",
+      "stage": "C09"
     }
   ]
 }
