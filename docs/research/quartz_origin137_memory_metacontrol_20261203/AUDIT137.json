@@ -1,0 +1,3521 @@
+{
+  "aliases": {
+    "U137": "T137"
+  },
+  "audit": {
+    "arena": {
+      "T137__B": {
+        "counts": {
+          "bound_checks": 3328,
+          "fresh": 150,
+          "games": 16,
+          "logical": 296,
+          "nn": 1401,
+          "path_checks": 3317,
+          "receipts": 156
+        },
+        "identical": 8,
+        "score": 0.5,
+        "totals": {
+          "B": {
+            "admitted": 42,
+            "alias_removed": 0,
+            "bound_checks": 1664,
+            "capacity_bound": 0,
+            "cpu_ms": 1519.334,
+            "cross_history_imports": 1,
+            "decision": 24,
+            "entropy_gain": 7.0,
+            "exact133": 7,
+            "exports": 173,
+            "extra_queries": 121,
+            "free": 0,
+            "graph_depth": 46,
+            "imports": 10,
+            "jobs133": 42,
+            "local_memo_hits": 0,
+            "logical133": 261,
+            "loop_cpu135": 57961353,
+            "loop_ns": 776123647,
+            "loop_samples135": 40,
+            "memory_after_sum": 196,
+            "memory_peak": 196,
+            "memory_post": 23,
+            "memory_pre": 148,
+            "moves": 78,
+            "nodes": 27514,
+            "non_singleton_stop": 8,
+            "omitted": 29576,
+            "path_checks": 1611,
+            "physical": 686,
+            "pivotal_descent": 0,
+            "planner_cpu": 3539715,
+            "planner_ns": 3550267,
+            "planner_wall": 3550267,
+            "probe_cpu": 1043124,
+            "probe_ns": 1040854,
+            "proof_queries": 0,
+            "prune_calls": 40,
+            "prune_removed": 125,
+            "regret": 32,
+            "regret_gain": 2,
+            "root_cert": 38,
+            "scans": 34316,
+            "seed_cpu": 641445,
+            "seed_derived_hits": 1,
+            "seed_entries": 4335,
+            "seed_miss_hits": 97,
+            "seed_tag_hits": 42,
+            "slots": 42,
+            "stop_proof": 24,
+            "symmetry_imports": 0,
+            "updates": 185,
+            "visits": 646,
+            "wall_ms": 2921.8830000000003,
+            "width_gain": 14
+          },
+          "T137": {
+            "admitted": 6,
+            "alias_removed": 0,
+            "any_cert137": 6,
+            "bound_checks": 1664,
+            "capacity_bound": 0,
+            "cpu_ms": 1557.599,
+            "cross_history_imports": 1,
+            "decision": 23,
+            "declined": 37,
+            "declined135": 37,
+            "entropy_gain": 0.0,
+            "exact133": 1,
+            "exports": 181,
+            "extra_queries": 29,
+            "feature137": 12,
+            "free": 0,
+            "goal_cert137": 6,
+            "graph_depth": 9,
+            "imports": 11,
+            "jobs133": 6,
+            "local_memo_hits": 0,
+            "logical133": 35,
+            "loop_cpu135": 55876232,
+            "loop_ns": 806918589,
+            "loop_samples135": 40,
+            "memory_after_sum": 205,
+            "memory_peak": 205,
+            "memory_post": 24,
+            "memory_pre": 157,
+            "moves": 78,
+            "nodes": 28580,
+            "non_singleton_stop": 7,
+            "omitted": 31535,
+            "path_checks": 1706,
+            "physical": 715,
+            "pivot137": 6,
+            "pivotal_descent": 6,
+            "planner_cpu": 1196285,
+            "planner_ns": 415814,
+            "planner_wall": 1204434,
+            "probe_cpu": 79649,
+            "probe_ns": 79279,
+            "proof_queries": 0,
+            "prune_calls": 40,
+            "prune_removed": 133,
+            "regret": 34,
+            "regret_gain": 0,
+            "root_cert": 38,
+            "scans": 35734,
+            "seed_cpu": 18083,
+            "seed_derived_hits": 0,
+            "seed_entries": 7,
+            "seed_miss_hits": 6,
+            "seed_tag_hits": 0,
+            "skipped133": 37,
+            "slots": 43,
+            "stop_proof": 23,
+            "symmetry_imports": 0,
+            "updates": 194,
+            "visits": 675,
+            "wall_ms": 2952.6629999999996,
+            "width_gain": 0
+          }
+        }
+      },
+      "T137__N": {
+        "counts": {
+          "bound_checks": 3328,
+          "fresh": 29,
+          "games": 16,
+          "logical": 35,
+          "nn": 1430,
+          "path_checks": 3412,
+          "receipts": 156
+        },
+        "identical": 8,
+        "score": 0.5,
+        "totals": {
+          "N": {
+            "alias_removed": 0,
+            "bound_checks": 1664,
+            "capacity_bound": 0,
+            "cpu_ms": 1563.1660000000002,
+            "cross_history_imports": 1,
+            "decision": 23,
+            "declined": 43,
+            "declined135": 43,
+            "exports": 180,
+            "free": 0,
+            "imports": 10,
+            "loop_cpu135": 53594718,
+            "loop_ns": 802872591,
+            "loop_samples135": 40,
+            "memory_after_sum": 203,
+            "memory_peak": 203,
+            "memory_post": 23,
+            "memory_pre": 155,
+            "moves": 78,
+            "nodes": 28580,
+            "non_singleton_stop": 7,
+            "omitted": 31501,
+            "path_checks": 1706,
+            "physical": 715,
+            "planner_cpu": 333200,
+            "planner_wall": 337557,
+            "proof_queries": 0,
+            "prune_calls": 40,
+            "prune_removed": 132,
+            "regret": 34,
+            "root_cert": 38,
+            "scans": 35648,
+            "skipped133": 43,
+            "slots": 43,
+            "stop_proof": 23,
+            "symmetry_imports": 0,
+            "updates": 192,
+            "visits": 675,
+            "wall_ms": 2952.9539999999997
+          },
+          "T137": {
+            "admitted": 6,
+            "alias_removed": 0,
+            "any_cert137": 6,
+            "bound_checks": 1664,
+            "capacity_bound": 0,
+            "cpu_ms": 1550.4730000000002,
+            "cross_history_imports": 1,
+            "decision": 23,
+            "declined": 37,
+            "declined135": 37,
+            "entropy_gain": 0.0,
+            "exact133": 1,
+            "exports": 181,
+            "extra_queries": 29,
+            "feature137": 12,
+            "free": 0,
+            "goal_cert137": 6,
+            "graph_depth": 9,
+            "imports": 11,
+            "jobs133": 6,
+            "local_memo_hits": 0,
+            "logical133": 35,
+            "loop_cpu135": 53010155,
+            "loop_ns": 796858795,
+            "loop_samples135": 40,
+            "memory_after_sum": 205,
+            "memory_peak": 205,
+            "memory_post": 24,
+            "memory_pre": 157,
+            "moves": 78,
+            "nodes": 28580,
+            "non_singleton_stop": 7,
+            "omitted": 31535,
+            "path_checks": 1706,
+            "physical": 715,
+            "pivot137": 6,
+            "pivotal_descent": 6,
+            "planner_cpu": 1166349,
+            "planner_ns": 424682,
+            "planner_wall": 1170949,
+            "probe_cpu": 81040,
+            "probe_ns": 80803,
+            "proof_queries": 0,
+            "prune_calls": 40,
+            "prune_removed": 133,
+            "regret": 34,
+            "regret_gain": 0,
+            "root_cert": 38,
+            "scans": 35734,
+            "seed_cpu": 18833,
+            "seed_derived_hits": 0,
+            "seed_entries": 7,
+            "seed_miss_hits": 6,
+            "seed_tag_hits": 0,
+            "skipped133": 37,
+            "slots": 43,
+            "stop_proof": 23,
+            "symmetry_imports": 0,
+            "updates": 194,
+            "visits": 675,
+            "wall_ms": 2939.445,
+            "width_gain": 0
+          }
+        }
+      }
+    },
+    "calibration": {
+      "cases": [
+        {
+          "arm": "M0300",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 24,
+            "paid": 7,
+            "regret": 0,
+            "visits": 23,
+            "wdl": 1,
+            "y": 0.3044318181818182
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 22,
+            "paid": 7,
+            "regret": 0,
+            "visits": 21,
+            "wdl": 1,
+            "y": 0.3195833333333334
+          },
+          "family": "((2, 44), (16, 19))",
+          "h": [
+            4,
+            29,
+            46,
+            32,
+            22,
+            42
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                70368748634128,
+                4402878349312,
+                4774653426387
+              ],
+              "source": {
+                "key": [
+                  70368748634128,
+                  4402878349312,
+                  4774653426387
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "T137",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 24,
+            "paid": 7,
+            "regret": 0,
+            "visits": 23,
+            "wdl": 1,
+            "y": 0.3044318181818182
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 22,
+            "paid": 7,
+            "regret": 0,
+            "visits": 21,
+            "wdl": 1,
+            "y": 0.3195833333333334
+          },
+          "family": "((2, 44), (16, 19))",
+          "h": [
+            4,
+            29,
+            46,
+            32,
+            22,
+            42
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                70368748634128,
+                4402878349312,
+                4774653426387
+              ],
+              "source": {
+                "key": [
+                  70368748634128,
+                  4402878349312,
+                  4774653426387
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "F10",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 24,
+            "paid": 1,
+            "regret": 0,
+            "visits": 23,
+            "wdl": 1,
+            "y": 0.3119318181818182
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 22,
+            "paid": 1,
+            "regret": 0,
+            "visits": 21,
+            "wdl": 1,
+            "y": 0.3270833333333334
+          },
+          "family": "((2, 44), (16, 19))",
+          "h": [
+            4,
+            29,
+            46,
+            32,
+            22,
+            42
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                70368748634128,
+                4402878349312,
+                4774653426387
+              ],
+              "source": {
+                "key": [
+                  70368748634128,
+                  4402878349312,
+                  4774653426387
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "U137",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 24,
+            "paid": 7,
+            "regret": 0,
+            "visits": 23,
+            "wdl": 1,
+            "y": 0.3044318181818182
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 22,
+            "paid": 7,
+            "regret": 0,
+            "visits": 21,
+            "wdl": 1,
+            "y": 0.3195833333333334
+          },
+          "family": "((2, 44), (16, 19))",
+          "h": [
+            4,
+            29,
+            46,
+            32,
+            22,
+            42
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                70368748634128,
+                4402878349312,
+                4774653426387
+              ],
+              "source": {
+                "key": [
+                  70368748634128,
+                  4402878349312,
+                  4774653426387
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 24,
+            "paid": 7,
+            "regret": 0,
+            "visits": 23,
+            "wdl": 1,
+            "y": 0.3044318181818182
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 10,
+            "nn": 22,
+            "paid": 7,
+            "regret": 0,
+            "visits": 21,
+            "wdl": 1,
+            "y": 0.3195833333333334
+          },
+          "family": "((2, 44), (16, 19))",
+          "h": [
+            4,
+            29,
+            46,
+            32,
+            22,
+            42
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                70368748634128,
+                4402878349312,
+                4774653426387
+              ],
+              "source": {
+                "key": [
+                  70368748634128,
+                  4402878349312,
+                  4774653426387
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "N",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 10,
+            "nn": 24,
+            "paid": 0,
+            "regret": 0,
+            "visits": 23,
+            "wdl": 1,
+            "y": 0.3181818181818182
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 10,
+            "nn": 22,
+            "paid": 0,
+            "regret": 0,
+            "visits": 21,
+            "wdl": 1,
+            "y": 0.33333333333333337
+          },
+          "family": "((2, 44), (16, 19))",
+          "h": [
+            4,
+            29,
+            46,
+            32,
+            22,
+            42
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                70368748634128,
+                4402878349312,
+                4774653426387
+              ],
+              "source": {
+                "key": [
+                  70368748634128,
+                  4402878349312,
+                  4774653426387
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 10,
+            "nn": 33,
+            "paid": 0,
+            "regret": 2,
+            "visits": 32,
+            "wdl": 1,
+            "y": -0.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 3,
+            "move": 10,
+            "nn": 20,
+            "paid": 2,
+            "regret": 0,
+            "visits": 19,
+            "wdl": 1,
+            "y": 0.3441098484848485
+          },
+          "family": "((9, 15), (32, 34))",
+          "h": [
+            9,
+            46,
+            15,
+            32
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "N",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 33,
+            "nn": 55,
+            "paid": 0,
+            "regret": 0,
+            "visits": 54,
+            "wdl": -1,
+            "y": -0.7115384615384616
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 33,
+            "nn": 53,
+            "paid": 0,
+            "regret": 0,
+            "visits": 52,
+            "wdl": -1,
+            "y": -0.7038461538461538
+          },
+          "family": "((2, 38), (16, 43))",
+          "h": [
+            26,
+            30,
+            28,
+            41,
+            38,
+            32
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                277360934912,
+                2204391964672,
+                6287256090720
+              ],
+              "source": {
+                "key": [
+                  277360934912,
+                  2204391964672,
+                  6287256090720
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "U137",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 55,
+            "paid": 3,
+            "regret": 0,
+            "visits": 54,
+            "wdl": -1,
+            "y": -0.7177884615384615
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 53,
+            "paid": 3,
+            "regret": 0,
+            "visits": 52,
+            "wdl": -1,
+            "y": -0.7100961538461538
+          },
+          "family": "((2, 38), (16, 43))",
+          "h": [
+            26,
+            30,
+            28,
+            41,
+            38,
+            32
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                277360934912,
+                2204391964672,
+                6287256090720
+              ],
+              "source": {
+                "key": [
+                  277360934912,
+                  2204391964672,
+                  6287256090720
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 55,
+            "paid": 3,
+            "regret": 0,
+            "visits": 54,
+            "wdl": -1,
+            "y": -0.7177884615384615
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 53,
+            "paid": 3,
+            "regret": 0,
+            "visits": 52,
+            "wdl": -1,
+            "y": -0.7100961538461538
+          },
+          "family": "((2, 38), (16, 43))",
+          "h": [
+            26,
+            30,
+            28,
+            41,
+            38,
+            32
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                277360934912,
+                2204391964672,
+                6287256090720
+              ],
+              "source": {
+                "key": [
+                  277360934912,
+                  2204391964672,
+                  6287256090720
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "T137",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 55,
+            "paid": 3,
+            "regret": 0,
+            "visits": 54,
+            "wdl": -1,
+            "y": -0.7177884615384615
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 53,
+            "paid": 3,
+            "regret": 0,
+            "visits": 52,
+            "wdl": -1,
+            "y": -0.7100961538461538
+          },
+          "family": "((2, 38), (16, 43))",
+          "h": [
+            26,
+            30,
+            28,
+            41,
+            38,
+            32
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                277360934912,
+                2204391964672,
+                6287256090720
+              ],
+              "source": {
+                "key": [
+                  277360934912,
+                  2204391964672,
+                  6287256090720
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "F10",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 33,
+            "nn": 55,
+            "paid": 6,
+            "regret": 0,
+            "visits": 54,
+            "wdl": -1,
+            "y": -0.7240384615384615
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 33,
+            "nn": 53,
+            "paid": 6,
+            "regret": 0,
+            "visits": 52,
+            "wdl": -1,
+            "y": -0.7163461538461537
+          },
+          "family": "((2, 38), (16, 43))",
+          "h": [
+            26,
+            30,
+            28,
+            41,
+            38,
+            32
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                277360934912,
+                2204391964672,
+                6287256090720
+              ],
+              "source": {
+                "key": [
+                  277360934912,
+                  2204391964672,
+                  6287256090720
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "M0300",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 55,
+            "paid": 3,
+            "regret": 0,
+            "visits": 54,
+            "wdl": -1,
+            "y": -0.7177884615384615
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 33,
+            "nn": 53,
+            "paid": 3,
+            "regret": 0,
+            "visits": 52,
+            "wdl": -1,
+            "y": -0.7100961538461538
+          },
+          "family": "((2, 38), (16, 43))",
+          "h": [
+            26,
+            30,
+            28,
+            41,
+            38,
+            32
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                277360934912,
+                2204391964672,
+                6287256090720
+              ],
+              "source": {
+                "key": [
+                  277360934912,
+                  2204391964672,
+                  6287256090720
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 17,
+            "nn": 33,
+            "paid": 0,
+            "regret": 2,
+            "visits": 32,
+            "wdl": -1,
+            "y": -1.25
+          },
+          "buy": {
+            "cert": false,
+            "epistemic": 1.0,
+            "immediate": 0,
+            "logical": 4,
+            "move": 16,
+            "nn": 33,
+            "paid": 3,
+            "regret": 2,
+            "visits": 32,
+            "wdl": -1,
+            "y": -1.2562499999999999
+          },
+          "family": "((1, 33), (29, 45))",
+          "h": [
+            9,
+            37,
+            41,
+            21,
+            10,
+            8
+          ],
+          "kind": "fresh"
+        }
+      ],
+      "counts": {
+        "bound_checks": 25882,
+        "continuation_receipts": 443,
+        "fresh": 683,
+        "logical": 995,
+        "nn": 16792,
+        "path_checks": 33216,
+        "prefix_checks": 210,
+        "receipts": 1019
+      },
+      "features": {
+        "('T137', 0, 0, 0)": 8,
+        "('T137', 1, 1, 1)": 5,
+        "('U137', 0, 0, 0)": 37,
+        "('U137', 1, 1, 1)": 5
+      }
+    },
+    "holdout": {
+      "cases": [
+        {
+          "arm": "F10",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 26,
+            "nn": 34,
+            "paid": 7,
+            "regret": 0,
+            "visits": 33,
+            "wdl": 1,
+            "y": 0.35548076923076927
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((2, 23), (1, 12))",
+          "h": [
+            17,
+            13,
+            20,
+            40,
+            10,
+            31
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68289536,
+                1101659119616,
+                5650392594459
+              ],
+              "source": {
+                "key": [
+                  68289536,
+                  1101659119616,
+                  5650392594459
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 26,
+            "nn": 34,
+            "paid": 7,
+            "regret": 0,
+            "visits": 33,
+            "wdl": 1,
+            "y": 0.35548076923076927
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((2, 23), (1, 12))",
+          "h": [
+            17,
+            13,
+            20,
+            40,
+            10,
+            31
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68289536,
+                1101659119616,
+                5650392594459
+              ],
+              "source": {
+                "key": [
+                  68289536,
+                  1101659119616,
+                  5650392594459
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            },
+            {
+              "at": 0,
+              "key": [
+                1180673,
+                1101659119616,
+                5650392594433
+              ],
+              "source": {
+                "key": [
+                  1180673,
+                  1101659119616,
+                  5650392594433
+                ],
+                "ply": 4,
+                "probe": true,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "T137",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 34,
+            "paid": 0,
+            "regret": 0,
+            "visits": 33,
+            "wdl": 1,
+            "y": 0.36923076923076925
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((2, 23), (1, 12))",
+          "h": [
+            17,
+            13,
+            20,
+            40,
+            10,
+            31
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68289536,
+                1101659119616,
+                5650392594459
+              ],
+              "source": {
+                "key": [
+                  68289536,
+                  1101659119616,
+                  5650392594459
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            },
+            {
+              "at": 0,
+              "key": [
+                1180673,
+                1101659119616,
+                5650392594433
+              ],
+              "source": {
+                "key": [
+                  1180673,
+                  1101659119616,
+                  5650392594433
+                ],
+                "ply": 4,
+                "probe": true,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "U137",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 34,
+            "paid": 0,
+            "regret": 0,
+            "visits": 33,
+            "wdl": 1,
+            "y": 0.36923076923076925
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((2, 23), (1, 12))",
+          "h": [
+            17,
+            13,
+            20,
+            40,
+            10,
+            31
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68289536,
+                1101659119616,
+                5650392594459
+              ],
+              "source": {
+                "key": [
+                  68289536,
+                  1101659119616,
+                  5650392594459
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            },
+            {
+              "at": 0,
+              "key": [
+                1180673,
+                1101659119616,
+                5650392594433
+              ],
+              "source": {
+                "key": [
+                  1180673,
+                  1101659119616,
+                  5650392594433
+                ],
+                "ply": 4,
+                "probe": true,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "M0300",
+          "base": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 8,
+            "move": 26,
+            "nn": 34,
+            "paid": 7,
+            "regret": 0,
+            "visits": 33,
+            "wdl": 1,
+            "y": 0.35548076923076927
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((2, 23), (1, 12))",
+          "h": [
+            17,
+            13,
+            20,
+            40,
+            10,
+            31
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68289536,
+                1101659119616,
+                5650392594459
+              ],
+              "source": {
+                "key": [
+                  68289536,
+                  1101659119616,
+                  5650392594459
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            },
+            {
+              "at": 0,
+              "key": [
+                1180673,
+                1101659119616,
+                5650392594433
+              ],
+              "source": {
+                "key": [
+                  1180673,
+                  1101659119616,
+                  5650392594433
+                ],
+                "ply": 4,
+                "probe": true,
+                "value": 1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "N",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 34,
+            "paid": 0,
+            "regret": 0,
+            "visits": 33,
+            "wdl": 1,
+            "y": 0.36923076923076925
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 26,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((2, 23), (1, 12))",
+          "h": [
+            17,
+            13,
+            20,
+            40,
+            10,
+            31
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68289536,
+                1101659119616,
+                5650392594459
+              ],
+              "source": {
+                "key": [
+                  68289536,
+                  1101659119616,
+                  5650392594459
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "F10",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 48,
+            "nn": 33,
+            "paid": 0,
+            "regret": 2,
+            "visits": 32,
+            "wdl": -1,
+            "y": -1.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 1.0,
+            "immediate": 2,
+            "logical": 4,
+            "move": 24,
+            "nn": 5,
+            "paid": 3,
+            "regret": 0,
+            "visits": 4,
+            "wdl": 1,
+            "y": 0.4558712121212121
+          },
+          "family": "((1, 21), (4, 16))",
+          "h": [
+            21,
+            4,
+            1,
+            16,
+            22,
+            19
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 48,
+            "nn": 33,
+            "paid": 0,
+            "regret": 2,
+            "visits": 32,
+            "wdl": -1,
+            "y": -1.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 1.0,
+            "immediate": 2,
+            "logical": 4,
+            "move": 24,
+            "nn": 5,
+            "paid": 3,
+            "regret": 0,
+            "visits": 4,
+            "wdl": 1,
+            "y": 0.4558712121212121
+          },
+          "family": "((1, 21), (4, 16))",
+          "h": [
+            21,
+            4,
+            1,
+            16,
+            22,
+            19
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "M0300",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 48,
+            "nn": 33,
+            "paid": 0,
+            "regret": 2,
+            "visits": 32,
+            "wdl": -1,
+            "y": -1.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 1.0,
+            "immediate": 2,
+            "logical": 4,
+            "move": 24,
+            "nn": 5,
+            "paid": 3,
+            "regret": 0,
+            "visits": 4,
+            "wdl": 1,
+            "y": 0.4558712121212121
+          },
+          "family": "((1, 21), (4, 16))",
+          "h": [
+            21,
+            4,
+            1,
+            16,
+            22,
+            19
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "T137",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 4,
+            "paid": 0,
+            "regret": 0,
+            "visits": 3,
+            "wdl": 1,
+            "y": 0.4846153846153846
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((3, 8), (11, 12))",
+          "h": [
+            21,
+            15,
+            36,
+            8,
+            22,
+            7
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68734156800,
+                33152,
+                5927678079512
+              ],
+              "source": {
+                "key": [
+                  68734156800,
+                  33152,
+                  5927678079512
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "U137",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 4,
+            "paid": 0,
+            "regret": 0,
+            "visits": 3,
+            "wdl": 1,
+            "y": 0.4846153846153846
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((3, 8), (11, 12))",
+          "h": [
+            21,
+            15,
+            36,
+            8,
+            22,
+            7
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68734156800,
+                33152,
+                5927678079512
+              ],
+              "source": {
+                "key": [
+                  68734156800,
+                  33152,
+                  5927678079512
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "M0300",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 4,
+            "paid": 0,
+            "regret": 0,
+            "visits": 3,
+            "wdl": 1,
+            "y": 0.4846153846153846
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((3, 8), (11, 12))",
+          "h": [
+            21,
+            15,
+            36,
+            8,
+            22,
+            7
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68734156800,
+                33152,
+                5927678079512
+              ],
+              "source": {
+                "key": [
+                  68734156800,
+                  33152,
+                  5927678079512
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 4,
+            "paid": 0,
+            "regret": 0,
+            "visits": 3,
+            "wdl": 1,
+            "y": 0.4846153846153846
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((3, 8), (11, 12))",
+          "h": [
+            21,
+            15,
+            36,
+            8,
+            22,
+            7
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68734156800,
+                33152,
+                5927678079512
+              ],
+              "source": {
+                "key": [
+                  68734156800,
+                  33152,
+                  5927678079512
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "F10",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 4,
+            "paid": 0,
+            "regret": 0,
+            "visits": 3,
+            "wdl": 1,
+            "y": 0.4846153846153846
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((3, 8), (11, 12))",
+          "h": [
+            21,
+            15,
+            36,
+            8,
+            22,
+            7
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68734156800,
+                33152,
+                5927678079512
+              ],
+              "source": {
+                "key": [
+                  68734156800,
+                  33152,
+                  5927678079512
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "N",
+          "base": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 4,
+            "paid": 0,
+            "regret": 0,
+            "visits": 3,
+            "wdl": 1,
+            "y": 0.4846153846153846
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 23,
+            "nn": 1,
+            "paid": 0,
+            "regret": 0,
+            "visits": 0,
+            "wdl": 1,
+            "y": 0.49615384615384617
+          },
+          "family": "((3, 8), (11, 12))",
+          "h": [
+            21,
+            15,
+            36,
+            8,
+            22,
+            7
+          ],
+          "imports": [
+            {
+              "at": 0,
+              "key": [
+                68734156800,
+                33152,
+                5927678079512
+              ],
+              "source": {
+                "key": [
+                  68734156800,
+                  33152,
+                  5927678079512
+                ],
+                "ply": 4,
+                "probe": false,
+                "value": -1
+              }
+            }
+          ],
+          "kind": "memory"
+        },
+        {
+          "arm": "F10",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 41,
+            "nn": 33,
+            "paid": 0,
+            "regret": 2,
+            "visits": 32,
+            "wdl": -1,
+            "y": -1.25
+          },
+          "buy": {
+            "cert": false,
+            "epistemic": 1.0,
+            "immediate": 0,
+            "logical": 3,
+            "move": 36,
+            "nn": 33,
+            "paid": 1,
+            "regret": 2,
+            "visits": 32,
+            "wdl": -1,
+            "y": -1.253125
+          },
+          "family": "((1, 44), (11, 38))",
+          "h": [
+            20,
+            29,
+            7,
+            26,
+            48,
+            38
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 18,
+            "nn": 65,
+            "paid": 0,
+            "regret": 2,
+            "visits": 64,
+            "wdl": 1,
+            "y": -0.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 0.0,
+            "immediate": 0,
+            "logical": 3,
+            "move": 18,
+            "nn": 54,
+            "paid": 2,
+            "regret": 0,
+            "visits": 53,
+            "wdl": 1,
+            "y": 0.28793269230769225
+          },
+          "family": "((1, 37), (9, 20))",
+          "h": [
+            13,
+            19,
+            15,
+            46,
+            26,
+            41
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "M0300",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 20,
+            "nn": 65,
+            "paid": 0,
+            "regret": 2,
+            "visits": 64,
+            "wdl": 1,
+            "y": -0.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 1.0,
+            "immediate": 2,
+            "logical": 5,
+            "move": 26,
+            "nn": 5,
+            "paid": 4,
+            "regret": 0,
+            "visits": 4,
+            "wdl": 1,
+            "y": 0.4726442307692308
+          },
+          "family": "((3, 15), (7, 31))",
+          "h": [
+            39,
+            23,
+            27,
+            47
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "U137",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 20,
+            "nn": 65,
+            "paid": 0,
+            "regret": 2,
+            "visits": 64,
+            "wdl": 1,
+            "y": -0.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 1.0,
+            "immediate": 2,
+            "logical": 5,
+            "move": 26,
+            "nn": 5,
+            "paid": 4,
+            "regret": 0,
+            "visits": 4,
+            "wdl": 1,
+            "y": 0.4726442307692308
+          },
+          "family": "((3, 15), (7, 31))",
+          "h": [
+            39,
+            23,
+            27,
+            47
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "T137",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 20,
+            "nn": 65,
+            "paid": 0,
+            "regret": 2,
+            "visits": 64,
+            "wdl": 1,
+            "y": -0.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 1.0,
+            "immediate": 2,
+            "logical": 5,
+            "move": 26,
+            "nn": 5,
+            "paid": 4,
+            "regret": 0,
+            "visits": 4,
+            "wdl": 1,
+            "y": 0.4726442307692308
+          },
+          "family": "((3, 15), (7, 31))",
+          "h": [
+            39,
+            23,
+            27,
+            47
+          ],
+          "kind": "fresh"
+        },
+        {
+          "arm": "L10",
+          "base": {
+            "cert": false,
+            "epistemic": 0,
+            "immediate": 0,
+            "logical": 0,
+            "move": 20,
+            "nn": 65,
+            "paid": 0,
+            "regret": 2,
+            "visits": 64,
+            "wdl": 1,
+            "y": -0.25
+          },
+          "buy": {
+            "cert": true,
+            "epistemic": 1.0,
+            "immediate": 2,
+            "logical": 5,
+            "move": 26,
+            "nn": 5,
+            "paid": 4,
+            "regret": 0,
+            "visits": 4,
+            "wdl": 1,
+            "y": 0.4726442307692308
+          },
+          "family": "((3, 15), (7, 31))",
+          "h": [
+            39,
+            23,
+            27,
+            47
+          ],
+          "kind": "fresh"
+        }
+      ],
+      "counts": {
+        "bound_checks": 20034,
+        "continuation_receipts": 342,
+        "fresh": 592,
+        "logical": 836,
+        "nn": 12609,
+        "path_checks": 23977,
+        "prefix_checks": 155,
+        "receipts": 774
+      },
+      "features": {
+        "('T137', 0, 0, 0)": 6,
+        "('T137', 1, 1, 1)": 7,
+        "('U137', 0, 0, 0)": 24,
+        "('U137', 1, 1, 1)": 7
+      }
+    },
+    "timing": {
+      "counts": {
+        "bound_checks": 18690,
+        "fresh": 1344,
+        "logical": 3528,
+        "nn": 8974,
+        "path_checks": 19698,
+        "receipts": 504
+      },
+      "ratios": {
+        "AD": {
+          "cpu_ms": 1.0020272295759352,
+          "loop_cpu135": 1.0032307364022945,
+          "planner_cpu": 0.6074862749948587,
+          "probe_cpu": 0.9209376755422259,
+          "seed_cpu": 0.8536944493301083,
+          "wall_ms": 1.0009872062363967
+        },
+        "AK": {
+          "cpu_ms": 0.9875153840475902,
+          "loop_cpu135": 0.942364572450202,
+          "planner_cpu": 0.30048186540851635,
+          "probe_cpu": 0.9262384419480845,
+          "seed_cpu": 0.8546650379925355,
+          "wall_ms": 0.9944690697555638
+        },
+        "AQ": {
+          "cpu_ms": 1.0007249520590151,
+          "loop_cpu135": 0.9711825606013775,
+          "planner_cpu": 0.4815686667521064,
+          "probe_cpu": 0.8792437248558592,
+          "seed_cpu": 0.8234044990778198,
+          "wall_ms": 0.9995353692387405
+        },
+        "B": {
+          "cpu_ms": 1.0,
+          "loop_cpu135": 1.0,
+          "planner_cpu": 1.0,
+          "probe_cpu": 1.0,
+          "seed_cpu": 1.0,
+          "wall_ms": 1.0
+        },
+        "D": {
+          "cpu_ms": 1.004125636263119,
+          "loop_cpu135": 1.0305254228693812,
+          "planner_cpu": 0.5998589126100161,
+          "probe_cpu": 1.0466007448672672,
+          "seed_cpu": 1.052151189152643,
+          "wall_ms": 0.998662335549683
+        },
+        "K": {
+          "cpu_ms": 0.9980469603230915,
+          "loop_cpu135": 0.9533467749976193,
+          "planner_cpu": 0.29895121438726274,
+          "probe_cpu": 1.0810208209991525,
+          "seed_cpu": 1.112995722309985,
+          "wall_ms": 0.9973682369397988
+        },
+        "Q": {
+          "cpu_ms": 0.9897832600472701,
+          "loop_cpu135": 0.9565119797240534,
+          "planner_cpu": 0.4761630488884385,
+          "probe_cpu": 1.0179690298866897,
+          "seed_cpu": 1.027930040162846,
+          "wall_ms": 0.9959522398207241
+        }
+      }
+    }
+  },
+  "calibration": {
+    "arms": {
+      "F10": {
+        "fresh": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 139,
+          "logical": 279,
+          "move_changes": 0,
+          "negative": 42,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "fresh_net": -0.005439453124999982,
+        "lifetime": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 139,
+          "logical": 279,
+          "move_changes": 0,
+          "negative": 42,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "lifetime_net": -0.005439453124999982,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 63,
+          "control_logical": 118,
+          "fresh": 63,
+          "logical": 118,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 4,
+          "positive": 2,
+          "states": 32,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0007138694638694678
+      },
+      "L10": {
+        "fresh": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 215,
+          "logical": 272,
+          "move_changes": 1,
+          "negative": 41,
+          "nn_saved": 13,
+          "positive": 1,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "fresh_net": 0.002495857007575775,
+        "lifetime": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 215,
+          "logical": 272,
+          "move_changes": 1,
+          "negative": 41,
+          "nn_saved": 13,
+          "positive": 1,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "lifetime_net": 0.002495857007575775,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 97,
+          "control_logical": 116,
+          "fresh": 97,
+          "logical": 116,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 4,
+          "positive": 2,
+          "states": 32,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0007138694638694678
+      },
+      "M0300": {
+        "fresh": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 57,
+          "logical": 71,
+          "move_changes": 0,
+          "negative": 13,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "fresh_net": -0.0018066406249999953,
+        "lifetime": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 57,
+          "logical": 71,
+          "move_changes": 0,
+          "negative": 13,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "lifetime_net": -0.0018066406249999953,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 38,
+          "control_logical": 47,
+          "fresh": 38,
+          "logical": 47,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 4,
+          "positive": 2,
+          "states": 32,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0007138694638694678
+      },
+      "N": {
+        "fresh": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 0,
+          "logical": 0,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "fresh_net": 0.0,
+        "lifetime": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 0,
+          "logical": 0,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "lifetime_net": 0.0,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 0,
+          "logical": 0,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 4,
+          "positive": 2,
+          "states": 32,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0007138694638694678
+      },
+      "T137": {
+        "fresh": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 22,
+          "logical": 27,
+          "move_changes": 0,
+          "negative": 5,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "fresh_net": -0.0006933593749999991,
+        "lifetime": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 22,
+          "logical": 27,
+          "move_changes": 0,
+          "negative": 5,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "lifetime_net": -0.0006933593749999991,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 15,
+          "control_logical": 19,
+          "fresh": 15,
+          "logical": 19,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 4,
+          "positive": 2,
+          "states": 32,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0007138694638694678
+      },
+      "U137": {
+        "fresh": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 22,
+          "logical": 27,
+          "move_changes": 0,
+          "negative": 5,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "fresh_net": -0.0006933593749999991,
+        "lifetime": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 22,
+          "logical": 27,
+          "move_changes": 0,
+          "negative": 5,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 64,
+          "wdl_gain": 0
+        },
+        "lifetime_net": -0.0006933593749999991,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 15,
+          "control_logical": 19,
+          "fresh": 15,
+          "logical": 19,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 4,
+          "positive": 2,
+          "states": 32,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0007138694638694678
+      }
+    },
+    "continuations": 65,
+    "families": 32,
+    "second_roots": 32
+  },
+  "credited": 116,
+  "fixture": {
+    "counts": {
+      "bound_checks": 1209,
+      "continuation_receipts": 14,
+      "fresh": 70,
+      "logical": 93,
+      "nn": 455,
+      "path_checks": 738,
+      "prefix_checks": 5,
+      "receipts": 38
+    },
+    "leaf": {
+      "F10": {
+        "cert": true,
+        "cpu": 68.146,
+        "epistemic": 0.0,
+        "immediate": 0,
+        "logical": 8,
+        "move": 19,
+        "nn": 30,
+        "paid": 2,
+        "regret": 0,
+        "visits": 29,
+        "wall": 95.314,
+        "wdl": 1,
+        "y": 0.2652272727272727
+      },
+      "L10": {
+        "cert": true,
+        "cpu": 26.117,
+        "epistemic": 1.0,
+        "immediate": 2,
+        "logical": 4,
+        "move": 18,
+        "nn": 5,
+        "paid": 3,
+        "regret": 0,
+        "visits": 4,
+        "wall": 61.791,
+        "wdl": 1,
+        "y": 0.4558712121212121
+      },
+      "M0300": {
+        "cert": true,
+        "cpu": 29.734,
+        "epistemic": 1.0,
+        "immediate": 2,
+        "logical": 4,
+        "move": 18,
+        "nn": 5,
+        "paid": 3,
+        "regret": 0,
+        "visits": 4,
+        "wall": 63.641,
+        "wdl": 1,
+        "y": 0.4558712121212121
+      },
+      "N": {
+        "cert": true,
+        "cpu": 69.97399999999999,
+        "epistemic": 0,
+        "immediate": 0,
+        "logical": 0,
+        "move": 19,
+        "nn": 30,
+        "paid": 0,
+        "regret": 0,
+        "visits": 29,
+        "wall": 95.71,
+        "wdl": 1,
+        "y": 0.2727272727272727
+      },
+      "T137": {
+        "cert": true,
+        "cpu": 26.149,
+        "epistemic": 1.0,
+        "immediate": 2,
+        "logical": 4,
+        "move": 18,
+        "nn": 5,
+        "paid": 3,
+        "regret": 0,
+        "visits": 4,
+        "wall": 62.107,
+        "wdl": 1,
+        "y": 0.4558712121212121
+      },
+      "U137": {
+        "cert": true,
+        "cpu": 26.235,
+        "epistemic": 1.0,
+        "immediate": 2,
+        "logical": 4,
+        "move": 18,
+        "nn": 5,
+        "paid": 3,
+        "regret": 0,
+        "visits": 4,
+        "wall": 60.488,
+        "wdl": 1,
+        "y": 0.4558712121212121
+      }
+    },
+    "memory": {
+      "Mall": {
+        "cert": true,
+        "deleted": [
+          {
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "ply": 4,
+            "probe": true,
+            "value": 1
+          },
+          {
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "ply": 4,
+            "probe": false,
+            "value": 1
+          },
+          {
+            "key": [
+              33686536,
+              551920107520,
+              2768377845408
+            ],
+            "ply": 4,
+            "probe": false,
+            "value": -1
+          }
+        ],
+        "first_logical": 3,
+        "first_nn": 33,
+        "first_paid": 2,
+        "imports": [],
+        "move": 23,
+        "second_logical": 8,
+        "second_nn": 9,
+        "second_paid": 7
+      },
+      "Mdrop1": {
+        "cert": true,
+        "deleted": [
+          {
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "ply": 4,
+            "probe": true,
+            "value": 1
+          }
+        ],
+        "first_logical": 3,
+        "first_nn": 33,
+        "first_paid": 2,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "source": {
+              "key": [
+                33686536,
+                549772623872,
+                4716180321882
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            }
+          }
+        ],
+        "move": 23,
+        "second_logical": 8,
+        "second_nn": 7,
+        "second_paid": 7
+      },
+      "Mdrop2": {
+        "cert": true,
+        "deleted": [
+          {
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "ply": 4,
+            "probe": false,
+            "value": 1
+          }
+        ],
+        "first_logical": 3,
+        "first_nn": 33,
+        "first_paid": 2,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "source": {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": true,
+              "value": 1
+            }
+          },
+          {
+            "at": 1,
+            "key": [
+              33686536,
+              551920107520,
+              2768377845408
+            ],
+            "source": {
+              "key": [
+                33686536,
+                551920107520,
+                2768377845408
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": -1
+            }
+          }
+        ],
+        "move": 23,
+        "second_logical": 8,
+        "second_nn": 6,
+        "second_paid": 7
+      },
+      "Mnonprobe": {
+        "cert": true,
+        "deleted": [
+          {
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "ply": 4,
+            "probe": false,
+            "value": 1
+          },
+          {
+            "key": [
+              33686536,
+              551920107520,
+              2768377845408
+            ],
+            "ply": 4,
+            "probe": false,
+            "value": -1
+          }
+        ],
+        "first_logical": 3,
+        "first_nn": 33,
+        "first_paid": 2,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "source": {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": true,
+              "value": 1
+            }
+          }
+        ],
+        "move": 23,
+        "second_logical": 8,
+        "second_nn": 7,
+        "second_paid": 7
+      },
+      "Mprobe": {
+        "cert": true,
+        "deleted": [
+          {
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "ply": 4,
+            "probe": true,
+            "value": 1
+          }
+        ],
+        "first_logical": 3,
+        "first_nn": 33,
+        "first_paid": 2,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "source": {
+              "key": [
+                33686536,
+                549772623872,
+                4716180321882
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            }
+          }
+        ],
+        "move": 23,
+        "second_logical": 8,
+        "second_nn": 7,
+        "second_paid": 7
+      },
+      "Mreset": {
+        "cert": true,
+        "deleted": [],
+        "first_logical": 3,
+        "first_nn": 33,
+        "first_paid": 2,
+        "imports": [],
+        "move": 23,
+        "second_logical": 8,
+        "second_nn": 9,
+        "second_paid": 7
+      },
+      "Mretain": {
+        "cert": true,
+        "deleted": [],
+        "first_logical": 3,
+        "first_nn": 33,
+        "first_paid": 2,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "source": {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": true,
+              "value": 1
+            }
+          },
+          {
+            "at": 0,
+            "key": [
+              33686536,
+              549772623872,
+              4716180321882
+            ],
+            "source": {
+              "key": [
+                33686536,
+                549772623872,
+                4716180321882
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            }
+          }
+        ],
+        "move": 23,
+        "second_logical": 0,
+        "second_nn": 5,
+        "second_paid": 0
+      },
+      "Nreset": {
+        "cert": true,
+        "deleted": [],
+        "first_logical": 0,
+        "first_nn": 33,
+        "first_paid": 0,
+        "imports": [],
+        "move": 23,
+        "second_logical": 0,
+        "second_nn": 9,
+        "second_paid": 0
+      },
+      "Nretain": {
+        "cert": true,
+        "deleted": [],
+        "first_logical": 0,
+        "first_nn": 33,
+        "first_paid": 0,
+        "imports": [
+          {
+            "at": 0,
+            "key": [
+              4326408,
+              549772623872,
+              4716180321879
+            ],
+            "source": {
+              "key": [
+                4326408,
+                549772623872,
+                4716180321879
+              ],
+              "ply": 4,
+              "probe": false,
+              "value": 1
+            }
+          }
+        ],
+        "move": 23,
+        "second_logical": 0,
+        "second_nn": 7,
+        "second_paid": 0
+      }
+    },
+    "scope": "prior fixtures only, no prospective credit",
+    "source_sha": {
+      "leaf": "c94b9e484b2b6a005d9d1112cf0695ba6025b6d284284e98dbf1f7a912cc099a",
+      "memory": "cd7e2de84ec852b3f7d3e2c4f65ebdf58e5aaf4e1d5198de567ff134c2c9abcf"
+    }
+  },
+  "holdout": {
+    "arms": {
+      "F10": {
+        "fresh": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 118,
+          "logical": 225,
+          "move_changes": 2,
+          "negative": 30,
+          "nn_saved": 28,
+          "positive": 1,
+          "states": 48,
+          "wdl_gain": 2
+        },
+        "fresh_net": 0.02966658775252526,
+        "lifetime": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 111,
+          "logical": 217,
+          "move_changes": 2,
+          "negative": 29,
+          "nn_saved": 28,
+          "positive": 1,
+          "states": 48,
+          "wdl_gain": 2
+        },
+        "lifetime_net": 0.02995304608585859,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 34,
+          "control_logical": 77,
+          "fresh": 27,
+          "logical": 69,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 36,
+          "positive": 2,
+          "states": 24,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.006342147435897436
+      },
+      "L10": {
+        "fresh": {
+          "cert_changes": 3,
+          "chosen_regret_gain": 6,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 172,
+          "logical": 217,
+          "move_changes": 2,
+          "negative": 28,
+          "nn_saved": 99,
+          "positive": 3,
+          "states": 48,
+          "wdl_gain": 2
+        },
+        "fresh_net": 0.05488694031662783,
+        "lifetime": {
+          "cert_changes": 3,
+          "chosen_regret_gain": 6,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 165,
+          "logical": 209,
+          "move_changes": 2,
+          "negative": 27,
+          "nn_saved": 99,
+          "positive": 3,
+          "states": 48,
+          "wdl_gain": 2
+        },
+        "lifetime_net": 0.05517339864996116,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 65,
+          "control_logical": 77,
+          "fresh": 58,
+          "logical": 69,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 36,
+          "positive": 2,
+          "states": 24,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.006342147435897436
+      },
+      "M0300": {
+        "fresh": {
+          "cert_changes": 2,
+          "chosen_regret_gain": 4,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 65,
+          "logical": 78,
+          "move_changes": 2,
+          "negative": 11,
+          "nn_saved": 88,
+          "positive": 2,
+          "states": 48,
+          "wdl_gain": 2
+        },
+        "fresh_net": 0.04818521756021756,
+        "lifetime": {
+          "cert_changes": 2,
+          "chosen_regret_gain": 4,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 58,
+          "logical": 70,
+          "move_changes": 2,
+          "negative": 10,
+          "nn_saved": 88,
+          "positive": 2,
+          "states": 48,
+          "wdl_gain": 2
+        },
+        "lifetime_net": 0.04847167589355089,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 35,
+          "control_logical": 42,
+          "fresh": 28,
+          "logical": 34,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 36,
+          "positive": 2,
+          "states": 24,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.006342147435897436
+      },
+      "N": {
+        "fresh": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 0,
+          "logical": 0,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 48,
+          "wdl_gain": 0
+        },
+        "fresh_net": 0.0,
+        "lifetime": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 0,
+          "logical": 0,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 0,
+          "positive": 0,
+          "states": 48,
+          "wdl_gain": 0
+        },
+        "lifetime_net": 0.0,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 0,
+          "logical": 0,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 36,
+          "positive": 2,
+          "states": 24,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0057692307692307696
+      },
+      "T137": {
+        "fresh": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 41,
+          "logical": 48,
+          "move_changes": 1,
+          "negative": 6,
+          "nn_saved": 60,
+          "positive": 1,
+          "states": 48,
+          "wdl_gain": 0
+        },
+        "fresh_net": 0.013531650641025643,
+        "lifetime": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 41,
+          "logical": 48,
+          "move_changes": 1,
+          "negative": 6,
+          "nn_saved": 60,
+          "positive": 1,
+          "states": 48,
+          "wdl_gain": 0
+        },
+        "lifetime_net": 0.013531650641025643,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 21,
+          "control_logical": 24,
+          "fresh": 21,
+          "logical": 24,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 36,
+          "positive": 2,
+          "states": 24,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0057692307692307696
+      },
+      "U137": {
+        "fresh": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 41,
+          "logical": 48,
+          "move_changes": 1,
+          "negative": 6,
+          "nn_saved": 60,
+          "positive": 1,
+          "states": 48,
+          "wdl_gain": 0
+        },
+        "fresh_net": 0.013531650641025643,
+        "lifetime": {
+          "cert_changes": 1,
+          "chosen_regret_gain": 2,
+          "control_fresh": 0,
+          "control_logical": 0,
+          "fresh": 41,
+          "logical": 48,
+          "move_changes": 1,
+          "negative": 6,
+          "nn_saved": 60,
+          "positive": 1,
+          "states": 48,
+          "wdl_gain": 0
+        },
+        "lifetime_net": 0.013531650641025643,
+        "memory": {
+          "cert_changes": 0,
+          "chosen_regret_gain": 0,
+          "control_fresh": 21,
+          "control_logical": 24,
+          "fresh": 21,
+          "logical": 24,
+          "move_changes": 0,
+          "negative": 0,
+          "nn_saved": 36,
+          "positive": 2,
+          "states": 24,
+          "wdl_gain": 0
+        },
+        "memory_net": 0.0057692307692307696
+      }
+    },
+    "continuations": 51,
+    "families": 24,
+    "second_roots": 24
+  },
+  "model": {
+    "calibration_sha": "c54a50e947265de40df9cd97dde844d56507f3146611041c551a1fb88c6476a4",
+    "choice": "N",
+    "crossfit": [
+      {
+        "choice": "L10",
+        "family": "((16, 25), (31, 39))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 18), (5, 15))",
+        "net": -0.006874999999999992
+      },
+      {
+        "choice": "L10",
+        "family": "((8, 26), (6, 40))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((2, 8), (14, 19))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((2, 44), (16, 19))",
+        "net": -0.013749999999999984
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 22), (35, 43))",
+        "net": 0.0
+      },
+      {
+        "choice": "N",
+        "family": "((9, 15), (32, 34))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((2, 38), (16, 43))",
+        "net": -0.005312499999999998
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 2), (26, 40))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 12), (20, 43))",
+        "net": -0.009374999999999994
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 17), (3, 21))",
+        "net": -0.005312499999999998
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 34), (10, 29))",
+        "net": -0.013124999999999998
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 27), (34, 45))",
+        "net": -0.009999999999999981
+      },
+      {
+        "choice": "L10",
+        "family": "((9, 26), (6, 20))",
+        "net": -0.006874999999999992
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 30), (2, 36))",
+        "net": -0.005312499999999998
+      },
+      {
+        "choice": "L10",
+        "family": "((9, 17), (19, 28))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 12), (16, 44))",
+        "net": -0.009374999999999967
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 1), (8, 45))",
+        "net": -0.013749999999999929
+      },
+      {
+        "choice": "L10",
+        "family": "((8, 26), (3, 5))",
+        "net": -0.007187499999999986
+      },
+      {
+        "choice": "L10",
+        "family": "((2, 22), (11, 39))",
+        "net": -0.006874999999999992
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 33), (29, 45))",
+        "net": -0.006249999999999867
+      },
+      {
+        "choice": "L10",
+        "family": "((8, 19), (7, 33))",
+        "net": -0.009062499999999973
+      },
+      {
+        "choice": "L10",
+        "family": "((3, 9), (15, 39))",
+        "net": -0.006874999999999992
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 8), (11, 38))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((3, 37), (20, 30))",
+        "net": -0.013749999999999984
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 41), (3, 38))",
+        "net": -0.013749999999999984
+      },
+      {
+        "choice": "L10",
+        "family": "((2, 25), (1, 7))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 11), (33, 47))",
+        "net": -0.013749999999999984
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 18), (8, 33))",
+        "net": -0.010937499999999989
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 2), (8, 14))",
+        "net": 0.0
+      },
+      {
+        "choice": "L10",
+        "family": "((0, 19), (10, 32))",
+        "net": -0.013749999999999929
+      },
+      {
+        "choice": "L10",
+        "family": "((1, 33), (28, 36))",
+        "net": -0.013749999999999929
+      }
+    ],
+    "crossfit_mean": -0.0067187499999999825,
+    "raw_choice": "L10",
+    "scope": "calibration-only, positive crossfit required; frozen policy choice from existing native candidates",
+    "scores": {
+      "F10": -0.004835069444444428,
+      "L10": 0.0022185395622895776,
+      "M0300": -0.0016059027777777736,
+      "N": 0.0,
+      "T137": -0.0006163194444444436,
+      "U137": -0.0006163194444444436
+    }
+  },
+  "scope": "paired fixed-history and exact ablation; WDL fixed finite policy not minimax; no A1 P2",
+  "weight_after": {
+    "AK": 131.15054413896348,
+    "AQ": 133.06823065785798,
+    "B": 102.69786365408604,
+    "D": 102.69786365408604,
+    "K": 126.96336704020096,
+    "L10": 148.28592029454347,
+    "Learned": 100.61080962509867,
+    "M0300": 165.87918189126137,
+    "N": 103.64235484349867,
+    "Q": 138.6399510429613,
+    "Resident": 110.65219625569587,
+    "T": 109.96004142087727,
+    "U": 89.93995706234443
+  },
+  "weight_before": {
+    "AK": 131.15054413896348,
+    "AQ": 131.15054413896348,
+    "B": 102.69786365408604,
+    "D": 102.69786365408604,
+    "K": 126.96336704020096,
+    "L10": 89.93995706234443,
+    "Learned": 100.61080962509867,
+    "M0300": 100.61080962509867,
+    "N": 103.64235484349867,
+    "Q": 126.96336704020096,
+    "Resident": 100.61080962509867,
+    "T": 89.93995706234443,
+    "U": 89.93995706234443
+  }
+}
