@@ -1,0 +1,22 @@
+{
+  "anchors": {
+    "15f3a198:docs/CONTROLLER_NOTES.md": "ba08e663510819341ffb2556d586db2f9fc592e0",
+    "15f3a198:docs/QUARTZ_THEORY.md": "78de060129578a72afb931ff6feb0e96a6dac8e3",
+    "3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md": "e830d4bba0ea3b90d0405bb25d742e5ab7a9e62a",
+    "7241ad0c:docs/THESIS.md": "dbb91db955d6cbc21683d27cf415f0245cf9f02d",
+    "historical_multigame": "242a9ce3d094dcfb29e0c9a2c054c6393917fb03"
+  },
+  "base": "bcfa29d35bf5b4808989547d7f1486114579d036",
+  "findings": [
+    "138 generic M 3063 vs3091 evaluator calls but 438.9 vs289.3 ms thread CPU. P->T proof debit lower without whole cost advantage. Keep direct and leaf Z positives only as reproduction evidence.",
+    "Original P1 maximize expected decision-loss reduction per compute; now cost-calibrated candidate selector and teacher target augmentation are separate channels. P2 A1 >=30% NN/move at noninferior play remains locked; generic visits/learning not substitute. P3 GM signatures predicted not trained, P4 actual wall/thread and generation cost.",
+    "Historical multigame branch and assets recover Stockfish/GNU Go/MoHex/OpenSpiel missed by PATH-only 138. Preserve all previous 21 + Go5/Hex5. External engines finite references unless exact solver. Same evaluator within search arms.",
+    "No proof as fake empirical visit. Full-history exact identity. Statistical physics as adaptive Gibbs weighting and cost budget, not literal entropy or consciousness. Native subagent NOT_RUN."
+  ],
+  "prior": {
+    "AUDIT138.json": "87613873ac9c2472e2b5cff34f66341a762ae35defac021c07696148529c82e2",
+    "MATHHARNESS138.json": "41b08bc92ea8c7c52de84244416d8713462c2f17fb20e5b362387d91cf98d415",
+    "NEXT138.md": "3f7fd3f5ad5fe024b388bcbad4f6fb3873499578b531cb0db268e442ebba9fe3",
+    "REPORT138.json": "49c733442f33bec45721becd56de3ff965840a7c18e3b65d586b3e0d0066519f"
+  }
+}
