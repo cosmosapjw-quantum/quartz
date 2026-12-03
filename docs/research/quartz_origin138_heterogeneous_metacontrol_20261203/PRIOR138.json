@@ -1,0 +1,682 @@
+{
+  "finding": "T/U rejected direct root-child proof h21..: depth0,pivot false, need1. Conditional root endpoint alone can certify, so the pivot requirement is too strong. Keep both nonpivot and pivot routes in Z; old fixtures not new evidence.",
+  "fixtures": [
+    {
+      "arms": {
+        "F10": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": -1,
+              "headroom": 2,
+              "logical": 4,
+              "need": 1,
+              "paid": 3,
+              "path": [
+                [
+                  23068674,
+                  589840,
+                  5915281814809
+                ]
+              ],
+              "pivot": false,
+              "policy135": {
+                "action136": 1,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "F10"
+              },
+              "result": [
+                -1,
+                -1
+              ],
+              "root_goal": -1
+            }
+          ],
+          "best": 24,
+          "nn": 5
+        },
+        "L10": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": -1,
+              "headroom": 2,
+              "logical": 4,
+              "need": 1,
+              "paid": 3,
+              "path": [
+                [
+                  23068674,
+                  589840,
+                  5915281814809
+                ]
+              ],
+              "pivot": false,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "L10"
+              },
+              "result": [
+                -1,
+                -1
+              ],
+              "root_goal": -1
+            }
+          ],
+          "best": 24,
+          "nn": 5
+        },
+        "M0300": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": -1,
+              "headroom": 2,
+              "logical": 4,
+              "need": 1,
+              "paid": 3,
+              "path": [
+                [
+                  23068674,
+                  589840,
+                  5915281814809
+                ]
+              ],
+              "pivot": false,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "M0300"
+              },
+              "result": [
+                -1,
+                -1
+              ],
+              "root_goal": -1
+            }
+          ],
+          "best": 24,
+          "nn": 5
+        },
+        "N": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": null,
+              "headroom": null,
+              "logical": 0,
+              "need": null,
+              "paid": 0,
+              "path": null,
+              "pivot": null,
+              "policy135": {
+                "at": 4,
+                "buy": false,
+                "cell": null,
+                "need": null,
+                "net": null,
+                "reason": "slot_gate",
+                "variant": "N"
+              },
+              "result": null,
+              "root_goal": null
+            },
+            {
+              "at": 12,
+              "feature137": null,
+              "goal": null,
+              "headroom": null,
+              "logical": 0,
+              "need": null,
+              "paid": 0,
+              "path": null,
+              "pivot": null,
+              "policy135": {
+                "at": 12,
+                "buy": false,
+                "cell": null,
+                "need": null,
+                "net": null,
+                "reason": "slot_gate",
+                "variant": "N"
+              },
+              "result": null,
+              "root_goal": null
+            }
+          ],
+          "best": 48,
+          "nn": 33
+        },
+        "T137": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": {
+                "any_cert": false,
+                "depth": 0,
+                "eligible": 42,
+                "goal": -1,
+                "goal_cert": false,
+                "need": 1,
+                "pivot": false
+              },
+              "goal": -1,
+              "headroom": 2,
+              "logical": 0,
+              "need": 1,
+              "paid": 0,
+              "path": [
+                [
+                  23068674,
+                  589840,
+                  5915281814809
+                ]
+              ],
+              "pivot": false,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": false,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "structural_gate",
+                "variant": "T137"
+              },
+              "result": null,
+              "root_goal": -1
+            },
+            {
+              "at": 12,
+              "feature137": null,
+              "goal": null,
+              "headroom": null,
+              "logical": 0,
+              "need": null,
+              "paid": 0,
+              "path": null,
+              "pivot": null,
+              "policy135": {
+                "action136": null,
+                "at": 12,
+                "buy": false,
+                "cap136": null,
+                "cell": null,
+                "need": null,
+                "net": null,
+                "reason": "slot_gate",
+                "variant": "T137"
+              },
+              "result": null,
+              "root_goal": null
+            }
+          ],
+          "best": 48,
+          "nn": 33
+        },
+        "U137": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": {
+                "any_cert": false,
+                "depth": 0,
+                "eligible": 42,
+                "goal": -1,
+                "goal_cert": false,
+                "need": 1,
+                "pivot": false
+              },
+              "goal": -1,
+              "headroom": 2,
+              "logical": 0,
+              "need": 1,
+              "paid": 0,
+              "path": [
+                [
+                  23068674,
+                  589840,
+                  5915281814809
+                ]
+              ],
+              "pivot": false,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": false,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "structural_gate",
+                "variant": "U137"
+              },
+              "result": null,
+              "root_goal": -1
+            },
+            {
+              "at": 12,
+              "feature137": null,
+              "goal": null,
+              "headroom": null,
+              "logical": 0,
+              "need": null,
+              "paid": 0,
+              "path": null,
+              "pivot": null,
+              "policy135": {
+                "action136": null,
+                "at": 12,
+                "buy": false,
+                "cap136": null,
+                "cell": null,
+                "need": null,
+                "net": null,
+                "reason": "slot_gate",
+                "variant": "U137"
+              },
+              "result": null,
+              "root_goal": null
+            }
+          ],
+          "best": 48,
+          "nn": 33
+        }
+      },
+      "h": [
+        21,
+        4,
+        1,
+        16,
+        22,
+        19
+      ]
+    },
+    {
+      "arms": {
+        "F10": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": -1,
+              "headroom": 2,
+              "logical": 8,
+              "need": 1,
+              "paid": 0,
+              "path": [
+                [
+                  549957140480,
+                  140737496743936,
+                  4398724008987
+                ],
+                [
+                  549957140480,
+                  211106240921600,
+                  43359864559
+                ],
+                [
+                  549973917696,
+                  211106240921600,
+                  7173077842905
+                ]
+              ],
+              "pivot": false,
+              "policy135": {
+                "action136": 1,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "F10"
+              },
+              "result": [
+                -1,
+                1
+              ],
+              "root_goal": -1
+            },
+            {
+              "at": 12,
+              "feature137": null,
+              "goal": null,
+              "headroom": 2,
+              "logical": 0,
+              "need": 1,
+              "paid": 0,
+              "path": [
+                [
+                  554184998912,
+                  140737496743936,
+                  4398724008993
+                ],
+                [
+                  554184998912,
+                  211106240921600,
+                  43359864943
+                ],
+                [
+                  554185261056,
+                  211106240921600,
+                  7173077867475
+                ]
+              ],
+              "pivot": null,
+              "policy135": {
+                "action136": 0,
+                "at": 12,
+                "buy": false,
+                "cap136": 0,
+                "cell": 3,
+                "need": 1,
+                "net": null,
+                "reason": "price_gate",
+                "variant": "F10"
+              },
+              "result": null,
+              "root_goal": -1
+            }
+          ],
+          "best": 20,
+          "nn": 65
+        },
+        "L10": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": -1,
+              "headroom": 2,
+              "logical": 5,
+              "need": 1,
+              "paid": 4,
+              "path": [
+                [
+                  549957140480,
+                  140737496743936,
+                  4398724008987
+                ],
+                [
+                  549957140480,
+                  211106240921600,
+                  43359864559
+                ],
+                [
+                  549973917696,
+                  211106240921600,
+                  7173077842905
+                ]
+              ],
+              "pivot": true,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "L10"
+              },
+              "result": [
+                -1,
+                -1
+              ],
+              "root_goal": -1
+            }
+          ],
+          "best": 26,
+          "nn": 5
+        },
+        "M0300": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": -1,
+              "headroom": 2,
+              "logical": 5,
+              "need": 1,
+              "paid": 4,
+              "path": [
+                [
+                  549957140480,
+                  140737496743936,
+                  4398724008987
+                ],
+                [
+                  549957140480,
+                  211106240921600,
+                  43359864559
+                ],
+                [
+                  549973917696,
+                  211106240921600,
+                  7173077842905
+                ]
+              ],
+              "pivot": true,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "M0300"
+              },
+              "result": [
+                -1,
+                -1
+              ],
+              "root_goal": -1
+            }
+          ],
+          "best": 26,
+          "nn": 5
+        },
+        "N": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": null,
+              "goal": null,
+              "headroom": null,
+              "logical": 0,
+              "need": null,
+              "paid": 0,
+              "path": null,
+              "pivot": null,
+              "policy135": {
+                "at": 4,
+                "buy": false,
+                "cell": null,
+                "need": null,
+                "net": null,
+                "reason": "slot_gate",
+                "variant": "N"
+              },
+              "result": null,
+              "root_goal": null
+            },
+            {
+              "at": 12,
+              "feature137": null,
+              "goal": null,
+              "headroom": null,
+              "logical": 0,
+              "need": null,
+              "paid": 0,
+              "path": null,
+              "pivot": null,
+              "policy135": {
+                "at": 12,
+                "buy": false,
+                "cell": null,
+                "need": null,
+                "net": null,
+                "reason": "slot_gate",
+                "variant": "N"
+              },
+              "result": null,
+              "root_goal": null
+            }
+          ],
+          "best": 20,
+          "nn": 65
+        },
+        "T137": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": {
+                "any_cert": true,
+                "depth": 2,
+                "eligible": 45,
+                "goal": -1,
+                "goal_cert": true,
+                "need": 1,
+                "pivot": true
+              },
+              "goal": -1,
+              "headroom": 2,
+              "logical": 5,
+              "need": 1,
+              "paid": 4,
+              "path": [
+                [
+                  549957140480,
+                  140737496743936,
+                  4398724008987
+                ],
+                [
+                  549957140480,
+                  211106240921600,
+                  43359864559
+                ],
+                [
+                  549973917696,
+                  211106240921600,
+                  7173077842905
+                ]
+              ],
+              "pivot": true,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "T137"
+              },
+              "result": [
+                -1,
+                -1
+              ],
+              "root_goal": -1
+            }
+          ],
+          "best": 26,
+          "nn": 5
+        },
+        "U137": {
+          "acquisitions": [
+            {
+              "at": 4,
+              "feature137": {
+                "any_cert": true,
+                "depth": 2,
+                "eligible": 45,
+                "goal": -1,
+                "goal_cert": true,
+                "need": 1,
+                "pivot": true
+              },
+              "goal": -1,
+              "headroom": 2,
+              "logical": 5,
+              "need": 1,
+              "paid": 4,
+              "path": [
+                [
+                  549957140480,
+                  140737496743936,
+                  4398724008987
+                ],
+                [
+                  549957140480,
+                  211106240921600,
+                  43359864559
+                ],
+                [
+                  549973917696,
+                  211106240921600,
+                  7173077842905
+                ]
+              ],
+              "pivot": true,
+              "policy135": {
+                "action136": 3,
+                "at": 4,
+                "buy": true,
+                "cap136": 8,
+                "cell": 1,
+                "need": 1,
+                "net": null,
+                "reason": "admitted",
+                "variant": "U137"
+              },
+              "result": [
+                -1,
+                -1
+              ],
+              "root_goal": -1
+            }
+          ],
+          "best": 26,
+          "nn": 5
+        }
+      },
+      "h": [
+        39,
+        23,
+        27,
+        47
+      ]
+    }
+  ],
+  "source_sha": "60b520fc23a98de1f61a3c8db2f5df1860c2547b466f15f31d379924873f78af"
+}
