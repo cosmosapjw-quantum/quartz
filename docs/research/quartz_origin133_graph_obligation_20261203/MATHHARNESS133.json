@@ -19915,6 +19915,26 @@
         "prior_sha": "b0937da36b7a17b41beef414f77c9d0933af093988721ead657c37aed42e66f6",
         "proposal_key": "seq133_proposal",
         "stage": "R01"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R02.md": "bc2e5dd77399cb48325d40120486bf4adfef87895751e3b5c2717b2e11503514"
+        },
+        "id": "b1a3de9852287cd41112a1a57cb58cb00abd731e287c50a9f38f3f9d7662e570",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Reconcile proof search with known DAG facts",
+        "prior_sha": "0a73864650eb63254a5aecc1d126c0ac0136f39ec5e2714cb169a9413d335244",
+        "proposal_key": "seq133_proposal",
+        "stage": "R02"
       }
     ],
     "version": 2
@@ -47083,7 +47103,8 @@
   ],
   "seq133_proposal": {
     "evidence_ids": [
-      "R01_evidence"
+      "R01_evidence",
+      "R02_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47099,6 +47120,22 @@
     "updates": [
       {
         "evidence": "R01_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R02_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47133,6 +47170,25 @@
       "note": "Lock graph-resident proof and memory economics",
       "prior_sha": "b0937da36b7a17b41beef414f77c9d0933af093988721ead657c37aed42e66f6",
       "stage": "R01"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Reconcile proof search with known DAG facts",
+      "prior_sha": "0a73864650eb63254a5aecc1d126c0ac0136f39ec5e2714cb169a9413d335244",
+      "stage": "R02"
     }
   ]
 }
