@@ -20258,6 +20258,30 @@
         "prior_sha": "a40a59d59b6098f49acac3874692ce72b0fc6246b3a1018915236a706abf4cf4",
         "proposal_key": "seq133_proposal",
         "stage": "C07"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/C08.md": "04149156fffce0980c7ac7d8c7bee5883721b38e46b807083468b9d1995282fa",
+          "docs/research/quartz_origin133_graph_obligation_20261203/SHADOW133.json": "b9d8044aeb3aada32e0ad456406543c8e2fccff8f5c94d4900e108d332e2ed16",
+          "docs/research/quartz_origin133_graph_obligation_20261203/TIMING_SUMMARY133.json": "eca1cb627071f1822fe2356bf1e2583698fb2dd1d598a9951a3a0531ecf312c3",
+          "docs/research/quartz_origin133_graph_obligation_20261203/shadow133.py": "3bec9a42b3fcc3ac8bacd6e8c295367146e08cfc1bd01e396a7e1d9077b004c4",
+          "docs/research/quartz_origin133_graph_obligation_20261203/timing133.py": "85d5a646cf41c9cb6497dc816fe394bcc5d95708329c2d6174ac23ef67888afd"
+        },
+        "id": "dfd4e212e6190d201fdf92f4011f3097de146759e88e3acdbc5c350f27e9d0a2",
+        "masses": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "note": "Measure common-prefix memo and graph-descent costs",
+        "prior_sha": "b5fc8bcca48d9cf8549e2542a791ef0534f294cae3cdf1d6ba5545f89b7e0676",
+        "proposal_key": "seq133_proposal",
+        "stage": "C08"
       }
     ],
     "version": 2
@@ -21934,6 +21958,112 @@
             ]
           }
         }
+      },
+      {
+        "diagnostic": {
+          "admitted": 54,
+          "cost_model": {
+            "coefficients_us": [
+              8.546298932137397,
+              0.4171611024458475,
+              9.157749833405108,
+              0.09982377066709931,
+              0.0
+            ],
+            "features": [
+              "intercept",
+              "fresh queries",
+              "seed entries/64",
+              "classification+E5 window visits/88",
+              "table nodes/8"
+            ],
+            "mean_train_us": 15.622746031746027,
+            "null_mae_us": 6.507837751322749,
+            "scope": "post-work wall time reconstruction, not CPU or pre-purchase prediction; shared host; no deployed learned policy",
+            "skill": true,
+            "test_families": 5,
+            "test_jobs": 93,
+            "test_mae_us": 2.076996389110514,
+            "train_families": 4,
+            "train_jobs": 69
+          },
+          "cw_same_result": 54,
+          "cw_same_trace": 54,
+          "families": 12,
+          "pivot_count": 36,
+          "seed_hits": 203
+        },
+        "posterior_proposal": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "prior": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "regime": {
+          "game": "gomoku7",
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "nn_cap": 33,
+          "policy_epoch": 133,
+          "proof_cap": 16,
+          "rules": "free_k4"
+        },
+        "role": "shadow",
+        "semantic_id": "3073086e28acebc7077bc80c7fec746d775c8f2e5c420f045afe79a4f6a52def",
+        "source": "b9d8044aeb3aada32e0ad456406543c8e2fccff8f5c94d4900e108d332e2ed16",
+        "updates": {}
+      },
+      {
+        "diagnostic": {
+          "old_matches": 54,
+          "prune_matches": 108,
+          "repro_matches": 432
+        },
+        "posterior_proposal": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "prior": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "regime": {
+          "game": "gomoku7",
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "nn_cap": 33,
+          "policy_epoch": 133,
+          "proof_cap": 16,
+          "rules": "free_k4"
+        },
+        "role": "timing",
+        "semantic_id": "f567645e9ce5bcac925aeb1678e1e19200ae7e5a73d175f163854709048422b5",
+        "source": "eca1cb627071f1822fe2356bf1e2583698fb2dd1d598a9951a3a0531ecf312c3",
+        "updates": {}
       }
     ],
     "version": 3
@@ -49118,7 +49248,8 @@
       "C04_contract",
       "C05_native_harness",
       "C06_dev",
-      "C07_arena_v3"
+      "C07_arena_v3",
+      "C08_shadow_timing"
     ],
     "masses": {
       "C": 98.93385465617138,
@@ -49390,6 +49521,22 @@
       },
       {
         "evidence": "C07_arena_v3",
+        "families": 0,
+        "prior": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C08_shadow_timing",
         "families": 0,
         "prior": {
           "C": 98.93385465617138,
@@ -49848,6 +49995,41 @@
       "note": "Evaluate graph-resident proof and pruning in 168 games",
       "prior_sha": "a40a59d59b6098f49acac3874692ce72b0fc6246b3a1018915236a706abf4cf4",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_harness",
+        "C06_dev",
+        "C07_arena_v3",
+        "C08_shadow_timing"
+      ],
+      "masses": {
+        "C": 98.93385465617138,
+        "G": 101.6531613951257,
+        "L": 106.34504786449963,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 102.69786365408604,
+        "Z": 104.4293067003253
+      },
+      "note": "Measure common-prefix memo and graph-descent costs",
+      "prior_sha": "b5fc8bcca48d9cf8549e2542a791ef0534f294cae3cdf1d6ba5545f89b7e0676",
+      "stage": "C08"
     }
   ]
 }
