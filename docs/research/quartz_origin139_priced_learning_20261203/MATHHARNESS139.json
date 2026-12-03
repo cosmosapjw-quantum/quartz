@@ -55019,15 +55019,103 @@
     }
   ],
   "seq139_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "822b07bff1fe75ff5fc5d5cf4b03506687d2637fb86bcea6839a2e3de6ffeb90": "436886926bb43faa5d63f51993edfa49eefb1ace94bcf614c1b0a0ce24851f5d",
+      "cc23a6cf807dcff3c991a1f1e98e22ea5c0c62a45e66cfc12e61243c4ffef3fa": "3119ca340750466770cd43f9b64b05ae611d3e43486fa9670a5632e1d70c2461",
+      "ebb4c361efb4dd77c982ebaab019ff7ea8ff6f13c7dd55de09edcab677b68a43": "aca8359b70af0535f0bf4f3fdf6a312a85901ca4fb3054b666aba69c45f44fc5",
+      "f5d28466af5a7cfb2ece81240dd3e162f80f23218a4bff43c7ab30c1cd5b144a": "40bbb5f1151fcf2b6cd37750e1ef980dd473a4496fb2996a910665c675959e07"
+    },
+    "events": [
+      {
+        "after": 129.8775524380452,
+        "arm": "F",
+        "before": 105.32632601191689,
+        "blocks": {
+          "chess": 0.14388562664107313,
+          "go": 0.08933849928573763,
+          "gomoku": 0.1768951234412102,
+          "gravity_connect4": -0.09626672791485698,
+          "hex5": 0.18161753315565177,
+          "tictactoe": -0.05545977461355065
+        },
+        "key": "cc23a6cf807dcff3c991a1f1e98e22ea5c0c62a45e66cfc12e61243c4ffef3fa",
+        "kind": "semantic_paired_cost",
+        "log_gain": 0.20952870475965008,
+        "n": 6,
+        "reference": "S",
+        "scale": 0.15,
+        "signal": 0.07333504666587752,
+        "source": "7cab0766b48a1b557f8e02f9c513ba17d2f2cc785e5cd039863be2d33adb5c31"
+      },
+      {
+        "after": 281.83789398644046,
+        "arm": "J",
+        "before": 170.94332377161498,
+        "blocks": {
+          "chess": 0.2364575827077927,
+          "go": 0.15344192140104423,
+          "gomoku": 0.17215162544444873,
+          "gravity_connect4": 0.2907609597317625,
+          "hex5": 0.38666112962104504,
+          "tictactoe": 0.24098641791513112
+        },
+        "key": "ebb4c361efb4dd77c982ebaab019ff7ea8ff6f13c7dd55de09edcab677b68a43",
+        "kind": "semantic_paired_cost",
+        "log_gain": 0.5,
+        "n": 6,
+        "reference": "M",
+        "scale": 0.15,
+        "signal": 0.2467432728035374,
+        "source": "7cab0766b48a1b557f8e02f9c513ba17d2f2cc785e5cd039863be2d33adb5c31"
+      },
+      {
+        "after": 198.92013182960872,
+        "arm": "L",
+        "before": 170.94332377161498,
+        "blocks": {
+          "chess": 0.0,
+          "go": 0.0,
+          "gomoku": 0.0,
+          "gravity_connect4": -0.09769615488054346,
+          "hex5": 0.24107120320963205,
+          "tictactoe": 0.17492475504671
+        },
+        "key": "f5d28466af5a7cfb2ece81240dd3e162f80f23218a4bff43c7ab30c1cd5b144a",
+        "kind": "frozen_routing_cost",
+        "log_gain": 0.15157133494085648,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.05304996722929976,
+        "source": "7cab0766b48a1b557f8e02f9c513ba17d2f2cc785e5cd039863be2d33adb5c31"
+      },
+      {
+        "after": 147.80138199816017,
+        "arm": "Distill",
+        "before": 164.45976546246567,
+        "blocks": {
+          "gomoku": -0.06369325670293649,
+          "gravity_connect4": -0.04017837556899352,
+          "hex5": -0.009518392505972568,
+          "tictactoe": -0.07884384532807479
+        },
+        "key": "822b07bff1fe75ff5fc5d5cf4b03506687d2637fb86bcea6839a2e3de6ffeb90",
+        "kind": "changed_teacher_proxy",
+        "log_gain": -0.10679659450332077,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.04805846752649434,
+        "source": "4b2048409b842a32ad1dfd2bb8736515613f65198c14e25202500060576b2252"
+      }
+    ],
     "masses": {
       "B": 102.69786365408604,
-      "Distill": 164.45976546246567,
-      "F": 105.32632601191689,
-      "J": 170.94332377161498,
+      "Distill": 147.80138199816017,
+      "F": 129.8775524380452,
+      "J": 281.83789398644046,
       "K": 126.96336704020096,
-      "L": 170.94332377161498,
+      "L": 198.92013182960872,
       "M": 170.94332377161498,
       "Q": 138.6399510429613,
       "R": 110.65219625569587,
@@ -55471,6 +55559,31 @@
       "note": "Execute prospective holdout, trained neural arena and external references",
       "prior_sha": "06db2f9dc79cffaefcd706e9dbdcdd00d3aeae63dd5d1087dc97a38ad67b1d21",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin139_priced_learning_20261203/AUDIT139.json": "5c3833197688735635613b7d3b182a183981a7e0109e403112cfe266f0b9000c",
+        "docs/research/quartz_origin139_priced_learning_20261203/C09.md": "3350338aea828bfb308439e73b1680873961910a404adf616fa5760a0d31985c",
+        "docs/research/quartz_origin139_priced_learning_20261203/audit139.py": "988ff05ed109ba9e9788dbb020d4f4941316e185c641b1680bef516384c03ec9",
+        "scripts/research/quartz_mutation_harness_v9.py": "00705d775b6aa9f88dd23739bacb9fba105846fb2ccea2ae4bb2654a1e6f4908"
+      },
+      "masses": {
+        "B": 102.69786365408604,
+        "Distill": 147.80138199816017,
+        "F": 129.8775524380452,
+        "J": 281.83789398644046,
+        "K": 126.96336704020096,
+        "L": 198.92013182960872,
+        "M": 170.94332377161498,
+        "Q": 138.6399510429613,
+        "R": 110.65219625569587,
+        "S": 105.32632601191689,
+        "T": 109.27761178130947,
+        "Z": 164.45976546246567
+      },
+      "note": "Audit native receipts, learned checkpoints, exact oracle and mutation credit",
+      "prior_sha": "b64e4e37987fa3c269dcb09f13acea42bbb198e520033f926310de9aec346aaa",
+      "stage": "C09"
     }
   ]
 }

@@ -1,0 +1,676 @@
+{
+  "blocks": 22,
+  "counts": {
+    "arena": 2927,
+    "calibration": 2081,
+    "facts": 22541,
+    "holdout": 1895,
+    "independent_fact_replays": 3918,
+    "independent_rule_roots": 950,
+    "neural": 1104,
+    "oracle_teacher_receipts": 60,
+    "parity_pairs": 1474,
+    "test": 828,
+    "train": 1472
+  },
+  "credits": 4,
+  "quality": {
+    "active": [
+      "gomoku7",
+      "gomoku9",
+      "gravity_connect4",
+      "hex5",
+      "tictactoe"
+    ],
+    "active_macro": {
+      "gomoku": -0.06369325670293649,
+      "gravity_connect4": -0.04017837556899352,
+      "hex5": -0.009518392505972568,
+      "tictactoe": -0.07884384532807479
+    },
+    "alias": [
+      "chess",
+      "chess960",
+      "go13_cn",
+      "go13_jp",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "go5_cn",
+      "go9_cn",
+      "go9_jp",
+      "go9_kr",
+      "gomoku15_caro",
+      "gomoku15_free",
+      "gomoku15_omok",
+      "gomoku15_renju",
+      "gomoku15_std",
+      "rapfi15"
+    ],
+    "arena": {
+      "aliases": {
+        "censored": 42,
+        "games": 72,
+        "loss": 15,
+        "plies": 2806,
+        "win": 15
+      },
+      "changed": {
+        "games": 20,
+        "loss": 13,
+        "plies": 121,
+        "win": 7
+      },
+      "complete_pair_scores": {
+        "chess": [
+          0.5
+        ],
+        "chess960": [],
+        "go13_cn": [],
+        "go13_jp": [],
+        "go13_kr": [],
+        "go19_cn": [],
+        "go19_jp": [],
+        "go19_kr": [],
+        "go5_cn": [
+          0.5,
+          0.5
+        ],
+        "go9_cn": [],
+        "go9_jp": [],
+        "go9_kr": [],
+        "gomoku15_caro": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_free": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_omok": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_renju": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_std": [
+          0.5,
+          0.5
+        ],
+        "gomoku7": [
+          0.0,
+          0.5
+        ],
+        "gomoku9": [
+          0.0,
+          0.5
+        ],
+        "gravity_connect4": [
+          0.5,
+          0.5
+        ],
+        "hex5": [
+          1.0,
+          0.0
+        ],
+        "rapfi15": [
+          0.5,
+          0.5
+        ],
+        "tictactoe": [
+          0.0,
+          0.5
+        ]
+      },
+      "per_lane": {
+        "chess": {
+          "censored": 2,
+          "games": 4,
+          "loss": 1,
+          "plies": 172,
+          "win": 1
+        },
+        "chess960": {
+          "censored": 4,
+          "games": 4,
+          "plies": 256
+        },
+        "go13_cn": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go13_jp": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go13_kr": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go19_cn": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go19_jp": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go19_kr": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go5_cn": {
+          "games": 4,
+          "loss": 2,
+          "plies": 58,
+          "win": 2
+        },
+        "go9_cn": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go9_jp": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go9_kr": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "gomoku15_caro": {
+          "games": 4,
+          "loss": 2,
+          "plies": 96,
+          "win": 2
+        },
+        "gomoku15_free": {
+          "games": 4,
+          "loss": 2,
+          "plies": 122,
+          "win": 2
+        },
+        "gomoku15_omok": {
+          "games": 4,
+          "loss": 2,
+          "plies": 70,
+          "win": 2
+        },
+        "gomoku15_renju": {
+          "games": 4,
+          "loss": 2,
+          "plies": 102,
+          "win": 2
+        },
+        "gomoku15_std": {
+          "games": 4,
+          "loss": 2,
+          "plies": 96,
+          "win": 2
+        },
+        "gomoku7": {
+          "games": 4,
+          "loss": 3,
+          "plies": 27,
+          "win": 1
+        },
+        "gomoku9": {
+          "games": 4,
+          "loss": 3,
+          "plies": 19,
+          "win": 1
+        },
+        "gravity_connect4": {
+          "games": 4,
+          "loss": 2,
+          "plies": 24,
+          "win": 2
+        },
+        "hex5": {
+          "games": 4,
+          "loss": 2,
+          "plies": 36,
+          "win": 2
+        },
+        "rapfi15": {
+          "games": 4,
+          "loss": 2,
+          "plies": 106,
+          "win": 2
+        },
+        "tictactoe": {
+          "games": 4,
+          "loss": 3,
+          "plies": 15,
+          "win": 1
+        }
+      },
+      "total": {
+        "censored": 42,
+        "games": 92,
+        "loss": 28,
+        "plies": 2927,
+        "win": 22
+      }
+    },
+    "exact": {
+      "gravity_connect4": {
+        "B": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 10.26228656352032
+        },
+        "Q": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 9.662592285836581
+        }
+      },
+      "hex5": {
+        "B": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 6.202025992795825
+        },
+        "Q": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 5.369745650794357
+        }
+      },
+      "tictactoe": {
+        "B": {
+          "decision_regret": 4,
+          "n": 24,
+          "optimal": 20,
+          "prior_regret": 13.137446150649339
+        },
+        "Q": {
+          "decision_regret": 6,
+          "n": 24,
+          "optimal": 18,
+          "prior_regret": 13.477975866822817
+        }
+      }
+    },
+    "external_finite": {
+      "chess": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "chess960": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go13_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go19_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go5_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go9_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "gomoku15_free": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "gomoku15_renju": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "gomoku15_std": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "hex5": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      }
+    },
+    "inference_parity": 1104,
+    "relative_proxy_gain": {
+      "chess": 0.0,
+      "chess960": 0.0,
+      "go13_cn": 0.0,
+      "go13_jp": 0.0,
+      "go13_kr": 0.0,
+      "go19_cn": 0.0,
+      "go19_jp": 0.0,
+      "go19_kr": 0.0,
+      "go5_cn": 0.0,
+      "go9_cn": 0.0,
+      "go9_jp": 0.0,
+      "go9_kr": 0.0,
+      "gomoku15_caro": 0.0,
+      "gomoku15_free": 0.0,
+      "gomoku15_omok": 0.0,
+      "gomoku15_renju": 0.0,
+      "gomoku15_std": 0.0,
+      "gomoku7": -0.11455844989373348,
+      "gomoku9": -0.012828063512139505,
+      "gravity_connect4": -0.04017837556899352,
+      "hex5": -0.009518392505972568,
+      "rapfi15": 0.0,
+      "tictactoe": -0.07884384532807479
+    }
+  },
+  "routing": {
+    "chess": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "chess960": {
+      "arm": "B",
+      "evals_B": 559,
+      "evals_selected": 559,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go13_cn": {
+      "arm": "B",
+      "evals_B": 813,
+      "evals_selected": 813,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go13_jp": {
+      "arm": "B",
+      "evals_B": 813,
+      "evals_selected": 813,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go13_kr": {
+      "arm": "B",
+      "evals_B": 813,
+      "evals_selected": 813,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go19_cn": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go19_jp": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go19_kr": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go5_cn": {
+      "arm": "B",
+      "evals_B": 806,
+      "evals_selected": 806,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go9_cn": {
+      "arm": "B",
+      "evals_B": 812,
+      "evals_selected": 812,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go9_jp": {
+      "arm": "B",
+      "evals_B": 812,
+      "evals_selected": 812,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go9_kr": {
+      "arm": "B",
+      "evals_B": 812,
+      "evals_selected": 812,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_caro": {
+      "arm": "B",
+      "evals_B": 656,
+      "evals_selected": 656,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_free": {
+      "arm": "B",
+      "evals_B": 524,
+      "evals_selected": 524,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_omok": {
+      "arm": "B",
+      "evals_B": 396,
+      "evals_selected": 396,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_renju": {
+      "arm": "B",
+      "evals_B": 527,
+      "evals_selected": 527,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_std": {
+      "arm": "B",
+      "evals_B": 527,
+      "evals_selected": 527,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku7": {
+      "arm": "B",
+      "evals_B": 203,
+      "evals_selected": 203,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku9": {
+      "arm": "B",
+      "evals_B": 343,
+      "evals_selected": 343,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gravity_connect4": {
+      "arm": "J",
+      "evals_B": 133,
+      "evals_selected": 103,
+      "ratio": 1.1026277061579401,
+      "regret_delta": 0
+    },
+    "hex5": {
+      "arm": "J",
+      "evals_B": 146,
+      "evals_selected": 135,
+      "ratio": 0.785785673934305,
+      "regret_delta": 0
+    },
+    "rapfi15": {
+      "arm": "B",
+      "evals_B": 742,
+      "evals_selected": 742,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "tictactoe": {
+      "arm": "J",
+      "evals_B": 122,
+      "evals_selected": 97,
+      "ratio": 0.8395201880500038,
+      "regret_delta": 0
+    }
+  },
+  "routing_macro": {
+    "chess": 0.0,
+    "go": 0.0,
+    "gomoku": 0.0,
+    "gravity_connect4": -0.09769615488054346,
+    "hex5": 0.24107120320963205,
+    "tictactoe": 0.17492475504671
+  },
+  "scope": "independent serialized memory and fact replay; OpenSpiel rule checker in TTT/Hex/C4; exact external C4 and finite exhaustive TTT/late Hex oracle; no universal game-rule certification. Cost ratios are descriptive actual measured total thread + child CPU/wall; proxy improvement not playing strength. No credit for alias lanes, calibration, censored arena or historical fixtures.",
+  "technical": {
+    "F": {
+      "chess": 0.14388562664107313,
+      "go": 0.08933849928573763,
+      "gomoku": 0.1768951234412102,
+      "gravity_connect4": -0.09626672791485698,
+      "hex5": 0.18161753315565177,
+      "tictactoe": -0.05545977461355065
+    },
+    "J": {
+      "chess": 0.2364575827077927,
+      "go": 0.15344192140104423,
+      "gomoku": 0.17215162544444873,
+      "gravity_connect4": 0.2907609597317625,
+      "hex5": 0.38666112962104504,
+      "tictactoe": 0.24098641791513112
+    }
+  },
+  "technical_macro": {
+    "F": 0.9292894225380289,
+    "J": 0.7813412593359164
+  },
+  "total_generic_receipts": 10307,
+  "weight_after": {
+    "B": 102.69786365408604,
+    "Distill": 147.80138199816017,
+    "F": 129.8775524380452,
+    "J": 281.83789398644046,
+    "K": 126.96336704020096,
+    "L": 198.92013182960872,
+    "M": 170.94332377161498,
+    "Q": 138.6399510429613,
+    "R": 110.65219625569587,
+    "S": 105.32632601191689,
+    "T": 109.27761178130947,
+    "Z": 164.45976546246567
+  },
+  "weight_before": {
+    "B": 102.69786365408604,
+    "Distill": 164.45976546246567,
+    "F": 105.32632601191689,
+    "J": 170.94332377161498,
+    "K": 126.96336704020096,
+    "L": 170.94332377161498,
+    "M": 170.94332377161498,
+    "Q": 138.6399510429613,
+    "R": 110.65219625569587,
+    "S": 105.32632601191689,
+    "T": 109.27761178130947,
+    "Z": 164.45976546246567
+  },
+  "x1": {
+    "counts": {
+      "fresh": 56,
+      "logical": 89,
+      "nn": 654,
+      "receipts": 75
+    },
+    "fixtures": [
+      {
+        "N": 30,
+        "Z": 5,
+        "h": [
+          20,
+          43,
+          2,
+          24,
+          26,
+          11
+        ]
+      },
+      {
+        "N": 65,
+        "Z": 5,
+        "h": [
+          39,
+          23,
+          27,
+          47
+        ]
+      },
+      {
+        "N": 33,
+        "Z": 5,
+        "h": [
+          21,
+          4,
+          1,
+          16,
+          22,
+          19
+        ]
+      }
+    ],
+    "memory": {
+      "Mall": 9,
+      "Mdrop1": 7,
+      "Mdrop2": 6,
+      "Mnonprobe": 7,
+      "Mprobe": 7,
+      "Mreset": 9,
+      "Mretain": 5
+    }
+  }
+}
