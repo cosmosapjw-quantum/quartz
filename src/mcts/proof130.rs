@@ -199,6 +199,7 @@ impl Memory131 {
             ..Self::default()
         }
     }
+    fn ablate137(&mut self, _selection: &str) -> Vec<Certificate131> { Vec::new() }
     fn lookup(&self, k: RuleKey131) -> Option<&Certificate131> {
         if self.symmetric {
             self.aliases.get(&k).and_then(|r| self.certs.get(r))
@@ -815,6 +816,22 @@ impl MctsEngine<Gomoku> {
               "acquisitions":acquisitions133,"paid":paid,"logical":logical});
         }
         result
+    }
+}
+#[cfg(test)]
+mod proof137_memory_tests {
+    use super::*;
+    #[test]
+    fn proof137_authentic_deletion_only() {
+        let mut m=Memory131::new132(false);
+        let a=Certificate131{key:[1,2,17],value:1,ply:2,probe:true};
+        let b=Certificate131{key:[1,6,1u64<<42],value:-1,ply:2,probe:false};
+        assert!(m.insert132(a));assert!(m.insert132(b));
+        assert_eq!(m.ablate137("drop:1:6:1"),vec![b]);
+        assert!(m.lookup(rule_key(a.key)).is_some());
+        assert!(m.lookup(rule_key(b.key)).is_none());
+        assert_eq!(m.ablate137("probe"),vec![a]);
+        assert!(m.certs.is_empty());
     }
 }
 #[cfg(test)]

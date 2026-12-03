@@ -292,6 +292,7 @@ fn score135(variant: &str, at: usize, need: u32) -> f64 {
     let p = TABLE135[cell135(at, need)];
     p[usize::from(variant == "E")] - 0.015 * p[2] - 0.005 * p[3] - 0.005
 }
+fn gate137(_v:&str,_need:u32,_pivot:bool,_goal_cert:bool,_any_cert:bool)->bool { true }
 fn valid_model136(v: &str) -> bool {
     let b = v.as_bytes();
     b.len() == 5
@@ -762,6 +763,15 @@ pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn proof137_conditional_witness_gate() {
+        assert!(gate137("T137",1,true,true,true));
+        assert!(!gate137("T137",2,true,true,true));
+        assert!(!gate137("T137",1,true,false,true));
+        assert!(!gate137("U137",1,false,true,true));
+        assert!(gate137("U137",2,true,false,true));
+        assert!(!gate137("U137",1,true,false,false));
+    }
     #[test]
     fn proof136_intervention_caps_and_model() {
         assert_eq!(cap136("F00", 4, 1), 0);
