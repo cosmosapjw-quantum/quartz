@@ -55613,24 +55613,210 @@
     }
   ],
   "seq140_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "05e1da77a10477cc484d655e9bd83738ad21cb5dfcdb77710c7912f2ec16e4a2": "a74a172cfc501137a540510c9200dada3acfb140576305926c432c7d2c908a1b",
+      "08b98a1420cf517f4c14e7b28ecc2fa7eadc9ca89563bd0d78dbbe39cfb481ea": "3d587a430677b780deb9920f7818d99185a03c96940f0fd63bfa8307c0910288",
+      "20338e962f43ea9a5130e746befb79dcc405f7272f41d2bb494bdac876061699": "f679c86c57228805d4e63de940d227c0a06a68639d1213a564b10a456fc5c037",
+      "953a3486b3c4b31cb44edd169868f9c9b191dacfbb9721d2d0b9b3366a28ba6c": "4a47839db343d0e68daad5a7cc6e70ff3578c51dcee742f642a06178c248c9f6",
+      "a5c68f161f319ab3aef2578782edcd72d7fd1da84e62a683c26753c4abb6c5af": "34a3af6d69200f8c8cca1aa1d728260f2ea2d13c7a74a72387c89fd4779350fd",
+      "b9e870cd0a665d4431c1d5c6ca4019ca317365e985153d590a4951c892b31f0e": "0be77f51f0c5bc73c39c8a14f73cd07ae7d6d0fcfa1d02beb0f976cff8946d15",
+      "c3d3ce3238a888ac41571acc032d66d891685480cccb8bebe832bae4657bb7e3": "baadeb17c6af8ed66712def0d8fd39fefcf89978c1602f3b5708631ebf6fd2e7",
+      "c99dfa3856146bc3e2ffa5d23da579c292bb06d3a73aa9fbb7e2219ec861a753": "5a4de8ac92c81a0a3e2fa00a385268d863a20989d630cf41bf4383485aca5e00",
+      "c9a377156f7b520f0d5e110ab7234afbcd8bf0bc851a6b535a4fd11470b80051": "f7d261ff5b5671424a24785761b83e68be83ae3d391007cfbfac4536a7314b0a"
+    },
+    "events": [
+      {
+        "after": 168.50157126663905,
+        "arm": "E",
+        "before": 129.8775524380452,
+        "blocks": {
+          "chess": 0.26795484769775135,
+          "go": 0.2245845971521382,
+          "gomoku": 0.27573778782197694,
+          "gravity_connect4": 0.05732009009659476,
+          "hex5": 0.2423486897323737,
+          "tictactoe": 0.02553647204650104
+        },
+        "key": "b9e870cd0a665d4431c1d5c6ca4019ca317365e985153d590a4951c892b31f0e",
+        "kind": "matched_descriptive_cost",
+        "log_gain": 0.2603529725112705,
+        "n": 6,
+        "reference": "F",
+        "scale": 0.3,
+        "signal": 0.18224708075788934,
+        "source": "035b544f5111c66bcbce95d234659deebfb470a297f191333b95e4f546fe0c5f"
+      },
+      {
+        "after": 327.96385251794953,
+        "arm": "V",
+        "before": 198.92013182960872,
+        "blocks": {
+          "gomoku": 0.5505041075841669,
+          "gravity_connect4": 0.35611923400500944,
+          "tictactoe": -0.041666666666666664
+        },
+        "key": "05e1da77a10477cc484d655e9bd83738ad21cb5dfcdb77710c7912f2ec16e4a2",
+        "kind": "runtime_reference_proxy",
+        "log_gain": 0.5,
+        "n": 3,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.28831889164083657,
+        "source": "035b544f5111c66bcbce95d234659deebfb470a297f191333b95e4f546fe0c5f"
+      },
+      {
+        "after": 149.15355102492123,
+        "arm": "A25",
+        "before": 147.80138199816017,
+        "blocks": {
+          "gomoku": -0.01161569836226594,
+          "gravity_connect4": 0.011384694434169979,
+          "hex5": -0.010344903282504977,
+          "tictactoe": 0.026968435497900043
+        },
+        "key": "a5c68f161f319ab3aef2578782edcd72d7fd1da84e62a683c26753c4abb6c5af",
+        "kind": "natural_teacher_proxy",
+        "log_gain": 0.009106960159610614,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.004098132071824776,
+        "source": "2621336d16bbd21bf05c6c3585fbd9d5b1dd64780953c85ed6e498aa5127393d"
+      },
+      {
+        "after": 145.7644416217366,
+        "arm": "A50",
+        "before": 147.80138199816017,
+        "blocks": {
+          "gomoku": -0.01698682048774289,
+          "gravity_connect4": -0.0043901186603322526,
+          "hex5": -0.033346594497698265,
+          "tictactoe": 0.029744116938501958
+        },
+        "key": "953a3486b3c4b31cb44edd169868f9c9b191dacfbb9721d2d0b9b3366a28ba6c",
+        "kind": "natural_teacher_proxy",
+        "log_gain": -0.013877453726261917,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.006244854176817863,
+        "source": "2621336d16bbd21bf05c6c3585fbd9d5b1dd64780953c85ed6e498aa5127393d"
+      },
+      {
+        "after": 127.01306960536476,
+        "arm": "A100",
+        "before": 147.80138199816017,
+        "blocks": {
+          "gomoku": -0.0839145940430851,
+          "gravity_connect4": -0.06603312756548221,
+          "hex5": -0.12268134714886858,
+          "tictactoe": -0.00021379272347765363
+        },
+        "key": "c99dfa3856146bc3e2ffa5d23da579c292bb06d3a73aa9fbb7e2219ec861a753",
+        "kind": "natural_teacher_proxy",
+        "log_gain": -0.1515793674893964,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.06821071537022838,
+        "source": "2621336d16bbd21bf05c6c3585fbd9d5b1dd64780953c85ed6e498aa5127393d"
+      },
+      {
+        "after": 153.88080919910638,
+        "arm": "W0",
+        "before": 147.80138199816017,
+        "blocks": {
+          "gomoku": 0.01994528309017608,
+          "gravity_connect4": 0.06571853039650431,
+          "hex5": -0.014105712758944875,
+          "tictactoe": 0.0009980589090791258
+        },
+        "key": "08b98a1420cf517f4c14e7b28ecc2fa7eadc9ca89563bd0d78dbbe39cfb481ea",
+        "kind": "weighted_teacher_proxy",
+        "log_gain": 0.04030897757600813,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.01813903990920366,
+        "source": "2621336d16bbd21bf05c6c3585fbd9d5b1dd64780953c85ed6e498aa5127393d"
+      },
+      {
+        "after": 145.46644565144925,
+        "arm": "W50",
+        "before": 147.80138199816017,
+        "blocks": {
+          "gomoku": -0.011614357471215763,
+          "gravity_connect4": -0.05354813043296282,
+          "hex5": -0.009363931890628327,
+          "tictactoe": 0.04586337640397575
+        },
+        "key": "c3d3ce3238a888ac41571acc032d66d891685480cccb8bebe832bae4657bb7e3",
+        "kind": "weighted_teacher_proxy",
+        "log_gain": -0.015923912994906197,
+        "n": 4,
+        "reference": "W0",
+        "scale": 0.15,
+        "signal": -0.007165760847707789,
+        "source": "2621336d16bbd21bf05c6c3585fbd9d5b1dd64780953c85ed6e498aa5127393d"
+      },
+      {
+        "after": 147.37809009603868,
+        "arm": "G",
+        "before": 147.80138199816017,
+        "blocks": {
+          "chess": 2.090502125966565e-05,
+          "go": -0.00014485078973044724,
+          "gomoku": 0.0014346962344423725,
+          "gravity_connect4": 0.001308372820078207,
+          "hex5": -0.007679633547842184,
+          "tictactoe": -0.0009623584524146205
+        },
+        "key": "c9a377156f7b520f0d5e110ab7234afbcd8bf0bc851a6b535a4fd11470b80051",
+        "kind": "natural_teacher_proxy",
+        "log_gain": -0.0028680327210509554,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.0010038114523678345,
+        "source": "2621336d16bbd21bf05c6c3585fbd9d5b1dd64780953c85ed6e498aa5127393d"
+      },
+      {
+        "after": 148.23630972031157,
+        "arm": "C",
+        "before": 147.80138199816017,
+        "blocks": {
+          "chess": 2.678520136083132e-06,
+          "gomoku": -0.0023410067628880237,
+          "gravity_connect4": 0.00644406105153208,
+          "hex5": 0.0006770678799488803,
+          "tictactoe": 0.0009469404362645757
+        },
+        "key": "20338e962f43ea9a5130e746befb79dcc405f7272f41d2bb494bdac876061699",
+        "kind": "approx_gate_increment",
+        "log_gain": 0.002938328782047998,
+        "n": 5,
+        "reference": "G",
+        "scale": 0.15,
+        "signal": 0.001145948224998719,
+        "source": "2621336d16bbd21bf05c6c3585fbd9d5b1dd64780953c85ed6e498aa5127393d"
+      }
+    ],
     "masses": {
-      "A100": 147.80138199816017,
-      "A25": 147.80138199816017,
-      "A50": 147.80138199816017,
+      "A100": 127.01306960536476,
+      "A25": 149.15355102492123,
+      "A50": 145.7644416217366,
       "B": 102.69786365408604,
-      "C": 147.80138199816017,
-      "E": 129.8775524380452,
+      "C": 148.23630972031157,
+      "E": 168.50157126663905,
       "F": 129.8775524380452,
-      "G": 147.80138199816017,
+      "G": 147.37809009603868,
       "J": 281.83789398644046,
       "K": 126.96336704020096,
       "R": 110.65219625569587,
       "Selected": 147.80138199816017,
-      "V": 198.92013182960872,
-      "W0": 147.80138199816017,
-      "W50": 147.80138199816017,
+      "V": 327.96385251794953,
+      "W0": 153.88080919910638,
+      "W50": 145.46644565144925,
       "Z": 164.45976546246567
     },
     "scope": "typed paired search cost and learning effect; legacy masses preserved; no posterior probabilities"
@@ -56138,6 +56324,35 @@
       "note": "Execute sealed holdout, trained neural games and actual engine references",
       "prior_sha": "5455b1f2e45d4ca3ffe8be49bed620bff89eb72582e08d9c50f9095219ed8ebf",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin140_risk_learning_20261203/AUDIT140.json": "076c0de44a6767431ac0d8c46276ef16bac02e3ce89ee52445b05bfafe5a850f",
+        "docs/research/quartz_origin140_risk_learning_20261203/C09.md": "fb38bb2f3846177a978a58f3fe623c537841d2b2d4d8d514f920d7e8963640d5",
+        "docs/research/quartz_origin140_risk_learning_20261203/audit140.py": "8926e616b7e5061b32f043265d6b3422092f4f5e9a4cfa218615f5cb8b1c20be",
+        "scripts/research/quartz_mutation_harness_v10.py": "68b5273e188fff4b17c163d7716ce04bccd9e57a8d715b1dd578f638c8328e3e"
+      },
+      "masses": {
+        "A100": 127.01306960536476,
+        "A25": 149.15355102492123,
+        "A50": 145.7644416217366,
+        "B": 102.69786365408604,
+        "C": 148.23630972031157,
+        "E": 168.50157126663905,
+        "F": 129.8775524380452,
+        "G": 147.37809009603868,
+        "J": 281.83789398644046,
+        "K": 126.96336704020096,
+        "R": 110.65219625569587,
+        "Selected": 147.80138199816017,
+        "V": 327.96385251794953,
+        "W0": 153.88080919910638,
+        "W50": 145.46644565144925,
+        "Z": 164.45976546246567
+      },
+      "note": "Audit actual stop prefixes, trained weights and independent rule evidence",
+      "prior_sha": "2b8e5089c0131f2d2b4eb0326e394a97e6df2d7a0e500da57e4077c3de5cb096",
+      "stage": "C09"
     }
   ]
 }
