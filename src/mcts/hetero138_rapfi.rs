@@ -137,9 +137,9 @@ impl Bridge {
     }
     fn eval(&mut self, s: &Gomoku15) -> Result<Output, String> {
         let board: String = s
-            .board_as_12()
+            .board_state_record()
             .iter()
-            .map(|v| (b'0' + *v) as char)
+            .map(|v| (b'0' + u8::try_from(*v).expect("board encoding")) as char)
             .collect();
         self.seq += 1;
         let id = self.seq;
