@@ -44801,7 +44801,8 @@
     "evidence_ids": [
       "R01_scope",
       "R02_evidence",
-      "R03_evidence"
+      "R03_evidence",
+      "R04_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44841,6 +44842,19 @@
       },
       {
         "evidence": "R03_evidence",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R04_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -44902,6 +44916,24 @@
       "note": "Correct the stochastic referent",
       "prior_sha": "8ef0d95e732243cb8445b2da161eab28c48623d1758d4fa36f43e8da7a5f960e",
       "stage": "R03"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Mutation of preserved mechanisms",
+      "prior_sha": "4b6022eb8aa9328ff9327fb6aa12dd94df975bb24efad08624517f73fbb2590f",
+      "stage": "R04"
     }
   ]
 }
