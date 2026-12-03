@@ -44018,7 +44018,8 @@
       "R09_evidence",
       "R10_evidence",
       "C01_contract",
-      "C02_contract"
+      "C02_contract",
+      "C03_contract"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44175,6 +44176,19 @@
       },
       {
         "evidence": "C02_contract",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C03_contract",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44434,6 +44448,33 @@
       "note": "Map native source boundaries",
       "prior_sha": "e79b6d7d738a1c1e9a4bd7d5fb5daf46bc6dd072306010e72c3a9ddf4637275a",
       "stage": "C02"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Freeze exact-only transport and scheduler",
+      "prior_sha": "8cb2fcf4cc49bdeb64e1af502b27bd67a9a1c5c3873c11691c2c38ae6f9183a6",
+      "stage": "C03"
     }
   ]
 }
