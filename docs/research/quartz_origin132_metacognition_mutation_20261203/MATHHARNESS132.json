@@ -44803,7 +44803,8 @@
       "R02_evidence",
       "R03_evidence",
       "R04_evidence",
-      "R05_evidence"
+      "R05_evidence",
+      "R06_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44869,6 +44870,19 @@
       },
       {
         "evidence": "R05_evidence",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R06_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -44967,6 +44981,26 @@
       "note": "Derive conditional two-step value and relevance",
       "prior_sha": "c03119ff6e3ea270db548b63f3217f0e50a2812f827f5ec03a76f5854121fc1e",
       "stage": "R05"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Discriminate projection and proof memory assumptions",
+      "prior_sha": "6316e3cafd5d5180f912764b87578eab6a27a3b61c8fac6783fd28d771f619c8",
+      "stage": "R06"
     }
   ]
 }
