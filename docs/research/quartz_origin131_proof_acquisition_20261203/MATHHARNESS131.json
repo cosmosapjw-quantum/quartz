@@ -44015,7 +44015,8 @@
       "R06_evidence",
       "R07_evidence",
       "R08_evidence",
-      "R09_evidence"
+      "R09_evidence",
+      "R10_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44133,6 +44134,19 @@
       },
       {
         "evidence": "R09_evidence",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R10_evidence",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44317,6 +44331,30 @@
       "note": "Computational interface",
       "prior_sha": "4fdc47912958aeac4483731f1f96566970bc91ff1d4682963c8a9914779e9048",
       "stage": "R09"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Freeze handoff and drift",
+      "prior_sha": "8e8594a861e9ee3dd78c37376a2c7b263c685e4757e5def26250cb73a1fb562a",
+      "stage": "R10"
     }
   ]
 }
