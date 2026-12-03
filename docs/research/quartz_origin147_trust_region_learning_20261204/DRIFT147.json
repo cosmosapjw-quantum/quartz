@@ -1,0 +1,54 @@
+{
+  "anchors": {
+    "15f3a198:docs/CONTROLLER_NOTES.md": "ba08e663510819341ffb2556d586db2f9fc592e0",
+    "15f3a198:docs/QUARTZ_THEORY.md": "78de060129578a72afb931ff6feb0e96a6dac8e3",
+    "3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md": "e830d4bba0ea3b90d0405bb25d742e5ab7a9e62a",
+    "7241ad0c:docs/THESIS.md": "dbb91db955d6cbc21683d27cf415f0245cf9f02d",
+    "af2f4c19:docs/research/quartz_p2_native_20261201/evidence/heldout/VERDICT.json": "b516def593b94dee4e1980487d9155235f2b38af"
+  },
+  "base": "c89dc973413c83d4b68f8758242cf762641a8646",
+  "findings": [
+    "146 LX/OX end-to-end macro .665975 and export CPU .22189; actual same trace/records. G rejected1424/1920 and W1344/1920, all23 B. X/E local MSE .627366->.343000 but main270 exact states 261W9L0D. Balanced TTT E .5264 vs X .5332, coverage important. A/AH small switching change, proxy violations. Preserve original root controller, P1 decision loss per real cost, P3 emergent signatures, P4 measured costs; historical C3LI only scoped P2.",
+    "147 TL validates raw policy at authentic evaluator boundary, no full rule replay of unselected receipts; exact proof still typed path and selected replay. T/R finite primary descent budget; D root-only same line search. Soft S and distinct matched Adam BA/XA. All23 native and real Rapfi, external compatibility, fresh holdout. AC context policy fit before test on actual paired computation; no V refit; no new A1."
+  ],
+  "historical_p2": {
+    "complete_sample": true,
+    "cost_success": true,
+    "games": 600,
+    "noninferior_at_0_05": true,
+    "openings": 300,
+    "quality_success": true,
+    "ratio_ec": 0.48427984347297204,
+    "ratio_ec_ci95": [
+      0.4655034292447508,
+      0.5027501199481119
+    ],
+    "ratio_ec_ub95_one_sided": 0.4999108108009442,
+    "score_x": 0.5533333333333333,
+    "score_x_ci95": [
+      0.5216666666666666,
+      0.5833333333333334
+    ],
+    "score_x_lb95_one_sided": 0.5266666666666666,
+    "verdict": "P2 achieved on held-out openings (EXIT1)",
+    "x": "C3LI@64",
+    "x_manifest": [
+      "7cfc5ae4a527bfc0"
+    ],
+    "x_wld": {
+      "loss": 268,
+      "win": 332
+    },
+    "y": "A1@64",
+    "y_manifest": [
+      "d7963b7859d8d84a"
+    ]
+  },
+  "prior": {
+    "AUDIT146.json": "4211955a7d28e24d738d6ab32f157d5c50cb377dbebc9621f9b3b97747643c82",
+    "DRIFT146.json": "34d88d72c2c86f180d3284942f4104ad3b8aea299bbc9cbd09fdf8eeb9469ffc",
+    "MATHHARNESS146.json": "292e2eb624b24628ccd4ecec8bb1b440542dfad8af152d8fee8afd4b9d80e964",
+    "NEXT146.md": "0aa903a3a6e8fcc6d2c790c5c58bb7c84d95cf92eac66656340b465b831f8606",
+    "REPORT146.json": "cfa9a88a64ddd370b8acbf72f8e35f8bd7c6f7e723a95e15b03281cb50c41281"
+  }
+}
