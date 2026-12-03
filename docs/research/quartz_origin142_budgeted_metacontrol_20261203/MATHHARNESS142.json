@@ -57221,23 +57221,169 @@
     }
   ],
   "seq142_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "33b931f96b7b067c9a6e50cecb390a5a952e2df8ff8910892673d14b9343395f": "8200dcdd92ba2fb53fed9d1d7019ab7907f26699728523e8b16fe55a39f42d58",
+      "52dd4f8a2b72482d152cd8c86c28d66b19a19efeb443785fe663f1b26ee40304": "7a4b87a954d8d65bd19d2b2c2ffe20e0efadd3bd6ce048a9be326ffb45c7eeaa",
+      "6671b80496600439d0266e1e46d111ff37d677dc7f812e1c2b47034bf3fdfcbb": "e1722b25d127a95e3a299cc781e35e1656b780dca7740d65a5ac53c8b095fde2",
+      "76f430f3caf9b7e9dad4fad26e57731a83e9e7d9677ba7023e90ae2a9f934ecc": "14927bbd399d97cff326dd31f3474236b2bb814271349f4a1cac5eba2a59920f",
+      "8632cc723ad809bb11ce5c45605f1f5cce5ffef398765a85c7a3b8ac69ccc306": "28b142176532d1b649bf55d8332dfdd46769d52e0f48b7e0fae46bbdfb7963ba",
+      "9377d28f2fb39da6e1ac7376c791ad6678a590f27ba53034155556d5b2d5cb5c": "e04aa7c7f4af2fdeac3eb80f8a32bac358501adcc8802bbce48c0d883f19c494",
+      "cf22acd6fa65d5d2ed4efb7e7ce738aabbabc8107aa529779294cb6a3f0c22b6": "446c7683bb3542a2129bbf42a20e8974e839d49995668b19ddddc81e989952cb"
+    },
+    "events": [
+      {
+        "after": 247.1068990735846,
+        "arm": "H",
+        "before": 262.6867579272078,
+        "blocks": {
+          "chess": -0.019644183117781336,
+          "go": -0.04744291904934722,
+          "gomoku": -0.06302080880589205,
+          "gravity_connect4": 0.06418059312779854,
+          "hex5": -0.09455985810120261,
+          "tictactoe": 0.03209054031604591
+        },
+        "key": "cf22acd6fa65d5d2ed4efb7e7ce738aabbabc8107aa529779294cb6a3f0c22b6",
+        "kind": "matched_packed_cost",
+        "log_gain": -0.06114125506208512,
+        "n": 6,
+        "reference": "N",
+        "scale": 0.15,
+        "signal": -0.021399439271729794,
+        "source": "dbdccfb42b85b3cf417c70909f61f9ff076cfe6e19707ba3331d3a7405350d1b"
+      },
+      {
+        "after": 388.8639652322403,
+        "arm": "V",
+        "before": 641.1282908871897,
+        "blocks": {
+          "gomoku": -0.9939592230319977,
+          "gravity_connect4": -0.18125,
+          "tictactoe": 0.07875266234304647
+        },
+        "key": "52dd4f8a2b72482d152cd8c86c28d66b19a19efeb443785fe663f1b26ee40304",
+        "kind": "frozen_native_stop",
+        "log_gain": -0.5,
+        "n": 3,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.3654855202296504,
+        "source": "dbdccfb42b85b3cf417c70909f61f9ff076cfe6e19707ba3331d3a7405350d1b"
+      },
+      {
+        "after": 329.2681181556391,
+        "arm": "A4",
+        "before": 327.96385251794953,
+        "blocks": {
+          "chess": 0.002929687538805107,
+          "go": 0.012480670103092784,
+          "gomoku": -0.0008015409737852391,
+          "gravity_connect4": 0.000687757909215956,
+          "hex5": -0.005756915983606558,
+          "tictactoe": -0.0012048192771084338
+        },
+        "key": "8632cc723ad809bb11ce5c45605f1f5cce5ffef398765a85c7a3b8ac69ccc306",
+        "kind": "block_value_proxy",
+        "log_gain": 0.0039689711031493415,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.0013891398861022694,
+        "source": "dbdccfb42b85b3cf417c70909f61f9ff076cfe6e19707ba3331d3a7405350d1b"
+      },
+      {
+        "after": 124.93807159849123,
+        "arm": "A25",
+        "before": 146.11812403656154,
+        "blocks": {
+          "chess": -0.00018031136332279546,
+          "go": -0.11295404513906655,
+          "gomoku": -0.19724414977050975,
+          "gravity_connect4": -0.008384748708170376,
+          "hex5": 0.0037597306395791103,
+          "tictactoe": -0.013850545272372897
+        },
+        "key": "6671b80496600439d0266e1e46d111ff37d677dc7f812e1c2b47034bf3fdfcbb",
+        "kind": "equal_debit_teacher",
+        "log_gain": -0.15659717600660156,
+        "n": 6,
+        "reference": "K",
+        "scale": 0.15,
+        "signal": -0.054809011602310546,
+        "source": "78eda82835e623128a0e01ac28c6bf774219a3f4838a866ec6aa699b8442e471"
+      },
+      {
+        "after": 128.0587585578461,
+        "arm": "D",
+        "before": 148.6290836930965,
+        "blocks": {
+          "chess": -0.00018031136332279546,
+          "go": -0.11295404513906655,
+          "gomoku": -0.19662320303303307,
+          "gravity_connect4": -0.002824519694393542,
+          "hex5": 0.0021850534363953393,
+          "tictactoe": -0.002428678938515351
+        },
+        "key": "76f430f3caf9b7e9dad4fad26e57731a83e9e7d9677ba7023e90ae2a9f934ecc",
+        "kind": "equal_debit_teacher",
+        "log_gain": -0.1489646213009219,
+        "n": 6,
+        "reference": "K",
+        "scale": 0.15,
+        "signal": -0.052137617455322666,
+        "source": "78eda82835e623128a0e01ac28c6bf774219a3f4838a866ec6aa699b8442e471"
+      },
+      {
+        "after": 132.89991401600798,
+        "arm": "W0",
+        "before": 134.48273597070198,
+        "blocks": {
+          "gomoku": 0.004396452505573134,
+          "gravity_connect4": -0.035276134445532015,
+          "hex5": -0.007211879253795954,
+          "tictactoe": 0.016780434244320876
+        },
+        "key": "33b931f96b7b067c9a6e50cecb390a5a952e2df8ff8910892673d14b9343395f",
+        "kind": "weighted_cheap_teacher",
+        "log_gain": -0.011839514971907755,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.0053277817373584896,
+        "source": "78eda82835e623128a0e01ac28c6bf774219a3f4838a866ec6aa699b8442e471"
+      },
+      {
+        "after": 242.23813821741567,
+        "arm": "C3LI",
+        "before": 164.45976546246567,
+        "blocks": {
+          "gomoku7": 0.5227946969720252
+        },
+        "key": "9377d28f2fb39da6e1ac7376c791ad6678a590f27ba53034155556d5b2d5cb5c",
+        "kind": "historical_anchor_pilot",
+        "log_gain": 0.387255331090389,
+        "n": 1,
+        "reference": "A1",
+        "scale": 0.15,
+        "signal": 0.5227946969720252,
+        "source": "daa7f6bd5968b76e316f85c6d058b5d42e997b0fef5e30f7eeb7a77a9f07a304"
+      }
+    ],
     "masses": {
-      "A25": 146.11812403656154,
-      "A4": 327.96385251794953,
+      "A25": 124.93807159849123,
+      "A4": 329.2681181556391,
       "B": 102.69786365408604,
-      "C3LI": 164.45976546246567,
-      "D": 148.6290836930965,
+      "C3LI": 242.23813821741567,
+      "D": 128.0587585578461,
       "DP": 148.72960345797873,
       "DV": 149.51993872533626,
-      "H": 262.6867579272078,
+      "H": 247.1068990735846,
       "K": 102.69786365408604,
       "N": 262.6867579272078,
       "Selected": 147.80138199816017,
-      "V": 641.1282908871897,
+      "V": 388.8639652322403,
       "VC": 641.1282908871897,
-      "W0": 134.48273597070198
+      "W0": 132.89991401600798
     },
     "scope": "signed typed current matched evidence only; past P2 separate"
   },
@@ -57718,6 +57864,36 @@
       "note": "Execute actual NN7 paired games, equal-debit tests and cross-game arenas",
       "prior_sha": "86d23c3e1ec4238c9f31163036762cf6c11ccd38e2c762dd3aa6562acd07f13c",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin142_budgeted_metacontrol_20261203/AUDIT142.json": "0e5b87c6f9aafeef7020534efc9f805c99adfa01f07f661913636d88dc30cb00",
+        "docs/research/quartz_origin142_budgeted_metacontrol_20261203/C09.md": "58f7734674fd247825d772b62da56ed87266a405ce0c55f323d7b35bae47eba2",
+        "docs/research/quartz_origin142_budgeted_metacontrol_20261203/a1audit142.py": "080562af01d58482e3968623bed72e6c1beca6750a561d6c0b5d7a1dbbb621bd",
+        "docs/research/quartz_origin142_budgeted_metacontrol_20261203/audit142.py": "77288bc36f0d6eb4f924098831696bdcdb48c9825c28645e56a9b97193ede9e7",
+        "docs/research/quartz_origin142_budgeted_metacontrol_20261203/learning_audit142.py": "4fe60133aa9cbc52a5c7150f4890976fc969c213970dc8e1c4d53cd2e65c28f0",
+        "docs/research/quartz_origin142_budgeted_metacontrol_20261203/search_audit142.py": "196092cd2974ea490710001fb2cb8a88172cf9fcf41595a62a4311d6c8c5b437",
+        "scripts/research/quartz_mutation_harness_v12.py": "af237091e54791449fbfbc255ea358466c126087a644d31fdab31745b9144e51"
+      },
+      "masses": {
+        "A25": 124.93807159849123,
+        "A4": 329.2681181556391,
+        "B": 102.69786365408604,
+        "C3LI": 242.23813821741567,
+        "D": 128.0587585578461,
+        "DP": 148.72960345797873,
+        "DV": 149.51993872533626,
+        "H": 247.1068990735846,
+        "K": 102.69786365408604,
+        "N": 262.6867579272078,
+        "Selected": 147.80138199816017,
+        "V": 388.8639652322403,
+        "VC": 641.1282908871897,
+        "W0": 132.89991401600798
+      },
+      "note": "Audit actual A1 games, block allocation, packed frontier and equal-debit training",
+      "prior_sha": "932396760d260a1134780dde2d85ac87d9f18829cddff99db4f42f511b49a5d0",
+      "stage": "C09"
     }
   ]
 }
