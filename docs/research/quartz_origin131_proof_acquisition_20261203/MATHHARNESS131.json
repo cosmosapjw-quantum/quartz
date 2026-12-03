@@ -44010,7 +44010,8 @@
       "R01_scope",
       "R02_evidence",
       "R03_evidence",
-      "R04_evidence"
+      "R04_evidence",
+      "R05_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44063,6 +44064,19 @@
       },
       {
         "evidence": "R04_evidence",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R05_evidence",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44142,6 +44156,25 @@
       "note": "Mutate competing computation selectors",
       "prior_sha": "24d329c9baf4d6263bb3e026ab771163512e66248625020d010a670bf2f512d7",
       "stage": "R04"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Derive proof transport and decision acquisition",
+      "prior_sha": "654da699b92c8a36b4cc08622d95509dbdb82b0728f403d5ad9eb5d0587e53fd",
+      "stage": "R05"
     }
   ]
 }
