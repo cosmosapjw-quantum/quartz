@@ -869,6 +869,7 @@ fn benchmark() {
 
 fn main() {
     let args:Vec<String>=std::env::args().collect();
+    if args.get(1).is_some_and(|a|a=="--hetero139"){mcts::hetero139::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero138"){mcts::hetero138::cli(&args[2..]);return;}
     if gomocup_brain::should_run_gomocup_mode(std::env::args()) {
         gomocup_brain::serve();
