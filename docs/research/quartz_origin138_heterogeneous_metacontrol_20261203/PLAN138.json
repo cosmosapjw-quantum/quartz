@@ -1,0 +1,64 @@
+{
+  "arena_plies": 12,
+  "arena_seeds": [
+    138300,
+    138301
+  ],
+  "arms": [
+    "B",
+    "S",
+    "P",
+    "T",
+    "R",
+    "M"
+  ],
+  "calibration_seeds": [
+    138100,
+    138101,
+    138102,
+    138103
+  ],
+  "evaluator": "seeded_short_rollout_depth6; Rapfi separate freestyle15 NNUE",
+  "holdout_seeds": [
+    138200,
+    138201,
+    138202,
+    138203,
+    138204,
+    138205
+  ],
+  "lanes": [
+    "tictactoe",
+    "gomoku7",
+    "gomoku9",
+    "gomoku15_free",
+    "gomoku15_std",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_caro",
+    "chess",
+    "chess960",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "gravity_connect4",
+    "rapfi15"
+  ],
+  "model": "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exit/exit1.pt",
+  "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+  "observed_cap": 192,
+  "observed_depth": 3,
+  "probe_cap": 96,
+  "proof_depth": 3,
+  "scope": "bounded same-evaluator per-lane actual native MCTS; fixed controlled two-own-move prefixes, capped actual games; TTT and gravity C4 exact labels where available, no other game-theoretic WDL inferred. Independent families are generated history seeds within a game/rule/evaluator, exact same histories per arms; game-family balanced. Common immediate terminal guard charged in all arms. B budget is visits (evaluator count observed), not original A1 NN cap; no promotion.",
+  "slots": [
+    4,
+    12
+  ]
+}
