@@ -44021,7 +44021,8 @@
       "C02_contract",
       "C03_contract",
       "C04_contract",
-      "C05_native_unit"
+      "C05_native_unit",
+      "C06_dev:35abd44bf8cd48f65dcc2fa90a7514aa138b30cde4966268f2607fc65f884a5e"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44218,6 +44219,19 @@
       {
         "evidence": "C05_native_unit",
         "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C06_dev:35abd44bf8cd48f65dcc2fa90a7514aa138b30cde4966268f2607fc65f884a5e",
+        "families": 4,
         "prior": {
           "H": 88.3413621077543,
           "M": 101.62236041828228,
@@ -44560,6 +44574,36 @@
       "note": "Implement typed proof memory and decision-directed native probes",
       "prior_sha": "1c553d834567c8aaab93f8c897b235eafd961bfa59ae0676002041aa3a95071a",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_unit",
+        "C06_dev:35abd44bf8cd48f65dcc2fa90a7514aa138b30cde4966268f2607fc65f884a5e"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Validate native proof and memory receipts in development",
+      "prior_sha": "aaacde825fde2124494a1cd1ffb4515142acc5d55e0fc9ccc3fd78ec1faf6a60",
+      "stage": "C06"
     }
   ]
 }

@@ -151,8 +151,8 @@ def verify(h,z,arm,budget,memory):
   path=s["path"];assert path and len(set(h+path))==len(h+path) and list(key(h+path))==s["leaf_key"]
   if mode!=3:
    bounds=g.bounds()
-   for i,m in enumerate(path):
-    k=key(h+path[:i]);c=key(h+path[:i+1]);assert g.graph[k][m]==c
+   for i,mv in enumerate(path):
+    k=key(h+path[:i]);c=key(h+path[:i+1]);assert g.graph[k][mv]==c
     a=neg(bounds.get(c,UNKNOWN));assert a[0]!=a[1] and a[1]>=bounds[k][0]
    assert s["nn"]==1
   v=tag(h+path)
