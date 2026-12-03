@@ -44806,7 +44806,8 @@
       "R05_evidence",
       "R06_evidence",
       "R07_evidence",
-      "R08_evidence"
+      "R08_evidence",
+      "R09_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44911,6 +44912,19 @@
       },
       {
         "evidence": "R08_evidence",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R09_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -45072,6 +45086,29 @@
       "note": "Select finite model and constrained mutations",
       "prior_sha": "b1630108f5cb4d3117fd71f3fc3581dac8545f110835743821d3c1f6be0a60e7",
       "stage": "R08"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Connect equations to native algorithm",
+      "prior_sha": "7543adf48e9560d5d08b8adae1ae1d45eac150b5bba974a21a2ddb82dac1108b",
+      "stage": "R09"
     }
   ]
 }
