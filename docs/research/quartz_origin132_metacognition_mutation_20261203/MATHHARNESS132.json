@@ -44807,7 +44807,8 @@
       "R06_evidence",
       "R07_evidence",
       "R08_evidence",
-      "R09_evidence"
+      "R09_evidence",
+      "R10_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44925,6 +44926,19 @@
       },
       {
         "evidence": "R09_evidence",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R10_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -45109,6 +45123,30 @@
       "note": "Connect equations to native algorithm",
       "prior_sha": "7543adf48e9560d5d08b8adae1ae1d45eac150b5bba974a21a2ddb82dac1108b",
       "stage": "R09"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Close theory with implementation contract",
+      "prior_sha": "d768b841020785fe0272b36ac62acb386e700d81f87280caa3b719cd8828c563",
+      "stage": "R10"
     }
   ]
 }
