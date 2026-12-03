@@ -40,11 +40,16 @@ struct Entry {
 #[derive(Clone, Default)]
 pub(crate) struct Controller {
     nodes: HashMap<Key, Entry>,
+    index134: Option<super::proof111::ProofIndex134>,
+    need_cache134: Option<std::cell::RefCell<HashMap<(Key, i8), u32>>>,
     updates: u64,
     scans: u64,
     pub(crate) omitted: u64,
 }
 impl Controller {
+    fn new134(w: bool, h: bool) -> Self {
+        Self { index134: w.then(Default::default), need_cache134: h.then(Default::default), ..Self::default() }
+    }
     pub(crate) fn bound(&self, k: Key) -> Bounds {
         self.nodes
             .get(&k)

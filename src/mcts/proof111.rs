@@ -693,6 +693,7 @@ impl Node119 {
 // branch trees; a cached UNKNOWN is a value, not a missing key.
 pub(crate) type Memo121 =
     std::rc::Rc<std::cell::RefCell<std::collections::HashMap<(u64, u64), Option<i8>>>>;
+pub(crate) type ProofIndex134 = std::rc::Rc<std::collections::HashMap<(u64, u64), (Option<i8>, u8)>>;
 pub(crate) struct Frontier119 {
     nodes: Vec<Node119>,
     pub work: LocalProofWork117,

@@ -346,6 +346,36 @@ pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) ->
 mod tests {
     use super::*;
     #[test]
+    fn proof134_index_materialization_and_refinement() {
+        let mut c = Controller::new134(true, true);
+        let root = [0, 0, 0];
+        let child = [1, 0, 1u64 << 42];
+        c.register(root, vec![(child, None)]);
+        assert_eq!(c.index134.as_ref().unwrap().get(&ordered(child)), Some(&(None, 1)));
+        c.refine132(child, Bounds(-1, -1));
+        assert_eq!(c.index134.as_ref().unwrap().get(&ordered(child)), Some(&(Some(-1), 3)));
+    }
+    #[test]
+    fn proof134_topology_and_shared_ancestor_invalidate() {
+        let [r, a, b, c, d] = [0, 1, 2, 3, 4].map(|i| [(1u64 << i) - 1, 0, 0]);
+        let mut x = Controller::new134(false, true);
+        x.register(r, vec![(a, None), (b, None)]);
+        {
+            let mut cache = x.need_cache134.as_ref().unwrap().borrow_mut();
+            assert_eq!(x.need133(r, 1, &mut cache), 1);
+        }
+        x.register(a, vec![(c, None), (d, None)]);
+        assert!(!x.need_cache134.as_ref().unwrap().borrow().contains_key(&(r, 1)));
+        x.register(b, vec![(c, None)]);
+        {
+            let mut cache = x.need_cache134.as_ref().unwrap().borrow_mut();
+            assert_eq!(x.need133(r, 1, &mut cache), 1);
+        }
+        x.refine132(c, Bounds(1, 1));
+        let mut cache = x.need_cache134.as_ref().unwrap().borrow_mut();
+        assert_eq!(x.need133(r, 1, &mut cache), x.need133(r, 1, &mut HashMap::new()));
+    }
+    #[test]
     fn proof133_prune_orbit_memory() {
         let k = [7, (1 << 7) | (1 << 14) | (1 << 20), 0];
         let c = Certificate131 {
