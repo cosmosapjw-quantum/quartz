@@ -44009,7 +44009,8 @@
     "evidence_ids": [
       "R01_scope",
       "R02_evidence",
-      "R03_evidence"
+      "R03_evidence",
+      "R04_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44049,6 +44050,19 @@
       },
       {
         "evidence": "R03_evidence",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R04_evidence",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44110,6 +44124,24 @@
       "note": "Separate rule and evaluator carriers",
       "prior_sha": "20c14082db187640c9344d15c00d81a516ded836fff113f3c7bc1e26104f6264",
       "stage": "R03"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Mutate competing computation selectors",
+      "prior_sha": "24d329c9baf4d6263bb3e026ab771163512e66248625020d010a670bf2f512d7",
+      "stage": "R04"
     }
   ]
 }
