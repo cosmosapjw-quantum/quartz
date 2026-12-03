@@ -20213,6 +20213,27 @@
         "prior_sha": "43f1fe21770de4e6450db765f86b30eabb2fc09bc4e34f01f3198d28e72ae49b",
         "proposal_key": "seq133_proposal",
         "stage": "C05"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/C06.md": "0085c2c6cd2d9e3d39c408821a6e20108dd0f1eb9c800b81d26f6f653a696f2e",
+          "docs/research/quartz_origin133_graph_obligation_20261203/SUMMARY_DEV133.json": "7dec212275416be0961adce0d98bd4d712783959646e44818f782194e1fae4e5"
+        },
+        "id": "06e0b1b1977eeebe8c97573d85a1279e0677da8f8b817598d718add2d666c908",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Verify native graph proof and memory development runs",
+        "prior_sha": "09f797b5ee1ef19353ddf921c5ac1e2a2b4e5eb4546a32b9610488011b728d4a",
+        "proposal_key": "seq133_proposal",
+        "stage": "C06"
       }
     ],
     "version": 2
@@ -20358,6 +20379,84 @@
         "role": "verification",
         "semantic_id": "e7d8586340ba44c34edcd2af5e36679f281e54f80544c483f77edb639b361b1e",
         "source": "646b1c536ff527706e681fcde98a32fcf68aaf2e14bcd3e0a1e3358b6e83d720",
+        "updates": {}
+      },
+      {
+        "diagnostic": {
+          "C__P": {
+            "cpu_ratio": 1.0601442719627014,
+            "games": 8,
+            "physical_ratio": 1.0,
+            "score": 0.5
+          },
+          "L__G": {
+            "cpu_ratio": 0.9276714797717642,
+            "games": 8,
+            "physical_ratio": 0.9873417721518988,
+            "score": 0.5
+          },
+          "L__P": {
+            "cpu_ratio": 1.021888841882303,
+            "games": 8,
+            "physical_ratio": 0.9873417721518988,
+            "score": 0.5
+          },
+          "L__W": {
+            "cpu_ratio": 1.0047229203765442,
+            "games": 8,
+            "physical_ratio": 0.9873417721518988,
+            "score": 0.5
+          },
+          "P__M": {
+            "cpu_ratio": 1.033591348141282,
+            "games": 8,
+            "physical_ratio": 1.0,
+            "score": 0.5
+          },
+          "W__C": {
+            "cpu_ratio": 0.9649602286953958,
+            "games": 8,
+            "physical_ratio": 1.0,
+            "score": 0.5
+          },
+          "Z__S": {
+            "cpu_ratio": 1.0193991226938686,
+            "games": 8,
+            "physical_ratio": 1.0,
+            "score": 0.5
+          }
+        },
+        "posterior_proposal": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "regime": {
+          "game": "gomoku7",
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "nn_cap": 33,
+          "policy_epoch": 133,
+          "proof_cap": 16,
+          "rules": "free_k4"
+        },
+        "role": "dev",
+        "semantic_id": "8ee1d6203788ce020e05694c78ef1c4afe2751866e6c07fe92aa39e3e5f9b2e4",
+        "source": "7dec212275416be0961adce0d98bd4d712783959646e44818f782194e1fae4e5",
         "updates": {}
       }
     ],
@@ -47541,7 +47640,8 @@
       "C02_contract",
       "C03_contract",
       "C04_contract",
-      "C05_native_harness"
+      "C05_native_harness",
+      "C06_dev"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47781,6 +47881,22 @@
       },
       {
         "evidence": "C05_native_harness",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C06_dev",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -48172,6 +48288,39 @@
       "note": "Implement graph-aware proof and cap-normalized mutation harness",
       "prior_sha": "43f1fe21770de4e6450db765f86b30eabb2fc09bc4e34f01f3198d28e72ae49b",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_harness",
+        "C06_dev"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Verify native graph proof and memory development runs",
+      "prior_sha": "09f797b5ee1ef19353ddf921c5ac1e2a2b4e5eb4546a32b9610488011b728d4a",
+      "stage": "C06"
     }
   ]
 }
