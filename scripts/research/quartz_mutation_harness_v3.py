@@ -66,17 +66,21 @@ def next_mutations(w,arena,shadow,timing):
  out=[]
  def add(name,parent,priority,reason,recipe,control):
   out.append(dict(name=name,parent=parent,priority=priority,reason=reason,recipe=recipe,comparator=control,status="PROPOSED_NOT_EXECUTED"))
+ c,b,l=(shadow["totals"][k] for k in ("C","W","L"))
+ # Repair priority is distinct from an empirical mass update. The fixed
+ # multiplier is a design choice, not an estimated speedup or probability.
  if arena["P__M"]["physical_ratio"]==1.0:
-  add("P134","P",m["P"],"exact memory pruning can preserve search","amortize pruning using per-cell inverted index or incremental suffix; capacity stress separately","M131/P133")
- if shadow.get("seed_hits",0)>0:
-  add("W134","W",m["W"],"actual graph-known classifier observations reused","memo seed lazy lookup by ordered masks, avoid eager scan; count classification separately","C133/W133")
- if shadow.get("pivot_count",0)==0:
-  add("L134","L",m["L"]*.6,"one-leaf pivotal support absent on sampled prefixes","two-frontier joint certificate headroom; use bounded proof-set union of leaf identities not path sums","W133/L133")
- else:
-  add("L134","L",m["L"],"graph-directed pivot observed","compare selective leaf descent conditioned on actual retained proof outcomes and debit, with no-buy comparator","W133/L133")
+  add("P134","P",m["P"],"exact memory pruning preserved sampled search","amortize pruning using an inverted cell index; capacity stress separately","M131/P133")
+ if shadow["seed_hits"]>0:
+  overhead=b["probe_ns"]>c["probe_ns"] and b["paid"]<c["paid"]
+  add("W134","W",m["W"]*(1.15 if overhead else 1.),"graph reuse reduced fresh calls; eager seed increased probe wall cost" if overhead else "graph-known observations reused","lazy lookup by ordered masks, exact/miss/unknown separation, count all build and query work","C133/W133")
+ if sum(x["planner_ns"] for x in (c,b,l))>sum(x["probe_ns"] for x in (c,b,l)):
+  add("H134","W",m["W"]*1.10,"planning wall cost exceeds probe cost in the paired shadow panel","incremental min/sum obligation table updated along reverse parent cone, preserve exact same selection and compare wall/CPU","W133")
+ better=l["regret_gain"]>b["regret_gain"] and l["paid"]<=b["paid"]
+ add("L134","L",m["L"]*(1. if better else .6),"leaf descent improves paired robust reduction at no extra fresh calls" if better else "width potential does not establish useful decision gain; leaf descent did not beat warm root on joint regret/debit","select descent only after actual incremental gain evidence; consider two-frontier shared obligation union; no-buy control","W133/L133")
  if shadow.get("cost_model",{}).get("skill",False):
-  add("K134","W",m["W"]*.9,"heldout cost regression beats constant mean","profile CPU clock and admission on actual net continuation value","no-buy/W133")
+  add("K134","W",m["W"]*.9,"post-work heldout wall fit beats constant mean, not yet a pre-purchase model","profile thread CPU clock; predict joint observation/debit from pre-query features, compare constant and no-buy","no-buy/W133")
  else:
-  add("K134","G",m["G"]*.8,"cost model insufficient or unsupported","predict query classes and proof outcomes jointly; use more independent actual common prefixes and mean/null controls","G132")
+  add("K134","G",m["G"]*.8,"cost model insufficient or unsupported","predict query classes and proof outcomes jointly; more independent common prefixes and mean/null controls","G132")
  add("N134","G",m["G"]*.6,"Origin132 second probe had no incremental gain","retain complementary conditional policy only for measured multileaf decision benefit; no forced pair promotion","G132/L133")
  return sorted(out,key=lambda x:(-x["priority"],x["name"]))

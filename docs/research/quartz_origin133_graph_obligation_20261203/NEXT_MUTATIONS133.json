@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "comparator": "C133/W133",
+      "name": "W134",
+      "parent": "W",
+      "priority": 118.10254320219893,
+      "reason": "graph reuse reduced fresh calls; eager seed increased probe wall cost",
+      "recipe": "lazy lookup by ordered masks, exact/miss/unknown separation, count all build and query work",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "comparator": "W133",
+      "name": "H134",
+      "parent": "W",
+      "priority": 112.96765001949464,
+      "reason": "planning wall cost exceeds probe cost in the paired shadow panel",
+      "recipe": "incremental min/sum obligation table updated along reverse parent cone, preserve exact same selection and compare wall/CPU",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "comparator": "M131/P133",
+      "name": "P134",
+      "parent": "P",
+      "priority": 104.4293067003253,
+      "reason": "exact memory pruning preserved sampled search",
+      "recipe": "amortize pruning using an inverted cell index; capacity stress separately",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "comparator": "no-buy/W133",
+      "name": "K134",
+      "parent": "W",
+      "priority": 92.42807728867743,
+      "reason": "post-work heldout wall fit beats constant mean, not yet a pre-purchase model",
+      "recipe": "profile thread CPU clock; predict joint observation/debit from pre-query features, compare constant and no-buy",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "comparator": "W133/L133",
+      "name": "L134",
+      "parent": "L",
+      "priority": 63.807028718699776,
+      "reason": "width potential does not establish useful decision gain; leaf descent did not beat warm root on joint regret/debit",
+      "recipe": "select descent only after actual incremental gain evidence; consider two-frontier shared obligation union; no-buy control",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "comparator": "G132/L133",
+      "name": "N134",
+      "parent": "G",
+      "priority": 60.991896837075416,
+      "reason": "Origin132 second probe had no incremental gain",
+      "recipe": "retain complementary conditional policy only for measured multileaf decision benefit; no forced pair promotion",
+      "status": "PROPOSED_NOT_EXECUTED"
+    }
+  ],
+  "scope": "repair priorities from measured paired cost, separate from proposal masses; fixed design multipliers, not estimated gain",
+  "source_hashes": {
+    "SHADOW133.json": "b9d8044aeb3aada32e0ad456406543c8e2fccff8f5c94d4900e108d332e2ed16",
+    "SUMMARY_ARENA133.json": "3b051d960d27e10b3cd65aa0bdeaf1edec1c698cccce00235f8cece1e3109e5c",
+    "TIMING_SUMMARY133.json": "eca1cb627071f1822fe2356bf1e2583698fb2dd1d598a9951a3a0531ecf312c3"
+  }
+}

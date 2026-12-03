@@ -20282,6 +20282,32 @@
         "prior_sha": "b5fc8bcca48d9cf8549e2542a791ef0534f294cae3cdf1d6ba5545f89b7e0676",
         "proposal_key": "seq133_proposal",
         "stage": "C08"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/C09.md": "ccc4e7aa657e8a077c2526fac3adb72c011b7cef0dcebd7a59d8e67d73798d0b",
+          "docs/research/quartz_origin133_graph_obligation_20261203/DRIFT133.json": "41d78be7ff24d4b89849f922f7c61661414ac9ffd663426383cb6c8f185fd7f6",
+          "docs/research/quartz_origin133_graph_obligation_20261203/NEXT_MUTATIONS133.json": "32b52d9f519725bd18eeece98d3d3e1d8635b69853068e61a80b55e6edd21959",
+          "docs/research/quartz_origin133_graph_obligation_20261203/READBACK133.json": "2d34dcda19a42715257bb71f5ee1490058f0e41344f437bbcf1fb58b47d0e2c0",
+          "docs/research/quartz_origin133_graph_obligation_20261203/readback133.py": "045f05f4f50143fa05cad0d2fae885877d45fb83e4b93ef0a01294a9ccacfe4f",
+          "docs/research/quartz_origin133_graph_obligation_20261203/test_harness133.py": "bf6de9cabb06537a8ae9f2ec76ea99e3331238c2c1417eba227bfa4e979cdd1d",
+          "scripts/research/quartz_mutation_harness_v3.py": "0d6f5542fe897b8c21a3e0fefcb4038a3f169f36984f10e34efd9662a9556354"
+        },
+        "id": "574294023a1a300a739df65258b7b199bc3417393df1ed1e1d465d800896d4d6",
+        "masses": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "note": "Audit proof reuse and derive measured repair priorities",
+        "prior_sha": "97dad661e3f173601a762e5f87b2f40cad4e13c47adfce0d76a106781677d519",
+        "proposal_key": "seq133_proposal",
+        "stage": "C09"
       }
     ],
     "version": 2
@@ -22063,6 +22089,69 @@
         "role": "timing",
         "semantic_id": "f567645e9ce5bcac925aeb1678e1e19200ae7e5a73d175f163854709048422b5",
         "source": "eca1cb627071f1822fe2356bf1e2583698fb2dd1d598a9951a3a0531ecf312c3",
+        "updates": {}
+      },
+      {
+        "diagnostic": {
+          "harness_tests": 4,
+          "mutation_repairs": [
+            "W134",
+            "H134",
+            "P134",
+            "K134",
+            "L134",
+            "N134"
+          ],
+          "native_targeted_pass": 24,
+          "readback": {
+            "counts": {
+              "bound_checks": 45136,
+              "direct_moves": 2016,
+              "extra_queries": 3246,
+              "games": 224,
+              "logical133": 4020,
+              "path_checks": 38230,
+              "physical": 18798,
+              "prune_removed": 2125,
+              "shadow_games": 12,
+              "shadow_moves": 88,
+              "timing_rows": 864,
+              "visits": 17720
+            },
+            "scope": "offline saved receipt replay, same independent verifier as live experiment; not fresh model evaluation"
+          }
+        },
+        "posterior_proposal": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "prior": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "regime": {
+          "game": "gomoku7",
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "nn_cap": 33,
+          "policy_epoch": 133,
+          "proof_cap": 16,
+          "rules": "free_k4"
+        },
+        "role": "review",
+        "semantic_id": "4e3dfc06bc39d76f428bba7568c2d0c1139ed1d79dd8594976eca1757dff5347",
+        "source": "2d34dcda19a42715257bb71f5ee1490058f0e41344f437bbcf1fb58b47d0e2c0",
         "updates": {}
       }
     ],
@@ -49249,7 +49338,8 @@
       "C05_native_harness",
       "C06_dev",
       "C07_arena_v3",
-      "C08_shadow_timing"
+      "C08_shadow_timing",
+      "C09_review"
     ],
     "masses": {
       "C": 98.93385465617138,
@@ -49537,6 +49627,22 @@
       },
       {
         "evidence": "C08_shadow_timing",
+        "families": 0,
+        "prior": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C09_review",
         "families": 0,
         "prior": {
           "C": 98.93385465617138,
@@ -50030,6 +50136,42 @@
       "note": "Measure common-prefix memo and graph-descent costs",
       "prior_sha": "b5fc8bcca48d9cf8549e2542a791ef0534f294cae3cdf1d6ba5545f89b7e0676",
       "stage": "C08"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_harness",
+        "C06_dev",
+        "C07_arena_v3",
+        "C08_shadow_timing",
+        "C09_review"
+      ],
+      "masses": {
+        "C": 98.93385465617138,
+        "G": 101.6531613951257,
+        "L": 106.34504786449963,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 102.69786365408604,
+        "Z": 104.4293067003253
+      },
+      "note": "Audit proof reuse and derive measured repair priorities",
+      "prior_sha": "97dad661e3f173601a762e5f87b2f40cad4e13c47adfce0d76a106781677d519",
+      "stage": "C09"
     }
   ]
 }

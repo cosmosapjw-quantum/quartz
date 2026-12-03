@@ -20,6 +20,13 @@ class Test(unittest.TestCase):
   with self.assertRaises(AssertionError):record(w,"arena",REG,"c"*64,[row(q=2)])
   self.assertTrue(record(w,"timing",REG,"d"*64,diagnostic={"n":2}));self.assertEqual(p,w["seq133_proposal"]["masses"])
   with self.assertRaises(AssertionError):record(w,"dev",REG,"e"*64,[row("b")])
+ def test_repair_priority(self):
+  w=fixture();arena={"P__M":{"physical_ratio":1.0}}
+  shadow={"seed_hits":10,"cost_model":{"skill":True},"totals":{"C":{"planner_ns":30,"probe_ns":4,"paid":10,"regret_gain":2},"W":{"planner_ns":25,"probe_ns":8,"paid":6,"regret_gain":2},"L":{"planner_ns":40,"probe_ns":5,"paid":8,"regret_gain":1}}}
+  z=next_mutations(w,arena,shadow,{})
+  self.assertEqual(z[0]["name"],"W134")
+  self.assertGreater(next(x["priority"] for x in z if x["name"]=="H134"),next(x["priority"] for x in z if x["name"]=="L134"))
+  self.assertEqual(w["seq133_proposal"]["masses"],fixture()["seq133_proposal"]["masses"])
  def test_lineage(self):
   self.assertEqual(generate(fixture())["L"]["mode"],19)
 if __name__=="__main__":unittest.main()
