@@ -12,6 +12,7 @@ pub mod meta;
 pub mod proof111;
 pub(crate) mod hetero138;
 pub(crate) mod hetero139;
+pub(crate) mod hetero140;
 pub mod reinvest114;
 pub mod causal115;
 pub mod adaptive116;
