@@ -19935,6 +19935,26 @@
         "prior_sha": "0a73864650eb63254a5aecc1d126c0ac0136f39ec5e2714cb169a9413d335244",
         "proposal_key": "seq133_proposal",
         "stage": "R02"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R03.md": "e11def2ffa654a45c5f6d639f054d017fcb852645d3cefc8f1923453ecf1ff6e"
+        },
+        "id": "40fb82c705d35f62e471ddb173c29bbd68e5f6ee09fb8439a6659740d25083dc",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Define exact rule support and debits",
+        "prior_sha": "4a0fdef8bba471eee961c5bfdf39d4504b38eb29f0ae43dbf8e163ba2fcfdbc1",
+        "proposal_key": "seq133_proposal",
+        "stage": "R03"
       }
     ],
     "version": 2
@@ -47104,7 +47124,8 @@
   "seq133_proposal": {
     "evidence_ids": [
       "R01_evidence",
-      "R02_evidence"
+      "R02_evidence",
+      "R03_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47136,6 +47157,22 @@
       },
       {
         "evidence": "R02_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R03_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47189,6 +47226,26 @@
       "note": "Reconcile proof search with known DAG facts",
       "prior_sha": "0a73864650eb63254a5aecc1d126c0ac0136f39ec5e2714cb169a9413d335244",
       "stage": "R02"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Define exact rule support and debits",
+      "prior_sha": "4a0fdef8bba471eee961c5bfdf39d4504b38eb29f0ae43dbf8e163ba2fcfdbc1",
+      "stage": "R03"
     }
   ]
 }
