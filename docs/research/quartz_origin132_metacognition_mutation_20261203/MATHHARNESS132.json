@@ -18528,6 +18528,116 @@
         "source": "977d8cbc5ff7fe74e3a58afeccb5a42a4a8933560520187eca3fca411163a178",
         "stage": "C05",
         "updates": {}
+      },
+      {
+        "diagnostic": {
+          "families": 28,
+          "rows": 57
+        },
+        "posterior_proposal": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "regime": "X1_serial_wdl",
+        "role": "train",
+        "semantic_id": "7ea00a042819d0caefcdde2b40c1e986b7365e5e29d8ca5a0af870d4c28ccab2",
+        "source": "17ff985cac214a6768f03721287e3ff10bd60b7921fbb9a09b1bbfc2cdc4267b",
+        "stage": "C06",
+        "updates": {}
+      },
+      {
+        "diagnostic": {
+          "calibration": {
+            "calibration_raw_sha": "03a9d1d480c1faccc1cee8d874d35dc7380cf402900f74597119234b5de92785",
+            "contexts": {
+              "any_exact": 6,
+              "contexts": 28,
+              "jobs": 112,
+              "oracle_positive_contexts": 1,
+              "oracle_sum": 1.953125,
+              "partial": 0,
+              "queries": 1504,
+              "supported": 28,
+              "target_exact": 3
+            },
+            "families": 16,
+            "family_balanced": {
+              "model_brier": 0.024213656573883555,
+              "model_probability": 0.039858967764060366,
+              "proxy_brier": 0.12043225339553287,
+              "proxy_probability": 0.3333333333333333,
+              "target": 0.024074074074074074
+            },
+            "model_lock_sha": "17ff985cac214a6768f03721287e3ff10bd60b7921fbb9a09b1bbfc2cdc4267b",
+            "policies": {
+              "F": {
+                "buys": 28,
+                "contexts": 28,
+                "gain": 2,
+                "net": -9.203125,
+                "queries": 717,
+                "second": 28
+              },
+              "G": {
+                "buys": 2,
+                "contexts": 28,
+                "gain": 0,
+                "net": -0.3125,
+                "queries": 20,
+                "second": 0
+              },
+              "T": {
+                "buys": 2,
+                "contexts": 28,
+                "gain": 0,
+                "net": -0.390625,
+                "queries": 25,
+                "second": 1
+              }
+            },
+            "scope": "heldout native common-prefix proof-only outcome, not whole-game utility; oracle not deployable",
+            "supported_family_count": 9
+          },
+          "null": {
+            "calibration_context_families": 9,
+            "family_balanced": {
+              "prevalence_brier": 0.023709120029184506,
+              "zero_brier": 0.024074074074074074
+            },
+            "train_context_families": 18,
+            "train_prevalence": 0.03872354497354497
+          }
+        },
+        "posterior_proposal": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "regime": "X1_serial_wdl",
+        "role": "calibration",
+        "semantic_id": "4a77f3eb975e136effc640d76b2f0b8c796da088277f2f758be6e38b1a2b3145",
+        "source": "8afc72eb736ce3cf6c2c2143a3477afa92b39a021bf21d34378a1154a4bfffdf",
+        "stage": "C06",
+        "updates": {}
       }
     ],
     "version": 2
@@ -44923,7 +45033,8 @@
       "C02_contract",
       "C03_contract",
       "C04_contract",
-      "C05_native_and_harness"
+      "C05_native_and_harness",
+      "C06_fit_and_calibration"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -45119,6 +45230,19 @@
       },
       {
         "evidence": "C05_native_and_harness",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C06_fit_and_calibration",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -45462,6 +45586,36 @@
       "note": "Implement native coherent acquisition and mutation ledger v2",
       "prior_sha": "4a9d755d97924ec321fbbf73bb81885a84ffb7860804c444f487bc22d31d8e49",
       "stage": "C05"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_and_harness",
+        "C06_fit_and_calibration"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Fit coherent proof panel and test rare-event null comparators",
+      "prior_sha": "5064d24978f99e992c75b2cceff8af76824fd35fca516522327bcda974c22a6a",
+      "stage": "C06"
     }
   ]
 }
