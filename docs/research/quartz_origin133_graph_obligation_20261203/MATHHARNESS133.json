@@ -20308,6 +20308,28 @@
         "prior_sha": "97dad661e3f173601a762e5f87b2f40cad4e13c47adfce0d76a106781677d519",
         "proposal_key": "seq133_proposal",
         "stage": "C09"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/NEXT133.md": "34c1260ff6d9236e634e99fb5e9512e2022b1055180e8d406d5d09bbd0707a5b",
+          "docs/research/quartz_origin133_graph_obligation_20261203/REPORT133.json": "b5c7b65a61728b2929f936c355023c6a379987c80087a07756c7f27abdae7ee1",
+          "docs/research/quartz_origin133_graph_obligation_20261203/REPORT133.md": "4d6c238aab558db831a3373ba6caa996bb8d20d90255ee8ec737ca6dcd1bfb2d"
+        },
+        "id": "0b51add49402625f167b89d0f246ca090f71f758372aca7dff38cdd81596323c",
+        "masses": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "note": "Close Origin133 with graph proof evidence and repair handoff",
+        "prior_sha": "95957c9e5686f211915bdf3ae99f102bf5f248149e43770168abd548a232d4a0",
+        "proposal_key": "seq133_proposal",
+        "stage": "C10"
       }
     ],
     "version": 2
@@ -22152,6 +22174,52 @@
         "role": "review",
         "semantic_id": "4e3dfc06bc39d76f428bba7568c2d0c1139ed1d79dd8594976eca1757dff5347",
         "source": "2d34dcda19a42715257bb71f5ee1490058f0e41344f437bbcf1fb58b47d0e2c0",
+        "updates": {}
+      },
+      {
+        "diagnostic": {
+          "next": 6,
+          "verdict": {
+            "C": "cold control, 449 fresh proof calls, no immediate robust gain",
+            "G": "preserved prior comparator, different proof cap32",
+            "L": "hold performance promotion; 2 NN rows saved vs W but76 more paid proof calls, no arena immediate regret improvement; shadow regret lower than W",
+            "P": "retain experimental exact pruning; 148/181 pre-prune entries removed; search parity; no demonstrated CPU speedup or capacity advantage",
+            "P2": "unchanged, not retested",
+            "W": "retain exact graph reuse mechanism; 169/449 fewer fresh proof calls, identical logical count and NN; eager construction increases shadow probe wall cost",
+            "Z": "same with D4 orbit class and alias removal; no extra symmetry claim"
+          }
+        },
+        "posterior_proposal": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "prior": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "regime": {
+          "game": "gomoku7",
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "nn_cap": 33,
+          "policy_epoch": 133,
+          "proof_cap": 16,
+          "rules": "free_k4"
+        },
+        "role": "closeout",
+        "semantic_id": "312554fe6a90b78336185ddbdc7c6342658b2171287ab9cbfbb63465f2343f4c",
+        "source": "b5c7b65a61728b2929f936c355023c6a379987c80087a07756c7f27abdae7ee1",
         "updates": {}
       }
     ],
@@ -49339,7 +49407,8 @@
       "C06_dev",
       "C07_arena_v3",
       "C08_shadow_timing",
-      "C09_review"
+      "C09_review",
+      "C10_closeout"
     ],
     "masses": {
       "C": 98.93385465617138,
@@ -49643,6 +49712,22 @@
       },
       {
         "evidence": "C09_review",
+        "families": 0,
+        "prior": {
+          "C": 98.93385465617138,
+          "G": 101.6531613951257,
+          "L": 106.34504786449963,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 102.69786365408604,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C10_closeout",
         "families": 0,
         "prior": {
           "C": 98.93385465617138,
@@ -50172,6 +50257,43 @@
       "note": "Audit proof reuse and derive measured repair priorities",
       "prior_sha": "97dad661e3f173601a762e5f87b2f40cad4e13c47adfce0d76a106781677d519",
       "stage": "C09"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_harness",
+        "C06_dev",
+        "C07_arena_v3",
+        "C08_shadow_timing",
+        "C09_review",
+        "C10_closeout"
+      ],
+      "masses": {
+        "C": 98.93385465617138,
+        "G": 101.6531613951257,
+        "L": 106.34504786449963,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 102.69786365408604,
+        "Z": 104.4293067003253
+      },
+      "note": "Close Origin133 with graph proof evidence and repair handoff",
+      "prior_sha": "95957c9e5686f211915bdf3ae99f102bf5f248149e43770168abd548a232d4a0",
+      "stage": "C10"
     }
   ]
 }
