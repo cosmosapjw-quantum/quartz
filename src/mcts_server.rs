@@ -5422,6 +5422,14 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
         .unwrap_or(default_batch_timeout_us(n_threads, batch_size, 1) as i64)
         as u64;
 
+    let g142=match (jint(line,"origin142_slot"),jint(line,"origin142_share_bp")){
+        (None,None)=>None,
+        (Some(t),Some(p)) if game=="gomoku7" && iters==64 && matches!(search_profile,SearchProfile::Quartz)
+          && n_threads>1 && thread_spec.auto_policy.is_none() && matches!(t,16|32) && matches!(p,6500|8500)
+          =>Some(crate::mcts::gate142::Config{slot:t as u32,share_bp:p as u32}),
+        _=>return SearchCommandReply::Json(serde_json::json!({"error":"origin142 gate requires Gomoku7 parallel Quartz@64 and supported slot/share"})),
+    };
+    let _scope142=crate::mcts::gate142::Scope::new(g142);
     let n_actions: usize = match game {
         "gomoku7" => 49,
         _ if parse_gomoku15_variant(game).is_some() => 225,
@@ -5514,6 +5522,14 @@ fn handle_search_nn(line: &str) -> SearchCommandReply {
                 engine.config.quartz.clone(),
                 search_profile,
             );
+            if let Some(r)=crate::mcts::gate142::take_report(){
+                if r["halt"]==true{
+                    result["stop_reason"]=serde_json::json!("Origin142ApproximateHalt");
+                    if result["realized_budget"].is_object(){result["realized_budget"]["stop_reason"]=result["stop_reason"].clone();}
+                }
+                if !result["meta"].is_object(){result["meta"]=serde_json::json!({});}
+                result["meta"]["origin142"]=r;
+            }
             if let (Some(mut sc), Some(meta)) = (
                 shadow_cert,
                 result.get_mut("meta").and_then(|v| v.as_object_mut()),

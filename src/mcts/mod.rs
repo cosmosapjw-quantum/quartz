@@ -15,6 +15,7 @@ pub(crate) mod hetero139;
 pub(crate) mod hetero140;
 pub(crate) mod hetero141;
 pub(crate) mod gate142;
+pub(crate) mod hetero142;
 pub mod reinvest114;
 pub mod causal115;
 pub mod adaptive116;
@@ -1766,6 +1767,8 @@ impl<G: GameState> MctsEngine<G> {
         let has_policy = self.config.search_policy.is_some();
 
         // Reborrow as shared reference for rayon scope
+        let gate142=gate142::config().filter(|_|ctrl.visit_limit_hint().is_none()).map(gate142::Gate::new);
+        let gate142_ref=&gate142;
         let ctrl_ref: &QuartzController = &*ctrl;
 
         if let Some(limit) = ctrl_ref.visit_limit_hint() {
@@ -1868,6 +1871,7 @@ impl<G: GameState> MctsEngine<G> {
                             if ctrl_ref.should_stop(rv, ms) {
                                 break;
                             }
+                            if gate142_ref.as_ref().is_some_and(|g|g.poll(self,rv)){break;}
                             if meta_on && self.meta_lock_halt(meta_adaptive_cap) {
                                 meta_halted_ref.store(true, Ordering::Relaxed);
                                 break;
@@ -1911,6 +1915,7 @@ impl<G: GameState> MctsEngine<G> {
 
         let rv = self.root.n_total.load(Ordering::Relaxed);
         let _ = ctrl.should_stop(rv, ms);
+        if let Some(g)=gate142.as_ref(){g.finish(self);}
         SearchStats {
             iterations: rv,
             elapsed_ms: ms,
