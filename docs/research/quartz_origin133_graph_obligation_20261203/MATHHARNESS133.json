@@ -20057,6 +20057,26 @@
         "prior_sha": "ff2348f814d569b6f0608a45574eebbf203aa35dd8a98380eca5f9a6b501fa3c",
         "proposal_key": "seq133_proposal",
         "stage": "R08"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R09.md": "7d1a61d56cda965e0faa20efcb89caf6ee1f50aef29b10149044b9a2cff2033c"
+        },
+        "id": "de6cdf11eacc4078ba6d7b0accec6f115fd0d1455d839255a69b51583be96898",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Freeze math-code and evidence contracts",
+        "prior_sha": "f5ef84d10c41c233112ca69f3404a9c17a6b521c7c843f839bd3e5f60dc8eb0f",
+        "proposal_key": "seq133_proposal",
+        "stage": "R09"
       }
     ],
     "version": 2
@@ -47232,7 +47252,8 @@
       "R05_evidence",
       "R06_evidence",
       "R07_evidence",
-      "R08_evidence"
+      "R08_evidence",
+      "R09_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47360,6 +47381,22 @@
       },
       {
         "evidence": "R08_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R09_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47548,6 +47585,32 @@
       "note": "Admit executable variants",
       "prior_sha": "ff2348f814d569b6f0608a45574eebbf203aa35dd8a98380eca5f9a6b501fa3c",
       "stage": "R08"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Freeze math-code and evidence contracts",
+      "prior_sha": "f5ef84d10c41c233112ca69f3404a9c17a6b521c7c843f839bd3e5f60dc8eb0f",
+      "stage": "R09"
     }
   ]
 }
