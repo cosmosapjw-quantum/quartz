@@ -58643,21 +58643,210 @@
     }
   ],
   "seq144_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "27a8c68f1af2136da4f35b5d09a8a1f706071e1361afd9b639cf47d6978cded5": "b4490cbce1375ac78442b65b1e9c6844d1a11c282c3e1862843c7071bf45e342",
+      "5c7276e545ca3ffda767f827d6dc76409d1c39483d152f12898eb2f0afd033e7": "c8bb4c65f79a6541fefa2c3c7373013e2202b6634380df9c7e9bc9fba7465cf8",
+      "9e5c489e9b143fff799ef9fa6519b6982cd8c2900697feb1872c6cb567b7bf42": "2b1ce91370d4fec1512778c28dc5fa024a28f87a762530fa942b9a6bad1c147c",
+      "b6e3c4453c50156138ad1ec3bbc1c43d6cd44adf4f1bab643e0453e1f0345fb4": "6d61d755a7b70f396640276c39a5b386732d7ff0e1fb8a37807860c9fbd8f11a",
+      "ce3c042ab926bad5565874eebca5e707a3b60d7f1c4b9456decdce7bbeaa82fd": "4e2c0ef36a5fda2e24c5c445503eac1746b24e4fc11e4b85512380d234a4976f",
+      "d44d10f57bd5f190bbc39c5b79295b69afc3711b48b77e899f5c4c939f542ef5": "846d4bb56fc51b4f015748f3b0f143a4270ccf54f103e4d961bfee41a199b62a",
+      "d5e194f5f8af1352f4633e82a319959c0590388d61b7bb39f7423b615d295d0d": "7ff355b5c14500b277296e181b47086b07454cf7ed1fe5a86a74655071796924",
+      "d860931bb9d318c4192731061e48089ff9619757927aea5c42729d9fc949dfba": "e627872ac0997f414a876ed4274575e807ec6498f7d0f652cff11b62db9d00f5",
+      "e26dd9baa95d85c5bab3c58e80c35e450a93708c0c3894cd8943c1a7ae8b5bd4": "cd27cb42a607db84e5d1576906e6b06a35c409afdb830d46fae9cc3de22f7556"
+    },
+    "events": [
+      {
+        "after": 169.32015226195324,
+        "arm": "M0",
+        "before": 102.69786365408604,
+        "blocks": {
+          "chess": 0.18206721114824548,
+          "go": 0.1507783409025416,
+          "gomoku": 0.17612619978385555,
+          "gravity_connect4": 0.4773251333911476,
+          "hex5": 0.6637323661138019,
+          "tictactoe": 0.6334497465553663
+        },
+        "key": "e26dd9baa95d85c5bab3c58e80c35e450a93708c0c3894cd8943c1a7ae8b5bd4",
+        "kind": "manual_loop_cost",
+        "log_gain": 0.5,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.3805798329824931,
+        "source": "1cccd3ab39f7d9e25bd231ad39d29d3d453469a5cbc3ddcbe4c2368c59646de1"
+      },
+      {
+        "after": 367.27913508822803,
+        "arm": "O",
+        "before": 433.097245325843,
+        "blocks": {
+          "chess": 0.0004818226492556924,
+          "go": -0.007074471832868502,
+          "gomoku": -0.04759830277466721,
+          "gravity_connect4": -0.04753604042398488,
+          "hex5": -0.056203273894370596,
+          "tictactoe": -0.18823403362047697
+        },
+        "key": "5c7276e545ca3ffda767f827d6dc76409d1c39483d152f12898eb2f0afd033e7",
+        "kind": "observer_cost",
+        "log_gain": -0.16484014280814877,
+        "n": 6,
+        "reference": "M0",
+        "scale": 0.15,
+        "signal": -0.057694049982852075,
+        "source": "1cccd3ab39f7d9e25bd231ad39d29d3d453469a5cbc3ddcbe4c2368c59646de1"
+      },
+      {
+        "after": 135.7864545361042,
+        "arm": "S",
+        "before": 193.6822941122608,
+        "blocks": {
+          "chess": -0.1409292697672848,
+          "go": -0.190030313010637,
+          "gomoku": -0.21085343358022354,
+          "gravity_connect4": -0.05756182766874655,
+          "hex5": -0.07925370792473335,
+          "tictactoe": -0.06715640324945615
+        },
+        "key": "d44d10f57bd5f190bbc39c5b79295b69afc3711b48b77e899f5c4c939f542ef5",
+        "kind": "final_scan_cost",
+        "log_gain": -0.3551356929528959,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.12429749253351356,
+        "source": "1cccd3ab39f7d9e25bd231ad39d29d3d453469a5cbc3ddcbe4c2368c59646de1"
+      },
+      {
+        "after": 143.05505822134774,
+        "arm": "V",
+        "before": 235.85791737078125,
+        "blocks": {
+          "gravity_connect4": -0.7318880202124516
+        },
+        "key": "d860931bb9d318c4192731061e48089ff9619757927aea5c42729d9fc949dfba",
+        "kind": "risk_acceptance_failure",
+        "log_gain": -0.5,
+        "n": 1,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.7318880202124516,
+        "source": "ff823c01de3befef56425a90240ef5dcc591600dc5986bbb3b8f314619f7b006"
+      },
+      {
+        "after": 321.03113788334474,
+        "arm": "A",
+        "before": 324.6089870176812,
+        "blocks": {
+          "chess": -0.008463541681218583,
+          "go": 0.0,
+          "gomoku": 0.006347633631473097,
+          "gravity_connect4": -0.06901041666666667,
+          "hex5": 0.04785156280559022,
+          "tictactoe": 0.0
+        },
+        "key": "b6e3c4453c50156138ad1ec3bbc1c43d6cd44adf4f1bab643e0453e1f0345fb4",
+        "kind": "equal_call_net_block",
+        "log_gain": -0.011083219957534255,
+        "n": 6,
+        "reference": "C",
+        "scale": 0.15,
+        "signal": -0.0038791269851369894,
+        "source": "1cccd3ab39f7d9e25bd231ad39d29d3d453469a5cbc3ddcbe4c2368c59646de1"
+      },
+      {
+        "after": 124.35232932344582,
+        "arm": "R",
+        "before": 122.88413249450815,
+        "blocks": {
+          "gomoku": 0.0036453108337691203,
+          "gravity_connect4": -0.0022151571734862004,
+          "hex5": -0.005533751526306377,
+          "tictactoe": 0.025482203099758675
+        },
+        "key": "27a8c68f1af2136da4f35b5d09a8a1f706071e1361afd9b639cf47d6978cded5",
+        "kind": "root_correction",
+        "log_gain": 0.011877002907630677,
+        "n": 4,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": 0.005344651308433804,
+        "source": "6ff06190b377a4c5a395544a60fcde2fe850025712c6fb46f662462f05df5dde"
+      },
+      {
+        "after": 91.09461221184634,
+        "arm": "I",
+        "before": 91.69495247249988,
+        "blocks": {
+          "chess": -0.0018101666106237892,
+          "go": -0.11361677752613518,
+          "gomoku": 0.0031675488912677103,
+          "gravity_connect4": 0.030648890960621702,
+          "hex5": 0.007860811534917122,
+          "tictactoe": 0.05995547990635773
+        },
+        "key": "9e5c489e9b143fff799ef9fa6519b6982cd8c2900697feb1872c6cb567b7bf42",
+        "kind": "additional_states",
+        "log_gain": -0.006568672782664145,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.0022990354739324506,
+        "source": "6ff06190b377a4c5a395544a60fcde2fe850025712c6fb46f662462f05df5dde"
+      },
+      {
+        "after": 147.02752332022877,
+        "arm": "X",
+        "before": 147.0604496313459,
+        "blocks": {
+          "gomoku": 0.001663862591804817,
+          "gravity_connect4": -0.0006264644122757037,
+          "hex5": -0.0008139472341190091,
+          "tictactoe": -0.0006265096605535098
+        },
+        "key": "d5e194f5f8af1352f4633e82a319959c0590388d61b7bb39f7423b615d295d0d",
+        "kind": "same_state_exact_value",
+        "log_gain": -0.00022392150841300305,
+        "n": 4,
+        "reference": "I",
+        "scale": 0.15,
+        "signal": -0.00010076467878585138,
+        "source": "6ff06190b377a4c5a395544a60fcde2fe850025712c6fb46f662462f05df5dde"
+      },
+      {
+        "after": 122.2942204540741,
+        "arm": "P",
+        "before": 122.88413249450815,
+        "blocks": {
+          "gomoku": 0.0,
+          "gravity_connect4": -0.014040561833857565,
+          "hex5": -0.0005640703398812067,
+          "tictactoe": 0.0059428257046879335
+        },
+        "key": "ce3c042ab926bad5565874eebca5e707a3b60d7f1c4b9456decdce7bbeaa82fd",
+        "kind": "same_state_exact_policy",
+        "log_gain": -0.0048121147050282425,
+        "n": 4,
+        "reference": "X",
+        "scale": 0.15,
+        "signal": -0.0021654516172627094,
+        "source": "6ff06190b377a4c5a395544a60fcde2fe850025712c6fb46f662462f05df5dde"
+      }
+    ],
     "masses": {
-      "A": 324.6089870176812,
+      "A": 321.03113788334474,
       "B": 102.69786365408604,
       "C3LI": 242.23813821741567,
-      "I": 91.69495247249988,
-      "M0": 102.69786365408604,
-      "O": 433.097245325843,
-      "P": 122.88413249450815,
-      "R": 122.88413249450815,
-      "S": 193.6822941122608,
+      "I": 91.09461221184634,
+      "M0": 169.32015226195324,
+      "O": 367.27913508822803,
+      "P": 122.2942204540741,
+      "R": 124.35232932344582,
+      "S": 135.7864545361042,
       "Selected": 147.80138199816017,
-      "V": 235.85791737078125,
-      "X": 147.0604496313459
+      "V": 143.05505822134774,
+      "X": 147.02752332022877
     },
     "scope": "observer-only matched timing; paired same-state exact vs empirical learning; risk/discrimination; conditional net block value"
   },
@@ -59097,6 +59286,33 @@
       "note": "Execute sealed holdout, distinct learner games and external reference checks",
       "prior_sha": "f6e595d0a12d79dd4c923ff2b89d243d0e08788ece54dce03d2e4a56358af09d",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin144_interior_evidence_20261204/AUDIT144.json": "2430b8e8733af2d4d6287735708fb14a95653b580009fc4fd7ac860d99ca510b",
+        "docs/research/quartz_origin144_interior_evidence_20261204/C09.md": "a0610500ec0df1ae56f6f44159c30d00f394f62c4caa8019d9d32a9426fb1cb1",
+        "docs/research/quartz_origin144_interior_evidence_20261204/audit144.py": "9f9da132284de1f77c906e826f5a6ba0ed773c25b78c9b340ad158a1025b25a1",
+        "docs/research/quartz_origin144_interior_evidence_20261204/learning_audit144.py": "47ffb2a5769a3a4032450e22263d6a029dcb9a99370cb3505a51f96dfe603633",
+        "docs/research/quartz_origin144_interior_evidence_20261204/search_audit144.py": "12e87597a7e83f30092c3b74d4944ea465111bc2e49f8211f2950375d8cd3216",
+        "scripts/research/quartz_mutation_harness_v14.py": "5c0bd0f93e85844fbb90b968facbc1ea6109b11e87799cc8494e6304db096719"
+      },
+      "masses": {
+        "A": 321.03113788334474,
+        "B": 102.69786365408604,
+        "C3LI": 242.23813821741567,
+        "I": 91.09461221184634,
+        "M0": 169.32015226195324,
+        "O": 367.27913508822803,
+        "P": 122.2942204540741,
+        "R": 124.35232932344582,
+        "S": 135.7864545361042,
+        "Selected": 147.80138199816017,
+        "V": 143.05505822134774,
+        "X": 147.02752332022877
+      },
+      "note": "Audit matched observer overhead, interior labels and actual same-state learners",
+      "prior_sha": "9568f008945473ce4a3722e0905757706850a02962a04dd7c214dcf5c0238f19",
+      "stage": "C09"
     }
   ]
 }
