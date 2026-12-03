@@ -50297,13 +50297,178 @@
     }
   ],
   "seq134_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "0a8574aed99184ee8aa782e40a50fea3d12174df0d19bdb335ca1a025d82f16a": "16371130dc3f15d95ac9a3a256bc952def7b28bc7327f84ea951f2e783e040eb",
+      "1b9b71c985b90da2126cfe7129f75c63041894b7a8b52cf18091df260b771699": "197d7a7c358ca8ec1137ecd0e5f0988b5cbfa7be4c7acfd233c3710173a08cbc",
+      "1f2f2eeeaa6560778123bbf6b8c3e5d4cec13d5f8688aef3c8e08ea0df7d2c47": "197d7a7c358ca8ec1137ecd0e5f0988b5cbfa7be4c7acfd233c3710173a08cbc",
+      "2225bfd195f170ebb14c8e2970a539c822b0a592361f166d69fcb7920c0b75a4": "c3f8c95736c8783bf575047bee1a686d89277831c8b8d8f29810e7cb0208119b",
+      "2902e4382e2b4195437b93522042b5daca27df3873fef56b5a78d5c188625db7": "2b92952bcbd64e44877ee3f96b2014b513a5f37594a3af0315602ce51cf290a3",
+      "302a371e895bf83055297b6584eb128fa42e3851df1b2bc7a18fa2dcd9966f1a": "c3f8c95736c8783bf575047bee1a686d89277831c8b8d8f29810e7cb0208119b",
+      "554ea1f9e5cde01103178711fd6d2e1dbfaeed891937dbed49e64f82020e534c": "2b92952bcbd64e44877ee3f96b2014b513a5f37594a3af0315602ce51cf290a3",
+      "6f8ebb715b5c01de149dfd689b430ebaf21d2ec2183fc02e833d1f834d3d4ebb": "103c46e5cc6e170c41690bdd16402d212bdf26386602e1228a02f2336d2beede",
+      "8b10c2bd514cc65f3b40eadcf1c6806a5f47f97e542d4d42602daf9732d78272": "a67b654f37fb38c911afbedf839aff2ea45653e27253afb6dd904660a326a432",
+      "8cde3a354fed9ef7a7881c6ab8b8801721e45e3d6f98ba854456dcc539b89814": "2b92952bcbd64e44877ee3f96b2014b513a5f37594a3af0315602ce51cf290a3",
+      "ab59e0b4bcbf43af3b7f8b183a8cf28e3ca5a635ee7607d9f0cc806c09442659": "c3f8c95736c8783bf575047bee1a686d89277831c8b8d8f29810e7cb0208119b",
+      "abf73e51d43b2598143942ba4fcdd6c246707eb7ca2c53235ee7420b276d988c": "103c46e5cc6e170c41690bdd16402d212bdf26386602e1228a02f2336d2beede",
+      "c0804b8cf00f7e90304f1382481874aef98d2c1527c56cdeee6513af774c4c83": "103c46e5cc6e170c41690bdd16402d212bdf26386602e1228a02f2336d2beede",
+      "ca81a5fde57772bf8ec9d706df7ab33aa31831423ae662cac5d9a5e097cf1e15": "16371130dc3f15d95ac9a3a256bc952def7b28bc7327f84ea951f2e783e040eb",
+      "dd98d98304cdaa74cedeb07b2807b800b371b48eee70a5b5fbf618d9490cc289": "a67b654f37fb38c911afbedf839aff2ea45653e27253afb6dd904660a326a432",
+      "e6544a7031943e57d5295ef2268eec6c405cb66fc5367156c0f8b2f6523cd0ba": "a67b654f37fb38c911afbedf839aff2ea45653e27253afb6dd904660a326a432",
+      "f90b182559b0ebabce4a781ddbe4d0b9e864f0d5f79ce861fe98e3da5b616171": "197d7a7c358ca8ec1137ecd0e5f0988b5cbfa7be4c7acfd233c3710173a08cbc",
+      "fa83dacce67ecdd0824cb460140d10643d8c1d744c27a7cadb741910c57e358c": "16371130dc3f15d95ac9a3a256bc952def7b28bc7327f84ea951f2e783e040eb"
+    },
+    "events": [
+      {
+        "posterior": {
+          "B": 102.69786365408604,
+          "H": 96.32278628756444,
+          "W": 96.6825301328299,
+          "WH": 96.8439226032614
+        },
+        "prior": {
+          "B": 102.69786365408604,
+          "H": 102.69786365408604,
+          "W": 102.69786365408604,
+          "WH": 102.69786365408604
+        },
+        "regime": {
+          "cohort": "timing134",
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "nn_cap": [
+            16,
+            32,
+            64
+          ],
+          "policy_epoch": "origin134-cost-only",
+          "proof_logical_cap": 16,
+          "rules": "free7-connect4-alternating-terminal-first"
+        },
+        "role": "matched_cost",
+        "rule": "median paired log CPU/wall gain; shrink n/(n+8); scale .05; clipped \u00b1.5; same semantic counts required",
+        "source": "a4b5fefa29a65e8cb45e8bfa86c4b6727997050d3d3e11e19990bae49ab0cf26",
+        "vectors": {
+          "H": [
+            {
+              "cpu_log_gain": 0.0049021686997420605,
+              "family": "O4_10_17_30_20",
+              "signal": 0.002654670811847995,
+              "wall_log_gain": 0.0004071729239539295
+            },
+            {
+              "cpu_log_gain": -0.05814004424558288,
+              "family": "O4_1_14_9_21",
+              "signal": -0.05330975192776981,
+              "wall_log_gain": -0.04847945960995674
+            },
+            {
+              "cpu_log_gain": -0.09044839087892265,
+              "family": "O4_1_27_22_31",
+              "signal": -0.04698121214883638,
+              "wall_log_gain": -0.0035140334187501203
+            },
+            {
+              "cpu_log_gain": 0.024214209491587122,
+              "family": "O4_1_36_45_39",
+              "signal": 0.011807028835235156,
+              "wall_log_gain": -0.0006001518211168111
+            },
+            {
+              "cpu_log_gain": -0.017754181895199422,
+              "family": "O4_2_28_30_46",
+              "signal": -0.009061900789442868,
+              "wall_log_gain": -0.0003696196836863147
+            },
+            {
+              "cpu_log_gain": -0.007679142079581994,
+              "family": "O4_9_27_19_43",
+              "signal": -0.005891594028275873,
+              "wall_log_gain": -0.004104045976969752
+            }
+          ],
+          "W": [
+            {
+              "cpu_log_gain": -0.00185969027247911,
+              "family": "O4_10_17_30_20",
+              "signal": -0.001300093219362209,
+              "wall_log_gain": -0.0007404961662453078
+            },
+            {
+              "cpu_log_gain": -0.0028005918097373217,
+              "family": "O4_1_14_9_21",
+              "signal": -0.002905150098428014,
+              "wall_log_gain": -0.0030097083871187063
+            },
+            {
+              "cpu_log_gain": -0.07916002464900426,
+              "family": "O4_1_27_22_31",
+              "signal": -0.03963195993344702,
+              "wall_log_gain": -0.00010389521788978284
+            },
+            {
+              "cpu_log_gain": 0.00925648005437413,
+              "family": "O4_1_36_45_39",
+              "signal": 0.0037751347656530326,
+              "wall_log_gain": -0.0017062105230680642
+            },
+            {
+              "cpu_log_gain": -0.02309662451963382,
+              "family": "O4_2_28_30_46",
+              "signal": -0.013566437386823622,
+              "wall_log_gain": -0.004036250254013422
+            },
+            {
+              "cpu_log_gain": -0.017543996416309188,
+              "family": "O4_9_27_19_43",
+              "signal": -0.01117852072349769,
+              "wall_log_gain": -0.004813045030686191
+            }
+          ],
+          "WH": [
+            {
+              "cpu_log_gain": -0.031242134811087535,
+              "family": "O4_10_17_30_20",
+              "signal": -0.022607347898722804,
+              "wall_log_gain": -0.013972560986358072
+            },
+            {
+              "cpu_log_gain": -0.005896145903916336,
+              "family": "O4_1_14_9_21",
+              "signal": -0.002625400832661613,
+              "wall_log_gain": 0.0006453442385931108
+            },
+            {
+              "cpu_log_gain": -0.07762735196628562,
+              "family": "O4_1_27_22_31",
+              "signal": -0.03849877348391838,
+              "wall_log_gain": 0.0006298049984488627
+            },
+            {
+              "cpu_log_gain": 0.004502924672462929,
+              "family": "O4_1_36_45_39",
+              "signal": -0.0004565580167398401,
+              "wall_log_gain": -0.0054160407059426095
+            },
+            {
+              "cpu_log_gain": -0.018450203374871896,
+              "family": "O4_2_28_30_46",
+              "signal": -0.01010724276591841,
+              "wall_log_gain": -0.001764282156964924
+            },
+            {
+              "cpu_log_gain": -0.006355649296758621,
+              "family": "O4_9_27_19_43",
+              "signal": -0.0035872486823508016,
+              "wall_log_gain": -0.0008188480679429828
+            }
+          ]
+        }
+      }
+    ],
     "masses": {
       "B": 102.69786365408604,
-      "H": 102.69786365408604,
-      "W": 102.69786365408604,
-      "WH": 102.69786365408604
+      "H": 96.32278628756444,
+      "W": 96.6825301328299,
+      "WH": 96.8439226032614
     },
     "parent": "seq133_proposal.W",
     "scope": "repair proposals only, no performance credit from theory"
@@ -50578,6 +50743,25 @@
       "note": "Measure counterbalanced matched budgets and actual computation costs",
       "prior_sha": "f01b3f5d8b8d4ce4510d40d4edf1a7b6d905ea7a7f7e96e83ee749d95f7ea323",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin134_incremental_metacontrol_20261203/AUDIT134.json": "fbc6fe5fdb8584a5b3f6715e3047f8436f730c6b73a37e516a7ed94527185150",
+        "docs/research/quartz_origin134_incremental_metacontrol_20261203/C09.md": "7ab167712cefc370aea9c05d525770c0c52489a657780dadfc0306cdf34072a7",
+        "docs/research/quartz_origin134_incremental_metacontrol_20261203/NEXT_MUTATIONS134.json": "2953d855f569a42994a32f6e037cf2ec6abc2fea63cd9d84a16f3d4fe665f00f",
+        "docs/research/quartz_origin134_incremental_metacontrol_20261203/audit134.py": "3e35a112e59ce08e46c419c2f305617099641c0fdbc6db6d509a3a8304d9699f",
+        "docs/research/quartz_origin134_incremental_metacontrol_20261203/test_harness134.py": "bb54517fe213cbd997a6ec0671c3d3f94eee19e8555af3f13de1471dd98a91a3",
+        "scripts/research/quartz_mutation_harness_v4.py": "648191cef9382acfd62e94e5b362236f88572c7d1ce26a9f702d85fc394a365e"
+      },
+      "masses": {
+        "B": 102.69786365408604,
+        "H": 96.32278628756444,
+        "W": 96.6825301328299,
+        "WH": 96.8439226032614
+      },
+      "note": "Audit actual proof receipts and upgrade cost-only mutation routing",
+      "prior_sha": "c87999d1d8c13df75cfbe6c090f4281cd7735da6de0af5df9614fa0cdc4988bf",
+      "stage": "C09"
     }
   ]
 }

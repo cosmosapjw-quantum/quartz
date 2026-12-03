@@ -1,0 +1,139 @@
+{
+  "arena_ratios": {
+    "B": {
+      "cpu_ms": 1.0,
+      "loop_ns": 1.0,
+      "planner_ns": 1.0,
+      "probe_ns": 1.0,
+      "wall_ms": 1.0
+    },
+    "H": {
+      "cpu_ms": 1.0026030597104703,
+      "loop_ns": 1.0092179495661528,
+      "planner_ns": 0.9364600533545017,
+      "probe_ns": 1.1087247963864022,
+      "wall_ms": 1.0023119345819804
+    },
+    "W": {
+      "cpu_ms": 1.0129110358102416,
+      "loop_ns": 1.0118161091783087,
+      "planner_ns": 1.0767921835678982,
+      "probe_ns": 0.5024406078573022,
+      "wall_ms": 1.0055731626629598
+    },
+    "WH": {
+      "cpu_ms": 1.017827926374463,
+      "loop_ns": 1.0130396878015766,
+      "planner_ns": 0.9346190182858073,
+      "probe_ns": 0.49924357946634684,
+      "wall_ms": 1.0045310768491895
+    }
+  },
+  "audited": {
+    "arena": {
+      "bound_checks": 7820,
+      "fresh_proof": 704,
+      "logical_proof": 1356,
+      "nn": 3364,
+      "path_checks": 6176,
+      "prefixes": 80,
+      "receipts": 320
+    },
+    "dev": {
+      "bound_checks": 2725,
+      "fresh_proof": 165,
+      "logical_proof": 540,
+      "nn": 1040,
+      "path_checks": 3135,
+      "prefixes": 23,
+      "receipts": 115
+    },
+    "timing": {
+      "bound_checks": 12816,
+      "fresh_proof": 672,
+      "logical_proof": 2208,
+      "nn": 5808,
+      "path_checks": 13464,
+      "prefixes": 72,
+      "receipts": 288
+    }
+  },
+  "credited": 18,
+  "findings": [
+    "Index lookup halves probe wall but eagerly maintains tens of thousands of entries; whole request CPU not reduced. H planner modest effect, invalidation overhead not independently timed; keep both experimental. No measured speedup/strength promotion.",
+    "Current environment switch scoped to mode18; strict graph identity and visit accounting unchanged, old baseline 23 prefixes matched. Independent Python eager reference validates traces, exact bounds and work. Lazy global count intentionally not target-specific.",
+    "No native subagent capability; offline replay is independent implementation, not fresh-model review. Whole process CPU coarse, no thread-CPU measurement. No P2 confirmation."
+  ],
+  "first_ratios": {
+    "B": {
+      "cpu_ms": 1.0,
+      "loop_ns": 1.0,
+      "planner_ns": 1.0,
+      "probe_ns": 1.0,
+      "wall_ms": 1.0
+    },
+    "H": {
+      "cpu_ms": 1.0249745803772612,
+      "loop_ns": 1.0174744090707066,
+      "planner_ns": 0.9467382254969975,
+      "probe_ns": 1.0018287265624275,
+      "wall_ms": 1.0268789376222647
+    },
+    "W": {
+      "cpu_ms": 0.9986534125962903,
+      "loop_ns": 1.0107405719872968,
+      "planner_ns": 1.0170579202180985,
+      "probe_ns": 0.3561961558821071,
+      "wall_ms": 1.0041635104455164
+    },
+    "WH": {
+      "cpu_ms": 1.0075287924580918,
+      "loop_ns": 1.0094313293005668,
+      "planner_ns": 1.019160664323234,
+      "probe_ns": 0.3733039973501652,
+      "wall_ms": 1.0047236158822133
+    }
+  },
+  "repeat_ratios": {
+    "B": {
+      "cpu_ms": 1.0,
+      "loop_ns": 1.0,
+      "planner_ns": 1.0,
+      "probe_ns": 1.0,
+      "wall_ms": 1.0
+    },
+    "H": {
+      "cpu_ms": 1.011417476017343,
+      "loop_ns": 0.9881216868978021,
+      "planner_ns": 0.9247276530194666,
+      "probe_ns": 1.004844603946375,
+      "wall_ms": 0.9968859696349734
+    },
+    "W": {
+      "cpu_ms": 1.0174523123817467,
+      "loop_ns": 1.0050060624235775,
+      "planner_ns": 0.9901131086981354,
+      "probe_ns": 0.36650276240141505,
+      "wall_ms": 1.0009034133735328
+    },
+    "WH": {
+      "cpu_ms": 1.0142211151632943,
+      "loop_ns": 1.0040739188668664,
+      "planner_ns": 0.9235093972600613,
+      "probe_ns": 0.36610578886657186,
+      "wall_ms": 1.001831233624062
+    }
+  },
+  "weight_after": {
+    "B": 102.69786365408604,
+    "H": 96.32278628756444,
+    "W": 96.6825301328299,
+    "WH": 96.8439226032614
+  },
+  "weight_before": {
+    "B": 102.69786365408604,
+    "H": 102.69786365408604,
+    "W": 102.69786365408604,
+    "WH": 102.69786365408604
+  }
+}

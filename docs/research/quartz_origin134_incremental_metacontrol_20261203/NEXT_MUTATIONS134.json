@@ -1,0 +1,74 @@
+{
+  "candidates": [
+    {
+      "control": "W134/B133",
+      "name": "A135",
+      "parents": [
+        "W134",
+        "121:memo",
+        "133:lazy reuse"
+      ],
+      "priority": 125.68728917267887,
+      "reason": "probe wall saved but index upkeep consumes global savings",
+      "recipe": "Activate only after first admitted probe, keep only until final slot; test target-depth-band or lazy per-query indexed entries. Track index build and update CPU and fresh logical cap.",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "control": "W133/no-buy/G132",
+      "name": "V135",
+      "parents": [
+        "W134",
+        "H134",
+        "132:conditional proof",
+        "133:L"
+      ],
+      "priority": 116.21270712391367,
+      "reason": "no global improvement at equal decision; buy proof conditional on remaining value/cost",
+      "recipe": "Pre-query cost and outcome model on independent family data; exact stop/no-buy plus bounded paid reinvestment; posterior expected decision gain separate from entropy and robust structural upper bound.",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "control": "H134/B133",
+      "name": "D135",
+      "parents": [
+        "H134",
+        "124:resumable",
+        "133:reverse cone"
+      ],
+      "priority": 110.7712042306991,
+      "reason": "cached obligation planner saves little versus invalidation/lookup",
+      "recipe": "Replace persistent HashMap with on-demand slot-local indexed entry cache; cache only requested top-two sub-DAG, drop after last slot; compare deterministic path parity and total CPU.",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "control": "P133/M131",
+      "name": "P135",
+      "parents": [
+        "P133",
+        "131:memory"
+      ],
+      "priority": 102.69786365408604,
+      "reason": "prior exact certificate pruning still sound, capacity not tested",
+      "recipe": "Inverted colored-cell index and capacity stress separately; compare exact facts, memory bytes and full CPU.",
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "control": "L133/G132/no-buy",
+      "name": "I135",
+      "parents": [
+        "L133",
+        "G132",
+        "132:complementarity"
+      ],
+      "priority": 58.10635356195684,
+      "reason": "prior leaf and second acquisition not supported by paired regret/debit",
+      "recipe": "Two-frontier distinct queried leaf union and conditional information versus independence null; require measured decision gain before spending extra.",
+      "status": "PROPOSED_NOT_EXECUTED"
+    }
+  ],
+  "scope": "priorities are exploratory design, not measured speedup",
+  "source_hashes": {
+    "SUMMARY_ARENA134.json": "829e1594f14a9508073f92fd401c5f523a79509e6e06fb39fd5359a06d877034",
+    "TIMING134.json": "2af06b8f568ad3bc217213e95b1fc3b187e7a990b625ff59eac90a4df842e336"
+  }
+}
