@@ -44007,7 +44007,8 @@
   ],
   "seq131_proposal": {
     "evidence_ids": [
-      "R01_scope"
+      "R01_scope",
+      "R02_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44021,6 +44022,19 @@
     "updates": [
       {
         "evidence": "R01_scope",
+        "families": 0,
+        "prior": {
+          "H": 88.3413621077543,
+          "M": 101.62236041828228,
+          "Q": 101.62236041828228,
+          "R": 101.62236041828228,
+          "V": 96.25447006105071
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R02_evidence",
         "families": 0,
         "prior": {
           "H": 88.3413621077543,
@@ -44049,6 +44063,22 @@
       "note": "Lock proof memory and bounded acquisition research",
       "prior_sha": "f8a41f4d232198459d2d09dd48fb69b3124a786672e6e15798fa5494a800d014",
       "stage": "R01"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence"
+      ],
+      "masses": {
+        "H": 88.3413621077543,
+        "M": 101.62236041828228,
+        "Q": 101.62236041828228,
+        "R": 101.62236041828228,
+        "V": 96.25447006105071
+      },
+      "note": "Source and historical integration",
+      "prior_sha": "cf401a393b0bc88a3b1adbab087ae972701e3b01fcd44345ca0cbb55c7bb240a",
+      "stage": "R02"
     }
   ]
 }
