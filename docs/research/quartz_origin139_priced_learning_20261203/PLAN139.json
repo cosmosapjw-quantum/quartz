@@ -1,0 +1,126 @@
+{
+  "arena_seeds": [
+    1393000,
+    1393001
+  ],
+  "calibration_seeds": [
+    139100,
+    139101,
+    139102,
+    139103,
+    139104,
+    139105
+  ],
+  "epochs": 32,
+  "hidden": 32,
+  "holdout_seeds": [
+    139200,
+    139201,
+    139202,
+    139203,
+    139204,
+    139205,
+    139206,
+    139207
+  ],
+  "input": 256,
+  "lanes": [
+    "tictactoe",
+    "gomoku7",
+    "gomoku9",
+    "gomoku15_free",
+    "gomoku15_std",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_caro",
+    "chess",
+    "chess960",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "gravity_connect4",
+    "rapfi15",
+    "go5_cn",
+    "hex5"
+  ],
+  "lr": 0.01,
+  "optimizer_seeds": [
+    1397,
+    1398
+  ],
+  "parity": [
+    [
+      "S",
+      "F"
+    ],
+    [
+      "M",
+      "J"
+    ]
+  ],
+  "reference": "B128 independent search proxy for heldout, exact TTT/C4 where available, external engine finite proxies separate",
+  "scope": "small CPU supervised distillation, matched state distribution and SGD/Adam schedule; no full selfplay policy iteration or P2. 23 lanes, prior 21 + historical Go5 and Hex5. Color swap B/Q trained neural evaluators at identical visit cap and bounded move caps, censor nonterminal. Reproduce X1 previous results separately.",
+  "search_arms": [
+    "B",
+    "S",
+    "F",
+    "M",
+    "J"
+  ],
+  "selection": "calibration measured wall+Rust thread CPU geometric mean ratios within lane; require shared-bound regret no worse and ratio <.98 to choose F/J; else B. Freeze before holdout. Search objective price uses calibration median wall per baseline evaluator call and per-root wall ratio, not posthoc.",
+  "teacher": "B empirical visit distribution (zero visit onehot native choice); Q correct B targets using exact J bounds, no synthetic visits; exact root value only if determined, else same B value",
+  "test_seeds": [
+    1392000,
+    1392001,
+    1392002,
+    1392003,
+    1392004,
+    1392005,
+    1392006,
+    1392007,
+    1392008,
+    1392009,
+    1392010,
+    1392011
+  ],
+  "train_seeds": [
+    1391000,
+    1391001,
+    1391002,
+    1391003,
+    1391004,
+    1391005,
+    1391006,
+    1391007,
+    1391008,
+    1391009,
+    1391010,
+    1391011,
+    1391012,
+    1391013,
+    1391014,
+    1391015,
+    1391016,
+    1391017,
+    1391018,
+    1391019,
+    1391020,
+    1391021,
+    1391022,
+    1391023,
+    1391024,
+    1391025,
+    1391026,
+    1391027,
+    1391028,
+    1391029,
+    1391030,
+    1391031
+  ]
+}
