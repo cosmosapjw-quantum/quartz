@@ -44023,7 +44023,8 @@
       "C04_contract",
       "C05_native_unit",
       "C06_dev:35abd44bf8cd48f65dcc2fa90a7514aa138b30cde4966268f2607fc65f884a5e",
-      "C07_arena:9674b1962d87a58743f83d6f818643e4f291bd923fd56ff89d70ac0c03b792fb"
+      "C07_arena:9674b1962d87a58743f83d6f818643e4f291bd923fd56ff89d70ac0c03b792fb",
+      "C08_matched:c1f5d1439c6c5252cc71a6eb4658b49e496db22402eac11fdab05b767824e918"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44260,6 +44261,19 @@
           "R": -0.0005322072357517582,
           "V": -0.0006823529430871834
         }
+      },
+      {
+        "evidence": "C08_matched:c1f5d1439c6c5252cc71a6eb4658b49e496db22402eac11fdab05b767824e918",
+        "families": 6,
+        "prior": {
+          "H": 88.03691687691904,
+          "M": 104.4293067003253,
+          "Q": 101.62236041828228,
+          "R": 101.29837304568447,
+          "V": 95.86119853474027
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
       }
     ]
   },
@@ -44654,6 +44668,38 @@
       "note": "Measure proof memory and acquisition on independent arena",
       "prior_sha": "cf76ec4e7e4a28cf44ab98d1099f7dfd7295c192c4615444da96d8de5e70a3f2",
       "stage": "C07"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_unit",
+        "C06_dev:35abd44bf8cd48f65dcc2fa90a7514aa138b30cde4966268f2607fc65f884a5e",
+        "C07_arena:9674b1962d87a58743f83d6f818643e4f291bd923fd56ff89d70ac0c03b792fb",
+        "C08_matched:c1f5d1439c6c5252cc71a6eb4658b49e496db22402eac11fdab05b767824e918"
+      ],
+      "masses": {
+        "H": 88.03691687691904,
+        "M": 104.4293067003253,
+        "Q": 101.62236041828228,
+        "R": 101.29837304568447,
+        "V": 95.86119853474027
+      },
+      "note": "Verify matched root reproducibility and diagnose probe success",
+      "prior_sha": "a2e69bf239852c79b9ee98b8147b4b70526286932d0ead965f89da29ece87cd7",
+      "stage": "C08"
     }
   ]
 }
