@@ -44025,7 +44025,8 @@
       "C06_dev:35abd44bf8cd48f65dcc2fa90a7514aa138b30cde4966268f2607fc65f884a5e",
       "C07_arena:9674b1962d87a58743f83d6f818643e4f291bd923fd56ff89d70ac0c03b792fb",
       "C08_matched:c1f5d1439c6c5252cc71a6eb4658b49e496db22402eac11fdab05b767824e918",
-      "C09_review"
+      "C09_review",
+      "C10_closeout"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44278,6 +44279,19 @@
       },
       {
         "evidence": "C09_review",
+        "families": 0,
+        "prior": {
+          "H": 88.03691687691904,
+          "M": 104.4293067003253,
+          "Q": 101.62236041828228,
+          "R": 101.29837304568447,
+          "V": 95.86119853474027
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C10_closeout",
         "families": 0,
         "prior": {
           "H": 88.03691687691904,
@@ -44747,6 +44761,40 @@
       "note": "Audit scoped proof transport and original research contract",
       "prior_sha": "c8a55845917930c47d6555f996ee36e62a0ac311ddd97da96ecea2016547d89d",
       "stage": "C09"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_unit",
+        "C06_dev:35abd44bf8cd48f65dcc2fa90a7514aa138b30cde4966268f2607fc65f884a5e",
+        "C07_arena:9674b1962d87a58743f83d6f818643e4f291bd923fd56ff89d70ac0c03b792fb",
+        "C08_matched:c1f5d1439c6c5252cc71a6eb4658b49e496db22402eac11fdab05b767824e918",
+        "C09_review",
+        "C10_closeout"
+      ],
+      "masses": {
+        "H": 88.03691687691904,
+        "M": 104.4293067003253,
+        "Q": 101.62236041828228,
+        "R": 101.29837304568447,
+        "V": 95.86119853474027
+      },
+      "note": "Close Origin131 and hand off proof-success model",
+      "prior_sha": "2fc66b81e36a847722a41e0dce0246b6461f0879f53665a86335cfa9e0957080",
+      "stage": "C10"
     }
   ]
 }
