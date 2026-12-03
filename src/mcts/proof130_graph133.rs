@@ -292,10 +292,85 @@ fn score135(variant: &str, at: usize, need: u32) -> f64 {
     let p = TABLE135[cell135(at, need)];
     p[usize::from(variant == "E")] - 0.015 * p[2] - 0.005 * p[3] - 0.005
 }
-fn valid_model136(_v:&str)->bool { true }
-fn cap136(_v:&str,_at:usize,_need:u32)->u32 {8}
-fn need136(_ctrl:&Controller,_k:Key,_g:i8,_epoch:u32)->u32 {0}
+fn valid_model136(v: &str) -> bool {
+    let b = v.as_bytes();
+    b.len() == 5
+        && b[0] == b'M'
+        && b[1..].iter().all(|x| matches!(x, b'0'..=b'3'))
+        && ((b[1] == b'0' && b[2] == b'0') || (b[3] == b'0' && b[4] == b'0'))
+}
+pub(super) fn is136(v: &str) -> bool {
+    matches!(
+        v,
+        "F00" | "F10" | "F01" | "F11" | "R10" | "R01" | "L10" | "L01" | "K" | "AK"
+    ) || valid_model136(v)
+}
+fn diagnostic136(v: &str) -> bool {
+    matches!(
+        v,
+        "F00" | "F10" | "F01" | "F11" | "R10" | "R01" | "L10" | "L01"
+    )
+}
+fn action136(v: &str, at: usize, need: u32) -> u8 {
+    assert!(at == 4 || at == 12);
+    if valid_model136(v) {
+        return v.as_bytes()[1 + cell135(at, need)] - b'0';
+    }
+    match v {
+        "F00" => 0,
+        "F10" => u8::from(at == 4),
+        "F01" => u8::from(at == 12),
+        "F11" | "K" | "AK" => 1,
+        "R10" => 2 * u8::from(at == 4),
+        "R01" => 2 * u8::from(at == 12),
+        "L10" => 3 * u8::from(at == 4),
+        "L01" => 3 * u8::from(at == 12),
+        _ => 1,
+    }
+}
+fn cap136(v: &str, at: usize, need: u32) -> u32 {
+    match action136(v, at, need) {
+        0 => 0,
+        2 => 16,
+        _ => 8,
+    }
+}
+fn need136(ctrl: &Controller, k: Key, g: i8, epoch: u32) -> u32 {
+    let e = &ctrl.nodes[&k];
+    let i = usize::from(g == 1);
+    let (old, mut values) = e.memo136.get();
+    if old != epoch {
+        values = [u32::MAX; 2]
+    } else if values[i] != u32::MAX {
+        return values[i];
+    }
+    let b = e.bounds.unwrap_or(Bounds::UNKNOWN);
+    let n = if g < b.0 || g > b.1 {
+        INF120
+    } else if b.exact() {
+        0
+    } else if let Some(cs) = &e.children {
+        if g == 1 {
+            cs.iter()
+                .map(|&c| need136(ctrl, c, -g, epoch))
+                .min()
+                .unwrap()
+        } else {
+            cs.iter().fold(0u32, |s, &c| {
+                s.saturating_add(need136(ctrl, c, -g, epoch)).min(INF120)
+            })
+        }
+    } else {
+        1
+    };
+    values[i] = n;
+    e.memo136.set((epoch, values));
+    n
+}
 fn gate135(variant: &str, at: usize, need: u32) -> bool {
+    if is136(variant) {
+        return cap136(variant, at, need) > 0;
+    }
     match variant {
         "N" => false,
         "V" | "AV" | "E" => score135(variant, at, need) > 0.,
@@ -322,8 +397,13 @@ pub(super) fn cpu_delta135(t: Option<u64>) -> Option<u64> {
     thread_ns135()?.checked_sub(t?)
 }
 fn policy135(variant: &str, at: usize, need: Option<u32>, decision: bool, reason: &str) -> Value {
-    json!({"variant":variant,"at":at,"need":need,"cell":need.map(|n|cell135(at,n)),
-        "net":need.map(|n|score135(variant,at,n)),"buy":decision,"reason":reason})
+    let mut r = json!({"variant":variant,"at":at,"need":need,"cell":need.map(|n|cell135(at,n)),
+        "net":if is136(variant) {None} else {need.map(|n|score135(variant,at,n))},"buy":decision,"reason":reason});
+    if is136(variant) {
+        r["action136"] = json!(need.map(|n| action136(variant, at, n)));
+        r["cap136"] = json!(need.map(|n| cap136(variant, at, n)));
+    }
+    r
 }
 
 #[derive(Clone)]
@@ -404,7 +484,7 @@ fn need135(ctrl: &Controller, k: Key, g: i8, m: &mut HashMap<Key, [u32; 2]>) -> 
     m.entry(k).or_insert([u32::MAX; 2])[i] = n;
     n
 }
-fn plan135(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
+fn plan135(ctrl: &Controller, key: Key, arms: &[Arm], generation: bool) -> Option<Plan> {
     let bs = ctrl.actions(key);
     let base = meta132::regret(&bs);
     let mut pool: Vec<_> = (0..arms.len())
@@ -414,6 +494,24 @@ fn plan135(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
     pool.truncate(2);
     let cs = ctrl.nodes[&key].children.as_ref().unwrap();
     let mut memo = HashMap::new();
+    let epoch = if generation {
+        let x = ctrl
+            .epoch136
+            .get()
+            .checked_add(1)
+            .expect("per-search epoch overflow");
+        ctrl.epoch136.set(x);
+        x
+    } else {
+        0
+    };
+    let mut need_at = |k, g| {
+        if generation {
+            need136(ctrl, k, g, epoch)
+        } else {
+            need135(ctrl, k, g, &mut memo)
+        }
+    };
     let mut best: Option<Plan> = None;
     for i in pool {
         for goal in [-1i8, 1] {
@@ -423,7 +521,7 @@ fn plan135(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
             if gain <= 0 {
                 continue;
             }
-            let need = need135(ctrl, cs[i], goal, &mut memo);
+            let need = need_at(cs[i], goal);
             if need == 0 || need >= INF120 {
                 continue;
             }
@@ -447,7 +545,7 @@ fn plan135(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
         let c = cs
             .iter()
             .filter_map(|&c| {
-                let n = need135(ctrl, c, -g, &mut memo);
+                let n = need_at(c, -g);
                 (n > 0 && n < INF120).then_some((n, c))
             })
             .min_by_key(|&(n, c)| (if g == 1 { n } else { INF120 - n }, c))
@@ -476,13 +574,17 @@ pub(super) fn purchase133(
     let bs = ctrl.actions(key);
     // If both possible feature cells decline the purchase, planning has zero
     // influence on the decision. N is the exact no-buy control.
-    if active && !gate135(variant135, at, 1) && !gate135(variant135, at, 2) {
+    if active
+        && !diagnostic136(variant135)
+        && !gate135(variant135, at, 1)
+        && !gate135(variant135, at, 2)
+    {
         return json!({"at":at,"mode":mode,"skipped":true,"paid":0,"logical":0,"before":bs,"after":bs,
             "planner_ns":start.elapsed().as_nanos() as u64,"planner_cpu135":cpu_delta135(plan_cpu),
             "policy135":policy135(variant135,at,None,false,"slot_gate")});
     }
-    let plan = if matches!(variant135, "D" | "AD") {
-        plan135(ctrl, key, arms)
+    let plan = if matches!(variant135, "D" | "AD") || is136(variant135) {
+        plan135(ctrl, key, arms, matches!(variant135, "K" | "AK"))
     } else {
         plan133(ctrl, key, arms)
     };
@@ -505,7 +607,13 @@ pub(super) fn purchase133(
     let leaf = *p.path.last().unwrap();
     let mut effects = Vec::new();
     let mut pivot = false;
-    if mode == 19 && leaf != target {
+    let cap = if is136(variant135) {
+        cap136(variant135, at, p.need)
+    } else {
+        8
+    };
+    let leaf136 = is136(variant135) && action136(variant135, at, p.need) == 3;
+    if (mode == 19 || leaf136) && leaf != target {
         let b = ctrl.bound(leaf);
         for v in b.0..=b.1 {
             if let Some(after) = ctrl.hypothetical133(key, leaf, v) {
@@ -531,7 +639,7 @@ pub(super) fn purchase133(
     let probe_cpu = if active { thread_ns135() } else { None };
     let seed_start = Instant::now();
     let lazy = ctrl.index134.is_some() && mode != 17;
-    let band = matches!(variant135, "A" | "AD" | "AV");
+    let band = matches!(variant135, "A" | "AD" | "AV" | "AK");
     let mut seeds = if mode == 17 || lazy {
         HashMap::new()
     } else if band {
@@ -564,7 +672,8 @@ pub(super) fn purchase133(
     } else {
         None
     };
-    let logical = t.run124(goal, 8);
+    assert!(cap == 8 || cap == 16);
+    let logical = t.run124(goal, cap);
     let [l, u] = t.bounds();
     let trace = t.trace120();
     let mut kinds = Vec::new();
@@ -611,7 +720,7 @@ pub(super) fn purchase133(
     let after = ctrl.actions(key);
     let r0 = meta132::regret(&bs);
     let r1 = meta132::regret(&after);
-    assert!(r1 <= r0 && logical <= 8);
+    assert!(r1 <= r0 && logical <= cap);
     let mut receipt = json!({"at":at,"mode":mode,"skipped":false,"root_index":p.i,"root_goal":p.goal,"need":p.need,"headroom":p.gain,
            "path":p.path,"leaf_effects":effects,"pivot":pivot,"target":target,"goal":goal,
            "before":bs,"after":after,"result":[l,u],"logical":logical,"paid":paid,
@@ -655,29 +764,29 @@ mod tests {
     use super::*;
     #[test]
     fn proof136_intervention_caps_and_model() {
-        assert_eq!(cap136("F00",4,1),0);
-        assert_eq!(cap136("F10",4,1),8);
-        assert_eq!(cap136("F10",12,1),0);
-        assert_eq!(cap136("R01",12,2),16);
-        assert_eq!(cap136("L01",12,1),8);
+        assert_eq!(cap136("F00", 4, 1), 0);
+        assert_eq!(cap136("F10", 4, 1), 8);
+        assert_eq!(cap136("F10", 12, 1), 0);
+        assert_eq!(cap136("R01", 12, 2), 16);
+        assert_eq!(cap136("L01", 12, 1), 8);
         assert!(valid_model136("M0032"));
         assert!(!valid_model136("M1032"));
         assert!(!valid_model136("M0040"));
-        assert_eq!(cap136("M0032",12,2),8);
-        assert_eq!(cap136("M0032",12,1),16);
+        assert_eq!(cap136("M0032", 12, 2), 8);
+        assert_eq!(cap136("M0032", 12, 1), 16);
     }
     #[test]
     fn proof136_epoch_cache_fresh_topology() {
-        let [r,a,b,c]=[0,1,2,3].map(|i|[(1u64<<i)-1,0,0]);
-        let mut x=Controller::default();
-        x.register(r,vec![(a,None)]);
-        assert_eq!(need136(&x,r,1,1),1);
-        x.register(a,vec![(b,None),(c,None)]);
-        assert_eq!(need136(&x,r,1,2),2);
-        assert_eq!(need136(&x,r,-1,2),1);
-        x.refine132(b,Bounds(-1,-1));
-        assert_eq!(need136(&x,r,-1,3),0);
-        assert_eq!(need136(&x,r,1,3),INF120);
+        let [r, a, b, c] = [0, 1, 2, 3].map(|i| [(1u64 << i) - 1, 0, 0]);
+        let mut x = Controller::default();
+        x.register(r, vec![(a, None)]);
+        assert_eq!(need136(&x, r, 1, 1), 1);
+        x.register(a, vec![(b, None), (c, None)]);
+        assert_eq!(need136(&x, r, 1, 2), 2);
+        assert_eq!(need136(&x, r, -1, 2), 1);
+        x.refine132(b, Bounds(-1, -1));
+        assert_eq!(need136(&x, r, -1, 3), 0);
+        assert_eq!(need136(&x, r, 1, 3), INF120);
     }
     #[test]
     fn proof135_priced_gate_before_query() {

@@ -36,6 +36,7 @@ struct Entry {
     bounds: Option<Bounds>,
     children: Option<Vec<Key>>,
     parents: Vec<Key>,
+    memo136: std::cell::Cell<(u32, [u32; 2])>,
 }
 #[derive(Clone, Default)]
 pub(crate) struct Controller {
@@ -44,6 +45,7 @@ pub(crate) struct Controller {
     need_cache134: Option<std::cell::RefCell<HashMap<(Key, i8), u32>>>,
     index_updates134: u64,
     invalidations134: u64,
+    epoch136: std::cell::Cell<u32>,
     updates: u64,
     scans: u64,
     pub(crate) omitted: u64,
@@ -546,6 +548,21 @@ impl MctsEngine<Gomoku> {
             variant135.as_str(),
             "" | "B" | "A" | "D" | "AD" | "V" | "AV" | "E" | "N"
         ));
+        let variant136 = if mode == 18 {
+            std::env::var("QUARTZ_ORIGIN136").unwrap_or_default()
+        } else {
+            String::new()
+        };
+        assert!(variant136.is_empty() || graph133::is136(&variant136));
+        assert!(
+            variant136.is_empty() || (variant.is_empty() && variant135.is_empty()),
+            "separate research epochs"
+        );
+        let variant135 = if variant136.is_empty() {
+            variant135
+        } else {
+            variant136
+        };
         assert!(
             variant.is_empty() || variant135.is_empty(),
             "mutations cannot be composed across epochs"
@@ -769,6 +786,9 @@ impl MctsEngine<Gomoku> {
             "scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}});
         if !variant135.is_empty() {
             result["optimization135"] = serde_json::json!({"variant":variant135,"loop_thread_cpu_ns":graph133::cpu_delta135(cpu135)});
+            if graph133::is136(&variant135) {
+                result["optimization136"] = serde_json::json!({"variant":variant135,"epoch":ctrl.epoch136.get(),"entry_bytes":std::mem::size_of::<Entry>()});
+            }
         }
         if !variant.is_empty() {
             result["optimization134"] = serde_json::json!({"variant":variant,"index_entries":ctrl.index134.as_ref().map(|m|m.len()),"index_updates":ctrl.index_updates134,"invalidations":ctrl.invalidations134,"cached_obligations":ctrl.need_cache134.as_ref().map(|m|m.borrow().len())});
