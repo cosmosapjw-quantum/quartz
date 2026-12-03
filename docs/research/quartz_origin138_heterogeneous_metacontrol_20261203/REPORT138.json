@@ -1,0 +1,748 @@
+{
+  "arena": {
+    "censored": 70,
+    "draws": 4,
+    "games": 84,
+    "losses": 5,
+    "terminal": 14,
+    "wins": 5
+  },
+  "arena_complete_pairs": 7,
+  "audit": {
+    "credited_blocks": 32,
+    "credited_events": 5,
+    "generic": {
+      "arena": 912,
+      "calibration": 1206,
+      "holdout": 1820,
+      "python_ttt_facts": 437
+    },
+    "scope": "independent Python serialized accounting, memory reconstruction and exact TTT fact minimax; native all-game fact checker shares engine rules; external exact C4 root oracle; no independent full chess/Go legality model. Exclude censored arena from all strength credit, root R alias, calibration and fixtures not credited. M is incremental memory only. Z is single X1 representative of T/M0300 cohort behavior. Score prices retrospective design, not preregistered or calibrated; results exploratory.",
+    "weight_after": {
+      "B": 102.69786365408604,
+      "K": 126.96336704020096,
+      "M": 170.94332377161498,
+      "N": 103.64235484349867,
+      "P": 138.58518372070222,
+      "Q": 138.6399510429613,
+      "R": 110.65219625569587,
+      "S": 105.32632601191689,
+      "T": 109.27761178130947,
+      "Z": 164.45976546246567
+    },
+    "weight_before": {
+      "B": 102.69786365408604,
+      "K": 126.96336704020096,
+      "M": 165.87918189126137,
+      "N": 103.64235484349867,
+      "P": 148.28592029454347,
+      "Q": 138.6399510429613,
+      "R": 110.65219625569587,
+      "S": 103.64235484349867,
+      "T": 109.96004142087727,
+      "Z": 165.87918189126137
+    },
+    "x1": {
+      "blocks": {
+        "((0, 10), (6, 26))": 0.0,
+        "((0, 27), (8, 17))": -0.006874999999999992,
+        "((0, 48), (2, 9))": 0.0,
+        "((1, 17), (30, 44))": 0.0,
+        "((1, 19), (3, 7))": 0.0,
+        "((1, 41), (0, 43))": 0.0,
+        "((1, 41), (16, 38))": 0.0,
+        "((1, 47), (15, 22))": 0.0,
+        "((17, 23), (0, 48))": 0.0,
+        "((3, 9), (22, 46))": 0.0,
+        "((8, 19), (21, 31))": 0.0,
+        "((9, 25), (29, 36))": 0.0
+      },
+      "counts": {
+        "fresh": 174,
+        "logical": 280,
+        "nn": 4068,
+        "receipts": 323
+      },
+      "families": 12,
+      "fixtures": [
+        {
+          "h": [
+            20,
+            43,
+            2,
+            24,
+            26,
+            11
+          ],
+          "outcomes": {
+            "F10": {
+              "cert": true,
+              "cpu": 52.477,
+              "epistemic": 0.0,
+              "immediate": 0,
+              "logical": 8,
+              "move": 19,
+              "nn": 30,
+              "paid": 2,
+              "regret": 0,
+              "visits": 29,
+              "wall": 89.169,
+              "wdl": 1,
+              "y": 0.2652272727272727
+            },
+            "L10": {
+              "cert": true,
+              "cpu": 23.657,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 18,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 60.019,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            },
+            "M0300": {
+              "cert": true,
+              "cpu": 24.468,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 18,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 60.875,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            },
+            "N": {
+              "cert": true,
+              "cpu": 54.35,
+              "epistemic": 0,
+              "immediate": 0,
+              "logical": 0,
+              "move": 19,
+              "nn": 30,
+              "paid": 0,
+              "regret": 0,
+              "visits": 29,
+              "wall": 90.659,
+              "wdl": 1,
+              "y": 0.2727272727272727
+            },
+            "T137": {
+              "cert": true,
+              "cpu": 14.276,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 18,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 60.825,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            },
+            "Z138": {
+              "cert": true,
+              "cpu": 22.954,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 18,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 59.769,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            }
+          }
+        },
+        {
+          "h": [
+            39,
+            23,
+            27,
+            47
+          ],
+          "outcomes": {
+            "F10": {
+              "cert": false,
+              "cpu": 122.593,
+              "epistemic": 0.0,
+              "immediate": 0,
+              "logical": 8,
+              "move": 20,
+              "nn": 65,
+              "paid": 0,
+              "regret": 2,
+              "visits": 64,
+              "wall": 128.353,
+              "wdl": 1,
+              "y": -0.255
+            },
+            "L10": {
+              "cert": true,
+              "cpu": 14.762,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 5,
+              "move": 26,
+              "nn": 5,
+              "paid": 4,
+              "regret": 0,
+              "visits": 4,
+              "wall": 60.281,
+              "wdl": 1,
+              "y": 0.4726442307692308
+            },
+            "M0300": {
+              "cert": true,
+              "cpu": 13.876,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 5,
+              "move": 26,
+              "nn": 5,
+              "paid": 4,
+              "regret": 0,
+              "visits": 4,
+              "wall": 60.238,
+              "wdl": 1,
+              "y": 0.4726442307692308
+            },
+            "N": {
+              "cert": false,
+              "cpu": 111.653,
+              "epistemic": 0,
+              "immediate": 0,
+              "logical": 0,
+              "move": 20,
+              "nn": 65,
+              "paid": 0,
+              "regret": 2,
+              "visits": 64,
+              "wall": 127.578,
+              "wdl": 1,
+              "y": -0.25
+            },
+            "T137": {
+              "cert": true,
+              "cpu": 24.249000000000002,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 5,
+              "move": 26,
+              "nn": 5,
+              "paid": 4,
+              "regret": 0,
+              "visits": 4,
+              "wall": 60.076,
+              "wdl": 1,
+              "y": 0.4726442307692308
+            },
+            "Z138": {
+              "cert": true,
+              "cpu": 14.127,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 5,
+              "move": 26,
+              "nn": 5,
+              "paid": 4,
+              "regret": 0,
+              "visits": 4,
+              "wall": 60.192,
+              "wdl": 1,
+              "y": 0.4726442307692308
+            }
+          }
+        },
+        {
+          "h": [
+            21,
+            4,
+            1,
+            16,
+            22,
+            19
+          ],
+          "outcomes": {
+            "F10": {
+              "cert": true,
+              "cpu": 13.461,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 24,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 59.033,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            },
+            "L10": {
+              "cert": true,
+              "cpu": 23.468,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 24,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 58.842,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            },
+            "M0300": {
+              "cert": true,
+              "cpu": 14.449,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 24,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 59.739,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            },
+            "N": {
+              "cert": false,
+              "cpu": 67.22200000000001,
+              "epistemic": 0,
+              "immediate": 0,
+              "logical": 0,
+              "move": 48,
+              "nn": 33,
+              "paid": 0,
+              "regret": 2,
+              "visits": 32,
+              "wall": 92.864,
+              "wdl": -1,
+              "y": -1.25
+            },
+            "T137": {
+              "cert": false,
+              "cpu": 57.896,
+              "epistemic": 0,
+              "immediate": 0,
+              "logical": 0,
+              "move": 48,
+              "nn": 33,
+              "paid": 0,
+              "regret": 2,
+              "visits": 32,
+              "wall": 93.313,
+              "wdl": -1,
+              "y": -1.25
+            },
+            "Z138": {
+              "cert": true,
+              "cpu": 14.321,
+              "epistemic": 1.0,
+              "immediate": 2,
+              "logical": 4,
+              "move": 24,
+              "nn": 5,
+              "paid": 3,
+              "regret": 0,
+              "visits": 4,
+              "wall": 59.068,
+              "wdl": 1,
+              "y": 0.4558712121212121
+            }
+          }
+        }
+      ],
+      "memory": {
+        "Mall": {
+          "first_logical": 3,
+          "first_nn": 33,
+          "first_paid": 2,
+          "move": 23,
+          "second_logical": 0,
+          "second_nn": 9,
+          "second_paid": 0
+        },
+        "Mdrop1": {
+          "first_logical": 3,
+          "first_nn": 33,
+          "first_paid": 2,
+          "move": 23,
+          "second_logical": 0,
+          "second_nn": 7,
+          "second_paid": 0
+        },
+        "Mdrop2": {
+          "first_logical": 3,
+          "first_nn": 33,
+          "first_paid": 2,
+          "move": 23,
+          "second_logical": 0,
+          "second_nn": 6,
+          "second_paid": 0
+        },
+        "Mnonprobe": {
+          "first_logical": 3,
+          "first_nn": 33,
+          "first_paid": 2,
+          "move": 23,
+          "second_logical": 0,
+          "second_nn": 7,
+          "second_paid": 0
+        },
+        "Mprobe": {
+          "first_logical": 3,
+          "first_nn": 33,
+          "first_paid": 2,
+          "move": 23,
+          "second_logical": 0,
+          "second_nn": 7,
+          "second_paid": 0
+        },
+        "Mreset": {
+          "first_logical": 3,
+          "first_nn": 33,
+          "first_paid": 2,
+          "move": 23,
+          "second_logical": 0,
+          "second_nn": 9,
+          "second_paid": 0
+        },
+        "Mretain": {
+          "first_logical": 3,
+          "first_nn": 33,
+          "first_paid": 2,
+          "move": 23,
+          "second_logical": 0,
+          "second_nn": 5,
+          "second_paid": 0
+        }
+      },
+      "roots": 24,
+      "source_sha": {
+        "x1_holdout138.jsonl": "e865479a41b833f2403ef94c4e1ec958b980b0247868cefff05ccb3620f93c8e",
+        "x1_leaf138.json": "45fe74b3e2c2494765b8d2822a491dd2a8c1a15bbe8d8673f9b60e11b289ed87",
+        "x1_memory138.json": "37fb66d8d131626c7a2502a413f1899c060cf621397272dee4fa35e02181209a"
+      },
+      "totals": {
+        "F10": {
+          "cert": 16,
+          "logical": 84,
+          "nn": 504,
+          "paid": 41,
+          "regret": 16,
+          "wdl": 8,
+          "y": -2.530789627039627
+        },
+        "L10": {
+          "cert": 16,
+          "logical": 83,
+          "nn": 504,
+          "paid": 56,
+          "regret": 16,
+          "wdl": 8,
+          "y": -2.5489146270396263
+        },
+        "M0300": {
+          "cert": 16,
+          "logical": 8,
+          "nn": 504,
+          "paid": 7,
+          "regret": 16,
+          "wdl": 8,
+          "y": -2.440789627039627
+        },
+        "N": {
+          "cert": 16,
+          "logical": 0,
+          "nn": 504,
+          "paid": 0,
+          "regret": 16,
+          "wdl": 8,
+          "y": -2.427039627039627
+        },
+        "T137": {
+          "cert": 16,
+          "logical": 8,
+          "nn": 504,
+          "paid": 7,
+          "regret": 16,
+          "wdl": 8,
+          "y": -2.440789627039627
+        },
+        "Z138": {
+          "cert": 16,
+          "logical": 8,
+          "nn": 504,
+          "paid": 7,
+          "regret": 16,
+          "wdl": 8,
+          "y": -2.440789627039627
+        }
+      }
+    }
+  },
+  "base": "561190ad2b0325b8db716d39da7813ca58725728",
+  "binary_sha": "a31619ac30f34837767c41bc73ee96563d74edce9667a0315efdd4f1f803d115",
+  "branch": "research/quartz-origin138-heterogeneous-metacontrol-20261203",
+  "counts": {
+    "generic": 3938,
+    "generic_breakdown": {
+      "arena": 912,
+      "calibration": 1206,
+      "holdout": 1820,
+      "python_ttt_facts": 437
+    },
+    "total": 4261,
+    "x1": 323
+  },
+  "exact_roots": {
+    "calibration": {
+      "gravity_connect4": 5,
+      "tictactoe": 5
+    },
+    "holdout": {
+      "gravity_connect4": 8,
+      "tictactoe": 8
+    }
+  },
+  "holdout": {
+    "B": {
+      "applies": 7,
+      "cert": 6,
+      "cpu": 289336838,
+      "evals": 3091,
+      "fresh": 0,
+      "hits": 0,
+      "legal_calls": 244,
+      "paid": 0,
+      "regret": 456,
+      "visits": 2960,
+      "wall": 306181611,
+      "work": 7
+    },
+    "M": {
+      "applies": 8243,
+      "cert": 13,
+      "cpu": 438907069,
+      "evals": 3063,
+      "fresh": 3175,
+      "hits": 0,
+      "legal_calls": 5452,
+      "paid": 3175,
+      "regret": 456,
+      "visits": 2840,
+      "wall": 456954629,
+      "work": 8243
+    },
+    "P": {
+      "applies": 27450,
+      "cert": 13,
+      "cpu": 430664639,
+      "evals": 3067,
+      "fresh": 22375,
+      "hits": 0,
+      "legal_calls": 6150,
+      "paid": 22375,
+      "regret": 456,
+      "visits": 2844,
+      "wall": 446339099,
+      "work": 27450
+    },
+    "R": {
+      "applies": 5072,
+      "cert": 13,
+      "cpu": 396114589,
+      "evals": 3069,
+      "fresh": 0,
+      "hits": 0,
+      "legal_calls": 5202,
+      "paid": 0,
+      "regret": 456,
+      "visits": 2852,
+      "wall": 410874807,
+      "work": 5072
+    },
+    "S": {
+      "applies": 5072,
+      "cert": 13,
+      "cpu": 417104997,
+      "evals": 3069,
+      "fresh": 0,
+      "hits": 0,
+      "legal_calls": 5202,
+      "paid": 0,
+      "regret": 456,
+      "visits": 2852,
+      "wall": 431353924,
+      "work": 5072
+    },
+    "T": {
+      "applies": 8250,
+      "cert": 13,
+      "cpu": 415336628,
+      "evals": 3067,
+      "fresh": 3175,
+      "hits": 0,
+      "legal_calls": 5456,
+      "paid": 3175,
+      "regret": 456,
+      "visits": 2844,
+      "wall": 433529865,
+      "work": 8250
+    }
+  },
+  "holdout_group": {
+    "B": {
+      "chess": 0.0,
+      "go": 0.0,
+      "gomoku": 0.0,
+      "gravity_connect4": 0.0,
+      "tictactoe": 0.0
+    },
+    "M": {
+      "chess": -0.008611111111111111,
+      "go": -0.0025925925925925925,
+      "gomoku": -0.005882523148148148,
+      "gravity_connect4": 5.452812438106579e-05,
+      "tictactoe": 0.016400710536739947
+    },
+    "P": {
+      "chess": -0.01638888888888889,
+      "go": -0.015925925925925927,
+      "gomoku": -0.01671585648148148,
+      "gravity_connect4": 5.452812438106579e-05,
+      "tictactoe": 0.013794439492968902
+    },
+    "R": {
+      "chess": -0.0030555555555555553,
+      "go": -0.0025925925925925925,
+      "gomoku": -0.0033825231481481484,
+      "gravity_connect4": 0.002934368191721133,
+      "tictactoe": 0.014477309863339274
+    },
+    "S": {
+      "chess": -0.0030555555555555553,
+      "go": -0.0025925925925925925,
+      "gomoku": -0.0033825231481481484,
+      "gravity_connect4": 0.002934368191721133,
+      "tictactoe": 0.014477309863339274
+    },
+    "T": {
+      "chess": -0.008611111111111111,
+      "go": -0.0025925925925925925,
+      "gomoku": -0.005882523148148148,
+      "gravity_connect4": 5.452812438106579e-05,
+      "tictactoe": 0.013794439492968902
+    }
+  },
+  "holdout_macro": {
+    "B": 0.0,
+    "M": -0.00012619763814616786,
+    "P": -0.007036340735789266,
+    "R": 0.0016762013517528222,
+    "S": 0.0016762013517528222,
+    "T": -0.0006474518469003767
+  },
+  "limitations": [
+    "All 21 inventoried configurations executed; five native implementation types, six with gravity adapter; Rapfi is an evaluator lane, not another game. No Stockfish/KataGo located on PATH; no claim exhaustive other disks or every external engine.",
+    "19 native configs use seeded ShortRollout6; gravity uses same; only Rapfi and X1 are neural evaluator counts. Each contrast same evaluator. No cross-evaluator performance equivalence.",
+    "Exact full-history key scoped to fixed initial game/rules. Native verifier independently recomputes proof logic but shares rule implementation. Python reconstructs all serialized memory; TTT exact fact minimax and external C4 exact root values independent. No independent full chess/Go rules certification.",
+    "Candidate set and root panels fixed; calibration and holdout collected before fit; selector only uses calibration. Exact score coefficients chosen at analysis time; not preregistered or measured CPU exchange rates. Holdout therefore exploratory. Shared interval upper-bound regret on other games not exact WDL.",
+    "Opening seeds reused across variants, no claim independent variants or statistically independent positions. Group-balanced nested means, five game families; small cohorts.",
+    "84 bounded actual games, 70 nonterminal censored; seven complete color pairs all score .5. No general win rate or noninferiority; no arena strength credit.",
+    "Node checks not FLOPs; explicit order-scan edge_reads omits some hint comparisons; measured wall and Rust thread CPU include planner and audit_before snapshot, exclude independent verifier; external Rapfi child-process CPU not measured separately. Concurrent lanes, descriptive timings only.",
+    "Generic exact proof only; no empirical N/W injection, no Bayesian calibrated joint WDL posterior, no literal physical entropy or IIT Phi. Z direct root repair passes three old fixtures but no new X1 NN savings. M138 direct memory ablation confirmed fixture only; generic M incremental heldout 4 evaluator calls saved in TTT, not general.",
+    "18 related proof13 Rust tests and 5 generic tests, one direct-witness test; full suite not run. Release accessor failure fixed and preserved. Native delegation NOT_RUN. K138 permanent-generation footprint removal, B128 stress, lifetime price learning, P/J and paid reinvestment deferred.",
+    "Original A1 P2 >=30% NN/move noninferiority not tested; production default unchanged. Git push research branch only. Dropbox cloud sync not independently verified."
+  ],
+  "model": {
+    "calibration_sha": "8624a27b5546acaf9e10546158d9a28ddfe5f317b15383246ddc86e5ddbe55ee",
+    "choice": "B",
+    "crossfit": -0.0013578005855119828,
+    "leave_game_family_out": [
+      {
+        "choice": "M",
+        "held": "chess",
+        "score": -0.0077777777777777776
+      },
+      {
+        "choice": "M",
+        "held": "go",
+        "score": -0.0025925925925925925
+      },
+      {
+        "choice": "M",
+        "held": "gomoku",
+        "score": -0.005366753472222222
+      },
+      {
+        "choice": "B",
+        "held": "gravity_connect4",
+        "score": 0.0
+      },
+      {
+        "choice": "M",
+        "held": "tictactoe",
+        "score": 0.008948120915032678
+      }
+    ],
+    "raw_choice": "M",
+    "scope": "candidate set fixed; calibration only fit; both raw panels collected before fit, holdout outcomes not used in selector; diagnostic arena T if B fallback"
+  },
+  "source_hashes": {
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/AUDIT138.json": "87613873ac9c2472e2b5cff34f66341a762ae35defac021c07696148529c82e2",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/DRIFT138.json": "117091da99dfb2cf9a3c60b95d2ec22650744a51a447f1fa967a8ecc743dd1b1",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/ENGINES138.json": "e2c1784e3efe5418cdf76021cad798da047478949e2a434cee55287e5f6e5467",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/MODEL138.json": "034d1efd1bd466ba5798784866c6eab1cdeb6419bccb022f5d85f3d363f80f96",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/PLAN138.json": "e1b272abebde082a76f06491d3df69bf1c927defeb9109347e306fb58f10728b",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/PRIOR138.json": "d45c6c074402a67659a181bcfb0234b47b5123291d65f7304871341de50dc60c",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/RUN_ARENA138.json": "a66c6f0fa27fb69f20cbf5611a360aeb86b5d7b0396722ef3a8d7369f6a471e5",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/RUN_CALIBRATION138.json": "e288f96d6160f047673431846115be7c3f3f24f3a5868b89c62ee2d8a71e0a8e",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/RUN_HOLDOUT138.json": "9018e62c6f4fccb0f04ba2f602012f04bb7303ed4cfc2266aec0b2fd7942e122",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/SUMMARY_ARENA138.json": "eb401d35c69ea4de18d9421723d3422d5bebf4609276111113957772a6bad2e1",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/SUMMARY_CALIBRATION138.json": "8624a27b5546acaf9e10546158d9a28ddfe5f317b15383246ddc86e5ddbe55ee",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/SUMMARY_HOLDOUT138.json": "d8e93de86a8e60e9b409d1e94989ded4ca4d6f4ab014a514e0e674f8f423b20b",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/THEORY138.json": "6ddf1529d5d5447747af873e7e9904672750c44b170363ad9f5f3c389544d4ff",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/X1PLAN138.json": "94fe67f89e202b7f5f6cac1ed96839ac94023ed4a82fa7e255c21a0490a5b542",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/analyze138.py": "04be5a6029f5f77c4ddec110084ea5e187b6de7df189ea4ac58dec397597742d",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/audit138.py": "b739a7a355fc001e1bee6ee90bdbc0d8203bfc0eacaef0a815dc84d80567d11f",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/reference138.py": "b8f50d15ec8d8dab2b2628f860822686f7d252e867dacf3eb558c02bbbb3c12b",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/run138.py": "51b2a0a010f704688fff1629eb9425c36e933795a7b427a8cff8cb4f22aa8d97",
+    "docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/x1138.py": "39504077354c0fdd4fed180caed92c0231e8ecefbb85215a9037f23503ec43d2",
+    "scripts/research/quartz_mutation_harness_v8.py": "01dfb047c438641c2bedbce7c579d15190f45c269b666a3a7bce7f9256a466b1",
+    "src/main.rs": "61cfeebcc13baefd53e5bc87ac150cc6d8f4cf3496a845597ed57e6e2593e9cd",
+    "src/mcts/hetero138.rs": "f03e27f56f912e1fd84eb5667138428e2168b230013ccf6e9fa6abf6c63fd309",
+    "src/mcts/hetero138_gravity.rs": "56d591c449ab2c22df435320dabe2725562951fc60bbc5eb05d03036dec7ce1d",
+    "src/mcts/hetero138_rapfi.rs": "0e54ac507b384e0e2409155dd54855b87f9fbf675949cd5c62794993e59d7636",
+    "src/mcts/mod.rs": "b8069511e92724441904800d29c4f1b54c3c54eb27291230e0a43fc76a600bbd",
+    "src/mcts/proof130.rs": "c023999243c62c85befbf859185240649958fadcd71b9bac77619560756159f5",
+    "src/mcts/proof130_graph133.rs": "06b0b515b6b0637bc5cb29f00e40ae7a29a33f330dcfa916611ec475708b42f4"
+  },
+  "status": "HETEROGENEOUS_NATIVE_COVERAGE_AND_CAUSAL_FIXTURE_VERIFIED_NO_POLICY_PROMOTION",
+  "theory": {
+    "exact_interval_completions": 11110,
+    "macro_balance_cases": 1000,
+    "partial_branch_cases": 1554,
+    "scope": "finite exact assertions, not universal performance",
+    "voi_cases": 4000,
+    "zero_voi": 1728
+  }
+}
