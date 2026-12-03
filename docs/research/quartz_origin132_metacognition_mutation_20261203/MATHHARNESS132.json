@@ -44811,7 +44811,8 @@
       "R10_evidence",
       "C01_contract",
       "C02_contract",
-      "C03_contract"
+      "C03_contract",
+      "C04_contract"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44981,6 +44982,19 @@
       },
       {
         "evidence": "C03_contract",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C04_contract",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -45267,6 +45281,34 @@
       "note": "Design coherent table and support",
       "prior_sha": "64046f0d68f1495277d70645f1068fe91b7aa3925416cbdbf0ff852ac0e93de0",
       "stage": "C03"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Implement bounded causal pipeline",
+      "prior_sha": "8fdb973199cb936214e6a008fdb2e2fe553c65ea5273a69cfeec70c8b0a3eac6",
+      "stage": "C04"
     }
   ]
 }
