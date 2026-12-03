@@ -19975,6 +19975,26 @@
         "prior_sha": "105bfa82402ca0f2d83b7376f3f86ad173bbc0dd3c87305c24ad53570e95b475",
         "proposal_key": "seq133_proposal",
         "stage": "R04"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R05.md": "9777908d5c16998dc9a826798e68b2fd8ff19cdf160cd131556bfb99f06f4644"
+        },
+        "id": "d7f146b1dff480b72224c66e099501711caded6562985d9eab57e56bc9a6aa62",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Derive pruning, reverse cone and cache equivalence",
+        "prior_sha": "a7f7912cef061a27f063de96e2e110e12685c8e78644472f776b5a20b9ae1b1c",
+        "proposal_key": "seq133_proposal",
+        "stage": "R05"
       }
     ],
     "version": 2
@@ -47146,7 +47166,8 @@
       "R01_evidence",
       "R02_evidence",
       "R03_evidence",
-      "R04_evidence"
+      "R04_evidence",
+      "R05_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47210,6 +47231,22 @@
       },
       {
         "evidence": "R04_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R05_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47304,6 +47341,28 @@
       "note": "Construct graph obligation mutations",
       "prior_sha": "105bfa82402ca0f2d83b7376f3f86ad173bbc0dd3c87305c24ad53570e95b475",
       "stage": "R04"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Derive pruning, reverse cone and cache equivalence",
+      "prior_sha": "a7f7912cef061a27f063de96e2e110e12685c8e78644472f776b5a20b9ae1b1c",
+      "stage": "R05"
     }
   ]
 }
