@@ -1,0 +1,1467 @@
+{
+  "audit": {
+    "blocks": 22,
+    "counts": {
+      "arena": 2927,
+      "calibration": 2081,
+      "facts": 22541,
+      "holdout": 1895,
+      "independent_fact_replays": 3918,
+      "independent_rule_roots": 950,
+      "neural": 1104,
+      "oracle_teacher_receipts": 60,
+      "parity_pairs": 1474,
+      "test": 828,
+      "train": 1472
+    },
+    "credits": 4,
+    "quality": {
+      "active": [
+        "gomoku7",
+        "gomoku9",
+        "gravity_connect4",
+        "hex5",
+        "tictactoe"
+      ],
+      "active_macro": {
+        "gomoku": -0.06369325670293649,
+        "gravity_connect4": -0.04017837556899352,
+        "hex5": -0.009518392505972568,
+        "tictactoe": -0.07884384532807479
+      },
+      "alias": [
+        "chess",
+        "chess960",
+        "go13_cn",
+        "go13_jp",
+        "go13_kr",
+        "go19_cn",
+        "go19_jp",
+        "go19_kr",
+        "go5_cn",
+        "go9_cn",
+        "go9_jp",
+        "go9_kr",
+        "gomoku15_caro",
+        "gomoku15_free",
+        "gomoku15_omok",
+        "gomoku15_renju",
+        "gomoku15_std",
+        "rapfi15"
+      ],
+      "arena": {
+        "aliases": {
+          "censored": 42,
+          "games": 72,
+          "loss": 15,
+          "plies": 2806,
+          "win": 15
+        },
+        "changed": {
+          "games": 20,
+          "loss": 13,
+          "plies": 121,
+          "win": 7
+        },
+        "complete_pair_scores": {
+          "chess": [
+            0.5
+          ],
+          "chess960": [],
+          "go13_cn": [],
+          "go13_jp": [],
+          "go13_kr": [],
+          "go19_cn": [],
+          "go19_jp": [],
+          "go19_kr": [],
+          "go5_cn": [
+            0.5,
+            0.5
+          ],
+          "go9_cn": [],
+          "go9_jp": [],
+          "go9_kr": [],
+          "gomoku15_caro": [
+            0.5,
+            0.5
+          ],
+          "gomoku15_free": [
+            0.5,
+            0.5
+          ],
+          "gomoku15_omok": [
+            0.5,
+            0.5
+          ],
+          "gomoku15_renju": [
+            0.5,
+            0.5
+          ],
+          "gomoku15_std": [
+            0.5,
+            0.5
+          ],
+          "gomoku7": [
+            0.0,
+            0.5
+          ],
+          "gomoku9": [
+            0.0,
+            0.5
+          ],
+          "gravity_connect4": [
+            0.5,
+            0.5
+          ],
+          "hex5": [
+            1.0,
+            0.0
+          ],
+          "rapfi15": [
+            0.5,
+            0.5
+          ],
+          "tictactoe": [
+            0.0,
+            0.5
+          ]
+        },
+        "per_lane": {
+          "chess": {
+            "censored": 2,
+            "games": 4,
+            "loss": 1,
+            "plies": 172,
+            "win": 1
+          },
+          "chess960": {
+            "censored": 4,
+            "games": 4,
+            "plies": 256
+          },
+          "go13_cn": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go13_jp": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go13_kr": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go19_cn": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go19_jp": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go19_kr": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go5_cn": {
+            "games": 4,
+            "loss": 2,
+            "plies": 58,
+            "win": 2
+          },
+          "go9_cn": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go9_jp": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "go9_kr": {
+            "censored": 4,
+            "games": 4,
+            "plies": 192
+          },
+          "gomoku15_caro": {
+            "games": 4,
+            "loss": 2,
+            "plies": 96,
+            "win": 2
+          },
+          "gomoku15_free": {
+            "games": 4,
+            "loss": 2,
+            "plies": 122,
+            "win": 2
+          },
+          "gomoku15_omok": {
+            "games": 4,
+            "loss": 2,
+            "plies": 70,
+            "win": 2
+          },
+          "gomoku15_renju": {
+            "games": 4,
+            "loss": 2,
+            "plies": 102,
+            "win": 2
+          },
+          "gomoku15_std": {
+            "games": 4,
+            "loss": 2,
+            "plies": 96,
+            "win": 2
+          },
+          "gomoku7": {
+            "games": 4,
+            "loss": 3,
+            "plies": 27,
+            "win": 1
+          },
+          "gomoku9": {
+            "games": 4,
+            "loss": 3,
+            "plies": 19,
+            "win": 1
+          },
+          "gravity_connect4": {
+            "games": 4,
+            "loss": 2,
+            "plies": 24,
+            "win": 2
+          },
+          "hex5": {
+            "games": 4,
+            "loss": 2,
+            "plies": 36,
+            "win": 2
+          },
+          "rapfi15": {
+            "games": 4,
+            "loss": 2,
+            "plies": 106,
+            "win": 2
+          },
+          "tictactoe": {
+            "games": 4,
+            "loss": 3,
+            "plies": 15,
+            "win": 1
+          }
+        },
+        "total": {
+          "censored": 42,
+          "games": 92,
+          "loss": 28,
+          "plies": 2927,
+          "win": 22
+        }
+      },
+      "exact": {
+        "gravity_connect4": {
+          "B": {
+            "decision_regret": 0,
+            "n": 8,
+            "optimal": 8,
+            "prior_regret": 10.26228656352032
+          },
+          "Q": {
+            "decision_regret": 0,
+            "n": 8,
+            "optimal": 8,
+            "prior_regret": 9.662592285836581
+          }
+        },
+        "hex5": {
+          "B": {
+            "decision_regret": 0,
+            "n": 8,
+            "optimal": 8,
+            "prior_regret": 6.202025992795825
+          },
+          "Q": {
+            "decision_regret": 0,
+            "n": 8,
+            "optimal": 8,
+            "prior_regret": 5.369745650794357
+          }
+        },
+        "tictactoe": {
+          "B": {
+            "decision_regret": 4,
+            "n": 24,
+            "optimal": 20,
+            "prior_regret": 13.137446150649339
+          },
+          "Q": {
+            "decision_regret": 6,
+            "n": 24,
+            "optimal": 18,
+            "prior_regret": 13.477975866822817
+          }
+        }
+      },
+      "external_finite": {
+        "chess": {
+          "B": 0,
+          "Q": 0,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "chess960": {
+          "B": 0,
+          "Q": 0,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "go13_cn": {
+          "B": 0,
+          "Q": 0,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "go19_cn": {
+          "B": 0,
+          "Q": 0,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "go5_cn": {
+          "B": 0,
+          "Q": 0,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "go9_cn": {
+          "B": 0,
+          "Q": 0,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "gomoku15_free": {
+          "B": 2,
+          "Q": 2,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "gomoku15_renju": {
+          "B": 2,
+          "Q": 2,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "gomoku15_std": {
+          "B": 2,
+          "Q": 2,
+          "n_B": 6,
+          "n_Q": 6
+        },
+        "hex5": {
+          "B": 2,
+          "Q": 2,
+          "n_B": 6,
+          "n_Q": 6
+        }
+      },
+      "inference_parity": 1104,
+      "relative_proxy_gain": {
+        "chess": 0.0,
+        "chess960": 0.0,
+        "go13_cn": 0.0,
+        "go13_jp": 0.0,
+        "go13_kr": 0.0,
+        "go19_cn": 0.0,
+        "go19_jp": 0.0,
+        "go19_kr": 0.0,
+        "go5_cn": 0.0,
+        "go9_cn": 0.0,
+        "go9_jp": 0.0,
+        "go9_kr": 0.0,
+        "gomoku15_caro": 0.0,
+        "gomoku15_free": 0.0,
+        "gomoku15_omok": 0.0,
+        "gomoku15_renju": 0.0,
+        "gomoku15_std": 0.0,
+        "gomoku7": -0.11455844989373348,
+        "gomoku9": -0.012828063512139505,
+        "gravity_connect4": -0.04017837556899352,
+        "hex5": -0.009518392505972568,
+        "rapfi15": 0.0,
+        "tictactoe": -0.07884384532807479
+      }
+    },
+    "routing": {
+      "chess": {
+        "arm": "B",
+        "evals_B": 816,
+        "evals_selected": 816,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "chess960": {
+        "arm": "B",
+        "evals_B": 559,
+        "evals_selected": 559,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go13_cn": {
+        "arm": "B",
+        "evals_B": 813,
+        "evals_selected": 813,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go13_jp": {
+        "arm": "B",
+        "evals_B": 813,
+        "evals_selected": 813,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go13_kr": {
+        "arm": "B",
+        "evals_B": 813,
+        "evals_selected": 813,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go19_cn": {
+        "arm": "B",
+        "evals_B": 816,
+        "evals_selected": 816,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go19_jp": {
+        "arm": "B",
+        "evals_B": 816,
+        "evals_selected": 816,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go19_kr": {
+        "arm": "B",
+        "evals_B": 816,
+        "evals_selected": 816,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go5_cn": {
+        "arm": "B",
+        "evals_B": 806,
+        "evals_selected": 806,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go9_cn": {
+        "arm": "B",
+        "evals_B": 812,
+        "evals_selected": 812,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go9_jp": {
+        "arm": "B",
+        "evals_B": 812,
+        "evals_selected": 812,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "go9_kr": {
+        "arm": "B",
+        "evals_B": 812,
+        "evals_selected": 812,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gomoku15_caro": {
+        "arm": "B",
+        "evals_B": 656,
+        "evals_selected": 656,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gomoku15_free": {
+        "arm": "B",
+        "evals_B": 524,
+        "evals_selected": 524,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gomoku15_omok": {
+        "arm": "B",
+        "evals_B": 396,
+        "evals_selected": 396,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gomoku15_renju": {
+        "arm": "B",
+        "evals_B": 527,
+        "evals_selected": 527,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gomoku15_std": {
+        "arm": "B",
+        "evals_B": 527,
+        "evals_selected": 527,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gomoku7": {
+        "arm": "B",
+        "evals_B": 203,
+        "evals_selected": 203,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gomoku9": {
+        "arm": "B",
+        "evals_B": 343,
+        "evals_selected": 343,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "gravity_connect4": {
+        "arm": "J",
+        "evals_B": 133,
+        "evals_selected": 103,
+        "ratio": 1.1026277061579401,
+        "regret_delta": 0
+      },
+      "hex5": {
+        "arm": "J",
+        "evals_B": 146,
+        "evals_selected": 135,
+        "ratio": 0.785785673934305,
+        "regret_delta": 0
+      },
+      "rapfi15": {
+        "arm": "B",
+        "evals_B": 742,
+        "evals_selected": 742,
+        "ratio": 1.0,
+        "regret_delta": 0
+      },
+      "tictactoe": {
+        "arm": "J",
+        "evals_B": 122,
+        "evals_selected": 97,
+        "ratio": 0.8395201880500038,
+        "regret_delta": 0
+      }
+    },
+    "routing_macro": {
+      "chess": 0.0,
+      "go": 0.0,
+      "gomoku": 0.0,
+      "gravity_connect4": -0.09769615488054346,
+      "hex5": 0.24107120320963205,
+      "tictactoe": 0.17492475504671
+    },
+    "scope": "independent serialized memory and fact replay; OpenSpiel rule checker in TTT/Hex/C4; exact external C4 and finite exhaustive TTT/late Hex oracle; no universal game-rule certification. Cost ratios are descriptive actual measured total thread + child CPU/wall; proxy improvement not playing strength. No credit for alias lanes, calibration, censored arena or historical fixtures.",
+    "technical": {
+      "F": {
+        "chess": 0.14388562664107313,
+        "go": 0.08933849928573763,
+        "gomoku": 0.1768951234412102,
+        "gravity_connect4": -0.09626672791485698,
+        "hex5": 0.18161753315565177,
+        "tictactoe": -0.05545977461355065
+      },
+      "J": {
+        "chess": 0.2364575827077927,
+        "go": 0.15344192140104423,
+        "gomoku": 0.17215162544444873,
+        "gravity_connect4": 0.2907609597317625,
+        "hex5": 0.38666112962104504,
+        "tictactoe": 0.24098641791513112
+      }
+    },
+    "technical_macro": {
+      "F": 0.9292894225380289,
+      "J": 0.7813412593359164
+    },
+    "total_generic_receipts": 10307,
+    "weight_after": {
+      "B": 102.69786365408604,
+      "Distill": 147.80138199816017,
+      "F": 129.8775524380452,
+      "J": 281.83789398644046,
+      "K": 126.96336704020096,
+      "L": 198.92013182960872,
+      "M": 170.94332377161498,
+      "Q": 138.6399510429613,
+      "R": 110.65219625569587,
+      "S": 105.32632601191689,
+      "T": 109.27761178130947,
+      "Z": 164.45976546246567
+    },
+    "weight_before": {
+      "B": 102.69786365408604,
+      "Distill": 164.45976546246567,
+      "F": 105.32632601191689,
+      "J": 170.94332377161498,
+      "K": 126.96336704020096,
+      "L": 170.94332377161498,
+      "M": 170.94332377161498,
+      "Q": 138.6399510429613,
+      "R": 110.65219625569587,
+      "S": 105.32632601191689,
+      "T": 109.27761178130947,
+      "Z": 164.45976546246567
+    },
+    "x1": {
+      "counts": {
+        "fresh": 56,
+        "logical": 89,
+        "nn": 654,
+        "receipts": 75
+      },
+      "fixtures": [
+        {
+          "N": 30,
+          "Z": 5,
+          "h": [
+            20,
+            43,
+            2,
+            24,
+            26,
+            11
+          ]
+        },
+        {
+          "N": 65,
+          "Z": 5,
+          "h": [
+            39,
+            23,
+            27,
+            47
+          ]
+        },
+        {
+          "N": 33,
+          "Z": 5,
+          "h": [
+            21,
+            4,
+            1,
+            16,
+            22,
+            19
+          ]
+        }
+      ],
+      "memory": {
+        "Mall": 9,
+        "Mdrop1": 7,
+        "Mdrop2": 6,
+        "Mnonprobe": 7,
+        "Mprobe": 7,
+        "Mreset": 9,
+        "Mretain": 5
+      }
+    }
+  },
+  "base": "bcfa29d35bf5b4808989547d7f1486114579d036",
+  "binary_sha": "98aae39e34117da3c4d0f54b1190586bc526cfdd3486c35201f794ba12b2c381",
+  "branch": "research/quartz-origin139-priced-learning-20261203",
+  "counts": {
+    "generic": 10307,
+    "total": 10382,
+    "x1": 75
+  },
+  "holdout": {
+    "B": {
+      "cert": 30,
+      "child": 113263163,
+      "cpu": 921332925,
+      "evals": 13823,
+      "nodes": 41,
+      "paid": 0,
+      "regret": 604,
+      "thread": 808069762,
+      "visits": 13856,
+      "wall": 924596530
+    },
+    "F": {
+      "cert": 42,
+      "child": 104466958,
+      "cpu": 1124838860,
+      "evals": 13773,
+      "nodes": 19167,
+      "paid": 0,
+      "regret": 604,
+      "thread": 1020371902,
+      "visits": 13644,
+      "wall": 1125971533
+    },
+    "J": {
+      "cert": 43,
+      "child": 107378645,
+      "cpu": 1101319034,
+      "evals": 13729,
+      "nodes": 31554,
+      "paid": 12457,
+      "regret": 604,
+      "thread": 993940389,
+      "visits": 13592,
+      "wall": 1100666381
+    },
+    "M": {
+      "cert": 43,
+      "child": 108099616,
+      "cpu": 1290881233,
+      "evals": 13729,
+      "nodes": 31554,
+      "paid": 12457,
+      "regret": 604,
+      "thread": 1182781617,
+      "visits": 13592,
+      "wall": 1293432712
+    },
+    "S": {
+      "cert": 42,
+      "child": 107141601,
+      "cpu": 1244535136,
+      "evals": 13773,
+      "nodes": 19167,
+      "paid": 0,
+      "regret": 604,
+      "thread": 1137393535,
+      "visits": 13644,
+      "wall": 1246638836
+    }
+  },
+  "limitations": [
+    "23 inventoried configurations and six broad game families; 22 use seeded ShortRollout6 teacher, one actual Rapfi NNUE teacher; separate historical X1 pretrained NN regression. Stockfish16, GNU Go3.8, MoHex, OpenSpiel, Pascal Pons C4 and official Rapfi references were executed on matching subsets, not every engine on every rule. No KataGo located.",
+    "Native full-history proof identity within fixed initial game and rules. Independent OpenSpiel checks cover TTT/Hex/C4; no universal independent chess/Go legality certification.",
+    "F/J sparse indexing and linear witness are semantically matched to S/M, not fully event-driven frontier notifications or permanent Entry footprint removal. Costs are concurrent descriptive paired wall and total thread+child CPU; no timing confidence claim. B is fixed-visit comparison not A1; visits 16/32/128, evaluator calls not universally NN.",
+    "L frozen calibration selector evaluated offline against actual heldout arm receipts, not deployed as a separate controller. Median evaluator wall reference is not isolated marginal proof price. C4 cost generalization failed despite saved calls.",
+    "Hashed 256 native features, 32 hidden units, masked policy and tanh value; CPU Adam 32 full-batch updates at .01, two matched seeds per config. B/Q use same initialization and training states/updates but teacher generation costs differ. No full selfplay learning or GPU run. Exact feature duplicate exclusion is not full symmetry or transposition exclusion.",
+    "Q target correction theorem is pointwise at teacher states, not an improvement guarantee for the fitted student. Only five lanes have changed targets; 18 byte-identical model-pair lanes excluded from learning credit. B128 test target is finite search proxy, independent exact labels limited to 20 small-game roots. External finite references are not ground truth and not used for training.",
+    "Arena first optimizer seed only; 92 capped games, 42 censored, 20 complete games in changed lanes / ten opening pairs, Q7W13L. No imputed draws or universal strength inference, no arena weight credit.",
+    "Native subagent NOT_RUN; independent serialized mathematical/rule replay, not independent model review. Focused 5 new, 18 related proof13 and 5 previous hetero138 Rust tests; full test suite not run. Release rebuilt after eager hint baseline correction. C08 EOF whitespace failure repaired and logged; prior results retained.",
+    "No P2 original A1 >=30% NN/move with noninferiority tested, no production default promotion. Published code/reports on research branch; raw receipts, model checkpoint bytes and binary backed up locally. Dropbox cloud synchronization not independently checked."
+  ],
+  "model_hashes": {
+    "models/chess/1397/B.bin": "d23675d0468db2473aa156d0195f6b3aa37568d3897c6fe7a270085c1a250835",
+    "models/chess/1397/Q.bin": "d23675d0468db2473aa156d0195f6b3aa37568d3897c6fe7a270085c1a250835",
+    "models/chess/1398/B.bin": "a9910599559d3ff8e526b62b5733b0a4f51786cae34115d8c677271a2446ad6f",
+    "models/chess/1398/Q.bin": "a9910599559d3ff8e526b62b5733b0a4f51786cae34115d8c677271a2446ad6f",
+    "models/chess960/1397/B.bin": "05fcb6988a733625508574370f4807f482278209996c63a0fac6fed67998dfa5",
+    "models/chess960/1397/Q.bin": "05fcb6988a733625508574370f4807f482278209996c63a0fac6fed67998dfa5",
+    "models/chess960/1398/B.bin": "ab48d589c28fa22bf9c425347d41665e62b6b7fcc23f1c01deaca408409415ea",
+    "models/chess960/1398/Q.bin": "ab48d589c28fa22bf9c425347d41665e62b6b7fcc23f1c01deaca408409415ea",
+    "models/go13_cn/1397/B.bin": "381ce0f26d4fff77244629acb8702dd3db534e964ff9b9b7b8a6d36b93de08d7",
+    "models/go13_cn/1397/Q.bin": "381ce0f26d4fff77244629acb8702dd3db534e964ff9b9b7b8a6d36b93de08d7",
+    "models/go13_cn/1398/B.bin": "7894b8a08604f54c6fe3e60e5b57914738663e313b40bff92a30011edc8f4fda",
+    "models/go13_cn/1398/Q.bin": "7894b8a08604f54c6fe3e60e5b57914738663e313b40bff92a30011edc8f4fda",
+    "models/go13_jp/1397/B.bin": "381ce0f26d4fff77244629acb8702dd3db534e964ff9b9b7b8a6d36b93de08d7",
+    "models/go13_jp/1397/Q.bin": "381ce0f26d4fff77244629acb8702dd3db534e964ff9b9b7b8a6d36b93de08d7",
+    "models/go13_jp/1398/B.bin": "7894b8a08604f54c6fe3e60e5b57914738663e313b40bff92a30011edc8f4fda",
+    "models/go13_jp/1398/Q.bin": "7894b8a08604f54c6fe3e60e5b57914738663e313b40bff92a30011edc8f4fda",
+    "models/go13_kr/1397/B.bin": "381ce0f26d4fff77244629acb8702dd3db534e964ff9b9b7b8a6d36b93de08d7",
+    "models/go13_kr/1397/Q.bin": "381ce0f26d4fff77244629acb8702dd3db534e964ff9b9b7b8a6d36b93de08d7",
+    "models/go13_kr/1398/B.bin": "7894b8a08604f54c6fe3e60e5b57914738663e313b40bff92a30011edc8f4fda",
+    "models/go13_kr/1398/Q.bin": "7894b8a08604f54c6fe3e60e5b57914738663e313b40bff92a30011edc8f4fda",
+    "models/go19_cn/1397/B.bin": "956308ea39daf03702eda41f25a388b5977c16f24e8d794c8206e293f2159b78",
+    "models/go19_cn/1397/Q.bin": "956308ea39daf03702eda41f25a388b5977c16f24e8d794c8206e293f2159b78",
+    "models/go19_cn/1398/B.bin": "08da9e94ff49f9d17aff496053d9766d446ea0ac4d642aee26931a97913dc6ad",
+    "models/go19_cn/1398/Q.bin": "08da9e94ff49f9d17aff496053d9766d446ea0ac4d642aee26931a97913dc6ad",
+    "models/go19_jp/1397/B.bin": "956308ea39daf03702eda41f25a388b5977c16f24e8d794c8206e293f2159b78",
+    "models/go19_jp/1397/Q.bin": "956308ea39daf03702eda41f25a388b5977c16f24e8d794c8206e293f2159b78",
+    "models/go19_jp/1398/B.bin": "08da9e94ff49f9d17aff496053d9766d446ea0ac4d642aee26931a97913dc6ad",
+    "models/go19_jp/1398/Q.bin": "08da9e94ff49f9d17aff496053d9766d446ea0ac4d642aee26931a97913dc6ad",
+    "models/go19_kr/1397/B.bin": "956308ea39daf03702eda41f25a388b5977c16f24e8d794c8206e293f2159b78",
+    "models/go19_kr/1397/Q.bin": "956308ea39daf03702eda41f25a388b5977c16f24e8d794c8206e293f2159b78",
+    "models/go19_kr/1398/B.bin": "08da9e94ff49f9d17aff496053d9766d446ea0ac4d642aee26931a97913dc6ad",
+    "models/go19_kr/1398/Q.bin": "08da9e94ff49f9d17aff496053d9766d446ea0ac4d642aee26931a97913dc6ad",
+    "models/go5_cn/1397/B.bin": "d01a1908fca642c32b14803114ded337b24bc23d6b5ef74ffd959709deb61f91",
+    "models/go5_cn/1397/Q.bin": "d01a1908fca642c32b14803114ded337b24bc23d6b5ef74ffd959709deb61f91",
+    "models/go5_cn/1398/B.bin": "a2dec5f4692cd9cf91f1c897a2d871884048fcad0a7ee7b7bcb75436eba82eed",
+    "models/go5_cn/1398/Q.bin": "a2dec5f4692cd9cf91f1c897a2d871884048fcad0a7ee7b7bcb75436eba82eed",
+    "models/go9_cn/1397/B.bin": "ca45f196dd0d70cc37cc35ce6fb16b522907538ff0bb598f50664eeaeb93c6ab",
+    "models/go9_cn/1397/Q.bin": "ca45f196dd0d70cc37cc35ce6fb16b522907538ff0bb598f50664eeaeb93c6ab",
+    "models/go9_cn/1398/B.bin": "9679d7ba12b83a79e9223d9c4630f5701d8843875ea8af1aa1ed4341b7503faa",
+    "models/go9_cn/1398/Q.bin": "9679d7ba12b83a79e9223d9c4630f5701d8843875ea8af1aa1ed4341b7503faa",
+    "models/go9_jp/1397/B.bin": "ca45f196dd0d70cc37cc35ce6fb16b522907538ff0bb598f50664eeaeb93c6ab",
+    "models/go9_jp/1397/Q.bin": "ca45f196dd0d70cc37cc35ce6fb16b522907538ff0bb598f50664eeaeb93c6ab",
+    "models/go9_jp/1398/B.bin": "9679d7ba12b83a79e9223d9c4630f5701d8843875ea8af1aa1ed4341b7503faa",
+    "models/go9_jp/1398/Q.bin": "9679d7ba12b83a79e9223d9c4630f5701d8843875ea8af1aa1ed4341b7503faa",
+    "models/go9_kr/1397/B.bin": "ca45f196dd0d70cc37cc35ce6fb16b522907538ff0bb598f50664eeaeb93c6ab",
+    "models/go9_kr/1397/Q.bin": "ca45f196dd0d70cc37cc35ce6fb16b522907538ff0bb598f50664eeaeb93c6ab",
+    "models/go9_kr/1398/B.bin": "9679d7ba12b83a79e9223d9c4630f5701d8843875ea8af1aa1ed4341b7503faa",
+    "models/go9_kr/1398/Q.bin": "9679d7ba12b83a79e9223d9c4630f5701d8843875ea8af1aa1ed4341b7503faa",
+    "models/gomoku15_caro/1397/B.bin": "43c2a0c3a6c09c20a9ea392be8dde553ee7ca83a166f1dd9bf22b5598e2a10e2",
+    "models/gomoku15_caro/1397/Q.bin": "43c2a0c3a6c09c20a9ea392be8dde553ee7ca83a166f1dd9bf22b5598e2a10e2",
+    "models/gomoku15_caro/1398/B.bin": "8ba2f4407e25ee77b3e8eace9cc41a383264c683d33f46e89028072015fd3046",
+    "models/gomoku15_caro/1398/Q.bin": "8ba2f4407e25ee77b3e8eace9cc41a383264c683d33f46e89028072015fd3046",
+    "models/gomoku15_free/1397/B.bin": "41e35bf03fea449a158cb6b15ca1240f90d4979d98deafeac5c31cce08549f72",
+    "models/gomoku15_free/1397/Q.bin": "41e35bf03fea449a158cb6b15ca1240f90d4979d98deafeac5c31cce08549f72",
+    "models/gomoku15_free/1398/B.bin": "1d89f939ab10a0a462aedd7081d007263b58996c01886e6e4a01e4a07846d228",
+    "models/gomoku15_free/1398/Q.bin": "1d89f939ab10a0a462aedd7081d007263b58996c01886e6e4a01e4a07846d228",
+    "models/gomoku15_omok/1397/B.bin": "d2d9431aa1ae9bfebdf1c5697d9cc20db7e26c5657ca068bea8dc810bc2ebb0c",
+    "models/gomoku15_omok/1397/Q.bin": "d2d9431aa1ae9bfebdf1c5697d9cc20db7e26c5657ca068bea8dc810bc2ebb0c",
+    "models/gomoku15_omok/1398/B.bin": "f7ace9ac51fd56d9bb1eacdd3d8c09ce7d1a811a0f76d4dd8c44f1b85017e395",
+    "models/gomoku15_omok/1398/Q.bin": "f7ace9ac51fd56d9bb1eacdd3d8c09ce7d1a811a0f76d4dd8c44f1b85017e395",
+    "models/gomoku15_renju/1397/B.bin": "bc48aeac13e52c45499f4c5c2c8d1fda9a97d8e5b8db4f0052150f6333e64a80",
+    "models/gomoku15_renju/1397/Q.bin": "bc48aeac13e52c45499f4c5c2c8d1fda9a97d8e5b8db4f0052150f6333e64a80",
+    "models/gomoku15_renju/1398/B.bin": "8fe5f1c03973f9e2625b9f2fcc0d63097ba6dc74f63f61c4825260c0500a8a28",
+    "models/gomoku15_renju/1398/Q.bin": "8fe5f1c03973f9e2625b9f2fcc0d63097ba6dc74f63f61c4825260c0500a8a28",
+    "models/gomoku15_std/1397/B.bin": "43c2a0c3a6c09c20a9ea392be8dde553ee7ca83a166f1dd9bf22b5598e2a10e2",
+    "models/gomoku15_std/1397/Q.bin": "43c2a0c3a6c09c20a9ea392be8dde553ee7ca83a166f1dd9bf22b5598e2a10e2",
+    "models/gomoku15_std/1398/B.bin": "8ba2f4407e25ee77b3e8eace9cc41a383264c683d33f46e89028072015fd3046",
+    "models/gomoku15_std/1398/Q.bin": "8ba2f4407e25ee77b3e8eace9cc41a383264c683d33f46e89028072015fd3046",
+    "models/gomoku7/1397/B.bin": "1acdb0abfb4210c3ae76f88ba73e121445fee1583878756130361196640ea15e",
+    "models/gomoku7/1397/Q.bin": "657a89523e30471e4f4e34c18a42acbd34af74b7502f4ee7eeb4ff84b48e0258",
+    "models/gomoku7/1398/B.bin": "e2c6da3080908a4ce848162d6d7d7d515aeecf3938f83515087335df9e0c7e36",
+    "models/gomoku7/1398/Q.bin": "cefdaab9563f315384370dcf2376e93bfcf9dd40a82bbd2e195d9359f1976a04",
+    "models/gomoku9/1397/B.bin": "ce4ca4c75f6a39f696f681ca3728043fd24a0de2b54ac482f645a0f6c6721379",
+    "models/gomoku9/1397/Q.bin": "12219c9e9a026861c0f0702779e25a588ac58470a912b4f56fb1e022a0bd07cc",
+    "models/gomoku9/1398/B.bin": "d94abde6e25fec98240e30ee3e6bc2eee3d23baeb9ee715a3e013f886f4cfc71",
+    "models/gomoku9/1398/Q.bin": "5d3e023c5551fa03111664ac8d4e5b0cc0567fae8974c1cc257650ad838c99c8",
+    "models/gravity_connect4/1397/B.bin": "3bd3ee67499191eb95eba35650dd33fdcca150095ad73b77926f17c75b1f7a79",
+    "models/gravity_connect4/1397/Q.bin": "ff413835d89435254d8868dd57dcad3e54490577c7a3f367c108a989550b9632",
+    "models/gravity_connect4/1398/B.bin": "d1e99c4d0bf86989f79d0383b1ad38e894bc288301fa450dd2c4646b0cc59ac0",
+    "models/gravity_connect4/1398/Q.bin": "d38ef06ff851aa1e92954740552e2ef39d990fb646e84a592d5c246ca1afa1a3",
+    "models/hex5/1397/B.bin": "787cf80851fa2977cdf6e88309556088be05a3c5d30b42b147f069e74ea363b7",
+    "models/hex5/1397/Q.bin": "88675eabc08b86e521f935994e8de52a05c709a3e5c67212ca9e2dc87d5f9e41",
+    "models/hex5/1398/B.bin": "cd1eb456c7af5e1ebbe6fe604eaa9c46e66a9bb04defe6483924f873ab57e301",
+    "models/hex5/1398/Q.bin": "aded0a70f2fcc7c391da799b82de1f649a78ee61aaeca42301a43b7c2feb055c",
+    "models/rapfi15/1397/B.bin": "d31849400e6999e38b9f0bccac4de4253052b20d81c943182218f884c4801385",
+    "models/rapfi15/1397/Q.bin": "d31849400e6999e38b9f0bccac4de4253052b20d81c943182218f884c4801385",
+    "models/rapfi15/1398/B.bin": "d9541a79434ba5ce52f37ae52ef3a8b8f801f5c4f52f1b21f18c6507a08143b6",
+    "models/rapfi15/1398/Q.bin": "d9541a79434ba5ce52f37ae52ef3a8b8f801f5c4f52f1b21f18c6507a08143b6",
+    "models/tictactoe/1397/B.bin": "5d315bfc54500b2b67a23628159a158138006f19c1d6ccd0a4fa588d02a8feda",
+    "models/tictactoe/1397/Q.bin": "9609508a2b0b57efb386df8ec1299554d918c62a9698c13aec9d464964864dc5",
+    "models/tictactoe/1398/B.bin": "76b4af806d52d685ec7f2f74f54b6f4666f783404ccedc93c48823bedb7d9e6b",
+    "models/tictactoe/1398/Q.bin": "b2c62677515a81649c076dd0e8e34c6c5bdbf961275075cd6c426563f4266ae0"
+  },
+  "quality": {
+    "active": [
+      "gomoku7",
+      "gomoku9",
+      "gravity_connect4",
+      "hex5",
+      "tictactoe"
+    ],
+    "active_macro": {
+      "gomoku": -0.06369325670293649,
+      "gravity_connect4": -0.04017837556899352,
+      "hex5": -0.009518392505972568,
+      "tictactoe": -0.07884384532807479
+    },
+    "alias": [
+      "chess",
+      "chess960",
+      "go13_cn",
+      "go13_jp",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "go5_cn",
+      "go9_cn",
+      "go9_jp",
+      "go9_kr",
+      "gomoku15_caro",
+      "gomoku15_free",
+      "gomoku15_omok",
+      "gomoku15_renju",
+      "gomoku15_std",
+      "rapfi15"
+    ],
+    "arena": {
+      "aliases": {
+        "censored": 42,
+        "games": 72,
+        "loss": 15,
+        "plies": 2806,
+        "win": 15
+      },
+      "changed": {
+        "games": 20,
+        "loss": 13,
+        "plies": 121,
+        "win": 7
+      },
+      "complete_pair_scores": {
+        "chess": [
+          0.5
+        ],
+        "chess960": [],
+        "go13_cn": [],
+        "go13_jp": [],
+        "go13_kr": [],
+        "go19_cn": [],
+        "go19_jp": [],
+        "go19_kr": [],
+        "go5_cn": [
+          0.5,
+          0.5
+        ],
+        "go9_cn": [],
+        "go9_jp": [],
+        "go9_kr": [],
+        "gomoku15_caro": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_free": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_omok": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_renju": [
+          0.5,
+          0.5
+        ],
+        "gomoku15_std": [
+          0.5,
+          0.5
+        ],
+        "gomoku7": [
+          0.0,
+          0.5
+        ],
+        "gomoku9": [
+          0.0,
+          0.5
+        ],
+        "gravity_connect4": [
+          0.5,
+          0.5
+        ],
+        "hex5": [
+          1.0,
+          0.0
+        ],
+        "rapfi15": [
+          0.5,
+          0.5
+        ],
+        "tictactoe": [
+          0.0,
+          0.5
+        ]
+      },
+      "per_lane": {
+        "chess": {
+          "censored": 2,
+          "games": 4,
+          "loss": 1,
+          "plies": 172,
+          "win": 1
+        },
+        "chess960": {
+          "censored": 4,
+          "games": 4,
+          "plies": 256
+        },
+        "go13_cn": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go13_jp": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go13_kr": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go19_cn": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go19_jp": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go19_kr": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go5_cn": {
+          "games": 4,
+          "loss": 2,
+          "plies": 58,
+          "win": 2
+        },
+        "go9_cn": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go9_jp": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "go9_kr": {
+          "censored": 4,
+          "games": 4,
+          "plies": 192
+        },
+        "gomoku15_caro": {
+          "games": 4,
+          "loss": 2,
+          "plies": 96,
+          "win": 2
+        },
+        "gomoku15_free": {
+          "games": 4,
+          "loss": 2,
+          "plies": 122,
+          "win": 2
+        },
+        "gomoku15_omok": {
+          "games": 4,
+          "loss": 2,
+          "plies": 70,
+          "win": 2
+        },
+        "gomoku15_renju": {
+          "games": 4,
+          "loss": 2,
+          "plies": 102,
+          "win": 2
+        },
+        "gomoku15_std": {
+          "games": 4,
+          "loss": 2,
+          "plies": 96,
+          "win": 2
+        },
+        "gomoku7": {
+          "games": 4,
+          "loss": 3,
+          "plies": 27,
+          "win": 1
+        },
+        "gomoku9": {
+          "games": 4,
+          "loss": 3,
+          "plies": 19,
+          "win": 1
+        },
+        "gravity_connect4": {
+          "games": 4,
+          "loss": 2,
+          "plies": 24,
+          "win": 2
+        },
+        "hex5": {
+          "games": 4,
+          "loss": 2,
+          "plies": 36,
+          "win": 2
+        },
+        "rapfi15": {
+          "games": 4,
+          "loss": 2,
+          "plies": 106,
+          "win": 2
+        },
+        "tictactoe": {
+          "games": 4,
+          "loss": 3,
+          "plies": 15,
+          "win": 1
+        }
+      },
+      "total": {
+        "censored": 42,
+        "games": 92,
+        "loss": 28,
+        "plies": 2927,
+        "win": 22
+      }
+    },
+    "exact": {
+      "gravity_connect4": {
+        "B": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 10.26228656352032
+        },
+        "Q": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 9.662592285836581
+        }
+      },
+      "hex5": {
+        "B": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 6.202025992795825
+        },
+        "Q": {
+          "decision_regret": 0,
+          "n": 8,
+          "optimal": 8,
+          "prior_regret": 5.369745650794357
+        }
+      },
+      "tictactoe": {
+        "B": {
+          "decision_regret": 4,
+          "n": 24,
+          "optimal": 20,
+          "prior_regret": 13.137446150649339
+        },
+        "Q": {
+          "decision_regret": 6,
+          "n": 24,
+          "optimal": 18,
+          "prior_regret": 13.477975866822817
+        }
+      }
+    },
+    "external_finite": {
+      "chess": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "chess960": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go13_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go19_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go5_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "go9_cn": {
+        "B": 0,
+        "Q": 0,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "gomoku15_free": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "gomoku15_renju": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "gomoku15_std": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      },
+      "hex5": {
+        "B": 2,
+        "Q": 2,
+        "n_B": 6,
+        "n_Q": 6
+      }
+    },
+    "inference_parity": 1104,
+    "relative_proxy_gain": {
+      "chess": 0.0,
+      "chess960": 0.0,
+      "go13_cn": 0.0,
+      "go13_jp": 0.0,
+      "go13_kr": 0.0,
+      "go19_cn": 0.0,
+      "go19_jp": 0.0,
+      "go19_kr": 0.0,
+      "go5_cn": 0.0,
+      "go9_cn": 0.0,
+      "go9_jp": 0.0,
+      "go9_kr": 0.0,
+      "gomoku15_caro": 0.0,
+      "gomoku15_free": 0.0,
+      "gomoku15_omok": 0.0,
+      "gomoku15_renju": 0.0,
+      "gomoku15_std": 0.0,
+      "gomoku7": -0.11455844989373348,
+      "gomoku9": -0.012828063512139505,
+      "gravity_connect4": -0.04017837556899352,
+      "hex5": -0.009518392505972568,
+      "rapfi15": 0.0,
+      "tictactoe": -0.07884384532807479
+    }
+  },
+  "routing": {
+    "chess": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "chess960": {
+      "arm": "B",
+      "evals_B": 559,
+      "evals_selected": 559,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go13_cn": {
+      "arm": "B",
+      "evals_B": 813,
+      "evals_selected": 813,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go13_jp": {
+      "arm": "B",
+      "evals_B": 813,
+      "evals_selected": 813,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go13_kr": {
+      "arm": "B",
+      "evals_B": 813,
+      "evals_selected": 813,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go19_cn": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go19_jp": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go19_kr": {
+      "arm": "B",
+      "evals_B": 816,
+      "evals_selected": 816,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go5_cn": {
+      "arm": "B",
+      "evals_B": 806,
+      "evals_selected": 806,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go9_cn": {
+      "arm": "B",
+      "evals_B": 812,
+      "evals_selected": 812,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go9_jp": {
+      "arm": "B",
+      "evals_B": 812,
+      "evals_selected": 812,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "go9_kr": {
+      "arm": "B",
+      "evals_B": 812,
+      "evals_selected": 812,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_caro": {
+      "arm": "B",
+      "evals_B": 656,
+      "evals_selected": 656,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_free": {
+      "arm": "B",
+      "evals_B": 524,
+      "evals_selected": 524,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_omok": {
+      "arm": "B",
+      "evals_B": 396,
+      "evals_selected": 396,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_renju": {
+      "arm": "B",
+      "evals_B": 527,
+      "evals_selected": 527,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku15_std": {
+      "arm": "B",
+      "evals_B": 527,
+      "evals_selected": 527,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku7": {
+      "arm": "B",
+      "evals_B": 203,
+      "evals_selected": 203,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gomoku9": {
+      "arm": "B",
+      "evals_B": 343,
+      "evals_selected": 343,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "gravity_connect4": {
+      "arm": "J",
+      "evals_B": 133,
+      "evals_selected": 103,
+      "ratio": 1.1026277061579401,
+      "regret_delta": 0
+    },
+    "hex5": {
+      "arm": "J",
+      "evals_B": 146,
+      "evals_selected": 135,
+      "ratio": 0.785785673934305,
+      "regret_delta": 0
+    },
+    "rapfi15": {
+      "arm": "B",
+      "evals_B": 742,
+      "evals_selected": 742,
+      "ratio": 1.0,
+      "regret_delta": 0
+    },
+    "tictactoe": {
+      "arm": "J",
+      "evals_B": 122,
+      "evals_selected": 97,
+      "ratio": 0.8395201880500038,
+      "regret_delta": 0
+    }
+  },
+  "routing_macro": {
+    "chess": 0.0,
+    "go": 0.0,
+    "gomoku": 0.0,
+    "gravity_connect4": -0.09769615488054346,
+    "hex5": 0.24107120320963205,
+    "tictactoe": 0.17492475504671
+  },
+  "source_hashes": {
+    "docs/research/quartz_origin139_priced_learning_20261203/AUDIT139.json": "5c3833197688735635613b7d3b182a183981a7e0109e403112cfe266f0b9000c",
+    "docs/research/quartz_origin139_priced_learning_20261203/DRIFT139.json": "f7aeeb36c7f7f5e7209a6716b354d8161bb34a98dd8156f4db6d92f7c6b1e4b5",
+    "docs/research/quartz_origin139_priced_learning_20261203/ENGINES139.json": "24b49e7164fc3570d083a8c757cc2309ee877d866917e97e2c05f21402a992aa",
+    "docs/research/quartz_origin139_priced_learning_20261203/EXTERNAL139.json": "7ac75776042f1c02ab258d04923513c8eb79ba152404e0e30c39b88e5e087f16",
+    "docs/research/quartz_origin139_priced_learning_20261203/FREEZE139.json": "dcbdedf17cc4adfac14c07cf4d3565b2df8dc46a38b81dcc8f3c62fee9b12477",
+    "docs/research/quartz_origin139_priced_learning_20261203/PLAN139.json": "f1dbf84fea237b2181a4b16e7718f91ee0aad76f2823309857bdc22c56b47005",
+    "docs/research/quartz_origin139_priced_learning_20261203/RAPFI_EXTERNAL139.json": "958bdd61be55e6ad1cd37eaca5eb7cb5ab7e074225a09124d5d919b28f8f4f05",
+    "docs/research/quartz_origin139_priced_learning_20261203/RUN_ARENA139.json": "edb0358dc4749262672fdfe5cdb48bc5fab5b9338a423bc621e27516285e2c40",
+    "docs/research/quartz_origin139_priced_learning_20261203/RUN_CALIBRATION139.json": "35e9fb5b15eaa7004fc3159de5792d3a13c5cf11c247ec6d9fd9d4d164a088a6",
+    "docs/research/quartz_origin139_priced_learning_20261203/RUN_HOLDOUT139.json": "766301a64b574ea981ea01564980422a9b12bcd9f9d28b7cac92a2f1471e208d",
+    "docs/research/quartz_origin139_priced_learning_20261203/RUN_NEURAL139.json": "79895d24b645985e2686aa1332e2c53f03eea52f1d233fc0a09d7d312d28a208",
+    "docs/research/quartz_origin139_priced_learning_20261203/RUN_TEST139.json": "8c2a405966b36971630cc0a3b31077f8a809288392e27c66402154a451265a42",
+    "docs/research/quartz_origin139_priced_learning_20261203/RUN_TRAIN139.json": "b3fd238033ace8e1d74601a96ddec6c9929a2e4dfb082a6a6374a39c516c7967",
+    "docs/research/quartz_origin139_priced_learning_20261203/SELECTION139.json": "52410d266375d3f8a6dbd1e3de75abbae5f20d77604aa3cc43f350e2fc43bb98",
+    "docs/research/quartz_origin139_priced_learning_20261203/SUMMARY_CALIBRATION139.json": "1896b3f43010150efafd93b6ca3a428f9cc8981aea0a8f03919eacd7bdf23e77",
+    "docs/research/quartz_origin139_priced_learning_20261203/SUMMARY_HOLDOUT139.json": "7cab0766b48a1b557f8e02f9c513ba17d2f2cc785e5cd039863be2d33adb5c31",
+    "docs/research/quartz_origin139_priced_learning_20261203/THEORY139.json": "8a2fc0599bef126bb1f971779e8af990cb1033b6ef24b32c60ce10720933a644",
+    "docs/research/quartz_origin139_priced_learning_20261203/TRAIN139.json": "e0e8c2de2a057f464ef4246912b02731eaf300f4e90d3e8660deeaab275932d1",
+    "docs/research/quartz_origin139_priced_learning_20261203/VALIDATE139.json": "4b2048409b842a32ad1dfd2bb8736515613f65198c14e25202500060576b2252",
+    "docs/research/quartz_origin139_priced_learning_20261203/audit139.py": "988ff05ed109ba9e9788dbb020d4f4941316e185c641b1680bef516384c03ec9",
+    "docs/research/quartz_origin139_priced_learning_20261203/external139.py": "92c4dcd574b3165dcc3fe3c22856ac33665b380d11519bf26234617495041508",
+    "docs/research/quartz_origin139_priced_learning_20261203/implement139.py": "8cec83b134171c88a5cb197a813e72628816800c9f799888c5f9a762d264d64d",
+    "docs/research/quartz_origin139_priced_learning_20261203/metrics139.py": "fe5d59c8055bd2336dff2806517b42c36fb31deba1051906b059e7c2a8ca3e65",
+    "docs/research/quartz_origin139_priced_learning_20261203/rapfi139.py": "b613a480cea33324aca898d9a4065d60fac5efdf1c675b66b5e36d6406c52b20",
+    "docs/research/quartz_origin139_priced_learning_20261203/rapfi139_teacher.py": "d95ef7d9531b7613a69c1e508b7128390e88a8cb37cf1ab24c74379daa5de9c2",
+    "docs/research/quartz_origin139_priced_learning_20261203/run139.py": "55051787fbafa3874ecc3b8d2150da420c801057478da53917f1822b18d8b5f2",
+    "docs/research/quartz_origin139_priced_learning_20261203/theory139.py": "62468f6e1efcd24b20d3f26eb7c7b8c1222c8ae572db7200e019786272b5472b",
+    "docs/research/quartz_origin139_priced_learning_20261203/train139.py": "31c9ffdfa34b45cd3962f845c07fe04b21fb40251adc7e617d3c0899d134819f",
+    "docs/research/quartz_origin139_priced_learning_20261203/x1139.py": "4e736f00e8d18fbb1610d01ccab4a4b34206177322d59d9a5f16a2dbe09e3d2d",
+    "scripts/research/quartz_mutation_harness_v9.py": "00705d775b6aa9f88dd23739bacb9fba105846fb2ccea2ae4bb2654a1e6f4908",
+    "src/main.rs": "10a6ec3f0751360e78dbe2987de3ad349092e0adb7942318bd7813c63e647ee4",
+    "src/mcts/hetero139.rs": "3b419043d79bf6c33608a913e940e5bd90d931a62fdd7bf0271ff2452b8d453b",
+    "src/mcts/hetero139_gravity.rs": "d28a3f1557d465fc84ed3c2502a6d786397c2ecdeff99ee552a298952d72e833",
+    "src/mcts/hetero139_hex.rs": "d1eb6547b87757d223b02fa6f69ed72598253941c9f79703902faeb05596ee1d",
+    "src/mcts/hetero139_nn.rs": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b",
+    "src/mcts/hetero139_rapfi.rs": "fa292211c79bdb61992f8afe9c699c18ca9561a516849eeb12d27b78ee62b918",
+    "src/mcts/mod.rs": "2cf16c5de8ae4091d57e4160ae8198bfba93041cdd03ff5959aa9df208b644cd"
+  },
+  "status": "SPARSE_COST_REDUCTION_VERIFIED_SMALL_NEURAL_DISTILLATION_NEGATIVE_NO_PROMOTION",
+  "technical_macro": {
+    "F": 0.9292894225380289,
+    "J": 0.7813412593359164
+  },
+  "theory": {
+    "linear_witness_cases": 1555,
+    "projection_value_completions": 11110,
+    "scope": "finite exact rational checks; projection theorem holds at teacher state, not after function approximation",
+    "sparse_order_cases": 5000,
+    "zero_gain_cases": 6228
+  },
+  "training": {
+    "configs": 23,
+    "inference_parity": 1104,
+    "model_checkpoints": 92,
+    "policy_changed": 22,
+    "rows": 735,
+    "unique_model_objects": 42,
+    "value_changed": 14
+  }
+}
