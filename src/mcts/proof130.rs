@@ -700,6 +700,41 @@ impl MctsEngine<Gomoku> {
 mod tests {
     use super::*;
     #[test]
+    fn proof132_native_rule_orbit_memory() {
+        // Reachable free connect-four state: black 0,1,2, white 7,14,20.
+        let k = [7u64, (1 << 7) | (1 << 14) | (1 << 20), 0];
+        let mut f = Frontier119::new(k[0], k[1], 3);
+        f.run124(1, 16);
+        assert_eq!(f.bounds(), [1, 1]);
+        let mut mem = Memory131::new132(true);
+        let c = Certificate131 {
+            key: k,
+            value: 1,
+            ply: 4,
+            probe: true,
+        };
+        assert!(mem.insert132(c));
+        let mut n = 0;
+        for r in meta132::orbit(k) {
+            assert_eq!(mem.lookup(r), Some(&c));
+            let mut g = Frontier119::new(r[0], r[1], 3);
+            g.run124(1, 16);
+            assert_eq!(g.bounds(), [1, 1]);
+            if r != k {
+                n += 1;
+            }
+            assert!(!mem.insert132(Certificate131 {
+                key: r,
+                value: 1,
+                ply: 4,
+                probe: true
+            }));
+        }
+        assert!(n > 0);
+        assert_eq!(mem.certs.len(), 1);
+        assert!(mem.lookup([k[0], k[1], 1]).is_none());
+    }
+    #[test]
     fn proof131_typed_memory_and_external_meet() {
         let root = [1, 2, 0];
         let a = [5, 2, 1 << 42];

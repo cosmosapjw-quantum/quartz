@@ -54,3 +54,42 @@ def record(w,stage,role,regime,source,rows=(),diagnostic=None):
   updates[c]=dict(families=n,mean_signal=z,log_multiplier=exponent,vector=rs)
  ledger["events"].append(dict(stage=stage,role=role,regime=regime,source=source,semantic_id=key,prior=prior,posterior_proposal=masses.copy(),updates=updates,diagnostic=diagnostic))
  return True
+
+def stage_event(w,proposal_key,stage,note,evidence,prior_sha,masses=None):
+ """Neutral checkpoint event. Never creates independent performance credit."""
+ ledger=w.setdefault("mutation_harness_v2",dict(version=2,events=[],credited={},candidates=generate(w)))
+ stages=ledger.setdefault("stage_events",[])
+ key=digest([proposal_key,stage])
+ row=dict(id=key,proposal_key=proposal_key,stage=stage,note=note,evidence=evidence,prior_sha=prior_sha,masses=dict(masses if masses is not None else w[proposal_key]["masses"]))
+ for old in stages:
+  if old["id"]==key:
+   assert old==row
+   return False
+ stages.append(row);return True
+
+def next_mutations(w,arena,calibration,null,timing,transport):
+ """Generate concrete repair mutations from observed failures and mechanisms.
+
+ The factors prioritize future tests, never change scientific claim status or
+ re-credit the same arena. The input is frozen evidence, not a model oracle.
+ """
+ m=w["seq132_proposal"]["masses"]
+ g=arena["G__S"];t=arena["T__G"];s=arena["S__M"];f=arena["F__S"]
+ pred=calibration["family_balanced"]["model_brier"]
+ nullb=min(null["family_balanced"].values())
+ out=[]
+ def add(name,parent,priority,reason,recipe,control):
+  out.append(dict(name=name,parent=parent,proposal_priority=priority,observed_reason=reason,recipe=recipe,comparator=control,status="PROPOSED_NOT_EXECUTED"))
+ add("P133","M",m["M"],"safe exact memory plus actual 12 controlled cross-history imports","drop only certificates whose rule masks cannot contain the current root along any allowed orbit; TTL/alias overhead ablation","M131")
+ if pred>=nullb:
+  add("K133","G",m["G"],"feature model loses to constant prevalence despite beating WDL proxy","predict full returned interval/debit with tactical and graph obligation features; compare prevalence and exact supported prefix interventions","G132 and no-buy")
+ if g["physical_ratio"]<1:
+  add("L133","G",m["G"]*1.05,"one exact opposite-goal result saved 10 actual NN rows in arena","choose reusable unresolved proof leaf already in graph; use actual incremental obligations instead of cold root proof; priced partial meet","M131 and G132")
+ if t["physical_ratio"]>=1 and t["totals"]["T"]["extra_queries"]>t["totals"]["G"]["extra_queries"]:
+  add("N133","T",m["T"]*.5,"second purchase paid more with equal physical rows and score","retain coherent two-step optimizer only where supported conditional gains beat one-step on separate calibration; no automatic forced purchase","G132")
+ if s["physical_ratio"]>=1 and transport["counts"].get("rotated",0)==0:
+  add("D133","S",m["S"]*.5,"no D4-only import in natural or constructed history panel","separate symmetric-opening stress and orbit-memory footprint; proof scalar only","M131")
+ v=timing["totals"]["32"]
+ if v["F"]["first"]["physical"]<v["M"]["first"]["physical"]:
+  add("F133","F",m["F"]*.8,"forced pairs save rows on common roots but cost many proof queries","select a cheaper 4/8-query tranche at graph-pivotal roots; paired full game accounting","M131 and F132")
+ return sorted(out,key=lambda x:(-x["proposal_priority"],x["name"]))

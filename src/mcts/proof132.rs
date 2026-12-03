@@ -185,6 +185,40 @@ pub(crate) fn second(
 mod tests {
     use super::*;
     #[test]
+    fn proof132_regret_exhaustive() {
+        let i = [
+            Bounds(-1, -1),
+            Bounds(-1, 0),
+            Bounds(-1, 1),
+            Bounds(0, 0),
+            Bounds(0, 1),
+            Bounds(1, 1),
+        ];
+        let mut count = 0;
+        for n in 1..=5 {
+            for mut x in 0..6usize.pow(n) {
+                let mut a = Vec::new();
+                for _ in 0..n {
+                    a.push(i[x % 6]);
+                    x /= 6;
+                }
+                let slow = (0..a.len())
+                    .map(|j| {
+                        a.iter()
+                            .enumerate()
+                            .filter(|(k, _)| *k != j)
+                            .map(|(_, v)| v.1 - a[j].0)
+                            .fold(0, i8::max)
+                    })
+                    .min()
+                    .unwrap();
+                assert_eq!(regret(&a), slow);
+                count += 1;
+            }
+        }
+        assert_eq!(count, 9330);
+    }
+    #[test]
     fn proof132_symmetry_and_nonmyopic() {
         let k = [1, 2, 0];
         let o = orbit(k);

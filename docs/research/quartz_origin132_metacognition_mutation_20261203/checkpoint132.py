@@ -18,8 +18,16 @@ def commit(stage,note,files):
             t=f.read_text();assert all(x==x.rstrip() for x in t.splitlines()),f
     wp=D/"MATHHARNESS132.json";w=read(wp);assert sum(w["bank"].values())==16384
     q=w["seq132_proposal"];w.setdefault("seq132_stage_history",[]).append(dict(stage=stage,note=note,masses=q["masses"].copy(),evidence_ids=q["evidence_ids"].copy(),prior_sha=sha(wp)))
-    write(wp,w)
     e={str(p.relative_to(ROOT)):sha(p) for p in files}
+    # Typed stage records are bookkeeping, not additional empirical credit.
+    if "mutation_harness_v2" in w:
+        sys.path.insert(0,str(ROOT/"scripts/research"))
+        from quartz_mutation_harness import stage_event
+        snapshots=w["seq132_stage_history"]
+        for old,snap in zip(prior,snapshots[:-1]):
+            stage_event(w,"seq132_proposal",old["stage"],old["note"],old["evidence"],snap["prior_sha"],snap["masses"])
+        stage_event(w,"seq132_proposal",stage,note,e,snapshots[-1]["prior_sha"],q["masses"])
+    write(wp,w)
     with st.open("a") as f:f.write(json.dumps(dict(stage=stage,note=note,evidence=e,weights=sha(wp),utc=datetime.datetime.now(datetime.timezone.utc).isoformat()),sort_keys=True)+"\n")
     for p in files+[wp,st]:git("add","--",str(p.relative_to(ROOT)))
     git("diff","--cached","--check");git("commit","-m",f"research(origin132 {stage}): {note[:76]}")
