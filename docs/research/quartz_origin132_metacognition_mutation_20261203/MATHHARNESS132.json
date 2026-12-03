@@ -44802,7 +44802,8 @@
       "R01_scope",
       "R02_evidence",
       "R03_evidence",
-      "R04_evidence"
+      "R04_evidence",
+      "R05_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44855,6 +44856,19 @@
       },
       {
         "evidence": "R04_evidence",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R05_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -44934,6 +44948,25 @@
       "note": "Mutation of preserved mechanisms",
       "prior_sha": "4b6022eb8aa9328ff9327fb6aa12dd94df975bb24efad08624517f73fbb2590f",
       "stage": "R04"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Derive conditional two-step value and relevance",
+      "prior_sha": "c03119ff6e3ea270db548b63f3217f0e50a2812f827f5ec03a76f5854121fc1e",
+      "stage": "R05"
     }
   ]
 }
