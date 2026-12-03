@@ -60427,6 +60427,35 @@
       "note": "Freeze actual SGD and switching controls",
       "prior_sha": "f9355382974afd7aaa6a00dc113ea75ff2ee6f3f74ab40b1b9894b4ed4287593",
       "stage": "C03"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin146_selective_learning_20261204/C04.md": "5a870ea82e8108f31717f123b2f90e1d4d07faca0faba6de38d2a7b3517fef33",
+        "src/mcts/hetero146.rs": "aec76f933b34f358af6d25ed264db8a2c7fe27846ec5aa2926a94a40a33bebba",
+        "src/mcts/mod.rs": "7cac75dc1fa084354fce88c07409fb58e5b0a321a439db2878f1bebc86867a0b"
+      },
+      "masses": {
+        "A": 319.5473278272286,
+        "AH": 319.5473278272286,
+        "B": 102.69786365408604,
+        "C3LI": 242.23813821741567,
+        "E": 91.77063493007797,
+        "G": 153.4326817433488,
+        "J": 94.99248474201325,
+        "LX": 367.27913508822803,
+        "M0": 279.16173659246675,
+        "OS": 389.9450078370128,
+        "OX": 367.27913508822803,
+        "P": 117.29676646404643,
+        "Selected": 147.80138199816017,
+        "U": 153.4326817433488,
+        "V": 143.05505822134774,
+        "W": 153.4326817433488,
+        "X": 153.4326817433488
+      },
+      "note": "Observe failing ordered lazy receipt selection test",
+      "prior_sha": "3940113281fd2b704a13d1ff6eca76687e3404cf4cde412c46c610bc3a8d6396",
+      "stage": "C04"
     }
   ]
 }
