@@ -44805,7 +44805,8 @@
       "R04_evidence",
       "R05_evidence",
       "R06_evidence",
-      "R07_evidence"
+      "R07_evidence",
+      "R08_evidence"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44897,6 +44898,19 @@
       },
       {
         "evidence": "R07_evidence",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R08_evidence",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -45036,6 +45050,28 @@
       "note": "Exact finite policy and symmetry checks",
       "prior_sha": "732d66d34d2d3d67231d231fda1dfc8fd73ebe55c3cb101d0afff35c580edfbd",
       "stage": "R07"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Select finite model and constrained mutations",
+      "prior_sha": "b1630108f5cb4d3117fd71f3fc3581dac8545f110835743821d3c1f6be0a60e7",
+      "stage": "R08"
     }
   ]
 }
