@@ -19,6 +19,7 @@ pub(crate) mod identity127;
 pub(crate) mod resident128;
 pub(crate) mod contract129;
 pub(crate) mod proof130;
+pub(crate) mod proof132;
 pub mod mod_types;
 pub mod node;
 pub mod parallel;

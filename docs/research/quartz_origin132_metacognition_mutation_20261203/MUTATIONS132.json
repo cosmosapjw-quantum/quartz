@@ -1,0 +1,88 @@
+{
+  "candidates": {
+    "F": {
+      "mechanisms": [
+        "D4_rule_orbit",
+        "forced_two_rank",
+        "partial_meet"
+      ],
+      "mode": 14,
+      "parents": [
+        "131:V",
+        "131:R"
+      ],
+      "prior": 98.57978579021237,
+      "role": "mechanism_control"
+    },
+    "G": {
+      "mechanisms": [
+        "D4_rule_orbit",
+        "joint_success_cost",
+        "one_step_STOP",
+        "partial_meet"
+      ],
+      "mode": 12,
+      "parents": [
+        "131:R",
+        "121:calibration",
+        "120:obligation",
+        "124:incremental"
+      ],
+      "prior": 102.86383987300488,
+      "role": "acquisition"
+    },
+    "M": {
+      "mechanisms": [
+        "exact_memory",
+        "decision_certificate"
+      ],
+      "mode": 6,
+      "parents": [
+        "131:M",
+        "130:Q"
+      ],
+      "prior": 104.4293067003253,
+      "role": "anchor"
+    },
+    "S": {
+      "mechanisms": [
+        "exact_memory",
+        "D4_rule_orbit",
+        "decision_certificate"
+      ],
+      "mode": 11,
+      "parents": [
+        "131:M",
+        "127:typed_identity"
+      ],
+      "prior": 104.4293067003253,
+      "role": "memory"
+    },
+    "T": {
+      "mechanisms": [
+        "D4_rule_orbit",
+        "joint_success_cost",
+        "conditional_second",
+        "partial_meet"
+      ],
+      "mode": 13,
+      "parents": [
+        "132:G",
+        "110:KG2",
+        "123:conditional_second",
+        "109:paid"
+      ],
+      "prior": 102.86383987300488,
+      "role": "acquisition"
+    }
+  },
+  "historical_inventory_sha": "c3ce3257a245a23ce92165dfd5a8a6cec44010e250067b8ca095819302f956ed",
+  "reserved": [
+    "parallel ticket reservation",
+    "larger independent teacher training",
+    "Rapfi and multigame transfer",
+    "non-minimax continuation payoff",
+    "graph proof-set overlap accounting"
+  ],
+  "selected_from": "48 inherited proposal blocks and latest M/R/V evidence; mechanism transplant not global exhaustive optimization"
+}

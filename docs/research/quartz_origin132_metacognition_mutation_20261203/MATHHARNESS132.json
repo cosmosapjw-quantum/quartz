@@ -18422,6 +18422,116 @@
     },
     "scope": "separate new lane-specific proposal weights; no alteration of NN bank, not independent across Hex evaluators"
   },
+  "mutation_harness_v2": {
+    "candidates": {
+      "F": {
+        "mechanisms": [
+          "D4_rule_orbit",
+          "forced_two_rank",
+          "partial_meet"
+        ],
+        "mode": 14,
+        "parents": [
+          "131:V",
+          "131:R"
+        ],
+        "prior": 98.57978579021237,
+        "role": "mechanism_control"
+      },
+      "G": {
+        "mechanisms": [
+          "D4_rule_orbit",
+          "joint_success_cost",
+          "one_step_STOP",
+          "partial_meet"
+        ],
+        "mode": 12,
+        "parents": [
+          "131:R",
+          "121:calibration",
+          "120:obligation",
+          "124:incremental"
+        ],
+        "prior": 102.86383987300488,
+        "role": "acquisition"
+      },
+      "M": {
+        "mechanisms": [
+          "exact_memory",
+          "decision_certificate"
+        ],
+        "mode": 6,
+        "parents": [
+          "131:M",
+          "130:Q"
+        ],
+        "prior": 104.4293067003253,
+        "role": "anchor"
+      },
+      "S": {
+        "mechanisms": [
+          "exact_memory",
+          "D4_rule_orbit",
+          "decision_certificate"
+        ],
+        "mode": 11,
+        "parents": [
+          "131:M",
+          "127:typed_identity"
+        ],
+        "prior": 104.4293067003253,
+        "role": "memory"
+      },
+      "T": {
+        "mechanisms": [
+          "D4_rule_orbit",
+          "joint_success_cost",
+          "conditional_second",
+          "partial_meet"
+        ],
+        "mode": 13,
+        "parents": [
+          "132:G",
+          "110:KG2",
+          "123:conditional_second",
+          "109:paid"
+        ],
+        "prior": 102.86383987300488,
+        "role": "acquisition"
+      }
+    },
+    "credited": {},
+    "events": [
+      {
+        "diagnostic": {
+          "harness_tests": 2,
+          "native_red_green": "observed",
+          "native_tests": 4
+        },
+        "posterior_proposal": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "regime": "X1_serial_wdl",
+        "role": "verification",
+        "semantic_id": "27f78b1bb26eed0f52815e3d41a96528ed048ee7158dd5afb5611539763f7ab8",
+        "source": "977d8cbc5ff7fe74e3a58afeccb5a42a4a8933560520187eca3fca411163a178",
+        "stage": "C05",
+        "updates": {}
+      }
+    ],
+    "version": 2
+  },
   "nn100_proposal": {
     "aliases": {},
     "evidence": "100:fresh_main:7b3a7bcbe914bbdbaa573bd6983a8598e090aeda2e7ef30e70626edba054c72c",
@@ -44812,7 +44922,8 @@
       "C01_contract",
       "C02_contract",
       "C03_contract",
-      "C04_contract"
+      "C04_contract",
+      "C05_native_and_harness"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -44995,6 +45106,19 @@
       },
       {
         "evidence": "C04_contract",
+        "families": 0,
+        "prior": {
+          "F": 98.57978579021237,
+          "G": 102.86383987300488,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.86383987300488
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C05_native_and_harness",
         "families": 0,
         "prior": {
           "F": 98.57978579021237,
@@ -45309,6 +45433,35 @@
       "note": "Implement bounded causal pipeline",
       "prior_sha": "8fdb973199cb936214e6a008fdb2e2fe553c65ea5273a69cfeec70c8b0a3eac6",
       "stage": "C04"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_and_harness"
+      ],
+      "masses": {
+        "F": 98.57978579021237,
+        "G": 102.86383987300488,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.86383987300488
+      },
+      "note": "Implement native coherent acquisition and mutation ledger v2",
+      "prior_sha": "4a9d755d97924ec321fbbf73bb81885a84ffb7860804c444f487bc22d31d8e49",
+      "stage": "C05"
     }
   ]
 }
