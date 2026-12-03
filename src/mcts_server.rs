@@ -5329,7 +5329,7 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
     cfg.quartz=None;cfg.gvoc=None;cfg.pw=None;cfg.dirichlet=None;cfg.max_depth=0;
     cfg.max_tt_size=None;cfg.search_policy=None;
     let contract=if let Some(v)=req.get("contraction129"){
-        let Some(k)=v.as_u64().filter(|&k|k<=14)else{return fail("contraction129 mode");};Some(k as u8)
+        let Some(k)=v.as_u64().filter(|&k|k<=20)else{return fail("contraction129 mode");};Some(k as u8)
     }else{None};
     if contract.is_some_and(|k|k>=3) && mode!=0 {return fail("proof130 requires fresh graph");}
     let audit=req.get("audit129").and_then(|v|v.as_bool()).unwrap_or(false);
@@ -5337,7 +5337,7 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
     PROOF131.with(|proof_cell|{
       let mut proof_slot=proof_cell.borrow_mut();
       if contract.is_some_and(|k|k>=6){
-          if reset{*proof_slot=Some(Proof131Session{history:history.clone(),signature:req.clone(),memory:crate::mcts::proof130::Memory131::new132(contract.is_some_and(|k|k>=10))});}
+          if reset{*proof_slot=Some(Proof131Session{history:history.clone(),signature:req.clone(),memory:crate::mcts::proof130::Memory131::new132(contract.is_some_and(|k|(10..=14).contains(&k)||k==16))});}
           else if let Some(s)=proof_slot.as_mut(){
               if s.signature!=req || history.len()<=s.history.len() || !history.starts_with(&s.history){
                   return fail("proof131 signature or history extension mismatch");

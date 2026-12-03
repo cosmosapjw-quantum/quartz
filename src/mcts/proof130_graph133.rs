@@ -1,0 +1,388 @@
+//! Separate proof computation over the already materialized strict DAG.
+//! Counts of structural obligations are scheduling surrogates, not unique costs.
+use super::*;
+use crate::mcts::proof111::Memo121;
+use crate::mcts::proof133::contains;
+use serde_json::{json, Value};
+use std::{cell::RefCell, rc::Rc, time::Instant};
+
+impl Memory131 {
+    pub(super) fn prune133(&mut self, root: Key) -> Value {
+        let before = self.certs.len();
+        let aliases_before = self.aliases.len();
+        let keep: HashSet<_> = if self.symmetric {
+            self.aliases
+                .iter()
+                .filter(|(k, _)| contains(root, **k))
+                .map(|(_, v)| *v)
+                .collect()
+        } else {
+            self.certs
+                .keys()
+                .filter(|k| contains(root, **k))
+                .copied()
+                .collect()
+        };
+        let mut removed = Vec::new();
+        self.certs.retain(|k, v| {
+            let ok = keep.contains(k);
+            if !ok {
+                removed.push(*v);
+            }
+            ok
+        });
+        if self.symmetric {
+            self.aliases.retain(|_, v| keep.contains(v));
+        }
+        removed.sort_unstable_by_key(|v| v.key);
+        json!({"before":before,"after":self.certs.len(),"aliases_before":aliases_before,
+               "aliases_after":self.aliases.len(),"removed":removed})
+    }
+}
+fn rank(k: Key) -> u32 {
+    (k[0] | k[1]).count_ones()
+}
+fn ordered(k: Key) -> (u64, u64) {
+    if rule_key(k)[2] == 0 {
+        (k[0], k[1])
+    } else {
+        (k[1], k[0])
+    }
+}
+fn width(bs: &[Bounds]) -> i32 {
+    bs.iter().map(|b| i32::from(b.1 - b.0)).sum()
+}
+impl Controller {
+    fn need133(&self, k: Key, g: i8, m: &mut HashMap<(Key, i8), u32>) -> u32 {
+        if let Some(&n) = m.get(&(k, g)) {
+            return n;
+        }
+        let b = self.bound(k);
+        let n = if g < b.0 || g > b.1 {
+            INF120
+        } else if b.exact() {
+            0
+        } else if let Some(cs) = &self.nodes[&k].children {
+            if g == 1 {
+                cs.iter().map(|&c| self.need133(c, -g, m)).min().unwrap()
+            } else {
+                cs.iter().fold(0u32, |s, &c| {
+                    s.saturating_add(self.need133(c, -g, m)).min(INF120)
+                })
+            }
+        } else {
+            1
+        };
+        m.insert((k, g), n);
+        n
+    }
+    fn path133(&self, k: Key, g: i8, m: &mut HashMap<(Key, i8), u32>) -> Vec<Key> {
+        let (mut k, mut g) = (k, g);
+        let mut p = vec![k];
+        loop {
+            if let Some(cs) = &self.nodes[&k].children {
+                let mut candidates = cs
+                    .iter()
+                    .filter_map(|&c| {
+                        let n = self.need133(c, -g, m);
+                        (n > 0 && n < INF120).then_some((n, c))
+                    })
+                    .collect::<Vec<_>>();
+                assert!(!candidates.is_empty());
+                candidates.sort_unstable_by_key(|&(n, c)| (if g == 1 { n } else { INF120 - n }, c));
+                let c = candidates[0].1;
+                assert!(rank(c) > rank(k));
+                p.push(c);
+                k = c;
+                g = -g;
+            } else {
+                break;
+            }
+        }
+        p
+    }
+    // Monotone reverse cone, with conflict only a hypothetical infeasibility.
+    // All original hard intervals remain constraints; no speculative writes.
+    fn hypothetical133(&self, root: Key, leaf: Key, v: i8) -> Option<Vec<Bounds>> {
+        let b = self.bound(leaf);
+        if v < b.0 || v > b.1 {
+            return None;
+        }
+        let mut affected = HashSet::from([leaf]);
+        let mut todo = vec![leaf];
+        while let Some(k) = todo.pop() {
+            for &p in &self.nodes[&k].parents {
+                if affected.insert(p) {
+                    todo.push(p);
+                }
+            }
+        }
+        let mut order: Vec<_> = affected.into_iter().collect();
+        order.sort_unstable_by_key(|&k| (std::cmp::Reverse(rank(k)), k));
+        let mut over = HashMap::from([(leaf, Bounds(v, v))]);
+        for k in order {
+            if k == leaf {
+                continue;
+            }
+            let mut lo = -1;
+            let mut hi = -1;
+            for &c in self.nodes[&k].children.as_ref().unwrap() {
+                let a = over
+                    .get(&c)
+                    .copied()
+                    .unwrap_or_else(|| self.bound(c))
+                    .negate();
+                lo = lo.max(a.0);
+                hi = hi.max(a.1);
+            }
+            let old = self.bound(k);
+            let x = Bounds(old.0.max(lo), old.1.min(hi));
+            if x.0 > x.1 {
+                return None;
+            }
+            over.insert(k, x);
+        }
+        Some(
+            self.nodes[&root]
+                .children
+                .as_ref()
+                .unwrap()
+                .iter()
+                .map(|&c| {
+                    over.get(&c)
+                        .copied()
+                        .unwrap_or_else(|| self.bound(c))
+                        .negate()
+                })
+                .collect(),
+        )
+    }
+    fn seed133(&self, target: Key) -> HashMap<(u64, u64), (Option<i8>, u8)> {
+        let mut out = HashMap::new();
+        for (&k, e) in &self.nodes {
+            if !contains(target, k) {
+                continue;
+            }
+            let b = self.bound(k);
+            let item = if b.exact() {
+                (Some(b.0), if e.tag133 == Some(Some(b.0)) { 2 } else { 3 })
+            } else if e.tag133 == Some(None) {
+                (None, 1)
+            } else {
+                continue;
+            };
+            out.entry(ordered(k))
+                .and_modify(|old: &mut (Option<i8>, u8)| {
+                    if let (Some(x), Some(y)) = (old.0, item.0) {
+                        assert_eq!(x, y);
+                        old.1 = old.1.min(item.1);
+                    } else if item.0.is_some() {
+                        *old = item;
+                    }
+                })
+                .or_insert(item);
+        }
+        out
+    }
+}
+#[derive(Clone)]
+struct Plan {
+    i: usize,
+    goal: i8,
+    need: u32,
+    gain: i8,
+    path: Vec<Key>,
+}
+fn plan133(ctrl: &Controller, key: Key, arms: &[Arm]) -> Option<Plan> {
+    let bs = ctrl.actions(key);
+    let base = meta132::regret(&bs);
+    let mut pool: Vec<_> = (0..arms.len())
+        .filter(|&i| meta132::eligible(&bs, i))
+        .collect();
+    pool.sort_unstable_by_key(|&i| std::cmp::Reverse((arms[i].n, i)));
+    pool.truncate(2);
+    let cs = ctrl.nodes[&key].children.as_ref().unwrap();
+    let mut memo = HashMap::new();
+    let mut best: Option<Plan> = None;
+    for i in pool {
+        for goal in [-1i8, 1] {
+            let need = ctrl.need133(cs[i], goal, &mut memo);
+            if need == 0 || need >= INF120 {
+                continue;
+            }
+            let mut after = bs.clone();
+            after[i] = Bounds(-goal, -goal);
+            let gain = base - meta132::regret(&after);
+            if gain <= 0 {
+                continue;
+            }
+            if best.as_ref().is_none_or(|p| {
+                i64::from(gain) * i64::from(1 + p.need) > i64::from(p.gain) * i64::from(1 + need)
+            }) {
+                let path = ctrl.path133(cs[i], goal, &mut memo);
+                best = Some(Plan {
+                    i,
+                    goal,
+                    need,
+                    gain,
+                    path,
+                });
+            }
+        }
+    }
+    best
+}
+pub(super) fn purchase133(
+    ctrl: &mut Controller,
+    key: Key,
+    arms: &[Arm],
+    mode: u8,
+    at: usize,
+    proof_keys: &mut HashSet<Key>,
+) -> Value {
+    let start = Instant::now();
+    let bs = ctrl.actions(key);
+    let Some(p) = plan133(ctrl, key, arms) else {
+        return json!({"at":at,"mode":mode,"skipped":true,"paid":0,"logical":0,"before":bs,"after":bs,"planner_ns":start.elapsed().as_nanos() as u64});
+    };
+    let mut target = p.path[0];
+    let mut goal = p.goal;
+    let leaf = *p.path.last().unwrap();
+    let mut effects = Vec::new();
+    let mut pivot = false;
+    if mode == 19 && leaf != target {
+        let b = ctrl.bound(leaf);
+        for v in b.0..=b.1 {
+            if let Some(after) = ctrl.hypothetical133(key, leaf, v) {
+                let dw = width(&bs) - width(&after);
+                let dr = meta132::regret(&bs) - meta132::regret(&after);
+                assert!(dw >= 0 && dr >= 0);
+                pivot |= dw > 0;
+                effects.push(json!([v, dw, dr]));
+            } else {
+                effects.push(json!([v, null, null]));
+            }
+        }
+        if pivot {
+            target = leaf;
+            if (p.path.len() - 1) % 2 == 1 {
+                goal = -goal;
+            }
+        }
+    }
+    let planner_ns = start.elapsed().as_nanos() as u64;
+    let probe_start = Instant::now();
+    let seeds = if mode == 17 {
+        HashMap::new()
+    } else {
+        ctrl.seed133(target)
+    };
+    let (a, b) = ordered(target);
+    let mut t = if mode == 17 {
+        Frontier119::new(a, b, 3)
+    } else {
+        let cache: Memo121 = Rc::new(RefCell::new(
+            seeds.iter().map(|(&k, &(v, _))| (k, v)).collect(),
+        ));
+        Frontier119::with_cache121(a, b, 3, cache)
+    };
+    let logical = t.run124(goal, 8);
+    let [l, u] = t.bounds();
+    let trace = t.trace120();
+    let mut kinds = Vec::new();
+    let mut seen = HashSet::new();
+    for q in &trace {
+        let k = (q[0], q[1]);
+        let kind = if let Some(x) = seeds.get(&k) {
+            x.1
+        } else if mode != 17 && seen.contains(&k) {
+            4
+        } else {
+            0
+        };
+        kinds.push(kind);
+        seen.insert(k);
+    }
+    let hits = kinds.iter().filter(|&&k| k != 0).count() as u32;
+    assert_eq!(hits, t.work.cache_hits121);
+    let paid = logical - hits;
+    if mode != 17 {
+        assert_eq!(paid, t.work.cache_misses121);
+    }
+    let probe_ns = probe_start.elapsed().as_nanos() as u64;
+    ctrl.refine132(target, Bounds(l, u));
+    if ctrl.bound(target).exact() {
+        proof_keys.insert(target);
+    }
+    let after = ctrl.actions(key);
+    let r0 = meta132::regret(&bs);
+    let r1 = meta132::regret(&after);
+    assert!(r1 <= r0 && logical <= 8);
+    json!({"at":at,"mode":mode,"skipped":false,"root_index":p.i,"root_goal":p.goal,"need":p.need,"headroom":p.gain,
+           "path":p.path,"leaf_effects":effects,"pivot":pivot,"target":target,"goal":goal,
+           "before":bs,"after":after,"result":[l,u],"logical":logical,"paid":paid,
+           "seed_count":seeds.len(),"kinds":kinds,"trace":trace,"work":t.work,
+           "regret_gain":r0-r1,"width_gain":width(&bs)-width(&after),"planner_ns":planner_ns,"probe_ns":probe_ns})
+}
+pub(super) fn shadow133(ctrl: &Controller, key: Key, arms: &[Arm], at: usize) -> Value {
+    let mut rows = Vec::new();
+    for mode in 17..=19 {
+        let mut c = ctrl.clone();
+        let mut proofs = HashSet::new();
+        rows.push(purchase133(&mut c, key, arms, mode, at, &mut proofs));
+    }
+    let paid = rows
+        .iter()
+        .map(|r| r["paid"].as_u64().unwrap())
+        .sum::<u64>();
+    let logical = rows
+        .iter()
+        .map(|r| r["logical"].as_u64().unwrap())
+        .sum::<u64>();
+    assert!(logical <= 24);
+    json!({"at":at,"mode":20,"shadow":rows,"shadow_paid":paid,"shadow_logical":logical,"paid":0,"logical":0})
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn proof133_prune_orbit_memory() {
+        let k = [7, (1 << 7) | (1 << 14) | (1 << 20), 0];
+        let c = Certificate131 {
+            key: k,
+            value: 1,
+            ply: 4,
+            probe: true,
+        };
+        let mut m = Memory131::new132(true);
+        assert!(m.insert132(c));
+        let alt = meta132::orbit(k)[1];
+        assert_ne!(alt, k);
+        let r = m.prune133([
+            alt[0] & alt[0].wrapping_neg(),
+            alt[1] & alt[1].wrapping_neg(),
+            0,
+        ]);
+        assert_eq!(r["after"], 1);
+        assert_eq!(m.lookup(alt), Some(&c));
+        let r = m.prune133([(1 << 49) - 1, 0, 0]);
+        assert_eq!(r["after"], 0);
+        assert!(m.aliases.is_empty());
+    }
+    #[test]
+    fn proof133_shared_cone() {
+        let [r, a, b, c, d] = [0, 1, 2, 3, 4].map(|i| [(1u64 << i) - 1, 0, 0]);
+        // Artificial graph with monotonically increasing rank, shared child c.
+        let mut x = Controller::default();
+        x.register(r, vec![(a, None), (b, None)]);
+        x.register(a, vec![(c, None), (d, Some(Bounds(1, 1)))]);
+        x.register(b, vec![(c, None)]);
+        let mut memo = HashMap::new();
+        assert_eq!(x.need133(b, -1, &mut memo), 1);
+        let h = x.hypothetical133(r, c, 1).unwrap();
+        let mut y = x.clone();
+        y.refine132(c, Bounds(1, 1));
+        assert_eq!(h, y.actions(r));
+        assert!(!x.bound(c).exact());
+    }
+}

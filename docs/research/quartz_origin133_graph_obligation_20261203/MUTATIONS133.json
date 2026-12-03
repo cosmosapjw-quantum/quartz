@@ -1,0 +1,105 @@
+{
+  "candidates": {
+    "C": {
+      "mechanisms": [
+        "root headroom",
+        "cold proof"
+      ],
+      "mode": 17,
+      "parents": [
+        "120:obligation",
+        "132:G"
+      ],
+      "prior": 101.6531613951257,
+      "role": "control"
+    },
+    "G": {
+      "mechanisms": [
+        "cold learned proof"
+      ],
+      "mode": 12,
+      "parents": [
+        "132:G"
+      ],
+      "prior": 101.6531613951257,
+      "role": "anchor"
+    },
+    "L": {
+      "mechanisms": [
+        "reverse cone",
+        "pivotal leaf descent"
+      ],
+      "mode": 19,
+      "parents": [
+        "130:proof DAG",
+        "133:W",
+        "132:G"
+      ],
+      "prior": 106.73581946488198,
+      "role": "acquisition"
+    },
+    "M": {
+      "mechanisms": [
+        "exact memory",
+        "decision certificate"
+      ],
+      "mode": 6,
+      "parents": [
+        "131:M"
+      ],
+      "prior": 104.4293067003253,
+      "role": "anchor"
+    },
+    "P": {
+      "mechanisms": [
+        "descendant proof pruning"
+      ],
+      "mode": 15,
+      "parents": [
+        "131:M",
+        "126:monotone retention"
+      ],
+      "prior": 104.4293067003253,
+      "role": "memory"
+    },
+    "S": {
+      "mechanisms": [
+        "D4 memory"
+      ],
+      "mode": 11,
+      "parents": [
+        "132:S"
+      ],
+      "prior": 104.4293067003253,
+      "role": "anchor"
+    },
+    "W": {
+      "mechanisms": [
+        "graph seed",
+        "known miss"
+      ],
+      "mode": 18,
+      "parents": [
+        "121:memo",
+        "124:incremental",
+        "133:C"
+      ],
+      "prior": 101.6531613951257,
+      "role": "reuse"
+    },
+    "Z": {
+      "mechanisms": [
+        "orbit pruning"
+      ],
+      "mode": 16,
+      "parents": [
+        "132:S",
+        "133:P"
+      ],
+      "prior": 104.4293067003253,
+      "role": "memory"
+    }
+  },
+  "scope": "mechanism mutation, existing M/S/G not replaced; no performance claim",
+  "source_sha": "ced8f6efb51d4e95502789e7e913362e52466c21acc161e906eb794d4864a3e4"
+}

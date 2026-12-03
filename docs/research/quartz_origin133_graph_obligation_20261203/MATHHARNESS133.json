@@ -20180,9 +20180,188 @@
         "prior_sha": "2a1aeeee1e3d292cca982f83eb3c89fa200e526bb5231e3f53b2fc5d961bf576",
         "proposal_key": "seq133_proposal",
         "stage": "C04"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/C05.md": "b0fa944eb70ea98c673afe44f8d4c1dfc024efe97979662fd74712166613d888",
+          "docs/research/quartz_origin133_graph_obligation_20261203/MUTATIONS133.json": "5afefa34d43f1e655c8a4d0aefcb4b764d41e7f9718bbdf56e82f0b8be92181e",
+          "docs/research/quartz_origin133_graph_obligation_20261203/REGIME133.json": "3047ff94e32b139f68aa1540d2949cf5130d2a06616ff9375c4d2e725b8bbe28",
+          "docs/research/quartz_origin133_graph_obligation_20261203/experiment133.py": "0e3d42bcea906b3c53323a759e21573f0e2b7493dfe646dd4dd9817c0d2fe054",
+          "docs/research/quartz_origin133_graph_obligation_20261203/implement133.py": "e522876e8f2cced8a9fd6771a1ca6c6f2c1a81e86034f57e5a32d7c9a738559e",
+          "docs/research/quartz_origin133_graph_obligation_20261203/reference133.py": "c2eed1ca43d3c89d4e40cb140521eca743edf06f6364df469c5c5b63462381bb",
+          "docs/research/quartz_origin133_graph_obligation_20261203/smoke133.py": "62e781d9a3319c3388a7226367cc7ce568ae257f573c08f858686f94349e4bd5",
+          "docs/research/quartz_origin133_graph_obligation_20261203/test_harness133.py": "fd8bd865882889769d489d449b3a6548bb9bab744f302421735786f73949f40a",
+          "scripts/research/quartz_mutation_harness_v3.py": "8dd7859cdec22a382396eefaf2717e23958550f522a4b1a377935a47031574b0",
+          "src/mcts/mod.rs": "b1f1a3167073624808a1d153d4c81e964498462955778522eef68448163a86a5",
+          "src/mcts/proof130.rs": "181670162c9c24f2f082fd4e2ee94f45d73998ee9973efb52cbdd171111fcecf",
+          "src/mcts/proof130_graph133.rs": "36c6ba6fe345a81d4c0653fc970ecfb322407f70401981af98fe13eb8a49a631",
+          "src/mcts/proof133.rs": "66d3ab09c064faab12feb45c7d836adc0b2cbcf26177d760889cb83650630268",
+          "src/mcts_server.rs": "3a61bbaee2292cfe4db8305089637a864878fdc2c953f717dbea949fef491394"
+        },
+        "id": "387d7650f827df15179d17feb3ed13f755d91afb295ff58c093ad7d482745f3c",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Implement graph-aware proof and cap-normalized mutation harness",
+        "prior_sha": "43f1fe21770de4e6450db765f86b30eabb2fc09bc4e34f01f3198d28e72ae49b",
+        "proposal_key": "seq133_proposal",
+        "stage": "C05"
       }
     ],
     "version": 2
+  },
+  "mutation_harness_v3": {
+    "candidates": {
+      "C": {
+        "mechanisms": [
+          "root headroom",
+          "cold proof"
+        ],
+        "mode": 17,
+        "parents": [
+          "120:obligation",
+          "132:G"
+        ],
+        "prior": 101.6531613951257,
+        "role": "control"
+      },
+      "G": {
+        "mechanisms": [
+          "cold learned proof"
+        ],
+        "mode": 12,
+        "parents": [
+          "132:G"
+        ],
+        "prior": 101.6531613951257,
+        "role": "anchor"
+      },
+      "L": {
+        "mechanisms": [
+          "reverse cone",
+          "pivotal leaf descent"
+        ],
+        "mode": 19,
+        "parents": [
+          "130:proof DAG",
+          "133:W",
+          "132:G"
+        ],
+        "prior": 106.73581946488198,
+        "role": "acquisition"
+      },
+      "M": {
+        "mechanisms": [
+          "exact memory",
+          "decision certificate"
+        ],
+        "mode": 6,
+        "parents": [
+          "131:M"
+        ],
+        "prior": 104.4293067003253,
+        "role": "anchor"
+      },
+      "P": {
+        "mechanisms": [
+          "descendant proof pruning"
+        ],
+        "mode": 15,
+        "parents": [
+          "131:M",
+          "126:monotone retention"
+        ],
+        "prior": 104.4293067003253,
+        "role": "memory"
+      },
+      "S": {
+        "mechanisms": [
+          "D4 memory"
+        ],
+        "mode": 11,
+        "parents": [
+          "132:S"
+        ],
+        "prior": 104.4293067003253,
+        "role": "anchor"
+      },
+      "W": {
+        "mechanisms": [
+          "graph seed",
+          "known miss"
+        ],
+        "mode": 18,
+        "parents": [
+          "121:memo",
+          "124:incremental",
+          "133:C"
+        ],
+        "prior": 101.6531613951257,
+        "role": "reuse"
+      },
+      "Z": {
+        "mechanisms": [
+          "orbit pruning"
+        ],
+        "mode": 16,
+        "parents": [
+          "132:S",
+          "133:P"
+        ],
+        "prior": 104.4293067003253,
+        "role": "memory"
+      }
+    },
+    "credited": {},
+    "events": [
+      {
+        "diagnostic": {
+          "native_focused": 9,
+          "python_harness": 3,
+          "smoke_games": 8
+        },
+        "posterior_proposal": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "regime": {
+          "game": "gomoku7",
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "nn_cap": 33,
+          "policy_epoch": 133,
+          "proof_cap": 16,
+          "rules": "free_k4"
+        },
+        "role": "verification",
+        "semantic_id": "e7d8586340ba44c34edcd2af5e36679f281e54f80544c483f77edb639b361b1e",
+        "source": "646b1c536ff527706e681fcde98a32fcf68aaf2e14bcd3e0a1e3358b6e83d720",
+        "updates": {}
+      }
+    ],
+    "version": 3
   },
   "nn100_proposal": {
     "aliases": {},
@@ -47361,7 +47540,8 @@
       "C01_contract",
       "C02_contract",
       "C03_contract",
-      "C04_contract"
+      "C04_contract",
+      "C05_native_harness"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47585,6 +47765,22 @@
       },
       {
         "evidence": "C04_contract",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C05_native_harness",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47944,6 +48140,38 @@
       "note": "Prepare focused red and bounded experiment execution",
       "prior_sha": "2a1aeeee1e3d292cca982f83eb3c89fa200e526bb5231e3f53b2fc5d961bf576",
       "stage": "C04"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_harness"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Implement graph-aware proof and cap-normalized mutation harness",
+      "prior_sha": "43f1fe21770de4e6450db765f86b30eabb2fc09bc4e34f01f3198d28e72ae49b",
+      "stage": "C05"
     }
   ]
 }

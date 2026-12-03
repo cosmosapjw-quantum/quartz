@@ -1,6 +1,8 @@
 //! Origin130: exact WDL knowledge is not an empirical MCTS observation.
 use super::proof111::{Frontier119, INF120};
 use super::proof132 as meta132;
+#[path = "proof130_graph133.rs"]
+mod graph133;
 use super::{
     causal115,
     node::{ArenaRef, MctsNode},
@@ -28,13 +30,14 @@ impl Bounds {
         self.0 == self.1
     }
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct Entry {
+    tag133: Option<Option<i8>>,
     bounds: Option<Bounds>,
     children: Option<Vec<Key>>,
     parents: Vec<Key>,
 }
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct Controller {
     nodes: HashMap<Key, Entry>,
     updates: u64,
@@ -81,6 +84,12 @@ impl Controller {
         let mut seeds = vec![k];
         for &(c, t) in &children {
             let ent = self.nodes.entry(c).or_default();
+            let local = t.map(|v| v.0);
+            if let Some(old) = ent.tag133 {
+                assert_eq!(old, local);
+            } else {
+                ent.tag133 = Some(local);
+            }
             if let Some(v) = t {
                 assert!(v.exact() && ent.children.is_none());
                 if let Some(old) = ent.bounds {
@@ -483,7 +492,7 @@ impl MctsEngine<Gomoku> {
         mode: u8,
         mut memory: Option<&mut Memory131>,
     ) -> serde_json::Value {
-        assert!((3..=14).contains(&mode));
+        assert!((3..=20).contains(&mode));
         assert_eq!(memory.is_some(), mode >= 6);
         assert!(self.config.pw.is_none() && self.config.dirichlet.is_none());
         self.par_ctrl.set_n_threads(1);
@@ -498,6 +507,11 @@ impl MctsEngine<Gomoku> {
         assert_eq!(start.len(), self.root_state.legal_move_count());
         let tick = std::time::Instant::now();
         let mut ctrl = Controller::default();
+        let prune133 = if mode >= 15 {
+            Some(memory.as_deref_mut().unwrap().prune133(key))
+        } else {
+            None
+        };
         let memory_before = memory.as_ref().map_or(0, |m| m.certs.len());
         let mut imports = Vec::new();
         let mut proof_keys = HashSet::new();
@@ -505,6 +519,7 @@ impl MctsEngine<Gomoku> {
         let mut probes = Vec::new();
         let mut slots = 0;
         let mut acquisition132 = None;
+        let mut acquisitions133 = Vec::new();
         if mode != 3 {
             ctrl.observe131(key, self.root, memory.as_deref(), 0, &mut imports);
         }
@@ -537,7 +552,17 @@ impl MctsEngine<Gomoku> {
                 stop = "visit_cap";
                 break;
             }
-            if (mode == 10 || mode >= 12) && slots == 0 && steps.len() == 4 {
+            if mode >= 17 && slots < 2 && steps.len() == [4, 12][slots] {
+                slots += 1;
+                let x = if mode == 20 {
+                    graph133::shadow133(&ctrl, key, &arms, steps.len())
+                } else {
+                    graph133::purchase133(&mut ctrl, key, &arms, mode, steps.len(), &mut proof_keys)
+                };
+                acquisitions133.push(x);
+                continue;
+            }
+            if (mode == 10 || (12..=14).contains(&mode)) && slots == 0 && steps.len() == 4 {
                 slots = 1;
                 acquisition132 = Some(purchase132(
                     &mut ctrl,
@@ -689,9 +714,22 @@ impl MctsEngine<Gomoku> {
             result["proof131"] = serde_json::json!({"imports":imports,"exports":exports,"memory_before":memory_before,
             "memory_after":memory.as_ref().unwrap().certs.len(),"probes":probes,"proof_queries":proof_queries});
         }
-        if mode >= 10 {
+        if (10..=14).contains(&mode) {
             result["proof132"] = serde_json::json!({"acquisition":acquisition132,"symmetry":true,
                 "aliases":memory.as_ref().unwrap().aliases.len()});
+        }
+        if mode >= 15 {
+            let paid = acquisitions133
+                .iter()
+                .map(|x| x["paid"].as_u64().unwrap())
+                .sum::<u64>();
+            let logical = acquisitions133
+                .iter()
+                .map(|x| x["logical"].as_u64().unwrap())
+                .sum::<u64>();
+            assert!(paid <= logical && logical <= 16);
+            result["proof133"] = serde_json::json!({"prune":prune133,"aliases":memory.as_ref().unwrap().aliases.len(),
+              "acquisitions":acquisitions133,"paid":paid,"logical":logical});
         }
         result
     }
