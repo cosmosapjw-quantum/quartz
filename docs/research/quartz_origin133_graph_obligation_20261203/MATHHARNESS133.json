@@ -20139,6 +20139,26 @@
         "prior_sha": "8b7996d7e5902b3be360592e5b2e1275d7af10f80a586d37fb199977ba2601e8",
         "proposal_key": "seq133_proposal",
         "stage": "C02"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/C03.md": "115d607d0da6d3178f8db7a957c89d9bc0bd21c40a7877feb7e607930e1fd364"
+        },
+        "id": "0db31bad5687d4335878b34af0526bbe9ef575e8867aa898485e8e297b40097d",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Specify native graph path and independent replay",
+        "prior_sha": "b39f0057ccd5e72b4a9fcd5e5a3e77ea7a3fd81af0287797cfdb99abd9143dd0",
+        "proposal_key": "seq133_proposal",
+        "stage": "C03"
       }
     ],
     "version": 2
@@ -47318,7 +47338,8 @@
       "R09_evidence",
       "R10_evidence",
       "C01_contract",
-      "C02_contract"
+      "C02_contract",
+      "C03_contract"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47510,6 +47531,22 @@
       },
       {
         "evidence": "C02_contract",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C03_contract",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47808,6 +47845,36 @@
       "note": "Map exact facts and query accounting",
       "prior_sha": "8b7996d7e5902b3be360592e5b2e1275d7af10f80a586d37fb199977ba2601e8",
       "stage": "C02"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Specify native graph path and independent replay",
+      "prior_sha": "b39f0057ccd5e72b4a9fcd5e5a3e77ea7a3fd81af0287797cfdb99abd9143dd0",
+      "stage": "C03"
     }
   ]
 }
