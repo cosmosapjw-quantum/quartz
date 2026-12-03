@@ -60045,26 +60045,290 @@
     }
   ],
   "seq146_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "250374665e82f4095202c1644d2164582286bad3dc58b64f027be896e06b422f": "1d6f97c1ac3cef6e0f1d68e17cd05b0da1e3c15f8f9039f19476fcc7105b15bf",
+      "5e4c4b818de1b057ec62133801dfcaa53be41401779bd52b048bd7c3ac0adc3c": "6ed048e4afe7974b86ab5c2781d89b1259d2d5d107e885d50770800f94c9e540",
+      "638ac6b764a071e5ae598bb8b286532abc49e88ee92bdd89f825814c68175b86": "b3c8ae3d90cae771be34712979c91c2d602d9b0f78fbb4b4d3d3dc965001abcd",
+      "6e8884eb322dd6f9acfd36336c9993e1d485763b5f7ec8da93fe26f4c94d981a": "2f57684293abfa02b194dc4f518bfd566b19309ae5618b70538164684969b1b5",
+      "826fd2c890816f5848d660191ddc65954f0b07d90a7312e460f48f60f8b88fff": "74c4a6f4ba2c1c799af600f717c3be4c3e12b079e8b1673bc5c5da32b2406f0f",
+      "9cb9ad8b337d57fabfc0b235b9902801e97930e6123dc41aa6cd8ec50d1730d5": "83a3f6a3cab02af0aff3f596fc47d3caee74a9820f00b59d18d282a3aa4697e3",
+      "9cc469f7039e5fe3501ca3a8f5308c554af566e06994b300621ef2e0be604134": "9fc73f918f70290315a3d3799beba89c4cb00630108db30ce763fa5b6a80eeb0",
+      "a803363b012c03e52bb46d72932c15173ca32e010ec2eeb79b021a9675ad8012": "20a67029748fe39d53d0bbfa7611e894cc14df31ff9f0c596a76cbc74d1541bd",
+      "b855e81a1cf03bf85b93f6194eb3aaf2ff5ec07913c190db5578fde5aba92baf": "c306c08df5fe47e7f7b7d9f2bcad6502adc13fefb9d56dacb5ad4660e1720d09",
+      "c994d7313f2e79fac452673a7aa50e207456ad171c3d312bda5514ddc92c96e5": "15eb8f61f2bb569c13085aeaf1e7f80836b463da6bccfeae21fe46be1b9f2cbe",
+      "e5d63bf5925a83901dd0f9e10250340fad0eca10356cc3998fac830b359028b1": "d094e5897ccdc4fcf55046e783a0518c71d1c5a5e27b5b7af647baed03f49ed2",
+      "f5ca3785968fd86d125631dd12f700cea1ab10c8751168740343a6acd7edff7d": "e51daad731b0da6fb9a11b70ff87520f4cbdc3d88cf92b44cd041e9cd164c1dc"
+    },
+    "events": [
+      {
+        "after": 335.7779187652216,
+        "arm": "OS",
+        "before": 389.9450078370128,
+        "blocks": {
+          "chess": -0.01714470591459117,
+          "go": -0.011720888424465366,
+          "gomoku": -0.06942391164127609,
+          "gravity_connect4": -0.04244458661042227,
+          "hex5": -0.10809117761845742,
+          "tictactoe": -0.06524178012794465
+        },
+        "key": "6e8884eb322dd6f9acfd36336c9993e1d485763b5f7ec8da93fe26f4c94d981a",
+        "kind": "observer_cost",
+        "log_gain": -0.14955573825578902,
+        "n": 6,
+        "reference": "M0",
+        "scale": 0.15,
+        "signal": -0.05234450838952616,
+        "source": "e96aa649a36a8c692a73492310dfad93e45e8fb1e107e38e726a9b0dcac62224"
+      },
+      {
+        "after": 222.76605610374835,
+        "arm": "OX",
+        "before": 367.27913508822803,
+        "blocks": {
+          "chess": -0.8412270145591725,
+          "go": -0.6907405459553468,
+          "gomoku": -0.7599693582561798,
+          "gravity_connect4": -0.5852116617817409,
+          "hex5": -0.7630992987719126,
+          "tictactoe": -0.6364614783823729
+        },
+        "key": "826fd2c890816f5848d660191ddc65954f0b07d90a7312e460f48f60f8b88fff",
+        "kind": "capture_cost",
+        "log_gain": -0.5,
+        "n": 6,
+        "reference": "OS",
+        "scale": 0.15,
+        "signal": -0.7127848929511209,
+        "source": "e96aa649a36a8c692a73492310dfad93e45e8fb1e107e38e726a9b0dcac62224"
+      },
+      {
+        "after": 605.5409223043074,
+        "arm": "LX",
+        "before": 367.27913508822803,
+        "blocks": {
+          "chess": 0.6198346632506255,
+          "go": 0.4737603916798736,
+          "gomoku": 0.533346022927014,
+          "gravity_connect4": 0.25218881995239834,
+          "hex5": 0.39099190289471025,
+          "tictactoe": 0.168898621880153
+        },
+        "key": "f5ca3785968fd86d125631dd12f700cea1ab10c8751168740343a6acd7edff7d",
+        "kind": "lazy_export_cost",
+        "log_gain": 0.5,
+        "n": 6,
+        "reference": "OX",
+        "scale": 0.15,
+        "signal": 0.40650340376412913,
+        "source": "e96aa649a36a8c692a73492310dfad93e45e8fb1e107e38e726a9b0dcac62224"
+      },
+      {
+        "after": 310.8658048033957,
+        "arm": "A",
+        "before": 319.5473278272286,
+        "blocks": {
+          "chess": -0.01171875,
+          "go": -0.041666666666666664,
+          "gomoku": 0.013346354166666668,
+          "gravity_connect4": -0.013671875,
+          "hex5": 0.0
+        },
+        "key": "a803363b012c03e52bb46d72932c15173ca32e010ec2eeb79b021a9675ad8012",
+        "kind": "equal_call_feedback",
+        "log_gain": -0.027544070512820516,
+        "n": 5,
+        "reference": "C",
+        "scale": 0.15,
+        "signal": -0.0107421875,
+        "source": "e96aa649a36a8c692a73492310dfad93e45e8fb1e107e38e726a9b0dcac62224"
+      },
+      {
+        "after": 310.2252042087693,
+        "arm": "AH",
+        "before": 319.5473278272286,
+        "blocks": {
+          "chess": -0.01171875,
+          "go": -0.041666666666666664,
+          "gomoku": 0.013346354166666668,
+          "gravity_connect4": -0.013671875,
+          "hex5": 0.0,
+          "tictactoe": -0.008463541666666666
+        },
+        "key": "b855e81a1cf03bf85b93f6194eb3aaf2ff5ec07913c190db5578fde5aba92baf",
+        "kind": "switching_feedback",
+        "log_gain": -0.02960689484126984,
+        "n": 6,
+        "reference": "CH",
+        "scale": 0.15,
+        "signal": -0.010362413194444444,
+        "source": "e96aa649a36a8c692a73492310dfad93e45e8fb1e107e38e726a9b0dcac62224"
+      },
+      {
+        "after": 94.05916784117748,
+        "arm": "J",
+        "before": 94.99248474201325,
+        "blocks": {
+          "chess": 0.00045254100489694634,
+          "go": 0.0007702800343765517,
+          "gomoku": 0.0001464105558477419,
+          "gravity_connect4": -0.013547951622356842,
+          "hex5": -0.0016901266876983181,
+          "tictactoe": -0.006866030639391852
+        },
+        "key": "250374665e82f4095202c1644d2164582286bad3dc58b64f027be896e06b422f",
+        "kind": "ordinary_states",
+        "log_gain": -0.009873751121107511,
+        "n": 6,
+        "reference": "B",
+        "scale": 0.15,
+        "signal": -0.003455812892387629,
+        "source": "a61d7fd8c8ad291960fe2957c3fb73f4e106b461a81a51f2d74ed72a0dd0469d"
+      },
+      {
+        "after": 91.912631411922,
+        "arm": "E",
+        "before": 91.77063493007797,
+        "blocks": {
+          "chess": 0.00010764211598529382,
+          "go": 1.6253659751446446e-05,
+          "gomoku": 9.000148918071886e-05,
+          "gravity_connect4": 0.0038493588576286103,
+          "hex5": 0.0028506921326638427,
+          "tictactoe": -0.0036671345719428267
+        },
+        "key": "9cc469f7039e5fe3501ca3a8f5308c554af566e06994b300621ef2e0be604134",
+        "kind": "exact_state_selection",
+        "log_gain": 0.0015461017539367071,
+        "n": 6,
+        "reference": "J",
+        "scale": 0.15,
+        "signal": 0.0005411356138778475,
+        "source": "a61d7fd8c8ad291960fe2957c3fb73f4e106b461a81a51f2d74ed72a0dd0469d"
+      },
+      {
+        "after": 156.00966478031586,
+        "arm": "X",
+        "before": 153.4326817433488,
+        "blocks": {
+          "chess": -0.002558532938070069,
+          "go": -0.006379114571899346,
+          "gomoku": 0.0004279552940852007,
+          "gravity_connect4": 0.019953483448868173,
+          "hex5": 0.0002422046281487639,
+          "tictactoe": 0.023291695771698907
+        },
+        "key": "5e4c4b818de1b057ec62133801dfcaa53be41401779bd52b048bd7c3ac0adc3c",
+        "kind": "same_state_exact_value",
+        "log_gain": 0.01665604363468173,
+        "n": 6,
+        "reference": "E",
+        "scale": 0.15,
+        "signal": 0.005829615272138605,
+        "source": "a61d7fd8c8ad291960fe2957c3fb73f4e106b461a81a51f2d74ed72a0dd0469d"
+      },
+      {
+        "after": 116.6426060086005,
+        "arm": "P",
+        "before": 117.29676646404643,
+        "blocks": {
+          "chess": -0.0010742769597956278,
+          "go": -0.0042366212454799405,
+          "gomoku": -0.0022312238298894923,
+          "gravity_connect4": -0.008609465070280395,
+          "hex5": 0.0012925166891795644,
+          "tictactoe": 0.003114655421575828
+        },
+        "key": "638ac6b764a071e5ae598bb8b286532abc49e88ee92bdd89f825814c68175b86",
+        "kind": "same_state_exact_policy",
+        "log_gain": -0.00559257856890003,
+        "n": 6,
+        "reference": "X",
+        "scale": 0.15,
+        "signal": -0.0019574024991150106,
+        "source": "a61d7fd8c8ad291960fe2957c3fb73f4e106b461a81a51f2d74ed72a0dd0469d"
+      },
+      {
+        "after": 152.52868124644036,
+        "arm": "U",
+        "before": 153.4326817433488,
+        "blocks": {
+          "chess": -0.0001255656423810613,
+          "go": -0.0011223232487984787,
+          "gomoku": -0.0002695687346782269,
+          "gravity_connect4": -0.003865388884785688,
+          "hex5": -0.00012914192769094857,
+          "tictactoe": -0.006897464501766882
+        },
+        "key": "c994d7313f2e79fac452673a7aa50e207456ad171c3d312bda5514ddc92c96e5",
+        "kind": "value_only_aux",
+        "log_gain": -0.005909263304810136,
+        "n": 6,
+        "reference": "X",
+        "scale": 0.15,
+        "signal": -0.0020682421566835477,
+        "source": "a61d7fd8c8ad291960fe2957c3fb73f4e106b461a81a51f2d74ed72a0dd0469d"
+      },
+      {
+        "after": 152.92743238923777,
+        "arm": "G",
+        "before": 153.4326817433488,
+        "blocks": {
+          "chess": 0.002106167220900843,
+          "go": 0.006898153745087579,
+          "gomoku": -0.00391322017118969,
+          "gravity_connect4": -0.006610328835532069,
+          "hex5": -0.002325081014061876,
+          "tictactoe": -0.0030823407056370334
+        },
+        "key": "9cb9ad8b337d57fabfc0b235b9902801e97930e6123dc41aa6cd8ec50d1730d5",
+        "kind": "protected_step",
+        "log_gain": -0.0032984046478248793,
+        "n": 6,
+        "reference": "U",
+        "scale": 0.15,
+        "signal": -0.0011544416267387078,
+        "source": "a61d7fd8c8ad291960fe2957c3fb73f4e106b461a81a51f2d74ed72a0dd0469d"
+      },
+      {
+        "after": 152.99273372445262,
+        "arm": "W",
+        "before": 153.4326817433488,
+        "blocks": {
+          "chess": -2.0150338199438752e-05,
+          "gomoku": -0.00199604434343352,
+          "gravity_connect4": 8.947123639755245e-05,
+          "hex5": -0.0033101249528641463,
+          "tictactoe": -0.00036255154081846615
+        },
+        "key": "e5d63bf5925a83901dd0f9e10250340fad0eca10356cc3998fac830b359028b1",
+        "kind": "class_weight",
+        "log_gain": -0.002871487148163087,
+        "n": 5,
+        "reference": "G",
+        "scale": 0.15,
+        "signal": -0.0011198799877836039,
+        "source": "a61d7fd8c8ad291960fe2957c3fb73f4e106b461a81a51f2d74ed72a0dd0469d"
+      }
+    ],
     "masses": {
-      "A": 319.5473278272286,
-      "AH": 319.5473278272286,
+      "A": 310.8658048033957,
+      "AH": 310.2252042087693,
       "B": 102.69786365408604,
       "C3LI": 242.23813821741567,
-      "E": 91.77063493007797,
-      "G": 153.4326817433488,
-      "J": 94.99248474201325,
-      "LX": 367.27913508822803,
+      "E": 91.912631411922,
+      "G": 152.92743238923777,
+      "J": 94.05916784117748,
+      "LX": 605.5409223043074,
       "M0": 279.16173659246675,
-      "OS": 389.9450078370128,
-      "OX": 367.27913508822803,
-      "P": 117.29676646404643,
+      "OS": 335.7779187652216,
+      "OX": 222.76605610374835,
+      "P": 116.6426060086005,
       "Selected": 147.80138199816017,
-      "U": 153.4326817433488,
+      "U": 152.52868124644036,
       "V": 143.05505822134774,
-      "W": 153.4326817433488,
-      "X": 153.4326817433488
+      "W": 152.99273372445262,
+      "X": 156.00966478031586
     },
     "scope": "matched lazy export, protected actual root step, exact class diagnostics, switching mutation"
   },
@@ -60594,6 +60858,39 @@
       "note": "Execute prospective model and native games, balanced exact TTT and external references",
       "prior_sha": "36e83773fa8c068872ffcb5b3e87298581f1007db10fd51c944190da868f074e",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin146_selective_learning_20261204/AUDIT146.json": "4211955a7d28e24d738d6ab32f157d5c50cb377dbebc9621f9b3b97747643c82",
+        "docs/research/quartz_origin146_selective_learning_20261204/C09.md": "0fc2cc0c7d42bf2a315eb2e4e98823fa97d9df865decc40b688e145209c93a32",
+        "docs/research/quartz_origin146_selective_learning_20261204/audit146.py": "f5404d6aa8b584c70e1497a74238c8542ed3b9770a4fc037a68c154c848add24",
+        "docs/research/quartz_origin146_selective_learning_20261204/gradient_audit146.py": "b86d27f2bded202c671d9f0bb5aaa901346a083c4e921e7a9dc784db9d78a877",
+        "docs/research/quartz_origin146_selective_learning_20261204/learning_audit146.py": "b6bfba36daed99576bbc44067ab88b4bd2c6e1e33120b8664156440826dc9414",
+        "docs/research/quartz_origin146_selective_learning_20261204/search_audit146.py": "7f2b68630729e3895a63d462aa8b328e8ca3829bf24d3a0201c2fc6d8825e748",
+        "scripts/research/quartz_mutation_harness_v16.py": "4b89cd3a03931abd08f4d93cb7ea4d0e4893b455787176d75850f6583e0251a5"
+      },
+      "masses": {
+        "A": 310.8658048033957,
+        "AH": 310.2252042087693,
+        "B": 102.69786365408604,
+        "C3LI": 242.23813821741567,
+        "E": 91.912631411922,
+        "G": 152.92743238923777,
+        "J": 94.05916784117748,
+        "LX": 605.5409223043074,
+        "M0": 279.16173659246675,
+        "OS": 335.7779187652216,
+        "OX": 222.76605610374835,
+        "P": 116.6426060086005,
+        "Selected": 147.80138199816017,
+        "U": 152.52868124644036,
+        "V": 143.05505822134774,
+        "W": 152.99273372445262,
+        "X": 156.00966478031586
+      },
+      "note": "Audit lazy receipt identity, actual protected updates and balanced labels",
+      "prior_sha": "902cbd54f1ae744ac5e362411dad9f99990f304c0a8092b6159096d7d3ac244f",
+      "stage": "C09"
     }
   ]
 }
