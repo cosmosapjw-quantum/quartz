@@ -1,0 +1,147 @@
+{
+  "cells": [
+    {
+      "cell": 0,
+      "families": 27,
+      "observed": {
+        "epistemic": 0.033950617283950615,
+        "gain": 0,
+        "logical": 7.138888888888889,
+        "paid": 3.521604938271605
+      },
+      "predicted": {
+        "epistemic": 0.03405933115835566,
+        "gain": 0.0010083128078817733,
+        "logical": 7.14645834683692,
+        "paid": 3.5313007284734823
+      },
+      "rows": 56
+    },
+    {
+      "cell": 1,
+      "families": 24,
+      "observed": {
+        "epistemic": 0.03125,
+        "gain": 0,
+        "logical": 6.908333333333333,
+        "paid": 4.249305555555556
+      },
+      "predicted": {
+        "epistemic": 0.031578997574063364,
+        "gain": 0.0011246565934065933,
+        "logical": 6.9345112330104115,
+        "paid": 4.204143120220423
+      },
+      "rows": 57
+    },
+    {
+      "cell": 2,
+      "families": 24,
+      "observed": {
+        "epistemic": 0.05694444444444444,
+        "gain": 0,
+        "logical": 6.982638888888889,
+        "paid": 3.4277777777777776
+      },
+      "predicted": {
+        "epistemic": 0.05529694629201209,
+        "gain": 0.0011246565934065933,
+        "logical": 7.003100976600155,
+        "paid": 3.4458097868870894
+      },
+      "rows": 60
+    },
+    {
+      "cell": 3,
+      "families": 16,
+      "observed": {
+        "epistemic": 0.10625,
+        "gain": 0.2125,
+        "logical": 6.814583333333333,
+        "paid": 3.065625
+      },
+      "predicted": {
+        "epistemic": 0.0983918853847582,
+        "gain": 0.19051339285714286,
+        "logical": 6.862812521755778,
+        "paid": 3.131910432910981
+      },
+      "rows": 34
+    }
+  ],
+  "families": 32,
+  "global_mean": {
+    "epistemic": 0.03552696846282373,
+    "gain": 0.014620535714285714,
+    "logical": 7.2486460291353385,
+    "paid": 3.6621938961988305
+  },
+  "information": {
+    "joint": {
+      "(0, 0)": 194,
+      "(1, 0)": 10,
+      "(1, 1)": 3
+    },
+    "mutual_information_nats": 0.041825220988655674,
+    "scope": "pooled historical association, not posterior information about game value"
+  },
+  "leave_family_out": {
+    "E": {
+      "buy_rate": 0.11358376409774436,
+      "epistemic": 0.001953125,
+      "gain": 0.00390625,
+      "logical": 0.8207912359022557,
+      "net": -0.006793658952067669,
+      "paid": 0.40186893013784464
+    },
+    "V": {
+      "buy_rate": 0.11804804981203007,
+      "epistemic": 0.004185267857142857,
+      "gain": 0.008370535714285714,
+      "logical": 0.8453448073308271,
+      "net": -0.0027423196663533826,
+      "paid": 0.4197260729949875
+    },
+    "always": {
+      "buy_rate": 1.0,
+      "epistemic": 0.03552696846282373,
+      "gain": 0.014620535714285714,
+      "logical": 7.2486460291353385,
+      "net": -0.08155560287437344,
+      "paid": 3.6621938961988305
+    },
+    "constant": {
+      "buy_rate": 0.0,
+      "epistemic": 0.0,
+      "gain": 0,
+      "logical": 0,
+      "net": 0.0,
+      "paid": 0
+    },
+    "never": {
+      "buy_rate": 0.0,
+      "epistemic": 0.0,
+      "gain": 0,
+      "logical": 0,
+      "net": 0.0,
+      "paid": 0
+    }
+  },
+  "positive": 3,
+  "price": [
+    0.015,
+    0.005,
+    0.005
+  ],
+  "rows": 207,
+  "scope": "pre-query feature at,need==1; family-level shrinkage k=2; immediate robust bound contraction not true Bayesian simple regret; historical observational replay not policy trajectory",
+  "source_hashes": {
+    "/home/cosmosapjw/quantum/research/quartz_origin133_graph_obligation_run_20261203/arena_L_W.jsonl": "390ae0a412843e0d67381354d267bbbb5f4ba81f4265cfc308e56e830c3e2bf1",
+    "/home/cosmosapjw/quantum/research/quartz_origin133_graph_obligation_run_20261203/arena_W_C.jsonl": "615e81b154923c2f2ab75b6537e6a4398665bd8ad02f104fb3b164977de246c2",
+    "/home/cosmosapjw/quantum/research/quartz_origin133_graph_obligation_run_20261203/dev_L_W.jsonl": "9335975c9f0a265686866dbd1d9db4029eabca16103bb5ce4e2c4ca646539745",
+    "/home/cosmosapjw/quantum/research/quartz_origin133_graph_obligation_run_20261203/dev_W_C.jsonl": "f2b07567da2c841658e15e9a74a6ca5aad349c64effb5fcd7df17bcdd42fa797",
+    "/home/cosmosapjw/quantum/research/quartz_origin133_graph_obligation_run_20261203/shadow_shadow.jsonl": "a6d8fed763e9aaf18949844eb48066e655eccbd08b0fc6af42158937deec4bf7",
+    "/home/cosmosapjw/quantum/research/quartz_origin134_incremental_metacontrol_run_20261203/arena134.jsonl": "08d0d522f479ea8d7de6ae7af73fc02deb9f6ecb223253c630221930614d0853",
+    "/home/cosmosapjw/quantum/research/quartz_origin134_incremental_metacontrol_run_20261203/dev134.jsonl": "33f4634a0962a3a086bcf1fe1ae7534a53403e9dbac4f93d279058546bce7c46"
+  }
+}
