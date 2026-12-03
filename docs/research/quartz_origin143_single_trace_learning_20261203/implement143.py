@@ -239,5 +239,5 @@ s=s[:i]+'''    #[test]
     }
 '''+s[i:]
 (ROOT/"src/mcts/hetero143.rs").write_text(s)
-p=ROOT/"src/main.rs";s=p.read_text();a='    if args.get(1).is_some_and(|a|a=="--hetero142"){mcts::hetero142::cli(&args[2..]);return;}'
+p=ROOT/"src/main.rs";s=subprocess.check_output(["git","show",BASE+":src/main.rs"],cwd=ROOT,text=True);a='    if args.get(1).is_some_and(|a|a=="--hetero142"){mcts::hetero142::cli(&args[2..]);return;}'
 p.write_text(rep(s,a,a+'\n    if args.get(1).is_some_and(|a|a=="--hetero143"){mcts::hetero143::cli(&args[2..]);return;}'))
