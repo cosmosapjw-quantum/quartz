@@ -51759,21 +51759,923 @@
     }
   ],
   "seq136_proposal": {
-    "credited": {},
-    "events": [],
+    "credited": {
+      "030e09fe609b3d14e25aa55ecdfd0c88ed1d036789c2870be59c5afbe384d22c": "c8e7cccb91ce417fe1952564c038d1df422d23802ad1eeb8bab0fa8945168b2c",
+      "031462a0a7c502719b4dbe41b78b5ee88c74f6b9f507d4c8e538e8504be9ef86": "26fdad56d01925b8eb31897177262c6a19a7805e9ad96474d1a8be00f3b93118",
+      "057e8602c4198d193054a2cbe879f6a48d7b6455194a562821dbbd45c2745c73": "461db0586476b42d6a2017a0c6f1feb46ebc556068e637b2b46dc5142492609b",
+      "079388e166326c6d8946883eeb22a23a2f2211c71315b6fe5cea92463ace3757": "a2104412b88094d6be89ffcaded4539f5d4c353ce5d119de27a3c467269a5d25",
+      "09a5475d031cc21d2797d25da940118e06387047bd4e5ccd91bdc40fc3ca5352": "85370010c5e0aeced11ea20855e7ba0ee81586bd0b456496f88f374ee025ddf2",
+      "0ade7f5133dc1a0d82a3118cb5a17a88275b72da8ad0deea0f400cd4181562a3": "5070d76a5d97fd552fbe42e199dd16375892c6d3e669ae18d988551ddd91916e",
+      "0c09590d79e60ad7fa882f0ca701560b5f27e2162325d78ba4d905f31317e7bc": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "141fdb7c2c6974a04c951ca71f00b1c084cecc9ed37852af54512c0fe9133360": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "15aa0c42fa06c2a6262dccd0cf3be4cf7f684efcb86e6a1ccbf250295725a335": "910007a9baa5c515eaeac09b8d39d551bcb080d9346608d54b4ec74da8541b66",
+      "191dcbdd8d90110722853f1d65c1315868e1be8d7085b593703145c72e4e2647": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "1abebad119da04e87fa79ad7176b1430a9ee9a479a05415155c89f0be0969f74": "4dfb29e2cff681c5932807597eca2cf2ed16e98ae6c7ebba9f91e56e80570eb1",
+      "1bbb7d0c4a3ef483fa1c2d3514a2f3f412e477753ac433c00662ceecbfe633bb": "2aad0cd2dfa383297f1dc51c9944ec5263ad9d08f72fb02c2754f9ca240232e4",
+      "1d468356989504de12dbfb83483e1644fde8251c16fcf1a579664b41f8fe6f59": "d192e44e00d7c4ab9d862f19b139d565ccb1d42c608cf5d6ceb378545dc8c041",
+      "1ded16693ac228205e264c80c18efddf29e0ed9bb1a4c85fb18e9ad9743f6cc5": "6f6bd30abe3a309a7a397a67bbc3e732d55b9cbf7e75eb4f71073eb6322dee1d",
+      "1f19cbf8313947336237fd8f67d7f2347316634436cdd0573b6d7ad069b47f75": "2eb1564674103dca4475bf47c51a3c0b0a24eadf0e729baa112c6cc7940aa381",
+      "1f2938c8e97f78c1b4a995317fdc22564333cbe2703b2c032d42d2ec19162ee9": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "1fb65bd6055d7b2fa3dfd1eb3f48a052a7d1ff79b112687d5a22cbf70ef3908a": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "20311454df690d7df5696b4d4fc6eea8d6445d986d88f1e9da5525af67e8ab56": "99fd97e57a8a1bbc09cfa0c788e39750ad4188de8af7333a08e7173784104cb3",
+      "23989b90c18a6518b5b5d19cfab960cfe3fc2d7b72e9d9828217aae91847b638": "40fc12997ab5b6235387a7b2a9eebdd0602975a71e317e586bc23d4ae7383b8c",
+      "2507316a2363d77dc20e6b66dc67a057f2a6f4b4a78ab28e7d0bfc30bc74934f": "4995e4471b73f2029fee4e34c8dec0b15cb93461d141a3be69fdf0b7e06ac90c",
+      "2cace4dfdaf0c2165fbb7c5f6186cc09c41e52ffeac265709e42266c25ed06a1": "24565783cd33c3c115fc6cc1d34d9d361e6b74f822497a4aa13e831f25739cdc",
+      "2ea28969de4557317862b79d24eda9cff0f47d881b91393fc33f2a61a9372b40": "bcbffeb4b04cf5d8aa5d9ae1cbfaf643722574d61ca17b12ee9ce225544869ac",
+      "309f944b691ba67ad815504b79ee7e4a937363815bf7bc8854b6057876d81873": "237906fcab9c31129519fea2c6cb0b45a2c4447637034b3af02ccfe0b9a9c4e3",
+      "326076d8fb436a3b4e9b647e49ea759146c0adfda76b04db220f1721c3f12db8": "2e40d8d546fce9653784a60d5742d7a6214fa26d9f70df8856b50aa8c48a8dca",
+      "37b6310921a3ad49f30de92274bd81ee202bda76d8a510c2f12ca340b88518a5": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "37bc577d2f611e7a1130f989efc0095d6856ed6f505b0f3e1a5a1ca0d3381270": "d8213ab66cd77c50f747ba623323bfa3188cb210a25ced672c3e46a3d3c722fb",
+      "384efe57921715e9128df4904dfec0249da67832dcc537668ce91bffa8a8db23": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "38de4b55689a61cc3f74379b777976044d9b9fd37defd9dd193340af41be04ee": "cf2751fd1eec262d9f0c73c9e231d4d825e09eed3c960a015ce7826079818742",
+      "3a6f54d4ee928bf97978cd127e2ad9539f67e4df5150af6a64e6e523efce0cf5": "13e20e9dcf23914d94e2977240609850e782970c992f32472bf11c2f5ab95e9a",
+      "3b0593390da3a34e32d65f273abd8785a86eb05d8c4b259255484d8775494a96": "892499417982c8861d9925e628b642276f134c7b8f9085de2fa157084b11d0da",
+      "3b4e73d05d1f6bfa04d89c9c10ab2f14447e73afb5b2c4b1ae203b841f908151": "cd882fa0eea1fdb833dbcad418ee07134a497559616df1aed0be1c306eb8c860",
+      "3bfacc4acdbd7d9408b183399a36d900a098be3b532b3018a73cdd3d38c62092": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "3c05bf4f68b64521227417d175fc68be44f427f4ebd381d282ed53a460a7d69e": "722c75dbc89aa73cb17ae99ef584d36027cd1fcbef43b4eb17f2fe8c01e37b6e",
+      "3d76275e5a52d529bcdb8bf2dcd400fe789f999aaa6007c63e60bd51fc11b2a0": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "3d78f4a47f366a38b9b936dde8ef8dc0e2aac2cccfbcb9ad803d49d80d185e4a": "e6cf228a4ec0f72f67b28efa07a9c2b915f9fbccaee3642762d298a419c8d997",
+      "3ddd387a5725dfc83ad2adb5b3336d7a50bf88a114befacfbb81f70303a597a7": "41c2af229448fa9781ee3502cd69687b072d4c2899865ac0f74975b7062fe586",
+      "3efcd2d4f286d44aa903d972e95609380cffa24bbd8f6f395c52a3916e040766": "16b8c43eb060df3f17aa87d2dc37cf87877dd50c304cfbf10370d059cbb1f7e8",
+      "3f42ea3ca2eba768632841a3f799a359e0e92cc9769b8126ed04d254caa68cdc": "d6d252ace957ac12b0a601f83c29f3d2942d63b01a01eb3b615541ce555172f5",
+      "40bc3b237d1970c9b27a6ea44352e3ec6a49d524f0d043cbdb99cf16c10a6a46": "8b7c971c369adb45e066d830bc647b6657951d2b6875361ecbe64ed3686bd5c9",
+      "422105d254782bd1b7a04d275abc3c283f4375f3eb0fd158f6585bdf07975a41": "2bbf14edc4901eec5774c28854a6a82f7e56f367d0aad178986af2b88e796d32",
+      "43a5dea770dc82e7eef82f09dafe3e87b20abe5d30b8e4fb4de4d44e8f563096": "9d40604d568d3c86f032b87c10624f92dc1eab35b375ad8f701b4b9a5ee5941b",
+      "463d9de3266d30099e977baaed617982567062b005f4aab6320aa43cbd8bfd73": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "4a07bb0e390b7ac8aa57c90db4b3a458d00d3a0564c3ac427eeae39d41b1f005": "fbc3f2d917940c4fb36ce047cd2a53109d97057b58395cfef05fbb0488496851",
+      "4b5035a9e8d214e6313589627a01a1e3747a9d65a2c35c565b89ce33d2e9c33b": "a2104412b88094d6be89ffcaded4539f5d4c353ce5d119de27a3c467269a5d25",
+      "4c97a11268b5db4cf921bbfb9363f7de4011e879cda98617a4899c3a1f4a3bb1": "f8af196f322c671714c0a9f262fe9873cd27c0b5ff17aa26d5388a9a534af4ad",
+      "4cccdacbf6fb617fa04f626ebd696515f0ac099637417db025724c6af8dd0ade": "a1e2d3565346d04e2197c6bdbce95d2f9dbb8ee33e3930691f14b42755bc3867",
+      "4d298137b1a9bf40bab4f9ef3b87f63a44fc95f562110db2782dc4def2bb0a92": "de7d8fa29f5ffc48af1fe2b6d5da24b38ecf204dd3f5246f36d9d06369ad776a",
+      "4e9dc60a441ca42cb0fff6935f797914baf5ef50acf34dcb4b64a782e91bef30": "2aad0cd2dfa383297f1dc51c9944ec5263ad9d08f72fb02c2754f9ca240232e4",
+      "4f938e310944f6870bfc6539f393a011915c6d728b4a0b8b0c02c808c19e7b93": "1791edb282ab8ef1c999c6676dab5950d7457d1a60f2e5eb8b8fc58b048d72ea",
+      "54a9e442ed4ee1119ba19c586fe55941eb7880abba719b56d4cd47ac2a0fd688": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "57f7fdba00d480951f59d3fdb34c36aca757b439e127a2a4b61e2ceacd4504d4": "3aacffc61775136abe16c87a5eb7d4feb1d7ab2110130ea9ce25f0a1c580b0c8",
+      "596a37a7b7264c7a650e6fac4b7bdbca10dd94a45b2d8364d765d4cf9146e21c": "363dafe6edd0d74582f2b8a4d3808fa9091f73ee58ecb60cf7c59173e5e77d73",
+      "5d79393e2bd29e79a8c53851a311dd9da192c6a8ad12aa4f186d382f178ed42c": "455486da614b102ae18eb385f8384b7cc282f6be9e5e7ae2bf45050ad497a793",
+      "5ef529d83c76fa27941d7c20ab748dd380d339f194492edf2edb06afcf891002": "60d28244edb1386f718920d4e61ddb2879cb9ae15a3aa859064b737f23d5a1d5",
+      "60d2486488be3eb17e280e72bd4696d135039f3a34969b63e293e136df456809": "4eeb5cc3eccc6ca9a6c53cf7c2967c6b8e2decba1b31a2c869b339ad5bc9d047",
+      "6325c4d7da75667bbe00c461c654f3dbf9c06d217152bd30796430677c415bdc": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "6387eb8974aeaeb9de6265d28a38e2ff5e58be4dca4c2f1b23d1a4af43a07d72": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "687b0d46940e0a00cd4b4801c3c791c4c470f36da00243c448b200e2e8bc9cf2": "2078497889015bb3608fd363c2fdb92387f1b5a168693ea62b043f4e9b426300",
+      "6c3a094550523556e3142e95a18e29ff8d303b5622b04b77b6e1d48cceb99341": "2aad0cd2dfa383297f1dc51c9944ec5263ad9d08f72fb02c2754f9ca240232e4",
+      "6c3ae289f1b984415944aad057ff4663aa3ecf7dd95ceb7aa596902deb706dc0": "0371d9591ede6dbdaeec9c2d184152e9431a3f3ce5b8a2a20cb0e0a902f9957e",
+      "6cedf46417eedff2c00bcba44b707428c89198e3a679e919cdc08bcd736e3046": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "77b5303d6c157b85a088e3e068cbbb9205638ce12b06af3bfacb2ffc94bbf30e": "9842a0f6887bc8bffc18048606fe4cb08dbba768784d0189c353b4705bd8a905",
+      "78fd7f7ed4b102da955c4c519fb9cc706dfd0bcae59bad4f603c1b7f7fc85d5f": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "7a08778d1d64590a2cc8f8f78b6e0e28fb3d3b7c429fc1eb5778c4c954f0c9fa": "455486da614b102ae18eb385f8384b7cc282f6be9e5e7ae2bf45050ad497a793",
+      "7a632d52b822ecc74034714c1478cec1ade696e86a5ed0797d1c750986ead83d": "85370010c5e0aeced11ea20855e7ba0ee81586bd0b456496f88f374ee025ddf2",
+      "7c30cb88ce883f958d7685c7d52b5162419159e13d590c95876d6ab917b0a878": "2eb1564674103dca4475bf47c51a3c0b0a24eadf0e729baa112c6cc7940aa381",
+      "7d07668ef6b418e90ada0ad8ea7452cdc266bfd493569c19d0e0628fc806772b": "8fc4a161e29cdfa6e4a0d17b2206fb0e005dc3d53266c6277cbd581e47bb8775",
+      "816841179fd91d2293a0a39b9af797121f9d22af8f4684f480203bf3f78ced9a": "5192ce6f8bda71c902c0b39519d9abd8eeb328647c1a1d1185c52ff5bf06f545",
+      "83aed9f867a2d19d7eb290496fcd879034ec3d8d28479a51ef143d49ffa2057c": "9e477443b67dee3004e024ab2fc76b5ce6517ffe8aa6337f03f087d6d90e1e29",
+      "83f78d1c9ca0fb2ff277c91dd55a7a2f3275dc0458d65c6dbcc842201231b0b8": "74aa1fb936899e197f120b98acdc818cf0046b62b9756501de48c0433edeac5c",
+      "85a57628b4d1a1611b0f4628b3cd22a0e165c7ef541d9af752629fc35567ac26": "a7270b01ffb0cbca69782657ee6e389d24b8b3f519bba38bb18163aadcdffa25",
+      "85d5087071ac48dbbd99e8de5fd2005314204835e4691ad8e3ab513d5e77d6c9": "da2623249e45e5c6e258e408aac07914f33bb51dbea579b0a5785aa8e8c8db32",
+      "862fba4de310ccf56223f82b77aee6459153bb6b59f37aa573a41342bac44705": "bcbffeb4b04cf5d8aa5d9ae1cbfaf643722574d61ca17b12ee9ce225544869ac",
+      "8632724e0f7489bd8ad98cdda97be908d770bc0d0fb723b84144a8a28f1417a2": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "89e686ec2238944652e9f991767a3d2dd30debe107ddb2bb0c0dd76fc240da9d": "9842a0f6887bc8bffc18048606fe4cb08dbba768784d0189c353b4705bd8a905",
+      "8b4bd42d105d7e78e23f4a3869a51227600ba9c051b60c05f9b751f750f62729": "bfb1295027645a257091170f30929d80a03ef300c9381e4120c0660ded2dcba0",
+      "8bd5a319dfbb57fd954d889203d83fb24a2e8689183eefa1132c816a9756aaf8": "7903b46d832516ea119c6c6b4d01f32d3adbade1e6fce3a39d895b0a4e493701",
+      "8d18b68db513fc7ab0aed07060a46fc0b520873a8c406ef5b71e83156feb9507": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "8f0a90a7c5320269800542827f6299f2b01316969a533d0a07407ec7d7e8d54b": "1b7411bd54edf6e72e9f30ce4156dafbdb51ac3aafd28cd2e28ef3cede1def18",
+      "9594bb8b8f40567c75f7d84c1347e069fc0d725d8fed801e6953f4a660f511e7": "0d2edb4e92a114d7d50da1169c27c32f0638a64aa3339f4734d46e724cf41389",
+      "978ff552b79c99977485be8f92becef936983917e18060df0bfd975dc6020126": "ddff3a89803eecb5d0938b44790e18087ac72e0272064dfb0a6ddb8138356360",
+      "9c2757c758bfb3e32d274556170dc9511b6daa17bc0733ff1371dbe892fc2871": "a154829564b5ce9fb664776a9cbfdbb1c6181b76976954e6b5a384036f78b530",
+      "9d59d1055d3e9fa62c9f4d5a28dab58427d2dd40dfc70ad33d69436180145052": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "9dde2113387d49f21d77871bd33061b96fda79f357df078a013e6b6c4067599e": "e3b349b00af765dc2decfe4548ba08bff2069e1a37d2e3359e1ac2fbb640a40d",
+      "9e95c2778ce46b142d19580a18f2dbb6a56e6a13e6078c842d2fcb810e88da93": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "a0fc730602fce26d5feb15b22548ada4a67aebb2fdc3bcf50eea42dc4900d154": "9d40604d568d3c86f032b87c10624f92dc1eab35b375ad8f701b4b9a5ee5941b",
+      "a41a17e7fb7da8050c1293915b3aa121c3de2f35a3393757ad06171ef5944b90": "363dafe6edd0d74582f2b8a4d3808fa9091f73ee58ecb60cf7c59173e5e77d73",
+      "a5049b6d2515febac34e4661f18d662800e736c09fe5e88b1288b5c6fd57356e": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "a5a763c543d79eac9b1f6b057be7b3caec8ca330e25d1a2248167615d4dff141": "80ded3b1047eef010803bb89f9bad095b395d940751748d3261f3ded90b5b293",
+      "a5c5d58c1a26f550f4554f59e51c8c6a56ddf16a0ff000f496c96b9d01047996": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "a69f5aecdb906156055d1034491800f794a28b0d3709bc0da92d164cea70c36c": "c830500a8aa9a32521e3c03d19c86014e6be83b77ad92977b970d750ef7b8b54",
+      "a7b19941f1e46d85291a56dc787074740d625ded3ad1d87bb985faba2dcd606d": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "aab61f3ff9f54ffa27d17f5437a3f4bc8546c346803611ee6e6525b55daca0ea": "1b7411bd54edf6e72e9f30ce4156dafbdb51ac3aafd28cd2e28ef3cede1def18",
+      "aab65e0a44149e2381835075123b26c222b55e6d9d1c8e4c24adf007b56bdfcf": "1a89d9ff01029ca23a3b07b0cc4d538438109f24374c26ef1e30d1601e54f1ea",
+      "ab8165484941537120120df351cfbbd6902b73e1219f699b9e181d10366cf9e8": "51a6955b0b36e17a2a8a5cfddbec565095c9e5970f8a9326913f4856653ace8e",
+      "abf932968051597b72ab875120ee09a3a9b1dea96638709f86ab47cc7a07d47f": "e6515d58cf595e1df35f0105c6c179ca1eff03fcdc20b32f7a9ae93ad6d43e21",
+      "ac89060a26783534c4762403ff84b88532f7c3be133a36b926fefcd1a55c24c0": "4de194f0b1a91c1de1a8d05240089dd760e7aa3834646171ff1bc4f1df5723b7",
+      "ad96041d6fa40a18c4df2b905dc3f87bc25af8b9cd2605628bfa3c188ea8a142": "2aad0cd2dfa383297f1dc51c9944ec5263ad9d08f72fb02c2754f9ca240232e4",
+      "adc5379f5a32a6ec7b187ed5b12ca417b2c65e8137137c00f91a172cd369bc44": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "adec081282f79d88aea58c5e3e2e10f1d295ee44a17deaf3cc8587427b697e04": "40fc12997ab5b6235387a7b2a9eebdd0602975a71e317e586bc23d4ae7383b8c",
+      "af25b2d8dab6a167128b0fdc4ae11f1190ae0b425df3607abe88c8b793646849": "237906fcab9c31129519fea2c6cb0b45a2c4447637034b3af02ccfe0b9a9c4e3",
+      "af9984c886437b6770bae15d0e16272e7e5f1068325f07bacf1d407d28504d67": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "aff62db2bfbdfda91143a14b3a4fca813a1055b1236b97326fcc476a79b12771": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "b16718568e1217555be74f4a26adc31df13cf2e9cb078f0dbb0ce0367cc46e98": "da2623249e45e5c6e258e408aac07914f33bb51dbea579b0a5785aa8e8c8db32",
+      "b50bbf5f90ed0b2a3ff25483036ab2d45e43ec9f6abecc2f7451e87c06d7b266": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "b5484ccce7e15b1842b2e32ebf31670399961c1f7df7749b3f892433e58f4a11": "c934dec13c436533014a8d0a8b77c38688c94ad86712c9becc68e4089a88d566",
+      "b68abb97520e2a6aa7989dcc310e9ab5fc775a48c5d467d16bd79dd442137ad7": "987d4380df97f73e941d0adb004c2af4a83e7fb69fc8646bc90ae209eb7e1f4b",
+      "ba7ae423563ee72615f51a14a8e672780e390f0c10fccf54ff8355b87ca062ef": "f9b43865096448856e5533879e2120f2fb140aade384198928422bb34548cb0f",
+      "c0b892f04328befda3a4191f41b374c92e42d412d2e0a7f346fb7b01937a641a": "3119ecb11e0559984a193c6926662d7a57a7a45c9eb0fec2fc2282e8b4de9a59",
+      "c503d2e693e9dd6d64e3181b11ff24369aa7e7bc33f62a07ce8a248fed3bb05b": "dc9482af2e9fe4d4ad1c4efbf9254b0cbc8bf24121372928b6e0cc6c29d5786c",
+      "c51b29d471b1cda79e071382eaef4060a28c8624a04bdd080a40a85a38ab823d": "52a129229ce56d9d63cbc69efe331cd4060b6572517c882191df84d56cf3bd48",
+      "c8127db5c2fbecaf9bc17a7b1e892636e23c40d07d25b392446155122b79218a": "c967772eebdcf0ede0ea0e2d3ef6d28ebc68ff5d2ac6f2c1683dd8976a74670e",
+      "c8d6c5303ff885efbccbd1b703320e23f17fd2ae31c7908df2b92fd7ff1f236c": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "ca7ad1ae6d6ecf8841948920ac5a9f5e3c8f3eecc0b7207ae4f398196f56ef4f": "cc4d91ab6c1ccfd4e08f576bcf51b916091e81adcff39accfcc4c5d20410c7aa",
+      "cb7fe717225826ca025716885e8d8b37577e2042cffc64fbaa33018878eec4db": "987d4380df97f73e941d0adb004c2af4a83e7fb69fc8646bc90ae209eb7e1f4b",
+      "cf12226efbf46878955a5d1cd8591bc67ca2444dbb99ec15cbbe90f1610e2f81": "738eae9af9c40b1a2b9288821958b407f24c424747860efebb4e51f6d384d60d",
+      "d281da30a5867dbb2792d2dad665a359b336e239fe8618bad2501d6069e61787": "f9b43865096448856e5533879e2120f2fb140aade384198928422bb34548cb0f",
+      "d41cc0dc30ea24db24cf0dad45c6143a521b87f7e6fb5f46a96ef83507f85b10": "18bb8fd10f8d58f55b3099009d92a4ea6c19795b726bbd2a05c3388783c36581",
+      "d48ac78ff47874b6c81204c336f489fea0b737b7dbeeb4ce9e3953bd557304e0": "838ef07595c8394a558647ce163c990a4d468ae5a064664cfdc36bf63da7bde4",
+      "d5feb7c20fa66e61a24ee14df471aedeee3f0482c232ab811c97eaa99bfbc0a8": "81db02d59310f4a65fa7d336268bb65ffa703f99c03e75ac638adaa4fd319f9e",
+      "d62bd22a666ea92e3a36eaeab002e5c0d53ec8a971de14a575800d2231c1a897": "aa2aaf78b44dad61a9224a62b568056259b8ac02da1f97e4f26f15b4bddf9536",
+      "da95a974ffb29e94303df2cb4b981e383bf4e5d6efe69eca8ae2f53152fa3157": "90f13d459938e07319bc424afd8b352fbc73184da136cfd827295fd9da2f3e78",
+      "dac42ed309e85d911808998faaffc2112e46c183c57afe1d8f463061692c77f5": "0371d9591ede6dbdaeec9c2d184152e9431a3f3ce5b8a2a20cb0e0a902f9957e",
+      "dda06144afccbce023cb8282dcbdd27d15dd09e67596d6b1ea265736530159a2": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "de7ebfa9b3e93ec02c874445c4c961d69c9d58e0b70b5a120722c4a9104ab649": "62c61a660c564bba8d8ce2f3ce6bd5ea78c8b3dbee2c7cca636b41cd2e94b691",
+      "e06468265814c1067c55cf5298d60fe8882ab94f91812dec310d4ccae4c4c43f": "e6cf228a4ec0f72f67b28efa07a9c2b915f9fbccaee3642762d298a419c8d997",
+      "e1d5574205d5644fb9712a3ed2e0081b45d8e27047cee6b7f0d69f2dbc0ec97c": "d91adbc5388adb8e284a4fdae2db6b5521fdef2f24799ba6a6f60aa733839e8a",
+      "e34b101494c868deee61c97daf1a8b245cec0044d90dca988ca0cca0c7b981cc": "def7f5301741eef5358018a9c0278c74ee808dd93a161957584839dc754cdde5",
+      "e37e43bb5108dc6a6d4647a85118be5bc5fa2e5244c6d11868dc585e070f81d8": "be8a944e57c5a3873fa863a5bdf618f1833cee083bdc8d33c4a130a71f3f6d41",
+      "e5016575de543f69088b89d10cf5be0b1097b118c14b0bc5efd7135f8b001f2a": "f4cc10793bcbf1d67a76c3ab33950a979341c1e946798bcb5a2813ebf6abcad2",
+      "e5b42b69917f6683fda8173875d2fd1771e76756cbdd6e470c4aae7f2c645f81": "bcbffeb4b04cf5d8aa5d9ae1cbfaf643722574d61ca17b12ee9ce225544869ac",
+      "e64204ce089f9d960911b66fe9ecbed5278ac38be15b8516ab2b653e1210dbf7": "8fc4a161e29cdfa6e4a0d17b2206fb0e005dc3d53266c6277cbd581e47bb8775",
+      "e66c3fcf5e03f5dc2197d1f7058824bce323c382d35d4bd5fbac3623188baece": "7fbe8459763897099b2eef0073285cd268843c3b3598790ac83b6f827627d3e5",
+      "e7a81e27100ab2a19d2aef88f002d29cc132d80ba5b075b5b3038b59347c19f5": "e6515d58cf595e1df35f0105c6c179ca1eff03fcdc20b32f7a9ae93ad6d43e21",
+      "e87fb9d6b80a7dd16275ed7d3a5343fc0b7d3892458e50a2dc58c6169aef8c70": "ca73de217b4ae0a255564866269a14d9ac63f6374248b406a4d5032122e281b7",
+      "e90cb35a414a6c471f16f6cc52902665e656f3ae49b3091100816349f53ac5ff": "90f13d459938e07319bc424afd8b352fbc73184da136cfd827295fd9da2f3e78",
+      "ef5f939f3622dc8a8338ef6a8951da2f78ebe0b51b006f30f4956f8a6fe0478f": "be8514988ab64698559626cb9a871cdc8f3d62d9ba2c8dfb6b64983f60373e80",
+      "efc6ebe9cea178a322ddc356d7eda3320f50751dea91399f2781d9630e76a049": "b691ed6cae4252f2c9c14b716158451c81a2655b5a159ebb5ca20d4cdd60cd6b",
+      "f0ae843d384753bbd881d4582783a67911ace3a491001eb14b4d9aa1cc2f10b9": "3fc756862eb63a475e31188d66d52c4906cbcf5da1645df82929641d4c7cbc60",
+      "f1ff32c8563442136d8314cae6c43f2dae114330b3dc25e8b949a020decb7842": "1080ef56e6df2ac7d284e36b8e2b45ce59aed9e40d9e24598cb90e2b602d8fef",
+      "f3363df29c908962f6077982871e6ca12222881387952e300d5d9d5d0c573bf6": "5742dba84ae56eb99f6add9280f4bc3203246c5fd718b9491aa2ffcb9f3460ce",
+      "f436c5e99d33de104655502f4c63caeb6d12f30d92d611413c3f0283f169b1f3": "c967772eebdcf0ede0ea0e2d3ef6d28ebc68ff5d2ac6f2c1683dd8976a74670e",
+      "f5af9fb3ed929595a5769bea3cd8f815ecd86a67c42173ce82b903612fbb9c61": "31d60fec43d0bf555c9cf4810f9a6a8c314447603483267ec5e52245b2969c5e",
+      "f6206787a95ac150c2faa9bc0500a5a8263bb2cb6ecdc6fc494ced4b95366f3e": "24565783cd33c3c115fc6cc1d34d9d361e6b74f822497a4aa13e831f25739cdc",
+      "f8de9790e22345fb02ef8f445101d40c56c4accc50a3d239c0a5de294dfb1918": "c67db2968f38118cb125569e88500220a63d8037e292571a0cf15c658a702677",
+      "fab8763e418123f17a487cad906e6218095fd1fc4387282e407ec7f7ae6363d0": "39e6288418fef76ef3b8024b1e7b0b63ba3d2f98ec69c6c44198fdd58558a791",
+      "fd6d162a488fda2339599210caf9d80089fee3805737f77d28857621cb3c6f4d": "4759034793800d414419897100029ebb11449ff035571f08f28139313360214b",
+      "fda31b3552428ef429314b30d259343b863f21a63dcad97ed2f48571d287dd9d": "2f51db71a7d7373491a4f8c9a12ad58d1e778b216b7f8743e48f2ec76ed1004c"
+    },
+    "events": [
+      {
+        "kind": "causal_holdout",
+        "posterior": {
+          "AK": 101.69426346302453,
+          "B": 102.69786365408604,
+          "F00": 103.64235484349867,
+          "F01": 98.41469422179756,
+          "F10": 97.47098147091052,
+          "F11": 91.84226226165866,
+          "K": 103.09489589182522,
+          "L01": 90.38607524253143,
+          "L10": 89.93995706234443,
+          "M": 101.09018519021588,
+          "R01": 94.17735008987604,
+          "R10": 91.51783528475664
+        },
+        "prior": {
+          "AK": 101.69426346302453,
+          "B": 102.69786365408604,
+          "F00": 103.64235484349867,
+          "F01": 103.56835102312128,
+          "F10": 103.56835102312128,
+          "F11": 102.69786365408604,
+          "K": 103.09489589182522,
+          "L01": 96.8439226032614,
+          "L10": 96.8439226032614,
+          "M": 103.56835102312128,
+          "R01": 103.56835102312128,
+          "R10": 103.56835102312128
+        },
+        "regime": {
+          "budgets": [
+            32,
+            64
+          ],
+          "code": "M0300",
+          "epoch": 136,
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "proof_cap": 16,
+          "rule": "free7-connect4"
+        },
+        "scope": "family block; no extra credit from repeated timings, training, or secondary contrast",
+        "source": "aae5709c0af0073634b54901aefbdb89a12b3012d5ceaee01723f922f4d8744c",
+        "vectors": {
+          "F01": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": -0.0078125
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.004062499999999969
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": -0.0037500000000000033
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.00874999999999998
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.00437499999999999
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ],
+          "F10": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": -0.005624999999999991
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": -0.0078125
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.00562499999999988
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": -0.007500000000000007
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.009374999999999994
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.007499999999999896
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.009374999999999994
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ],
+          "F11": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": -0.012500000000000011
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": -0.011874999999999997
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": -0.015625
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": -0.012500000000000011
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.00968749999999996
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": -0.01125000000000001
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.011874999999999997
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": -0.0050000000000000044
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.016249999999999987
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.013750000000000012
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.0050000000000000044
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.008750000000000008
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ],
+          "L01": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": -0.013749999999999984
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": -0.002187500000000009
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.008124999999999938
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": -0.0037500000000000033
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": -0.002187500000000009
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.013749999999999984
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.013749999999999984
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.002187500000000009
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ],
+          "L10": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": -0.013749999999999984
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.009999999999999898
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": -0.004375000000000018
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.009374999999999994
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": -0.003124999999999989
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.009062500000000029
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.009999999999999981
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.005937500000000012
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.003124999999999989
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ],
+          "M": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": 0.0
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": 0.0
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": 0.0
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": 0.0
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.0031249999999999334
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": 0.0
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": 0.0
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.00687500000000002
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.003124999999999989
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.005937500000000012
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.003124999999999989
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ],
+          "R01": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": -0.007187499999999986
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": -0.010000000000000009
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": -0.015312500000000007
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": -0.013750000000000012
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.006562500000000027
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.018750000000000044
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.013750000000000012
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ],
+          "R10": [
+            {
+              "family": "((0, 17), (21, 45))",
+              "signal": -0.007187499999999986
+            },
+            {
+              "family": "((0, 18), (20, 38))",
+              "signal": -0.012187500000000018
+            },
+            {
+              "family": "((0, 33), (28, 37))",
+              "signal": -0.015312500000000007
+            },
+            {
+              "family": "((1, 18), (29, 45))",
+              "signal": -0.013750000000000012
+            },
+            {
+              "family": "((1, 26), (20, 39))",
+              "signal": -0.008124999999999938
+            },
+            {
+              "family": "((1, 31), (28, 37))",
+              "signal": -0.02125000000000002
+            },
+            {
+              "family": "((1, 38), (4, 41))",
+              "signal": -0.020625000000000004
+            },
+            {
+              "family": "((10, 16), (29, 36))",
+              "signal": 0.0
+            },
+            {
+              "family": "((10, 30), (23, 35))",
+              "signal": -0.0025000000000000022
+            },
+            {
+              "family": "((16, 18), (24, 44))",
+              "signal": 0.0
+            },
+            {
+              "family": "((2, 27), (20, 30))",
+              "signal": -0.01749999999999996
+            },
+            {
+              "family": "((2, 37), (7, 39))",
+              "signal": -0.016875
+            },
+            {
+              "family": "((2, 4), (15, 30))",
+              "signal": 0.0
+            },
+            {
+              "family": "((3, 15), (10, 35))",
+              "signal": -0.006874999999999992
+            },
+            {
+              "family": "((3, 8), (1, 6))",
+              "signal": -0.0062500000000000056
+            },
+            {
+              "family": "((9, 22), (1, 35))",
+              "signal": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "kind": "technical",
+        "posterior": {
+          "AK": 131.15054413896348,
+          "B": 102.69786365408604,
+          "F00": 103.64235484349867,
+          "F01": 98.41469422179756,
+          "F10": 97.47098147091052,
+          "F11": 91.84226226165866,
+          "K": 126.96336704020096,
+          "L01": 90.38607524253143,
+          "L10": 89.93995706234443,
+          "M": 101.09018519021588,
+          "R01": 94.17735008987604,
+          "R10": 91.51783528475664
+        },
+        "prior": {
+          "AK": 101.69426346302453,
+          "B": 102.69786365408604,
+          "F00": 103.64235484349867,
+          "F01": 98.41469422179756,
+          "F10": 97.47098147091052,
+          "F11": 91.84226226165866,
+          "K": 103.09489589182522,
+          "L01": 90.38607524253143,
+          "L10": 89.93995706234443,
+          "M": 101.09018519021588,
+          "R01": 94.17735008987604,
+          "R10": 91.51783528475664
+        },
+        "regime": {
+          "budgets": [
+            16,
+            32,
+            64
+          ],
+          "code": "M0300",
+          "epoch": 136,
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "proof_cap": 16,
+          "rule": "free7-connect4"
+        },
+        "scope": "family block; no extra credit from repeated timings, training, or secondary contrast",
+        "source": "2cee5d7c730520b475c8a737317ae9d4cf228bbdd6b8f4841babb17f1c90d943",
+        "vectors": {
+          "AK": [
+            {
+              "family": "((1, 26), (10, 47))",
+              "signal": 0.029352654097224644
+            },
+            {
+              "family": "((1, 28), (8, 42))",
+              "signal": 0.030001503302003102
+            },
+            {
+              "family": "((1, 3), (2, 11))",
+              "signal": 0.09298278773732976
+            },
+            {
+              "family": "((1, 40), (3, 32))",
+              "signal": -0.022992872618093498
+            },
+            {
+              "family": "((2, 16), (41, 45))",
+              "signal": -0.013762933960833031
+            },
+            {
+              "family": "((9, 18), (39, 47))",
+              "signal": 0.06130317921475803
+            }
+          ],
+          "K": [
+            {
+              "family": "((1, 26), (10, 47))",
+              "signal": 0.03760606877927522
+            },
+            {
+              "family": "((1, 28), (8, 42))",
+              "signal": 0.010985297571847137
+            },
+            {
+              "family": "((1, 3), (2, 11))",
+              "signal": 0.08962207393757701
+            },
+            {
+              "family": "((1, 40), (3, 32))",
+              "signal": -0.006298433252408725
+            },
+            {
+              "family": "((2, 16), (41, 45))",
+              "signal": -0.028270348266440336
+            },
+            {
+              "family": "((9, 18), (39, 47))",
+              "signal": 0.10052396841398861
+            }
+          ]
+        }
+      },
+      {
+        "kind": "arena",
+        "posterior": {
+          "AK": 131.15054413896348,
+          "B": 102.69786365408604,
+          "F00": 103.64235484349867,
+          "F01": 98.41469422179756,
+          "F10": 97.47098147091052,
+          "F11": 91.84226226165866,
+          "K": 126.96336704020096,
+          "L01": 90.38607524253143,
+          "L10": 89.93995706234443,
+          "M": 100.61080962509867,
+          "R01": 94.17735008987604,
+          "R10": 91.51783528475664
+        },
+        "prior": {
+          "AK": 131.15054413896348,
+          "B": 102.69786365408604,
+          "F00": 103.64235484349867,
+          "F01": 98.41469422179756,
+          "F10": 97.47098147091052,
+          "F11": 91.84226226165866,
+          "K": 126.96336704020096,
+          "L01": 90.38607524253143,
+          "L10": 89.93995706234443,
+          "M": 101.09018519021588,
+          "R01": 94.17735008987604,
+          "R10": 91.51783528475664
+        },
+        "regime": {
+          "budgets": [
+            32
+          ],
+          "code": "M0300",
+          "epoch": 136,
+          "model_sha": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+          "proof_cap": 16,
+          "rule": "free7-connect4"
+        },
+        "scope": "family block; no extra credit from repeated timings, training, or secondary contrast",
+        "source": "e1a35a2db447427d5397f5805bffe7e8e68e49e998ad2d4857cdc84527b735d5",
+        "vectors": {
+          "M": [
+            {
+              "family": "((0, 18), (13, 42))",
+              "signal": 0.0
+            },
+            {
+              "family": "((1, 9), (17, 18))",
+              "signal": -0.00109375
+            },
+            {
+              "family": "((2, 29), (6, 47))",
+              "signal": -0.00125
+            },
+            {
+              "family": "((3, 17), (15, 39))",
+              "signal": 5.89225589225591e-05
+            },
+            {
+              "family": "((3, 30), (1, 32))",
+              "signal": -0.00125
+            },
+            {
+              "family": "((3, 36), (18, 25))",
+              "signal": -0.003653846153846154
+            },
+            {
+              "family": "((9, 10), (8, 40))",
+              "signal": 0.0
+            },
+            {
+              "family": "((9, 31), (17, 24))",
+              "signal": -0.00041666666666666664
+            }
+          ]
+        }
+      }
+    ],
     "masses": {
-      "AK": 101.69426346302453,
+      "AK": 131.15054413896348,
       "B": 102.69786365408604,
       "F00": 103.64235484349867,
-      "F01": 103.56835102312128,
-      "F10": 103.56835102312128,
-      "F11": 102.69786365408604,
-      "K": 103.09489589182522,
-      "L01": 96.8439226032614,
-      "L10": 96.8439226032614,
-      "M": 103.56835102312128,
-      "R01": 103.56835102312128,
-      "R10": 103.56835102312128
+      "F01": 98.41469422179756,
+      "F10": 97.47098147091052,
+      "F11": 91.84226226165866,
+      "K": 126.96336704020096,
+      "L01": 90.38607524253143,
+      "L10": 89.93995706234443,
+      "M": 100.61080962509867,
+      "R01": 94.17735008987604,
+      "R10": 91.51783528475664
     },
     "scope": "horizon causal proposal and technical cost; not posterior strength"
   },
@@ -52191,6 +53093,33 @@
       "note": "Compare generation memo cost and semantic parity",
       "prior_sha": "dcd009953851163fef7c3dd8473422ce209f56b18ab616118578fc9bae791448",
       "stage": "C08"
+    },
+    {
+      "evidence": {
+        "docs/research/quartz_origin136_causal_metacontrol_20261203/AUDIT136.json": "e976cf2911613fe72332932525477ee1e88f0263c5619e6f78508d1eeac41424",
+        "docs/research/quartz_origin136_causal_metacontrol_20261203/C09.md": "16f1b54db3acc3d90399b5766bcf5ca90de9e3643d7655d1dcaa39cc5b897ef6",
+        "docs/research/quartz_origin136_causal_metacontrol_20261203/NEXT_MUTATIONS136.json": "367f277c86bb0aaca08fe394c9f96e6fb27139d2702b6410a3adb3aa77f1c82a",
+        "docs/research/quartz_origin136_causal_metacontrol_20261203/audit136.py": "99cd813ad1f6834beaa4ab8fa04ba24d799216d8bc456f14589b9546f4c4b981",
+        "docs/research/quartz_origin136_causal_metacontrol_20261203/test_harness136.py": "bd45165c2dab3a992fc790f7114f02dc33becb325bce137e434c692beb4c15e9",
+        "scripts/research/quartz_mutation_harness_v6.py": "e10033812460184dc27c0867617b9f155534410bf2ea69595240810026f24b4e"
+      },
+      "masses": {
+        "AK": 131.15054413896348,
+        "B": 102.69786365408604,
+        "F00": 103.64235484349867,
+        "F01": 98.41469422179756,
+        "F10": 97.47098147091052,
+        "F11": 91.84226226165866,
+        "K": 126.96336704020096,
+        "L01": 90.38607524253143,
+        "L10": 89.93995706234443,
+        "M": 100.61080962509867,
+        "R01": 94.17735008987604,
+        "R10": 91.51783528475664
+      },
+      "note": "Replay all native receipts and update typed horizon proposals",
+      "prior_sha": "ca5df7017b2ab18ec91c25d619f3e0238db90c471a53dc0ef7837c272b712dda",
+      "stage": "C09"
     }
   ]
 }
