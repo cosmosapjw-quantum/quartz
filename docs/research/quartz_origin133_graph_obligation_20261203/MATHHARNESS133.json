@@ -19995,6 +19995,26 @@
         "prior_sha": "a7f7912cef061a27f063de96e2e110e12685c8e78644472f776b5a20b9ae1b1c",
         "proposal_key": "seq133_proposal",
         "stage": "R05"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/R06.md": "cceb28366ec5526f08d331e98946957dbad29c8a07da4a36acf8ed6724476140"
+        },
+        "id": "1438e8df953c66367835c2976575db1ba8f1cc41dd60e7dd9933d437d30fbf1e",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Audit scope and failure modes",
+        "prior_sha": "5b57ae7833148a03bcec6ab00feda4c78245c76fa6c23b03669a1e729b112932",
+        "proposal_key": "seq133_proposal",
+        "stage": "R06"
       }
     ],
     "version": 2
@@ -47167,7 +47187,8 @@
       "R02_evidence",
       "R03_evidence",
       "R04_evidence",
-      "R05_evidence"
+      "R05_evidence",
+      "R06_evidence"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47247,6 +47268,22 @@
       },
       {
         "evidence": "R05_evidence",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "R06_evidence",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47363,6 +47400,29 @@
       "note": "Derive pruning, reverse cone and cache equivalence",
       "prior_sha": "a7f7912cef061a27f063de96e2e110e12685c8e78644472f776b5a20b9ae1b1c",
       "stage": "R05"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Audit scope and failure modes",
+      "prior_sha": "5b57ae7833148a03bcec6ab00feda4c78245c76fa6c23b03669a1e729b112932",
+      "stage": "R06"
     }
   ]
 }
