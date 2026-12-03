@@ -17,6 +17,7 @@ pub(crate) mod hetero141;
 pub(crate) mod gate142;
 pub(crate) mod hetero142;
 pub(crate) mod hetero143;
+pub(crate) mod hetero144;
 pub mod reinvest114;
 pub mod causal115;
 pub mod adaptive116;
