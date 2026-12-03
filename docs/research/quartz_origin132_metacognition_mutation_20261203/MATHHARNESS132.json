@@ -19475,6 +19475,39 @@
         "source": "69d257cad09490c204f2d7aca15ec32b8db7fc8f719728ee0ec69d4828541de4",
         "stage": "C09",
         "updates": {}
+      },
+      {
+        "diagnostic": {
+          "next": 6,
+          "verdict": {
+            "F": "retain exploratory mechanism; B32 matched roots rows 353/409 but 787 extra arena queries; one differing history",
+            "G": "retain bounded experimental repair candidate: 10 actual rows saved with 67 extra proof queries; model no skill vs prevalence",
+            "M": "retain strongest prior validated comparator",
+            "P2": "unchanged, not retested",
+            "S": "hold performance promotion; exact D4 transport kernel verified, zero incremental arena hits or physical gain",
+            "T": "hold deployment; two-step exact fixture positive, empirical added queries without row/score gain"
+          }
+        },
+        "posterior_proposal": {
+          "F": 89.50672368110027,
+          "G": 101.6531613951257,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.49712425542386
+        },
+        "prior": {
+          "F": 89.50672368110027,
+          "G": 101.6531613951257,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.49712425542386
+        },
+        "regime": "X1_serial_wdl",
+        "role": "closeout",
+        "semantic_id": "5266fedd301340a764ebe79229fdccf9e16451a0782848f3b09321ce2882082b",
+        "source": "041eacdda1a30cae07fbcea778b626a1c6ec6461896aa7109eddb8242f53fd1d",
+        "stage": "C10",
+        "updates": {}
       }
     ],
     "stage_events": [
@@ -19840,6 +19873,25 @@
         "prior_sha": "5017aa672943ce52aa48e1288dd300973b74e6ab487c3647b7d74e7559f39086",
         "proposal_key": "seq132_proposal",
         "stage": "C09"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin132_metacognition_mutation_20261203/NEXT132.md": "8aa91b600d83c4da6d9b9e154136ebd69c7db5f4e687d267daf6316469482b5a",
+          "docs/research/quartz_origin132_metacognition_mutation_20261203/REPORT132.json": "041eacdda1a30cae07fbcea778b626a1c6ec6461896aa7109eddb8242f53fd1d",
+          "docs/research/quartz_origin132_metacognition_mutation_20261203/REPORT132.md": "5050f6155881d4687dc2531a04c6c9728bfb5588733008851b4f64739ccee907"
+        },
+        "id": "0f36eb7a625f91afb9b77151c8a6f9b8848d6801f947caef4aa5c826fb9e0af8",
+        "masses": {
+          "F": 89.50672368110027,
+          "G": 101.6531613951257,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.49712425542386
+        },
+        "note": "Close Origin132 with typed mutation harness and measured evidence",
+        "prior_sha": "034f0325881c2cfb6173ad75b9e96d4fea4f7d4e57485db40797dc0abae96734",
+        "proposal_key": "seq132_proposal",
+        "stage": "C10"
       }
     ],
     "version": 2
@@ -46239,7 +46291,8 @@
       "C06_fit_and_calibration",
       "C07_arena_typed",
       "C08_repro_transport",
-      "C09_review_harness"
+      "C09_review_harness",
+      "C10_closeout"
     ],
     "historical_bank_unchanged": true,
     "masses": {
@@ -46487,6 +46540,19 @@
       },
       {
         "evidence": "C09_review_harness",
+        "families": 0,
+        "prior": {
+          "F": 89.50672368110027,
+          "G": 101.6531613951257,
+          "M": 104.4293067003253,
+          "S": 104.4293067003253,
+          "T": 102.49712425542386
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C10_closeout",
         "families": 0,
         "prior": {
           "F": 89.50672368110027,
@@ -46956,6 +47022,40 @@
       "note": "Review native proof invariants and upgrade data-driven mutation routing",
       "prior_sha": "5017aa672943ce52aa48e1288dd300973b74e6ab487c3647b7d74e7559f39086",
       "stage": "C09"
+    },
+    {
+      "evidence_ids": [
+        "R01_scope",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract",
+        "C05_native_and_harness",
+        "C06_fit_and_calibration",
+        "C07_arena_typed",
+        "C08_repro_transport",
+        "C09_review_harness",
+        "C10_closeout"
+      ],
+      "masses": {
+        "F": 89.50672368110027,
+        "G": 101.6531613951257,
+        "M": 104.4293067003253,
+        "S": 104.4293067003253,
+        "T": 102.49712425542386
+      },
+      "note": "Close Origin132 with typed mutation harness and measured evidence",
+      "prior_sha": "034f0325881c2cfb6173ad75b9e96d4fea4f7d4e57485db40797dc0abae96734",
+      "stage": "C10"
     }
   ]
 }
