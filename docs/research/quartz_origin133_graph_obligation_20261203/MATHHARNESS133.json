@@ -20159,6 +20159,27 @@
         "prior_sha": "b39f0057ccd5e72b4a9fcd5e5a3e77ea7a3fd81af0287797cfdb99abd9143dd0",
         "proposal_key": "seq133_proposal",
         "stage": "C03"
+      },
+      {
+        "evidence": {
+          "docs/research/quartz_origin133_graph_obligation_20261203/C04.md": "637858e408e0df489899bfc1a4ab0a3a2c5206a33dc072a70cfd555320400017",
+          "docs/research/quartz_origin133_graph_obligation_20261203/coding_start133.py": "14cebfba1a6a74ea954dd323a6211153f1d08eb401147b076484022619e3042b"
+        },
+        "id": "78bfcd9337e67643ee3f42161ce362ff265535e27eb387efbb6548b28a21b676",
+        "masses": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "note": "Prepare focused red and bounded experiment execution",
+        "prior_sha": "2a1aeeee1e3d292cca982f83eb3c89fa200e526bb5231e3f53b2fc5d961bf576",
+        "proposal_key": "seq133_proposal",
+        "stage": "C04"
       }
     ],
     "version": 2
@@ -47339,7 +47360,8 @@
       "R10_evidence",
       "C01_contract",
       "C02_contract",
-      "C03_contract"
+      "C03_contract",
+      "C04_contract"
     ],
     "masses": {
       "C": 101.6531613951257,
@@ -47547,6 +47569,22 @@
       },
       {
         "evidence": "C03_contract",
+        "families": 0,
+        "prior": {
+          "C": 101.6531613951257,
+          "G": 101.6531613951257,
+          "L": 106.73581946488198,
+          "M": 104.4293067003253,
+          "P": 104.4293067003253,
+          "S": 104.4293067003253,
+          "W": 101.6531613951257,
+          "Z": 104.4293067003253
+        },
+        "rule": "clipped family-level proposal credit; not posterior best probability",
+        "signals": {}
+      },
+      {
+        "evidence": "C04_contract",
         "families": 0,
         "prior": {
           "C": 101.6531613951257,
@@ -47875,6 +47913,37 @@
       "note": "Specify native graph path and independent replay",
       "prior_sha": "b39f0057ccd5e72b4a9fcd5e5a3e77ea7a3fd81af0287797cfdb99abd9143dd0",
       "stage": "C03"
+    },
+    {
+      "evidence_ids": [
+        "R01_evidence",
+        "R02_evidence",
+        "R03_evidence",
+        "R04_evidence",
+        "R05_evidence",
+        "R06_evidence",
+        "R07_evidence",
+        "R08_evidence",
+        "R09_evidence",
+        "R10_evidence",
+        "C01_contract",
+        "C02_contract",
+        "C03_contract",
+        "C04_contract"
+      ],
+      "masses": {
+        "C": 101.6531613951257,
+        "G": 101.6531613951257,
+        "L": 106.73581946488198,
+        "M": 104.4293067003253,
+        "P": 104.4293067003253,
+        "S": 104.4293067003253,
+        "W": 101.6531613951257,
+        "Z": 104.4293067003253
+      },
+      "note": "Prepare focused red and bounded experiment execution",
+      "prior_sha": "2a1aeeee1e3d292cca982f83eb3c89fa200e526bb5231e3f53b2fc5d961bf576",
+      "stage": "C04"
     }
   ]
 }
