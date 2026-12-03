@@ -600,6 +600,18 @@ impl MctsEngine<Gomoku> {
             variant.is_empty() || variant135.is_empty(),
             "mutations cannot be composed across epochs"
         );
+        // Diagnostic direct memory effect: preserve source acquisition, suppress
+        // every subsequent purchase at the predeclared later ply.
+        let variant135 = if mode == 18
+            && std::env::var("QUARTZ_NO_BUY138_FROM_PLY")
+                .ok()
+                .and_then(|s| s.parse::<u32>().ok())
+                .is_some_and(|p| (key[0] | key[1]).count_ones() >= p)
+        {
+            "N".to_owned()
+        } else {
+            variant135
+        };
         let cpu135 = if variant135.is_empty() {
             None
         } else {

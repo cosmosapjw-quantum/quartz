@@ -300,7 +300,9 @@ fn gate137(v: &str, need: u32, pivot: bool, goal_cert: bool, any_cert: bool) -> 
             _ => true,
         }
 }
-fn direct_gate138(_need:u32,_depth:usize,_gain:i8,_base:i8)->bool{false}
+fn direct_gate138(need: u32, depth: usize, gain: i8, base: i8) -> bool {
+    need == 1 && depth == 0 && gain == base && base > 0
+}
 fn valid_model136(v: &str) -> bool {
     let b = v.as_bytes();
     b.len() == 5
@@ -325,6 +327,7 @@ pub(super) fn is136(v: &str) -> bool {
             | "U137"
             | "Q"
             | "AQ"
+            | "Z138"
     ) || valid_model136(v)
 }
 fn diagnostic136(v: &str) -> bool {
@@ -343,7 +346,7 @@ fn action136(v: &str, at: usize, need: u32) -> u8 {
         "F10" => u8::from(at == 4),
         "F01" => u8::from(at == 12),
         "F11" | "K" | "AK" | "Q" | "AQ" => 1,
-        "T137" => 3 * u8::from(at == 4 && need == 1),
+        "T137" | "Z138" => 3 * u8::from(at == 4 && need == 1),
         "U137" => 3 * u8::from(at == 4),
         "R10" => 2 * u8::from(at == 4),
         "R01" => 2 * u8::from(at == 12),
@@ -702,7 +705,7 @@ pub(super) fn purchase133(
         }
     }
     let mut feature137 = None;
-    if matches!(variant135, "T137" | "U137") {
+    if matches!(variant135, "T137" | "U137" | "Z138") {
         let base = meta132::regret(&bs);
         let any_cert = pivot
             && effects
@@ -712,9 +715,18 @@ pub(super) fn purchase133(
             && effects.iter().any(|x| {
                 x[0].as_i64() == Some(i64::from(goal)) && x[2].as_i64() == Some(i64::from(base))
             });
-        let feature = json!({"need":p.need,"depth":p.path.len()-1,"goal":goal,"pivot":pivot,"goal_cert":goal_cert,"any_cert":any_cert,
+        let direct = variant135 == "Z138" && direct_gate138(p.need, p.path.len() - 1, p.gain, base);
+        let mut feature = json!({"need":p.need,"depth":p.path.len()-1,"goal":goal,"pivot":pivot,"goal_cert":goal_cert,"any_cert":any_cert,
             "eligible":bs.iter().enumerate().filter(|(i,_)|meta132::eligible(&bs,*i)).count()});
-        if !gate137(variant135, p.need, pivot, goal_cert, any_cert) {
+        if variant135 == "Z138" {
+            feature["direct138"] = json!(direct);
+        }
+        let allowed = if variant135 == "Z138" {
+            direct || gate137("T137", p.need, pivot, goal_cert, any_cert)
+        } else {
+            gate137(variant135, p.need, pivot, goal_cert, any_cert)
+        };
+        if !allowed {
             return json!({"at":at,"mode":mode,"skipped":true,"paid":0,"logical":0,"before":bs,"after":bs,
               "planner_ns":start.elapsed().as_nanos() as u64,"planner_cpu135":cpu_delta135(plan_cpu),
               "policy135":policy135(variant135,at,Some(p.need),false,"structural_gate"),"feature137":feature,
@@ -857,10 +869,10 @@ mod tests {
     use super::*;
     #[test]
     fn proof138_direct_root_witness() {
-        assert!(direct_gate138(1,0,2,2));
-        assert!(!direct_gate138(2,0,2,2));
-        assert!(!direct_gate138(1,1,2,2));
-        assert!(!direct_gate138(1,0,1,2));
+        assert!(direct_gate138(1, 0, 2, 2));
+        assert!(!direct_gate138(2, 0, 2, 2));
+        assert!(!direct_gate138(1, 1, 2, 2));
+        assert!(!direct_gate138(1, 0, 1, 2));
     }
     #[test]
     fn proof137_conditional_witness_gate() {
