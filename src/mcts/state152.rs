@@ -6,6 +6,7 @@ use crate::games::go::GoRuleset;
 use crate::games::gomoku15::GomokuVariant;
 use super::memory152;
 use super::memory152::memory153;
+use super::memory152::memory153::memory154;
 use serde_json::{json, Value};
 use std::{collections::HashMap, io::{self, BufRead, Write}, sync::Arc,
     time::Instant};
@@ -50,6 +51,7 @@ struct Session<G:GameState> {
     state:G, lane:String, config:Value, history:Vec<G::Move>, version:u64,
     memory:memory152::Memory152<G::Move>,
     memory153:memory153::Memory153<G::Move>,
+    memory154:memory153::Memory153<G::Move>,
     describe:fn(&G)->Value, wire:fn(&G,G::Move)->String,
 }
 trait StateApi: Send {
@@ -181,9 +183,11 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         self.check_version(v)?;
         let t=Instant::now();let c=cpu_ns();
         let arm=v.get("arm").and_then(Value::as_str).unwrap_or("baseline");
+        let mode154=memory154::Mode154::parse(arm);
+        let request154=mode154.map(|m|memory154::Request154::parse(v,m)).transpose()?;
         let mode153=memory153::Mode153::parse(arm);
-        let mode=if mode153.is_none(){Some(memory152::Mode::parse(arm)?)}else{None};
-        let semantics=if let Some(new)=mode153{new.semantics()}else{match mode.unwrap(){
+        let mode=if mode153.is_none() && mode154.is_none(){Some(memory152::Mode::parse(arm)?)}else{None};
+        let semantics=if let Some(new)=mode154{new.semantics()}else if let Some(new)=mode153{new.semantics()}else{match mode.unwrap(){
             memory152::Mode::Baseline=>"baseline_PUCT152_history_exact",
             memory152::Mode::StoreOnly=>"store_only152_capture_no_retrieve",
             memory152::Mode::Stm=>"stm152_eager_structural",
@@ -214,11 +218,24 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
                 search["memory"]["promotions"]=json!(0);
                 search["memory"]["source_arena_alive_after_drop"]=json!(false);
             }
+            if let Some(req)=request154{
+                let search=&mut r["search"];
+                for(k,value)in memory154::terminal_budget(req).as_object().unwrap(){search[k]=value.clone();}
+                search["physical_budget_used"]=json!(0);search["iteration_evaluator_calls"]=json!(0);
+                search["physical_cap"]=json!(req.physical_cap);search["logical_limit"]=json!(req.logical_limit);
+                search["memory"]["historical_visits_imported"]=json!(0);search["memory"]["promotions"]=json!(0);
+                search["memory"]["memory_admit"]=json!(req.memory_admit);
+                search["memory"]["source_arena_alive_after_drop"]=json!(false);
+                if req.include_root_action_scores{
+                    search["root_action_scores"]=json!([]);
+                    add_score_metadata154(search,0,0);
+                }
+            }
             return Ok(r)
         }
         let cap=get_u64(v,"iters")?;
         if cap==0||cap>4096{return Err("iters must be1..4096 current work tokens".into())}
-        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(if mode153.is_some(){153}else{152});
+        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(if mode154.is_some(){154}else if mode153.is_some(){153}else{152});
         let model=v.get("model_path").and_then(Value::as_str).ok_or("model_path required")?;
         let mt=Instant::now();let mc=cpu_ns();
         let bytes:Arc<[u8]>=std::fs::read(model).map_err(|e|format!("model read: {e}"))?.into();
@@ -226,7 +243,14 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         let net=nn::SmallNet::from_bytes(&bytes,self.state.num_actions());
         let model_cpu=cpu_ns()-mc;let model_wall=mt.elapsed().as_nanos() as u64;
         let eval:Arc<dyn Evaluator<G>>=Arc::new(net);
-        let q=if let Some(new)=mode153{
+        let mut extra154=None;
+        let q=if let Some(req)=request154{
+            let origin:Arc<[u8]>=serde_json::to_vec(&self.config).map_err(|e|e.to_string())?.into();
+            let result=memory154::search154(&self.state,&self.history,eval,bytes.clone(),origin,
+                seed,req,&mut self.memory154,c)?;
+            extra154=Some((result.budget,result.root_action_scores));
+            result.common
+        }else if let Some(new)=mode153{
             let origin:Arc<[u8]>=serde_json::to_vec(&self.config).map_err(|e|e.to_string())?.into();
             memory153::search153(&self.state,&self.history,eval,bytes.clone(),origin,
                 seed,cap as u32,new,&mut self.memory153)?
@@ -261,13 +285,26 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
             "config":{"c_puct":2.0,"n_threads":1,"vl_mode":"off","tt_enabled":true,"history_identity":"exact_interned_typed_path",
                 "meta_flags":0,"root_forced_win":true,"historical_NN7_A1_identity":false},
             "process_cpu_ns":cpu_ns()-c,"wall_ns":t.elapsed().as_nanos() as u64,"stop_reason":"work_token_cap"});
-        if mode153.is_some(){
+        if mode153.is_some() || mode154.is_some(){
             let search=&mut r["search"];
             search["physical_budget_used"]=json!(q.evaluator_calls);
             search["physical_cap"]=search["memory"]["physical_cap"].clone();
             search["logical_limit"]=search["memory"]["logical_limit"].clone();
             search["stop_reason"]=search["memory"]["stop_reason"].clone();
             search["work_tokens_used"]=json!(q.iterations);
+        }
+        if let Some((budget,scores))=extra154{
+            let search=&mut r["search"];
+            for(k,value)in budget.as_object().unwrap(){search[k]=value.clone();}
+            if let Some(rows)=scores{
+                let visited=rows.iter().filter(|e|e.visits>0).count();
+                let count=rows.len();
+                search["root_action_scores"]=json!(rows.iter().map(|e|json!({
+                    "move_id":usize::from(e.mv),"policy_idx":self.state.move_to_idx(e.mv),
+                    "visits":e.visits,"q":e.q,"materialized":e.materialized,
+                    "q_source":if e.visits>0{"fresh_edge_w_over_n"}else{"unvisited"}})).collect::<Vec<_>>());
+                add_score_metadata154(search,count,visited);
+            }
         }
         Ok(r)
     }
@@ -294,12 +331,21 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         let mut r=self.receipt(false);r["lifecycle"]=z;Ok(r)
     }
 }
+fn add_score_metadata154(search:&mut Value,count:usize,visited:usize){
+    search["root_action_scores_perspective"]=json!("current_player_at_queried_state");
+    search["root_action_scores_precision"]=json!("f64_sum_over_integer_visits");
+    search["root_action_scores_source"]=json!("fresh_native_root_edge_statistics");
+    search["root_action_scores_unvisited_imputation"]=json!("none_native");
+    search["root_action_scores_legal_count"]=json!(count);
+    search["root_action_scores_visited_count"]=json!(visited);
+}
 fn boxed<G:GameState>(lane:&str,state:G,config:Value,v:&Value,
     describe:fn(&G)->Value,wire:fn(&G,G::Move)->String)->Result<Box<dyn StateApi>,String>
 where usize:From<G::Move>{
     let mut s=Session{state,lane:lane.into(),config,history:vec![],version:0,describe,wire,
         memory:memory152::Memory152::new(memory152::Limits::parse(&v["memory_limits"])?),
-        memory153:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?) };
+        memory153:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),
+        memory154:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?) };
     if let Some(history)=v.get("history"){
         let history=history.as_array().ok_or("history must be array")?;
         if history.len()>4096{return Err("history exceeds4096moves".into());}
@@ -479,4 +525,28 @@ mod tests {
             assert_eq!(search["policy"],json!([]));
         }
     }
+    #[test]
+    fn state154_terminal_and_budget_errors_precede_model_loading(){
+        let mut server=Server::new();
+        let opened=server.request(&json!({"cmd":"open","lane":"tictactoe","history":[0,3,1,4,2]})).unwrap();
+        let id=opened["session_id"].as_u64().unwrap();
+        for arm in ["cpu_fresh154","cpu_memory154","cpu_gate154"]{
+            let mut request=json!({"cmd":"search","session_id":id,"state_version":5,"arm":arm,
+                "iters":4,"logical_limit":8,"cpu_budget_ns":1,"model_path":"/no-such-model154", "include_root_action_scores":true});
+            if arm=="cpu_gate154"{request["memory_admit"]=json!(false);}
+            let response=server.request(&request).unwrap();let search=&response["search"];
+            assert_eq!(search["stop_reason"],"native_terminal");assert_eq!(search["model_load_policy"],"skipped_terminal");
+            assert_eq!(search["cpu_controller_applicable"],false);assert_eq!(search["root_action_scores"],json!([]));
+            for k in ["iterations","root_visits","work_tokens_used","evaluator_calls","root_evaluator_calls",
+                "iteration_evaluator_calls","physical_budget_used"]{assert_eq!(search[k],0);}
+            request["cpu_budget_ns"]=json!(0);
+            assert!(server.request(&request).unwrap_err().contains("cpu_budget_ns"));
+        }
+        let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();
+        let id=opened["session_id"].as_u64().unwrap();
+        let bad=server.request(&json!({"cmd":"search","session_id":id,"state_version":0,"arm":"cpu_fresh154",
+            "iters":0,"logical_limit":8,"cpu_budget_ns":1,"model_path":"/no-such-model154"})).unwrap_err();
+        assert!(bad.contains("iters"));assert!(!bad.contains("model read"));
+    }
+
 }

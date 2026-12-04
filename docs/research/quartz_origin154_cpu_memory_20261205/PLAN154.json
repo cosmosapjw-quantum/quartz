@@ -1,0 +1,193 @@
+{
+  "binary_sha256": "9e35dfbe26a979aa7087cfe905283b52755598d2a2be7f97e9433488dd73b0fd",
+  "calibration_sha256": "41eda049d32878a0aeebaedef5ed8ba7c4eb67e31adf6f4e5ba8c0ee10488410",
+  "contract_sha256": "736b8787d92df35a9f6b74ec35a07a5c8694a902f79a06ac029ef8ea240e29ba",
+  "cost": {
+    "arms": [
+      "F",
+      "M",
+      "G",
+      "Z"
+    ],
+    "caps": [
+      16,
+      32
+    ],
+    "cells_per_window": 1472,
+    "contexts": [
+      "repeat_root",
+      "forward_descendant",
+      "trained_epoch",
+      "repeat8"
+    ],
+    "resource_modes": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "windows": 2
+  },
+  "driver_sha256": "f73bb1bf6c04093f517c9d6c0d7f14de21cfe240de5c66c70ce4ca62d9b7be5b",
+  "families": [
+    "tictactoe",
+    "chess",
+    "go",
+    "gomoku",
+    "connect4",
+    "hex"
+  ],
+  "frozen_models": {
+    "chess": {
+      "R": "843097c271d901724bb7d835b5a61d25a2490cd8da22527429a9e32b0ff09c21",
+      "epoch_F": "fc46e78542569b321ce76390fc7ecc53992807ce4530cc9aa1678747b0245457"
+    },
+    "chess960": {
+      "R": "d7be9329fa180fd3c872dee7122946bf7479a6f33e2eb86153b17ef023f6a102",
+      "epoch_F": "76e3348cf532c1b4179c3bb4f4b5f12343295828b164b1ecd56324dab9abf1dd"
+    },
+    "go13_cn": {
+      "R": "41579b6b96c6fb65c26a59f39dfe51abfe3f4e0e0ad452ad230b5bf63ad36323",
+      "epoch_F": "b11885738fb5ae99748c2b304a3cbe5a77dcc548b98e7476fdcd092b3f84a858"
+    },
+    "go13_jp": {
+      "R": "1218546f2a4a4d438451ade4685e5fe74e74b65304ce22277eed6359d5340036",
+      "epoch_F": "50c3adda959f1816c3af15f78e0c89267d181121dc6d49efe6647511646c9976"
+    },
+    "go13_kr": {
+      "R": "0ff148752b1159f839769210306c15984a9195f5e4336479227bcff159b7e705",
+      "epoch_F": "85b3bf17fee7ad9a0e30e9728bb2196618d8dfeabc6ba9f81bb6a786b42379c9"
+    },
+    "go19_cn": {
+      "R": "7eabe853abe78dc0c9e6dfd5474f81b44137c015ff028251bd8768f0d7112839",
+      "epoch_F": "18ab5a54ef53c114e52eae4645f10a25f04269ab38964b8a093989411bee64ab"
+    },
+    "go19_jp": {
+      "R": "b84c1d5761f6b84be4da524bcc0c84b6672faccf82f51e0dc62667bfcec10a3a",
+      "epoch_F": "a590de65804a6729f3d559c049cea81bd9355979f2a2792026c6329b1ebea7ec"
+    },
+    "go19_kr": {
+      "R": "31bda359a217f6bf36c8c94842b98673f3d7f966cafc88ac2deda2da8a0a7cce",
+      "epoch_F": "52ec280c4311fcfa70e392a511d377b681307440542f8364057315ac134ef120"
+    },
+    "go5_cn": {
+      "R": "5fb25f0438c46f81fb091cc00ce5ccf230d702e7a750c7aa3c9640e5c3288561",
+      "epoch_F": "c63cb1d29331ac27056cdba6eaf87d5829c283af0417e0e69d31e510760d6c62"
+    },
+    "go9_cn": {
+      "R": "3fe62f5f08ae4f835260ac0b5d5aa217ca9c3ea98dd92f7c59df9df6d4de6cea",
+      "epoch_F": "a5f9555b8437b7c5f363fdcb777e9a472c472637d4ddf2d5bda7aa48b99d4a42"
+    },
+    "go9_jp": {
+      "R": "f6741f991b025c146da657aa3ea6e2a986ab7e5d2732ed02595f810a0d2a8388",
+      "epoch_F": "c49435f9e9153bea506c219ac96dbef5a61795110feb91fb564e9f27c4c7272a"
+    },
+    "go9_kr": {
+      "R": "33cc8d5d28d5b721fdd2c2093abcaf1aa0e4a13d7360666ee748a8b379962591",
+      "epoch_F": "dd7794d1a5d0f2a1c22f6289c893e5b42d144a69623245cf7f599e8fbd836322"
+    },
+    "gomoku15_caro": {
+      "R": "2d63ac1eea307a43b0e55f573cf8bd7c12a46e3f650ad8cbeffd710c622f8d1b",
+      "epoch_F": "614aa8483c1ae6accb3efcf73b687f514d7b29b1ab4a841ce8d0af59ec99333a"
+    },
+    "gomoku15_free": {
+      "R": "bd64440173f14e312be2c7f4936b11dde475bb3acdb4396ddcbd343d0487475c",
+      "epoch_F": "733d0e7e7bb4a647343d8791eab82ad3fa775009e093272d0ccb58d9507351df"
+    },
+    "gomoku15_omok": {
+      "R": "998d3cf26ebecfcb2d7148a4bbb4d5a4c22c5870cc221bbbbf309a5f76ee5f9e",
+      "epoch_F": "539dfec9ede92601a34249b17d8777018b5d01849484de77114546b587569265"
+    },
+    "gomoku15_renju": {
+      "R": "57c83d49fdcf6fd35c9ea1f4a9cf46a4566dbc6d639f7fd4f33dc22d6c6cc3bd",
+      "epoch_F": "2104d355f169dd36fc21c5c5823660916c562d0e474fc96d8404e5b9a14fe828"
+    },
+    "gomoku15_std": {
+      "R": "2c8d48b9336494e9363e5c7c0462992106d9a4df156f6965f2673fac8eb81cb9",
+      "epoch_F": "5e4a7be7c81a8b2cd3662767f2a5cb8fbf2f47ef42da60b22714229369a203af"
+    },
+    "gomoku7": {
+      "R": "f07fe2a4a3db70324da15100cd03e5ebca94a5c09d707e127112632d38c42fac",
+      "epoch_F": "ff5d2ac7c70d5a529549bc71b9e8511ef71c5bcc83f640dff6a0c8d6d6a74473"
+    },
+    "gomoku9": {
+      "R": "5fd3d30904da64d7f775b23434610e9fad4080101e0caba4808db028794f2b16",
+      "epoch_F": "64fa78b6e321996f9f90673c003b1a2b3c6f64e23765643a70ddc0952aea2d15"
+    },
+    "gravity_connect4": {
+      "R": "4bf23a2d92d377469177c2e6229811001f175d40f52b59a205680afc502ac64c",
+      "epoch_F": "6f25be1f0bd5fb869591e8c70cc3eef55c881c9f34593b51cd44f437eea0c785"
+    },
+    "hex5": {
+      "R": "fbe43e67d8d7bdabdcfd850d29ed9add2d317d1296d939390ce5e2d7d612d641",
+      "epoch_F": "dbc949bbdae69388b4da7d05e95028493d72109af8fe20b79aaf240d9633757b"
+    },
+    "rapfi15": {
+      "R": "0dd12afd1446948ad9d4b3723e7ef855079ac81dd825cc76243f6da80f7c060f",
+      "epoch_F": "d6313def16a4f69d4f9eeaac072a328c9bfc29f5d2cdd5488e006d2c467e9d37"
+    },
+    "tictactoe": {
+      "R": "37c75f2adf0356d449e60a6f7af3cf45c9a2f750a76a37a4719540c0789c534c",
+      "epoch_F": "64a631ab53bca0cfbd1dbb8be55b71e8cc5479e8bebc93382813f56796dff9be"
+    }
+  },
+  "frozen_models_manifest_sha256": "7c88809bd206a85a5b369cafe6b25a8d0711b86685c461db0e465ffc46fcfce0",
+  "games": {
+    "native_total": 368,
+    "nominal_cap": 16,
+    "opening_index": 0,
+    "search": 92,
+    "wall_limit_seconds": 180,
+    "weight": 276
+  },
+  "gate_driver_sha256": "e9ec1b2c9b5af35d93d8a65675a1284d27ff90d491f234ba7ed81f33e46efb0b",
+  "gate_sha256": "93f001b4e711838665a588aa2738278c80dd43a926fd8734cf3b7e13d1a32e5a",
+  "helper_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+  "lanes": [
+    "chess",
+    "chess960",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "go5_cn",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "gomoku15_caro",
+    "gomoku15_free",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_std",
+    "gomoku7",
+    "gomoku9",
+    "gravity_connect4",
+    "hex5",
+    "rapfi15",
+    "tictactoe"
+  ],
+  "panel_sha256": "bcfedb40591dff89eafb941a3bae02daf6625d368e5d908f8e5122cb53d4660a",
+  "parent": "e32108111b7ae665b57efe041fb937d45e7a0d47",
+  "schema": "origin154_frozen_plan/v1",
+  "scoring_sha256": "41076e0971e263fdf2245d67b75efb6a08df4c6c02c0f4526ee5a1eb07509236",
+  "seeds": [
+    1545101,
+    1545103
+  ],
+  "source_commit": "c4feb7b1e115a2a423a634bda5bb2704029b3129",
+  "student_labels": [
+    "F",
+    "M",
+    "G",
+    "D"
+  ],
+  "training": {
+    "fits": 184,
+    "gap_lambda": 0.25,
+    "lr": 0.08,
+    "reference_logical_cap": 128,
+    "reference_roots": 48,
+    "train_roots": 32,
+    "updates": 48
+  }
+}

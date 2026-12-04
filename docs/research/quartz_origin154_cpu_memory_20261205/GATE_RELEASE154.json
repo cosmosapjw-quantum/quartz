@@ -1,0 +1,86 @@
+{
+  "actual_fit_done": true,
+  "artifact": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/gate154/GATE154.json",
+  "dataset_sha256": "4c8de0315d014e45e67814bc0bcd0ee8b47f1cd3a5a65d441cf5a5f86e845fd0",
+  "deployment_agreement": {
+    "absolute_tolerance_normalized": 1e-05,
+    "max_abs_error_normalized": 1.7881393432617188e-07,
+    "max_tolerance_fraction": 0.013663698767036882,
+    "path": "rowwise NumPy float32 vs batched Torch float32",
+    "points": 696,
+    "relative_tolerance_normalized": 1e-05,
+    "sign_disagreements": 0,
+    "status": "pass_scoped"
+  },
+  "files": {
+    "GATE154.json": "93f001b4e711838665a588aa2738278c80dd43a926fd8734cf3b7e13d1a32e5a",
+    "GATE_DATASET154.json": "4c8de0315d014e45e67814bc0bcd0ee8b47f1cd3a5a65d441cf5a5f86e845fd0",
+    "GATE_FIT154.json": "b9f4ddf5d19abfd7577fa872ff033911e5377155beeed628776d715982d5458d",
+    "GATE_INITIAL154.json": "269e0e4a19cb103f932ee4e06dfd189f3c5f414c4f9bb5b9072c991fb4a02b0d",
+    "GATE_SOURCES154.json": "6a9306934e485842837697631122d16355d7206b10c9fa7f1c4a05b0904139ec",
+    "source_documents/PLAN153.json": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+    "source_documents/REPRO_PAIRS153.json": "938a343f65f974ec17db0595dbc880b9308aa3895aee3f05bf239701ed839ee2",
+    "source_documents/REPRO_PLAN153.json": "24eacc985de04980328a820b3c35482fc20834a7ec3d8c7c1cf94d9684f2236b",
+    "source_documents/REPRO_RESULTS153.json": "719fd515f2335d5aab064f44be3f94689334ae594c5557f5fca711dd6e22b302"
+  },
+  "fit_receipt": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/gate154/GATE_FIT154.json",
+  "fit_sha256": "b9f4ddf5d19abfd7577fa872ff033911e5377155beeed628776d715982d5458d",
+  "frozen_contract": {
+    "EXECUTION_CONTRACT154.json": "736b8787d92df35a9f6b74ec35a07a5c8694a902f79a06ac029ef8ea240e29ba",
+    "NUMERICS154.md": "41076e0971e263fdf2245d67b75efb6a08df4c6c02c0f4526ee5a1eb07509236",
+    "R05.md": "7ac3f423e8caa584119cdc5bbdd6d6f31ec35c105a3713a3ebd9fc6b174e718d"
+  },
+  "gate_code_sha256": "e9ec1b2c9b5af35d93d8a65675a1284d27ff90d491f234ba7ed81f33e46efb0b",
+  "gate_sha256": "93f001b4e711838665a588aa2738278c80dd43a926fd8734cf3b7e13d1a32e5a",
+  "manifest_sha256": "9b632a3397f8b6462b6e5fa789895183c4a6758cb52b21baabe5097f40932dac",
+  "parameters_changed": 81,
+  "schema": "origin154_gate_manifest/v1",
+  "source_counts": {
+    "raw_receipts": 1656,
+    "semantic_cells": 276,
+    "train": 184,
+    "validation": 92,
+    "window_pairs": 828
+  },
+  "source_projection_scope": "Lossless for learning input extraction; not a copy of complete native query traces.",
+  "sources_sha256": "6a9306934e485842837697631122d16355d7206b10c9fa7f1c4a05b0904139ec",
+  "status": "completed",
+  "summary": {
+    "train": {
+      "caps": [
+        16,
+        32
+      ],
+      "equal_family_mae_cpu_ns": 919147.7737302493,
+      "equal_family_mse_normalized": 0.9740573064648925,
+      "family_counts": {
+        "chess": 16,
+        "connect4": 8,
+        "go": 80,
+        "gomoku": 64,
+        "hex": 8,
+        "tictactoe": 8
+      },
+      "n": 184,
+      "positive_predictions": 108
+    },
+    "validation": {
+      "caps": [
+        64
+      ],
+      "equal_family_mae_cpu_ns": 887914.9789253855,
+      "equal_family_mse_normalized": 0.4070696716908954,
+      "family_counts": {
+        "chess": 8,
+        "connect4": 4,
+        "go": 40,
+        "gomoku": 32,
+        "hex": 4,
+        "tictactoe": 4
+      },
+      "n": 92,
+      "positive_predictions": 28
+    }
+  },
+  "updates": 512
+}

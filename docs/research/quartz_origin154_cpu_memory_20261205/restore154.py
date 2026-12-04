@@ -2,7 +2,7 @@
 
 This is a scoped code/data restore, not a complete OS or virtual-environment
 image. The copied native executable gets a terminal/no-model query and one
-nonterminal physical153 B=4 query using a copied, SHA-bound fitted model.
+nonterminal CPU154 and gate-lifecycle probes using a copied, SHA-bound fitted model.
 """
 import argparse
 import json
@@ -121,8 +121,8 @@ def historical_cas_union(backup):
 
 def restore_assets(restored_run, restored_docs, manifest, mirror):
     """Materialize only inside a fresh mirror; original symlinks stay metadata."""
-    asset_path = restored_run / 'external_assets/ASSET_BACKUP153.json'
-    assert sha(asset_path) == sha(restored_docs / 'ASSET_BACKUP153.json')
+    asset_path = restored_run / 'external_assets/ASSET_BACKUP154.json'
+    assert sha(asset_path) == sha(restored_docs / 'ASSET_BACKUP154.json')
     assets = read(asset_path)
     rows = []
     symlinks = []
@@ -152,135 +152,102 @@ def restore_assets(restored_run, restored_docs, manifest, mirror):
                                  restored_type='regular_file_from_verified_referent_bytes',
                                  symlink_created=False))
     assert len(rows) == assets['totals']['source_paths']
-    for name, row in assets['required_asset_coverage'].items():
+    for name, row in assets['required_named_inputs'].items():
         recorded = assets['source_to_snapshot'][row['source_path']]
         assert recorded['sha256'] == row['sha256'] and row['verified'] is True, name
     return dict(manifest_sha256=sha(asset_path), source_paths_materialized=len(rows),
                 unique_byte_objects=assets['totals']['unique_objects'],
-                required_named_inputs=len(assets['required_asset_coverage']),
-                registry_entries=len(assets['frozen_registry']), rows=rows,
+                required_named_inputs=len(assets['required_named_inputs']),
+                registry_entries=assets['totals']['frozen_registry_entries'], rows=rows,
                 symlink_provenance=symlinks, symlinks_created=0,
-                relocation_scope='Isolated source-path mirror; external drivers are not pointed at it or rerun. Absolute original symlink targets are never followed or recreated.',
+                relocation_scope='Isolated source-path mirror plus copied runtime files; original symlink targets are never followed or recreated. Actual external probes are reported separately.',
                 environment_scope='Ordinary OS shared libraries and whole Python environments remain explicit external requirements.')
 
 
 def native_restore_probe(binary, restored_repo, restored_run, expected_sha, model_sha):
-    """Probe copied executable and fitted bytes; no campaign game is played."""
-    assert binary.is_file() and not binary.is_symlink() and sha(binary) == expected_sha
-    assert binary.stat().st_mode & 0o111 and os.access(binary, os.X_OK)
-    missing_model = restored_run / '__restore_terminal_probe_missing_model__.bin'
-    assert not missing_model.exists()
-    model = restored_run / 'learning153/models/tictactoe/1535101/R.bin'
-    assert model.is_file() and not model.is_symlink() and sha(model) == model_sha
-    raw_model = model.read_bytes()
-    assert raw_model[:8] == b'QZ139MLP'
-    fnv = 0xcbf29ce484222325
-    for byte in raw_model:
-        fnv = ((fnv ^ byte) * 0x100000001b3) & 0xffffffffffffffff
-    model_fnv = format(fnv, '016x')
-    process = subprocess.Popen([str(binary), '--state152'], cwd=restored_repo,
-                               env=isolated_environment(), bufsize=0,
-                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    transcript = []
-    deadline = time.monotonic() + 30
-    buffer = b''
-
+    """Run copied154 binary/model only; actual bounded queries, no campaign games."""
+    assert binary.is_file() and not binary.is_symlink() and sha(binary)==expected_sha
+    assert os.access(binary,os.X_OK)
+    model=restored_run/'learning154/models/tictactoe/1545101/D.bin'
+    assert model.is_file() and not model.is_symlink() and sha(model)==model_sha
+    raw=model.read_bytes();assert raw[:8]==b'QZ139MLP'
+    fnv=0xcbf29ce484222325
+    for byte in raw:fnv=((fnv^byte)*0x100000001b3)&0xffffffffffffffff
+    model_fnv=format(fnv,'016x')
+    missing=restored_run/'__absent_terminal_model__.bin';assert not missing.exists()
+    process=subprocess.Popen([str(binary),'--state152'],cwd=restored_repo,env=isolated_environment(),bufsize=0,
+        stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    transcript=[];deadline=time.monotonic()+30;buffer=b'';searches=[]
     def request(payload):
         nonlocal buffer
-        process.stdin.write((json.dumps(payload, separators=(',', ':')) + '\n').encode())
-        process.stdin.flush()
+        process.stdin.write((json.dumps(payload,separators=(',',':'))+'\n').encode());process.stdin.flush()
         while b'\n' not in buffer:
-            remaining = deadline - time.monotonic()
-            if remaining <= 0 or not select.select([process.stdout], [], [], remaining)[0]:
-                raise TimeoutError('restored native probe deadline')
-            chunk = os.read(process.stdout.fileno(), 65536)
-            if not chunk:
-                raise RuntimeError('restored native terminated before replying')
-            buffer += chunk
-            if len(buffer) > 2 * 1024 * 1024:
-                raise RuntimeError('restored native probe reply exceeded bounded size')
-        line, buffer = buffer.split(b'\n', 1)
-        result = json.loads(line)
-        transcript.append(dict(request=payload, response=result))
-        assert result.get('ok') is True, result
+            remaining=deadline-time.monotonic()
+            if remaining<=0 or not select.select([process.stdout],[],[],remaining)[0]:raise TimeoutError('restored native deadline')
+            chunk=os.read(process.stdout.fileno(),65536)
+            if not chunk:raise RuntimeError('restored native ended before response')
+            buffer+=chunk
+            if len(buffer)>2*1024*1024:raise RuntimeError('bounded restore reply exceeded size')
+        line,buffer=buffer.split(b'\n',1);result=json.loads(line)
+        transcript.append({'request':payload,'response':result});assert result.get('ok')is True,result
         return result
-
+    def search(state,arm,cap=64,logical=4,budget=10**12,admit=None,model_path=model):
+        payload=dict(cmd='search',session_id=state['session_id'],state_version=state['state_version'],arm=arm,
+            iters=cap,logical_limit=logical,cpu_budget_ns=budget,seed=1549903,
+            include_root_action_scores=True,model_path=str(model_path))
+        if admit is not None:payload['memory_admit']=admit
+        result=request(payload)
+        for k in ('config','history','current_player','terminal','legal','state_version'):assert result[k]==state[k],k
+        r=result['search'];searches.append(r)
+        assert r['physical_cap']==cap and r['logical_limit']==logical and r['cpu_budget_ns']==budget
+        assert r['root_visits']==r['iterations']==r['work_tokens_used']<=logical
+        assert r['physical_budget_used']==r['evaluator_calls']==r['root_evaluator_calls']+r['iteration_evaluator_calls']<=cap
+        assert r['revalidation_forwards']==0
+        for k in ('initial_live_visits','initial_live_w','initial_live_m2','historical_visits_imported','stale_evaluator_hits'):assert r['memory'][k]==0,k
+        if not state['terminal']:
+            assert r['model_digest']==model_fnv and r['model_bytes']==len(raw) and r['n_actions']==9
+            assert r['cpu_threshold_overrun_ns']==max(0,r['cpu_used_at_stop_ns']-budget)
+            assert r['chosen']in state['legal']
+            assert [(q['move_id'],q['policy_idx'])for q in r['root_action_scores']]==[(q['move_id'],q['policy_idx'])for q in state['legal']]
+            for q in r['root_action_scores']:
+                if q['visits']:assert q['q']is not None and math.isfinite(q['q'])
+                else:assert q['q']is None
+        return r
     try:
-        opened = request(dict(cmd='open', lane='tictactoe', history=[0, 3, 1, 4, 2], include_features=False))
-        assert opened['terminal'] is True and opened['history'] == [0, 3, 1, 4, 2]
-        searched = request(dict(cmd='search', session_id=opened['session_id'],
-                                state_version=opened['state_version'], arm='reinvest153',
-                                iters=16, seed=1539901, model_path=str(missing_model)))
-        assert searched['terminal'] is True and searched['history_digest'] == opened['history_digest']
-        sr = searched['search']
-        assert sr['arm'] == 'reinvest153' and sr['arm_semantics'] == 'reinvest153_demand_reconstruction_physical'
-        assert sr['stop_reason'] == 'native_terminal' and sr['model_load_policy'] == 'skipped_terminal'
-        assert sr['chosen'] is None and sr['policy'] == []
-        assert sr['requested_iters'] == sr['physical_cap'] == 16 and sr['logical_limit'] == 32
-        for key in ('iterations', 'root_visits', 'root_visits_delta', 'work_tokens_used',
-                    'evaluator_calls', 'root_evaluator_calls', 'iteration_evaluator_calls',
-                    'physical_budget_used', 'revalidation_forwards'):
-            assert type(sr[key]) is int and sr[key] == 0, key
-        for key in ('initial_live_visits', 'initial_live_w', 'initial_live_m2',
-                    'historical_visits_imported', 'stale_evaluator_hits'):
-            assert sr['memory'][key] == 0, key
-        request(dict(cmd='close', session_id=opened['session_id']))
-        fresh = request(dict(cmd='open', lane='tictactoe', history=[], include_features=False))
-        assert fresh['terminal'] is False and fresh['history'] == []
-        result = request(dict(cmd='search', session_id=fresh['session_id'], state_version=fresh['state_version'],
-                              arm='physical153', iters=4, seed=1539902, model_path=str(model)))
-        for key in ('config', 'history', 'history_digest', 'current_player', 'legal', 'terminal', 'state_version'):
-            assert result[key] == fresh[key], ('restored search changed state', key)
-        physical = result['search']
-        assert physical['arm'] == 'physical153' and physical['arm_semantics'] == 'physical153_root_inclusive_cap'
-        assert physical['requested_iters'] == physical['physical_cap'] == 4 and physical['logical_limit'] == 8
-        assert physical['model_path'] == str(model) and physical['model_bytes'] == len(raw_model)
-        assert physical['model_digest'] == model_fnv
-        assert physical['model_digest_kind'] == 'fnv1a64_noncryptographic_bytes_index'
-        assert sha(model) == model_sha, 'copied model changed during runtime probe'
-        for key in ('iterations', 'evaluator_calls', 'root_evaluator_calls', 'iteration_evaluator_calls',
-                    'physical_budget_used', 'root_visits', 'root_visits_delta', 'work_tokens_used'):
-            assert type(physical[key]) is int and physical[key] >= 0, key
-        calls = physical['evaluator_calls']
-        iterations = physical['iterations']
-        assert physical['physical_budget_used'] == calls and 1 <= calls <= 4
-        assert physical['root_evaluator_calls'] == 1
-        assert physical['root_evaluator_calls'] + physical['iteration_evaluator_calls'] == calls
-        assert iterations == physical['root_visits'] == physical['root_visits_delta'] == physical['work_tokens_used']
-        assert 0 < iterations <= 8 and physical['revalidation_forwards'] == 0
-        expected_stop = 'physical_evaluator_cap' if calls == 4 else 'logical_safety_cap'
-        assert physical['stop_reason'] == expected_stop and (calls == 4 or iterations == 8)
-        for key in ('initial_live_visits', 'initial_live_w', 'initial_live_m2',
-                    'historical_visits_imported', 'stale_evaluator_hits'):
-            assert physical['memory'][key] == 0, key
-        assert physical['chosen'] in fresh['legal']
-        assert physical['n_actions'] == fresh['n_actions'] == int.from_bytes(raw_model[16:20], 'little')
-        policy = physical['policy']
-        assert policy and sum(row['visits'] for row in policy) == iterations
-        assert all(type(row['visits']) is int and row['visits'] >= 0 and
-                   math.isfinite(row['prob']) and row['prob'] >= 0 for row in policy)
-        assert abs(sum(row['prob'] for row in policy) - 1) <= 2e-5
-        request(dict(cmd='close', session_id=fresh['session_id']))
-        process.stdin.close()
-        process.wait(timeout=10)
-        stderr = process.stderr.read().decode(errors='replace')
-        assert process.returncode == 0, stderr
+        terminal=request(dict(cmd='open',lane='tictactoe',history=[0,3,1,4,2],include_features=False))
+        assert terminal['terminal']is True
+        sr=search(terminal,'cpu_gate154',cap=4,logical=4,budget=1,admit=False,model_path=missing)
+        assert sr['stop_reason']=='native_terminal'and sr['model_load_policy']=='skipped_terminal'
+        assert sr['iterations']==sr['evaluator_calls']==0 and sr['chosen']is None and not sr['policy']and not sr['root_action_scores']
+        request(dict(cmd='close',session_id=terminal['session_id']))
+        state=request(dict(cmd='open',lane='tictactoe',history=[],include_features=False))
+        physical=search(state,'cpu_fresh154',cap=4,logical=8)
+        assert physical['stop_reason']=='physical_safety_cap'and physical['evaluator_calls']==4 and physical['iterations']==3
+        warm=search(state,'cpu_memory154')
+        off=search(state,'cpu_gate154',admit=False)
+        on=search(state,'cpu_gate154',admit=True)
+        assert warm['iterations']==off['iterations']==on['iterations']==4
+        assert warm['policy']==off['policy']==on['policy']and warm['chosen']==off['chosen']==on['chosen']
+        assert warm['root_value']==off['root_value']==on['root_value']
+        assert off['memory_admit']is False and on['memory_admit']is True
+        assert on['evaluator_calls']<off['evaluator_calls']
+        tiny=search(state,'cpu_fresh154',budget=1)
+        assert tiny['iterations']==0 and tiny['root_evaluator_calls']==1 and tiny['stop_reason']=='cpu_budget_root_minimum'
+        request(dict(cmd='close',session_id=state['session_id']))
+        process.stdin.close();process.wait(timeout=10);stderr=process.stderr.read().decode(errors='replace')
+        assert process.returncode==0,stderr
+        assert sha(model)==model_sha
     finally:
-        if process.poll() is None:
-            process.kill()
-            process.wait(timeout=10)
-        for pipe in (process.stdin, process.stdout, process.stderr):
-            if pipe is not None:
-                pipe.close()
-    return dict(status='PASS_TERMINAL_AND_PHYSICAL4', binary_sha256=expected_sha,
-                executable_mode=oct(stat.S_IMODE(binary.stat().st_mode)), returncode=process.returncode,
-                protocol='--state152', transcript=transcript, stderr=stderr,
-                model_artifact_sha256=model_sha, model_relative_path=str(model.relative_to(restored_run)),
-                mechanical_search_requests=2, nonterminal_search_requests=1,
-                completed_search_iterations=iterations, physical_evaluator_calls=calls,
-                terminal_model_path_deliberately_absent=True, terminal_evaluator_calls=0,
-                new_games=0, scientific_campaign_rows_created=0,
-                scope='Copied native executable and SHA-bound copied fitted model; terminal shortcut plus one physical153 B=4 restore smoke. No live repository/models or external engines used; OS shared libraries are ambient.')
+        if process.poll()is None:process.kill();process.wait(timeout=10)
+        for pipe in (process.stdin,process.stdout,process.stderr):
+            if pipe is not None:pipe.close()
+    return {'status':'implementation_verified','binary_sha256':expected_sha,'model_sha256':model_sha,
+        'model_relative_path':str(model.relative_to(restored_run)),'returncode':process.returncode,
+        'protocol':'--state152','mechanical_search_requests':len(searches),'nonterminal_search_requests':len(searches)-1,
+        'completed_iterations':sum(r['iterations']for r in searches),'physical_evaluator_calls':sum(r['evaluator_calls']for r in searches),
+        'terminal_missing_model_verified':True,'gate_off_then_recall_verified':True,'tiny_CPU_root_minimum_verified':True,
+        'transcript':transcript,'stderr':stderr,'new_games':0,'scientific_campaign_rows_created':0,
+        'scope':'Copied154 binary and copied actual154 D student; no live repo/model; ambient OS libraries and compatible host CPU ISA.'}
 
 
 def restore(stage, backup_dir=None, scratch_dir=None):
@@ -359,11 +326,11 @@ def restore(stage, backup_dir=None, scratch_dir=None):
             if q.suffix in ('.pt', '.pth', '.bin') and ('model' in rel.lower() or 'checkpoint' in rel.lower()):
                 models += 1
         assets = restore_assets(data, restored_docs, m, tmp / 'asset_mirror')
-        binary = data / 'mcts_demo153'
-        release = read(restored_docs / 'RELEASE153.json')
-        assert release['binary_sha256'] == m['data']['mcts_demo153']
-        probe = native_restore_probe(binary, root, data, m['data']['mcts_demo153'],
-                                     m['data']['learning153/models/tictactoe/1535101/R.bin'])
+        binary = data / 'mcts_demo154'
+        release = read(restored_docs / 'RELEASE154.json')
+        assert release['binary_sha256'] == m['data']['mcts_demo154']
+        probe = native_restore_probe(binary, root, data, m['data']['mcts_demo154'],
+                                     m['data']['learning154/models/tictactoe/1545101/D.bin'])
         out = dict(status='implementation_verified', stage=stage, head=m['head'], tree=tree,
                    bundle=bundle.name, bundle_sha256=m['bundle_sha'], manifest_sha256=sha(mpath),
                    publication=publication, backup_directory_used=str(backup), required_base=BASE,
@@ -385,7 +352,7 @@ def restore(stage, backup_dir=None, scratch_dir=None):
                           'every CAS digest', 'every materialized RUN data path/size/mode',
                           'asset mirror byte/mode mapping with no created symlinks',
                           'copied native executable terminal protocol with zero evaluator calls',
-                          'copied native executable and fitted model physical153 B=4 query', 'harness identity'],
+                          'copied native154 physical safety, gate bypass/recall and tiny CPU probes', 'harness identity'],
                    not_verified=['Dropbox cloud synchronization', 'complete OS or virtual-environment restoration',
                                  'external engine/policy execution from relocated asset mirror',
                                  'new independent rerun of restored training jobs'])

@@ -1,0 +1,449 @@
+//! Origin154: process-CPU stopping over the exact153 demand-memory path.
+//! A clock threshold is not a hard bound on nonpreemptible work or cleanup.
+use super::*;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Mode154 { Fresh, Memory, Gate }
+impl Mode154 {
+    pub(crate) fn parse(s: &str) -> Option<Self> {
+        match s { "cpu_fresh154" => Some(Self::Fresh),
+            "cpu_memory154" => Some(Self::Memory), "cpu_gate154" => Some(Self::Gate), _ => None }
+    }
+    pub(crate) fn semantics(self) -> &'static str {
+        match self { Self::Fresh => "cpu154_fresh_exact_history", Self::Memory => "cpu154_exact_demand_memory",
+            Self::Gate => "cpu154_paid_client_gate_exact_demand_memory" }
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Request154 {
+    pub physical_cap: u32,
+    pub logical_limit: u32,
+    pub cpu_budget_ns: u64,
+    pub memory_admit: bool,
+    pub include_root_action_scores: bool,
+}
+impl Request154 {
+    pub(crate) fn parse(v: &Value, mode: Mode154) -> Result<Self, String> {
+        let field = |k: &str| v.get(k).and_then(Value::as_u64)
+            .ok_or_else(|| format!("{k} must be an unsigned integer154"));
+        let physical = field("iters")?;
+        let logical = field("logical_limit")?;
+        let cpu = field("cpu_budget_ns")?;
+        if !(1..=4096).contains(&physical) { return Err("iters must be1..4096 physical safety cap154".into()); }
+        if !(1..=8192).contains(&logical) { return Err("logical_limit must be1..8192 for154".into()); }
+        if cpu == 0 { return Err("cpu_budget_ns must be positive154".into()); }
+        let supplied = v.get("memory_admit").map(|x| x.as_bool().ok_or("memory_admit must be bool154")).transpose()?;
+        let admit = match mode { Mode154::Gate => supplied.ok_or("memory_admit bool required for cpu_gate154")?,
+            Mode154::Fresh => false, Mode154::Memory => true };
+        if supplied.is_some_and(|b| b != admit) { return Err("memory_admit contradicts154 arm".into()); }
+        let scores = v.get("include_root_action_scores").map(|x| x.as_bool().ok_or("include_root_action_scores must be bool154")).transpose()?.unwrap_or(false);
+        Ok(Self { physical_cap: physical as u32, logical_limit: logical as u32, cpu_budget_ns: cpu,
+            memory_admit: admit, include_root_action_scores: scores })
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+struct Poll154 {
+    initial_cpu: Option<u64>, previous_cpu: Option<u64>, stop_cpu: Option<u64>,
+    final_quantum: u64, max_quantum: u64, last_visits: u32,
+    cpu_met: bool, physical_met: bool, logical_met: bool,
+}
+struct Budget154 {
+    start: u64, request: Request154, calls: Arc<AtomicU64>, poll: Mutex<Poll154>,
+}
+impl Budget154 {
+    fn new(start: u64, request: Request154, calls: Arc<AtomicU64>) -> Self {
+        Self { start, request, calls, poll: Mutex::new(Poll154::default()) }
+    }
+    fn poll_at(&self, visits: u32, now: u64) -> bool {
+        assert!(now >= self.start, "nonmonotone CPU clock154");
+        let elapsed = now - self.start;
+        let mut p = self.poll.lock();
+        if let Some(previous) = p.previous_cpu {
+            assert!(now >= previous, "nonmonotone CPU poll154");
+            // Every real poll after the initial one follows exactly one completed
+            // serial simulation. Controlled tests also exercise zero-cost work.
+            p.final_quantum = now - previous;
+            p.max_quantum = p.max_quantum.max(p.final_quantum);
+        } else { p.initial_cpu = Some(elapsed); }
+        p.previous_cpu = Some(now);
+        p.last_visits = visits;
+        p.cpu_met = elapsed >= self.request.cpu_budget_ns;
+        p.physical_met = self.calls.load(Ordering::Relaxed) >= u64::from(self.request.physical_cap);
+        p.logical_met = visits >= self.request.logical_limit;
+        let stop = p.cpu_met || p.physical_met || p.logical_met;
+        if stop { p.stop_cpu = Some(now); }
+        stop
+    }
+    fn reason(&self) -> &'static str {
+        let p = self.poll.lock();
+        if p.cpu_met {
+            if p.last_visits == 0 { "cpu_budget_root_minimum" } else { "cpu_budget_exhausted" }
+        } else if p.physical_met { "physical_safety_cap" } else { "logical_safety_cap" }
+    }
+    fn receipt(&self, tail_end: u64, retirement: u64, tree_drop: u64) -> Value {
+        let p = self.poll.lock();
+        let stop = p.stop_cpu.expect("missing stopping poll154");
+        json!({"cpu_budget_ns":self.request.cpu_budget_ns,
+            "cpu_clock":"CLOCK_PROCESS_CPUTIME_ID",
+            "cpu_budget_scope":"state152_search_entry_before_model_read_through_stopping_poll",
+            "cpu_used_at_stop_ns":stop-self.start,
+            "initialization_cpu_ns":p.initial_cpu.unwrap(),
+            "max_completed_quantum_cpu_ns":p.max_quantum,
+            "final_completed_quantum_cpu_ns":p.final_quantum,
+            "cpu_threshold_overrun_ns":(stop-self.start).saturating_sub(self.request.cpu_budget_ns),
+            "cpu_exhausted_before_simulation":p.cpu_met && p.last_visits==0,
+            "post_stop_cpu_ns":tail_end-stop,
+            "post_stop_scope":"stopping_poll_through_engine_observer_scratch_cleanup_and_memory_receipt; outer_response_serialization_excluded",
+            "retirement_cpu_ns":retirement,"tree_drop_cpu_ns":tree_drop,
+            "cpu_condition_met":p.cpu_met,"physical_condition_met":p.physical_met,"logical_condition_met":p.logical_met,
+            "cpu_controller_applicable":true,"memory_admit":self.request.memory_admit})
+    }
+}
+impl SearchController for Budget154 {
+    fn should_stop(&self, root_visits: u32, _: u64) -> bool { self.poll_at(root_visits, cpu_ns()) }
+    fn reset(&mut self) { *self.poll.lock() = Poll154::default(); } // inherited start is deliberately retained
+    fn needs_elapsed_ms(&self) -> bool { false }
+    fn stop_reason(&self) -> StopReason { StopReason::BudgetExhausted { iterations: self.poll.lock().last_visits } }
+}
+
+pub(crate) fn terminal_budget(request: Request154) -> Value {
+    json!({"cpu_budget_ns":request.cpu_budget_ns,"cpu_clock":"CLOCK_PROCESS_CPUTIME_ID",
+        "cpu_budget_scope":"native_terminal_no_controller; outer_process_cpu_retained",
+        "cpu_used_at_stop_ns":0,"initialization_cpu_ns":0,"max_completed_quantum_cpu_ns":0,
+        "final_completed_quantum_cpu_ns":0,"cpu_threshold_overrun_ns":0,
+        "cpu_exhausted_before_simulation":false,"post_stop_cpu_ns":0,"retirement_cpu_ns":0,"tree_drop_cpu_ns":0,
+        "post_stop_scope":"not_applicable_terminal_no_controller","cpu_controller_applicable":false,
+        "cpu_condition_met":false,"physical_condition_met":false,"logical_condition_met":false,
+        "memory_admit":request.memory_admit})
+}
+
+pub(crate) struct ActionScore154<M> {
+    pub mv: M, pub visits: u32, pub q: Option<f64>, pub materialized: bool,
+}
+pub(crate) struct Search154<M> {
+    pub common: Search152<M>, pub budget: Value, pub root_action_scores: Option<Vec<ActionScore154<M>>>,
+}
+
+fn scores154<G: GameState>(state: &G, edges: &[crate::mcts::node::MctsEdgeSnapshot<G::Move>]) -> Vec<ActionScore154<G::Move>> {
+    state.legal_moves().into_iter().map(|mv| {
+        let edge = edges.iter().find(|e| e.mv == mv);
+        ActionScore154 { mv, visits:edge.map_or(0, |e|e.n),
+            q:edge.and_then(|e|(e.n>0).then(||e.w/f64::from(e.n))), materialized:edge.is_some() }
+    }).collect()
+}
+
+#[cfg(test)]
+mod tests154 {
+    use super::*;
+    use crate::games::TicTacToe;
+
+    struct Constant154;
+    impl<G:GameState> Evaluator<G> for Constant154 {
+        fn evaluate(&self,s:&G)->EvalResult<G::Move>{EvalResult::uniform(&s.legal_moves(),0.25)}
+    }
+    fn req(admit:bool,logical:u32)->Request154 { Request154 {physical_cap:4096,
+        logical_limit:logical,cpu_budget_ns:1_000_000_000_000,memory_admit:admit,include_root_action_scores:true} }
+    fn query<G:GameState>(state:&G,memory:&mut Memory153<G::Move>,request:Request154,model:&'static[u8])->Search154<G::Move>{
+        search154(state,&[],Arc::new(Constant154),Arc::from(model),Arc::from(b"native154-test-origin".as_slice()),154,
+            request,memory,cpu_ns()).unwrap()
+    }
+    fn resident(m:&Memory153<usize>)->Value{
+        let s=m.store.lock();
+        json!({"clock":s.clock,"next_record":s.next_record,"next_origin":s.next_origin,"next_epoch":s.next_epoch,
+            "capacity":s.records.capacity(),"charge":s.charged(),
+            "limits":[s.limits.max_expanded_records,s.limits.max_store_bytes,s.limits.stm_records,
+                s.limits.ltm_records,s.limits.capture_limit,s.limits.restore_limit],
+            "records":s.records.iter().map(|r|json!({"id":r.id,"origin_id":r.origin.id,"origin":r.origin.bytes.as_ref(),
+                "epoch_id":r.epoch.id,"model":r.epoch.bytes.as_ref(),"encoder":r.epoch.encoder,"actions":r.epoch.actions,
+                "history":r.history,"hcap":r.history.capacity(),"player":r.player,"generation":r.source_generation,
+                "last":r.last,"last_use":r.last_use,"uses":r.uses,"tier":r.tier,"fast":r.fast.to_bits(),"slow":r.slow.to_bits(),
+                "parent":r.parent_record,"value":r.eval.value.to_bits(),"cpu":r.eval.cpu,"pcap":r.eval.policy.capacity(),
+                "policy":r.eval.policy.iter().map(|(m,p)|(*m,p.to_bits())).collect::<Vec<_>>() })).collect::<Vec<_>>()})
+    }
+    #[test]
+    fn memory154_clock_keeps_start_quantum_and_simultaneous_stop_flags(){
+        let calls=Arc::new(AtomicU64::new(1));let mut r=req(false,2);r.cpu_budget_ns=100;r.physical_cap=3;
+        let mut b=Budget154::new(1000,r,calls.clone());b.reset();assert_eq!(b.start,1000);
+        assert!(!b.poll_at(0,1020));assert!(!b.poll_at(1,1070));calls.store(3,Ordering::Relaxed);
+        assert!(b.poll_at(2,1110));assert_eq!(b.reason(),"cpu_budget_exhausted");
+        let q=b.receipt(1130,7,9);assert_eq!(q["initialization_cpu_ns"],20);assert_eq!(q["max_completed_quantum_cpu_ns"],50);
+        assert_eq!(q["final_completed_quantum_cpu_ns"],40);assert_eq!(q["cpu_threshold_overrun_ns"],10);assert_eq!(q["post_stop_cpu_ns"],20);
+        for k in ["cpu_condition_met","physical_condition_met","logical_condition_met"]{assert_eq!(q[k],true);}
+        assert_eq!(q["cpu_exhausted_before_simulation"],false);
+    }
+    #[test]
+    fn memory154_zero_cost_quanta_have_logical_stop_and_physical_precedence(){
+        let calls=Arc::new(AtomicU64::new(0));let r=req(true,3);let b=Budget154::new(100,r,calls.clone());
+        assert!(!b.poll_at(0,100));assert!(!b.poll_at(1,100));assert!(!b.poll_at(2,100));assert!(b.poll_at(3,100));
+        assert_eq!(b.reason(),"logical_safety_cap");assert_eq!(b.receipt(100,0,0)["max_completed_quantum_cpu_ns"],0);
+        let mut p=req(false,1);p.physical_cap=1;calls.store(1,Ordering::Relaxed);
+        let b=Budget154::new(100,p,calls);assert!(b.poll_at(1,101));assert_eq!(b.reason(),"physical_safety_cap");
+    }
+    #[test]
+    fn memory154_actual_tiny_cpu_budget_returns_evaluated_root_without_simulation(){
+        let mut m=Memory153::new(Limits::default());let mut r=req(false,32);r.cpu_budget_ns=1;
+        let q=query(&TicTacToe::initial(),&mut m,r,b"constant154");
+        assert_eq!(q.common.iterations,0);assert_eq!(q.common.evaluator_calls,1);assert_eq!(q.common.root_nn_value,0.25);
+        assert_eq!(q.common.memory["stop_reason"],"cpu_budget_root_minimum");
+        assert_eq!(q.budget["cpu_exhausted_before_simulation"],true);assert!(q.budget["cpu_threshold_overrun_ns"].as_u64().unwrap()>0);
+        assert!(q.root_action_scores.unwrap().iter().all(|e|e.visits==0&&e.q.is_none()));
+    }
+    #[test]
+    fn memory154_gate_off_preserves_every_resident_field_and_later_recall(){
+        let state=TicTacToe::initial();let mut m=Memory153::new(Limits::default());
+        query(&state,&mut m,req(true,32),b"constant154");let before=resident(&m);
+        let off=query(&state,&mut m,req(false,32),b"constant154");assert_eq!(before,resident(&m));
+        assert_eq!(off.common.memory["lookup_requests"],0);assert_eq!(off.common.memory["retired_nodes"],0);
+        let mut isolated=Memory153::new(Limits::default());let fresh=query(&state,&mut isolated,req(false,32),b"constant154");
+        assert_eq!(off.common.policy,fresh.common.policy);assert_eq!(off.common.chosen,fresh.common.chosen);assert_eq!(off.common.root_value,fresh.common.root_value);
+        let on=query(&state,&mut m,req(true,32),b"constant154");assert_eq!(on.common.root_evaluator_calls,0);
+        assert!(on.common.memory["compatible_evaluator_hits"].as_u64().unwrap()>0);
+        assert_eq!(on.common.policy,fresh.common.policy);assert_eq!(on.common.root_value,fresh.common.root_value);
+        let changed=query(&state,&mut m,req(true,32),b"new-model154");assert_eq!(changed.common.root_evaluator_calls,1);
+        assert_eq!(changed.common.memory["compatible_evaluator_hits"],0);assert_eq!(changed.common.memory["stale_evaluator_hits"],0);
+        assert_eq!(changed.common.memory["historical_visits_imported"],0);
+    }
+    #[derive(Clone)]
+    struct Line154 {depth:usize,alias:bool}
+    impl GameState for Line154 {
+        type Move=usize;type Undo=usize;
+        fn initial()->Self{Self{depth:0,alias:false}}
+        fn current_player(&self)->i8{if self.depth%2==0{1}else{-1}}
+        fn legal_moves(&self)->Vec<usize>{if self.is_terminal(){vec![]}else if self.alias&&self.depth==0{vec![0,1,2]}else{vec![0]}}
+        fn apply_move(&self,_:usize)->Self{Self{depth:self.depth+1,alias:self.alias}}
+        fn apply_move_in_place(&mut self,_:usize)->usize{let old=self.depth;self.depth+=1;old}
+        fn undo_move(&mut self,u:usize){self.depth=u}
+        fn is_terminal(&self)->bool{self.depth>=2}
+        fn outcome(&self)->f32{if self.is_terminal(){1.0}else{0.0}}
+        fn hash(&self)->u64{self.depth as u64}
+        fn num_actions(&self)->usize{2}
+        fn move_to_idx(&self,m:usize)->usize{if self.alias{usize::from(m==2)}else{0}}
+        fn idx_to_move(&self,i:usize)->Option<usize>{self.legal_moves().into_iter().find(|m|self.move_to_idx(*m)==i)}
+    }
+    #[test]
+    fn memory154_root_edge_scores_have_parent_sign_and_two_ply_backup(){
+        let mut m=Memory153::new(Limits::default());let state=Line154::initial();
+        let one=query(&state,&mut m,req(false,1),b"constant154");assert_eq!(one.root_action_scores.unwrap()[0].q,Some(-0.25));
+        let two=query(&state,&mut m,req(false,2),b"constant154");let rows=two.root_action_scores.unwrap();
+        assert_eq!(rows[0].visits,2);assert_eq!(rows[0].q,Some(0.375));
+        assert_eq!(two.common.evaluator_calls,2); // terminal second simulation has no forward
+    }
+    #[test]
+    fn memory154_scores_keep_typed_aliases_and_explicit_unvisited_values(){
+        let state=Line154{depth:0,alias:true};let mut m=Memory153::new(Limits::default());
+        let q=query(&state,&mut m,req(false,1),b"constant154");let calls=q.common.evaluator_calls;let rows=q.root_action_scores.unwrap();
+        assert_eq!(rows.iter().map(|r|r.mv).collect::<Vec<_>>(),vec![0,1,2]);assert_eq!(state.move_to_idx(rows[0].mv),state.move_to_idx(rows[1].mv));
+        assert_eq!(rows.iter().filter(|r|r.q.is_none()).count(),2);assert!(rows.iter().all(|r|r.materialized));
+        let mut no=req(false,1);no.include_root_action_scores=false;
+        assert_eq!(query(&state,&mut m,no,b"constant154").common.evaluator_calls,calls);
+    }
+    #[test]
+    fn memory154_request_parser_rejects_incomplete_and_contradictory_contracts(){
+        let base=json!({"iters":64,"logical_limit":256,"cpu_budget_ns":1,"memory_admit":true});
+        assert!(Request154::parse(&base,Mode154::Gate).is_ok());
+        assert!(Request154::parse(&base,Mode154::Fresh).is_err());
+        for (key,value) in [("iters",json!(0)),("iters",json!(4097)),("logical_limit",json!(0)),
+            ("logical_limit",json!(8193)),("cpu_budget_ns",json!(0)),("cpu_budget_ns",json!(-1)),
+            ("memory_admit",json!(1)),("include_root_action_scores",json!("yes"))]{
+            let mut v=base.clone();v[key]=value;assert!(Request154::parse(&v,Mode154::Gate).is_err(),"{key}");
+        }
+        let mut absent=base;absent.as_object_mut().unwrap().remove("memory_admit");
+        assert!(Request154::parse(&absent,Mode154::Gate).is_err());assert!(Request154::parse(&absent,Mode154::Fresh).is_ok());
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn search154<G: GameState>(
+    state: &G, history: &[G::Move], eval: Arc<dyn Evaluator<G>>,
+    bytes: Arc<[u8]>, origin: Arc<[u8]>, seed: u64, request: Request154,
+    memory: &mut Memory153<G::Move>, cpu_start: u64,
+) -> Result<Search154<G::Move>, String> {
+    if request.physical_cap == 0 || request.physical_cap > 4096 || request.logical_limit == 0
+        || request.logical_limit > 8192 || request.cpu_budget_ns == 0 {
+        return Err("INVALID_NATIVE_BUDGET154".into());
+    }
+    if state.is_terminal() {
+        let mut common = search153(state, history, eval, bytes, origin, seed,
+            request.physical_cap, Mode153::Fresh, memory)?;
+        common.memory["physical_cap"] = json!(request.physical_cap);
+        common.memory["logical_limit"] = json!(request.logical_limit);
+        common.memory["memory_admit"] = json!(request.memory_admit);
+        return Ok(Search154 {common, budget:terminal_budget(request),
+            root_action_scores:request.include_root_action_scores.then(Vec::new)});
+    }
+    let mode = if request.memory_admit {Mode153::Lazy} else {Mode153::Fresh};
+    // Even Fresh153 increments clock/identities and enforces store caps. It must
+    // never operate on a dormant resident store when154 admission is disabled.
+    let scratch = if request.memory_admit {None}
+        else {Some(Memory153::new(memory.store.lock().limits.clone()))};
+    let active = scratch.as_ref().unwrap_or(memory);
+    let started = Instant::now();
+    let native_cpu = cpu_start;
+    let initialized = initialize153(
+        state, history, eval, bytes, origin, seed, mode, active, None, false,
+    )?;
+    let Initialized153 {
+        engine,
+        observer,
+        identity_cpu,
+        eligible_records,
+    } = initialized;
+    let owner = Arc::downgrade(&engine.tt);
+    let generation = observer.generation;
+    let root_calls = observer.calls.load(Ordering::Relaxed);
+    let mut controller = Budget154::new(cpu_start, request, observer.calls.clone());
+    if root_calls > u64::from(request.physical_cap) {
+        return Err("ROOT_EXCEEDS_PHYSICAL_CAP154".into());
+    }
+    let search_start = Instant::now();
+    let search_cpu_start = cpu_ns();
+    let stats = engine.run(&mut controller);
+    let search_cpu = cpu_ns() - search_cpu_start;
+    let search_wall = search_start.elapsed().as_nanos() as u64;
+    let root_visits = engine.root.n_total.load(Ordering::Relaxed);
+    let edges = engine.root.edge_snapshot(engine.root.materialized_count());
+    let sum: u32 = edges.iter().map(|e| e.n).sum();
+    if sum != root_visits || root_visits != stats.iterations {
+        return Err("FRESH_EDGE_ROOT_LOGICAL_MISMATCH153".into());
+    }
+    let priors: f32 = edges.iter().map(|e| e.p).sum();
+    let policy = edges
+        .iter()
+        .map(|e| {
+            (
+                e.mv,
+                if sum > 0 {
+                    e.n as f32 / sum as f32
+                } else {
+                    e.p / priors
+                },
+                e.n,
+            )
+        })
+        .collect();
+    let action_scores = request.include_root_action_scores.then(||scores154(state, &edges));
+    let chosen = engine.best_move();
+    let (root_eval, root_hit) = {
+        let q = observer.query.lock();
+        (
+            q.root_eval.clone().ok_or("MISSING_ROOT_OBSERVATION153")?,
+            q.root_hit,
+        )
+    };
+    let root_value = if root_visits > 0 {
+        engine.root.mean_q()
+    } else {
+        root_eval.value
+    };
+    let tt_slots = engine.tt.size();
+    let registry_bytes = engine.root_state().registry.lock().charged_bytes();
+    // All durable records were observed at actual expansion requests. No graph
+    // traversal, speculative successor replay, or eager child publication occurs.
+    let retirement = retire153(&observer, chosen)?;
+    let physical = observer.calls.load(Ordering::Relaxed);
+    if physical > u64::from(request.physical_cap)
+        || stats.iterations > request.logical_limit
+    {
+        return Err("BUDGET_INVARIANT153".into());
+    }
+    let drop_start = cpu_ns();
+    drop(engine);
+    let tree_drop = cpu_ns() - drop_start;
+    let source_alive = owner.upgrade().is_some();
+    if source_alive {
+        return Err("SOURCE_ARENA_STILL_OWNED153".into());
+    }
+    let q = observer.query.lock();
+    let store = active.store.lock();
+    let (charged, payload, model_bytes, origin_bytes) = store.charged();
+    let stm = store.records.iter().filter(|r| r.tier == 0).count();
+    let avoided_cpu: u64 = q.hits.iter().map(|h| h.avoided_cpu).sum();
+    let hit_cpu: u64 = q.hits.iter().map(|h| h.own_cpu).sum();
+    let mut mem = json!({
+        "mode": format!("cpu154_{mode:?}"), "memory_admit":request.memory_admit, "generation": generation,
+        "retirement_reason": "whole_arena_drop_after_observed_expansions",
+        "rehydration_semantics": "demand_time_expansion_reconstruction",
+        "representation": "owned_replay_exact_history_prefixes_and_complete_ordered_legal_support",
+        "identity_semantics": "exact_initial_native_config_and_complete_typed_history_player_encoder_actions",
+        "epoch_identity_semantics": "complete_model_bytes_once_per_query_then_interned_identity",
+        "eligible": eligible_records, "miss": q.lookup_requests > 0 && q.hits.is_empty(),
+        "lookup_requests": q.lookup_requests, "lookup_misses": q.misses, "rejected": q.rejected,
+        "evaluator_requests": q.requests, "compatible_evaluator_hits": q.hits.len(),
+        "restored_nodes": q.hits.len(), "restored_edges": q.hit_edges, "restored_depth": q.hit_depth,
+        "reused_source_ids": q.hits.iter().map(|h| h.id).collect::<Vec<_>>(),
+        "retired_nodes": retirement.retired, "retired_edges": retirement.edges,
+        "retired_offpath_nodes": retirement.offpath, "structural_union_new_records": retirement.inserted,
+        "retained_prefix_links": store.prefix_links(), "duplicate_records": retirement.duplicates,
+        "epoch_forks": retirement.forks, "stale_seen": q.stale_demands,
+        "revalidated_nodes": q.stale_demands, "stale_evaluator_hits": 0,
+        "initial_live_visits": 0, "initial_live_w": 0, "initial_live_m2": 0,
+        "historical_visits_imported": 0, "fresh_root_visits": root_visits,
+        "source_arena_alive_after_drop": source_alive, "tt_enabled": true,
+        "tt_slots_before_drop": tt_slots, "tt_reservation_floor_bytes": 20 * 1024 * 1024,
+        "history_interner_charged_bytes": registry_bytes,
+        "store_records": store.records.len(), "stm_records": stm, "ltm_records": store.records.len()-stm,
+        "promotions": retirement.promotions, "evicted_records": retirement.evicted,
+        "store_charged_bytes": charged, "store_payload_bytes": payload,
+        "unique_retained_model_bytes": model_bytes, "unique_retained_origin_bytes": origin_bytes,
+        "store_metadata_bytes": charged-payload-model_bytes-origin_bytes,
+        "store_fixed_owner_bytes": Store153::<G::Move>::fixed_bytes(),
+        "transient_journal_charged_bytes": retirement.journal_bytes,
+        "max_store_bytes": store.limits.max_store_bytes, "max_records": store.limits.max_expanded_records,
+        "max_stm_records": store.limits.stm_records, "max_ltm_records": store.limits.ltm_records,
+        "byte_accounting": "fixed owner+Mutex/Arc metadata+owned Vec capacities+unique complete origin/model bytes; temporary journal separate; allocator overhead/RSS separate",
+        "payoff_semantics": "historical paid-forward CPU minus this hit's own observed retrieval CPU; forecast proxy, not paired causal saving",
+        "avoided_forward_cpu_proxy_ns": avoided_cpu, "hit_own_cpu_ns": hit_cpu,
+        "hit_marginal_gain_proxy_ns": avoided_cpu as i128 - hit_cpu as i128,
+        "shared_identity_cpu_ns": identity_cpu, "retirement_shared_cpu_ns": retirement.cpu,
+        "gain_attribution": "each hit debited once; identity and retirement shared costs separate; no descendant debit assigned to root",
+        "lookup_cpu_ns": q.lookup_cpu, "restore_cpu_ns": hit_cpu,
+        "journal_cpu_ns": q.journal_cpu, "wrapper_overhead_cpu_ns": q.wrapper_cpu,
+        "physical_forward_cpu_ns": q.physical_cpu,
+        "capture_cpu_ns": retirement.cpu, "capture_wall_ns": retirement.wall,
+        "search_cpu_ns": search_cpu, "search_wall_ns": search_wall,
+        "timer_scope": "search includes evaluator/wrapper; lookup and journal are nested diagnostics, never additive cost components",
+        "physical_budget_used": physical, "physical_cap": request.physical_cap,
+        "logical_limit": request.logical_limit, "stop_reason": controller.reason(),
+        "native_lifecycle_cpu_ns": cpu_ns()-native_cpu,
+        "native_lifecycle_wall_ns": started.elapsed().as_nanos() as u64,
+    });
+    // Release locks, observer/evaluator and scratch memory before sampling the
+    // declared post-stop tail. The returned payload's serialization is outer work.
+    drop(store);
+    drop(q);
+    drop(observer);
+    drop(scratch);
+    let tail_end = cpu_ns();
+    let budget_receipt = controller.receipt(tail_end, retirement.cpu, tree_drop);
+    mem["native_lifecycle_cpu_ns"] = json!(tail_end - native_cpu);
+    Ok(Search154 { budget: budget_receipt, root_action_scores: action_scores, common: Search152 {
+        chosen,
+        policy,
+        root_value,
+        root_eval: root_eval.policy,
+        root_nn_value: root_eval.value,
+        root_eval_source: if root_hit {
+            "compatible_dormant_observation154"
+        } else {
+            "physical_root_forward"
+        },
+        value_target_type: if root_visits > 0 {
+            "fresh_backup_mean"
+        } else {
+            "current_epoch_leaf_value"
+        },
+        fallback_type: if sum > 0 {
+            "none"
+        } else {
+            "validated_current_epoch_prior"
+        },
+        iterations: stats.iterations,
+        root_visits,
+        evaluator_calls: physical,
+        root_evaluator_calls: root_calls,
+        revalidation_forwards: 0,
+        memory: mem,
+    }})
+}

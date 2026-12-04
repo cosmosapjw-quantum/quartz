@@ -1,0 +1,318 @@
+{
+  "binary_sha256": "9e35dfbe26a979aa7087cfe905283b52755598d2a2be7f97e9433488dd73b0fd",
+  "client_cpu_ns": 813855877,
+  "invalid_terminal_cpu_before_model": true,
+  "limits": "real native model/protocol invariants only; no performance, training or playing claim",
+  "native_processes": [
+    {
+      "cpu_ns": 16170000,
+      "exit_code": 0,
+      "peak_rss_kib": 19456,
+      "system_cpu_s": 0.007546,
+      "unanswered_request": null,
+      "user_cpu_s": 0.008624,
+      "wall_ns": 729571376
+    },
+    {
+      "cpu_ns": 22357000,
+      "exit_code": 0,
+      "peak_rss_kib": 231412,
+      "system_cpu_s": 0.008517,
+      "unanswered_request": null,
+      "user_cpu_s": 0.01384,
+      "wall_ns": 37710945
+    },
+    {
+      "cpu_ns": 19661000,
+      "exit_code": 0,
+      "peak_rss_kib": 234484,
+      "system_cpu_s": 0.0072429999999999994,
+      "unanswered_request": null,
+      "user_cpu_s": 0.012418,
+      "wall_ns": 32627910
+    },
+    {
+      "cpu_ns": 20948000,
+      "exit_code": 0,
+      "peak_rss_kib": 234484,
+      "system_cpu_s": 0.010473999999999999,
+      "unanswered_request": null,
+      "user_cpu_s": 0.010473999999999999,
+      "wall_ns": 34523036
+    },
+    {
+      "cpu_ns": 12493000,
+      "exit_code": 0,
+      "peak_rss_kib": 234484,
+      "system_cpu_s": 0.0067269999999999995,
+      "unanswered_request": null,
+      "user_cpu_s": 0.005765999999999999,
+      "wall_ns": 24774154
+    },
+    {
+      "cpu_ns": 17767000,
+      "exit_code": 0,
+      "peak_rss_kib": 234484,
+      "system_cpu_s": 0.009994,
+      "unanswered_request": null,
+      "user_cpu_s": 0.0077729999999999995,
+      "wall_ns": 30406521
+    },
+    {
+      "cpu_ns": 1289000,
+      "exit_code": 0,
+      "peak_rss_kib": 234484,
+      "system_cpu_s": 0.0,
+      "unanswered_request": null,
+      "user_cpu_s": 0.001289,
+      "wall_ns": 11777029
+    }
+  ],
+  "results": [
+    {
+      "compatible_hits_after_off": 17,
+      "equal_logical_fresh_memory_gate_and_153": true,
+      "gate_off_lookups": 0,
+      "inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.4901161193847656e-08,
+        "raw_value_native": 0.3587041199207306,
+        "raw_value_python": 0.3587041199207306,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "lane": "tictactoe",
+      "model": {
+        "bytes": 34236,
+        "n_actions": 9,
+        "native_digest": "5955757e7b89733a",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/learning153/models/tictactoe/1535101/R.bin",
+        "sha256": "37c75f2adf0356d449e60a6f7af3cf45c9a2f750a76a37a4719540c0789c534c"
+      },
+      "timed": {
+        "cpu_threshold_overrun_ns": 11253,
+        "cpu_used_at_stop_ns": 2939623,
+        "evaluator_calls": 195,
+        "final_completed_quantum_cpu_ns": 11823,
+        "initialization_cpu_ns": 288842,
+        "iterations": 194,
+        "post_stop_cpu_ns": 302988,
+        "stop_reason": "cpu_budget_exhausted"
+      },
+      "tiny": {
+        "cpu_threshold_overrun_ns": 383368,
+        "evaluator_calls": 1,
+        "initialization_cpu_ns": 383369,
+        "iterations": 0,
+        "stop_reason": "cpu_budget_root_minimum"
+      },
+      "typed_rows": 9,
+      "visited_rows": 4
+    },
+    {
+      "compatible_hits_after_off": 17,
+      "equal_logical_fresh_memory_gate_and_153": true,
+      "gate_off_lookups": 0,
+      "inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.4901161193847656e-08,
+        "raw_value_native": -0.1757013499736786,
+        "raw_value_python": -0.1757013499736786,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "lane": "chess",
+      "model": {
+        "bytes": 649752,
+        "n_actions": 4672,
+        "native_digest": "25541b368871e2af",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/learning153/models/chess/1535101/R.bin",
+        "sha256": "843097c271d901724bb7d835b5a61d25a2490cd8da22527429a9e32b0ff09c21"
+      },
+      "timed": {
+        "cpu_threshold_overrun_ns": 6411,
+        "cpu_used_at_stop_ns": 2038823,
+        "evaluator_calls": 83,
+        "final_completed_quantum_cpu_ns": 84318,
+        "initialization_cpu_ns": 255128,
+        "iterations": 82,
+        "post_stop_cpu_ns": 245040,
+        "stop_reason": "cpu_budget_exhausted"
+      },
+      "tiny": {
+        "cpu_threshold_overrun_ns": 438992,
+        "evaluator_calls": 1,
+        "initialization_cpu_ns": 438993,
+        "iterations": 0,
+        "stop_reason": "cpu_budget_root_minimum"
+      },
+      "typed_rows": 20,
+      "visited_rows": 8
+    },
+    {
+      "compatible_hits_after_off": 17,
+      "equal_logical_fresh_memory_gate_and_153": true,
+      "gate_off_lookups": 0,
+      "inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 7.450580596923828e-09,
+        "raw_value_native": -0.04087193310260773,
+        "raw_value_python": -0.040871936827898026,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 3.725290298461914e-09
+      },
+      "lane": "go5_cn",
+      "model": {
+        "bytes": 36480,
+        "n_actions": 26,
+        "native_digest": "0280256f2511d0c0",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/learning153/models/go5_cn/1535101/R.bin",
+        "sha256": "5fb25f0438c46f81fb091cc00ce5ccf230d702e7a750c7aa3c9640e5c3288561"
+      },
+      "timed": {
+        "cpu_threshold_overrun_ns": 3186,
+        "cpu_used_at_stop_ns": 4072798,
+        "evaluator_calls": 167,
+        "final_completed_quantum_cpu_ns": 19136,
+        "initialization_cpu_ns": 157716,
+        "iterations": 166,
+        "post_stop_cpu_ns": 290965,
+        "stop_reason": "cpu_budget_exhausted"
+      },
+      "tiny": {
+        "cpu_threshold_overrun_ns": 388448,
+        "evaluator_calls": 1,
+        "initialization_cpu_ns": 388449,
+        "iterations": 0,
+        "stop_reason": "cpu_budget_root_minimum"
+      },
+      "typed_rows": 26,
+      "visited_rows": 16
+    },
+    {
+      "compatible_hits_after_off": 17,
+      "equal_logical_fresh_memory_gate_and_153": true,
+      "gate_off_lookups": 0,
+      "inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.9802322387695312e-08,
+        "raw_value_native": -0.28221845626831055,
+        "raw_value_python": -0.28221839666366577,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "lane": "gomoku7",
+      "model": {
+        "bytes": 39516,
+        "n_actions": 49,
+        "native_digest": "294658f706db5806",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/learning153/models/gomoku7/1535101/R.bin",
+        "sha256": "f07fe2a4a3db70324da15100cd03e5ebca94a5c09d707e127112632d38c42fac"
+      },
+      "timed": {
+        "cpu_threshold_overrun_ns": 6584,
+        "cpu_used_at_stop_ns": 4732244,
+        "evaluator_calls": 140,
+        "final_completed_quantum_cpu_ns": 19827,
+        "initialization_cpu_ns": 1745463,
+        "iterations": 139,
+        "post_stop_cpu_ns": 379572,
+        "stop_reason": "cpu_budget_exhausted"
+      },
+      "tiny": {
+        "cpu_threshold_overrun_ns": 141965,
+        "evaluator_calls": 1,
+        "initialization_cpu_ns": 141966,
+        "iterations": 0,
+        "stop_reason": "cpu_budget_root_minimum"
+      },
+      "typed_rows": 49,
+      "visited_rows": 11
+    },
+    {
+      "compatible_hits_after_off": 17,
+      "equal_logical_fresh_memory_gate_and_153": true,
+      "gate_off_lookups": 0,
+      "inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.4901161193847656e-08,
+        "raw_value_native": 0.12130226939916611,
+        "raw_value_python": 0.1213022768497467,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 7.450580596923828e-09
+      },
+      "lane": "gravity_connect4",
+      "model": {
+        "bytes": 33972,
+        "n_actions": 7,
+        "native_digest": "f6bc23448032d0c7",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/learning153/models/gravity_connect4/1535101/R.bin",
+        "sha256": "4bf23a2d92d377469177c2e6229811001f175d40f52b59a205680afc502ac64c"
+      },
+      "timed": {
+        "cpu_threshold_overrun_ns": 7234,
+        "cpu_used_at_stop_ns": 2022392,
+        "evaluator_calls": 120,
+        "final_completed_quantum_cpu_ns": 11672,
+        "initialization_cpu_ns": 572744,
+        "iterations": 119,
+        "post_stop_cpu_ns": 249057,
+        "stop_reason": "cpu_budget_exhausted"
+      },
+      "tiny": {
+        "cpu_threshold_overrun_ns": 102882,
+        "evaluator_calls": 1,
+        "initialization_cpu_ns": 102883,
+        "iterations": 0,
+        "stop_reason": "cpu_budget_root_minimum"
+      },
+      "typed_rows": 7,
+      "visited_rows": 7
+    },
+    {
+      "compatible_hits_after_off": 17,
+      "equal_logical_fresh_memory_gate_and_153": true,
+      "gate_off_lookups": 0,
+      "inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 7.450580596923828e-09,
+        "raw_value_native": 0.06752345710992813,
+        "raw_value_python": 0.06752344965934753,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 7.450580596923828e-09
+      },
+      "lane": "hex5",
+      "model": {
+        "bytes": 36348,
+        "n_actions": 25,
+        "native_digest": "483af517ff9ebf69",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/learning153/models/hex5/1535101/R.bin",
+        "sha256": "fbe43e67d8d7bdabdcfd850d29ed9add2d317d1296d939390ce5e2d7d612d641"
+      },
+      "timed": {
+        "cpu_threshold_overrun_ns": 13465,
+        "cpu_used_at_stop_ns": 1829251,
+        "evaluator_calls": 101,
+        "final_completed_quantum_cpu_ns": 14427,
+        "initialization_cpu_ns": 168446,
+        "iterations": 100,
+        "post_stop_cpu_ns": 275707,
+        "stop_reason": "cpu_budget_exhausted"
+      },
+      "tiny": {
+        "cpu_threshold_overrun_ns": 134341,
+        "evaluator_calls": 1,
+        "initialization_cpu_ns": 134342,
+        "iterations": 0,
+        "stop_reason": "cpu_budget_root_minimum"
+      },
+      "typed_rows": 25,
+      "visited_rows": 15
+    }
+  ],
+  "schema": "origin154_native_smoke/v1",
+  "script_sha256": "d6b3395604ba2fc0cbab51191533b586f63215faa54d937c63cfc88528803fc1",
+  "status": "implementation_verified",
+  "terminal_model_skip": true,
+  "wall_ns": 985682319
+}

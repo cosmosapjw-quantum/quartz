@@ -1,5 +1,7 @@
 //! Origin153: demand-time reconstruction of retired, replay-exact expansions.
 //! Research-only serial path. No live arena reference or historical statistic is retained.
+#[path = "memory154.rs"]
+pub(crate) mod memory154;
 use super::{config, cpu_ns, Evaluation, History152, Limits, Search152, GENERATION};
 use crate::game::{EvalResult, Evaluator, GameState};
 use crate::mcts::{

@@ -19,7 +19,9 @@ def sha(p):
 def read(p):return json.loads(Path(p).read_text())
 def write(p,v):
  p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
- p.write_text(json.dumps(v,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+'\n')
+ tmp=p.with_name(p.name+'.partial')
+ tmp.write_text(json.dumps(v,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+'\n')
+ os.replace(tmp,p)
 def git(*a):return subprocess.check_output(['git',*a],cwd=ROOT,text=True).strip()
 def env():
  e=os.environ.copy()
@@ -52,6 +54,8 @@ def checkpoint(stage,note,extra=()):
  stagefile=D/'STAGES154.jsonl'
  stages=[json.loads(x)for x in stagefile.read_text().splitlines()]if stagefile.exists()else[]
  assert stage not in [x['stage']for x in stages]
+ git('add','--',str(D.relative_to(ROOT)),*extra)
+ git('diff','--cached','--check')
  with (D/'DRIFT154.jsonl').open('a')as f:f.write(json.dumps({'stage':stage,'anchors':anchors,'parent_unchanged':True,'protected_assets':True,'goal':'expected root decision loss reduction per full measured compute cost','scope':'CPU-governed exact demand memory, learned admission and decision-aware learning; ordinary PUCT/rules/default unchanged','semantic_gate':'stage artifact determines actual claim; phase completion is not improvement evidence'})+'\n')
  hs=sha(D/'MATHHARNESS154.json')
  with stagefile.open('a')as f:f.write(json.dumps({'stage':stage,'note':note,'mathharness_sha256':hs,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat()},ensure_ascii=False)+'\n')
