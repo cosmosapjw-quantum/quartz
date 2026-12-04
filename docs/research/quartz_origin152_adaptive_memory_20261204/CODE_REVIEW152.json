@@ -1,0 +1,25 @@
+{
+  "artifact_hashes": {
+    "COST152.json": "8f3d5346b73636b7e18855068663232411e5f767e9b6e5f5790433aa117424bf",
+    "MATHHARNESS152.json": "9668587b9e5b2e30c5992152e3596c55cf1d44e5b82113b06058dca7e133d562",
+    "RESULTS152.json": "c3160329a895d18ddfb3d650ab9bab7e7ca0b785f2b481cac9388ba7ffb725c0",
+    "WEIGHT_UPDATE152.json": "276dc2a8fccaa6fe5f7677a9d6edc918be135207fa845ab7aef0e28b075160fe"
+  },
+  "blocking_findings": [],
+  "execution_exit_code": 0,
+  "execution_output": "ISSUES []",
+  "method": "read-only independent recomputation from raw receipts; separate from author aggregate",
+  "nonblocking_findings": [
+    "cost components prose says SHA pairs; semantic ID is dedup key while rawSHA/CAS is byte proof",
+    "follow-up context should include cost planSHA or rawID-to-SHA binding; current immutable cycle source locks match"
+  ],
+  "not_performed": [
+    "rerunning44unit tests",
+    "rerunning native training/games",
+    "C10 materialized restore"
+  ],
+  "result": "pass_scoped",
+  "review_scope": "C08 source diff, raw828costcells,276game receipts,92fit/model identities,exact empirical ledger and original snapshot preservation",
+  "reviewer": "independent repo_audit agent",
+  "source_head": "1b1f4f7543bb5374206919517d6b16562d5dceed"
+}

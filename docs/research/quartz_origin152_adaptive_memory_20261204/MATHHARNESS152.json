@@ -31,7 +31,7 @@
         "sample_hits": []
       },
       "priority": "REQUIRED_API",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "127 typed strict keys",
         "130 interval meet",
@@ -72,7 +72,7 @@
         "sample_hits": []
       },
       "priority": "ACTIVE_2",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "reservoir eligibility/cooldown",
         "128 cold structure reuse",
@@ -113,7 +113,7 @@
         "sample_hits": []
       },
       "priority": "MEMORY_ACCOUNTING_EXTENSION",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "127 byte versus semantic identity",
         "133 shared DAG",
@@ -153,7 +153,7 @@
         "sample_hits": []
       },
       "priority": "ACTIVE_3",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "126 model-state hash and version guards",
         "151 actual native small-NN and NN7 training harnesses",
@@ -193,7 +193,7 @@
         "sample_hits": []
       },
       "priority": "LEARNING_EXTENSION",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "145 authentic first-expansion paired targets",
         "146 protected gradient projection",
@@ -233,7 +233,7 @@
         "sample_hits": []
       },
       "priority": "REQUIRED_COST_CONTROL",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "135 pre-query admission",
         "150 lean native export",
@@ -273,7 +273,7 @@
         "sample_hits": []
       },
       "priority": "LEARNING_RESERVE",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "139 dominance-based teacher transfer",
         "149 box-risk calculation",
@@ -313,13 +313,53 @@
         "sample_hits": []
       },
       "priority": "CALIBRATION_RESERVE",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "136 randomized purchase/no-buy intervention",
         "151 evidence-component split and opportunity accounting"
       ],
       "stage": "C08",
       "title": "Randomized audit of missed dormant opportunities"
+    },
+    "N152-C09": {
+      "assumptions": "Initial scope is the serial path; no concurrency claim. Failure tests are targeted to actual restoration mutation, not a new generic governance layer.",
+      "construction": "Construct a restored cut in provisional owned storage. Attach only after all semantic checks succeed; abort a partial restore atomically and retain the reason and source hash. Test corrupted, stale, duplicate and over-cap records.",
+      "equation": "prepare(C)→validate(identity,history,legal_set,epoch,bounds,capacity)→commit_attach; any failed check returns reject and Δ(active_graph,N,W,pending)=0.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "A late mismatch can leave partially attached topology or modified counters, so future searches are corrupted despite a reported restore failure.",
+      "falsifier": "Force a mismatch after partial provisional reconstruction and compare the complete active graph/counter snapshot before and after; any committed partial edge is failure.",
+      "first_stage": "C09",
+      "id": "N152-C09",
+      "implementation_status": "construction reserve; existing native lifecycle tests retained, no new atomic restore claim",
+      "log_priority": 0.0,
+      "new_application": "An atomic restore boundary for retired graph payloads, with falsifying semantic failures retained.",
+      "novelty_regex": "(rehydrat|dormant|retir).*(transaction|rollback|atomic.attach)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(rehydrat|dormant|retir).*(transaction|rollback|atomic.attach)",
+        "sample_hits": []
+      },
+      "priority": "REQUIRED_VERIFICATION",
+      "proposal_weight": 0.05270747151023846,
+      "reused": [
+        "127 strict interner/collision fixtures",
+        "134 topology-sensitive invalidation",
+        "151 typed receipt validation"
+      ],
+      "stage": "C09",
+      "title": "Transactional restore with preserved failure evidence"
     },
     "N152-R01": {
       "equation": "C=(K,eta,T,P,r,t); rehydrate(C) has fresh N=W=0",
@@ -328,7 +368,7 @@
       "log_priority": -0.03478287351891014,
       "name": "typed dormant-cut ownership",
       "novelty": "project application pending R02 archive check",
-      "proposal_weight": 0.05411790339005611
+      "proposal_weight": 0.05126551281570772
     },
     "N152-R02": {
       "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
@@ -337,7 +377,7 @@
       "log_priority": 0.0,
       "name": "cost-valued short/long partition",
       "novelty": "new project application of ARC-style replacement; source/history scoped",
-      "proposal_weight": 0.05564012332999671
+      "proposal_weight": 0.05270747151023846
     },
     "N152-R03": {
       "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
@@ -354,7 +394,7 @@
       "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "INTEGRATE_WITH_ACTIVE_2",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "133 reverse-cone propagation",
         "134 dependency invalidation including topology changes",
@@ -379,7 +419,7 @@
       "novelty_regex": "dormant.*(bundle|packet|complement)|retir.*(bundle|packet)|memory.*complementary",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "BOUNDED_RESEARCH_EXTENSION",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "132 conditional two-query law and nonmyopic fixture",
         "130 robust interval regret",
@@ -404,7 +444,7 @@
       "novelty_regex": "receipt.*(dormant|reactiv|rehydrat)|retir.*(receipt|idempot)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "REQUIRED_CONTRACT",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "129 logical terminal replay with identical moment arithmetic",
         "130 proof/empirical separation",
@@ -444,7 +484,7 @@
         "sample_hits": []
       },
       "priority": "REQUIRED_FALSIFICATION",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "137 memory deletions and total-effect caveat",
         "138 no-new-purchase direct memory intervention",
@@ -484,7 +524,7 @@
         "sample_hits": []
       },
       "priority": "ACTIVE_3_THEORY_PREREQUISITE",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "126 frozen tensor-version verification",
         "127 evaluator-state identity",
@@ -524,7 +564,7 @@
         "sample_hits": []
       },
       "priority": "RESERVE_COMPRESSION",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "119 frontier and120 AND/OR obligations",
         "130 exact interval propagation",
@@ -565,7 +605,7 @@
         "sample_hits": []
       },
       "priority": "COST_EXTENSION",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "132 conditional computation purchases",
         "135 pre-query cost admission",
@@ -606,7 +646,7 @@
         "sample_hits": []
       },
       "priority": "DERIVED_MODEL_RESERVE",
-      "proposal_weight": 0.05564012332999671,
+      "proposal_weight": 0.05270747151023846,
       "reused": [
         "145 finite-horizon Bellman construction",
         "137 amortized lifetime accounting",
@@ -1992,6 +2032,14 @@
       "priority_score": 0.0,
       "sha256": "8ba886c88afe1ffb1bfeb7843019ee4ad9e3936a6a6129e46caea5e4297b4559"
     },
+    "C09:06f1b524b6a119d98b8afc0968649ee193d5e15a341dea0360949fe26216c0ee": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_completion_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/CODE_REVIEW152.json",
+      "candidate": "N152-C09",
+      "kind": "review",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "06f1b524b6a119d98b8afc0968649ee193d5e15a341dea0360949fe26216c0ee"
+    },
     "R01:7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb": {
       "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R01.md",
       "candidate": "N152-R01",
@@ -2769,7 +2817,7 @@
       "stage": "C08"
     }
   },
-  "latest_stage": "C08",
+  "latest_stage": "C09",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -3678,6 +3726,32 @@
         "N152-R08": 0.05564012332999671,
         "N152-R09": 0.05564012332999671,
         "N152-R10": 0.05564012332999671
+      }
+    },
+    {
+      "candidate": "N152-C09",
+      "evidence": "C09:06f1b524b6a119d98b8afc0968649ee193d5e15a341dea0360949fe26216c0ee",
+      "stage": "C09",
+      "weights": {
+        "N152-C01": 0.05270747151023846,
+        "N152-C02": 0.05270747151023846,
+        "N152-C03": 0.05270747151023846,
+        "N152-C04": 0.05270747151023846,
+        "N152-C05": 0.05270747151023846,
+        "N152-C06": 0.05270747151023846,
+        "N152-C07": 0.05270747151023846,
+        "N152-C08": 0.05270747151023846,
+        "N152-C09": 0.05270747151023846,
+        "N152-R01": 0.05126551281570772,
+        "N152-R02": 0.05270747151023846,
+        "N152-R03": 0.05270747151023846,
+        "N152-R04": 0.05270747151023846,
+        "N152-R05": 0.05270747151023846,
+        "N152-R06": 0.05270747151023846,
+        "N152-R07": 0.05270747151023846,
+        "N152-R08": 0.05270747151023846,
+        "N152-R09": 0.05270747151023846,
+        "N152-R10": 0.05270747151023846
       }
     }
   ]
