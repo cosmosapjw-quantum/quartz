@@ -1,0 +1,133 @@
+{
+  "cost": {
+    "arms": [
+      "baseline",
+      "store_only",
+      "stm",
+      "adaptive"
+    ],
+    "contexts": [
+      "repeat_root",
+      "forward_descendant",
+      "trained_epoch"
+    ],
+    "interpretation": "fixed-work token pilot plus separate acquisition/lifetime costs; no fixed-wall strength equivalence",
+    "lanes": 23,
+    "measure": "physical NN, complete operation CPU/wall, retained allocated bytes and process high-water RSS",
+    "teacher_epoch_model": "actual fitted changed bytes, no synthetic version bump",
+    "work_caps": [
+      16,
+      32,
+      64
+    ]
+  },
+  "external": {
+    "both_colors": true,
+    "budgets": {
+      "GNU_level": 1,
+      "MoHex_max_games": 128,
+      "MoHex_max_time_s": 1,
+      "Pons_query_s": 6,
+      "Rapfi_ms": 100,
+      "Stockfish_nodes": 512
+    },
+    "compatible_native_configs": 17,
+    "core_games": 68,
+    "exclusions": [
+      "no rule-equivalent external Gomoku7win4 engine except specialized native NN7 route",
+      "Omok/Caro external contract absent",
+      "Korean Go external rule contract absent",
+      "platform/ISA duplicate binary builds are aliases not independent game families"
+    ],
+    "extra_available_models": [
+      "specialized NN7 Gomoku7 model opponent",
+      "Rapfi freestyle15 evaluator bridge"
+    ],
+    "extra_models_games_target": 8,
+    "families": [
+      "Stockfish",
+      "GNU Go",
+      "Rapfi",
+      "Pons",
+      "MoHex",
+      "OpenSpiel"
+    ],
+    "model": "same frozen trained M first-seed weights where completed; otherwise explicit blocked, no historical substitute",
+    "native_arms": [
+      "baseline",
+      "adaptive"
+    ],
+    "native_tokens": 16,
+    "no_equal_compute_external_claim": true
+  },
+  "learning": {
+    "censor": "null_not_draw",
+    "checkpoint_selection": "fixed final; no heldout selection",
+    "fits": 92,
+    "game_tokens": 16,
+    "game_wall_seconds": 180,
+    "hidden": 32,
+    "lanes": 23,
+    "lr": 0.08,
+    "play_openings": 2,
+    "ply_extra_go": 128,
+    "ply_extra_non_go": 120,
+    "roots": {
+      "calibration": 8,
+      "test": 8,
+      "train": 32
+    },
+    "search_effect_games": 92,
+    "student_seeds": [
+      1525101,
+      1525103
+    ],
+    "teacher_arms": [
+      "baseline",
+      "adaptive"
+    ],
+    "teacher_queries": 2208,
+    "teacher_tokens": 32,
+    "updates": 48,
+    "value_target": "typed nonterminal bootstrap, not fabricated outcome",
+    "weight_effect_games": 184,
+    "workers": 2
+  },
+  "native": {
+    "arms": [
+      "baseline",
+      "store_only",
+      "stm",
+      "adaptive"
+    ],
+    "capacity_bytes": 2097152,
+    "capacity_records": 128,
+    "capture_records": 64,
+    "default_retirement": "whole-arena budget retirement including unselected branches",
+    "endpoint": "--state152",
+    "fresh_counts": true,
+    "identity": "full typed transcript/config/state+exact evaluator bytes/encoder; hashes are indices",
+    "ltm_records": 64,
+    "restore_records": 32,
+    "root_forward_extra_max": 1,
+    "same_root_lifecycle": "real soft-retire/drop-source-arena/wake/reattach/selected-fresh-visits diagnostic",
+    "stale_nonroot_revalidation": "min(iters-1,max(1,iters//4)) for iters>=1",
+    "stm_records": 64,
+    "threads": 1,
+    "work_tokens": "revalidation_forwards+iterations<=iters"
+  },
+  "promotion_gate": "No automatic default promotion. Empirical claims require the corresponding matched context; worse or unresolved context keeps baseline.",
+  "schema": "quartz_origin152_execution_contract/v1",
+  "scope": "eager owned structural resurrection with fresh live statistics",
+  "unchanged_assets": [
+    "all historical worktrees and binaries",
+    "protected foundry zip and patch",
+    "old reference model files"
+  ],
+  "verification": {
+    "independent_reviews": "one R06 complete; one C09 fresh",
+    "learning": "all23 actual files/updates, typed targets, input split checks, inference format roundtrip, trained epoch fixture",
+    "native": "real branch payload ownership, union idempotence, full history/evaluator rejection, fresh counter conservation, caps, source151 regression",
+    "restoration": "final cumulative bundle+content-addressed run artifacts restored and checked"
+  }
+}
