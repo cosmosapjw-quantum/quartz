@@ -6,7 +6,7 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 0.3511680214040149,
+      "proposal_weight": 0.26258690807823404,
       "status": "conjectural"
     },
     "N151-02": {
@@ -14,7 +14,7 @@
       "id": "N151-02",
       "log_priority": 0.1,
       "name": "Stabilizer-correct native policy pooling",
-      "proposal_weight": 0.3115392519928372,
+      "proposal_weight": 0.23297524746647658,
       "status": "literature-supported project application"
     },
     "N151-03": {
@@ -22,7 +22,15 @@
       "id": "N151-03",
       "log_priority": 0.2,
       "name": "History-fiber residual risk",
-      "proposal_weight": 0.3372927266031479,
+      "proposal_weight": 0.25221892222764475,
+      "status": "derived with explicit assumptions"
+    },
+    "N151-04": {
+      "first_stage": "R04",
+      "id": "N151-04",
+      "log_priority": 0.2,
+      "name": "Covariance-constrained teacher pooling",
+      "proposal_weight": 0.25221892222764475,
       "status": "derived with explicit assumptions"
     }
   },
@@ -64,9 +72,17 @@
       "performance_credit": false,
       "priority_score": 0.2,
       "sha256": "0367da865258083bb8c8c3388f933caf15128b0c3fdc56d89bfef75a054f9fce"
+    },
+    "R04:constructive": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R04.md",
+      "candidate": "N151-04",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.2,
+      "sha256": "7e6ef08848b416e87c8e5ff38c066614b4df43d17854ac7627927a1443555383"
     }
   },
-  "latest_stage": "R03",
+  "latest_stage": "R04",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -142,6 +158,17 @@
         "JOC151": 0.3511680214040149,
         "N151-02": 0.3115392519928372,
         "N151-03": 0.3372927266031479
+      }
+    },
+    {
+      "candidate": "N151-04",
+      "evidence": "R04:constructive",
+      "stage": "R04",
+      "weights": {
+        "JOC151": 0.26258690807823404,
+        "N151-02": 0.23297524746647658,
+        "N151-03": 0.25221892222764475,
+        "N151-04": 0.25221892222764475
       }
     }
   ]
