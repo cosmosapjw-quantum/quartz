@@ -1,0 +1,34 @@
+{
+  "additional_allowed_existing_seam": "src/mcts/hetero139_nn.rs bytes loader binds inference to compared bytes, avoiding second file read TOCTOU",
+  "equations": {
+    "compatible_union": "merge_record keyed by typed full history/epoch and legal transition; no N/W union in v1",
+    "cost": "whole native operation clock encloses model read, lookup, import, search, export, promotion and eviction",
+    "fresh_visits": "new arena node/edge N=W=M2=0 before search; no archived virtual loss",
+    "loss": "mean(masked CE+MSE), real current32root inputs,48SGDsteps",
+    "teacher": "temperature1 fresh typed edge counts pushed forward to legal policy_idx aliases",
+    "work": "current revalidation_forwards+MCTSiterations<=requested iters; root<=1 extra"
+  },
+  "exclusions": "no state151 algorithm change; no old teacher rows as new results; no read of raw ArenaRef after old TT destruction; no disabled-TT leak mode",
+  "existing_source_hashes": {
+    "scripts/p2/learning151.py": "f31fc67524d010f0d42525cc86aa9953997cc8aabb8e3f2a05916253517c70f6",
+    "src/game.rs": "137827a35bc61cd51883a70aaf529da7e4005351738cb92d12838ebf2f7a2334",
+    "src/main.rs": "7ad9db965d0fe392c9df8f0b4b83f7c88aa279753f3f73ffce674b368eb87249",
+    "src/mcts/expand.rs": "05f6d75534ff457d3b9b23ceaf538676eb50f45205ac51a18d0e86061305cfc1",
+    "src/mcts/hetero139_nn.rs": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b",
+    "src/mcts/mod.rs": "07fe3f2324161fe1933900e0263d1e45d09ee8023544f19ad71d78939e02c27a",
+    "src/mcts/node.rs": "8ef29aa1c9107cb953dc4e897120dfeb83849a6dfeb0e53dad4afd7b379bce1e",
+    "src/mcts/state151.rs": "ec9955dfbe0f1bec89a6c0da7b9f27a4a6399e2815a1d198c268da3dff8b7228",
+    "src/mcts/tt.rs": "ead63421bee2749cae1f33d8530a153ebbc792b08b67d6ac29045aa014e7b112"
+  },
+  "proposed_native_symbols": {
+    "allocation": "Limits,Mode,enforce_caps",
+    "capsules": "ExpandedRecord,Memory152,capture_retirement,merge_record",
+    "constructor": "MctsEngine new_internal/new_unexpanded152 preserves new",
+    "identity": "History152,HistoryRegistry,EpochBytes",
+    "inference_identity": "SmallNet::from_bytes; existing load delegates",
+    "lifecycle": "lifecycle152",
+    "rehydration": "restore_records,search152",
+    "wire": "state152 Session152/Server152/serve"
+  },
+  "schema": "origin152_math_code_map/v1"
+}
