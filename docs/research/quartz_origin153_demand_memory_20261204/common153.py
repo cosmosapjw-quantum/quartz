@@ -37,6 +37,11 @@ def checkpoint(stage,note,extra=()):
  for a in anchors:
   b=subprocess.check_output(['git','show',a['commit']+':'+a['path']],cwd=ROOT)
   assert hashlib.sha256(b).hexdigest()==a['sha256']
+ frozen=D/'THEORY_FREEZE153.json'
+ if frozen.exists():
+  for name,digest in read(frozen)['sources'].items():assert sha(D/name)==digest,('frozen theory changed',name)
+ allowed={'src/mcts/memory153.rs','src/mcts/memory152.rs','src/mcts/state152.rs'}
+ assert set(git('diff','--name-only',BASE,'--','src').splitlines())<=allowed,'out-of-scope native change'
  stagefile=D/'STAGES153.jsonl'
  stages=[json.loads(x)for x in stagefile.read_text().splitlines()]if stagefile.exists()else[]
  assert stage not in [x['stage']for x in stages]

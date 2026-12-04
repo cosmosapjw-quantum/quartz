@@ -1,0 +1,275 @@
+{
+  "schema": "origin153_native_verification/v1",
+  "created_utc": "2026-12-04T14:07:55.680591+00:00",
+  "owner": "native153",
+  "status": "implementation-verified for the declared focused native scope",
+  "source_head_at_build": "82a98861f0e3d9073daf8923f0be0ee7537320ee",
+  "sources": {
+    "src/mcts/memory153.rs": {
+      "sha256": "65963040b337438c6e0fcd1851c3b03cab910b9e30be60a86bc264f3c7e06bf4",
+      "git_blob": "5f8898687b5327344f33c9acb7b9094c5f8885fd"
+    },
+    "src/mcts/memory152.rs": {
+      "sha256": "598db16635dfad0ca00cc2d35ee6de71be3efec82e868f0564155ca45b260e96",
+      "git_blob": "f5aab8cd73f4fc9de4e4444f8350b8e8e79e56f5"
+    },
+    "src/mcts/state152.rs": {
+      "sha256": "13caca9dbc3e978babfc8e9c4908cfdf9da362018fbb0b5b47b98ae2e4e2133a",
+      "git_blob": "23287ec4feb885cca3c10c523b7f215fca86a921"
+    }
+  },
+  "theory_freeze_sha256": "4bef03d478503e1d0abba4c1e4432173f6f8cbfc00db95f04325223081a8efa1",
+  "execution_contract_sha256": "80a8f65b4fc2d412213f21f0f15eff10adb21eb0c46f9779b45f7176968daeb7",
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/mcts_demo153",
+  "binary_sha256": "e3d79f500a0ea57ffc5785a5f6c0c42b572a5e5999388f3957257a5829ee2c70",
+  "build_target": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/target",
+  "commands": [
+    {
+      "name": "memory153_focused",
+      "command": [
+        "cargo",
+        "test",
+        "memory153",
+        "--",
+        "--test-threads=1"
+      ],
+      "target": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/target",
+      "returncode": 0,
+      "wall_s": 20.918872356414795,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_tests_attempt01.log",
+      "log_sha256": "44e5563e73f6c9d1f0c131f07e51a2203a1c5857cb1561140c5f6add4bb5dc6f",
+      "passed_counts": [
+        8
+      ],
+      "test_names": [
+        "mcts::memory152::memory153::tests::memory153_actual_offpath_drop_exclusion_and_natural_first_touch",
+        "mcts::memory152::memory153::tests::memory153_history_and_origin_survive_forced_native_hash_collision",
+        "mcts::memory152::memory153::tests::memory153_lazy_matches_every_logical_graph_trace_and_ordered_payload",
+        "mcts::memory152::memory153::tests::memory153_merge_and_changed_epoch_require_current_forward",
+        "mcts::memory152::memory153::tests::memory153_ordered_duplicate_conflict_is_not_silently_merged",
+        "mcts::memory152::memory153::tests::memory153_physical_caps_include_root_and_share_terminal_safety_stop",
+        "mcts::memory152::memory153::tests::memory153_record_byte_and_two_tier_caps_are_post_transaction_bounds",
+        "mcts::memory152::memory153::tests::memory153_repeated_queries_promote_from_measured_marginal_cpu"
+      ],
+      "failure_classification": "none"
+    },
+    {
+      "name": "memory152_regression",
+      "command": [
+        "cargo",
+        "test",
+        "memory152::tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "returncode": 0,
+      "wall_s": 4.314053058624268,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_memory152_regression_attempt01.log",
+      "log_sha256": "dcb1129eef9e0994069e663c6036dddab6dbf2eff33b0ad73996eca7373f1f51",
+      "passed_counts": [
+        5
+      ],
+      "test_names": [
+        "mcts::memory152::tests::history152_equal_board_different_transcripts_are_distinct",
+        "mcts::memory152::tests::memory152_limits_bound_charged_owned_storage",
+        "mcts::memory152::tests::memory152_owned_multilevel_cut_survives_actual_tt_drop",
+        "mcts::memory152::tests::memory152_repeated_merge_and_epoch_fork_do_not_import_visits",
+        "mcts::memory152::tests::memory152_same_root_soft_retire_really_excludes_then_restores"
+      ],
+      "failure_classification": "none"
+    },
+    {
+      "name": "state152_and_terminal153",
+      "command": [
+        "cargo",
+        "test",
+        "state152::tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "returncode": 0,
+      "wall_s": 0.11549162864685059,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_state152_and_terminal153_attempt01.log",
+      "log_sha256": "9b3928b614f89de733a8f5ec65f0d8279188e0e0ebdd2df1f2c8ed1973054782",
+      "passed_counts": [
+        6
+      ],
+      "test_names": [
+        "mcts::state152::tests::all_lanes_open_and_illegal_go_is_atomic",
+        "mcts::state152::tests::c4_hex_terminal_replay",
+        "mcts::state152::tests::losing_second_pass_is_not_win",
+        "mcts::state152::tests::state153_terminal_arms_keep_root_inclusive_contract_without_model_load",
+        "mcts::state152::tests::typed_chess960_alias_survives",
+        "mcts::state152::tests::typed_terminal_and_atomic_rejection"
+      ],
+      "failure_classification": "none"
+    },
+    {
+      "name": "release_build",
+      "command": [
+        "cargo",
+        "build",
+        "--release"
+      ],
+      "returncode": 0,
+      "wall_s": 307.1803207397461,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_release_build_attempt01.log",
+      "log_sha256": "7607aeebfbf6438e0c64e552e29109a378e993283d5358973539128d75305e39",
+      "passed_counts": [],
+      "test_names": [],
+      "failure_classification": "none"
+    }
+  ],
+  "native_tests": {
+    "new_memory": 8,
+    "new_terminal_api": 1,
+    "existing_memory152": 5,
+    "existing_state152": 5,
+    "total": 19,
+    "failed": 0
+  },
+  "format_checks": [
+    {
+      "command": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2021",
+        "src/mcts/memory153.rs"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "src/mcts/memory152.rs",
+        "src/mcts/state152.rs"
+      ],
+      "returncode": 0
+    }
+  ],
+  "interface": {
+    "server_cli": "--state152",
+    "new_arms": [
+      "fresh153",
+      "lazy153",
+      "physical153",
+      "reinvest153"
+    ],
+    "existing_modes_unchanged": [
+      "baseline",
+      "baseline_PUCT",
+      "store_only",
+      "stm",
+      "adaptive"
+    ],
+    "fixed_logical": {
+      "arms": [
+        "fresh153",
+        "lazy153"
+      ],
+      "iterations": "B for nonterminal",
+      "physical_cap": null,
+      "logical_limit": "B",
+      "stop_reason": "logical_iteration_cap"
+    },
+    "physical": {
+      "arms": [
+        "physical153",
+        "reinvest153"
+      ],
+      "guard": "start next simulation only while P<B and L<2B; root included in P",
+      "physical_cap": "B",
+      "logical_limit": "2B",
+      "stop_reason_precedence": [
+        "physical_evaluator_cap if P==B",
+        "logical_safety_cap otherwise at L==2B"
+      ]
+    },
+    "terminal": {
+      "model_load": "skipped",
+      "work_and_call_counts": 0,
+      "stop_reason": "native_terminal",
+      "budget_metadata": "physical_cap and logical_limit remain arm-specific"
+    },
+    "response_counts": "physical_budget_used=evaluator_calls=root_evaluator_calls+iteration_evaluator_calls; work_tokens_used=iterations=root_visits; revalidation_forwards=0",
+    "lifecycle_request": {
+      "cmd": "lifecycle",
+      "variant153": true
+    },
+    "schema_compatibility": "quartz_state152_v1 preserved; new arm_semantics disambiguate153"
+  },
+  "verified_contracts": [
+    {
+      "claim": "fixed logical trace equivalence",
+      "evidence": "TicTacToe, deterministic tied-prior value0.2 evaluator; warmed lazy versus fresh; exact pointer-independent full native graph snapshot after root initialization and each of32 completed simulations, including typed paths, TTkeys, ordered candidates, edge prior/visit/W/M2 bits and chosen move"
+    },
+    {
+      "claim": "replay-exact identity does not authorize reuse from native hashes",
+      "evidence": "forced underlying hash7; same board from different typed transcripts has distinct History152 TTkeys and zero archive reuse; changed exact origin bytes also miss"
+    },
+    {
+      "claim": "actual offpath retirement and first-touch reconstruction",
+      "evidence": "native TicTacToe after typed[0,4], prefix64/dormant8/wake64; observed expanded offpath branch retained; first TT actually dropped; branch excluded from second cold generation and not traversed; second TT dropped; wake child initially unexpanded with zero live statistics; natural native PUCT first touch recalls source record, reconstructs complete support, and has zero outgoing N/W/M2; third TT dropped"
+    },
+    {
+      "claim": "exact duplicate merging and model-epoch branching",
+      "evidence": "repeat same bytes merges ordered payload; changed model bytes and deterministic evaluator value0.2 to-0.35 require current physical root forward, retain distinct epochs/parent record and yield zero stale hits"
+    },
+    {
+      "claim": "payload ordering is part of equality",
+      "evidence": "same epoch with retrieval disabled and reversed tied-prior order is rejected as EXACT_ORDERED_EVALUATOR_CONFLICT153"
+    },
+    {
+      "claim": "two-tier retention and once-per-query promotion",
+      "evidence": "actual native repeated queries with CPU-expensive deterministic evaluator,100000 black-box arithmetic iterations per forward; third query promotes with positive measured historical-forward minus own-hit CPU; LTM records show exactly2 compatible query uses"
+    },
+    {
+      "claim": "post-transaction byte, record and tier bounds",
+      "evidence": "4096-byte/3-record/STM2/LTM1 fixture evicts; cap equal to fixed-owner bytes evicts all payloads and reports that nonzero empty-store charge"
+    },
+    {
+      "claim": "root-inclusive physical caps and terminal opportunity comparator",
+      "evidence": "B4 cold physical root1+3 simulations consumes4 calls; warmed reinvest consumes4 calls with more simulations under8 cap; nonterminal one-legal-terminal-child state stops both physical arms at8 simulations with1 and0 calls respectively"
+    },
+    {
+      "claim": "terminal JSON accounting for all four modes",
+      "evidence": "terminal native transcript[0,3,1,4,2], B8, no model_path; all counts zero, chosen null, empty policy, native_terminal, physical_cap8/null and logical_limit16/8"
+    }
+  ],
+  "cost_accounting": {
+    "per_hit_gain": "historical physically observed evaluator CPU minus only that hit's observed wrapper/retrieval CPU",
+    "shared_cost": "exact-origin/epoch identity work and retirement/admission work reported separately, never assigned wholesale to root",
+    "nested_timers": "search includes evaluation/wrapper; lookup and journal timers are diagnostic subsets and must not be added again",
+    "interpretation": "gain is a forecast proxy, not a paired causal saving; all-in paired CPU/wall evidence remains the experiment's responsibility"
+  },
+  "memory_accounting": {
+    "charged": "fixed Memory/Mutex/Arc owners; record vector capacity; owned history/policy capacities; unique complete origin and model bytes with object/Arc metadata",
+    "separate": "transient observation journal, history interner, TT arena reservation, allocator bookkeeping and process RSS",
+    "scope": "post-query persistent store cap, not peak RSS",
+    "graph_scope": "complete ordered legal outgoing support plus exact owned history-prefix topology, reconstructed on demand; no claim of retaining arbitrary old graph topology or live visit statistics"
+  },
+  "limitations": [
+    "Native epoch test uses an explicitly changed deterministic test evaluator/model byte identity; actual neural optimizer update evidence is root-owned and not claimed here.",
+    "Positive promotion is demonstrated by an explicitly CPU-expensive mechanism fixture; production SmallNet promotion and net efficiency must be read from measured experiment receipts.",
+    "Full serial trace proof here is finite TicTacToe coverage under the shared deterministic History152 comparator; it is not a universal stochastic/GPU MCTS claim.",
+    "No playing-strength, training-quality, all-in speedup or external-engine result is inferred from these tests."
+  ],
+  "independent_read": {
+    "reviewer": "mcts_theory",
+    "source_sha256": "65963040b337438c6e0fcd1851c3b03cab910b9e30be60a86bc264f3c7e06bf4",
+    "scope": "exact origin/epoch intern identities, borrowed-header ordered-payload lookup, once-only hit gain, shared no-hint root-inclusive guard",
+    "result": "no blocker reported; no edits or test reruns by reviewer"
+  },
+  "integration_smoke_reference": {
+    "file": "DRIVER_SMOKE153.json",
+    "status": "root reported six-family compiled smoke passed; not rerun by native worker",
+    "scope": "fresh/lazy and inherited baseline/fresh exact policy/chosen/value; physical/reinvest budget interface"
+  },
+  "failed_attempts": [],
+  "native_source_edits_after_release_build": false,
+  "commits_or_pushes_by_worker": false
+}

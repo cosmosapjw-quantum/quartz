@@ -27,7 +27,10 @@ def credit(candidate,context,raw_id_map,artifact,score,metrics):
  h=read(PATH);assert candidate in h['candidates']
  required={'plan_sha256','binary_sha256','scoring_sha256','panel_sha256','resource_estimand','kind'}
  assert required<=set(context)and raw_id_map
- assert all(len(v)==64 for v in raw_id_map.values())
+ digest=lambda v:isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)
+ assert all(digest(v)for v in raw_id_map.values())
+ assert all(digest(context[k])for k in required if k.endswith('_sha256'))
+ assert context['kind']and context['resource_estimand']
  ck=hashlib.sha256(json.dumps(context,sort_keys=True,separators=(',',':')).encode()).hexdigest()
  keys=[ck+':'+k for k in sorted(raw_id_map)]
  assert not any(k in h['components']for k in keys),'duplicate semantic trial in exact context'

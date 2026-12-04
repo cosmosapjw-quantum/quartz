@@ -1,0 +1,47 @@
+import math
+import pytest
+import harness153 as H
+
+@pytest.fixture
+def archive(tmp_path,monkeypatch):
+ monkeypatch.setattr(H,'ROOT',tmp_path);monkeypatch.setattr(H,'D',tmp_path);monkeypatch.setattr(H,'PATH',tmp_path/'h.json')
+ H.write(H.PATH,{'candidates':{'a':{'id':'a','log_priority':0.},'b':{'id':'b','log_priority':0.}},'evidence':{},'components':{},'stage_history':[]})
+ artifact=tmp_path/'result.json';artifact.write_text('{}')
+ context={k:'a'*64 for k in ('plan_sha256','binary_sha256','scoring_sha256','panel_sha256')}
+ context.update(resource_estimand='full_cpu_fixed_logical',kind='cost')
+ return artifact,context
+
+def test_reencoded_receipt_cannot_recredit_semantic_trial(archive):
+ artifact,context=archive
+ H.credit('a',context,{'paired-cell-1':'b'*64},artifact,.2,{'ratio':.9})
+ artifact.write_text('{"format_changed":true}')
+ with pytest.raises(AssertionError):H.credit('a',context,{'paired-cell-1':'c'*64},artifact,.2,{})
+ assert len(H.read(H.PATH)['components'])==1
+
+def test_resource_contexts_remain_explicit(archive):
+ artifact,context=archive
+ H.credit('a',context,{'cell':'b'*64},artifact,.2,{})
+ other=dict(context,kind='weight_game',resource_estimand='fixed_search_trained_weights')
+ H.credit('a',other,{'cell':'b'*64},artifact,0.,{})
+ h=H.read(H.PATH)
+ assert len(h['evidence'])==2 and len(h['components'])==2
+ assert len({r['context']['resource_estimand']for r in h['evidence'].values()})==2
+
+def test_missing_plan_lock_blocks_score(archive):
+ artifact,context=archive;context.pop('plan_sha256')
+ with pytest.raises(AssertionError):H.credit('a',context,{'cell':'b'*64},artifact,.2,{})
+
+def test_nonfinite_priority_and_fake_digest_rejected(archive):
+ artifact,context=archive
+ with pytest.raises(AssertionError):H.credit('a',context,{'cell':'b'*64},artifact,float('nan'),{})
+ with pytest.raises(AssertionError):H.credit('a',context,{'cell':'x'*64},artifact,0.,{})
+
+def test_exploration_floor_and_stage_without_performance_credit(archive):
+ artifact,context=archive
+ H.credit('a',context,{'cell':'b'*64},artifact,-1.,{})
+ h=H.read(H.PATH);assert all(c['proposal_weight']>=.1 for c in h['candidates'].values())
+ assert math.isclose(sum(c['proposal_weight']for c in h['candidates'].values()),1.)
+ H.update('C99',{'id':'reserve','name':'unimplemented','status':'reserve'},'derived',artifact)
+ h=H.read(H.PATH)
+ assert h['evidence'][h['stage_history'][0]['evidence']]['performance_credit']is False
+ assert h['candidates']['a']['log_priority']==-1.

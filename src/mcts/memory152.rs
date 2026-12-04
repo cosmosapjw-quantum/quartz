@@ -1,5 +1,6 @@
 //! Origin152: owned bounded retired expansions, fresh live statistics.
 //! Serial research path. The enabled native TT owns each temporary live arena.
+#[path="memory153.rs"] pub(crate) mod memory153;
 use crate::game::{EvalResult,Evaluator,GameState,tt_mix64};
 use super::{MctsConfig,MctsEngine,node::{ArenaRef,MctsNode,atomic_f64_load},
     expand::expand_with_result,search::FixedIterations,parallel::VlMode};

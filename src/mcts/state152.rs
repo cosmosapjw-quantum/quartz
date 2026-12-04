@@ -5,6 +5,7 @@ use crate::games::{TicTacToe, Gomoku, Gomoku15, Go, Chess};
 use crate::games::go::GoRuleset;
 use crate::games::gomoku15::GomokuVariant;
 use super::memory152;
+use super::memory152::memory153;
 use serde_json::{json, Value};
 use std::{collections::HashMap, io::{self, BufRead, Write}, sync::Arc,
     time::Instant};
@@ -48,6 +49,7 @@ fn plain_wire<G:GameState>(_:&G,m:G::Move)->String {format!("{m:?}")}
 struct Session<G:GameState> {
     state:G, lane:String, config:Value, history:Vec<G::Move>, version:u64,
     memory:memory152::Memory152<G::Move>,
+    memory153:memory153::Memory153<G::Move>,
     describe:fn(&G)->Value, wire:fn(&G,G::Move)->String,
 }
 trait StateApi: Send {
@@ -179,11 +181,13 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         self.check_version(v)?;
         let t=Instant::now();let c=cpu_ns();
         let arm=v.get("arm").and_then(Value::as_str).unwrap_or("baseline");
-        let mode=memory152::Mode::parse(arm)?;
-        let semantics=match mode{memory152::Mode::Baseline=>"baseline_PUCT152_history_exact",
+        let mode153=memory153::Mode153::parse(arm);
+        let mode=if mode153.is_none(){Some(memory152::Mode::parse(arm)?)}else{None};
+        let semantics=if let Some(new)=mode153{new.semantics()}else{match mode.unwrap(){
+            memory152::Mode::Baseline=>"baseline_PUCT152_history_exact",
             memory152::Mode::StoreOnly=>"store_only152_capture_no_retrieve",
             memory152::Mode::Stm=>"stm152_eager_structural",
-            memory152::Mode::Adaptive=>"adaptive152_eager_structural"};
+            memory152::Mode::Adaptive=>"adaptive152_eager_structural"}};
         if self.state.is_terminal(){
             let mut r=self.receipt(false);
             r["search"]=json!({"arm":arm,"arm_semantics":semantics,"chosen":null,"policy":[],
@@ -198,11 +202,23 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
                     "stale_evaluator_hits":0,"epoch_forks":0,"revalidated_nodes":0},
                 "process_cpu_ns":cpu_ns()-c,"wall_ns":t.elapsed().as_nanos() as u64,
                 "stop_reason":"native_terminal"});
+            if let Some(new)=mode153{
+                let cap=get_u64(v,"iters")?;
+                if cap==0||cap>4096{return Err("B153 must be1..4096".into())}
+                let search=&mut r["search"];
+                search["physical_budget_used"]=json!(0);
+                search["iteration_evaluator_calls"]=json!(0);
+                search["physical_cap"]=json!(new.physical_cap(cap as u32));
+                search["logical_limit"]=json!(new.logical_limit(cap as u32));
+                search["memory"]["historical_visits_imported"]=json!(0);
+                search["memory"]["promotions"]=json!(0);
+                search["memory"]["source_arena_alive_after_drop"]=json!(false);
+            }
             return Ok(r)
         }
         let cap=get_u64(v,"iters")?;
         if cap==0||cap>4096{return Err("iters must be1..4096 current work tokens".into())}
-        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(152);
+        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(if mode153.is_some(){153}else{152});
         let model=v.get("model_path").and_then(Value::as_str).ok_or("model_path required")?;
         let mt=Instant::now();let mc=cpu_ns();
         let bytes:Arc<[u8]>=std::fs::read(model).map_err(|e|format!("model read: {e}"))?.into();
@@ -210,7 +226,14 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         let net=nn::SmallNet::from_bytes(&bytes,self.state.num_actions());
         let model_cpu=cpu_ns()-mc;let model_wall=mt.elapsed().as_nanos() as u64;
         let eval:Arc<dyn Evaluator<G>>=Arc::new(net);
-        let q=memory152::search152(&self.state,&self.history,eval,bytes.clone(),seed,cap as u32,mode,&mut self.memory)?;
+        let q=if let Some(new)=mode153{
+            let origin:Arc<[u8]>=serde_json::to_vec(&self.config).map_err(|e|e.to_string())?.into();
+            memory153::search153(&self.state,&self.history,eval,bytes.clone(),origin,
+                seed,cap as u32,new,&mut self.memory153)?
+        }else{
+            memory152::search152(&self.state,&self.history,eval,bytes.clone(),
+                seed,cap as u32,mode.unwrap(),&mut self.memory)?
+        };
         let policy:Vec<_>=q.policy.iter().map(|&(m,p,n)|json!({"move_id":usize::from(m),
             "policy_idx":self.state.move_to_idx(m),"prob":p,"visits":n})).collect();
         let root_policy:Vec<_>=q.root_eval.iter().map(|&(m,p)|json!({"move_id":usize::from(m),
@@ -238,6 +261,14 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
             "config":{"c_puct":2.0,"n_threads":1,"vl_mode":"off","tt_enabled":true,"history_identity":"exact_interned_typed_path",
                 "meta_flags":0,"root_forced_win":true,"historical_NN7_A1_identity":false},
             "process_cpu_ns":cpu_ns()-c,"wall_ns":t.elapsed().as_nanos() as u64,"stop_reason":"work_token_cap"});
+        if mode153.is_some(){
+            let search=&mut r["search"];
+            search["physical_budget_used"]=json!(q.evaluator_calls);
+            search["physical_cap"]=search["memory"]["physical_cap"].clone();
+            search["logical_limit"]=search["memory"]["logical_limit"].clone();
+            search["stop_reason"]=search["memory"]["stop_reason"].clone();
+            search["work_tokens_used"]=json!(q.iterations);
+        }
         Ok(r)
     }
     fn lifecycle(&mut self,v:&Value)->Result<Value,String>{
@@ -250,8 +281,16 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
             let x=v.get(k).and_then(Value::as_u64).unwrap_or(default as u64);
             if x==0||x>512{Err(format!("{k} must be1..512"))}else{Ok(x as u32)}
         };
-        let z=memory152::lifecycle152(&self.state,&self.history,eval,bytes,
-            v["seed"].as_u64().unwrap_or(152),cap("prefix_iters",64)?,cap("dormant_iters",8)?,cap("wake_iters",64)?)?;
+        let variant153=v["variant153"].as_bool().unwrap_or(false)
+            ||v["arm"].as_str().and_then(memory153::Mode153::parse).is_some();
+        let z=if variant153{
+            let origin:Arc<[u8]>=serde_json::to_vec(&self.config).map_err(|e|e.to_string())?.into();
+            memory153::lifecycle153(&self.state,&self.history,eval,bytes,origin,
+                v["seed"].as_u64().unwrap_or(153),cap("prefix_iters",64)?,cap("dormant_iters",8)?,cap("wake_iters",64)?)?
+        }else{
+            memory152::lifecycle152(&self.state,&self.history,eval,bytes,
+                v["seed"].as_u64().unwrap_or(152),cap("prefix_iters",64)?,cap("dormant_iters",8)?,cap("wake_iters",64)?)?
+        };
         let mut r=self.receipt(false);r["lifecycle"]=z;Ok(r)
     }
 }
@@ -259,7 +298,8 @@ fn boxed<G:GameState>(lane:&str,state:G,config:Value,v:&Value,
     describe:fn(&G)->Value,wire:fn(&G,G::Move)->String)->Result<Box<dyn StateApi>,String>
 where usize:From<G::Move>{
     let mut s=Session{state,lane:lane.into(),config,history:vec![],version:0,describe,wire,
-        memory:memory152::Memory152::new(memory152::Limits::parse(&v["memory_limits"])?) };
+        memory:memory152::Memory152::new(memory152::Limits::parse(&v["memory_limits"])?),
+        memory153:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?) };
     if let Some(history)=v.get("history"){
         let history=history.as_array().ok_or("history must be array")?;
         if history.len()>4096{return Err("history exceeds4096moves".into());}
@@ -315,7 +355,8 @@ impl Server {
         let cmd=v.get("cmd").and_then(Value::as_str).ok_or("cmd required")?;
         if cmd=="capabilities"{return Ok(json!({"schema":SCHEMA,"lanes":LANES,
             "commands":["open","inspect","step","search","certify","close","lifecycle"],"typed_move_id":"native packed integer",
-            "cpu_clock":"CLOCK_PROCESS_CPUTIME_ID","model_format":"QZ139MLP_D256_H32"}));}
+            "cpu_clock":"CLOCK_PROCESS_CPUTIME_ID","model_format":"QZ139MLP_D256_H32",
+            "explicit_research_arms":["fresh153","lazy153","physical153","reinvest153"]}));}
         if cmd=="open"{
             let session=new_session(v)?;let id=self.next;self.next+=1;
             let mut r=session.inspect(v["include_features"].as_bool().unwrap_or(false));
@@ -408,6 +449,34 @@ mod tests {
         for (lane,h) in [("gravity_connect4",vec![0,1,0,1,0,1,0]),("hex5",vec![0,1,5,2,10,3,15,4,20])] {
             let r=new_session(&json!({"lane":lane,"history":h})).unwrap().inspect(false);
             assert_eq!(r["terminal"],true);assert_eq!(r["outcome_black"],1.0);
+        }
+    }
+
+    #[test]
+    fn state153_terminal_arms_keep_root_inclusive_contract_without_model_load(){
+        let mut server=Server::new();
+        let opened=server.request(&json!({"cmd":"open","lane":"tictactoe",
+            "history":[0,3,1,4,2]})).unwrap();
+        let id=opened["session_id"].as_u64().unwrap();
+        assert_eq!(opened["terminal"],true);
+        for arm in ["fresh153","lazy153","physical153","reinvest153"]{
+            let output=server.request(&json!({"cmd":"search","session_id":id,
+                "state_version":5,"arm":arm,"iters":8})).unwrap();
+            let search=&output["search"];
+            for key in ["iterations","root_visits","work_tokens_used","evaluator_calls",
+                "physical_budget_used","root_evaluator_calls","iteration_evaluator_calls"]{
+                assert_eq!(search[key],0,"{arm}/{key}");
+            }
+            let paid=matches!(arm,"physical153"|"reinvest153");
+            assert_eq!(search["physical_cap"],if paid{json!(8)}else{Value::Null});
+            assert_eq!(search["logical_limit"],if paid{json!(16)}else{json!(8)});
+            assert_eq!(search["stop_reason"],"native_terminal");
+            assert_eq!(search["model_load_policy"],"skipped_terminal");
+            assert_eq!(search["memory"]["historical_visits_imported"],0);
+            assert_eq!(search["memory"]["stale_evaluator_hits"],0);
+            assert_eq!(search["memory"]["promotions"],0);
+            assert_eq!(search["chosen"],Value::Null);
+            assert_eq!(search["policy"],json!([]));
         }
     }
 }
