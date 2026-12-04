@@ -1,0 +1,925 @@
+{
+  "artifacts": {
+    "BACKUP_READBACK_C09.json": "f9274e3e991a6ff69fb264b88dcb138d92b99fc583266d4da134f17409b3dd1a",
+    "C10.md": "21ab4c4d04cf153fac6a80fe2ff5ff169b7a2930622bed6e08ca44c18a12d700",
+    "CANDIDATE_STATUS151.json": "06ed2d23827db1847db4503858e5e10b7fd20223e299c6617d7d0a00e2bcd11a",
+    "CODE_REVIEW151.json": "589b9f91e4f1b63b6c6478735577f9ee04c663ab73d53b7819e93235db487723",
+    "CODE_REVIEW151.md": "7e3aa12fba7f0be9cff52a5f315df82d7a524565af2bc7fa862e4abfb9e56ed9",
+    "DRIFT_FINAL151.json": "137791a1a640e837f52dd4342ec8102efa00c4a7dcac65601d63ba839318b723",
+    "ENGINE_IDENTITY151.json": "4e90b66edaa1fa66c0cd03c0ca0b3d41b28635cec740c9be3d3143ce277b8c4d",
+    "FIGURE_PROVENANCE151.json": "8fe6865539ecd6457908863a01032edd3550abfdca11ad58f2b14ea694b167ef",
+    "NEXT151.md": "c263a6e8a40cd014b3d6552fbeb230ddbffaa05f9ebfcb6cdb853ed587a6e283",
+    "NORMALIZED_OUTCOMES151.json": "96712995cd0df20fb20ebed77339bb306052c8c110ae74e4f82d47733ecb1009",
+    "OUTCOME_BOUNDS151.png": "cc9325c922f16a302bf840fa6949a383479ec2381ee39bad724686dd593171b1",
+    "OUTCOME_BOUNDS151.svg": "ba6ef1b6af47e831c5e2b804fb8002af508ac39d995b3b4a018aebe6f2ca33b1",
+    "REPORT151.md": "051e462729980618637e73fb39dac8e41ea7b1d3df3db8cf447fb0b58398e49d",
+    "SCORECARD151.json": "34cd345aaad64e287da6da50fabd4efdaacdff2d8cdc158283c6dbea7d1288e1",
+    "WEIGHT_UPDATE151.json": "5a8c4fceafdb7ee4291eb79e5f8727546417d3d127ec199511d0fc52aa548754"
+  },
+  "backup": {
+    "cloud_sync_claim": false,
+    "final_receipt_scope": "Exact final C10 head/tree and complete data readback performed after this commit; external receipt avoids self-referential commit",
+    "final_required_receipt": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin151_state_learning_backups/READBACK-C10.json",
+    "pre_final_restore": {
+      "base_source": "isolated shallow fetch from retained repository; delta is not standalone",
+      "bundle": "C09-44fec7a1fcd6.bundle",
+      "bundle_sha256": "717152cb95fe828f2c3901eb3e5229614253e95eda80dfdb077e791bee4f9ca2",
+      "cas_objects_checked": 1439,
+      "data_paths_restored": 2046,
+      "elapsed_s": 2.8025879859924316,
+      "head": "44fec7a1fcd6b74fcb891cb92db617033f27062d",
+      "manifest_sha256": "e03da4ac76af7c0032eea5775bf564930f98913673d4b7ac27408c3938b13e23",
+      "mathharness_sha256": "84eb1b8e29ab94db3719b0c9d5d9675c8c35731a0c3a57f69a119af161a1d339",
+      "not_verified": [
+        "Dropbox cloud synchronization",
+        "new independent rerun of every restored training job"
+      ],
+      "required_base": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+      "restored_model_named_paths": 138,
+      "stage": "C09",
+      "status": "implementation_verified",
+      "tests": [
+        "bundle prerequisites verified",
+        "isolated exact HEAD/tree checkout",
+        "git connectivity",
+        "every CAS digest",
+        "every materialized data path",
+        "harness identity"
+      ],
+      "tree": "bfa75a3ccff7842f324e8ac229df25e29517f2c1",
+      "unique_data_bytes": 1112822600
+    },
+    "requires_base": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+    "retention": "Same-cycle superseded cumulative bundles only; unique payloads/manifests/old branches retained",
+    "standalone": false
+  },
+  "base": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+  "binary_sha": "42349b37a0659784408d5939421655b3ac663dbbcd142572e266fa5ec3db4d53",
+  "branch": "research/quartz-origin151-state-learning-20261204",
+  "client_date": "2026-12-04",
+  "counts": {
+    "all_actual_game_receipts": 906,
+    "cost_calibration_queries": 552,
+    "cost_heldout_queries": 828,
+    "cost_route_games": 46,
+    "external_finished_terminal_games": 48,
+    "external_game_receipts": 68,
+    "external_runtime_failures": 3,
+    "native_distinct_model_bytes": 98,
+    "native_fits": 138,
+    "native_post_games": 552,
+    "nn7_distinct_tensor_states": 4,
+    "nn7_fits": 6,
+    "nn7_post_games": 160,
+    "nn7_teacher_games": 80
+  },
+  "decisions": {
+    "NN7_learning": "teacher benefit unresolved",
+    "NN7_search": "C3LI scoped positive exploratory search result",
+    "external": "four no-opponent-search opening conversions; 17 censors and 3 MoHex failures kept",
+    "native": "B retained as default comparison; LC151 repair retained but not promoted above B",
+    "native_cost": "23/23 routes baseline; no new route strength evidence",
+    "next_cycle": "proposed NEXT151, not executed"
+  },
+  "evidence_scope": [
+    "All censor intervals are descriptive finite-panel identification bounds, not confidence intervals.",
+    "Native contrast B uses the same new helper, initialization, seeds and root targets; it is not the old B1507 binary.",
+    "Native 23 configurations comprise six families, with correlated rule variants and repeated tensor models.",
+    "Native LC151 rescue versus S5R does not establish superiority to B, nor isolate the signed contrast from its root-step guard.",
+    "NN7 teacher-generated data did not demonstrate learning improvement; search-controller result is a separate contrast.",
+    "External games use frozen B1507 evaluators for both native arms, not LC151 weights.",
+    "All four external wins end before an opponent search move; do not credit general engine strength.",
+    "The all-baseline cost routing produces no strength-eligible contrast.",
+    "Unique receipts do not imply independent evidence; no global pooled win rate is defined."
+  ],
+  "external_by_arm": {
+    "baseline": {
+      "D": 0,
+      "L": 22,
+      "W": 2,
+      "aliases_excluded": 0,
+      "completed_score": 0.08333333333333333,
+      "component_count": 17,
+      "component_equal_weight_bounds": [
+        0.058823529411764705,
+        0.35294117647058826
+      ],
+      "finite_panel_score_bounds": [
+        0.058823529411764705,
+        0.35294117647058826
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 34,
+      "unique_receipts": 34,
+      "unresolved": 10
+    },
+    "candidate": {
+      "D": 2,
+      "L": 20,
+      "W": 2,
+      "aliases_excluded": 0,
+      "completed_score": 0.125,
+      "component_count": 17,
+      "component_equal_weight_bounds": [
+        0.08823529411764706,
+        0.38235294117647056
+      ],
+      "finite_panel_score_bounds": [
+        0.08823529411764706,
+        0.38235294117647056
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 34,
+      "unique_receipts": 34,
+      "unresolved": 10
+    }
+  },
+  "independent_review": {
+    "aggregation": "Parent receipt reconciliation, not part of the independent source review",
+    "blocking_findings": 0,
+    "head": "e1dec735c4a7985c1680126a7fa0780798706bc6",
+    "source_hashes_rechecked": [
+      {
+        "path": "src/game.rs",
+        "sha256": "137827a35bc61cd51883a70aaf529da7e4005351738cb92d12838ebf2f7a2334"
+      },
+      {
+        "path": "src/mcts/policy/tactical.rs",
+        "sha256": "d619ebad19fa62c7af92f33e5dc03daf4f648bc40a6c09119f44093d6bc78b7a"
+      },
+      {
+        "path": "src/mcts/state151.rs",
+        "sha256": "ec9955dfbe0f1bec89a6c0da7b9f27a4a6399e2815a1d198c268da3dff8b7228"
+      },
+      {
+        "path": "src/mcts/hetero149.rs",
+        "sha256": "7aafc66bc570522ba6b4f55858193a8136c8635f6d99f6213c4efd28e81bf8b6"
+      },
+      {
+        "path": "scripts/p2/learning151.py",
+        "sha256": "f31fc67524d010f0d42525cc86aa9953997cc8aabb8e3f2a05916253517c70f6"
+      },
+      {
+        "path": "scripts/p2/exit_train.py",
+        "sha256": "213f8dbf2c6de8cd47af1aa5d3cb13cbc244dae743ba82ef0fd3920c623192de"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/train151.py",
+        "sha256": "98fa5b160177519fad7cd440110573250842ce50e1485091bc37b4c7f98b49c7"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/certify_aux151.py",
+        "sha256": "3fe54217aeaebcbff842b0335ee65d9df761be9bcaf664d23e6eb7aba1e2e3e3"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/nn7_151.py",
+        "sha256": "30d89be2204f2481ee144e6273045ad0304fc2198d5da94236dc23d1f61a9464"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/cost151.py",
+        "sha256": "f07390f22e32c4ec84a4d52c60952d2a46c8dba4280a54059d446b3f97b8b018"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/external151.py",
+        "sha256": "69b9ff34cabee6b73929e05418c184aa57d27274a5ac30e1fc7af905c9cdaa33"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/outcomes151.py",
+        "sha256": "735d235b14c74e48dd2204aea5beb4dacffd5c4bce0419103fcb75f37f6d0a78"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/harness151.py",
+        "sha256": "0630e81f01c2d747571a8a3b95fe3a3233b4b8b65022c96c43919240b3547576"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/analyze_learning151.py",
+        "sha256": "c4663142b4533e6133544c7b7392d3eb550de69d64c0f8663da6f3346aeffd4f"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/audit_external151.py",
+        "sha256": "a24581742fba195e4662a0521da5961d226435fe76dd939ad48f47bdaead2462"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/inspect_openings151.py",
+        "sha256": "8689797b9947fba5a6a484c5ed00d70a915e81bb5eebce747092d835b953afe5"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/common151.py",
+        "sha256": "e2001e74c51534b9a6a064a80dffe99f2b9d895a4f0da65381026a8f54e45ed3"
+      },
+      {
+        "path": "docs/research/quartz_origin151_state_learning_20261204/restore151.py",
+        "sha256": "00854d5099df5087526478aeba77d8fae3c817f7d8630477eff155c44819489e"
+      }
+    ],
+    "verdict": "Caution"
+  },
+  "mathharness": {
+    "candidates": 20,
+    "primary_empirical_delta": 6.764069264069267e-05,
+    "purpose": "auditable proposal allocation, not a statistical performance posterior",
+    "sha256": "feb4cc18d463185620d16be9a0181132a3038f69d43bee5d6b22f7e5acbc4003",
+    "stage_snapshots": 20,
+    "weights": {
+      "JOC151": 0.05482610941031155,
+      "N151-02": 0.0485821899215575,
+      "N151-03": 0.05263991425697671,
+      "N151-04": 0.05263991425697671,
+      "N151-05": 0.05263991425697671,
+      "N151-06": 0.050560341099423735,
+      "N151-07": 0.050560341099423735,
+      "N151-08": 0.0485821899215575,
+      "N151-09": 0.0485821899215575,
+      "N151-10": 0.0485821899215575,
+      "N151-11": 0.0485821899215575,
+      "N151-12": 0.0485821899215575,
+      "N151-13": 0.0485821899215575,
+      "N151-14": 0.0595438635586651,
+      "N151-15": 0.050560341099423735,
+      "N151-16": 0.05263991425697671,
+      "N151-17": 0.04491060911079511,
+      "N151-18": 0.04491060911079511,
+      "N151-19": 0.04491060911079511,
+      "N151-20": 0.0485821899215575
+    }
+  },
+  "native_family_cards": [
+    {
+      "D": 0,
+      "L": 2,
+      "W": 1,
+      "aliases_excluded": 0,
+      "completed_score": 0.3333333333333333,
+      "component_count": 4,
+      "component_equal_weight_bounds": [
+        0.0625,
+        0.875
+      ],
+      "contrast": "LC151vsB",
+      "family": "Chess",
+      "finite_panel_score_bounds": [
+        0.0625,
+        0.875
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 16,
+      "unique_receipts": 16,
+      "unresolved": 13
+    },
+    {
+      "D": 0,
+      "L": 2,
+      "W": 5,
+      "aliases_excluded": 0,
+      "completed_score": 0.7142857142857143,
+      "component_count": 4,
+      "component_equal_weight_bounds": [
+        0.3125,
+        0.875
+      ],
+      "contrast": "LC151vsS5R",
+      "family": "Chess",
+      "finite_panel_score_bounds": [
+        0.3125,
+        0.875
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 16,
+      "unique_receipts": 16,
+      "unresolved": 9
+    },
+    {
+      "D": 0,
+      "L": 1,
+      "W": 1,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 4,
+      "component_equal_weight_bounds": [
+        0.0625,
+        0.9375
+      ],
+      "contrast": "S5RvsB",
+      "family": "Chess",
+      "finite_panel_score_bounds": [
+        0.0625,
+        0.9375
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 16,
+      "unique_receipts": 16,
+      "unresolved": 14
+    },
+    {
+      "D": 0,
+      "L": 4,
+      "W": 4,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "LC151vsB",
+      "family": "Connect4",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 4,
+      "W": 4,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "LC151vsS5R",
+      "family": "Connect4",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 4,
+      "W": 4,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "S5RvsB",
+      "family": "Connect4",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 11,
+      "W": 15,
+      "aliases_excluded": 24,
+      "completed_score": 0.5769230769230769,
+      "component_count": 14,
+      "component_equal_weight_bounds": [
+        0.26785714285714285,
+        0.8035714285714286
+      ],
+      "contrast": "LC151vsB",
+      "family": "Go",
+      "finite_panel_score_bounds": [
+        0.26785714285714285,
+        0.8035714285714286
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 56,
+      "unique_receipts": 80,
+      "unresolved": 30
+    },
+    {
+      "D": 0,
+      "L": 0,
+      "W": 44,
+      "aliases_excluded": 24,
+      "completed_score": 1.0,
+      "component_count": 14,
+      "component_equal_weight_bounds": [
+        0.7857142857142857,
+        1.0
+      ],
+      "contrast": "LC151vsS5R",
+      "family": "Go",
+      "finite_panel_score_bounds": [
+        0.7857142857142857,
+        1.0
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 56,
+      "unique_receipts": 80,
+      "unresolved": 12
+    },
+    {
+      "D": 0,
+      "L": 38,
+      "W": 3,
+      "aliases_excluded": 24,
+      "completed_score": 0.07317073170731707,
+      "component_count": 14,
+      "component_equal_weight_bounds": [
+        0.05357142857142857,
+        0.32142857142857145
+      ],
+      "contrast": "S5RvsB",
+      "family": "Go",
+      "finite_panel_score_bounds": [
+        0.05357142857142857,
+        0.32142857142857145
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 56,
+      "unique_receipts": 80,
+      "unresolved": 15
+    },
+    {
+      "D": 0,
+      "L": 34,
+      "W": 30,
+      "aliases_excluded": 0,
+      "completed_score": 0.46875,
+      "component_count": 16,
+      "component_equal_weight_bounds": [
+        0.46875,
+        0.46875
+      ],
+      "contrast": "LC151vsB",
+      "family": "Gomoku",
+      "finite_panel_score_bounds": [
+        0.46875,
+        0.46875
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 64,
+      "unique_receipts": 64,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 30,
+      "W": 34,
+      "aliases_excluded": 0,
+      "completed_score": 0.53125,
+      "component_count": 16,
+      "component_equal_weight_bounds": [
+        0.53125,
+        0.53125
+      ],
+      "contrast": "LC151vsS5R",
+      "family": "Gomoku",
+      "finite_panel_score_bounds": [
+        0.53125,
+        0.53125
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 64,
+      "unique_receipts": 64,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 33,
+      "W": 31,
+      "aliases_excluded": 0,
+      "completed_score": 0.484375,
+      "component_count": 16,
+      "component_equal_weight_bounds": [
+        0.484375,
+        0.484375
+      ],
+      "contrast": "S5RvsB",
+      "family": "Gomoku",
+      "finite_panel_score_bounds": [
+        0.484375,
+        0.484375
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 64,
+      "unique_receipts": 64,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 4,
+      "W": 4,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "LC151vsB",
+      "family": "Hex",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 4,
+      "W": 4,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "LC151vsS5R",
+      "family": "Hex",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 0,
+      "L": 4,
+      "W": 4,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "S5RvsB",
+      "family": "Hex",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 4,
+      "L": 2,
+      "W": 2,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "LC151vsB",
+      "family": "TTT",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 4,
+      "L": 2,
+      "W": 2,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "LC151vsS5R",
+      "family": "TTT",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 4,
+      "L": 2,
+      "W": 2,
+      "aliases_excluded": 0,
+      "completed_score": 0.5,
+      "component_count": 2,
+      "component_equal_weight_bounds": [
+        0.5,
+        0.5
+      ],
+      "contrast": "S5RvsB",
+      "family": "TTT",
+      "finite_panel_score_bounds": [
+        0.5,
+        0.5
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 8,
+      "unique_receipts": 8,
+      "unresolved": 0
+    }
+  ],
+  "native_fresh_sensitivity": {
+    "LC151vsB": {
+      "D": 0,
+      "L": 57,
+      "W": 56,
+      "aliases_excluded": 24,
+      "completed_score": 0.49557522123893805,
+      "component_count": 39,
+      "component_equal_weight_bounds": [
+        0.358974358974359,
+        0.6346153846153846
+      ],
+      "finite_panel_score_bounds": [
+        0.358974358974359,
+        0.6346153846153846
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 156,
+      "unique_receipts": 180,
+      "unresolved": 43
+    },
+    "LC151vsS5R": {
+      "D": 0,
+      "L": 42,
+      "W": 93,
+      "aliases_excluded": 24,
+      "completed_score": 0.6888888888888889,
+      "component_count": 39,
+      "component_equal_weight_bounds": [
+        0.5961538461538461,
+        0.7307692307692307
+      ],
+      "finite_panel_score_bounds": [
+        0.5961538461538461,
+        0.7307692307692307
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 156,
+      "unique_receipts": 180,
+      "unresolved": 21
+    },
+    "S5RvsB": {
+      "D": 0,
+      "L": 82,
+      "W": 45,
+      "aliases_excluded": 24,
+      "completed_score": 0.3543307086614173,
+      "component_count": 39,
+      "component_equal_weight_bounds": [
+        0.28846153846153844,
+        0.47435897435897434
+      ],
+      "finite_panel_score_bounds": [
+        0.28846153846153844,
+        0.47435897435897434
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 156,
+      "unique_receipts": 180,
+      "unresolved": 29
+    }
+  },
+  "native_full": {
+    "LC151vsB": {
+      "D": 4,
+      "L": 57,
+      "W": 56,
+      "aliases_excluded": 24,
+      "completed_score": 0.49572649572649574,
+      "component_count": 40,
+      "component_equal_weight_bounds": [
+        0.3625,
+        0.63125
+      ],
+      "finite_panel_score_bounds": [
+        0.3625,
+        0.63125
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 160,
+      "unique_receipts": 184,
+      "unresolved": 43
+    },
+    "LC151vsS5R": {
+      "D": 4,
+      "L": 42,
+      "W": 93,
+      "aliases_excluded": 24,
+      "completed_score": 0.6834532374100719,
+      "component_count": 40,
+      "component_equal_weight_bounds": [
+        0.59375,
+        0.725
+      ],
+      "finite_panel_score_bounds": [
+        0.59375,
+        0.725
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 160,
+      "unique_receipts": 184,
+      "unresolved": 21
+    },
+    "S5RvsB": {
+      "D": 4,
+      "L": 82,
+      "W": 45,
+      "aliases_excluded": 24,
+      "completed_score": 0.35877862595419846,
+      "component_count": 40,
+      "component_equal_weight_bounds": [
+        0.29375,
+        0.475
+      ],
+      "finite_panel_score_bounds": [
+        0.29375,
+        0.475
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 160,
+      "unique_receipts": 184,
+      "unresolved": 29
+    }
+  },
+  "nn7": {
+    "controller": {
+      "D": 0,
+      "L": 4,
+      "W": 60,
+      "aliases_excluded": 32,
+      "completed_score": 0.9375,
+      "component_count": 8,
+      "component_equal_weight_bounds": [
+        0.9375,
+        0.9375
+      ],
+      "finite_panel_score_bounds": [
+        0.9375,
+        0.9375
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 64,
+      "unique_receipts": 96,
+      "unresolved": 0
+    },
+    "sampler": {
+      "D": 0,
+      "L": 0,
+      "W": 0,
+      "aliases_excluded": 32,
+      "completed_score": null,
+      "component_count": 0,
+      "component_equal_weight_bounds": null,
+      "finite_panel_score_bounds": null,
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 0,
+      "unique_receipts": 32,
+      "unresolved": 0
+    },
+    "teacher": {
+      "D": 0,
+      "L": 18,
+      "W": 14,
+      "aliases_excluded": 0,
+      "completed_score": 0.4375,
+      "component_count": 8,
+      "component_equal_weight_bounds": [
+        0.4375,
+        0.4375
+      ],
+      "finite_panel_score_bounds": [
+        0.4375,
+        0.4375
+      ],
+      "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence",
+      "planned_nonalias": 32,
+      "unique_receipts": 32,
+      "unresolved": 0
+    }
+  },
+  "schema": "origin151_final_results_v1",
+  "scope": "One R01-R10 theory cycle followed by C01-C10 coding cycle; no automatic next research cycle",
+  "sources": [
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/native/ARENA151.json",
+      "sha256": "15cf79e12b0d2aef261b1aef70a04cffd1e811bcaebb240189d6d1bed9a7e0e8"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/native/ANALYSIS151.json",
+      "sha256": "d9c1b96aef16483a1f0ecaab7c83d7fb69465ee39fad047c32be83ed46676d24"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/native/OPENING_IDENTITY151.json",
+      "sha256": "eb85ac2ac2145d231dcc5c823e62ce53b95debb205cb5b2717066e2baaad2d88"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/native/PANEL_AND_TARGETS151.json",
+      "sha256": "323c62d090fbf8fa674b05a3050e831b4a91fac4e4570f03ed34fd0d0e4e1bee"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/native/TRAIN151.json",
+      "sha256": "3a520d0761e827174ff31d48fd3d756daafe003ff654a93c1038f83ca55b9266"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/native/CERTIFICATES.json",
+      "sha256": "77a0d7977f3e72f2ca9a46a91ede43c879a5f9f8040516ccaf4140e3f244b8a8"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/ANALYSIS151.json",
+      "sha256": "f59484269404ef47b26f17b7d315ce27b2b01f264c539f0df88d42de24288cea"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/FITS.json",
+      "sha256": "e0e9bc1c6653612b6d09b73ffcdca57313e6c84e34c996d86774de1fa8078eac"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/FIT_IDENTITY_AUDIT.json",
+      "sha256": "e32598c451cacea0d308f65dc39fa944864760843f822e2e316a8b8b2c16cc5d"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/POST_JOBS.json",
+      "sha256": "8c6b560d794f4b37217243fe28236cab53af449a761c27dcccc37e3c7d7e694a"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/cost151/games.jsonl",
+      "sha256": "14977c2c72cad95a1ae769606fc6e0e22428415670e1a91a3d5357c1591619f5"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/COST151_AUDIT.json",
+      "sha256": "e0d5912395be08deda4ae27486fd5a7f5ce5a510cc0053096ccd629a4584ae09"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/EXTERNAL_AUDIT151.json",
+      "sha256": "7c46e83c132223b58d308377930bcfb801923a5a23e2da30afab9ec221a4945e"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/EXTERNAL_EXPOSURE151.json",
+      "sha256": "fb21ec1b319faeddb83b730f5efe77a34c5d9663a29a9c00bd978b8277372c40"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/learning_teacher_1516101.jsonl",
+      "sha256": "490562891a0c89d352b73e356cc09df8d83b06780288dc26bedc7cc9cd7988c0"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/learning_sampler_1516101.jsonl",
+      "sha256": "424439bd814f6aadd316d3c15502631d539e2f3e0fff4785357c60f7ac33f78f"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/learning_teacher_1516103.jsonl",
+      "sha256": "9107b58a0f40470394f2ca5e719670db58b4f9c25cd5fbf2256f8ce3e0834b51"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/learning_sampler_1516103.jsonl",
+      "sha256": "4852c4b5f45144c9e81f6be5a063f214c5e05517538974537e5b50b638bd3971"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/controller_A1_rows_1516101.jsonl",
+      "sha256": "96e96f525f70a8a40999d1c5f5f1fcf63e618e602656d9af7b74601bbea73c84"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/controller_A1_rows_1516103.jsonl",
+      "sha256": "c83bc3b6a97bc8ca0425df3e11c6775c2ca340cc32c6fab6a69a781919558430"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/controller_C3LI_rows_1516101.jsonl",
+      "sha256": "af62f05261121e91ff3aca99ae19e630fd92e2ecf4359c2a4c8f27c1064caebd"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/controller_C3LI_rows_1516103.jsonl",
+      "sha256": "1f0472d40f4a5a332438764eaf95f1bb9b290f2c3af9d6e24a760170d2ce0c9c"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/controller_C3LI_balanced_1516101.jsonl",
+      "sha256": "fba24523aca25d796ae1fa03bacd46d40c406ddfdc66c2ca1d517fc17b90cf30"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/controller_C3LI_balanced_1516103.jsonl",
+      "sha256": "d4cdf5f22a7fb8ba3e41713f16fa4554e0aec00940730cc787c09034ab2fc607"
+    }
+  ],
+  "timezone": "Asia/Seoul"
+}

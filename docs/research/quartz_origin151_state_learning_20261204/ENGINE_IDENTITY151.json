@@ -1,0 +1,62 @@
+{
+  "schema": "origin151_engine_identity_v1",
+  "basis": "Existing inventory and saved startup logs; no new engine invocation in this verification",
+  "inventory": "docs/research/quartz_origin150_direct_decision_20261204/ENGINES150.json",
+  "engines": [
+    {
+      "name": "Stockfish",
+      "version": "16",
+      "sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+      "evidence": "RUN/external151/chess_first_baseline.uci.jsonl: id name Stockfish 16"
+    },
+    {
+      "name": "GNU Go",
+      "version": null,
+      "sha256": "ed73640a51fa6a1fc206eaf91aff8dc7421dfb85c1bb91b343d2f475a92e1e0a",
+      "evidence": "Saved GTP name only; no version query"
+    },
+    {
+      "name": "Rapfi",
+      "version": null,
+      "artifact_directory": "rapfi_release_250615",
+      "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c",
+      "evidence": "Saved argv; release directory not equated to a version/build commit",
+      "gomoku9_evaluator": "classical fallback: mix9svq disabled; no compatible weight config",
+      "gomoku15_evaluator": "logged mix9svq freestyle/standard/renju weights, locked in EXTERNAL_PLAN151"
+    },
+    {
+      "name": "MoHex",
+      "version": "2.0.CMake",
+      "build_banner": "Nov 30 2026",
+      "sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94",
+      "evidence": "RUN/external151/hex5_first_baseline.gtp.jsonl.stderr"
+    },
+    {
+      "name": "Pons c4solver",
+      "version": null,
+      "sha256": "fca2b665b1b3dbd88f2f50a7e0ba86fd8ae253f2861da1ad51cf110c69f741ed",
+      "evidence": "saved pons argv and prior inventory"
+    },
+    {
+      "name": "OpenSpiel",
+      "version": "2.0.2",
+      "wheel_sha256": "73532021e2990595157e58bc7b744b1997ba705ecf21bf1d5474b51d10196318",
+      "runtime_extension_sha256": "9a6da95b9c26f467b5240d42f89866dd0ae8865539d85fc38ebdaa8c113ef9b5",
+      "evidence": "Wheel locked before games; actual pyspiel.so hash observed by post-run audit"
+    }
+  ],
+  "coverage": {
+    "native_configs": 23,
+    "external_compatible": 17,
+    "external_unavailable": 6,
+    "independent_engine_families_used": 5,
+    "additional_framework": "OpenSpiel"
+  },
+  "not_executed_variant": {
+    "name": "Rapfi shared-NNUE bridge build",
+    "path": "/home/cosmosapjw/quantum/research/rapfi_250615_quartz_bridge_build_20261125/pbrain-rapfi",
+    "sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+    "scope": "Same Rapfi family, separate integration build; not in this frozen external panel."
+  },
+  "availability_limit": "All independent engine families in the existing inventory, not every installed executable build. Prior inventory reported no KataGo; no new global filesystem search in this final verification."
+}

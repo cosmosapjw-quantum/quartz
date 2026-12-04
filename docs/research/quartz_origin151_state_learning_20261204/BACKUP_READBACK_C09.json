@@ -1,0 +1,29 @@
+{
+  "base_source": "isolated shallow fetch from retained repository; delta is not standalone",
+  "bundle": "C09-44fec7a1fcd6.bundle",
+  "bundle_sha256": "717152cb95fe828f2c3901eb3e5229614253e95eda80dfdb077e791bee4f9ca2",
+  "cas_objects_checked": 1439,
+  "data_paths_restored": 2046,
+  "elapsed_s": 2.8025879859924316,
+  "head": "44fec7a1fcd6b74fcb891cb92db617033f27062d",
+  "manifest_sha256": "e03da4ac76af7c0032eea5775bf564930f98913673d4b7ac27408c3938b13e23",
+  "mathharness_sha256": "84eb1b8e29ab94db3719b0c9d5d9675c8c35731a0c3a57f69a119af161a1d339",
+  "not_verified": [
+    "Dropbox cloud synchronization",
+    "new independent rerun of every restored training job"
+  ],
+  "required_base": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+  "restored_model_named_paths": 138,
+  "stage": "C09",
+  "status": "implementation_verified",
+  "tests": [
+    "bundle prerequisites verified",
+    "isolated exact HEAD/tree checkout",
+    "git connectivity",
+    "every CAS digest",
+    "every materialized data path",
+    "harness identity"
+  ],
+  "tree": "bfa75a3ccff7842f324e8ac229df25e29517f2c1",
+  "unique_data_bytes": 1112822600
+}

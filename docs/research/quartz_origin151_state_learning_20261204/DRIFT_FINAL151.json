@@ -1,0 +1,53 @@
+{
+  "anchors": [
+    {
+      "actual_sha": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f",
+      "commit": "7241ad0c",
+      "path": "docs/THESIS.md",
+      "sha256": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f",
+      "unchanged": true
+    },
+    {
+      "actual_sha": "1491beadd124609730b9778b6ce435b086077b4992186964eb9766bfafd4291b",
+      "commit": "15f3a198",
+      "path": "docs/CONTROLLER_NOTES.md",
+      "sha256": "1491beadd124609730b9778b6ce435b086077b4992186964eb9766bfafd4291b",
+      "unchanged": true
+    },
+    {
+      "actual_sha": "995e790cbe97938b44e1c04be51046e850d3760448b7270c8361b4c823a127c7",
+      "commit": "3bcaa435",
+      "path": "docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md",
+      "sha256": "995e790cbe97938b44e1c04be51046e850d3760448b7270c8361b4c823a127c7",
+      "unchanged": true
+    }
+  ],
+  "checked_against_head": "44fec7a1fcd6b74fcb891cb92db617033f27062d",
+  "decision": "preserved original metacognitive controller/MCTS intent; no biological equivalence or literal thermodynamic superiority claim",
+  "historical_boundary": "Original legacy proposal explicitly rejects literal thermodynamic claims; current nonequilibrium effective-process framework is a qualified extension.",
+  "implementation": {
+    "cost": "whole-pipeline native CPU plus wrapper CPU, wall and physical evaluator calls",
+    "failure_preservation": "S5R negative learning, cost bypass aliases, 17 external censors and 3 MoHex failures retained",
+    "information_state": "typed native history and engine/evaluator identity are explicit; NN7 no-history encoding is still a limitation",
+    "nonequilibrium_scope": "effective augmented computational process; fixed-kernel KL contraction is not a Lyapunov theorem for changing search trees",
+    "separate_controller": "cost151.py chooses a computation pipeline before invoking state151 native MCTS; calibration frozen before heldout"
+  },
+  "invariants": [
+    "separate metacognitive controller and MCTS",
+    "information and control objective accounts for actual paid computation",
+    "nonequilibrium framework with explicit effective-state conventions",
+    "typed state and evaluator identity distinct from empirical MCTS statistics",
+    "falsification and failure preservation"
+  ],
+  "protected_assets": [
+    {
+      "blob": "e3d35ca4d5e8a1e9c4a274de780591a3c014bf56",
+      "path": "quartz_idea_foundry_skeleton.zip"
+    },
+    {
+      "blob": "e336931ca03b3e03ae6818e585592cb8c43a5e7d",
+      "path": "quartz_idea_foundry_skeleton.patch"
+    }
+  ],
+  "schema": "origin151_final_drift_watchdog_v1"
+}
