@@ -1,0 +1,3459 @@
+{
+  "activation": {
+    "baseline": {
+      "acted": 0,
+      "benchmark_safe_false": 1342,
+      "decisions": 1342,
+      "evaluator_paths": {
+        "serial_stdio": 1342
+      },
+      "flags": {
+        "none": 1342
+      },
+      "iterations": {
+        "16": 1342
+      },
+      "lock_stopped": 0,
+      "meta_present": 0
+    },
+    "candidate_transfer": {
+      "acted": 0,
+      "benchmark_safe_false": 1432,
+      "decisions": 1432,
+      "evaluator_paths": {
+        "serial_stdio": 1432
+      },
+      "flags": {
+        "23": 1432
+      },
+      "iterations": {
+        "10": 116,
+        "11": 24,
+        "12": 350,
+        "13": 16,
+        "14": 68,
+        "15": 92,
+        "16": 472,
+        "9": 294
+      },
+      "lock_stopped": 960,
+      "meta_present": 1432
+    }
+  },
+  "all_input_locks": {
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqrenju_bs15_black.bin.lz4": "7ab8c974c30da07717ce6a504616a62ac8c981500503f0ced0fadefd3f46c5ec",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqrenju_bs15_white.bin.lz4": "a31f318518d3b5630489054d9eb013fd5353c553999640c2bcfd8d95e6fe4e4e",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqstandard_bs15.bin.lz4": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/external_stateful_bench.py": "7c42d765a7fb2e2d2919fc291caae578fa434cceb963decd09ce9d0fc68d6b5e",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_origin150_direct_decision_20261204/rapfi150_teacher.py": "d95ef7d9531b7613a69c1e508b7128390e88a8cb37cf1ab24c74379daa5de9c2",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/quartz/game_adapters.py": "2697ae6243913222817138ad1548ddeddd7ed59b10179bbdb47baaa334ded638",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/quartz/qipc.py": "ccb8796abc0f7e1050751266250b476e634813387c9754d706147503612b51b7",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/mcts/hetero139_nn.rs": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/gnugo": "ed73640a51fa6a1fc206eaf91aff8dc7421dfb85c1bb91b343d2f475a92e1e0a",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/stockfish": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/mcts_demo150": "c44dc7e09d56d935e0bef5269f81e0e29daa46cd98a7cc3342ba605ef51d271a",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/chess/1507/B.bin": "2cd1a9c2e64ba0f811ba7905fa97056b070741b6edb77dc58ce5c3b4b990459b",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/chess960/1507/B.bin": "b72b7684f66316b91db043737ec665afab93e4c28023e1b7fe9229214e85f82a",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go13_cn/1507/B.bin": "f8ac7ff10b498114f8202bd6df9e0a446ce939f45b40f16554ac6a308d211cf4",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go13_jp/1507/B.bin": "f8ac7ff10b498114f8202bd6df9e0a446ce939f45b40f16554ac6a308d211cf4",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go19_cn/1507/B.bin": "c4e5d60168eebc21c4ed6d609918a57d83842865b946c0332bcdb22ecee6b7cd",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go19_jp/1507/B.bin": "c4e5d60168eebc21c4ed6d609918a57d83842865b946c0332bcdb22ecee6b7cd",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go9_cn/1507/B.bin": "47f987bb4a4b6ba115103d4cd1e63e3a095c122057b4d8fe162cbcf6b9464f57",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go9_jp/1507/B.bin": "47f987bb4a4b6ba115103d4cd1e63e3a095c122057b4d8fe162cbcf6b9464f57",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/gomoku15_free/1507/B.bin": "72ca75050266da5985f4e28eb14e4c82b189f8cf13ca16a3626ae3ad262f35d6",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/gomoku15_std/1507/B.bin": "ee76dcabe4578f49299852909cdfce22795e26b1e737df00df8e3239e29bbcf9",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_chess.jsonl": "15d12ebea310aac285f567a26312caec347b3d75fdd7b78875f5f00855ac46ba",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go13_cn.jsonl": "97b5212eaf1724287bba3c7401b05e4779c90bb9f758cb90d6353e09ef4af315",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go13_jp.jsonl": "58d530465433c0dd53eb894e3cdf81807ddc30c7eabc194bf1d3b14a04aef2bd",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go19_cn.jsonl": "44992f60c82da80a24f9826becee93d49adc506442436ebe04bbccb79d6dfbde",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go19_jp.jsonl": "91b1753f3ecf985150964af55c13e2c4c4469578fb3b574b432d5bff06def311",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go9_cn.jsonl": "73952887b6ae4bc9b0f5226a93b310c94a144c942630e0d8733b88e7a4ec514b",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go9_jp.jsonl": "a5e8aaace0dfa598b1e0270c2a5bf0f7649866d32a4855b0f93ac7febc3e5f5a",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_free.jsonl": "51c50b67bef64948ffdf38595a9aa29d395e526fbdccbdb84c3003c7aaae3d28",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_std.jsonl": "edd3c6c99f2ecd8cfabc247d795e817b8b8f1ae6bba76c40910c98010cc1cf25"
+  },
+  "arms": {
+    "baseline": {
+      "batch_size": 1,
+      "batch_timeout_us": 1,
+      "c_puct": 2.0,
+      "halt_mode": "fixed",
+      "iters": 16,
+      "meta_cert": 0,
+      "n_threads": 1,
+      "prior_refresh_rate": 0.0,
+      "root_only_shaping": false,
+      "search_profile": "baseline",
+      "vl_mode": "off"
+    },
+    "candidate_transfer": {
+      "batch_size": 1,
+      "batch_timeout_us": 1,
+      "c_puct": 2.0,
+      "halt_mode": "fixed",
+      "iters": 16,
+      "meta_cert": 23,
+      "n_threads": 1,
+      "prior_refresh_rate": 0.0,
+      "root_only_shaping": false,
+      "search_profile": "quartz",
+      "vl_mode": "off"
+    }
+  },
+  "audit_date": "2026-12-04",
+  "blocked_lanes": {
+    "go13_kr_GNUgo": "GNU Go has no matching Korean rules contract; Japanese substitution excluded.",
+    "go19_kr_GNUgo": "GNU Go has no matching Korean rules contract; Japanese substitution excluded.",
+    "go5_cn_GNUgo": "Main native server does not dispatch Go5.",
+    "go9_kr_GNUgo": "GNU Go has no matching Korean rules contract; Japanese substitution excluded.",
+    "gomoku15_caro_Rapfi": "No frozen external Rapfi matching Caro rules configuration.",
+    "gomoku15_omok_Rapfi": "No frozen external Rapfi matching Omok rules configuration.",
+    "gomoku15_renju_Rapfi": "Existing Python referee treats every empty cell as legal; no generic native apply/legal endpoint; native/external forbidden-move parity unresolved.",
+    "gravity_connect4_Pons": "No existing arbitrary-history native C4 query/server; do not invent a new MCTS.",
+    "hex5_MoHex": "No existing arbitrary-history native Hex5 query/server; frozen hetero CLI cannot play an external opponent."
+  },
+  "by_arm": {
+    "baseline": {
+      "adjusted_scored_wdl": {
+        "-1.0": 24
+      },
+      "adjusted_statuses": {
+        "CENSORED_PLY": 14,
+        "SCORE_DISAGREEMENT": 2,
+        "TERMINAL": 24
+      },
+      "cells": 40,
+      "physical_nn_rows": {
+        "decision_search": 22805,
+        "total": 25595,
+        "transport": 2790
+      },
+      "raw_statuses": {
+        "CENSORED_PLY": 14,
+        "TERMINAL": 26
+      }
+    },
+    "candidate_transfer": {
+      "adjusted_scored_wdl": {
+        "-1.0": 23
+      },
+      "adjusted_statuses": {
+        "CENSORED_PLY": 16,
+        "EXECUTION_FAILED": 1,
+        "TERMINAL": 23
+      },
+      "cells": 40,
+      "physical_nn_rows": {
+        "decision_search": 19195,
+        "total": 22159,
+        "transport": 2964
+      },
+      "raw_statuses": {
+        "CENSORED_PLY": 16,
+        "EXECUTION_FAILED": 1,
+        "TERMINAL": 23
+      }
+    }
+  },
+  "by_engine": {
+    "GNU Go": {
+      "adjusted_scored_wdl": {
+        "-1.0": 16
+      },
+      "adjusted_statuses": {
+        "CENSORED_PLY": 30,
+        "SCORE_DISAGREEMENT": 2,
+        "TERMINAL": 16
+      },
+      "cells": 48,
+      "physical_nn_rows": {
+        "decision_search": 37222,
+        "total": 42268,
+        "transport": 5046
+      },
+      "raw_statuses": {
+        "CENSORED_PLY": 30,
+        "TERMINAL": 18
+      }
+    },
+    "Rapfi": {
+      "adjusted_scored_wdl": {
+        "-1.0": 15
+      },
+      "adjusted_statuses": {
+        "EXECUTION_FAILED": 1,
+        "TERMINAL": 15
+      },
+      "cells": 16,
+      "physical_nn_rows": {
+        "decision_search": 1129,
+        "total": 1327,
+        "transport": 198
+      },
+      "raw_statuses": {
+        "EXECUTION_FAILED": 1,
+        "TERMINAL": 15
+      }
+    },
+    "Stockfish": {
+      "adjusted_scored_wdl": {
+        "-1.0": 16
+      },
+      "adjusted_statuses": {
+        "TERMINAL": 16
+      },
+      "cells": 16,
+      "physical_nn_rows": {
+        "decision_search": 3649,
+        "total": 4159,
+        "transport": 510
+      },
+      "raw_statuses": {
+        "TERMINAL": 16
+      }
+    }
+  },
+  "by_lane": {
+    "chess": {
+      "adjusted_scored_wdl": {
+        "-1.0": 8
+      },
+      "adjusted_statuses": {
+        "TERMINAL": 8
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 1868,
+        "total": 2148,
+        "transport": 280
+      },
+      "raw_statuses": {
+        "TERMINAL": 8
+      }
+    },
+    "chess960": {
+      "adjusted_scored_wdl": {
+        "-1.0": 8
+      },
+      "adjusted_statuses": {
+        "TERMINAL": 8
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 1781,
+        "total": 2011,
+        "transport": 230
+      },
+      "raw_statuses": {
+        "TERMINAL": 8
+      }
+    },
+    "go13_cn": {
+      "adjusted_scored_wdl": {
+        "-1.0": 1
+      },
+      "adjusted_statuses": {
+        "CENSORED_PLY": 7,
+        "TERMINAL": 1
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 7332,
+        "total": 8299,
+        "transport": 967
+      },
+      "raw_statuses": {
+        "CENSORED_PLY": 7,
+        "TERMINAL": 1
+      }
+    },
+    "go13_jp": {
+      "adjusted_scored_wdl": {
+        "-1.0": 1
+      },
+      "adjusted_statuses": {
+        "CENSORED_PLY": 7,
+        "TERMINAL": 1
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 7332,
+        "total": 8299,
+        "transport": 967
+      },
+      "raw_statuses": {
+        "CENSORED_PLY": 7,
+        "TERMINAL": 1
+      }
+    },
+    "go19_cn": {
+      "adjusted_scored_wdl": {},
+      "adjusted_statuses": {
+        "CENSORED_PLY": 8
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 6857,
+        "total": 7825,
+        "transport": 968
+      },
+      "raw_statuses": {
+        "CENSORED_PLY": 8
+      }
+    },
+    "go19_jp": {
+      "adjusted_scored_wdl": {},
+      "adjusted_statuses": {
+        "CENSORED_PLY": 8
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 6857,
+        "total": 7825,
+        "transport": 968
+      },
+      "raw_statuses": {
+        "CENSORED_PLY": 8
+      }
+    },
+    "go9_cn": {
+      "adjusted_scored_wdl": {
+        "-1.0": 7
+      },
+      "adjusted_statuses": {
+        "SCORE_DISAGREEMENT": 1,
+        "TERMINAL": 7
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 4422,
+        "total": 5010,
+        "transport": 588
+      },
+      "raw_statuses": {
+        "TERMINAL": 8
+      }
+    },
+    "go9_jp": {
+      "adjusted_scored_wdl": {
+        "-1.0": 7
+      },
+      "adjusted_statuses": {
+        "SCORE_DISAGREEMENT": 1,
+        "TERMINAL": 7
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 4422,
+        "total": 5010,
+        "transport": 588
+      },
+      "raw_statuses": {
+        "TERMINAL": 8
+      }
+    },
+    "gomoku15_free": {
+      "adjusted_scored_wdl": {
+        "-1.0": 7
+      },
+      "adjusted_statuses": {
+        "EXECUTION_FAILED": 1,
+        "TERMINAL": 7
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 540,
+        "total": 634,
+        "transport": 94
+      },
+      "raw_statuses": {
+        "EXECUTION_FAILED": 1,
+        "TERMINAL": 7
+      }
+    },
+    "gomoku15_std": {
+      "adjusted_scored_wdl": {
+        "-1.0": 8
+      },
+      "adjusted_statuses": {
+        "TERMINAL": 8
+      },
+      "cells": 8,
+      "physical_nn_rows": {
+        "decision_search": 589,
+        "total": 693,
+        "transport": 104
+      },
+      "raw_statuses": {
+        "TERMINAL": 8
+      }
+    }
+  },
+  "chess_checks": {
+    "completed_games": 16,
+    "native_selected_next_fen_equal_checks": 235,
+    "observed_fen_or_typed_alias_failures": 0,
+    "scope": "Each selected native move nextFEN matched native chess_apply; every applied action had unique UCI mapping. Dense evaluator duplicate policy alias difference from historical SmallNet remains a declared evaluator variant.",
+    "typed_action_uniqueness_checks": 510
+  },
+  "date_timezone": "Asia/Seoul",
+  "evidence_status": {
+    "engine_activation": "implementation-verified from receipts",
+    "feature_transport": "numerically checked, byte identical for nine frozen roots",
+    "go_official_scoring": "unresolved scoring-contract disagreement; both adjudications retained",
+    "rapfi_abort_cause": "unresolved beyond observed external runtime failure"
+  },
+  "external_budgets": {
+    "gnugo": {
+      "reported_work_counter_available": false,
+      "requested_level": 1,
+      "requested_seed": 16090
+    },
+    "rapfi": {
+      "all_successful_expected_nnue_names_match": true,
+      "elapsed_wall_ms": {
+        "max": 284.417225,
+        "mean": 213.43534068604652,
+        "median": 227.59127949999998,
+        "min": 153.241731,
+        "n": 86,
+        "sum": 18355.439299
+      },
+      "node_report_format": "Rounded strings such as22K; raw transcripts retained, no exact-node sum inferred",
+      "raw_node_report_examples": [
+        "11K",
+        "13K",
+        "15K",
+        "17K",
+        "18K",
+        "19K",
+        "20K",
+        "22K",
+        "23K",
+        "24K",
+        "25K",
+        "26K",
+        "27K",
+        "28K",
+        "30K",
+        "36K",
+        "37K",
+        "38K",
+        "39K",
+        "40K"
+      ],
+      "reported_engine_time_ms": {
+        "max": 75,
+        "mean": 52.11267605633803,
+        "median": 70,
+        "min": 0,
+        "n": 71,
+        "sum": 3700
+      },
+      "successful_model_identity_receipts": 86
+    },
+    "requested": {
+      "gnugo_level": 1,
+      "native_iterations": 16,
+      "rapfi_ms": 100,
+      "stockfish_nodes": 512,
+      "wall_seconds_per_game": 60
+    },
+    "stockfish_note": "go nodes512 requested each move; reported actual counts512\u2013600 reflect engine stopping overshoot, not exact512 enforcement.",
+    "stockfish_reported_nodes": {
+      "max": 600,
+      "mean": 514.0370370370371,
+      "median": 512,
+      "min": 512,
+      "n": 243,
+      "sum": 124911
+    }
+  },
+  "failed_v1": {
+    "plan_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external/PLAN.json",
+    "plan_sha256": "dce6578535d84576e2425e380d6187113f7eca732f971383a337bd712f50bbae",
+    "reason": "Stateless board/FEN reconstruction discarded native history feature planes. First callback is root (MctsEngine::new expands root before search). No tolerance relaxation. Original files untouched; zero v1 games.",
+    "validation_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external/TRANSPORT_VALIDATION.json",
+    "validation_sha256": "1a7d7b8c8e7739bdd943e2302c8ae3626f2b523c4187435da906215f3ea5b3b5"
+  },
+  "failures": [
+    {
+      "cell_id": "gomoku15_free_o0_white_candidate_transfer",
+      "classification": "external_runtime_abort",
+      "error": "RuntimeError(('EXTERNAL_EOF', -6))",
+      "interpretation": "External Rapfi process exited -6 (SIGABRT); glibc pthread priority assertion observed. Underlying runtime/ABI/memory cause unresolved; no rule rejection or strength result established.",
+      "outcome": null,
+      "partial_history": [
+        112,
+        111,
+        95,
+        67
+      ],
+      "pending_attempt": {
+        "own": false,
+        "ply": 4
+      },
+      "retried": false,
+      "stderr": [
+        {
+          "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o0_white_candidate_transfer.rapfi_ply4.stderr",
+          "sha256": "e7519742e708712bad6bdaea3d07622ccb32ac8a918b100ebe70941e8b4e537f",
+          "text": "Fatal glibc error: tpp.c:83 (__pthread_tpp_change_priority): assertion failed: new_prio == -1 || (new_prio >= fifo_min_prio && new_prio <= fifo_max_prio)\n"
+        }
+      ]
+    }
+  ],
+  "field_semantics": {
+    "CENSORED_PLY": "No terminal at fixed ply cap; never scored as draw.",
+    "SCORE_DISAGREEMENT": "Audit-only adjusted category; raw game JSON remains unchanged and both signed results retained.",
+    "TERMINAL": "Referee reached actual terminal, including two passes; if terminal exactly at120 plies it remains terminal.",
+    "native_wdl": "Signed outcome for the native-side player (+1 win,0 draw,-1 loss) according to each harness referee. Go/Gomoku uses existing Python game_adapters; Chess uses native chess_apply outcome_white. This field does not expose an independent native Rust Go final score.",
+    "own_black": "For Go/Gomoku True means native Black; for Chess True means native White (first player), False native Black. Cell suffix black/white follows this historical generic flag; audit native_colour resolves actual color.",
+    "physical_search_rows": "Actual QIPC NN forwards for native decision searches, including each search root expansion.",
+    "physical_transport_rows": "Actual QIPC NN forwards caused by initial session creation and zero-iteration state advances/replay, excluded from decision-search rows but included in total.",
+    "stateful_transport": "Existing normal state-session with native sequential action updates; supported step dispatcher builds fresh MCTS each decision. Native historical feature/rule state retained."
+  },
+  "frozen_binary": {
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/mcts_demo150": "c44dc7e09d56d935e0bef5269f81e0e29daa46cd98a7cc3342ba605ef51d271a"
+  },
+  "frozen_source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+  "go_scores": {
+    "all_comparisons": [
+      {
+        "cell_id": "go9_cn_o0_black_baseline",
+        "final_board_sha256": "e6f57afd6073ed40133b58c517ad2e5e06082c4da51c63326332c24190f14bd8",
+        "final_history_sha256": "b36e9be8fe9d6d71ae6ed3ce0999c396b17446aff9c5e2719192ce2b49214594",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "db09bdc2daa19c3caf1359ae5d3d4d17e31642f2bb50a1204b41e7fd23c0ff7e",
+        "project_black_margin": -11.5,
+        "project_black_score": 25.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 36.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_cn_o0_black_candidate_transfer",
+        "final_board_sha256": "4194dceba18719cd90b9333daaa737b69789eead431b467deeeed9f953ce9722",
+        "final_history_sha256": "230f4a628019a452c9b0b3a743649bb4920182ff0a88bca5036e4abb91583206",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "24111f9571e1c64a7665c31319035981ec2d15388e462ee8e794d047f667110f",
+        "project_black_margin": -29.5,
+        "project_black_score": 26.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 55.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_cn_o0_white_baseline",
+        "final_board_sha256": "3469f3bfbd2a962db065fd81132a2f4c871020cce71e0044b277bf6ed7575569",
+        "final_history_sha256": "677bbfda7b14af27fa93f9b153d35168ed591bebc731061198db8b7ca0be7b4d",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "5f224cd34d6c6bea30fd0920ac0dff0966c38797166fbfaa7b9044bf8377914e",
+        "project_black_margin": -4.5,
+        "project_black_score": 29.0,
+        "project_native_side_wdl": 1.0,
+        "project_white_score": 33.5,
+        "score_margin_agreement": false,
+        "winner_agreement": false
+      },
+      {
+        "cell_id": "go9_cn_o0_white_candidate_transfer",
+        "final_board_sha256": "51afb3fc46a2647b2eba9c33bf45aa0cf02ab08953ec98f5d0c00db5de4cbc78",
+        "final_history_sha256": "484e64c5104db19f52db293913b88f74f1d8623ea3f6a578654d4c1862146d10",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "bfecf3a760e373fb5a90a00fbbd8953fa41ce4b8e6b0a2542ad78d894a0696a0",
+        "project_black_margin": 7.5,
+        "project_black_score": 43.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 35.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_cn_o1_black_baseline",
+        "final_board_sha256": "49a6b4e1bee758ee3f96031bb20e760215dd7953c3af65a37fd5c1483feb0fc4",
+        "final_history_sha256": "b2662ba5e054347bec0aa45e57800cdc06ab5c3518d812c0a0abf2fdcc8bf8da",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "06ff807cdbf2da2f35c190222fda7ac1cf943f64cc7af0f0805bb8908e9f20cd",
+        "project_black_margin": -19.5,
+        "project_black_score": 27.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 46.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_cn_o1_black_candidate_transfer",
+        "final_board_sha256": "cd8a6713ec3659904aa9b1d56eb2de58a945969a917f15b0de844a238a80bec0",
+        "final_history_sha256": "1e2fad4f53564175603d82d96807f8feeb37bb0e10910b998203f0d0241b7e23",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "2e228fe69d4d98bd48f54b496e9663cdfc5859158873f81f10446e5c098f2455",
+        "project_black_margin": -52.5,
+        "project_black_score": 11.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 63.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_cn_o1_white_baseline",
+        "final_board_sha256": "415e02a3709898dd52455f0342c58eb1fa3812895c6b55dace3b6ce48c964592",
+        "final_history_sha256": "cfe3f34b562e4a07de65a8da326da5e8e87bdd3f162fa114ca9f26a02fabbaff",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "8406ece7332d3e750fbe22cd25a87e7e4cf01bf9809ccaba27ef5f780bf4b899",
+        "project_black_margin": 13.5,
+        "project_black_score": 49.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 35.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_cn_o1_white_candidate_transfer",
+        "final_board_sha256": "4aa6fcd5ab27cba9969d07a712221fcb18bc5ee5c7da69e80181092f309c2fd8",
+        "final_history_sha256": "515efcbdc4c36741b5c2e5671744f97a79e8b60a41749d4605885067dc0291f5",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "263302a501f2359dae13d528dd2a9bebb4bdce3c8e77397d84697bc799350a3c",
+        "project_black_margin": 22.5,
+        "project_black_score": 55.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 32.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_jp_o0_black_baseline",
+        "final_board_sha256": "e6f57afd6073ed40133b58c517ad2e5e06082c4da51c63326332c24190f14bd8",
+        "final_history_sha256": "b36e9be8fe9d6d71ae6ed3ce0999c396b17446aff9c5e2719192ce2b49214594",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "db09bdc2daa19c3caf1359ae5d3d4d17e31642f2bb50a1204b41e7fd23c0ff7e",
+        "project_black_margin": -11.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 12.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_jp_o0_black_candidate_transfer",
+        "final_board_sha256": "4194dceba18719cd90b9333daaa737b69789eead431b467deeeed9f953ce9722",
+        "final_history_sha256": "230f4a628019a452c9b0b3a743649bb4920182ff0a88bca5036e4abb91583206",
+        "final_passes": 2,
+        "gnu_black_margin": -89.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+89.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "f7561388e8e2ab25b41b41ce50cd085a69b5f7a2efe911ace7c0a4429f3f2fc9",
+        "project_black_margin": -37.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 38.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_jp_o0_white_baseline",
+        "final_board_sha256": "3469f3bfbd2a962db065fd81132a2f4c871020cce71e0044b277bf6ed7575569",
+        "final_history_sha256": "677bbfda7b14af27fa93f9b153d35168ed591bebc731061198db8b7ca0be7b4d",
+        "final_passes": 2,
+        "gnu_black_margin": 72.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+72.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "227538e8c6a6091bf012d64522b4f1f1d76225fd916a35669f94e013f1a5e499",
+        "project_black_margin": -5.5,
+        "project_black_score": 4.0,
+        "project_native_side_wdl": 1.0,
+        "project_white_score": 9.5,
+        "score_margin_agreement": false,
+        "winner_agreement": false
+      },
+      {
+        "cell_id": "go9_jp_o0_white_candidate_transfer",
+        "final_board_sha256": "51afb3fc46a2647b2eba9c33bf45aa0cf02ab08953ec98f5d0c00db5de4cbc78",
+        "final_history_sha256": "484e64c5104db19f52db293913b88f74f1d8623ea3f6a578654d4c1862146d10",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "bfecf3a760e373fb5a90a00fbbd8953fa41ce4b8e6b0a2542ad78d894a0696a0",
+        "project_black_margin": 10.5,
+        "project_black_score": 19.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 8.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_jp_o1_black_baseline",
+        "final_board_sha256": "49a6b4e1bee758ee3f96031bb20e760215dd7953c3af65a37fd5c1483feb0fc4",
+        "final_history_sha256": "b2662ba5e054347bec0aa45e57800cdc06ab5c3518d812c0a0abf2fdcc8bf8da",
+        "final_passes": 2,
+        "gnu_black_margin": -87.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+87.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "8658d30656572f9981d4dc6577ee131a3bf4878f6d3469fa968b79de4fde9f58",
+        "project_black_margin": -18.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 19.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_jp_o1_black_candidate_transfer",
+        "final_board_sha256": "cd8a6713ec3659904aa9b1d56eb2de58a945969a917f15b0de844a238a80bec0",
+        "final_history_sha256": "1e2fad4f53564175603d82d96807f8feeb37bb0e10910b998203f0d0241b7e23",
+        "final_passes": 2,
+        "gnu_black_margin": -89.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+89.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "eb425d65e5ce7e5f73dedb9698a50f945f0295e5ab5069f5e807a9efa581fb7c",
+        "project_black_margin": -58.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 59.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_jp_o1_white_baseline",
+        "final_board_sha256": "415e02a3709898dd52455f0342c58eb1fa3812895c6b55dace3b6ce48c964592",
+        "final_history_sha256": "cfe3f34b562e4a07de65a8da326da5e8e87bdd3f162fa114ca9f26a02fabbaff",
+        "final_passes": 2,
+        "gnu_black_margin": 72.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+72.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "9c31d3c1749ace9ec11023b6a2731a1611b0d1d1cdb72b0804c975477989bd54",
+        "project_black_margin": 15.5,
+        "project_black_score": 28.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 12.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go9_jp_o1_white_candidate_transfer",
+        "final_board_sha256": "4aa6fcd5ab27cba9969d07a712221fcb18bc5ee5c7da69e80181092f309c2fd8",
+        "final_history_sha256": "515efcbdc4c36741b5c2e5671744f97a79e8b60a41749d4605885067dc0291f5",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "263302a501f2359dae13d528dd2a9bebb4bdce3c8e77397d84697bc799350a3c",
+        "project_black_margin": 28.5,
+        "project_black_score": 40.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 11.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go13_cn_o1_black_baseline",
+        "final_board_sha256": "ad4d45269cfd013e44b60441a846ce4a346f59de53617dc95c3fa74cc0577824",
+        "final_history_sha256": "7dddeedbb2fea0ec6433d885532bc742180b0b635fe1f45a14078089fab3b61a",
+        "final_passes": 2,
+        "gnu_black_margin": -176.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+176.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "35ceb25a1fb9ca25701f4e8c90bf55d92cd3763cc419d62826fde41045b69ac8",
+        "project_black_margin": -26.5,
+        "project_black_score": 48.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 74.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      {
+        "cell_id": "go13_jp_o1_black_baseline",
+        "final_board_sha256": "ad4d45269cfd013e44b60441a846ce4a346f59de53617dc95c3fa74cc0577824",
+        "final_history_sha256": "7dddeedbb2fea0ec6433d885532bc742180b0b635fe1f45a14078089fab3b61a",
+        "final_passes": 2,
+        "gnu_black_margin": -175.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+175.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "c2093cdae51ff44392d71098da6c7540a6e067e084e6dee5fcdd4480129d0e98",
+        "project_black_margin": -25.5,
+        "project_black_score": 0.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 25.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      }
+    ],
+    "discrepancies": [
+      {
+        "cell_id": "go9_cn_o0_white_baseline",
+        "final_board_sha256": "3469f3bfbd2a962db065fd81132a2f4c871020cce71e0044b277bf6ed7575569",
+        "final_history_sha256": "677bbfda7b14af27fa93f9b153d35168ed591bebc731061198db8b7ca0be7b4d",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "5f224cd34d6c6bea30fd0920ac0dff0966c38797166fbfaa7b9044bf8377914e",
+        "project_black_margin": -4.5,
+        "project_black_score": 29.0,
+        "project_native_side_wdl": 1.0,
+        "project_white_score": 33.5,
+        "score_margin_agreement": false,
+        "winner_agreement": false
+      },
+      {
+        "cell_id": "go9_jp_o0_white_baseline",
+        "final_board_sha256": "3469f3bfbd2a962db065fd81132a2f4c871020cce71e0044b277bf6ed7575569",
+        "final_history_sha256": "677bbfda7b14af27fa93f9b153d35168ed591bebc731061198db8b7ca0be7b4d",
+        "final_passes": 2,
+        "gnu_black_margin": 72.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+72.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "227538e8c6a6091bf012d64522b4f1f1d76225fd916a35669f94e013f1a5e499",
+        "project_black_margin": -5.5,
+        "project_black_score": 4.0,
+        "project_native_side_wdl": 1.0,
+        "project_white_score": 9.5,
+        "score_margin_agreement": false,
+        "winner_agreement": false
+      }
+    ],
+    "disputed_rules_are_correlated": true,
+    "interpretation": "All 18 terminal Go score margins differ. Sixteen winner signs agree; two apparent project wins disagree with GNU. GNU is an independent engine adjudication, not a proved exact life-and-death oracle. No validated Go win claim.",
+    "score_margin_agreement": 0,
+    "source": "quartz/game_adapters.py _score: area counts stones plus surrounded empties without dead-stone removal; Japanese territory path uses a local dead-group heuristic. Full official scoring parity has not been established.",
+    "terminal_compared": 18,
+    "winner_agreement": 16,
+    "winner_disagreement": 2
+  },
+  "harness": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/external_stateful_bench.py",
+    "sha256": "7c42d765a7fb2e2d2919fc291caae578fa434cceb963decd09ce9d0fc68d6b5e"
+  },
+  "limitations": [
+    "No new NN training in this external panel: each native arm uses the same frozen Origin150 B1507 model weights; fresh-training evidence belongs to separate panels.",
+    "Generic quartz/meta23 is a partial-transfer arm, not a claim of exact historical A1/C3LI identity outside Gomoku7.",
+    "Feature parity is established on nine archived roots; exact floatwise prediction equivalence to Rust SmallNet was not tested. Chess dense policy-alias behavior differs from historical evaluator.",
+    "Serial stdio search_manifest benchmark_safe=false by source definition evaluator_path!=serial_stdio. Shared host and3workers; no wall-time speedup claim.",
+    "Raw total NN row comparisons are not efficiency gains: episode lengths, censoring and one runtime failure differ. All transport rows are included in totals.",
+    "Only two fixed openings and two colors per arm/lane. Closely related rules and identical CN/JP trajectories are correlated; no pooled independent-game significance claim.",
+    "Thirty games are censored and one external runtime abort remains unscored. The two scoring disagreements are neither native wins nor silently converted losses.",
+    "No universal external-engine coverage claim: MoHex/Pons and several rule contracts are blocked as recorded."
+  ],
+  "models": {
+    "chess": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/chess/1507/B.bin",
+      "sha256": "2cd1a9c2e64ba0f811ba7905fa97056b070741b6edb77dc58ce5c3b4b990459b"
+    },
+    "chess960": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/chess960/1507/B.bin",
+      "sha256": "b72b7684f66316b91db043737ec665afab93e4c28023e1b7fe9229214e85f82a"
+    },
+    "go13_cn": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go13_cn/1507/B.bin",
+      "sha256": "f8ac7ff10b498114f8202bd6df9e0a446ce939f45b40f16554ac6a308d211cf4"
+    },
+    "go13_jp": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go13_jp/1507/B.bin",
+      "sha256": "f8ac7ff10b498114f8202bd6df9e0a446ce939f45b40f16554ac6a308d211cf4"
+    },
+    "go19_cn": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go19_cn/1507/B.bin",
+      "sha256": "c4e5d60168eebc21c4ed6d609918a57d83842865b946c0332bcdb22ecee6b7cd"
+    },
+    "go19_jp": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go19_jp/1507/B.bin",
+      "sha256": "c4e5d60168eebc21c4ed6d609918a57d83842865b946c0332bcdb22ecee6b7cd"
+    },
+    "go9_cn": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go9_cn/1507/B.bin",
+      "sha256": "47f987bb4a4b6ba115103d4cd1e63e3a095c122057b4d8fe162cbcf6b9464f57"
+    },
+    "go9_jp": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go9_jp/1507/B.bin",
+      "sha256": "47f987bb4a4b6ba115103d4cd1e63e3a095c122057b4d8fe162cbcf6b9464f57"
+    },
+    "gomoku15_free": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/gomoku15_free/1507/B.bin",
+      "sha256": "72ca75050266da5985f4e28eb14e4c82b189f8cf13ca16a3626ae3ad262f35d6"
+    },
+    "gomoku15_std": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/gomoku15_std/1507/B.bin",
+      "sha256": "ee76dcabe4578f49299852909cdfce22795e26b1e737df00df8e3239e29bbcf9"
+    }
+  },
+  "plan": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/PLAN.json",
+    "sha256": "b14484c1947ad9e0b921b28548e4a53c6d862e5b36ef34c9d66603bda0551fda"
+  },
+  "receipts": [
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess_o0_black_baseline",
+      "completed_moves_after_opening": 40,
+      "external_engine": "Stockfish",
+      "full_history_plies": 44,
+      "lane": "chess",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 20,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 340,
+        "total": 384,
+        "transport": 44
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o0_black_baseline.json",
+      "source_sha256": "4908278b8a1507c9a840ff149a5c7651eacc7e0970e43cff3f787efbc45635f3",
+      "terminal_state": {
+        "applied_move": "c6f3",
+        "fen": "3bk1r1/ppr2p1p/4bn1p/4p2P/N5P1/Pn1P1q2/1RP1KP2/2Q4q w - - 4 23",
+        "history_hashes": [
+          15818409307278502246,
+          16847680131827909025,
+          13393056227140457404,
+          6606861136430331959,
+          1581240693839436705
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.8509650729829445
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 44,
+      "external_engine": "Stockfish",
+      "full_history_plies": 48,
+      "lane": "chess",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 22,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 321,
+        "total": 369,
+        "transport": 48
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o0_black_candidate_transfer.json",
+      "source_sha256": "d3d160af95d6af7834f02430ae4353cd805096b9956b06e40925cf1411852f91",
+      "terminal_state": {
+        "applied_move": "e4c2",
+        "fen": "3bk1r1/pp3p1p/4b2p/4p2P/N2n2P1/P3Q3/2qK1P2/7q w - - 0 25",
+        "history_hashes": [
+          17583066754843971421
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.9258576220017858
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess_o0_white_baseline",
+      "completed_moves_after_opening": 19,
+      "external_engine": "Stockfish",
+      "full_history_plies": 23,
+      "lane": "chess",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 9,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 153,
+        "total": 176,
+        "transport": 23
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o0_white_baseline.json",
+      "source_sha256": "28980f021ea7e398a0dbb437b0528ace926c41652ed6231a53bdf1283e1e3b00",
+      "terminal_state": {
+        "applied_move": "d5f7",
+        "fen": "r1b1kb1r/pppp1B1p/5Q2/4p3/3PP2N/8/PPP2PPP/RN2K2R b KQ - 2 12",
+        "history_hashes": [
+          12037114781375618736,
+          15446753242254501602,
+          17009179952358783967
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.6106060000020079
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 21,
+      "external_engine": "Stockfish",
+      "full_history_plies": 25,
+      "lane": "chess",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 10,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 116,
+        "total": 141,
+        "transport": 25
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o0_white_candidate_transfer.json",
+      "source_sha256": "d53188927b2fcda4519443904322b289341d05eaee9b3d2e9052475a56bbc70e",
+      "terminal_state": {
+        "applied_move": "h8f8",
+        "fen": "r1bk1Q2/pppp3p/8/3Bp3/3PP2N/8/PPP2PPP/RN2K2R b KQ - 0 13",
+        "history_hashes": [
+          18201357489500632434
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.492921347002266
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess_o1_black_baseline",
+      "completed_moves_after_opening": 26,
+      "external_engine": "Stockfish",
+      "full_history_plies": 30,
+      "lane": "chess",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 13,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 221,
+        "total": 251,
+        "transport": 30
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o1_black_baseline.json",
+      "source_sha256": "3da824af636ea235726953e9ce8fb8eac1d8bde6e3f8ebc01e2ed5ad80fb2821",
+      "terminal_state": {
+        "applied_move": "c5d3",
+        "fen": "r1b1kb1r/pp3ppp/2p5/3p4/3Pp2P/P2nn3/RP3q2/1NK3NR w kq - 0 16",
+        "history_hashes": [
+          2198455564190534987
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.4996970559877809
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 26,
+      "external_engine": "Stockfish",
+      "full_history_plies": 30,
+      "lane": "chess",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 13,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 182,
+        "total": 212,
+        "transport": 30
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o1_black_candidate_transfer.json",
+      "source_sha256": "1b1eb4bbe2bac7c34902c85323b057c58eb3e5559055ab84546f59d44a05629a",
+      "terminal_state": {
+        "applied_move": "c5d3",
+        "fen": "r1b1kb1r/pp3ppp/2p5/3p4/3Pp2P/P2nn3/RP3q2/1NK3NR w kq - 0 16",
+        "history_hashes": [
+          2198455564190534987
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.6302061030000914
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess_o1_white_baseline",
+      "completed_moves_after_opening": 33,
+      "external_engine": "Stockfish",
+      "full_history_plies": 37,
+      "lane": "chess",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 16,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 272,
+        "total": 309,
+        "transport": 37
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o1_white_baseline.json",
+      "source_sha256": "f919ef1901ad3d1191cdd0285f211e50729015b6f761ec6588be382a9288287c",
+      "terminal_state": {
+        "applied_move": "c4e6",
+        "fen": "rn4kr/pp2Q2p/4B3/2p1b1p1/P2PNP2/4P2P/1P4P1/R1B1K1NR b KQ - 0 19",
+        "history_hashes": [
+          3795306275659207876
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.7089389190077782
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 39,
+      "external_engine": "Stockfish",
+      "full_history_plies": 43,
+      "lane": "chess",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 19,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 263,
+        "total": 306,
+        "transport": 43
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess_o1_white_candidate_transfer.json",
+      "source_sha256": "dac8b8e22d87234706432c325e4f8d36cd985db58e46f41654ec5ef59b45ec1e",
+      "terminal_state": {
+        "applied_move": "c4e6",
+        "fen": "rn4kr/pp5p/4BQ2/2p1P3/P3NP2/4P2P/1P4P1/R1B1K1NR b KQ - 0 22",
+        "history_hashes": [
+          1329700449473152320
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.6510379390092567
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess960_o0_black_baseline",
+      "completed_moves_after_opening": 28,
+      "external_engine": "Stockfish",
+      "full_history_plies": 28,
+      "lane": "chess960",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 14,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 238,
+        "total": 266,
+        "transport": 28
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o0_black_baseline.json",
+      "source_sha256": "48e1cc05c914d0d95305b0d33ecfda16936511b55d05c5be6dd3260fa81d3159",
+      "terminal_state": {
+        "applied_move": "e5g3",
+        "fen": "nr2bnk1/pp3pp1/8/2p4p/4p2b/PP4qP/2PP1r2/NRQB2KR w b - 0 15",
+        "history_hashes": [
+          8239378273626607849
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.47618307700031437
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess960_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 32,
+      "external_engine": "Stockfish",
+      "full_history_plies": 32,
+      "lane": "chess960",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 16,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 224,
+        "total": 256,
+        "transport": 32
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o0_black_candidate_transfer.json",
+      "source_sha256": "a791ab3e801324b49863c1e2b06ffefe13a858970d86f52ad1b98ff1d20a02c6",
+      "terminal_state": {
+        "applied_move": "g5g2",
+        "fen": "nr2bnk1/pp3pp1/8/2p4p/1P5b/P4p1P/2PP1rqK/NRQ4R w b - 0 17",
+        "history_hashes": [
+          2564043561884691983
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.6216983849881217
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess960_o0_white_baseline",
+      "completed_moves_after_opening": 29,
+      "external_engine": "Stockfish",
+      "full_history_plies": 29,
+      "lane": "chess960",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 14,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 237,
+        "total": 266,
+        "transport": 29
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o0_white_baseline.json",
+      "source_sha256": "10fa210dbed37fead96b6b697730593e48d44a211c44d3ac225ac70f02145d87",
+      "terminal_state": {
+        "applied_move": "b3e6",
+        "fen": "nr1b2kr/pp5p/2p1B1pP/4P3/5Q2/5P2/PPN1P1P1/1R2BNKR b HB - 0 15",
+        "history_hashes": [
+          8626578623095847762
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.503858969983412
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess960_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 35,
+      "external_engine": "Stockfish",
+      "full_history_plies": 35,
+      "lane": "chess960",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 17,
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 253,
+        "total": 288,
+        "transport": 35
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o0_white_candidate_transfer.json",
+      "source_sha256": "01e8f8c55a24d394b724af89414d951c3240b8a395f4c9a3edafba6178c900bb",
+      "terminal_state": {
+        "applied_move": "e6d7",
+        "fen": "nr2kr2/pp1Qb2p/2p3pP/4P3/8/1B3P2/PPN1P1P1/3RBNKR b H - 2 18",
+        "history_hashes": [
+          2827784412682871547,
+          15302976386987464740,
+          1641217940554658210
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.5703662630112376
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess960_o1_black_baseline",
+      "completed_moves_after_opening": 24,
+      "external_engine": "Stockfish",
+      "full_history_plies": 24,
+      "lane": "chess960",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 12,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 204,
+        "total": 228,
+        "transport": 24
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o1_black_baseline.json",
+      "source_sha256": "9d89505a89bc3a88894c8b788bd7482e20c23a6a863e6f86afb889b063d1f04b",
+      "terminal_state": {
+        "applied_move": "d2b2",
+        "fen": "rknqb1r1/ppppp2p/4n1p1/7P/8/PPb5/1q4P1/1KN1B1RB w Gga - 2 13",
+        "history_hashes": [
+          8885683827775976227,
+          11377923472904491650,
+          12735715091229503395
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.3755683100025635
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess960_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 24,
+      "external_engine": "Stockfish",
+      "full_history_plies": 24,
+      "lane": "chess960",
+      "native_colour": "white",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 12,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 176,
+        "total": 200,
+        "transport": 24
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o1_black_candidate_transfer.json",
+      "source_sha256": "27eee9446bb904c0e66556f6e5e868e57cd90dd775a15ea09bf98084e2ea8ac3",
+      "terminal_state": {
+        "applied_move": "d2b2",
+        "fen": "rknqb1r1/ppppp2p/4n1p1/7P/8/PPb5/1q4P1/1KN1B1RB w Gga - 2 13",
+        "history_hashes": [
+          8885683827775976227,
+          11377923472904491650,
+          12735715091229503395
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": -1.0,
+        "side_to_move": "w",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.44021406999672763
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "chess960_o1_white_baseline",
+      "completed_moves_after_opening": 29,
+      "external_engine": "Stockfish",
+      "full_history_plies": 29,
+      "lane": "chess960",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 14,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 238,
+        "total": 267,
+        "transport": 29
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o1_white_baseline.json",
+      "source_sha256": "2881ce45048ffece2bb1f6a91d203eea26459182a57eefc85c20315a8c57fe94",
+      "terminal_state": {
+        "applied_move": "c8b7",
+        "fen": "r4Q2/kQ6/3p2p1/p1p2p1p/R5PP/8/1PP2P2/1KN1BNRB b G - 0 15",
+        "history_hashes": [
+          7298031895141147675
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.44161752800573595
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "chess960_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 29,
+      "external_engine": "Stockfish",
+      "full_history_plies": 29,
+      "lane": "chess960",
+      "native_colour": "black",
+      "native_selected_next_fen_check_result": "all completed checks passed; otherwise harness raises RuleMismatch",
+      "native_selected_next_fen_checks": 14,
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 211,
+        "total": 240,
+        "transport": 29
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/chess960_o1_white_candidate_transfer.json",
+      "source_sha256": "77c3b3017ae647bab86aa441dd3834111ee52850b4bc125a706e27295dcbedb0",
+      "terminal_state": {
+        "applied_move": "c8b7",
+        "fen": "r4Q2/kQ6/3p2p1/p1p2p1p/R5PP/8/1PP2P2/1KN1BNRB b G - 0 15",
+        "history_hashes": [
+          7298031895141147675
+        ],
+        "legal_actions": [],
+        "legal_moves": [],
+        "outcome_white": 1.0,
+        "side_to_move": "b",
+        "status": "ok",
+        "terminal": true
+      },
+      "wall_seconds": 0.46025005500996485
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go9_cn_o0_black_baseline",
+      "completed_moves_after_opening": 52,
+      "external_engine": "GNU Go",
+      "full_history_plies": 54,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o0_black_baseline",
+        "final_board_sha256": "e6f57afd6073ed40133b58c517ad2e5e06082c4da51c63326332c24190f14bd8",
+        "final_history_sha256": "b36e9be8fe9d6d71ae6ed3ce0999c396b17446aff9c5e2719192ce2b49214594",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "db09bdc2daa19c3caf1359ae5d3d4d17e31642f2bb50a1204b41e7fd23c0ff7e",
+        "project_black_margin": -11.5,
+        "project_black_score": 25.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 36.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_cn",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 442,
+        "total": 496,
+        "transport": 54
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_black_baseline.json",
+      "source_sha256": "554aa5bd5dadb546950176ba2c025b0b212cc19a38bd6f564b116b75003ae1b8",
+      "wall_seconds": 1.1670448569930159
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_cn_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 79,
+      "external_engine": "GNU Go",
+      "full_history_plies": 81,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o0_black_candidate_transfer",
+        "final_board_sha256": "4194dceba18719cd90b9333daaa737b69789eead431b467deeeed9f953ce9722",
+        "final_history_sha256": "230f4a628019a452c9b0b3a743649bb4920182ff0a88bca5036e4abb91583206",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "24111f9571e1c64a7665c31319035981ec2d15388e462ee8e794d047f667110f",
+        "project_black_margin": -29.5,
+        "project_black_score": 26.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 55.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_cn",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 619,
+        "total": 700,
+        "transport": 81
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_black_candidate_transfer.json",
+      "source_sha256": "a8b5e07fe680b64be7488d5c6a7613ce0e8818a2f7593ddd2e9de37c05a2cd69",
+      "wall_seconds": 1.5300355890067294
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "SCORE_DISAGREEMENT",
+      "arm": "baseline",
+      "cell_id": "go9_cn_o0_white_baseline",
+      "completed_moves_after_opening": 51,
+      "external_engine": "GNU Go",
+      "full_history_plies": 53,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o0_white_baseline",
+        "final_board_sha256": "3469f3bfbd2a962db065fd81132a2f4c871020cce71e0044b277bf6ed7575569",
+        "final_history_sha256": "677bbfda7b14af27fa93f9b153d35168ed591bebc731061198db8b7ca0be7b4d",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "5f224cd34d6c6bea30fd0920ac0dff0966c38797166fbfaa7b9044bf8377914e",
+        "project_black_margin": -4.5,
+        "project_black_score": 29.0,
+        "project_native_side_wdl": 1.0,
+        "project_white_score": 33.5,
+        "score_margin_agreement": false,
+        "winner_agreement": false
+      },
+      "lane": "go9_cn",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 425,
+        "total": 478,
+        "transport": 53
+      },
+      "raw_project_native_side_wdl": 1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_baseline.json",
+      "source_sha256": "2527fba8ee4db417917d7d783ea995f8bd1d178fa8cf8d5948d11fff3c8a4b11",
+      "wall_seconds": 1.0488961779919919
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_cn_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 72,
+      "external_engine": "GNU Go",
+      "full_history_plies": 74,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o0_white_candidate_transfer",
+        "final_board_sha256": "51afb3fc46a2647b2eba9c33bf45aa0cf02ab08953ec98f5d0c00db5de4cbc78",
+        "final_history_sha256": "484e64c5104db19f52db293913b88f74f1d8623ea3f6a578654d4c1862146d10",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "bfecf3a760e373fb5a90a00fbbd8953fa41ce4b8e6b0a2542ad78d894a0696a0",
+        "project_black_margin": 7.5,
+        "project_black_score": 43.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 35.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_cn",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 498,
+        "total": 572,
+        "transport": 74
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_candidate_transfer.json",
+      "source_sha256": "dfcda5b9dc7121c0e1c897ad15a9b84e3b3f6b217f4d8e0f04a27223d02a9ab9",
+      "wall_seconds": 1.2057917559868656
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go9_cn_o1_black_baseline",
+      "completed_moves_after_opening": 66,
+      "external_engine": "GNU Go",
+      "full_history_plies": 68,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o1_black_baseline",
+        "final_board_sha256": "49a6b4e1bee758ee3f96031bb20e760215dd7953c3af65a37fd5c1483feb0fc4",
+        "final_history_sha256": "b2662ba5e054347bec0aa45e57800cdc06ab5c3518d812c0a0abf2fdcc8bf8da",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "06ff807cdbf2da2f35c190222fda7ac1cf943f64cc7af0f0805bb8908e9f20cd",
+        "project_black_margin": -19.5,
+        "project_black_score": 27.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 46.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_cn",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 560,
+        "total": 628,
+        "transport": 68
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_black_baseline.json",
+      "source_sha256": "d97c4264ef985ec928861118e56b7aa7671141cce82dd159b0ffd4529de01045",
+      "wall_seconds": 1.5502827129967045
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_cn_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 89,
+      "external_engine": "GNU Go",
+      "full_history_plies": 91,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o1_black_candidate_transfer",
+        "final_board_sha256": "cd8a6713ec3659904aa9b1d56eb2de58a945969a917f15b0de844a238a80bec0",
+        "final_history_sha256": "1e2fad4f53564175603d82d96807f8feeb37bb0e10910b998203f0d0241b7e23",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "2e228fe69d4d98bd48f54b496e9663cdfc5859158873f81f10446e5c098f2455",
+        "project_black_margin": -52.5,
+        "project_black_score": 11.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 63.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_cn",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 599,
+        "total": 690,
+        "transport": 91
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_black_candidate_transfer.json",
+      "source_sha256": "6a2d97395eab6121843c587c550cabba110fb26fba316c1604c85d33613341f2",
+      "wall_seconds": 1.9234207660192624
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go9_cn_o1_white_baseline",
+      "completed_moves_after_opening": 77,
+      "external_engine": "GNU Go",
+      "full_history_plies": 79,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o1_white_baseline",
+        "final_board_sha256": "415e02a3709898dd52455f0342c58eb1fa3812895c6b55dace3b6ce48c964592",
+        "final_history_sha256": "cfe3f34b562e4a07de65a8da326da5e8e87bdd3f162fa114ca9f26a02fabbaff",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "8406ece7332d3e750fbe22cd25a87e7e4cf01bf9809ccaba27ef5f780bf4b899",
+        "project_black_margin": 13.5,
+        "project_black_score": 49.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 35.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_cn",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 646,
+        "total": 725,
+        "transport": 79
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_white_baseline.json",
+      "source_sha256": "752a53d6a6a479e5ba53104d4c120ade999fde305166210058f93e9adbd15a62",
+      "wall_seconds": 1.2039234400144778
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_cn_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 86,
+      "external_engine": "GNU Go",
+      "full_history_plies": 88,
+      "go_score_comparison": {
+        "cell_id": "go9_cn_o1_white_candidate_transfer",
+        "final_board_sha256": "4aa6fcd5ab27cba9969d07a712221fcb18bc5ee5c7da69e80181092f309c2fd8",
+        "final_history_sha256": "515efcbdc4c36741b5c2e5671744f97a79e8b60a41749d4605885067dc0291f5",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "263302a501f2359dae13d528dd2a9bebb4bdce3c8e77397d84697bc799350a3c",
+        "project_black_margin": 22.5,
+        "project_black_score": 55.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 32.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_cn",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 633,
+        "total": 721,
+        "transport": 88
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o1_white_candidate_transfer.json",
+      "source_sha256": "d1f05083e2458448283b2837620405e10aa150019ffa77f4944383a57defbca0",
+      "wall_seconds": 1.5511868189787492
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go9_jp_o0_black_baseline",
+      "completed_moves_after_opening": 52,
+      "external_engine": "GNU Go",
+      "full_history_plies": 54,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o0_black_baseline",
+        "final_board_sha256": "e6f57afd6073ed40133b58c517ad2e5e06082c4da51c63326332c24190f14bd8",
+        "final_history_sha256": "b36e9be8fe9d6d71ae6ed3ce0999c396b17446aff9c5e2719192ce2b49214594",
+        "final_passes": 2,
+        "gnu_black_margin": -88.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+88.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "db09bdc2daa19c3caf1359ae5d3d4d17e31642f2bb50a1204b41e7fd23c0ff7e",
+        "project_black_margin": -11.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 12.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_jp",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 442,
+        "total": 496,
+        "transport": 54
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_black_baseline.json",
+      "source_sha256": "5ee23cf2d585798e31d377f5da114b4859154e5c55b26dcf4583a57677820930",
+      "wall_seconds": 1.2445823369780555
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_jp_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 79,
+      "external_engine": "GNU Go",
+      "full_history_plies": 81,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o0_black_candidate_transfer",
+        "final_board_sha256": "4194dceba18719cd90b9333daaa737b69789eead431b467deeeed9f953ce9722",
+        "final_history_sha256": "230f4a628019a452c9b0b3a743649bb4920182ff0a88bca5036e4abb91583206",
+        "final_passes": 2,
+        "gnu_black_margin": -89.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+89.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "f7561388e8e2ab25b41b41ce50cd085a69b5f7a2efe911ace7c0a4429f3f2fc9",
+        "project_black_margin": -37.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 38.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_jp",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 619,
+        "total": 700,
+        "transport": 81
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_black_candidate_transfer.json",
+      "source_sha256": "6437bd8e1c898e682ad28165a6c51b6b6312058388b22a6c7d55f2004d1dc2b9",
+      "wall_seconds": 1.4905472399841528
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "SCORE_DISAGREEMENT",
+      "arm": "baseline",
+      "cell_id": "go9_jp_o0_white_baseline",
+      "completed_moves_after_opening": 51,
+      "external_engine": "GNU Go",
+      "full_history_plies": 53,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o0_white_baseline",
+        "final_board_sha256": "3469f3bfbd2a962db065fd81132a2f4c871020cce71e0044b277bf6ed7575569",
+        "final_history_sha256": "677bbfda7b14af27fa93f9b153d35168ed591bebc731061198db8b7ca0be7b4d",
+        "final_passes": 2,
+        "gnu_black_margin": 72.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+72.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "227538e8c6a6091bf012d64522b4f1f1d76225fd916a35669f94e013f1a5e499",
+        "project_black_margin": -5.5,
+        "project_black_score": 4.0,
+        "project_native_side_wdl": 1.0,
+        "project_white_score": 9.5,
+        "score_margin_agreement": false,
+        "winner_agreement": false
+      },
+      "lane": "go9_jp",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 425,
+        "total": 478,
+        "transport": 53
+      },
+      "raw_project_native_side_wdl": 1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_baseline.json",
+      "source_sha256": "6bf39f78937a139bbe8e22078a07fa6c3ae7125a87c2b56ca8b91f74480ca5b7",
+      "wall_seconds": 1.2141111370001454
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_jp_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 72,
+      "external_engine": "GNU Go",
+      "full_history_plies": 74,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o0_white_candidate_transfer",
+        "final_board_sha256": "51afb3fc46a2647b2eba9c33bf45aa0cf02ab08953ec98f5d0c00db5de4cbc78",
+        "final_history_sha256": "484e64c5104db19f52db293913b88f74f1d8623ea3f6a578654d4c1862146d10",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "bfecf3a760e373fb5a90a00fbbd8953fa41ce4b8e6b0a2542ad78d894a0696a0",
+        "project_black_margin": 10.5,
+        "project_black_score": 19.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 8.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_jp",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 498,
+        "total": 572,
+        "transport": 74
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_candidate_transfer.json",
+      "source_sha256": "3b568f356b38ea20def9da395a398e14c6e01f9ed10fb70a964c3b8ee986bd84",
+      "wall_seconds": 1.3762635769962799
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go9_jp_o1_black_baseline",
+      "completed_moves_after_opening": 66,
+      "external_engine": "GNU Go",
+      "full_history_plies": 68,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o1_black_baseline",
+        "final_board_sha256": "49a6b4e1bee758ee3f96031bb20e760215dd7953c3af65a37fd5c1483feb0fc4",
+        "final_history_sha256": "b2662ba5e054347bec0aa45e57800cdc06ab5c3518d812c0a0abf2fdcc8bf8da",
+        "final_passes": 2,
+        "gnu_black_margin": -87.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+87.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "8658d30656572f9981d4dc6577ee131a3bf4878f6d3469fa968b79de4fde9f58",
+        "project_black_margin": -18.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 19.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_jp",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 560,
+        "total": 628,
+        "transport": 68
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_black_baseline.json",
+      "source_sha256": "7bc7d9370585a23b0eb0f5f70affc6f0fbbbe7c835c61796f0dfb958fb59dc75",
+      "wall_seconds": 1.448801872000331
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_jp_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 89,
+      "external_engine": "GNU Go",
+      "full_history_plies": 91,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o1_black_candidate_transfer",
+        "final_board_sha256": "cd8a6713ec3659904aa9b1d56eb2de58a945969a917f15b0de844a238a80bec0",
+        "final_history_sha256": "1e2fad4f53564175603d82d96807f8feeb37bb0e10910b998203f0d0241b7e23",
+        "final_passes": 2,
+        "gnu_black_margin": -89.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+89.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_black_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "eb425d65e5ce7e5f73dedb9698a50f945f0295e5ab5069f5e807a9efa581fb7c",
+        "project_black_margin": -58.5,
+        "project_black_score": 1.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 59.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_jp",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 599,
+        "total": 690,
+        "transport": 91
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_black_candidate_transfer.json",
+      "source_sha256": "0f875c38ef7dfbedfa9585546d60318c59aa04629913cf74c7c4a22323ada8a8",
+      "wall_seconds": 1.8189004189916886
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go9_jp_o1_white_baseline",
+      "completed_moves_after_opening": 77,
+      "external_engine": "GNU Go",
+      "full_history_plies": 79,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o1_white_baseline",
+        "final_board_sha256": "415e02a3709898dd52455f0342c58eb1fa3812895c6b55dace3b6ce48c964592",
+        "final_history_sha256": "cfe3f34b562e4a07de65a8da326da5e8e87bdd3f162fa114ca9f26a02fabbaff",
+        "final_passes": 2,
+        "gnu_black_margin": 72.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+72.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_white_baseline.wire.jsonl",
+        "gnu_wire_sha256": "9c31d3c1749ace9ec11023b6a2731a1611b0d1d1cdb72b0804c975477989bd54",
+        "project_black_margin": 15.5,
+        "project_black_score": 28.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 12.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_jp",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 646,
+        "total": 725,
+        "transport": 79
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_white_baseline.json",
+      "source_sha256": "3fff21e7da22b628c73281aebc0d18494148ae50561a639fbc9945fbf73b8bdd",
+      "wall_seconds": 1.2626177670026664
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "go9_jp_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 86,
+      "external_engine": "GNU Go",
+      "full_history_plies": 88,
+      "go_score_comparison": {
+        "cell_id": "go9_jp_o1_white_candidate_transfer",
+        "final_board_sha256": "4aa6fcd5ab27cba9969d07a712221fcb18bc5ee5c7da69e80181092f309c2fd8",
+        "final_history_sha256": "515efcbdc4c36741b5c2e5671744f97a79e8b60a41749d4605885067dc0291f5",
+        "final_passes": 2,
+        "gnu_black_margin": 73.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "B+73.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_white_candidate_transfer.wire.jsonl",
+        "gnu_wire_sha256": "263302a501f2359dae13d528dd2a9bebb4bdce3c8e77397d84697bc799350a3c",
+        "project_black_margin": 28.5,
+        "project_black_score": 40.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 11.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go9_jp",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 633,
+        "total": 721,
+        "transport": 88
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o1_white_candidate_transfer.json",
+      "source_sha256": "176d2840a2ab9134bdef44262e9c41c460f3ba2d073a5896b24fb32fd18a6095",
+      "wall_seconds": 1.5997269009822048
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go13_cn_o0_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_cn",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o0_black_baseline.json",
+      "source_sha256": "0cfb9a6d6cc37dcc00ef6fd9cddd4acde357631e22c1bb7e7e15eb1264128211",
+      "wall_seconds": 5.341935220989399
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_cn_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_cn",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 855,
+        "total": 976,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o0_black_candidate_transfer.json",
+      "source_sha256": "07c3c08caecf286aab2c2fc20f56c7e30885d8a9ba0f2a4d427fc4044a971426",
+      "wall_seconds": 5.993777558993315
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go13_cn_o0_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_cn",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o0_white_baseline.json",
+      "source_sha256": "39df71926015ed1e7090155b17ae5e1de93b55aa6f8d788d69b1906696ae080f",
+      "wall_seconds": 4.492790043994319
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_cn_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_cn",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 895,
+        "total": 1016,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o0_white_candidate_transfer.json",
+      "source_sha256": "7aa1283ff1087e9066512f28a5a24291433dd449355edf654ea60b46f603478c",
+      "wall_seconds": 4.6349936119804624
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go13_cn_o1_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "go_score_comparison": {
+        "cell_id": "go13_cn_o1_black_baseline",
+        "final_board_sha256": "ad4d45269cfd013e44b60441a846ce4a346f59de53617dc95c3fa74cc0577824",
+        "final_history_sha256": "7dddeedbb2fea0ec6433d885532bc742180b0b635fe1f45a14078089fab3b61a",
+        "final_passes": 2,
+        "gnu_black_margin": -176.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+176.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "35ceb25a1fb9ca25701f4e8c90bf55d92cd3763cc419d62826fde41045b69ac8",
+        "project_black_margin": -26.5,
+        "project_black_score": 48.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 74.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go13_cn",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1123,
+        "transport": 120
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o1_black_baseline.json",
+      "source_sha256": "b46659faf74a191984c9c49b608f27fad4491f4b33eba625b17e89e18c874e7b",
+      "wall_seconds": 3.9134159390232526
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_cn_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_cn",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 762,
+        "total": 883,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o1_black_candidate_transfer.json",
+      "source_sha256": "255fdf2e19034b58bf16189c75aa00e9b9723ef349988d30bb4cc75287254f30",
+      "wall_seconds": 3.767627335997531
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go13_cn_o1_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_cn",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o1_white_baseline.json",
+      "source_sha256": "01ec7800f5bdff41af3a9abeb6346b84c11038d607023d0266fc473cb64f8e6a",
+      "wall_seconds": 5.556374372012215
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_cn_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_cn",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 808,
+        "total": 929,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_cn_o1_white_candidate_transfer.json",
+      "source_sha256": "9411f9cb29e0318f1c3f4f9b3b39430aed5255813e7537954b8e76bc9d35e519",
+      "wall_seconds": 4.692623448994709
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go13_jp_o0_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_jp",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o0_black_baseline.json",
+      "source_sha256": "9d69e76a2f032e67ceb07056af72d36e599e3d3b71423e87e77899c7e2582946",
+      "wall_seconds": 5.671320585999638
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_jp_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_jp",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 855,
+        "total": 976,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o0_black_candidate_transfer.json",
+      "source_sha256": "fb27d49c9dc21600a5d32337f2807e8b4402c04a1691bb6bccef8cb4ce2297b5",
+      "wall_seconds": 5.644583471992519
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go13_jp_o0_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_jp",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o0_white_baseline.json",
+      "source_sha256": "49e6d94e6367c8b7a67a97a05ad847b42d619219806a5a9b965f56c412b35444",
+      "wall_seconds": 5.302018902002601
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_jp_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_jp",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 895,
+        "total": 1016,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o0_white_candidate_transfer.json",
+      "source_sha256": "7f9a072dc4499179b8dac934dfab318225968c2133b6767e8323ac0d81a880b4",
+      "wall_seconds": 5.263371660985285
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "go13_jp_o1_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "go_score_comparison": {
+        "cell_id": "go13_jp_o1_black_baseline",
+        "final_board_sha256": "ad4d45269cfd013e44b60441a846ce4a346f59de53617dc95c3fa74cc0577824",
+        "final_history_sha256": "7dddeedbb2fea0ec6433d885532bc742180b0b635fe1f45a14078089fab3b61a",
+        "final_passes": 2,
+        "gnu_black_margin": -175.5,
+        "gnu_native_side_wdl": -1,
+        "gnu_raw": "W+175.5",
+        "gnu_wire_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o1_black_baseline.wire.jsonl",
+        "gnu_wire_sha256": "c2093cdae51ff44392d71098da6c7540a6e067e084e6dee5fcdd4480129d0e98",
+        "project_black_margin": -25.5,
+        "project_black_score": 0.0,
+        "project_native_side_wdl": -1.0,
+        "project_white_score": 25.5,
+        "score_margin_agreement": false,
+        "winner_agreement": true
+      },
+      "lane": "go13_jp",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1123,
+        "transport": 120
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o1_black_baseline.json",
+      "source_sha256": "8f2e3e6efc6d3862e579b79820ead0f08ac60c25868959d3d5f6ca2ef6accb7c",
+      "wall_seconds": 4.378438859013841
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_jp_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_jp",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 762,
+        "total": 883,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o1_black_candidate_transfer.json",
+      "source_sha256": "b33b6391c3888a624a685a0dc784debb7da2770b1db96a5c617f0821592b6b47",
+      "wall_seconds": 4.2391239819990005
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go13_jp_o1_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_jp",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o1_white_baseline.json",
+      "source_sha256": "32fc8d4c273296ee5289282d3e2d62e09606d28f0ed2c0323fba2e37a840e0b7",
+      "wall_seconds": 5.436317940009758
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go13_jp_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go13_jp",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 808,
+        "total": 929,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go13_jp_o1_white_candidate_transfer.json",
+      "source_sha256": "63854b751ae4500b868f955c941079bf4e788729978db8c1889039af33613da9",
+      "wall_seconds": 5.021760202012956
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_cn_o0_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o0_black_baseline.json",
+      "source_sha256": "5fe77e92e212bd071dae2351fc4ceec8287ad9f6d97ea409f3a9f6113cf2db22",
+      "wall_seconds": 10.055074740987038
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_cn_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 635,
+        "total": 756,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o0_black_candidate_transfer.json",
+      "source_sha256": "6691a514512a5193a05a3acc927ad0a8a17b3f28dfe6ed3a1befb8e4e9dceb6a",
+      "wall_seconds": 11.201162470999407
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_cn_o0_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o0_white_baseline.json",
+      "source_sha256": "e56a890c248e08696e894220354e47f84b4ae56c8876ee1113b316e0503d310b",
+      "wall_seconds": 14.377592581993667
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_cn_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 831,
+        "total": 952,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o0_white_candidate_transfer.json",
+      "source_sha256": "9f114e138e9d5c16fd3472020ca946cdd14104cbce5bfc2a534a8bed82e55162",
+      "wall_seconds": 13.946956407016842
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_cn_o1_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o1_black_baseline.json",
+      "source_sha256": "4b905c2ad773dde784f1192e6a3ba151812c555b2ffbc2fbeff7d3b0d5d56f2e",
+      "wall_seconds": 9.60074152899324
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_cn_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 591,
+        "total": 712,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o1_black_candidate_transfer.json",
+      "source_sha256": "7eb3a2f066edc2f597f9d0137a4b19c4e795bd90d561e28153f4da89d2d55a32",
+      "wall_seconds": 10.912038042995846
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_cn_o1_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o1_white_baseline.json",
+      "source_sha256": "2a10fba51929c7c96220b38e4881a9d21d4da1ed9b72385ba7f9c443ae6cddc1",
+      "wall_seconds": 11.689805822999915
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_cn_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_cn",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 788,
+        "total": 909,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_cn_o1_white_candidate_transfer.json",
+      "source_sha256": "e3036704969f448bf33460b315a7688797893f92eeacb562e2180e75f21850e8",
+      "wall_seconds": 10.06015781298629
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_jp_o0_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o0_black_baseline.json",
+      "source_sha256": "5e267d66de2a8d3a4ec75fd8a783802aa74b19c0b8456710c6071c9985ab4c3c",
+      "wall_seconds": 12.993303656985518
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_jp_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 635,
+        "total": 756,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o0_black_candidate_transfer.json",
+      "source_sha256": "3a1e539d368fe47291c7037492ccb358103b4aff8a5102bd5b773aaa4db94aed",
+      "wall_seconds": 11.827116500004195
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_jp_o0_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o0_white_baseline.json",
+      "source_sha256": "5275375bb444cda749d9b2aea2e039f471f5599038cc123fece78f3cc6b48602",
+      "wall_seconds": 13.381714572984492
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_jp_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 831,
+        "total": 952,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o0_white_candidate_transfer.json",
+      "source_sha256": "8cc382878fde9016a62c7656ac02c71d00e9d50926418aaecb02e4f04067e868",
+      "wall_seconds": 14.519200630980777
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_jp_o1_black_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o1_black_baseline.json",
+      "source_sha256": "d217d40deaeaf1345ffeb2ba52cd656b84011b1e5e9f351ffb2f5db64790eaf3",
+      "wall_seconds": 10.83340489299735
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_jp_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 591,
+        "total": 712,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o1_black_candidate_transfer.json",
+      "source_sha256": "69764b719dbbb3b4bcb0a3da94639f0a4fb9457a3dcff14a8254cba5870c3d4d",
+      "wall_seconds": 11.182202333991881
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "baseline",
+      "cell_id": "go19_jp_o1_white_baseline",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 1003,
+        "total": 1124,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o1_white_baseline.json",
+      "source_sha256": "ecfc4458171517d7718356b8a69de613de01fc7ba822ec5fbcf3b0d1863ae545",
+      "wall_seconds": 11.587982559984084
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "CENSORED_PLY",
+      "arm": "candidate_transfer",
+      "cell_id": "go19_jp_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 118,
+      "external_engine": "GNU Go",
+      "full_history_plies": 120,
+      "lane": "go19_jp",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 788,
+        "total": 909,
+        "transport": 121
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "CENSORED_PLY",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go19_jp_o1_white_candidate_transfer.json",
+      "source_sha256": "05eef7922ce98ad7c8acda5f6f7affcde012dc9190b4a8844ad0dce6e71f0cc2",
+      "wall_seconds": 10.061976582015632
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_free_o0_black_baseline",
+      "completed_moves_after_opening": 12,
+      "external_engine": "Rapfi",
+      "full_history_plies": 14,
+      "lane": "gomoku15_free",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 102,
+        "total": 116,
+        "transport": 14
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o0_black_baseline.json",
+      "source_sha256": "d224f9d453df47952b196a1ffcef940f1f85064eef3a557c03b3244d56192350",
+      "wall_seconds": 1.7163915720011573
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_free_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 12,
+      "external_engine": "Rapfi",
+      "full_history_plies": 14,
+      "lane": "gomoku15_free",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 83,
+        "total": 97,
+        "transport": 14
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o0_black_candidate_transfer.json",
+      "source_sha256": "4ea4619d06e1ebced07633284dd0cece7ed72600ec7bcefe5ebb4bb6c8b990fa",
+      "wall_seconds": 1.4828070160001516
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_free_o0_white_baseline",
+      "completed_moves_after_opening": 13,
+      "external_engine": "Rapfi",
+      "full_history_plies": 15,
+      "lane": "gomoku15_free",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 99,
+        "total": 114,
+        "transport": 15
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o0_white_baseline.json",
+      "source_sha256": "aabf0587cd55ec89514b12d3a1cc59498225f0ec495eb627c8dac61c38c2e148",
+      "wall_seconds": 1.6299147700192407
+    },
+    {
+      "adjusted_native_side_wdl": null,
+      "adjusted_status": "EXECUTION_FAILED",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_free_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 2,
+      "external_engine": "Rapfi",
+      "failure": {
+        "cell_id": "gomoku15_free_o0_white_candidate_transfer",
+        "classification": "external_runtime_abort",
+        "error": "RuntimeError(('EXTERNAL_EOF', -6))",
+        "interpretation": "External Rapfi process exited -6 (SIGABRT); glibc pthread priority assertion observed. Underlying runtime/ABI/memory cause unresolved; no rule rejection or strength result established.",
+        "outcome": null,
+        "partial_history": [
+          112,
+          111,
+          95,
+          67
+        ],
+        "pending_attempt": {
+          "own": false,
+          "ply": 4
+        },
+        "retried": false,
+        "stderr": [
+          {
+            "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o0_white_candidate_transfer.rapfi_ply4.stderr",
+            "sha256": "e7519742e708712bad6bdaea3d07622ccb32ac8a918b100ebe70941e8b4e537f",
+            "text": "Fatal glibc error: tpp.c:83 (__pthread_tpp_change_priority): assertion failed: new_prio == -1 || (new_prio >= fifo_min_prio && new_prio <= fifo_max_prio)\n"
+          }
+        ]
+      },
+      "full_history_plies": 4,
+      "lane": "gomoku15_free",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 10,
+        "total": 15,
+        "transport": 5
+      },
+      "raw_project_native_side_wdl": null,
+      "raw_status": "EXECUTION_FAILED",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o0_white_candidate_transfer.json",
+      "source_sha256": "e7fa49d374140155a7be6819a47e61d523b1c320018bbc2fefa27de19997f303",
+      "wall_seconds": 0.5168505280162208
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_free_o1_black_baseline",
+      "completed_moves_after_opening": 8,
+      "external_engine": "Rapfi",
+      "full_history_plies": 10,
+      "lane": "gomoku15_free",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 68,
+        "total": 78,
+        "transport": 10
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o1_black_baseline.json",
+      "source_sha256": "59f622d10c33fd435ca8d098162d997ec251903b55f183a284710419c30db38a",
+      "wall_seconds": 0.9151557290169876
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_free_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 8,
+      "external_engine": "Rapfi",
+      "full_history_plies": 10,
+      "lane": "gomoku15_free",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 52,
+        "total": 62,
+        "transport": 10
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o1_black_candidate_transfer.json",
+      "source_sha256": "3511626a6253a25328c251ae4b63ae0615629659bb6be1eb1fd858456d0aba6f",
+      "wall_seconds": 0.9871498570137192
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_free_o1_white_baseline",
+      "completed_moves_after_opening": 11,
+      "external_engine": "Rapfi",
+      "full_history_plies": 13,
+      "lane": "gomoku15_free",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 85,
+        "total": 98,
+        "transport": 13
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o1_white_baseline.json",
+      "source_sha256": "b41bd3ecfed892c54aa0289d8b685551c35ea1caa8943d8a7bdd8fbb519d71ae",
+      "wall_seconds": 1.391787550994195
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_free_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 11,
+      "external_engine": "Rapfi",
+      "full_history_plies": 13,
+      "lane": "gomoku15_free",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 41,
+        "total": 54,
+        "transport": 13
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_free_o1_white_candidate_transfer.json",
+      "source_sha256": "b17f1ae0634910efa61f8ab75eaebd430655979cafbc51a7f8be7540af414c63",
+      "wall_seconds": 1.4174901799997315
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_std_o0_black_baseline",
+      "completed_moves_after_opening": 12,
+      "external_engine": "Rapfi",
+      "full_history_plies": 14,
+      "lane": "gomoku15_std",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 102,
+        "total": 116,
+        "transport": 14
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o0_black_baseline.json",
+      "source_sha256": "b0fda4a4d8dbc7b9d3ffdd753680d87b05a1f03ebd05f0369e5169c08cc87302",
+      "wall_seconds": 1.4556520949990954
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_std_o0_black_candidate_transfer",
+      "completed_moves_after_opening": 12,
+      "external_engine": "Rapfi",
+      "full_history_plies": 14,
+      "lane": "gomoku15_std",
+      "native_colour": "black",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 84,
+        "total": 98,
+        "transport": 14
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o0_black_candidate_transfer.json",
+      "source_sha256": "d8bb60e04c3cec19711e4470ae3254c18ef13bb34608af95278de03944224c6d",
+      "wall_seconds": 1.5242675259942189
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_std_o0_white_baseline",
+      "completed_moves_after_opening": 11,
+      "external_engine": "Rapfi",
+      "full_history_plies": 13,
+      "lane": "gomoku15_std",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 82,
+        "total": 95,
+        "transport": 13
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o0_white_baseline.json",
+      "source_sha256": "666a05f6dbb2a4ee964931de31fee81707e6de944da3fe24338408d91927a926",
+      "wall_seconds": 1.5059374909906182
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_std_o0_white_candidate_transfer",
+      "completed_moves_after_opening": 11,
+      "external_engine": "Rapfi",
+      "full_history_plies": 13,
+      "lane": "gomoku15_std",
+      "native_colour": "white",
+      "opening": 0,
+      "physical_nn_rows": {
+        "decision_search": 41,
+        "total": 54,
+        "transport": 13
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o0_white_candidate_transfer.json",
+      "source_sha256": "0d2027788818f5df40cb1475e62b5079b26bb2ba75d533cbe25e483d406908d4",
+      "wall_seconds": 1.4699209249811247
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_std_o1_black_baseline",
+      "completed_moves_after_opening": 10,
+      "external_engine": "Rapfi",
+      "full_history_plies": 12,
+      "lane": "gomoku15_std",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 85,
+        "total": 97,
+        "transport": 12
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o1_black_baseline.json",
+      "source_sha256": "f8a006622c253ccfb7f8d7d3dbf044c0267c7955783147da02dc38a89ef27f41",
+      "wall_seconds": 1.2626872620021459
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_std_o1_black_candidate_transfer",
+      "completed_moves_after_opening": 10,
+      "external_engine": "Rapfi",
+      "full_history_plies": 12,
+      "lane": "gomoku15_std",
+      "native_colour": "black",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 69,
+        "total": 81,
+        "transport": 12
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o1_black_candidate_transfer.json",
+      "source_sha256": "de44d7c76eb5ed9016880f473065b7d633a73a007bfd29b1eef8892e6fd76e1a",
+      "wall_seconds": 1.1849111420160625
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "baseline",
+      "cell_id": "gomoku15_std_o1_white_baseline",
+      "completed_moves_after_opening": 11,
+      "external_engine": "Rapfi",
+      "full_history_plies": 13,
+      "lane": "gomoku15_std",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 85,
+        "total": 98,
+        "transport": 13
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o1_white_baseline.json",
+      "source_sha256": "832d2d985d8d062cd2a72fbce5e33af80d77d7976bcb6764df80c28ab651c1d1",
+      "wall_seconds": 1.4560962620016653
+    },
+    {
+      "adjusted_native_side_wdl": -1.0,
+      "adjusted_status": "TERMINAL",
+      "arm": "candidate_transfer",
+      "cell_id": "gomoku15_std_o1_white_candidate_transfer",
+      "completed_moves_after_opening": 11,
+      "external_engine": "Rapfi",
+      "full_history_plies": 13,
+      "lane": "gomoku15_std",
+      "native_colour": "white",
+      "opening": 1,
+      "physical_nn_rows": {
+        "decision_search": 41,
+        "total": 54,
+        "transport": 13
+      },
+      "raw_project_native_side_wdl": -1.0,
+      "raw_status": "TERMINAL",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/gomoku15_std_o1_white_candidate_transfer.json",
+      "source_sha256": "f404356344e2ffbc2a6e5cab779819ee7a9bfebae37a58dcd11370fc3692364f",
+      "wall_seconds": 1.402198750001844
+    }
+  ],
+  "schema": "quartz_interim150_external_evidence_audit_v1",
+  "scope": "Post-execution analysis of exactly the 80 frozen external_stateful receipts. No new game, retry, model fit, engine change or parameter tuning.",
+  "source_identity": [
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/mcts_server.rs",
+      "sha256": "148eadef5dfb34462c0ef0f547ef61f9a5621f076701dc781e9a804d388dcd31"
+    },
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/mcts/mod.rs",
+      "sha256": "b228071946f78366c108863e23697c12b84e9f2a59cc438d6c7de77ce345e110"
+    },
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/mcts/hetero139_nn.rs",
+      "sha256": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b"
+    },
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/games/chess.rs",
+      "sha256": "2ed9f4d36cc2058ecbf443abec80aba55dc0235111a7b664a192dd73ca659014"
+    },
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/games/go.rs",
+      "sha256": "eff43ee456667fca4c32c963e4ab3d86ef7505b05a3000196d469c5bd57ffb55"
+    },
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/games/gomoku15.rs",
+      "sha256": "0f8cc3c3fae1819b807f0c0eae27cf77ff8f2d1d893f09f82b019682bcf2ef0d"
+    },
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/quartz/game_adapters.py",
+      "sha256": "2697ae6243913222817138ad1548ddeddd7ed59b10179bbdb47baaa334ded638"
+    },
+    {
+      "equals_frozen_commit": true,
+      "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/quartz/qipc.py",
+      "sha256": "ccb8796abc0f7e1050751266250b476e634813387c9754d706147503612b51b7"
+    }
+  ],
+  "totals": {
+    "adjusted_scored_wdl": {
+      "-1.0": 47
+    },
+    "adjusted_statuses": {
+      "CENSORED_PLY": 30,
+      "EXECUTION_FAILED": 1,
+      "SCORE_DISAGREEMENT": 2,
+      "TERMINAL": 47
+    },
+    "all80_physical_row_accounting_identities_pass": true,
+    "physical_nn_rows": {
+      "decision_search": 42000,
+      "total": 47754,
+      "transport": 5754
+    },
+    "planned_cells": 80,
+    "raw_statuses": {
+      "CENSORED_PLY": 30,
+      "EXECUTION_FAILED": 1,
+      "TERMINAL": 49
+    },
+    "result_receipts": 80,
+    "validated_native_wins": 0
+  },
+  "validation": {
+    "all_pass": true,
+    "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/TRANSPORT_VALIDATION.json",
+    "plan_sha": "b14484c1947ad9e0b921b28548e4a53c6d862e5b36ef34c9d66603bda0551fda",
+    "rows": [
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "c6802df65b02aad2b838f37bf480603df235eabf5aa1e152ae8f03757dc92e2a",
+        "lane": "chess",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "ee8a87020f84807c5d1fb2399e8a8671c0cf06618d901b5851ec3fe5fb096045",
+        "physical_rows": 11,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 9,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "a76208d021707883bc375dff303c96ed6e0173b309797a7b6b0b6b853b3fc408",
+        "lane": "go9_cn",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "72d596d7c6eb06aefa940122fb8cb888e8253a39cc03f160128eb81fbb7dda53",
+        "physical_rows": 9,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 7,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "a76208d021707883bc375dff303c96ed6e0173b309797a7b6b0b6b853b3fc408",
+        "lane": "go9_jp",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "72d596d7c6eb06aefa940122fb8cb888e8253a39cc03f160128eb81fbb7dda53",
+        "physical_rows": 9,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 7,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "664503ad238bdd03424e21b17c5becb900dd0517a20c771df72ab00179cf914a",
+        "lane": "go13_cn",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "a5dcd55ca6fae6b72534ac7044c7b7ff03f68ba406abf539e0ba03fb466157e8",
+        "physical_rows": 9,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 7,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "664503ad238bdd03424e21b17c5becb900dd0517a20c771df72ab00179cf914a",
+        "lane": "go13_jp",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "a5dcd55ca6fae6b72534ac7044c7b7ff03f68ba406abf539e0ba03fb466157e8",
+        "physical_rows": 9,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 7,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "9e357d2cce28d61c51c0413552dfc056f669234ba065f8c781ad5081347590ce",
+        "lane": "go19_cn",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "64d76bebe9d74940b46f2238c9873dc08ffd2edbd73dd584a5466c077c39485d",
+        "physical_rows": 9,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 7,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "9e357d2cce28d61c51c0413552dfc056f669234ba065f8c781ad5081347590ce",
+        "lane": "go19_jp",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "64d76bebe9d74940b46f2238c9873dc08ffd2edbd73dd584a5466c077c39485d",
+        "physical_rows": 9,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 7,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "ed1ee8b4d798c9678f4aa2f128ee21fb337c03515157b526c15791c2bcbf73fb",
+        "lane": "gomoku15_free",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "6367aa6146a33bab4e5ac290c6b9a74728197b345adeee0472ef5fd798a2a9c4",
+        "physical_rows": 13,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 11,
+        "status": "PASS"
+      },
+      {
+        "byte_identical": true,
+        "first_native_planes_sha": "ed1ee8b4d798c9678f4aa2f128ee21fb337c03515157b526c15791c2bcbf73fb",
+        "lane": "gomoku15_std",
+        "max_abs": 0.0,
+        "native_stored_feature_sha": "6367aa6146a33bab4e5ac290c6b9a74728197b345adeee0472ef5fd798a2a9c4",
+        "physical_rows": 13,
+        "physical_search_rows": 2,
+        "physical_transport_rows": 11,
+        "status": "PASS"
+      }
+    ],
+    "sha256": "ddf1ad2f58ae418c6920495d948296bcac04ab0a91098a7fe5d73a8133ddb30b",
+    "unscored": true
+  }
+}
