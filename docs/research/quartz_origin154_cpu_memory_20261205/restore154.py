@@ -10,9 +10,11 @@ import math
 import os
 import re
 import select
+import signal
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -155,10 +157,24 @@ def restore_assets(restored_run, restored_docs, manifest, mirror):
     for name, row in assets['required_named_inputs'].items():
         recorded = assets['source_to_snapshot'][row['source_path']]
         assert recorded['sha256'] == row['sha256'] and row['verified'] is True, name
+    runtime_rows = []
+    for name, entry in sorted(assets['runtime'].items()):
+        relative = Path('external_assets/runtime') / safe_relative(entry['relative_to_runtime'])
+        row = assets['source_to_snapshot'][entry['source_path']]
+        target = restored_run / relative
+        assert manifest['data'].get(str(relative)) == row['sha256'], ('runtime absent from CAS map', name)
+        assert target.is_file() and not target.is_symlink()
+        assert sha(target) == row['sha256'] and target.stat().st_size == row['bytes']
+        mode = int(row['source_mode'], 8)
+        assert stat.S_IMODE(target.stat().st_mode) == mode
+        runtime_rows.append(dict(name=name, relative_to_run=str(relative),
+                                 sha256=row['sha256'], bytes=row['bytes'], mode=mode))
+    assert len(runtime_rows) == assets['totals']['runtime_paths']
     return dict(manifest_sha256=sha(asset_path), source_paths_materialized=len(rows),
                 unique_byte_objects=assets['totals']['unique_objects'],
                 required_named_inputs=len(assets['required_named_inputs']),
                 registry_entries=assets['totals']['frozen_registry_entries'], rows=rows,
+                runtime_paths_verified=len(runtime_rows), runtime_rows=runtime_rows,
                 symlink_provenance=symlinks, symlinks_created=0,
                 relocation_scope='Isolated source-path mirror plus copied runtime files; original symlink targets are never followed or recreated. Actual external probes are reported separately.',
                 environment_scope='Ordinary OS shared libraries and whole Python environments remain explicit external requirements.')
@@ -250,6 +266,72 @@ def native_restore_probe(binary, restored_repo, restored_run, expected_sha, mode
         'scope':'Copied154 binary and copied actual154 D student; no live repo/model; ambient OS libraries and compatible host CPU ISA.'}
 
 
+def external_restore_probe(restored_repo, restored_run, backup, stage):
+    """Execute the copied adapter in a fresh interpreter with copied inputs."""
+    docs = restored_repo / DOCS_RELATIVE
+    output = restored_repo.parent / 'external_restore_probe'
+    assert not output.exists()
+    # Resolve directory symlinks while retaining the venv executable name:
+    # resolving the executable itself would discard its site-package context.
+    ambient_python = Path(sys.executable).parent.resolve() / Path(sys.executable).name
+    command = [str(ambient_python), str(docs / 'external154.py'), '--restore-probe',
+               '--root', str(restored_repo), '--run-dir', str(restored_run),
+               '--output-dir', str(output), '--ambient-python', str(ambient_python)]
+    probe_env = isolated_environment()
+    probe_env.pop('PYTHONPATH', None)
+    receipt_path = output / 'RUNTIME_PROBE154.json'
+    # Retain diagnostic bytes even on a failed external execution. They do not
+    # become scientific game or training samples.
+    attempt = backup / 'restore_probe_artifacts' / stage / str(time.time_ns())
+    attempt.mkdir(parents=True, exist_ok=False)
+    process = None
+    stdout = stderr = ''
+    timed_out = False
+    failure = None
+    started = time.monotonic()
+    try:
+        process = subprocess.Popen(command, cwd=restored_repo, env=probe_env,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   text=True, start_new_session=True)
+        try:
+            stdout, stderr = process.communicate(timeout=300)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            # Every probe child belongs to this newly created process group.
+            # Kill the group, then collect buffered evidence before temp cleanup.
+            os.killpg(process.pid, signal.SIGKILL)
+            stdout, stderr = process.communicate(timeout=10)
+    except Exception as error:
+        failure = repr(error)
+    finally:
+        (attempt / 'stdout.log').write_text(stdout)
+        (attempt / 'stderr.log').write_text(stderr)
+        write(attempt / 'process.json', {'command': command,
+              'exit_code': process.returncode if process is not None else None,
+              'timed_out': timed_out, 'failure': failure,
+              'wall_s': time.monotonic() - started})
+        if output.exists():
+            shutil.copytree(output, attempt / 'runtime')
+    assert process is not None and failure is None and not timed_out and process.returncode == 0, (
+        'restored external probe failed', str(attempt), failure, stderr[-2000:])
+    receipt = read(receipt_path)
+    assert receipt['status'] == 'IMPLEMENTATION_VERIFIED'
+    assert receipt['route_count'] == 8 and receipt['answered_engine_decisions'] == 9
+    assert receipt['actual_engine_decision_attempts'] == 9
+    assert receipt['new_games'] == receipt['new_native_searches'] == 0
+    assert receipt['native_rule_binary_sha256'] == sha(restored_run / 'mcts_demo154')
+    assert receipt['asset_manifest_sha256'] == sha(restored_run / 'external_assets/ASSET_BACKUP154.json')
+    assert receipt['code_sha256'] == sha(docs / 'asset_snapshot154.py')
+    for path in receipt['runtime_paths'].values():
+        assert Path(path).resolve().is_relative_to(restored_run)
+    artifacts = {str(p.relative_to(backup)): {'sha256': sha(p), 'bytes': p.stat().st_size}
+                 for p in attempt.rglob('*') if p.is_file()}
+    assert artifacts and all(not p.is_symlink() for p in attempt.rglob('*'))
+    return {'status': 'implementation_verified', 'command': command, 'exit_code': process.returncode,
+            'receipt_sha256': sha(receipt_path), 'receipt': receipt, 'artifacts': artifacts,
+            'scope': 'Fresh interpreter reads the restored Git adapter, restored RUN binary/models/engine data only. Compatible host ISA, OS libraries and the named ambient Python environment remain prerequisites.'}
+
+
 def restore(stage, backup_dir=None, scratch_dir=None):
     started = time.monotonic()
     backup = Path(backup_dir if backup_dir is not None else BACKUP).resolve(strict=True)
@@ -331,6 +413,7 @@ def restore(stage, backup_dir=None, scratch_dir=None):
         assert release['binary_sha256'] == m['data']['mcts_demo154']
         probe = native_restore_probe(binary, root, data, m['data']['mcts_demo154'],
                                      m['data']['learning154/models/tictactoe/1545101/D.bin'])
+        external_probe = external_restore_probe(root, data, backup, stage)
         out = dict(status='implementation_verified', stage=stage, head=m['head'], tree=tree,
                    bundle=bundle.name, bundle_sha256=m['bundle_sha'], manifest_sha256=sha(mpath),
                    publication=publication, backup_directory_used=str(backup), required_base=BASE,
@@ -346,15 +429,16 @@ def restore(stage, backup_dir=None, scratch_dir=None):
                    restored_model_named_paths=models, unique_data_bytes=byte_count,
                    restored_run_layout='repo.parent/' + RUN_BASENAME,
                    run_symlink_provenance=run_symlinks, asset_restore=assets, native_restore_probe=probe,
+                   external_restore_probe=external_probe,
                    mathharness_sha256=m['mathharness_sha'], elapsed_s=time.monotonic() - started,
                    tests=['Published manifest identity', 'bundle prerequisites in empty Git repository',
                           'isolated exact HEAD/tree checkout', 'Git connectivity without alternates',
                           'every CAS digest', 'every materialized RUN data path/size/mode',
                           'asset mirror byte/mode mapping with no created symlinks',
                           'copied native executable terminal protocol with zero evaluator calls',
-                          'copied native154 physical safety, gate bypass/recall and tiny CPU probes', 'harness identity'],
+                          'copied native154 physical safety, gate bypass/recall and tiny CPU probes',
+                          'eight copied external runtime routes with nine legal engine decisions and clean exits', 'harness identity'],
                    not_verified=['Dropbox cloud synchronization', 'complete OS or virtual-environment restoration',
-                                 'external engine/policy execution from relocated asset mirror',
                                  'new independent rerun of restored training jobs'])
     write(backup / ('READBACK-' + stage + '.json'), out)
     print(json.dumps(out), flush=True)

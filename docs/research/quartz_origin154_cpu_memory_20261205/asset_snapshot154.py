@@ -508,6 +508,137 @@ def diagnose_mohex154(root=ROOT, run_dir=RUN, output_dir=None, runtime_dir=None)
     return result, output_dir / 'DIAGNOSTIC.json'
 
 
+def probe_runtime154(root, run_dir, output_dir=None, ambient_python=None):
+    """Bounded copied-runtime check; call from a fresh interpreter after restore.
+
+    Seven one-decision routes plus two MoHex prefix decisions. Native operations
+    are rules/replay only. No WDL, games, training or native search is credited.
+    """
+    root, run_dir = Path(root).resolve(), Path(run_dir).resolve()
+    if output_dir is None:
+        stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%f')
+        output_dir = run_dir / 'external154/diagnostics' / ('runtime-' + stamp)
+    output_dir = Path(output_dir)
+    if (output_dir / 'RUNTIME_PROBE154.json').exists():
+        raise AssetError('runtime diagnostic attempt already receipted; use a new output directory')
+    p, manifest, paths = configured_protocols(root, run_dir, output_dir, ambient_python=ambient_python)
+    pyspiel = load_runtime_pyspiel(paths)
+    p.BIN = run_dir / 'mcts_demo154'
+    if not p.BIN.is_file() or not os.access(p.BIN, os.X_OK):
+        raise AssetError('restored native rule binary is missing or non-executable')
+    opening_entry = manifest['frozen_inputs']['opening_plan152']
+    opening_path = below(run_dir, opening_entry['relative_to_run'])
+    expected = manifest['source_to_snapshot'][opening_entry['source_path']]['sha256']
+    if sha(opening_path) != expected:
+        raise AssetError('copied opening fixture changed')
+    openings = read(opening_path)
+    routes = [('Stockfish','chess'),('GNU Go','go5_cn'),('Rapfi','gomoku9'),
+              ('Pons','gravity_connect4'),('OpenSpiel','tictactoe'),
+              ('NN7_X1_policy','gomoku7'),('Rapfi_NNUE_policy','rapfi15')]
+    rows=[]
+    for engine,lane in routes:
+        deadline=time.monotonic()+60
+        log=output_dir/(engine.replace(' ','_')+'.jsonl')
+        nlog=output_dir/(engine.replace(' ','_')+'.native.jsonl')
+        if log.exists() or nlog.exists():
+            raise AssetError('runtime diagnostic partial attempt retained')
+        native=opponent=None
+        row=dict(engine=engine,lane=lane,status='RUNNING',new_games=0,new_native_searches=0,
+                 engine_decision_attempts=0,answered_engine_decisions=0,logs=[])
+        try:
+            native=p.Native(nlog)
+            first=native.open(lane,[],deadline);fen=first.get('metadata',{}).get('fen')
+            wires=[];history=openings['openings'][lane]
+            for action in history:
+                wires.append(p.typed(native.state,move_id=action)['wire'])
+                native.step(action,deadline)
+            state=native.state
+            expected_state=openings['opening_evidence'][lane]['state']
+            for key in ('config','history','history_digest','current_player','legal','terminal','n_actions'):
+                if state.get(key)!=expected_state.get(key):
+                    raise AssetError('restored rule/opening mismatch: '+lane+'/'+key)
+            if engine=='Stockfish':
+                opponent=p.Fish(lane,fen,log,deadline);opponent.moves=wires
+            elif engine=='GNU Go':
+                opponent=p.GTP(engine,lane,log,deadline)
+                for turn,action in enumerate(history):opponent.play(action,1 if turn%2==0 else -1,deadline)
+            elif engine=='Rapfi':opponent=p.Rapfi(lane,log,deadline)
+            elif engine=='NN7_X1_policy':opponent=p.NN7Policy(log,deadline)
+            elif engine=='Rapfi_NNUE_policy':opponent=p.NNUEPolicy(log,deadline)
+            row['engine_decision_attempts']=1
+            if engine=='Stockfish':
+                wire,receipt=opponent.move(deadline);action=p.typed(state,wire=wire)['move_id']
+            elif engine=='GNU Go':action,receipt=opponent.move(state['current_player'],deadline)
+            elif engine=='Rapfi':action,receipt=opponent.move(history,deadline)
+            elif engine=='Pons':action,receipt=p.pons_move(history,deadline,log)
+            elif engine=='OpenSpiel':
+                ref=pyspiel.load_game('tic_tac_toe').new_initial_state()
+                for action in history:ref.apply_action(action)
+                p.check_referee(ref,state);action,receipt=p.ttt_best(ref)
+                write_once(output_dir/'OpenSpiel.decision.json',dict(action=action,receipt=receipt))
+            else:action,receipt=opponent.move(state,deadline)
+            if action is None:raise AssetError('runtime smoke requires a legal action, not resignation')
+            descriptor=p.typed(state,move_id=action)
+            row.update(answered_engine_decisions=1,action=descriptor,receipt=receipt,
+                       status='IMPLEMENTATION_VERIFIED',native_history_digest=state['history_digest'],
+                       external_search_count=0 if engine in ('NN7_X1_policy','Rapfi_NNUE_policy') else 1,
+                       external_policy_inferences=1 if engine in ('NN7_X1_policy','Rapfi_NNUE_policy') else 0)
+        except Exception as error:
+            row.update(status='FAILED',error=repr(error),traceback=traceback.format_exc())
+        finally:
+            if opponent is not None:
+                try:
+                    row['external_exitcode']=opponent.close()
+                    if row['external_exitcode']!=0:row.update(status='FAILED',close_failure='opponent nonzero exit')
+                except Exception as error:row.update(status='FAILED',external_close_error=repr(error))
+            elif engine=='Pons' and row.get('receipt'):
+                row['external_exitcode']=row['receipt']['raw']['returncode']
+                if row['external_exitcode']!=0:row.update(status='FAILED',close_failure='solver nonzero exit')
+            elif engine=='OpenSpiel':row['external_process_scope']='in-process copied extension; no external process exit'
+            if native is not None:
+                row['new_native_searches']=sum(x['cmd']=='search' for x in native.operations)
+                try:
+                    native.close();row['native_exitcode']=native.p.p.returncode
+                    if row['native_exitcode']!=0:row.update(status='FAILED',close_failure='native rules process nonzero exit')
+                except Exception as error:row.update(status='FAILED',native_close_error=repr(error))
+            for live in tuple(p.LIVE_LINES):
+                try:code=live.close(None)
+                except Exception as error:code=repr(error)
+                row.setdefault('constructor_cleanup',[]).append(dict(argv=live.argv,exitcode=code))
+            for path in (log,log.with_suffix(log.suffix+'.stderr'),nlog,nlog.with_suffix(nlog.suffix+'.stderr')):
+                if path.exists():row['logs'].append(dict(path=str(path),sha256=sha(path)))
+            rows.append(row)
+    mohex,path=diagnose_mohex154(root,run_dir,output_dir/'mohex')
+    rows.append(dict(engine='MoHex',lane='hex5',status=mohex['status'],new_games=0,new_native_searches=0,
+                     engine_decision_attempts=mohex['actual_engine_decision_requests'],
+                     answered_engine_decisions=mohex['answered_engine_decisions'],
+                     external_search_count=mohex['answered_engine_decisions'],external_policy_inferences=0,
+                     diagnostic_path=str(path),diagnostic_sha256=sha(path),
+                     exitcodes=[row.get('exitcode') for row in mohex['rows']],
+                     ordinary_uct_completed=all(row.get('ordinary_uct_completed') is True for row in mohex['rows'])))
+    versions=subprocess.check_output([str(ambient_python or sys.executable),'-c',
+        'import importlib.metadata,json,sys;print(json.dumps({"python":sys.version,"executable":sys.executable,"torch":importlib.metadata.version("torch"),"numpy":importlib.metadata.version("numpy")}))'],
+        cwd=root,env=clean_environment(),text=True,timeout=20)
+    result=dict(schema='origin154_relocated_external_runtime_probe/v1',
+                status='IMPLEMENTATION_VERIFIED' if all(x['status']=='IMPLEMENTATION_VERIFIED' for x in rows) else 'FAILED',
+                restored_repo=str(root),restored_run=str(run_dir),runtime_root=str(run_dir/RUNTIME_REL),
+                route_count=len(rows),new_games=0,new_native_searches=sum(x['new_native_searches'] for x in rows),
+                actual_engine_decision_attempts=sum(x['engine_decision_attempts'] for x in rows),
+                answered_engine_decisions=sum(x['answered_engine_decisions'] for x in rows),
+                asset_manifest_sha256=sha(run_dir/MANIFEST_REL),code_sha256=sha(__file__),helper_sha256=HELPER_SHA,
+                native_rule_binary_sha256=sha(p.BIN),pyspiel_path=str(paths['pyspiel']),pyspiel_sha256=sha(paths['pyspiel']),
+                runtime_paths={key:str(path) for key,path in paths.items()},
+                ambient_runtime=json.loads(versions),
+                scope='Copied Git helpers, native rule binary and RUN engine/model/data inputs; ordinary OS shared libraries and declared CPython/Torch/NumPy environment remain ambient. No full environment restoration claim.',
+                rows=rows)
+    if result['new_native_searches']!=0:raise AssetError('runtime probe unexpectedly searched native tree')
+    write_once(output_dir/'RUNTIME_PROBE154.json',result)
+    return dict(status=result['status'],route_count=len(rows),new_games=0,new_native_searches=0,
+                actual_engine_decision_attempts=result['actual_engine_decision_attempts'],
+                answered_engine_decisions=result['answered_engine_decisions'],
+                path=str(output_dir/'RUNTIME_PROBE154.json'),sha256=sha(output_dir/'RUNTIME_PROBE154.json'))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)

@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "command": [
+        "gh",
+        "run",
+        "view",
+        "47433238302",
+        "--json",
+        "jobs,conclusion,createdAt,updatedAt,event,headSha,url,status"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"conclusion\":\"failure\",\"createdAt\":\"2026-12-04T21:55:19Z\",\"event\":\"push\",\"headSha\":\"0b00adbfee1a7603dd360517375508f4c60f5a6c\",\"jobs\":[{\"completedAt\":\"2026-12-04T22:02:12Z\",\"conclusion\":\"success\",\"databaseId\":145391696633,\"name\":\"real-loop smoke\",\"startedAt\":\"2026-12-04T21:55:23Z\",\"status\":\"completed\",\"steps\":[{\"conclusion\":\"success\",\"name\":\"Set up job\",\"number\":1,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Checkout\",\"number\":2,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Set up Rust\",\"number\":3,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Set up Python\",\"number\":4,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Install Python dependencies\",\"number\":5,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Build Rust binary\",\"number\":6,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Run real-loop smoke\",\"number\":7,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Post Set up Python\",\"number\":13,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Post Checkout\",\"number\":14,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Complete job\",\"number\":15,\"status\":\"completed\"}],\"url\":\"https://github.com/cosmosapjw-quantum/quartz/actions/runs/47433238302/job/145391696633\"},{\"completedAt\":\"2026-12-04T21:56:14Z\",\"conclusion\":\"failure\",\"databaseId\":145391696693,\"name\":\"pytest tests/\",\"startedAt\":\"2026-12-04T21:55:22Z\",\"status\":\"completed\",\"steps\":[{\"conclusion\":\"success\",\"name\":\"Set up job\",\"number\":1,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Checkout\",\"number\":2,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Set up Python\",\"number\":3,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Install Python dependencies\",\"number\":4,\"status\":\"completed\"},{\"conclusion\":\"failure\",\"name\":\"Check Ruff formatting\",\"number\":5,\"status\":\"completed\"},{\"conclusion\":\"skipped\",\"name\":\"Run pytest\",\"number\":6,\"status\":\"completed\"},{\"conclusion\":\"skipped\",\"name\":\"Post Set up Python\",\"number\":11,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Post Checkout\",\"number\":12,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Complete job\",\"number\":13,\"status\":\"completed\"}],\"url\":\"https://github.com/cosmosapjw-quantum/quartz/actions/runs/47433238302/job/145391696693\"},{\"completedAt\":\"2026-12-04T22:01:14Z\",\"conclusion\":\"success\",\"databaseId\":145391696726,\"name\":\"cargo test --release\",\"startedAt\":\"2026-12-04T21:55:22Z\",\"status\":\"completed\",\"steps\":[{\"conclusion\":\"success\",\"name\":\"Set up job\",\"number\":1,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Checkout\",\"number\":2,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Set up Rust\",\"number\":3,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Cargo cache\",\"number\":4,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Run cargo test (release)\",\"number\":5,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Post Cargo cache\",\"number\":9,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Post Checkout\",\"number\":10,\"status\":\"completed\"},{\"conclusion\":\"success\",\"name\":\"Complete job\",\"number\":11,\"status\":\"completed\"}],\"url\":\"https://github.com/cosmosapjw-quantum/quartz/actions/runs/47433238302/job/145391696726\"}],\"status\":\"completed\",\"updatedAt\":\"2026-12-04T22:02:13Z\",\"url\":\"https://github.com/cosmosapjw-quantum/quartz/actions/runs/47433238302\"}\n"
+    },
+    {
+      "command": [
+        "gh",
+        "run",
+        "view",
+        "47433238302",
+        "--log-failed"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "gh",
+        "run",
+        "list",
+        "--commit",
+        "e32108111b7ae665b57efe041fb937d45e7a0d47",
+        "--limit",
+        "3",
+        "--json",
+        "databaseId,headSha,status,conclusion,url,name,event"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "[{\"conclusion\":\"failure\",\"databaseId\":47368690414,\"event\":\"push\",\"headSha\":\"e32108111b7ae665b57efe041fb937d45e7a0d47\",\"name\":\"tests-gate\",\"status\":\"completed\",\"url\":\"https://github.com/cosmosapjw-quantum/quartz/actions/runs/47368690414\"}]\n"
+    }
+  ],
+  "status": "observed_remote_CI_not_green"
+}

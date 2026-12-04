@@ -1,0 +1,91 @@
+{
+  "rows": [
+    {
+      "failure_logs": [
+        {
+          "command": [
+            "gh",
+            "run",
+            "view",
+            "47433238302",
+            "--job",
+            "145391696693",
+            "--log"
+          ],
+          "exit_code": 0,
+          "format_failed_paths_count": 0,
+          "id": 145391696693,
+          "job": "pytest tests/",
+          "log_bytes": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "origin154_paths": [],
+          "tail": []
+        }
+      ],
+      "head": "0b00adbfee1a7603dd360517375508f4c60f5a6c",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "databaseId": 145391696633,
+          "name": "real-loop smoke"
+        },
+        {
+          "conclusion": "failure",
+          "databaseId": 145391696693,
+          "name": "pytest tests/"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 145391696726,
+          "name": "cargo test --release"
+        }
+      ],
+      "run": 47433238302,
+      "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47433238302"
+    },
+    {
+      "failure_logs": [
+        {
+          "command": [
+            "gh",
+            "run",
+            "view",
+            "47368690414",
+            "--job",
+            "145165394162",
+            "--log"
+          ],
+          "exit_code": 0,
+          "format_failed_paths_count": 0,
+          "id": 145165394162,
+          "job": "pytest tests/",
+          "log_bytes": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "origin154_paths": [],
+          "tail": []
+        }
+      ],
+      "head": "e32108111b7ae665b57efe041fb937d45e7a0d47",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "databaseId": 145165393834,
+          "name": "real-loop smoke"
+        },
+        {
+          "conclusion": "failure",
+          "databaseId": 145165394162,
+          "name": "pytest tests/"
+        },
+        {
+          "conclusion": "success",
+          "databaseId": 145165394522,
+          "name": "cargo test --release"
+        }
+      ],
+      "run": 47368690414,
+      "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47368690414"
+    }
+  ],
+  "status": "remote_CI_not_green; classify_from_failed_step_and_log"
+}

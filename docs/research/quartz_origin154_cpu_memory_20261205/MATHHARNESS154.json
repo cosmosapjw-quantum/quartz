@@ -9,7 +9,7 @@
       "log_priority": 0.0027709056830732175,
       "name": "paid shadow gate with forced resident bypass",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06249866374217716,
+      "proposal_weight": 0.05883000630678114,
       "route": "paid_gate_control"
     },
     "N154-C02": {
@@ -21,7 +21,7 @@
       "log_priority": 0.0,
       "name": "objective-preserving repeated-window target compression",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "source_gate_fit"
     },
     "N154-C03": {
@@ -30,7 +30,7 @@
       "log_priority": 0.0,
       "name": "interval-valued worst-member alias targets",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "reserve"
     },
     "N154-C04": {
@@ -39,7 +39,7 @@
       "log_priority": 0.0,
       "name": "startup amortization with waiting and retention price",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "reserve"
     },
     "N154-C05": {
@@ -48,7 +48,7 @@
       "log_priority": 0.0,
       "name": "separate adaptive controller and exact evaluator identities",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "learned_metacontrol"
     },
     "N154-C06": {
@@ -57,8 +57,27 @@
       "log_priority": 0.0,
       "name": "roundoff-enclosed sign of approximate admission",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "reserve"
+    },
+    "N154-C07": {
+      "assumptions": [
+        "finite frozen class scores",
+        "affine path in logits",
+        "no nonlinear-network, base-loss or strength implication"
+      ],
+      "id": "N154-C07",
+      "implementation": "hinge_line_model",
+      "initial_log_priority": 0.0,
+      "lineage": [],
+      "log_priority": 0.0,
+      "name": "first-kink directional model for tied-best alias hinge",
+      "novelty_scope": "new concrete154 tied-active-set derivative and affine-line endpoint application",
+      "performance_credit": false,
+      "prior_status": "explicit_context_transfer_heuristic",
+      "proposal_weight": 0.05869977331335685,
+      "route": "reserve",
+      "status": "derived_finite_checked_reserve_implementation"
     },
     "N154-R01": {
       "id": "N154-R01",
@@ -70,7 +89,7 @@
       "name": "CPU-debt-aware resource-price frontier",
       "novelty_scope": "new application to native threshold crossing and client gate tax",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.0634086276077453,
+      "proposal_weight": 0.0596865836531115,
       "route": "CPU_comparator"
     },
     "N154-R02": {
@@ -83,7 +102,7 @@
       "name": "competitive admission with explicit victim opportunity loss",
       "novelty_scope": "new concrete construction against canonical153 registry",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "native_or_learning_contract"
     },
     "N154-R03": {
@@ -96,7 +115,7 @@
       "name": "nonpreemptible CPU quantum and tail governor",
       "novelty_scope": "new concrete construction against canonical153 registry",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.0634086276077453,
+      "proposal_weight": 0.0596865836531115,
       "route": "native_or_learning_contract"
     },
     "N154-R04": {
@@ -107,7 +126,7 @@
       "name": "typed-alias worst-member action-gap hinge",
       "novelty_scope": "new concrete construction against canonical153 registry",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "native_or_learning_contract"
     },
     "N154-R05": {
@@ -119,7 +138,7 @@
       "log_priority": 0.0,
       "name": "source-to-CPU-target routing regret decomposition",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "paid_shared_gate"
     },
     "N154-R06": {
@@ -128,7 +147,7 @@
       "log_priority": 0.0,
       "name": "conditional runtime risk spending including initial event",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "reserve"
     },
     "N154-R07": {
@@ -137,7 +156,7 @@
       "log_priority": 0.0,
       "name": "bounded renewal work as a CPU reference model",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "reserve"
     },
     "N154-R08": {
@@ -149,7 +168,7 @@
       "log_priority": 0.0,
       "name": "clock-stopping distribution on a coupled logical trace",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "CPU_comparator"
     },
     "N154-R09": {
@@ -158,7 +177,7 @@
       "log_priority": 0.0,
       "name": "smooth alias hinge with explicit approximation bound",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "reserve"
     },
     "N154-R10": {
@@ -167,7 +186,7 @@
       "log_priority": 0.0,
       "name": "episode-scoped reachability before durable consolidation",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.06236031392633325,
+      "proposal_weight": 0.05869977331335685,
       "route": "reserve"
     }
   },
@@ -224,6 +243,13 @@
       "kind": "implementation_verified",
       "performance_credit": false,
       "sha256": "35273f9f06ad89ca343920a24db411da621b817c60f9767a9578a08f997a1310"
+    },
+    "C07:93a5baeeead8a8bc102bd5b699f7adf0e1c14d53ce5b8a288aa3b298e19a5782": {
+      "artifact": "docs/research/quartz_origin154_cpu_memory_20261205/C07.md",
+      "candidate": "N154-C07",
+      "kind": "implementation_verified",
+      "performance_credit": false,
+      "sha256": "93a5baeeead8a8bc102bd5b699f7adf0e1c14d53ce5b8a288aa3b298e19a5782"
     },
     "R01:0c5c84f173ae66cb373bc615c1a63f245810651c8d84a5920bbb69887e671cfa": {
       "artifact": "docs/research/quartz_origin154_cpu_memory_20261205/R01.md",
@@ -712,6 +738,29 @@
         "N154-R08": 0.06236031392633325,
         "N154-R09": 0.06236031392633325,
         "N154-R10": 0.06236031392633325
+      }
+    },
+    {
+      "evidence": "C07:93a5baeeead8a8bc102bd5b699f7adf0e1c14d53ce5b8a288aa3b298e19a5782",
+      "stage": "C07",
+      "weights": {
+        "N154-C01": 0.05883000630678114,
+        "N154-C02": 0.05869977331335685,
+        "N154-C03": 0.05869977331335685,
+        "N154-C04": 0.05869977331335685,
+        "N154-C05": 0.05869977331335685,
+        "N154-C06": 0.05869977331335685,
+        "N154-C07": 0.05869977331335685,
+        "N154-R01": 0.0596865836531115,
+        "N154-R02": 0.05869977331335685,
+        "N154-R03": 0.0596865836531115,
+        "N154-R04": 0.05869977331335685,
+        "N154-R05": 0.05869977331335685,
+        "N154-R06": 0.05869977331335685,
+        "N154-R07": 0.05869977331335685,
+        "N154-R08": 0.05869977331335685,
+        "N154-R09": 0.05869977331335685,
+        "N154-R10": 0.05869977331335685
       }
     }
   ]

@@ -1,0 +1,275 @@
+{
+  "artifact_sha256": {
+    "MUTATION_CLOSE154.md": "790a0a34be36792e88735a79473740a823b8993c9d5e70f8948f7e22ade2c9c9",
+    "mutation_reserve154.py": "bc98addbeedd49e60ed60eb012477b665b0e93507b4e258c64bf3f279815cd7e",
+    "test_mutation_reserve154.py": "49cb3be3d598c11d42d896a7b7bb8239d7bdc21cca3bcade2405fe395c0c875b"
+  },
+  "candidates": [
+    {
+      "assumptions": [
+        "finite frozen class scores",
+        "affine path in logits",
+        "no nonlinear-network, base-loss or strength implication"
+      ],
+      "id": "N154-C07",
+      "implementation": "hinge_line_model",
+      "lineage": [],
+      "name": "first-kink directional model for tied-best alias hinge",
+      "novelty_scope": "new concrete154 tied-active-set derivative and affine-line endpoint application",
+      "performance_credit": false,
+      "route": "reserve",
+      "status": "derived_finite_checked_reserve_implementation"
+    },
+    {
+      "assumptions": [
+        "Outer action selects complete M or G pipeline versus complete F; d is not internal memory_admit",
+        "G complete cost includes gate tax on internal bypass",
+        "Common outer selection cost cancels only when both comparators actually pay it; otherwise subtract it",
+        "true conditional net gains for theorem",
+        "deployment lies in declared finite environment mixture; empirical window hull is forecast only"
+      ],
+      "id": "N154-C08",
+      "implementation": "replication_admission / paid_query_gate_gain",
+      "lineage": [
+        "N153-C03"
+      ],
+      "name": "convex-hull complete-pipeline timing selection",
+      "novelty_scope": "new concrete154 minimax application to repeated all-in timing environments",
+      "performance_credit": false,
+      "route": "reserve",
+      "status": "derived_finite_checked_reserve_implementation"
+    },
+    {
+      "assumptions": [
+        "nonempty legal typed-action set and known policy-index map",
+        "causal typed features required for future learned residual",
+        "no actual154 positive-alias-floor efficacy evidence"
+      ],
+      "id": "N154-C09",
+      "implementation": "typed_residual_decompose / typed_residual_reconstruct",
+      "lineage": [],
+      "name": "zero-sum typed residual inside policy-index fibers",
+      "novelty_scope": "new concrete154 coordinate representation complementing multiplicity correction",
+      "performance_credit": false,
+      "route": "reserve",
+      "status": "derived_finite_checked_reserve_implementation"
+    },
+    {
+      "assumptions": [
+        "feature acquired causally before F/M choice",
+        "conditional feature probabilities and gain means defined under same context",
+        "cost includes acquisition and second decision",
+        "error guarantee conditional on caller-supplied valid bounds"
+      ],
+      "id": "N154-C10",
+      "implementation": "paid_feature_value",
+      "lineage": [
+        "N153-C03"
+      ],
+      "name": "paid causal-feature routing information value",
+      "novelty_scope": "new concrete154 feature purchase positive-part routing criterion with paid incremental cost",
+      "performance_credit": false,
+      "route": "reserve",
+      "status": "derived_finite_checked_reserve_implementation"
+    }
+  ],
+  "cost_scope_revision": "Internal154 gate gain is d(CF-CM)-g with always-paidg, whereas outer complete-pipeline mixture gain is d(CF-CA) only after common charged selection cost cancels; bare-F comparison must charge additional selector overhead.",
+  "current_data_boundary": {
+    "D_G_base_CE_MSE_improvement_window0": -0.030650150775909425,
+    "D_G_hinge_improvement_window0_parent_review": 0.54470867,
+    "D_G_proxy_regret_improvement_window0_parent_review": 0.014735697,
+    "interpretation": "Action-gap tradeoff observed; positive-floor alias repair untested; no inferred optimizer cause.",
+    "reference_roots": 1104,
+    "reference_roots_with_typed_aliases": 0,
+    "source": "Parent supplied independent raw-review summary; first-window RESULTS154_WINDOW0.json; this child does not claim an additional independent recount."
+  },
+  "final153_candidates": 20,
+  "future_data_contract": "154 heldout observations informed these proposals; future fitting/tuning/validation must use newly frozen data and must not present recycled154 heldout evidence as independent performance validation.",
+  "historical_records": 1011,
+  "historical_unique_source_payloads": 791,
+  "literature": [
+    {
+      "authors": "Yu et al.",
+      "primary_url": "https://arxiv.org/abs/2001.06782",
+      "title": "Gradient Surgery for Multi-Task Learning",
+      "use": "Historical projection relation only, not novelty or154 performance support",
+      "year": 2020
+    }
+  ],
+  "mathharness153_sha256": "b8345e7b13ebc2cc2bec95cfd500e8ece004771254cf2981cfabbaa8c4af1569",
+  "novelty_adjudication": {
+    "N154-C07": "No active-set directional/first-switch construction found in searched corpus. General protected gradient projection is reused146/N151-14, not new. Concrete new operator is tied-best154 hinge logit-line model.",
+    "N154-C08": "No historical convex-hull/worst-window construction found. Three154 regex hits are timing-window grouping/averaging; the substring min also matches timing. Those mechanisms are reused, not equated with finite-hull minimax routing.",
+    "N154-C09": "One154 hit states z-log(m) multiplicity correction, which is reused. The zero-sum within-index residual basis and |A|-|I| dimension are the new scoped construction.",
+    "N154-C10": "K134 already proposes pre-purchase observation/debit prediction; N151-03 already decomposes conditional risk. The new application explicitly evaluates feature-purchase positive-part routing value with incremental paid cost and supplied mean-error radius."
+  },
+  "patterns": {
+    "N154-C07": {
+      "hits": [],
+      "matching_payloads": 0,
+      "regex": "active.{0,15}set.{0,30}(hinge|tie|direct)|directional.{0,20}derivative|piecewise.{0,20}affine|first.{0,20}(kink|breakpoint)"
+    },
+    "N154-C08": {
+      "hits": [
+        {
+          "key": "prior154:C02.md",
+          "matches": [
+            "apping and mean-preserving source compression\n\n## N154-C02: preserve the objective while grouping timing windows\n\nFor a semantic source cell i with repeated timing labels y_ij and a common prediction f(x_i),\n\nsum_j(y_ij-f)^2 = n_i(mean_j y_ij-f)^2 + sum_j(y_ij-mean_j y_ij)^2.\n\nThe cross ter"
+          ]
+        },
+        {
+          "key": "prior154:R05.md",
+          "matches": [
+            "t predicted forward counts. For each lane/context/logical-cap cell, pair F and L in each of three timing windows, divide C_F-C_L by the observed number of queries, and then average windows. Units are CPU nanoseconds per query. Windows for one semantic cell are repeated measurements, not ind",
+            "ain on source caps16/32, retain cap64 as a source extrapolation diagnostic, keep all contexts and timing windows for a source cell together, and use equal-family squared-error weighting. Fixed512 Adam updates, lr0.01, seed1540501, target divided by training RMS for conditioning; inverse-tra"
+          ]
+        },
+        {
+          "key": "prior154:THEORY154_AGENT.md",
+          "matches": [
+            "is suitable providedn_queries and the associated acquisition/warmup scope are preserved. Repeated timing windows for the same semantic query are repeated measurements, not newly independent states. Average them or group them before splitting.\n\nThe154 deployment uses different CPU-based stop"
+          ]
+        }
+      ],
+      "matching_payloads": 3,
+      "regex": "convex.{0,20}hull|worst.{0,20}(window|replic)|min.{0,20}window|replic.{0,20}robust"
+    },
+    "N154-C09": {
+      "hits": [
+        {
+          "key": "prior154:THEORY154_AGENT.md",
+          "matches": [
+            "nvergence theorem is asserted. The selected class is the raw-logit argmax; a multiplicity-corrected typed decoder requires effective logits z_i-log(m_i), where m_i is class multiplicity, for the analogous bound.154 reports raw-class proxy regret separately from actual native decisions.\n\nThe floor is irreducible for t"
+          ]
+        }
+      ],
+      "matching_payloads": 1,
+      "regex": "within.{0,20}(class|index).{0,20}(residu|zero)|typed.{0,30}(residu|logit)|multiplicity.{0,20}(residu|head)|zero.{0,8}sum.{0,20}logit"
+    },
+    "N154-C10": {
+      "hits": [
+        {
+          "key": "historical:e421e315636fd3526dcc0944808346ea4a71a03b67a936680152a646633e3721",
+          "matches": [
+            "urchase model\", \"recipe\": \"profile thread CPU clock; predict joint observation/debit from pre-query features, compare constant and no-buy\", \"status\": \"PROPOSED_NOT_EXECUTED\"}"
+          ]
+        }
+      ],
+      "matching_payloads": 1,
+      "regex": "(feature|metadata|observab).{0,40}(purchas|acquis|buy)|value.{0,10}information.{0,30}(gate|feature)|nested.{0,20}(gate|routing)|two.{0,8}level.{0,20}gate"
+    },
+    "projection_reuse": {
+      "hits": [
+        {
+          "key": "historical:beef13269bd7a1cc59ad5de764b8f3fa55244e48efe0a26ab141a7673a082af8",
+          "matches": [
+            "h theorem. If labels agree, a_Δ is exactly zero.\", \"new_delta\": \"The signed within-state correction gradient is the new application; projection, norm capping, and root guard are explicitly reused.\", \"novelty_adjudication\": \"Origin146 R05 is exactly the reused root projection and finite trial guard; Origin145–150 E/X co"
+          ]
+        },
+        {
+          "key": "historical:e8229af664b1d318344c12b78491ed7e2135c5b78bea299c9812c3b249a27b7e",
+          "matches": [
+            "xactly zero.\", \"log_priority\": 0.3500676406926407, \"new_delta\": \"The signed within-state correction gradient is the new application; projection, norm capping, and root guard are explicitly reused.\", \"novelty_adjudication\": \"Origin146 R05 is exactly the reused root projection and finite trial guard; Origin145–150 E/X co"
+          ]
+        }
+      ],
+      "matching_payloads": 2,
+      "regex": "PCGrad|gradient.{0,35}(project|conflict|orthogon|surgery)|tangent[-_ ]?cone|Pareto.{0,30}gradient"
+    },
+    "variance_reuse": {
+      "hits": [
+        {
+          "key": "historical:924124168f587ea944fe412db40a20ece9af61a8dc3aeebac19bdf7045c7840c",
+          "matches": [
+            "not rediscovery that history matters.\", \"novelty_regex\": \"irreducible.*history|history.*irreducible|conditional.variance.*history|history.*conditional.variance\", \"novelty_search\": {\"corpus_commit\": \"54bc86f45301bb51baab0101cfe648b3dd132d5e\", \"exit_code\": 1, \"interpretation\": \"Related-word matches ar",
+            " \"novelty_regex\": \"irreducible.*history|history.*irreducible|conditional.variance.*history|history.*conditional.variance\", \"novelty_search\": {\"corpus_commit\": \"54bc86f45301bb51baab0101cfe648b3dd132d5e\", \"exit_code\": 1, \"interpretation\": \"Related-word matches are not evidence of prior implementation;",
+            ": [\"docs/research\", \"scripts/research\", \"src\"], \"regex\": \"irreducible.*history|history.*irreducible|conditional.variance.*history|history.*conditional.variance\", \"result_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sample_hits\": []}, \"priority\": \"reserve\", \"reused_co"
+          ]
+        }
+      ],
+      "matching_payloads": 1,
+      "regex": "feature.{0,30}(collis|sufficien)|conditional.{0,30}(variance|project)|irreducible.{0,20}(MSE|error)|Rao[- ]?Blackwell"
+    }
+  },
+  "prior154_file_sha256": {
+    "C01.md": "542ad230aa14d3e18c5dc1c3b6c5f3fd05eb0ba9530ad260d9f8e6034cc45e61",
+    "C02.md": "e8b617b211325e8c1e8c06e682b2d37a42d86862c08dcea80646be0c1ddbc304",
+    "C03.md": "5fb00a3e619e731cac5d898a606d1a08de9c33dbc7bbce0ea92f3a18e80fbede",
+    "C04.md": "8ca16d2540040e4ee7a92604efbd0947bc78f1e554c5b40400adcee40ebecc42",
+    "C05.md": "8cf1250a152b9d09e22f90d0743a721c27e9a6f005d31990ee599155ffb35a72",
+    "C06.md": "35273f9f06ad89ca343920a24db411da621b817c60f9767a9578a08f997a1310",
+    "R01.md": "0c5c84f173ae66cb373bc615c1a63f245810651c8d84a5920bbb69887e671cfa",
+    "R02.md": "69dfb50957be184b579f3f6d692aa5244addabcf8d6f2beaadd8965fb8b9122e",
+    "R03.md": "b63864213104632f08d95c8870e03f624f6b971de570c361f7a38b2be6d491ad",
+    "R04.md": "3afad93e8f5a39a191fc91dff59fa298958900804629df487dfd419b1201e652",
+    "R05.md": "7ac3f423e8caa584119cdc5bbdd6d6f31ec35c105a3713a3ebd9fc6b174e718d",
+    "R06.md": "148a50849706bb10ea5a427cdcf958e76645214af4a5b0592d13ce3646a6e02d",
+    "R07.md": "6f689736a6be74392b032a5d3cb2e45db0bd21c23d8790b64f726afaa5e115bb",
+    "R08.md": "7c4108afd72874d40e164bcce9ca6b19a90bd199ea43525935ebc41b4c3da392",
+    "R09.md": "e7f5cb302ccd06e5aed801542fca4dd19a00845076b855afbe72251af3719d14",
+    "R10.md": "09651334a8c6bcb091b4aa2cdd9e6cb3858c3389d2e20e073524a29548b0dc00",
+    "THEORY154_AGENT.md": "c385a81a5c06e17f86fe345c01b44efe086439fab4b3e7d0ff46e36511285dd0"
+  },
+  "resurrection_sha256": "693a91eb8609d0525a7dccfabcd955accca72915a7ff9de98a6bb6bb2c36d202",
+  "revision_history": [
+    {
+      "previous_artifact_sha256": {
+        "MUTATION_CLOSE154.md": "30ecf71dcdee3730a667039749b6653e8e23b73afb53143b0b823a2ecaf30cfe",
+        "mutation_reserve154.py": "49c262f13f40116401113f4dabacf584a0416af4c18cdf2f72496d307789ab6c",
+        "test_mutation_reserve154.py": "94e57fd333dee8db5ddc6f1c256ae1669fc839ef377cf4e04b9e361178cf12ab"
+      },
+      "previous_manifest_sha256": "6f4c801da1ac6b01af90c3bbdf8ba7d828572e9e9a603a5bc24937e8cde45e5f",
+      "previous_validation": {
+        "command": "python test_mutation_reserve154.py",
+        "elapsed_s": 0.30085869401227683,
+        "environment": "local task scratch; standard library only",
+        "executed_utc": "2026-12-04T22:09:08.858077+00:00",
+        "exit_code": 0,
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "result": {
+          "counts": {
+            "alias_floor_removed_by_typed_coordinates_witness": 1,
+            "hinge_exact_rational_line_checks": 19683,
+            "hinge_explicit_tie_and_switch_counterchecks": 2,
+            "invalid_input_contract_checks": 4,
+            "paid_feature_identity_and_error_checks": 2205,
+            "replication_exact_convex_mixtures": 1875,
+            "typed_residual_roundtrip_and_zero_sum": 210
+          },
+          "scope": "pure reserve operators; no campaign, NN training, generalization, or strength evidence",
+          "status": "finite_checks_passed"
+        },
+        "stderr": "",
+        "stdout": "{\"counts\": {\"alias_floor_removed_by_typed_coordinates_witness\": 1, \"hinge_exact_rational_line_checks\": 19683, \"hinge_explicit_tie_and_switch_counterchecks\": 2, \"invalid_input_contract_checks\": 4, \"paid_feature_identity_and_error_checks\": 2205, \"replication_exact_convex_mixtures\": 1875, \"typed_residual_roundtrip_and_zero_sum\": 210}, \"scope\": \"pure reserve operators; no campaign, NN training, generalization, or strength evidence\", \"status\": \"finite_checks_passed\"}\n"
+      },
+      "reason": "Parent review clarified outer complete-pipeline selection versus always-paid internal query gate; added36 bypass-tax checks. No154 frozen execution or results changed."
+    }
+  ],
+  "schema": "origin154_mutation_close/v1",
+  "scope": "Bounded full-payload text search plus mechanism review, not global novelty or complete-code semantic equivalence. Novelty is the concrete154 application only.",
+  "source_head": "e32108111b7ae665b57efe041fb937d45e7a0d47",
+  "validation": {
+    "command": "python test_mutation_reserve154.py",
+    "elapsed_s": 0.3045952060056152,
+    "environment": "local task scratch; standard library only",
+    "executed_utc": "2026-12-04T22:11:10.380192+00:00",
+    "exit_code": 0,
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "result": {
+      "counts": {
+        "alias_floor_removed_by_typed_coordinates_witness": 1,
+        "hinge_exact_rational_line_checks": 19683,
+        "hinge_explicit_tie_and_switch_counterchecks": 2,
+        "invalid_input_contract_checks": 4,
+        "paid_feature_identity_and_error_checks": 2205,
+        "paid_gate_bypass_scope_checks": 36,
+        "replication_exact_convex_mixtures": 1875,
+        "typed_residual_roundtrip_and_zero_sum": 210
+      },
+      "scope": "pure reserve operators; no campaign, NN training, generalization, or strength evidence",
+      "status": "finite_checks_passed"
+    },
+    "stderr": "",
+    "stdout": "{\"counts\": {\"alias_floor_removed_by_typed_coordinates_witness\": 1, \"hinge_exact_rational_line_checks\": 19683, \"hinge_explicit_tie_and_switch_counterchecks\": 2, \"invalid_input_contract_checks\": 4, \"paid_feature_identity_and_error_checks\": 2205, \"paid_gate_bypass_scope_checks\": 36, \"replication_exact_convex_mixtures\": 1875, \"typed_residual_roundtrip_and_zero_sum\": 210}, \"scope\": \"pure reserve operators; no campaign, NN training, generalization, or strength evidence\", \"status\": \"finite_checks_passed\"}\n"
+  }
+}

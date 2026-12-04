@@ -133,6 +133,11 @@ def analyze(windows=2):
                  'gate_inference_cpu_ns_total':sum(x['gate_decision']['client_cpu_ns']for x in q if x['gate_decision'])}
     memory_keys=sorted({k for x in q for k,v in x['memory'].items()if type(v)in(int,float)})
     diagnostics['memory_metric_sums']={k:sum(x['memory'].get(k,0)for x in q)for k in memory_keys}
+    diagnostics['memory_observation_statistics']={k:{
+        'maximum':max(x['memory'].get(k,0)for x in q),
+        'mean':statistics.mean(x['memory'].get(k,0)for x in q),
+        'observations':len(q)}for k in memory_keys}
+    diagnostics['memory_aggregation_scope']='Per-query receipt observations. Gauge sums (RSS, capacities, retained bytes/records) are not unique allocation or peak memory; cumulative counters may repeat across queries. Use per-observation maximum/mean with the native field definition; timing diagnostics remain nested and are never added to primary all-in CPU.'
     result={'analyzer_sha256':sha(__file__),'schema':'origin154_reconciled_results/v1','plan_sha256':sha(R.PLAN),'binary_sha256':sha(R.BINARY),
             'panel_sha256':sha(R.OUT/'PANEL154.json'),'gate_sha256':plan['gate_sha256'],'windows':windows,
             'cost_cells':len(raw),'paired_contrasts':len(pairs),'fixed_logical_equal_contrasts':equal_pairs,

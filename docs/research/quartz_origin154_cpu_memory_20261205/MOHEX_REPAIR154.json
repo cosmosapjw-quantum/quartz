@@ -1,0 +1,194 @@
+{
+  "all_attempt_engine_decision_requests": 4,
+  "asset_manifest_sha256": "f4bdb9a2be3c62d6728767159eaee26770d70b6424e47ba68fe679b80d365b19",
+  "attempts": [
+    {
+      "actual_engine_decision_requests": 0,
+      "answered_engine_decisions": 0,
+      "code_sha256": "03e361bdc864609381e8b4c9c51c3638a82cbffe0b1addf311144bf476fc2bcb",
+      "counter_correction": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external154/diagnostics/mohex-20261204T213513868639/COUNTER_CORRECTION.json",
+        "sha256": "e9e6f800d1b70d2f0ebc41576fc9213e499d18a9844a7a7c7a5bae3ba84a92f8"
+      },
+      "new_games": 0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external154/diagnostics/mohex-20261204T213513868639/DIAGNOSTIC.json",
+      "prefixes": [
+        {
+          "action": null,
+          "error": "RuleError('GTP rejected param_mohex perform_pre_search false: ?7 argument 2 (false) must be of type bool')",
+          "exitcode": 0,
+          "ordinary_uct_completed": false,
+          "prefix": 0,
+          "runtime_data_paths": [],
+          "status": "FAILED",
+          "uct_games_played_reported": []
+        },
+        {
+          "action": null,
+          "error": "RuleError('GTP rejected param_mohex perform_pre_search false: ?7 argument 2 (false) must be of type bool')",
+          "exitcode": 0,
+          "ordinary_uct_completed": false,
+          "prefix": 1,
+          "runtime_data_paths": [],
+          "status": "FAILED",
+          "uct_games_played_reported": []
+        }
+      ],
+      "sha256": "bbc7d867e5003a1cd71ad2592fa032cf6887606a03b048e7bba046b20047ba49",
+      "status": "FAILED"
+    },
+    {
+      "actual_engine_decision_requests": 2,
+      "answered_engine_decisions": 0,
+      "code_sha256": "a07e223f643815d58850165c641fde241c8efc5c18c3904e025aae9052ad92f9",
+      "new_games": 0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external154/diagnostics/mohex-20261204T213620193072/DIAGNOSTIC.json",
+      "prefixes": [
+        {
+          "action": null,
+          "error": "RuleError('GTP rejected genmove white: ?21 illegal move:  white invalid (invalid)')",
+          "exitcode": 0,
+          "ordinary_uct_completed": false,
+          "prefix": 0,
+          "runtime_data_paths": [],
+          "status": "FAILED",
+          "uct_games_played_reported": [
+            1
+          ]
+        },
+        {
+          "action": null,
+          "error": "RuleError('GTP rejected genmove black: ?22 illegal move:  black invalid (invalid)')",
+          "exitcode": 0,
+          "ordinary_uct_completed": false,
+          "prefix": 1,
+          "runtime_data_paths": [],
+          "status": "FAILED",
+          "uct_games_played_reported": [
+            1
+          ]
+        }
+      ],
+      "sha256": "4874d56acae989f700a955123d0ec6901216251aabee375cd6f4d8e59ef91357",
+      "status": "FAILED"
+    },
+    {
+      "actual_engine_decision_requests": 2,
+      "answered_engine_decisions": 2,
+      "code_sha256": "8186d983a76ca030746c9d4bd0ef735b8d81f01ec04d94ac17c61a5d2113e2f8",
+      "new_games": 0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external154/diagnostics/mohex-20261204T213713874802/DIAGNOSTIC.json",
+      "prefixes": [
+        {
+          "action": 20,
+          "error": null,
+          "exitcode": 0,
+          "ordinary_uct_completed": true,
+          "prefix": 0,
+          "runtime_data_paths": [
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/ice-patterns.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-playout-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-playout-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-captured-set.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-patterns.txt"
+          ],
+          "status": "IMPLEMENTATION_VERIFIED",
+          "uct_games_played_reported": [
+            53
+          ]
+        },
+        {
+          "action": 16,
+          "error": null,
+          "exitcode": 0,
+          "ordinary_uct_completed": true,
+          "prefix": 1,
+          "runtime_data_paths": [
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/ice-patterns.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-playout-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-playout-pattern-gamma.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-captured-set.txt",
+            "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-patterns.txt"
+          ],
+          "status": "IMPLEMENTATION_VERIFIED",
+          "uct_games_played_reported": [
+            105
+          ]
+        }
+      ],
+      "sha256": "5d7b2a4684890b8acc3df7be17e3353460f394b15f20d9d80d5cf478b96a8a37",
+      "status": "IMPLEMENTATION_VERIFIED"
+    }
+  ],
+  "binary_sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94",
+  "failure_scope": "Original153 four SIGSEGV receipts remain unscored and unchanged.154 first literal-false parser attempt failed before genmove; numeric pre-search-only attempt reached UCT but invalid root move; numeric pre-search+root-data false returned legal moves at both exact failed prefixes.",
+  "gtp_commands": [
+    "param_mohex perform_pre_search 0",
+    "param_mohex use_root_data 0"
+  ],
+  "mechanism_scope": "Runtime configuration workaround for this frozen MoHex binary. No source-level crash instruction or universal MoHex fix claimed. Ordinary UCT search and original legal board retained.",
+  "new_games": 0,
+  "new_native_searches": 0,
+  "parameters": {
+    "perform_pre_search": false,
+    "use_root_data": false
+  },
+  "schema": "origin154_mohex_repair_summary/v1",
+  "selected_diagnostic": {
+    "actual_engine_decision_requests": 2,
+    "answered_engine_decisions": 2,
+    "code_sha256": "8186d983a76ca030746c9d4bd0ef735b8d81f01ec04d94ac17c61a5d2113e2f8",
+    "new_games": 0,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external154/diagnostics/mohex-20261204T213713874802/DIAGNOSTIC.json",
+    "prefixes": [
+      {
+        "action": 20,
+        "error": null,
+        "exitcode": 0,
+        "ordinary_uct_completed": true,
+        "prefix": 0,
+        "runtime_data_paths": [
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/ice-patterns.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-playout-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-playout-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-captured-set.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-patterns.txt"
+        ],
+        "status": "IMPLEMENTATION_VERIFIED",
+        "uct_games_played_reported": [
+          53
+        ]
+      },
+      {
+        "action": 16,
+        "error": null,
+        "exitcode": 0,
+        "ordinary_uct_completed": true,
+        "prefix": 1,
+        "runtime_data_paths": [
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/ice-patterns.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-global-playout-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/mohex-local-playout-pattern-gamma.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-captured-set.txt",
+          "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime/mohex/vc-patterns.txt"
+        ],
+        "status": "IMPLEMENTATION_VERIFIED",
+        "uct_games_played_reported": [
+          105
+        ]
+      }
+    ],
+    "sha256": "5d7b2a4684890b8acc3df7be17e3353460f394b15f20d9d80d5cf478b96a8a37",
+    "status": "IMPLEMENTATION_VERIFIED"
+  },
+  "status": "IMPLEMENTATION_VERIFIED",
+  "successful_probe_engine_decisions": 2
+}
