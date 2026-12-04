@@ -7,7 +7,7 @@
       "log_priority": 0.0,
       "name": "typed dormant-cut ownership",
       "novelty": "project application pending R02 archive check",
-      "proposal_weight": 0.5
+      "proposal_weight": 0.3333333333333333
     },
     "N152-R02": {
       "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
@@ -16,7 +16,32 @@
       "log_priority": 0.0,
       "name": "cost-valued short/long partition",
       "novelty": "new project application of ARC-style replacement; source/history scoped",
-      "proposal_weight": 0.5
+      "proposal_weight": 0.3333333333333333
+    },
+    "N152-R03": {
+      "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
+      "construction": "Index dormant cut headers by the exact ancestor/constraint dependencies that justified retiring them. An incumbent change, new proof fact, or current-root generation change queues only affected cuts, then checks whether the premise still holds.",
+      "equation": "Q_wake←Q_wake∪{n∈D:dep(n)∩changed_keys≠∅}; eligible(n)=compatible(n)·[generation_n≠generation_now]·[U_n≥L_incumbent].",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "A fixed cooldown cannot detect that a previously inferior branch becomes competitive; scanning the whole memory at every visit is costly.",
+      "falsifier": "Change a dependency without changing its interval, or change incumbent through another parent; failure to reconsider the affected dormant cut shows an incomplete index.",
+      "first_stage": "R03",
+      "id": "N152-R03",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Connect live graph changes to a queue of previously retired owned cuts, not just invalidate an active proof-cost cache.",
+      "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "priority": "INTEGRATE_WITH_ACTIVE_2",
+      "proposal_weight": 0.3333333333333333,
+      "reused": [
+        "133 reverse-cone propagation",
+        "134 dependency invalidation including topology changes",
+        "136 epoch memo",
+        "reservoir cooldown eligibility"
+      ],
+      "stage": "R03",
+      "title": "Dependency-triggered wakeups"
     }
   },
   "contracts": {
@@ -42,9 +67,17 @@
       "performance_credit": false,
       "priority_score": 0.0,
       "sha256": "2c14d0790a7d9404ca4867d287348435616b6fdc7b1dd09e9c6799539cc1785e"
+    },
+    "R03:ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R03.md",
+      "candidate": "N152-R03",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63"
     }
   },
-  "latest_stage": "R02",
+  "latest_stage": "R03",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -673,6 +706,16 @@
       "weights": {
         "N152-R01": 0.5,
         "N152-R02": 0.5
+      }
+    },
+    {
+      "candidate": "N152-R03",
+      "evidence": "R03:ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63",
+      "stage": "R03",
+      "weights": {
+        "N152-R01": 0.3333333333333333,
+        "N152-R02": 0.3333333333333333,
+        "N152-R03": 0.3333333333333333
       }
     }
   ]

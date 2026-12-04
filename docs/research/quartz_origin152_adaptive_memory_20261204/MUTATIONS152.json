@@ -1,0 +1,460 @@
+{
+  "schema": "origin152_adaptive_memory_candidate_catalog_v1",
+  "reference_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+  "scope": "R01-R04 source/history/candidate construction; later stage labels are applications proposed for parent execution, not completion claims.",
+  "original_intent": "Separate GM metacontroller chooses paid computation, retention and reactivation; ordinary MCTS keeps empirical semantics. Preserve expected decision-loss reduction per actual cost, original scoped P2, emergent GM statistics, qualified information/control/nonequilibrium descriptions.",
+  "source_identity_status": "Provenance and bounded novelty query results will be attached from immutable reference_commit before final handoff.",
+  "active_mutations": [
+    "N152-R01",
+    "N152-C02",
+    "N152-C04"
+  ],
+  "active_mutations_reason": "First prove owned retired payload survival; then demonstrate real reattachment and fresh work; then carry structure/facts through an actual evaluator update with current revalidation. Tier adaptation and extra learning remain subordinate bounded extensions.",
+  "constraints": [
+    "No code edits, builds, training, games, commits, publication or deletion performed by this child.",
+    "Every prior candidate retained by canonical source identity and JSON pointer; enumeration is not rerun or endorsement.",
+    "No universal novelty or universal MCTS/NN performance claim.",
+    "TT duplicate elimination is not heuristic retirement; exact proof is not empirical simulation; evaluator outputs require matching full input and evaluator epoch."
+  ],
+  "skill_context_used": {
+    "version": "PhysMath Research Loop 1.3.0",
+    "package": "c43/physmath-research-loop",
+    "read": [
+      "SKILL.md",
+      "references/POLICY_INTEGRATION.md",
+      "references/THEORY_LOOP.md (R1-R4 applied)",
+      "references/SUBAGENT_MODE.md"
+    ],
+    "applied": "Finite nonrecursive constructor pass; direct source-to-reuse links; concrete equations/counterexamples; typed identity; read-only source and staging-only artifacts."
+  },
+  "candidates": [
+    {
+      "id": "N152-R01",
+      "stage": "R01",
+      "title": "Typed dormant-cut ownership",
+      "equation": "C_n=(state,full_transcript,rule_id,encoder_id,evaluator_id,child_structure,expansion_payload,prune_reason); retire:A→S∪L; restore(C_n) has N_live=W_live=M2_live=0 unless authenticated live receipts are continued exactly once.",
+      "construction": "Copy an owned, bounded cut record before a heuristic/capacity retirement. Retain typed state and full reconstruction transcript outside the TT/arena. One payload can later supply exact evidence, valid evaluator output, or a fresh branch according to its type; none is automatically an empirical sample.",
+      "reused": [
+        "126 full-input evaluator identity",
+        "127 strict state/evaluator interner",
+        "128 structural reuse with cold statistics",
+        "130 exact/empirical separation",
+        "Foundry A08/A11 reversible hibernation proposals"
+      ],
+      "failure": "TT eviction can leave arena bytes allocated yet make a node unreachable; an action label or hash alone cannot reconstruct a discarded branch.",
+      "assumptions": "Rules and encoder identity are explicit; owned serialized cut contains sufficient history; all fresh empirical counters start at zero. Raw pointer addresses are not durable identities.",
+      "priority": "ACTIVE_1",
+      "novelty_regex": "dormant.*(cut|payload|ownership)|retir.*(owned|payload)|rehydrat",
+      "new_application": "Persistent owned retired-cut payload linked to real reattachment; hibernation/cooldown and ordinary subtree reuse are explicitly old.",
+      "falsifier": "Retire node, release its source engine/TT, reconstruct it from the record, and require state/legal/action/payload identity with fresh counters. Any dangling reference or inherited virtual loss falsifies ownership.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R02",
+      "stage": "R02",
+      "title": "Cost-valued adaptation of short and long memory",
+      "equation": "p_(t+1)=clip_[0,B](p_t+η[g_S(t)-g_L(t)]); g_j=observed_avoided_cpu_j/(header_bytes_j+payload_bytes_j) on identity-valid retrievals, with capacity |S|_bytes≤p and |L|_bytes≤B-p.",
+      "construction": "Use separate short recency and long repeated-use payload tiers. Read their ghost headers after eviction; migrate a useful repeated retrieval into L and adjust the byte partition only from valid observed requests. Compare fixed partition and ordinary ARC explicitly.",
+      "reused": [
+        "126 OrderedDict LRU",
+        "133 exact-memory reachability pruning",
+        "137 lifetime source-debit accounting",
+        "ARC recency/frequency ghost-list adaptation"
+      ],
+      "failure": "LRU128 and clear-all at capacity ignore recurrence value; retaining many one-time expansions can evict reusable cuts. Hit rate alone can reward expensive useless retrieval.",
+      "assumptions": "Byte accounting includes headers and shared owners; the proposed benefit feedback is a heuristic until matched cost estimates are established; ARC's uniform-page model does not prove this variant optimal.",
+      "priority": "RESERVE_AFTER_LIFECYCLE",
+      "novelty_regex": "ghost.*(benefit|regret|cpu)|tier.*(memory|retir)|memory.*(short.term|long.term)",
+      "new_application": "Apply measured computation savings to partition typed dormant payload tiers. ARC itself and two-queue caching are reused.",
+      "falsifier": "A repeated cheap-to-recompute item with high frequency displaces one rare decisive expensive cut and raises complete CPU at the same memory cap.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R03",
+      "stage": "R03",
+      "title": "Dependency-triggered wakeups",
+      "equation": "Q_wake←Q_wake∪{n∈D:dep(n)∩changed_keys≠∅}; eligible(n)=compatible(n)·[generation_n≠generation_now]·[U_n≥L_incumbent].",
+      "construction": "Index dormant cut headers by the exact ancestor/constraint dependencies that justified retiring them. An incumbent change, new proof fact, or current-root generation change queues only affected cuts, then checks whether the premise still holds.",
+      "reused": [
+        "133 reverse-cone propagation",
+        "134 dependency invalidation including topology changes",
+        "136 epoch memo",
+        "reservoir cooldown eligibility"
+      ],
+      "failure": "A fixed cooldown cannot detect that a previously inferior branch becomes competitive; scanning the whole memory at every visit is costly.",
+      "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
+      "priority": "INTEGRATE_WITH_ACTIVE_2",
+      "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
+      "new_application": "Connect live graph changes to a queue of previously retired owned cuts, not just invalidate an active proof-cost cache.",
+      "falsifier": "Change a dependency without changing its interval, or change incumbent through another parent; failure to reconsider the affected dormant cut shows an incomplete index.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R04",
+      "stage": "R04",
+      "title": "Complementary dormant proof packets",
+      "equation": "G(S)=R(B)-R(B∩facts(S)); select packet P by G(P)-λ_cpu C(P)-λ_mem bytes(P). Three actions [-1,0]: G({a=-1})=G({b=-1})=0 but G({a=-1,b=-1})=1.",
+      "construction": "Keep a small two-record dependency packet when separate records each look useless but jointly close the remaining root alternatives. Retrieval evaluates the joint proof effect and imports the coherent union once.",
+      "reused": [
+        "132 conditional two-query law and nonmyopic fixture",
+        "130 robust interval regret",
+        "133 shared proof DAG",
+        "137 individual/group deletion experiments"
+      ],
+      "failure": "Independent per-node utility eviction can discard complementary disproofs; summing individual expected gains misses an AND obligation.",
+      "assumptions": "Facts share rule/utility scope and are jointly consistent. Packet size is bounded (start with two); min/sum obligation counts are not unique execution cost.",
+      "priority": "BOUNDED_RESEARCH_EXTENSION",
+      "novelty_regex": "dormant.*(bundle|packet|complement)|retir.*(bundle|packet)|memory.*complementary",
+      "new_application": "Preserve and retrieve a complementary packet after retirement. Two-step value and the interval example are already established within this project.",
+      "falsifier": "If one certificate actually suffices, or duplicate aliases are counted twice as two facts, measured packet gain must collapse to the single valid fact.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R05",
+      "stage": "R05",
+      "title": "Idempotent empirical receipt ownership",
+      "equation": "N_e=|I_e|, W_e=Σ_(r∈I_e)G_r; merge(I,J)=I∪J, so merge(I,I)=I. Exact certificates and evaluator cache hits have I=∅.",
+      "construction": "Give completed simulations stable receipt ownership separately from structural node and proof identities. Default cold restoration imports no receipts; a future explicit same-search continuation may transfer existing receipts, never clone or resample them.",
+      "reused": [
+        "129 logical terminal replay with identical moment arithmetic",
+        "130 proof/empirical separation",
+        "151 three-identity target schema and duplicate evidence credit"
+      ],
+      "failure": "Resurrecting the same branch via two TT parents can otherwise double N/W and create false certainty.",
+      "assumptions": "Receipt union illustrates semantics; storing every receipt in a production hot path is not required or proposed here. The implemented serial owner may use disjoint range/generation proofs, but must enforce the same conservation law.",
+      "priority": "REQUIRED_CONTRACT",
+      "novelty_regex": "receipt.*(dormant|reactiv|rehydrat)|retir.*(receipt|idempot)",
+      "new_application": "Apply idempotent ownership specifically to dormant-node detach/restore/merge operations.",
+      "falsifier": "Restore the same record twice through different parents; completed simulation count and empirical moments must not increase on the second restore.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R06",
+      "stage": "R06",
+      "title": "Retirement opportunity counterfactuals",
+      "equation": "ΔJ_direct=J(drop;π_fixed,no_new_acquisition)-J(retain;π_fixed,no_new_acquisition); ΔJ_total allows adaptive continuation. C_life=C_acquire+C_export+C_store+C_lookup+C_restore+C_remaining.",
+      "construction": "At a fixed visited information state, fork retain/drop with common future randomness and a declared acquisition switch. Preserve both direct reuse and full-policy total effects rather than attributing all later savings to one memory hit.",
+      "reused": [
+        "137 memory deletions and total-effect caveat",
+        "138 no-new-purchase direct memory intervention",
+        "151 opening-component dedup"
+      ],
+      "failure": "A saved NN call after retention can be confounded by fresh proof purchases or by an already-known ordinary fact; acquisition cost can erase the apparent gain.",
+      "assumptions": "Forks start from identical typed state, evaluator and resource ledger. These are paired algorithm interventions, not independent games or an estimate of universal strength.",
+      "priority": "REQUIRED_FALSIFICATION",
+      "novelty_regex": "(dormant|retir|rehydrat).*counterfactual|counterfactual.*(dormant|retir)",
+      "new_application": "Intervene on retired cut ownership and reattachment itself, alongside inherited proof-memory controls.",
+      "falsifier": "A case with identical retained and dropped live continuations but an added serialization charge must not receive positive memory efficacy credit.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R07",
+      "stage": "R07",
+      "title": "Evaluator-epoch selective revalidation",
+      "equation": "if E_old≠E_now: preserve rule-valid exact facts and legal structure; invalidate (p_old,v_old,N_old,W_old); (p_new,v_new)=f_E_now(x_full). d=TV(p_old,p_new)+|v_old-v_new|/2 is diagnostic only.",
+      "construction": "A stale record remains useful as a reconstruction recipe and optional learning example, but current search obtains fresh neural outputs before activation. Revalidation is charged as a real evaluator call.",
+      "reused": [
+        "126 frozen tensor-version verification",
+        "127 evaluator-state identity",
+        "151 native full-history input and model identity"
+      ],
+      "failure": "Old priors/values silently reused after NN training contaminate action selection and saved-NN accounting.",
+      "assumptions": "Rule exactness survives only unchanged rule/utility conventions. Recompute action aliases against current legal mapping. No bound on true value follows from a small neural drift diagnostic.",
+      "priority": "ACTIVE_3_THEORY_PREREQUISITE",
+      "novelty_regex": "dormant.*(epoch|stale|revalid)|rehydrat.*(epoch|model)|retir.*evaluator",
+      "new_application": "Preserve a stale retired structural cut while selectively replacing its evaluator payload; earlier126 instead forbids model mutation.",
+      "falsifier": "Train or perturb the evaluator so two action priors swap. Restoration must request the current evaluator and must not count the old output as a current cache hit.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R08",
+      "stage": "R08",
+      "title": "Proof-cut compression with explicit AND/OR obligations",
+      "equation": "For an OR win retain one verified child witness; for an AND loss retain all legal-child witnesses. Choose cut K minimizing bytes(K) subject to Verify(K,rule_id,legal_set)=same certified interval.",
+      "construction": "Store a compact proof dependency cut in long memory instead of all expired search nodes. Keep child-completeness and rule-version evidence for universal claims; an incomplete cut remains a lower/upper bound or reconstruction hint.",
+      "reused": [
+        "119 frontier and120 AND/OR obligations",
+        "130 exact interval propagation",
+        "133 graph reuse",
+        "150 lean evidence export"
+      ],
+      "failure": "Uniform subtree snapshots waste memory, whereas deleting a sibling from a universal-loss proof can make an invalid certificate.",
+      "assumptions": "This is lossless proof-semantic compression for a stated claim. It does not preserve empirical search traces or prove optimal memory compression.",
+      "priority": "RESERVE_COMPRESSION",
+      "novelty_regex": "(dormant|long.memory|retir).*cut.*compress|proof.*cut.*(storage|memory)",
+      "new_application": "Choose what remains in the retired record by its verified proof boundary, with a legal-set completeness witness.",
+      "falsifier": "Remove one unexpanded legal child from a purported forced-loss packet; verification must reject exactness rather than silently retain the loss value.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R09",
+      "stage": "R09",
+      "title": "Header-first retrieval as an information purchase",
+      "equation": "V_inspect=E_z[max(0,V_wake|z)]-C_inspect; inspect iff V_inspect>0 and cost cap permits. Example: 0.2 probability of saving10, wake cost2, header cost0.1 gives direct-wake net0 and perfect-header net1.5.",
+      "construction": "Read a bounded typed header before decompressing/reconstructing a large dormant subtree. The header may rule out rule/epoch incompatibility or insufficient decision relevance, so expensive wakeups occur only in promising cases.",
+      "reused": [
+        "132 conditional computation purchases",
+        "135 pre-query cost admission",
+        "150 lean ABI",
+        "151 whole-pipeline cost gate"
+      ],
+      "failure": "Large-Go metadata scanning or decompression can cost more than a neural forward; a memory hit alone is not useful.",
+      "assumptions": "The example assumes a perfectly informative header and known distribution only to establish possibility. Actual learned header values must be calibrated on separate families; maximum net-value optimism is not a guarantee.",
+      "priority": "COST_EXTENSION",
+      "novelty_regex": "header.*(wake|dormant|rehydrat|value.of)|inspect.*dormant",
+      "new_application": "Use a cheap information action to decide whether to reconstruct a retired cut, with all metadata costs paid.",
+      "falsifier": "When every header is uninformative and costs0.1, inspection must be weakly worse than the optimal direct wake/skip action under the same fixed model.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-R10",
+      "stage": "R10",
+      "title": "Finite-horizon retention option value",
+      "equation": "V_t(x,D)=max_(u∈{keep,drop,retrieve,branch,stop}){r_t(x,u)-λᵀc_t(x,u)+E[V_(t+1)(X',D')|x,u]}; keep n only if its marginal continuation value exceeds its byte-time and upkeep cost.",
+      "construction": "Treat memory retention as an option to use a computation later. Freeze a small finite decision horizon and include the future root/opponent branch in the augmented state; retain only admissible structural/fact payloads.",
+      "reused": [
+        "145 finite-horizon Bellman construction",
+        "137 amortized lifetime accounting",
+        "qualified151 augmented nonequilibrium process"
+      ],
+      "failure": "Greedy immediate gain discards a currently irrelevant node which becomes decisive after the next opponent move; indefinite storage treats RAM as free.",
+      "assumptions": "Finite controlled process with an explicitly stated model and byte-time price. Changing tree/kernel has no automatic equilibrium distribution or KL Lyapunov theorem. This is a conditional construction, not a solved global MCTS control law.",
+      "priority": "DERIVED_MODEL_RESERVE",
+      "novelty_regex": "retention.*(Bellman|option.value)|dormant.*(finite.horizon|byte.time)",
+      "new_application": "Apply the existing horizon-control machinery to owned retired-memory actions rather than extra live proof queries.",
+      "falsifier": "When return probability is0 and storage cost is positive, the model must drop; with free storage and deterministic future reuse it must weakly prefer retention.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C01",
+      "stage": "C01",
+      "title": "Typed merge/fork restoration protocol",
+      "equation": "exact merge: [L,U]⊓[L',U']=[max(L,L'),min(U,U')]; structure merge: E∪E'; branch fork: independent live empirical owner. Merge admitted only for equal rule/history semantics and explicit action transport.",
+      "construction": "Define a concrete rehydration API returning one of EXACT_MEET, EVAL_HIT, STRUCTURE_REBUILD, BRANCH_PROPOSAL, or REJECT. Similarity retrieval may propose a branch but cannot transfer factual labels between unequal states.",
+      "reused": [
+        "127 typed strict keys",
+        "130 interval meet",
+        "132 rule-symmetry transport",
+        "151 typed action mapping"
+      ],
+      "failure": "A generic merge routine can incorrectly combine board-equal/history-distinct nodes, or import exact rule facts as NN measurements.",
+      "assumptions": "Action transport is checked for the current rules; inconsistent exact intervals are an error with preserved source receipts. Same visible board alone is insufficient for Go/chess/history encoders.",
+      "priority": "REQUIRED_API",
+      "novelty_regex": "(dormant|rehydrat).*(EXACT_MEET|STRUCTURE_REBUILD|merge|fork)",
+      "new_application": "One explicit typed restore operation controls merging and branching from a retired cut.",
+      "falsifier": "Equal board with different legal repetition history must reject fact/NN merge; incompatible exact singleton values must fail with both receipts retained.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C02",
+      "stage": "C02",
+      "title": "Real same-root reattachment after soft pruning",
+      "equation": "retire(n,heuristic)→D; changed-premise→wake(n); attach(parent,action,C_n)→fresh live edge; N_fresh=0, prior=current evaluator or identity-valid cached output; event retired_id→reattached_id.",
+      "construction": "Implement a finite lifecycle where a previously materialized low-priority edge is detached, its owned cut survives, and a later controller decision reattaches it to the current compatible parent for fresh MCTS work. Keep exact dominance, impossible reachability and TT alias elimination as distinct reasons.",
+      "reused": [
+        "reservoir eligibility/cooldown",
+        "128 cold structure reuse",
+        "133 reachability test",
+        "Foundry A11 hibernation proposal"
+      ],
+      "failure": "Returning a cached scalar or reselecting an arm that never left the live tree does not demonstrate retired-node reactivation.",
+      "assumptions": "The serial caller owns attach boundaries; root/parent identity and action legality are checked. In monotone placement games an unreachable old branch does not become reachable later along the same played line.",
+      "priority": "ACTIVE_2",
+      "novelty_regex": "(dormant|retir).*(reattach|reinsert|restore.edge)|reattach.*(node|branch)",
+      "new_application": "Actual detach→owned retention→context wake→fresh edge and continuation path, beyond existing proposal-only resurrection.",
+      "falsifier": "Construct A initially ahead of B, soft-retire B, reveal a negative fact about A, and require B's original retained cut to reappear and receive genuinely new visits. Label-only or cache-only success is insufficient.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C03",
+      "stage": "C03",
+      "title": "Shared payload bytes without identity collapse",
+      "equation": "M=Σ_(b∈unique_payload_blobs)bytes(b)+Σ_(r∈records)bytes(header_r)+index_bytes; refcount(b)=number of live/dormant owners. Only structurally identical blobs deduplicate; evaluator/history headers remain separate.",
+      "construction": "Deduplicate immutable expansion/topology payloads by content hash while keeping rule identity, full transcript, evaluator epoch and empirical ownership separate. Eviction frees a blob only when its last owner leaves both tiers.",
+      "reused": [
+        "127 byte versus semantic identity",
+        "133 shared DAG",
+        "151 source CAS backup design as storage technique"
+      ],
+      "failure": "Two tiers can claim a capacity bound while duplicate payload owners double actual memory, or dedup accidentally shares empirical moments across histories.",
+      "assumptions": "Collision-safe equality confirmation follows content hash where required. RSS includes allocator high-water and arena retention, not only logical payload bytes.",
+      "priority": "MEMORY_ACCOUNTING_EXTENSION",
+      "novelty_regex": "(dormant|retir).*(refcount|blob|content.address)|payload.*(two.tier|shared.owner)",
+      "new_application": "Apply typed immutable payload sharing across live/short/long ownership and report actual unique bytes.",
+      "falsifier": "Two records share one payload; removing the first must preserve the second, removing the last releases ownership, and memory telemetry must not report two payload copies.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C04",
+      "stage": "C04",
+      "title": "Rehydrate across an actual NN update",
+      "equation": "restore_E2(C_E1): exact-rule/structure retained; evaluator_hit=0 if E1≠E2; pay forward_E2; initialize new p,v and zero live empirical counters.",
+      "construction": "Exercise the stale-memory contract through a real small-network training update and subsequent play, not only a fabricated version string. Compare drop, frozen-epoch valid cache, and revalidated structural restoration under the same trained checkpoint.",
+      "reused": [
+        "126 model-state hash and version guards",
+        "151 actual native small-NN and NN7 training harnesses",
+        "N152-R07 selective revalidation"
+      ],
+      "failure": "A unit test that changes only epoch labels can miss training-mode buffers, normalization changes or tensor mutation; learning and memory effects otherwise confound.",
+      "assumptions": "Same trained tensors for comparator arms; full model buffers/encoder/device convention in identity; fitting runs and learned strength claims remain distinct.",
+      "priority": "ACTIVE_3",
+      "novelty_regex": "(dormant|rehydrat|retir).*(training|train.update|checkpoint.change)",
+      "new_application": "Carry an owned retired cut through a measured real weight update and then current-evaluator play.",
+      "falsifier": "After training changes outputs, any stale evaluator hit, altered exact-rule certificate, or duplicated visit receipt violates the contract.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C05",
+      "stage": "C05",
+      "title": "Retired-state same-input label correction",
+      "equation": "g_delta=∇θ[ℓ(fθ(x_retired),y_validated)-ℓ(fθ(x_retired),y_ordinary)]; g= g_root+α Project_(g_root)(g_delta), with the existing finite root-loss guard.",
+      "construction": "Use authenticated recalled-state records to obtain ordinary and corrected supervision at exactly the same full input. Keep teacher collection and memory-controlled search contrasts separate; cap per-root contribution so frequently recalled branches do not dominate training.",
+      "reused": [
+        "145 authentic first-expansion paired targets",
+        "146 protected gradient projection",
+        "151 signed same-state LC151 correction"
+      ],
+      "failure": "S5 auxiliary labels caused negative learning and data were heavily class-imbalanced; simply replaying more old winning states repeats that failure.",
+      "assumptions": "Current label is rule-valid and action support aligned; same-state correction and projection do not ensure heldout improvement; model training uses designated train components only.",
+      "priority": "LEARNING_EXTENSION",
+      "novelty_regex": "(retired|dormant).*(label.correction|gradient|supervision)|recall.*LC151",
+      "new_application": "Recover discarded search-state examples as bounded paired corrections, not indiscriminate old-state imitation.",
+      "falsifier": "If ordinary and validated targets agree, g_delta=0 exactly up to arithmetic; a recall-only duplicate must not create new independent training evidence credit.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C06",
+      "stage": "C06",
+      "title": "Memory-path bypass before expensive reconstruction",
+      "equation": "admit wake iff estimated Δdecision_loss > λ_cpu(C_header+C_decompress+C_rebuild+C_revalidate)+λ_mem Δbytes, subject to remaining measured caps; otherwise ordinary PUCT.",
+      "construction": "A separate metacontroller checks a bounded header before opening the retired payload path. Include no-memory, retained-but-unused, evaluator-cache-only, and actual reactivation controls. Report startup/export/lookup/restoration costs and physical rows separately.",
+      "reused": [
+        "135 pre-query admission",
+        "150 lean native export",
+        "151 whole-pipeline baseline bypass"
+      ],
+      "failure": "134 index bookkeeping shifted rather than removed work;151 large-Go full-meta paths were tens to over a hundred times costlier than baseline.",
+      "assumptions": "Costs measured on the same device/evaluator/size; calibrated forecast is not an exact value-of-computation oracle. No signature statistic is optimized.",
+      "priority": "REQUIRED_COST_CONTROL",
+      "novelty_regex": "(dormant|rehydrat|retir).*bypass|bypass.*memory",
+      "new_application": "Gate the retired-memory pipeline itself before decompression or a global scan, preserving the separate GM controller.",
+      "falsifier": "A no-reuse scan workload must show bounded extra work and route to baseline; fewer NN calls cannot count as a net win if lifetime CPU exceeds its predeclared gate.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C07",
+      "stage": "C07",
+      "title": "Teacher mass transfer to a recalled legal alternative",
+      "equation": "p'_b=p_b+ε,p'_a=p_a-ε with 0≤ε≤p_a and L_b>U_a gives ΔE[V]≥ε(L_b-U_a)>0, where b may have been dormant and is restored with legal action transport.",
+      "construction": "When a recalled cut supplies a sound superior alternative, make a bounded policy-target correction that explicitly includes that alternative in current legal support. Compare uncorrected and recalled-support teacher targets under matched NN training.",
+      "reused": [
+        "139 dominance-based teacher transfer",
+        "149 box-risk calculation",
+        "151 action-alias pushforward"
+      ],
+      "failure": "The live-set teacher can assign all mass to retained candidates even after a discarded candidate is proved superior; a stronger teacher at one state need not produce a stronger student.",
+      "assumptions": "Proof bounds are simultaneous and rule-valid; exact inequality is teacher-state only. Policy normalization and aliases must be validated before transport.",
+      "priority": "LEARNING_RESERVE",
+      "novelty_regex": "(dormant|recalled|retired).*(teacher|mass.transfer|policy.target)",
+      "new_application": "Recalled-node evidence enlarges the teacher's admissible current support, using an existing dominance theorem.",
+      "falsifier": "If b is illegal under the current history, transfer must be rejected; if L_b≤U_a, the claimed pointwise improvement certificate must not be emitted.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C08",
+      "stage": "C08",
+      "title": "Randomized audit of missed dormant opportunities",
+      "equation": "For predeclared dormant candidates i, sample audit A_i~Bernoulli(q_i), q_i>0; conditional finite-panel estimate T_hat=Σ_i A_i Δ_i/q_i, with actual probe/restoration costs charged.",
+      "construction": "Spend a small fixed audit budget on discarded nodes that the current retention controller would omit. Record whether the missed node could change the decision under a declared continuation, and use separate train/calibration components to update retention forecasts.",
+      "reused": [
+        "136 randomized purchase/no-buy intervention",
+        "151 evidence-component split and opportunity accounting"
+      ],
+      "failure": "Learning only from retrieved entries creates survivor bias: the policy never observes costly false negatives among discarded branches.",
+      "assumptions": "Unbiasedness is conditional on the fixed candidate panel and declared random audit inclusion law; adaptive trajectories and generalization need additional assumptions. q=0 candidates cannot be unbiasedly assessed.",
+      "priority": "CALIBRATION_RESERVE",
+      "novelty_regex": "(dormant|retir).*(propensity|Horvitz|random.audit)|audit.*missed.*memory",
+      "new_application": "Collect explicit negative and missed-opportunity labels from the dormant selection mechanism instead of only logging successful hits.",
+      "falsifier": "A controller that always retrieves one easy type and ignores a rare decisive type must expose missed loss in the randomized audit; complete-case hit statistics must not substitute for it.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C09",
+      "stage": "C09",
+      "title": "Transactional restore with preserved failure evidence",
+      "equation": "prepare(C)→validate(identity,history,legal_set,epoch,bounds,capacity)→commit_attach; any failed check returns reject and Δ(active_graph,N,W,pending)=0.",
+      "construction": "Construct a restored cut in provisional owned storage. Attach only after all semantic checks succeed; abort a partial restore atomically and retain the reason and source hash. Test corrupted, stale, duplicate and over-cap records.",
+      "reused": [
+        "127 strict interner/collision fixtures",
+        "134 topology-sensitive invalidation",
+        "151 typed receipt validation"
+      ],
+      "failure": "A late mismatch can leave partially attached topology or modified counters, so future searches are corrupted despite a reported restore failure.",
+      "assumptions": "Initial scope is the serial path; no concurrency claim. Failure tests are targeted to actual restoration mutation, not a new generic governance layer.",
+      "priority": "REQUIRED_VERIFICATION",
+      "novelty_regex": "(rehydrat|dormant|retir).*(transaction|rollback|atomic.attach)",
+      "new_application": "An atomic restore boundary for retired graph payloads, with falsifying semantic failures retained.",
+      "falsifier": "Force a mismatch after partial provisional reconstruction and compare the complete active graph/counter snapshot before and after; any committed partial edge is failure.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    },
+    {
+      "id": "N152-C10",
+      "stage": "C10",
+      "title": "Resource-context reactivation of historical candidate families",
+      "equation": "Archive each variant as (scope,evidence_id,U_hat,c_NN,c_CPU,c_bytes); retain nondominated points and choose argmax_j[U_hat_j-λ_NN c_NN,j-λ_CPU c_CPU,j-λ_mem c_bytes,j] only inside compatible measured scope.",
+      "construction": "Keep every historical canonical candidate ID and failure scope by immutable reference. A change in evaluator cost, byte budget, game family, or repaired failure may justify a bounded new application of an old component. Preserve aliases and evidence IDs so no repeated receipt creates new credit.",
+      "reused": [
+        "150 all 67 proposal blocks and legacy15 mass bank",
+        "151 component-aware once-only MathHarness",
+        "all historical scoped negative reports"
+      ],
+      "failure": "Collapsing every failed variant into one global scalar loses the regime where its useful mechanism can be reused; conversely rerunning or recrediting all old panels manufactures evidence.",
+      "assumptions": "Pareto archive uses compatible outcome definitions, measured costs and uncertainty; proposal allocation is not posterior best probability. This stage preserves and selects, not reexecutes every old candidate.",
+      "priority": "REQUIRED_HANDOFF",
+      "novelty_regex": "(candidate|mutation).*Pareto.*(memory|reactiv)|resource.context.*reactiv",
+      "new_application": "Retain a resource-conditioned resurrection surface for candidate components while implementing only the selected active lifecycle mechanisms.",
+      "falsifier": "A candidate that is dominated on all compatible measured objectives cannot be selected solely by a positive resource price; incompatible game/evaluator evidence cannot be pooled to evade that check.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused"
+    }
+  ]
+}
