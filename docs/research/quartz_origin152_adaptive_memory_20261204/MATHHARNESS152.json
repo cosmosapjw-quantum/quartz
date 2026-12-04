@@ -7,7 +7,7 @@
       "log_priority": 0.0,
       "name": "typed dormant-cut ownership",
       "novelty": "project application pending R02 archive check",
-      "proposal_weight": 0.25
+      "proposal_weight": 0.2
     },
     "N152-R02": {
       "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
@@ -16,7 +16,7 @@
       "log_priority": 0.0,
       "name": "cost-valued short/long partition",
       "novelty": "new project application of ARC-style replacement; source/history scoped",
-      "proposal_weight": 0.25
+      "proposal_weight": 0.2
     },
     "N152-R03": {
       "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
@@ -33,7 +33,7 @@
       "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "INTEGRATE_WITH_ACTIVE_2",
-      "proposal_weight": 0.25,
+      "proposal_weight": 0.2,
       "reused": [
         "133 reverse-cone propagation",
         "134 dependency invalidation including topology changes",
@@ -58,7 +58,7 @@
       "novelty_regex": "dormant.*(bundle|packet|complement)|retir.*(bundle|packet)|memory.*complementary",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "BOUNDED_RESEARCH_EXTENSION",
-      "proposal_weight": 0.25,
+      "proposal_weight": 0.2,
       "reused": [
         "132 conditional two-query law and nonmyopic fixture",
         "130 robust interval regret",
@@ -67,6 +67,30 @@
       ],
       "stage": "R04",
       "title": "Complementary dormant proof packets"
+    },
+    "N152-R05": {
+      "assumptions": "Receipt union illustrates semantics; storing every receipt in a production hot path is not required or proposed here. The implemented serial owner may use disjoint range/generation proofs, but must enforce the same conservation law.",
+      "construction": "Give completed simulations stable receipt ownership separately from structural node and proof identities. Default cold restoration imports no receipts; a future explicit same-search continuation may transfer existing receipts, never clone or resample them.",
+      "equation": "N_e=|I_e|, W_e=Σ_(r∈I_e)G_r; merge(I,J)=I∪J, so merge(I,I)=I. Exact certificates and evaluator cache hits have I=∅.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Resurrecting the same branch via two TT parents can otherwise double N/W and create false certainty.",
+      "falsifier": "Restore the same record twice through different parents; completed simulation count and empirical moments must not increase on the second restore.",
+      "first_stage": "R05",
+      "id": "N152-R05",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Apply idempotent ownership specifically to dormant-node detach/restore/merge operations.",
+      "novelty_regex": "receipt.*(dormant|reactiv|rehydrat)|retir.*(receipt|idempot)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "priority": "REQUIRED_CONTRACT",
+      "proposal_weight": 0.2,
+      "reused": [
+        "129 logical terminal replay with identical moment arithmetic",
+        "130 proof/empirical separation",
+        "151 three-identity target schema and duplicate evidence credit"
+      ],
+      "stage": "R05",
+      "title": "Idempotent empirical receipt ownership"
     }
   },
   "contracts": {
@@ -108,9 +132,17 @@
       "performance_credit": false,
       "priority_score": 0.0,
       "sha256": "54dbc606a89470917d49c548090f73856f6c5c18a38312b4f47ef09d9f4f6f0c"
+    },
+    "R05:590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/THEORY152.md",
+      "candidate": "N152-R05",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe"
     }
   },
-  "latest_stage": "R04",
+  "latest_stage": "R05",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -760,6 +792,18 @@
         "N152-R02": 0.25,
         "N152-R03": 0.25,
         "N152-R04": 0.25
+      }
+    },
+    {
+      "candidate": "N152-R05",
+      "evidence": "R05:590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe",
+      "stage": "R05",
+      "weights": {
+        "N152-R01": 0.2,
+        "N152-R02": 0.2,
+        "N152-R03": 0.2,
+        "N152-R04": 0.2,
+        "N152-R05": 0.2
       }
     }
   ]

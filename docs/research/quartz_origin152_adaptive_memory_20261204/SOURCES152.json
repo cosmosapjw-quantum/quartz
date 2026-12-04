@@ -1,0 +1,387 @@
+{
+  "schema": "quartz_origin152_sources_v1",
+  "date_utc": "2026-12-04",
+  "scope": "R02-R05 theory construction only",
+  "base_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+  "primary_sources_count": 11,
+  "novelty": "Project-relative integration; no claim that TT, unpruning, graph reuse, recycling, two-level search, ARC, replay prioritization, or the elementary derived identities are globally new.",
+  "retrieval": {
+    "services_used": [
+      "Exa web_search_exa and web_fetch_exa",
+      "Parallel web_search and web_fetch",
+      "SciSpace search and extract_data"
+    ],
+    "exa_sources_reviewed_requested": 30,
+    "exa_count_definition": "Six search calls with numResults=5 (progressive unpruning, two transposition searches, UCT, graph search, entropy); direct fetches excluded. Repeated hits are not unique papers.",
+    "parallel_session_ids": [
+      "session_6ec17034aebb58f005ace6c52175031f",
+      "session_c5411b051c9086f1f509777b0170931d"
+    ],
+    "scispace_primary_id": "prioritized-memory-access-explains-planning-and-hippocampal-1oz1v3w5nn",
+    "scispace_url": "https://scispace.com/papers/prioritized-memory-access-explains-planning-and-hippocampal-1oz1v3w5nn?utm_source=chatgpt&utm_medium=tool",
+    "limitations": [
+      "SciSpace exact-equation extraction explicitly returned insufficient context; not used as equation evidence.",
+      "Exa OpenReview PDF fetch for bERaNdoegnO returned SOURCE_NOT_AVAILABLE; recovered by fetching the coauthor-hosted PDF.",
+      "Childs/Brodeur/Kocsis 2008 was discovered and its DOI/institution abstract verified, but detailed third-party transcription was not admitted as a primary mathematical source.",
+      "Borkar 1997 was discovered but its theorem was not used; the two-speed EMA transient is directly derived.",
+      "Rautureau/Cazenave/Piette 2026 title/date initially supplied by parent; author PDF directly retrieved by this worker.",
+      "Primary-page extraction may normalize equations; local propositions are fully derived and do not rely on unseen formula text."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "authors": [
+        "Levente Kocsis",
+        "Csaba Szepesvari"
+      ],
+      "year": 2006,
+      "title": "Bandit Based Monte-Carlo Planning",
+      "doi": "10.1007/11871842_29",
+      "url": "https://sites.ualberta.ca/~szepesva/papers/ecml06.pdf",
+      "source_kind": "author-hosted primary paper",
+      "retrieval": "Exa primary PDF search content; relevant theorem and assumptions directly returned",
+      "location": "Sections 2.3-2.4; Theorems 3, 4, 5, 6",
+      "verified_content": "State/depth/action-indexed visits; continued exploration; finite-horizon MDP consistency with scaled bounded rewards and specified UCB bias.",
+      "assumptions": [
+        "Finite horizon D, finite action count K, bounded scaled rewards",
+        "Nonstationary payoff drift/tail conditions in internal-node analysis",
+        "Specified UCT/UCB1 structure and continued exploration"
+      ],
+      "project_use": "Track horizon and state identity; distinguish admissible retirement from permanent heuristic suppression.",
+      "adaptation_limit": "No imported theorem for arbitrary adaptive PUCT, stale evaluator evidence, or empirical-count resurrection."
+    },
+    {
+      "id": "S02",
+      "authors": [
+        "Guillaume M. J.-B. Chaslot",
+        "Mark H. M. Winands",
+        "H. Jaap van den Herik",
+        "Jos W. H. M. Uiterwijk",
+        "Bruno Bouzy"
+      ],
+      "year": 2008,
+      "title": "Progressive Strategies for Monte-Carlo Tree Search",
+      "doi": "10.1142/S1793005708001094",
+      "url": "https://dke.maastrichtuniversity.nl/m.winands/documents/pMCTS.pdf",
+      "source_kind": "author/institution-hosted primary paper",
+      "retrieval": "Exa search then full relevant PDF text",
+      "location": "Sections 3.2, 3.3, 3.4; Figure 3",
+      "verified_content": "Progressive unpruning admits k children after parent count exceeds A*B^(k-k_init); heuristic cost is amortized by delayed evaluation.",
+      "assumptions": [
+        "Heuristically ordered children",
+        "Mango/Go-specific empirical constants and measured implementation"
+      ],
+      "project_use": "Predecessor for reversible heuristic action retirement; budget schedule candidate.",
+      "adaptation_limit": "Not long-term owned storage; do not transfer Mango performance, numerical constants, or implied fixed-budget guarantee."
+    },
+    {
+      "id": "S03",
+      "authors": [
+        "Johannes Czech",
+        "Patrick Korus",
+        "Kristian Kersting"
+      ],
+      "year": 2021,
+      "title": "Improving AlphaZero Using Monte-Carlo Graph Search",
+      "preprint_title": "Monte-Carlo Graph Search for AlphaZero",
+      "arxiv": "2012.11045",
+      "url": "https://ojs.aaai.org/index.php/ICAPS/article/download/15952/15763",
+      "secondary_primary_url": "https://arxiv.org/html/2012.11045",
+      "source_kind": "official conference primary paper and author preprint",
+      "retrieval": "Exa search and official full-paper fetch",
+      "location": "Graph data-structure and selection/expansion/backup sections; preprint Sections 4.1-4.2, Eqs. (7)-(8)",
+      "verified_content": "DAG reuse; values and visits on both nodes and edges; residual between edge value and successor value; added step counter to prevent same-key cycles.",
+      "assumptions": [
+        "Deterministic typed game transitions",
+        "Explicit zero-sum value perspective conversion",
+        "Specified graph backup algorithm"
+      ],
+      "project_use": "Keep incoming-edge traversals distinct from child evidence and restore owned graph structure.",
+      "adaptation_limit": "Preexpanded warm graph can change finite-budget search; full-rule/history identity exceeds board/step key alone."
+    },
+    {
+      "id": "S04",
+      "authors": [
+        "Nicholas Hay",
+        "Stuart Russell",
+        "David Tolpin",
+        "Solomon Eyal Shimony"
+      ],
+      "year": 2012,
+      "title": "Selecting Computations: Theory and Applications",
+      "url": "https://proceedings.mlr.press/r10/hay12a.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/r10/main/assets/hay12a/hay12a.pdf",
+      "source_kind": "official proceedings primary paper",
+      "retrieval": "Parallel official search and Exa PDF full relevant text",
+      "location": "Definitions 1-3, 6; Theorems 4-5",
+      "verified_content": "Metalevel MDP with computation costs and terminal max posterior mean utility; expected optimal sample count bounded by value of perfect information divided by cost.",
+      "assumptions": [
+        "Jointly distributed bounded action utilities",
+        "Conditional law for computation outcomes",
+        "Positive declared computation cost; constant cost in the stated model"
+      ],
+      "project_use": "External controller can choose retrieve/revalidate/recompute/stop, pricing whole lifecycle.",
+      "adaptation_limit": "Bayesian values are not calibrated from node counts automatically; constant unit cost is not CPU time."
+    },
+    {
+      "id": "S05",
+      "authors": [
+        "James L. McClelland",
+        "Bruce L. McNaughton",
+        "Randall C. O'Reilly"
+      ],
+      "year": 1995,
+      "title": "Why There Are Complementary Learning Systems in the Hippocampus and Neocortex: Insights From the Successes and Failures of Connectionist Models of Learning and Memory",
+      "doi": "10.1037/0033-295X.102.3.419",
+      "url": "https://web.stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf",
+      "source_kind": "author-hosted primary theoretical/modeling paper",
+      "retrieval": "Parallel search and primary PDF excerpts",
+      "location": "Psychological Review 102(3), pp.419-457; rapid learning, interleaving and consolidation discussion",
+      "verified_content": "Fast episodic acquisition and slower interleaved integration address interference in connectionist models.",
+      "assumptions": [
+        "Theoretical model of learning/memory systems",
+        "Specific connectionist simulations and biological observations"
+      ],
+      "project_use": "Architectural analogy for rapid episode retention and slower selective consolidation.",
+      "adaptation_limit": "Two cache tiers do not establish a neural mechanism or a performance theorem; no claim of automatic brain equivalence."
+    },
+    {
+      "id": "S06",
+      "authors": [
+        "Marcelo G. Mattar",
+        "Nathaniel D. Daw"
+      ],
+      "year": 2018,
+      "title": "Prioritized memory access explains planning and hippocampal replay",
+      "doi": "10.1038/s41593-018-0232-z",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6203620/",
+      "author_pdf": "https://www.princeton.edu/~ndaw/md18.pdf",
+      "scispace_url": "https://scispace.com/papers/prioritized-memory-access-explains-planning-and-hippocampal-1oz1v3w5nn?utm_source=chatgpt&utm_medium=tool",
+      "source_kind": "primary author manuscript and author-hosted paper",
+      "retrieval": "SciSpace discovery; Parallel primary text and Methods location; Exa author-manuscript text",
+      "location": "Methods 4.2, 4.2.1 Eq.(5), 4.2.2 Eq.(6); Figure 1",
+      "verified_content": "Expected backup value factors into gain from local policy change and discounted future need; myopic computational perspective.",
+      "assumptions": [
+        "Declared RL environment and value-update model",
+        "Future occupancy/need and value-dependent policy gain",
+        "Approximation/simulation conditions described in Methods"
+      ],
+      "project_use": "Retrieve by relevance times decision gain after charging retrieval cost; direct performance-difference construction in draft.",
+      "adaptation_limit": "Approximate value, changing opponent, and multiple-node policy changes need separate analysis; SciSpace equation extraction itself was insufficient."
+    },
+    {
+      "id": "S07",
+      "authors": [
+        "Nimrod Megiddo",
+        "Dharmendra S. Modha"
+      ],
+      "year": 2003,
+      "title": "ARC: A Self-Tuning, Low Overhead Replacement Cache",
+      "url": "https://www.usenix.org/legacy/event/fast03/tech/full_papers/megiddo/megiddo.pdf",
+      "landing_url": "https://www.usenix.org/conference/fast-03/presentation/arc-self-tuning-low-overhead-replacement-cache",
+      "source_kind": "official USENIX primary paper",
+      "retrieval": "Parallel primary search and PDF excerpts",
+      "location": "Sections III-IV; Figure 4 complete ARC policy",
+      "verified_content": "Resident recency/frequency classes and evicted-history lists adapt a target partition online.",
+      "assumptions": [
+        "Demand paging with uniform page sizes",
+        "Cache request/hit model"
+      ],
+      "project_use": "STM/LTM and bounded ghost records can adapt from witnessed reuse.",
+      "adaptation_limit": "Capsules differ in bytes, semantic compatibility and reconstruction cost; ARC's ordinary paging objective and complexity claims require adaptation."
+    },
+    {
+      "id": "S08",
+      "authors": [
+        "David Silver",
+        "Thomas Hubert",
+        "Julian Schrittwieser",
+        "Ioannis Antonoglou",
+        "Matthew Lai",
+        "Arthur Guez",
+        "Marc Lanctot",
+        "Laurent Sifre",
+        "Dharshan Kumaran",
+        "Thore Graepel",
+        "Timothy Lillicrap",
+        "Karen Simonyan",
+        "Demis Hassabis"
+      ],
+      "year": 2018,
+      "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play",
+      "doi": "10.1126/science.aar6404",
+      "url": "https://www.science.org/doi/10.1126/science.aar6404",
+      "pdf_url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphazero-shedding-new-light-on-chess-shogi-and-go/alphazero_preprint.pdf",
+      "source_kind": "publisher primary article and author-organization open manuscript",
+      "retrieval": "Parallel official source search and primary PDF Methods/training excerpts",
+      "location": "Main training description and Eq.(1); supplemental MCTS search methods",
+      "verified_content": "Root visits define search policy; terminal game outcome supplies value target; optimization matches network policy/value to declared targets.",
+      "assumptions": [
+        "Declared AlphaZero self-play/search/target procedure"
+      ],
+      "project_use": "Separate current live-search visits, stored samples, selected action, and post-game outcome; protect teacher-target identity.",
+      "adaptation_limit": "Reused counts change the teacher distribution unless explicitly declared; search win rate is not a learning theorem."
+    },
+    {
+      "id": "S09",
+      "authors": [
+        "Ivo Danihelka",
+        "Arthur Guez",
+        "Julian Schrittwieser",
+        "David Silver"
+      ],
+      "year": 2022,
+      "title": "Policy improvement by planning with Gumbel",
+      "url": "https://openreview.net/forum?id=bERaNdoegnO",
+      "pdf_url": "https://davidstarsilver.wordpress.com/wp-content/uploads/2025/04/gumbel-alphazero.pdf",
+      "source_kind": "official conference record and coauthor-hosted primary paper",
+      "retrieval": "Parallel official record; Exa coauthor PDF after OpenReview PDF fetch failed",
+      "location": "Section 3.1 Eq.(6); Section 3.2 Example 1; Section 3.3 Eq.(7)",
+      "verified_content": "Top-n prior truncation can fail policy improvement; same Gumbel sample used for selection and final ranking yields deterministic-bandit improvement with exact q.",
+      "assumptions": [
+        "Deterministic-bandit exact action values in the basic proof",
+        "Sampling without replacement with coupled Gumbel values",
+        "Monotone transformation of exact q"
+      ],
+      "project_use": "Motivates dormant action revisit and separate teacher-policy quality checks under small budgets.",
+      "adaptation_limit": "No automatic theorem for memory-biased PUCT, noisy value estimates, or arbitrary visit targets."
+    },
+    {
+      "id": "S10",
+      "authors": [
+        "Udo Seifert"
+      ],
+      "year": 2012,
+      "title": "Stochastic thermodynamics, fluctuation theorems and molecular machines",
+      "doi": "10.1088/0034-4885/75/12/126001",
+      "arxiv": "1205.4176",
+      "url": "https://arxiv.org/pdf/1205.4176",
+      "source_kind": "author primary framework review",
+      "retrieval": "Exa primary abstract/source; Parallel exact master-equation and Eq.(128) excerpts",
+      "location": "Section 6.1 Eq.(110); Section 6.2.3 Eq.(128); Section 6.3; Section 12.2.2",
+      "verified_content": "Markov master equation currents and entropy-production expression; physical interpretation requires additional microscopic input; coarse-graining can lose Markov property.",
+      "assumptions": [
+        "Specified Markov dynamics and ensemble",
+        "Appropriate reverse-transition support",
+        "Local detailed balance and physical identification for thermodynamic heat/work claims"
+      ],
+      "project_use": "Qualified effective-process currents/churn metrics, with explicit units and no heat-engine claim.",
+      "adaptation_limit": "No hardware energy, temperature or local detailed balance has been identified for memory lifecycle."
+    },
+    {
+      "id": "S11",
+      "authors": [
+        "Alois Rautureau",
+        "Tristan Cazenave",
+        "Eric Piette"
+      ],
+      "year": 2026,
+      "title": "Generalized Rapid Action Value Estimation in Memory-Constrained Environments",
+      "arxiv": "2602.23318",
+      "arxiv_submitted": "2026-02-26",
+      "url": "https://www.lamsade.dauphine.fr/~cazenave/papers/MemoryBoundedMCTS.pdf",
+      "source_kind": "author-hosted primary paper",
+      "retrieval": "Parent supplied identity/date; worker directly fetched and read author PDF with Exa",
+      "location": "Sections 3.1 GRAVE2, 3.2 GRAVER, 3.3 GRAVER2; Section 4 experiments",
+      "verified_content": "Two-level search, node recycling, forward AMAF sharing, risk of discarding informative leaves, and repeated expansion/recycling pathology.",
+      "assumptions": [
+        "GRAVE/AMAF and MAST configurations",
+        "Go 9x9 empirical study",
+        "Memory/playout budgets explicitly differ across methods"
+      ],
+      "project_use": "Contemporary predecessor for separate retained information, discarded/recycled tree material and bounded-memory search.",
+      "adaptation_limit": "Not a neural-PUCT guarantee; measured memory and playing strength are configuration-specific; not rejecting equality is not equivalence proof."
+    }
+  ],
+  "project_sources": [
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/AGENTS.md",
+      "read": "full",
+      "use": "Project tool/environment and protected provenance rules"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/P00.md",
+      "read": "full",
+      "use": "User-authorized full cycle, dormant structural memory and separate controller objective"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin151_state_learning_20261204/THEORY_DRAFT.md",
+      "read": "initial relevant 10500 characters",
+      "use": "Prior history/evaluator/teacher identity and exact-observation compatibility"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin151_state_learning_20261204/COST151_AUDIT.md",
+      "read": "full",
+      "use": "Observed complete CPU ratios, route baseline selection and accounting scope"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin151_state_learning_20261204/LEARNING_CONTRACT151.md",
+      "read": "initial relevant 10500 characters",
+      "use": "Teacher identity, data leakage, native environment and train/test lineage"
+    }
+  ],
+  "toy_checks": {
+    "execution": "Direct arithmetic in functions JavaScript runtime; no project code",
+    "cpu_break_even": {
+      "H": 100,
+      "write_us": 50,
+      "lookup_us": 1,
+      "redo_us": 80,
+      "reuse_us": 15,
+      "threshold_hits": 2.3076923076923075,
+      "threshold_p": 0.023076923076923078,
+      "net_saved_us_with10hits": 500
+    },
+    "duplicate_mean": {
+      "correct_N": 2,
+      "correct_W": 0,
+      "correct_mean": 0,
+      "naive_N": 3,
+      "naive_W": 1,
+      "naive_mean": 0.3333333333333333
+    },
+    "teacher_mixture": {
+      "fresh": 16,
+      "old": 64,
+      "tv": 0.8,
+      "expected_value": -0.6,
+      "value_drop": 1.6
+    },
+    "ema": {
+      "alpha": 0.25,
+      "beta": 0.03125,
+      "fast_tau": 3.476059496782207,
+      "slow_tau": 31.497354319586677
+    },
+    "cold_vs_eager": {
+      "after_first_Nroot": 2,
+      "cold_A": 0.8363961030678928,
+      "eager_A": -0.36360389693210715,
+      "B": 0.14142135623730953,
+      "second_selected_cold": "A",
+      "second_selected_eager": "B"
+    }
+  },
+  "skill_context_used": {
+    "version": "PhysMath Research Loop 1.3.0",
+    "package": "skill://plugins_6acdfbba921881919e0c17843706aef4/physmath-research-loop",
+    "files": [
+      "SKILL.md",
+      "references/POLICY_INTEGRATION.md",
+      "references/THEORY_LOOP.md (R02-R05)",
+      "references/SUBAGENT_MODE.md"
+    ],
+    "supporting_skills": [
+      "Exa Search and references/searching.md",
+      "Parallel parallel-web-search"
+    ],
+    "scope_observed": "Constructed conditional lemmas, counterexamples and cost/target quantities; no recursive review, source edit, commit/push, native implementation, training or games."
+  },
+  "construction_corrections": [
+    "Exact cold trajectory equivalence requires coupled expansion/leaf-consumption boundary; eager zero-count rehydration counterexample included.",
+    "Finite regret epsilons are explicitly nonnegative.",
+    "Cost identity fixes common workload; c_reuse excludes separately charged lookup.",
+    "Local stage mapping is not the parent's canonical N152 registry."
+  ]
+}
