@@ -880,6 +880,7 @@ fn main() {
     if args.get(1).is_some_and(|a|a=="--hetero147"){mcts::hetero147::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero148"){mcts::hetero148::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero149"){mcts::hetero149::cli(&args[2..]);return;}
+    if args.get(1).is_some_and(|a|a=="--hetero150"){mcts::hetero149::cli150(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero138"){mcts::hetero138::cli(&args[2..]);return;}
     if gomocup_brain::should_run_gomocup_mode(std::env::args()) {
         gomocup_brain::serve();
