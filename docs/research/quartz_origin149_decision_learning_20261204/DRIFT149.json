@@ -1,0 +1,55 @@
+{
+  "anchors": {
+    "15f3a198:docs/CONTROLLER_NOTES.md": "ba08e663510819341ffb2556d586db2f9fc592e0",
+    "15f3a198:docs/QUARTZ_THEORY.md": "78de060129578a72afb931ff6feb0e96a6dac8e3",
+    "3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md": "e830d4bba0ea3b90d0405bb25d742e5ab7a9e62a",
+    "7241ad0c:docs/THESIS.md": "dbb91db955d6cbc21683d27cf415f0245cf9f02d",
+    "af2f4c19:docs/research/quartz_p2_native_20261201/evidence/heldout/VERDICT.json": "b516def593b94dee4e1980487d9155235f2b38af"
+  },
+  "base": "3523a558b0630fd66d62addff7d80c8606f83eee",
+  "findings": [
+    "148 CA/TL macro1.000863, allocation589697->574188, no speed promotion. K/L optimizer3.464/4.937 seconds; effective acceptance383/384; independent root proxy -0.016%, local surrogate. EA/BA+2.662%, XA/EA+1.401%; natural exact243W5L0D; balanced EA better than XA; S/P78W48L diagnostic. Probe only13 active equal-call exact, regret1->1, no changes. AC/V inactive. P1 actual expected regret reduction per cost, P2 scoped historical C3LI, P3 emergent signatures, P4 actual measured cost. Separate controller and ordinary interior PUCT.",
+    "149 exact paired regret bound rather than absolute robust objective; historical K trial-only feasibility model with family-group CV, no old test data; M actual policy delta guard on informative inner verified intervals/exact references, not an oracle in unknown domains. BV borrowed policy span, DV reuse duplicate interior count. All23 native and real external, 96 prospective probes per small game; bounded balanced exact late Hex/C4 and TTT where classes available. No new P2 strength claim."
+  ],
+  "historical_p2": {
+    "complete_sample": true,
+    "cost_success": true,
+    "games": 600,
+    "noninferior_at_0_05": true,
+    "openings": 300,
+    "quality_success": true,
+    "ratio_ec": 0.48427984347297204,
+    "ratio_ec_ci95": [
+      0.4655034292447508,
+      0.5027501199481119
+    ],
+    "ratio_ec_ub95_one_sided": 0.4999108108009442,
+    "score_x": 0.5533333333333333,
+    "score_x_ci95": [
+      0.5216666666666666,
+      0.5833333333333334
+    ],
+    "score_x_lb95_one_sided": 0.5266666666666666,
+    "verdict": "P2 achieved on held-out openings (EXIT1)",
+    "x": "C3LI@64",
+    "x_manifest": [
+      "7cfc5ae4a527bfc0"
+    ],
+    "x_wld": {
+      "loss": 268,
+      "win": 332
+    },
+    "y": "A1@64",
+    "y_manifest": [
+      "d7963b7859d8d84a"
+    ]
+  },
+  "historical_trial_sha": "d62b0442b998abc337da656be89847c9c322a0fc8d70a9be377383f50d8a0740",
+  "prior": {
+    "AUDIT148.json": "cc0ce47558ae967fa3728891e2ea767fbecc74b7f563dc100ba0ed5177f91226",
+    "DRIFT148.json": "c80735c25dc1aa7e1f260f1b862d8debd1fdb6f8d865c3a3337cdee269004ec8",
+    "MATHHARNESS148.json": "e417454ba572bdf8867e2935a166b3bb40a970f1c566354ea8551c44f241a907",
+    "NEXT148.md": "6f04cc43eb04e723b429f0f6ef1d79536972779926d17697d0b19980338624bf",
+    "REPORT148.json": "9d214b7197bf1decc2fdcd196ba9ead91e26d789088ee5e3008d5ddc3927391d"
+  }
+}
