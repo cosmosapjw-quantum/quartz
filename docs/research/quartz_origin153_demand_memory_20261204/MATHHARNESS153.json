@@ -9,8 +9,20 @@
         "152 bounded ownership",
         "online rent-or-buy"
       ],
-      "proposal_weight": 1.0,
+      "proposal_weight": 0.5,
       "status": "derived_reserve"
+    },
+    "N153-R02": {
+      "id": "N153-R02",
+      "log_priority": 0.0,
+      "name": "retained-read versus consumed-read demand ablation",
+      "novelty_scope": "new bounded Quartz ablation, not claim of literature novelty",
+      "parents": [
+        "CMM joint memory read/write",
+        "152 repeated recall"
+      ],
+      "proposal_weight": 0.5,
+      "status": "reserve"
     }
   },
   "components": {},
@@ -30,6 +42,13 @@
       "kind": "scope",
       "performance_credit": false,
       "sha256": "78d21ac44fccdfd5683e9b446be1975d6694df7fdce7209fb83c1abe936768c2"
+    },
+    "R02:746426e380bbc7a7270e130b931ecc5ec329b403c8af9e204f8b9913a974a6e2": {
+      "artifact": "docs/research/quartz_origin153_demand_memory_20261204/R02.md",
+      "candidate": "N153-R02",
+      "kind": "literature",
+      "performance_credit": false,
+      "sha256": "746426e380bbc7a7270e130b931ecc5ec329b403c8af9e204f8b9913a974a6e2"
     }
   },
   "parent": {
@@ -2619,6 +2638,14 @@
       "stage": "R01",
       "weights": {
         "N153-R01": 1.0
+      }
+    },
+    {
+      "evidence": "R02:746426e380bbc7a7270e130b931ecc5ec329b403c8af9e204f8b9913a974a6e2",
+      "stage": "R02",
+      "weights": {
+        "N153-R01": 0.5,
+        "N153-R02": 0.5
       }
     }
   ]

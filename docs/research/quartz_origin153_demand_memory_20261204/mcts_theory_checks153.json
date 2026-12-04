@@ -1,0 +1,22 @@
+{
+  "schema": "origin153_theory_finite_checks/v1",
+  "ski_rental_grid": {
+    "w": 100,
+    "d": 50,
+    "N": 150,
+    "cases": 750000,
+    "max_ratio": 1.99,
+    "claim": "less_than_2_on_finite_grid_only; proof in notes"
+  },
+  "kl_robust_bound": {
+    "cases": 10000,
+    "minimum_slack": 0.008829651726503282
+  },
+  "colliding_exact_index": {
+    "records": 2000,
+    "queries": 10000,
+    "bucket_hash_modulus": 13,
+    "no_miss_and_exact_candidate_equality": true
+  },
+  "scope": "specification arithmetic; not native Quartz implementation validation"
+}
