@@ -1,0 +1,56 @@
+{
+  "status": "native_source_and_rust_tests_ready_release_build_in_progress",
+  "source_hashes": {
+    "src/mcts/memory152.rs": "3cbb9f3dbbacbc5b6fc70043f0db477c0b2f54b095c55057ada4c0b54a30437f",
+    "src/mcts/state152.rs": "b2225c534a2e736e0f7a889d9a0583a8b72586c1e0aba49e0719a0e21cd2b236",
+    "src/mcts/mod.rs": "9d5f7723bf6e1bd0df16f313bd0faf424c4bf573b24c75f05b72292880271d84",
+    "src/main.rs": "e1daefa241f873bf9fcc5e99a0fa331bc3aca0e5e7ab496895a6c21c79b8b6cb",
+    "src/mcts/hetero139_nn.rs": "26148127418f25a70762d3e8421df76bf1cbd9d39963f73212baef9df9e1823e"
+  },
+  "state151_source_sha256": "ec9955dfbe0f1bec89a6c0da7b9f27a4a6399e2815a1d198c268da3dff8b7228",
+  "state151_source_unchanged": true,
+  "diff_check_exit": 0,
+  "rust_tests": {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--bin",
+      "mcts_demo",
+      "memory152",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204",
+    "target": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/target",
+    "jobs": 2,
+    "exit_code": 0,
+    "elapsed_seconds": 112.871817111969,
+    "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/NATIVE_RUST_TEST152_01.log"
+  },
+  "regression_tests": [
+    {
+      "argv": [
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/target/release/deps/mcts_demo-60f78df32f05eb3f",
+        "state151::tests",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.008878946304321289
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/target/release/deps/mcts_demo-60f78df32f05eb3f",
+        "state152::tests",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.008328676223754883
+    }
+  ],
+  "test_driver": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_native152.py",
+  "test_driver_sha256": "d98c6b8c8487107f887c8d8f6f28d3872012f7dde2dbe5f05e2c6dfd2b770109"
+}

@@ -24,6 +24,8 @@ pub(crate) mod hetero147;
 pub(crate) mod hetero148;
 pub(crate) mod hetero149;
 pub(crate) mod state151;
+pub(crate) mod memory152;
+pub(crate) mod state152;
 pub mod reinvest114;
 pub mod causal115;
 pub mod adaptive116;
@@ -604,8 +606,20 @@ impl<G: GameState> MctsEngine<G> {
     pub fn new(
         root_state: G,
         evaluator: Arc<dyn Evaluator<G> + Send + Sync>,
-        mut config: MctsConfig,
+        config: MctsConfig,
     ) -> Self {
+        Self::new_internal(root_state,evaluator,config,true)
+    }
+
+    pub(crate) fn new_unexpanded152(
+        root_state:G,evaluator:Arc<dyn Evaluator<G> + Send + Sync>,config:MctsConfig,
+    )->Self{
+        Self::new_internal(root_state,evaluator,config,false)
+    }
+
+    fn new_internal(
+        root_state:G,evaluator:Arc<dyn Evaluator<G> + Send + Sync>,mut config:MctsConfig,expand:bool,
+    )->Self{
         let tt = Arc::new(TranspositionTable::new_enabled(config.tt_enabled));
         if let Some(m) = config.meta.filter(|m| m.internal()) {
             tt.set_decided_leaf(true);
@@ -661,7 +675,7 @@ impl<G: GameState> MctsEngine<G> {
             selection_telemetry: SelectionTelemetry::new(),
             meta_tel: meta::MetaTelemetry::default(),
         };
-        engine.expand_root();
+        if expand {engine.expand_root();}
         engine
     }
 

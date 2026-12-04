@@ -31,7 +31,7 @@
         "sample_hits": []
       },
       "priority": "REQUIRED_API",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "127 typed strict keys",
         "130 interval meet",
@@ -72,7 +72,7 @@
         "sample_hits": []
       },
       "priority": "ACTIVE_2",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "reservoir eligibility/cooldown",
         "128 cold structure reuse",
@@ -113,7 +113,7 @@
         "sample_hits": []
       },
       "priority": "MEMORY_ACCOUNTING_EXTENSION",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "127 byte versus semantic identity",
         "133 shared DAG",
@@ -153,7 +153,7 @@
         "sample_hits": []
       },
       "priority": "ACTIVE_3",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "126 model-state hash and version guards",
         "151 actual native small-NN and NN7 training harnesses",
@@ -162,6 +162,46 @@
       "stage": "C04",
       "title": "Rehydrate across an actual NN update"
     },
+    "N152-C05": {
+      "assumptions": "Current label is rule-valid and action support aligned; same-state correction and projection do not ensure heldout improvement; model training uses designated train components only.",
+      "construction": "Use authenticated recalled-state records to obtain ordinary and corrected supervision at exactly the same full input. Keep teacher collection and memory-controlled search contrasts separate; cap per-root contribution so frequently recalled branches do not dominate training.",
+      "equation": "g_delta=∇θ[ℓ(fθ(x_retired),y_validated)-ℓ(fθ(x_retired),y_ordinary)]; g= g_root+α Project_(g_root)(g_delta), with the existing finite root-loss guard.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "S5 auxiliary labels caused negative learning and data were heavily class-imbalanced; simply replaying more old winning states repeats that failure.",
+      "falsifier": "If ordinary and validated targets agree, g_delta=0 exactly up to arithmetic; a recall-only duplicate must not create new independent training evidence credit.",
+      "first_stage": "C05",
+      "id": "N152-C05",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Recover discarded search-state examples as bounded paired corrections, not indiscriminate old-state imitation.",
+      "novelty_regex": "(retired|dormant).*(label.correction|gradient|supervision)|recall.*LC151",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(retired|dormant).*(label.correction|gradient|supervision)|recall.*LC151",
+        "sample_hits": []
+      },
+      "priority": "LEARNING_EXTENSION",
+      "proposal_weight": 0.06666666666666667,
+      "reused": [
+        "145 authentic first-expansion paired targets",
+        "146 protected gradient projection",
+        "151 signed same-state LC151 correction"
+      ],
+      "stage": "C05",
+      "title": "Retired-state same-input label correction"
+    },
     "N152-R01": {
       "equation": "C=(K,eta,T,P,r,t); rehydrate(C) has fresh N=W=0",
       "first_stage": "R01",
@@ -169,7 +209,7 @@
       "log_priority": 0.0,
       "name": "typed dormant-cut ownership",
       "novelty": "project application pending R02 archive check",
-      "proposal_weight": 0.07142857142857144
+      "proposal_weight": 0.06666666666666667
     },
     "N152-R02": {
       "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
@@ -178,7 +218,7 @@
       "log_priority": 0.0,
       "name": "cost-valued short/long partition",
       "novelty": "new project application of ARC-style replacement; source/history scoped",
-      "proposal_weight": 0.07142857142857144
+      "proposal_weight": 0.06666666666666667
     },
     "N152-R03": {
       "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
@@ -195,7 +235,7 @@
       "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "INTEGRATE_WITH_ACTIVE_2",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "133 reverse-cone propagation",
         "134 dependency invalidation including topology changes",
@@ -220,7 +260,7 @@
       "novelty_regex": "dormant.*(bundle|packet|complement)|retir.*(bundle|packet)|memory.*complementary",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "BOUNDED_RESEARCH_EXTENSION",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "132 conditional two-query law and nonmyopic fixture",
         "130 robust interval regret",
@@ -245,7 +285,7 @@
       "novelty_regex": "receipt.*(dormant|reactiv|rehydrat)|retir.*(receipt|idempot)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "REQUIRED_CONTRACT",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "129 logical terminal replay with identical moment arithmetic",
         "130 proof/empirical separation",
@@ -285,7 +325,7 @@
         "sample_hits": []
       },
       "priority": "REQUIRED_FALSIFICATION",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "137 memory deletions and total-effect caveat",
         "138 no-new-purchase direct memory intervention",
@@ -325,7 +365,7 @@
         "sample_hits": []
       },
       "priority": "ACTIVE_3_THEORY_PREREQUISITE",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "126 frozen tensor-version verification",
         "127 evaluator-state identity",
@@ -365,7 +405,7 @@
         "sample_hits": []
       },
       "priority": "RESERVE_COMPRESSION",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "119 frontier and120 AND/OR obligations",
         "130 exact interval propagation",
@@ -406,7 +446,7 @@
         "sample_hits": []
       },
       "priority": "COST_EXTENSION",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "132 conditional computation purchases",
         "135 pre-query cost admission",
@@ -447,7 +487,7 @@
         "sample_hits": []
       },
       "priority": "DERIVED_MODEL_RESERVE",
-      "proposal_weight": 0.07142857142857144,
+      "proposal_weight": 0.06666666666666667,
       "reused": [
         "145 finite-horizon Bellman construction",
         "137 amortized lifetime accounting",
@@ -459,9 +499,13 @@
   },
   "contracts": {
     "all_prior_candidates_retained": true,
+    "archive": "PROVENANCE152 retains all canonical historical IDs and source pointers",
     "cost": "CPU/wall/physical evaluators/memory operations retained separately",
+    "current_generation_separate_from_preserved_prior": true,
+    "empirical_credit": "raw-component identity once per exact semantic context; no stage admission or alias strength credit",
     "identity": "history/state/evaluator/schema/version distinct; stale empirical statistics never exact evidence",
     "new_strength_credit_once_per_semantic_context": true,
+    "proposal_floor": 0.2,
     "stage_admission_is_performance": false
   },
   "evidence_ledger": {
@@ -496,6 +540,14 @@
       "performance_credit": false,
       "priority_score": 0.0,
       "sha256": "ea13af285e66b3ac757caffc9b10c3c64b5e7dc7dab4061b4c4f9e0e6b005d33"
+    },
+    "C05:0662927f6e3434da42219499c4047cea214ac4955475650867105a5c92d09f16": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/IMPLEMENTATION152.json",
+      "candidate": "N152-C05",
+      "kind": "implementation_verified",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "0662927f6e3434da42219499c4047cea214ac4955475650867105a5c92d09f16"
     },
     "R01:7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb": {
       "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R01.md",
@@ -578,7 +630,7 @@
       "sha256": "2f4e6e2dd37721dcb2bcb30e2202068dd1da94c67d225d823c356f0daa3a7b88"
     }
   },
-  "latest_stage": "C04",
+  "latest_stage": "C05",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -1190,7 +1242,7 @@
     "sha256": "feb4cc18d463185620d16be9a0181132a3038f69d43bee5d6b22f7e5acbc4003"
   },
   "purpose": "bounded research proposal allocation; not a probability of strength superiority",
-  "schema": "quartz-mathharness152/v1",
+  "schema": "quartz-mathharness152/v2",
   "stage_history": [
     {
       "candidate": "N152-R01",
@@ -1393,6 +1445,28 @@
         "N152-R08": 0.07142857142857144,
         "N152-R09": 0.07142857142857144,
         "N152-R10": 0.07142857142857144
+      }
+    },
+    {
+      "candidate": "N152-C05",
+      "evidence": "C05:0662927f6e3434da42219499c4047cea214ac4955475650867105a5c92d09f16",
+      "stage": "C05",
+      "weights": {
+        "N152-C01": 0.06666666666666667,
+        "N152-C02": 0.06666666666666667,
+        "N152-C03": 0.06666666666666667,
+        "N152-C04": 0.06666666666666667,
+        "N152-C05": 0.06666666666666667,
+        "N152-R01": 0.06666666666666667,
+        "N152-R02": 0.06666666666666667,
+        "N152-R03": 0.06666666666666667,
+        "N152-R04": 0.06666666666666667,
+        "N152-R05": 0.06666666666666667,
+        "N152-R06": 0.06666666666666667,
+        "N152-R07": 0.06666666666666667,
+        "N152-R08": 0.06666666666666667,
+        "N152-R09": 0.06666666666666667,
+        "N152-R10": 0.06666666666666667
       }
     }
   ]

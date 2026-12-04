@@ -37,10 +37,24 @@ def verify_static():
   assert git("hash-object",p)==git("rev-parse",BASE+":"+p)
 def checkpoint(stage,note,extra=()):
  verify_static()
+ frozen=read(D/"THEORY_FREEZE152.json") if (D/"THEORY_FREEZE152.json").exists() else None
+ anchors=[]
+ if frozen:
+  for a in frozen["anchors"]:
+   body=subprocess.check_output(["git","show",a["commit"]+":"+a["path"]],cwd=ROOT)
+   assert hashlib.sha256(body).hexdigest()==a["sha256"]
+   anchors.append(dict(a))
+ for protected_source in ("src/mcts/state151.rs","src/games/go.rs","src/games/chess.rs"):
+  assert git("hash-object",protected_source)==git("rev-parse",BASE+":"+protected_source)
  hf=D/"MATHHARNESS152.json";hsha=sha(hf)if hf.exists()else None
  stages=D/"STAGES152.jsonl"
  existing=[json.loads(x)for x in stages.read_text().splitlines()]if stages.exists()else[]
  assert stage not in [x["stage"]for x in existing],"stage already journaled"
+ drift=D/"DRIFT152.jsonl"
+ with drift.open("a") as f:
+  f.write(json.dumps({"stage":stage,"anchor_identity_checked":anchors,"old151_source_and_binary_protected":True,
+   "changed_tracked_paths":git("diff","--name-only",BASE).splitlines(),
+   "semantic_scope":"owned topology extension; separate controller, fresh counters, real cost; semantic outcome requires stage evidence"})+"\n")
  git("add","--",str(D.relative_to(ROOT)),*extra);git("diff","--cached","--check")
  with stages.open("a")as f:f.write(json.dumps({"stage":stage,"note":note,"mathharness_sha":hsha,"utc":datetime.datetime.now(datetime.timezone.utc).isoformat()},ensure_ascii=False)+"\n")
  git("add","--",str(stages.relative_to(ROOT)));git("commit","-m",f"research(origin152 {stage}): {note[:82]}")

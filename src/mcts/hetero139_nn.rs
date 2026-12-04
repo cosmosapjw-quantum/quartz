@@ -42,6 +42,9 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
 impl SmallNet {
     pub(super) fn load(p: &Path, n: usize) -> Self {
         let b = std::fs::read(p).unwrap();
+        Self::from_bytes(&b,n)
+    }
+    pub(super) fn from_bytes(b: &[u8], n:usize)->Self{
         assert_eq!(&b[..8], b"QZ139MLP");
         let num = |i: usize| u32::from_le_bytes(b[i..i + 4].try_into().unwrap()) as usize;
         assert_eq!(num(8), D);

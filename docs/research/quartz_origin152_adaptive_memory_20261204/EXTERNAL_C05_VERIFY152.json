@@ -1,0 +1,52 @@
+{
+  "schema": "origin152_external_c05_verify_v1",
+  "utc": "2026-12-04T12:30:36.346271+00:00",
+  "executions": [
+    {
+      "argv": [
+        "./venv/bin/python",
+        "-m",
+        "py_compile",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C05_final_check_0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "./venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py"
+      ],
+      "exit_code": 0,
+      "stdout": "....................                                                     [100%]\n20 passed in 0.08s\n",
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C05_final_check_1.log",
+      "log_sha256": "22d16909bb9cb74a42c226188c6992b148a70f2b1c5b6b545b394e2266eedfcb"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C05_final_check_2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "files": {
+    "external152.py": "9f455b7561cc3150ab63c5f4fc85490a98d1c843c85d4d2fadfdece238ede0e4",
+    "test_external152.py": "3a168d9b5ef5e83844693c5e420b7a468d2fd4f504a82a2f635a6f3169e63a1f",
+    "EXTERNAL_SPEC152.json": "53e97a9a7f7e9f942aaab40390e685218d7b2f3caa0e1e282b51e2dfb4805852"
+  },
+  "new_games": 0,
+  "new_searches": 0,
+  "status": "PASS_SCOPED",
+  "correction": "Pons query timeout reaps its own process, preserves actual exit and raw output; model bindings rehash current bytes"
+}
