@@ -1,0 +1,64 @@
+{
+  "code_file": "theory_checks153.py",
+  "code_sha256": "3e537df8261a955a69a9a0d08d548f23f762881ab7364436f8b6483ebd52f491",
+  "colliding_exact_index": {
+    "candidate_set_and_order_equal_to_full_scan": true,
+    "claim_scope": "Reference index only; no native Quartz index, deletion, concurrency or byte-bound claim.",
+    "distinct_epochs": 3,
+    "exact_comparison_after_hash": true,
+    "history_hash_modulus": 13,
+    "maximum_collision_bucket_size": 69,
+    "negative_queries": 2957,
+    "occupied_coarse_buckets": 39,
+    "queries": 10000,
+    "records": 2000,
+    "status": "PASS_SPECIFICATION_INDEX",
+    "successful_queries": 7043
+  },
+  "kl_robust_bound": {
+    "candidates_per_case": 7,
+    "cases": 10000,
+    "claim_scope": "Floating-point checks of the stated algebraic bound; no calibrated empirical uncertainty is asserted.",
+    "comparison_tolerance": 1e-12,
+    "maximum_probability_normalization_error": 2.220446049250313e-16,
+    "minimum_slack": 0.008829651726503282,
+    "status": "PASS_SEEDED_FINITE_CHECK"
+  },
+  "python_version": "3.12.16",
+  "reproduction_command": "python3 theory_checks153.py --seed 153 --output THEORY_CHECKS153.json",
+  "rng": "Python random.Random (MT19937)",
+  "schema": "origin153_reproducible_theory_finite_checks/v2",
+  "scope": "Specification arithmetic only; not native Quartz implementation or performance validation.",
+  "seed": 153,
+  "ski_rental_grid": {
+    "all_cost_comparisons_exact_integers": true,
+    "cases": 750000,
+    "claim_scope": "Finite grid check; the general bound requires the stated proof assumptions.",
+    "max_ratio": 1.99,
+    "max_ratio_exact": "199/100",
+    "max_ratio_witness": {
+      "acquisition_cost": 100,
+      "fresh_extra_cost": 1,
+      "offline_cost": 100,
+      "online_cost": 199,
+      "purchase_at_request": 100,
+      "requests": 100
+    },
+    "ranges_inclusive": {
+      "acquisition_cost": [
+        1,
+        100
+      ],
+      "fresh_extra_cost": [
+        1,
+        50
+      ],
+      "requests": [
+        1,
+        150
+      ]
+    },
+    "status": "PASS_FINITE_GRID"
+  },
+  "status": "PASS_ALL_FINITE_CHECKS"
+}

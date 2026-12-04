@@ -9,7 +9,7 @@
         "152 bounded ownership",
         "online rent-or-buy"
       ],
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
       "status": "derived_reserve"
     },
     "N153-R02": {
@@ -21,7 +21,7 @@
         "CMM joint memory read/write",
         "152 repeated recall"
       ],
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
       "status": "reserve"
     },
     "N153-R03": {
@@ -30,7 +30,7 @@
       "log_priority": 0.0,
       "name": "TT-equivalence and RNG coupling across all memory comparators",
       "novelty_scope": "new explicit control for demand-journal experiment",
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
       "status": "active_contract"
     },
     "N153-R04": {
@@ -39,7 +39,7 @@
       "log_priority": 0.0,
       "name": "single-event marginal cost attribution for retrieval promotion",
       "novelty_scope": "new measured-cost repair for153",
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
       "status": "active_contract"
     },
     "N153-R05": {
@@ -47,7 +47,15 @@
       "log_priority": 0.0,
       "name": "uncertainty-aware KL mutation gain gate",
       "novelty_scope": "new153allocation bound application; standard entropy optimization",
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
+      "status": "derived_reserve"
+    },
+    "N153-R06": {
+      "id": "N153-R06",
+      "log_priority": 0.0,
+      "name": "residual-corrected omitted-node audit",
+      "novelty_scope": "new control-variate refinement of152HTaudit",
+      "proposal_weight": 0.16666666666666666,
       "status": "derived_reserve"
     }
   },
@@ -96,6 +104,13 @@
       "kind": "derived",
       "performance_credit": false,
       "sha256": "196f288a00826b020004266a8b247cc00d2f3e28dbffdbce514c14f1e9fa839c"
+    },
+    "R06:68e99e464782917766963bffd0af2db95432d099fcd052010541d91b3d129668": {
+      "artifact": "docs/research/quartz_origin153_demand_memory_20261204/R06.md",
+      "candidate": "N153-R06",
+      "kind": "review",
+      "performance_credit": false,
+      "sha256": "68e99e464782917766963bffd0af2db95432d099fcd052010541d91b3d129668"
     }
   },
   "parent": {
@@ -2723,6 +2738,18 @@
         "N153-R03": 0.2,
         "N153-R04": 0.2,
         "N153-R05": 0.2
+      }
+    },
+    {
+      "evidence": "R06:68e99e464782917766963bffd0af2db95432d099fcd052010541d91b3d129668",
+      "stage": "R06",
+      "weights": {
+        "N153-R01": 0.16666666666666666,
+        "N153-R02": 0.16666666666666666,
+        "N153-R03": 0.16666666666666666,
+        "N153-R04": 0.16666666666666666,
+        "N153-R05": 0.16666666666666666,
+        "N153-R06": 0.16666666666666666
       }
     }
   ]
