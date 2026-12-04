@@ -1,0 +1,29 @@
+Raw log SHA256: fd8c62f6f6dfe1f0b756125f3d96548acbe155638da29f55287c223c8162a129; view normalized trailing whitespace only. Raw bytes retained in RUN.
+........................................................................ [ 35%]
+...................................................................s.... [ 71%]
+...........F.............................................                [100%]
+=================================== FAILURES ===================================
+__________ test_generate_training_plots_avoids_single_point_warnings ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-31/test_generate_training_plots_a0')
+
+    def test_generate_training_plots_avoids_single_point_warnings(tmp_path):
+        az = load_training_module()
+        log_path = tmp_path / "train_log.jsonl"
+        log_path.write_text(json.dumps({"iter": 1}) + "\n", encoding="utf-8")
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+>           assert az.generate_training_plots(str(log_path), str(tmp_path)) is True
+E           AssertionError: assert False is True
+E            +  where False = <function generate_training_plots at 0x7fe13a8b94e0>('/tmp/pytest-of-cosmosapjw/pytest-31/test_generate_training_plots_a0/train_log.jsonl', '/tmp/pytest-of-cosmosapjw/pytest-31/test_generate_training_plots_a0')
+E            +    where <function generate_training_plots at 0x7fe13a8b94e0> = <module 'quartz_alphazero_train' from '/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/quartz/alphazero_train.py'>.generate_training_plots
+E            +    and   '/tmp/pytest-of-cosmosapjw/pytest-31/test_generate_training_plots_a0/train_log.jsonl' = str(PosixPath('/tmp/pytest-of-cosmosapjw/pytest-31/test_generate_training_plots_a0/train_log.jsonl'))
+E            +    and   '/tmp/pytest-of-cosmosapjw/pytest-31/test_generate_training_plots_a0' = str(PosixPath('/tmp/pytest-of-cosmosapjw/pytest-31/test_generate_training_plots_a0'))
+
+tests/test_training_pipeline_regressions.py:5668: AssertionError
+----------------------------- Captured stdout call -----------------------------
+  [WARN] Plot generation skipped (matplotlib unavailable: No module named 'matplotlib')
+=========================== short test summary info ============================
+FAILED tests/test_training_pipeline_regressions.py::test_generate_training_plots_avoids_single_point_warnings
+1 failed, 199 passed, 1 skipped in 2.85s

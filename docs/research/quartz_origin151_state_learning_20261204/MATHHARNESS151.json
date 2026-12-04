@@ -9,7 +9,7 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 0.10785228063511913,
+      "proposal_weight": 0.09844747348781013,
       "status": "conjectural"
     },
     "N151-02": {
@@ -17,7 +17,7 @@
       "id": "N151-02",
       "log_priority": 0.1,
       "name": "Stabilizer-correct native policy pooling",
-      "proposal_weight": 0.09561515868977968,
+      "proposal_weight": 0.08726710793666972,
       "status": "literature-supported project application"
     },
     "N151-03": {
@@ -25,7 +25,7 @@
       "id": "N151-03",
       "log_priority": 0.2,
       "name": "History-fiber residual risk",
-      "proposal_weight": 0.1035676743496196,
+      "proposal_weight": 0.0945328712857096,
       "status": "derived with explicit assumptions"
     },
     "N151-04": {
@@ -33,7 +33,7 @@
       "id": "N151-04",
       "log_priority": 0.2,
       "name": "Covariance-constrained teacher pooling",
-      "proposal_weight": 0.1035676743496196,
+      "proposal_weight": 0.0945328712857096,
       "status": "derived with explicit assumptions"
     },
     "N151-05": {
@@ -41,7 +41,7 @@
       "id": "N151-05",
       "log_priority": 0.2,
       "name": "Set-valued referee supervision",
-      "proposal_weight": 0.1035676743496196,
+      "proposal_weight": 0.0945328712857096,
       "status": "derived with explicit assumptions"
     },
     "N151-06": {
@@ -70,7 +70,7 @@
         "sample_hits": []
       },
       "priority": "reserve",
-      "proposal_weight": 0.09949203077845171,
+      "proposal_weight": 0.09080918648585626,
       "reused_components": "127 transposition-alias witness;126 exact NN input identity",
       "stage": "R06",
       "title": "Witnessed history-conflict contrastive learning"
@@ -104,7 +104,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.09949203077845171,
+      "proposal_weight": 0.09080918648585626,
       "reused_components": "132 typed rule symmetry and occupancy-defect references;interim augmentation leakage",
       "stage": "R07",
       "title": "Measured symmetry-defect admission"
@@ -140,7 +140,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.09561515868977968,
+      "proposal_weight": 0.08726710793666972,
       "reused_components": "149 exact prior regret;150 direct decision fit;OpenSpiel opening opportunity analysis",
       "stage": "R08",
       "title": "Opportunity-adjusted error curriculum"
@@ -171,7 +171,7 @@
         "sample_hits": []
       },
       "priority": "reserve",
-      "proposal_weight": 0.09561515868977968,
+      "proposal_weight": 0.08726710793666972,
       "reused_components": "121 empirical proof success/cost;150 proof-vs-ordinary purchases;external Go disagreement",
       "stage": "R09",
       "title": "Priced terminal-adjudication computation"
@@ -204,10 +204,41 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.09561515868977968,
+      "proposal_weight": 0.08726710793666972,
       "reused_components": "150 independent Gibbs tilt;139 safe mass transfer;132 orbit transport",
       "stage": "R10",
       "title": "Joint orbit-consistent KL teacher projection"
+    },
+    "N151-11": {
+      "construction": "Attach separate rule-state, evaluator-input, and teacher-generation identities to every root and auxiliary label. Permit reuse/pooling only in the specific identity class required by the operation.",
+      "equation": "K=(K_rule,K_eval,K_teacher); reuse_rule iff K_rule equal, reuse_NN iff K_eval and model equal, pool_target iff K_teacher-compatible.",
+      "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+      "first_stage": "C01",
+      "id": "N151-11",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "limitations": "Hashes are identifiers plus exact byte/source checks, not semantic proofs. This is a new data contract application, not a new hashing algorithm.",
+      "log_priority": 0.1,
+      "new_delta": "Teacher-generation policy/budget/seed/adjudication identity is explicit, preventing a correct state replay from silently changing the supervised estimand.",
+      "novelty_regex": "teacher.*identity.*schema|schema.*teacher.*identity|teacher.*quotient",
+      "novelty_search": {
+        "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+        "exit_code": 1,
+        "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+        "matching_line_count_cap2_per_file": 0,
+        "paths": [
+          "docs/research",
+          "scripts/research",
+          "src"
+        ],
+        "regex": "teacher.*identity.*schema|schema.*teacher.*identity|teacher.*quotient",
+        "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sample_hits": []
+      },
+      "priority": "primary",
+      "proposal_weight": 0.08726710793666972,
+      "reused_components": "127 rule/evaluator typed identity;144 actual native expansion records;150 LE receipts",
+      "stage": "C01",
+      "title": "Three-identity target schema"
     }
   },
   "context_decisions": {
@@ -225,6 +256,14 @@
     }
   },
   "evidence_ledger": {
+    "C01:implementation-contract": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/C01.md",
+      "candidate": "N151-11",
+      "kind": "implementation_verified",
+      "performance_credit": false,
+      "priority_score": 0.1,
+      "sha256": "19791cf95ce319e78726ec9bde0084b62adf195b2983b9597bf21c19a1b91240"
+    },
     "R01:scope": {
       "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R01.md",
       "candidate": "JOC151",
@@ -306,7 +345,7 @@
       "sha256": "04178695d65471cac271719320aa3efe0c1b070aa2276beed83626a893ee5a73"
     }
   },
-  "latest_stage": "R10",
+  "latest_stage": "C01",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -480,6 +519,24 @@
         "N151-08": 0.09561515868977968,
         "N151-09": 0.09561515868977968,
         "N151-10": 0.09561515868977968
+      }
+    },
+    {
+      "candidate": "N151-11",
+      "evidence": "C01:implementation-contract",
+      "stage": "C01",
+      "weights": {
+        "JOC151": 0.09844747348781013,
+        "N151-02": 0.08726710793666972,
+        "N151-03": 0.0945328712857096,
+        "N151-04": 0.0945328712857096,
+        "N151-05": 0.0945328712857096,
+        "N151-06": 0.09080918648585626,
+        "N151-07": 0.09080918648585626,
+        "N151-08": 0.08726710793666972,
+        "N151-09": 0.08726710793666972,
+        "N151-10": 0.08726710793666972,
+        "N151-11": 0.08726710793666972
       }
     }
   ]
