@@ -1,0 +1,80 @@
+{
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/mcts_demo153",
+  "build_target": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/target",
+  "execution": "explicitstageCLIs; resumefrozenidentity; noautorunonimport",
+  "nodes": [
+    {
+      "files": [
+        "src/mcts/memory153.rs",
+        "src/mcts/memory152.rs",
+        "src/mcts/state152.rs"
+      ],
+      "id": "native",
+      "owner": "native153",
+      "requires": [
+        "THEORY_FREEZE153",
+        "BASELINE153"
+      ]
+    },
+    {
+      "files": [
+        "docs/research/quartz_origin153_demand_memory_20261204/research153.py",
+        "docs/research/quartz_origin153_demand_memory_20261204/external153.py"
+      ],
+      "id": "driver",
+      "owner": "root",
+      "requires": [
+        "EXECUTION_CONTRACT153"
+      ]
+    },
+    {
+      "gate": "C06 before scientificdata",
+      "id": "focused_tests",
+      "requires": [
+        "native",
+        "driver"
+      ]
+    },
+    {
+      "id": "teachers_fit",
+      "outputs": [
+        "newteachers",
+        "184fitreceipts",
+        "23trainedepochfixtures"
+      ],
+      "requires": [
+        "focused_tests"
+      ]
+    },
+    {
+      "id": "cost_games_external",
+      "outputs": [
+        "1104costcells",
+        "276nativegames",
+        "all8externalroutes"
+      ],
+      "requires": [
+        "teachers_fit"
+      ]
+    },
+    {
+      "id": "analysis_weights",
+      "outputs": [
+        "RESULTS153",
+        "contextlockedcredit"
+      ],
+      "requires": [
+        "cost_games_external"
+      ]
+    },
+    {
+      "gate": "C09,C10",
+      "id": "independent_review_restore",
+      "requires": [
+        "analysis_weights"
+      ]
+    }
+  ],
+  "parallelism": "nativeworker/rootdriverdisjointfiles; experimentslowworkerswithperprocessaccounting",
+  "source_locks": "freezeparentprotocolhelpersandbinary; recordnewexactsourceSHA"
+}
