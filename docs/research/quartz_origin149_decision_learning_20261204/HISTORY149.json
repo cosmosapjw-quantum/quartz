@@ -1,0 +1,4587 @@
+{
+  "folds": {
+    "chess": {
+      "accepted_skipped": 0,
+      "always_trial_brier": 0.7894736842105263,
+      "brier": 0.7130837896450266,
+      "gain_retained": 0.03596210479736328,
+      "gain_total": 0.03596210479736328,
+      "in_support": 59,
+      "n": 95,
+      "positive": 20,
+      "rejected_skipped": 0,
+      "skip": 0
+    },
+    "go": {
+      "accepted_skipped": 36,
+      "always_trial_brier": 0.11274509803921569,
+      "brier": 0.3078812001856553,
+      "gain_retained": 0.004206657409667969,
+      "gain_total": 0.005852460861206055,
+      "in_support": 45,
+      "n": 204,
+      "positive": 181,
+      "rejected_skipped": 0,
+      "skip": 36
+    },
+    "gomoku": {
+      "accepted_skipped": 0,
+      "always_trial_brier": 0.09032258064516129,
+      "brier": 0.08818290735927034,
+      "gain_retained": 1.6956024169921875,
+      "gain_total": 1.6956024169921875,
+      "in_support": 63,
+      "n": 155,
+      "positive": 141,
+      "rejected_skipped": 0,
+      "skip": 0
+    },
+    "gravity_connect4": {
+      "accepted_skipped": 0,
+      "always_trial_brier": 0,
+      "brier": 0.08168803338076218,
+      "gain_retained": 0.1842365264892578,
+      "gain_total": 0.1842365264892578,
+      "in_support": 92,
+      "n": 92,
+      "positive": 92,
+      "rejected_skipped": 0,
+      "skip": 0
+    },
+    "hex5": {
+      "accepted_skipped": 0,
+      "always_trial_brier": 0,
+      "brier": 0.00500320366292333,
+      "gain_retained": 0.0008168220520019531,
+      "gain_total": 0.0008168220520019531,
+      "in_support": 2,
+      "n": 2,
+      "positive": 2,
+      "rejected_skipped": 0,
+      "skip": 0
+    },
+    "tictactoe": {
+      "accepted_skipped": 0,
+      "always_trial_brier": 0,
+      "brier": 0.004124543904166287,
+      "gain_retained": 0.03595626354217529,
+      "gain_total": 0.03595626354217529,
+      "in_support": 0,
+      "n": 7,
+      "positive": 7,
+      "rejected_skipped": 0,
+      "skip": 0
+    }
+  },
+  "model": {
+    "max": [
+      1.0,
+      -1.154898606379255,
+      -1.6119756070863038,
+      -0.47037481545231563,
+      -0.9497316752974955,
+      1.3640743494033813,
+      6.030448913574219,
+      -1.154898606379255,
+      1.0,
+      0.46875
+    ],
+    "mean": [
+      0.5497888392745718,
+      -2.9752754244026987,
+      -3.222833839896534,
+      -2.5811434394975086,
+      -3.029655578694915,
+      0.6620966086684315,
+      3.7772499773953414,
+      -3.6765251980445335,
+      0.9522522522522523,
+      0.1261473968692191
+    ],
+    "min": [
+      0.0011781276795435171,
+      -5.211865364624002,
+      -7.04297973285112,
+      -7.225860854654696,
+      -4.746153400341705,
+      0.01010868325829506,
+      1.6898707151412964,
+      -7.612555353380853,
+      0.5,
+      0.010416666977107525
+    ],
+    "n": 555,
+    "objective": 0.38432011549833356,
+    "positive": 443,
+    "scale": [
+      0.43219059734784493,
+      0.8539692651457814,
+      1.0386978753313276,
+      1.247952958143074,
+      0.7942368225610106,
+      0.3724764992357059,
+      1.0790723746792927,
+      1.4866051048541713,
+      0.14694906076219488,
+      0.11628527489772876
+    ],
+    "weights": [
+      1.5644036808489443,
+      -0.11927908692418866,
+      -0.03953234912656667,
+      -0.02565668390214963,
+      0.03366611592935147,
+      0.710737517891626,
+      -0.4082480100077882,
+      0.02328619641126171,
+      -0.24262115209498827,
+      -0.06885696472867474,
+      0.4420499457843867
+    ]
+  },
+  "predictions": [
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.8986021430036806,
+      "seed": 1487,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.916109797657683,
+      "seed": 1487,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9266223721453258,
+      "seed": 1487,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9316557172332848,
+      "seed": 1487,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9305599047330215,
+      "seed": 1487,
+      "step": 4,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9345869205476055,
+      "seed": 1487,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9369228894023476,
+      "seed": 1487,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9401649543462633,
+      "seed": 1487,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9407043037777758,
+      "seed": 1487,
+      "step": 8,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9419962006816957,
+      "seed": 1487,
+      "step": 9,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.942601196807855,
+      "seed": 1487,
+      "step": 10,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9433771758105428,
+      "seed": 1487,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9451786938260422,
+      "seed": 1487,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9455981793972156,
+      "seed": 1487,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9464403887679104,
+      "seed": 1487,
+      "step": 14,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9465204005878964,
+      "seed": 1487,
+      "step": 15,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9469500490056556,
+      "seed": 1487,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9472482585413456,
+      "seed": 1487,
+      "step": 17,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9475971118530189,
+      "seed": 1487,
+      "step": 18,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9480734261416494,
+      "seed": 1487,
+      "step": 19,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9484933202538055,
+      "seed": 1487,
+      "step": 20,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9489634179150334,
+      "seed": 1487,
+      "step": 21,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9493391453664927,
+      "seed": 1487,
+      "step": 22,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9496256494346063,
+      "seed": 1487,
+      "step": 23,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9499438210963257,
+      "seed": 1487,
+      "step": 24,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9502674536404776,
+      "seed": 1487,
+      "step": 25,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9505063406194356,
+      "seed": 1487,
+      "step": 26,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9507596262203775,
+      "seed": 1487,
+      "step": 27,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9506911752411673,
+      "seed": 1487,
+      "step": 28,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9504209145074299,
+      "seed": 1487,
+      "step": 29,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9507354762962457,
+      "seed": 1487,
+      "step": 30,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.951175269549785,
+      "seed": 1487,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9514267208087284,
+      "seed": 1487,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9520115666195378,
+      "seed": 1487,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9523543491017177,
+      "seed": 1487,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9526945008744953,
+      "seed": 1487,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9528523633966323,
+      "seed": 1487,
+      "step": 36,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9532282393499859,
+      "seed": 1487,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9533925060069078,
+      "seed": 1487,
+      "step": 38,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9534937231719415,
+      "seed": 1487,
+      "step": 39,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9537180315776186,
+      "seed": 1487,
+      "step": 40,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9541606046603374,
+      "seed": 1487,
+      "step": 41,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9544956006058571,
+      "seed": 1487,
+      "step": 42,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9550382193288376,
+      "seed": 1487,
+      "step": 43,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9549009169760587,
+      "seed": 1487,
+      "step": 44,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9547826187346146,
+      "seed": 1487,
+      "step": 45,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9546917648821226,
+      "seed": 1487,
+      "step": 46,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9545407811131309,
+      "seed": 1487,
+      "step": 47,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9267556350545981,
+      "seed": 1488,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9162607954301212,
+      "seed": 1488,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9196210147150933,
+      "seed": 1488,
+      "step": 4,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9247155854818842,
+      "seed": 1488,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9306472806169306,
+      "seed": 1488,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9321924150274327,
+      "seed": 1488,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9342429248066699,
+      "seed": 1488,
+      "step": 8,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9335177871144161,
+      "seed": 1488,
+      "step": 9,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9350086066868092,
+      "seed": 1488,
+      "step": 10,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9366603219647968,
+      "seed": 1488,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9375985286269304,
+      "seed": 1488,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9392347487898787,
+      "seed": 1488,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9401576669660149,
+      "seed": 1488,
+      "step": 14,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "chess",
+      "prob": 0.9415239345309621,
+      "seed": 1488,
+      "step": 15,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9425184368357937,
+      "seed": 1488,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9446017281269643,
+      "seed": 1488,
+      "step": 17,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9457356894188316,
+      "seed": 1488,
+      "step": 18,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9467132360715645,
+      "seed": 1488,
+      "step": 19,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9475847095220858,
+      "seed": 1488,
+      "step": 20,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9483703951494695,
+      "seed": 1488,
+      "step": 21,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9489860959836617,
+      "seed": 1488,
+      "step": 22,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9491568948860369,
+      "seed": 1488,
+      "step": 23,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9495466087507507,
+      "seed": 1488,
+      "step": 24,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9502048927323212,
+      "seed": 1488,
+      "step": 25,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9501797185477823,
+      "seed": 1488,
+      "step": 26,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9500882140530349,
+      "seed": 1488,
+      "step": 27,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9501687433234208,
+      "seed": 1488,
+      "step": 28,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9504147446608948,
+      "seed": 1488,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9505785427532647,
+      "seed": 1488,
+      "step": 30,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.950541801964292,
+      "seed": 1488,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9510091066546332,
+      "seed": 1488,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9512496301227604,
+      "seed": 1488,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9514831417275254,
+      "seed": 1488,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9517864558626095,
+      "seed": 1488,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9520128481138852,
+      "seed": 1488,
+      "step": 36,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9522137995040308,
+      "seed": 1488,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.952394348113303,
+      "seed": 1488,
+      "step": 38,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9526283319287442,
+      "seed": 1488,
+      "step": 39,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.952751327410552,
+      "seed": 1488,
+      "step": 40,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.95301193199438,
+      "seed": 1488,
+      "step": 41,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9532470701647071,
+      "seed": 1488,
+      "step": 42,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9535059100355348,
+      "seed": 1488,
+      "step": 43,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9535907225021228,
+      "seed": 1488,
+      "step": 44,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9537451838098362,
+      "seed": 1488,
+      "step": 45,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9539087818245252,
+      "seed": 1488,
+      "step": 46,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "chess",
+      "prob": 0.9541216057983521,
+      "seed": 1488,
+      "step": 47,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "chess960",
+      "prob": 0.9050361111446794,
+      "seed": 1488,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "go13_cn",
+      "prob": 0.42719923496269097,
+      "seed": 1487,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4461303771606494,
+      "seed": 1487,
+      "step": 1,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4617271861452593,
+      "seed": 1487,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.40930953870054787,
+      "seed": 1487,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.39236897049333413,
+      "seed": 1487,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.3869757793624206,
+      "seed": 1487,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.3836822683401508,
+      "seed": 1487,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.3812403596106595,
+      "seed": 1487,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.3807922783461914,
+      "seed": 1487,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.38086138467006947,
+      "seed": 1487,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.37803334428971785,
+      "seed": 1487,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.3785358514402135,
+      "seed": 1487,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.38225600539338495,
+      "seed": 1487,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.3889565800847857,
+      "seed": 1487,
+      "step": 14,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.39284106086601894,
+      "seed": 1487,
+      "step": 15,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.39877410373826333,
+      "seed": 1487,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.40581997426842076,
+      "seed": 1487,
+      "step": 17,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4105212016679221,
+      "seed": 1487,
+      "step": 18,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4139439453061276,
+      "seed": 1487,
+      "step": 19,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.41795436011209236,
+      "seed": 1487,
+      "step": 20,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4218130282280764,
+      "seed": 1487,
+      "step": 21,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.42614623764662324,
+      "seed": 1487,
+      "step": 22,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4285500953579263,
+      "seed": 1487,
+      "step": 23,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.43051778128979856,
+      "seed": 1487,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4292853975066099,
+      "seed": 1487,
+      "step": 25,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4269848009362471,
+      "seed": 1487,
+      "step": 26,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.41999582112016126,
+      "seed": 1487,
+      "step": 27,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4301311593810559,
+      "seed": 1487,
+      "step": 28,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4328862240646414,
+      "seed": 1487,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.44308941924880124,
+      "seed": 1487,
+      "step": 30,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.44392252620417494,
+      "seed": 1487,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_cn",
+      "prob": 0.4541461558199153,
+      "seed": 1487,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.447590504899724,
+      "seed": 1487,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.456083144054671,
+      "seed": 1487,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.47164402566936275,
+      "seed": 1487,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_cn",
+      "prob": 0.4762369946179628,
+      "seed": 1487,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4693303996636271,
+      "seed": 1487,
+      "step": 39,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.48241291935985386,
+      "seed": 1487,
+      "step": 47,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "go13_cn",
+      "prob": 0.5623689266392501,
+      "seed": 1488,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4616054792000001,
+      "seed": 1488,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_cn",
+      "prob": 0.4516342052498822,
+      "seed": 1488,
+      "step": 3,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_jp",
+      "prob": 0.42719923496269097,
+      "seed": 1487,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4461303771606494,
+      "seed": 1487,
+      "step": 1,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4617271861452593,
+      "seed": 1487,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.40930953870054787,
+      "seed": 1487,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.39236897049333413,
+      "seed": 1487,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.3869757793624206,
+      "seed": 1487,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.3836822683401508,
+      "seed": 1487,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.3812403596106595,
+      "seed": 1487,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.3807922783461914,
+      "seed": 1487,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.38086138467006947,
+      "seed": 1487,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.37803334428971785,
+      "seed": 1487,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.3785358514402135,
+      "seed": 1487,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.38225600539338495,
+      "seed": 1487,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.3889565800847857,
+      "seed": 1487,
+      "step": 14,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.39284106086601894,
+      "seed": 1487,
+      "step": 15,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.39877410373826333,
+      "seed": 1487,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.40581997426842076,
+      "seed": 1487,
+      "step": 17,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4105212016679221,
+      "seed": 1487,
+      "step": 18,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4139439453061276,
+      "seed": 1487,
+      "step": 19,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.41795436011209236,
+      "seed": 1487,
+      "step": 20,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4218130282280764,
+      "seed": 1487,
+      "step": 21,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.42614623764662324,
+      "seed": 1487,
+      "step": 22,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4285500953579263,
+      "seed": 1487,
+      "step": 23,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.43051778128979856,
+      "seed": 1487,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4292853975066099,
+      "seed": 1487,
+      "step": 25,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4269848009362471,
+      "seed": 1487,
+      "step": 26,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.41999582112016126,
+      "seed": 1487,
+      "step": 27,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4301311593810559,
+      "seed": 1487,
+      "step": 28,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4328862240646414,
+      "seed": 1487,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.44308941924880124,
+      "seed": 1487,
+      "step": 30,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.44392252620417494,
+      "seed": 1487,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_jp",
+      "prob": 0.4541461558199153,
+      "seed": 1487,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.447590504899724,
+      "seed": 1487,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.456083144054671,
+      "seed": 1487,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.47164402566936275,
+      "seed": 1487,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_jp",
+      "prob": 0.4762369946179628,
+      "seed": 1487,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4693303996636271,
+      "seed": 1487,
+      "step": 39,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.48241291935985386,
+      "seed": 1487,
+      "step": 47,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "go13_jp",
+      "prob": 0.5623689266392501,
+      "seed": 1488,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4616054792000001,
+      "seed": 1488,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_jp",
+      "prob": 0.4516342052498822,
+      "seed": 1488,
+      "step": 3,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_kr",
+      "prob": 0.42719923496269097,
+      "seed": 1487,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4461303771606494,
+      "seed": 1487,
+      "step": 1,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4617271861452593,
+      "seed": 1487,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.40930953870054787,
+      "seed": 1487,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.39236897049333413,
+      "seed": 1487,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.3869757793624206,
+      "seed": 1487,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.3836822683401508,
+      "seed": 1487,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.3812403596106595,
+      "seed": 1487,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.3807922783461914,
+      "seed": 1487,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.38086138467006947,
+      "seed": 1487,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.37803334428971785,
+      "seed": 1487,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.3785358514402135,
+      "seed": 1487,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.38225600539338495,
+      "seed": 1487,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.3889565800847857,
+      "seed": 1487,
+      "step": 14,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.39284106086601894,
+      "seed": 1487,
+      "step": 15,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.39877410373826333,
+      "seed": 1487,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.40581997426842076,
+      "seed": 1487,
+      "step": 17,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4105212016679221,
+      "seed": 1487,
+      "step": 18,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4139439453061276,
+      "seed": 1487,
+      "step": 19,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.41795436011209236,
+      "seed": 1487,
+      "step": 20,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4218130282280764,
+      "seed": 1487,
+      "step": 21,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.42614623764662324,
+      "seed": 1487,
+      "step": 22,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4285500953579263,
+      "seed": 1487,
+      "step": 23,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.43051778128979856,
+      "seed": 1487,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4292853975066099,
+      "seed": 1487,
+      "step": 25,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4269848009362471,
+      "seed": 1487,
+      "step": 26,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.41999582112016126,
+      "seed": 1487,
+      "step": 27,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4301311593810559,
+      "seed": 1487,
+      "step": 28,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4328862240646414,
+      "seed": 1487,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.44308941924880124,
+      "seed": 1487,
+      "step": 30,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.44392252620417494,
+      "seed": 1487,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_kr",
+      "prob": 0.4541461558199153,
+      "seed": 1487,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.447590504899724,
+      "seed": 1487,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.456083144054671,
+      "seed": 1487,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.47164402566936275,
+      "seed": 1487,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go13_kr",
+      "prob": 0.4762369946179628,
+      "seed": 1487,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4693303996636271,
+      "seed": 1487,
+      "step": 39,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.48241291935985386,
+      "seed": 1487,
+      "step": 47,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "go13_kr",
+      "prob": 0.5623689266392501,
+      "seed": 1488,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4616054792000001,
+      "seed": 1488,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go13_kr",
+      "prob": 0.4516342052498822,
+      "seed": 1488,
+      "step": 3,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go5_cn",
+      "prob": 0.6134005198705875,
+      "seed": 1487,
+      "step": 45,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5861853100960754,
+      "seed": 1487,
+      "step": 46,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5900748109514771,
+      "seed": 1487,
+      "step": 47,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go5_cn",
+      "prob": 0.6594250764648465,
+      "seed": 1488,
+      "step": 3,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.6309257080489789,
+      "seed": 1488,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.6178105334850068,
+      "seed": 1488,
+      "step": 5,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.6058999916605671,
+      "seed": 1488,
+      "step": 6,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5967378635338362,
+      "seed": 1488,
+      "step": 7,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5891944277848399,
+      "seed": 1488,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5828992919998773,
+      "seed": 1488,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5780078569924819,
+      "seed": 1488,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.574645857513577,
+      "seed": 1488,
+      "step": 11,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5704074025546243,
+      "seed": 1488,
+      "step": 12,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5672842450821091,
+      "seed": 1488,
+      "step": 13,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5637174897590015,
+      "seed": 1488,
+      "step": 14,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5606435207187527,
+      "seed": 1488,
+      "step": 15,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5576372997886484,
+      "seed": 1488,
+      "step": 16,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5551810866276835,
+      "seed": 1488,
+      "step": 17,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5547820635052393,
+      "seed": 1488,
+      "step": 18,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5531874876247208,
+      "seed": 1488,
+      "step": 19,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5500556630345902,
+      "seed": 1488,
+      "step": 20,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5499138209831448,
+      "seed": 1488,
+      "step": 21,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5462882513066489,
+      "seed": 1488,
+      "step": 22,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5438341094919878,
+      "seed": 1488,
+      "step": 23,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.540134423371859,
+      "seed": 1488,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5393507635014274,
+      "seed": 1488,
+      "step": 25,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5374474046957398,
+      "seed": 1488,
+      "step": 26,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5355705424055593,
+      "seed": 1488,
+      "step": 27,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.533786636123387,
+      "seed": 1488,
+      "step": 28,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5314664980190985,
+      "seed": 1488,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5266822773454758,
+      "seed": 1488,
+      "step": 30,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5249248150957274,
+      "seed": 1488,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.523731274261656,
+      "seed": 1488,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5205364707147908,
+      "seed": 1488,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5196539466768985,
+      "seed": 1488,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5172832940085532,
+      "seed": 1488,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5147637956018022,
+      "seed": 1488,
+      "step": 36,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5116391775312981,
+      "seed": 1488,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5108476951732739,
+      "seed": 1488,
+      "step": 38,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5091920554989074,
+      "seed": 1488,
+      "step": 39,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5107016606013607,
+      "seed": 1488,
+      "step": 40,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5071239475336774,
+      "seed": 1488,
+      "step": 41,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5060379777693467,
+      "seed": 1488,
+      "step": 42,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5037525277535658,
+      "seed": 1488,
+      "step": 43,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.5010222147011648,
+      "seed": 1488,
+      "step": 44,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.4986197765194152,
+      "seed": 1488,
+      "step": 45,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.4959764500466918,
+      "seed": 1488,
+      "step": 46,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go5_cn",
+      "prob": 0.4945026610150345,
+      "seed": 1488,
+      "step": 47,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go9_cn",
+      "prob": 0.6793620326411423,
+      "seed": 1487,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.45580683819708295,
+      "seed": 1487,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.4405908069908844,
+      "seed": 1487,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go9_cn",
+      "prob": 0.4305772618198166,
+      "seed": 1487,
+      "step": 5,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.378250952864837,
+      "seed": 1487,
+      "step": 6,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.3660545994649515,
+      "seed": 1487,
+      "step": 7,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.36246999616673786,
+      "seed": 1487,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.3596123855475815,
+      "seed": 1487,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.35297902320278385,
+      "seed": 1487,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_cn",
+      "prob": 0.32634638958998563,
+      "seed": 1487,
+      "step": 12,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go9_cn",
+      "prob": 0.5892881587988832,
+      "seed": 1488,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "go9_jp",
+      "prob": 0.6793620326411423,
+      "seed": 1487,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.45580683819708295,
+      "seed": 1487,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.4405908069908844,
+      "seed": 1487,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go9_jp",
+      "prob": 0.4305772618198166,
+      "seed": 1487,
+      "step": 5,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.378250952864837,
+      "seed": 1487,
+      "step": 6,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.3660545994649515,
+      "seed": 1487,
+      "step": 7,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.36246999616673786,
+      "seed": 1487,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.3596123855475815,
+      "seed": 1487,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.35297902320278385,
+      "seed": 1487,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_jp",
+      "prob": 0.32634638958998563,
+      "seed": 1487,
+      "step": 12,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go9_jp",
+      "prob": 0.5892881587988832,
+      "seed": 1488,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "go9_kr",
+      "prob": 0.6793620326411423,
+      "seed": 1487,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.45580683819708295,
+      "seed": 1487,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.4405908069908844,
+      "seed": 1487,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go9_kr",
+      "prob": 0.4305772618198166,
+      "seed": 1487,
+      "step": 5,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.378250952864837,
+      "seed": 1487,
+      "step": 6,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.3660545994649515,
+      "seed": 1487,
+      "step": 7,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.36246999616673786,
+      "seed": 1487,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.3596123855475815,
+      "seed": 1487,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.35297902320278385,
+      "seed": 1487,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "go9_kr",
+      "prob": 0.32634638958998563,
+      "seed": 1487,
+      "step": 12,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "go9_kr",
+      "prob": 0.5892881587988832,
+      "seed": 1488,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9053826818938002,
+      "seed": 1487,
+      "step": 1,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9406041581112975,
+      "seed": 1487,
+      "step": 23,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9232434097253422,
+      "seed": 1487,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.911247273426517,
+      "seed": 1487,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9144796726379075,
+      "seed": 1487,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9239056399534323,
+      "seed": 1487,
+      "step": 39,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9369178085062579,
+      "seed": 1487,
+      "step": 41,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9329161933134752,
+      "seed": 1487,
+      "step": 43,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9178035426690407,
+      "seed": 1487,
+      "step": 45,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9184882656188873,
+      "seed": 1487,
+      "step": 47,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.7948751899831786,
+      "seed": 1488,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9344995792869448,
+      "seed": 1488,
+      "step": 2,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9276077392548766,
+      "seed": 1488,
+      "step": 4,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9245988821405351,
+      "seed": 1488,
+      "step": 6,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9229360173089532,
+      "seed": 1488,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9130092666053403,
+      "seed": 1488,
+      "step": 10,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9012383679179936,
+      "seed": 1488,
+      "step": 12,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.91043754916844,
+      "seed": 1488,
+      "step": 14,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9233934182426897,
+      "seed": 1488,
+      "step": 16,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9265507868685978,
+      "seed": 1488,
+      "step": 18,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9222593303225769,
+      "seed": 1488,
+      "step": 20,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9094547270469356,
+      "seed": 1488,
+      "step": 22,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9111047799591263,
+      "seed": 1488,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9278609591677786,
+      "seed": 1488,
+      "step": 26,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9256150088829613,
+      "seed": 1488,
+      "step": 28,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9364815504144496,
+      "seed": 1488,
+      "step": 30,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9330266746469542,
+      "seed": 1488,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9294386589206883,
+      "seed": 1488,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9308854815146415,
+      "seed": 1488,
+      "step": 36,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9298528860278817,
+      "seed": 1488,
+      "step": 38,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9290826076379163,
+      "seed": 1488,
+      "step": 40,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9302744210526183,
+      "seed": 1488,
+      "step": 42,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.9290814952274368,
+      "seed": 1488,
+      "step": 44,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_free",
+      "prob": 0.935084925809625,
+      "seed": 1488,
+      "step": 46,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_omok",
+      "prob": 0.8948494862475178,
+      "seed": 1487,
+      "step": 36,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_omok",
+      "prob": 0.7947534608767011,
+      "seed": 1488,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_omok",
+      "prob": 0.9228781744971918,
+      "seed": 1488,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.8676769716478006,
+      "seed": 1487,
+      "step": 1,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.8996506548469626,
+      "seed": 1487,
+      "step": 36,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9400177976638493,
+      "seed": 1487,
+      "step": 38,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9502907300907996,
+      "seed": 1487,
+      "step": 40,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9470182054824257,
+      "seed": 1487,
+      "step": 42,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9562386110523552,
+      "seed": 1487,
+      "step": 44,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9360468261481714,
+      "seed": 1487,
+      "step": 46,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.7777678991121223,
+      "seed": 1488,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9633429530322226,
+      "seed": 1488,
+      "step": 12,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9419570985617332,
+      "seed": 1488,
+      "step": 14,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9386021324407686,
+      "seed": 1488,
+      "step": 22,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.944073481355789,
+      "seed": 1488,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9537699708756849,
+      "seed": 1488,
+      "step": 26,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9581025846482305,
+      "seed": 1488,
+      "step": 28,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9486763131435693,
+      "seed": 1488,
+      "step": 30,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku15_renju",
+      "prob": 0.9476451704264275,
+      "seed": 1488,
+      "step": 32,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku7",
+      "prob": 0.8157250001792004,
+      "seed": 1487,
+      "step": 25,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku7",
+      "prob": 0.8150802418581488,
+      "seed": 1487,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.9379831131524896,
+      "seed": 1487,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8716989070815815,
+      "seed": 1487,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8589959976143888,
+      "seed": 1487,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8545549743622564,
+      "seed": 1487,
+      "step": 4,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8498524274509257,
+      "seed": 1487,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8488385055392554,
+      "seed": 1487,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8482665331721664,
+      "seed": 1487,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8483654532514776,
+      "seed": 1487,
+      "step": 8,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8528811637899243,
+      "seed": 1487,
+      "step": 9,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.851947594775969,
+      "seed": 1487,
+      "step": 10,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8564524326614954,
+      "seed": 1487,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8592630531160189,
+      "seed": 1487,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8592459301525749,
+      "seed": 1487,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8579602173854461,
+      "seed": 1487,
+      "step": 14,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8573746704123623,
+      "seed": 1487,
+      "step": 15,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8583481148803674,
+      "seed": 1487,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8606386099015323,
+      "seed": 1487,
+      "step": 17,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8639138941307256,
+      "seed": 1487,
+      "step": 18,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8576141642729943,
+      "seed": 1487,
+      "step": 19,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8718830778747678,
+      "seed": 1487,
+      "step": 20,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8593858559018752,
+      "seed": 1487,
+      "step": 21,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8789878093188588,
+      "seed": 1487,
+      "step": 22,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8543897211847378,
+      "seed": 1487,
+      "step": 23,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.897569381862008,
+      "seed": 1487,
+      "step": 24,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.848006933186721,
+      "seed": 1487,
+      "step": 25,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.915691264505946,
+      "seed": 1487,
+      "step": 26,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8453437127374128,
+      "seed": 1487,
+      "step": 27,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.9046219874485821,
+      "seed": 1487,
+      "step": 28,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8383454338840193,
+      "seed": 1487,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8988043628704765,
+      "seed": 1487,
+      "step": 30,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.842801157447566,
+      "seed": 1487,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8744333115715434,
+      "seed": 1487,
+      "step": 32,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8233625941482221,
+      "seed": 1487,
+      "step": 33,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.9073915232322001,
+      "seed": 1487,
+      "step": 34,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8199973703706224,
+      "seed": 1487,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8962504854011878,
+      "seed": 1487,
+      "step": 36,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8315430410321148,
+      "seed": 1487,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8823514876065626,
+      "seed": 1487,
+      "step": 38,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8356616244308755,
+      "seed": 1487,
+      "step": 39,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8543440173774036,
+      "seed": 1487,
+      "step": 40,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8280164090640747,
+      "seed": 1487,
+      "step": 41,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8746455229719521,
+      "seed": 1487,
+      "step": 42,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8314091105596242,
+      "seed": 1487,
+      "step": 43,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8478121566256995,
+      "seed": 1487,
+      "step": 44,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8152977985658955,
+      "seed": 1487,
+      "step": 45,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8743087218335381,
+      "seed": 1487,
+      "step": 46,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8247294043552528,
+      "seed": 1487,
+      "step": 47,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8048172678930684,
+      "seed": 1488,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8535102798418553,
+      "seed": 1488,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8318593740497431,
+      "seed": 1488,
+      "step": 3,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8439125385131795,
+      "seed": 1488,
+      "step": 4,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.827716526134697,
+      "seed": 1488,
+      "step": 5,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8335111053439426,
+      "seed": 1488,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8279968095221644,
+      "seed": 1488,
+      "step": 7,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8385113416149234,
+      "seed": 1488,
+      "step": 8,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8331375143460472,
+      "seed": 1488,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8452255002833015,
+      "seed": 1488,
+      "step": 10,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8364556333171631,
+      "seed": 1488,
+      "step": 11,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8522196242636427,
+      "seed": 1488,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8366538825743824,
+      "seed": 1488,
+      "step": 13,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8585792101544194,
+      "seed": 1488,
+      "step": 14,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8417693524375071,
+      "seed": 1488,
+      "step": 15,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8658141365531081,
+      "seed": 1488,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8429136651479096,
+      "seed": 1488,
+      "step": 17,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8696969256867644,
+      "seed": 1488,
+      "step": 18,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8381172003899999,
+      "seed": 1488,
+      "step": 19,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.8759235683716866,
+      "seed": 1488,
+      "step": 20,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.8792255539511782,
+      "seed": 1488,
+      "step": 21,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.868746210135868,
+      "seed": 1488,
+      "step": 22,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.8857072874735455,
+      "seed": 1488,
+      "step": 23,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8472865440354028,
+      "seed": 1488,
+      "step": 24,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8397019914734216,
+      "seed": 1488,
+      "step": 25,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8587453269922521,
+      "seed": 1488,
+      "step": 26,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8439771015315775,
+      "seed": 1488,
+      "step": 27,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8681905742086861,
+      "seed": 1488,
+      "step": 28,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.839386669652397,
+      "seed": 1488,
+      "step": 29,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8760901882229867,
+      "seed": 1488,
+      "step": 30,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8342673657046341,
+      "seed": 1488,
+      "step": 31,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.8808838518189847,
+      "seed": 1488,
+      "step": 32,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.902264139450135,
+      "seed": 1488,
+      "step": 33,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8336793474877111,
+      "seed": 1488,
+      "step": 34,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8385009869045674,
+      "seed": 1488,
+      "step": 35,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8446874540362539,
+      "seed": 1488,
+      "step": 36,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8450410590894775,
+      "seed": 1488,
+      "step": 37,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8475954345370588,
+      "seed": 1488,
+      "step": 38,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8408942747117597,
+      "seed": 1488,
+      "step": 39,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8427612964682317,
+      "seed": 1488,
+      "step": 40,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8471318952896997,
+      "seed": 1488,
+      "step": 41,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8290904244972034,
+      "seed": 1488,
+      "step": 42,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8521259886986844,
+      "seed": 1488,
+      "step": 43,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gomoku9",
+      "prob": 0.8008520220966727,
+      "seed": 1488,
+      "step": 44,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.8596784745038843,
+      "seed": 1488,
+      "step": 45,
+      "support": true
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.920070899864491,
+      "seed": 1488,
+      "step": 46,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "gomoku9",
+      "prob": 0.9449206896554363,
+      "seed": 1488,
+      "step": 47,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "rapfi15",
+      "prob": 0.7984226295428222,
+      "seed": 1487,
+      "step": 6,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "rapfi15",
+      "prob": 0.8246556970604195,
+      "seed": 1487,
+      "step": 8,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "rapfi15",
+      "prob": 0.9563639571353746,
+      "seed": 1487,
+      "step": 16,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "rapfi15",
+      "prob": 0.6868859351238046,
+      "seed": 1487,
+      "step": 18,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "rapfi15",
+      "prob": 0.9469993927238265,
+      "seed": 1487,
+      "step": 22,
+      "support": false
+    },
+    {
+      "actual": 0,
+      "lane": "rapfi15",
+      "prob": 0.9586681701965225,
+      "seed": 1488,
+      "step": 9,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.827174303401072,
+      "seed": 1487,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.8219126729161143,
+      "seed": 1487,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7974125004636725,
+      "seed": 1487,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7616311664402353,
+      "seed": 1487,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7300764799996015,
+      "seed": 1487,
+      "step": 4,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7107225165293757,
+      "seed": 1487,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7003751120824115,
+      "seed": 1487,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6964353159343206,
+      "seed": 1487,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6956333216307689,
+      "seed": 1487,
+      "step": 8,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6956919911469266,
+      "seed": 1487,
+      "step": 9,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6963065572554079,
+      "seed": 1487,
+      "step": 10,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6966722657815427,
+      "seed": 1487,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6961078058335983,
+      "seed": 1487,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6964567586282872,
+      "seed": 1487,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.69518787145172,
+      "seed": 1487,
+      "step": 14,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.696057626550727,
+      "seed": 1487,
+      "step": 15,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6953873294049553,
+      "seed": 1487,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.705410522024485,
+      "seed": 1487,
+      "step": 17,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7168603964741069,
+      "seed": 1487,
+      "step": 18,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7463742904895706,
+      "seed": 1487,
+      "step": 19,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7177572477097105,
+      "seed": 1487,
+      "step": 20,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7235958759728849,
+      "seed": 1487,
+      "step": 21,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7229475705680698,
+      "seed": 1487,
+      "step": 22,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7398673248318514,
+      "seed": 1487,
+      "step": 23,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.749206195564524,
+      "seed": 1487,
+      "step": 24,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7325469211182667,
+      "seed": 1487,
+      "step": 25,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7193339085725186,
+      "seed": 1487,
+      "step": 26,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7374487469199069,
+      "seed": 1487,
+      "step": 27,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7406542418611788,
+      "seed": 1487,
+      "step": 28,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7084103692268396,
+      "seed": 1487,
+      "step": 29,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7255523258200259,
+      "seed": 1487,
+      "step": 30,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7251594917997318,
+      "seed": 1487,
+      "step": 31,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7306966641014176,
+      "seed": 1487,
+      "step": 32,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7364605675205882,
+      "seed": 1487,
+      "step": 33,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6877514751935414,
+      "seed": 1487,
+      "step": 34,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7109777813399435,
+      "seed": 1487,
+      "step": 35,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7374773101363844,
+      "seed": 1487,
+      "step": 36,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7059315427049073,
+      "seed": 1487,
+      "step": 37,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.727571498414436,
+      "seed": 1487,
+      "step": 38,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.800158616692394,
+      "seed": 1487,
+      "step": 43,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7953213436188044,
+      "seed": 1487,
+      "step": 44,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7844297666842617,
+      "seed": 1487,
+      "step": 45,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.766741027306624,
+      "seed": 1487,
+      "step": 46,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7918103594369502,
+      "seed": 1487,
+      "step": 47,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.8167812331814377,
+      "seed": 1488,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.8076116170190822,
+      "seed": 1488,
+      "step": 1,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7871143540258455,
+      "seed": 1488,
+      "step": 2,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7598026779969588,
+      "seed": 1488,
+      "step": 3,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7326440972711842,
+      "seed": 1488,
+      "step": 4,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.71277539154957,
+      "seed": 1488,
+      "step": 5,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.7005425601693173,
+      "seed": 1488,
+      "step": 6,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6944283472309571,
+      "seed": 1488,
+      "step": 7,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6926752520676225,
+      "seed": 1488,
+      "step": 8,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6921020486161817,
+      "seed": 1488,
+      "step": 9,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6915498097657952,
+      "seed": 1488,
+      "step": 10,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6922833475554966,
+      "seed": 1488,
+      "step": 11,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6934151991748627,
+      "seed": 1488,
+      "step": 12,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6940972909776513,
+      "seed": 1488,
+      "step": 13,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6949498751708808,
+      "seed": 1488,
+      "step": 14,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6962464776293782,
+      "seed": 1488,
+      "step": 15,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6963672107103978,
+      "seed": 1488,
+      "step": 16,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6957170932632103,
+      "seed": 1488,
+      "step": 17,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6954047239025153,
+      "seed": 1488,
+      "step": 18,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6979849853868486,
+      "seed": 1488,
+      "step": 19,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6974584020121806,
+      "seed": 1488,
+      "step": 20,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6954089151422946,
+      "seed": 1488,
+      "step": 21,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6950691461339875,
+      "seed": 1488,
+      "step": 22,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6947731150720863,
+      "seed": 1488,
+      "step": 23,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6953117213277333,
+      "seed": 1488,
+      "step": 24,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6954388157000653,
+      "seed": 1488,
+      "step": 25,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6931373759171816,
+      "seed": 1488,
+      "step": 26,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6921922738006427,
+      "seed": 1488,
+      "step": 27,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6930689574705144,
+      "seed": 1488,
+      "step": 28,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6938279464018997,
+      "seed": 1488,
+      "step": 29,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.694795582667004,
+      "seed": 1488,
+      "step": 30,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6921390254298974,
+      "seed": 1488,
+      "step": 31,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6920775886174545,
+      "seed": 1488,
+      "step": 32,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6935756563666845,
+      "seed": 1488,
+      "step": 33,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6931861366123222,
+      "seed": 1488,
+      "step": 34,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6934417999295268,
+      "seed": 1488,
+      "step": 35,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6904301915094756,
+      "seed": 1488,
+      "step": 36,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6908742018480026,
+      "seed": 1488,
+      "step": 37,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6894882632808399,
+      "seed": 1488,
+      "step": 38,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6930816079577042,
+      "seed": 1488,
+      "step": 39,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6916128700254585,
+      "seed": 1488,
+      "step": 40,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.690121739286888,
+      "seed": 1488,
+      "step": 41,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.68976957526785,
+      "seed": 1488,
+      "step": 42,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6874771827845458,
+      "seed": 1488,
+      "step": 43,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6874379703106396,
+      "seed": 1488,
+      "step": 44,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6862672332437243,
+      "seed": 1488,
+      "step": 45,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.6854171216425358,
+      "seed": 1488,
+      "step": 46,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "gravity_connect4",
+      "prob": 0.686218425761014,
+      "seed": 1488,
+      "step": 47,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "hex5",
+      "prob": 0.9321426412060613,
+      "seed": 1487,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "hex5",
+      "prob": 0.9265031552829829,
+      "seed": 1488,
+      "step": 0,
+      "support": true
+    },
+    {
+      "actual": 1,
+      "lane": "tictactoe",
+      "prob": 0.9450850391850424,
+      "seed": 1487,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "tictactoe",
+      "prob": 0.933442501567915,
+      "seed": 1487,
+      "step": 1,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "tictactoe",
+      "prob": 0.9252144961345429,
+      "seed": 1487,
+      "step": 2,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "tictactoe",
+      "prob": 0.9189901488824023,
+      "seed": 1487,
+      "step": 3,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "tictactoe",
+      "prob": 0.9492508391894463,
+      "seed": 1488,
+      "step": 0,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "tictactoe",
+      "prob": 0.9395762153629434,
+      "seed": 1488,
+      "step": 1,
+      "support": false
+    },
+    {
+      "actual": 1,
+      "lane": "tictactoe",
+      "prob": 0.9448250494248324,
+      "seed": 1488,
+      "step": 2,
+      "support": false
+    }
+  ],
+  "scope": "555 actually tried Origin148 K proposals, conditional observational feasibility; leave-one-game-family-out, final model on all historical train-only trials. Gate p>.5 in support, fallback K OOD. No outcome labels from 149, no counterfactual scale claim.",
+  "source": "d62b0442b998abc337da656be89847c9c322a0fc8d70a9be377383f50d8a0740",
+  "source_path": "quartz_origin148_value_learning_run_20261204/VALUE148.jsonl"
+}
