@@ -1,0 +1,31 @@
+{
+  "anchors": {
+    "15f3a198:docs/CONTROLLER_NOTES.md": {
+      "bytes": 2042,
+      "sha256": "1491beadd124609730b9778b6ce435b086077b4992186964eb9766bfafd4291b"
+    },
+    "3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md": {
+      "bytes": 11258,
+      "sha256": "995e790cbe97938b44e1c04be51046e850d3760448b7270c8361b4c823a127c7"
+    },
+    "7241ad0c:docs/THESIS.md": {
+      "bytes": 9428,
+      "sha256": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f"
+    }
+  },
+  "decision": "Use actual original A1/PUCT and role-specific learning comparisons; do not invent universal incumbent.",
+  "invariants": [
+    "separate metacontroller and interior MCTS",
+    "actual decision benefit per total computation cost",
+    "same evaluator for search comparison",
+    "physical information/nonequilibrium framing not literal measured entropy production",
+    "no signatures-as-objectives",
+    "exact facts distinct from empirical N/W"
+  ],
+  "observed": [
+    "Latest native V disabled comparator is algorithmic null",
+    "Q is model alias, S5 only Gomoku7",
+    "C3LI historical evidence only Gomoku7/EXIT1",
+    "PR fresh full-game interface unavailable without development"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "analysis": {
+    "aggregation": "per configuration, family macro, worst family; no pooled variants as independent species",
+    "censored": "never draw; score bounds [W+.5D,W+.5D+C]/N",
+    "interval": "paired cluster bootstrap exploratory; no family-wide superiority or P2 admission from small pilot",
+    "primary_unit": "swapped opening pair",
+    "timing": "shared host, physical NN rows and CPU accounted, wall observations not isolated speed benchmark"
+  },
+  "date": "2026-12-04 Asia/Seoul",
+  "external": {
+    "engines": [
+      "Stockfish",
+      "GNUgo",
+      "MoHex",
+      "Pons",
+      "Rapfi",
+      "OpenSpiel"
+    ],
+    "scope": "Actual full games where existing interfaces permit; reference roots never counted as games; per-engine exact caps/inputs frozen before execution in separate manifest"
+  },
+  "followup": "revise NEXT based only actual evaluation; do not implement next research",
+  "generic": {
+    "caps": [
+      16,
+      32
+    ],
+    "configurations": 18,
+    "pairs_per_cell": 2,
+    "planned_games": 144,
+    "scope": "only paths supported by existing referee APIs; specific incompatibilities and bounded timeouts explicit",
+    "source": "existing server native sessions preferred; same fixed B weights, generic meta23 only partial C3LI outside Gomoku7"
+  },
+  "locked": {
+    "baselines": [
+      "A1",
+      "PUCT"
+    ],
+    "caps": [
+      16,
+      64
+    ],
+    "cheaper": "C3LI_t1@64 vs A1_t1@32",
+    "models": [
+      "NN7_41",
+      "NN7_101",
+      "NN7_211",
+      "NN7_X1"
+    ],
+    "null_pairs": 2,
+    "opening_pairs": 8,
+    "parallel": "original C3LI@64 vs A1@64",
+    "planned_games": 400,
+    "primary": "C3LI against original A1 and plain PUCT same model and same cap"
+  },
+  "native_training": {
+    "adam_lr": 0.01,
+    "arms": [
+      "B",
+      "S5",
+      "BA",
+      "EA",
+      "XA"
+    ],
+    "comparisons": [
+      "S5vsB",
+      "XAvsEA"
+    ],
+    "existing_cli": [
+      "hetero149",
+      "hetero150"
+    ],
+    "fits": 230,
+    "lanes": [
+      "tictactoe",
+      "gomoku7",
+      "gomoku9",
+      "gomoku15_free",
+      "gomoku15_std",
+      "gomoku15_omok",
+      "gomoku15_renju",
+      "gomoku15_caro",
+      "chess",
+      "chess960",
+      "go9_cn",
+      "go9_jp",
+      "go9_kr",
+      "go13_cn",
+      "go13_jp",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "gravity_connect4",
+      "rapfi15",
+      "go5_cn",
+      "hex5"
+    ],
+    "panels": "fixed old compiled panels, fresh optimizer seeds; replication stress not independent prospective roots",
+    "planned_games": 736,
+    "seeds": [
+      15171,
+      15181
+    ],
+    "selection": "none; no test-guided choice",
+    "sgd_lr": 0.08,
+    "updates": 48
+  },
+  "nn7_training": {
+    "architecture": "existing AlphaZeroNet 64filters4blocks",
+    "batch": 256,
+    "epochs": 8,
+    "fits": 4,
+    "internal_validation": "symmetry-leaked in existing trainer; never use to claim generalization",
+    "lr": 0.001,
+    "optimizer": "existing AdamW",
+    "post_training_pairs": 8,
+    "seeds": [
+      15171,
+      15181
+    ],
+    "teacher_evaluator": "NN7_X1",
+    "teacher_games_each": 32,
+    "teachers": [
+      "A1_t1@32",
+      "C3LI_t1@32"
+    ],
+    "tests": "same model C3LI vs A1/PUCT; same A1 candidate-trained vs baseline-trained; combined optional preregistered same pairs"
+  },
+  "no_mutations": [
+    "no new controller",
+    "no new learner objective",
+    "no MathHarness reweight",
+    "no production promotion",
+    "no Origin151 research cycle"
+  ],
+  "source": "7730cae3b7e15756ede88cab3986d4306997f013",
+  "task": "interim adverse benchmarking only"
+}
