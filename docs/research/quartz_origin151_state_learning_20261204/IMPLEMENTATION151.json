@@ -1,0 +1,131 @@
+{
+  "NN7_data_counts": {
+    "A1": {
+      "exclusion": {
+        "excluded_train_orbit": 0,
+        "split_order": "opening family first; cross-split state orbits excluded before augmentation",
+        "validation_original": 61,
+        "validation_retained": 61
+      },
+      "multiplicity_histogram": {
+        "1": 194
+      },
+      "train_orbits": 194,
+      "train_rows": 194,
+      "validation_orbits": 61,
+      "validation_retained": 61,
+      "validation_retained_orbits": 61,
+      "validation_rows": 61
+    },
+    "C3LI": {
+      "exclusion": {
+        "excluded_train_orbit": 0,
+        "split_order": "opening family first; cross-split state orbits excluded before augmentation",
+        "validation_original": 59,
+        "validation_retained": 59
+      },
+      "multiplicity_histogram": {
+        "1": 194
+      },
+      "train_orbits": 194,
+      "train_rows": 194,
+      "validation_orbits": 59,
+      "validation_retained": 59,
+      "validation_retained_orbits": 59,
+      "validation_rows": 59
+    }
+  },
+  "NN7_fits": {
+    "actual_fits": 6,
+    "results": [
+      {
+        "arm": "A1_rows",
+        "fit_receipt": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/A1_rows_1516101.fit.json",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/A1_rows_1516101.pt",
+        "seed": 1516101,
+        "sha256": "c0af74fd530967ddb71e2516a70901f5bb407f928b87cdc118d5ff9068c366b0"
+      },
+      {
+        "arm": "A1_rows",
+        "fit_receipt": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/A1_rows_1516103.fit.json",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/A1_rows_1516103.pt",
+        "seed": 1516103,
+        "sha256": "565e3b2a870ec6aafe3f7d9d3b326a52c3221f1846bb4687b51c691faeaa8c97"
+      },
+      {
+        "arm": "C3LI_rows",
+        "fit_receipt": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_rows_1516101.fit.json",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_rows_1516101.pt",
+        "seed": 1516101,
+        "sha256": "182f542978707096de8d87dd4320de624384f47c0cc3fef79e906029ebf3fee6"
+      },
+      {
+        "arm": "C3LI_rows",
+        "fit_receipt": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_rows_1516103.fit.json",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_rows_1516103.pt",
+        "seed": 1516103,
+        "sha256": "5beb4f9b2838083081d6b4772e1aa7d24f23e4d6ab96ac29276d1c334602ba21"
+      },
+      {
+        "arm": "C3LI_balanced",
+        "fit_receipt": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_balanced_1516101.fit.json",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_balanced_1516101.pt",
+        "seed": 1516101,
+        "sha256": "8447f295e2ed4b4467d159b4a8edf407993228736aab6853b68d938e8f6b7956"
+      },
+      {
+        "arm": "C3LI_balanced",
+        "fit_receipt": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_balanced_1516103.fit.json",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/nn7/C3LI_balanced_1516103.pt",
+        "seed": 1516103,
+        "sha256": "7a7473848df4c59801694d5eb4550b2cfb21eff39f9e9fb6dc10172700ba10b7"
+      }
+    ]
+  },
+  "NN7_plan_sha": "8eb043e5ed3ad3ce1bdb581ab3e6c605465dea655bd9c301c249a233ac94dbc0",
+  "log_receipts": {
+    "C05_PY_INTEGRATION.log": "42a33d633e39c2645eefeb259bd2f144dc0ddb9183d675145c946a99c0d43186",
+    "GREEN_NATIVE_TEST.log": "af6f3f24d13562288870cbbc497bceaef8766d3410e68d3c34747538f05e8b63",
+    "RED_NATIVE_TEST_COMPILED.log": "bdcdbcd79f8106aa73a2967dd9caa5fcd12e5a91beda43db469516d5155e0d07"
+  },
+  "native_planned_fits": 138,
+  "native_planned_games": 552,
+  "native_primary_arms": [
+    "B",
+    "S5R",
+    "LC151"
+  ],
+  "native_tests": 7,
+  "python_integration_tail": [
+    "........................                                                 [100%]",
+    "24 passed in 1.02s"
+  ],
+  "release_build": "ongoing at C05 checkpoint; C06 will bind actual binary",
+  "source_files": {
+    "docs/research/quartz_origin151_state_learning_20261204/certify_aux151.py": "3fe54217aeaebcbff842b0335ee65d9df761be9bcaf664d23e6eb7aba1e2e3e3",
+    "docs/research/quartz_origin151_state_learning_20261204/common151.py": "e2001e74c51534b9a6a064a80dffe99f2b9d895a4f0da65381026a8f54e45ed3",
+    "docs/research/quartz_origin151_state_learning_20261204/cost151.py": "f07390f22e32c4ec84a4d52c60952d2a46c8dba4280a54059d446b3f97b8b018",
+    "docs/research/quartz_origin151_state_learning_20261204/external151.py": "69b9ff34cabee6b73929e05418c184aa57d27274a5ac30e1fc7af905c9cdaa33",
+    "docs/research/quartz_origin151_state_learning_20261204/harness151.py": "0630e81f01c2d747571a8a3b95fe3a3233b4b8b65022c96c43919240b3547576",
+    "docs/research/quartz_origin151_state_learning_20261204/nn7_151.py": "30d89be2204f2481ee144e6273045ad0304fc2198d5da94236dc23d1f61a9464",
+    "docs/research/quartz_origin151_state_learning_20261204/numerical151.py": "15685f6717983323619d266436c48c390679095414deeb1f059556276e71dbb3",
+    "docs/research/quartz_origin151_state_learning_20261204/outcomes151.py": "735d235b14c74e48dd2204aea5beb4dacffd5c4bce0419103fcb75f37f6d0a78",
+    "docs/research/quartz_origin151_state_learning_20261204/restore151.py": "00854d5099df5087526478aeba77d8fae3c817f7d8630477eff155c44819489e",
+    "docs/research/quartz_origin151_state_learning_20261204/test_cost151.py": "c6856e7bffbb6e682164362865e0ade32d3929a2c4be236cd763b902c685da0f",
+    "docs/research/quartz_origin151_state_learning_20261204/test_harness151.py": "d0fe91d390d27d34d856c14b692168f1e4f6cd7fd077db694644fe6d957ce910",
+    "docs/research/quartz_origin151_state_learning_20261204/test_outcomes151.py": "809e20ff45baeb7b86ba2e2b8752cd2d242e7cc89ad3002343c27e6f7d811376",
+    "docs/research/quartz_origin151_state_learning_20261204/validate_native151.py": "16ef2285d593d216137c7ef90633d8c48c36458d0e34a634c29f4035bb174f96",
+    "scripts/p2/exit_train.py": "213f8dbf2c6de8cd47af1aa5d3cb13cbc244dae743ba82ef0fd3920c623192de",
+    "scripts/p2/learning151.py": "f31fc67524d010f0d42525cc86aa9953997cc8aabb8e3f2a05916253517c70f6",
+    "src/game.rs": "137827a35bc61cd51883a70aaf529da7e4005351738cb92d12838ebf2f7a2334",
+    "src/games/chess.rs": "93f5d392522944a2536589407ba0023ea30cca684f47dc96cf6e05c8fcb13eef",
+    "src/games/go.rs": "43fc6ad6a0823702ba9e6085b42a316a67c712b0bc90ca8f7f2cb4beb3ea66aa",
+    "src/main.rs": "7ad9db965d0fe392c9df8f0b4b83f7c88aa279753f3f73ffce674b368eb87249",
+    "src/mcts/hetero149.rs": "7aafc66bc570522ba6b4f55858193a8136c8635f6d99f6213c4efd28e81bf8b6",
+    "src/mcts/mod.rs": "07fe3f2324161fe1933900e0263d1e45d09ee8023544f19ad71d78939e02c27a",
+    "src/mcts/policy/tactical.rs": "d619ebad19fa62c7af92f33e5dc03daf4f648bc40a6c09119f44093d6bc78b7a",
+    "src/mcts/state151.rs": "ec9955dfbe0f1bec89a6c0da7b9f27a4a6399e2815a1d198c268da3dff8b7228",
+    "tests/test_learning151.py": "34a87d6a4f256268b873b9e29656c79794c718c845a2acc80d9a69c1e5d23c0d"
+  },
+  "stage": "C05"
+}

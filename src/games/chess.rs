@@ -629,6 +629,16 @@ fn chess_history_digest_from_hashes(history: &[u64]) -> u64 {
 }
 
 impl Chess {
+    /// UCI_Chess960 represents castling as king-to-rook-origin; native IDs retain flags.
+    pub(crate) fn state151_wire_move(&self, mv: ChessMove) -> String {
+        if self.is_960 && mv.is_castle() {
+            let rook_idx = match (self.side == WHITE, mv.flags() == 2) {
+                (true,true)=>0, (true,false)=>1, (false,true)=>2, (false,false)=>3,
+            };
+            let to = (mv.from_sq() & 56) + self.rook_files[rook_idx];
+            ChessMove::new(mv.from_sq(),to,0).to_uci()
+        } else { mv.to_uci() }
+    }
     pub fn standard() -> Self {
         Self::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap()
     }

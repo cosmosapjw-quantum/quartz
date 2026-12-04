@@ -303,6 +303,29 @@ pub struct GoUndo {
 }
 
 impl Go {
+    /// Read-only Origin151 rule/scoring receipt. This does not adjudicate dead stones.
+    pub(crate) fn state151_metadata(&self) -> serde_json::Value {
+        let terminal = self.is_terminal();
+        let scores = if terminal {
+            let (black, white) = match self.scoring {
+                GoScoring::Area => self.tromp_taylor_score(),
+                GoScoring::Territory => self.territory_score(),
+            };
+            serde_json::json!({"black":black,"white":white,"black_margin":black-white})
+        } else { serde_json::Value::Null };
+        serde_json::json!({"size":self.size,"komi":self.komi,
+            "ruleset":format!("{:?}",self.ruleset),"scoring":format!("{:?}",self.scoring),
+            "native_score_method":match self.scoring {
+                GoScoring::Area=>"present_stones_plus_single_owner_empty_regions",
+                GoScoring::Territory=>"prisoners_territory_with_local_interior_dead_group_heuristic"},
+            "passes":self.passes,"ko_point":if self.ko_point==u16::MAX {None}else{Some(self.ko_point)},
+            "black_captures":self.black_caps,"white_captures":self.white_caps,
+            "cycle_terminal":self.cycle_terminal,"allow_suicide":self.allow_suicide,
+            "terminal_reason":if self.cycle_terminal{"native_cycle"}else if self.passes>=2{"double_pass"}else{"ongoing"},
+            "external_adjudication":"not_performed_by_native_API",
+            "japanese_cycle_void":self.cycle_terminal && self.ruleset==GoRuleset::Japanese,
+            "native_scores":scores,"board":self.board[..self.size*self.size].to_vec()})
+    }
     #[cfg(test)]
     pub fn new(size: usize, komi: f32) -> Self {
         Self::new_with_options(size, komi, GoRuleset::Chinese, GoScoring::Area, false)

@@ -136,7 +136,10 @@ pub trait GameState: Clone + Send + Sync + 'static {
     /// Override for O(1) win check (e.g., Gomoku line scan).
     fn is_winning_move(&self, mv: Self::Move) -> bool {
         let next = self.apply_move(mv);
-        next.is_terminal() && next.outcome() != 0.0
+        // outcome belongs to the successor's current player. A decisive terminal
+        // can be a loss for the original mover (e.g. a losing second pass in Go).
+        next.is_terminal()
+            && next.outcome() * f32::from(next.current_player() * self.current_player()) > 0.0
     }
 
     /// [OPT] Pick a random legal move without Vec allocation.

@@ -28,6 +28,7 @@ def env():
  return e
 def verify_static():
  assert sha(BD/"RESULTS.json")=="f88a3a03ccf0d04233f253f68c015f3529ac00e9940e0a30e92f19af0469180b"
+ assert sha(OD/"MATHHARNESS150.json")=="896c7ed1fa3c43a2f6172f4cda916559614e1f9adbf3ad6b06a27cf63f9a513f"
  assert sha(OLD_BIN)=="c44dc7e09d56d935e0bef5269f81e0e29daa46cd98a7cc3342ba605ef51d271a"
  assert git("branch","--show-current")==BR
  for old,head in [(ROOT.parent/"quartz_interim150_adversarial_20261204",BASE),(ROOT.parent/"quartz_origin150_direct_decision_20261204","7730cae3b7e15756ede88cab3986d4306997f013")]:

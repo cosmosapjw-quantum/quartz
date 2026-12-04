@@ -1,0 +1,39 @@
+{
+  "status": "implementation_verified",
+  "checks": [
+    "censor-identification bounds",
+    "alias exclusion",
+    "duplicate idempotence",
+    "conflicting duplicate rejection",
+    "unresolved label rejection",
+    "semantic evidence dedup",
+    "ambiguous panel neutral priority",
+    "no terminal denominator",
+    "nonfinite cost rejection"
+  ],
+  "finite_panel_example": {
+    "W": 1,
+    "D": 0,
+    "L": 1,
+    "unresolved": 1,
+    "aliases_excluded": 1,
+    "unique_receipts": 4,
+    "planned_nonalias": 3,
+    "completed_score": 0.5,
+    "finite_panel_score_bounds": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "component_count": 1,
+    "component_equal_weight_bounds": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "status_counts": {
+      "validated:terminal": 2,
+      "unresolved:unresolved": 1,
+      "alias:alias": 1
+    },
+    "interpretation": "descriptive finite-panel censor bounds; not confidence intervals or independent-game evidence"
+  }
+}

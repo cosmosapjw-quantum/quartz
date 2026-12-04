@@ -150,7 +150,10 @@ pub fn is_safe_move<G: GameState>(state: &G, mv: G::Move) -> bool {
         return true;
     }
     let next = state.apply_move(mv);
-    next.is_terminal() || !next.legal_moves().into_iter().any(|r| next.is_winning_move(r))
+    if next.is_terminal() {
+        return next.outcome() * f32::from(next.current_player() * state.current_player()) >= 0.0;
+    }
+    !next.legal_moves().into_iter().any(|r| next.is_winning_move(r))
 }
 
 /// Kind of an exact shallow root certificate (P2 rebuild, 2026-12-01).
@@ -210,6 +213,16 @@ pub fn tactical_certificate<G: GameState>(
     state: &G,
     win3: bool,
 ) -> Option<TacticalCertificate<G::Move>> {
+    tactical_certificate_counted(state, win3).0
+}
+
+/// Same certificate computation, retaining probe cost also when no certificate exists.
+pub fn tactical_certificate_counted<G: GameState>(
+    state: &G,
+    win3: bool,
+) -> (Option<TacticalCertificate<G::Move>>, u64) {
+    let mut probes = 0u64;
+    let result = (|| {
     if state.is_terminal() {
         return None;
     }
@@ -217,7 +230,6 @@ pub fn tactical_certificate<G: GameState>(
     if legal.is_empty() {
         return None;
     }
-    let mut probes = 0u64;
     for &mv in &legal {
         probes += 1;
         if state.is_winning_move(mv) {
@@ -234,8 +246,14 @@ pub fn tactical_certificate<G: GameState>(
     for &mv in &legal {
         let next = state.apply_move(mv);
         if next.is_terminal() {
-            // Non-winning terminal (draw): the opponent has no reply.
-            safe.push(mv);
+            // A non-winning terminal can be a draw OR an immediate mover loss.
+            let mover_value = next.outcome()
+                * f32::from(next.current_player() * state.current_player());
+            if mover_value >= 0.0 {
+                safe.push(mv);
+            } else if least_bad.is_none() {
+                least_bad = Some((usize::MAX, mv));
+            }
             continue;
         }
         let mut opp_wins = 0usize;
@@ -306,6 +324,8 @@ pub fn tactical_certificate<G: GameState>(
         });
     }
     None
+    })();
+    (result, probes)
 }
 
 #[cfg(test)]

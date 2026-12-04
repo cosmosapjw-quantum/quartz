@@ -33,3 +33,28 @@ if __name__=="__main__":
  cat=D/"CANDIDATES151.json"
  candidate=next((x for x in read(cat).get("candidates",[]) if x["id"]==cid),{"id":cid,"scope":"project-specific new application; see stage artifact"})
  update(stage,candidate,stage+":"+sha(artifact),kind,artifact,float(sys.argv[5]) if len(sys.argv)>5 else 0.0)
+
+def apply_empirical(stage,cid,normalized_rows,source_paths):
+ """Update scoped priorities from new paired components, never repeated game rows."""
+ from outcomes151 import context_cards,proposal_signal,digest
+ h=read(PATH);assert cid in h["candidates"]
+ source_meta=[{"path":str(Path(p)),"sha256":sha(p)}for p in source_paths]
+ event=digest({"stage":stage,"candidate":cid,"rows":normalized_rows,"sources":source_meta})
+ if event in h["evidence_ledger"]:return {"already_credited":True,"id":event}
+ seen=h.setdefault("credited_components",{}).setdefault(cid,[])
+ cards=context_cards(normalized_rows);signals=[];families={}
+ for card in cards:
+  sig=proposal_signal(card,seen);signals.append({"scope":[card["family"],card["lane"],card["contrast"]],**sig})
+  if sig["new_components"]:families.setdefault(card["family"],[]).append(sig["score"])
+  seen.extend(x for x in sig["new_components"]if x not in seen)
+ family_scores={k:sum(v)/len(v)for k,v in families.items()}
+ delta=sum(family_scores.values())/len(family_scores)if family_scores else 0.
+ c=h["candidates"][cid];c["log_priority"]=max(-4.,min(4.,c["log_priority"]+delta))
+ cs=h["candidates"];den=sum(math.exp(v["log_priority"])for v in cs.values())
+ for v in cs.values():v["proposal_weight"]=.8*math.exp(v["log_priority"])/den+.2/len(cs)
+ h["evidence_ledger"][event]={"kind":"empirical","performance_credit":bool(families),"sources":source_meta,
+ "candidate":cid,"priority_score":delta,"family_scores":family_scores,"signals":signals,
+ "interpretation":"fixed bounded heuristic; finite-panel identification intervals are not confidence intervals"}
+ h.setdefault("empirical_updates",[]).append({"stage":stage,"event":event,"candidate":cid,"priority_delta":delta})
+ write(PATH,h)
+ return h["evidence_ledger"][event]

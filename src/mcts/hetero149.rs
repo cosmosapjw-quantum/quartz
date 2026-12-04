@@ -2674,6 +2674,22 @@ fn lane<G: GameState>(
             _ => panic!("bad split"),
         }
     };
+    // Origin151 optional fresh post-training panel; absent env preserves old seed lists.
+    let seeds = match std::env::var("QUARTZ151_ARENA_SEEDS") {
+        Ok(raw) => {
+            assert_eq!(split, "arena", "QUARTZ151_ARENA_SEEDS is arena-only");
+            let supplied: Vec<u64> = raw.split(',').map(|x| {
+                assert!(!x.trim().is_empty(), "empty arena seed");
+                x.trim().parse().expect("arena seed must be u64")
+            }).collect();
+            assert!(!supplied.is_empty() && supplied.len() <= 128, "arena seed count must be1..128");
+            let unique: HashSet<_> = supplied.iter().copied().collect();
+            assert_eq!(unique.len(), supplied.len(), "duplicate arena seeds");
+            supplied
+        }
+        Err(std::env::VarError::NotPresent) => seeds,
+        Err(e) => panic!("invalid arena seed environment: {e}"),
+    };
     let networks = if matches!(split, "neural" | "arena") {
         let d = std::path::Path::new(model_dir.unwrap());
         Some([
