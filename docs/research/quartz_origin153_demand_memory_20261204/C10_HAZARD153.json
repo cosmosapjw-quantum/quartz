@@ -1,0 +1,36 @@
+{
+  "schema": "origin153_epoch_hazard_retention_prototype/v1",
+  "status": "derived_and_numerically_checked_not_fitted",
+  "formula": "E[netCPU]=(lambda*g-h)*(1-exp(-mu*H))/mu-w; atmu0 replace factor byH",
+  "conditions": [
+    "single exact epoch/context record",
+    "Poisson compatible-hit arrivals with constant rate lambda",
+    "independent exponential irreversible epoch invalidation at rate mu",
+    "fixed expected net hit saving g and holdingCPUrate h; once-only extra writeCPUw",
+    "finite horizonH; no intervening capacity eviction or additional maintenance outsideh,w"
+  ],
+  "checks": {
+    "grid_cases": 1024,
+    "nonpositive_net_rate_never_pays_positive_write": true,
+    "zero_horizon": true,
+    "zero_hazard_limit": true,
+    "stable_expm1_near_zero": true,
+    "survival_time_decreases_with_hazard": true
+  },
+  "example": {
+    "hit_rate_per_wall_second": 2.0,
+    "mean_cpu_seconds_saved_per_hit": 5e-05,
+    "holding_cpu_seconds_per_wall_second": 1e-05,
+    "epoch_hazard_per_wall_second": 0.1,
+    "horizon_wall_seconds": 30.0,
+    "extra_write_cpu_seconds": 0.0001,
+    "expected_net_cpu_seconds": 0.0007551916384689225
+  },
+  "scope": [
+    "wall-time rates and CPU-time gains have distinct units",
+    "g is a conditional expected gain, not an old forward duration certified as counterfactual",
+    "already acquired records use incremental w=0 to avoid charging sunk writes twice",
+    "Poisson/hazard assumptions are not established by the153fixed pilot",
+    "no production admission/retention change and no new performance credit"
+  ]
+}
