@@ -3,7 +3,7 @@
 All results are conditional direct derivations and standard mathematical constructions newly applied to this dormant-cut controller. They are not global novelty claims or measured Quartz gains.
 
 ## A. First-use retention option
-Assume a capsule has an independent per-request compatible first-use hazard p in[0,1], discount gamma in(0,1), fresh-reconstruction cost c>=0, rehydration cost r>=0, and holding price h>=0 per request. Values and costs have the same unit (e.g. CPU seconds under a declared byte-time price). The option ends at its first successful use; repeated-use memory needs a different continuation term.
+Assume a capsule has an independent per-request compatible first-use hazard p in[0,1], discount gamma in(0,1), fresh-reconstruction cost c>=0, rehydration cost r>=0, and holding price h>=0 per request. Values and costs have the same unit (e.g. CPU seconds under a declared byte-time price). V is the value of the specified hold-until-first-use policy, not an optimized free-abandonment value. Under the same stationary model, allowing immediate free abandonment gives max(0,V). The option ends at its first successful use; repeated-use memory needs a different continuation term.
 
 Pay h now, then with probability p use the capsule next request for saving c-r, otherwise continue. The Bellman equation is
 V=-h+gamma[p(c-r)+(1-p)V].

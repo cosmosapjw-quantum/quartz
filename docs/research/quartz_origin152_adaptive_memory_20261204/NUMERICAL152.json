@@ -1,0 +1,36 @@
+{
+  "status": "all_displayed_finite_assertions_passed",
+  "checks": {
+    "compatible_set_join_triples": 4096,
+    "invalidation_distributivity": 1024,
+    "first_use_retention_rational_cases": 108,
+    "duplicate_receipt_counterexample": {
+      "correct_N": 2,
+      "correct_W": 0,
+      "naive_N": 3,
+      "naive_W": 1
+    },
+    "teacher_tv_exact_cases": 192,
+    "retirement_regret_finite_cases": 3000,
+    "uniform_subset_minimax_cases": 20,
+    "teacher_counterexample": {
+      "fresh": [
+        1.0,
+        0.0
+      ],
+      "old": [
+        0.0,
+        1.0
+      ],
+      "fresh_count": 16,
+      "old_count": 64,
+      "mixed": [
+        0.2,
+        0.8
+      ],
+      "mixed_value": -0.6,
+      "fresh_value": 1.0
+    }
+  },
+  "limitations": "Finite rational/arithmetic verification, not theorem completeness, native correctness, cache speedup or strength."
+}

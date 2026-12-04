@@ -7,7 +7,7 @@
       "log_priority": 0.0,
       "name": "typed dormant-cut ownership",
       "novelty": "project application pending R02 archive check",
-      "proposal_weight": 0.2
+      "proposal_weight": 0.16666666666666666
     },
     "N152-R02": {
       "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
@@ -16,7 +16,7 @@
       "log_priority": 0.0,
       "name": "cost-valued short/long partition",
       "novelty": "new project application of ARC-style replacement; source/history scoped",
-      "proposal_weight": 0.2
+      "proposal_weight": 0.16666666666666666
     },
     "N152-R03": {
       "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
@@ -33,7 +33,7 @@
       "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "INTEGRATE_WITH_ACTIVE_2",
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
       "reused": [
         "133 reverse-cone propagation",
         "134 dependency invalidation including topology changes",
@@ -58,7 +58,7 @@
       "novelty_regex": "dormant.*(bundle|packet|complement)|retir.*(bundle|packet)|memory.*complementary",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "BOUNDED_RESEARCH_EXTENSION",
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
       "reused": [
         "132 conditional two-query law and nonmyopic fixture",
         "130 robust interval regret",
@@ -83,7 +83,7 @@
       "novelty_regex": "receipt.*(dormant|reactiv|rehydrat)|retir.*(receipt|idempot)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "REQUIRED_CONTRACT",
-      "proposal_weight": 0.2,
+      "proposal_weight": 0.16666666666666666,
       "reused": [
         "129 logical terminal replay with identical moment arithmetic",
         "130 proof/empirical separation",
@@ -91,6 +91,46 @@
       ],
       "stage": "R05",
       "title": "Idempotent empirical receipt ownership"
+    },
+    "N152-R06": {
+      "assumptions": "Forks start from identical typed state, evaluator and resource ledger. These are paired algorithm interventions, not independent games or an estimate of universal strength.",
+      "construction": "At a fixed visited information state, fork retain/drop with common future randomness and a declared acquisition switch. Preserve both direct reuse and full-policy total effects rather than attributing all later savings to one memory hit.",
+      "equation": "ΔJ_direct=J(drop;π_fixed,no_new_acquisition)-J(retain;π_fixed,no_new_acquisition); ΔJ_total allows adaptive continuation. C_life=C_acquire+C_export+C_store+C_lookup+C_restore+C_remaining.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "A saved NN call after retention can be confounded by fresh proof purchases or by an already-known ordinary fact; acquisition cost can erase the apparent gain.",
+      "falsifier": "A case with identical retained and dropped live continuations but an added serialization charge must not receive positive memory efficacy credit.",
+      "first_stage": "R06",
+      "id": "N152-R06",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Intervene on retired cut ownership and reattachment itself, alongside inherited proof-memory controls.",
+      "novelty_regex": "(dormant|retir|rehydrat).*counterfactual|counterfactual.*(dormant|retir)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(dormant|retir|rehydrat).*counterfactual|counterfactual.*(dormant|retir)",
+        "sample_hits": []
+      },
+      "priority": "REQUIRED_FALSIFICATION",
+      "proposal_weight": 0.16666666666666666,
+      "reused": [
+        "137 memory deletions and total-effect caveat",
+        "138 no-new-purchase direct memory intervention",
+        "151 opening-component dedup"
+      ],
+      "stage": "R06",
+      "title": "Retirement opportunity counterfactuals"
     }
   },
   "contracts": {
@@ -140,9 +180,17 @@
       "performance_credit": false,
       "priority_score": 0.0,
       "sha256": "590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe"
+    },
+    "R06:0ee3134318b2aa13880a464b74c7fa28a21a05202785f26a3db835966abdea2d": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/PROOF_AUDIT152.md",
+      "candidate": "N152-R06",
+      "kind": "review",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "0ee3134318b2aa13880a464b74c7fa28a21a05202785f26a3db835966abdea2d"
     }
   },
-  "latest_stage": "R05",
+  "latest_stage": "R06",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -804,6 +852,19 @@
         "N152-R03": 0.2,
         "N152-R04": 0.2,
         "N152-R05": 0.2
+      }
+    },
+    {
+      "candidate": "N152-R06",
+      "evidence": "R06:0ee3134318b2aa13880a464b74c7fa28a21a05202785f26a3db835966abdea2d",
+      "stage": "R06",
+      "weights": {
+        "N152-R01": 0.16666666666666666,
+        "N152-R02": 0.16666666666666666,
+        "N152-R03": 0.16666666666666666,
+        "N152-R04": 0.16666666666666666,
+        "N152-R05": 0.16666666666666666,
+        "N152-R06": 0.16666666666666666
       }
     }
   ]

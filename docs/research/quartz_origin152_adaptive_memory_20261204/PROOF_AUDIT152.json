@@ -1,0 +1,54 @@
+{
+  "schema": "quartz_origin152_proof_audit_v1",
+  "stage": "R06",
+  "date_utc": "2026-12-04",
+  "reviewer": "/root/proof_review152",
+  "primary_verdict": "correct only after a stated restriction",
+  "input_commit": "1096bcaabc144b29b10a57007b0469a0c7af9904",
+  "inputs_sha256": {
+    "THEORY152.md": "590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe",
+    "RETENTION_LAWS152.md": "a29830d871c5b294ab476d404557d3eb1709742fcf53dc5c2ea19f86ebdb3e6a",
+    "P00.md": "40ae73cda804b44b38db57e95a5fd324f0936d30fc26b466480127365d16bd4c",
+    "R03.md": "ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63",
+    "R04.md": "8a0ece2fc8b41c7f677e68b72183d2bdc916fd599b7251d333fca4c2548b3ca7",
+    "R05.md": "1f84f1e3e00b2c3423fe32e0164b5aebd3f4377eed3f88816532e44072a5d728",
+    "SOURCES152.json": "33336b098e5fe4b5340865187faa2ad3f1afa97850d7a126ed27835e92fdfda4"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "object": "THEORY152 section 8 Proposition 4",
+      "status": "conditional",
+      "required_change": "Assign all otherwise uncharged standalone lifecycle overhead once, or restrict the exact equality to exhaustive named partitions.",
+      "blocking_scope": "complete cost claim only"
+    },
+    {
+      "id": "F2",
+      "object": "THEORY152 section 9 necessity sentence",
+      "status": "failed",
+      "required_change": "Allow live lower-envelope improvement as a certificate-recovery route, or restrict necessity to no non-resurrection recovery.",
+      "blocking_scope": "necessity claim only"
+    },
+    {
+      "id": "F3",
+      "object": "THEORY152 section 6 dependency sentence",
+      "status": "failed",
+      "required_change": "Incomplete dependencies break semantic invalidation soundness; the fixed-predicate union identity still holds.",
+      "blocking_scope": "local explanation only"
+    }
+  ],
+  "primary_arithmetic_process": 3064623,
+  "arithmetic_evidence": "completed normally; exact fractions and finite examples; no numeric process exit field exposed",
+  "native_build": "NOT_RUN",
+  "native_tests": "NOT_RUN",
+  "training": "NOT_RUN",
+  "games": "NOT_RUN",
+  "further_review_required": false,
+  "implementation_blocked_by_performance_unknown": false,
+  "skill_context_used": [
+    "Mathbox proof-audit 4.0.0 SKILL.md and references/obligation-checklists.md",
+    "PhysMath Research Loop 1.3.0 SKILL.md; POLICY_INTEGRATION.md; THEORY_LOOP.md R06; SUBAGENT_MODE.md"
+  ],
+  "review_independence": "native separate child, raw frozen proofs read; context prompted, not blind or independent-model",
+  "report": "PROOF_AUDIT152.md"
+}

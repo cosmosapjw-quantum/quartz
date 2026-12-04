@@ -157,7 +157,7 @@ I_Delta(E join E') = I_Delta(E) join I_Delta(E')
 
 whenever the original join is compatible.
 
-Proof. Membership on either side is exactly membership in at least one source and absence of a changed dependency. This distributivity fails if dependency records omit indirect dependencies; transitive closure is part of the assumption.
+Proof. Membership on either side is exactly membership in at least one source and absence of a changed dependency. The union/filter identity is algebraic for a consistent per-payload predicate, even if its recorded dependencies are incomplete. Complete transitive dependencies are required for the semantic guarantee that every surviving payload remains valid.
 
 Computational consequence: rule-state structures can survive a model update, model evaluations can be invalidated selectively, and composite bounds depending on those evaluations must also be invalidated. An exact game-terminal proof depending only on rule/state need not be discarded when weights change. A cutoff estimate cannot be relabeled a rule-terminal fact.
 
@@ -171,7 +171,7 @@ N(E) = |E|,
 W(E) = sum_(i in E) z_i,
 S2(E) = sum_(i in E) z_i^2.
 
-If the ID sets are disjoint, these sufficient statistics add. In general subtract the intersection once. The merged mean W/N is exactly the empirical mean over unique records.
+If the ID sets are disjoint, these sufficient statistics add. In general subtract the intersection once. For N>0 the merged mean W/N is exactly the empirical mean over unique records; at N=0 keep N=W=S2=0 and an explicit no-estimate state.
 
 Proof. Partition the union into E_1 minus E_2, E_2 minus E_1, and their intersection. Each unique ID contributes exactly once to each statistic. Disjointness removes the intersection term.
 
@@ -185,20 +185,20 @@ First implementation consequence: retain old aggregates as archival evidence, bu
 
 ## 8. Proposition 4: finite lifetime compute break-even
 
-Fix a common semantic output contract and a common workload: the same sequence of requested expansions, with the same required payloads. Reuse and recomputation must produce equivalent evidence for those requests. Equal expansion payloads alone do not make two whole searches the same workload; that stronger coupling needs Proposition 1's first-touch/schedule condition. For one capsule over H candidate requests, let J be its compatible successful reuse events. Let c_write be admission CPU time, c_lookup,t include all hit/miss routing costs, c_redo,j the matched fresh-reconstruction CPU cost, and c_reuse,j the payload retrieval, validation and rehydration CPU cost, explicitly excluding the separately charged directory/index lookup. The timing intervals are disjoint; no lookup is debited twice. Then the net lifetime CPU saving is exactly
+Fix a common semantic output contract and a common workload: the same sequence of requested expansions, with the same required payloads. Reuse and recomputation must produce equivalent evidence for those requests. Equal expansion payloads alone do not make two whole searches the same workload; that stronger coupling needs Proposition 1's first-touch/schedule condition. For one capsule over H candidate requests, let J be its compatible successful reuse events. Let c_write be admission CPU time, c_lookup,t include all hit/miss routing costs, c_redo,j the matched fresh-reconstruction CPU cost, and c_reuse,j the payload retrieval, validation and rehydration CPU cost, explicitly excluding the separately charged directory/index lookup. The timing intervals are disjoint; no lookup is debited twice. Let c_other>=0 include all otherwise unassigned maintenance, promotion, eviction and equality/index upkeep costs, with disjoint nonoverlapping accounting. Then the net lifetime CPU saving is exactly
 
 Delta_cpu = sum_(j in J) (c_redo,j - c_reuse,j)
-            - c_write - sum_(t=1)^H c_lookup,t.
+            - c_write - sum_(t=1)^H c_lookup,t - c_other.
 
 This equality is cost accounting: partition the complete baseline and memory execution paths into common work and changed work, then cancel common work. It is positive precisely when avoided reconstruction exceeds all added lifecycle work. If c_redo is a counterfactual estimate rather than a paired measurement, the resulting Delta is predicted, not measured. For eager warm search with a changed request schedule, report each complete pipeline's actual cost and quality separately; the fixed-workload cancellation is not a claim of whole-search equivalence.
 
 For homogeneous request probability p of compatible reuse, cost saving per hit s=c_redo-c_reuse, lookup l and admission w,
 
-E[Delta_cpu] = H p s - H l - w.
+E[Delta_cpu] = H p s - H l - w - E[c_other].
 
-When s>0, break-even is p > (H l+w)/(H s). If s<=0, this particular pure compute-saving route has no positive compute saving; a separate decision-quality gain can still justify retrieval.
+When s>0, break-even is p > (H l+w+E[c_other])/(H s), for H>0. If s<=0, this particular pure compute-saving route has no positive compute saving; a separate decision-quality gain can still justify retrieval.
 
-Illustrative checked toy, not QUARTZ timing: H=100 requests, w=50 microseconds, l=1 microsecond/request, c_redo=80 microseconds, c_reuse=15 microseconds. Break-even requires more than 2.3077 compatible hits, or expected hit probability greater than 2.3077%. Ten hits save 500 microseconds. With a 2-microsecond redo cost, each 15-microsecond retrieval instead loses 13 microseconds before admission/lookups. This explains why matching NN-call counts is insufficient.
+Illustrative checked toy with c_other=0, not QUARTZ timing: H=100 requests, w=50 microseconds, l=1 microsecond/request, c_redo=80 microseconds, c_reuse=15 microseconds. Break-even requires more than 2.3077 compatible hits, or expected hit probability greater than 2.3077%. Ten hits save 500 microseconds. With a 2-microsecond redo cost, each 15-microsecond retrieval instead loses 13 microseconds before admission/lookups. This explains why matching NN-call counts is insufficient.
 
 Track resource costs as a vector (CPU seconds, wall seconds, resident bytes/byte-seconds, physical NN calls). Scalarization is optional:
 
@@ -215,7 +215,7 @@ with a byte constraint sum_i b_i <= B. These forecasts must be calibrated on one
 
 ## 9. Proposition 5: admissible retirement and resurrection regret
 
-Let epsilon_live>=0 and epsilon_retire>=0. Let Q(a) be the true root action value for a declared finite game/horizon/opponent/minimax target. Suppose valid simultaneous bounds L(a)<=Q(a)<=U(a) are available. Let A_live and D_dorm be a partition of legal root actions. Suppose the live solver returns a_hat with
+Let epsilon_live>=0 and epsilon_retire>=0. Let Q(a) be the true root action value for a declared finite game/horizon/opponent/minimax target. Suppose valid simultaneous bounds L(a)<=Q(a)<=U(a) are available. At a nonterminal root let nonempty A_live and D_dorm be a partition of legal root actions. Suppose the live solver returns a_hat with
 
 Q(a_hat) >= max_(a in A_live) Q(a) - epsilon_live.
 
@@ -227,7 +227,7 @@ then full-root simple regret is at most epsilon_live+epsilon_retire.
 
 Proof. For every dormant a, Q(a)<=U(a)<=max_live L+epsilon_retire<=max_live Q+epsilon_retire. The same upper bound also holds for live actions. Subtract the live-solver lower bound for Q(a_hat).
 
-Resurrection is therefore necessary for maintaining this particular certificate whenever a dormant upper bound exceeds the live lower envelope plus the tolerance and the bound cannot otherwise be tightened. This is a sufficient root-quality condition; heuristic neural scores are not certified intervals. If the finite budget ends before it is established, report the residual certified gap rather than converting an unknown branch to a loss.
+A failed sufficient certificate requires additional work or an explicitly reported residual gap. That work may tighten dormant upper bounds, raise live lower bounds, or resurrect a dormant action; failure of this test alone proves neither actual regret nor necessary resurrection. This is a sufficient root-quality condition; heuristic neural scores are not certified intervals. If the finite budget ends before it is established, report the residual certified gap rather than converting an unknown branch to a loss.
 
 A directly computable final certificate for any chosen action is
 
@@ -264,7 +264,7 @@ Bayesian metalevel variant [S04]: with current accessible information F and unce
 
 ## 11. Proposition 7: exact teacher-target contamination by old counts
 
-Let n>0 fresh root visits yield policy pi_f and let m>=0 imported old counts yield policy pi_old, using temperature 1 for this statement. If they are combined as ordinary visits, the resulting policy is
+Let n>0 fresh root visits yield policy pi_f and let m>=0 imported old counts yield policy pi_old, using temperature 1 for this statement. If m=0, define pi_mix=pi_f and treat pi_old as an arbitrary unused distribution. If they are combined as ordinary visits, the resulting policy is
 
 pi_mix = (n pi_f + m pi_old)/(n+m).
 
@@ -294,7 +294,7 @@ Under an adopted continuous-time Markov approximation, with probabilities p_i an
 
 sigma_eff = (1/2) sum_(i,j) J_ij log[(p_i w_ij)/(p_j w_ji)] >= 0.
 
-Nonnegativity follows termwise from (x-y)log(x/y)>=0. Units are inverse seconds. The corresponding mathematical expression appears in [S10], Eq. (128). Multiplying by k_B provides entropy units but does not establish physical entropy production for this software process. CPU joules, bath temperature and local detailed balance have not been identified. One-way observed transitions may make this expression infinite or unidentifiable; do not add fictitious reverse events merely to get a finite number.
+Nonnegativity follows termwise from (x-y)log(x/y)>=0. Units are inverse seconds. The corresponding mathematical expression appears in [S10], Eq. (128). Multiplying by k_B provides entropy-per-unit-time units (J K^-1 s^-1) but does not establish physical entropy production for this software process. CPU joules, bath temperature and local detailed balance have not been identified. One-way observed transitions may make this expression infinite or unidentifiable; do not add fictitious reverse events merely to get a finite number.
 
 Useful observables are directly measurable: transition counts between tiers; age-dependent reuse probability; bytes per useful revived edge; stale-payload fraction; repeated retire–revive cycles per useful expansion; NN evaluations avoided; and complete CPU cost. Excessive churn reveals a controller defect even without a thermodynamic interpretation. Time-varying evaluator and workload distributions naturally produce a driven, nonstationary effective process; they do not justify a claim of equilibrium or guaranteed optimization by entropy production.
 
