@@ -25,8 +25,8 @@ def checks():
   a=max((1-q[j])*bs[j][1]-sum(q[i]*bs[i][0] for i in range(m) if i!=j) for j in range(m))
   assert a==max(absolute);absn+=1
   alpha=F(1,3);z=[(1-alpha)*a+alpha*b for a,b in zip(p,q)]
-  D=[a-b for a,b in zip(p,z)]
-  assert sum(c*(u if c>=0 else l) for c,(l,u) in zip(D,bs))==alpha*upper;convexn+=1
+  dz=[a-b for a,b in zip(p,z)]
+  assert sum(c*(u if c>=0 else l) for c,(l,u) in zip(dz,bs))==alpha*upper;convexn+=1
   # Native move_to_idx collisions: uniform splitting over equal ids.
   ids=[rng.randrange(max(1,m//2)) for i in range(m)]
   c={j:ids.count(j) for j in set(ids)}
@@ -36,15 +36,16 @@ def checks():
   assert exact==aggregated;groupn+=1
  write(D/"THEORY149.json",dict(box_cases=n,nonincrease_certificates=cert,strict_certificates=strict,all_unknown_cases=flat,absolute_worst_cases=absn,uniform_alias_aggregation=groupn,linear_mixture_cases=convexn,scope="exact rational exhaustive box vertices; box is outer approximation of game-consistent values. Mean bound across roots only, not individual-root guarantee. Exact oracle collapses intervals; sampled policy regret not actual MCTS argmax regret."))
 if __name__=="__main__":
- w=read(D/"MATHHARNESS149.json");m=w["seq148_proposal"]["masses"]
- w["seq149_proposal"]=dict(masses={**m,**{k:m[v] for k,v in {"BV":"CA","DV":"CA","H":"K","M":"K","COST_K":"K","COST_H":"K","ROBUST":"X"}.items()}},events=[],credited={},scope="borrowed receipt and duplicate export, historical trial predictor, exact paired regret guard, distinct engineering and strength evidence")
- write(D/"MATHHARNESS149.json",w)
- e=read(prev/"ENGINES148.json");assert len(e["lanes"])==23
- for k,z in e["external"].items():assert sha(z["path"])==z["sha256"],k
- write(D/"ENGINES149.json",e)
- anchors={s:git("rev-parse",s) for s in ("15f3a198:docs/CONTROLLER_NOTES.md","15f3a198:docs/QUARTZ_THEORY.md","3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md","7241ad0c:docs/THESIS.md","af2f4c19:docs/research/quartz_p2_native_20261201/evidence/heldout/VERDICT.json")}
- hist=ROOT.parent/"quartz_origin148_value_learning_run_20261204/VALUE148.jsonl";assert sha(hist)==read(prev/"TRAIN148.json")["value_sha"]
- write(D/"DRIFT149.json",dict(base=BASE,anchors=anchors,prior={k:sha(prev/k) for k in ("REPORT148.json","NEXT148.md","AUDIT148.json","MATHHARNESS148.json","DRIFT148.json")},historical_trial_sha=sha(hist),historical_p2=read(prev/"DRIFT148.json")["historical_p2"],findings=["148 CA/TL macro1.000863, allocation589697->574188, no speed promotion. K/L optimizer3.464/4.937 seconds; effective acceptance383/384; independent root proxy -0.016%, local surrogate. EA/BA+2.662%, XA/EA+1.401%; natural exact243W5L0D; balanced EA better than XA; S/P78W48L diagnostic. Probe only13 active equal-call exact, regret1->1, no changes. AC/V inactive. P1 actual expected regret reduction per cost, P2 scoped historical C3LI, P3 emergent signatures, P4 actual measured cost. Separate controller and ordinary interior PUCT.","149 exact paired regret bound rather than absolute robust objective; historical K trial-only feasibility model with family-group CV, no old test data; M actual policy delta guard on informative inner verified intervals/exact references, not an oracle in unknown domains. BV borrowed policy span, DV reuse duplicate interior count. All23 native and real external, 96 prospective probes per small game; bounded balanced exact late Hex/C4 and TTT where classes available. No new P2 strength claim."]))
+ if not (D/"STAGES149.jsonl").exists():
+  w=read(D/"MATHHARNESS149.json");m=w["seq148_proposal"]["masses"]
+  w["seq149_proposal"]=dict(masses={**m,**{k:m[v] for k,v in {"BV":"CA","DV":"CA","H":"K","M":"K","COST_K":"K","COST_H":"K","ROBUST":"X"}.items()}},events=[],credited={},scope="borrowed receipt and duplicate export, historical trial predictor, exact paired regret guard, distinct engineering and strength evidence")
+  write(D/"MATHHARNESS149.json",w)
+  e=read(prev/"ENGINES148.json");assert len(e["lanes"])==23
+  for k,z in e["external"].items():assert sha(z["path"])==z["sha256"],k
+  write(D/"ENGINES149.json",e)
+  anchors={s:git("rev-parse",s) for s in ("15f3a198:docs/CONTROLLER_NOTES.md","15f3a198:docs/QUARTZ_THEORY.md","3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md","7241ad0c:docs/THESIS.md","af2f4c19:docs/research/quartz_p2_native_20261201/evidence/heldout/VERDICT.json")}
+  hist=ROOT.parent/"quartz_origin148_value_learning_run_20261204/VALUE148.jsonl";assert sha(hist)==read(prev/"TRAIN148.json")["value_sha"]
+  write(D/"DRIFT149.json",dict(base=BASE,anchors=anchors,prior={k:sha(prev/k) for k in ("REPORT148.json","NEXT148.md","AUDIT148.json","MATHHARNESS148.json","DRIFT148.json")},historical_trial_sha=sha(hist),historical_p2=read(prev/"DRIFT148.json")["historical_p2"],findings=["148 CA/TL macro1.000863, allocation589697->574188, no speed promotion. K/L optimizer3.464/4.937 seconds; effective acceptance383/384; independent root proxy -0.016%, local surrogate. EA/BA+2.662%, XA/EA+1.401%; natural exact243W5L0D; balanced EA better than XA; S/P78W48L diagnostic. Probe only13 active equal-call exact, regret1->1, no changes. AC/V inactive. P1 actual expected regret reduction per cost, P2 scoped historical C3LI, P3 emergent signatures, P4 actual measured cost. Separate controller and ordinary interior PUCT.","149 exact paired regret bound rather than absolute robust objective; historical K trial-only feasibility model with family-group CV, no old test data; M actual policy delta guard on informative inner verified intervals/exact references, not an oracle in unknown domains. BV borrowed policy span, DV reuse duplicate interior count. All23 native and real external, 96 prospective probes per small game; bounded balanced exact late Hex/C4 and TTT where classes available. No new P2 strength claim."]))
  stages=[
  ("R01","Lock original decision objective and current evidence","Verified current Origin148 local/remote, original four anchors. Distinguish actual regret, prediction loss and cost. Preserve all23 configurations, real models, old candidates and historical scoped P2."),
  ("R02","Ground robust decision and metareasoning","Mastin/Jaillet/Chin https://arxiv.org/abs/1401.7043 and https://web.mit.edu/jaillet/www/general/rand_mmr_final.pdf sec3.2 randomized minmax regret interval model; adversary sees distribution not sampled move. Hay et al https://proceedings.mlr.press/r10/hay12a.html metalevel Bayesian computation choice; Tolpin/Shimony https://arxiv.org/abs/1207.5536 simple vs cumulative regret. Ren et al https://proceedings.mlr.press/v80/ren18a.html validation weights. Decision-focused learning https://proceedings.mlr.press/v337/yamao26a.html abstract robust regret losses; use direct elementary box derivation, no imported convergence or calibrated posterior. SciSpace https://scispace.com/papers/mcts-based-on-simple-regret-2ceo9n6q5o. Wolfram algebra checked difference expression; exact rational checks independent."),
@@ -57,9 +58,11 @@ if __name__=="__main__":
  ("R09","Map to actual software","ExpansionView references immutable arena slice; no raw policy clone for selected row; full typed replay still verifies legal and exact fact. DV uses existing legacy row count, no dropped consumer fields. Historical logits fit with numpy IRLS group CV; H gating before actual validation; M inner q/p bound recomputed with same native alias semantics. Independent audit verifies data split, model features/weights, actual trials, exact reference identity and all outputs. Direct probe debit match and actual outcomes separate."),
  ("R10","Close theory track","Constructive proof and finite checks complete. Deferred lean legacy field removal (downstream compatibility), generalized Chess960 UCI, production parallel scratch path, dynamic dual price pending informative outcomes. No blanket performance claim.")
  ]
+ done={json.loads(x)["stage"] for x in (D/"STAGES149.jsonl").read_text().splitlines()} if (D/"STAGES149.jsonl").exists() else set()
  for st,title,body in stages:
+  if st in done:continue
   if st=="R07":checks()
   fs=[md(st+".md",body)]
   if st=="R01":fs += [D/"checkpoint149.py",D/"theory149.py",D/"ENGINES149.json",D/"DRIFT149.json"]
-  if st=="R07":fs += [D/"THEORY149.json"]
+  if st=="R07":fs += [D/"THEORY149.json",D/"theory149.py"]
   commit(st,title,fs)
