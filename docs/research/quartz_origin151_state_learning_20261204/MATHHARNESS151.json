@@ -6,8 +6,16 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 1.0000000000000002,
+      "proposal_weight": 0.5299438762749997,
       "status": "conjectural"
+    },
+    "N151-02": {
+      "first_stage": "R02",
+      "id": "N151-02",
+      "log_priority": 0.1,
+      "name": "Stabilizer-correct native policy pooling",
+      "proposal_weight": 0.4700561237250004,
+      "status": "literature-supported project application"
     }
   },
   "context_decisions": {
@@ -32,9 +40,17 @@
       "performance_credit": false,
       "priority_score": 0.25,
       "sha256": "60d277e89efcf5a189bf94aaa7320d7776f2d5db06d976e78789be10ceb1ce3a"
+    },
+    "R02:sources": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R02.md",
+      "candidate": "N151-02",
+      "kind": "literature",
+      "performance_credit": false,
+      "priority_score": 0.1,
+      "sha256": "e3d48ef92e7e600132debf0f661732b41c1a8f3111978a4ab990071335dad592"
     }
   },
-  "latest_stage": "R01",
+  "latest_stage": "R02",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -91,6 +107,15 @@
       "stage": "R01",
       "weights": {
         "JOC151": 1.0000000000000002
+      }
+    },
+    {
+      "candidate": "N151-02",
+      "evidence": "R02:sources",
+      "stage": "R02",
+      "weights": {
+        "JOC151": 0.5299438762749997,
+        "N151-02": 0.4700561237250004
       }
     }
   ]

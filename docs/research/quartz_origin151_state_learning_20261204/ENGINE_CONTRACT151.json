@@ -1,0 +1,882 @@
+{
+  "schema": "quartz_origin151_engine_contract_v1",
+  "date": "2026-12-04 Asia/Seoul",
+  "selected_stages": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "C2_status": "FORMULA_DATA_CODE_MAPPING_PREPARED_NOT_IMPLEMENTED",
+  "scope": "Read-only source/evidence inspection; only staging contract files written",
+  "base": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+  "head": "25f09d97e38150879f8d5007225bb29ecb47a851",
+  "root": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204",
+  "run": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204",
+  "skill_context_used": {
+    "name": "PhysMath Research Loop",
+    "version": "1.3.0",
+    "package": "skill://plugins_6acdfbba921881919e0c17843706aef4/physmath-research-loop",
+    "resources": [
+      "SKILL.md",
+      "references/POLICY_INTEGRATION.md",
+      "references/THEORY_LOOP.md R1-R4",
+      "references/CODING_LOOP.md C2",
+      "references/SUBAGENT_MODE.md"
+    ]
+  },
+  "source_identity": [
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/AGENTS.md",
+      "sha256": "bde9151f6ffad6f19c1178cce0847af27e3e294b1c8e020f5cba1a5694bfe8f9",
+      "bytes": 1673
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/game.rs",
+      "sha256": "50e0761117858455e0dcf22b211ab444cee281b93e1995fb1553f31e12d2a463",
+      "bytes": 8552
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/main.rs",
+      "sha256": "9371950301b74c0994412852ba348dc2be751f03f7f83d28f44ab928cb8ea5e3",
+      "bytes": 241226
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts_server.rs",
+      "sha256": "148eadef5dfb34462c0ef0f547ef61f9a5621f076701dc781e9a804d388dcd31",
+      "bytes": 322786
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/mod.rs",
+      "sha256": "b228071946f78366c108863e23697c12b84e9f2a59cc438d6c7de77ce345e110",
+      "bytes": 143024
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/meta.rs",
+      "sha256": "7abe8d9e48c4a392f30356cd9a1695e96e6858f959ad9a3a96b5e129b6aef1c3",
+      "bytes": 17510
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/eval.rs",
+      "sha256": "2620b7e929dc390b1a674341b5d0a58f6f392d964480e56fb9ad3044929045f5",
+      "bytes": 97442
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/games/go.rs",
+      "sha256": "eff43ee456667fca4c32c963e4ab3d86ef7505b05a3000196d469c5bd57ffb55",
+      "bytes": 88234
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/games/chess.rs",
+      "sha256": "2ed9f4d36cc2058ecbf443abec80aba55dc0235111a7b664a192dd73ca659014",
+      "bytes": 101405
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/games/gomoku.rs",
+      "sha256": "ce0197e7eabbeca4101813718b2ddc76af5ff9b06ac44694e009021b7e1933c2",
+      "bytes": 45940
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/games/gomoku15.rs",
+      "sha256": "0f8cc3c3fae1819b807f0c0eae27cf77ff8f2d1d893f09f82b019682bcf2ef0d",
+      "bytes": 83991
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/games/tictactoe.rs",
+      "sha256": "45f552117481ef00e966d461c111e2de41de2d5f504390c376d675d8c1de35f8",
+      "bytes": 11026
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/hetero149.rs",
+      "sha256": "ccf641050b607126addd2ab463f034f30f59c06a48300ffd9621f9d9cb31358d",
+      "bytes": 133350
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/hetero139_gravity.rs",
+      "sha256": "d28a3f1557d465fc84ed3c2502a6d786397c2ecdeff99ee552a298952d72e833",
+      "bytes": 3299
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/hetero139_hex.rs",
+      "sha256": "d1eb6547b87757d223b02fa6f69ed72598253941c9f79703902faeb05596ee1d",
+      "bytes": 3449
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/hetero139_nn.rs",
+      "sha256": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b",
+      "bytes": 3750
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/src/mcts/hetero139_rapfi.rs",
+      "sha256": "fa292211c79bdb61992f8afe9c699c18ca9561a516849eeb12d27b78ee62b918",
+      "bytes": 6487
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/quartz/game_adapters.py",
+      "sha256": "2697ae6243913222817138ad1548ddeddd7ed59b10179bbdb47baaa334ded638",
+      "bytes": 26249
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin150_direct_decision_20261204/ENGINES150.json",
+      "sha256": "1dd1328cb2e0861dcce0d442ba6e4ee9546f7244f82c76a338286e1ad6a02b2d",
+      "bytes": 5011
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin150_direct_decision_20261204/external150.py",
+      "sha256": "2a5af27fa88c7aa1dba13a2ff8ab8c5382aaba58c36014f8cff4241e30349d90",
+      "bytes": 9512
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_interim150_adversarial_20261204/generic_stateful_bench.py",
+      "sha256": "1e32531c8cae265311d9ac1d2ede423e09e0d8cc7df82e715e9286cb3bea4fa5",
+      "bytes": 20464
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_interim150_adversarial_20261204/external_stateful_bench.py",
+      "sha256": "7c42d765a7fb2e2d2919fc291caae578fa434cceb963decd09ce9d0fc68d6b5e",
+      "bytes": 31961
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_interim150_adversarial_20261204/openspiel_bench.py",
+      "sha256": "4f99c74b88c528f2c8dce66838725b0453640435c7333717136806d5eccd6445",
+      "bytes": 15373
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_interim150_adversarial_20261204/EXTERNAL_AUDIT.json",
+      "sha256": "bd2b15d473fe7cfda74aa32376b21e09bad91c92e3c240f83227010a638751e8",
+      "bytes": 143496
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_interim150_adversarial_20261204/OPENSPIEL_ANALYSIS.json",
+      "sha256": "4a688a88d401a7cbb7314bb73fcac2ab7fa1b12ae75510568f06baabb633a608",
+      "bytes": 56155
+    }
+  ],
+  "report": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/staging/ENGINE_CONTRACT151.md",
+    "sha256": "62f262ea0b04caeafe94b3f5ab0ead4c51bd45a2ee88fa40202217a82dfc8b7e",
+    "bytes": 19288
+  },
+  "coverage": {
+    "native_configurations": [
+      "tictactoe",
+      "gomoku7",
+      "gomoku9",
+      "gomoku15_free",
+      "gomoku15_std",
+      "gomoku15_omok",
+      "gomoku15_renju",
+      "gomoku15_caro",
+      "rapfi15",
+      "chess",
+      "chess960",
+      "go5_cn",
+      "go9_cn",
+      "go9_jp",
+      "go9_kr",
+      "go13_cn",
+      "go13_jp",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "gravity_connect4",
+      "hex5"
+    ],
+    "count": 23,
+    "families": {
+      "TicTacToe": 1,
+      "Gomoku": 8,
+      "Chess": 2,
+      "Go": 10,
+      "Connect4": 1,
+      "Hex": 1
+    },
+    "new_legacy_server_configs": [
+      "gravity_connect4",
+      "hex5",
+      "go5_cn",
+      "gomoku9",
+      "rapfi15"
+    ],
+    "external_programs": [
+      "Stockfish",
+      "GNU Go",
+      "Rapfi",
+      "MoHex",
+      "Pascal Pons Connect4"
+    ],
+    "frameworks": [
+      "OpenSpiel2.0.2"
+    ],
+    "KataGo": "NOT_LOCATED_IN_PRIOR_INVENTORY"
+  },
+  "external_inventory": {
+    "7x6_small.book": {
+      "bytes": 6291513,
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/pascalpons_connect4/7x6_small.book",
+      "sha256": "38f9834317c37d9516e45a21da598569a5d1556595686593d14c2e63f59c1f38"
+    },
+    "c4solver": {
+      "bytes": 79296,
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/pascalpons_connect4/c4solver",
+      "sha256": "fca2b665b1b3dbd88f2f50a7e0ba86fd8ae253f2861da1ad51cf110c69f741ed"
+    },
+    "gnugo": {
+      "bytes": 8087256,
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/gnugo",
+      "sha256": "ed73640a51fa6a1fc206eaf91aff8dc7421dfb85c1bb91b343d2f475a92e1e0a"
+    },
+    "mohex": {
+      "bytes": 4168024,
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-build/src/mohex/mohex",
+      "sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94"
+    },
+    "open_spiel": {
+      "bytes": 8025024,
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/venv/bin/python",
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+    },
+    "open_spiel_wheel": {
+      "bytes": 16048223,
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/wheels/open_spiel-2.0.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "73532021e2990595157e58bc7b744b1997ba705ecf21bf1d5474b51d10196318"
+    },
+    "pbrain-rapfi": {
+      "bytes": 1442256,
+      "path": "/home/cosmosapjw/quantum/research/rapfi_250615_quartz_bridge_build_20261125/pbrain-rapfi",
+      "sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e"
+    },
+    "stockfish": {
+      "bytes": 40418008,
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/stockfish",
+      "sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca"
+    }
+  },
+  "findings": [
+    {
+      "id": "STATE_HISTORY",
+      "status": "SOURCE_VERIFIED",
+      "source": "src/mcts_server.rs:4804-4902; src/games/go.rs:387-426; src/games/chess.rs:764-913",
+      "impact": "Board/FEN replacement discards historical evaluator planes; Go superko history resets. Native sequential state sessions already preserve state.",
+      "repair": "Own native state and replay typed history from explicit initial configuration; snapshots explicitly labelled."
+    },
+    {
+      "id": "TERMINAL_NULL",
+      "status": "SOURCE_AND_PRESERVED_EVIDENCE_VERIFIED",
+      "source": "src/mcts_server.rs:3377-3448,4247-4382; OPENSPIEL_ANALYSIS.json",
+      "impact": "Different reply paths give different null semantics. Eight old raw assertion errors cannot certify native terminal.",
+      "repair": "Explicit terminal boolean, native outcome and reason; absent transport response is separate error."
+    },
+    {
+      "id": "LEGAL_BOUNDARY",
+      "status": "SOURCE_VERIFIED",
+      "source": "src/games/go.rs:1479-1485; src/mcts_server.rs:4541-4550",
+      "impact": "Go index decoding alone accepts illegal moves; inactive/out-of-range slots can silently succeed.",
+      "repair": "Validate against exact current native legal typed moves, reject terminal/stale/inactive requests before atomic mutation."
+    },
+    {
+      "id": "TYPED_ALIAS",
+      "status": "SOURCE_DERIVED_FIXTURE_NOT_RUN",
+      "source": "src/games/chess.rs:104-179,1203-1240,1705-1754; src/mcts_server.rs:4929-4955",
+      "impact": "Chess960 castling and quiet king moves can share policy ID and legacy UCI text.",
+      "fixture_fen": "4k3/8/8/8/8/8/8/5K1R w H - 0 1",
+      "repair": "Packed typed move or state-bound legal token; separate policy ID and wire notation; execute selected typed move directly."
+    },
+    {
+      "id": "ALIAS_PRIOR_LIFT",
+      "status": "SOURCE_VERIFIED_AND_DERIVED",
+      "source": "src/mcts/hetero139_nn.rs:78-117; src/mcts/eval.rs:1190ff",
+      "impact": "Dense callback and native SmallNet differ for aliases.",
+      "formula": "p(m)=exp(z[a(m)])/(k[a(m)]*sum_b exp(z[b])) over legal policy classes",
+      "representative": {
+        "alias_classes": [
+          "A",
+          "A",
+          "B"
+        ],
+        "equal_logits_correct_typed": [
+          0.25,
+          0.25,
+          0.5
+        ],
+        "naive_typed": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "repair": "Use existing direct native SmallNet preserving exact features and multiplicity; no global evaluator redefinition."
+    },
+    {
+      "id": "GO_ADJUDICATION",
+      "status": "SOURCE_AND_PRESERVED_EVIDENCE_VERIFIED",
+      "source": "src/games/go.rs:1100-1212,1422-1448; quartz/game_adapters.py:407-620; EXTERNAL_AUDIT.json",
+      "impact": "All 18 Go terminal margins differ, two winner signs differ; territory dead-group heuristic is not arbitrary life/death adjudication. Native Japanese cycle outcome0 differs from Python void representation.",
+      "repair": "Preserve native search semantics; explicit native score/method/terminal reason plus separately predeclared engine adjudication and saved GTP evidence."
+    },
+    {
+      "id": "ROOT_CONTROLLER",
+      "status": "SOURCE_VERIFIED",
+      "source": "src/mcts_server.rs:1864-1948; src/mcts/meta.rs:1-39",
+      "impact": "Generic state sessions omit the pre-engine root certificate used by full C3LI.",
+      "repair": "Reuse exact existing root certificate explicitly when selected; preserve independent controller/MCTS layers and record probes/time/evaluator calls."
+    }
+  ],
+  "go_counterexamples": [
+    {
+      "source": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_baseline.json",
+        "sha256": "2527fba8ee4db417917d7d783ea995f8bd1d178fa8cf8d5948d11fff3c8a4b11",
+        "bytes": 278627
+      },
+      "cell_id": "go9_cn_o0_white_baseline",
+      "history": [
+        40,
+        39,
+        48,
+        74,
+        30,
+        65,
+        38,
+        54,
+        67,
+        4,
+        24,
+        41,
+        50,
+        43,
+        61,
+        66,
+        76,
+        13,
+        11,
+        56,
+        58,
+        12,
+        20,
+        69,
+        25,
+        36,
+        46,
+        2,
+        22,
+        0,
+        14,
+        78,
+        70,
+        10,
+        45,
+        52,
+        60,
+        15,
+        5,
+        27,
+        28,
+        9,
+        21,
+        51,
+        33,
+        16,
+        7,
+        32,
+        42,
+        26,
+        35,
+        81,
+        81
+      ],
+      "final_board": [
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        1,
+        0,
+        1,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        -1,
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        1,
+        0,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "rule_state": {
+        "black_caps": 1,
+        "ko_point": null,
+        "passes": 2,
+        "white_caps": 0
+      },
+      "project_score": [
+        29.0,
+        33.5
+      ],
+      "gnu_final_score": "B+73.5",
+      "old_status_preserved": "TERMINAL",
+      "admitted_old_status": "SCORE_DISAGREEMENT"
+    },
+    {
+      "source": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_baseline.json",
+        "sha256": "6bf39f78937a139bbe8e22078a07fa6c3ae7125a87c2b56ca8b91f74480ca5b7",
+        "bytes": 278633
+      },
+      "cell_id": "go9_jp_o0_white_baseline",
+      "history": [
+        40,
+        39,
+        48,
+        74,
+        30,
+        65,
+        38,
+        54,
+        67,
+        4,
+        24,
+        41,
+        50,
+        43,
+        61,
+        66,
+        76,
+        13,
+        11,
+        56,
+        58,
+        12,
+        20,
+        69,
+        25,
+        36,
+        46,
+        2,
+        22,
+        0,
+        14,
+        78,
+        70,
+        10,
+        45,
+        52,
+        60,
+        15,
+        5,
+        27,
+        28,
+        9,
+        21,
+        51,
+        33,
+        16,
+        7,
+        32,
+        42,
+        26,
+        35,
+        81,
+        81
+      ],
+      "final_board": [
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        -1,
+        1,
+        0,
+        1,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        -1,
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        1,
+        0,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "rule_state": {
+        "black_caps": 1,
+        "ko_point": null,
+        "passes": 2,
+        "white_caps": 0
+      },
+      "project_score": [
+        4.0,
+        9.5
+      ],
+      "gnu_final_score": "B+72.5",
+      "old_status_preserved": "TERMINAL",
+      "admitted_old_status": "SCORE_DISAGREEMENT"
+    }
+  ],
+  "go_aggregate_evidence": {
+    "terminal_compared": 18,
+    "score_margin_agreement": 0,
+    "winner_agreement": 16,
+    "winner_disagreement": 2,
+    "scope": "Preserved interim150 audit; not a new rerun"
+  },
+  "proposed_protocol": {
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "operations": [
+      "open",
+      "inspect",
+      "step",
+      "search",
+      "close"
+    ],
+    "open_inputs": [
+      "exact lane/configuration",
+      "explicit initial origin",
+      "typed history"
+    ],
+    "receipt_fields": [
+      "schema",
+      "session_id",
+      "state_version",
+      "history transcript and digest",
+      "configuration",
+      "native hash",
+      "tt_hash",
+      "encoder revision",
+      "legal typed tokens",
+      "policy indices",
+      "protocol notation",
+      "terminal",
+      "side_to_move",
+      "outcome_current_if_terminal",
+      "outcome_black_if_terminal",
+      "terminal reason",
+      "native score method",
+      "adjudication status"
+    ],
+    "invariants": [
+      "open/inspect/step do not evaluate NN",
+      "query never mutates rule state",
+      "search uses explicit frozen evaluator and controller identity",
+      "terminal search spends zero evaluator calls",
+      "failed mutation is atomic",
+      "outcome is not inferred from null transport",
+      "packed action selected by MCTS survives serialization",
+      "history hashes are fingerprints, not collision-free equivalence proofs"
+    ],
+    "go_outcomes": [
+      "native rule outcome",
+      "engine adjudicated outcome",
+      "unresolved/void/censored, independently typed"
+    ]
+  },
+  "minimal_edit_map": [
+    {
+      "path": "src/mcts/state151.rs",
+      "kind": "new scoped native module",
+      "purpose": "Typed history-owned states, terminal receipt, legal validation, native SmallNet/controller query; reuse existing game modules"
+    },
+    {
+      "path": "src/mcts/mod.rs",
+      "kind": "one module registration",
+      "purpose": "Expose state151 command entry"
+    },
+    {
+      "path": "src/main.rs",
+      "kind": "one CLI dispatch",
+      "purpose": "Runnable JSON-line endpoint"
+    },
+    {
+      "path": "src/games/go.rs",
+      "kind": "optional read-only accessor",
+      "purpose": "Expose rule metadata, passes/cycle/captures and named native scores without changing outcomes"
+    },
+    {
+      "path": "src/games/chess.rs",
+      "kind": "optional wire helper",
+      "purpose": "UCI_Chess960 castling mapping from typed move and rook files"
+    },
+    {
+      "path": "docs/research/quartz_origin151_state_learning_20261204/external151.py",
+      "kind": "future owned adapter",
+      "purpose": "Actual external matches using native typed endpoint and declared adjudication, no new trainer"
+    },
+    {
+      "path": "src/mcts/hetero149.rs",
+      "kind": "optional runtime arena seed list",
+      "purpose": "Fresh all-23 trained-model arena panels, old defaults preserved; no learner or search algorithm change"
+    }
+  ],
+  "regression_plan": [
+    {
+      "name": "ttt_terminal",
+      "history": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "expect": {
+        "terminal": true,
+        "current_player": -1,
+        "outcome_current": -1,
+        "outcome_black": 1,
+        "terminal_evaluator_calls": 0
+      }
+    },
+    {
+      "name": "c4_terminal",
+      "history": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "expect": "Native/OpenSpiel legal/terminal/outcome agreement"
+    },
+    {
+      "name": "hex_terminal",
+      "history": [
+        0,
+        1,
+        5,
+        2,
+        10,
+        3,
+        15,
+        4,
+        20
+      ],
+      "expect": "Native/OpenSpiel no-swap orientation and outcome agreement"
+    },
+    {
+      "name": "chess960_alias",
+      "fen": "4k3/8/8/8/8/8/8/5K1R w H - 0 1",
+      "expect": "Two typed moves survive identical policy index/display; successor and UCI_Chess960 wire differ"
+    },
+    {
+      "name": "go_legal_and_history",
+      "expect": "Occupied/suicide/ko/stale/terminal mutation rejection, atomic before-after identity; replay preserves features"
+    },
+    {
+      "name": "go53_adjudication",
+      "fixtures": [
+        {
+          "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_cn_o0_white_baseline.json",
+          "sha256": "2527fba8ee4db417917d7d783ea995f8bd1d178fa8cf8d5948d11fff3c8a4b11",
+          "bytes": 278627
+        },
+        {
+          "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external_stateful/go9_jp_o0_white_baseline.json",
+          "sha256": "6bf39f78937a139bbe8e22078a07fa6c3ae7125a87c2b56ca8b91f74480ca5b7",
+          "bytes": 278633
+        }
+      ],
+      "expect": "Explicit native terminal/raw score; independent GNU score recorded with source identity and method, never silently substituted"
+    },
+    {
+      "name": "model_controller_parity",
+      "expect": "Native SmallNet exact representation; certificate/noncertificate cases; consumed iterations and physical rows"
+    },
+    {
+      "name": "all_external_smoke",
+      "expect": "One bounded paired-color match per compatible existing program/framework before expanded pre-registered panels"
+    }
+  ],
+  "remaining": {
+    "implementation": "NOT_RUN_UNTIL_PARENT_R10_SIGNAL",
+    "build_tests": "NOT_RUN",
+    "new_games": "NOT_RUN",
+    "external_score_queries": "NOT_RUN",
+    "constraints": [
+      "Korean/GNU matching rule contract unresolved",
+      "Omok/Caro/Rapfi matching rules unresolved",
+      "Rapfi prior SIGABRT runtime cause unresolved; failure is not loss",
+      "OpenSpiel large-state exact minimax not assumed feasible",
+      "No general strength claim from representation repair"
+    ]
+  },
+  "preservation": {
+    "old_sources_models_datasets": "UNCHANGED",
+    "canonical_docs": "UNTOUCHED_BY_THIS_SLICE",
+    "commits_pushes_deletion": 0,
+    "parent_owns_backup_publication": true
+  },
+  "fresh_native_arena": {
+    "status": "SOURCE_VERIFIED_DESIGN_NOT_IMPLEMENTED",
+    "source": "src/mcts/hetero149.rs:2490-2517,2562-2586,2626-2676,3158-3224,3281-3285",
+    "runtime_seed_interface_exists": false,
+    "default_seeds": {
+      "hetero149": [
+        1494000,
+        1494001
+      ],
+      "hetero150": [
+        1504000,
+        1504001
+      ]
+    },
+    "current_semantics": {
+      "models": [
+        "B.bin",
+        "Q.bin"
+      ],
+      "search_arm_both": "B",
+      "cap": 16,
+      "max_additional_plies": 96,
+      "candidate_colour_swaps": 2,
+      "opening_depth": "existing plies(name, seed_list_ordinal)",
+      "censor": "terminal=false and candidate_wdl=null"
+    },
+    "proposed_parameter": "Optional arena-only QUARTZ151_ARENA_SEEDS comma-separated unique u64 list, or equivalent explicit CLI flag after R10",
+    "default_invariant": "Absent parameter preserves previous seeded histories and algorithms; strict invalid input errors",
+    "validation": [
+      "nonempty bounded list",
+      "unique u64 values",
+      "preserve supplied order",
+      "arena-only scope"
+    ],
+    "scientific_limit": "Fresh seeds are not automatically fresh states; compare actual typed opening histories/state classes against training/old panels before outcome-based selection. Repeated arm/color/seed panels are paired clusters.",
+    "implementation_owner": "/root/engine_inventory after R10",
+    "regressions_not_run": [
+      "unset vs explicit-old-seeds deterministic content parity excluding timings",
+      "fresh supplied list yields2*len(seeds)game receipts per lane",
+      "invalid duplicate out-of-range values fail",
+      "old train/calibration/acceptance/test seeds unchanged"
+    ]
+  }
+}

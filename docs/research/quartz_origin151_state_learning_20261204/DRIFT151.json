@@ -1,0 +1,35 @@
+{
+  "anchors": [
+    {
+      "commit": "7241ad0c",
+      "path": "docs/THESIS.md",
+      "sha256": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f"
+    },
+    {
+      "commit": "15f3a198",
+      "path": "docs/CONTROLLER_NOTES.md",
+      "sha256": "1491beadd124609730b9778b6ce435b086077b4992186964eb9766bfafd4291b"
+    },
+    {
+      "commit": "3bcaa435",
+      "path": "docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md",
+      "sha256": "995e790cbe97938b44e1c04be51046e850d3760448b7270c8361b4c823a127c7"
+    }
+  ],
+  "drift_findings": [
+    "preserve all interim150 raw records",
+    "reuse existing game states, avoid new lossy board simulator",
+    "learning target mutation cannot be promoted through search-only wins",
+    "physical costs accompany NN rows",
+    "known OLD Origin146 projection is reused, not relabeled novel"
+  ],
+  "historical_boundary": "Original legacy proposal explicitly rejects literal thermodynamic claims; current nonequilibrium effective-process framework is a qualified extension.",
+  "invariants": [
+    "separate metacognitive controller and MCTS",
+    "information and control objective accounts for actual paid computation",
+    "nonequilibrium framework with explicit effective-state conventions",
+    "typed state and evaluator identity distinct from empirical MCTS statistics",
+    "falsification and failure preservation"
+  ],
+  "stage": "R02"
+}
