@@ -1,0 +1,57 @@
+{
+  "A": {
+    "assumptions": [
+      "same History152 TT equivalence in every compared arm",
+      "same full replay origin/history and epoch",
+      "same initial root evaluation and fresh stats",
+      "same action ordering and RNG stream/consumption",
+      "deterministic evaluator",
+      "no eager materialization"
+    ],
+    "claim": "fixed logical trace equality",
+    "status": "derived conditional"
+  },
+  "B": {
+    "claim": "full cost break-even",
+    "equation": "saved hit forward cost > acquisition + query + journal + serve + maintenance",
+    "status": "derived additive model; measured total governs real hardware",
+    "units": "CPU seconds; wall separately"
+  },
+  "C": {
+    "assumptions": [
+      "every bypass or miss falls back to same evaluator"
+    ],
+    "claim": "gate prediction error does not alter exact search semantics",
+    "status": "derived conditional"
+  },
+  "D": {
+    "assumptions": [
+      "root included",
+      "at most one fresh call per simulation",
+      "same conservative P<B guard for cached and no-cache physical arms"
+    ],
+    "claim": "P<=B and L<=2B sequential cap",
+    "status": "derived conditional; no finite strength monotonicity"
+  },
+  "E": {
+    "assumptions": [
+      "same dataset",
+      "same initialization and batches",
+      "same RNG",
+      "deterministic implementation"
+    ],
+    "claim": "same fixed-logical teachers imply same deterministic optimizer trajectory",
+    "status": "derived conditional"
+  },
+  "F": {
+    "assumptions": [
+      "bounded input",
+      "0<beta<alpha<=1",
+      "enforce all post-mutation caps",
+      "count index/model/history metadata",
+      "transient RSS measured separately"
+    ],
+    "claim": "EMA boundedness and single payload owner postcondition",
+    "status": "derived conditional"
+  }
+}
