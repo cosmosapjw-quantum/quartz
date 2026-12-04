@@ -9,7 +9,7 @@
         "152 bounded ownership",
         "online rent-or-buy"
       ],
-      "proposal_weight": 0.25,
+      "proposal_weight": 0.2,
       "status": "derived_reserve"
     },
     "N153-R02": {
@@ -21,7 +21,7 @@
         "CMM joint memory read/write",
         "152 repeated recall"
       ],
-      "proposal_weight": 0.25,
+      "proposal_weight": 0.2,
       "status": "reserve"
     },
     "N153-R03": {
@@ -30,7 +30,7 @@
       "log_priority": 0.0,
       "name": "TT-equivalence and RNG coupling across all memory comparators",
       "novelty_scope": "new explicit control for demand-journal experiment",
-      "proposal_weight": 0.25,
+      "proposal_weight": 0.2,
       "status": "active_contract"
     },
     "N153-R04": {
@@ -39,8 +39,16 @@
       "log_priority": 0.0,
       "name": "single-event marginal cost attribution for retrieval promotion",
       "novelty_scope": "new measured-cost repair for153",
-      "proposal_weight": 0.25,
+      "proposal_weight": 0.2,
       "status": "active_contract"
+    },
+    "N153-R05": {
+      "id": "N153-R05",
+      "log_priority": 0.0,
+      "name": "uncertainty-aware KL mutation gain gate",
+      "novelty_scope": "new153allocation bound application; standard entropy optimization",
+      "proposal_weight": 0.2,
+      "status": "derived_reserve"
     }
   },
   "components": {},
@@ -81,6 +89,13 @@
       "kind": "derived",
       "performance_credit": false,
       "sha256": "655c80aa4bfd667a98c6f96a743a240436a9339e4823bc6aa844f6d9c3113991"
+    },
+    "R05:196f288a00826b020004266a8b247cc00d2f3e28dbffdbce514c14f1e9fa839c": {
+      "artifact": "docs/research/quartz_origin153_demand_memory_20261204/R05.md",
+      "candidate": "N153-R05",
+      "kind": "derived",
+      "performance_credit": false,
+      "sha256": "196f288a00826b020004266a8b247cc00d2f3e28dbffdbce514c14f1e9fa839c"
     }
   },
   "parent": {
@@ -2697,6 +2712,17 @@
         "N153-R02": 0.25,
         "N153-R03": 0.25,
         "N153-R04": 0.25
+      }
+    },
+    {
+      "evidence": "R05:196f288a00826b020004266a8b247cc00d2f3e28dbffdbce514c14f1e9fa839c",
+      "stage": "R05",
+      "weights": {
+        "N153-R01": 0.2,
+        "N153-R02": 0.2,
+        "N153-R03": 0.2,
+        "N153-R04": 0.2,
+        "N153-R05": 0.2
       }
     }
   ]
