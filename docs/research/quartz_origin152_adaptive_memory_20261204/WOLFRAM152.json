@@ -1,0 +1,13 @@
+{
+  "code": "Clear[v,h,disc,prob,cost,ret];\nsol=FullSimplify[v/.First[Solve[v==-h+disc*(prob*(cost-ret)+(1-prob)*v),v]],Assumptions->0<disc<1&&0<=prob<=1];\nequiv=FullSimplify[(sol>0)==(disc*prob*(cost-ret)>h),Assumptions->0<disc<1&&0<=prob<=1&&h>=0&&cost>=0&&ret>=0];\nz=q1 Exp[g1/tau]+q2 Exp[g2/tau];\nps=q1 Exp[g1/tau]/z;\nf[x_]:=x*g1+(1-x)*g2-tau*(x*Log[x/q1]+(1-x)*Log[(1-x)/q2]);\nstat=FullSimplify[D[f[x],x]/.x->ps,Assumptions->tau>0&&q1>0&&q2>0&&Element[{g1,g2},Reals]];\nhess=FullSimplify[D[f[x],{x,2}],Assumptions->0<x<1&&tau>0];\nflux=FullSimplify[(a-b)*Log[a/b]>=0,Assumptions->a>0&&b>0];\n{sol,equiv,stat,hess,flux}\n",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Out[1]= {(-h + disc*prob*(cost - ret))/(1 + disc*(-1 + prob)), True, 0, tau/((-1 + x)*x), (a - b)*Log[a/b] >= 0}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

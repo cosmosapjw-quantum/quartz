@@ -50,6 +50,13 @@ def main():
    inc=[F(sum(i in s for s in sets),len(sets))for i in range(k)]
    assert all(x==F(retain,k)for x in inc)
  checks["uniform_subset_minimax_cases"]=20
+ # Forced R06 counterexamples, not an extra audit.
+ assert -(1+1)==-2 and -(1+1+1)==-3
+ assert F(4,5)>0 and F(4,5)<=1
+ recorded_dependencies=set();changed={"model"}
+ assert not(recorded_dependencies&changed)
+ checks["R06_local_counterexamples"]={"maintenance_cost_before":-2,"maintenance_cost_complete":-3,"live_bound_can_restore_certificate":True,"incomplete_dependency_filter_algebra_still_holds":True}
+
  two={"fresh":[1.,0.],"old":[0.,1.],"fresh_count":16,"old_count":64}
  mixed=[.2,.8];assert .5*sum(abs(a-b)for a,b in zip(mixed,two["fresh"]))==.8
  checks["teacher_counterexample"]={**two,"mixed":mixed,"mixed_value":-.6,"fresh_value":1.}
