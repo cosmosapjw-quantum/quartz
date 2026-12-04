@@ -1,0 +1,222 @@
+{
+  "exact_failed_file_attribution": "unresolved_empty_gh_log_response",
+  "failed_log_command": {
+    "argv": [
+      "gh",
+      "run",
+      "view",
+      "47441907255",
+      "--log-failed"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "observed_utc": "2026-12-04T23:39:25.707486+00:00",
+  "run": {
+    "conclusion": "failure",
+    "databaseId": 47441907255,
+    "headSha": "25db97642444e38c74facf7eca6fa0ad120a681f",
+    "jobs": [
+      {
+        "completedAt": "2026-12-04T22:58:55Z",
+        "conclusion": "success",
+        "databaseId": 145421522574,
+        "name": "real-loop smoke",
+        "startedAt": "2026-12-04T22:51:55Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Rust",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install Python dependencies",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Build Rust binary",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run real-loop smoke",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Set up Python",
+            "number": 13,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout",
+            "number": 14,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47441907255/job/145421522574"
+      },
+      {
+        "completedAt": "2026-12-04T22:56:06Z",
+        "conclusion": "success",
+        "databaseId": 145421522864,
+        "name": "cargo test --release",
+        "startedAt": "2026-12-04T22:51:54Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Rust",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Cargo cache",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run cargo test (release)",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Cargo cache",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47441907255/job/145421522864"
+      },
+      {
+        "completedAt": "2026-12-04T22:52:38Z",
+        "conclusion": "failure",
+        "databaseId": 145421522897,
+        "name": "pytest tests/",
+        "startedAt": "2026-12-04T22:51:54Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install Python dependencies",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "name": "Check Ruff formatting",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Run pytest",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Post Set up Python",
+            "number": 11,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout",
+            "number": 12,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47441907255/job/145421522897"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47441907255"
+  },
+  "schema": "origin155_parent_CI_observation/v1",
+  "source_head": "25db97642444e38c74facf7eca6fa0ad120a681f"
+}

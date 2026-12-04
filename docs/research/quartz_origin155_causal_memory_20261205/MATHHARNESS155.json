@@ -10,8 +10,21 @@
       "name": "signed-opportunity bottleneck under feature coarsening",
       "novelty_scope": "155 attainable lower bound for every old-feature-measurable routing policy; general VOI principles are reused",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 1.0,
+      "proposal_weight": 0.5,
       "route": "causal_observation"
+    },
+    "N155-R02": {
+      "id": "N155-R02",
+      "initial_log_priority": 0.0,
+      "lineage": [
+        "N154-C10"
+      ],
+      "log_priority": 0.0,
+      "name": "sharp robust feature value with probability perturbation",
+      "novelty_scope": "factor1 mean-error radius and K TV probability uncertainty in155 feature purchase",
+      "prior_status": "explicit_context_transfer_heuristic",
+      "proposal_weight": 0.5,
+      "route": "robust_paid_feature"
     }
   },
   "components": {},
@@ -32,6 +45,13 @@
       "kind": "derived",
       "performance_credit": false,
       "sha256": "843b37e421122dfd10c2cec0ab7fa9077a2d65dedd130c9f1edf2b1806f3d908"
+    },
+    "R02:3085807c5a4ca0e1dfc112a2345f6bb50f1b3df8eb9579fd9e8751209cdef6e2": {
+      "artifact": "docs/research/quartz_origin155_causal_memory_20261205/R02.md",
+      "candidate": "N155-R02",
+      "kind": "derived",
+      "performance_credit": false,
+      "sha256": "3085807c5a4ca0e1dfc112a2345f6bb50f1b3df8eb9579fd9e8751209cdef6e2"
     }
   },
   "parent": {
@@ -303,6 +323,14 @@
       "stage": "R01",
       "weights": {
         "N155-R01": 1.0
+      }
+    },
+    {
+      "evidence": "R02:3085807c5a4ca0e1dfc112a2345f6bb50f1b3df8eb9579fd9e8751209cdef6e2",
+      "stage": "R02",
+      "weights": {
+        "N155-R01": 0.5,
+        "N155-R02": 0.5
       }
     }
   ]
