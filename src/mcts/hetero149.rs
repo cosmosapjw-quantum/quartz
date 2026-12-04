@@ -3014,6 +3014,16 @@ pub(crate) fn cli(args: &[String]) {
 mod tests {
     use super::*;
     #[test]
+    fn hetero150_lean_contract(){
+      let ev:Arc<dyn Evaluator<TicTacToe>>=Arc::new(ShortRollout{max_depth:6,draw_value:0.,seed:Some(139)});
+      let h=[4,0];let s=TicTacToe::initial().apply_move(h[0]).apply_move(h[1]);
+      let(_,d)=search(&s,&h,&ev,&||{},"DV",256,150,&mut Memory::default());
+      let(_,l)=search(&s,&h,&ev,&||{},"LE",256,150,&mut Memory::default());
+      assert_eq!(d["expansion145"],l["expansion145"]);assert_eq!(d["facts"],l["facts"]);
+      assert!(l["interior144"].is_null());assert_eq!(l["schema150"],"lean_expansion_v1");
+      assert_eq!(l["legacy_count150"],d["interior144"]["rows"].as_array().unwrap().len());
+    }
+    #[test]
     fn hetero149_legacy_count() {
         let q = json!({"rows":[{"a":1},{"a":2}],"examined":3});
         assert_eq!(legacy_count(&q), 2);
