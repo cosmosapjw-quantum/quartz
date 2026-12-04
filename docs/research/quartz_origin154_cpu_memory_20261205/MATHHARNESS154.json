@@ -10,7 +10,7 @@
       "name": "CPU-debt-aware resource-price frontier",
       "novelty_scope": "new application to native threshold crossing and client gate tax",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.5041612570915316,
+      "proposal_weight": 0.33517638973662933,
       "route": "CPU_comparator"
     },
     "N154-R02": {
@@ -23,7 +23,20 @@
       "name": "competitive admission with explicit victim opportunity loss",
       "novelty_scope": "new concrete construction against canonical153 registry",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.4958387429084684,
+      "proposal_weight": 0.32964722052674134,
+      "route": "native_or_learning_contract"
+    },
+    "N154-R03": {
+      "id": "N154-R03",
+      "initial_log_priority": 0.020807036095775326,
+      "lineage": [
+        "N153-R08"
+      ],
+      "log_priority": 0.020807036095775326,
+      "name": "nonpreemptible CPU quantum and tail governor",
+      "novelty_scope": "new concrete construction against canonical153 registry",
+      "prior_status": "explicit_context_transfer_heuristic",
+      "proposal_weight": 0.33517638973662933,
       "route": "native_or_learning_contract"
     }
   },
@@ -52,6 +65,13 @@
       "kind": "derived",
       "performance_credit": false,
       "sha256": "69dfb50957be184b579f3f6d692aa5244addabcf8d6f2beaadd8965fb8b9122e"
+    },
+    "R03:b63864213104632f08d95c8870e03f624f6b971de570c361f7a38b2be6d491ad": {
+      "artifact": "docs/research/quartz_origin154_cpu_memory_20261205/R03.md",
+      "candidate": "N154-R03",
+      "kind": "derived",
+      "performance_credit": false,
+      "sha256": "b63864213104632f08d95c8870e03f624f6b971de570c361f7a38b2be6d491ad"
     }
   },
   "parent": {
@@ -253,6 +273,15 @@
       "weights": {
         "N154-R01": 0.5041612570915316,
         "N154-R02": 0.4958387429084684
+      }
+    },
+    {
+      "evidence": "R03:b63864213104632f08d95c8870e03f624f6b971de570c361f7a38b2be6d491ad",
+      "stage": "R03",
+      "weights": {
+        "N154-R01": 0.33517638973662933,
+        "N154-R02": 0.32964722052674134,
+        "N154-R03": 0.33517638973662933
       }
     }
   ]
