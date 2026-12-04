@@ -94,6 +94,55 @@ def independent_forward(path,rows):
                 alias_floor=avg(floors),raw_class_worst_member_proxy_regret=avg(regrets),
                 reference_visited_fraction=avg(coverages),near_tie_rows=sum(near_tie))
 
+def audit_credits(h,summary,comparisons,learning,game_bounds):
+    empirical=sorted([(key,e) for key,e in h['evidence'].items() if e['kind']=='empirical'],
+                     key=lambda row:row[1]['empirical_sequence'])
+    if not empirical:
+        return {'status':'not_applied','events':0,'components':len(h['components'])}
+    assert len(empirical)==12
+    before=read(D/'harness_snapshots/C08_before_empirical.json')
+    priorities={k:v['log_priority'] for k,v in before['candidates'].items()}
+    p=read(D/'PLAN154.json');seen={};events=[];routes={'M/F':'N154-R03','G/F':'N154-R05','D/G':'N154-R04'}
+    for seq,(eid,e) in enumerate(empirical,1):
+        c=e['context'];contrast=c['comparison'];kind=c['kind']
+        assert e['empirical_sequence']==seq and e['candidate']==routes[contrast]
+        assert c['plan_sha256']==sha(D/'PLAN154.json')
+        for k in ['binary_sha256','panel_sha256','scoring_sha256']: assert c[k]==p[k]
+        if kind=='cost':
+            resource=c['resource_estimand'].split(':')[0]
+            expected=-macro(comparisons[resource,contrast])[0]
+            assert len(e['raw_id_sha_map'])==736
+        elif kind=='learning':
+            assert c['resource_estimand']=='heldout_common_reference_CE_plus_MSE'
+            expected=macro(learning[contrast])[0]; assert len(e['raw_id_sha_map'])==92
+        else:
+            assert kind=='strength'
+            game_kind=c['resource_estimand'].split(':')[0].removeprefix('native_')
+            lo,hi=game_bounds[game_kind+' '+contrast]['family_macro_interval']
+            expected=lo if lo>0 else hi if hi<0 else 0.
+        expected=max(-1.,min(1.,expected));close(expected,e['score'])
+        before_value=priorities[e['candidate']];close(e['log_priority_before'],before_value)
+        after=max(-4.,min(4.,before_value+expected));close(e['log_priority_after'],after)
+        priorities[e['candidate']]=after
+        artifact=ROOT/e['artifact'];assert sha(artifact)==e['artifact_sha256']
+        ck=hashlib.sha256(canonical(c)).hexdigest()
+        for raw_id,digest in e['raw_id_sha_map'].items():
+            if kind=='cost': path=RUN/'cost154'/f'{raw_id}.json'
+            elif kind=='learning':
+                prefix,lane,sd,label=raw_id.split(':');assert prefix=='fit'
+                path=RUN/'learning154/models'/lane/sd/(label+'.fit.json')
+            else: path=RUN/'learning154/games'/f'{raw_id}.json'
+            assert sha(path)==digest
+            key=ck+':'+raw_id;assert key not in seen;seen[key]=eid
+        events.append(dict(sequence=seq,candidate=e['candidate'],kind=kind,comparison=contrast,
+                           score=expected,raw_components=len(e['raw_id_sha_map'])))
+    assert seen==h['components'] and len(seen)==3588
+    for key,value in priorities.items():close(h['candidates'][key]['log_priority'],value)
+    for key,c in h['candidates'].items():
+        if key not in priorities:close(c['log_priority'],c['initial_log_priority'])
+    return {'status':'implementation_verified','events':12,'components':len(seen),'rows':events,
+            'scope':'Exact frozen score replay and exploratory priority/softmax accounting; shared baselines are not independent trials.'}
+
 def audit(windows):
     begin=time.monotonic(); p=read(D/'PLAN154.json'); ps=sha(D/'PLAN154.json')
     suffix='WINDOW0' if windows==1 else 'ALL'; summary=read(D/f'RESULTS154_{suffix}.json')
@@ -240,6 +289,7 @@ def audit(windows):
         bounds_report[kind+' '+contrast]={'all':bounds(games),'eligible':bounds(eligible),'family_macro_interval':interval}
     h=read(D/'MATHHARNESS154.json');bank=h['candidates'];maxp=max(c['log_priority'] for c in bank.values());z=math.fsum(math.exp(c['log_priority']-maxp)for c in bank.values())
     for c in bank.values():close(c['proposal_weight'],.8*math.exp(c['log_priority']-maxp)/z+.2/len(bank))
+    credit_audit=audit_credits(h,summary,comparisons,learning,bounds_report)
     out={'schema':'origin154_independent_evidence_review/v1','status':'implementation_verified',
          'windows':windows,'plan_sha256':ps,'analyzer_sha256':sha(D/'analyze154.py'),'reviewer_script_sha256':sha(__file__),
          'reviewed_result_sha256':sha(D/f'RESULTS154_{suffix}.json'),'panel_roots':panel_count,
@@ -253,6 +303,7 @@ def audit(windows):
          'native_games':game_total,'native_status_counts':dict(counts),'game_bounds':bounds_report,
          'harness_candidates':len(bank),'harness_sha256_at_review':sha(D/'MATHHARNESS154.json'),
          'harness_empirical_components':len(h['components']),
+         'harness_empirical_credit_audit':credit_audit,
          'elapsed_seconds':time.monotonic()-begin,
          'scope':'Independent stdlib raw reconciliation plus NumPy float64 saved-model forward; no scientific campaign rerun, training, game execution, or confidence claim.'}
     path=D/f'EVIDENCE_REVIEW154_{suffix}.json';path.write_text(json.dumps(out,indent=2,sort_keys=True,allow_nan=False)+'\n')

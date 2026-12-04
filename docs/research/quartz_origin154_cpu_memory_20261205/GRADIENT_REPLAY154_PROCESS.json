@@ -1,0 +1,97 @@
+{
+  "complete_campaign_wall_ns": 35289120587,
+  "complete_child_cpu_ns": 35063236000,
+  "cpu_scope": "wait4 child lifetimes include startup, fitting, compression, validation, serialization and exit; wrapper body CPU separately recorded",
+  "failure": null,
+  "finished_utc": "2026-12-04T22:37:32.719235+00:00",
+  "new_performance_evidence": false,
+  "new_primary_fits": 0,
+  "phases": [
+    {
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "test_gradient_replay154",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/gradient_replay154/unit_tests.log",
+      "log_sha256": "23dfd0d38338ea0f3958407502489d84ee0f59146f9b09f6017936c15597aa7c",
+      "maxrss_kib": 34752,
+      "phase": "unit_tests",
+      "pid": 343719,
+      "process_cpu_ns": 78322000,
+      "system_cpu_ns": 14504000,
+      "user_cpu_ns": 63818000,
+      "wall_ns": 82802271
+    },
+    {
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/venv/bin/python",
+        "-B",
+        "gradient_replay154.py",
+        "estimate"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/gradient_replay154/estimate.log",
+      "log_sha256": "6762304b56f58a6aa13f3928a3d35148f2589f2b7b3dd40ee5437348e6b77ee1",
+      "maxrss_kib": 18608,
+      "phase": "estimate",
+      "pid": 343720,
+      "process_cpu_ns": 53411000,
+      "system_cpu_ns": 10880000,
+      "user_cpu_ns": 42531000,
+      "wall_ns": 53674858
+    },
+    {
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/venv/bin/python",
+        "-B",
+        "gradient_replay154.py",
+        "run"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/gradient_replay154/reconstruction.log",
+      "log_sha256": "46f17b850b3824377c005b72baa9886e39e14a5aeaee33ee9924bf5dde7dab68",
+      "maxrss_kib": 787632,
+      "phase": "reconstruction",
+      "pid": 343721,
+      "process_cpu_ns": 34931503000,
+      "system_cpu_ns": 1490329000,
+      "user_cpu_ns": 33441174000,
+      "wall_ns": 35149434200
+    }
+  ],
+  "reconstruction_only": true,
+  "schema": "origin154_gradient_replay_process/v1",
+  "sources": {
+    "GRADIENT_REPLAY154_CONTRACT.md": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/docs/research/quartz_origin154_cpu_memory_20261205/GRADIENT_REPLAY154_CONTRACT.md",
+      "sha256": "d5300588b114c21c85c92bdabc9ce44078ecb1f9bae793acee0f573806dc3892"
+    },
+    "gradient_replay154.py": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/docs/research/quartz_origin154_cpu_memory_20261205/gradient_replay154.py",
+      "sha256": "b60a0db45dd983e853b7f685b8d437f6c645a8834d471655f8d97550d20f9477"
+    },
+    "launcher": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/gradient_replay154/launch_gradient_replay154.py",
+      "sha256": "0b7bd88085cd784b91ab30d12e9fb5e1df046f7d8948d89074c8881937520f7e"
+    },
+    "test_gradient_replay154.py": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/docs/research/quartz_origin154_cpu_memory_20261205/test_gradient_replay154.py",
+      "sha256": "9ae5fbe67bef88bc50ca73164760c5d207dec96f35bc5c952ddd64e3924d3233"
+    }
+  },
+  "started_utc": "2026-12-04T22:36:57.430296+00:00",
+  "status": "completed",
+  "summary_sha256": "13d1a57781bae541bcea7875d75c586bf58eccbd2e28f5a9b3a521ade2ed4862",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "wrapper_body_cpu_ns": 4561244
+}

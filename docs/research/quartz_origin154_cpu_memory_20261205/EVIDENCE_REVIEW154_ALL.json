@@ -1,0 +1,311 @@
+{
+  "actual_model_pair_aliases": [
+    {
+      "contrast": "G/F",
+      "lane": "chess",
+      "seed": 1545101
+    },
+    {
+      "contrast": "G/F",
+      "lane": "chess",
+      "seed": 1545103
+    }
+  ],
+  "analyzer_sha256": "054655d999e92ec65a66831120863b7165565dbe23024bf474524a686559ed59",
+  "charged_warmup_queries": 4416,
+  "cost_cells": 2944,
+  "cpu_geomean_ratios": {
+    "cpu G/F": 0.9921014210938418,
+    "cpu G/M": 1.0086229151432105,
+    "cpu M/F": 0.983619751443955,
+    "cpu Z/F": 1.0211105531291695,
+    "fixed_logical G/F": 1.002421866245921,
+    "fixed_logical G/M": 1.021101061320711,
+    "fixed_logical M/F": 0.9817068106357365,
+    "fixed_logical Z/F": 1.014966176744954
+  },
+  "elapsed_seconds": 18.787774861993967,
+  "fits": 184,
+  "fixed_logical_equal_contrasts": 1472,
+  "float64_argmax_proxy_regret_disagreements": [],
+  "float64_independent_saved_model_metric_max_abs_errors": {
+    "alias_floor": 0.0,
+    "ce": 5.305049217696478e-07,
+    "hinge_excess": 5.555912868659973e-07,
+    "loss": 8.082496361083713e-07,
+    "mse": 9.871236988923116e-08,
+    "reference_visited_fraction": 0.0
+  },
+  "game_bounds": {
+    "search G/F": {
+      "all": {
+        "D": 3,
+        "L": 15,
+        "N": 46,
+        "W": 17,
+        "completion_interval": [
+          -0.1956521739130435,
+          0.2826086956521739
+        ],
+        "unknown": 11
+      },
+      "eligible": {
+        "D": 3,
+        "L": 15,
+        "N": 46,
+        "W": 17,
+        "completion_interval": [
+          -0.1956521739130435,
+          0.2826086956521739
+        ],
+        "unknown": 11
+      },
+      "family_macro_interval": [
+        -0.1708333333333333,
+        0.2125
+      ]
+    },
+    "search M/F": {
+      "all": {
+        "D": 2,
+        "L": 17,
+        "N": 46,
+        "W": 13,
+        "completion_interval": [
+          -0.391304347826087,
+          0.21739130434782608
+        ],
+        "unknown": 14
+      },
+      "eligible": {
+        "D": 2,
+        "L": 17,
+        "N": 46,
+        "W": 13,
+        "completion_interval": [
+          -0.391304347826087,
+          0.21739130434782608
+        ],
+        "unknown": 14
+      },
+      "family_macro_interval": [
+        -0.17916666666666667,
+        0.25416666666666665
+      ]
+    },
+    "weight D/G": {
+      "all": {
+        "D": 2,
+        "L": 33,
+        "N": 92,
+        "W": 42,
+        "completion_interval": [
+          -0.06521739130434782,
+          0.2608695652173913
+        ],
+        "unknown": 15
+      },
+      "eligible": {
+        "D": 2,
+        "L": 33,
+        "N": 92,
+        "W": 42,
+        "completion_interval": [
+          -0.06521739130434782,
+          0.2608695652173913
+        ],
+        "unknown": 15
+      },
+      "family_macro_interval": [
+        -0.002083333333333335,
+        0.22291666666666665
+      ]
+    },
+    "weight G/F": {
+      "all": {
+        "D": 3,
+        "L": 34,
+        "N": 92,
+        "W": 36,
+        "completion_interval": [
+          -0.18478260869565216,
+          0.22826086956521738
+        ],
+        "unknown": 19
+      },
+      "eligible": {
+        "D": 3,
+        "L": 34,
+        "N": 88,
+        "W": 36,
+        "completion_interval": [
+          -0.14772727272727273,
+          0.19318181818181818
+        ],
+        "unknown": 15
+      },
+      "family_macro_interval": [
+        -0.16666666666666666,
+        0.10833333333333334
+      ]
+    },
+    "weight M/F": {
+      "all": {
+        "D": 5,
+        "L": 39,
+        "N": 92,
+        "W": 30,
+        "completion_interval": [
+          -0.29347826086956524,
+          0.09782608695652174
+        ],
+        "unknown": 18
+      },
+      "eligible": {
+        "D": 5,
+        "L": 39,
+        "N": 92,
+        "W": 30,
+        "completion_interval": [
+          -0.29347826086956524,
+          0.09782608695652174
+        ],
+        "unknown": 18
+      },
+      "family_macro_interval": [
+        -0.13125,
+        0.15208333333333332
+      ]
+    }
+  },
+  "harness_candidates": 18,
+  "harness_empirical_components": 3588,
+  "harness_empirical_credit_audit": {
+    "components": 3588,
+    "events": 12,
+    "rows": [
+      {
+        "candidate": "N154-R03",
+        "comparison": "M/F",
+        "kind": "cost",
+        "raw_components": 736,
+        "score": 0.026635870752746066,
+        "sequence": 1
+      },
+      {
+        "candidate": "N154-R05",
+        "comparison": "G/F",
+        "kind": "cost",
+        "raw_components": 736,
+        "score": -0.0034897902238117135,
+        "sequence": 2
+      },
+      {
+        "candidate": "N154-R03",
+        "comparison": "M/F",
+        "kind": "cost",
+        "raw_components": 736,
+        "score": 0.023827389819019596,
+        "sequence": 3
+      },
+      {
+        "candidate": "N154-R05",
+        "comparison": "G/F",
+        "kind": "cost",
+        "raw_components": 736,
+        "score": 0.011440482108028215,
+        "sequence": 4
+      },
+      {
+        "candidate": "N154-R03",
+        "comparison": "M/F",
+        "kind": "learning",
+        "raw_components": 92,
+        "score": 0.029025762776533764,
+        "sequence": 5
+      },
+      {
+        "candidate": "N154-R05",
+        "comparison": "G/F",
+        "kind": "learning",
+        "raw_components": 92,
+        "score": 0.015413088103135427,
+        "sequence": 6
+      },
+      {
+        "candidate": "N154-R04",
+        "comparison": "D/G",
+        "kind": "learning",
+        "raw_components": 92,
+        "score": -0.030650150775909425,
+        "sequence": 7
+      },
+      {
+        "candidate": "N154-R03",
+        "comparison": "M/F",
+        "kind": "strength",
+        "raw_components": 46,
+        "score": 0.0,
+        "sequence": 8
+      },
+      {
+        "candidate": "N154-R05",
+        "comparison": "G/F",
+        "kind": "strength",
+        "raw_components": 46,
+        "score": 0.0,
+        "sequence": 9
+      },
+      {
+        "candidate": "N154-R03",
+        "comparison": "M/F",
+        "kind": "strength",
+        "raw_components": 92,
+        "score": 0.0,
+        "sequence": 10
+      },
+      {
+        "candidate": "N154-R05",
+        "comparison": "G/F",
+        "kind": "strength",
+        "raw_components": 92,
+        "score": 0.0,
+        "sequence": 11
+      },
+      {
+        "candidate": "N154-R04",
+        "comparison": "D/G",
+        "kind": "strength",
+        "raw_components": 92,
+        "score": 0.0,
+        "sequence": 12
+      }
+    ],
+    "scope": "Exact frozen score replay and exploratory priority/softmax accounting; shared baselines are not independent trials.",
+    "status": "implementation_verified"
+  },
+  "harness_sha256_at_review": "4be99f279686a52f5deecbb815bec6ff311f87653385fb9cd02d543db431f5ba",
+  "native_games": 368,
+  "native_status_counts": {
+    "censored": 77,
+    "completed": 291
+  },
+  "panel_roots": 1150,
+  "plan_sha256": "4fb60f8a5ca5298233ba8d9627fb818c9f6c9470c9a5e7735673eedaf133ab44",
+  "reference_coverage_family_macro": 0.8272434941980472,
+  "reference_rows": 1104,
+  "reference_rows_with_typed_aliases": 0,
+  "reviewed_result_sha256": "4ff8693c3750191c57d9ae1e9ad0c655e3d777d9dbcaf5cdac2c86652eab2060",
+  "reviewer_script_sha256": "6f805c0c8b941de250792b36dd8cab3256b093cde56277d15e3056a71c93a592",
+  "schema": "origin154_independent_evidence_review/v1",
+  "scope": "Independent stdlib raw reconciliation plus NumPy float64 saved-model forward; no scientific campaign rerun, training, game execution, or confidence claim.",
+  "status": "implementation_verified",
+  "student_optimizer_updates": 8832,
+  "teacher_target_and_reference_records": 3312,
+  "test_base_loss_improvements": {
+    "D/G": -0.030650150775909425,
+    "G/F": 0.015413088103135427,
+    "M/F": 0.029025762776533764
+  },
+  "windows": 2
+}
