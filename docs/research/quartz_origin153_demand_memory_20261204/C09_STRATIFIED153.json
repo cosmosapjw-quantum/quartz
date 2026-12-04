@@ -1,0 +1,54 @@
+{
+  "schema": "origin153_stratified_gradient_allocation_prototype/v1",
+  "status": "numerically_checked_conditional_prototype",
+  "conditions": [
+    "fixed common-parameter objective sum_f w_f E_f[g]",
+    "independent within-family sampling conditional on the fixed corpus",
+    "known trace variances sigma_f^2 and constant positive per-draw CPU costs",
+    "continuous n_f; integer deployment needs a separate allocation rule"
+  ],
+  "formula": "min sum_f w_f^2 sigma_f^2/n_f subject to sum_f c_f n_f<=B; n_f=max(m_f,w_f sigma_f/sqrt(lambda*c_f))",
+  "unconstrained_optimum": "(sum_f w_f sigma_f sqrt(c_f))^2/B",
+  "example": {
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "sigmas": [
+      1.0,
+      4.0
+    ],
+    "costs": [
+      1.0,
+      4.0
+    ],
+    "budget": 90.0,
+    "allocation": [
+      10.0,
+      20.0
+    ],
+    "exact_integer_grid_cases": 968,
+    "exact_integer_optimum": [
+      10,
+      20
+    ],
+    "variance_optimum": "9/40",
+    "equal_sample_allocation": [
+      18,
+      18
+    ],
+    "equal_sample_variance": "17/72",
+    "variance_reduction_fraction": "4/85",
+    "binding_floor_allocation": [
+      30.0,
+      15.0
+    ]
+  },
+  "limits": [
+    "prototype not integrated into153native ortraining drivers",
+    "cost of estimating variances and adapting allocations must be charged",
+    "older correlated game evidence is not converted into independent samples",
+    "unknown or nonstationary variance removes the numerical optimality claim",
+    "common gradient parameter space required; separate existing per-lane153networks are not silently pooled"
+  ]
+}

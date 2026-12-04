@@ -207,6 +207,7 @@ class Audit:
         self.files = {}; self.model_cache = {}; self.missing = []; self.failures = []
         self.sections = {}; self.inputs = {}; self.plan = None; self.panel = None
         self.cost = {}; self.fits = {}; self.games = []; self.external = []
+        self.rep_cost = {}; self.raw_catalog = {}; self.cost_start_times = {}
         self.search_count = 0; self.teacher_logs = 0; self.cost_logs = 0
 
     def sha(self, path):
@@ -268,6 +269,7 @@ class Audit:
         value = self.attempt(name, func)
         status = "FAIL" if len(self.failures) > before[1] else "BLOCKED" if len(self.missing) > before[0] else "RECONCILED"
         self.sections[name] = dict(status=status, result=value)
+        print(json.dumps(dict(audit_section=name, status=status), ensure_ascii=False), flush=True)
 
     def model_path(self, lane, seed, arm):
         return self.learn / "models" / lane / str(seed) / (arm + ".bin")
@@ -289,13 +291,14 @@ class Audit:
         """Stream the original line protocol, including omitted warmups/errors."""
         self.sha(path)
         state = None; pending = None; signatures = []; known = unknown = spawns = 0
-        exits = []; failed = []; requests = []
+        exits = []; failed = []; requests = []; spawn_times = []
         with Path(path).open() as stream:
             for line_no, line in enumerate(stream, 1):
                 event = json.loads(line)
                 kind = event.get("event")
                 if kind == "spawn":
                     spawns += 1; state = None; pending = None
+                    spawn_times.append(event.get("utc"))
                     require(Path(event["binary"]).resolve() == (self.run / "mcts_demo153").resolve(), "log binary path")
                 elif kind == "request":
                     require(pending is None, f"overlapping native request line {line_no}")
@@ -340,7 +343,7 @@ class Audit:
             require(len(signatures) == expected_count, f"native search count {len(signatures)} != {expected_count}")
         inflight = pending is not None and pending.get("cmd") == "search"
         return dict(signatures=signatures, requests=requests, known=known, unknown=unknown,
-                    inflight=inflight, exits=exits, spawns=spawns, failures=failed)
+                    inflight=inflight, exits=exits, spawns=spawns, failures=failed, spawn_times=spawn_times)
 
     def plan_section(self):
         self.plan = self.read(self.d / "PLAN153.json"); self.plan_sha = self.sha(self.d / "PLAN153.json")
@@ -474,6 +477,9 @@ class Audit:
         require(inf["absolute_tolerance"] == 2e-5 and
                 0 <= inf["policy_max_abs_error"] <= 2e-5 and 0 <= inf["value_abs_error"] <= 2e-5, "inference parity")
         self.fits[lane, seed, label] = row
+        self.raw_catalog[f"fit:{lane}:{seed}:{label}"] = path.with_suffix(".fit.json")
+        self.raw_catalog[f"fit/{lane}/{seed}/{label}"] = path.with_suffix(".fit.json")
+        self.raw_catalog[f"model:{lane}:{seed}:{label}"] = path
         return row
 
     def fits_section(self):
@@ -519,9 +525,15 @@ class Audit:
         return dict(fits=184, optimizer_updates=8832, F_L_byte_equal_pairs=46, P_R_alias_pairs=aliases,
                     retained_fit_attempts=attempts_total, allin_cpu_ns=cpu_total)
 
-    def cost_one(self, lane, ctx, cap, label):
-        ident = f"{lane}-{ctx}-{cap}-{label}"; row = self.read(self.run / "cost153" / (ident + ".json"))
-        require(row["cell"] == dict(lane=lane, context=ctx, cap=cap, arm=label, id=ident), "cost cell identity")
+    def cost_one(self, lane, ctx, cap, label, rep=0):
+        canonical_id = f"{lane}-{ctx}-{cap}-{label}"
+        ident = f"rep{rep}--{canonical_id}" if rep else canonical_id
+        path = self.run / "cost153" / (ident + ".json"); row = self.read(path)
+        expected_cell = dict(lane=lane, context=ctx, cap=cap, arm=label, id=ident)
+        if rep:
+            expected_cell.update(canonical_id=canonical_id, measurement_replication=rep,
+                                 replication_plan_sha256=self.sha(self.d / "REPRO_PLAN153.json"))
+        require(row["cell"] == expected_cell, "cost cell identity")
         self.binding(row); require(row["binary_sha256"] == self.plan["binary_sha256"], "cost binary")
         require(row["status"] == "completed" and row["failure"] is None, "failed cost cell retained, not pass")
         queries = row["queries"]; expected_count = 8 if ctx == "repeat8" else 2
@@ -542,7 +554,12 @@ class Audit:
             history = root["history"] + ([root["state"]["legal"][0]["move_id"]] if i and ctx == "forward_descendant" else [])
             require(req["history"] == history and req["seed"] == science_seed("cost", lane, ctx, cap), "cost context/root/seed")
         require(log["spawns"] == 1 and log["exits"][0]["cpu_ns"] == life["cpu_ns"], "cost process attempt ledger")
-        self.cost_logs += len(queries); self.cost[lane, ctx, cap, label] = row
+        if rep:
+            self.rep_cost[rep, lane, ctx, cap, label] = row
+        else:
+            self.cost_logs += len(queries); self.cost[lane, ctx, cap, label] = row
+        self.raw_catalog[ident] = path
+        self.cost_start_times[rep, ident] = log["spawn_times"][0]
         return row
 
     def costs_section(self):
@@ -626,6 +643,7 @@ class Audit:
         require(row["unreported_answered_search_calls"] == log["unknown"] and row["physical_evaluator_calls_unknown"] is unknown, "unknown work declaration")
         require(row["complete_physical_evaluator_calls"] == (None if unknown else log["known"]), "unknown physical work must remain null")
         self.games.append(row)
+        self.raw_catalog[ident] = self.learn / "games" / (ident + ".json")
         return row
 
     def games_section(self):
@@ -674,6 +692,102 @@ class Audit:
         promotions = sum(q["memory"].get("promotions", 0) for r in self.cost.values() for q in r["queries"])
         require(row["cost_promotion_event_sum"] == promotions, "promotion event sum")
         return dict(training=expected, promotion_events=promotions, no_improvement_inference=True)
+
+    def replications_section(self):
+        if len(self.cost) != 1104:
+            raise MissingEvidence("canonical costs must reconcile before replication analysis")
+        plan = self.read(self.d / "REPRO_PLAN153.json")
+        self.repro_sha = self.sha(self.d / "REPRO_PLAN153.json")
+        require(plan["schema"] == "origin153_timing_replication_plan/v1" and plan["replications"] == [1, 2], "timing replication plan")
+        require(plan["workers"] == 1 and plan["canonical_cells_per_window"] == 1104, "serial replication count")
+        require(plan["orders"] == {"1": "frozen canonical order", "2": "reverse canonical order"}, "replication order declaration")
+        for key, expected in (("parent_plan_sha256", self.plan_sha), ("parent_driver_sha256", self.plan["driver_sha256"]),
+                              ("binary_sha256", self.plan["binary_sha256"]), ("panel_sha256", self.plan["panel_sha256"]),
+                              ("scoring_sha256", self.plan["scoring_sha256"]),
+                              ("replication_driver_sha256", self.sha(self.d / "reproduce153.py")),
+                              ("original_results_sha256", self.sha(self.d / "RESULTS153.json"))):
+            require(plan[key] == expected, "replication provenance " + key)
+        original = {r["cell"]["id"]: self.sha(self.run / "cost153" / (r["cell"]["id"] + ".json")) for r in self.cost.values()}
+        require(plan["original_raw"] == original, "original timing observations changed or omitted")
+        canonical_order = []
+        for i, lane in enumerate(self.lanes):
+            for j, ctx in enumerate(CONTEXTS):
+                for k, cap in enumerate(CAPS):
+                    labels = list(ARMS); offset = (i+j+k) % 4; labels = labels[offset:] + labels[:offset]
+                    canonical_order.extend(f"{lane}-{ctx}-{cap}-{label}" for label in labels)
+        for rep in (1, 2):
+            run = self.read(self.d / f"REPRO_RUN{rep}_153.json")
+            require(run["replication"] == rep and run["completed"] == 1104 and
+                    run["replication_plan_sha256"] == self.repro_sha, "replication run receipt")
+            number(run["client_cpu_ns"], "replication supervisor CPU", 0); number(run["wall_ns"], "replication wall", 0)
+            for lane in self.lanes:
+                for ctx in CONTEXTS:
+                    for cap in CAPS:
+                        for label in ARMS:
+                            self.attempt(f"replication{rep}/{lane}/{ctx}/{cap}/{label}",
+                                         lambda lane=lane, ctx=ctx, cap=cap, label=label, rep=rep: self.cost_one(lane, ctx, cap, label, rep))
+            observed = [key[1] for key in sorted((key for key in self.cost_start_times if key[0] == rep),
+                                                 key=lambda key: self.cost_start_times[key])]
+            expected = [f"rep{rep}--{ident}" for ident in (canonical_order if rep == 1 else reversed(canonical_order))]
+            if len(observed) != 1104:
+                raise MissingEvidence(f"all 1104 valid replication {rep} cells are required")
+            require(observed == expected, "actual serial native spawn order differs from declared replication order")
+        require(len(self.rep_cost) == 2208, "timing replication actual cell count")
+        allraw = dict(original); allpairs = []; windows = []; trace_differences = collections.Counter()
+        for rep in (0, 1, 2):
+            index = self.cost if rep == 0 else {(lane, ctx, cap, label): row for (r, lane, ctx, cap, label), row in self.rep_cost.items() if r == rep}
+            for key, row in index.items():
+                ident = row["cell"]["id"]
+                allraw[ident] = self.sha(self.run / "cost153" / (ident + ".json"))
+                traces = [(q["policy"], q["chosen"], q["root_value"]) for q in row["queries"]]
+                base_traces = [(q["policy"], q["chosen"], q["root_value"]) for q in self.cost[key]["queries"]]
+                if rep and traces != base_traces:
+                    trace_differences[f"rep{rep}:{key[3]}"] += 1
+            pairs = []
+            for lane in self.lanes:
+                for ctx in CONTEXTS:
+                    for cap in CAPS:
+                        for base, alt in (("F", "L"), ("P", "R")):
+                            b, a = index[lane, ctx, cap, base], index[lane, ctx, cap, alt]
+                            if base == "F":
+                                require(all((qa["policy"], qa["chosen"], qa["root_value"]) ==
+                                            (qb["policy"], qb["chosen"], qb["root_value"])
+                                            for qa, qb in zip(a["queries"], b["queries"])), "replicated fixed-logical trace null")
+                            pairs.append(dict(replication=rep, lane=lane, family=family(lane), context=ctx, cap=cap, comparison=alt+"/"+base,
+                                              cpu_ratio=a["allin_cpu_ns"]/b["allin_cpu_ns"], wall_ratio=a["allin_wall_ns"]/b["allin_wall_ns"],
+                                              physical_ratio=a["physical_calls"]/max(1,b["physical_calls"]),
+                                              logical_ratio=a["logical_iterations"]/max(1,b["logical_iterations"]),
+                                              base_id=b["cell"]["id"], candidate_id=a["cell"]["id"]))
+            summary = {}
+            for comp in ("L/F", "R/P"):
+                selected = [p for p in pairs if p["comparison"] == comp]
+                means = {f: statistics.mean(math.log2(p["cpu_ratio"]) for p in selected if p["family"] == f) for f in FAMILIES}
+                contexts = {ctx: {k: statistics.median(p[k] for p in selected if p["context"] == ctx)
+                                   for k in ("cpu_ratio", "wall_ratio", "physical_ratio", "logical_ratio")} for ctx in CONTEXTS}
+                summary[comp] = dict(family_mean_log2_cpu=means, macro_mean_log2_cpu=statistics.mean(means.values()), contexts=contexts)
+            windows.append(dict(replication=rep, cells=1104, summary=summary)); allpairs.extend(pairs)
+        pooled = {}
+        for comp in ("L/F", "R/P"):
+            means = [w["summary"][comp]["macro_mean_log2_cpu"] for w in windows]; mean = statistics.mean(means)
+            pooled[comp] = dict(macro_mean_log2_cpu=mean, geometric_cpu_ratio=2**mean,
+                                allocation_cost_score=max(-1., min(1., -.25*mean)), window_macro_log2_cpu=means,
+                                families={f: statistics.mean(w["summary"][comp]["family_mean_log2_cpu"][f] for w in windows) for f in FAMILIES})
+        result = self.read(self.d / "REPRO_RESULTS153.json")
+        require(result["status"] == "completed" and result["replication_plan_sha256"] == self.repro_sha and
+                result["parent_plan_sha256"] == self.plan_sha and result["binary_sha256"] == self.plan["binary_sha256"], "replication results provenance")
+        require(result["raw_cells"] == 3312 and result["paired_comparisons"] == 1656 and
+                result["fixed_logical_equal_pairs"] == 828, "replication result counts")
+        require(result["raw_id_sha_map"] == allraw, "replication raw semantic identities/SHA dedup")
+        close(result["windows"], windows, "replication windows")
+        close(result["pooled"], pooled, "equal-window/family pooled cost")
+        require(result["across_window_trace_difference_cells"] == dict(trace_differences), "reported cross-window trace changes")
+        pair_key = lambda r: (r["replication"], r["lane"], r["context"], r["cap"], r["comparison"])
+        close(sorted(self.read(self.d / "REPRO_PAIRS153.json"), key=pair_key), sorted(allpairs, key=pair_key), "replication pair ledger")
+        self.repro_pooled = pooled; self.repro_raw = allraw
+        return dict(raw_cells=3312, new_timing_cells=2208, paired_comparisons=1656, fixed_logical_equal_pairs=828,
+                    actual_replication_orders_verified=True, pooled=pooled,
+                    across_window_trace_difference_cells=dict(trace_differences),
+                    new_game_evidence=0, scope="three correlated serial timing windows; no confidence interval")
 
     @staticmethod
     def ext_tally(rows):
@@ -753,6 +867,7 @@ class Audit:
         number(row["runner_process_cpu_ns"], "external parent CPU", 0)
         number(row["child_process_cpu_seconds"], "external child CPU", 0)
         self.external.append(row)
+        self.raw_catalog[cell["id"]] = path
         return row
 
     def external_section(self):
@@ -839,6 +954,260 @@ class Audit:
                     tally=self.ext_tally(self.external), completion_bounds=bounds(self.external, "native_wdl"),
                     scoring_scope="finite diagnostic; reused roots, heterogeneous opponents, no equal-compute claim")
 
+    def stage_artifact(self, artifact, digest):
+        path = (self.root / artifact).resolve()
+        require(path.is_relative_to(self.root), "stage artifact outside project source tree")
+        if path.is_file() and self.sha(path) == digest:
+            return dict(path=artifact, sha256=digest, resolution="current_file")
+        # A later phase may legitimately refine a nonempirical document. Its
+        # earlier cited bytes must still be recoverable from the original git
+        # history; never silently substitute the current version.
+        relative = str(path.relative_to(self.root))
+        commits = subprocess.check_output(["git", "log", "--format=%H", "--", relative], cwd=self.root, text=True).splitlines()
+        for commit in commits:
+            result = subprocess.run(["git", "show", commit + ":" + relative], cwd=self.root,
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if result.returncode == 0 and hashlib.sha256(result.stdout).hexdigest() == digest:
+                return dict(path=artifact, sha256=digest, resolution="historical_git_blob", commit=commit)
+        raise EvidenceError("stage source SHA cannot be resolved in current file or git history: " + artifact)
+
+    def harness_section(self):
+        if not hasattr(self, "repro_pooled") or len(self.external) != 76:
+            raise MissingEvidence("reconciled timing and external evidence required before final harness audit")
+        path = self.d / "MATHHARNESS153.json"; h = self.read(path)
+        require(h["schema"] == "mathharness153/v3", "harness schema")
+        rules = self.read(self.d / "ALLOCATION_RULES153.json")
+        rules_sha = self.sha(self.d / "ALLOCATION_RULES153.json")
+        require(rules["schema"] == "origin153_allocation_rules/v1" and rules["parent_plan_sha256"] == self.plan_sha,
+                "allocation rules/plan identity")
+        require(rules["driver_sha256"] == self.sha(self.d / "allocate153.py") and
+                rules["harness_sha256"] == self.sha(self.d / "harness153.py"), "allocation rule source identity")
+        require(rules["reserve_performance_credit"] is False, "reserve performance credit")
+        allocation = self.read(self.d / "ALLOCATION153.json")
+        at_credit_path = self.d / "harness_snapshots/EMPIRICAL153.json"
+        at_credit = self.read(at_credit_path)
+        require(allocation["rules_sha256"] == rules_sha and
+                allocation["harness_source_sha256"] == rules["harness_sha256"], "applied allocation rule/source identity")
+        require(allocation["empirical_ledger_sha256_at_credit"] == self.sha(at_credit_path),
+                "at-credit ledger identity must use the saved snapshot, not subsequently renormalized current weights")
+        require(at_credit["components"] == h["components"], "reserve stages changed empirical components")
+        model_map = {f"{lane}:{seed}:{label}": self.model(self.model_path(lane, seed, label))["sha256"]
+                     for lane in self.lanes for seed in SEEDS for label in ARMS}
+        fitted_collection_sha = objsha(model_map)
+        frozen_search_map = {lane: self.model(self.run / "frozen_models" / (lane + ".bin"))["sha256"] for lane in self.lanes}
+        frozen_search_sha = objsha(frozen_search_map)
+        maps = self.read(self.d / "ALLOCATION_MODEL_MAPS153.json")
+        require(maps["trained_models"] == model_map and maps["trained_model_map_sha256"] == fitted_collection_sha,
+                "published actual fitted model map")
+        require(maps["frozen_models"] == frozen_search_map and maps["frozen_model_map_sha256"] == frozen_search_sha,
+                "published actual frozen search model map")
+        context_fix = self.read(self.d / "ALLOCATION_CONTEXT_FIX153.json")
+        require(context_fix["credits_before_correction"] == 0 and
+                context_fix["cost_or_outcome_scoring_changed"] is False and
+                context_fix["scientific_driver_or_raw_data_changed"] is False, "pre-credit model-map correction scope")
+        require(context_fix["new_code_sha256"] == rules["driver_sha256"] and context_fix["new_rules_sha256"] == rules_sha,
+                "model-map correction source identities")
+        old_rules_path = self.d / "ALLOCATION_RULES153_PRIOR_CONTEXT_FIX.json"
+        old_code_path = self.run / "coding153/allocate153_pre_context_fix.py"
+        require(self.sha(old_rules_path) == context_fix["old_rules_sha256"] and
+                self.sha(old_code_path) == context_fix["old_code_sha256"], "exact explicitly preserved pre-correction archives")
+        old_rules = self.read(old_rules_path)
+        require(old_rules["driver_sha256"] == context_fix["old_code_sha256"], "archived rules/code binding")
+        require({k: v for k, v in old_rules.items() if k != "driver_sha256"} ==
+                {k: v for k, v in rules.items() if k != "driver_sha256"}, "model-map metadata repair altered declared scoring rules")
+        parent = h["parent"]; old = self.read(parent["path"])
+        require(parent["head"] == self.plan["parent"] and parent["sha256"] == self.sha(parent["path"]), "parent harness identity")
+        for key in ("candidates", "context_archive", "empirical_components"):
+            require(parent[key] == old[key], "parent failure/evidence archive changed: " + key)
+        require(parent["legacy_reference"] == old.get("prior151", {}), "legacy reference archive changed")
+        contracts = h["contracts"]
+        require(contracts["proposal_floor"] == .2 and contracts["stage_evidence_is_performance"] is False,
+                "harness floor/stage contract")
+        for key in ("full_cost_and_strength_separate", "plan_sha_and_binary_and_rule_and_model_required",
+                    "semantic_trial_ids_dedup", "raw_bytes_identity_map_required", "prior_failure_never_erased"):
+            require(contracts[key] is True, "harness declared contract " + key)
+        bank = h["candidates"]; require(bank, "empty candidate bank")
+        for ident, candidate in bank.items():
+            require(candidate["id"] == ident, "candidate key/identity")
+            require(-4 <= number(candidate["log_priority"], "log priority") <= 4, "priority cap")
+        maximum = max(c["log_priority"] for c in bank.values())
+        normalizer = sum(math.exp(c["log_priority"]-maximum) for c in bank.values())
+        for candidate in bank.values():
+            expected = .8*math.exp(candidate["log_priority"]-maximum)/normalizer + .2/len(bank)
+            close(candidate["proposal_weight"], expected, "actual normalized proposal weight")
+        close(sum(c["proposal_weight"] for c in bank.values()), 1., "proposal weights sum")
+        history = h["stage_history"]
+        require(len({s["stage"] for s in history}) == len(history), "duplicate harness stage")
+        sources = []; snapshots = []
+        for stage in history:
+            evidence = h["evidence"][stage["evidence"]]
+            require(evidence["kind"] != "empirical" and evidence["performance_credit"] is False,
+                    "stage progress converted to performance credit")
+            require(stage["evidence"] == stage["stage"] + ":" + evidence["sha256"], "stage semantic/source identity")
+            require(evidence["candidate"] in bank, "stage candidate missing")
+            sources.append(self.stage_artifact(evidence["artifact"], evidence["sha256"]))
+            snapshot = self.read(self.d / "harness_snapshots" / (stage["stage"] + ".json"))
+            require(snapshot["stage_history"][-1] == stage, "stage snapshot/history identity")
+            require(stage["weights"] == {key: c["proposal_weight"] for key, c in snapshot["candidates"].items()}, "stage weight snapshot")
+            seq = max((e.get("empirical_sequence", 0) for e in snapshot["evidence"].values()), default=0)
+            snapshots.append((seq, snapshot))
+        empirical = sorted(((eid, e) for eid, e in h["evidence"].items() if e["kind"] == "empirical"),
+                           key=lambda pair: pair[1]["empirical_sequence"])
+        require([e["empirical_sequence"] for _, e in empirical] == list(range(1, len(empirical)+1)), "empirical sequence gaps/duplicates")
+        expected_kinds = ["timing_L_F", "timing_R_P", "training_reference_proxy", "weight_games", "search_games", "external_diagnostic"]
+        require([e["context"]["kind"] for _, e in empirical] == expected_kinds, "six declared empirical credits/order")
+        require(all(at_credit["evidence"].get(eid) == e for eid, e in empirical), "empirical events changed after credit")
+        components = {}; physical_keys = set(); credit_rows = []; comparisons = set()
+        for eid, e in empirical:
+            candidate = e["candidate"]; require(candidate in bank, "empirical candidate identity missing")
+            context = e["context"]
+            require({"plan_sha256", "binary_sha256", "panel_sha256", "scoring_sha256", "resource_estimand", "kind"} <= set(context),
+                    "incomplete empirical context")
+            require(context["plan_sha256"] in (self.plan_sha, self.repro_sha), "empirical plan identity")
+            for key in ("binary_sha256", "panel_sha256"):
+                require(context[key] == self.plan[key], "empirical context " + key)
+            require(context["scoring_sha256"] == rules_sha and
+                    context["frozen_numerics_sha256"] == self.plan["scoring_sha256"], "allocation scoring rule versus frozen numerical contract")
+            require(context["resource_estimand"] and context["kind"], "empty evidence estimand/kind")
+            ck = objsha(context); raw = e["raw_id_sha_map"]; require(raw, "empty raw evidence map")
+            keys = [ck + ":" + key for key in sorted(raw)]
+            require(eid == "empirical:" + hashlib.sha256(json.dumps(keys).encode()).hexdigest(), "empirical semantic identity")
+            paths = []
+            for ident, digest in raw.items():
+                source = self.raw_catalog.get(ident)
+                if source is None and ident.startswith(("cost:", "cost/", "game:", "game/")):
+                    source = self.raw_catalog.get(ident[5:])
+                require(source is not None, "unresolved harness raw semantic ID: " + ident)
+                require(self.sha(source) == digest, "harness raw SHA mismatch: " + ident)
+                physical_key = (ck, str(source.resolve()))
+                require(physical_key not in physical_keys, "same raw trial recredited under alias in exact context")
+                physical_keys.add(physical_key); paths.append(source)
+                key = ck + ":" + ident
+                require(key not in components, "duplicate semantic trial in same context")
+                components[key] = eid
+            artifact = (self.root / e["artifact"]).resolve()
+            require(artifact.is_relative_to(self.root) and self.sha(artifact) == e["artifact_sha256"], "empirical artifact source identity")
+            score = number(e["score"], "empirical score")
+            require(-1 <= score <= 1, "allocation score cap")
+            before = number(e["log_priority_before"], "priority before")
+            after = number(e["log_priority_after"], "priority after")
+            close(after, max(-4., min(4., before+score)), "recorded priority update")
+            # Locate a preceding phase snapshot, then apply only later empirical
+            # events for this candidate. This avoids inferring an update order
+            # from sorted JSON dictionary keys.
+            prior_snapshots = [(i, seq, snapshot) for i, (seq, snapshot) in enumerate(snapshots)
+                               if seq < e["empirical_sequence"] and candidate in snapshot["candidates"]]
+            require(prior_snapshots, "no preceding candidate-priority snapshot")
+            _, prior_seq, snapshot = max(prior_snapshots, key=lambda row: (row[1], row[0]))
+            reconstructed = snapshot["candidates"][candidate]["log_priority"]
+            for _, earlier in empirical:
+                if prior_seq < earlier["empirical_sequence"] < e["empirical_sequence"] and earlier["candidate"] == candidate:
+                    reconstructed = max(-4., min(4., reconstructed+earlier["score"]))
+            close(before, reconstructed, "empirical priority before/source snapshot")
+            comparison = None
+            if artifact.name == "REPRO_RESULTS153.json":
+                require(all(p.parent == self.run / "cost153" for p in paths), "cost credit contains nongenuine cost trial")
+                labels = {p.stem.rsplit("-", 1)[1] for p in paths}
+                comparison = "L/F" if labels == {"F", "L"} else "R/P" if labels == {"P", "R"} else None
+                require(comparison is not None, "ambiguous cost comparison in raw credit")
+                expected_ids = {ident for ident in self.repro_raw if ident.rsplit("-", 1)[1] in labels}
+                require({p.stem for p in paths} == expected_ids and len(paths) == 1656,
+                        "cost allocation must contain each three-window semantic trial exactly once")
+                close(score, self.repro_pooled[comparison]["allocation_cost_score"], "allocation formula from actual pooled CPU")
+                require(candidate == ("N153-C01" if comparison == "L/F" else "N153-R08"), "cost bundle candidate attribution")
+                require(context["contrast"] == comparison and context["replication_plan_sha256"] == self.repro_sha, "timing credit exact contrast/plan")
+                close(e["metrics"]["three_window"], self.repro_pooled[comparison], "credited pooled cost metrics")
+                comparisons.add(comparison)
+            else:
+                require(candidate == "N153-R08", "noncost candidate attribution")
+                kind = context["kind"]
+                if kind == "training_reference_proxy":
+                    expected = {f"fit:{lane}:{seed}:{label}" for lane in self.lanes for seed in SEEDS for label in ARMS}
+                    require(set(raw) == expected and len(raw) == 184 and score == 0, "proxy fit count/non-strength credit")
+                    require(context["model_map_sha256"] == fitted_collection_sha, "training fitted model collection")
+                    require(artifact == self.d / "RESULTS153.json", "training artifact")
+                    close(e["metrics"], self.read(self.d / "RESULTS153.json")["training"], "training proxy metrics")
+                elif kind in ("weight_games", "search_games"):
+                    game_kind = kind.removesuffix("_games")
+                    selected = [r for r in self.games if r["spec"]["kind"] == game_kind]
+                    require(set(raw) == {r["id"] for r in selected}, "game allocation semantic IDs")
+                    require(len(raw) == (184 if game_kind == "weight" else 92), "game allocation count")
+                    require(context["model_map_sha256"] == (fitted_collection_sha if game_kind == "weight" else frozen_search_sha),
+                            "game context identifies its actual fitted or frozen model collection")
+                    metric = self.native_game_summary[game_kind]
+                    lo, hi = metric["macro_completion_bounds"]
+                    expected_score = lo if lo > 0 else hi if hi < 0 else 0.
+                    close(score, expected_score, "declared robust completion-interval score")
+                    require(artifact == self.d / "RESULTS153.json", "game score artifact")
+                    close(e["metrics"], dict(metric, interval_status="finite missing-outcome completion interval, not a confidence interval"),
+                          "credited game metrics")
+                elif kind == "external_diagnostic":
+                    require(set(raw) == {r["cell"]["id"] for r in self.external} and len(raw) == 76 and score == 0,
+                            "external diagnostic count/zero allocation")
+                    require(context["external_plan_sha256"] == self.sha(self.ext / "PLAN.json") and
+                            context["binding_sha256"] == self.sha(self.ext / "BINDINGS.json"), "external allocation context")
+                    groups = collections.defaultdict(dict)
+                    for row in self.external:
+                        c = row["cell"]
+                        groups[c["panel"], c["lane"], c["own_first"], c["engine"]][c["arm"]] = row["native_wdl"]
+                    paired = []
+                    for key, values in groups.items():
+                        require(set(values) == {"physical153", "reinvest153"}, "external paired contrast")
+                        p, r = values["physical153"], values["reinvest153"]
+                        plo, phi = (-1., 1.) if p is None else (p, p)
+                        rlo, rhi = (-1., 1.) if r is None else (r, r)
+                        paired.append(dict(panel=key[0], lane=key[1], own_first=key[2], engine=key[3], delta_bounds=[rlo-phi, rhi-plo]))
+                    require(len(paired) == 38, "external allocation paired count")
+                    metrics = e["metrics"]
+                    require(metrics["paired_cells"] == 38, "external paired metrics count")
+                    sort_pair = lambda r: (r["panel"], r["lane"], r["own_first"], r["engine"])
+                    close(sorted(metrics["pairs"], key=sort_pair), sorted(paired, key=sort_pair), "external paired outcome intervals")
+                    close(metrics["paired_game_count_weighted_delta_bounds"],
+                          [statistics.mean(r["delta_bounds"][i] for r in paired) for i in (0, 1)], "external paired aggregate interval")
+                    close(allocation["external_paired_completion"], metrics, "allocation external metrics")
+                else:
+                    raise EvidenceError("undeclared empirical credit kind: " + kind)
+            credit_rows.append(dict(evidence=eid, sequence=e["empirical_sequence"], candidate=candidate,
+                                    kind=context["kind"], resource_estimand=context["resource_estimand"],
+                                    raw_trials=len(raw), score=score, comparison=comparison))
+        require(components == h["components"], "component ledger does not bijectively match empirical raw IDs")
+        require(len(components) == 3848, "six heterogeneous credit component counts; not an independent-sample count")
+        require(comparisons == {"L/F", "R/P"}, "both frozen cost comparisons must enter cumulative allocation")
+        expected_entries = [dict(evidence=eid, candidate=e["candidate"], score=e["score"], kind=e["context"]["kind"],
+                                 raw_trials=len(e["raw_id_sha_map"]), context=e["context"]) for eid, e in empirical]
+        close(allocation["entries"], expected_entries, "allocation receipt/event entries")
+        require(set(allocation["priority_before"]) == set(at_credit["candidates"]), "at-credit candidate set")
+        reconstructed_after = dict(allocation["priority_before"])
+        for _, evidence in empirical:
+            candidate = evidence["candidate"]
+            close(reconstructed_after[candidate], evidence["log_priority_before"], "at-credit sequential priority before")
+            reconstructed_after[candidate] = max(-4., min(4., reconstructed_after[candidate] + evidence["score"]))
+        close(allocation["priority_after"], reconstructed_after, "at-credit sequential priority after")
+        close(allocation["priority_after"], {k: v["log_priority"] for k, v in at_credit["candidates"].items()}, "at-credit priority snapshot")
+        close(allocation["proposal_weights_after"], {k: v["proposal_weight"] for k, v in at_credit["candidates"].items()}, "at-credit weight snapshot")
+        for candidate, record in bank.items():
+            available = [(i, seq, snapshot) for i, (seq, snapshot) in enumerate(snapshots) if candidate in snapshot["candidates"]]
+            require(available, "candidate has no stage provenance")
+            _, seq, snapshot = max(available, key=lambda row: row[0])
+            value = snapshot["candidates"][candidate]["log_priority"]
+            for _, evidence in empirical:
+                if evidence["empirical_sequence"] > seq and evidence["candidate"] == candidate:
+                    value = max(-4., min(4., value+evidence["score"]))
+            close(record["log_priority"], value, "current priority reconstructed from stage+empirical events")
+        return dict(harness_sha256=self.sha(path), candidates=len(bank), stage_events=len(history),
+                    empirical_events=len(empirical), unique_context_trial_components=len(components),
+                    credits=credit_rows, resolved_stage_sources=sources,
+                    preserved_parent_sha256=parent["sha256"], proposal_floor=.2,
+                    allocation_rules_sha256=rules_sha, at_credit_ledger_sha256=self.sha(at_credit_path),
+                    at_credit_candidates=len(at_credit["candidates"]),
+                    at_credit_weights=allocation["proposal_weights_after"],
+                    current_weights={k: v["proposal_weight"] for k, v in bank.items()},
+                    actual_search_frozen_model_map_sha256=frozen_search_sha,
+                    fitted_model_map_sha256=fitted_collection_sha,
+                    precredit_model_map_correction_verified=True,
+                    search_context_model_map_scope="actual frozen search collection; distinct from fitted training/weight collection",
+                    no_stage_performance_credit=True, no_strength_probability_interpretation=True)
+
     def run_audit(self, scope="full"):
         self.section("plan_sources_corpus", self.plan_section)
         if self.plan is not None and self.panel is not None:
@@ -847,7 +1216,9 @@ class Audit:
                                ("published_science", self.results_section)):
                 self.section(name, func)
             if scope == "full":
+                self.section("timing_replications", self.replications_section)
                 self.section("external_games", self.external_section)
+                self.section("cumulative_harness", self.harness_section)
             else:
                 self.sections["external_games"] = dict(status="NOT_AUDITED", result="Native-only preliminary scope; no full-study PASS is asserted")
         else:
