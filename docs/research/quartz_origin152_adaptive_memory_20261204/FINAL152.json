@@ -1,0 +1,55 @@
+{
+  "conclusion": {
+    "adaptive_context_median_cpu_ratios": {
+      "forward_descendant": 1.100821975,
+      "repeat_root": 1.2568867859,
+      "trained_epoch": 1.154612517
+    },
+    "global_improvement_established": false,
+    "ltm_promotions_observed": 0,
+    "production_default": "baseline",
+    "search_effect_completion_bounds": [
+      -0.16666666666666666,
+      0.175
+    ],
+    "weight_effect_completion_bounds": [
+      -0.2222222222222222,
+      0.2847222222222222
+    ]
+  },
+  "cost_cells": 828,
+  "external_games": 76,
+  "limitations": [
+    "completion bounds are not confidence intervals",
+    "fixed physical calls do not imply equal CPU or quality",
+    "MoHex signal -11 retained as engine failure",
+    "policy-only opponents remain separate",
+    "no evidence of positive real training effect",
+    "LTM promotion needs actual repeated useful retrieval"
+  ],
+  "native_configurations": 23,
+  "native_families": 6,
+  "native_games": 276,
+  "next153": {
+    "controls": [
+      "fixed logical exact search trace equality",
+      "no-cache physical controller with same root-inclusive budget and finite logical cap",
+      "same teachers and optimizer imply equal learned weights",
+      "actual repeated-query STM to LTM promotion",
+      "trained model epoch forks without stale payload reuse"
+    ],
+    "default_gate": "keep baseline until evidence supports cost and decision quality",
+    "primary_mechanism": "journal actual evaluator calls and restore only ordinary selected leaves",
+    "selected": "demand-triggered owned memory with physical-query reinvestment"
+  },
+  "publication_and_restore": "stage checkpoint then isolated full bundle + delta + CAS restore required",
+  "schema": "origin152_final/v1",
+  "smallnet_fits": 92,
+  "source_review_head": "871490ceba5c3de451868cf6e3346e9d768e0811",
+  "status": "complete_scoped_negative_or_inconclusive_research",
+  "tests": {
+    "analyzer_selftest": true,
+    "independent_raw_reconciliation": "ISSUES []",
+    "pytest": 44
+  }
+}
