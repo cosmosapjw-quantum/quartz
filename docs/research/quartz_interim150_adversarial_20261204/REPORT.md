@@ -4,7 +4,7 @@
 평가한 원 소스: **7730cae3b7e15756ede88cab3986d4306997f013**
 범위: 기존 알고리즘의 고정 평가, 실제 소규모 신경망 학습 및 학습 후 대국. 새로운 이론·controller·검색 알고리즘·학습 목적의 개발은 수행하지 않았다.
 
-> 집계 상태: 기존 동결 계획의 1,760개 실행 기록과 234회 실제 학습이 완료됐다. 최종 엔진 목록 대조에서 확인한 기존 OpenSpiel 삼목 solver의 추가 8판은 별도 계획을 동결한 후 실행한다. 이 추가 패널을 완료하고 최종 집계와 게시 상태를 갱신한다.
+> 최종 집계: **1,768개 실제 대국·교사 생성·진단 기록과 234회 실제 학습**을 확보했다. 기존 계획 1,760건에 별도 동결·게시한 OpenSpiel TTT 8건을 추가했다. 미종료·동일 모델·판정 불일치·실행 실패를 분리했으며, OpenSpiel의 실행 후 검사 오류 8건은 원본을 유지하고 referee-adjudicated 결과를 별도로 표시했다. 전 기록을 일괄 PASS로 판정한 것이 아니다.
 
 ## 1. 현재 판단
 
@@ -45,7 +45,8 @@
 | stateless 전송 진단 | 144 | 이력 유실 경로의 결과 보존; 승격 근거에서 제외 |
 | stateful 부분 전이 | 144 | 이력 보존 후 기존 generic controller 평가 |
 | 기존 외부 playing engine 대국 시도 | 80 | Stockfish, GNU Go, Rapfi |
-| 현재 합계 | **1,760** | 서로 독립인 1,760개 기력 표본을 뜻하지 않음 |
+| OpenSpiel 기존 TTT minimax 상대 | 8 | 독립 판정기가 일치한 완결 수순; 종료 응답 검사 오류 별도 보존 |
+| 최종 합계 | **1,768** | 서로 독립인 1,768개 기력 표본을 뜻하지 않음 |
 
 실제 학습은 **230회 native MLP + 4회 NN7 = 234회**다. Native 230회는 164개의 서로 다른 파라미터 hash를 만들었다. 학습을 실행했다는 사실과 결과 모델이 서로 다르다는 사실을 구별한다. Native 대국에는 동일 파라미터끼리 비교한 96판이 포함되며 모두 미종료였다. 비동일 모델 결과에서 분리했다.
 
@@ -53,7 +54,7 @@
 
 | Family | 기존 native 설정 | 실제 native 학습·대국 | 외부 상대 |
 |---|---|---|---|
-| TTT | tictactoe | 수행 | OpenSpiel 기존 solver 추가 패널 준비 |
+| TTT | tictactoe | 수행 | OpenSpiel 기존 solver 상대 8판 수행 |
 | Gomoku | 7, 9, 15 free/std/omok/renju/caro, rapfi15 | 8개 설정 수행 | Rapfi free/std 수행 |
 | Chess | chess, chess960 | 2개 설정 수행 | Stockfish 수행 |
 | Go | 5 CN; 9/13/19 각각 CN/JP/KR | 10개 설정 수행 | GNU Go 9/13/19 CN/JP 수행 |
@@ -62,7 +63,7 @@
 
 총 **6 family, 23개 기존 native 설정**이다. 서로 비슷한 rule variant를 독립적인 게임 도메인으로 세지 않는다. 18개 설정에는 기존 native server의 stateful controller 대국 경로가 있고, 나머지 5개 설정은 원래 고정 native arena로 학습 후 대국을 수행했다.
 
-OpenSpiel은 단순히 설치만 된 도구가 아니다. 기존 replay/minimax/reference 경로가 있다. 이 중 TTT 상대 대국의 추가 가능성을 별도 패널로 확인하며 C4/Hex 상대 대국은 위 native 인터페이스 제약을 공유한다. GNU Go의 KR 규칙, Rapfi의 Omok/Caro 설정 및 Renju 금수 판정은 동등한 규칙 계약이 고정되어 있지 않아 외부 상대 승률을 만들지 않았다. KataGo는 기존 엔진 목록에서 발견되지 않았다. 따라서 “모든 가능한 외부 엔진에서 full C3LI가 평가됐다”고 주장하지 않는다.
+OpenSpiel의 기존 replay/minimax/reference 경로를 재사용하여 TTT 상대 8판을 별도 동결 계획 아래 실행했다. C4/Hex 상대 대국은 위 native 인터페이스 제약을 공유한다. GNU Go의 KR 규칙, Rapfi의 Omok/Caro 설정 및 Renju 금수 판정은 동등한 규칙 계약이 고정되어 있지 않아 외부 상대 승률을 만들지 않았다. KataGo는 기존 엔진 목록에서 발견되지 않았다. 따라서 “모든 가능한 외부 엔진에서 full C3LI가 평가됐다”고 주장하지 않는다.
 
 ### 점수와 미종료
 
@@ -178,7 +179,7 @@ Chess의 dense policy alias 의미는 직접 SmallNet과 같지 않다. 같은 �
 | Rapfi: 15 free/std | 0승 8패 | 0승 7패, 외부 runtime failure 1 |
 | GNU Go: 9/13/19 CN/JP | 0승 8패, 미종료 14, 점수 판정 불일치 2 | 0승 8패, 미종료 16 |
 
-**검증된 native 승리는 0판이다.** 전체 80개 기록은 판정상 패배가 일치하는 terminal 47, score disagreement 2, horizon 미종료 30, 외부 runtime failure 1로 나뉜다.
+**위 세 playing engine에 대한 80판에서 검증된 native 승리는 0판이다.** 이 80개 기록은 판정상 패배가 일치하는 terminal 47, score disagreement 2, horizon 미종료 30, 외부 runtime failure 1로 나뉜다.
 
 원시 기록에 승리로 나온 다음 두 Go 판은 승리에서 제외했다.
 
@@ -195,6 +196,23 @@ Rapfi 한 건은 ply 4에서 외부 프로세스 SIGABRT와 glibc pthread assert
 
 상세한 원본/조정 분류, 소스 identity, 외부 엔진 출력은 [EXTERNAL_AUDIT.md](EXTERNAL_AUDIT.md), [EXTERNAL_AUDIT.json](EXTERNAL_AUDIT.json)에 있다.
 
+### 8.1 OpenSpiel TTT: 완결 수순의 별도 판정
+
+B07에서 별도 게시한 [OPENSPIEL_PLAN.json](OPENSPIEL_PLAN.json)에 따라 기존 두 opening [0,5], [2,1], 양쪽 native 색, baseline과 generic_meta23_subset의 **8판을 한 번씩** 실행했다. 기존 external150.py의 replay/minimax 함수와 OpenSpiel 2.0.2를 그대로 사용했다. 기존 TTT NN을 공유했으며 추가 학습은 하지 않았다.
+
+| Native arm | 승 / 무 / 패 | 점수 | 필승 X 기회의 승리 전환 | 실제 NN rows |
+|---|---:|---:|---:|---:|
+| Baseline | 1 / 0 / 3 | 0.250 | 1 / 2 | 114 = search 89 + transport 25 |
+| Generic meta23 subset | 1 / 1 / 2 | 0.375 | 1 / 2 | 62 = search 36 + transport 26 |
+
+두 opening은 이미 X에게 minimax 가치 +1, O에게 -1인 상태였다. 기존 대국 중 저장된 exhaustive helper의 값에서 확인했다. 따라서 native-X 승리는 필승 opening을 전환한 결과이며 빈 보드에서 최적 상대를 이겼다는 뜻이 아니다. 두 arm 모두 필승 기회 두 개 중 하나만 승리로 전환했다. [2,1]에서 X로 둘 때 둘 다 첫 action 0으로 필승을 버렸고, 이후 baseline은 패하고 candidate는 무승부를 유지했다. 차이는 한 paired cell에 한정된다.
+
+이 패널에는 중요한 실행 분류 제한이 있다. 새 benchmark runner가 마지막에 정상 native session의 terminal 응답을 null로 기대했으나, 원래 API는 terminal에서도 JSON 객체를 반환한다. 따라서 **원시 8건은 모두 RULE_INCOMPATIBLE로 기록됐고 이를 고치거나 재대국하지 않았다.** 저장된 모든 수순은 끝까지 진행됐고 OpenSpiel과 기존 local TTT referee의 합법성·terminal returns가 일치했으므로 별도로 **TERMINAL_REFEREE_ADJUDICATED** 결과를 산출했다.
+
+Native의 실제 마지막 응답 본문은 저장되지 않았다. Native terminal 자체의 독립 인증은 unresolved이며, 마지막 NN callback이 없다는 사실로 이를 대신하지 않았다. 기록된 86개 OpenSpiel/local 규칙 확인, 17개 native root-feature 및 physical/logical callback 확인은 일치했다. 총 native NN rows는 176이다. 이 결과는 프로토콜 오류가 없는 일괄 PASS도 아니고, 추가 독립 opening을 확보한 검정도 아니다.
+
+[OPENSPIEL_ANALYSIS.md](OPENSPIEL_ANALYSIS.md)와 [OPENSPIEL_ANALYSIS.json](OPENSPIEL_ANALYSIS.json)에 원본/별도 판정, opening 가치, 저장된 값에서 유도한 regret, exact source와 receipt hash를 보존했다. 추가 minimax 질의나 게임을 실행하여 결과를 보완하지 않았다.
+
 ## 9. 실패 분류와 원래 연구 동기의 보존
 
 | 종류 | 실제 관측 | 처리 |
@@ -204,10 +222,11 @@ Rapfi 한 건은 ply 4에서 외부 프로세스 SIGABRT와 glibc pthread assert
 | 실험 설계·학습 검증 | D4 split leakage, 중복 teacher 상태, 동일 model alias | 일반화 근거 제외, 고유 상태와 파라미터 hash 분리 |
 | 알고리즘 성능 관측 | S5 Go 열세, X1 조건 의존, generic Go CPU 증가 | 해당 범위에 귀속, 범용 승격 보류 |
 | 실행 환경 | 초기 Torch interop setter 중복, Rapfi abort | 초기 import 오류는 fit 이전에 실행 glue에서 수정; Rapfi는 미채점 실패 유지 |
+| 벤치마크 프로토콜 검사 | OpenSpiel 대국 후 native terminal=null이라는 잘못된 가정 | 원시 오류 8건 유지; 완결 합법 수순의 referee-adjudicated WDL을 별도 분석; native 종료 본문은 unresolved |
 | 외부 연결 | C4/Hex arbitrary-history query 부재, 일부 규칙 불일치 | 제한을 명시, 새 엔진 기능을 개발하지 않음 |
 | 이론적 불가능성 | 이번 실험에서 증명한 내용 없음 | no-go로 확대하지 않음 |
 
-Drift watchdog는 최초 문서의 실제 Git object를 읽고 hash를 고정했다: 7241ad0c의 THESIS, 15f3a198의 CONTROLLER_NOTES, 3bcaa435의 thermodynamic MCTS proposal. 현재 비교도 다음 원칙을 유지한다.
+[DRIFT_FINAL.json](DRIFT_FINAL.json)은 최종 단계에서 최초 anchor hash, 원 소스·가중치 동결과 이번 변경 범위를 다시 확인한다. Drift watchdog는 최초 문서의 실제 Git object를 읽고 hash를 고정했다: 7241ad0c의 THESIS, 15f3a198의 CONTROLLER_NOTES, 3bcaa435의 thermodynamic MCTS proposal. 현재 비교도 다음 원칙을 유지한다.
 
 - 게임마스터의 메타인지 역할인 별도 controller와 내부 MCTS를 구별한다.
 - 판단 기준은 실제 결정 품질과 전체 계산 비용이다.
@@ -225,7 +244,7 @@ Drift watchdog는 최초 문서의 실제 Git object를 읽고 hash를 고정했
 3. **학습 효용 검증:** 원상태/게임 단위로 분리한 뒤 D4 augmentation을 적용한다. 같은 초기화·고유 예제 수·optimizer 업데이트 아래 같은 검색기로 새 모델을 비교한다.
 4. **조건부 계산 제어:** C3LI의 evaluator별 quality와 physical NN/CPU 비용을 함께 평가한다. 원래 P2의 비열등 마진과 비용 정의를 유지하고 새 독립 opening 패널을 동결한다.
 5. **S5의 범위 제한:** 전 게임 일괄 전이는 보류한다. Go 실패와 Gomoku 중립 결과를 분리하여 정책·가치 요소의 후속 통제 실험을 설계한다.
-6. **이질적 대국의 종료와 연결:** 큰 Go/Chess의 horizon과 동일 모델 중복을 해결하고 Pons/MoHex 연결에 필요한 native arbitrary-history 인터페이스를 후속 개발 항목으로 둔다.
+6. **이질적 대국의 종료와 연결:** 큰 Go/Chess의 horizon과 동일 모델 중복을 해결하고 Pons/MoHex 연결에 필요한 native arbitrary-history 인터페이스를 후속 개발 항목으로 둔다. OpenSpiel TTT처럼 초기 상태의 정확한 가치가 알려진 경우에는 유리한 시작 상태의 승리와 새로 확보한 결정 품질을 구별한다.
 7. **그 뒤 직접 결정·계산 구매 연구 재개:** Origin150의 L151/A151 후속과 mutation을 재개한다. 기존 실패 후보의 유용한 요소를 보존하되 이번 평가 결과로 즉시 새 목적이나 가중치를 튜닝하지 않는다.
 
 MathHarness150의 SHA는 **896c7ed1fa3c43a2f6172f4cda916559614e1f9adbf3ad6b06a27cf63f9a513f**이며 이번에는 변경하지 않았다. 최신 요청이 평가용 동결이므로 앞선 연구 루프의 “단계마다 가중치 업데이트”를 이번 벤치마크에 적용해 test 결과로 후보를 움직이지 않았다. 후속 재개 시 family·evaluator·비교 역할별 근거를 구분하고 alias·재현·실패·미종료에 중복 credit을 주지 않는 원칙을 적용한다.

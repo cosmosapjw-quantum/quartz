@@ -1,0 +1,52 @@
+{
+  "anchors": {
+    "15f3a198:docs/CONTROLLER_NOTES.md": {
+      "bytes": 2042,
+      "sha256": "1491beadd124609730b9778b6ce435b086077b4992186964eb9766bfafd4291b",
+      "status": "BYTE_IDENTITY_VERIFIED"
+    },
+    "3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md": {
+      "bytes": 11258,
+      "sha256": "995e790cbe97938b44e1c04be51046e850d3760448b7270c8361b4c823a127c7",
+      "status": "BYTE_IDENTITY_VERIFIED"
+    },
+    "7241ad0c:docs/THESIS.md": {
+      "bytes": 9428,
+      "sha256": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f",
+      "status": "BYTE_IDENTITY_VERIFIED"
+    }
+  },
+  "checked_utc": "2026-12-04T08:06:54.651344+00:00",
+  "date": "2026-12-04 Asia/Seoul",
+  "evidence": [
+    "FREEZE.json",
+    "RESULTS.json",
+    "NN7_ANALYSIS.json",
+    "EXTERNAL_AUDIT.json",
+    "OPENSPIEL_ANALYSIS.json",
+    "NEXT_AFTER_INTERIM150.md"
+  ],
+  "implementation_checks": {
+    "mathharness_sha256": "896c7ed1fa3c43a2f6172f4cda916559614e1f9adbf3ad6b06a27cf63f9a513f",
+    "mathharness_weights_updated": false,
+    "original_checkout_clean": true,
+    "src_scripts_diff_from_base": []
+  },
+  "interpretive_assessment": {
+    "exact_and_empirical_evidence": "SEPARATED; OpenSpiel minimax and exact certificates are not pooled with empirical N/W",
+    "future_direction": "state/scoring contract, learning validation, evaluator-conditional control before further mutation or objective development",
+    "governing_objective": "actual decision quality per total computation, including NN and overhead",
+    "information_control_nonequilibrium_framework": "PRESERVED AS ORIGINAL RESEARCH FRAME; no new physical entropy-production measurement or theorem claimed",
+    "learning_vs_search": "SEPARATED by fixed-evaluator and fixed-search contrasts",
+    "separate_controller_and_mcts": "PRESERVED; full C3LI distinguished from generic subset",
+    "signatures_as_objectives": "NOT_INTRODUCED"
+  },
+  "scope": "fixed-algorithm benchmarking and actual training using frozen recipes; source comparison and history anchor readback, not a new theory proof",
+  "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+  "unresolved": [
+    "universal candidate superiority",
+    "positive NN training effect",
+    "Go external scoring contract",
+    "native explicit terminal receipt in OpenSpiel8"
+  ]
+}

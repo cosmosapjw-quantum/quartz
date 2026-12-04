@@ -1,0 +1,1484 @@
+{
+  "audit_date": "2026-12-04",
+  "by_arm": {
+    "baseline": {
+      "adjudicated_statuses": {
+        "TERMINAL_REFEREE_ADJUDICATED": 4
+      },
+      "episode_regret_score_mean": 0.25,
+      "episode_regret_wdl_mean": 0.5,
+      "episode_regret_wdl_sum": 2.0,
+      "external_cpu_seconds": 0.016209212999999778,
+      "external_minimax_calls": 9,
+      "external_wall_seconds": 0.016211913985898718,
+      "games": 4,
+      "mean_match_score": 0.25,
+      "mean_native_wdl": -0.5,
+      "native_costs": {
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 89,
+          "physical_nn_rows": 89,
+          "python_cpu_seconds": 0.024899157000000116,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.032147201971383765
+        },
+        "total": {
+          "physical_nn_batches": 114,
+          "physical_nn_rows": 114,
+          "python_cpu_seconds": 0.0887855329999997,
+          "server_cpu_seconds": 0.03,
+          "wall_seconds": 0.13941771897953004
+        },
+        "transport": {
+          "physical_nn_batches": 25,
+          "physical_nn_rows": 25,
+          "python_cpu_seconds": 0.06388637599999958,
+          "server_cpu_seconds": 0.02,
+          "wall_seconds": 0.10727051700814627
+        }
+      },
+      "native_decisions": 8,
+      "opening_minimax_mean_match_score": 0.5,
+      "raw_statuses": {
+        "RULE_INCOMPATIBLE": 4
+      },
+      "wdl": {
+        "draws": 0,
+        "losses": 3,
+        "wins": 1
+      },
+      "winning_opportunities": 2,
+      "winning_opportunities_converted": 1
+    },
+    "generic_meta23_subset": {
+      "adjudicated_statuses": {
+        "TERMINAL_REFEREE_ADJUDICATED": 4
+      },
+      "episode_regret_score_mean": 0.125,
+      "episode_regret_wdl_mean": 0.25,
+      "episode_regret_wdl_sum": 1.0,
+      "external_cpu_seconds": 0.016062308000000303,
+      "external_minimax_calls": 9,
+      "external_wall_seconds": 0.016075829043984413,
+      "games": 4,
+      "mean_match_score": 0.375,
+      "mean_native_wdl": -0.25,
+      "native_costs": {
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 36,
+          "physical_nn_rows": 36,
+          "python_cpu_seconds": 0.026926540999999915,
+          "server_cpu_seconds": 0.02,
+          "wall_seconds": 0.03427533103968017
+        },
+        "total": {
+          "physical_nn_batches": 62,
+          "physical_nn_rows": 62,
+          "python_cpu_seconds": 0.10508691399999925,
+          "server_cpu_seconds": 0.05,
+          "wall_seconds": 0.15990964806405827
+        },
+        "transport": {
+          "physical_nn_batches": 26,
+          "physical_nn_rows": 26,
+          "python_cpu_seconds": 0.07816037299999934,
+          "server_cpu_seconds": 0.03,
+          "wall_seconds": 0.1256343170243781
+        }
+      },
+      "native_decisions": 9,
+      "opening_minimax_mean_match_score": 0.5,
+      "raw_statuses": {
+        "RULE_INCOMPATIBLE": 4
+      },
+      "wdl": {
+        "draws": 1,
+        "losses": 2,
+        "wins": 1
+      },
+      "winning_opportunities": 2,
+      "winning_opportunities_converted": 1
+    }
+  },
+  "date_timezone": "Asia/Seoul",
+  "environment": {
+    "assets_python": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/venv/bin/python",
+    "numpy_version": "2.5.5",
+    "pyspiel_module": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/venv/lib/python3.12/site-packages/pyspiel.so",
+    "python": "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/bin/python",
+    "python_version": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+    "torch_version": "2.11.0+cpu",
+    "transport": "P2 Python process with existing assets site-packages appended; no installation"
+  },
+  "evidence_status": {
+    "complete_games": "implementation-verified by recorded legal history and matching OpenSpiel/local terminal returns",
+    "native_terminal": "unresolved; actual final response body not saved and normal session has no terminal flag contract",
+    "opening_minimax": "derived from saved original exhaustive-minimax action values",
+    "regret": "derived from saved adjacent opponent exact values and terminal returns; no new oracle call"
+  },
+  "frozen_source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+  "input_locks": {
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/common.py": "934c369b8cd07ba61c72bfbdfa59b86252ef52ae52bdba30336a031ae467e8ed",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/generic_bench.py": "449488f519d0b65af3dd87c0626a572d612c374a31d38f05a60a54d0e94d2e9a",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/generic_stateful_bench.py": "1e32531c8cae265311d9ac1d2ede423e09e0d8cc7df82e715e9286cb3bea4fa5",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/openspiel_bench.py": "4f99c74b88c528f2c8dce66838725b0453640435c7333717136806d5eccd6445",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/generic_stateful/PLAN.json": "0e6c961453abfbb673c863f5f962954d86985c3b24679ac1ea3bf5ca9f0c759d",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/generic_stateful/TRANSPORT_VALIDATION.json": "a8e1260ecdcb337421204598b3b8dee44516c095c3aee9961374a1fd37b20369",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/generic_stateful/tictactoe_16_0_0.json": "98b9b32fe174c41d6d19efa1c53d7e1fa1c4cfee61dfa0913f28277a95b423c0",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/generic_stateful/tictactoe_16_0_1.json": "9a25ac8e34c27a77124467c6b5d2e8d2efc553770311ae48f6288c1cb21f09fa",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/generic_stateful/tictactoe_16_1_0.json": "77f6565e61b4d037abe983bb92169838deeb70ee3f13adfa91bbd28d48fdfb46",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/generic_stateful/tictactoe_16_1_1.json": "e1471a21d0409ece92fa77e7dba53f9b0afd466239fc71fd17c439a09447454b",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/venv/bin/python": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/venv/lib/python3.12/site-packages/pyspiel.so": "9a6da95b9c26f467b5240d42f89866dd0ae8865539d85fc38ebdaa8c113ef9b5",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/wheels/open_spiel-2.0.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "73532021e2990595157e58bc7b744b1997ba705ecf21bf1d5474b51d10196318",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/docs/research/quartz_origin150_direct_decision_20261204/ENGINES150.json": "1dd1328cb2e0861dcce0d442ba6e4ee9546f7244f82c76a338286e1ad6a02b2d",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/docs/research/quartz_origin150_direct_decision_20261204/external150.py": "2a5af27fa88c7aa1dba13a2ff8ab8c5382aaba58c36014f8cff4241e30349d90",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/quartz/game_adapters.py": "2697ae6243913222817138ad1548ddeddd7ed59b10179bbdb47baaa334ded638",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/quartz/qipc.py": "ccb8796abc0f7e1050751266250b476e634813387c9754d706147503612b51b7",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/quartz/training_catalog.py": "37f0b9575ae3949b6d26e5a469fbe9e287129b34dd4a4ef516daa3dfd4de90c1",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/src/games/tictactoe.rs": "45f552117481ef00e966d461c111e2de41de2d5f504390c376d675d8c1de35f8",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/src/mcts/hetero139_nn.rs": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/src/mcts_server.rs": "148eadef5dfb34462c0ef0f547ef61f9a5621f076701dc781e9a804d388dcd31",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/mcts_demo150": "c44dc7e09d56d935e0bef5269f81e0e29daa46cd98a7cc3342ba605ef51d271a",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/tictactoe/1507/B.bin": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_tictactoe.jsonl": "b0954d29b84052c767087a514e589022d5ccc56007f754cd2fc0c4f32cc71838",
+    "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/bin/python": "021044895e95be79dc2f110367607e684119afbc8ce75f6f0eec94844e0acec7"
+  },
+  "interpretation": "Baseline1W0D3L versus candidate1W1D2L. Both convert1of2 winning-X opportunities. Candidate draws the second X game while baseline loses; episode regret is2 versus1 WDL units in that pair. Both initially select action0 from opening[2,1], sacrificing the forced win; candidate later preserves a draw. This is one paired conditional difference, not a superiority or empty-board-optimal-play claim.",
+  "limitations": [
+    "Eight fixed-opening stress games, not an independent promotion test or universal strength claim.",
+    "The openings are exactly reused generic-panel openings; this adds an independent opponent, not new position coverage.",
+    "Generic meta23 subset is not the full Gomoku7 C3LI root-certificate mechanism.",
+    "Serial stdio and shared host preclude wall-time speed claims. Exhaustive oracle and MCTS budgets differ.",
+    "No new neural training in this panel; separate panels provide fresh-training evidence.",
+    "Timeout, protocol/rule disagreement and runtime failure remain unscored; no outcome-dependent retries.",
+    "All8 frozen run status checks fail due the post-game terminal-null assertion. Adjudicated results are separately labeled and do not turn the raw run into a clean PASS.",
+    "Native terminal is not independently certified. No final response body was saved; neither absence of NN callbacks nor the raw false-agreement flag is a valid native terminal certificate.",
+    "Eight cells reuse two opening clusters, both advantaging X. WDL and regret are conditional on these openings; no iid significance or promotion claim."
+  ],
+  "model": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/tictactoe/1507/B.bin",
+    "scope": "Same frozen Origin150 B1507 weights for both native arms",
+    "sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7"
+  },
+  "openings": {
+    "0": {
+      "evidence": [
+        {
+          "cell_id": "tictactoe_o0_native_O_baseline",
+          "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o0_native_O_baseline.json",
+          "source_sha256": "6c6ac2846d26e86f85ddc9f2723ce1b382996e4cb7a92922b2f9017d538ac8e5",
+          "value_for_X": 1,
+          "values": {
+            "1": -1,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "6": 1,
+            "7": 0,
+            "8": 0
+          }
+        },
+        {
+          "cell_id": "tictactoe_o0_native_O_generic_meta23_subset",
+          "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o0_native_O_generic_meta23_subset.json",
+          "source_sha256": "fff77cf2f97d118dbd563d0d3af28bf6c66b18ca4a81d9047eddfd942a4724de",
+          "value_for_X": 1,
+          "values": {
+            "1": -1,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "6": 1,
+            "7": 0,
+            "8": 0
+          }
+        }
+      ],
+      "opening": [
+        0,
+        5
+      ],
+      "source": "Existing first OpenSpiel move receipts in native-O cells; no additional oracle evaluation",
+      "value_for_O": -1,
+      "value_for_X": 1
+    },
+    "1": {
+      "evidence": [
+        {
+          "cell_id": "tictactoe_o1_native_O_baseline",
+          "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o1_native_O_baseline.json",
+          "source_sha256": "3be7997440be62ab2180d94f0b713d95a688d6ae850a1882b901030076f07855",
+          "value_for_X": 1,
+          "values": {
+            "0": 0,
+            "3": 0,
+            "4": 1,
+            "5": 1,
+            "6": 0,
+            "7": 0,
+            "8": 1
+          }
+        },
+        {
+          "cell_id": "tictactoe_o1_native_O_generic_meta23_subset",
+          "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o1_native_O_generic_meta23_subset.json",
+          "source_sha256": "dba1e7763474bae29add9b2bbe298f05c32cf05ecad20d1693247adf2c5039bc",
+          "value_for_X": 1,
+          "values": {
+            "0": 0,
+            "3": 0,
+            "4": 1,
+            "5": 1,
+            "6": 0,
+            "7": 0,
+            "8": 1
+          }
+        }
+      ],
+      "opening": [
+        2,
+        1
+      ],
+      "source": "Existing first OpenSpiel move receipts in native-O cells; no additional oracle evaluation",
+      "value_for_O": -1,
+      "value_for_X": 1
+    }
+  },
+  "opponent": {
+    "budget": "Complete finite TTT minimax tree at each opponent move; no resource-equality claim against16-iteration MCTS",
+    "engine": "OpenSpiel",
+    "game": "tic_tac_toe",
+    "helper": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/docs/research/quartz_origin150_direct_decision_20261204/external150.py",
+    "helper_function_source_sha256": {
+      "minimax": "5f170bc259664eeac2d3a15c86b0d8d5c5d21934a66cdbc1894a6eb87e8a0ab2",
+      "replay": "164ab3608716dd8ab6f2c3183326c3163dca64da85e93c4a79192ff1051463f4"
+    },
+    "helper_loading": "Only the unchanged replay/minimax ASTs; no original module top-level side effects",
+    "policy": "Original external150.py exhaustive minimax values; choose smallest legal action among maximizers",
+    "version": "2.0.2"
+  },
+  "phase": "openspiel_ttt_standalone",
+  "plan": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/OPENSPIEL_PLAN.json",
+    "sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c"
+  },
+  "plan_publication_commit": "55301f08b952b8bd28dda6d56f5a5b76de3e1bf2",
+  "protocol_failure": {
+    "actual_observation": "All eight final OpenSpiel/local terminal checks passed before the assertion. The non-null response is implied by the assertion failure, but its body was not retained. Zero final callbacks is reported as cost only, not native-terminal proof.",
+    "adjudication_basis": "Every played action was legal and terminal returns agreed between OpenSpiel and local referee. These complete games can be separately referee-adjudicated while native terminal receipt remains unresolved.",
+    "classification": "benchmark_orchestration_assertion_error_after_referee_terminal",
+    "failed_assumption": "response is None iff OpenSpiel terminal",
+    "raw_files_preserved": true,
+    "reruns": 0,
+    "source_evidence": [
+      {
+        "fact": "All Some(state) entries, including terminal states, are passed to MctsEngine::new and run_and_extract; null is for absent/inactive slots.",
+        "function": "run_multi_with_eval",
+        "locations": "4270-4274 and4323-4339",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/src/mcts_server.rs"
+      },
+      {
+        "fact": "build_result_value returns an object with best_move,policy,value,iterations; no terminal-null contract exists.",
+        "function": "run_and_extract -> build_result_value",
+        "locations": "3412-3448 and2902-2934",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/src/mcts_server.rs"
+      }
+    ]
+  },
+  "raw_summary": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/SUMMARY.json",
+    "sha256": "339a6ff8d0185322e2a030ce87c72a463e66fa49fb5a5a0939205e7a90b15186",
+    "statuses": {
+      "RULE_INCOMPATIBLE": 8
+    }
+  },
+  "receipts": [
+    {
+      "adjudicated_native_side_wdl": 1.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "baseline",
+      "cell_id": "tictactoe_o0_native_X_baseline",
+      "episode_regret_score_units": 0.0,
+      "episode_regret_wdl_units": 0.0,
+      "external_minimax_calls": 1,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.000800090000000031,
+          "wall_seconds": 0.0008001709938980639
+        }
+      ],
+      "game_wall_seconds": 0.046955445024650544,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "X/player0",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 21,
+          "physical_nn_rows": 21,
+          "python_cpu_seconds": 0.006005170999999976,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.007671272993320599
+        },
+        "total": {
+          "physical_nn_batches": 26,
+          "physical_nn_rows": 26,
+          "python_cpu_seconds": 0.01962226499999986,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.031122927030082792
+        },
+        "transport": {
+          "physical_nn_batches": 5,
+          "physical_nn_rows": 5,
+          "python_cpu_seconds": 0.013617093999999885,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.023451654036762193
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 4,
+          "chosen_action_value": 1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": 1,
+          "player": 0,
+          "ply": 2,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 3
+          }
+        },
+        {
+          "action": 8,
+          "chosen_action_value": 1.0,
+          "decision_regret_wdl_units": 0.0,
+          "minimax_value_before": 1,
+          "player": 0,
+          "ply": 4,
+          "value_source": {
+            "method": "Saved verified terminal return"
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": true,
+      "native_physical_logical_count_checks": 2,
+      "native_physical_rows_total": 26,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        0,
+        5
+      ],
+      "opening_index": 0,
+      "opening_minimax_native_value": 1,
+      "opportunity_realized_as_win": true,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          0,
+          5,
+          4,
+          1,
+          8
+        ],
+        "final_local_board": [
+          1,
+          -1,
+          0,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1
+        ],
+        "final_openspiel_state": "xo.\n.xo\n..x",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            1.0,
+            -1.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 2,
+      "rule_checks": 8,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o0_native_X_baseline.json",
+      "source_sha256": "a48d0f444935aa484b1eaf204a68fe285024be0ff3149191b27c14bbe2671c12",
+      "winning_opportunity": true
+    },
+    {
+      "adjudicated_native_side_wdl": 1.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "generic_meta23_subset",
+      "cell_id": "tictactoe_o0_native_X_generic_meta23_subset",
+      "episode_regret_score_units": 0.0,
+      "episode_regret_wdl_units": 0.0,
+      "external_minimax_calls": 1,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.0007884090000001009,
+          "wall_seconds": 0.000788518984336406
+        }
+      ],
+      "game_wall_seconds": 0.04603465599939227,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "X/player0",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 5,
+          "physical_nn_rows": 5,
+          "python_cpu_seconds": 0.0054233479999999945,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.007107657031156123
+        },
+        "total": {
+          "physical_nn_batches": 10,
+          "physical_nn_rows": 10,
+          "python_cpu_seconds": 0.020689363000000016,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.03292026004055515
+        },
+        "transport": {
+          "physical_nn_batches": 5,
+          "physical_nn_rows": 5,
+          "python_cpu_seconds": 0.015266015000000022,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.025812603009399027
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 4,
+          "chosen_action_value": 1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": 1,
+          "player": 0,
+          "ply": 2,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 3
+          }
+        },
+        {
+          "action": 8,
+          "chosen_action_value": 1.0,
+          "decision_regret_wdl_units": 0.0,
+          "minimax_value_before": 1,
+          "player": 0,
+          "ply": 4,
+          "value_source": {
+            "method": "Saved verified terminal return"
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": true,
+      "native_physical_logical_count_checks": 2,
+      "native_physical_rows_total": 10,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        0,
+        5
+      ],
+      "opening_index": 0,
+      "opening_minimax_native_value": 1,
+      "opportunity_realized_as_win": true,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          0,
+          5,
+          4,
+          1,
+          8
+        ],
+        "final_local_board": [
+          1,
+          -1,
+          0,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1
+        ],
+        "final_openspiel_state": "xo.\n.xo\n..x",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            1.0,
+            -1.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 2,
+      "rule_checks": 8,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o0_native_X_generic_meta23_subset.json",
+      "source_sha256": "70c6003063d85d009914352d202d21011622930f6f2f9aa1d86a7af39ec8c0ff",
+      "winning_opportunity": true
+    },
+    {
+      "adjudicated_native_side_wdl": -1.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "baseline",
+      "cell_id": "tictactoe_o0_native_O_baseline",
+      "episode_regret_score_units": 0.0,
+      "episode_regret_wdl_units": 0.0,
+      "external_minimax_calls": 2,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.005897809000000032,
+          "wall_seconds": 0.005898072005948052
+        },
+        {
+          "cpu_seconds": 0.00013931099999997532,
+          "wall_seconds": 0.0001396140141878277
+        }
+      ],
+      "game_wall_seconds": 0.04189872299320996,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "O/player1",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 13,
+          "physical_nn_rows": 13,
+          "python_cpu_seconds": 0.0032785779999999765,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.004104794003069401
+        },
+        "total": {
+          "physical_nn_batches": 18,
+          "physical_nn_rows": 18,
+          "python_cpu_seconds": 0.015975163999999764,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.02607169104157947
+        },
+        "transport": {
+          "physical_nn_batches": 5,
+          "physical_nn_rows": 5,
+          "python_cpu_seconds": 0.012696585999999788,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.02196689703851007
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 4,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": -1,
+          "player": 1,
+          "ply": 3,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 4
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": false,
+      "native_physical_logical_count_checks": 1,
+      "native_physical_rows_total": 18,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        0,
+        5
+      ],
+      "opening_index": 0,
+      "opening_minimax_native_value": -1,
+      "opportunity_realized_as_win": false,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          0,
+          5,
+          2,
+          4,
+          1
+        ],
+        "final_local_board": [
+          1,
+          1,
+          1,
+          0,
+          -1,
+          -1,
+          0,
+          0,
+          0
+        ],
+        "final_openspiel_state": "xxx\n.oo\n...",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            1.0,
+            -1.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 1,
+      "rule_checks": 8,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o0_native_O_baseline.json",
+      "source_sha256": "6c6ac2846d26e86f85ddc9f2723ce1b382996e4cb7a92922b2f9017d538ac8e5",
+      "winning_opportunity": false
+    },
+    {
+      "adjudicated_native_side_wdl": -1.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "generic_meta23_subset",
+      "cell_id": "tictactoe_o0_native_O_generic_meta23_subset",
+      "episode_regret_score_units": 0.0,
+      "episode_regret_wdl_units": 0.0,
+      "external_minimax_calls": 2,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.005735134000000031,
+          "wall_seconds": 0.005735515005653724
+        },
+        {
+          "cpu_seconds": 0.0001333399999999818,
+          "wall_seconds": 0.00013358300202526152
+        }
+      ],
+      "game_wall_seconds": 0.04721495500416495,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "O/player1",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 2,
+          "physical_nn_rows": 2,
+          "python_cpu_seconds": 0.0030268169999999595,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.0038320390158332884
+        },
+        "total": {
+          "physical_nn_batches": 7,
+          "physical_nn_rows": 7,
+          "python_cpu_seconds": 0.019386821999999748,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.030607783031882718
+        },
+        "transport": {
+          "physical_nn_batches": 5,
+          "physical_nn_rows": 5,
+          "python_cpu_seconds": 0.01636000499999979,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.02677574401604943
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 7,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": -1,
+          "player": 1,
+          "ply": 3,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 4
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": false,
+      "native_physical_logical_count_checks": 1,
+      "native_physical_rows_total": 7,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        0,
+        5
+      ],
+      "opening_index": 0,
+      "opening_minimax_native_value": -1,
+      "opportunity_realized_as_win": false,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          0,
+          5,
+          2,
+          7,
+          1
+        ],
+        "final_local_board": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "final_openspiel_state": "xxx\n..o\n.o.",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            1.0,
+            -1.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 1,
+      "rule_checks": 8,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o0_native_O_generic_meta23_subset.json",
+      "source_sha256": "fff77cf2f97d118dbd563d0d3af28bf6c66b18ca4a81d9047eddfd942a4724de",
+      "winning_opportunity": false
+    },
+    {
+      "adjudicated_native_side_wdl": -1.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "baseline",
+      "cell_id": "tictactoe_o1_native_X_baseline",
+      "episode_regret_score_units": 1.0,
+      "episode_regret_wdl_units": 2.0,
+      "external_minimax_calls": 3,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.0012787080000000728,
+          "wall_seconds": 0.0012788960011675954
+        },
+        {
+          "cpu_seconds": 4.07159999999962e-05,
+          "wall_seconds": 4.120697849430144e-05
+        },
+        {
+          "cpu_seconds": 1.2623999999794577e-05,
+          "wall_seconds": 1.3204989954829216e-05
+        }
+      ],
+      "game_wall_seconds": 0.06019351299619302,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "X/player0",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 32,
+          "physical_nn_rows": 32,
+          "python_cpu_seconds": 0.009003611000000022,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.011755398998502642
+        },
+        "total": {
+          "physical_nn_batches": 40,
+          "physical_nn_rows": 40,
+          "python_cpu_seconds": 0.028931154999999875,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.04456607298925519
+        },
+        "transport": {
+          "physical_nn_batches": 8,
+          "physical_nn_rows": 8,
+          "python_cpu_seconds": 0.019927543999999853,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.03281067399075255
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 0,
+          "chosen_action_value": 0,
+          "decision_regret_wdl_units": 1,
+          "minimax_value_before": 1,
+          "player": 0,
+          "ply": 2,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 3
+          }
+        },
+        {
+          "action": 8,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 1,
+          "minimax_value_before": 0,
+          "player": 0,
+          "ply": 4,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 5
+          }
+        },
+        {
+          "action": 6,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": -1,
+          "player": 0,
+          "ply": 6,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 7
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": true,
+      "native_physical_logical_count_checks": 3,
+      "native_physical_rows_total": 40,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        2,
+        1
+      ],
+      "opening_index": 1,
+      "opening_minimax_native_value": 1,
+      "opportunity_realized_as_win": false,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          2,
+          1,
+          0,
+          4,
+          8,
+          5,
+          6,
+          3
+        ],
+        "final_local_board": [
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          1,
+          0,
+          1
+        ],
+        "final_openspiel_state": "xox\nooo\nx.x",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            -1.0,
+            1.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 3,
+      "rule_checks": 14,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o1_native_X_baseline.json",
+      "source_sha256": "9e69fd0495585a8d6d61c179a47644b9ebd50c764c1c3a4d45a85cba18e69e5c",
+      "winning_opportunity": true
+    },
+    {
+      "adjudicated_native_side_wdl": 0.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "generic_meta23_subset",
+      "cell_id": "tictactoe_o1_native_X_generic_meta23_subset",
+      "episode_regret_score_units": 0.5,
+      "episode_regret_wdl_units": 1.0,
+      "external_minimax_calls": 3,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.0013310050000001628,
+          "wall_seconds": 0.0013313550152815878
+        },
+        {
+          "cpu_seconds": 6.761599999993706e-05,
+          "wall_seconds": 6.789801409468055e-05
+        },
+        {
+          "cpu_seconds": 1.2703999999974513e-05,
+          "wall_seconds": 1.3024982763454318e-05
+        }
+      ],
+      "game_wall_seconds": 0.07117735300562344,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "X/player0",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 25,
+          "physical_nn_rows": 25,
+          "python_cpu_seconds": 0.012871336000000122,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.016001579992007464
+        },
+        "total": {
+          "physical_nn_batches": 34,
+          "physical_nn_rows": 34,
+          "python_cpu_seconds": 0.038350388999999874,
+          "server_cpu_seconds": 0.02,
+          "wall_seconds": 0.05525995200150646
+        },
+        "transport": {
+          "physical_nn_batches": 9,
+          "physical_nn_rows": 9,
+          "python_cpu_seconds": 0.02547905299999975,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.039258372009499
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 0,
+          "chosen_action_value": 0,
+          "decision_regret_wdl_units": 1,
+          "minimax_value_before": 1,
+          "player": 0,
+          "ply": 2,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 3
+          }
+        },
+        {
+          "action": 7,
+          "chosen_action_value": 0,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": 0,
+          "player": 0,
+          "ply": 4,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 5
+          }
+        },
+        {
+          "action": 5,
+          "chosen_action_value": 0,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": 0,
+          "player": 0,
+          "ply": 6,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 7
+          }
+        },
+        {
+          "action": 6,
+          "chosen_action_value": 0.0,
+          "decision_regret_wdl_units": 0.0,
+          "minimax_value_before": 0,
+          "player": 0,
+          "ply": 8,
+          "value_source": {
+            "method": "Saved verified terminal return"
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": true,
+      "native_physical_logical_count_checks": 4,
+      "native_physical_rows_total": 34,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        2,
+        1
+      ],
+      "opening_index": 1,
+      "opening_minimax_native_value": 1,
+      "opportunity_realized_as_win": false,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          2,
+          1,
+          0,
+          4,
+          7,
+          3,
+          5,
+          8,
+          6
+        ],
+        "final_local_board": [
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          -1
+        ],
+        "final_openspiel_state": "xox\noox\nxxo",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            0.0,
+            0.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 4,
+      "rule_checks": 16,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o1_native_X_generic_meta23_subset.json",
+      "source_sha256": "1903f0ad37e12b6aac231ea69ce576a315b48c00c539db45345d685d86c0cc88",
+      "winning_opportunity": true
+    },
+    {
+      "adjudicated_native_side_wdl": -1.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "baseline",
+      "cell_id": "tictactoe_o1_native_O_baseline",
+      "episode_regret_score_units": 0.0,
+      "episode_regret_wdl_units": 0.0,
+      "external_minimax_calls": 3,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.007596954999999905,
+          "wall_seconds": 0.007597222022013739
+        },
+        {
+          "cpu_seconds": 0.0004191559999999761,
+          "wall_seconds": 0.00041936198249459267
+        },
+        {
+          "cpu_seconds": 2.384399999999509e-05,
+          "wall_seconds": 2.4164997739717364e-05
+        }
+      ],
+      "game_wall_seconds": 0.059983386017847806,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "O/player1",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 23,
+          "physical_nn_rows": 23,
+          "python_cpu_seconds": 0.006611797000000141,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.008615735976491123
+        },
+        "total": {
+          "physical_nn_batches": 30,
+          "physical_nn_rows": 30,
+          "python_cpu_seconds": 0.024256949000000194,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.037657027918612584
+        },
+        "transport": {
+          "physical_nn_batches": 7,
+          "physical_nn_rows": 7,
+          "python_cpu_seconds": 0.017645152000000053,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.02904129194212146
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 6,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": -1,
+          "player": 1,
+          "ply": 3,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 4
+          }
+        },
+        {
+          "action": 8,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": -1,
+          "player": 1,
+          "ply": 5,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 6
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": false,
+      "native_physical_logical_count_checks": 2,
+      "native_physical_rows_total": 30,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        2,
+        1
+      ],
+      "opening_index": 1,
+      "opening_minimax_native_value": -1,
+      "opportunity_realized_as_win": false,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          2,
+          1,
+          4,
+          6,
+          5,
+          8,
+          3
+        ],
+        "final_local_board": [
+          0,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          0,
+          -1
+        ],
+        "final_openspiel_state": ".ox\nxxx\no.o",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            1.0,
+            -1.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 2,
+      "rule_checks": 12,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o1_native_O_baseline.json",
+      "source_sha256": "3be7997440be62ab2180d94f0b713d95a688d6ae850a1882b901030076f07855",
+      "winning_opportunity": false
+    },
+    {
+      "adjudicated_native_side_wdl": -1.0,
+      "adjudicated_status": "TERMINAL_REFEREE_ADJUDICATED",
+      "all_native_physical_logical_checks_pass": true,
+      "all_recorded_actions_legal": true,
+      "all_root_replay_feature_checks_pass": true,
+      "arm": "generic_meta23_subset",
+      "cell_id": "tictactoe_o1_native_O_generic_meta23_subset",
+      "episode_regret_score_units": 0.0,
+      "episode_regret_wdl_units": 0.0,
+      "external_minimax_calls": 3,
+      "external_minimax_cost": [
+        {
+          "cpu_seconds": 0.007747407999999956,
+          "wall_seconds": 0.007758517022011802
+        },
+        {
+          "cpu_seconds": 0.00023269600000008772,
+          "wall_seconds": 0.0002331300056539476
+        },
+        {
+          "cpu_seconds": 1.3996000000071618e-05,
+          "wall_seconds": 1.4287012163549662e-05
+        }
+      ],
+      "game_wall_seconds": 0.06312407000223175,
+      "model_sha256": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+      "model_unchanged": true,
+      "native_colour": "O/player1",
+      "native_costs": {
+        "physical_rows_accounted": true,
+        "referee": {
+          "physical_nn_batches": 0,
+          "physical_nn_rows": 0,
+          "python_cpu_seconds": 0,
+          "server_cpu_seconds": 0,
+          "wall_seconds": 0
+        },
+        "search": {
+          "physical_nn_batches": 4,
+          "physical_nn_rows": 4,
+          "python_cpu_seconds": 0.005605039999999839,
+          "server_cpu_seconds": 0.0,
+          "wall_seconds": 0.007334055000683293
+        },
+        "total": {
+          "physical_nn_batches": 11,
+          "physical_nn_rows": 11,
+          "python_cpu_seconds": 0.026660339999999616,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.041121652990113944
+        },
+        "transport": {
+          "physical_nn_batches": 7,
+          "physical_nn_rows": 7,
+          "python_cpu_seconds": 0.021055299999999777,
+          "server_cpu_seconds": 0.01,
+          "wall_seconds": 0.03378759798943065
+        }
+      },
+      "native_decision_regrets": [
+        {
+          "action": 6,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": -1,
+          "player": 1,
+          "ply": 3,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 4
+          }
+        },
+        {
+          "action": 0,
+          "chosen_action_value": -1,
+          "decision_regret_wdl_units": 0,
+          "minimax_value_before": -1,
+          "player": 1,
+          "ply": 5,
+          "value_source": {
+            "method": "Negate next opponent turn exact minimax optimum",
+            "next_ply": 6
+          }
+        }
+      ],
+      "native_final_response_body_saved": false,
+      "native_first": false,
+      "native_physical_logical_count_checks": 2,
+      "native_physical_rows_total": 11,
+      "native_terminal_status": "unresolved_no_explicit_receipt",
+      "opening": [
+        2,
+        1
+      ],
+      "opening_index": 1,
+      "opening_minimax_native_value": -1,
+      "opportunity_realized_as_win": false,
+      "plan_sha256": "055ff91f974f40673100ae9ae9271d547cec9c5bb38e14eea69cdb6b5327c60c",
+      "postgame_assertion_failure": "Incorrect assumption that normal native session result is null iff terminal; raw receipt retained",
+      "raw_error": "RuleMismatch('native/OpenSpiel terminal disagreement after move')",
+      "raw_native_side_wdl": null,
+      "raw_status": "RULE_INCOMPATIBLE",
+      "referee_terminal_evidence": {
+        "complete_legal_history": [
+          2,
+          1,
+          4,
+          6,
+          5,
+          0,
+          3
+        ],
+        "final_local_board": [
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          0,
+          0
+        ],
+        "final_openspiel_state": "oox\nxxx\no..",
+        "local_return_match": "agreement() asserts local.outcome_for_black()==OpenSpiel returns[0] before appending this check",
+        "saved_rule_check": {
+          "current_player": -4,
+          "legal": [],
+          "returns": [
+            1.0,
+            -1.0
+          ],
+          "terminal": true
+        }
+      },
+      "referee_terminal_verified": true,
+      "root_replay_feature_checks": 2,
+      "rule_checks": 12,
+      "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+      "source_path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/openspiel/tictactoe_o1_native_O_generic_meta23_subset.json",
+      "source_sha256": "dba1e7763474bae29add9b2bbe298f05c32cf05ecad20d1693247adf2c5039bc",
+      "winning_opportunity": false
+    }
+  ],
+  "regret_definition": {
+    "decision": "optimal native value before action minus value after chosen action; before/after obtained from adjacent saved opponent minimax optima or terminal return",
+    "distinction": "Both openings are forced wins for X under optimal continuation. Native-O losses are unavoidable against the oracle from these openings; native-X results test conversion of an already-winning opportunity.",
+    "episode": "opening_minimax_native_value minus terminal native outcome",
+    "score_units": "Divide WDL-unit regret by2 for match score units",
+    "value_units": "Signed terminal utility -1,0,+1 for native player"
+  },
+  "schema": "quartz_interim150_openspiel_analysis_v1",
+  "scope": "Exactly eight frozen cells executed once. Analysis derives all values from saved receipts; no rerun, new game, additional minimax evaluation, training or source repair.",
+  "script": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/openspiel_bench.py",
+    "sha256": "4f99c74b88c528f2c8dce66838725b0453640435c7333717136806d5eccd6445",
+    "unchanged_after_execution": true
+  },
+  "totals": {
+    "adjudicated_statuses": {
+      "TERMINAL_REFEREE_ADJUDICATED": 8
+    },
+    "adjudicated_wdl": {
+      "draws": 1,
+      "losses": 5,
+      "wins": 2
+    },
+    "all_physical_cost_accounting_checks_pass": true,
+    "all_recorded_actions_legal": true,
+    "native_nn_rows_total": 176,
+    "native_nn_search_rows": 125,
+    "native_nn_transport_rows": 51,
+    "native_physical_logical_checks": 17,
+    "native_root_feature_checks": 17,
+    "native_terminal_certified": 0,
+    "planned_games": 8,
+    "postgame_protocol_assertion_failures": 8,
+    "raw_statuses": {
+      "RULE_INCOMPATIBLE": 8
+    },
+    "referee_terminal_verified": 8,
+    "result_receipts": 8,
+    "rule_agreement_checks": 86
+  }
+}

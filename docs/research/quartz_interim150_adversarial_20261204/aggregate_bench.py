@@ -9,8 +9,10 @@ ROOT = D.parents[2]
 OLD = ROOT.parent/"quartz_origin150_direct_decision_20261204"
 RUN = ROOT.parent/"quartz_interim150_adversarial_run_20261204"
 BASE = "7730cae3b7e15756ede88cab3986d4306997f013"
+PRIOR_PUBLICATION = "55301f08b952b8bd28dda6d56f5a5b76de3e1bf2"
+PRIOR_RESULTS_SHA = "fa7f13b904929ac03b02fdb9dae5ac7619ecfa64b63d021c5d8709a6df8c29d3"
 EXPECTED = dict(locked=384, null=16, teacher=64, native=736, nn7=192,
-                generic_stateless=144, generic_stateful=144, external_stateful=80)
+                generic_stateless=144, generic_stateful=144, external_stateful=80, openspiel=8)
 HASHES = {}
 RECORDS = []
 CHECKS = Counter()
@@ -375,6 +377,87 @@ def aggregate_external():
                 limitations=audit["limitations"],
                 scope="Project native MCTS versus actual external engines. Two Go score-disagreement cells remain unscored; one Rapfi runtime abort remains failure, not loss. External engines are not cost-matched to native MCTS. Same opponent/opening/colour controls compare native baseline and generic candidate transfer.")
 
+def aggregate_openspiel():
+    audit=read(D/"OPENSPIEL_ANALYSIS.json",
+               "4a688a88d401a7cbb7314bb73fcac2ab7fa1b12ae75510568f06baabb633a608")
+    plan=read(D/"OPENSPIEL_PLAN.json")
+    summary=read(RUN/"openspiel/SUMMARY.json")
+    require(plan["games"]==summary["planned_games"]==summary["result_receipts"]==8,
+            "openspiel_complete_eight_cell_plan")
+    require(summary["plan_sha"]==HASHES[str(D/"OPENSPIEL_PLAN.json")],"openspiel_plan_hash")
+    require(audit["frozen_source_commit"]==BASE,"openspiel_frozen_source")
+    require(audit["totals"]["result_receipts"]==8 and
+            audit["totals"]["referee_terminal_verified"]==8 and
+            audit["totals"]["native_terminal_certified"]==0,
+            "openspiel_adjudication_scope")
+    for path,h in plan["locks"].items():payload(path,h)
+    raw_map={x["id"]:x for x in summary["receipts"]}
+    cells={x["id"]:x for x in plan["cells"]}
+    require(set(raw_map)==set(cells)=={a["cell_id"] for a in audit["receipts"]},
+            "openspiel_cell_identity")
+    for a in audit["receipts"]:
+        path=Path(a["source_path"]);g=read(path,a["source_sha256"]);cell=cells[a["cell_id"]]
+        require(g["cell"]==cell and raw_map[a["cell_id"]]["sha256"]==a["source_sha256"],
+                "openspiel_raw_audit_identity")
+        require(g["plan_sha"]==a["plan_sha256"]==summary["plan_sha"],"openspiel_cell_plan_hash")
+        require(g["source_commit"]==BASE and g["model_unchanged"] and
+                g["model_sha"]==a["model_sha256"]==plan["model"]["sha256"],
+                "openspiel_model_source_identity")
+        require(g["status"]==a["raw_status"]=="RULE_INCOMPATIBLE" and
+                g["native_side_wdl"] is None,"openspiel_preserved_raw_failures")
+        require(a["adjudicated_status"]=="TERMINAL_REFEREE_ADJUDICATED" and
+                a["referee_terminal_verified"] and a["all_recorded_actions_legal"],
+                "openspiel_saved_referee_adjudication")
+        require(a["native_terminal_status"]=="unresolved_no_explicit_receipt" and
+                not a["native_final_response_body_saved"],"openspiel_native_terminal_not_certified")
+        require(a["native_costs"]==g["native_costs"] and
+                a["native_costs"]["physical_rows_accounted"],"openspiel_physical_costs")
+        cost=a["native_costs"];total=cost["total"];search=cost["search"];transport=cost["transport"]
+        native_moves=sum(bool(m["native"]) for m in g["moves"])
+        add("openspiel",a["cell_id"],"tictactoe","tictactoe/"+str(cell["opening_seed"]),
+            a["adjudicated_status"],points_from_wdl(a["adjudicated_native_side_wdl"]),
+            False,reference(path),arm=a["arm"],engine="OpenSpiel exhaustive minimax",
+            x=a["arm"],y="OpenSpiel exhaustive minimax",cap=16,
+            candidate_colour=a["native_colour"],raw_status=a["raw_status"],
+            raw_native_wdl=None,referee_terminal_verified=True,
+            native_terminal_status=a["native_terminal_status"],
+            native_final_response_body_saved=False,
+            postgame_protocol_assertion_failure=a["postgame_assertion_failure"],
+            score_basis="Saved complete legal history and matching OpenSpiel/local-adapter terminal returns; not native-terminal certified",
+            opening_minimax_native_value=a["opening_minimax_native_value"],
+            episode_regret_wdl_units=a["episode_regret_wdl_units"],
+            costs={"X":dict(moves=native_moves,rows=total["physical_nn_rows"],
+                             decision_rows=search["physical_nn_rows"],transport_rows=transport["physical_nn_rows"],
+                             cpu_ms=1000*(total["python_cpu_seconds"]+total["server_cpu_seconds"]),
+                             decision_cpu_ms=1000*(search["python_cpu_seconds"]+search["server_cpu_seconds"]),
+                             wall_ms=1000*total["wall_seconds"])})
+    rows=[r for r in RECORDS if r["phase"]=="openspiel"]
+    require(Counter((r["arm"],r["cluster"],r["candidate_colour"]) for r in rows)==
+            Counter((cell["arm"],"tictactoe/"+str(cell["opening_seed"]),
+                     "X/player0" if cell["native_first"] else "O/player1") for cell in plan["cells"]),
+            "openspiel_paired_colour_opening_blocks")
+    cards=summaries(rows,["arm"])
+    for c in cards:
+        a=audit["by_arm"][c["arm"]]
+        require((c["win"],c["draw"],c["loss"])==
+                (a["wdl"]["wins"],a["wdl"]["draws"],a["wdl"]["losses"]),
+                "openspiel_adjudicated_wdl_accounting")
+        c["raw_statuses"]=a["raw_statuses"]
+        c["winning_opportunities"]=a["winning_opportunities"]
+        c["winning_opportunities_converted"]=a["winning_opportunities_converted"]
+        c["episode_regret_wdl_mean"]=a["episode_regret_wdl_mean"]
+        c["native_terminal_certified"]=0
+        c["referee_adjudicated_terminal_games"]=c["executed"]
+    return dict(by_arm=cards,by_opening_arm=summaries(rows,["cluster","arm"]),
+                raw_statuses=summary["statuses"],adjudicated_totals=audit["totals"],
+                analysis_reference=reference(D/"OPENSPIEL_ANALYSIS.json"),
+                raw_summary_reference=reference(RUN/"openspiel/SUMMARY.json"),
+                plan_reference=reference(D/"OPENSPIEL_PLAN.json"),
+                protocol_failure=audit["protocol_failure"],
+                opening_values_from_saved_evidence=audit["openings"],
+                interpretation=audit["interpretation"],limitations=audit["limitations"],
+                scope="Separate eight-cell opponent panel. All eight raw postgame assertions failed; referee-adjudicated scores are reported separately. Native terminal response bodies were not saved, so native-terminal certification remains unresolved. Reuses two X-winning openings; no empty-board-optimal-play claim.")
+
 def coverage():
     out=[]
     for f in FAMILIES:
@@ -393,16 +476,19 @@ def export_csv(result):
         ("nn7",result["nn7"]["by_comparison"]),
         ("generic_stateless",result["generic_stateless"]["by_lane_cap"]),
         ("generic_stateful",result["generic_stateful"]["by_lane_cap"]),
-        ("external",result["external_stateful"]["by_lane_arm"])]
+        ("external",result["external_stateful"]["by_lane_arm"]),
+        ("openspiel_referee_adjudicated",result["openspiel"]["by_arm"])]
     cols=["section","phase","family","lane","model","job","comparison","contrast","arm","engine","x","y","cap","alias",
           "planned","executed","win","draw","loss","censored","protocol_failure","execution_failure","score_disagreement",
-          "scored","completed_score","bound_low","bound_high","opening_cluster_count","rows_per_move_ratio","cpu_per_move_ratio"]
+          "scored","completed_score","bound_low","bound_high","opening_cluster_count","rows_per_move_ratio","cpu_per_move_ratio",
+          "raw_statuses","referee_adjudicated_terminal_games","native_terminal_certified"]
     with (D/"SCORECARDS.csv").open("w",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
+        w=csv.DictWriter(f,fieldnames=cols,lineterminator="\n");w.writeheader()
         for section,cards in sections:
             for card in cards:
                 row={k:card.get(k) for k in cols}
                 row["section"]=section
+                if "raw_statuses" in card:row["raw_statuses"]=json.dumps(card["raw_statuses"],sort_keys=True)
                 row["bound_low"],row["bound_high"]=card["fixed_N_outcome_bounds"]
                 ratios=card["candidate_to_reference_per_move_ratios"]
                 row["rows_per_move_ratio"]=ratios["rows_per_move"]
@@ -410,8 +496,13 @@ def export_csv(result):
                 w.writerow(row)
 
 def main():
+    prior_blob=subprocess.check_output(["git","show",PRIOR_PUBLICATION+":"+str((D/"RESULTS.json").relative_to(ROOT))],cwd=ROOT)
+    require(sha_bytes(prior_blob)==PRIOR_RESULTS_SHA,"published_prior_aggregate_preserved")
+    prior=json.loads(prior_blob)
     weights=lock_checks()
-    out=dict(schema="quartz_interim150_final_aggregate_v1",
+    out=dict(schema="quartz_interim150_final_aggregate_v2",
+             revision=dict(prior_publication_commit=PRIOR_PUBLICATION,prior_results_sha256=PRIOR_RESULTS_SHA,
+                           reason="Add eight separately adjudicated OpenSpiel TTT opponent receipts; preserve all prior primary sections"),
              created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
              user_date="2026-12-04 Asia/Seoul",source_commit=BASE,
              script_sha=sha_bytes(Path(__file__).read_bytes()),
@@ -423,12 +514,19 @@ def main():
     out["generic_stateless"]=aggregate_generic("generic",False)
     out["generic_stateful"]=aggregate_generic("generic_stateful",True)
     out["external_stateful"]=aggregate_external()
+    out["openspiel"]=aggregate_openspiel()
+    for section in ("locked","native","nn7","generic_stateless","generic_stateful","external_stateful"):
+        require(out[section]==prior[section],"unchanged_previously_published_section_"+section)
     actual=Counter(r["phase"] for r in RECORDS)
     require(dict(actual)==EXPECTED,"all_planned_phases_complete")
-    require(len({(r["phase"],r["game_id"]) for r in RECORDS})==len(RECORDS)==1760,"no_duplicate_game_inventory")
+    require(len({(r["phase"],r["game_id"]) for r in RECORDS})==len(RECORDS)==1768,"no_duplicate_game_inventory")
     require(out["native"]["actual_fits"]+out["nn7"]["actual_fits"]==234,"all_actual_fit_inventory")
     out["inventory"]=dict(planned_by_phase=EXPECTED,executed_by_phase=dict(actual),
-                           planned_games=1760,executed_game_receipts=1760,actual_fits=234,
+                           planned_games=1768,executed_game_receipts=1768,actual_fits=234,
+                           raw_postgame_protocol_assertion_failures=8,
+                           referee_adjudicated_openspiel_terminal_games=8,
+                           openspiel_native_terminal_receipts_unresolved=8,
+                           raw_statuses_by_phase={phase:dict(Counter(r.get("raw_status",r["status"]) for r in RECORDS if r["phase"]==phase)) for phase in EXPECTED},
                            native_fits=230,nn7_fits=4,teacher_games=64,null_games=16,
                            stateless_diagnostic_games=144,unscored_parity_queries_counted_as_games=0,
                            phase_outcomes=summaries(RECORDS,["phase"]),
@@ -437,7 +535,8 @@ def main():
     out["statistical_contract"]=dict(
         completed_score="(wins + 0.5 * draws) / scored terminals; conditional on completion",
         fixed_N_bounds="[(W+0.5D)/N, (W+0.5D+unknown)/N], descriptive missing-outcome bounds, not confidence intervals",
-        unknown="censored + protocol/rule failures + execution failures + score disagreements",
+        unknown="unadjudicated censored + protocol/rule failures + execution failures + score disagreements",
+        adjudication="Eight OpenSpiel raw postgame assertion failures remain explicit. Their saved referee-verified complete outcomes are scored in a separate adjudicated phase and are not simultaneously counted as unknown.",
         independence="Preserve actual opening clusters and configurations. Optimizer seeds, rules variants, replays and aliases are not independent domains.",
         models="Native byte aliases remain separate. Same NN evaluator under different search controllers remains a valid search contrast.",
         timing="Shared host, multiple workers; CPU and NN row costs retained, no isolated latency or speedup claim.",
@@ -449,6 +548,8 @@ def main():
         "Full independent win-four replay exists for locked and NN7 panels; native 23-configuration audit covers receipts/accounting rather than independent full-rule reconstruction.",
         "Two Go native/external scoring disagreements remain unresolved and excluded from admissible wins.",
         "Rapfi SIGABRT is an external execution failure; no strength outcome or successful retry is asserted.",
+        "Eight OpenSpiel raw postgame assertions fail due an incorrect native-session terminal-null assumption. Saved complete legal histories support separately labeled referee-adjudicated outcomes; native final response bodies were not saved and native-terminal certification remains unresolved.",
+        "OpenSpiel uses two reused X-winning TTT openings; its two native wins are conditional on those winning positions, not victories over optimal empty-board play.",
         "C4/Pons, Hex/MoHex and some rules variants lack compatible arbitrary-history native interfaces; blockers remain explicit.",
         "Tiny, repeated opening panels and two optimizer seeds limit generalization; no automatic promotion is justified."]
     out["game_receipts"]=RECORDS

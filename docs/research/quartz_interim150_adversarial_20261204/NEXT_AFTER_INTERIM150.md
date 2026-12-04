@@ -16,7 +16,9 @@
 - 수순 이력을 유지한 기존 session API는 archive와 입력 특징을 byte 단위로 일치시켰다. 이 경로를 후속 통합의 기준으로 삼는다.
 - Go 대국의 프로젝트 점수와 GNU Go 판정이 어긋났다. 이 상태에서 외부 엔진 대비 기력 개선을 승인할 수 없다.
 
-근거: [RESULTS.json](RESULTS.json), [NN7_ANALYSIS.json](NN7_ANALYSIS.json), [EXTERNAL_AUDIT.md](EXTERNAL_AUDIT.md), [TRANSPORT_FINDING.json](TRANSPORT_FINDING.json).
+- OpenSpiel TTT의 두 opening은 모두 X 필승 상태였다. 조건부 승리와 필승 기회 전환을 구분하며, 두 arm 모두 필승 기회 2건 중 1건만 승리로 전환했다. 종료 응답 검사 오류 8건과 referee-adjudicated 결과는 별도 보존한다.
+
+근거: [OPENSPIEL_ANALYSIS.md](OPENSPIEL_ANALYSIS.md), [RESULTS.json](RESULTS.json), [NN7_ANALYSIS.json](NN7_ANALYSIS.json), [EXTERNAL_AUDIT.md](EXTERNAL_AUDIT.md), [TRANSPORT_FINDING.json](TRANSPORT_FINDING.json).
 
 ## 우선순위와 완료 조건
 
@@ -27,7 +29,7 @@
 | 3 | 훈련·검증 분리와 실제 학습 효용 | 기존 NN7 trainer는 D4 증강 뒤 validation을 나누어 symmetry leakage가 있었다. 196개 학습 행은 teacher마다 고유 상태 98개였다. | 원상태/게임 family를 먼저 분할한 뒤 증강한다. 같은 초기화·고유 예제 수·optimizer update 수를 유지하고, 독립 opening에서 같은 검색기로 모델 간 대국을 비교한다. |
 | 4 | C3LI의 evaluator 조건부 적용 | NN 호출 절약은 관측됐지만 X1의 새 병렬 패널은 6승 10패였다. | evaluator별로 quality와 physical NN/CPU 비용을 함께 검정한다. 원 P2의 비열등 마진과 비용 정의를 재사용하고, 새 paired opening 패널을 사전 동결한다. 약한 evaluator에서의 이득을 범용 우월성으로 합산하지 않는다. |
 | 5 | S5 전이의 범위 축소와 요소 분해 | Go의 S5 비동일 모델 비교는 3승 93패 16미종료였다. Gomoku family는 65승 63패였다. | S5 전 게임 배포를 보류한다. 새 데이터에서 동일 상태의 정책 보정과 가치 보정을 구분해 검증하고, 게임별 실제 대국 gate를 통과한 구성만 후보로 남긴다. |
-| 6 | 종료 가능한 이질적 벤치마크 | 큰 Go, Chess의 미종료가 많았고 19×19 Go의 일부 비교는 모델 자체가 같았다. C4/Hex 외부 대국 API도 없었다. | 미종료를 draw로 처리하지 않는 기록 형식을 유지한다. 충분한 종료 horizon 또는 사전에 정한 후기 상태 패널을 확보하고, Pons/MoHex를 연결할 arbitrary-history native 인터페이스를 준비한다. |
+| 6 | 종료 가능한 이질적 벤치마크 | 큰 Go, Chess의 미종료가 많았고 19×19 Go의 일부 비교는 모델 자체가 같았다. C4/Hex 외부 대국 API도 없었다. | 미종료를 draw로 처리하지 않는 기록 형식을 유지한다. 충분한 종료 horizon 또는 사전에 정한 후기 상태 패널을 확보하고, 알려진 opening 가치를 결과 해석에 반영하며, Pons/MoHex를 연결할 arbitrary-history native 인터페이스를 준비한다. |
 | 7 | 직접 결정 학습·계산 구매의 후속 연구 | Origin150의 직접 목적/PR는 아직 범용 대국 승격 근거가 없다. | 위 계약과 학습 gate를 먼저 안정화한 뒤 L151/A151을 재개한다. 기존 실패 후보의 유용한 gradient, entropy tilt, exact proof 요소는 보존하되 새 평가 데이터를 사전 동결한다. |
 
 ## 유지할 대조군

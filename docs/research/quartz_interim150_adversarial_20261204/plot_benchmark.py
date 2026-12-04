@@ -157,6 +157,7 @@ fig.savefig(png,dpi=300,bbox_inches="tight",pad_inches=.16,
             metadata={"Title":"QUARTZ interim benchmark","Description":"Existing RESULTS.json descriptive values only; SHA256 "+source_sha})
 fig.savefig(svg,bbox_inches="tight",pad_inches=.16,
             metadata={"Title":"QUARTZ interim benchmark","Description":"Existing RESULTS.json descriptive values only; SHA256 "+source_sha,"Date":None})
+svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
 plt.close(fig)
 coverage={x["family"]:len(x["configurations"]) for x in r["six_family_coverage"]}
 print(json.dumps(dict(source_sha=source_sha,matplotlib=matplotlib.__version__,coverage=coverage,
