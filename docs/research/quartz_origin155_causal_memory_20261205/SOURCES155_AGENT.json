@@ -1,0 +1,150 @@
+{
+  "copy_policy": "Bibliographic metadata, read scope and brief application notes only; no full paper copies or extensive quotations.",
+  "not_used_as_primary_proof": [
+    "SciSpace generated TLDRs",
+    "search snippets for claims beyond retrieved source content",
+    "author-reported performance as Quartz performance"
+  ],
+  "parallel_session_id": "session_84fed6924d9c9e70a69d473c782716e5",
+  "retrieved_client_date": "2026-12-05 Asia/Seoul",
+  "schema": "origin155_primary_source_record/v1",
+  "scispace_crosschecks": [
+    {
+      "id": "prioritized-memory-access-explains-planning-and-hippocampal-1oz1v3w5nn",
+      "url": "https://scispace.com/papers/prioritized-memory-access-explains-planning-and-hippocampal-1oz1v3w5nn?utm_source=chatgpt&utm_medium=tool"
+    },
+    {
+      "id": "static-and-dynamic-values-of-computation-in-mcts-2vpb9zrroh",
+      "url": "https://scispace.com/papers/static-and-dynamic-values-of-computation-in-mcts-2vpb9zrroh?utm_source=chatgpt&utm_medium=tool"
+    },
+    {
+      "id": "metareasoning-for-monte-carlo-tree-search-416hcnpkdg",
+      "url": "https://scispace.com/papers/metareasoning-for-monte-carlo-tree-search-416hcnpkdg?utm_source=chatgpt&utm_medium=tool"
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "Nicholas Hay",
+        "Stuart Russell",
+        "David Tolpin",
+        "Solomon Eyal Shimony"
+      ],
+      "id": "hay2012",
+      "primary": true,
+      "read_scope": "Proceedings abstract/metadata; source paper not claimed fully reviewed",
+      "retrieval": "Exa search then author/proceedings page fetch; PMLR page states2012work reissued2026",
+      "title": "Selecting Computations: Theory and Applications",
+      "url": "https://proceedings.mlr.press/r10/hay12a.html",
+      "use": "Metalevel computation selection as a statistical decision problem; no imported native optimality theorem.",
+      "year": 2012
+    },
+    {
+      "authors": [
+        "Eren Sezener",
+        "Peter Dayan"
+      ],
+      "id": "sezener2020",
+      "primary": true,
+      "read_scope": "Selected definition and objective passages, not proof transfer",
+      "retrieval": "Exa primary-paper search excerpts; prior154 primary-page retrieval reused",
+      "title": "Static and Dynamic Values of Computation in MCTS",
+      "url": "https://proceedings.mlr.press/v124/sezener20a.html",
+      "use": "Value of computation targets eventual action choice under stated assumptions.",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "Marcelo G. Mattar",
+        "Nathaniel D. Daw"
+      ],
+      "doi": "10.1038/s41593-018-0232-z",
+      "id": "mattar2018",
+      "primary": true,
+      "read_scope": "Introduction and targeted mathematical Methods excerpts; extraction loses some PDF equation formatting",
+      "retrieval": "Parallel search, Exa author-manuscript fetch, Parallel targeted Methods/need/gain extraction; SciSpace bibliographic cross-check",
+      "title": "Prioritized memory access explains planning and hippocampal replay",
+      "url": "https://www.princeton.edu/~ndaw/md18.pdf",
+      "use": "Local policy-change utility decomposed into discounted need and gain; retention investment is our CPU-cost adaptation with its own assumptions.",
+      "year": 2018
+    },
+    {
+      "id": "ctm2025",
+      "primary": true,
+      "read_scope": "Architecture description",
+      "retrieval": "Verified154 primary source reused;155 related architecture verified through CMM author article",
+      "title": "Continuous Thought Machines",
+      "url": "https://pub.sakana.ai/ctm/",
+      "use": "Separate neural/internal time and causal temporal state; no actual CTM implementation claim.",
+      "year": 2025
+    },
+    {
+      "id": "cmm2026",
+      "primary": true,
+      "read_scope": "Abstract/author architecture description",
+      "retrieval": "Verified154 v1/workshop metadata reused and155author architecture description fetched",
+      "title": "Continuous Memory Machines",
+      "url": "https://arxiv.org/abs/2610.07907",
+      "use": "Distinct short/long-term state motivates explicit controller/payload separation.",
+      "year": 2026
+    },
+    {
+      "id": "plastic_ctm_author",
+      "primary": true,
+      "read_scope": "Author architecture explanation; OpenReview full paper not claimed read",
+      "retrieval": "Exa known-URL fetch",
+      "title": "From Continuous Thought to Continuous Memory",
+      "url": "https://pub.sakana.ai/cmm/",
+      "use": "Evaluator fast weights can change exact payload identity; controller adaptation and evaluator adaptation must be separately specified."
+    }
+  ],
+  "tool_calls_actual": [
+    {
+      "objective": "Primary MCTS metareasoning/costed information sources",
+      "results_requested": 5,
+      "status": "returned",
+      "tool": "Exa web_search_exa"
+    },
+    {
+      "max_characters_each": 4500,
+      "status": "returned",
+      "tool": "Exa web_fetch_exa",
+      "urls": [
+        "https://proceedings.mlr.press/r10/hay12a.html",
+        "https://www.princeton.edu/~ndaw/md18.pdf",
+        "https://pub.sakana.ai/cmm/"
+      ]
+    },
+    {
+      "queries": [
+        "Mattar Daw prioritized memory access planning 2018",
+        "Anderson Schooler reflections environment memory 1991"
+      ],
+      "status": "returned",
+      "tool": "Parallel web_search"
+    },
+    {
+      "objective": "Gain/need formulas and assumptions",
+      "status": "returned_no_extract_errors",
+      "tool": "Parallel web_fetch",
+      "url": "https://www.princeton.edu/~ndaw/md18.pdf"
+    },
+    {
+      "query": "How do rational metareasoning and prioritized hippocampal memory access mathematically relate the cost of acquiring information to improvement in action selection, including value of computation in Monte Carlo tree search and gain-times-need memory replay? oa:true limit:8",
+      "returned_results": 8,
+      "status": "returned",
+      "tool": "SciSpace search"
+    },
+    {
+      "purpose": "Conditional paid-feature value, sharp error radii, finite-step learning",
+      "status": "returned",
+      "tool": "Wolfram wolframcontext"
+    },
+    {
+      "purpose": "Signed-mass identity, mean/TV sharpness witnesses, curvature term",
+      "result": "{True, True, True, s^2/2}",
+      "status": "returned",
+      "tool": "Wolfram wolframlanguageevaluator"
+    }
+  ]
+}
