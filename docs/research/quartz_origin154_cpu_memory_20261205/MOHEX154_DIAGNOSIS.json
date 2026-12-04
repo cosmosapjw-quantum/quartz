@@ -1,0 +1,715 @@
+{
+  "classification": "Four SIGSEGV during two genmove histories; exact C++ instruction unresolved",
+  "data_backup_gap": {
+    "binary_snapshotted": true,
+    "mohex_share_snapshotted_in153": false,
+    "portable_search_order": "Executable directory first, then compile-time ABS_TOP_SRCDIR/share and DATADIR",
+    "share_manifest": "mohex_linear_solver_data_paths.json"
+  },
+  "failures": [
+    {
+      "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+      "cell": {
+        "arm": "physical153",
+        "engine": "MoHex",
+        "id": "core_hex5_first_physical153",
+        "lane": "hex5",
+        "max_plies": 25,
+        "native_cap": 16,
+        "own_first": true,
+        "panel": "core",
+        "seed": 1537473,
+        "wall_seconds": 180
+      },
+      "classification": "runtime_or_implementation",
+      "constructor_cleanup": null,
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "external_close_error": null,
+      "external_decision_attempts": 6,
+      "external_decision_count": 5,
+      "external_exitcode": -11,
+      "external_move_count": 5,
+      "external_peak_rss_kib_observed": 784140,
+      "external_search_count": 5,
+      "fit_receipt_sha256": "221e52230513ef0dd07ed42dc06262d397c4a7902c59609bcbf6149fe40b31a6",
+      "history": [
+        24,
+        18,
+        1,
+        16,
+        17,
+        8,
+        15,
+        11,
+        4,
+        10,
+        12,
+        7,
+        21
+      ],
+      "last_native_state": {
+        "config": {
+          "initial_options": {},
+          "lane": "hex5",
+          "origin": "native_initial",
+          "size": 5,
+          "swap": false
+        },
+        "current_player": -1,
+        "history": [
+          24,
+          18,
+          1,
+          16,
+          17,
+          8,
+          15,
+          11,
+          4,
+          10,
+          12,
+          7,
+          21
+        ],
+        "history_digest": "cfd269ef560f1778",
+        "legal": [
+          {
+            "display": "0",
+            "move_id": 0,
+            "policy_idx": 0,
+            "wire": "0"
+          },
+          {
+            "display": "2",
+            "move_id": 2,
+            "policy_idx": 2,
+            "wire": "2"
+          },
+          {
+            "display": "3",
+            "move_id": 3,
+            "policy_idx": 3,
+            "wire": "3"
+          },
+          {
+            "display": "5",
+            "move_id": 5,
+            "policy_idx": 5,
+            "wire": "5"
+          },
+          {
+            "display": "6",
+            "move_id": 6,
+            "policy_idx": 6,
+            "wire": "6"
+          },
+          {
+            "display": "9",
+            "move_id": 9,
+            "policy_idx": 9,
+            "wire": "9"
+          },
+          {
+            "display": "13",
+            "move_id": 13,
+            "policy_idx": 13,
+            "wire": "13"
+          },
+          {
+            "display": "14",
+            "move_id": 14,
+            "policy_idx": 14,
+            "wire": "14"
+          },
+          {
+            "display": "19",
+            "move_id": 19,
+            "policy_idx": 19,
+            "wire": "19"
+          },
+          {
+            "display": "20",
+            "move_id": 20,
+            "policy_idx": 20,
+            "wire": "20"
+          },
+          {
+            "display": "22",
+            "move_id": 22,
+            "policy_idx": 22,
+            "wire": "22"
+          },
+          {
+            "display": "23",
+            "move_id": 23,
+            "policy_idx": 23,
+            "wire": "23"
+          }
+        ],
+        "outcome_first": null,
+        "terminal": false
+      },
+      "logs": {
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_first_physical153.gtp.jsonl": {
+          "sha256": "4a8a2420875dd51f3ac180785791506078539495b6d12c71d2a25478025c8ed7"
+        },
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_first_physical153.gtp.jsonl.stderr": {
+          "sha256": "73895dc5119e6b79aee1fc7b3bc9a5f6514c80a39411ca00ad4765f05ee677ac"
+        }
+      },
+      "model_sha256": "fbe43e67d8d7bdabdcfd850d29ed9add2d317d1296d939390ce5e2d7d612d641",
+      "native_close_error": null,
+      "native_exitcode": 0,
+      "native_peak_rss_kib_observed": 25432,
+      "native_wdl": null,
+      "opening": [
+        24,
+        18
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_first_physical153.json",
+      "preclose_status": null,
+      "preclose_wdl": null,
+      "sha256": "be5fbdf780057788e644f7f2e5ea83b080d7b5af9a12dcf94acd438eb9cbc826",
+      "source_binding": {
+        "helper_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "helper_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+        "native_protocol": "--state152",
+        "source_commit": "8ac4aa26e1939bff9b6022d47d95df497e0d47d1",
+        "source_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin153_demand_memory_20261204/external153.py",
+        "source_sha256": "438ab89048b724e9073fb6ca62e9b7755b6a664a052209e3154cf30b24246d1a"
+      },
+      "status": "EXECUTION_FAILED",
+      "wall_seconds": 1.393547337007476
+    },
+    {
+      "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+      "cell": {
+        "arm": "reinvest153",
+        "engine": "MoHex",
+        "id": "core_hex5_first_reinvest153",
+        "lane": "hex5",
+        "max_plies": 25,
+        "native_cap": 16,
+        "own_first": true,
+        "panel": "core",
+        "seed": 1537473,
+        "wall_seconds": 180
+      },
+      "classification": "runtime_or_implementation",
+      "constructor_cleanup": null,
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "external_close_error": null,
+      "external_decision_attempts": 6,
+      "external_decision_count": 5,
+      "external_exitcode": -11,
+      "external_move_count": 5,
+      "external_peak_rss_kib_observed": 784200,
+      "external_search_count": 5,
+      "fit_receipt_sha256": "221e52230513ef0dd07ed42dc06262d397c4a7902c59609bcbf6149fe40b31a6",
+      "history": [
+        24,
+        18,
+        1,
+        16,
+        17,
+        8,
+        15,
+        11,
+        4,
+        10,
+        12,
+        7,
+        21
+      ],
+      "last_native_state": {
+        "config": {
+          "initial_options": {},
+          "lane": "hex5",
+          "origin": "native_initial",
+          "size": 5,
+          "swap": false
+        },
+        "current_player": -1,
+        "history": [
+          24,
+          18,
+          1,
+          16,
+          17,
+          8,
+          15,
+          11,
+          4,
+          10,
+          12,
+          7,
+          21
+        ],
+        "history_digest": "cfd269ef560f1778",
+        "legal": [
+          {
+            "display": "0",
+            "move_id": 0,
+            "policy_idx": 0,
+            "wire": "0"
+          },
+          {
+            "display": "2",
+            "move_id": 2,
+            "policy_idx": 2,
+            "wire": "2"
+          },
+          {
+            "display": "3",
+            "move_id": 3,
+            "policy_idx": 3,
+            "wire": "3"
+          },
+          {
+            "display": "5",
+            "move_id": 5,
+            "policy_idx": 5,
+            "wire": "5"
+          },
+          {
+            "display": "6",
+            "move_id": 6,
+            "policy_idx": 6,
+            "wire": "6"
+          },
+          {
+            "display": "9",
+            "move_id": 9,
+            "policy_idx": 9,
+            "wire": "9"
+          },
+          {
+            "display": "13",
+            "move_id": 13,
+            "policy_idx": 13,
+            "wire": "13"
+          },
+          {
+            "display": "14",
+            "move_id": 14,
+            "policy_idx": 14,
+            "wire": "14"
+          },
+          {
+            "display": "19",
+            "move_id": 19,
+            "policy_idx": 19,
+            "wire": "19"
+          },
+          {
+            "display": "20",
+            "move_id": 20,
+            "policy_idx": 20,
+            "wire": "20"
+          },
+          {
+            "display": "22",
+            "move_id": 22,
+            "policy_idx": 22,
+            "wire": "22"
+          },
+          {
+            "display": "23",
+            "move_id": 23,
+            "policy_idx": 23,
+            "wire": "23"
+          }
+        ],
+        "outcome_first": null,
+        "terminal": false
+      },
+      "logs": {
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_first_reinvest153.gtp.jsonl": {
+          "sha256": "01f7ee6e1847970bfdf49b17897b46dac907870ab80222dad340e39d9fbd5662"
+        },
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_first_reinvest153.gtp.jsonl.stderr": {
+          "sha256": "6bfa4f05a187bf1106239dfe4c6d43c8010bbbea943b1b9bfb8bdd76e9a11bef"
+        }
+      },
+      "model_sha256": "fbe43e67d8d7bdabdcfd850d29ed9add2d317d1296d939390ce5e2d7d612d641",
+      "native_close_error": null,
+      "native_exitcode": 0,
+      "native_peak_rss_kib_observed": 24016,
+      "native_wdl": null,
+      "opening": [
+        24,
+        18
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_first_reinvest153.json",
+      "preclose_status": null,
+      "preclose_wdl": null,
+      "sha256": "04786341a1aa5376f22354e74ac11a12c61a48b72927603c02e73bc955bf042f",
+      "source_binding": {
+        "helper_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "helper_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+        "native_protocol": "--state152",
+        "source_commit": "8ac4aa26e1939bff9b6022d47d95df497e0d47d1",
+        "source_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin153_demand_memory_20261204/external153.py",
+        "source_sha256": "438ab89048b724e9073fb6ca62e9b7755b6a664a052209e3154cf30b24246d1a"
+      },
+      "status": "EXECUTION_FAILED",
+      "wall_seconds": 0.9759156930085737
+    },
+    {
+      "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+      "cell": {
+        "arm": "physical153",
+        "engine": "MoHex",
+        "id": "core_hex5_second_physical153",
+        "lane": "hex5",
+        "max_plies": 25,
+        "native_cap": 16,
+        "own_first": false,
+        "panel": "core",
+        "seed": 1537473,
+        "wall_seconds": 180
+      },
+      "classification": "runtime_or_implementation",
+      "constructor_cleanup": null,
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "external_close_error": null,
+      "external_decision_attempts": 7,
+      "external_decision_count": 6,
+      "external_exitcode": -11,
+      "external_move_count": 6,
+      "external_peak_rss_kib_observed": 784232,
+      "external_search_count": 6,
+      "fit_receipt_sha256": "221e52230513ef0dd07ed42dc06262d397c4a7902c59609bcbf6149fe40b31a6",
+      "history": [
+        24,
+        18,
+        8,
+        4,
+        17,
+        12,
+        6,
+        11,
+        13,
+        3,
+        7,
+        21,
+        22,
+        0
+      ],
+      "last_native_state": {
+        "config": {
+          "initial_options": {},
+          "lane": "hex5",
+          "origin": "native_initial",
+          "size": 5,
+          "swap": false
+        },
+        "current_player": 1,
+        "history": [
+          24,
+          18,
+          8,
+          4,
+          17,
+          12,
+          6,
+          11,
+          13,
+          3,
+          7,
+          21,
+          22,
+          0
+        ],
+        "history_digest": "72cb84aed0cf60a8",
+        "legal": [
+          {
+            "display": "1",
+            "move_id": 1,
+            "policy_idx": 1,
+            "wire": "1"
+          },
+          {
+            "display": "2",
+            "move_id": 2,
+            "policy_idx": 2,
+            "wire": "2"
+          },
+          {
+            "display": "5",
+            "move_id": 5,
+            "policy_idx": 5,
+            "wire": "5"
+          },
+          {
+            "display": "9",
+            "move_id": 9,
+            "policy_idx": 9,
+            "wire": "9"
+          },
+          {
+            "display": "10",
+            "move_id": 10,
+            "policy_idx": 10,
+            "wire": "10"
+          },
+          {
+            "display": "14",
+            "move_id": 14,
+            "policy_idx": 14,
+            "wire": "14"
+          },
+          {
+            "display": "15",
+            "move_id": 15,
+            "policy_idx": 15,
+            "wire": "15"
+          },
+          {
+            "display": "16",
+            "move_id": 16,
+            "policy_idx": 16,
+            "wire": "16"
+          },
+          {
+            "display": "19",
+            "move_id": 19,
+            "policy_idx": 19,
+            "wire": "19"
+          },
+          {
+            "display": "20",
+            "move_id": 20,
+            "policy_idx": 20,
+            "wire": "20"
+          },
+          {
+            "display": "23",
+            "move_id": 23,
+            "policy_idx": 23,
+            "wire": "23"
+          }
+        ],
+        "outcome_first": null,
+        "terminal": false
+      },
+      "logs": {
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_second_physical153.gtp.jsonl": {
+          "sha256": "7c19d2061edf19868b6435e7891fdda78bbc1721d31633a23bd320f2bc1f450d"
+        },
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_second_physical153.gtp.jsonl.stderr": {
+          "sha256": "5c35fa1125967b84d1bc9e0e380fce0712e10c3a70f10ef8e7b2cd028ae15f3c"
+        }
+      },
+      "model_sha256": "fbe43e67d8d7bdabdcfd850d29ed9add2d317d1296d939390ce5e2d7d612d641",
+      "native_close_error": null,
+      "native_exitcode": 0,
+      "native_peak_rss_kib_observed": 23444,
+      "native_wdl": null,
+      "opening": [
+        24,
+        18
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_second_physical153.json",
+      "preclose_status": null,
+      "preclose_wdl": null,
+      "sha256": "26a37620d44a2af63af7af6e94c680bc06b7efd4d732e2f123c928604b67c2c5",
+      "source_binding": {
+        "helper_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "helper_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+        "native_protocol": "--state152",
+        "source_commit": "8ac4aa26e1939bff9b6022d47d95df497e0d47d1",
+        "source_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin153_demand_memory_20261204/external153.py",
+        "source_sha256": "438ab89048b724e9073fb6ca62e9b7755b6a664a052209e3154cf30b24246d1a"
+      },
+      "status": "EXECUTION_FAILED",
+      "wall_seconds": 0.946599613991566
+    },
+    {
+      "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+      "cell": {
+        "arm": "reinvest153",
+        "engine": "MoHex",
+        "id": "core_hex5_second_reinvest153",
+        "lane": "hex5",
+        "max_plies": 25,
+        "native_cap": 16,
+        "own_first": false,
+        "panel": "core",
+        "seed": 1537473,
+        "wall_seconds": 180
+      },
+      "classification": "runtime_or_implementation",
+      "constructor_cleanup": null,
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "external_close_error": null,
+      "external_decision_attempts": 7,
+      "external_decision_count": 6,
+      "external_exitcode": -11,
+      "external_move_count": 6,
+      "external_peak_rss_kib_observed": 784276,
+      "external_search_count": 6,
+      "fit_receipt_sha256": "221e52230513ef0dd07ed42dc06262d397c4a7902c59609bcbf6149fe40b31a6",
+      "history": [
+        24,
+        18,
+        8,
+        4,
+        17,
+        12,
+        6,
+        11,
+        13,
+        3,
+        7,
+        21,
+        22,
+        0
+      ],
+      "last_native_state": {
+        "config": {
+          "initial_options": {},
+          "lane": "hex5",
+          "origin": "native_initial",
+          "size": 5,
+          "swap": false
+        },
+        "current_player": 1,
+        "history": [
+          24,
+          18,
+          8,
+          4,
+          17,
+          12,
+          6,
+          11,
+          13,
+          3,
+          7,
+          21,
+          22,
+          0
+        ],
+        "history_digest": "72cb84aed0cf60a8",
+        "legal": [
+          {
+            "display": "1",
+            "move_id": 1,
+            "policy_idx": 1,
+            "wire": "1"
+          },
+          {
+            "display": "2",
+            "move_id": 2,
+            "policy_idx": 2,
+            "wire": "2"
+          },
+          {
+            "display": "5",
+            "move_id": 5,
+            "policy_idx": 5,
+            "wire": "5"
+          },
+          {
+            "display": "9",
+            "move_id": 9,
+            "policy_idx": 9,
+            "wire": "9"
+          },
+          {
+            "display": "10",
+            "move_id": 10,
+            "policy_idx": 10,
+            "wire": "10"
+          },
+          {
+            "display": "14",
+            "move_id": 14,
+            "policy_idx": 14,
+            "wire": "14"
+          },
+          {
+            "display": "15",
+            "move_id": 15,
+            "policy_idx": 15,
+            "wire": "15"
+          },
+          {
+            "display": "16",
+            "move_id": 16,
+            "policy_idx": 16,
+            "wire": "16"
+          },
+          {
+            "display": "19",
+            "move_id": 19,
+            "policy_idx": 19,
+            "wire": "19"
+          },
+          {
+            "display": "20",
+            "move_id": 20,
+            "policy_idx": 20,
+            "wire": "20"
+          },
+          {
+            "display": "23",
+            "move_id": 23,
+            "policy_idx": 23,
+            "wire": "23"
+          }
+        ],
+        "outcome_first": null,
+        "terminal": false
+      },
+      "logs": {
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_second_reinvest153.gtp.jsonl": {
+          "sha256": "bbd52f2113fe091329fa840acef5d047aa2b7d04faedb388b11850deae8b95ad"
+        },
+        "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_second_reinvest153.gtp.jsonl.stderr": {
+          "sha256": "6027a13673a001dfe00c7da7de5d8190b5562e1580e0018f1df143edf3201c6b"
+        }
+      },
+      "model_sha256": "fbe43e67d8d7bdabdcfd850d29ed9add2d317d1296d939390ce5e2d7d612d641",
+      "native_close_error": null,
+      "native_exitcode": 0,
+      "native_peak_rss_kib_observed": 15392,
+      "native_wdl": null,
+      "opening": [
+        24,
+        18
+      ],
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/external153/core_hex5_second_reinvest153.json",
+      "preclose_status": null,
+      "preclose_wdl": null,
+      "sha256": "fbaa554a4d2d976181c8b4da631670058fdcfaef0bb0f400e9ba018553e709eb",
+      "source_binding": {
+        "helper_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "helper_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+        "native_protocol": "--state152",
+        "source_commit": "8ac4aa26e1939bff9b6022d47d95df497e0d47d1",
+        "source_path": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin153_demand_memory_20261204/external153.py",
+        "source_sha256": "438ab89048b724e9073fb6ca62e9b7755b6a664a052209e3154cf30b24246d1a"
+      },
+      "status": "EXECUTION_FAILED",
+      "wall_seconds": 0.9555626900109928
+    }
+  ],
+  "localized_region": "After MoHexPlayer::PrintParameters; before Time for PreSearch log; suspect PerformPreSearch including Resistance::Evaluate and 1-ply updates",
+  "new_engine_runs": 0,
+  "repair_hypothesis": {
+    "command": "param_mohex perform_pre_search false",
+    "same_binary": true,
+    "status": "unexecuted before R10",
+    "validation": [
+      "Replay both exact prefixes; preserve logs",
+      "Require legal reply and clean exit",
+      "Demonstrate actual UCT completion where invoked",
+      "Run two colors times two arms actual154 games; retain failures unscored"
+    ]
+  },
+  "schema": "origin154_mohex_readonly_diagnosis/v1",
+  "source_engine_head": "95614769bafc9850a3cc54974660bb1795db6086",
+  "source_head": "e32108111b7ae665b57efe041fb937d45e7a0d47"
+}

@@ -1,0 +1,18 @@
+{
+  "purpose": "Exact one-quantum exponential tail/overshoot demonstration, conditional on the stated runtime model; not an empirical153/154 fit.",
+  "result": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Out[1]= <|\"assumptions\" -> \"positive exponential rate k, r>=0, 0<a<1; costs use CPU seconds\", \"probability\" -> E^(-(k*r)), \"expected_overrun\" -> 1/(E^(k*r)*k), \"quantile_reserve\" -> -(Log[a]/k), \"identities\" -> {True, True, True, True}, \"limit_zero_reserve\" -> k^(-1), \"large_reserve\" -> ConditionalExpression[0, k > 0]|>"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "checks_received": 4,
+  "source_kind": "executed_symbolic_calculation"
+}

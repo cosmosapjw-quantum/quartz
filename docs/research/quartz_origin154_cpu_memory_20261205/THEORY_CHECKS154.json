@@ -1,0 +1,60 @@
+{
+  "alias_hinge": {
+    "all_argmax_ties_and_all_typed_members_checked": true,
+    "cases_with_positive_alias_floor": 23778,
+    "class_maps": 52,
+    "exact_integer_cases": 95742,
+    "random_rational_teacher_error_cases": 10000
+  },
+  "assertion_tested": "Finite boundary/strict-reserve budgets, alias-aware hinge regret/floor, sign-gate error and CPU-stop prefix counterexamples.",
+  "clock": {
+    "boundary_cases": 52488,
+    "max_observed_overrun_integer_time_units": 6,
+    "strict_reserve_feasible_cases": 41310,
+    "underestimated_reserve_counterexample": {
+      "actual_quantum": 7,
+      "budget": 5,
+      "reserve": 2,
+      "tail": 1,
+      "total": 8
+    }
+  },
+  "code_sha256": "4bb53624a8a86e5f35a737b85fa0aa3cc4b46a3734e8b88e42015f26326aebb7",
+  "limits": [
+    "Finite checks support the accompanying proofs; they are not native implementation verification.",
+    "No cost distribution, conditional coverage, teacher accuracy or playing advantage is inferred.",
+    "Rational perturbations test given finite error bounds, not actual finite-search calibration."
+  ],
+  "prefix_counterexample": {
+    "budget": 2,
+    "completed_counts": {
+      "fresh": 1,
+      "lazy": 2
+    },
+    "costs": {
+      "fresh": [
+        2,
+        2
+      ],
+      "lazy": [
+        1,
+        1
+      ]
+    },
+    "fixed_prefix_equal": true,
+    "logical_recommendations": [
+      "good",
+      "bad"
+    ],
+    "meaning": "A prefix-coupling assumption alone cannot imply utility monotonicity under a CPU stop."
+  },
+  "routing": {
+    "always_paid_gate_tax_counterexample_microseconds": -1.0,
+    "counterexample": "10% of queries save10us; every query pays2us; population net=-1us/query",
+    "sign_regret_integer_cases": 1681
+  },
+  "runtime_seconds": 0.8213845190039137,
+  "schema": "origin154_theory_finite_checks/v1",
+  "seed": 1540601,
+  "status": "pass_scoped"
+}

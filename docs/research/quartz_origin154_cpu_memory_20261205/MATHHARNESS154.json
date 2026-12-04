@@ -10,8 +10,21 @@
       "name": "CPU-debt-aware resource-price frontier",
       "novelty_scope": "new application to native threshold crossing and client gate tax",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 1.0,
+      "proposal_weight": 0.5041612570915316,
       "route": "CPU_comparator"
+    },
+    "N154-R02": {
+      "id": "N154-R02",
+      "initial_log_priority": 0.0,
+      "lineage": [
+        "N153-R07"
+      ],
+      "log_priority": 0.0,
+      "name": "competitive admission with explicit victim opportunity loss",
+      "novelty_scope": "new concrete construction against canonical153 registry",
+      "prior_status": "explicit_context_transfer_heuristic",
+      "proposal_weight": 0.4958387429084684,
+      "route": "native_or_learning_contract"
     }
   },
   "components": {},
@@ -32,6 +45,13 @@
       "kind": "derived",
       "performance_credit": false,
       "sha256": "0c5c84f173ae66cb373bc615c1a63f245810651c8d84a5920bbb69887e671cfa"
+    },
+    "R02:69dfb50957be184b579f3f6d692aa5244addabcf8d6f2beaadd8965fb8b9122e": {
+      "artifact": "docs/research/quartz_origin154_cpu_memory_20261205/R02.md",
+      "candidate": "N154-R02",
+      "kind": "derived",
+      "performance_credit": false,
+      "sha256": "69dfb50957be184b579f3f6d692aa5244addabcf8d6f2beaadd8965fb8b9122e"
     }
   },
   "parent": {
@@ -225,6 +245,14 @@
       "stage": "R01",
       "weights": {
         "N154-R01": 1.0
+      }
+    },
+    {
+      "evidence": "R02:69dfb50957be184b579f3f6d692aa5244addabcf8d6f2beaadd8965fb8b9122e",
+      "stage": "R02",
+      "weights": {
+        "N154-R01": 0.5041612570915316,
+        "N154-R02": 0.4958387429084684
       }
     }
   ]

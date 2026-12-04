@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "name": "clock",
+      "result": "pass_scoped"
+    },
+    {
+      "name": "alias_hinge",
+      "result": "pass_scoped"
+    },
+    {
+      "name": "routing",
+      "result": "pass_scoped"
+    },
+    {
+      "name": "prefix_counterexample",
+      "result": "pass_scoped"
+    }
+  ],
+  "claim_id": "154-P1-P5-finite",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/65059a36fd14/origin154_build/theory_agent/theory_checks154.py"
+  ],
+  "declared_results": [
+    {
+      "kind": "result",
+      "path": "THEORY_CHECKS154.json"
+    }
+  ],
+  "environment": {
+    "hardware": "x86_64",
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ]
+  },
+  "input_artifacts": [
+    {
+      "path": "theory_checks154.py",
+      "sha256": "4bb53624a8a86e5f35a737b85fa0aa3cc4b46a3734e8b88e42015f26326aebb7",
+      "sha256_after": "4bb53624a8a86e5f35a737b85fa0aa3cc4b46a3734e8b88e42015f26326aebb7"
+    },
+    {
+      "path": "NOVELTY154_THEORY.json",
+      "sha256": "468cdb438ce88b05abafdf85252b34f93490f326e31588978a01371107eeb08e",
+      "sha256_after": "468cdb438ce88b05abafdf85252b34f93490f326e31588978a01371107eeb08e"
+    },
+    {
+      "path": "WOLFRAM154.json",
+      "sha256": "6dda9c17e12e63ff9305caad57b9392ce7fcd3aec56be316e3aa7390b984c538",
+      "sha256_after": "6dda9c17e12e63ff9305caad57b9392ce7fcd3aec56be316e3aa7390b984c538"
+    }
+  ],
+  "mathematics": {
+    "assertion_tested": "Finite boundary/strict-reserve budgets, alias-aware hinge regret/floor, sign-gate error and CPU-stop prefix counterexamples.",
+    "bounds": {
+      "clock_budget": [
+        1,
+        12
+      ],
+      "cost_sequences": "{1,2,5}^5",
+      "exact_classes": "1,2,3 plus identity4",
+      "exact_typed_actions": 4,
+      "initial_cost": [
+        0,
+        5
+      ],
+      "logits": "{-2,0,2}^class_count",
+      "reference_scores": "{-1,0,1}^4",
+      "tail_cost": [
+        0,
+        2
+      ]
+    },
+    "coefficient_domain": "integers and exact rationals",
+    "conventions": "Costs use CPU-time units; class map is many-to-one; root utility is dimensionless.",
+    "inputs": [],
+    "non_claims": [
+      "Finite checks support the accompanying proofs; they are not native implementation verification.",
+      "No cost distribution, conditional coverage, teacher accuracy or playing advantage is inferred.",
+      "Rational perturbations test given finite error bounds, not actual finite-search calibration."
+    ]
+  },
+  "outputs": [
+    {
+      "kind": "result",
+      "path": "THEORY_CHECKS154.json",
+      "sha256": "d0a2643fe74a34e4ccaa7055db691c4de82e77277ccd84ae2e0ced24304b3928"
+    }
+  ],
+  "randomness": {
+    "generator": "Python random.Random (MT19937)",
+    "seed": 1540601,
+    "used": true
+  },
+  "repository": {
+    "commit": "e32108111b7ae665b57efe041fb937d45e7a0d47",
+    "dirty": true
+  },
+  "residual_risks": [
+    "Finite checks support the accompanying proofs; they are not native implementation verification.",
+    "No cost distribution, conditional coverage, teacher accuracy or playing advantage is inferred.",
+    "Rational perturbations test given finite error bounds, not actual finite-search calibration."
+  ],
+  "result": "implementation and finite assertion verified in the stated range",
+  "run": {
+    "exit_status": 0,
+    "resource_limits": {
+      "cpu_seconds": null,
+      "max_cores": 1,
+      "max_threads": 1,
+      "memory_bytes": null
+    },
+    "runtime_seconds": 0.8213845190039137,
+    "started_at": "2026-12-04T21:07:49.163888+00:00",
+    "status": "completed"
+  },
+  "schema_version": 2
+}

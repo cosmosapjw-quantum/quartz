@@ -1,0 +1,210 @@
+{
+  "external": {
+    "actual_game_processes_started": 76,
+    "blocked": {
+      "go13_kr": "GNU Go Korean rule equivalence unresolved; no Japanese substitution.",
+      "go19_kr": "GNU Go Korean rule equivalence unresolved; no Japanese substitution.",
+      "go9_kr": "GNU Go Korean rule equivalence unresolved; no Japanese substitution.",
+      "gomoku15_caro": "No established matching Rapfi Caro rule contract.",
+      "gomoku15_omok": "No established matching Rapfi Omok rule contract.",
+      "gomoku7": "Native win4 differs from available Rapfi win5; separate NN7 matches cover this lane."
+    },
+    "by_engine": {
+      "GNU Go": {
+        "D": 0,
+        "L": 16,
+        "N": 28,
+        "W": 0,
+        "external_moves": 1384,
+        "external_searches": 1384,
+        "statuses": {
+          "CENSORED_PLY": 12,
+          "TERMINAL_GNU_ADJUDICATED": 16
+        },
+        "unscored": 12,
+        "wins_after_opponent_search": 0,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      },
+      "MoHex": {
+        "D": 0,
+        "L": 0,
+        "N": 4,
+        "W": 0,
+        "external_moves": 22,
+        "external_searches": 22,
+        "statuses": {
+          "EXECUTION_FAILED": 4
+        },
+        "unscored": 4,
+        "wins_after_opponent_search": 0,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      },
+      "NN7_X1_policy": {
+        "D": 0,
+        "L": 4,
+        "N": 4,
+        "W": 0,
+        "external_moves": 22,
+        "external_searches": 0,
+        "statuses": {
+          "TERMINAL_NATIVE": 4
+        },
+        "unscored": 0,
+        "wins_after_opponent_search": 0,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      },
+      "OpenSpiel": {
+        "D": 0,
+        "L": 2,
+        "N": 4,
+        "W": 2,
+        "external_moves": 8,
+        "external_searches": 8,
+        "statuses": {
+          "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+        },
+        "unscored": 0,
+        "wins_after_opponent_search": 2,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      },
+      "Pons": {
+        "D": 0,
+        "L": 4,
+        "N": 4,
+        "W": 0,
+        "external_moves": 30,
+        "external_searches": 30,
+        "statuses": {
+          "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+        },
+        "unscored": 0,
+        "wins_after_opponent_search": 0,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      },
+      "Rapfi": {
+        "D": 0,
+        "L": 20,
+        "N": 20,
+        "W": 0,
+        "external_moves": 98,
+        "external_searches": 98,
+        "statuses": {
+          "TERMINAL_NATIVE": 20
+        },
+        "unscored": 0,
+        "wins_after_opponent_search": 0,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      },
+      "Rapfi_NNUE_policy": {
+        "D": 0,
+        "L": 4,
+        "N": 4,
+        "W": 0,
+        "external_moves": 20,
+        "external_searches": 0,
+        "statuses": {
+          "TERMINAL_NATIVE": 4
+        },
+        "unscored": 0,
+        "wins_after_opponent_search": 0,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      },
+      "Stockfish": {
+        "D": 0,
+        "L": 8,
+        "N": 8,
+        "W": 0,
+        "external_moves": 106,
+        "external_searches": 106,
+        "statuses": {
+          "TERMINAL_NATIVE": 8
+        },
+        "unscored": 0,
+        "wins_after_opponent_search": 0,
+        "zero_external_move_wins": 0,
+        "zero_opponent_search_wins": 0
+      }
+    },
+    "interpretation": "Finite external diagnostic; heterogeneous opponent budgets, reused openings and policy-only routes give no equal-compute or general strength claim.",
+    "totals": {
+      "D": 0,
+      "L": 58,
+      "N": 76,
+      "W": 2,
+      "external_moves": 1690,
+      "external_searches": 1648,
+      "statuses": {
+        "CENSORED_PLY": 12,
+        "EXECUTION_FAILED": 4,
+        "TERMINAL_GNU_ADJUDICATED": 16,
+        "TERMINAL_NATIVE": 36,
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 8
+      },
+      "unscored": 16,
+      "wins_after_opponent_search": 2,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    }
+  },
+  "external_source_sha256": "a923c9ec821828fce652e1b009ce04ba7202f2f125b79a63b52c7c09ef69c05d",
+  "replication": {
+    "across_window_trace_difference_cells": {},
+    "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+    "fixed_logical_equal_pairs": 828,
+    "paired_comparisons": 1656,
+    "parent_plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+    "pooled": {
+      "L/F": {
+        "allocation_cost_score": 0.01108362273229287,
+        "families": {
+          "chess": 0.0023623527646229373,
+          "connect4": -0.04804619812683301,
+          "go": -0.009017408987531263,
+          "gomoku": 0.052097135035171924,
+          "hex": -0.0831751438719497,
+          "tictactoe": -0.1802276823885098
+        },
+        "geometric_cpu_ratio": 0.9697370493399147,
+        "macro_mean_log2_cpu": -0.04433449092917148,
+        "window_macro_log2_cpu": [
+          -0.04687612956084831,
+          -0.04104016873321212,
+          -0.04508717449345402
+        ]
+      },
+      "R/P": {
+        "allocation_cost_score": -0.006355188950232026,
+        "families": {
+          "chess": 0.1109474128815767,
+          "connect4": -0.016137923048290165,
+          "go": 0.12072609511675839,
+          "gomoku": 0.1958360850265354,
+          "hex": -0.05795064128261007,
+          "tictactoe": -0.2008964938884016
+        },
+        "geometric_cpu_ratio": 1.0177764789529928,
+        "macro_mean_log2_cpu": 0.025420755800928105,
+        "window_macro_log2_cpu": [
+          0.024349749415732362,
+          0.02023889985136155,
+          0.031673618135690404
+        ]
+      }
+    },
+    "raw_cells": 3312,
+    "replication_plan_sha256": "24eacc985de04980328a820b3c35482fc20834a7ec3d8c7c1cf94d9684f2236b",
+    "schema": "origin153_timing_replication_results/v1",
+    "scope": "three measured serial windows on the same frozen positions/models; correlated pilot observations, no confidence interval or new strength trials",
+    "status": "completed"
+  },
+  "replication_source_sha256": "719fd515f2335d5aab064f44be3f94689334ae594c5557f5fca711dd6e22b302",
+  "schema": "origin154_parent_negative_evidence/v1",
+  "source_head": "e32108111b7ae665b57efe041fb937d45e7a0d47"
+}
