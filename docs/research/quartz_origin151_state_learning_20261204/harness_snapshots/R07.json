@@ -1,0 +1,314 @@
+{
+  "candidate_aliases": {
+    "JOC151": "N151-01"
+  },
+  "candidates": {
+    "JOC151": {
+      "first_stage": "R01",
+      "id": "JOC151",
+      "log_priority": 0.25,
+      "name": "Joint lineage orbit component split",
+      "novelty": "new combined application; history/group split ingredients reused",
+      "proposal_weight": 0.1511942494227874,
+      "status": "conjectural"
+    },
+    "N151-02": {
+      "first_stage": "R02",
+      "id": "N151-02",
+      "log_priority": 0.1,
+      "name": "Stabilizer-correct native policy pooling",
+      "proposal_weight": 0.134113868569934,
+      "status": "literature-supported project application"
+    },
+    "N151-03": {
+      "first_stage": "R03",
+      "id": "N151-03",
+      "log_priority": 0.2,
+      "name": "History-fiber residual risk",
+      "proposal_weight": 0.1452138638805208,
+      "status": "derived with explicit assumptions"
+    },
+    "N151-04": {
+      "first_stage": "R04",
+      "id": "N151-04",
+      "log_priority": 0.2,
+      "name": "Covariance-constrained teacher pooling",
+      "proposal_weight": 0.1452138638805208,
+      "status": "derived with explicit assumptions"
+    },
+    "N151-05": {
+      "first_stage": "R05",
+      "id": "N151-05",
+      "log_priority": 0.2,
+      "name": "Set-valued referee supervision",
+      "proposal_weight": 0.1452138638805208,
+      "status": "derived with explicit assumptions"
+    },
+    "N151-06": {
+      "construction": "Create negative representation pairs only when equal visible boards but distinct native histories have a demonstrated legal-action, feature, or terminal-return conflict. Prevent a compression head from collapsing these pairs.",
+      "equation": "L_conf=Σ_(h,h') max(0,m−||z(h)−z(h')||)² ×1[witness(h,h')].",
+      "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+      "first_stage": "R06",
+      "id": "N151-06",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "limitations": "Do not mark different histories negative without a task-relevant witness. A feature difference alone proves evaluator distinction, not different true game values.",
+      "log_priority": 0.15,
+      "new_delta": "Use existing semantic counterexamples as supervised representation constraints, rather than only audit fixtures.",
+      "novelty_regex": "contrastive.*history|history.*contrastive|history.*negative.pair|negative.pair.*history",
+      "novelty_search": {
+        "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+        "exit_code": 1,
+        "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+        "matching_line_count_cap2_per_file": 0,
+        "paths": [
+          "docs/research",
+          "scripts/research",
+          "src"
+        ],
+        "regex": "contrastive.*history|history.*contrastive|history.*negative.pair|negative.pair.*history",
+        "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sample_hits": []
+      },
+      "priority": "reserve",
+      "proposal_weight": 0.1395251451828581,
+      "reused_components": "127 transposition-alias witness;126 exact NN input identity",
+      "stage": "R06",
+      "title": "Witnessed history-conflict contrastive learning"
+    },
+    "N151-07": {
+      "construction": "When an augmentation is only approximately distribution-preserving, bound its possible convex-risk penalty and admit it only if the observed gain can exceed that allowance.",
+      "equation": "R(P_G f) ≤ R(f)+L_max E_g TV(P,gP), for bounded convex loss and a correctly transformed target.",
+      "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+      "first_stage": "R07",
+      "id": "N151-07",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "limitations": "Estimating high-dimensional TV from small data is not solved here. Use exact admitted symmetries or a justified upper bound; a small sample discrepancy is not that upper bound.",
+      "log_priority": 0.15,
+      "new_delta": "Use a quantified distribution defect to gate training augmentation; the general approximate-invariance idea is old.",
+      "novelty_regex": "symmetr.*defect|defect.*symmetr|approximate.invarian",
+      "novelty_search": {
+        "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+        "exit_code": 0,
+        "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+        "matching_line_count_cap2_per_file": 2,
+        "paths": [
+          "docs/research",
+          "scripts/research",
+          "src"
+        ],
+        "regex": "symmetr.*defect|defect.*symmetr|approximate.invarian",
+        "result_sha256": "d617c0b107ec1710155bfa395535d177a0decff1be59c1eb57c303fd84e4cb61",
+        "sample_hits": [
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin132_metacognition_mutation_20261203/R02.md:2:Read 21 native Origin111–131 reports and sibling 109/110 when available, all inherited proposal blocks; retain source digests. FRG Quartz pp18–21 coherent (observation,debit) rows, conditional Bellman; pp13–16 typed rule symmetry; Foundations pp104–109 controlled quotients/occupancy defects; pp61–63 marginal drift. Hay et al UAI2012 https://proceedings.mlr.press/r10/hay12a.html metalevel computations; Sezener/Dayan UAI2020 https://proceedings.mlr.press/v124/sezener20a.html static/dynamic VOC (SciSpace abstract); PN-MCTS IEEE TG 2025 DOI 10.1109/TG.2024.3403750 (publisher abstract: selection, solver and readout); Xu et al SATzilla doi:10.1613/jair.2490 empirical hardness & censored runtimes (Exa); Bayes DistNet AAAI2021 https://ojs.aaai.org/index.php/AAAI/article/view/17473 (Parallel excerpt). Friston et al doi:10.1080/17588928.2015.1020053 epistemic/extrinsic distinction. No novelty assertion. Source coverage is abstracts/excerpts, not full theorem extraction.",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin132_metacognition_mutation_20261203/theory132.py:3:(\"R02\",\"Reuse primary sources and archive\",\"Read 21 native Origin111–131 reports and sibling 109/110 when available, all inherited proposal blocks; retain source digests. FRG Quartz pp18–21 coherent (observation,debit) rows, conditional Bellman; pp13–16 typed rule symmetry; Foundations pp104–109 controlled quotients/occupancy defects; pp61–63 marginal drift. Hay et al UAI2012 https://proceedings.mlr.press/r10/hay12a.html metalevel computations; Sezener/Dayan UAI2020 https://proceedings.mlr.press/v124/sezener20a.html static/dynamic VOC (SciSpace abstract); PN-MCTS IEEE TG 2025 DOI 10.1109/TG.2024.3403750 (publisher abstract: selection, solver and readout); Xu et al SATzilla doi:10.1613/jair.2490 empirical hardness & censored runtimes (Exa); Bayes DistNet AAAI2021 https://ojs.aaai.org/index.php/AAAI/article/view/17473 (Parallel excerpt). Friston et al doi:10.1080/17588928.2015.1020053 epistemic/extrinsic distinction. No novelty assertion. Source coverage is abstracts/excerpts, not full theorem extraction.\"),"
+        ]
+      },
+      "priority": "reserve",
+      "proposal_weight": 0.1395251451828581,
+      "reused_components": "132 typed rule symmetry and occupancy-defect references;interim augmentation leakage",
+      "stage": "R07",
+      "title": "Measured symmetry-defect admission"
+    }
+  },
+  "context_decisions": {
+    "C3LI/NN7": "retain scoped promising search evidence; learning gain unresolved",
+    "Go/external": "preserve named scoring disagreement; do not fabricate common rule equivalence",
+    "S5/native/Go": "downrank deployment; repair target/gradient imbalance, test fresh matched-search panel",
+    "all/native": "match state/history/typed actions before causal comparison",
+    "meta23/native_smallMLP": "NN saving does not establish CPU gain; use total cost"
+  },
+  "empirical_sources": {
+    "interim150": {
+      "credit_unit": "opening cluster, not game/move/NN row",
+      "path": "docs/research/quartz_interim150_adversarial_20261204/RESULTS.json",
+      "sha256": "f88a3a03ccf0d04233f253f68c015f3529ac00e9940e0a30e92f19af0469180b"
+    }
+  },
+  "evidence_ledger": {
+    "R01:scope": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R01.md",
+      "candidate": "JOC151",
+      "kind": "scope",
+      "performance_credit": false,
+      "priority_score": 0.25,
+      "sha256": "60d277e89efcf5a189bf94aaa7320d7776f2d5db06d976e78789be10ceb1ce3a"
+    },
+    "R02:sources": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R02.md",
+      "candidate": "N151-02",
+      "kind": "literature",
+      "performance_credit": false,
+      "priority_score": 0.1,
+      "sha256": "e3d48ef92e7e600132debf0f661732b41c1a8f3111978a4ab990071335dad592"
+    },
+    "R03:constructive": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R03.md",
+      "candidate": "N151-03",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.2,
+      "sha256": "0367da865258083bb8c8c3388f933caf15128b0c3fdc56d89bfef75a054f9fce"
+    },
+    "R04:constructive": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R04.md",
+      "candidate": "N151-04",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.2,
+      "sha256": "7e6ef08848b416e87c8e5ff38c066614b4df43d17854ac7627927a1443555383"
+    },
+    "R05:constructive": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R05.md",
+      "candidate": "N151-05",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.2,
+      "sha256": "ba4d928f52a67ec8a8179806d30a85f1a1f09cc28aedcf8963a65bf1881b7de6"
+    },
+    "R06:proof-check": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R06.md",
+      "candidate": "N151-06",
+      "kind": "review",
+      "performance_credit": false,
+      "priority_score": 0.15,
+      "sha256": "03f1dac56b5a2ce9384fcdaddc394bce3d69e60d8b9fa602f38a46a6c9eb06ec"
+    },
+    "R07:proof-check": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R07.md",
+      "candidate": "N151-07",
+      "kind": "numerically_checked",
+      "performance_credit": false,
+      "priority_score": 0.15,
+      "sha256": "add542602a4225f02b3d153d1f16438265b72452dc52117473b453de35a985f9"
+    }
+  },
+  "latest_stage": "R07",
+  "legacy": {
+    "bank": {
+      "ALL": 906,
+      "CORE": 849,
+      "DIAG_LCB": 675,
+      "ENTROPIC": 1415,
+      "FISH": 1705,
+      "GUARD_REUSE": 889,
+      "HURDLE": 1253,
+      "INFO_PAIR": 790,
+      "INTERACTION": 1804,
+      "MEAN": 1349,
+      "NET_LCB": 838,
+      "PAID_ALL": 1155,
+      "PREDCODING": 677,
+      "SEQ_CERT": 962,
+      "SHORT": 1117
+    },
+    "complete_history_preserved_by_reference": true,
+    "masses": {
+      "ALL": 1072.699452104978,
+      "CORE": 1004.2516256808656,
+      "DIAG_LCB": 799.0029414150303,
+      "ENTROPIC": 1674.3521838828167,
+      "FISH": 2017.9794326897122,
+      "GUARD_REUSE": 1052.6659500376536,
+      "HURDLE": 1482.4105562017546,
+      "INFO_PAIR": 934.8821804049694,
+      "INTERACTION": 2134.714973143048,
+      "MEAN": 1596.7108777644723,
+      "NET_LCB": 992.1959249730078,
+      "PAID_ALL": 1366.3723111019558,
+      "PREDCODING": 801.0524803549469,
+      "SEQ_CERT": 1138.535301487666,
+      "SHORT": 1322.3470909922517
+    },
+    "path": "docs/research/quartz_origin150_direct_decision_20261204/MATHHARNESS150.json",
+    "sha256": "896c7ed1fa3c43a2f6172f4cda916559614e1f9adbf3ad6b06a27cf63f9a513f"
+  },
+  "policy": {
+    "alias_null_censored_disputed": "excluded from winner performance credit; preserved as diagnostics",
+    "historical_priority_is_not_posterior": true,
+    "new_evidence_once": true,
+    "stage_admission_score": 0.0,
+    "statistical_credit_for_proofs_or_admission": 0,
+    "update": "log_priority <- clip(log_priority + bounded evidence score,-4,4); softmax; 0.2 uniform exploration mixture"
+  },
+  "purpose": "auditable proposal allocation, not a statistical performance posterior",
+  "schema": "quartz-mathharness151/v1",
+  "stage_history": [
+    {
+      "candidate": "JOC151",
+      "evidence": "R01:scope",
+      "stage": "R01",
+      "weights": {
+        "JOC151": 1.0000000000000002
+      }
+    },
+    {
+      "candidate": "N151-02",
+      "evidence": "R02:sources",
+      "stage": "R02",
+      "weights": {
+        "JOC151": 0.5299438762749997,
+        "N151-02": 0.4700561237250004
+      }
+    },
+    {
+      "candidate": "N151-03",
+      "evidence": "R03:constructive",
+      "stage": "R03",
+      "weights": {
+        "JOC151": 0.3511680214040149,
+        "N151-02": 0.3115392519928372,
+        "N151-03": 0.3372927266031479
+      }
+    },
+    {
+      "candidate": "N151-04",
+      "evidence": "R04:constructive",
+      "stage": "R04",
+      "weights": {
+        "JOC151": 0.26258690807823404,
+        "N151-02": 0.23297524746647658,
+        "N151-03": 0.25221892222764475,
+        "N151-04": 0.25221892222764475
+      }
+    },
+    {
+      "candidate": "N151-05",
+      "evidence": "R05:constructive",
+      "stage": "R05",
+      "weights": {
+        "JOC151": 0.20969299091317448,
+        "N151-02": 0.18605611082239412,
+        "N151-03": 0.20141696608814386,
+        "N151-04": 0.20141696608814386,
+        "N151-05": 0.20141696608814386
+      }
+    },
+    {
+      "candidate": "N151-06",
+      "evidence": "R06:proof-check",
+      "stage": "R06",
+      "weights": {
+        "JOC151": 0.1757015008222609,
+        "N151-02": 0.15587075068007192,
+        "N151-03": 0.1687581233610472,
+        "N151-04": 0.1687581233610472,
+        "N151-05": 0.1687581233610472,
+        "N151-06": 0.1621533784145256
+      }
+    },
+    {
+      "candidate": "N151-07",
+      "evidence": "R07:proof-check",
+      "stage": "R07",
+      "weights": {
+        "JOC151": 0.1511942494227874,
+        "N151-02": 0.134113868569934,
+        "N151-03": 0.1452138638805208,
+        "N151-04": 0.1452138638805208,
+        "N151-05": 0.1452138638805208,
+        "N151-06": 0.1395251451828581,
+        "N151-07": 0.1395251451828581
+      }
+    }
+  ]
+}

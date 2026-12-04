@@ -1,0 +1,61 @@
+{
+  "schema": "origin151-R07-numerical-v1",
+  "seed": 1510701,
+  "evidence": "numerically_checked finite ranges; no game strength inference",
+  "checks": {
+    "projection": {
+      "cases": 1000,
+      "worst_dot_roundoff": -3.9968028886505635e-15,
+      "worst_cap_excess": 8.881784197001252e-16,
+      "quadratic_L1_eta": 0.5
+    },
+    "pooling": [
+      {
+        "rho": 0.0,
+        "variance": 0.5
+      },
+      {
+        "rho": 0.5,
+        "variance": 0.75
+      },
+      {
+        "rho": 0.9,
+        "variance": 0.95
+      },
+      {
+        "rho": 1.0,
+        "variance": 1.0
+      }
+    ],
+    "alias": {
+      "correct_typed": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "naive_group_mass": [
+        0.6666666666666666,
+        0.3333333333333333
+      ]
+    },
+    "history_fiber": {
+      "board_Bayes_MSE": 1.0,
+      "history_Bayes_MSE": 0.0,
+      "gap": 1.0
+    },
+    "fixed_kernel_KL": {
+      "cases": 200,
+      "maximum_growth": -0.01141758501118078,
+      "not_changing_tree_proof": true
+    },
+    "referee_interval": {
+      "cases": 51,
+      "max_identity_residual": 8.881784197001252e-16,
+      "conflicting_winner_midpoint_not_draw": true
+    },
+    "D4_transport": {
+      "cases": 8,
+      "domain": "declared3x3 array permutation only; game-specific validity remains implementation check"
+    }
+  }
+}
