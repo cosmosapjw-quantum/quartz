@@ -1,0 +1,621 @@
+{
+  "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+  "cost_cells": 1104,
+  "cost_pairs": 552,
+  "cost_promotion_event_sum": 4065,
+  "cost_summary": {
+    "L/F": {
+      "family_mean_log2_cpu": {
+        "chess": 0.05289438208765847,
+        "connect4": -0.06635416678840815,
+        "go": -0.007441253471833877,
+        "gomoku": 0.03357215412504822,
+        "hex": -0.0738682343912842,
+        "tictactoe": -0.2200596589262703
+      },
+      "forward_descendant": {
+        "cpu_ratio": 0.9892803346258957,
+        "logical_ratio": 1.0,
+        "physical_ratio": 0.9923076923076923,
+        "wall_ratio": 1.0037586463706398
+      },
+      "macro_mean_log2_cpu": -0.04687612956084831,
+      "repeat8": {
+        "cpu_ratio": 0.9777984040309092,
+        "logical_ratio": 1.0,
+        "physical_ratio": 0.15151515151515152,
+        "wall_ratio": 0.9936255704823326
+      },
+      "repeat_root": {
+        "cpu_ratio": 1.015691272082921,
+        "logical_ratio": 1.0,
+        "physical_ratio": 0.5151515151515151,
+        "wall_ratio": 0.9944218365413297
+      },
+      "trained_epoch": {
+        "cpu_ratio": 1.023970329604055,
+        "logical_ratio": 1.0,
+        "physical_ratio": 1.0,
+        "wall_ratio": 1.015992562093772
+      }
+    },
+    "R/P": {
+      "family_mean_log2_cpu": {
+        "chess": 0.11794030659725502,
+        "connect4": -0.016413044024398513,
+        "go": 0.12477064895197888,
+        "gomoku": 0.2034083347878902,
+        "hex": -0.04258524193413184,
+        "tictactoe": -0.24102250788419957
+      },
+      "forward_descendant": {
+        "cpu_ratio": 1.0921315051406173,
+        "logical_ratio": 1.007936507936508,
+        "physical_ratio": 1.0,
+        "wall_ratio": 1.0357558890789689
+      },
+      "macro_mean_log2_cpu": 0.024349749415732362,
+      "repeat8": {
+        "cpu_ratio": 1.1934882817815138,
+        "logical_ratio": 1.903225806451613,
+        "physical_ratio": 1.0,
+        "wall_ratio": 1.1382933625512597
+      },
+      "repeat_root": {
+        "cpu_ratio": 1.1124722066992339,
+        "logical_ratio": 1.5161290322580645,
+        "physical_ratio": 1.0,
+        "wall_ratio": 1.0540868909835264
+      },
+      "trained_epoch": {
+        "cpu_ratio": 1.0230978561189175,
+        "logical_ratio": 1.0,
+        "physical_ratio": 1.0,
+        "wall_ratio": 1.0110009678473284
+      }
+    }
+  },
+  "default": "baseline unchanged",
+  "fixed_logical_cost_trace_pairs": 276,
+  "interpretation": "finite descriptive pilot; logical equivalence independent from cost and playing/learning strength; completion intervals are not confidence intervals",
+  "native_games": {
+    "search": {
+      "alias_null_count": 0,
+      "eligible": {
+        "D": 0,
+        "L": 35,
+        "N": 92,
+        "W": 38,
+        "bounds": [
+          -0.17391304347826086,
+          0.2391304347826087
+        ],
+        "unknown": 19
+      },
+      "families": {
+        "chess": {
+          "D": 0,
+          "L": 3,
+          "N": 8,
+          "W": 3,
+          "bounds": [
+            -0.25,
+            0.25
+          ],
+          "unknown": 2
+        },
+        "connect4": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "unknown": 0
+        },
+        "go": {
+          "D": 0,
+          "L": 10,
+          "N": 40,
+          "W": 13,
+          "bounds": [
+            -0.35,
+            0.5
+          ],
+          "unknown": 17
+        },
+        "gomoku": {
+          "D": 0,
+          "L": 16,
+          "N": 32,
+          "W": 16,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "unknown": 0
+        },
+        "hex": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "unknown": 0
+        },
+        "tictactoe": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "unknown": 0
+        }
+      },
+      "macro_completion_bounds": [
+        -0.09999999999999999,
+        0.125
+      ],
+      "raw": {
+        "D": 0,
+        "L": 35,
+        "N": 92,
+        "W": 38,
+        "bounds": [
+          -0.17391304347826086,
+          0.2391304347826087
+        ],
+        "unknown": 19
+      }
+    },
+    "weight": {
+      "alias_null_count": 0,
+      "eligible": {
+        "D": 3,
+        "L": 74,
+        "N": 184,
+        "W": 72,
+        "bounds": [
+          -0.20108695652173914,
+          0.1793478260869565
+        ],
+        "unknown": 35
+      },
+      "families": {
+        "chess": {
+          "D": 0,
+          "L": 3,
+          "N": 16,
+          "W": 6,
+          "bounds": [
+            -0.25,
+            0.625
+          ],
+          "unknown": 7
+        },
+        "connect4": {
+          "D": 0,
+          "L": 1,
+          "N": 8,
+          "W": 7,
+          "bounds": [
+            0.75,
+            0.75
+          ],
+          "unknown": 0
+        },
+        "go": {
+          "D": 0,
+          "L": 28,
+          "N": 80,
+          "W": 24,
+          "bounds": [
+            -0.4,
+            0.3
+          ],
+          "unknown": 28
+        },
+        "gomoku": {
+          "D": 0,
+          "L": 38,
+          "N": 64,
+          "W": 26,
+          "bounds": [
+            -0.1875,
+            -0.1875
+          ],
+          "unknown": 0
+        },
+        "hex": {
+          "D": 0,
+          "L": 2,
+          "N": 8,
+          "W": 6,
+          "bounds": [
+            0.5,
+            0.5
+          ],
+          "unknown": 0
+        },
+        "tictactoe": {
+          "D": 3,
+          "L": 2,
+          "N": 8,
+          "W": 3,
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "unknown": 0
+        }
+      },
+      "macro_completion_bounds": [
+        0.08958333333333333,
+        0.3520833333333333
+      ],
+      "raw": {
+        "D": 3,
+        "L": 74,
+        "N": 184,
+        "W": 72,
+        "bounds": [
+          -0.20108695652173914,
+          0.1793478260869565
+        ],
+        "unknown": 35
+      }
+    }
+  },
+  "plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+  "schema": "origin153_results/v1",
+  "training": {
+    "FL_equal_models": 46,
+    "PR_alias_models": 0,
+    "all_changed": true,
+    "common_reference_loss_differences": [
+      {
+        "alias": false,
+        "family": "chess",
+        "lane": "chess",
+        "reference_test_loss_P_minus_R": 0.0037260055541992188,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "chess",
+        "lane": "chess",
+        "reference_test_loss_P_minus_R": 0.07235932350158691,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "chess",
+        "lane": "chess960",
+        "reference_test_loss_P_minus_R": -0.06258106231689453,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "chess",
+        "lane": "chess960",
+        "reference_test_loss_P_minus_R": 0.05384254455566406,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go13_cn",
+        "reference_test_loss_P_minus_R": 0.2662491798400879,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go13_cn",
+        "reference_test_loss_P_minus_R": 0.24967241287231445,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go13_jp",
+        "reference_test_loss_P_minus_R": 0.17229795455932617,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go13_jp",
+        "reference_test_loss_P_minus_R": 0.19385337829589844,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go13_kr",
+        "reference_test_loss_P_minus_R": 0.20716571807861328,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go13_kr",
+        "reference_test_loss_P_minus_R": 0.2307758331298828,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go19_cn",
+        "reference_test_loss_P_minus_R": 0.009113550186157227,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go19_cn",
+        "reference_test_loss_P_minus_R": -0.0005140304565429688,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go19_jp",
+        "reference_test_loss_P_minus_R": 5.888938903808594e-05,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go19_jp",
+        "reference_test_loss_P_minus_R": -0.0001246929168701172,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go19_kr",
+        "reference_test_loss_P_minus_R": 0.05195283889770508,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go19_kr",
+        "reference_test_loss_P_minus_R": 0.00019359588623046875,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go5_cn",
+        "reference_test_loss_P_minus_R": 0.005511760711669922,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go5_cn",
+        "reference_test_loss_P_minus_R": -0.007946014404296875,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go9_cn",
+        "reference_test_loss_P_minus_R": 0.30711889266967773,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go9_cn",
+        "reference_test_loss_P_minus_R": 0.2156825065612793,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go9_jp",
+        "reference_test_loss_P_minus_R": 0.3485908508300781,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go9_jp",
+        "reference_test_loss_P_minus_R": 0.22453641891479492,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go9_kr",
+        "reference_test_loss_P_minus_R": 0.2458939552307129,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "go",
+        "lane": "go9_kr",
+        "reference_test_loss_P_minus_R": 0.3246316909790039,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_caro",
+        "reference_test_loss_P_minus_R": 0.037256717681884766,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_caro",
+        "reference_test_loss_P_minus_R": 0.41944074630737305,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_free",
+        "reference_test_loss_P_minus_R": 0.4035782814025879,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_free",
+        "reference_test_loss_P_minus_R": 0.7569780349731445,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_omok",
+        "reference_test_loss_P_minus_R": 0.7410964965820312,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_omok",
+        "reference_test_loss_P_minus_R": 0.8236804008483887,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_renju",
+        "reference_test_loss_P_minus_R": 0.7471327781677246,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_renju",
+        "reference_test_loss_P_minus_R": 0.7958469390869141,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_std",
+        "reference_test_loss_P_minus_R": 0.36840057373046875,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku15_std",
+        "reference_test_loss_P_minus_R": 0.7717628479003906,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku7",
+        "reference_test_loss_P_minus_R": 0.15504670143127441,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku7",
+        "reference_test_loss_P_minus_R": 0.18133878707885742,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku9",
+        "reference_test_loss_P_minus_R": 0.16524028778076172,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "gomoku9",
+        "reference_test_loss_P_minus_R": 0.016126155853271484,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "connect4",
+        "lane": "gravity_connect4",
+        "reference_test_loss_P_minus_R": -0.02323281764984131,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "connect4",
+        "lane": "gravity_connect4",
+        "reference_test_loss_P_minus_R": -0.011362314224243164,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "hex",
+        "lane": "hex5",
+        "reference_test_loss_P_minus_R": 0.14510083198547363,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "hex",
+        "lane": "hex5",
+        "reference_test_loss_P_minus_R": 0.16226577758789062,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "rapfi15",
+        "reference_test_loss_P_minus_R": 0.07778024673461914,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "gomoku",
+        "lane": "rapfi15",
+        "reference_test_loss_P_minus_R": -0.005032777786254883,
+        "seed": 1535103
+      },
+      {
+        "alias": false,
+        "family": "tictactoe",
+        "lane": "tictactoe",
+        "reference_test_loss_P_minus_R": -0.029827475547790527,
+        "seed": 1535101
+      },
+      {
+        "alias": false,
+        "family": "tictactoe",
+        "lane": "tictactoe",
+        "reference_test_loss_P_minus_R": -0.03396010398864746,
+        "seed": 1535103
+      }
+    ],
+    "family_mean_test_loss_P_minus_R": {
+      "chess": 0.016836702823638916,
+      "connect4": -0.017297565937042236,
+      "go": 0.15223573446273803,
+      "gomoku": 0.40347957611083984,
+      "hex": 0.15368330478668213,
+      "tictactoe": -0.031893789768218994
+    },
+    "fits": 184,
+    "macro_family_test_loss_P_minus_R": 0.11284066041310628,
+    "mean_test_loss_P_minus_R": 0.21253736122794772,
+    "median_test_loss_P_minus_R": 0.16375303268432617,
+    "updates_per_fit": 48
+  }
+}

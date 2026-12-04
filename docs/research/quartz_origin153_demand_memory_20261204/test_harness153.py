@@ -45,3 +45,17 @@ def test_exploration_floor_and_stage_without_performance_credit(archive):
  h=H.read(H.PATH)
  assert h['evidence'][h['stage_history'][0]['evidence']]['performance_credit']is False
  assert h['candidates']['a']['log_priority']==-1.
+
+def test_empirical_ledger_replays_candidate_priority_without_external_state(archive):
+ artifact,context=archive
+ H.credit('a',context,{'cell1':'b'*64},artifact,.2,{})
+ H.credit('b',context,{'cell2':'c'*64},artifact,-.4,{})
+ H.credit('a',context,{'cell3':'d'*64},artifact,-.1,{})
+ h=H.read(H.PATH);priorities={'a':0.,'b':0.}
+ rows=sorted(h['evidence'].values(),key=lambda v:v['empirical_sequence'])
+ assert [v['empirical_sequence']for v in rows]==[1,2,3]
+ for v in rows:
+  candidate=v['candidate'];assert v['log_priority_before']==priorities[candidate]
+  priorities[candidate]=max(-4.,min(4.,priorities[candidate]+v['score']))
+  assert priorities[candidate]==v['log_priority_after']
+ assert priorities=={k:v['log_priority']for k,v in h['candidates'].items()}

@@ -1,6 +1,6 @@
 """Origin153 stage identity, drift watchdog, cumulative publication and verified CAS."""
 from pathlib import Path
-import os,sys,json,hashlib,subprocess,datetime,shutil
+import os,sys,json,hashlib,subprocess,datetime,shutil,stat
 D=Path(__file__).resolve().parent
 ROOT=D.parents[2]
 RUN=ROOT.parent/'quartz_origin153_demand_memory_run_20261204'
@@ -62,15 +62,33 @@ def checkpoint(stage,note,extra=()):
  bundle=BACKUP/f'{stage}-{head[:12]}.bundle'
  git('bundle','create',str(bundle),'HEAD','^'+BASE)
  subprocess.run(['git','bundle','verify',str(bundle)],cwd=ROOT,check=True,capture_output=True)
- data={}
+ data={};data_meta={}
  if RUN.exists():
   for p in RUN.rglob('*'):
    if not p.is_file()or any(x in p.parts for x in ('target','__pycache__','.git'))or p.suffix=='.partial':continue
-   digest=sha(p);q=objects/digest
+   before=p.stat();digest=sha(p);q=objects/digest
    if not q.exists():shutil.copyfile(p,q)
-   assert sha(q)==digest;data[str(p.relative_to(RUN))]=digest
+   assert sha(q)==digest
+   after=p.stat()
+   identity=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_mode)
+   assert identity(before)==identity(after),('raw input changed during checkpoint',str(p))
+   rel=str(p.relative_to(RUN));data[rel]=digest
+   data_meta[rel]={'bytes':after.st_size,'mode':stat.S_IMODE(after.st_mode),
+                  'source_type':'symlink'if p.is_symlink()else'regular_file',
+                  'symlink_target':os.readlink(p)if p.is_symlink()else None,
+                  'restore_type':'regular_file_from_verified_bytes'}
  manifest=BACKUP/f'MANIFEST-{stage}.json'
- write(manifest,{'stage':stage,'head':head,'tree':tree,'base':BASE,'bundle':bundle.name,'bundle_sha':sha(bundle),'data':data,'mathharness_sha':hs})
+ base_info=read(basefile)
+ restore_tools={};toolroot=BACKUP/'restore_tools'/head[:12];toolroot.mkdir(parents=True,exist_ok=True)
+ for name in ('common153.py','restore153.py'):
+  source=D/name;dest=toolroot/name;digest=sha(source)
+  if not dest.exists():shutil.copyfile(source,dest)
+  assert sha(dest)==digest
+  restore_tools[name]={'path':str(dest.relative_to(BACKUP)),'sha256':digest,'bytes':dest.stat().st_size}
+ write(manifest,{'stage':stage,'head':head,'tree':tree,'base':BASE,'bundle':bundle.name,'bundle_sha':sha(bundle),
+                 'base_info_sha256':sha(basefile),'base_bundle':Path(base_info['path']).name,
+                 'base_bundle_sha256':base_info['sha256'],'data':data,'data_meta':data_meta,
+                 'data_meta_schema':'origin153_run_file_metadata/v1','restore_tools':restore_tools,'mathharness_sha':hs})
  git('push','origin','HEAD:refs/heads/'+BR)
  assert git('ls-remote','origin','refs/heads/'+BR).split()[0]==head
  pub=BACKUP/'PUBLICATION153.jsonl';history=[json.loads(x)for x in pub.read_text().splitlines()]if pub.exists()else[]

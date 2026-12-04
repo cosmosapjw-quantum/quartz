@@ -36,7 +36,9 @@ def credit(candidate,context,raw_id_map,artifact,score,metrics):
  assert not any(k in h['components']for k in keys),'duplicate semantic trial in exact context'
  assert math.isfinite(score);score=max(-1.,min(1.,score))
  eid='empirical:'+hashlib.sha256(json.dumps(keys).encode()).hexdigest()
- h['evidence'][eid]={'kind':'empirical','context':context,'raw_id_sha_map':raw_id_map,'artifact':str(Path(artifact).relative_to(ROOT)),'artifact_sha256':sha(artifact),'score':score,'metrics':metrics,'scope':'finite context allocation; not confidence or independent trial count'}
+ before=h['candidates'][candidate]['log_priority'];after=max(-4.,min(4.,before+score))
+ sequence=1+sum(v['kind']=='empirical'for v in h['evidence'].values())
+ h['evidence'][eid]={'kind':'empirical','empirical_sequence':sequence,'candidate':candidate,'log_priority_before':before,'log_priority_after':after,'context':context,'raw_id_sha_map':raw_id_map,'artifact':str(Path(artifact).relative_to(ROOT)),'artifact_sha256':sha(artifact),'score':score,'metrics':metrics,'scope':'finite context allocation; not confidence or independent trial count'}
  for k in keys:h['components'][k]=eid
- h['candidates'][candidate]['log_priority']=max(-4.,min(4.,h['candidates'][candidate]['log_priority']+score))
+ h['candidates'][candidate]['log_priority']=after
  normalize(h);write(PATH,h);return eid
