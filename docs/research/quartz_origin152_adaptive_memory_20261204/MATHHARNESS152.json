@@ -7,7 +7,16 @@
       "log_priority": 0.0,
       "name": "typed dormant-cut ownership",
       "novelty": "project application pending R02 archive check",
-      "proposal_weight": 1.0
+      "proposal_weight": 0.5
+    },
+    "N152-R02": {
+      "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
+      "first_stage": "R02",
+      "id": "N152-R02",
+      "log_priority": 0.0,
+      "name": "cost-valued short/long partition",
+      "novelty": "new project application of ARC-style replacement; source/history scoped",
+      "proposal_weight": 0.5
     }
   },
   "contracts": {
@@ -25,9 +34,17 @@
       "performance_credit": false,
       "priority_score": 0.0,
       "sha256": "7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb"
+    },
+    "R02:2c14d0790a7d9404ca4867d287348435616b6fdc7b1dd09e9c6799539cc1785e": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R02.md",
+      "candidate": "N152-R02",
+      "kind": "literature",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "2c14d0790a7d9404ca4867d287348435616b6fdc7b1dd09e9c6799539cc1785e"
     }
   },
-  "latest_stage": "R01",
+  "latest_stage": "R02",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -647,6 +664,15 @@
       "stage": "R01",
       "weights": {
         "N152-R01": 1.0
+      }
+    },
+    {
+      "candidate": "N152-R02",
+      "evidence": "R02:2c14d0790a7d9404ca4867d287348435616b6fdc7b1dd09e9c6799539cc1785e",
+      "stage": "R02",
+      "weights": {
+        "N152-R01": 0.5,
+        "N152-R02": 0.5
       }
     }
   ]
