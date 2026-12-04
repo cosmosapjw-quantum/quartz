@@ -27,6 +27,13 @@ def env():
   if k.startswith(('QUARTZ_ORIGIN','QUARTZ_MEMORY','QUARTZ_NO_BUY','QUARTZ14','QUARTZ150_','QUARTZ151_','QUARTZ152_','QUARTZ153_')):e.pop(k)
  e.update(OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',QUARTZ_NO_COMPILE='1',QUARTZ_DISABLE_NN_CACHE='1',QUARTZ_DISABLE_ASYNC_PIPELINE='1',QUARTZ_DISABLE_QIPC_SHM='1')
  return e
+def verify_cas_object(objects,digest,verified_objects):
+ # The caller supplies a new set for each checkpoint. Only a successful full
+ # byte hash adds an immutable CAS object; no prior-stage or metadata trust.
+ if digest not in verified_objects:
+  assert sha(objects/digest)==digest,('raw CAS identity lost',digest)
+  verified_objects.add(digest)
+ return True
 def checkpoint(stage,note,extra=()):
  assert git('branch','--show-current')==BR
  assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=PARENT,text=True).strip()==BASE
@@ -62,13 +69,19 @@ def checkpoint(stage,note,extra=()):
  bundle=BACKUP/f'{stage}-{head[:12]}.bundle'
  git('bundle','create',str(bundle),'HEAD','^'+BASE)
  subprocess.run(['git','bundle','verify',str(bundle)],cwd=ROOT,check=True,capture_output=True)
- data={};data_meta={}
+ data={};data_meta={};verified_objects=set();referenced_objects=set();source_bytes=0
+ def progress(phase,**details):
+  print('CHECKPOINT_PROGRESS',json.dumps({'stage':stage,'phase':phase,'data_files':len(data),
+        'source_bytes_processed':source_bytes,'unique_cas_objects_verified':len(verified_objects),**details}),flush=True)
+ progress('data_started')
  if RUN.exists():
   for p in RUN.rglob('*'):
    if not p.is_file()or any(x in p.parts for x in ('target','__pycache__','.git'))or p.suffix=='.partial':continue
    before=p.stat();digest=sha(p);q=objects/digest
-   if not q.exists():shutil.copyfile(p,q)
-   assert sha(q)==digest
+   if not q.exists():
+    assert digest not in verified_objects,('verified CAS object disappeared',digest)
+    shutil.copyfile(p,q)
+   verify_cas_object(objects,digest,verified_objects);referenced_objects.add(digest)
    after=p.stat()
    identity=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_mode)
    assert identity(before)==identity(after),('raw input changed during checkpoint',str(p))
@@ -77,6 +90,9 @@ def checkpoint(stage,note,extra=()):
                   'source_type':'symlink'if p.is_symlink()else'regular_file',
                   'symlink_target':os.readlink(p)if p.is_symlink()else None,
                   'restore_type':'regular_file_from_verified_bytes'}
+   source_bytes+=after.st_size
+   if len(data)%500==0:progress('data_in_progress')
+ progress('data_complete')
  manifest=BACKUP/f'MANIFEST-{stage}.json'
  base_info=read(basefile)
  restore_tools={};toolroot=BACKUP/'restore_tools'/head[:12];toolroot.mkdir(parents=True,exist_ok=True)
@@ -94,14 +110,18 @@ def checkpoint(stage,note,extra=()):
  pub=BACKUP/'PUBLICATION153.jsonl';history=[json.loads(x)for x in pub.read_text().splitlines()]if pub.exists()else[]
  removed=[]
  for old in history:
+  oldpath=BACKUP/old['manifest'];assert sha(oldpath)==old['manifest_sha'],('historical manifest identity mismatch',old['stage'])
+  oldm=read(oldpath);old_digests=set(oldm['data'].values());referenced_objects.update(old_digests)
+  for digest in old_digests:verify_cas_object(objects,digest,verified_objects)
+  progress('historical_cas_verified',historical_stage=old['stage'],historical_unique_references=len(old_digests))
   b=BACKUP/old['bundle']
   if not b.exists():continue
   assert sha(b)==old['bundle_sha']
-  oldm=read(BACKUP/old['manifest'])
-  assert all(sha(objects/h)==h for h in set(oldm['data'].values())),'old raw CAS identity lost'
   subprocess.run(['git','merge-base','--is-ancestor',old['head'],head],cwd=ROOT,check=True)
   b.unlink();removed.append(b.name)
- out={'stage':stage,'head':head,'tree':tree,'remote':head,'bundle':bundle.name,'bundle_sha':sha(bundle),'manifest':manifest.name,'manifest_sha':sha(manifest),'data_files':len(data),'mathharness_sha':hs,'removed':removed}
+ assert verified_objects==referenced_objects,'CAS reference union verification incomplete'
+ out={'stage':stage,'head':head,'tree':tree,'remote':head,'bundle':bundle.name,'bundle_sha':sha(bundle),'manifest':manifest.name,'manifest_sha':sha(manifest),'data_files':len(data),'mathharness_sha':hs,'removed':removed,
+      'cas_unique_objects_verified':len(verified_objects),'cas_verification_scope':'current and all historical publication manifests; each unique digest fully hashed once in this checkpoint'}
  with pub.open('a')as f:f.write(json.dumps(out,sort_keys=True)+'\n')
  print('CHECKPOINT',json.dumps(out),flush=True);return out
 if __name__=='__main__':checkpoint(sys.argv[1],sys.argv[2],sys.argv[3:])

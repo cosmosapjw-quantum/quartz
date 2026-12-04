@@ -92,6 +92,33 @@ def publication_manifest(backup, stage):
     return path, manifest, publication
 
 
+def historical_cas_union(backup):
+    """Verify every retained publication manifest and collect all CAS versions."""
+    rows = [json.loads(line) for line in backup_file(backup, 'PUBLICATION153.jsonl').read_text().splitlines()
+            if line.strip()]
+    stages = set()
+    objects = set()
+    identities = []
+    for publication in rows:
+        stage = publication['stage']
+        assert stage not in stages, 'duplicate historical publication stage'
+        stages.add(stage)
+        assert publication['manifest'] == 'MANIFEST-' + stage + '.json'
+        path = backup_file(backup, publication['manifest'])
+        assert sha(path) == publication['manifest_sha'], ('historical manifest identity mismatch', stage)
+        manifest = read(path)
+        for key in ('stage', 'head', 'tree', 'bundle', 'bundle_sha', 'mathharness_sha'):
+            assert manifest[key] == publication[key], ('historical publication mismatch', stage, key)
+        assert manifest['base'] == BASE and publication['remote'] == manifest['head']
+        assert publication['data_files'] == len(manifest['data'])
+        digests = set(manifest['data'].values())
+        assert all(re.fullmatch(r'[0-9a-f]{64}', value) for value in digests)
+        objects.update(digests)
+        identities.append(dict(stage=stage, manifest=path.name, manifest_sha256=publication['manifest_sha'],
+                               data_paths=len(manifest['data']), unique_cas_references=len(digests)))
+    return objects, identities
+
+
 def restore_assets(restored_run, restored_docs, manifest, mirror):
     """Materialize only inside a fresh mirror; original symlinks stay metadata."""
     asset_path = restored_run / 'external_assets/ASSET_BACKUP153.json'
@@ -273,14 +300,19 @@ def restore(stage, backup_dir=None, scratch_dir=None):
     assert sha(Path(common153.__file__)) == m['restore_tools']['common153.py']['sha256']
     bundle = backup_file(backup, m['bundle'])
     assert sha(bundle) == m['bundle_sha']
-    unique = set(m['data'].values())
-    byte_count = 0
+    current_unique = set(m['data'].values())
+    historical_objects, historical_manifests = historical_cas_union(backup)
+    unique = current_unique | historical_objects
+    byte_count = historical_union_bytes = 0
     for digest in unique:
         if re.fullmatch(r'[0-9a-f]{64}', digest) is None:
             raise ValueError('invalid CAS digest')
         obj = backup / 'objects' / digest
         assert obj.is_file() and not obj.is_symlink() and obj.resolve().is_relative_to(backup) and sha(obj) == digest
-        byte_count += obj.stat().st_size
+        size = obj.stat().st_size
+        historical_union_bytes += size
+        if digest in current_unique:
+            byte_count += size
     base_path = backup_file(backup, 'BASE153.json')
     assert sha(base_path) == m['base_info_sha256'], 'base manifest identity mismatch'
     base_info = read(base_path)
@@ -338,6 +370,11 @@ def restore(stage, backup_dir=None, scratch_dir=None):
                    base_source='Verified complete-history base bundle from supplied backup directory; no live Git repository, object alternates, original asset paths or network used',
                    base_bundle_sha256=base_info['sha256'], base_bundle_bytes=base_info['bytes'],
                    base_info_sha256=sha(base_path), cas_objects_checked=len(unique),
+                   current_unique_cas_objects=len(current_unique),
+                   historical_only_cas_objects_verified=len(unique - current_unique),
+                   historical_union_unique_bytes=historical_union_bytes,
+                   historical_manifest_identities=historical_manifests,
+                   historical_restore_scope='Every CAS version referenced by every retained publication manifest is byte-hash verified once; only the selected current RUN is materialized',
                    data_paths_restored=copied, data_file_modes_and_sizes_verified=copied,
                    restored_model_named_paths=models, unique_data_bytes=byte_count,
                    restored_run_layout='repo.parent/' + RUN_BASENAME,

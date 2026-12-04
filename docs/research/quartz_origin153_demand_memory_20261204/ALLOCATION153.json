@@ -1,0 +1,576 @@
+{
+  "empirical_ledger_sha256_at_credit": "a72465e39454ef5ed6efed319280238026d00feebb4f562ca1c09adde973d2b5",
+  "entries": [
+    {
+      "candidate": "N153-C01",
+      "context": {
+        "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+        "contrast": "L/F",
+        "frozen_numerics_sha256": "d829d62826ab97ef9bf67323a0ed577cabfa37411fa3882aaff6337e7d68ded8",
+        "kind": "timing_L_F",
+        "models_and_rules_contract": "frozen PLAN153/PANEL153 exact models,typed action maps,lanes and rule settings",
+        "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+        "parent_context": "origin152 archived; no refit to153 outcomes",
+        "plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+        "replication_plan_sha256": "24eacc985de04980328a820b3c35482fc20834a7ec3d8c7c1cf94d9684f2236b",
+        "resource_estimand": "native_wait4_plus_client_CPU_complete_query_lifecycle",
+        "scoring_sha256": "748f1efb6e891669db1582da801541f0cd6908939651b88602538bef593bd0f6"
+      },
+      "evidence": "empirical:17a5eb86ba303019874511f47563daffc434044938e4a15bb771e7735c05eed2",
+      "kind": "timing_L_F",
+      "raw_trials": 1656,
+      "score": 0.01108362273229287
+    },
+    {
+      "candidate": "N153-R08",
+      "context": {
+        "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+        "contrast": "R/P",
+        "frozen_numerics_sha256": "d829d62826ab97ef9bf67323a0ed577cabfa37411fa3882aaff6337e7d68ded8",
+        "kind": "timing_R_P",
+        "models_and_rules_contract": "frozen PLAN153/PANEL153 exact models,typed action maps,lanes and rule settings",
+        "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+        "parent_context": "origin152 archived; no refit to153 outcomes",
+        "plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+        "replication_plan_sha256": "24eacc985de04980328a820b3c35482fc20834a7ec3d8c7c1cf94d9684f2236b",
+        "resource_estimand": "native_wait4_plus_client_CPU_complete_query_lifecycle",
+        "scoring_sha256": "748f1efb6e891669db1582da801541f0cd6908939651b88602538bef593bd0f6"
+      },
+      "evidence": "empirical:91886b65207e96d192f900cb3a0d12b40519536913060627786d45dafc71d3f7",
+      "kind": "timing_R_P",
+      "raw_trials": 1656,
+      "score": -0.006355188950232026
+    },
+    {
+      "candidate": "N153-R08",
+      "context": {
+        "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+        "frozen_numerics_sha256": "d829d62826ab97ef9bf67323a0ed577cabfa37411fa3882aaff6337e7d68ded8",
+        "kind": "training_reference_proxy",
+        "model_map_sha256": "0eaa0df1eebeaa35c22c3bc93d7009241af64bed40ab95b6b584ca2f5b7e8b5c",
+        "models_and_rules_contract": "frozen PLAN153/PANEL153 exact models,typed action maps,lanes and rule settings",
+        "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+        "parent_context": "origin152 archived; no refit to153 outcomes",
+        "plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+        "resource_estimand": "actual_SGD48_common_highbudget_reference",
+        "scoring_sha256": "748f1efb6e891669db1582da801541f0cd6908939651b88602538bef593bd0f6"
+      },
+      "evidence": "empirical:532f8c025b65024eb2ac0b095dab10e488616413ba965647a9ab3a31fc77630f",
+      "kind": "training_reference_proxy",
+      "raw_trials": 184,
+      "score": 0.0
+    },
+    {
+      "candidate": "N153-R08",
+      "context": {
+        "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+        "frozen_numerics_sha256": "d829d62826ab97ef9bf67323a0ed577cabfa37411fa3882aaff6337e7d68ded8",
+        "kind": "weight_games",
+        "model_map_sha256": "0eaa0df1eebeaa35c22c3bc93d7009241af64bed40ab95b6b584ca2f5b7e8b5c",
+        "models_and_rules_contract": "frozen PLAN153/PANEL153 exact models,typed action maps,lanes and rule settings",
+        "outcome_weighting": "six game families equal, then all eligible games within each",
+        "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+        "parent_context": "origin152 archived; no refit to153 outcomes",
+        "plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+        "resource_estimand": "both_physicalB16_trained_R_vs_P",
+        "scoring_sha256": "748f1efb6e891669db1582da801541f0cd6908939651b88602538bef593bd0f6"
+      },
+      "evidence": "empirical:cf822d0b0cf10afbc885dadd3f7eee359203e4afb33f68d2eae7b5e5310d6a6b",
+      "kind": "weight_games",
+      "raw_trials": 184,
+      "score": 0.08958333333333333
+    },
+    {
+      "candidate": "N153-R08",
+      "context": {
+        "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+        "frozen_numerics_sha256": "d829d62826ab97ef9bf67323a0ed577cabfa37411fa3882aaff6337e7d68ded8",
+        "kind": "search_games",
+        "model_map_sha256": "cb67b522d4df85de44d4c45586a87a160b67681d68d243765ce013d62caeb8db",
+        "models_and_rules_contract": "frozen PLAN153/PANEL153 exact models,typed action maps,lanes and rule settings",
+        "outcome_weighting": "six game families equal, then all eligible games within each",
+        "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+        "parent_context": "origin152 archived; no refit to153 outcomes",
+        "plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+        "resource_estimand": "same_frozen_model_physicalB16_reinvest_vs_nocache",
+        "scoring_sha256": "748f1efb6e891669db1582da801541f0cd6908939651b88602538bef593bd0f6"
+      },
+      "evidence": "empirical:3fd290c6124f7d07b6228f2af70a1ed4b062b2cc317af44f1a5791ea20144fab",
+      "kind": "search_games",
+      "raw_trials": 92,
+      "score": 0.0
+    },
+    {
+      "candidate": "N153-R08",
+      "context": {
+        "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+        "binding_sha256": "5c4694528d610d17a2169ed30564bc14dd2e06e6cea1f77622c255d6fbdb1ebb",
+        "external_plan_sha256": "43fdc17a7e20c54fbeaad649e9647c89455cdbc49c387948a8e378308d2b57e9",
+        "frozen_numerics_sha256": "d829d62826ab97ef9bf67323a0ed577cabfa37411fa3882aaff6337e7d68ded8",
+        "kind": "external_diagnostic",
+        "models_and_rules_contract": "frozen PLAN153/PANEL153 exact models,typed action maps,lanes and rule settings",
+        "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+        "parent_context": "origin152 archived; no refit to153 outcomes",
+        "plan_sha256": "48809c81fb749a841b5bce257f2ab0c09c2ebc4e22076e82c3addbeb75465a4f",
+        "resource_estimand": "same_R_weights_physical_or_reinvestB16_vs_heterogeneous_opponents",
+        "scoring_sha256": "748f1efb6e891669db1582da801541f0cd6908939651b88602538bef593bd0f6"
+      },
+      "evidence": "empirical:38e063325ecaaabceb8aca6530048806afc1bb0deebe47901cf31b00b29bef1f",
+      "kind": "external_diagnostic",
+      "raw_trials": 76,
+      "score": 0.0
+    }
+  ],
+  "external_paired_completion": {
+    "paired_cells": 38,
+    "paired_game_count_weighted_delta_bounds": [
+      -0.42105263157894735,
+      0.42105263157894735
+    ],
+    "pairs": [
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "OpenSpiel",
+        "lane": "tictactoe",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "OpenSpiel",
+        "lane": "tictactoe",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Stockfish",
+        "lane": "chess",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Stockfish",
+        "lane": "chess",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Stockfish",
+        "lane": "chess960",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Stockfish",
+        "lane": "chess960",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go5_cn",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go5_cn",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go9_cn",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go9_cn",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go9_jp",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go9_jp",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "GNU Go",
+        "lane": "go13_cn",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go13_cn",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0,
+          0
+        ],
+        "engine": "GNU Go",
+        "lane": "go13_jp",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "GNU Go",
+        "lane": "go13_jp",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "GNU Go",
+        "lane": "go19_cn",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "GNU Go",
+        "lane": "go19_cn",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "GNU Go",
+        "lane": "go19_jp",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "GNU Go",
+        "lane": "go19_jp",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku9",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku9",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku15_free",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku15_free",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku15_std",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku15_std",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku15_renju",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "gomoku15_renju",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "rapfi15",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi",
+        "lane": "rapfi15",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Pons",
+        "lane": "gravity_connect4",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Pons",
+        "lane": "gravity_connect4",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "MoHex",
+        "lane": "hex5",
+        "own_first": true,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          -2.0,
+          2.0
+        ],
+        "engine": "MoHex",
+        "lane": "hex5",
+        "own_first": false,
+        "panel": "core"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "NN7_X1_policy",
+        "lane": "gomoku7",
+        "own_first": true,
+        "panel": "specialist"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "NN7_X1_policy",
+        "lane": "gomoku7",
+        "own_first": false,
+        "panel": "specialist"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi_NNUE_policy",
+        "lane": "rapfi15",
+        "own_first": true,
+        "panel": "specialist"
+      },
+      {
+        "delta_bounds": [
+          0.0,
+          0.0
+        ],
+        "engine": "Rapfi_NNUE_policy",
+        "lane": "rapfi15",
+        "own_first": false,
+        "panel": "specialist"
+      }
+    ],
+    "scope": "diagnostic unequal external engines/resources; unscored failures remain unknown; no positive allocation"
+  },
+  "harness_source_sha256": "26c796a13d03679364fef9dfa3dc340e4fe81a66233bf38d1d0d2f6836ddcef6",
+  "interpretation": "bounded context-specific exploration allocation; no posterior probabilities, universal strength, or default promotion",
+  "priority_after": {
+    "N153-C01": 0.01108362273229287,
+    "N153-C02": 0.0,
+    "N153-C03": 0.0,
+    "N153-C04": 0.0,
+    "N153-C05": 0.0,
+    "N153-C06": 0.0,
+    "N153-C07": 0.0,
+    "N153-R01": 0.0,
+    "N153-R02": 0.0,
+    "N153-R03": 0.0,
+    "N153-R04": 0.0,
+    "N153-R05": 0.0,
+    "N153-R06": 0.0,
+    "N153-R07": 0.0,
+    "N153-R08": 0.0832281443831013,
+    "N153-R09": 0.0,
+    "N153-R10": 0.0
+  },
+  "priority_before": {
+    "N153-C01": 0.0,
+    "N153-C02": 0.0,
+    "N153-C03": 0.0,
+    "N153-C04": 0.0,
+    "N153-C05": 0.0,
+    "N153-C06": 0.0,
+    "N153-C07": 0.0,
+    "N153-R01": 0.0,
+    "N153-R02": 0.0,
+    "N153-R03": 0.0,
+    "N153-R04": 0.0,
+    "N153-R05": 0.0,
+    "N153-R06": 0.0,
+    "N153-R07": 0.0,
+    "N153-R08": 0.0,
+    "N153-R09": 0.0,
+    "N153-R10": 0.0
+  },
+  "proposal_weights_after": {
+    "N153-C01": 0.05907546118497111,
+    "N153-C02": 0.05855398190033342,
+    "N153-C03": 0.05855398190033342,
+    "N153-C04": 0.05855398190033342,
+    "N153-C05": 0.05855398190033342,
+    "N153-C06": 0.05855398190033342,
+    "N153-C07": 0.05855398190033342,
+    "N153-R01": 0.05855398190033342,
+    "N153-R02": 0.05855398190033342,
+    "N153-R03": 0.05855398190033342,
+    "N153-R04": 0.05855398190033342,
+    "N153-R05": 0.05855398190033342,
+    "N153-R06": 0.05855398190033342,
+    "N153-R07": 0.05855398190033342,
+    "N153-R08": 0.06261481031002766,
+    "N153-R09": 0.05855398190033342,
+    "N153-R10": 0.05855398190033342
+  },
+  "rules_sha256": "748f1efb6e891669db1582da801541f0cd6908939651b88602538bef593bd0f6",
+  "schema": "origin153_empirical_allocation/v1",
+  "source_commit_at_credit": "8e03a8f4816f8f805a02ea24d2f7fb095d4f61e9"
+}
