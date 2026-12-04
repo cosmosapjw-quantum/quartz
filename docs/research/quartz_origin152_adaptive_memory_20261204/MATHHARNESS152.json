@@ -1,5 +1,15 @@
 {
-  "candidates": {},
+  "candidates": {
+    "N152-R01": {
+      "equation": "C=(K,eta,T,P,r,t); rehydrate(C) has fresh N=W=0",
+      "first_stage": "R01",
+      "id": "N152-R01",
+      "log_priority": 0.0,
+      "name": "typed dormant-cut ownership",
+      "novelty": "project application pending R02 archive check",
+      "proposal_weight": 1.0
+    }
+  },
   "contracts": {
     "all_prior_candidates_retained": true,
     "cost": "CPU/wall/physical evaluators/memory operations retained separately",
@@ -7,7 +17,17 @@
     "new_strength_credit_once_per_semantic_context": true,
     "stage_admission_is_performance": false
   },
-  "evidence_ledger": {},
+  "evidence_ledger": {
+    "R01:7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R01.md",
+      "candidate": "N152-R01",
+      "kind": "scope",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb"
+    }
+  },
+  "latest_stage": "R01",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -620,5 +640,14 @@
   },
   "purpose": "bounded research proposal allocation; not a probability of strength superiority",
   "schema": "quartz-mathharness152/v1",
-  "stage_history": []
+  "stage_history": [
+    {
+      "candidate": "N152-R01",
+      "evidence": "R01:7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb",
+      "stage": "R01",
+      "weights": {
+        "N152-R01": 1.0
+      }
+    }
+  ]
 }
