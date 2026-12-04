@@ -1,0 +1,444 @@
+{
+  "baseline_binary": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_run_20261204/mcts_demo151",
+  "binary_sha": "42349b37a0659784408d5939421655b3ac663dbbcd142572e266fa5ec3db4d53",
+  "capabilities": {
+    "commands": [
+      "open",
+      "inspect",
+      "step",
+      "search",
+      "certify",
+      "close"
+    ],
+    "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "lanes": [
+      "tictactoe",
+      "gomoku7",
+      "gomoku9",
+      "gomoku15_free",
+      "gomoku15_std",
+      "gomoku15_omok",
+      "gomoku15_renju",
+      "gomoku15_caro",
+      "rapfi15",
+      "chess",
+      "chess960",
+      "go5_cn",
+      "go9_cn",
+      "go9_jp",
+      "go9_kr",
+      "go13_cn",
+      "go13_jp",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "gravity_connect4",
+      "hex5"
+    ],
+    "model_format": "QZ139MLP_D256_H32",
+    "ok": true,
+    "operation_process_cpu_ns": 19437,
+    "operation_wall_ns": 21230,
+    "schema": "quartz_state151_v1",
+    "typed_move_id": "native packed integer"
+  },
+  "expected": "owned retired expanded descendant restored after source engine destruction, zero inherited live statistics",
+  "first": {
+    "config": {
+      "initial_options": {},
+      "lane": "tictactoe",
+      "origin": "native_initial"
+    },
+    "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "current_player": 1,
+    "encoder_revision": 1,
+    "evaluator_calls": 0,
+    "history": [],
+    "history_debug": [],
+    "history_digest": "f3e5cbd0bd203453",
+    "history_digest_kind": "fnv1a64_noncryptographic_transcript_index",
+    "lane": "tictactoe",
+    "legal": [
+      {
+        "display": "0",
+        "move_id": 0,
+        "policy_idx": 0,
+        "wire": "0"
+      },
+      {
+        "display": "1",
+        "move_id": 1,
+        "policy_idx": 1,
+        "wire": "1"
+      },
+      {
+        "display": "2",
+        "move_id": 2,
+        "policy_idx": 2,
+        "wire": "2"
+      },
+      {
+        "display": "3",
+        "move_id": 3,
+        "policy_idx": 3,
+        "wire": "3"
+      },
+      {
+        "display": "4",
+        "move_id": 4,
+        "policy_idx": 4,
+        "wire": "4"
+      },
+      {
+        "display": "5",
+        "move_id": 5,
+        "policy_idx": 5,
+        "wire": "5"
+      },
+      {
+        "display": "6",
+        "move_id": 6,
+        "policy_idx": 6,
+        "wire": "6"
+      },
+      {
+        "display": "7",
+        "move_id": 7,
+        "policy_idx": 7,
+        "wire": "7"
+      },
+      {
+        "display": "8",
+        "move_id": 8,
+        "policy_idx": 8,
+        "wire": "8"
+      }
+    ],
+    "metadata": {
+      "board_record": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "board_record_kind": "GameState::board_state_record"
+    },
+    "native_hash": "0000000000000000",
+    "ok": true,
+    "operation_process_cpu_ns": 3878864,
+    "operation_wall_ns": 6085716,
+    "outcome_black": null,
+    "outcome_current": null,
+    "outcome_first": null,
+    "outcome_provenance": "native_GameState_rules_not_external_adjudication",
+    "player_plus_one": "black_or_X",
+    "schema": "quartz_state151_v1",
+    "search": {
+      "arm": "baseline",
+      "arm_semantics": "baseline_PUCT",
+      "certificate": null,
+      "certificate_process_cpu_ns": 1252,
+      "certificate_wall_ns": 2485,
+      "chosen": {
+        "display": "0",
+        "move_id": 0,
+        "policy_idx": 0,
+        "wire": "0"
+      },
+      "config": {
+        "c_puct": 2.0,
+        "halt": "fixed_cap",
+        "historical_NN7_A1_identity": false,
+        "meta_flags": 0,
+        "n_threads": 1,
+        "quartz_shaping": false,
+        "root_forced_win": true,
+        "root_precheck": false,
+        "strict_lock_kappa": 1.0,
+        "vl_mode": "off"
+      },
+      "evaluator_calls": 33,
+      "iterations": 32,
+      "meta_lock": {
+        "first_exact": null,
+        "first_relaxed": null,
+        "stopped": false
+      },
+      "model_bytes": 34236,
+      "model_digest": "7af9aa9c5c24147a",
+      "model_load_cpu_ns": 539802,
+      "model_load_policy": "per_search",
+      "model_load_wall_ns": 2747358,
+      "model_path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/tictactoe/1507/B.bin",
+      "policy": [
+        {
+          "move_id": 0,
+          "policy_idx": 0,
+          "prob": 0.40625
+        },
+        {
+          "move_id": 4,
+          "policy_idx": 4,
+          "prob": 0.375
+        },
+        {
+          "move_id": 6,
+          "policy_idx": 6,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 8,
+          "policy_idx": 8,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 1,
+          "policy_idx": 1,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 7,
+          "policy_idx": 7,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 2,
+          "policy_idx": 2,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 3,
+          "policy_idx": 3,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 5,
+          "policy_idx": 5,
+          "prob": 0.03125
+        }
+      ],
+      "process_cpu_ns": 3873303,
+      "requested_iters": 32,
+      "root_certificate_checked": false,
+      "root_certificate_probes": 0,
+      "root_value": 0.22551406919956207,
+      "root_value_semantics": "root_mean_backed_up_return",
+      "root_visits": 32,
+      "seed": 1520101,
+      "stop_reason": "BudgetExhausted { iterations: 32 }",
+      "wall_ns": 6080576
+    },
+    "session_id": 1,
+    "state_version": 0,
+    "terminal": false,
+    "tt_hash": "0000000000000000"
+  },
+  "meaningful_red": true,
+  "model_sha": "134ae17867515e64b4ad413816db0c3e4e5cc8c279a6cad0e82015131ac1adc7",
+  "observed_missing": "151 keeps state but no retired topology payload or retrieval API; repeated identical search recomputes evaluator work",
+  "returncode": 0,
+  "schema": "origin152_red/v1",
+  "second": {
+    "config": {
+      "initial_options": {},
+      "lane": "tictactoe",
+      "origin": "native_initial"
+    },
+    "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "current_player": 1,
+    "encoder_revision": 1,
+    "evaluator_calls": 0,
+    "history": [],
+    "history_debug": [],
+    "history_digest": "f3e5cbd0bd203453",
+    "history_digest_kind": "fnv1a64_noncryptographic_transcript_index",
+    "lane": "tictactoe",
+    "legal": [
+      {
+        "display": "0",
+        "move_id": 0,
+        "policy_idx": 0,
+        "wire": "0"
+      },
+      {
+        "display": "1",
+        "move_id": 1,
+        "policy_idx": 1,
+        "wire": "1"
+      },
+      {
+        "display": "2",
+        "move_id": 2,
+        "policy_idx": 2,
+        "wire": "2"
+      },
+      {
+        "display": "3",
+        "move_id": 3,
+        "policy_idx": 3,
+        "wire": "3"
+      },
+      {
+        "display": "4",
+        "move_id": 4,
+        "policy_idx": 4,
+        "wire": "4"
+      },
+      {
+        "display": "5",
+        "move_id": 5,
+        "policy_idx": 5,
+        "wire": "5"
+      },
+      {
+        "display": "6",
+        "move_id": 6,
+        "policy_idx": 6,
+        "wire": "6"
+      },
+      {
+        "display": "7",
+        "move_id": 7,
+        "policy_idx": 7,
+        "wire": "7"
+      },
+      {
+        "display": "8",
+        "move_id": 8,
+        "policy_idx": 8,
+        "wire": "8"
+      }
+    ],
+    "metadata": {
+      "board_record": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "board_record_kind": "GameState::board_state_record"
+    },
+    "native_hash": "0000000000000000",
+    "ok": true,
+    "operation_process_cpu_ns": 2501511,
+    "operation_wall_ns": 2502474,
+    "outcome_black": null,
+    "outcome_current": null,
+    "outcome_first": null,
+    "outcome_provenance": "native_GameState_rules_not_external_adjudication",
+    "player_plus_one": "black_or_X",
+    "schema": "quartz_state151_v1",
+    "search": {
+      "arm": "baseline",
+      "arm_semantics": "baseline_PUCT",
+      "certificate": null,
+      "certificate_process_cpu_ns": 631,
+      "certificate_wall_ns": 1302,
+      "chosen": {
+        "display": "0",
+        "move_id": 0,
+        "policy_idx": 0,
+        "wire": "0"
+      },
+      "config": {
+        "c_puct": 2.0,
+        "halt": "fixed_cap",
+        "historical_NN7_A1_identity": false,
+        "meta_flags": 0,
+        "n_threads": 1,
+        "quartz_shaping": false,
+        "root_forced_win": true,
+        "root_precheck": false,
+        "strict_lock_kappa": 1.0,
+        "vl_mode": "off"
+      },
+      "evaluator_calls": 33,
+      "iterations": 32,
+      "meta_lock": {
+        "first_exact": null,
+        "first_relaxed": null,
+        "stopped": false
+      },
+      "model_bytes": 34236,
+      "model_digest": "7af9aa9c5c24147a",
+      "model_load_cpu_ns": 34404,
+      "model_load_policy": "per_search",
+      "model_load_wall_ns": 35447,
+      "model_path": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/tictactoe/1507/B.bin",
+      "policy": [
+        {
+          "move_id": 0,
+          "policy_idx": 0,
+          "prob": 0.40625
+        },
+        {
+          "move_id": 4,
+          "policy_idx": 4,
+          "prob": 0.375
+        },
+        {
+          "move_id": 6,
+          "policy_idx": 6,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 8,
+          "policy_idx": 8,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 1,
+          "policy_idx": 1,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 7,
+          "policy_idx": 7,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 2,
+          "policy_idx": 2,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 3,
+          "policy_idx": 3,
+          "prob": 0.03125
+        },
+        {
+          "move_id": 5,
+          "policy_idx": 5,
+          "prob": 0.03125
+        }
+      ],
+      "process_cpu_ns": 2496081,
+      "requested_iters": 32,
+      "root_certificate_checked": false,
+      "root_certificate_probes": 0,
+      "root_value": 0.22551406919956207,
+      "root_value_semantics": "root_mean_backed_up_return",
+      "root_visits": 32,
+      "seed": 1520101,
+      "stop_reason": "BudgetExhausted { iterations: 32 }",
+      "wall_ns": 2497374
+    },
+    "session_id": 1,
+    "state_version": 0,
+    "terminal": false,
+    "tt_hash": "0000000000000000"
+  },
+  "status": "RED_EXPECTED_ABSENT_RETIRED_STRUCTURE",
+  "stderr": ""
+}
