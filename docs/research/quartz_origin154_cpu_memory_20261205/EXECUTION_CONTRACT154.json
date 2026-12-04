@@ -1,0 +1,113 @@
+{
+  "budget": {
+    "clock": "CLOCK_PROCESS_CPUTIME_ID",
+    "cpu_budget_ns": "positive_u64",
+    "iters_physical_cap": [
+      1,
+      4096
+    ],
+    "logical_limit": [
+      1,
+      8192
+    ],
+    "precedence": [
+      "native_terminal",
+      "cpu_budget_root_minimum_or_cpu_budget_exhausted",
+      "physical_safety_cap",
+      "logical_safety_cap"
+    ],
+    "required_gate_bool": true,
+    "start": "before model read/decode in state152 search; inherited by controller without reset",
+    "tail": "reported separately through documented receipt checkpoint; process lifetime is primary allin",
+    "terminal": "valid budgets required before terminal dispatch; no model access; zero search work; no controller polling; actual outer CPU retained"
+  },
+  "endpoint": "--state152",
+  "gate": {
+    "actual_source": "153 raw full-CPU F/L pairs across three timing windows",
+    "architecture": [
+      8,
+      8,
+      1
+    ],
+    "family_objective": "equal_six_family_MSE",
+    "feature_dimension": 8,
+    "features": [
+      "six_family_indicators",
+      "log2_n_actions_div_12",
+      "log2_nominal_cap_div_6"
+    ],
+    "forced_off_paid_null_control": "Z",
+    "hidden": "tanh",
+    "lr": 0.01,
+    "nominal_cap_is_not_physical_safety_cap": true,
+    "optimizer": "Adam",
+    "output": "linear_cpu_ns_per_query",
+    "paid_for_all_queries": true,
+    "rule": "predicted_mean_saving_gt_0",
+    "seed": 1540501,
+    "source_train_caps": [
+      16,
+      32
+    ],
+    "source_validation_caps": [
+      64
+    ],
+    "target_conditioning": "training_RMS_without_clipping",
+    "updates": 512
+  },
+  "memory": {
+    "game_rules_PUCT_production_default": "unchanged",
+    "gate_off": "isolated scratch; resident exact bytes/metadata/clock/capacities immutable",
+    "gate_on": "separate154 resident store using153 exact demand payload machinery",
+    "old_statistics_import": false,
+    "stale_payload_hits": false
+  },
+  "native_arms": [
+    "cpu_fresh154",
+    "cpu_memory154",
+    "cpu_gate154"
+  ],
+  "native_design": "native_design154.md",
+  "parent": "e32108111b7ae665b57efe041fb937d45e7a0d47",
+  "release": {
+    "negative_outcome": "preserve; do not tune heldout results",
+    "science": "requires actual native + driver verification and exact driver/binary/panel plan hashes",
+    "theory": "frozen before implementation"
+  },
+  "schema": "origin154_execution_contract/v1",
+  "schema_retained": "quartz_state152_v1",
+  "science": {
+    "cost_cells_per_window": 1472,
+    "cost_windows": 2,
+    "families": 6,
+    "fit_seeds": [
+      1545101,
+      1545103
+    ],
+    "fits": 184,
+    "hinge_lambda": 0.25,
+    "lanes": 23,
+    "native_games": 368,
+    "specification": "NUMERICS154.md",
+    "strength_default": "finite descriptive; no Elo/confidence claim",
+    "student_labels": [
+      "F",
+      "M",
+      "G",
+      "D"
+    ],
+    "student_lr": 0.08,
+    "student_updates": 48
+  },
+  "scores": {
+    "extra_forwards": 0,
+    "full_typed_legal_support": true,
+    "imputation": "none_native",
+    "optional": true,
+    "perspective": "current_player_at_queried_state",
+    "precision": "f64_sum_over_integer_visits",
+    "source": "fresh_native_root_edge_statistics",
+    "unvisited": "null native; explicit reference root_value imputation only in driver",
+    "visited": "f64 root edge W/N; no extra sign change"
+  }
+}

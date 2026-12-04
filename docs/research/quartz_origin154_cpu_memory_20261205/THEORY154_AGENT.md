@@ -56,15 +56,15 @@ LetF_k denote the history available before the decision to start optional quantu
 
 \[
 \Pr\{d_k+F_{k+1}>R_k\mid\mathcal F_k\}\le\alpha_k,
-\qquad \sum_k I_k\alpha_k\le\delta\quad\text{pathwise}. \tag{P2.1}
+\qquad \alpha_0+\sum_k I_k\alpha_k\le\delta\quad\text{pathwise}. \tag{P2.1}
 \]
 
-The guard allowsI_k=1 only whenc_k+R_k≤B. Also require either a valid initial/tail reserve for a zero-quantum return or assign its failure its own risk budget. If no reservation fails, the final started quantum's inequality implies its result plus tail finishes byB. Thus, by a conditional union bound,
+The guard allowsI_k=1 only whenc_k+R_k≤B. Let E0 be the event that a zero-quantum return exceeds B through mandatory initialization and its tail. Require Pr(E0)<=alpha0 (alpha0=0 for a valid deterministic initial/tail guarantee). If no reservation fails, the final started quantum's inequality implies its result plus tail finishes byB. Thus, by a conditional union bound,
 
 \[
 \Pr\{T_{\mathrm{metered}}>B\}
-\le \sum_k\mathbb E[I_k\mathbf1\{d_k+F_{k+1}>R_k\}]
-\le\mathbb E\!\sum_kI_k\alpha_k\le\delta. \tag{P2.2}
+\le \Pr(E_0)+\sum_k\mathbb E[I_k\mathbf1\{d_k+F_{k+1}>R_k\}]
+\le\alpha_0+\mathbb E\!\sum_kI_k\alpha_k\le\delta. \tag{P2.2}
 \]
 
 No independence across quanta is needed once P2.1 is valid. Predictability and conditional coverage are the load-bearing assumptions. A calibration set's marginal95% quantile generally does not imply95% conditional coverage after an adaptive gate selects a particular family, state, or late-search prefix. A long-run conformal coverage statement is also not the same as P2.1. The154 governor can implement a useful forecast reserve without claiming P2.2; it should record residuals and realized overruns to determine whether stronger calibration is feasible.[S8]
@@ -162,6 +162,8 @@ L=\max_i\{q^*-v_i+z_i-z^*\}
 \]
 
 is exactlyδ_alias+h. It has infimumδ_alias over unconstrained logits: the lower bound follows fromh≥0, whilez_i=v_i−v* makes every term ofh zero. Training withh orL has the same gradient because the teacher-derived floor is constant. Loggingh andδ_alias separately prevents representational aliasing from being mislabeled as optimizer failure.
+
+With multiple tied best classes, h need not be convex: it subtracts a maximum of best-class logits. No convex optimization or convergence theorem is asserted. The selected class is the raw-logit argmax; a multiplicity-corrected typed decoder requires effective logits z_i-log(m_i), where m_i is class multiplicity, for the analogous bound.154 reports raw-class proxy regret separately from actual native decisions.
 
 The floor is irreducible for this **class-only guarantee uniformly over all typed decoders inside the class**. It is not an impossibility theorem for native MCTS, which can use typed states, fresh search statistics, and other scores to distinguish actions after reading the same policy-head index. A fixed typed decoder with extra information can have smaller actual regret than this worst-member bound.
 
