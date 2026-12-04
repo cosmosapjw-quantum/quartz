@@ -1,0 +1,47 @@
+{
+  "active": [
+    {
+      "guards": [
+        "freshstatistics",
+        "exacthistory/epoch",
+        "sharedTT"
+      ],
+      "id": "demand_journal",
+      "mechanism": "observe actual evaluator requests; lookup only at natural root/selectedleaf; ordinary expansion reconstructs legal outgoing support",
+      "removes": "eager restore and BFS post-search capture",
+      "revives": [
+        "152ownedtopology",
+        "exactepochpayload",
+        "partialpathbranching"
+      ]
+    },
+    {
+      "guards": [
+        "all-inCPU separate",
+        "no monotonic-strength claim",
+        "terminal free-step control"
+      ],
+      "id": "physical_reinvest",
+      "mechanism": "spend saved physical forwards under identical root-inclusive B and 2B logical cap in fresh/control and lazy arms",
+      "revives": [
+        "budgetmetacontrol",
+        "rootdecisionutility"
+      ]
+    },
+    {
+      "guards": [
+        "no cross-game score pooling as probability",
+        "cost and learning contexts separate"
+      ],
+      "id": "evidence_context_harness",
+      "mechanism": "retain every contextual historical candidate and component routes; semantictrialIDs+rawSHA map+planSHA dedup",
+      "revives": [
+        "failedcandidatecomponentmemory",
+        "mixedexploration"
+      ]
+    }
+  ],
+  "all_historical_inventory": "RESURRECTION153.json follows independent full991+20context audit",
+  "schema": "active153/v1",
+  "selection": "152 measured restore/capture dominates lookup; lifetime measurements select demand-time implementation; all other candidates remain explicit reserves"
+}
