@@ -6,7 +6,7 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 0.5299438762749997,
+      "proposal_weight": 0.3511680214040149,
       "status": "conjectural"
     },
     "N151-02": {
@@ -14,8 +14,16 @@
       "id": "N151-02",
       "log_priority": 0.1,
       "name": "Stabilizer-correct native policy pooling",
-      "proposal_weight": 0.4700561237250004,
+      "proposal_weight": 0.3115392519928372,
       "status": "literature-supported project application"
+    },
+    "N151-03": {
+      "first_stage": "R03",
+      "id": "N151-03",
+      "log_priority": 0.2,
+      "name": "History-fiber residual risk",
+      "proposal_weight": 0.3372927266031479,
+      "status": "derived with explicit assumptions"
     }
   },
   "context_decisions": {
@@ -48,9 +56,17 @@
       "performance_credit": false,
       "priority_score": 0.1,
       "sha256": "e3d48ef92e7e600132debf0f661732b41c1a8f3111978a4ab990071335dad592"
+    },
+    "R03:constructive": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R03.md",
+      "candidate": "N151-03",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.2,
+      "sha256": "0367da865258083bb8c8c3388f933caf15128b0c3fdc56d89bfef75a054f9fce"
     }
   },
-  "latest_stage": "R02",
+  "latest_stage": "R03",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -116,6 +132,16 @@
       "weights": {
         "JOC151": 0.5299438762749997,
         "N151-02": 0.4700561237250004
+      }
+    },
+    {
+      "candidate": "N151-03",
+      "evidence": "R03:constructive",
+      "stage": "R03",
+      "weights": {
+        "JOC151": 0.3511680214040149,
+        "N151-02": 0.3115392519928372,
+        "N151-03": 0.3372927266031479
       }
     }
   ]
