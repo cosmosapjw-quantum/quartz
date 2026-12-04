@@ -9,7 +9,7 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 0.08382901733799111,
+      "proposal_weight": 0.07681751824149957,
       "status": "conjectural"
     },
     "N151-02": {
@@ -17,7 +17,7 @@
       "id": "N151-02",
       "log_priority": 0.1,
       "name": "Stabilizer-correct native policy pooling",
-      "proposal_weight": 0.07429525808752868,
+      "proposal_weight": 0.06810733673070667,
       "status": "literature-supported project application"
     },
     "N151-03": {
@@ -25,7 +25,7 @@
       "id": "N151-03",
       "log_priority": 0.2,
       "name": "History-fiber residual risk",
-      "proposal_weight": 0.08049094446502053,
+      "proposal_weight": 0.0737678061755674,
       "status": "derived with explicit assumptions"
     },
     "N151-04": {
@@ -33,7 +33,7 @@
       "id": "N151-04",
       "log_priority": 0.2,
       "name": "Covariance-constrained teacher pooling",
-      "proposal_weight": 0.08049094446502053,
+      "proposal_weight": 0.0737678061755674,
       "status": "derived with explicit assumptions"
     },
     "N151-05": {
@@ -41,7 +41,7 @@
       "id": "N151-05",
       "log_priority": 0.2,
       "name": "Set-valued referee supervision",
-      "proposal_weight": 0.08049094446502053,
+      "proposal_weight": 0.0737678061755674,
       "status": "derived with explicit assumptions"
     },
     "N151-06": {
@@ -70,7 +70,7 @@
         "sample_hits": []
       },
       "priority": "reserve",
-      "proposal_weight": 0.07731567132712326,
+      "proposal_weight": 0.07086683032219784,
       "reused_components": "127 transposition-alias witness;126 exact NN input identity",
       "stage": "R06",
       "title": "Witnessed history-conflict contrastive learning"
@@ -104,7 +104,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.07731567132712326,
+      "proposal_weight": 0.07086683032219784,
       "reused_components": "132 typed rule symmetry and occupancy-defect references;interim augmentation leakage",
       "stage": "R07",
       "title": "Measured symmetry-defect admission"
@@ -140,7 +140,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.07429525808752868,
+      "proposal_weight": 0.06810733673070667,
       "reused_components": "149 exact prior regret;150 direct decision fit;OpenSpiel opening opportunity analysis",
       "stage": "R08",
       "title": "Opportunity-adjusted error curriculum"
@@ -171,7 +171,7 @@
         "sample_hits": []
       },
       "priority": "reserve",
-      "proposal_weight": 0.07429525808752868,
+      "proposal_weight": 0.06810733673070667,
       "reused_components": "121 empirical proof success/cost;150 proof-vs-ordinary purchases;external Go disagreement",
       "stage": "R09",
       "title": "Priced terminal-adjudication computation"
@@ -204,7 +204,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.07429525808752868,
+      "proposal_weight": 0.06810733673070667,
       "reused_components": "150 independent Gibbs tilt;139 safe mass transfer;132 orbit transport",
       "stage": "R10",
       "title": "Joint orbit-consistent KL teacher projection"
@@ -235,7 +235,7 @@
         "sample_hits": []
       },
       "priority": "primary",
-      "proposal_weight": 0.07429525808752868,
+      "proposal_weight": 0.06810733673070667,
       "reused_components": "127 rule/evaluator typed identity;144 actual native expansion records;150 LE receipts",
       "stage": "C01",
       "title": "Three-identity target schema"
@@ -266,7 +266,7 @@
         "sample_hits": []
       },
       "priority": "conditional",
-      "proposal_weight": 0.07429525808752868,
+      "proposal_weight": 0.06810733673070667,
       "reused_components": "legacy D4 augmentation;126 native-history evaluation;139 tiny-network distillation",
       "stage": "C02",
       "title": "Full-history projected evaluator distillation"
@@ -297,10 +297,55 @@
         "sample_hits": []
       },
       "priority": "conditional",
-      "proposal_weight": 0.07429525808752868,
+      "proposal_weight": 0.06810733673070667,
       "reused_components": "legacy augmentation;132 rule symmetry;interim scarce exact duplicates",
       "stage": "C03",
       "title": "Legal-support orbit consistency penalty"
+    },
+    "N151-14": {
+      "construction": "Use the gradient difference between exact/safer auxiliary labels and empirical labels on the identical native input, then apply the old protected-root projection and an actual finite-step guard. This isolates label correction from adding more auxiliary states.",
+      "equation": "a_Δ=∇_θ[L_A(θ;y_exact)−L_A(θ;y_emp)]; for MSE a_Δ=2 E[(y_emp−y_exact)∇v_θ]; z=a_Δ−min(0,gᵀa_Δ)g/||g||².",
+      "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+      "first_stage": "C04",
+      "id": "N151-14",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "limitations": "The signed difference loss need not be bounded below. Use bounded value outputs, norm cap, fixed training-only labels, and finite guard; no positivity or game-strength theorem. If labels agree, a_Δ is exactly zero.",
+      "log_priority": 0.35,
+      "new_delta": "The signed within-state correction gradient is the new application; projection, norm capping, and root guard are explicitly reused.",
+      "novelty_adjudication": "Origin146 R05 is exactly the reused root projection and finite trial guard; Origin145–150 E/X compare separate models with same-state labels. No explicit signed exact-minus-empirical auxiliary loss/gradient found in inspected code/text. Main parent independently confirmed475 actual auxiliary rows contain both fields; this empirical count is parent-reported, not re-counted by this agent.",
+      "novelty_regex": "difference.of.loss|loss.difference|exact.*minus.*empirical|empirical.*minus.*exact|residual.*teacher|teacher.*residual|contrastive.*loss|paired.*gradient",
+      "novelty_search": {
+        "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+        "exit_code": 0,
+        "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+        "matching_line_count_cap2_per_file": 37,
+        "paths": [
+          "docs/research",
+          "scripts/research",
+          "src"
+        ],
+        "regex": "difference.of.loss|loss.difference|exact.*minus.*empirical|empirical.*minus.*exact|residual.*teacher|teacher.*residual|contrastive.*loss|paired.*gradient",
+        "result_sha256": "e5b9a7897311550d94e6686563ee4f7906a5a5904191afa600d01e2a2c058b5a",
+        "sample_hits": [
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin141_evaluator_metacontrol_20261203/plan141.py:3:p=dict(lanes=e[\"lanes\"],train_seeds=list(range(1411000,1411096)),calibration_seeds=list(range(1412000,1412024)),test_seeds=list(range(1413000,1413024)),arena_seeds=[1414000,1414001],native_arena_seeds=list(range(1415000,1415002)),rapfi_arena_seeds=list(range(1415000,1415012)),small_arena_seeds=[1416000,1416001],optimizer_seeds=[1417,1418],epochs=32,hidden=32,input=256,lr=.01,arms=[\"B\",\"A25\",\"A50\",\"A100\",\"W0\",\"W50\",\"D\",\"DP\",\"DV\"],eligible=[\"A25\",\"A50\",\"A100\",\"D\",\"DP\",\"DV\"],selector=\"both seeds >=1% proxy loss gain, else B; W0/W50 separate\",stop_slots=[12,32],stop_shares=[.35,.5,.65,.8],min_stops=4,stop_selection=\"For each lane and evaluator identity independently: each stopped root max two-batch paired degradation <=.1, mean paired degradation <=.02 across all roots, >=4 stops and positive saved evaluator calls; maximize saved calls, then conservative threshold. Freeze before new test. Reference is contender child B64, two fresh streams; finite proxy not minimax.\",allocation=\"A: 12..15 actual forced root iteration maximizing positive Beta(1,1) pseudo knowledge gradient, else PUCT, all remaining ordinary, same cap64.\",event=\"N: per-engine shallow alias registry <=depth2, sticky terminal observation, full materialization no PW; observe only actual expansions, compare E at128 with reversed repeated order\",scope=\"23 lanes, same old model B140 seed1407 separate calibration; all 23 native and small evaluator probes and paired games; 12 Rapfi native pairs. New 9-arm t",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/DRIFT143.json:12:    \"S143 final observation and O143 actual expansion/terminal path events without extra NN or changed empirical backup. Strict dominance transfer preserves ties, no arbitrary collapse. T wall-budget ordinary teacher separately measured, not exact CPU match. A adaptive m=1/2/4/8 actual forced iteration, exact call matched C. V prices residual pseudo-interval risk, unseen arms upper1; freeze calibration before acceptance and acceptance before test, no population safety claim.\",",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/PLAN143.json:152:  \"teacher\": \"B/S/O same native cap64 and exact empirical trace; S one final bounded scan, O online depth<=3 event facts no tree scan or index; T ordinary until O measured wall + audit wall, cap512, actual residual reported, not exact equal CPU\",",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/R01.md:1:Origin142 K won all23 equal-call learner selection. Test whether the extra evaluator work can be eliminated via same-trace exact teacher without altering MCTS. S final scan, O actual path-local expansion/terminal observation; B same trace, T ordinary time-budget comparator; A adaptive block and C exact call match, V residual risk price. Preserve historical C3LI P2 and four NN7 hash identities.",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/plan143.py:2:p=dict(lanes=read(D/\"ENGINES143.json\")[\"lanes\"],train_seeds=list(range(1431000,1431064)),calibration_seeds=list(range(1432000,1432024)),acceptance_seeds=list(range(1432500,1432524)),test_seeds=list(range(1433000,1433024)),arena_seeds=[1434000,1434001],native_arena_seeds=[1435000,1435001],rapfi_arena_seeds=list(range(1435000,1435024)),optimizer_seeds=[1437,1438],epochs=32,hidden=32,input=256,lr=.01,arms=[\"B\",\"T\",\"S25\",\"O25\",\"OC\",\"OV\",\"O100\"],eligible=[\"S25\",\"O25\",\"OC\",\"OV\",\"O100\"],selector=\"both seeds >=1% reference loss gain vs B and nonnegative gain vs T; else B\",risk_slots=[12,32],risk_prices=[.005,.01,.02,.04],fit=\">=4 halts, positive actual predicted NN savings, max paired successor batch degradation <=.1, mean <=.02; max savings then lowest price\",acceptance=\"fresh24: >=4 actual halts, positive calls saved, zero max paired batch degradation >.1, mean <=.02; zero-event CP upper .117346 conditional iid, unconditional root-event risk only, threshold .15; not conditional among stopped. No refit.\",allocation=\"native choose (arm,m) from m=1/2/4/8 at12 maximizing conditional Beta KG/m, actual forced block, then ordinary64. C ordinary exact call match target A, cap512; unmatched excluded\",teacher=\"B/S/O same native cap64 and exact empirical trace; S one final bounded scan, O online depth<=3 event facts no tree scan or index; T ordinary until O measured wall + audit wall, cap512, actual residual reported, not exact equal CPU\",scope=\"23 native configs all; actual R",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/theory143.py:65: write(D/\"DRIFT143.json\",dict(base=BASE,anchors=anchors,prior={k:sha(prev/k) for k in (\"REPORT142.json\",\"NEXT142.md\",\"AUDIT142.json\",\"MATHHARNESS142.json\",\"HISTORICAL_P2_142.json\")},historical_p2=read(prev/\"HISTORICAL_P2_142.json\")[\"verdict\"],findings=[\"Historical C3LI P2 achieved X1; Origin142 gate rejected, A4 changes 413/552 decisions but proxy gain tiny, H half payload slower, K selected all23 at equal B+J calls. Preserve original P1 posterior regret per actual cost, P3 signatures emergent, P4 real clocks.\",\"S143 final observation and O143 actual expansion/terminal path events without extra NN or changed empirical backup. Strict dominance transfer preserves ties, no arbitrary collapse. T wall-budget ordinary teacher separately measured, not exact CPU match. A adaptive m=1/2/4/8 actual forced iteration, exact call matched C. V prices residual pseudo-interval risk, unseen arms upper1; freeze calibration before acceptance and acceptance before test, no population safety claim.\",\"O path-local memory avoids frontier index, may lose TT alias coverage; exact proof identity typed history, do not claim E/N/H parity or allocator measurements. Separate all23 native configs, actual Rapfi, external solvers and X1 fixtures. No native delegation. Original A1 runtime not changed nor new P2 trial in this bounded round.\"]))",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/theory143.py:67: (\"R01\",\"Lock current question and historical objective\",\"Origin142 K won all23 equal-call learner selection. Test whether the extra evaluator work can be eliminated via same-trace exact teacher without altering MCTS. S final scan, O actual path-local expansion/terminal observation; B same trace, T ordinary time-budget comparator; A adaptive block and C exact call match, V residual risk price. Preserve historical C3LI P2 and four NN7 hash identities.\"),",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/AUDIT146.json:586:        \"max_root_loss_difference\": 0.0,",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/AUDIT146.json:593:        \"max_root_loss_difference\": 0.0,",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/C07.md:1:All23 native configs, OX/LX exact paired records, common SGD48 and two seeds; 414 model paths, 579 retained exact/ordinary pairs. Actual U/G/W gradient receipt and finite guard. Frozen choices {'chess': 'B', 'chess960': 'B', 'go13_cn': 'B', 'go13_jp': 'B', 'go13_kr': 'B', 'go19_cn': 'B', 'go19_jp': 'B', 'go19_kr': 'B', 'go5_cn': 'B', 'go9_cn': 'B', 'go9_jp': 'B', 'go9_kr': 'B', 'gomoku15_caro': 'B', 'gomoku15_free': 'B', 'gomoku15_omok': 'B', 'gomoku15_renju': 'B', 'gomoku15_std': 'B', 'gomoku7': 'B', 'gomoku9': 'B', 'gravity_connect4': 'B', 'hex5': 'B', 'rapfi15': 'B', 'tictactoe': 'B'}. No test-based choice.",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/gradient_audit146.py:74:  replay[l]=dict(steps=P[\"epochs\"],guard_disagreements=mismatch,max_root_loss_difference=maxloss,max_param_difference=err,scope=\"separate equivalent torch expression, float32 guard may flip at 1e-7 margin\")",
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin147_trust_region_learning_20261204/AUDIT147.json:1500:        \"max_root_loss_difference\": 0.0,"
+        ]
+      },
+      "priority": "primary_active_mutation",
+      "proposal_weight": 0.08339404547245592,
+      "reused_components": "145 E/X matched-state labels;146 protected auxiliary projection and root-only trial guard;147 norm/finite trial control",
+      "stage": "C04",
+      "title": "Paired same-state label-correction gradient"
     }
   },
   "context_decisions": {
@@ -341,6 +386,14 @@
       "performance_credit": false,
       "priority_score": 0.1,
       "sha256": "5347e1a9d755c7bbaff9d527fe5c9f47c9799342c4fa1cdd40aa3cfce7e8e87f"
+    },
+    "C04:implementation-contract": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/C04.md",
+      "candidate": "N151-14",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.35,
+      "sha256": "6f2e0f973302e7b4eace0affad338f3f7f99dd9893ae6d7d1bfbad4dcd7cdaa8"
     },
     "R01:scope": {
       "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R01.md",
@@ -423,7 +476,7 @@
       "sha256": "04178695d65471cac271719320aa3efe0c1b070aa2276beed83626a893ee5a73"
     }
   },
-  "latest_stage": "C03",
+  "latest_stage": "C04",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -654,6 +707,27 @@
         "N151-11": 0.07429525808752868,
         "N151-12": 0.07429525808752868,
         "N151-13": 0.07429525808752868
+      }
+    },
+    {
+      "candidate": "N151-14",
+      "evidence": "C04:implementation-contract",
+      "stage": "C04",
+      "weights": {
+        "JOC151": 0.07681751824149957,
+        "N151-02": 0.06810733673070667,
+        "N151-03": 0.0737678061755674,
+        "N151-04": 0.0737678061755674,
+        "N151-05": 0.0737678061755674,
+        "N151-06": 0.07086683032219784,
+        "N151-07": 0.07086683032219784,
+        "N151-08": 0.06810733673070667,
+        "N151-09": 0.06810733673070667,
+        "N151-10": 0.06810733673070667,
+        "N151-11": 0.06810733673070667,
+        "N151-12": 0.06810733673070667,
+        "N151-13": 0.06810733673070667,
+        "N151-14": 0.08339404547245592
       }
     }
   ]
