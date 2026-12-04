@@ -1,0 +1,146 @@
+{
+  "schema": "origin152_dag/v1",
+  "native_owner": "memory_native152",
+  "learning_owner": "learning152",
+  "external_owner": "external152",
+  "root_owner": [
+    "cost",
+    "evidence harness",
+    "aggregation",
+    "publication",
+    "restoration"
+  ],
+  "nodes": [
+    {
+      "id": "native_impl",
+      "requires": [],
+      "outputs": [
+        "memory152.rs",
+        "state152.rs",
+        "unexpanded constructor",
+        "from_bytes loader",
+        "CLI"
+      ],
+      "phase": "C05"
+    },
+    {
+      "id": "native_build_verify",
+      "requires": [
+        "native_impl"
+      ],
+      "outputs": [
+        "mcts_demo152",
+        "targeted Rust/Python receipts"
+      ],
+      "phase": "C06",
+      "cargo_jobs": 2
+    },
+    {
+      "id": "fresh_panel",
+      "requires": [
+        "native_build_verify"
+      ],
+      "outputs": [
+        "rule-only frozen disjoint root/opening panel"
+      ],
+      "phase": "C07"
+    },
+    {
+      "id": "teachers_fits",
+      "requires": [
+        "fresh_panel"
+      ],
+      "outputs": [
+        "2208 paired queries",
+        "92 fits",
+        "23 actual-update epoch fixtures"
+      ],
+      "phase": "C07"
+    },
+    {
+      "id": "native_games",
+      "requires": [
+        "teachers_fits"
+      ],
+      "outputs": [
+        "184 learned-weight games",
+        "92 same-weight memory games"
+      ],
+      "phase": "C07-C08",
+      "workers": 2
+    },
+    {
+      "id": "external_games",
+      "requires": [
+        "teachers_fits"
+      ],
+      "outputs": [
+        "68 compatible-engine games",
+        "8 specialist model games or explicit route blockers"
+      ],
+      "phase": "C07-C08",
+      "workers": 1
+    },
+    {
+      "id": "cost_panel",
+      "requires": [
+        "teachers_fits"
+      ],
+      "outputs": [
+        "all23 repeat/forward/epoch capacity-cost receipts"
+      ],
+      "phase": "C08",
+      "workers": 1
+    },
+    {
+      "id": "aggregate_and_weights",
+      "requires": [
+        "native_games",
+        "external_games",
+        "cost_panel"
+      ],
+      "outputs": [
+        "deduplicated context outcomes",
+        "once-only evidence updates"
+      ],
+      "phase": "C08"
+    },
+    {
+      "id": "independent_review",
+      "requires": [
+        "aggregate_and_weights"
+      ],
+      "outputs": [
+        "one rawC09review",
+        "bounded fixes/rechecks"
+      ],
+      "phase": "C09"
+    },
+    {
+      "id": "publish_restore",
+      "requires": [
+        "independent_review"
+      ],
+      "outputs": [
+        "final report",
+        "next executable direction",
+        "final bundle/CAS restoration"
+      ],
+      "phase": "C10"
+    }
+  ],
+  "resources": {
+    "device": "cosmosapjw Ryzen9 5900X",
+    "cuda": false,
+    "python": "3.12.13",
+    "torch": "2.11.0+cpu",
+    "cargo_target": "RUN/target",
+    "cargo_jobs": 2,
+    "max_concurrent_experiment_processes": 4,
+    "blas_torch_threads_each": 1,
+    "bounded_call_polling": "no blocking waits beyond60s",
+    "runtime_logs": "RUN; completed receipts immutable; .partial not credited",
+    "models": "actual .bin plus fit receipts and cryptographic hashes",
+    "old_runs": "read-only"
+  }
+}

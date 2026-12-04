@@ -1,0 +1,1399 @@
+{
+  "candidates": {
+    "N152-C01": {
+      "assumptions": "Action transport is checked for the current rules; inconsistent exact intervals are an error with preserved source receipts. Same visible board alone is insufficient for Go/chess/history encoders.",
+      "construction": "Define a concrete rehydration API returning one of EXACT_MEET, EVAL_HIT, STRUCTURE_REBUILD, BRANCH_PROPOSAL, or REJECT. Similarity retrieval may propose a branch but cannot transfer factual labels between unequal states.",
+      "equation": "exact merge: [L,U]⊓[L',U']=[max(L,L'),min(U,U')]; structure merge: E∪E'; branch fork: independent live empirical owner. Merge admitted only for equal rule/history semantics and explicit action transport.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "A generic merge routine can incorrectly combine board-equal/history-distinct nodes, or import exact rule facts as NN measurements.",
+      "falsifier": "Equal board with different legal repetition history must reject fact/NN merge; incompatible exact singleton values must fail with both receipts retained.",
+      "first_stage": "C01",
+      "id": "N152-C01",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "One explicit typed restore operation controls merging and branching from a retired cut.",
+      "novelty_regex": "(dormant|rehydrat).*(EXACT_MEET|STRUCTURE_REBUILD|merge|fork)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(dormant|rehydrat).*(EXACT_MEET|STRUCTURE_REBUILD|merge|fork)",
+        "sample_hits": []
+      },
+      "priority": "REQUIRED_API",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "127 typed strict keys",
+        "130 interval meet",
+        "132 rule-symmetry transport",
+        "151 typed action mapping"
+      ],
+      "stage": "C01",
+      "title": "Typed merge/fork restoration protocol"
+    },
+    "N152-C02": {
+      "assumptions": "The serial caller owns attach boundaries; root/parent identity and action legality are checked. In monotone placement games an unreachable old branch does not become reachable later along the same played line.",
+      "construction": "Implement a finite lifecycle where a previously materialized low-priority edge is detached, its owned cut survives, and a later controller decision reattaches it to the current compatible parent for fresh MCTS work. Keep exact dominance, impossible reachability and TT alias elimination as distinct reasons.",
+      "equation": "retire(n,heuristic)→D; changed-premise→wake(n); attach(parent,action,C_n)→fresh live edge; N_fresh=0, prior=current evaluator or identity-valid cached output; event retired_id→reattached_id.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Returning a cached scalar or reselecting an arm that never left the live tree does not demonstrate retired-node reactivation.",
+      "falsifier": "Construct A initially ahead of B, soft-retire B, reveal a negative fact about A, and require B's original retained cut to reappear and receive genuinely new visits. Label-only or cache-only success is insufficient.",
+      "first_stage": "C02",
+      "id": "N152-C02",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Actual detach→owned retention→context wake→fresh edge and continuation path, beyond existing proposal-only resurrection.",
+      "novelty_regex": "(dormant|retir).*(reattach|reinsert|restore.edge)|reattach.*(node|branch)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(dormant|retir).*(reattach|reinsert|restore.edge)|reattach.*(node|branch)",
+        "sample_hits": []
+      },
+      "priority": "ACTIVE_2",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "reservoir eligibility/cooldown",
+        "128 cold structure reuse",
+        "133 reachability test",
+        "Foundry A11 hibernation proposal"
+      ],
+      "stage": "C02",
+      "title": "Real same-root reattachment after soft pruning"
+    },
+    "N152-C03": {
+      "assumptions": "Collision-safe equality confirmation follows content hash where required. RSS includes allocator high-water and arena retention, not only logical payload bytes.",
+      "construction": "Deduplicate immutable expansion/topology payloads by content hash while keeping rule identity, full transcript, evaluator epoch and empirical ownership separate. Eviction frees a blob only when its last owner leaves both tiers.",
+      "equation": "M=Σ_(b∈unique_payload_blobs)bytes(b)+Σ_(r∈records)bytes(header_r)+index_bytes; refcount(b)=number of live/dormant owners. Only structurally identical blobs deduplicate; evaluator/history headers remain separate.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Two tiers can claim a capacity bound while duplicate payload owners double actual memory, or dedup accidentally shares empirical moments across histories.",
+      "falsifier": "Two records share one payload; removing the first must preserve the second, removing the last releases ownership, and memory telemetry must not report two payload copies.",
+      "first_stage": "C03",
+      "id": "N152-C03",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Apply typed immutable payload sharing across live/short/long ownership and report actual unique bytes.",
+      "novelty_regex": "(dormant|retir).*(refcount|blob|content.address)|payload.*(two.tier|shared.owner)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(dormant|retir).*(refcount|blob|content.address)|payload.*(two.tier|shared.owner)",
+        "sample_hits": []
+      },
+      "priority": "MEMORY_ACCOUNTING_EXTENSION",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "127 byte versus semantic identity",
+        "133 shared DAG",
+        "151 source CAS backup design as storage technique"
+      ],
+      "stage": "C03",
+      "title": "Shared payload bytes without identity collapse"
+    },
+    "N152-C04": {
+      "assumptions": "Same trained tensors for comparator arms; full model buffers/encoder/device convention in identity; fitting runs and learned strength claims remain distinct.",
+      "construction": "Exercise the stale-memory contract through a real small-network training update and subsequent play, not only a fabricated version string. Compare drop, frozen-epoch valid cache, and revalidated structural restoration under the same trained checkpoint.",
+      "equation": "restore_E2(C_E1): exact-rule/structure retained; evaluator_hit=0 if E1≠E2; pay forward_E2; initialize new p,v and zero live empirical counters.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "A unit test that changes only epoch labels can miss training-mode buffers, normalization changes or tensor mutation; learning and memory effects otherwise confound.",
+      "falsifier": "After training changes outputs, any stale evaluator hit, altered exact-rule certificate, or duplicated visit receipt violates the contract.",
+      "first_stage": "C04",
+      "id": "N152-C04",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Carry an owned retired cut through a measured real weight update and then current-evaluator play.",
+      "novelty_regex": "(dormant|rehydrat|retir).*(training|train.update|checkpoint.change)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(dormant|rehydrat|retir).*(training|train.update|checkpoint.change)",
+        "sample_hits": []
+      },
+      "priority": "ACTIVE_3",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "126 model-state hash and version guards",
+        "151 actual native small-NN and NN7 training harnesses",
+        "N152-R07 selective revalidation"
+      ],
+      "stage": "C04",
+      "title": "Rehydrate across an actual NN update"
+    },
+    "N152-R01": {
+      "equation": "C=(K,eta,T,P,r,t); rehydrate(C) has fresh N=W=0",
+      "first_stage": "R01",
+      "id": "N152-R01",
+      "log_priority": 0.0,
+      "name": "typed dormant-cut ownership",
+      "novelty": "project application pending R02 archive check",
+      "proposal_weight": 0.07142857142857144
+    },
+    "N152-R02": {
+      "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
+      "first_stage": "R02",
+      "id": "N152-R02",
+      "log_priority": 0.0,
+      "name": "cost-valued short/long partition",
+      "novelty": "new project application of ARC-style replacement; source/history scoped",
+      "proposal_weight": 0.07142857142857144
+    },
+    "N152-R03": {
+      "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
+      "construction": "Index dormant cut headers by the exact ancestor/constraint dependencies that justified retiring them. An incumbent change, new proof fact, or current-root generation change queues only affected cuts, then checks whether the premise still holds.",
+      "equation": "Q_wake←Q_wake∪{n∈D:dep(n)∩changed_keys≠∅}; eligible(n)=compatible(n)·[generation_n≠generation_now]·[U_n≥L_incumbent].",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "A fixed cooldown cannot detect that a previously inferior branch becomes competitive; scanning the whole memory at every visit is costly.",
+      "falsifier": "Change a dependency without changing its interval, or change incumbent through another parent; failure to reconsider the affected dormant cut shows an incomplete index.",
+      "first_stage": "R03",
+      "id": "N152-R03",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Connect live graph changes to a queue of previously retired owned cuts, not just invalidate an active proof-cost cache.",
+      "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "priority": "INTEGRATE_WITH_ACTIVE_2",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "133 reverse-cone propagation",
+        "134 dependency invalidation including topology changes",
+        "136 epoch memo",
+        "reservoir cooldown eligibility"
+      ],
+      "stage": "R03",
+      "title": "Dependency-triggered wakeups"
+    },
+    "N152-R04": {
+      "assumptions": "Facts share rule/utility scope and are jointly consistent. Packet size is bounded (start with two); min/sum obligation counts are not unique execution cost.",
+      "construction": "Keep a small two-record dependency packet when separate records each look useless but jointly close the remaining root alternatives. Retrieval evaluates the joint proof effect and imports the coherent union once.",
+      "equation": "G(S)=R(B)-R(B∩facts(S)); select packet P by G(P)-λ_cpu C(P)-λ_mem bytes(P). Three actions [-1,0]: G({a=-1})=G({b=-1})=0 but G({a=-1,b=-1})=1.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Independent per-node utility eviction can discard complementary disproofs; summing individual expected gains misses an AND obligation.",
+      "falsifier": "If one certificate actually suffices, or duplicate aliases are counted twice as two facts, measured packet gain must collapse to the single valid fact.",
+      "first_stage": "R04",
+      "id": "N152-R04",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Preserve and retrieve a complementary packet after retirement. Two-step value and the interval example are already established within this project.",
+      "novelty_regex": "dormant.*(bundle|packet|complement)|retir.*(bundle|packet)|memory.*complementary",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "priority": "BOUNDED_RESEARCH_EXTENSION",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "132 conditional two-query law and nonmyopic fixture",
+        "130 robust interval regret",
+        "133 shared proof DAG",
+        "137 individual/group deletion experiments"
+      ],
+      "stage": "R04",
+      "title": "Complementary dormant proof packets"
+    },
+    "N152-R05": {
+      "assumptions": "Receipt union illustrates semantics; storing every receipt in a production hot path is not required or proposed here. The implemented serial owner may use disjoint range/generation proofs, but must enforce the same conservation law.",
+      "construction": "Give completed simulations stable receipt ownership separately from structural node and proof identities. Default cold restoration imports no receipts; a future explicit same-search continuation may transfer existing receipts, never clone or resample them.",
+      "equation": "N_e=|I_e|, W_e=Σ_(r∈I_e)G_r; merge(I,J)=I∪J, so merge(I,I)=I. Exact certificates and evaluator cache hits have I=∅.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Resurrecting the same branch via two TT parents can otherwise double N/W and create false certainty.",
+      "falsifier": "Restore the same record twice through different parents; completed simulation count and empirical moments must not increase on the second restore.",
+      "first_stage": "R05",
+      "id": "N152-R05",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Apply idempotent ownership specifically to dormant-node detach/restore/merge operations.",
+      "novelty_regex": "receipt.*(dormant|reactiv|rehydrat)|retir.*(receipt|idempot)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "priority": "REQUIRED_CONTRACT",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "129 logical terminal replay with identical moment arithmetic",
+        "130 proof/empirical separation",
+        "151 three-identity target schema and duplicate evidence credit"
+      ],
+      "stage": "R05",
+      "title": "Idempotent empirical receipt ownership"
+    },
+    "N152-R06": {
+      "assumptions": "Forks start from identical typed state, evaluator and resource ledger. These are paired algorithm interventions, not independent games or an estimate of universal strength.",
+      "construction": "At a fixed visited information state, fork retain/drop with common future randomness and a declared acquisition switch. Preserve both direct reuse and full-policy total effects rather than attributing all later savings to one memory hit.",
+      "equation": "ΔJ_direct=J(drop;π_fixed,no_new_acquisition)-J(retain;π_fixed,no_new_acquisition); ΔJ_total allows adaptive continuation. C_life=C_acquire+C_export+C_store+C_lookup+C_restore+C_remaining.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "A saved NN call after retention can be confounded by fresh proof purchases or by an already-known ordinary fact; acquisition cost can erase the apparent gain.",
+      "falsifier": "A case with identical retained and dropped live continuations but an added serialization charge must not receive positive memory efficacy credit.",
+      "first_stage": "R06",
+      "id": "N152-R06",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Intervene on retired cut ownership and reattachment itself, alongside inherited proof-memory controls.",
+      "novelty_regex": "(dormant|retir|rehydrat).*counterfactual|counterfactual.*(dormant|retir)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(dormant|retir|rehydrat).*counterfactual|counterfactual.*(dormant|retir)",
+        "sample_hits": []
+      },
+      "priority": "REQUIRED_FALSIFICATION",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "137 memory deletions and total-effect caveat",
+        "138 no-new-purchase direct memory intervention",
+        "151 opening-component dedup"
+      ],
+      "stage": "R06",
+      "title": "Retirement opportunity counterfactuals"
+    },
+    "N152-R07": {
+      "assumptions": "Rule exactness survives only unchanged rule/utility conventions. Recompute action aliases against current legal mapping. No bound on true value follows from a small neural drift diagnostic.",
+      "construction": "A stale record remains useful as a reconstruction recipe and optional learning example, but current search obtains fresh neural outputs before activation. Revalidation is charged as a real evaluator call.",
+      "equation": "if E_old≠E_now: preserve rule-valid exact facts and legal structure; invalidate (p_old,v_old,N_old,W_old); (p_new,v_new)=f_E_now(x_full). d=TV(p_old,p_new)+|v_old-v_new|/2 is diagnostic only.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Old priors/values silently reused after NN training contaminate action selection and saved-NN accounting.",
+      "falsifier": "Train or perturb the evaluator so two action priors swap. Restoration must request the current evaluator and must not count the old output as a current cache hit.",
+      "first_stage": "R07",
+      "id": "N152-R07",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Preserve a stale retired structural cut while selectively replacing its evaluator payload; earlier126 instead forbids model mutation.",
+      "novelty_regex": "dormant.*(epoch|stale|revalid)|rehydrat.*(epoch|model)|retir.*evaluator",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "dormant.*(epoch|stale|revalid)|rehydrat.*(epoch|model)|retir.*evaluator",
+        "sample_hits": []
+      },
+      "priority": "ACTIVE_3_THEORY_PREREQUISITE",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "126 frozen tensor-version verification",
+        "127 evaluator-state identity",
+        "151 native full-history input and model identity"
+      ],
+      "stage": "R07",
+      "title": "Evaluator-epoch selective revalidation"
+    },
+    "N152-R08": {
+      "assumptions": "This is lossless proof-semantic compression for a stated claim. It does not preserve empirical search traces or prove optimal memory compression.",
+      "construction": "Store a compact proof dependency cut in long memory instead of all expired search nodes. Keep child-completeness and rule-version evidence for universal claims; an incomplete cut remains a lower/upper bound or reconstruction hint.",
+      "equation": "For an OR win retain one verified child witness; for an AND loss retain all legal-child witnesses. Choose cut K minimizing bytes(K) subject to Verify(K,rule_id,legal_set)=same certified interval.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Uniform subtree snapshots waste memory, whereas deleting a sibling from a universal-loss proof can make an invalid certificate.",
+      "falsifier": "Remove one unexpanded legal child from a purported forced-loss packet; verification must reject exactness rather than silently retain the loss value.",
+      "first_stage": "R08",
+      "id": "N152-R08",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Choose what remains in the retired record by its verified proof boundary, with a legal-set completeness witness.",
+      "novelty_regex": "(dormant|long.memory|retir).*cut.*compress|proof.*cut.*(storage|memory)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "(dormant|long.memory|retir).*cut.*compress|proof.*cut.*(storage|memory)",
+        "sample_hits": []
+      },
+      "priority": "RESERVE_COMPRESSION",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "119 frontier and120 AND/OR obligations",
+        "130 exact interval propagation",
+        "133 graph reuse",
+        "150 lean evidence export"
+      ],
+      "stage": "R08",
+      "title": "Proof-cut compression with explicit AND/OR obligations"
+    },
+    "N152-R09": {
+      "assumptions": "The example assumes a perfectly informative header and known distribution only to establish possibility. Actual learned header values must be calibrated on separate families; maximum net-value optimism is not a guarantee.",
+      "construction": "Read a bounded typed header before decompressing/reconstructing a large dormant subtree. The header may rule out rule/epoch incompatibility or insufficient decision relevance, so expensive wakeups occur only in promising cases.",
+      "equation": "V_inspect=E_z[max(0,V_wake|z)]-C_inspect; inspect iff V_inspect>0 and cost cap permits. Example: 0.2 probability of saving10, wake cost2, header cost0.1 gives direct-wake net0 and perfect-header net1.5.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Large-Go metadata scanning or decompression can cost more than a neural forward; a memory hit alone is not useful.",
+      "falsifier": "When every header is uninformative and costs0.1, inspection must be weakly worse than the optimal direct wake/skip action under the same fixed model.",
+      "first_stage": "R09",
+      "id": "N152-R09",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Use a cheap information action to decide whether to reconstruct a retired cut, with all metadata costs paid.",
+      "novelty_regex": "header.*(wake|dormant|rehydrat|value.of)|inspect.*dormant",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "header.*(wake|dormant|rehydrat|value.of)|inspect.*dormant",
+        "sample_hits": []
+      },
+      "priority": "COST_EXTENSION",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "132 conditional computation purchases",
+        "135 pre-query cost admission",
+        "150 lean ABI",
+        "151 whole-pipeline cost gate"
+      ],
+      "stage": "R09",
+      "title": "Header-first retrieval as an information purchase"
+    },
+    "N152-R10": {
+      "assumptions": "Finite controlled process with an explicitly stated model and byte-time price. Changing tree/kernel has no automatic equilibrium distribution or KL Lyapunov theorem. This is a conditional construction, not a solved global MCTS control law.",
+      "construction": "Treat memory retention as an option to use a computation later. Freeze a small finite decision horizon and include the future root/opponent branch in the augmented state; retain only admissible structural/fact payloads.",
+      "equation": "V_t(x,D)=max_(u∈{keep,drop,retrieve,branch,stop}){r_t(x,u)-λᵀc_t(x,u)+E[V_(t+1)(X',D')|x,u]}; keep n only if its marginal continuation value exceeds its byte-time and upkeep cost.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Greedy immediate gain discards a currently irrelevant node which becomes decisive after the next opponent move; indefinite storage treats RAM as free.",
+      "falsifier": "When return probability is0 and storage cost is positive, the model must drop; with free storage and deterministic future reuse it must weakly prefer retention.",
+      "first_stage": "R10",
+      "id": "N152-R10",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Apply the existing horizon-control machinery to owned retired-memory actions rather than extra live proof queries.",
+      "novelty_regex": "retention.*(Bellman|option.value)|dormant.*(finite.horizon|byte.time)",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "novelty_search": {
+        "corpus_commit": "58a044e2588a81ae21e9c52a808b80a93ad117ea",
+        "exit_code": 1,
+        "interpretation": "Bounded text search plus explicit inspected prior-mechanism comparison; no universal novelty or exhaustive historical implementation absence claim.",
+        "match_count": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "src",
+          "quartz",
+          "docs/research",
+          "scripts/research",
+          "prototype"
+        ],
+        "regex": "retention.*(Bellman|option.value)|dormant.*(finite.horizon|byte.time)",
+        "sample_hits": []
+      },
+      "priority": "DERIVED_MODEL_RESERVE",
+      "proposal_weight": 0.07142857142857144,
+      "reused": [
+        "145 finite-horizon Bellman construction",
+        "137 amortized lifetime accounting",
+        "qualified151 augmented nonequilibrium process"
+      ],
+      "stage": "R10",
+      "title": "Finite-horizon retention option value"
+    }
+  },
+  "contracts": {
+    "all_prior_candidates_retained": true,
+    "cost": "CPU/wall/physical evaluators/memory operations retained separately",
+    "identity": "history/state/evaluator/schema/version distinct; stale empirical statistics never exact evidence",
+    "new_strength_credit_once_per_semantic_context": true,
+    "stage_admission_is_performance": false
+  },
+  "evidence_ledger": {
+    "C01:bb09d29489c02afada1caf82ff95d07b301c09c8fc7bf7b8436703572e19606f": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/RED152.json",
+      "candidate": "N152-C01",
+      "kind": "implementation_verified",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "bb09d29489c02afada1caf82ff95d07b301c09c8fc7bf7b8436703572e19606f"
+    },
+    "C02:c5ff569ff9233d2f375516067dad664c2dbb5d1617bc02dc41728b5948b75be2": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/C02_MAP152.json",
+      "candidate": "N152-C02",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "c5ff569ff9233d2f375516067dad664c2dbb5d1617bc02dc41728b5948b75be2"
+    },
+    "C03:bf41794d1149736b2c055ddeff203b494c1d59ce887d1c4c9571315ba0fcf539": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/C03.md",
+      "candidate": "N152-C03",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "bf41794d1149736b2c055ddeff203b494c1d59ce887d1c4c9571315ba0fcf539"
+    },
+    "C04:ea13af285e66b3ac757caffc9b10c3c64b5e7dc7dab4061b4c4f9e0e6b005d33": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/DAG152.json",
+      "candidate": "N152-C04",
+      "kind": "scope",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "ea13af285e66b3ac757caffc9b10c3c64b5e7dc7dab4061b4c4f9e0e6b005d33"
+    },
+    "R01:7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R01.md",
+      "candidate": "N152-R01",
+      "kind": "scope",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb"
+    },
+    "R02:2c14d0790a7d9404ca4867d287348435616b6fdc7b1dd09e9c6799539cc1785e": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R02.md",
+      "candidate": "N152-R02",
+      "kind": "literature",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "2c14d0790a7d9404ca4867d287348435616b6fdc7b1dd09e9c6799539cc1785e"
+    },
+    "R03:ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R03.md",
+      "candidate": "N152-R03",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63"
+    },
+    "R04:54dbc606a89470917d49c548090f73856f6c5c18a38312b4f47ef09d9f4f6f0c": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R04_FINITE.json",
+      "candidate": "N152-R04",
+      "kind": "numerically_checked",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "54dbc606a89470917d49c548090f73856f6c5c18a38312b4f47ef09d9f4f6f0c"
+    },
+    "R05:590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/THEORY152.md",
+      "candidate": "N152-R05",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe"
+    },
+    "R06:0ee3134318b2aa13880a464b74c7fa28a21a05202785f26a3db835966abdea2d": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/PROOF_AUDIT152.md",
+      "candidate": "N152-R06",
+      "kind": "review",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "0ee3134318b2aa13880a464b74c7fa28a21a05202785f26a3db835966abdea2d"
+    },
+    "R07:fbd93518e1fac776c1e627ae24d8b6a1af612d8494a6dc5fb452c07bd4b343cd": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/NUMERICAL152.json",
+      "candidate": "N152-R07",
+      "kind": "numerically_checked",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "fbd93518e1fac776c1e627ae24d8b6a1af612d8494a6dc5fb452c07bd4b343cd"
+    },
+    "R08:ec7d2b4b433f9f4402a326c8dbeb1f89d493e3ee2e485962c2ba0b68f8ca6478": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R08.md",
+      "candidate": "N152-R08",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "ec7d2b4b433f9f4402a326c8dbeb1f89d493e3ee2e485962c2ba0b68f8ca6478"
+    },
+    "R09:d9bac0e04cfcf2bb112aa3604c4e2c5d9b7df09604e4fef71200bd1fe5a80f83": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/EXECUTION_CONTRACT152.json",
+      "candidate": "N152-R09",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "d9bac0e04cfcf2bb112aa3604c4e2c5d9b7df09604e4fef71200bd1fe5a80f83"
+    },
+    "R10:2f4e6e2dd37721dcb2bcb30e2202068dd1da94c67d225d823c356f0daa3a7b88": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/THEORY_FREEZE152.json",
+      "candidate": "N152-R10",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "2f4e6e2dd37721dcb2bcb30e2202068dd1da94c67d225d823c356f0daa3a7b88"
+    }
+  },
+  "latest_stage": "C04",
+  "previous_results": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
+    "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
+  },
+  "prior151": {
+    "candidates": {
+      "JOC151": {
+        "first_stage": "R01",
+        "id": "JOC151",
+        "log_priority": 0.25,
+        "name": "Joint lineage orbit component split",
+        "novelty": "new combined application; history/group split ingredients reused",
+        "proposal_weight": 0.05482610941031155,
+        "status": "conjectural"
+      },
+      "N151-02": {
+        "first_stage": "R02",
+        "id": "N151-02",
+        "log_priority": 0.1,
+        "name": "Stabilizer-correct native policy pooling",
+        "proposal_weight": 0.0485821899215575,
+        "status": "literature-supported project application"
+      },
+      "N151-03": {
+        "first_stage": "R03",
+        "id": "N151-03",
+        "log_priority": 0.2,
+        "name": "History-fiber residual risk",
+        "proposal_weight": 0.05263991425697671,
+        "status": "derived with explicit assumptions"
+      },
+      "N151-04": {
+        "first_stage": "R04",
+        "id": "N151-04",
+        "log_priority": 0.2,
+        "name": "Covariance-constrained teacher pooling",
+        "proposal_weight": 0.05263991425697671,
+        "status": "derived with explicit assumptions"
+      },
+      "N151-05": {
+        "first_stage": "R05",
+        "id": "N151-05",
+        "log_priority": 0.2,
+        "name": "Set-valued referee supervision",
+        "proposal_weight": 0.05263991425697671,
+        "status": "derived with explicit assumptions"
+      },
+      "N151-06": {
+        "construction": "Create negative representation pairs only when equal visible boards but distinct native histories have a demonstrated legal-action, feature, or terminal-return conflict. Prevent a compression head from collapsing these pairs.",
+        "equation": "L_conf=Σ_(h,h') max(0,m−||z(h)−z(h')||)² ×1[witness(h,h')].",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "R06",
+        "id": "N151-06",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Do not mark different histories negative without a task-relevant witness. A feature difference alone proves evaluator distinction, not different true game values.",
+        "log_priority": 0.15,
+        "new_delta": "Use existing semantic counterexamples as supervised representation constraints, rather than only audit fixtures.",
+        "novelty_regex": "contrastive.*history|history.*contrastive|history.*negative.pair|negative.pair.*history",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "contrastive.*history|history.*contrastive|history.*negative.pair|negative.pair.*history",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "reserve",
+        "proposal_weight": 0.050560341099423735,
+        "reused_components": "127 transposition-alias witness;126 exact NN input identity",
+        "stage": "R06",
+        "title": "Witnessed history-conflict contrastive learning"
+      },
+      "N151-07": {
+        "construction": "When an augmentation is only approximately distribution-preserving, bound its possible convex-risk penalty and admit it only if the observed gain can exceed that allowance.",
+        "equation": "R(P_G f) ≤ R(f)+L_max E_g TV(P,gP), for bounded convex loss and a correctly transformed target.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "R07",
+        "id": "N151-07",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Estimating high-dimensional TV from small data is not solved here. Use exact admitted symmetries or a justified upper bound; a small sample discrepancy is not that upper bound.",
+        "log_priority": 0.15,
+        "new_delta": "Use a quantified distribution defect to gate training augmentation; the general approximate-invariance idea is old.",
+        "novelty_regex": "symmetr.*defect|defect.*symmetr|approximate.invarian",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 0,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 2,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "symmetr.*defect|defect.*symmetr|approximate.invarian",
+          "result_sha256": "d617c0b107ec1710155bfa395535d177a0decff1be59c1eb57c303fd84e4cb61",
+          "sample_hits": [
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin132_metacognition_mutation_20261203/R02.md:2:Read 21 native Origin111–131 reports and sibling 109/110 when available, all inherited proposal blocks; retain source digests. FRG Quartz pp18–21 coherent (observation,debit) rows, conditional Bellman; pp13–16 typed rule symmetry; Foundations pp104–109 controlled quotients/occupancy defects; pp61–63 marginal drift. Hay et al UAI2012 https://proceedings.mlr.press/r10/hay12a.html metalevel computations; Sezener/Dayan UAI2020 https://proceedings.mlr.press/v124/sezener20a.html static/dynamic VOC (SciSpace abstract); PN-MCTS IEEE TG 2025 DOI 10.1109/TG.2024.3403750 (publisher abstract: selection, solver and readout); Xu et al SATzilla doi:10.1613/jair.2490 empirical hardness & censored runtimes (Exa); Bayes DistNet AAAI2021 https://ojs.aaai.org/index.php/AAAI/article/view/17473 (Parallel excerpt). Friston et al doi:10.1080/17588928.2015.1020053 epistemic/extrinsic distinction. No novelty assertion. Source coverage is abstracts/excerpts, not full theorem extraction.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin132_metacognition_mutation_20261203/theory132.py:3:(\"R02\",\"Reuse primary sources and archive\",\"Read 21 native Origin111–131 reports and sibling 109/110 when available, all inherited proposal blocks; retain source digests. FRG Quartz pp18–21 coherent (observation,debit) rows, conditional Bellman; pp13–16 typed rule symmetry; Foundations pp104–109 controlled quotients/occupancy defects; pp61–63 marginal drift. Hay et al UAI2012 https://proceedings.mlr.press/r10/hay12a.html metalevel computations; Sezener/Dayan UAI2020 https://proceedings.mlr.press/v124/sezener20a.html static/dynamic VOC (SciSpace abstract); PN-MCTS IEEE TG 2025 DOI 10.1109/TG.2024.3403750 (publisher abstract: selection, solver and readout); Xu et al SATzilla doi:10.1613/jair.2490 empirical hardness & censored runtimes (Exa); Bayes DistNet AAAI2021 https://ojs.aaai.org/index.php/AAAI/article/view/17473 (Parallel excerpt). Friston et al doi:10.1080/17588928.2015.1020053 epistemic/extrinsic distinction. No novelty assertion. Source coverage is abstracts/excerpts, not full theorem extraction.\"),"
+          ]
+        },
+        "priority": "reserve",
+        "proposal_weight": 0.050560341099423735,
+        "reused_components": "132 typed rule symmetry and occupancy-defect references;interim augmentation leakage",
+        "stage": "R07",
+        "title": "Measured symmetry-defect admission"
+      },
+      "N151-08": {
+        "construction": "Separate forced-loss states from missed winning opportunities using exact fit-only action values; sample label-correction examples by available improvement rather than raw game loss, while retaining natural-distribution evaluation.",
+        "equation": "o(h)=max_a Q*(h,a)−E_{a∼p_B}Q*(h,a); train weight∝bounded(o), report conversion by V*(h).",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "R08",
+        "id": "N151-08",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "No oracle at runtime, no zero weight for all forced-loss positions if imperfect-opponent play matters, and no improvement claim from selected easy states.",
+        "log_priority": 0.1,
+        "new_delta": "Curriculum and diagnostics conditioned on attainable opening opportunity; regret itself is already old.",
+        "novelty_regex": "opportunity.*regret|regret.*opportunity|opportunity.*curriculum|headroom.*curriculum",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 0,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 4,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "opportunity.*regret|regret.*opportunity|opportunity.*curriculum|headroom.*curriculum",
+          "result_sha256": "a16be846cee948ec6b2ca7db8aecd55aa34c5c85d79992dbc6b21da789aa03be",
+          "sample_hits": [
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin134_incremental_metacontrol_20261203/R06.md:1:Shared transposition with two parents: one paid query may affect both, but min/sum counts path obligations, not unique work. Refine exact through all parents, invalidate topology even if no value tightened. Empty index/miss/exact, tie order, alias direct-vs-derived, conflicting exact values are critical. For robust regret R=min_i max(0,max_{j≠i}U_j−L_i), any nested interval refinement cannot increase each bound or its min. Bayesian posterior value of computation is different: E[max E(theta|Y)]−max E(theta) >=0 by Jensen, tower property. Cached repeated deterministic observations have zero marginal epistemic value conditional on full knowledge. Budget savings create opportunity for later decisions, not guaranteed quality. Wolfram checked monotonic two-arm bound inequality; not a proof of efficiency.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin134_incremental_metacontrol_20261203/theory134.py:83: (\"R06\",\"Check adversarial assumptions and decision theory\", \"\"\"Shared transposition with two parents: one paid query may affect both, but min/sum counts path obligations, not unique work. Refine exact through all parents, invalidate topology even if no value tightened. Empty index/miss/exact, tie order, alias direct-vs-derived, conflicting exact values are critical. For robust regret R=min_i max(0,max_{j≠i}U_j−L_i), any nested interval refinement cannot increase each bound or its min. Bayesian posterior value of computation is different: E[max E(theta|Y)]−max E(theta) >=0 by Jensen, tower property. Cached repeated deterministic observations have zero marginal epistemic value conditional on full knowledge. Budget savings create opportunity for later decisions, not guaranteed quality. Wolfram checked monotonic two-arm bound inequality; not a proof of efficiency.\"\"\"),",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin137_memory_metacontrol_20261203/R05.md:1:For root intervals B_i, if L_i>=max_{j!=i}U_j then i maximizes every compatible WDL vector, robust chosen regret0. For hypothetical leaf v, propagate meet with known bounds in descending rank; if compatible and witness exists then actual exact v implies certificate. Converse false: other discoveries can certify without that leaf. Gate goal_cert is conditional opportunity, not success probability or upper bound on all future benefit. For two moves, Delta N=(N0^skip-N0^buy)+(N1^skip-N1^buy); proof debit sum separately. Under priced objective with benefit b if successful and cost c if failure, p*b-(1-p)*c>0 iff p>c/(b+c). Wolfram simplification checked. More info can change adaptive finite policy costs in either direction.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin137_memory_metacontrol_20261203/theory137.py:62: (\"R05\",\"Derive witness sufficiency and lifetime break-even\",\"For root intervals B_i, if L_i>=max_{j!=i}U_j then i maximizes every compatible WDL vector, robust chosen regret0. For hypothetical leaf v, propagate meet with known bounds in descending rank; if compatible and witness exists then actual exact v implies certificate. Converse false: other discoveries can certify without that leaf. Gate goal_cert is conditional opportunity, not success probability or upper bound on all future benefit. For two moves, Delta N=(N0^skip-N0^buy)+(N1^skip-N1^buy); proof debit sum separately. Under priced objective with benefit b if successful and cost c if failure, p*b-(1-p)*c>0 iff p>c/(b+c). Wolfram simplification checked. More info can change adaptive finite policy costs in either direction.\"),"
+          ]
+        },
+        "priority": "reserve",
+        "proposal_weight": 0.0485821899215575,
+        "reused_components": "149 exact prior regret;150 direct decision fit;OpenSpiel opening opportunity analysis",
+        "stage": "R08",
+        "title": "Opportunity-adjusted error curriculum"
+      },
+      "N151-09": {
+        "construction": "Add a metacontroller option that buys an additional rule/referee computation for a disputed training example only when expected reduction of decision-relevant ambiguity exceeds its total cost.",
+        "equation": "VOC_adjud=E[R_I(before)−R_I(after)]−λ C_adjud; compare with discard/keep-interval options.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "R09",
+        "id": "N151-09",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "More referee agreement is not truth without independence and rule authority. External engine startup and scoring calls count.",
+        "log_priority": 0.1,
+        "new_delta": "Treat adjudication as a paid computation distinct from MCTS simulation and proof acquisition.",
+        "novelty_regex": "adjudicat.*acquis|referee.*query.*cost|query.*referee",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "adjudicat.*acquis|referee.*query.*cost|query.*referee",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "reserve",
+        "proposal_weight": 0.0485821899215575,
+        "reused_components": "121 empirical proof success/cost;150 proof-vs-ordinary purchases;external Go disagreement",
+        "stage": "R09",
+        "title": "Priced terminal-adjudication computation"
+      },
+      "N151-10": {
+        "construction": "Fit one canonical policy distribution to several transported teacher policies using an explicit joint KL projection, with legal support and referee-safe mass-transfer constraints; report KL as information displacement.",
+        "equation": "q*=argmin_q Σ_g w_g KL(q||T_g⁻¹p_g), subject q∈Δ_legal and lower_safe_gain(q)≥0.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "R10",
+        "id": "N151-10",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Support intersections can be empty. With positive support and no constraints, q∝exp(Σ_g w_g log p_g). KL is in nats, not measured joules.",
+        "log_priority": 0.1,
+        "new_delta": "A joint constrained consensus across an orbit, rather than the existing per-root exponential tilt.",
+        "novelty_regex": "orbit.*KL|KL.*orbit|geometric.*pool|logarithmic.*pool",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 0,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 1,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "orbit.*KL|KL.*orbit|geometric.*pool|logarithmic.*pool",
+          "result_sha256": "b8212259fe46b1ea641fdba57ba263e579ba463e7d30803281e919337b5b46c6",
+          "sample_hits": [
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin133_graph_obligation_20261203/C09.md:2:Actual saved receipt replay independently recomputed graph bounds, obligations, warm/cold proof kernels, cache kinds, root empirical statistics and proof memory state; 224 games,2016 direct moves,18798 physical NN rows,17720 visits,38230 path checks,45136 bound checks,3246 extra physical proof queries (includes inherited G lane),4020 new-mode logical queries,2125 pruned certificate removals. 12 shadow games88 moves and864 timing/repeat receipts audited; prior M receipts semantically matched on54 roots. Focused Rust regression 24 pass,4 Python harness tests pass, theory exact rerun byte-identical; 19 input hashes match original parent bytes; release binary SHA preserved. Native opt-in modes only, immutable local T5 tags separate from interval proof; cache miss None only from actual local tag, exact from direct/derived fact; independent replay checks. Important limits: root action interval headroom is not calibrated probability; proof min/sum over DAG not unique workload; speculative cone only used as ranking, not evidence; leaf depth differs from root probe; cache classifier calls count but classification and planning still cost. Pruning removes whole unreachable orbit classes; alias map storage allocation and capacity feedback untested. V3 deterministic cohort/family identity excludes CPU noise, prevents duplicate/secondary credit, normalizes debit by fixed cap16, not calibrated CPU price; prior v2 immutable evidence. Updated repair generator demotes L when shadow join"
+          ]
+        },
+        "priority": "reserve",
+        "proposal_weight": 0.0485821899215575,
+        "reused_components": "150 independent Gibbs tilt;139 safe mass transfer;132 orbit transport",
+        "stage": "R10",
+        "title": "Joint orbit-consistent KL teacher projection"
+      },
+      "N151-11": {
+        "construction": "Attach separate rule-state, evaluator-input, and teacher-generation identities to every root and auxiliary label. Permit reuse/pooling only in the specific identity class required by the operation.",
+        "equation": "K=(K_rule,K_eval,K_teacher); reuse_rule iff K_rule equal, reuse_NN iff K_eval and model equal, pool_target iff K_teacher-compatible.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C01",
+        "id": "N151-11",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Hashes are identifiers plus exact byte/source checks, not semantic proofs. This is a new data contract application, not a new hashing algorithm.",
+        "log_priority": 0.1,
+        "new_delta": "Teacher-generation policy/budget/seed/adjudication identity is explicit, preventing a correct state replay from silently changing the supervised estimand.",
+        "novelty_regex": "teacher.*identity.*schema|schema.*teacher.*identity|teacher.*quotient",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "teacher.*identity.*schema|schema.*teacher.*identity|teacher.*quotient",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "primary",
+        "proposal_weight": 0.0485821899215575,
+        "reused_components": "127 rule/evaluator typed identity;144 actual native expansion records;150 LE receipts",
+        "stage": "C01",
+        "title": "Three-identity target schema"
+      },
+      "N151-12": {
+        "construction": "Evaluate a frozen network on valid transformed native histories, inverse-transport its policy, average, and distill the projected target into one small network. Compare to equal teacher-call raw repeats.",
+        "equation": "f_G(h)=|G|⁻¹Σ_g T_g⁻¹ f(g h); L_distill=CE(p_G,p_θ)+(v_G−v_θ)².",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C02",
+        "id": "N151-12",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Raw hashed features must not be spatially permuted as though they were planes. Eight evaluations cost eight calls; training improvement is unproved.",
+        "log_priority": 0.1,
+        "new_delta": "Projection of the actual evaluator over full native-history transforms, including action transport, followed by one-network amortization.",
+        "novelty_regex": "equivariant.*residual|residual.*equivariant|orbit.*distill|symmetr.*evaluator.*distill",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "equivariant.*residual|residual.*equivariant|orbit.*distill|symmetr.*evaluator.*distill",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "conditional",
+        "proposal_weight": 0.0485821899215575,
+        "reused_components": "legacy D4 augmentation;126 native-history evaluation;139 tiny-network distillation",
+        "stage": "C02",
+        "title": "Full-history projected evaluator distillation"
+      },
+      "N151-13": {
+        "construction": "Regularize transported predictions from full-history symmetry partners directly, keeping legal masks and signed value transformations explicit. This can act even when the dataset has no duplicate roots.",
+        "equation": "L_cons=E_(h,g)[JS(p_θ(h),T_g⁻¹p_θ(g h))+(v_θ(h)−χ_g v_θ(g h))²].",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C03",
+        "id": "N151-13",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Strong regularization can suppress useful evaluator asymmetries or amplify an incorrect transform. Identity-only groups give zero effect.",
+        "log_priority": 0.1,
+        "new_delta": "An explicit prediction-consistency objective on generated valid history pairs; distinct from counting duplicate training rows.",
+        "novelty_regex": "orbit.*consistency|equivarian.*penalty|consistency.*legal.*support",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "orbit.*consistency|equivarian.*penalty|consistency.*legal.*support",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "conditional",
+        "proposal_weight": 0.0485821899215575,
+        "reused_components": "legacy augmentation;132 rule symmetry;interim scarce exact duplicates",
+        "stage": "C03",
+        "title": "Legal-support orbit consistency penalty"
+      },
+      "N151-14": {
+        "construction": "Use the gradient difference between exact/safer auxiliary labels and empirical labels on the identical native input, then apply the old protected-root projection and an actual finite-step guard. This isolates label correction from adding more auxiliary states.",
+        "equation": "a_Δ=∇_θ[L_A(θ;y_exact)−L_A(θ;y_emp)]; for MSE a_Δ=2 E[(y_emp−y_exact)∇v_θ]; z=a_Δ−min(0,gᵀa_Δ)g/||g||².",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C04",
+        "id": "N151-14",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "The signed difference loss need not be bounded below. Use bounded value outputs, norm cap, fixed training-only labels, and finite guard; no positivity or game-strength theorem. If labels agree, a_Δ is exactly zero.",
+        "log_priority": 0.3500676406926407,
+        "new_delta": "The signed within-state correction gradient is the new application; projection, norm capping, and root guard are explicitly reused.",
+        "novelty_adjudication": "Origin146 R05 is exactly the reused root projection and finite trial guard; Origin145–150 E/X compare separate models with same-state labels. No explicit signed exact-minus-empirical auxiliary loss/gradient found in inspected code/text. Main parent independently confirmed475 actual auxiliary rows contain both fields; this empirical count is parent-reported, not re-counted by this agent.",
+        "novelty_regex": "difference.of.loss|loss.difference|exact.*minus.*empirical|empirical.*minus.*exact|residual.*teacher|teacher.*residual|contrastive.*loss|paired.*gradient",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 0,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 37,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "difference.of.loss|loss.difference|exact.*minus.*empirical|empirical.*minus.*exact|residual.*teacher|teacher.*residual|contrastive.*loss|paired.*gradient",
+          "result_sha256": "e5b9a7897311550d94e6686563ee4f7906a5a5904191afa600d01e2a2c058b5a",
+          "sample_hits": [
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin141_evaluator_metacontrol_20261203/plan141.py:3:p=dict(lanes=e[\"lanes\"],train_seeds=list(range(1411000,1411096)),calibration_seeds=list(range(1412000,1412024)),test_seeds=list(range(1413000,1413024)),arena_seeds=[1414000,1414001],native_arena_seeds=list(range(1415000,1415002)),rapfi_arena_seeds=list(range(1415000,1415012)),small_arena_seeds=[1416000,1416001],optimizer_seeds=[1417,1418],epochs=32,hidden=32,input=256,lr=.01,arms=[\"B\",\"A25\",\"A50\",\"A100\",\"W0\",\"W50\",\"D\",\"DP\",\"DV\"],eligible=[\"A25\",\"A50\",\"A100\",\"D\",\"DP\",\"DV\"],selector=\"both seeds >=1% proxy loss gain, else B; W0/W50 separate\",stop_slots=[12,32],stop_shares=[.35,.5,.65,.8],min_stops=4,stop_selection=\"For each lane and evaluator identity independently: each stopped root max two-batch paired degradation <=.1, mean paired degradation <=.02 across all roots, >=4 stops and positive saved evaluator calls; maximize saved calls, then conservative threshold. Freeze before new test. Reference is contender child B64, two fresh streams; finite proxy not minimax.\",allocation=\"A: 12..15 actual forced root iteration maximizing positive Beta(1,1) pseudo knowledge gradient, else PUCT, all remaining ordinary, same cap64.\",event=\"N: per-engine shallow alias registry <=depth2, sticky terminal observation, full materialization no PW; observe only actual expansions, compare E at128 with reversed repeated order\",scope=\"23 lanes, same old model B140 seed1407 separate calibration; all 23 native and small evaluator probes and paired games; 12 Rapfi native pairs. New 9-arm t",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/DRIFT143.json:12:    \"S143 final observation and O143 actual expansion/terminal path events without extra NN or changed empirical backup. Strict dominance transfer preserves ties, no arbitrary collapse. T wall-budget ordinary teacher separately measured, not exact CPU match. A adaptive m=1/2/4/8 actual forced iteration, exact call matched C. V prices residual pseudo-interval risk, unseen arms upper1; freeze calibration before acceptance and acceptance before test, no population safety claim.\",",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/PLAN143.json:152:  \"teacher\": \"B/S/O same native cap64 and exact empirical trace; S one final bounded scan, O online depth<=3 event facts no tree scan or index; T ordinary until O measured wall + audit wall, cap512, actual residual reported, not exact equal CPU\",",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/R01.md:1:Origin142 K won all23 equal-call learner selection. Test whether the extra evaluator work can be eliminated via same-trace exact teacher without altering MCTS. S final scan, O actual path-local expansion/terminal observation; B same trace, T ordinary time-budget comparator; A adaptive block and C exact call match, V residual risk price. Preserve historical C3LI P2 and four NN7 hash identities.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/plan143.py:2:p=dict(lanes=read(D/\"ENGINES143.json\")[\"lanes\"],train_seeds=list(range(1431000,1431064)),calibration_seeds=list(range(1432000,1432024)),acceptance_seeds=list(range(1432500,1432524)),test_seeds=list(range(1433000,1433024)),arena_seeds=[1434000,1434001],native_arena_seeds=[1435000,1435001],rapfi_arena_seeds=list(range(1435000,1435024)),optimizer_seeds=[1437,1438],epochs=32,hidden=32,input=256,lr=.01,arms=[\"B\",\"T\",\"S25\",\"O25\",\"OC\",\"OV\",\"O100\"],eligible=[\"S25\",\"O25\",\"OC\",\"OV\",\"O100\"],selector=\"both seeds >=1% reference loss gain vs B and nonnegative gain vs T; else B\",risk_slots=[12,32],risk_prices=[.005,.01,.02,.04],fit=\">=4 halts, positive actual predicted NN savings, max paired successor batch degradation <=.1, mean <=.02; max savings then lowest price\",acceptance=\"fresh24: >=4 actual halts, positive calls saved, zero max paired batch degradation >.1, mean <=.02; zero-event CP upper .117346 conditional iid, unconditional root-event risk only, threshold .15; not conditional among stopped. No refit.\",allocation=\"native choose (arm,m) from m=1/2/4/8 at12 maximizing conditional Beta KG/m, actual forced block, then ordinary64. C ordinary exact call match target A, cap512; unmatched excluded\",teacher=\"B/S/O same native cap64 and exact empirical trace; S one final bounded scan, O online depth<=3 event facts no tree scan or index; T ordinary until O measured wall + audit wall, cap512, actual residual reported, not exact equal CPU\",scope=\"23 native configs all; actual R",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/theory143.py:65: write(D/\"DRIFT143.json\",dict(base=BASE,anchors=anchors,prior={k:sha(prev/k) for k in (\"REPORT142.json\",\"NEXT142.md\",\"AUDIT142.json\",\"MATHHARNESS142.json\",\"HISTORICAL_P2_142.json\")},historical_p2=read(prev/\"HISTORICAL_P2_142.json\")[\"verdict\"],findings=[\"Historical C3LI P2 achieved X1; Origin142 gate rejected, A4 changes 413/552 decisions but proxy gain tiny, H half payload slower, K selected all23 at equal B+J calls. Preserve original P1 posterior regret per actual cost, P3 signatures emergent, P4 real clocks.\",\"S143 final observation and O143 actual expansion/terminal path events without extra NN or changed empirical backup. Strict dominance transfer preserves ties, no arbitrary collapse. T wall-budget ordinary teacher separately measured, not exact CPU match. A adaptive m=1/2/4/8 actual forced iteration, exact call matched C. V prices residual pseudo-interval risk, unseen arms upper1; freeze calibration before acceptance and acceptance before test, no population safety claim.\",\"O path-local memory avoids frontier index, may lose TT alias coverage; exact proof identity typed history, do not claim E/N/H parity or allocator measurements. Separate all23 native configs, actual Rapfi, external solvers and X1 fixtures. No native delegation. Original A1 runtime not changed nor new P2 trial in this bounded round.\"]))",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin143_single_trace_learning_20261203/theory143.py:67: (\"R01\",\"Lock current question and historical objective\",\"Origin142 K won all23 equal-call learner selection. Test whether the extra evaluator work can be eliminated via same-trace exact teacher without altering MCTS. S final scan, O actual path-local expansion/terminal observation; B same trace, T ordinary time-budget comparator; A adaptive block and C exact call match, V residual risk price. Preserve historical C3LI P2 and four NN7 hash identities.\"),",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/AUDIT146.json:586:        \"max_root_loss_difference\": 0.0,",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/AUDIT146.json:593:        \"max_root_loss_difference\": 0.0,",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/C07.md:1:All23 native configs, OX/LX exact paired records, common SGD48 and two seeds; 414 model paths, 579 retained exact/ordinary pairs. Actual U/G/W gradient receipt and finite guard. Frozen choices {'chess': 'B', 'chess960': 'B', 'go13_cn': 'B', 'go13_jp': 'B', 'go13_kr': 'B', 'go19_cn': 'B', 'go19_jp': 'B', 'go19_kr': 'B', 'go5_cn': 'B', 'go9_cn': 'B', 'go9_jp': 'B', 'go9_kr': 'B', 'gomoku15_caro': 'B', 'gomoku15_free': 'B', 'gomoku15_omok': 'B', 'gomoku15_renju': 'B', 'gomoku15_std': 'B', 'gomoku7': 'B', 'gomoku9': 'B', 'gravity_connect4': 'B', 'hex5': 'B', 'rapfi15': 'B', 'tictactoe': 'B'}. No test-based choice.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin146_selective_learning_20261204/gradient_audit146.py:74:  replay[l]=dict(steps=P[\"epochs\"],guard_disagreements=mismatch,max_root_loss_difference=maxloss,max_param_difference=err,scope=\"separate equivalent torch expression, float32 guard may flip at 1e-7 margin\")",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin147_trust_region_learning_20261204/AUDIT147.json:1500:        \"max_root_loss_difference\": 0.0,"
+          ]
+        },
+        "priority": "primary_active_mutation",
+        "proposal_weight": 0.0595438635586651,
+        "reused_components": "145 E/X matched-state labels;146 protected auxiliary projection and root-only trial guard;147 norm/finite trial control",
+        "stage": "C04",
+        "title": "Paired same-state label-correction gradient"
+      },
+      "N151-15": {
+        "construction": "Separate known-win, known-draw, known-loss, and unresolved referee-set examples; balance only identified classes, and use interval compatibility or no auxiliary value gradient for unresolved examples.",
+        "equation": "L=Σ_{c∈{W,D,L}}w_c E_c ℓ +w_? E_? dist(v_θ,[L,U])².",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C05",
+        "id": "N151-15",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "dist-to-interval loss has zero gradient inside a broad interval and cannot create information. Weights do not create absent classes; retain natural-distribution evaluation.",
+        "log_priority": 0.15,
+        "new_delta": "An explicit fourth ambiguity stratum prevents midpoint/zero targets from fabricating draws.",
+        "novelty_regex": "interval.*class.balanc|class.balanc.*interval|uncertain.*class.weight",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "interval.*class.balanc|class.balanc.*interval|uncertain.*class.weight",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "conditional",
+        "proposal_weight": 0.050560341099423735,
+        "reused_components": "146/148 balanced exact small-domain panels;146 absent-class warning;interim scoring disagreements",
+        "stage": "C05",
+        "title": "Ambiguity-stratified class balancing"
+      },
+      "N151-16": {
+        "construction": "Choose between a direct baseline path and the complete metacontroller pipeline, so setup/root-observation/history-advance/decision costs are charged even when the pipeline eventually declines intervention.",
+        "equation": "D_a=U_a−U_B−λ(C_a−C_B); choose a only if a valid LCB E[D_a|z]>0; baseline action has D_B=0.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C06",
+        "id": "N151-16",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "If observing z itself costs extra, a higher-level bypass decision must include that cost. Fitted conditional predictions are not certified lower bounds.",
+        "log_priority": 0.2,
+        "new_delta": "The action being priced is the entire pipeline including observation and no-buy overhead, not merely the final purchased proof/search branch.",
+        "novelty_regex": "whole.pipeline.*bypass|controller.*bypass.*overhead|observation.*overhead.*gate",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "whole.pipeline.*bypass|controller.*bypass.*overhead|observation.*overhead.*gate",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "primary",
+        "proposal_weight": 0.05263991425697671,
+        "reused_components": "150 conditional net proxy/route;interim physical search versus transport accounting;Shenhav EVC",
+        "stage": "C06",
+        "title": "Whole-pipeline controller bypass"
+      },
+      "N151-17": {
+        "construction": "Repair callback/direct evaluator parity by representing policy on typed legal actions, transporting through dense action aliases with a declared multiplicity correction, and testing pushforward equality.",
+        "equation": "p(a)=r(k(a))/m(k(a)) divided by Σ_b r(k(b))/m(k(b)), when the reference decoder uses this convention.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C07",
+        "id": "N151-17",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "This is a transport/implementation candidate, not a new search algorithm. Match the frozen reference decoder's actual convention; do not silently redefine policy.",
+        "log_priority": 0.0,
+        "new_delta": "A common typed probability-transport contract across evaluator interfaces; the multiplicity correction itself is existing mathematics/code.",
+        "novelty_adjudication": "Alias multiplicity normalization exists in the direct evaluator. New candidate is shared typed transport parity and its implementation across callback/direct interfaces, not invention of normalization.",
+        "novelty_regex": "alias.*multiplicity|multiplicity.*alias|alias.*mass",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 0,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 10,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "alias.*multiplicity|multiplicity.*alias|alias.*mass",
+          "result_sha256": "9f6d9fb224744ed00805c33aecc6b0a5a698b51bb8cc47fc7e34f4f285b1d483",
+          "sample_hits": [
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin117_proof_choice_20261202/R05.md:2:A feasible decision set C(z) includes STOP always, F only if actual focus exists, B only if unresolved visible arm exists. With exact masked oracle marginal values d_c(z), max_{c in C(z)} d_c>=0. Uniform estimate error eps on available actions implies regret<=2eps; masking unavailable aliases prevents credit to nonexistent information channel. If unavailable F maps to C, their true conditional utility is identical, different learned coefficients are estimation artefact. Define U_{c,o}=Y_{c,o}-(Nroot+Ntail_own)/128-Qproof/4096, average across two fixed opponents o per state. Same action alias identity: delta U=-delta root rows/128-delta proof queries/4096 plus tail term only if action differs. This estimates conditional utility under finite mixture of tail policies, not adversarial minimax or independent games. Root budget price is declared not fitted. FEP-inspired information risk/energetic price, IIT-inspired complementary exact/NN evidence; no literal Phi or biological free energy. Conditional minimax interval width decreases only with certified evidence; uncertainty reduction need not increase actual payoff against imperfect opponents. Gibbs entropy-regularized proposal selection with prior mass m and credit exponent: p_new proportional m exp(eta gain), tempering p proportional sqrt(m) reduces concentration, not a physical thermal system.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin117_proof_choice_20261202/theory117.py:25:A feasible decision set C(z) includes STOP always, F only if actual focus exists, B only if unresolved visible arm exists. With exact masked oracle marginal values d_c(z), max_{c in C(z)} d_c>=0. Uniform estimate error eps on available actions implies regret<=2eps; masking unavailable aliases prevents credit to nonexistent information channel. If unavailable F maps to C, their true conditional utility is identical, different learned coefficients are estimation artefact. Define U_{c,o}=Y_{c,o}-(Nroot+Ntail_own)/128-Qproof/4096, average across two fixed opponents o per state. Same action alias identity: delta U=-delta root rows/128-delta proof queries/4096 plus tail term only if action differs. This estimates conditional utility under finite mixture of tail policies, not adversarial minimax or independent games. Root budget price is declared not fitted. FEP-inspired information risk/energetic price, IIT-inspired complementary exact/NN evidence; no literal Phi or biological free energy. Conditional minimax interval width decreases only with certified evidence; uncertainty reduction need not increase actual payoff against imperfect opponents. Gibbs entropy-regularized proposal selection with prior mass m and credit exponent: p_new proportional m exp(eta gain), tempering p proportional sqrt(m) reduces concentration, not a physical thermal system.\"\"\",[D/\"math117.py\"])",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin132_metacognition_mutation_20261203/C09.md:2:21 targeted native tests pass; added actual native proof kernel and D4 alias lookup fixture over all 8 transforms of a reachable rule position; exact Rust regret vs direct enumeration for 9330 profiles. 3 harness tests verify no duplicate/conflicting evidence credit and neutral stage checkpoint idempotence. No true red-before-implementation for all changed behaviors; initial combined symmetry/plan test red on orbit then green. No full CI, GPU or threaded path. Scope safety: exact rule scalar cache only; source strict key retained and independent receipt replay reconstructs proof; no portable proof DAG file, no NN symmetry. Partial meet sound but no non-singleton informative proof observed. Proof132 model empirical matching uses limited features and supported families; cost price arbitrary fixed query utility, not measured CPU exchange rate. Same-context review only; native subagent absent. Model learns complete outcomes; target success Brier weaker than constant null. V2 harness separate performance and diagnostic evidence, candidate-family-regime identity, one primary contrast/candidate, typed stage snapshots with retrospective backfill of actual earlier stage records, no duplicated statistical credit. Proof relative-cost term saturates at nonzero-vs-zero baseline: preserve raw debit vectors and improve prospective credit scaling rather than retroactively retune. Generated six next mutation recipes from actual outcomes and masses; not executed in this cycle. Dri",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin136_causal_metacontrol_20261203/audit136.py:125: result=dict(audited={\"calibration\":c,\"holdout\":h,\"timing\":t,\"arena\":a},calibration=summarize(cal),holdout=summarize(hold),model=model,nonidentical_cases=ca+ha,epistemic_positive_joint={\"calibration\":cinfo,\"holdout\":hinfo},semantic_aliases=aliases,technical_ratios=ratios,arena={k:{x:z[x] for x in (\"games\",\"score\",\"totals\")} for k,z in arena.items()},weight_before=w[\"seq136_proposal\"][\"events\"][0][\"prior\"],weight_after=w[\"seq136_proposal\"][\"masses\"],credited=len(w[\"seq136_proposal\"][\"credited\"]),scope=\"controlled deterministic finite-policy effects; WDL continuation is not exact minimax; not A1 P2\")",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin137_memory_metacontrol_20261203/audit137.py:148: result=dict(fixture=f,calibration=summarize(ca),holdout=summarize(ho),model=model,audit={\"calibration\":c,\"holdout\":h,\"timing\":t,\"arena\":a},aliases=alias,weight_before=w[\"seq137_proposal\"][\"events\"][0][\"prior\"],weight_after=w[\"seq137_proposal\"][\"masses\"],credited=len(w[\"seq137_proposal\"][\"credited\"]),scope=\"paired fixed-history and exact ablation; WDL fixed finite policy not minimax; no A1 P2\")",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin138_heterogeneous_metacontrol_20261203/close138.py:59:Actual diagnostic T vs B arena {games}, complete pairs {out['arena_complete_pairs']} all score .5. Censored outcomes not scored, no arena strength credit. No universal NN benefit or A1 P2 result. MathHarness v8 {a['credited_events']} typed updates / {a['credited_blocks']} blocks, five group means per generic update, twelve X1 family blocks; R alias skipped, M vs reset incremental not double-counted. Before {a['weight_before']}; after {a['weight_after']}. Historical bank 16384 unchanged. Weights are proposal masses, not probabilities.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin144_interior_evidence_20261204/close144.py:68: \"MathHarness v14 9 updates / 43 blocks; no credit to historical fixtures, duplicate model aliases, censored/diagnostic playing strength, or flat reference risk. Stagewise mass snapshots, no invented evidence update on stages without new data. Historical bank retained. Only duplicate cumulative bundles of this cycle removed after content and ancestry checks; prior distinct evidence kept. Local Dropbox backup verified; cloud sync not verified.\""
+          ]
+        },
+        "priority": "engineering_candidate",
+        "proposal_weight": 0.04491060911079511,
+        "reused_components": "existing SmallNet direct alias handling;interim Chess dense callback mismatch",
+        "stage": "C07",
+        "title": "Policy pushforward equivalence across action aliases"
+      },
+      "N151-18": {
+        "construction": "Optimize a small controller or shared learner against a bounded adversarial mixture of game-family losses, while retaining a baseline path and separate per-family outcomes.",
+        "equation": "min_θ max_{w∈Δ, KL(w||w0)≤ρ} Σ_g w_g L_g(θ), with fixed training-only w0,ρ.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C08",
+        "id": "N151-18",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Worst-family robustness can trade away average quality. Tiny families make estimates unstable; no holdout-driven weights and no automatic cross-game parameter sharing.",
+        "log_priority": 0.0,
+        "new_delta": "An explicit robust family objective, not an aggregate macro score or post-hoc choice of winning games.",
+        "novelty_regex": "distributionally.robust|family.*worst.case|worst.case.*family",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "distributionally.robust|family.*worst.case|worst.case.*family",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "reserve",
+        "proposal_weight": 0.04491060911079511,
+        "reused_components": "138 game-family-balanced harness;149 leave-one-family-out gate;interim heterogeneous failures",
+        "stage": "C08",
+        "title": "Game-family robust learning allocation"
+      },
+      "N151-19": {
+        "construction": "Allocate fresh teacher repetitions among independent history/orbit components using estimated per-component variability and measured per-query cost, instead of uniform raw-row counts.",
+        "equation": "min Σ_i α_i² σ_i²/n_i subject Σ_i c_i n_i≤B gives n_i∝α_i σ_i/√c_i (continuous relaxation).",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C09",
+        "id": "N151-19",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "Requires an estimand and repeatable stochastic teacher; deterministic identical repeats have zero new information. Integer/minimum allocations and setup costs alter the simple solution.",
+        "log_priority": 0.0,
+        "new_delta": "Apply cost-adjusted Neyman allocation to teacher-component estimation, accounting for shared trajectories and actual covariance.",
+        "novelty_regex": "Neyman|variance.*allocation|allocation.*variance",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 1,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 0,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "Neyman|variance.*allocation|allocation.*variance",
+          "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_hits": []
+        },
+        "priority": "reserve",
+        "proposal_weight": 0.04491060911079511,
+        "reused_components": "121 measured proof cost;145 paired capture;150 resource-bounded purchases",
+        "stage": "C09",
+        "title": "Cost-aware variance allocation across teacher components"
+      },
+      "N151-20": {
+        "construction": "Update proposal masses using newly admitted independent semantic components and explicit evidence type; multiple transformed files or evaluator aliases of one component receive one strength credit.",
+        "equation": "log w'_j=log w_j+clip(η Δ_j,−b,b); Δ_j averages newly admitted component gains only.",
+        "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+        "first_stage": "C10",
+        "id": "N151-20",
+        "implementation_status": "proposed_not_implemented_by_this_agent",
+        "limitations": "No new comparable evidence means an explicit neutral stage update. Masses are exploration proposals, never calibrated probabilities of superiority.",
+        "log_priority": 0.1,
+        "new_delta": "Extend existing family dedup to the joint R01 history/orbit/lineage components and teacher-generation identity; old dedup and multiplicative updating are reused.",
+        "novelty_adjudication": "Family/regime semantic dedup and multiplicative proposal updates already exist in132/133 onward. New extension uses the joint151 component/teacher identity and does not earn duplicate historical strength credit.",
+        "novelty_regex": "semantic.*credit.*dedup|credit.*semantic.*dedup|orbit.*credit|credit.*orbit",
+        "novelty_search": {
+          "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+          "exit_code": 0,
+          "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+          "matching_line_count_cap2_per_file": 8,
+          "paths": [
+            "docs/research",
+            "scripts/research",
+            "src"
+          ],
+          "regex": "semantic.*credit.*dedup|credit.*semantic.*dedup|orbit.*credit|credit.*orbit",
+          "result_sha256": "59f93484c57e1be5442f11ed0be1447ff014b135edf640d5e5ad6f9f50d4c3be",
+          "sample_hits": [
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin131_proof_acquisition_20261203/C08.md:2:63 same-own-root/budget pairs at B16/32/64, six fresh timing families; every Q receipt equals Origin130 old binary semantically, 315/315 new arm receipts repeat exactly in reverse order. All five arms consume identical rows at each budget (148/233/277 per arm); no timing-panel memory hit. CPU ratios sensitive to order, no timing evidence credit. In arena all 12 color-swapped histories per contrast identical; M/Q 10 exact imports across 6 aligned turns account for all 34 saved rows. No cross-history imports. Selected-only dedup probe diagnostic: arena V/R/H each 44 jobs, 478/474/572 queries, one exact opposite-to-request outcome each, zero goal successes and zero immediate robust gain. Mean WDL endpoint proxy .3299/.3371/.3545; clearly not a probability of proof success within 16 queries. This comparison does not estimate actual latent WDL probability or counterfactual intervention utility. No CPU cost advantage for additional probes. No repeated trials credited as independent families.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin132_metacognition_mutation_20261203/C05.md:2:New proof132.rs finite coherent panel planner, D4 orbit map, linear regret, native modes D/S/G/T/F; proof130.rs exact memory aliases and partial interval meet, actual bounded native proof calls; server opt-in only. Observed native red failure on missing orbit; implemented and green on symmetry and complementary policy fixture; 4 native focused tests passed. Shadow binary built f5339538099082b0e510cc3e98a94327edb511f3c7baeeaf5c1e18f63011ee50. 28 training families completed with all shadow receipt assertions. Project-local scripts/research/quartz_mutation_harness.py implements typed family/regime dedup and separate arena vs diagnostic credit, mutation lineage; 2 tests pass (tests-after for harness). Training panel not yet used as deployed policy evidence. Initial table intentionally empty pending fit.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin132_metacognition_mutation_20261203/C09.md:2:21 targeted native tests pass; added actual native proof kernel and D4 alias lookup fixture over all 8 transforms of a reachable rule position; exact Rust regret vs direct enumeration for 9330 profiles. 3 harness tests verify no duplicate/conflicting evidence credit and neutral stage checkpoint idempotence. No true red-before-implementation for all changed behaviors; initial combined symmetry/plan test red on orbit then green. No full CI, GPU or threaded path. Scope safety: exact rule scalar cache only; source strict key retained and independent receipt replay reconstructs proof; no portable proof DAG file, no NN symmetry. Partial meet sound but no non-singleton informative proof observed. Proof132 model empirical matching uses limited features and supported families; cost price arbitrary fixed query utility, not measured CPU exchange rate. Same-context review only; native subagent absent. Model learns complete outcomes; target success Brier weaker than constant null. V2 harness separate performance and diagnostic evidence, candidate-family-regime identity, one primary contrast/candidate, typed stage snapshots with retrospective backfill of actual earlier stage records, no duplicated statistical credit. Proof relative-cost term saturates at nonzero-vs-zero baseline: preserve raw debit vectors and improve prospective credit scaling rather than retroactively retune. Generated six next mutation recipes from actual outcomes and masses; not executed in this cycle. Dri",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin133_graph_obligation_20261203/C04.md:1:Actual native regression RED before containment implementation, dedicated cargo target, existing venv, CPU serial. Training not repeated on weak evaluator. V3 typed arena credit normalizes proof per move by cap16 (not zero-vs-positive saturation), separate physical/CPU/graph work, deterministic semantic family dedup excluding timing noise, one primary contrast per candidate. Preserve v2 evidence and stage snapshots; no source/branch deletion outside own duplicate bundles.",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin133_graph_obligation_20261203/C09.md:2:Actual saved receipt replay independently recomputed graph bounds, obligations, warm/cold proof kernels, cache kinds, root empirical statistics and proof memory state; 224 games,2016 direct moves,18798 physical NN rows,17720 visits,38230 path checks,45136 bound checks,3246 extra physical proof queries (includes inherited G lane),4020 new-mode logical queries,2125 pruned certificate removals. 12 shadow games88 moves and864 timing/repeat receipts audited; prior M receipts semantically matched on54 roots. Focused Rust regression 24 pass,4 Python harness tests pass, theory exact rerun byte-identical; 19 input hashes match original parent bytes; release binary SHA preserved. Native opt-in modes only, immutable local T5 tags separate from interval proof; cache miss None only from actual local tag, exact from direct/derived fact; independent replay checks. Important limits: root action interval headroom is not calibrated probability; proof min/sum over DAG not unique workload; speculative cone only used as ranking, not evidence; leaf depth differs from root probe; cache classifier calls count but classification and planning still cost. Pruning removes whole unreachable orbit classes; alias map storage allocation and capacity feedback untested. V3 deterministic cohort/family identity excludes CPU noise, prevents duplicate/secondary credit, normalizes debit by fixed cap16, not calibrated CPU price; prior v2 immutable evidence. Updated repair generator demotes L when shadow join",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin133_graph_obligation_20261203/R05.md:1:For any h extended to h', B_h⊆B_h', W_h⊆W_h'. If neither a fact nor any orbit contains B_h,W_h it cannot contain any later masks; no future lookup possible. Removing whole orbit classes meeting this predicate is semantics-preserving when capacity never binds and no history reset changes root; if full, pruning admits more future exports, may change decisions but never soundness. For graph with rank increasing along edge, interval update I_s=I_s_old intersect [-max?]: explicitly L=max(-U_child), U=max(-L_child). If one leaf interval changes, every node outside reverse reachable ancestor cone has identical recurrence inputs, hence same interval by reverse-topological induction. Inside cone recompute in descending ply, sound nested intersection; result equals full closure. Width and robust regret nonincreasing. Exact leaf endpoint replacements are hypothetical headroom not predicted observations. For pure local classifier, known miss/cache exact identical to original gives identical bounded trace by induction; stronger derived singleton may change trace but encloses true value. In W use both, distinguish direct tag vs derived fact, account actual fresh calls. One graph node shared via two paths yields min/sum count2 vs distinct leaf1. Debits vector (NN rows, fresh proof queries, CPU ms, logical requests), cap-normalized signed proof credit (b-a)/16 distinguishes 1 and16 against zero, fixed cap not physical price. Gibbs proposal multiplier exp(clipped family utility/scale),",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin133_graph_obligation_20261203/coding_start133.py:8:st(4,\"Prepare focused red and bounded experiment execution\",\"\"\"Actual native regression RED before containment implementation, dedicated cargo target, existing venv, CPU serial. Training not repeated on weak evaluator. V3 typed arena credit normalizes proof per move by cap16 (not zero-vs-positive saturation), separate physical/CPU/graph work, deterministic semantic family dedup excluding timing noise, one primary contrast per candidate. Preserve v2 evidence and stage snapshots; no source/branch deletion outside own duplicate bundles.\"\"\",[D/\"coding_start133.py\"])",
+            "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin133_graph_obligation_20261203/theory133.py:13:st(5,\"Derive pruning, reverse cone and cache equivalence\",\"\"\"For any h extended to h', B_h⊆B_h', W_h⊆W_h'. If neither a fact nor any orbit contains B_h,W_h it cannot contain any later masks; no future lookup possible. Removing whole orbit classes meeting this predicate is semantics-preserving when capacity never binds and no history reset changes root; if full, pruning admits more future exports, may change decisions but never soundness. For graph with rank increasing along edge, interval update I_s=I_s_old intersect [-max?]: explicitly L=max(-U_child), U=max(-L_child). If one leaf interval changes, every node outside reverse reachable ancestor cone has identical recurrence inputs, hence same interval by reverse-topological induction. Inside cone recompute in descending ply, sound nested intersection; result equals full closure. Width and robust regret nonincreasing. Exact leaf endpoint replacements are hypothetical headroom not predicted observations. For pure local classifier, known miss/cache exact identical to original gives identical bounded trace by induction; stronger derived singleton may change trace but encloses true value. In W use both, distinguish direct tag vs derived fact, account actual fresh calls. One graph node shared via two paths yields min/sum count2 vs distinct leaf1. Debits vector (NN rows, fresh proof queries, CPU ms, logical requests), cap-normalized signed proof credit (b-a)/16 distinguishes 1 and16 against zero, fixed cap not physical"
+          ]
+        },
+        "priority": "primary",
+        "proposal_weight": 0.0485821899215575,
+        "reused_components": "132/133 semantic family/evidence dedup;all inherited MATHHARNESS proposal masses",
+        "stage": "C10",
+        "title": "Component-aware mutation evidence credit"
+      }
+    },
+    "context_decisions": {
+      "C3LI/NN7": "retain scoped search candidate, 60W4L over 8 shared opening clusters and 4 distinct tensor checkpoints; no universal transfer",
+      "C3LI/NN7_teacher": "learning benefit not established, 14W18L under common A1 search; recollect balanced informative supervision",
+      "Go/external": "GNU adjudication remains separate from native scoring; raw winner disagreements preserved",
+      "LC151/native": "retain repair candidate; no promotion over baseline; isolate root-guard-only ablation and lower correction cost",
+      "S5/native/Go": "downrank deployment; repair target/gradient imbalance, test fresh matched-search panel",
+      "S5R/native": "do not deploy as improvement; even optimistic censor completion stays below B on the full fixed panel",
+      "all/native": "match state/history/typed actions before causal comparison",
+      "balanced_sampler/NN7": "identity null: all train orbit multiplicities are one; no new strength credit",
+      "external/all": "four wins have zero opponent search moves; no general external-engine strength credit",
+      "meta23/native_smallMLP": "all 23 frozen routes baseline; high whole-pipeline cost in large Go; don't relax heldout gate"
+    },
+    "legacy": {
+      "bank": {
+        "ALL": 906,
+        "CORE": 849,
+        "DIAG_LCB": 675,
+        "ENTROPIC": 1415,
+        "FISH": 1705,
+        "GUARD_REUSE": 889,
+        "HURDLE": 1253,
+        "INFO_PAIR": 790,
+        "INTERACTION": 1804,
+        "MEAN": 1349,
+        "NET_LCB": 838,
+        "PAID_ALL": 1155,
+        "PREDCODING": 677,
+        "SEQ_CERT": 962,
+        "SHORT": 1117
+      },
+      "complete_history_preserved_by_reference": true,
+      "masses": {
+        "ALL": 1072.699452104978,
+        "CORE": 1004.2516256808656,
+        "DIAG_LCB": 799.0029414150303,
+        "ENTROPIC": 1674.3521838828167,
+        "FISH": 2017.9794326897122,
+        "GUARD_REUSE": 1052.6659500376536,
+        "HURDLE": 1482.4105562017546,
+        "INFO_PAIR": 934.8821804049694,
+        "INTERACTION": 2134.714973143048,
+        "MEAN": 1596.7108777644723,
+        "NET_LCB": 992.1959249730078,
+        "PAID_ALL": 1366.3723111019558,
+        "PREDCODING": 801.0524803549469,
+        "SEQ_CERT": 1138.535301487666,
+        "SHORT": 1322.3470909922517
+      },
+      "path": "docs/research/quartz_origin150_direct_decision_20261204/MATHHARNESS150.json",
+      "sha256": "896c7ed1fa3c43a2f6172f4cda916559614e1f9adbf3ad6b06a27cf63f9a513f"
+    },
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/MATHHARNESS151.json",
+    "sha256": "feb4cc18d463185620d16be9a0181132a3038f69d43bee5d6b22f7e5acbc4003"
+  },
+  "purpose": "bounded research proposal allocation; not a probability of strength superiority",
+  "schema": "quartz-mathharness152/v1",
+  "stage_history": [
+    {
+      "candidate": "N152-R01",
+      "evidence": "R01:7fb2ff67ab1827757665a580f9925aaffc64b64f0acab862b36fc320387001bb",
+      "stage": "R01",
+      "weights": {
+        "N152-R01": 1.0
+      }
+    },
+    {
+      "candidate": "N152-R02",
+      "evidence": "R02:2c14d0790a7d9404ca4867d287348435616b6fdc7b1dd09e9c6799539cc1785e",
+      "stage": "R02",
+      "weights": {
+        "N152-R01": 0.5,
+        "N152-R02": 0.5
+      }
+    },
+    {
+      "candidate": "N152-R03",
+      "evidence": "R03:ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63",
+      "stage": "R03",
+      "weights": {
+        "N152-R01": 0.3333333333333333,
+        "N152-R02": 0.3333333333333333,
+        "N152-R03": 0.3333333333333333
+      }
+    },
+    {
+      "candidate": "N152-R04",
+      "evidence": "R04:54dbc606a89470917d49c548090f73856f6c5c18a38312b4f47ef09d9f4f6f0c",
+      "stage": "R04",
+      "weights": {
+        "N152-R01": 0.25,
+        "N152-R02": 0.25,
+        "N152-R03": 0.25,
+        "N152-R04": 0.25
+      }
+    },
+    {
+      "candidate": "N152-R05",
+      "evidence": "R05:590c45f54ee4e3c9dcfda029b4b30098e69a83ec139f4b90a2f0a0a89911d6fe",
+      "stage": "R05",
+      "weights": {
+        "N152-R01": 0.2,
+        "N152-R02": 0.2,
+        "N152-R03": 0.2,
+        "N152-R04": 0.2,
+        "N152-R05": 0.2
+      }
+    },
+    {
+      "candidate": "N152-R06",
+      "evidence": "R06:0ee3134318b2aa13880a464b74c7fa28a21a05202785f26a3db835966abdea2d",
+      "stage": "R06",
+      "weights": {
+        "N152-R01": 0.16666666666666666,
+        "N152-R02": 0.16666666666666666,
+        "N152-R03": 0.16666666666666666,
+        "N152-R04": 0.16666666666666666,
+        "N152-R05": 0.16666666666666666,
+        "N152-R06": 0.16666666666666666
+      }
+    },
+    {
+      "candidate": "N152-R07",
+      "evidence": "R07:fbd93518e1fac776c1e627ae24d8b6a1af612d8494a6dc5fb452c07bd4b343cd",
+      "stage": "R07",
+      "weights": {
+        "N152-R01": 0.14285714285714288,
+        "N152-R02": 0.14285714285714288,
+        "N152-R03": 0.14285714285714288,
+        "N152-R04": 0.14285714285714288,
+        "N152-R05": 0.14285714285714288,
+        "N152-R06": 0.14285714285714288,
+        "N152-R07": 0.14285714285714288
+      }
+    },
+    {
+      "candidate": "N152-R08",
+      "evidence": "R08:ec7d2b4b433f9f4402a326c8dbeb1f89d493e3ee2e485962c2ba0b68f8ca6478",
+      "stage": "R08",
+      "weights": {
+        "N152-R01": 0.125,
+        "N152-R02": 0.125,
+        "N152-R03": 0.125,
+        "N152-R04": 0.125,
+        "N152-R05": 0.125,
+        "N152-R06": 0.125,
+        "N152-R07": 0.125,
+        "N152-R08": 0.125
+      }
+    },
+    {
+      "candidate": "N152-R09",
+      "evidence": "R09:d9bac0e04cfcf2bb112aa3604c4e2c5d9b7df09604e4fef71200bd1fe5a80f83",
+      "stage": "R09",
+      "weights": {
+        "N152-R01": 0.11111111111111112,
+        "N152-R02": 0.11111111111111112,
+        "N152-R03": 0.11111111111111112,
+        "N152-R04": 0.11111111111111112,
+        "N152-R05": 0.11111111111111112,
+        "N152-R06": 0.11111111111111112,
+        "N152-R07": 0.11111111111111112,
+        "N152-R08": 0.11111111111111112,
+        "N152-R09": 0.11111111111111112
+      }
+    },
+    {
+      "candidate": "N152-R10",
+      "evidence": "R10:2f4e6e2dd37721dcb2bcb30e2202068dd1da94c67d225d823c356f0daa3a7b88",
+      "stage": "R10",
+      "weights": {
+        "N152-R01": 0.1,
+        "N152-R02": 0.1,
+        "N152-R03": 0.1,
+        "N152-R04": 0.1,
+        "N152-R05": 0.1,
+        "N152-R06": 0.1,
+        "N152-R07": 0.1,
+        "N152-R08": 0.1,
+        "N152-R09": 0.1,
+        "N152-R10": 0.1
+      }
+    },
+    {
+      "candidate": "N152-C01",
+      "evidence": "C01:bb09d29489c02afada1caf82ff95d07b301c09c8fc7bf7b8436703572e19606f",
+      "stage": "C01",
+      "weights": {
+        "N152-C01": 0.09090909090909093,
+        "N152-R01": 0.09090909090909093,
+        "N152-R02": 0.09090909090909093,
+        "N152-R03": 0.09090909090909093,
+        "N152-R04": 0.09090909090909093,
+        "N152-R05": 0.09090909090909093,
+        "N152-R06": 0.09090909090909093,
+        "N152-R07": 0.09090909090909093,
+        "N152-R08": 0.09090909090909093,
+        "N152-R09": 0.09090909090909093,
+        "N152-R10": 0.09090909090909093
+      }
+    },
+    {
+      "candidate": "N152-C02",
+      "evidence": "C02:c5ff569ff9233d2f375516067dad664c2dbb5d1617bc02dc41728b5948b75be2",
+      "stage": "C02",
+      "weights": {
+        "N152-C01": 0.08333333333333333,
+        "N152-C02": 0.08333333333333333,
+        "N152-R01": 0.08333333333333333,
+        "N152-R02": 0.08333333333333333,
+        "N152-R03": 0.08333333333333333,
+        "N152-R04": 0.08333333333333333,
+        "N152-R05": 0.08333333333333333,
+        "N152-R06": 0.08333333333333333,
+        "N152-R07": 0.08333333333333333,
+        "N152-R08": 0.08333333333333333,
+        "N152-R09": 0.08333333333333333,
+        "N152-R10": 0.08333333333333333
+      }
+    },
+    {
+      "candidate": "N152-C03",
+      "evidence": "C03:bf41794d1149736b2c055ddeff203b494c1d59ce887d1c4c9571315ba0fcf539",
+      "stage": "C03",
+      "weights": {
+        "N152-C01": 0.07692307692307693,
+        "N152-C02": 0.07692307692307693,
+        "N152-C03": 0.07692307692307693,
+        "N152-R01": 0.07692307692307693,
+        "N152-R02": 0.07692307692307693,
+        "N152-R03": 0.07692307692307693,
+        "N152-R04": 0.07692307692307693,
+        "N152-R05": 0.07692307692307693,
+        "N152-R06": 0.07692307692307693,
+        "N152-R07": 0.07692307692307693,
+        "N152-R08": 0.07692307692307693,
+        "N152-R09": 0.07692307692307693,
+        "N152-R10": 0.07692307692307693
+      }
+    },
+    {
+      "candidate": "N152-C04",
+      "evidence": "C04:ea13af285e66b3ac757caffc9b10c3c64b5e7dc7dab4061b4c4f9e0e6b005d33",
+      "stage": "C04",
+      "weights": {
+        "N152-C01": 0.07142857142857144,
+        "N152-C02": 0.07142857142857144,
+        "N152-C03": 0.07142857142857144,
+        "N152-C04": 0.07142857142857144,
+        "N152-R01": 0.07142857142857144,
+        "N152-R02": 0.07142857142857144,
+        "N152-R03": 0.07142857142857144,
+        "N152-R04": 0.07142857142857144,
+        "N152-R05": 0.07142857142857144,
+        "N152-R06": 0.07142857142857144,
+        "N152-R07": 0.07142857142857144,
+        "N152-R08": 0.07142857142857144,
+        "N152-R09": 0.07142857142857144,
+        "N152-R10": 0.07142857142857144
+      }
+    }
+  ]
+}
