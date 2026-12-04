@@ -1,0 +1,200 @@
+{
+  "schema": "origin155_native_contract_draft/v2",
+  "status": "root_approved_design_pending_R10_freeze_and_implementation",
+  "parent_head": "25db97642444e38c74facf7eca6fa0ad120a681f",
+  "native_module": "src/mcts/memory155.rs",
+  "old_memory154_source_must_remain_byte_identical": true,
+  "state_protocol": "--state152",
+  "arms": {
+    "cpu_fresh155": "bare fresh; no header or gate; separate155 resident store unchanged",
+    "cpu_memory155": "bare memory; no header or gate; actual acquisition/recall paid",
+    "cpu_gate155": "paid causal header and gate; positive predictedgain or ordinal revival opportunity",
+    "cpu_blind155": "paid causal header and independently trained same-architecture gate, resident inputs4..11 zeroed",
+    "cpu_gate_bypass155": "paid causal header and gate, actual admission forced false",
+    "cpu_gate_memory155": "paid causal header and gate, actual admission forced true"
+  },
+  "gate_artifact": {
+    "schema": "quartz_gate155_tanh12x8_v1",
+    "feature_schema": "quartz_memory_header155_v1",
+    "input_dimension": 12,
+    "hidden_dimension": 8,
+    "trainable_parameters": 113,
+    "weights": {
+      "w1": [
+        8,
+        12
+      ],
+      "b1": [
+        8
+      ],
+      "w2": [
+        8
+      ],
+      "b2": "scalar"
+    },
+    "output_units": "milliseconds",
+    "routing_threshold_ms": 0,
+    "native_arithmetic": "f64 scalar accumulation and tanh; explicit finite validation",
+    "required_request_field": "gate_path for paid arms; terminal requests skip gate/model loading",
+    "fixture": "explicit serialized all-zero113-parameter gate with the same schema and revival fields; forced acquisition controls override routing only",
+    "gate_identity_separate_from_evaluator": true,
+    "missing_or_invalid_artifact_rejected_before_resident_mutation": true,
+    "revival_period": 16,
+    "revival_phase": 0,
+    "revival_rule": "controller_query_index % revival_period == revival_phase"
+  },
+  "features": [
+    {
+      "index": 0,
+      "name": "action_dimension",
+      "transform": "log2(n_actions)/12"
+    },
+    {
+      "index": 1,
+      "name": "logical_resource",
+      "transform": "log2(logical_limit)/13"
+    },
+    {
+      "index": 2,
+      "name": "physical_resource",
+      "transform": "log2(physical_cap)/12"
+    },
+    {
+      "index": 3,
+      "name": "cpu_threshold",
+      "transform": "log1p(cpu_budget_ns/1e6)/20"
+    },
+    {
+      "index": 4,
+      "name": "root_key_candidate",
+      "transform": "0 or1"
+    },
+    {
+      "index": 5,
+      "name": "eligible_prefix_records",
+      "transform": "count/max(1,restore_limit)"
+    },
+    {
+      "index": 6,
+      "name": "eligible_payload_bytes",
+      "transform": "bytes/max(1,max_store_bytes)"
+    },
+    {
+      "index": 7,
+      "name": "current_origin_epoch_fraction",
+      "transform": "matching_records/max(1,total_records)"
+    },
+    {
+      "index": 8,
+      "name": "resident_record_pressure",
+      "transform": "total_records/max(1,max_expanded_records)"
+    },
+    {
+      "index": 9,
+      "name": "historical_root_forward_cost",
+      "transform": "log1p(root_eval_cpu_ns/1000)/16; missing root means0"
+    },
+    {
+      "index": 10,
+      "name": "eligible_fast_trace",
+      "transform": "mean_eligible_fast_ns/1e6; empty means0"
+    },
+    {
+      "index": 11,
+      "name": "eligible_slow_trace",
+      "transform": "mean_eligible_slow_ns/1e6; empty means0"
+    }
+  ],
+  "final_feature_clip": [
+    -16,
+    16
+  ],
+  "blind_zero_indices": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "feature_scope": {
+    "sample_time": "before initialize153, root evaluation and selected search",
+    "family_name_input": false,
+    "future_query_hits_outcomes_or_savings_input": false,
+    "identity": "complete origin/config bytes and evaluator model bytes plus encoder revision/action dimension",
+    "prefix_eligibility": "identity matches and stored_typed_history starts_with current_typed_history",
+    "root_candidate": "prefix_eligibility plus exact history and current player",
+    "candidate_authorizes_cache_hit": false,
+    "actual_hit_support_validation": "unchanged full_support153 at evaluator demand",
+    "resident_mutation_allowed": false,
+    "plastic_evaluator_fast_state": "unsupported; reject if requested rather than silently omit it from identity"
+  },
+  "receipt_fields": [
+    "feature_schema",
+    "raw_header",
+    "feature_vector_before_blinding",
+    "feature_vector_used",
+    "header_cpu_ns",
+    "gate_artifact_load_cpu_ns",
+    "gate_inference_cpu_ns",
+    "learned_score_ms",
+    "controller_query_index",
+    "controller_next_query_index",
+    "controller_applicable",
+    "learned_memory_admit",
+    "revival_due",
+    "revival_selected",
+    "routing_override",
+    "memory_admit",
+    "gate_artifact_digest",
+    "evaluator_identity_scope"
+  ],
+  "cost_contract": {
+    "original_clock_start_retained": true,
+    "header_and_gate_inside_native_CPU_threshold": true,
+    "diagnostic_timers_nested_not_additive": true,
+    "primary_total_cost": "native wait4 user+system CPU plus declared in-cell client CPU",
+    "inner_exploitation_threshold": "predicted M/F gain >0 because header/gate cost is sunk",
+    "whole_pipeline_gain": "d*m-g",
+    "outer_feature_purchase_selector": "not implemented in this round; separate value-of-information operator retained",
+    "deterministic_revival_guarantee": "among any16consecutive successful nonterminal155 queries governed by activeG/C there is a schedule opportunity; firstindex0due; a fixed logicalsearchseed does not remove it",
+    "revival_guarantee_limits": "bareF/M, forcedZ/M and terminal queries consume indices; interruptions may occupy dueindices, so16G/C calls scattered among otherarms do not guarantee actual revival; opportunity is not a cachehit, successfulcapture or performanceguarantee",
+    "probabilistic_claims": "none; schedule is deterministic, not Bernoulli or independent sampling"
+  },
+  "source_sha256": {
+    "src/mcts/memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+    "src/mcts/memory153.rs": "b013b9df73783af387d6d8c886fa4e1790361efc9ae23ee5ad2f637c70cf7442",
+    "src/mcts/memory152.rs": "598db16635dfad0ca00cc2d35ee6de71be3efec82e868f0564155ca45b260e96",
+    "src/mcts/state152.rs": "37ae1115853bd85a7e5e1b510fe4a87ce6bc8bb636dcbc17ffc0587d1cbfcb4f"
+  },
+  "design_revision": {
+    "replaces_sha256": "8f11e02804945f5db1a97bbe90f3cf44e9b83c34bab130079c769be1bd740a31",
+    "reason": "A fixed logical search seed can repeat nonacquisition forever; use separate deterministic successful-queryordinal",
+    "preserved_prior": "design_history/SEED_FLOOR_REPLACED155.json"
+  },
+  "controller_query_ordinal": {
+    "owner": "separate per-session155 controller state, not resident record/LRU/eligibility state",
+    "initial": 0,
+    "reset_on": "open/newsession",
+    "preserved_on": "step",
+    "advance_on": "every successfully completed155 search operation, including bareF/M, G/C, forcedZ/M and terminal155 response",
+    "advance_amount": 1,
+    "advance_timing": "once after successful query result construction, before returning success",
+    "failed_request_advance": false,
+    "legacy152_153_154_request_advance": false,
+    "search_seed_dependence": false,
+    "overflow": "reject before computation when checked increment is impossible; never wrap",
+    "shared_schedule": "same ordinal rule for every155 arm; G/C compare matched session query schedules",
+    "terminal_scope": "terminal skips gate/header/model and has no actual memory execution; its successful155 request still consumes ordinal",
+    "bypass_scope": "bypass preserves every resident field; the separate controller ordinal may advance and is explicitly reported"
+  },
+  "required_tests": [
+    "identicallogicalsearchseed across17consecutiveGqueries withzero-gate givesrevivalopportunities atindices0and16",
+    "headerandforcedbypasspreserveallresidentbyteswhilecontrollerordinaladvances",
+    "blindCusesidenticalmatchedordinalscheduleandpayssameheader/gatecomponents",
+    "stepdoesnotresetordinal;newopenresets;legacyandfailedrequestsdo notadvance",
+    "forcedZoverridesduerevivaltofalseandforcedMistrue;receiptkeepslearned/due/selected/actualseparate"
+  ]
+}
