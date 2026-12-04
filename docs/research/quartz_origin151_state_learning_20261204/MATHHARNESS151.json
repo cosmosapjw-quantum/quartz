@@ -9,7 +9,7 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 0.13333093221036552,
+      "proposal_weight": 0.1192449931308101,
       "status": "conjectural"
     },
     "N151-02": {
@@ -17,7 +17,7 @@
       "id": "N151-02",
       "log_priority": 0.1,
       "name": "Stabilizer-correct native policy pooling",
-      "proposal_weight": 0.11824129744702383,
+      "proposal_weight": 0.10573049503810487,
       "status": "literature-supported project application"
     },
     "N151-03": {
@@ -25,7 +25,7 @@
       "id": "N151-03",
       "log_priority": 0.2,
       "name": "History-fiber residual risk",
-      "proposal_weight": 0.12804757030209185,
+      "proposal_weight": 0.1145131367570629,
       "status": "derived with explicit assumptions"
     },
     "N151-04": {
@@ -33,7 +33,7 @@
       "id": "N151-04",
       "log_priority": 0.2,
       "name": "Covariance-constrained teacher pooling",
-      "proposal_weight": 0.12804757030209185,
+      "proposal_weight": 0.1145131367570629,
       "status": "derived with explicit assumptions"
     },
     "N151-05": {
@@ -41,7 +41,7 @@
       "id": "N151-05",
       "log_priority": 0.2,
       "name": "Set-valued referee supervision",
-      "proposal_weight": 0.12804757030209185,
+      "proposal_weight": 0.1145131367570629,
       "status": "derived with explicit assumptions"
     },
     "N151-06": {
@@ -70,7 +70,7 @@
         "sample_hits": []
       },
       "priority": "reserve",
-      "proposal_weight": 0.12302188099465569,
+      "proposal_weight": 0.11001205574184329,
       "reused_components": "127 transposition-alias witness;126 exact NN input identity",
       "stage": "R06",
       "title": "Witnessed history-conflict contrastive learning"
@@ -104,7 +104,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.12302188099465569,
+      "proposal_weight": 0.11001205574184329,
       "reused_components": "132 typed rule symmetry and occupancy-defect references;interim augmentation leakage",
       "stage": "R07",
       "title": "Measured symmetry-defect admission"
@@ -140,10 +140,41 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.11824129744702383,
+      "proposal_weight": 0.10573049503810487,
       "reused_components": "149 exact prior regret;150 direct decision fit;OpenSpiel opening opportunity analysis",
       "stage": "R08",
       "title": "Opportunity-adjusted error curriculum"
+    },
+    "N151-09": {
+      "construction": "Add a metacontroller option that buys an additional rule/referee computation for a disputed training example only when expected reduction of decision-relevant ambiguity exceeds its total cost.",
+      "equation": "VOC_adjud=E[R_I(before)−R_I(after)]−λ C_adjud; compare with discard/keep-interval options.",
+      "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+      "first_stage": "R09",
+      "id": "N151-09",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "limitations": "More referee agreement is not truth without independence and rule authority. External engine startup and scoring calls count.",
+      "log_priority": 0.1,
+      "new_delta": "Treat adjudication as a paid computation distinct from MCTS simulation and proof acquisition.",
+      "novelty_regex": "adjudicat.*acquis|referee.*query.*cost|query.*referee",
+      "novelty_search": {
+        "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+        "exit_code": 1,
+        "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+        "matching_line_count_cap2_per_file": 0,
+        "paths": [
+          "docs/research",
+          "scripts/research",
+          "src"
+        ],
+        "regex": "adjudicat.*acquis|referee.*query.*cost|query.*referee",
+        "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sample_hits": []
+      },
+      "priority": "reserve",
+      "proposal_weight": 0.10573049503810487,
+      "reused_components": "121 empirical proof success/cost;150 proof-vs-ordinary purchases;external Go disagreement",
+      "stage": "R09",
+      "title": "Priced terminal-adjudication computation"
     }
   },
   "context_decisions": {
@@ -224,9 +255,17 @@
       "performance_credit": false,
       "priority_score": 0.1,
       "sha256": "d57f713418b9acee97725f130289456785e15ab079a4587e9c56d1911d90e486"
+    },
+    "R09:handoff": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R09.md",
+      "candidate": "N151-09",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.1,
+      "sha256": "91f0a7ffa498f777e86ad4da7a8af395fb3452b63b898c6ee679c4c8bb7d6df1"
     }
   },
-  "latest_stage": "R08",
+  "latest_stage": "R09",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -367,6 +406,22 @@
         "N151-06": 0.12302188099465569,
         "N151-07": 0.12302188099465569,
         "N151-08": 0.11824129744702383
+      }
+    },
+    {
+      "candidate": "N151-09",
+      "evidence": "R09:handoff",
+      "stage": "R09",
+      "weights": {
+        "JOC151": 0.1192449931308101,
+        "N151-02": 0.10573049503810487,
+        "N151-03": 0.1145131367570629,
+        "N151-04": 0.1145131367570629,
+        "N151-05": 0.1145131367570629,
+        "N151-06": 0.11001205574184329,
+        "N151-07": 0.11001205574184329,
+        "N151-08": 0.10573049503810487,
+        "N151-09": 0.10573049503810487
       }
     }
   ]
