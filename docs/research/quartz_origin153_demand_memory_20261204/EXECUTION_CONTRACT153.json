@@ -1,0 +1,120 @@
+{
+  "arms": {
+    "fresh153": {
+      "memory": false,
+      "stop": "B logical simulations"
+    },
+    "lazy153": {
+      "memory": true,
+      "stop": "B logical simulations"
+    },
+    "physical153": {
+      "memory": false,
+      "stop": "root-inclusive P<B and L<2B"
+    },
+    "reinvest153": {
+      "memory": true,
+      "stop": "root-inclusive P<B and L<2B"
+    }
+  },
+  "cost_scope": "allacquisition+query+retirement+processandclientCPU; wall and physical countsseparate",
+  "experiment": {
+    "cost_caps": [
+      16,
+      32,
+      64
+    ],
+    "cost_cells": 1104,
+    "cost_contexts": [
+      "repeat_root",
+      "forward_descendant",
+      "trained_epoch",
+      "repeat8"
+    ],
+    "external": "all8availableengine/policy routes; allcompatiblevariants; pairedphysical/reinvest; preservefailures; no mismatchedrule substitution",
+    "families": 6,
+    "lanes": 23,
+    "native_games": {
+      "aliasnull": "no independent strength credit",
+      "cap": 16,
+      "go_extra_plies": 128,
+      "other_extra_plies": 120,
+      "search": 92,
+      "search_compare": "samefrozenmodel physical153 versus reinvest153",
+      "wall_s": 180,
+      "weight": 184,
+      "weight_compare": "Rtrained versus Ptrained under physical153 search"
+    },
+    "training": {
+      "arms": [
+        "fresh153",
+        "lazy153",
+        "physical153",
+        "reinvest153"
+      ],
+      "fits": 184,
+      "heldout_reference_arm": "fresh153",
+      "heldout_reference_cap": 128,
+      "init_seeds": [
+        1535101,
+        1535103
+      ],
+      "lr": 0.08,
+      "roots_per_lane": {
+        "calibration": 8,
+        "play": 2,
+        "test": 8,
+        "train": 32
+      },
+      "selection": "fixedfinalstep; common highbudget reference heldout; no hyperparameterselection",
+      "teacher_cap": 32,
+      "teacher_warmups": 2,
+      "updates": 48
+    }
+  },
+  "memory_invariants": [
+    "noArenaRef",
+    "zeroimportedvisits",
+    "zerostalehits",
+    "exactepochbyteidentity",
+    "boundedposttransactionrecord/byte/tiercaps",
+    "ownmarginalgainnotwholeloopdebit"
+  ],
+  "native_tests": [
+    "logicaltraceequalityperequaliteration",
+    "prunedoffpathTTdropthenfirsttouchreconstruction",
+    "historydistinctcollision",
+    "modelchangecurrentforward",
+    "repeatqueryLTMpromotion",
+    "rootinclusivecapandterminal2Bcap",
+    "152regression"
+  ],
+  "novelty": "eachphase registers distinct concreteapplication candidate; reserves not runclaims",
+  "parent": "1a0414365c985277c32caaab5b2f89bf5279d869",
+  "provenance": "everyrawtrial maps semanticID to rawSHA; contextincludesplan/binary/panel/scoringSHA",
+  "response_required": [
+    "requested_iters",
+    "iterations",
+    "work_tokens_used",
+    "root_visits",
+    "physical_budget_used",
+    "physical_cap",
+    "logical_limit",
+    "evaluator_calls",
+    "root_evaluator_calls",
+    "iteration_evaluator_calls",
+    "stop_reason",
+    "memory"
+  ],
+  "schema": "origin153_execution_contract/v1",
+  "scoring": "unknown outcomes retain[-1,+1] completion interval; macrofamilyreport; noCIclaim",
+  "shared": [
+    "History152 TT/path registry",
+    "config(seed)",
+    "rootinitialize",
+    "orderedpayload",
+    "deterministicSmallNet",
+    "normalPUCTexpandbackup",
+    "freshNWM2"
+  ]
+}
