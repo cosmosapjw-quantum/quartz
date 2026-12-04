@@ -91,7 +91,10 @@ def load_recipes():
     import train150 as t
     import torch
     torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
+    # Existing frozen recipe imports may already configure the one-shot setting.
+    if torch.get_num_interop_threads() != 1:
+        torch.set_num_interop_threads(1)
+    assert torch.get_num_interop_threads() == 1
     torch.use_deterministic_algorithms(True)
     assert t.P["epochs"] == 48 and t.P["lr"] == 0.08
     assert t.P["adam_lr"] == 0.01 and t.P["aux_beta"] == 0.5

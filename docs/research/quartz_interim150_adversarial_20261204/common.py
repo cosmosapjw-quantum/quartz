@@ -45,8 +45,8 @@ def checkpoint(stage,note):
  objs=BACKUP/"objects";objs.mkdir(exist_ok=True);data={}
  for p in RUN.rglob("*"):
   if not p.is_file() or "__pycache__" in p.parts or p.suffix==".partial":continue
-  h=sha(p);q=objs/h
-  if not q.exists():shutil.copy2(p,q)
+  payload=p.read_bytes();h=hashlib.sha256(payload).hexdigest();q=objs/h
+  if not q.exists():q.write_bytes(payload)
   assert sha(q)==h
   data[str(p.relative_to(RUN))]=h
  man=BACKUP/f"MANIFEST-{stage}.json";write(man,dict(stage=stage,head=head,tree=tree,base=BASE,bundle=bundle.name,bundle_sha=sha(bundle),data=data))

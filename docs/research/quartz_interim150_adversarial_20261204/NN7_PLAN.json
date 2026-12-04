@@ -1,0 +1,30 @@
+{
+  "batch": 256,
+  "contrasts": [
+    "same new model C3LI_t1@64 versus A1_t1@64",
+    "same new model C3LI_t1@64 versus PUCT_t1@64",
+    "candidate-trained A1_t1@64 versus baseline-trained A1_t1@64",
+    "candidate-trained C3LI_t1@64 versus baseline-trained A1_t1@64"
+  ],
+  "epochs": 8,
+  "init": "same randomseed perteacher pair",
+  "internal_validation": "Symmetry-related split remains legacy limitation; never credited as generalization.",
+  "lr": 0.001,
+  "matched_examples": "first min(policy examples A1,C3LI) per opening-color game, preserve all moves",
+  "model_fits": 4,
+  "planned_games": 192,
+  "post_test_openings_indices": [
+    40,
+    48
+  ],
+  "script_sha": "f17f10816560d25c53392b1d8fc8eeab096340a3a8c7a4cab249b601ee0e16a1",
+  "seeds": [
+    15171,
+    15181
+  ],
+  "teachers": [
+    "A1_t1@32",
+    "C3LI_t1@32"
+  ],
+  "trainer": "original scripts/p2/exit_train.py"
+}
