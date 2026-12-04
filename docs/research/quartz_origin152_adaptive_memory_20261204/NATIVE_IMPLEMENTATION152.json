@@ -1,5 +1,5 @@
 {
-  "status": "native_source_and_rust_tests_ready_release_build_in_progress",
+  "status": "native_C06_implementation_verified_no_game_performance_claim",
   "source_hashes": {
     "src/mcts/memory152.rs": "3cbb9f3dbbacbc5b6fc70043f0db477c0b2f54b095c55057ada4c0b54a30437f",
     "src/mcts/state152.rs": "b2225c534a2e736e0f7a889d9a0583a8b72586c1e0aba49e0719a0e21cd2b236",
@@ -52,5 +52,76 @@
     }
   ],
   "test_driver": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_native152.py",
-  "test_driver_sha256": "d98c6b8c8487107f887c8d8f6f28d3872012f7dde2dbe5f05e2c6dfd2b770109"
+  "test_driver_sha256": "d98c6b8c8487107f887c8d8f6f28d3872012f7dde2dbe5f05e2c6dfd2b770109",
+  "source_commit": "0e6df76396eb86f87a29c397a121ec64af6ddde5",
+  "build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--bin",
+      "mcts_demo"
+    ],
+    "target": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/target",
+    "jobs": 2,
+    "exit_code": 0,
+    "elapsed_seconds": 307.35766434669495,
+    "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/NATIVE_BUILD152_01.log",
+    "binary": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/mcts_demo152",
+    "binary_sha256": "ac831173d5d698bffb33488a0c315d0ac6a076407d767643b0aca5c066b28d63",
+    "binary_bytes": 23521184
+  },
+  "protocol_tests": {
+    "argv": [
+      "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/venv/bin/python",
+      "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_native152.py",
+      "--binary",
+      "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/mcts_demo152"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.11391448974609375,
+    "binary_sha256": "ac831173d5d698bffb33488a0c315d0ac6a076407d767643b0aca5c066b28d63",
+    "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/NATIVE_PROTOCOL152_01.log",
+    "tests_passed": 7
+  },
+  "all23_protocol": {
+    "schema": "native152_all23_protocol_v1",
+    "binary_sha256": "ac831173d5d698bffb33488a0c315d0ac6a076407d767643b0aca5c066b28d63",
+    "lanes": 23,
+    "searches": 69,
+    "games": 0,
+    "exit_code": 0,
+    "server_exit_code": 0,
+    "receipt": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/NATIVE_ALL23_152.json",
+    "raw": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/NATIVE_ALL23_RAW152.json",
+    "all_pass": true
+  },
+  "limits": {
+    "max_expanded_records": 128,
+    "max_store_bytes": 2097152,
+    "stm_records": 64,
+    "ltm_records": 64,
+    "capture_limit": 64,
+    "restore_limit": 32,
+    "stm_only_total_record_capacity": 128
+  },
+  "accounting": {
+    "store_cap": "charged allocated record Vec capacity + owned payload capacities + unique full model bytes and Arc refcount metadata; excludes allocator overhead and temporary/live native TT arena",
+    "memory_safety": "owned materialized expansion records survive engine destruction; weak TT liveness verified false; live N/W/M2 reset; no old empirical visits imported",
+    "epoch_identity": "full loaded model bytes + encoder revision + action width exact comparison; wire FNV1a64 index is noncryptographic",
+    "cpu": "whole session request process CPU envelope includes model read/search/store/drop; nested phase timings plus current work-token count",
+    "game_strength": "unmeasured by native acceptance; separate parent experiment required",
+    "soft_retirement": "explicit diagnostic same-root materialized cut, excluded active edge, new-arena wake and fresh traversals; default is end-search whole-arena budget retirement",
+    "structural_union_new_records": "counts new exact history-and-evaluator-epoch expansion records; does not count independent empirical evidence"
+  },
+  "protocol_warnings": [
+    "Python acceptance driver emitted nonfatal ResourceWarning for subprocess pipe handles; all native server exits are checked."
+  ],
+  "receipts_sha256": {
+    "NATIVE_BUILD152_01.json": "06356c11c2da412dafabeaccc038cc55b70677fd35e36432e8c2353d7e9f2ad1",
+    "NATIVE_PROTOCOL152_01.json": "4e3bf3fff4cdc929d07996a87a024df00850b84968e345fc4e7a26530ae97e6a",
+    "NATIVE_ALL23_152.json": "12ba579b616926a89cf3f66bc8cc5c28332d60c1f0d4f063bb3814262c7a184b",
+    "NATIVE_ALL23_RAW152.json": "e86086363c1006b41f372daeec41cf4f7c207c5c01c5322dfa1dd6f14186dc9c"
+  }
 }

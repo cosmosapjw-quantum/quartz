@@ -90,8 +90,11 @@ def run_one(cell,plan):
   result.update(status="FAILED",error=repr(e),traceback=traceback.format_exc())
  finally:
   if n is not None:
-   try:result["process_close"]=n.close()
-   except Exception as e:result["close_error"]=repr(e)
+   try:
+    result["process_close"]=n.close()
+    if result["process_close"].get("exit_code")!=0 or result["process_close"].get("unanswered_request") is not None:
+     result["status"]="FAILED";result["close_error"]="nonzero native exit or unanswered request"
+   except Exception as e:result["status"]="FAILED";result["close_error"]=repr(e)
   rr=resource.getrusage(resource.RUSAGE_CHILDREN)
   result["native_process_cpu_ns"]=round(((rr.ru_utime+rr.ru_stime)-(ru.ru_utime+ru.ru_stime))*1e9)
   result["driver_cpu_ns"]=time.process_time_ns()-c

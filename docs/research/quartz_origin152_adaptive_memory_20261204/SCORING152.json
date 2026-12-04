@@ -1,0 +1,67 @@
+{
+  "claim_gate": "retain baseline default unless exact compatible context shows both credible outcome benefit and measured all-in cost benefit; no global superiority claim from this bounded pilot",
+  "cost": {
+    "candidate": "N152-R01",
+    "components": "unique raw baseline/adaptive cell SHA pairs; resource-context evidence separate from strength",
+    "context": "fixed work tokens, all adaptive lifetime acquisition+probe all-in CPU vs baseline across828cells",
+    "credit": "clip(-family_balanced_mean_log2_ratio/4,-1,1)",
+    "eligibility": "all paired cells completed and semantic/model/cap/exit checks pass, else score0 and report partial observed ratios",
+    "metric": "median over caps within lane/context; mean log2 ratio within lane; equal lane mean per family and equal family mean",
+    "no_claim": "cost savings at fixed tokens do not establish equal policy quality or strength"
+  },
+  "external": {
+    "priority_score": 0,
+    "reason": "single opening per engine/rule/color/arm; diagnostic/falsification evidence only; opponents differ and search-zero wins excluded from strength assertions"
+  },
+  "families": {
+    "chess": "chess",
+    "chess960": "chess",
+    "go13_cn": "go",
+    "go13_jp": "go",
+    "go13_kr": "go",
+    "go19_cn": "go",
+    "go19_jp": "go",
+    "go19_kr": "go",
+    "go5_cn": "go",
+    "go9_cn": "go",
+    "go9_jp": "go",
+    "go9_kr": "go",
+    "gomoku15_caro": "gomoku",
+    "gomoku15_free": "gomoku",
+    "gomoku15_omok": "gomoku",
+    "gomoku15_renju": "gomoku",
+    "gomoku15_std": "gomoku",
+    "gomoku7": "gomoku",
+    "gomoku9": "gomoku",
+    "gravity_connect4": "connect4",
+    "hex5": "hex",
+    "rapfi15": "gomoku",
+    "tictactoe": "tictactoe"
+  },
+  "fit_loss": {
+    "priority_score": 0,
+    "reason": "bootstrap target fit is not independent playing strength"
+  },
+  "frozen_before": "first panel/teacher/fit/game/cost collection",
+  "implementation": {
+    "performance_credit": false
+  },
+  "purpose": "bounded research allocation only, never posterior best probability or deployment approval",
+  "schema": "origin152_empirical_priority_policy/v1",
+  "strength": {
+    "aggregation": "mean within lane, equal lane mean within family, equal family mean across six families; retain planned compatible cells as denominator",
+    "candidates": {
+      "same_frozen_weight_adaptive_vs_baseline": "N152-C02",
+      "trained_M_vs_trained_B_cold_search": "N152-C04"
+    },
+    "credit": "score=max(0,lower_bound)+min(0,upper_bound), clipping [-1,1]; if interval crosses zero priority score=0",
+    "duplicate_rule": "collapse exact semantic game fingerprints, preserve raw rows; byte-identical model controls carry no weight-effect strength credit",
+    "estimands": [
+      "trained_M_vs_trained_B_cold_search",
+      "same_frozen_weight_adaptive_vs_baseline"
+    ],
+    "margin": "2*candidate_score-1 for valid terminal results only",
+    "missing": "for censors/invalid/unexecuted results use margin interval [-1,1], not imputed outcome; alias-null weight games omitted from eligibility",
+    "uncertainty": "finite-panel completion bounds; repeated openings/seeds/rules not independent. No asymptotic significance claim from these margins."
+  }
+}
