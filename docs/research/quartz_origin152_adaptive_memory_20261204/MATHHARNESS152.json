@@ -7,7 +7,7 @@
       "log_priority": 0.0,
       "name": "typed dormant-cut ownership",
       "novelty": "project application pending R02 archive check",
-      "proposal_weight": 0.3333333333333333
+      "proposal_weight": 0.25
     },
     "N152-R02": {
       "equation": "p_next=clip(p+eta*(g_S-g_L),0,B)",
@@ -16,7 +16,7 @@
       "log_priority": 0.0,
       "name": "cost-valued short/long partition",
       "novelty": "new project application of ARC-style replacement; source/history scoped",
-      "proposal_weight": 0.3333333333333333
+      "proposal_weight": 0.25
     },
     "N152-R03": {
       "assumptions": "Dependency index is complete for the stated retirement predicate; heuristic U is labelled heuristic, exact U is a sound interval. A sound same-root exact dominance certificate cannot become false merely through consistent interval refinement.",
@@ -33,7 +33,7 @@
       "novelty_regex": "dormant.*depend|retir.*depend|wake.*(generation|incumbent|constraint)",
       "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
       "priority": "INTEGRATE_WITH_ACTIVE_2",
-      "proposal_weight": 0.3333333333333333,
+      "proposal_weight": 0.25,
       "reused": [
         "133 reverse-cone propagation",
         "134 dependency invalidation including topology changes",
@@ -42,6 +42,31 @@
       ],
       "stage": "R03",
       "title": "Dependency-triggered wakeups"
+    },
+    "N152-R04": {
+      "assumptions": "Facts share rule/utility scope and are jointly consistent. Packet size is bounded (start with two); min/sum obligation counts are not unique execution cost.",
+      "construction": "Keep a small two-record dependency packet when separate records each look useless but jointly close the remaining root alternatives. Retrieval evaluates the joint proof effect and imports the coherent union once.",
+      "equation": "G(S)=R(B)-R(B∩facts(S)); select packet P by G(P)-λ_cpu C(P)-λ_mem bytes(P). Three actions [-1,0]: G({a=-1})=G({b=-1})=0 but G({a=-1,b=-1})=1.",
+      "evidence_status": "construction_derived_under_stated_assumptions; performance_conjectural",
+      "failure": "Independent per-node utility eviction can discard complementary disproofs; summing individual expected gains misses an AND obligation.",
+      "falsifier": "If one certificate actually suffices, or duplicate aliases are counted twice as two facts, measured packet gain must collapse to the single valid fact.",
+      "first_stage": "R04",
+      "id": "N152-R04",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "log_priority": 0.0,
+      "new_application": "Preserve and retrieve a complementary packet after retirement. Two-step value and the interval example are already established within this project.",
+      "novelty_regex": "dormant.*(bundle|packet|complement)|retir.*(bundle|packet)|memory.*complementary",
+      "novelty_scope": "bounded_project_application_only; established methods and prior project mechanisms explicitly reused",
+      "priority": "BOUNDED_RESEARCH_EXTENSION",
+      "proposal_weight": 0.25,
+      "reused": [
+        "132 conditional two-query law and nonmyopic fixture",
+        "130 robust interval regret",
+        "133 shared proof DAG",
+        "137 individual/group deletion experiments"
+      ],
+      "stage": "R04",
+      "title": "Complementary dormant proof packets"
     }
   },
   "contracts": {
@@ -75,9 +100,17 @@
       "performance_credit": false,
       "priority_score": 0.0,
       "sha256": "ab8b4fb9ac332d41f24155bb58b53008182f9a61d3f1454ea75c9ad304d96d63"
+    },
+    "R04:54dbc606a89470917d49c548090f73856f6c5c18a38312b4f47ef09d9f4f6f0c": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/R04_FINITE.json",
+      "candidate": "N152-R04",
+      "kind": "numerically_checked",
+      "performance_credit": false,
+      "priority_score": 0.0,
+      "sha256": "54dbc606a89470917d49c548090f73856f6c5c18a38312b4f47ef09d9f4f6f0c"
     }
   },
-  "latest_stage": "R03",
+  "latest_stage": "R04",
   "previous_results": {
     "path": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/RESULTS151.json",
     "sha256": "8777e5cf6544256cb4632854cf1f9cf451b0af44fca39ca70030d65238efcc6b"
@@ -716,6 +749,17 @@
         "N152-R01": 0.3333333333333333,
         "N152-R02": 0.3333333333333333,
         "N152-R03": 0.3333333333333333
+      }
+    },
+    {
+      "candidate": "N152-R04",
+      "evidence": "R04:54dbc606a89470917d49c548090f73856f6c5c18a38312b4f47ef09d9f4f6f0c",
+      "stage": "R04",
+      "weights": {
+        "N152-R01": 0.25,
+        "N152-R02": 0.25,
+        "N152-R03": 0.25,
+        "N152-R04": 0.25
       }
     }
   ]
