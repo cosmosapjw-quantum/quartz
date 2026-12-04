@@ -1,5 +1,6 @@
 {
   "claim_gate": "retain baseline default unless exact compatible context shows both credible outcome benefit and measured all-in cost benefit; no global superiority claim from this bounded pilot",
+  "clarification_before_games": true,
   "cost": {
     "candidate": "N152-R01",
     "components": "unique raw baseline/adaptive cell SHA pairs; resource-context evidence separate from strength",
@@ -7,7 +8,8 @@
     "credit": "clip(-family_balanced_mean_log2_ratio/4,-1,1)",
     "eligibility": "all paired cells completed and semantic/model/cap/exit checks pass, else score0 and report partial observed ratios",
     "metric": "median over caps within lane/context; mean log2 ratio within lane; equal lane mean per family and equal family mean",
-    "no_claim": "cost savings at fixed tokens do not establish equal policy quality or strength"
+    "no_claim": "cost savings at fixed tokens do not establish equal policy quality or strength",
+    "setup_accounting": "Uniform Python client model-cache warmup before timed cells, recorded separately and CPU equally allocated over new cells; all-in includes that amortized CPU."
   },
   "external": {
     "priority_score": 0,
@@ -62,6 +64,7 @@
     ],
     "margin": "2*candidate_score-1 for valid terminal results only",
     "missing": "for censors/invalid/unexecuted results use margin interval [-1,1], not imputed outcome; alias-null weight games omitted from eligibility",
-    "uncertainty": "finite-panel completion bounds; repeated openings/seeds/rules not independent. No asymptotic significance claim from these margins."
+    "uncertainty": "finite-panel completion bounds; repeated openings/seeds/rules not independent. No asymptotic significance claim from these margins.",
+    "zero_eligible_family": "Unknown [-1,1] contribution for a family with no eligible non-alias contrast; do not treat alias controls as zero performance."
   }
 }

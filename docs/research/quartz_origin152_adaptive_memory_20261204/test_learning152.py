@@ -153,6 +153,21 @@ class LearningContracts(unittest.TestCase):
         ids["-1"]["sha256"] = "different"
         self.assertFalse(L.model_pair_scope("weight",ids)["alias_null_control"])
 
+    def test_japanese_cycle_void_is_unscored_with_raw_native_zero(self):
+        state=dict(lane="go9_jp",terminal=True,outcome_first=0,metadata={"japanese_cycle_void":True})
+        result=L.outcome_record(state,1,"ignored")
+        self.assertEqual(result["status"],"void")
+        self.assertIsNone(result["candidate_outcome"])
+        self.assertIsNone(result["outcome_first"])
+        self.assertEqual(result["raw_native_outcome_first"],0)
+
+    def test_ordinary_and_korean_draws_keep_native_draw_semantics(self):
+        for lane in ("tictactoe","go9_kr","go9_jp"):
+            state=dict(lane=lane,terminal=True,outcome_first=0,metadata={"japanese_cycle_void":False})
+            result=L.outcome_record(state,-1,"ignored")
+            self.assertEqual(result["status"],"completed")
+            self.assertEqual(result["candidate_outcome"],0)
+
     def test_cutoff_is_null_and_terminal_perspective_is_explicit(self):
         cutoff=L.outcome_record({"terminal":False},1,"ply_limit")
         self.assertIsNone(cutoff["candidate_outcome"])

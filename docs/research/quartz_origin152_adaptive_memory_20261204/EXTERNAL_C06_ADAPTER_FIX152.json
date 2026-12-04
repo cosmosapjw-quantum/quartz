@@ -1,0 +1,52 @@
+{
+  "schema": "origin152_external_c06_adapter_fix_v1",
+  "utc": "2026-12-04T12:41:23.692819+00:00",
+  "executions": [
+    {
+      "argv": [
+        "./venv/bin/python",
+        "-m",
+        "py_compile",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C06_adapter_fix_check_0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "./venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py"
+      ],
+      "exit_code": 0,
+      "stdout": "......................                                                   [100%]\n22 passed in 0.07s\n",
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C06_adapter_fix_check_1.log",
+      "log_sha256": "80835bdb45883c76f018f47936b9403c94dd1fd419748fb201f47d67dad9a20e"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C06_adapter_fix_check_2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "files": {
+    "external152.py": "da44cbe3354530fb08d5e5c570dd3fd33ce2eec3ae810edabc6d0aff0b5d69e7",
+    "test_external152.py": "3514d944a9575407daf508cf2c5e338eb6ab99601997bceeab2e2c770f988c1f"
+  },
+  "new_games": 0,
+  "new_searches": 0,
+  "status": "PASS_SCOPED",
+  "correction": "Use actual native Gomoku metadata.board_record and assert exact lane/rule/history/player before specialist inference",
+  "original_failure_sha256": "3a46b2e8d384c55553d84fe429d0d60f0711b61bf53d157acfa00de054b6f333"
+}

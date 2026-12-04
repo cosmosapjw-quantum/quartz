@@ -1,0 +1,10 @@
+{
+  "cause": "Only first arm paid Python FNV; preparation used a separate FNV implementation.",
+  "finding": "P2 cost Python model-identity first-use cache confounds paired arms",
+  "fix": "Uniform validated client cache prewarm before cell timers; common setup CPU allocated equally over new cells, all native reads still per-search. Native operation CPU unaffected.",
+  "reviewer": "code_review152",
+  "schema": "origin152_review_scoped_fix/v1",
+  "source_sha256": "fe24647dc06bd442f02656a3beaa284a45553de6718b3ba1621fb81fd2b23561",
+  "stage": "C07",
+  "status": "source_compiles; scientific cost not_run"
+}

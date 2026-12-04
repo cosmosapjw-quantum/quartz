@@ -1,0 +1,81 @@
+{
+  "actual_fit_epoch_fixtures": 23,
+  "actual_fits": 92,
+  "actual_teacher_queries": 2208,
+  "all_epoch_verified": true,
+  "artifacts": {
+    "C06_NATIVE_SMOKE152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/C06_NATIVE_SMOKE152.json",
+      "sha256": "17fe14059506566e9f19b8bfe4a3bbf3d91cd4a6083dcac76a672fb45898e2f5"
+    },
+    "C07_SOURCE_AMENDMENT152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/C07_SOURCE_AMENDMENT152.json",
+      "sha256": "20a8653abfbb15906a232841a21608d54581a7643a97a077acb931c9a2f2b806"
+    },
+    "EXEC_FIT_01.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/EXEC_FIT_01.json",
+      "sha256": "aac459fa4ac753ec00b7bd9f66c68c0699a0f9fc4dcaf16a2851a9641f080996"
+    },
+    "EXEC_PANEL_01.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/EXEC_PANEL_01.json",
+      "sha256": "868a053e736046f26ed189a04272d548746d90b94a42b9baa71a62d2d7329bd9"
+    },
+    "EXEC_TEACHERS_01.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/EXEC_TEACHERS_01.json",
+      "sha256": "9d10477cfce54ae9291744d9be641c2367395b144c0a8e1e77ceb53c48b9e0ff"
+    },
+    "FIT_MANIFEST152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/FIT_MANIFEST152.json",
+      "sha256": "ee5bd7e8731390df8657a445f4f56eb54a54fc67dc2d400c6f7e43448392355a"
+    },
+    "LEARNING152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/LEARNING152.json",
+      "sha256": "7aba9718f30eee823f338effe69bb6d06fa66d66aeaa57b71b9d7d5dc6e59fc5"
+    },
+    "PANEL152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/PANEL152.json",
+      "sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267"
+    },
+    "PLAN152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/PLAN152.json",
+      "sha256": "7dd7a4b54b304066b8c9280748007b1c67c8a6f91b5ae97e6884ca0a0cd1d57c"
+    }
+  },
+  "basis": "actual native queries + Torch backward/SGD updates + native current-byte validation; no playing strength measured",
+  "byte_identical_model_pairs": 24,
+  "games_executed": 0,
+  "matched_model_pairs": 46,
+  "planned_alias_null_controls": 96,
+  "planned_search_games": 92,
+  "planned_weight_eligible_games": 88,
+  "planned_weight_games": 184,
+  "remaining": "parent C07 checkpoint and game execution GO",
+  "schema": "origin152_c07_learning_receipt/v1",
+  "source_amendment": {
+    "changes": [
+      "explicit void/null classification with raw native zero retained",
+      "game binding includes actual game_runner_sha256"
+    ],
+    "new_source_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+    "old_source_sha256": "c86807777e2aebe5d112083215b254930ae46cce1bbc309da0a4a0b3d7f9ad99",
+    "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+    "phase_scope": "games outcome classification only; no panel/teacher/fit rerun",
+    "plan_sha256": "7dd7a4b54b304066b8c9280748007b1c67c8a6f91b5ae97e6884ca0a0cd1d57c",
+    "reason": "Japanese cycle-void native zero is an unscored void, not a draw",
+    "schema": "origin152_c07_learning_source_amendment/v1",
+    "status": "verified",
+    "test_command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/venv/bin/python",
+      "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_learning152.py"
+    ],
+    "test_exit_code": 0,
+    "test_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/TEST_LEARNING152_C07.log",
+    "test_log_sha256": "98dec32797ea5e317889fba0c59873a591921d36153d0b764a695be0d8c0e077",
+    "test_sha256": "6a8d26c229c4042e7246b92ddb37f396c184017b962aca4f7ff3a14ff3a9ef14",
+    "test_wall_s": 2.1791427429998294,
+    "utc": "2026-12-04T12:44:47.048816+00:00"
+  },
+  "status": "pregame_ready",
+  "updates_each": 48,
+  "utc": "2026-12-04T12:45:08.064829+00:00"
+}

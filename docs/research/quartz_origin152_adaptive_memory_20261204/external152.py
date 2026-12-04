@@ -357,6 +357,53 @@ def verify_locks(locks):
     for name,digest in locks.items():
         if not Path(name).is_file()or sha(name)!=digest:raise RuntimeError(f"frozen input changed: {name}")
 
+def opening_panel_sha256(plan):
+    data={"openings":plan["openings"],"opening_evidence":plan["opening_evidence"]}
+    return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+def active_source_binding(plan):
+    source=str(Path(__file__).resolve());original=plan["locks"][source]
+    amendment_path=OUT/"SOURCE_BINDING_AMENDMENT02.json"
+    if not amendment_path.exists():amendment_path=OUT/"SOURCE_BINDING_AMENDMENT01.json"
+    result=dict(source_path=source,source_sha256=original,amendment_sha256=None)
+    if not amendment_path.exists():return result
+    amendment=json.loads(amendment_path.read_text())
+    if amendment["original_plan_sha256"]!=sha(OUT/"PLAN.json"):
+        raise RuleError("source amendment original plan mismatch")
+    if amendment["opening_panel_sha256"]!=opening_panel_sha256(plan):
+        raise RuleError("source amendment must preserve exact frozen opening panel")
+    if sha(amendment["original_plan_snapshot"])!=amendment["original_plan_sha256"]:
+        raise RuleError("source amendment prior plan snapshot mismatch")
+    changes=amendment["changes"]
+    if len(changes)!=1 or changes[0]["path"]!=source or changes[0]["before_sha256"]!=original:
+        raise RuleError("source amendment may change only the external driver binding")
+    change=changes[0]
+    if sha(change["before_snapshot"])!=original:raise RuleError("source amendment prior source snapshot mismatch")
+    result.update(source_sha256=change["after_sha256"],amendment_sha256=sha(amendment_path))
+    dependency_path=OUT/"DEPENDENCY_BINDING_AMENDMENT01.json"
+    if dependency_path.exists():
+        dependency=json.loads(dependency_path.read_text());helper=str(D/"learning152.py")
+        if dependency["path"]!=helper or dependency["before_sha256"]!=plan["locks"][helper]:
+            raise RuleError("dependency amendment may bind only the frozen learning helper")
+        if dependency["original_plan_sha256"]!=sha(OUT/"PLAN.json")or dependency["opening_panel_sha256"]!=opening_panel_sha256(plan):
+            raise RuleError("dependency amendment must preserve plan/openings")
+        if sha(dependency["before_snapshot"])!=dependency["before_sha256"]:
+            raise RuleError("dependency original source snapshot mismatch")
+        if sha(dependency["comparison_receipt"])!=dependency["comparison_receipt_sha256"]:
+            raise RuleError("dependency semantic comparison receipt mismatch")
+        if sha(dependency["owner_amendment"])!=dependency["owner_amendment_sha256"]:
+            raise RuleError("dependency owner amendment mismatch")
+        result.update(dependency_locks={helper:dependency["after_sha256"]},
+                      dependency_amendment_sha256=sha(dependency_path))
+    return result
+
+def verify_plan_locks(plan):
+    binding=active_source_binding(plan);locks=dict(plan["locks"])
+    locks[binding["source_path"]]=binding["source_sha256"]
+    locks.update(binding.get("dependency_locks",{}))
+    verify_locks(locks)
+    return binding
+
 def rapfi_runtime():
     target=OUT/"rapfi_runtime";target.mkdir(parents=True,exist_ok=True)
     sources=[RAPFI,RAPFI_DIR/"config.toml",RAPFI_DIR/"model210901.bin",*sorted(RAPFI_DIR.glob("mix9svq*.bin.lz4"))]
@@ -478,19 +525,20 @@ def check_fit(lane):
                 updates=fit["updates"],parameter_delta_l2=fit["parameter_delta_l2"])
 
 def bind_models():
-    plan=json.loads((OUT/"PLAN.json").read_text());verify_locks(plan["locks"])
+    plan=json.loads((OUT/"PLAN.json").read_text());verify_plan_locks(plan)
     models={};blocked={}
     for lane in plan["openings"]:
         try:models[lane]=check_fit(lane)
         except Exception as error:blocked[lane]=dict(classification="input_dependency",reason=str(error))
     binding=dict(schema="quartz_origin152_external_bindings_v1",plan_sha256=sha(OUT/"PLAN.json"),
-                 models=models,blocked=blocked,selection="fixed final M seed1525101; both native arms same bytes")
+                 models=models,blocked=blocked,source_binding=active_source_binding(plan),selection="fixed final M seed1525101; both native arms same bytes")
     write_once(OUT/"BINDINGS.json",binding);write_once(D/"EXTERNAL_BINDINGS152.json",binding)
     return binding
 
 def verify_bindings(plan,binding):
-    verify_locks(plan["locks"])
+    verify_plan_locks(plan)
     if binding["plan_sha256"]!=sha(OUT/"PLAN.json"):raise RuntimeError("bound plan identity mismatch")
+    if binding["source_binding"]!=active_source_binding(plan):raise RuntimeError("bound source amendment changed")
     for lane,entry in binding["models"].items():
         if entry!=check_fit(lane):raise RuntimeError(f"bound actual fit changed: {lane}")
 
@@ -502,6 +550,16 @@ def board_from_history(history,n):
         if not isinstance(action,int)or not 0<=action<n*n or board[action]!=0:
             raise RuleError("specialist placement transcript invalid")
         board[action]=1 if ply%2==0 else 2
+    return board
+
+def specialist_board(state,n):
+    expected_lane="gomoku7"if n==7 else"rapfi15"
+    if state["lane"]!=expected_lane or state["terminal"]:raise RuleError("specialist lane/terminal mismatch")
+    if n==7 and state["config"].get("win_length")!=4:raise RuleError("NN7 requires exact win4")
+    if n==15 and state["config"].get("rule")!="Freestyle":raise RuleError("NNUE requires exact Freestyle")
+    board=board_from_history(state["history"],n)
+    if board!=state["metadata"].get("board_record"):raise RuleError("specialist native board_record/history mismatch")
+    if state["current_player"]!=(1 if len(state["history"])%2==0 else -1):raise RuleError("specialist native player/history mismatch")
     return board
 
 def parse_nnue(raw,request_id,board,side):
@@ -529,8 +587,7 @@ class NNUEPolicy:
         if startup!="QZ_READY 250615 mix9svq freestyle15":raise RuleError("NNUE bridge handshake mismatch")
     def move(self,state,deadline):
         if state["lane"]!="rapfi15"or state["terminal"]:raise RuleError("NNUE bridge only nonterminal freestyle15")
-        board=board_from_history(state["history"],15)
-        if board!=state["metadata"]["board"]:raise RuleError("NNUE native board/history mismatch")
+        board=specialist_board(state,15)
         self.seq+=1;self.p.send(f"EVAL {self.seq} "+"".join(map(str,board)))
         raw=self.p.until(lambda line:not line.startswith("MESSAGE "),deadline)[-1]
         result=parse_nnue(raw,self.seq,board,state["current_player"])
@@ -594,7 +651,7 @@ def serve_nn7(path):
                 if adapter.is_terminal()or action not in adapter.legal_moves():raise RuleError("NN7 independent history invalid")
                 adapter.apply_move(action)
             board=[0 if v==0 else 1 if v==1 else 2 for v in adapter._board]
-            if adapter.is_terminal()or board!=state["metadata"]["board"]or adapter._player!=state["current_player"]:
+            if adapter.is_terminal()or board!=specialist_board(state,7)or adapter._player!=state["current_player"]:
                 raise RuleError("NN7 independent board/player/terminal mismatch")
             legal=adapter.legal_moves()
             if sorted(legal)!=sorted(m["move_id"]for m in state["legal"]):raise RuleError("NN7 independent legal set mismatch")
@@ -619,7 +676,7 @@ def serve_nn7(path):
         print(json.dumps(result,allow_nan=False,separators=(",",":")),flush=True)
 
 def probe_specialists():
-    plan=json.loads((OUT/"PLAN.json").read_text());verify_locks(plan["locks"])
+    plan=json.loads((OUT/"PLAN.json").read_text());verify_plan_locks(plan)
     path=OUT/"SPECIALIST_PROBES.json"
     if path.exists():return json.loads(path.read_text())
     results={}
@@ -647,6 +704,23 @@ def probe_specialists():
     write_once(path,result);write_once(D/"EXTERNAL_SPECIALIST_PROBES152.json",result)
     return result
 
+def count_answered_evaluations(operations,pending):
+    """Known completed counts and genuinely unknown answered/in-flight searches."""
+    known=unknown=0
+    for operation in operations:
+        if operation["cmd"]!="search":continue
+        search=operation["receipt"].get("search")
+        value=search.get("evaluator_calls")if isinstance(search,dict)else None
+        if type(value)is int and value>=0:known+=value
+        else:unknown+=1
+    inflight=pending is not None and pending.get("cmd")=="search"
+    return dict(answered_physical_evaluator_calls=known,unreported_answered_search_calls=unknown,
+        inflight_evaluator_calls=None if inflight else 0,
+        physical_evaluator_calls_unknown=bool(unknown or inflight),
+        complete_physical_evaluator_calls=None if unknown or inflight else known,
+        physical_evaluator_calls=known,physical_evaluator_calls_complete=not(unknown or inflight),
+        physical_evaluator_calls_scope="known nonnegative completed search counts; missing answered counts or in-flight search unknown")
+
 def finalize_counts(record):
     moves=record["moves"]
     record["native_move_count"]=sum(m["native_turn"]for m in moves)
@@ -669,7 +743,7 @@ def run_one(cell):
     child_before=resource.getrusage(resource.RUSAGE_CHILDREN)
     bound=binding["models"].get(lane)
     r=dict(schema="quartz_origin152_external_game_v1",cell=c,plan_sha256=sha(OUT/"PLAN.json"),
-        binding_sha256=sha(OUT/"BINDINGS.json"),binary_sha256=plan["locks"][str(BIN)],
+        binding_sha256=sha(OUT/"BINDINGS.json"),source_binding=binding["source_binding"],binary_sha256=plan["locks"][str(BIN)],
         model_path=str(model_path(lane)),model_sha256=bound["sha256"]if bound else None,
         fit_receipt_sha256=bound["fit_receipt_sha256"]if bound else None,status="RUNNING",native_wdl=None,
         moves=[],opening=plan["openings"][lane],opening_replay_history=[],opening_replay_completed=False,source_commit=plan["source_commit"],
@@ -773,8 +847,6 @@ def run_one(cell):
         if native is not None:
             r["native_operations"]=native.operations
             r["unreceipted_native_request"]=native.pending
-            r["physical_evaluator_calls_complete"]=native.pending is None
-            r["physical_evaluator_calls_scope"]="completed native operation receipts; unfinished query count unknown"
             r.setdefault("final_native_state",native.state)
             if native.state is not None:r.setdefault("history",native.state.get("history",[]))
             try:native.close()
@@ -796,9 +868,9 @@ def run_one(cell):
             r.update(preclose_status=r["status"],preclose_wdl=r["native_wdl"],status="EXECUTION_FAILED",native_wdl=None,
                      classification="nonzero_process_exit",error="nonzero native/opponent exit after score; unscored")
         if native is not None:
-            r["physical_evaluator_calls"]=sum(o["receipt"].get("search",{}).get("evaluator_calls",0)for o in native.operations)
             r["native_operation_process_cpu_ns"]=sum(o["receipt"].get("operation_process_cpu_ns",0)for o in native.operations)
             r["native_operation_wall_ns"]=sum(o["receipt"].get("operation_wall_ns",0)for o in native.operations)
+        r.update(count_answered_evaluations(native.operations if native is not None else [],r.get("unreceipted_native_request")))
         after=resource.getrusage(resource.RUSAGE_CHILDREN)
         r["child_process_cpu_seconds"]=(after.ru_utime+after.ru_stime)-(child_before.ru_utime+child_before.ru_stime)
         r["child_ru_maxrss_running_max_kib"]=after.ru_maxrss
@@ -872,8 +944,9 @@ def audit():
                 except Exception as error:issues.append("search contract: "+str(error))
                 check(receipt["operation_wall_ns"]>=sr["wall_ns"],"search wall nested in whole operation")
                 check(receipt["operation_process_cpu_ns"]>=sr["process_cpu_ns"],"search CPU nested in whole operation")
-        calls=sum(o["receipt"].get("search",{}).get("evaluator_calls",0)for o in operations)
-        check(calls==r.get("physical_evaluator_calls",0),"physical evaluator receipt sum")
+        count_receipt=count_answered_evaluations(operations,r.get("unreceipted_native_request"))
+        for key,value in count_receipt.items():check(r.get(key)==value,"physical evaluator accounting: "+key)
+        check(r["source_binding"]==binding["source_binding"],"amended source binding")
         ref=None
         if cell["lane"]in ("tictactoe","gravity_connect4","hex5"):
             ref=spiel_game(cell["lane"]).new_initial_state()

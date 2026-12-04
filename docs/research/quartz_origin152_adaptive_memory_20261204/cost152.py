@@ -1,7 +1,7 @@
 """Origin152 matched work-token cost panel; no strength or cold-trace equivalence claim."""
 from common152 import *
 import argparse, time, resource, statistics, collections
-from learning152 import Native, frozen_model, trained_model, panel_roots
+from learning152 import Native, frozen_model, trained_model, panel_roots, model_identity
 OUT=RUN/"cost152";BIN=RUN/"mcts_demo152"
 ARMS=("baseline","store_only","stm","adaptive")
 CONTEXTS=("repeat_root","forward_descendant","trained_epoch")
@@ -46,7 +46,17 @@ def prepare():
  return plan
 def verify(plan):
  for p,h in plan["locks"].items():assert sha(p)==h,("cost input changed",p)
-def run_one(cell,plan):
+def warm_model_cache(plan,pending_count):
+ w=time.perf_counter_ns();c=time.process_time_ns()
+ identities={p:model_identity(p)for p in plan["model_fingerprints"]}
+ for p,ident in identities.items():assert ident["sha256"]==plan["locks"][p]
+ receipt=dict(schema="origin152_cost_client_setup/v1",cpu_ns=time.process_time_ns()-c,
+  wall_ns=time.perf_counter_ns()-w,model_identities=identities,pending_cells=pending_count,
+  semantics="uniform Python model validation cache warmup before every arm; native model reads remain per-search")
+ path=OUT/("SETUP-"+datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S%f")+".json")
+ save(path,receipt);receipt["path"]=str(path);receipt["sha256"]=sha(path)
+ return receipt
+def run_one(cell,plan,setup):
  path=OUT/"cells"/(cell["id"]+".json")
  if path.exists():
   old=read(path);assert old["plan_sha"]==sha(OUT/"PLAN152.json");return old
@@ -98,7 +108,10 @@ def run_one(cell,plan):
   rr=resource.getrusage(resource.RUSAGE_CHILDREN)
   result["native_process_cpu_ns"]=round(((rr.ru_utime+rr.ru_stime)-(ru.ru_utime+ru.ru_stime))*1e9)
   result["driver_cpu_ns"]=time.process_time_ns()-c
-  result["all_in_cpu_ns"]=result["native_process_cpu_ns"]+result["driver_cpu_ns"]
+  result["measured_cell_cpu_ns"]=result["native_process_cpu_ns"]+result["driver_cpu_ns"]
+  result["shared_setup_cpu_share_ns"]=setup["cpu_ns"]/setup["pending_cells"]
+  result["setup_receipt_sha256"]=setup["sha256"]
+  result["all_in_cpu_ns"]=result["measured_cell_cpu_ns"]+result["shared_setup_cpu_share_ns"]
   result["all_in_wall_ns"]=time.perf_counter_ns()-w
   result["child_peak_rss_kib_cumulative_max"]=rr.ru_maxrss
   save(path,result)
@@ -136,7 +149,7 @@ def summary(plan):
    stats[context+":"+arm]["pairs"]=len(p)
  out=dict(schema="origin152_cost_summary/v1",planned=len(plan["cells"]),executed=len(rows),
   statuses=dict(collections.Counter(x["status"]for x in rows)),pairs=pairs,summary=stats,
-  source_locks=plan["locks"],limitations=["One fixed calibration state per lane; repeated caps/arms are not independent roots.","Timing under declared CPU concurrency; wall/CPU separate.","Matched work tokens, not matched accuracy or wall budget.","Eager-restoration policy changes are measured, not asserted absent.","Charged memory bytes and process peakRSS are different quantities."])
+  source_locks=plan["locks"],limitations=["One fixed calibration state per lane; repeated caps/arms are not independent roots.","Timing under declared CPU concurrency; wall/CPU separate. Uniform Python model-validation cache is prewarmed; its one-time CPU is equally allocated over newly executed cells and retained separately.","Matched work tokens, not matched accuracy or wall budget.","Eager-restoration policy changes are measured, not asserted absent.","Charged memory bytes and process peakRSS are different quantities."])
  save(OUT/"SUMMARY152.json",out);save(D/"COST152.json",out)
  return out
 def main():
@@ -145,8 +158,10 @@ def main():
   p=prepare();print(json.dumps({"planned":len(p["cells"])}));return
  p=read(OUT/"PLAN152.json");verify(p)
  if args.stage=="run":
+  pending=[c for c in p["cells"]if not(OUT/"cells"/(c["id"]+".json")).exists()]
+  setup=warm_model_cache(p,len(pending))if pending else None
   for c in p["cells"]:
-   r=run_one(c,p)
+   r=run_one(c,p,setup)
    print(json.dumps({"cell":c["id"],"status":r["status"]}),flush=True)
    if r["status"]!="COMPLETED":raise RuntimeError("cost cell failed; preserve receipt and diagnose")
   verify(p)

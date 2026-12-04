@@ -171,3 +171,51 @@ def test_pons_timeout_preserves_actual_exit_and_partial_output(tmp_path,monkeypa
     row=json.loads(log.read_text())
     assert row['timed_out']and row['returncode']==-9
     assert row['stdout']=='partial final stdout'and row['stderr']=='deadline stderr'
+
+
+@pytest.mark.parametrize('n,lane,config',[(7,'gomoku7',{'win_length':4}),(15,'rapfi15',{'rule':'Freestyle'})])
+def test_specialist_uses_actual_native_board_record_field(n,lane,config):
+    history=[0,8,3,17];board=x.board_from_history(history,n)
+    state=dict(lane=lane,terminal=False,config=config,history=history,current_player=1,metadata={'board_record':board})
+    assert x.specialist_board(state,n)==board
+    bad=copy.deepcopy(state);bad['metadata']={'board':board}
+    with pytest.raises(x.RuleError):x.specialist_board(bad,n)
+    bad=copy.deepcopy(state);bad['history']=[0,8,3,18]
+    with pytest.raises(x.RuleError):x.specialist_board(bad,n)
+
+
+def test_evaluator_counts_distinguish_answered_error_and_pending():
+    good={'cmd':'search','receipt':{'ok':True,'search':{'evaluator_calls':7}}}
+    answered_error={'cmd':'search','receipt':{'ok':False,'error':'panic after possible evaluator work'}}
+    no_search={'cmd':'open','receipt':{'ok':True}}
+    normal=x.count_answered_evaluations([no_search,good],None)
+    assert normal['physical_evaluator_calls']==7 and normal['complete_physical_evaluator_calls']==7
+    assert normal['physical_evaluator_calls_complete']and not normal['physical_evaluator_calls_unknown']
+    error=x.count_answered_evaluations([good,answered_error],None)
+    assert error['answered_physical_evaluator_calls']==7 and error['unreported_answered_search_calls']==1
+    assert error['complete_physical_evaluator_calls']is None and error['physical_evaluator_calls_unknown']
+    assert not error['physical_evaluator_calls_complete']
+    pending=x.count_answered_evaluations([good],{'cmd':'search'})
+    assert pending['inflight_evaluator_calls']is None and pending['complete_physical_evaluator_calls']is None
+    assert x.count_answered_evaluations([good],{'cmd':'inspect'})['complete_physical_evaluator_calls']==7
+    for value in (None,-1,True,'7',float('nan')):
+        malformed={'cmd':'search','receipt':{'search':{'evaluator_calls':value}}}
+        assert x.count_answered_evaluations([malformed],None)['unreported_answered_search_calls']==1
+
+
+def test_source_amendment_preserves_openings_and_only_one_source(tmp_path,monkeypatch):
+    source=tmp_path/'external152.py';source.write_text('new source')
+    old_source=tmp_path/'old_source.py';old_source.write_text('old source')
+    monkeypatch.setattr(x,'OUT',tmp_path);monkeypatch.setattr(x,'__file__',str(source))
+    plan={'locks':{str(source):x.sha(old_source)},'openings':{'tictactoe':[2,6]},'opening_evidence':{'calls':0}}
+    plan_path=tmp_path/'PLAN.json';plan_path.write_text(json.dumps(plan))
+    snapshot=tmp_path/'PLAN.before.json';snapshot.write_bytes(plan_path.read_bytes())
+    amendment=dict(original_plan_sha256=x.sha(plan_path),original_plan_snapshot=str(snapshot),
+        opening_panel_sha256=x.opening_panel_sha256(plan),changes=[dict(path=str(source),before_sha256=x.sha(old_source),
+        after_sha256=x.sha(source),before_snapshot=str(old_source))])
+    path=tmp_path/'SOURCE_BINDING_AMENDMENT01.json';path.write_text(json.dumps(amendment))
+    assert x.verify_plan_locks(plan)['source_sha256']==x.sha(source)
+    changed=copy.deepcopy(plan);changed['openings']['tictactoe']=[2,7]
+    with pytest.raises(x.RuleError):x.verify_plan_locks(changed)
+    amendment['changes'].append(dict(amendment['changes'][0]));path.write_text(json.dumps(amendment))
+    with pytest.raises(x.RuleError):x.verify_plan_locks(plan)

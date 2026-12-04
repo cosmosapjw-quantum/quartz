@@ -789,6 +789,11 @@ def outcome_record(state, candidate_player, stop_reason):
         first = state["outcome_first"]
         if first not in (-1,0,1):
             raise ContractError("native terminal result outside win/draw/loss")
+        if state.get("metadata",{}).get("japanese_cycle_void",False):
+            if first != 0:
+                raise ContractError("Japanese cycle-void marker conflicts with native scalar")
+            return dict(status="void",terminal=True,outcome_first=None,candidate_outcome=None,
+                        raw_native_outcome_first=first,stop_reason="native_japanese_cycle_void")
         return dict(status="completed", terminal=True, outcome_first=first,
                     candidate_outcome=first*candidate_player, stop_reason="native_terminal")
     return dict(status="censored",terminal=False,outcome_first=None,
@@ -856,7 +861,7 @@ def game_one(spec):
     binding = dict(panel_sha256=sha(OUT/"PANEL152.json"),plan_sha256=sha(OUT/"PLAN152.json"),
                    model_identities={str(side):model_identity(model) for side,model in models.items()},
                    kind=spec["kind"],lane=lane,opening_id=spec["opening"]["id"],
-                   seed=spec["seed"],candidate_player=candidate,game_tokens=16)
+                   seed=spec["seed"],candidate_player=candidate,game_tokens=16,game_runner_sha256=sha(__file__))
     if path.exists():
         old = read(path)
         if old["binding"] != binding:

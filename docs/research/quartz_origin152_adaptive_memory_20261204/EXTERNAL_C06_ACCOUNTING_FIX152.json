@@ -1,0 +1,51 @@
+{
+  "correction": "Answered search errors missing valid evaluator count and pending searches remain unknown; completed total null; known observed count separate",
+  "executions": [
+    {
+      "argv": [
+        "./venv/bin/python",
+        "-m",
+        "py_compile",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C06_accounting_fix_check_0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "./venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C06_accounting_fix_check_1.log",
+      "log_sha256": "4e11d41c9c3b9fe5d0f9547a777cf79f1775e08983d86df9201018d98d3c5594",
+      "stdout": "........................                                                 [100%]\n24 passed in 0.06s\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C06_accounting_fix_check_2.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": ""
+    }
+  ],
+  "files": {
+    "external152.py": "395792394b5ec0be8ed08c817b9ce3d01ed7d36efec9266cacafeff251da270e",
+    "test_external152.py": "c7e64e3af1cad88ad1f94e44cdc7de5252cc1f446abc0c0d81209fc94377a643"
+  },
+  "new_games": 0,
+  "new_searches": 0,
+  "schema": "origin152_external_c06_accounting_fix_v1",
+  "status": "PASS_SCOPED",
+  "utc": "2026-12-04T12:45:36.991798+00:00"
+}

@@ -10,12 +10,15 @@ def restore(stage):
  unique=set(m["data"].values());byte_count=0
  for h in unique:
   p=BACKUP/"objects"/h;assert sha(p)==h;byte_count+=p.stat().st_size
- # Delta bundle intentionally requires immutable base; earlier-cycle backups and remote remain preserved.
+ # The full immutable base bundle plus this cumulative delta and CAS are standalone backups.
+ base_info=read(BACKUP/"BASE152.json");base_bundle=Path(base_info["path"])
+ assert base_info["base"]==BASE and sha(base_bundle)==base_info["sha256"]
  started=time.time()
  with tempfile.TemporaryDirectory(prefix="quartz152-restore-",dir=ROOT.parent)as tmp:
   root=Path(tmp)/"repo";root.mkdir()
   run("git","init","-q",str(root))
-  run("git","fetch","--no-tags","--depth=1",str(ROOT),BASE,cwd=root)
+  run("git","bundle","verify",str(base_bundle),cwd=root)
+  run("git","fetch","--no-tags",str(base_bundle),base_info["source_ref"],cwd=root)
   run("git","update-ref","refs/heads/base",BASE,cwd=root)
   run("git","bundle","verify",str(bundle),cwd=root)
   run("git","fetch","--no-tags",str(bundle),"HEAD",cwd=root)
@@ -35,7 +38,8 @@ def restore(stage):
    if q.suffix in(".pt",".pth",".bin")and("model"in rel.lower()or"checkpoint"in rel.lower()):models+=1
   out={"status":"implementation_verified","stage":stage,"head":m["head"],"tree":tree,
        "bundle":bundle.name,"bundle_sha256":m["bundle_sha"],"manifest_sha256":sha(mpath),
-       "required_base":BASE,"base_source":"isolated shallow fetch from retained repository; delta is not standalone",
+       "required_base":BASE,"base_source":"verified complete-history base bundle; no live repository or network needed",
+       "base_bundle_sha256":base_info["sha256"],"base_bundle_bytes":base_info["bytes"],
        "cas_objects_checked":len(unique),"data_paths_restored":copied,"restored_model_named_paths":models,
        "unique_data_bytes":byte_count,"mathharness_sha256":m["mathharness_sha"],"elapsed_s":time.time()-started,
        "tests":["bundle prerequisites verified","isolated exact HEAD/tree checkout","git connectivity","every CAS digest","every materialized data path","harness identity"],

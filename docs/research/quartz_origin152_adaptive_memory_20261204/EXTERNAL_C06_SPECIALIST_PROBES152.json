@@ -1,0 +1,4031 @@
+{
+  "binary_sha256": "ac831173d5d698bffb33488a0c315d0ac6a076407d767643b0aca5c066b28d63",
+  "native_searches": 0,
+  "new_games": 0,
+  "results": {
+    "NN7_X1_policy": {
+      "classification": "protocol_or_environment",
+      "engine": "NN7_X1_policy",
+      "error": "RuleError('NN7 specialist response identity: {\\'ok\\': False, \\'id\\': 1, \\'error\\': \"KeyError(\\'board\\')\"}')",
+      "exitcode": 0,
+      "history": [
+        0,
+        8,
+        3,
+        17
+      ],
+      "lane": "gomoku7",
+      "native_exitcode": 0,
+      "native_operations": [
+        {
+          "cmd": "open",
+          "receipt": {
+            "client_process_cpu_ns": 451887,
+            "client_request_wall_ns": 1121618,
+            "config": {
+              "initial_options": {},
+              "lane": "gomoku7",
+              "origin": "native_initial",
+              "win_length": 4
+            },
+            "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+            "current_player": 1,
+            "encoder_revision": 1,
+            "evaluator_calls": 0,
+            "history": [
+              0,
+              8,
+              3,
+              17
+            ],
+            "history_debug": [
+              "0",
+              "8",
+              "3",
+              "17"
+            ],
+            "history_digest": "2ca496c9f4fefaf8",
+            "history_digest_kind": "fnv1a64_noncryptographic_transcript_index",
+            "lane": "gomoku7",
+            "legal": [
+              {
+                "display": "1",
+                "move_id": 1,
+                "policy_idx": 1,
+                "wire": "1"
+              },
+              {
+                "display": "2",
+                "move_id": 2,
+                "policy_idx": 2,
+                "wire": "2"
+              },
+              {
+                "display": "4",
+                "move_id": 4,
+                "policy_idx": 4,
+                "wire": "4"
+              },
+              {
+                "display": "5",
+                "move_id": 5,
+                "policy_idx": 5,
+                "wire": "5"
+              },
+              {
+                "display": "6",
+                "move_id": 6,
+                "policy_idx": 6,
+                "wire": "6"
+              },
+              {
+                "display": "7",
+                "move_id": 7,
+                "policy_idx": 7,
+                "wire": "7"
+              },
+              {
+                "display": "9",
+                "move_id": 9,
+                "policy_idx": 9,
+                "wire": "9"
+              },
+              {
+                "display": "10",
+                "move_id": 10,
+                "policy_idx": 10,
+                "wire": "10"
+              },
+              {
+                "display": "11",
+                "move_id": 11,
+                "policy_idx": 11,
+                "wire": "11"
+              },
+              {
+                "display": "12",
+                "move_id": 12,
+                "policy_idx": 12,
+                "wire": "12"
+              },
+              {
+                "display": "13",
+                "move_id": 13,
+                "policy_idx": 13,
+                "wire": "13"
+              },
+              {
+                "display": "14",
+                "move_id": 14,
+                "policy_idx": 14,
+                "wire": "14"
+              },
+              {
+                "display": "15",
+                "move_id": 15,
+                "policy_idx": 15,
+                "wire": "15"
+              },
+              {
+                "display": "16",
+                "move_id": 16,
+                "policy_idx": 16,
+                "wire": "16"
+              },
+              {
+                "display": "18",
+                "move_id": 18,
+                "policy_idx": 18,
+                "wire": "18"
+              },
+              {
+                "display": "19",
+                "move_id": 19,
+                "policy_idx": 19,
+                "wire": "19"
+              },
+              {
+                "display": "20",
+                "move_id": 20,
+                "policy_idx": 20,
+                "wire": "20"
+              },
+              {
+                "display": "21",
+                "move_id": 21,
+                "policy_idx": 21,
+                "wire": "21"
+              },
+              {
+                "display": "22",
+                "move_id": 22,
+                "policy_idx": 22,
+                "wire": "22"
+              },
+              {
+                "display": "23",
+                "move_id": 23,
+                "policy_idx": 23,
+                "wire": "23"
+              },
+              {
+                "display": "24",
+                "move_id": 24,
+                "policy_idx": 24,
+                "wire": "24"
+              },
+              {
+                "display": "25",
+                "move_id": 25,
+                "policy_idx": 25,
+                "wire": "25"
+              },
+              {
+                "display": "26",
+                "move_id": 26,
+                "policy_idx": 26,
+                "wire": "26"
+              },
+              {
+                "display": "27",
+                "move_id": 27,
+                "policy_idx": 27,
+                "wire": "27"
+              },
+              {
+                "display": "28",
+                "move_id": 28,
+                "policy_idx": 28,
+                "wire": "28"
+              },
+              {
+                "display": "29",
+                "move_id": 29,
+                "policy_idx": 29,
+                "wire": "29"
+              },
+              {
+                "display": "30",
+                "move_id": 30,
+                "policy_idx": 30,
+                "wire": "30"
+              },
+              {
+                "display": "31",
+                "move_id": 31,
+                "policy_idx": 31,
+                "wire": "31"
+              },
+              {
+                "display": "32",
+                "move_id": 32,
+                "policy_idx": 32,
+                "wire": "32"
+              },
+              {
+                "display": "33",
+                "move_id": 33,
+                "policy_idx": 33,
+                "wire": "33"
+              },
+              {
+                "display": "34",
+                "move_id": 34,
+                "policy_idx": 34,
+                "wire": "34"
+              },
+              {
+                "display": "35",
+                "move_id": 35,
+                "policy_idx": 35,
+                "wire": "35"
+              },
+              {
+                "display": "36",
+                "move_id": 36,
+                "policy_idx": 36,
+                "wire": "36"
+              },
+              {
+                "display": "37",
+                "move_id": 37,
+                "policy_idx": 37,
+                "wire": "37"
+              },
+              {
+                "display": "38",
+                "move_id": 38,
+                "policy_idx": 38,
+                "wire": "38"
+              },
+              {
+                "display": "39",
+                "move_id": 39,
+                "policy_idx": 39,
+                "wire": "39"
+              },
+              {
+                "display": "40",
+                "move_id": 40,
+                "policy_idx": 40,
+                "wire": "40"
+              },
+              {
+                "display": "41",
+                "move_id": 41,
+                "policy_idx": 41,
+                "wire": "41"
+              },
+              {
+                "display": "42",
+                "move_id": 42,
+                "policy_idx": 42,
+                "wire": "42"
+              },
+              {
+                "display": "43",
+                "move_id": 43,
+                "policy_idx": 43,
+                "wire": "43"
+              },
+              {
+                "display": "44",
+                "move_id": 44,
+                "policy_idx": 44,
+                "wire": "44"
+              },
+              {
+                "display": "45",
+                "move_id": 45,
+                "policy_idx": 45,
+                "wire": "45"
+              },
+              {
+                "display": "46",
+                "move_id": 46,
+                "policy_idx": 46,
+                "wire": "46"
+              },
+              {
+                "display": "47",
+                "move_id": 47,
+                "policy_idx": 47,
+                "wire": "47"
+              },
+              {
+                "display": "48",
+                "move_id": 48,
+                "policy_idx": 48,
+                "wire": "48"
+              }
+            ],
+            "metadata": {
+              "board_record": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "board_record_kind": "GameState::board_state_record"
+            },
+            "n_actions": 49,
+            "native_hash": "61c9177db838b8ac",
+            "ok": true,
+            "operation_process_cpu_ns": 205054,
+            "operation_wall_ns": 206901,
+            "outcome_black": null,
+            "outcome_current": null,
+            "outcome_first": null,
+            "outcome_provenance": "native_GameState_rules_not_external_adjudication",
+            "player_plus_one": "black_or_X",
+            "schema": "quartz_state152_v1",
+            "session_id": 1,
+            "state_version": 4,
+            "terminal": false,
+            "tt_hash": "61c9177db838b8ac"
+          }
+        },
+        {
+          "cmd": "close",
+          "receipt": {
+            "client_process_cpu_ns": 283232,
+            "client_request_wall_ns": 301549,
+            "closed": true,
+            "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+            "evaluator_calls": 0,
+            "ok": true,
+            "operation_process_cpu_ns": 7764,
+            "operation_wall_ns": 9247,
+            "schema": "quartz_state152_v1",
+            "session_id": 1
+          }
+        }
+      ],
+      "native_state": {
+        "client_process_cpu_ns": 451887,
+        "client_request_wall_ns": 1121618,
+        "config": {
+          "initial_options": {},
+          "lane": "gomoku7",
+          "origin": "native_initial",
+          "win_length": 4
+        },
+        "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+        "current_player": 1,
+        "encoder_revision": 1,
+        "evaluator_calls": 0,
+        "history": [
+          0,
+          8,
+          3,
+          17
+        ],
+        "history_debug": [
+          "0",
+          "8",
+          "3",
+          "17"
+        ],
+        "history_digest": "2ca496c9f4fefaf8",
+        "history_digest_kind": "fnv1a64_noncryptographic_transcript_index",
+        "lane": "gomoku7",
+        "legal": [
+          {
+            "display": "1",
+            "move_id": 1,
+            "policy_idx": 1,
+            "wire": "1"
+          },
+          {
+            "display": "2",
+            "move_id": 2,
+            "policy_idx": 2,
+            "wire": "2"
+          },
+          {
+            "display": "4",
+            "move_id": 4,
+            "policy_idx": 4,
+            "wire": "4"
+          },
+          {
+            "display": "5",
+            "move_id": 5,
+            "policy_idx": 5,
+            "wire": "5"
+          },
+          {
+            "display": "6",
+            "move_id": 6,
+            "policy_idx": 6,
+            "wire": "6"
+          },
+          {
+            "display": "7",
+            "move_id": 7,
+            "policy_idx": 7,
+            "wire": "7"
+          },
+          {
+            "display": "9",
+            "move_id": 9,
+            "policy_idx": 9,
+            "wire": "9"
+          },
+          {
+            "display": "10",
+            "move_id": 10,
+            "policy_idx": 10,
+            "wire": "10"
+          },
+          {
+            "display": "11",
+            "move_id": 11,
+            "policy_idx": 11,
+            "wire": "11"
+          },
+          {
+            "display": "12",
+            "move_id": 12,
+            "policy_idx": 12,
+            "wire": "12"
+          },
+          {
+            "display": "13",
+            "move_id": 13,
+            "policy_idx": 13,
+            "wire": "13"
+          },
+          {
+            "display": "14",
+            "move_id": 14,
+            "policy_idx": 14,
+            "wire": "14"
+          },
+          {
+            "display": "15",
+            "move_id": 15,
+            "policy_idx": 15,
+            "wire": "15"
+          },
+          {
+            "display": "16",
+            "move_id": 16,
+            "policy_idx": 16,
+            "wire": "16"
+          },
+          {
+            "display": "18",
+            "move_id": 18,
+            "policy_idx": 18,
+            "wire": "18"
+          },
+          {
+            "display": "19",
+            "move_id": 19,
+            "policy_idx": 19,
+            "wire": "19"
+          },
+          {
+            "display": "20",
+            "move_id": 20,
+            "policy_idx": 20,
+            "wire": "20"
+          },
+          {
+            "display": "21",
+            "move_id": 21,
+            "policy_idx": 21,
+            "wire": "21"
+          },
+          {
+            "display": "22",
+            "move_id": 22,
+            "policy_idx": 22,
+            "wire": "22"
+          },
+          {
+            "display": "23",
+            "move_id": 23,
+            "policy_idx": 23,
+            "wire": "23"
+          },
+          {
+            "display": "24",
+            "move_id": 24,
+            "policy_idx": 24,
+            "wire": "24"
+          },
+          {
+            "display": "25",
+            "move_id": 25,
+            "policy_idx": 25,
+            "wire": "25"
+          },
+          {
+            "display": "26",
+            "move_id": 26,
+            "policy_idx": 26,
+            "wire": "26"
+          },
+          {
+            "display": "27",
+            "move_id": 27,
+            "policy_idx": 27,
+            "wire": "27"
+          },
+          {
+            "display": "28",
+            "move_id": 28,
+            "policy_idx": 28,
+            "wire": "28"
+          },
+          {
+            "display": "29",
+            "move_id": 29,
+            "policy_idx": 29,
+            "wire": "29"
+          },
+          {
+            "display": "30",
+            "move_id": 30,
+            "policy_idx": 30,
+            "wire": "30"
+          },
+          {
+            "display": "31",
+            "move_id": 31,
+            "policy_idx": 31,
+            "wire": "31"
+          },
+          {
+            "display": "32",
+            "move_id": 32,
+            "policy_idx": 32,
+            "wire": "32"
+          },
+          {
+            "display": "33",
+            "move_id": 33,
+            "policy_idx": 33,
+            "wire": "33"
+          },
+          {
+            "display": "34",
+            "move_id": 34,
+            "policy_idx": 34,
+            "wire": "34"
+          },
+          {
+            "display": "35",
+            "move_id": 35,
+            "policy_idx": 35,
+            "wire": "35"
+          },
+          {
+            "display": "36",
+            "move_id": 36,
+            "policy_idx": 36,
+            "wire": "36"
+          },
+          {
+            "display": "37",
+            "move_id": 37,
+            "policy_idx": 37,
+            "wire": "37"
+          },
+          {
+            "display": "38",
+            "move_id": 38,
+            "policy_idx": 38,
+            "wire": "38"
+          },
+          {
+            "display": "39",
+            "move_id": 39,
+            "policy_idx": 39,
+            "wire": "39"
+          },
+          {
+            "display": "40",
+            "move_id": 40,
+            "policy_idx": 40,
+            "wire": "40"
+          },
+          {
+            "display": "41",
+            "move_id": 41,
+            "policy_idx": 41,
+            "wire": "41"
+          },
+          {
+            "display": "42",
+            "move_id": 42,
+            "policy_idx": 42,
+            "wire": "42"
+          },
+          {
+            "display": "43",
+            "move_id": 43,
+            "policy_idx": 43,
+            "wire": "43"
+          },
+          {
+            "display": "44",
+            "move_id": 44,
+            "policy_idx": 44,
+            "wire": "44"
+          },
+          {
+            "display": "45",
+            "move_id": 45,
+            "policy_idx": 45,
+            "wire": "45"
+          },
+          {
+            "display": "46",
+            "move_id": 46,
+            "policy_idx": 46,
+            "wire": "46"
+          },
+          {
+            "display": "47",
+            "move_id": 47,
+            "policy_idx": 47,
+            "wire": "47"
+          },
+          {
+            "display": "48",
+            "move_id": 48,
+            "policy_idx": 48,
+            "wire": "48"
+          }
+        ],
+        "metadata": {
+          "board_record": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "board_record_kind": "GameState::board_state_record"
+        },
+        "n_actions": 49,
+        "native_hash": "61c9177db838b8ac",
+        "ok": true,
+        "operation_process_cpu_ns": 205054,
+        "operation_wall_ns": 206901,
+        "outcome_black": null,
+        "outcome_current": null,
+        "outcome_first": null,
+        "outcome_provenance": "native_GameState_rules_not_external_adjudication",
+        "player_plus_one": "black_or_X",
+        "schema": "quartz_state152_v1",
+        "session_id": 1,
+        "state_version": 4,
+        "terminal": false,
+        "tt_hash": "61c9177db838b8ac"
+      },
+      "new_games": 0,
+      "status": "BLOCKED_ROUTE",
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py\", line 559, in move\n    raise RuleError(f\"NN7 specialist response identity: {result}\")\nexternal152.RuleError: NN7 specialist response identity: {'ok': False, 'id': 1, 'error': \"KeyError('board')\"}\n"
+    },
+    "Rapfi_NNUE_policy": {
+      "classification": "protocol_or_environment",
+      "engine": "Rapfi_NNUE_policy",
+      "error": "KeyError('board')",
+      "exitcode": 0,
+      "history": [
+        112,
+        113,
+        97,
+        127
+      ],
+      "lane": "rapfi15",
+      "native_exitcode": 0,
+      "native_operations": [
+        {
+          "cmd": "open",
+          "receipt": {
+            "client_process_cpu_ns": 711082,
+            "client_request_wall_ns": 1751666,
+            "config": {
+              "initial_options": {},
+              "lane": "rapfi15",
+              "origin": "native_initial",
+              "rule": "Freestyle",
+              "size": 15
+            },
+            "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+            "current_player": 1,
+            "encoder_revision": 1,
+            "evaluator_calls": 0,
+            "history": [
+              112,
+              113,
+              97,
+              127
+            ],
+            "history_debug": [
+              "112",
+              "113",
+              "97",
+              "127"
+            ],
+            "history_digest": "9f29b782965cb466",
+            "history_digest_kind": "fnv1a64_noncryptographic_transcript_index",
+            "lane": "rapfi15",
+            "legal": [
+              {
+                "display": "0",
+                "move_id": 0,
+                "policy_idx": 0,
+                "wire": "0"
+              },
+              {
+                "display": "1",
+                "move_id": 1,
+                "policy_idx": 1,
+                "wire": "1"
+              },
+              {
+                "display": "2",
+                "move_id": 2,
+                "policy_idx": 2,
+                "wire": "2"
+              },
+              {
+                "display": "3",
+                "move_id": 3,
+                "policy_idx": 3,
+                "wire": "3"
+              },
+              {
+                "display": "4",
+                "move_id": 4,
+                "policy_idx": 4,
+                "wire": "4"
+              },
+              {
+                "display": "5",
+                "move_id": 5,
+                "policy_idx": 5,
+                "wire": "5"
+              },
+              {
+                "display": "6",
+                "move_id": 6,
+                "policy_idx": 6,
+                "wire": "6"
+              },
+              {
+                "display": "7",
+                "move_id": 7,
+                "policy_idx": 7,
+                "wire": "7"
+              },
+              {
+                "display": "8",
+                "move_id": 8,
+                "policy_idx": 8,
+                "wire": "8"
+              },
+              {
+                "display": "9",
+                "move_id": 9,
+                "policy_idx": 9,
+                "wire": "9"
+              },
+              {
+                "display": "10",
+                "move_id": 10,
+                "policy_idx": 10,
+                "wire": "10"
+              },
+              {
+                "display": "11",
+                "move_id": 11,
+                "policy_idx": 11,
+                "wire": "11"
+              },
+              {
+                "display": "12",
+                "move_id": 12,
+                "policy_idx": 12,
+                "wire": "12"
+              },
+              {
+                "display": "13",
+                "move_id": 13,
+                "policy_idx": 13,
+                "wire": "13"
+              },
+              {
+                "display": "14",
+                "move_id": 14,
+                "policy_idx": 14,
+                "wire": "14"
+              },
+              {
+                "display": "15",
+                "move_id": 15,
+                "policy_idx": 15,
+                "wire": "15"
+              },
+              {
+                "display": "16",
+                "move_id": 16,
+                "policy_idx": 16,
+                "wire": "16"
+              },
+              {
+                "display": "17",
+                "move_id": 17,
+                "policy_idx": 17,
+                "wire": "17"
+              },
+              {
+                "display": "18",
+                "move_id": 18,
+                "policy_idx": 18,
+                "wire": "18"
+              },
+              {
+                "display": "19",
+                "move_id": 19,
+                "policy_idx": 19,
+                "wire": "19"
+              },
+              {
+                "display": "20",
+                "move_id": 20,
+                "policy_idx": 20,
+                "wire": "20"
+              },
+              {
+                "display": "21",
+                "move_id": 21,
+                "policy_idx": 21,
+                "wire": "21"
+              },
+              {
+                "display": "22",
+                "move_id": 22,
+                "policy_idx": 22,
+                "wire": "22"
+              },
+              {
+                "display": "23",
+                "move_id": 23,
+                "policy_idx": 23,
+                "wire": "23"
+              },
+              {
+                "display": "24",
+                "move_id": 24,
+                "policy_idx": 24,
+                "wire": "24"
+              },
+              {
+                "display": "25",
+                "move_id": 25,
+                "policy_idx": 25,
+                "wire": "25"
+              },
+              {
+                "display": "26",
+                "move_id": 26,
+                "policy_idx": 26,
+                "wire": "26"
+              },
+              {
+                "display": "27",
+                "move_id": 27,
+                "policy_idx": 27,
+                "wire": "27"
+              },
+              {
+                "display": "28",
+                "move_id": 28,
+                "policy_idx": 28,
+                "wire": "28"
+              },
+              {
+                "display": "29",
+                "move_id": 29,
+                "policy_idx": 29,
+                "wire": "29"
+              },
+              {
+                "display": "30",
+                "move_id": 30,
+                "policy_idx": 30,
+                "wire": "30"
+              },
+              {
+                "display": "31",
+                "move_id": 31,
+                "policy_idx": 31,
+                "wire": "31"
+              },
+              {
+                "display": "32",
+                "move_id": 32,
+                "policy_idx": 32,
+                "wire": "32"
+              },
+              {
+                "display": "33",
+                "move_id": 33,
+                "policy_idx": 33,
+                "wire": "33"
+              },
+              {
+                "display": "34",
+                "move_id": 34,
+                "policy_idx": 34,
+                "wire": "34"
+              },
+              {
+                "display": "35",
+                "move_id": 35,
+                "policy_idx": 35,
+                "wire": "35"
+              },
+              {
+                "display": "36",
+                "move_id": 36,
+                "policy_idx": 36,
+                "wire": "36"
+              },
+              {
+                "display": "37",
+                "move_id": 37,
+                "policy_idx": 37,
+                "wire": "37"
+              },
+              {
+                "display": "38",
+                "move_id": 38,
+                "policy_idx": 38,
+                "wire": "38"
+              },
+              {
+                "display": "39",
+                "move_id": 39,
+                "policy_idx": 39,
+                "wire": "39"
+              },
+              {
+                "display": "40",
+                "move_id": 40,
+                "policy_idx": 40,
+                "wire": "40"
+              },
+              {
+                "display": "41",
+                "move_id": 41,
+                "policy_idx": 41,
+                "wire": "41"
+              },
+              {
+                "display": "42",
+                "move_id": 42,
+                "policy_idx": 42,
+                "wire": "42"
+              },
+              {
+                "display": "43",
+                "move_id": 43,
+                "policy_idx": 43,
+                "wire": "43"
+              },
+              {
+                "display": "44",
+                "move_id": 44,
+                "policy_idx": 44,
+                "wire": "44"
+              },
+              {
+                "display": "45",
+                "move_id": 45,
+                "policy_idx": 45,
+                "wire": "45"
+              },
+              {
+                "display": "46",
+                "move_id": 46,
+                "policy_idx": 46,
+                "wire": "46"
+              },
+              {
+                "display": "47",
+                "move_id": 47,
+                "policy_idx": 47,
+                "wire": "47"
+              },
+              {
+                "display": "48",
+                "move_id": 48,
+                "policy_idx": 48,
+                "wire": "48"
+              },
+              {
+                "display": "49",
+                "move_id": 49,
+                "policy_idx": 49,
+                "wire": "49"
+              },
+              {
+                "display": "50",
+                "move_id": 50,
+                "policy_idx": 50,
+                "wire": "50"
+              },
+              {
+                "display": "51",
+                "move_id": 51,
+                "policy_idx": 51,
+                "wire": "51"
+              },
+              {
+                "display": "52",
+                "move_id": 52,
+                "policy_idx": 52,
+                "wire": "52"
+              },
+              {
+                "display": "53",
+                "move_id": 53,
+                "policy_idx": 53,
+                "wire": "53"
+              },
+              {
+                "display": "54",
+                "move_id": 54,
+                "policy_idx": 54,
+                "wire": "54"
+              },
+              {
+                "display": "55",
+                "move_id": 55,
+                "policy_idx": 55,
+                "wire": "55"
+              },
+              {
+                "display": "56",
+                "move_id": 56,
+                "policy_idx": 56,
+                "wire": "56"
+              },
+              {
+                "display": "57",
+                "move_id": 57,
+                "policy_idx": 57,
+                "wire": "57"
+              },
+              {
+                "display": "58",
+                "move_id": 58,
+                "policy_idx": 58,
+                "wire": "58"
+              },
+              {
+                "display": "59",
+                "move_id": 59,
+                "policy_idx": 59,
+                "wire": "59"
+              },
+              {
+                "display": "60",
+                "move_id": 60,
+                "policy_idx": 60,
+                "wire": "60"
+              },
+              {
+                "display": "61",
+                "move_id": 61,
+                "policy_idx": 61,
+                "wire": "61"
+              },
+              {
+                "display": "62",
+                "move_id": 62,
+                "policy_idx": 62,
+                "wire": "62"
+              },
+              {
+                "display": "63",
+                "move_id": 63,
+                "policy_idx": 63,
+                "wire": "63"
+              },
+              {
+                "display": "64",
+                "move_id": 64,
+                "policy_idx": 64,
+                "wire": "64"
+              },
+              {
+                "display": "65",
+                "move_id": 65,
+                "policy_idx": 65,
+                "wire": "65"
+              },
+              {
+                "display": "66",
+                "move_id": 66,
+                "policy_idx": 66,
+                "wire": "66"
+              },
+              {
+                "display": "67",
+                "move_id": 67,
+                "policy_idx": 67,
+                "wire": "67"
+              },
+              {
+                "display": "68",
+                "move_id": 68,
+                "policy_idx": 68,
+                "wire": "68"
+              },
+              {
+                "display": "69",
+                "move_id": 69,
+                "policy_idx": 69,
+                "wire": "69"
+              },
+              {
+                "display": "70",
+                "move_id": 70,
+                "policy_idx": 70,
+                "wire": "70"
+              },
+              {
+                "display": "71",
+                "move_id": 71,
+                "policy_idx": 71,
+                "wire": "71"
+              },
+              {
+                "display": "72",
+                "move_id": 72,
+                "policy_idx": 72,
+                "wire": "72"
+              },
+              {
+                "display": "73",
+                "move_id": 73,
+                "policy_idx": 73,
+                "wire": "73"
+              },
+              {
+                "display": "74",
+                "move_id": 74,
+                "policy_idx": 74,
+                "wire": "74"
+              },
+              {
+                "display": "75",
+                "move_id": 75,
+                "policy_idx": 75,
+                "wire": "75"
+              },
+              {
+                "display": "76",
+                "move_id": 76,
+                "policy_idx": 76,
+                "wire": "76"
+              },
+              {
+                "display": "77",
+                "move_id": 77,
+                "policy_idx": 77,
+                "wire": "77"
+              },
+              {
+                "display": "78",
+                "move_id": 78,
+                "policy_idx": 78,
+                "wire": "78"
+              },
+              {
+                "display": "79",
+                "move_id": 79,
+                "policy_idx": 79,
+                "wire": "79"
+              },
+              {
+                "display": "80",
+                "move_id": 80,
+                "policy_idx": 80,
+                "wire": "80"
+              },
+              {
+                "display": "81",
+                "move_id": 81,
+                "policy_idx": 81,
+                "wire": "81"
+              },
+              {
+                "display": "82",
+                "move_id": 82,
+                "policy_idx": 82,
+                "wire": "82"
+              },
+              {
+                "display": "83",
+                "move_id": 83,
+                "policy_idx": 83,
+                "wire": "83"
+              },
+              {
+                "display": "84",
+                "move_id": 84,
+                "policy_idx": 84,
+                "wire": "84"
+              },
+              {
+                "display": "85",
+                "move_id": 85,
+                "policy_idx": 85,
+                "wire": "85"
+              },
+              {
+                "display": "86",
+                "move_id": 86,
+                "policy_idx": 86,
+                "wire": "86"
+              },
+              {
+                "display": "87",
+                "move_id": 87,
+                "policy_idx": 87,
+                "wire": "87"
+              },
+              {
+                "display": "88",
+                "move_id": 88,
+                "policy_idx": 88,
+                "wire": "88"
+              },
+              {
+                "display": "89",
+                "move_id": 89,
+                "policy_idx": 89,
+                "wire": "89"
+              },
+              {
+                "display": "90",
+                "move_id": 90,
+                "policy_idx": 90,
+                "wire": "90"
+              },
+              {
+                "display": "91",
+                "move_id": 91,
+                "policy_idx": 91,
+                "wire": "91"
+              },
+              {
+                "display": "92",
+                "move_id": 92,
+                "policy_idx": 92,
+                "wire": "92"
+              },
+              {
+                "display": "93",
+                "move_id": 93,
+                "policy_idx": 93,
+                "wire": "93"
+              },
+              {
+                "display": "94",
+                "move_id": 94,
+                "policy_idx": 94,
+                "wire": "94"
+              },
+              {
+                "display": "95",
+                "move_id": 95,
+                "policy_idx": 95,
+                "wire": "95"
+              },
+              {
+                "display": "96",
+                "move_id": 96,
+                "policy_idx": 96,
+                "wire": "96"
+              },
+              {
+                "display": "98",
+                "move_id": 98,
+                "policy_idx": 98,
+                "wire": "98"
+              },
+              {
+                "display": "99",
+                "move_id": 99,
+                "policy_idx": 99,
+                "wire": "99"
+              },
+              {
+                "display": "100",
+                "move_id": 100,
+                "policy_idx": 100,
+                "wire": "100"
+              },
+              {
+                "display": "101",
+                "move_id": 101,
+                "policy_idx": 101,
+                "wire": "101"
+              },
+              {
+                "display": "102",
+                "move_id": 102,
+                "policy_idx": 102,
+                "wire": "102"
+              },
+              {
+                "display": "103",
+                "move_id": 103,
+                "policy_idx": 103,
+                "wire": "103"
+              },
+              {
+                "display": "104",
+                "move_id": 104,
+                "policy_idx": 104,
+                "wire": "104"
+              },
+              {
+                "display": "105",
+                "move_id": 105,
+                "policy_idx": 105,
+                "wire": "105"
+              },
+              {
+                "display": "106",
+                "move_id": 106,
+                "policy_idx": 106,
+                "wire": "106"
+              },
+              {
+                "display": "107",
+                "move_id": 107,
+                "policy_idx": 107,
+                "wire": "107"
+              },
+              {
+                "display": "108",
+                "move_id": 108,
+                "policy_idx": 108,
+                "wire": "108"
+              },
+              {
+                "display": "109",
+                "move_id": 109,
+                "policy_idx": 109,
+                "wire": "109"
+              },
+              {
+                "display": "110",
+                "move_id": 110,
+                "policy_idx": 110,
+                "wire": "110"
+              },
+              {
+                "display": "111",
+                "move_id": 111,
+                "policy_idx": 111,
+                "wire": "111"
+              },
+              {
+                "display": "114",
+                "move_id": 114,
+                "policy_idx": 114,
+                "wire": "114"
+              },
+              {
+                "display": "115",
+                "move_id": 115,
+                "policy_idx": 115,
+                "wire": "115"
+              },
+              {
+                "display": "116",
+                "move_id": 116,
+                "policy_idx": 116,
+                "wire": "116"
+              },
+              {
+                "display": "117",
+                "move_id": 117,
+                "policy_idx": 117,
+                "wire": "117"
+              },
+              {
+                "display": "118",
+                "move_id": 118,
+                "policy_idx": 118,
+                "wire": "118"
+              },
+              {
+                "display": "119",
+                "move_id": 119,
+                "policy_idx": 119,
+                "wire": "119"
+              },
+              {
+                "display": "120",
+                "move_id": 120,
+                "policy_idx": 120,
+                "wire": "120"
+              },
+              {
+                "display": "121",
+                "move_id": 121,
+                "policy_idx": 121,
+                "wire": "121"
+              },
+              {
+                "display": "122",
+                "move_id": 122,
+                "policy_idx": 122,
+                "wire": "122"
+              },
+              {
+                "display": "123",
+                "move_id": 123,
+                "policy_idx": 123,
+                "wire": "123"
+              },
+              {
+                "display": "124",
+                "move_id": 124,
+                "policy_idx": 124,
+                "wire": "124"
+              },
+              {
+                "display": "125",
+                "move_id": 125,
+                "policy_idx": 125,
+                "wire": "125"
+              },
+              {
+                "display": "126",
+                "move_id": 126,
+                "policy_idx": 126,
+                "wire": "126"
+              },
+              {
+                "display": "128",
+                "move_id": 128,
+                "policy_idx": 128,
+                "wire": "128"
+              },
+              {
+                "display": "129",
+                "move_id": 129,
+                "policy_idx": 129,
+                "wire": "129"
+              },
+              {
+                "display": "130",
+                "move_id": 130,
+                "policy_idx": 130,
+                "wire": "130"
+              },
+              {
+                "display": "131",
+                "move_id": 131,
+                "policy_idx": 131,
+                "wire": "131"
+              },
+              {
+                "display": "132",
+                "move_id": 132,
+                "policy_idx": 132,
+                "wire": "132"
+              },
+              {
+                "display": "133",
+                "move_id": 133,
+                "policy_idx": 133,
+                "wire": "133"
+              },
+              {
+                "display": "134",
+                "move_id": 134,
+                "policy_idx": 134,
+                "wire": "134"
+              },
+              {
+                "display": "135",
+                "move_id": 135,
+                "policy_idx": 135,
+                "wire": "135"
+              },
+              {
+                "display": "136",
+                "move_id": 136,
+                "policy_idx": 136,
+                "wire": "136"
+              },
+              {
+                "display": "137",
+                "move_id": 137,
+                "policy_idx": 137,
+                "wire": "137"
+              },
+              {
+                "display": "138",
+                "move_id": 138,
+                "policy_idx": 138,
+                "wire": "138"
+              },
+              {
+                "display": "139",
+                "move_id": 139,
+                "policy_idx": 139,
+                "wire": "139"
+              },
+              {
+                "display": "140",
+                "move_id": 140,
+                "policy_idx": 140,
+                "wire": "140"
+              },
+              {
+                "display": "141",
+                "move_id": 141,
+                "policy_idx": 141,
+                "wire": "141"
+              },
+              {
+                "display": "142",
+                "move_id": 142,
+                "policy_idx": 142,
+                "wire": "142"
+              },
+              {
+                "display": "143",
+                "move_id": 143,
+                "policy_idx": 143,
+                "wire": "143"
+              },
+              {
+                "display": "144",
+                "move_id": 144,
+                "policy_idx": 144,
+                "wire": "144"
+              },
+              {
+                "display": "145",
+                "move_id": 145,
+                "policy_idx": 145,
+                "wire": "145"
+              },
+              {
+                "display": "146",
+                "move_id": 146,
+                "policy_idx": 146,
+                "wire": "146"
+              },
+              {
+                "display": "147",
+                "move_id": 147,
+                "policy_idx": 147,
+                "wire": "147"
+              },
+              {
+                "display": "148",
+                "move_id": 148,
+                "policy_idx": 148,
+                "wire": "148"
+              },
+              {
+                "display": "149",
+                "move_id": 149,
+                "policy_idx": 149,
+                "wire": "149"
+              },
+              {
+                "display": "150",
+                "move_id": 150,
+                "policy_idx": 150,
+                "wire": "150"
+              },
+              {
+                "display": "151",
+                "move_id": 151,
+                "policy_idx": 151,
+                "wire": "151"
+              },
+              {
+                "display": "152",
+                "move_id": 152,
+                "policy_idx": 152,
+                "wire": "152"
+              },
+              {
+                "display": "153",
+                "move_id": 153,
+                "policy_idx": 153,
+                "wire": "153"
+              },
+              {
+                "display": "154",
+                "move_id": 154,
+                "policy_idx": 154,
+                "wire": "154"
+              },
+              {
+                "display": "155",
+                "move_id": 155,
+                "policy_idx": 155,
+                "wire": "155"
+              },
+              {
+                "display": "156",
+                "move_id": 156,
+                "policy_idx": 156,
+                "wire": "156"
+              },
+              {
+                "display": "157",
+                "move_id": 157,
+                "policy_idx": 157,
+                "wire": "157"
+              },
+              {
+                "display": "158",
+                "move_id": 158,
+                "policy_idx": 158,
+                "wire": "158"
+              },
+              {
+                "display": "159",
+                "move_id": 159,
+                "policy_idx": 159,
+                "wire": "159"
+              },
+              {
+                "display": "160",
+                "move_id": 160,
+                "policy_idx": 160,
+                "wire": "160"
+              },
+              {
+                "display": "161",
+                "move_id": 161,
+                "policy_idx": 161,
+                "wire": "161"
+              },
+              {
+                "display": "162",
+                "move_id": 162,
+                "policy_idx": 162,
+                "wire": "162"
+              },
+              {
+                "display": "163",
+                "move_id": 163,
+                "policy_idx": 163,
+                "wire": "163"
+              },
+              {
+                "display": "164",
+                "move_id": 164,
+                "policy_idx": 164,
+                "wire": "164"
+              },
+              {
+                "display": "165",
+                "move_id": 165,
+                "policy_idx": 165,
+                "wire": "165"
+              },
+              {
+                "display": "166",
+                "move_id": 166,
+                "policy_idx": 166,
+                "wire": "166"
+              },
+              {
+                "display": "167",
+                "move_id": 167,
+                "policy_idx": 167,
+                "wire": "167"
+              },
+              {
+                "display": "168",
+                "move_id": 168,
+                "policy_idx": 168,
+                "wire": "168"
+              },
+              {
+                "display": "169",
+                "move_id": 169,
+                "policy_idx": 169,
+                "wire": "169"
+              },
+              {
+                "display": "170",
+                "move_id": 170,
+                "policy_idx": 170,
+                "wire": "170"
+              },
+              {
+                "display": "171",
+                "move_id": 171,
+                "policy_idx": 171,
+                "wire": "171"
+              },
+              {
+                "display": "172",
+                "move_id": 172,
+                "policy_idx": 172,
+                "wire": "172"
+              },
+              {
+                "display": "173",
+                "move_id": 173,
+                "policy_idx": 173,
+                "wire": "173"
+              },
+              {
+                "display": "174",
+                "move_id": 174,
+                "policy_idx": 174,
+                "wire": "174"
+              },
+              {
+                "display": "175",
+                "move_id": 175,
+                "policy_idx": 175,
+                "wire": "175"
+              },
+              {
+                "display": "176",
+                "move_id": 176,
+                "policy_idx": 176,
+                "wire": "176"
+              },
+              {
+                "display": "177",
+                "move_id": 177,
+                "policy_idx": 177,
+                "wire": "177"
+              },
+              {
+                "display": "178",
+                "move_id": 178,
+                "policy_idx": 178,
+                "wire": "178"
+              },
+              {
+                "display": "179",
+                "move_id": 179,
+                "policy_idx": 179,
+                "wire": "179"
+              },
+              {
+                "display": "180",
+                "move_id": 180,
+                "policy_idx": 180,
+                "wire": "180"
+              },
+              {
+                "display": "181",
+                "move_id": 181,
+                "policy_idx": 181,
+                "wire": "181"
+              },
+              {
+                "display": "182",
+                "move_id": 182,
+                "policy_idx": 182,
+                "wire": "182"
+              },
+              {
+                "display": "183",
+                "move_id": 183,
+                "policy_idx": 183,
+                "wire": "183"
+              },
+              {
+                "display": "184",
+                "move_id": 184,
+                "policy_idx": 184,
+                "wire": "184"
+              },
+              {
+                "display": "185",
+                "move_id": 185,
+                "policy_idx": 185,
+                "wire": "185"
+              },
+              {
+                "display": "186",
+                "move_id": 186,
+                "policy_idx": 186,
+                "wire": "186"
+              },
+              {
+                "display": "187",
+                "move_id": 187,
+                "policy_idx": 187,
+                "wire": "187"
+              },
+              {
+                "display": "188",
+                "move_id": 188,
+                "policy_idx": 188,
+                "wire": "188"
+              },
+              {
+                "display": "189",
+                "move_id": 189,
+                "policy_idx": 189,
+                "wire": "189"
+              },
+              {
+                "display": "190",
+                "move_id": 190,
+                "policy_idx": 190,
+                "wire": "190"
+              },
+              {
+                "display": "191",
+                "move_id": 191,
+                "policy_idx": 191,
+                "wire": "191"
+              },
+              {
+                "display": "192",
+                "move_id": 192,
+                "policy_idx": 192,
+                "wire": "192"
+              },
+              {
+                "display": "193",
+                "move_id": 193,
+                "policy_idx": 193,
+                "wire": "193"
+              },
+              {
+                "display": "194",
+                "move_id": 194,
+                "policy_idx": 194,
+                "wire": "194"
+              },
+              {
+                "display": "195",
+                "move_id": 195,
+                "policy_idx": 195,
+                "wire": "195"
+              },
+              {
+                "display": "196",
+                "move_id": 196,
+                "policy_idx": 196,
+                "wire": "196"
+              },
+              {
+                "display": "197",
+                "move_id": 197,
+                "policy_idx": 197,
+                "wire": "197"
+              },
+              {
+                "display": "198",
+                "move_id": 198,
+                "policy_idx": 198,
+                "wire": "198"
+              },
+              {
+                "display": "199",
+                "move_id": 199,
+                "policy_idx": 199,
+                "wire": "199"
+              },
+              {
+                "display": "200",
+                "move_id": 200,
+                "policy_idx": 200,
+                "wire": "200"
+              },
+              {
+                "display": "201",
+                "move_id": 201,
+                "policy_idx": 201,
+                "wire": "201"
+              },
+              {
+                "display": "202",
+                "move_id": 202,
+                "policy_idx": 202,
+                "wire": "202"
+              },
+              {
+                "display": "203",
+                "move_id": 203,
+                "policy_idx": 203,
+                "wire": "203"
+              },
+              {
+                "display": "204",
+                "move_id": 204,
+                "policy_idx": 204,
+                "wire": "204"
+              },
+              {
+                "display": "205",
+                "move_id": 205,
+                "policy_idx": 205,
+                "wire": "205"
+              },
+              {
+                "display": "206",
+                "move_id": 206,
+                "policy_idx": 206,
+                "wire": "206"
+              },
+              {
+                "display": "207",
+                "move_id": 207,
+                "policy_idx": 207,
+                "wire": "207"
+              },
+              {
+                "display": "208",
+                "move_id": 208,
+                "policy_idx": 208,
+                "wire": "208"
+              },
+              {
+                "display": "209",
+                "move_id": 209,
+                "policy_idx": 209,
+                "wire": "209"
+              },
+              {
+                "display": "210",
+                "move_id": 210,
+                "policy_idx": 210,
+                "wire": "210"
+              },
+              {
+                "display": "211",
+                "move_id": 211,
+                "policy_idx": 211,
+                "wire": "211"
+              },
+              {
+                "display": "212",
+                "move_id": 212,
+                "policy_idx": 212,
+                "wire": "212"
+              },
+              {
+                "display": "213",
+                "move_id": 213,
+                "policy_idx": 213,
+                "wire": "213"
+              },
+              {
+                "display": "214",
+                "move_id": 214,
+                "policy_idx": 214,
+                "wire": "214"
+              },
+              {
+                "display": "215",
+                "move_id": 215,
+                "policy_idx": 215,
+                "wire": "215"
+              },
+              {
+                "display": "216",
+                "move_id": 216,
+                "policy_idx": 216,
+                "wire": "216"
+              },
+              {
+                "display": "217",
+                "move_id": 217,
+                "policy_idx": 217,
+                "wire": "217"
+              },
+              {
+                "display": "218",
+                "move_id": 218,
+                "policy_idx": 218,
+                "wire": "218"
+              },
+              {
+                "display": "219",
+                "move_id": 219,
+                "policy_idx": 219,
+                "wire": "219"
+              },
+              {
+                "display": "220",
+                "move_id": 220,
+                "policy_idx": 220,
+                "wire": "220"
+              },
+              {
+                "display": "221",
+                "move_id": 221,
+                "policy_idx": 221,
+                "wire": "221"
+              },
+              {
+                "display": "222",
+                "move_id": 222,
+                "policy_idx": 222,
+                "wire": "222"
+              },
+              {
+                "display": "223",
+                "move_id": 223,
+                "policy_idx": 223,
+                "wire": "223"
+              },
+              {
+                "display": "224",
+                "move_id": 224,
+                "policy_idx": 224,
+                "wire": "224"
+              }
+            ],
+            "metadata": {
+              "board_record": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "board_record_kind": "GameState::board_state_record"
+            },
+            "n_actions": 225,
+            "native_hash": "aa079f78fd5f7982",
+            "ok": true,
+            "operation_process_cpu_ns": 442410,
+            "operation_wall_ns": 444519,
+            "outcome_black": null,
+            "outcome_current": null,
+            "outcome_first": null,
+            "outcome_provenance": "native_GameState_rules_not_external_adjudication",
+            "player_plus_one": "black_or_X",
+            "schema": "quartz_state152_v1",
+            "session_id": 1,
+            "state_version": 4,
+            "terminal": false,
+            "tt_hash": "aa079f78fd5f7982"
+          }
+        },
+        {
+          "cmd": "close",
+          "receipt": {
+            "client_process_cpu_ns": 234139,
+            "client_request_wall_ns": 254080,
+            "closed": true,
+            "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+            "evaluator_calls": 0,
+            "ok": true,
+            "operation_process_cpu_ns": 8887,
+            "operation_wall_ns": 10390,
+            "schema": "quartz_state152_v1",
+            "session_id": 1
+          }
+        }
+      ],
+      "native_state": {
+        "client_process_cpu_ns": 711082,
+        "client_request_wall_ns": 1751666,
+        "config": {
+          "initial_options": {},
+          "lane": "rapfi15",
+          "origin": "native_initial",
+          "rule": "Freestyle",
+          "size": 15
+        },
+        "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+        "current_player": 1,
+        "encoder_revision": 1,
+        "evaluator_calls": 0,
+        "history": [
+          112,
+          113,
+          97,
+          127
+        ],
+        "history_debug": [
+          "112",
+          "113",
+          "97",
+          "127"
+        ],
+        "history_digest": "9f29b782965cb466",
+        "history_digest_kind": "fnv1a64_noncryptographic_transcript_index",
+        "lane": "rapfi15",
+        "legal": [
+          {
+            "display": "0",
+            "move_id": 0,
+            "policy_idx": 0,
+            "wire": "0"
+          },
+          {
+            "display": "1",
+            "move_id": 1,
+            "policy_idx": 1,
+            "wire": "1"
+          },
+          {
+            "display": "2",
+            "move_id": 2,
+            "policy_idx": 2,
+            "wire": "2"
+          },
+          {
+            "display": "3",
+            "move_id": 3,
+            "policy_idx": 3,
+            "wire": "3"
+          },
+          {
+            "display": "4",
+            "move_id": 4,
+            "policy_idx": 4,
+            "wire": "4"
+          },
+          {
+            "display": "5",
+            "move_id": 5,
+            "policy_idx": 5,
+            "wire": "5"
+          },
+          {
+            "display": "6",
+            "move_id": 6,
+            "policy_idx": 6,
+            "wire": "6"
+          },
+          {
+            "display": "7",
+            "move_id": 7,
+            "policy_idx": 7,
+            "wire": "7"
+          },
+          {
+            "display": "8",
+            "move_id": 8,
+            "policy_idx": 8,
+            "wire": "8"
+          },
+          {
+            "display": "9",
+            "move_id": 9,
+            "policy_idx": 9,
+            "wire": "9"
+          },
+          {
+            "display": "10",
+            "move_id": 10,
+            "policy_idx": 10,
+            "wire": "10"
+          },
+          {
+            "display": "11",
+            "move_id": 11,
+            "policy_idx": 11,
+            "wire": "11"
+          },
+          {
+            "display": "12",
+            "move_id": 12,
+            "policy_idx": 12,
+            "wire": "12"
+          },
+          {
+            "display": "13",
+            "move_id": 13,
+            "policy_idx": 13,
+            "wire": "13"
+          },
+          {
+            "display": "14",
+            "move_id": 14,
+            "policy_idx": 14,
+            "wire": "14"
+          },
+          {
+            "display": "15",
+            "move_id": 15,
+            "policy_idx": 15,
+            "wire": "15"
+          },
+          {
+            "display": "16",
+            "move_id": 16,
+            "policy_idx": 16,
+            "wire": "16"
+          },
+          {
+            "display": "17",
+            "move_id": 17,
+            "policy_idx": 17,
+            "wire": "17"
+          },
+          {
+            "display": "18",
+            "move_id": 18,
+            "policy_idx": 18,
+            "wire": "18"
+          },
+          {
+            "display": "19",
+            "move_id": 19,
+            "policy_idx": 19,
+            "wire": "19"
+          },
+          {
+            "display": "20",
+            "move_id": 20,
+            "policy_idx": 20,
+            "wire": "20"
+          },
+          {
+            "display": "21",
+            "move_id": 21,
+            "policy_idx": 21,
+            "wire": "21"
+          },
+          {
+            "display": "22",
+            "move_id": 22,
+            "policy_idx": 22,
+            "wire": "22"
+          },
+          {
+            "display": "23",
+            "move_id": 23,
+            "policy_idx": 23,
+            "wire": "23"
+          },
+          {
+            "display": "24",
+            "move_id": 24,
+            "policy_idx": 24,
+            "wire": "24"
+          },
+          {
+            "display": "25",
+            "move_id": 25,
+            "policy_idx": 25,
+            "wire": "25"
+          },
+          {
+            "display": "26",
+            "move_id": 26,
+            "policy_idx": 26,
+            "wire": "26"
+          },
+          {
+            "display": "27",
+            "move_id": 27,
+            "policy_idx": 27,
+            "wire": "27"
+          },
+          {
+            "display": "28",
+            "move_id": 28,
+            "policy_idx": 28,
+            "wire": "28"
+          },
+          {
+            "display": "29",
+            "move_id": 29,
+            "policy_idx": 29,
+            "wire": "29"
+          },
+          {
+            "display": "30",
+            "move_id": 30,
+            "policy_idx": 30,
+            "wire": "30"
+          },
+          {
+            "display": "31",
+            "move_id": 31,
+            "policy_idx": 31,
+            "wire": "31"
+          },
+          {
+            "display": "32",
+            "move_id": 32,
+            "policy_idx": 32,
+            "wire": "32"
+          },
+          {
+            "display": "33",
+            "move_id": 33,
+            "policy_idx": 33,
+            "wire": "33"
+          },
+          {
+            "display": "34",
+            "move_id": 34,
+            "policy_idx": 34,
+            "wire": "34"
+          },
+          {
+            "display": "35",
+            "move_id": 35,
+            "policy_idx": 35,
+            "wire": "35"
+          },
+          {
+            "display": "36",
+            "move_id": 36,
+            "policy_idx": 36,
+            "wire": "36"
+          },
+          {
+            "display": "37",
+            "move_id": 37,
+            "policy_idx": 37,
+            "wire": "37"
+          },
+          {
+            "display": "38",
+            "move_id": 38,
+            "policy_idx": 38,
+            "wire": "38"
+          },
+          {
+            "display": "39",
+            "move_id": 39,
+            "policy_idx": 39,
+            "wire": "39"
+          },
+          {
+            "display": "40",
+            "move_id": 40,
+            "policy_idx": 40,
+            "wire": "40"
+          },
+          {
+            "display": "41",
+            "move_id": 41,
+            "policy_idx": 41,
+            "wire": "41"
+          },
+          {
+            "display": "42",
+            "move_id": 42,
+            "policy_idx": 42,
+            "wire": "42"
+          },
+          {
+            "display": "43",
+            "move_id": 43,
+            "policy_idx": 43,
+            "wire": "43"
+          },
+          {
+            "display": "44",
+            "move_id": 44,
+            "policy_idx": 44,
+            "wire": "44"
+          },
+          {
+            "display": "45",
+            "move_id": 45,
+            "policy_idx": 45,
+            "wire": "45"
+          },
+          {
+            "display": "46",
+            "move_id": 46,
+            "policy_idx": 46,
+            "wire": "46"
+          },
+          {
+            "display": "47",
+            "move_id": 47,
+            "policy_idx": 47,
+            "wire": "47"
+          },
+          {
+            "display": "48",
+            "move_id": 48,
+            "policy_idx": 48,
+            "wire": "48"
+          },
+          {
+            "display": "49",
+            "move_id": 49,
+            "policy_idx": 49,
+            "wire": "49"
+          },
+          {
+            "display": "50",
+            "move_id": 50,
+            "policy_idx": 50,
+            "wire": "50"
+          },
+          {
+            "display": "51",
+            "move_id": 51,
+            "policy_idx": 51,
+            "wire": "51"
+          },
+          {
+            "display": "52",
+            "move_id": 52,
+            "policy_idx": 52,
+            "wire": "52"
+          },
+          {
+            "display": "53",
+            "move_id": 53,
+            "policy_idx": 53,
+            "wire": "53"
+          },
+          {
+            "display": "54",
+            "move_id": 54,
+            "policy_idx": 54,
+            "wire": "54"
+          },
+          {
+            "display": "55",
+            "move_id": 55,
+            "policy_idx": 55,
+            "wire": "55"
+          },
+          {
+            "display": "56",
+            "move_id": 56,
+            "policy_idx": 56,
+            "wire": "56"
+          },
+          {
+            "display": "57",
+            "move_id": 57,
+            "policy_idx": 57,
+            "wire": "57"
+          },
+          {
+            "display": "58",
+            "move_id": 58,
+            "policy_idx": 58,
+            "wire": "58"
+          },
+          {
+            "display": "59",
+            "move_id": 59,
+            "policy_idx": 59,
+            "wire": "59"
+          },
+          {
+            "display": "60",
+            "move_id": 60,
+            "policy_idx": 60,
+            "wire": "60"
+          },
+          {
+            "display": "61",
+            "move_id": 61,
+            "policy_idx": 61,
+            "wire": "61"
+          },
+          {
+            "display": "62",
+            "move_id": 62,
+            "policy_idx": 62,
+            "wire": "62"
+          },
+          {
+            "display": "63",
+            "move_id": 63,
+            "policy_idx": 63,
+            "wire": "63"
+          },
+          {
+            "display": "64",
+            "move_id": 64,
+            "policy_idx": 64,
+            "wire": "64"
+          },
+          {
+            "display": "65",
+            "move_id": 65,
+            "policy_idx": 65,
+            "wire": "65"
+          },
+          {
+            "display": "66",
+            "move_id": 66,
+            "policy_idx": 66,
+            "wire": "66"
+          },
+          {
+            "display": "67",
+            "move_id": 67,
+            "policy_idx": 67,
+            "wire": "67"
+          },
+          {
+            "display": "68",
+            "move_id": 68,
+            "policy_idx": 68,
+            "wire": "68"
+          },
+          {
+            "display": "69",
+            "move_id": 69,
+            "policy_idx": 69,
+            "wire": "69"
+          },
+          {
+            "display": "70",
+            "move_id": 70,
+            "policy_idx": 70,
+            "wire": "70"
+          },
+          {
+            "display": "71",
+            "move_id": 71,
+            "policy_idx": 71,
+            "wire": "71"
+          },
+          {
+            "display": "72",
+            "move_id": 72,
+            "policy_idx": 72,
+            "wire": "72"
+          },
+          {
+            "display": "73",
+            "move_id": 73,
+            "policy_idx": 73,
+            "wire": "73"
+          },
+          {
+            "display": "74",
+            "move_id": 74,
+            "policy_idx": 74,
+            "wire": "74"
+          },
+          {
+            "display": "75",
+            "move_id": 75,
+            "policy_idx": 75,
+            "wire": "75"
+          },
+          {
+            "display": "76",
+            "move_id": 76,
+            "policy_idx": 76,
+            "wire": "76"
+          },
+          {
+            "display": "77",
+            "move_id": 77,
+            "policy_idx": 77,
+            "wire": "77"
+          },
+          {
+            "display": "78",
+            "move_id": 78,
+            "policy_idx": 78,
+            "wire": "78"
+          },
+          {
+            "display": "79",
+            "move_id": 79,
+            "policy_idx": 79,
+            "wire": "79"
+          },
+          {
+            "display": "80",
+            "move_id": 80,
+            "policy_idx": 80,
+            "wire": "80"
+          },
+          {
+            "display": "81",
+            "move_id": 81,
+            "policy_idx": 81,
+            "wire": "81"
+          },
+          {
+            "display": "82",
+            "move_id": 82,
+            "policy_idx": 82,
+            "wire": "82"
+          },
+          {
+            "display": "83",
+            "move_id": 83,
+            "policy_idx": 83,
+            "wire": "83"
+          },
+          {
+            "display": "84",
+            "move_id": 84,
+            "policy_idx": 84,
+            "wire": "84"
+          },
+          {
+            "display": "85",
+            "move_id": 85,
+            "policy_idx": 85,
+            "wire": "85"
+          },
+          {
+            "display": "86",
+            "move_id": 86,
+            "policy_idx": 86,
+            "wire": "86"
+          },
+          {
+            "display": "87",
+            "move_id": 87,
+            "policy_idx": 87,
+            "wire": "87"
+          },
+          {
+            "display": "88",
+            "move_id": 88,
+            "policy_idx": 88,
+            "wire": "88"
+          },
+          {
+            "display": "89",
+            "move_id": 89,
+            "policy_idx": 89,
+            "wire": "89"
+          },
+          {
+            "display": "90",
+            "move_id": 90,
+            "policy_idx": 90,
+            "wire": "90"
+          },
+          {
+            "display": "91",
+            "move_id": 91,
+            "policy_idx": 91,
+            "wire": "91"
+          },
+          {
+            "display": "92",
+            "move_id": 92,
+            "policy_idx": 92,
+            "wire": "92"
+          },
+          {
+            "display": "93",
+            "move_id": 93,
+            "policy_idx": 93,
+            "wire": "93"
+          },
+          {
+            "display": "94",
+            "move_id": 94,
+            "policy_idx": 94,
+            "wire": "94"
+          },
+          {
+            "display": "95",
+            "move_id": 95,
+            "policy_idx": 95,
+            "wire": "95"
+          },
+          {
+            "display": "96",
+            "move_id": 96,
+            "policy_idx": 96,
+            "wire": "96"
+          },
+          {
+            "display": "98",
+            "move_id": 98,
+            "policy_idx": 98,
+            "wire": "98"
+          },
+          {
+            "display": "99",
+            "move_id": 99,
+            "policy_idx": 99,
+            "wire": "99"
+          },
+          {
+            "display": "100",
+            "move_id": 100,
+            "policy_idx": 100,
+            "wire": "100"
+          },
+          {
+            "display": "101",
+            "move_id": 101,
+            "policy_idx": 101,
+            "wire": "101"
+          },
+          {
+            "display": "102",
+            "move_id": 102,
+            "policy_idx": 102,
+            "wire": "102"
+          },
+          {
+            "display": "103",
+            "move_id": 103,
+            "policy_idx": 103,
+            "wire": "103"
+          },
+          {
+            "display": "104",
+            "move_id": 104,
+            "policy_idx": 104,
+            "wire": "104"
+          },
+          {
+            "display": "105",
+            "move_id": 105,
+            "policy_idx": 105,
+            "wire": "105"
+          },
+          {
+            "display": "106",
+            "move_id": 106,
+            "policy_idx": 106,
+            "wire": "106"
+          },
+          {
+            "display": "107",
+            "move_id": 107,
+            "policy_idx": 107,
+            "wire": "107"
+          },
+          {
+            "display": "108",
+            "move_id": 108,
+            "policy_idx": 108,
+            "wire": "108"
+          },
+          {
+            "display": "109",
+            "move_id": 109,
+            "policy_idx": 109,
+            "wire": "109"
+          },
+          {
+            "display": "110",
+            "move_id": 110,
+            "policy_idx": 110,
+            "wire": "110"
+          },
+          {
+            "display": "111",
+            "move_id": 111,
+            "policy_idx": 111,
+            "wire": "111"
+          },
+          {
+            "display": "114",
+            "move_id": 114,
+            "policy_idx": 114,
+            "wire": "114"
+          },
+          {
+            "display": "115",
+            "move_id": 115,
+            "policy_idx": 115,
+            "wire": "115"
+          },
+          {
+            "display": "116",
+            "move_id": 116,
+            "policy_idx": 116,
+            "wire": "116"
+          },
+          {
+            "display": "117",
+            "move_id": 117,
+            "policy_idx": 117,
+            "wire": "117"
+          },
+          {
+            "display": "118",
+            "move_id": 118,
+            "policy_idx": 118,
+            "wire": "118"
+          },
+          {
+            "display": "119",
+            "move_id": 119,
+            "policy_idx": 119,
+            "wire": "119"
+          },
+          {
+            "display": "120",
+            "move_id": 120,
+            "policy_idx": 120,
+            "wire": "120"
+          },
+          {
+            "display": "121",
+            "move_id": 121,
+            "policy_idx": 121,
+            "wire": "121"
+          },
+          {
+            "display": "122",
+            "move_id": 122,
+            "policy_idx": 122,
+            "wire": "122"
+          },
+          {
+            "display": "123",
+            "move_id": 123,
+            "policy_idx": 123,
+            "wire": "123"
+          },
+          {
+            "display": "124",
+            "move_id": 124,
+            "policy_idx": 124,
+            "wire": "124"
+          },
+          {
+            "display": "125",
+            "move_id": 125,
+            "policy_idx": 125,
+            "wire": "125"
+          },
+          {
+            "display": "126",
+            "move_id": 126,
+            "policy_idx": 126,
+            "wire": "126"
+          },
+          {
+            "display": "128",
+            "move_id": 128,
+            "policy_idx": 128,
+            "wire": "128"
+          },
+          {
+            "display": "129",
+            "move_id": 129,
+            "policy_idx": 129,
+            "wire": "129"
+          },
+          {
+            "display": "130",
+            "move_id": 130,
+            "policy_idx": 130,
+            "wire": "130"
+          },
+          {
+            "display": "131",
+            "move_id": 131,
+            "policy_idx": 131,
+            "wire": "131"
+          },
+          {
+            "display": "132",
+            "move_id": 132,
+            "policy_idx": 132,
+            "wire": "132"
+          },
+          {
+            "display": "133",
+            "move_id": 133,
+            "policy_idx": 133,
+            "wire": "133"
+          },
+          {
+            "display": "134",
+            "move_id": 134,
+            "policy_idx": 134,
+            "wire": "134"
+          },
+          {
+            "display": "135",
+            "move_id": 135,
+            "policy_idx": 135,
+            "wire": "135"
+          },
+          {
+            "display": "136",
+            "move_id": 136,
+            "policy_idx": 136,
+            "wire": "136"
+          },
+          {
+            "display": "137",
+            "move_id": 137,
+            "policy_idx": 137,
+            "wire": "137"
+          },
+          {
+            "display": "138",
+            "move_id": 138,
+            "policy_idx": 138,
+            "wire": "138"
+          },
+          {
+            "display": "139",
+            "move_id": 139,
+            "policy_idx": 139,
+            "wire": "139"
+          },
+          {
+            "display": "140",
+            "move_id": 140,
+            "policy_idx": 140,
+            "wire": "140"
+          },
+          {
+            "display": "141",
+            "move_id": 141,
+            "policy_idx": 141,
+            "wire": "141"
+          },
+          {
+            "display": "142",
+            "move_id": 142,
+            "policy_idx": 142,
+            "wire": "142"
+          },
+          {
+            "display": "143",
+            "move_id": 143,
+            "policy_idx": 143,
+            "wire": "143"
+          },
+          {
+            "display": "144",
+            "move_id": 144,
+            "policy_idx": 144,
+            "wire": "144"
+          },
+          {
+            "display": "145",
+            "move_id": 145,
+            "policy_idx": 145,
+            "wire": "145"
+          },
+          {
+            "display": "146",
+            "move_id": 146,
+            "policy_idx": 146,
+            "wire": "146"
+          },
+          {
+            "display": "147",
+            "move_id": 147,
+            "policy_idx": 147,
+            "wire": "147"
+          },
+          {
+            "display": "148",
+            "move_id": 148,
+            "policy_idx": 148,
+            "wire": "148"
+          },
+          {
+            "display": "149",
+            "move_id": 149,
+            "policy_idx": 149,
+            "wire": "149"
+          },
+          {
+            "display": "150",
+            "move_id": 150,
+            "policy_idx": 150,
+            "wire": "150"
+          },
+          {
+            "display": "151",
+            "move_id": 151,
+            "policy_idx": 151,
+            "wire": "151"
+          },
+          {
+            "display": "152",
+            "move_id": 152,
+            "policy_idx": 152,
+            "wire": "152"
+          },
+          {
+            "display": "153",
+            "move_id": 153,
+            "policy_idx": 153,
+            "wire": "153"
+          },
+          {
+            "display": "154",
+            "move_id": 154,
+            "policy_idx": 154,
+            "wire": "154"
+          },
+          {
+            "display": "155",
+            "move_id": 155,
+            "policy_idx": 155,
+            "wire": "155"
+          },
+          {
+            "display": "156",
+            "move_id": 156,
+            "policy_idx": 156,
+            "wire": "156"
+          },
+          {
+            "display": "157",
+            "move_id": 157,
+            "policy_idx": 157,
+            "wire": "157"
+          },
+          {
+            "display": "158",
+            "move_id": 158,
+            "policy_idx": 158,
+            "wire": "158"
+          },
+          {
+            "display": "159",
+            "move_id": 159,
+            "policy_idx": 159,
+            "wire": "159"
+          },
+          {
+            "display": "160",
+            "move_id": 160,
+            "policy_idx": 160,
+            "wire": "160"
+          },
+          {
+            "display": "161",
+            "move_id": 161,
+            "policy_idx": 161,
+            "wire": "161"
+          },
+          {
+            "display": "162",
+            "move_id": 162,
+            "policy_idx": 162,
+            "wire": "162"
+          },
+          {
+            "display": "163",
+            "move_id": 163,
+            "policy_idx": 163,
+            "wire": "163"
+          },
+          {
+            "display": "164",
+            "move_id": 164,
+            "policy_idx": 164,
+            "wire": "164"
+          },
+          {
+            "display": "165",
+            "move_id": 165,
+            "policy_idx": 165,
+            "wire": "165"
+          },
+          {
+            "display": "166",
+            "move_id": 166,
+            "policy_idx": 166,
+            "wire": "166"
+          },
+          {
+            "display": "167",
+            "move_id": 167,
+            "policy_idx": 167,
+            "wire": "167"
+          },
+          {
+            "display": "168",
+            "move_id": 168,
+            "policy_idx": 168,
+            "wire": "168"
+          },
+          {
+            "display": "169",
+            "move_id": 169,
+            "policy_idx": 169,
+            "wire": "169"
+          },
+          {
+            "display": "170",
+            "move_id": 170,
+            "policy_idx": 170,
+            "wire": "170"
+          },
+          {
+            "display": "171",
+            "move_id": 171,
+            "policy_idx": 171,
+            "wire": "171"
+          },
+          {
+            "display": "172",
+            "move_id": 172,
+            "policy_idx": 172,
+            "wire": "172"
+          },
+          {
+            "display": "173",
+            "move_id": 173,
+            "policy_idx": 173,
+            "wire": "173"
+          },
+          {
+            "display": "174",
+            "move_id": 174,
+            "policy_idx": 174,
+            "wire": "174"
+          },
+          {
+            "display": "175",
+            "move_id": 175,
+            "policy_idx": 175,
+            "wire": "175"
+          },
+          {
+            "display": "176",
+            "move_id": 176,
+            "policy_idx": 176,
+            "wire": "176"
+          },
+          {
+            "display": "177",
+            "move_id": 177,
+            "policy_idx": 177,
+            "wire": "177"
+          },
+          {
+            "display": "178",
+            "move_id": 178,
+            "policy_idx": 178,
+            "wire": "178"
+          },
+          {
+            "display": "179",
+            "move_id": 179,
+            "policy_idx": 179,
+            "wire": "179"
+          },
+          {
+            "display": "180",
+            "move_id": 180,
+            "policy_idx": 180,
+            "wire": "180"
+          },
+          {
+            "display": "181",
+            "move_id": 181,
+            "policy_idx": 181,
+            "wire": "181"
+          },
+          {
+            "display": "182",
+            "move_id": 182,
+            "policy_idx": 182,
+            "wire": "182"
+          },
+          {
+            "display": "183",
+            "move_id": 183,
+            "policy_idx": 183,
+            "wire": "183"
+          },
+          {
+            "display": "184",
+            "move_id": 184,
+            "policy_idx": 184,
+            "wire": "184"
+          },
+          {
+            "display": "185",
+            "move_id": 185,
+            "policy_idx": 185,
+            "wire": "185"
+          },
+          {
+            "display": "186",
+            "move_id": 186,
+            "policy_idx": 186,
+            "wire": "186"
+          },
+          {
+            "display": "187",
+            "move_id": 187,
+            "policy_idx": 187,
+            "wire": "187"
+          },
+          {
+            "display": "188",
+            "move_id": 188,
+            "policy_idx": 188,
+            "wire": "188"
+          },
+          {
+            "display": "189",
+            "move_id": 189,
+            "policy_idx": 189,
+            "wire": "189"
+          },
+          {
+            "display": "190",
+            "move_id": 190,
+            "policy_idx": 190,
+            "wire": "190"
+          },
+          {
+            "display": "191",
+            "move_id": 191,
+            "policy_idx": 191,
+            "wire": "191"
+          },
+          {
+            "display": "192",
+            "move_id": 192,
+            "policy_idx": 192,
+            "wire": "192"
+          },
+          {
+            "display": "193",
+            "move_id": 193,
+            "policy_idx": 193,
+            "wire": "193"
+          },
+          {
+            "display": "194",
+            "move_id": 194,
+            "policy_idx": 194,
+            "wire": "194"
+          },
+          {
+            "display": "195",
+            "move_id": 195,
+            "policy_idx": 195,
+            "wire": "195"
+          },
+          {
+            "display": "196",
+            "move_id": 196,
+            "policy_idx": 196,
+            "wire": "196"
+          },
+          {
+            "display": "197",
+            "move_id": 197,
+            "policy_idx": 197,
+            "wire": "197"
+          },
+          {
+            "display": "198",
+            "move_id": 198,
+            "policy_idx": 198,
+            "wire": "198"
+          },
+          {
+            "display": "199",
+            "move_id": 199,
+            "policy_idx": 199,
+            "wire": "199"
+          },
+          {
+            "display": "200",
+            "move_id": 200,
+            "policy_idx": 200,
+            "wire": "200"
+          },
+          {
+            "display": "201",
+            "move_id": 201,
+            "policy_idx": 201,
+            "wire": "201"
+          },
+          {
+            "display": "202",
+            "move_id": 202,
+            "policy_idx": 202,
+            "wire": "202"
+          },
+          {
+            "display": "203",
+            "move_id": 203,
+            "policy_idx": 203,
+            "wire": "203"
+          },
+          {
+            "display": "204",
+            "move_id": 204,
+            "policy_idx": 204,
+            "wire": "204"
+          },
+          {
+            "display": "205",
+            "move_id": 205,
+            "policy_idx": 205,
+            "wire": "205"
+          },
+          {
+            "display": "206",
+            "move_id": 206,
+            "policy_idx": 206,
+            "wire": "206"
+          },
+          {
+            "display": "207",
+            "move_id": 207,
+            "policy_idx": 207,
+            "wire": "207"
+          },
+          {
+            "display": "208",
+            "move_id": 208,
+            "policy_idx": 208,
+            "wire": "208"
+          },
+          {
+            "display": "209",
+            "move_id": 209,
+            "policy_idx": 209,
+            "wire": "209"
+          },
+          {
+            "display": "210",
+            "move_id": 210,
+            "policy_idx": 210,
+            "wire": "210"
+          },
+          {
+            "display": "211",
+            "move_id": 211,
+            "policy_idx": 211,
+            "wire": "211"
+          },
+          {
+            "display": "212",
+            "move_id": 212,
+            "policy_idx": 212,
+            "wire": "212"
+          },
+          {
+            "display": "213",
+            "move_id": 213,
+            "policy_idx": 213,
+            "wire": "213"
+          },
+          {
+            "display": "214",
+            "move_id": 214,
+            "policy_idx": 214,
+            "wire": "214"
+          },
+          {
+            "display": "215",
+            "move_id": 215,
+            "policy_idx": 215,
+            "wire": "215"
+          },
+          {
+            "display": "216",
+            "move_id": 216,
+            "policy_idx": 216,
+            "wire": "216"
+          },
+          {
+            "display": "217",
+            "move_id": 217,
+            "policy_idx": 217,
+            "wire": "217"
+          },
+          {
+            "display": "218",
+            "move_id": 218,
+            "policy_idx": 218,
+            "wire": "218"
+          },
+          {
+            "display": "219",
+            "move_id": 219,
+            "policy_idx": 219,
+            "wire": "219"
+          },
+          {
+            "display": "220",
+            "move_id": 220,
+            "policy_idx": 220,
+            "wire": "220"
+          },
+          {
+            "display": "221",
+            "move_id": 221,
+            "policy_idx": 221,
+            "wire": "221"
+          },
+          {
+            "display": "222",
+            "move_id": 222,
+            "policy_idx": 222,
+            "wire": "222"
+          },
+          {
+            "display": "223",
+            "move_id": 223,
+            "policy_idx": 223,
+            "wire": "223"
+          },
+          {
+            "display": "224",
+            "move_id": 224,
+            "policy_idx": 224,
+            "wire": "224"
+          }
+        ],
+        "metadata": {
+          "board_record": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "board_record_kind": "GameState::board_state_record"
+        },
+        "n_actions": 225,
+        "native_hash": "aa079f78fd5f7982",
+        "ok": true,
+        "operation_process_cpu_ns": 442410,
+        "operation_wall_ns": 444519,
+        "outcome_black": null,
+        "outcome_current": null,
+        "outcome_first": null,
+        "outcome_provenance": "native_GameState_rules_not_external_adjudication",
+        "player_plus_one": "black_or_X",
+        "schema": "quartz_state152_v1",
+        "session_id": 1,
+        "state_version": 4,
+        "terminal": false,
+        "tt_hash": "aa079f78fd5f7982"
+      },
+      "new_games": 0,
+      "status": "BLOCKED_ROUTE",
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\n  File \"/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py\", line 533, in move\n    if board!=state[\"metadata\"][\"board\"]:raise RuleError(\"NNUE native board/history mismatch\")\n              ~~~~~~~~~~~~~~~~~^^^^^^^^^\nKeyError: 'board'\n"
+    }
+  },
+  "schema": "origin152_external_c06_specialist_probe_v1",
+  "source_commit": "67b0bf78470f59b93e291bd988c15bea859da47e",
+  "source_sha256": "9f455b7561cc3150ab63c5f4fc85490a98d1c843c85d4d2fadfdece238ede0e4",
+  "specialist_inference_attempts": 2
+}
