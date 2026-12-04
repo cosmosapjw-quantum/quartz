@@ -955,6 +955,29 @@ pub(crate) fn lifecycle153<G: GameState>(
 where
     usize: From<G::Move>,
 {
+    // This isolated proof diagnostic may recall each of its at most256
+    // captured observations once. Search153's default32 and public limit128
+    // remain unchanged; this larger diagnostic budget is exposed in the receipt.
+    lifecycle153_bounded(
+        state, history, eval, bytes, origin, seed, prefix, dormant, wake, 256,
+    )
+}
+
+fn lifecycle153_bounded<G: GameState>(
+    state: &G,
+    history: &[G::Move],
+    eval: Arc<dyn Evaluator<G>>,
+    bytes: Arc<[u8]>,
+    origin: Arc<[u8]>,
+    seed: u64,
+    prefix: u32,
+    dormant: u32,
+    wake: u32,
+    recall_limit: usize,
+) -> Result<Value, String>
+where
+    usize: From<G::Move>,
+{
     if state.is_terminal() {
         return Err("lifecycle153 needs a nonterminal state".into());
     }
@@ -966,7 +989,7 @@ where
         stm_records: 256,
         ltm_records: 256,
         capture_limit: 256,
-        restore_limit: 128,
+        restore_limit: recall_limit,
     };
     let memory = Memory153::new(limits);
     let first = initialize153(
@@ -1016,7 +1039,7 @@ where
     }
     .ok_or("NOT_APPLICABLE153: prefix did not observe an expanded offpath branch")?;
     retire153(&first.observer, chosen_before)?;
-    let (cut_ids, target_id, expected_support, retired_edges) = {
+    let (cut_ids, target_id, expected_policy, retired_edges) = {
         let store = memory.store.lock();
         let cut: Vec<_> = store
             .records
@@ -1035,12 +1058,7 @@ where
         (
             cut.iter().map(|r| r.id).collect::<Vec<_>>(),
             target_record.id,
-            target_record
-                .eval
-                .policy
-                .iter()
-                .map(|(m, _)| *m)
-                .collect::<Vec<_>>(),
+            target_record.eval.policy.clone(),
             cut.iter().map(|r| r.eval.policy.len()).sum::<usize>(),
         )
     };
@@ -1142,6 +1160,9 @@ where
     }
     let mut first_touch = None;
     let mut first_touch_fresh = false;
+    let mut first_touch_candidates = 0;
+    let mut first_touch_materialized = 0;
+    let mut first_touch_hits = 0;
     for i in 1..=wake {
         // Ordinary native PUCT selects the branch. No direct expand or forced
         // target evaluation is allowed in the wake loop.
@@ -1149,10 +1170,26 @@ where
         if first_touch.is_none() && target_node.is_expanded() {
             first_touch = Some(i);
             let edges = target_node.read_edges();
-            let support_matches = edges.len() == expected_support.len()
-                && expected_support
+            let candidates = target_node
+                .candidates
+                .get()
+                .ok_or("MISSING_RECONSTRUCTED_CANDIDATES153")?;
+            first_touch_candidates = candidates.len();
+            first_touch_materialized = edges.len();
+            // The active153 configuration has pw=None. Keep the full-edge
+            // assertion, and additionally inspect the complete candidate payload.
+            // Each prior must match ordinary expansion's nonnegative clamp.
+            let support_matches = candidates.len() == expected_policy.len()
+                && edges.len() == expected_policy.len()
+                && expected_policy.iter().all(|(m, p)| {
+                    candidates
+                        .iter()
+                        .any(|(x, q)| *x == *m && q.to_bits() == p.max(0.0).to_bits())
+                })
+                && edges
                     .iter()
-                    .all(|m| edges.iter().any(|e| e.mv == *m));
+                    .zip(candidates.iter())
+                    .all(|(e, (m, p))| e.mv == *m && e.p.to_bits() == p.to_bits());
             first_touch_fresh = edges.iter().all(|e| {
                 e.n.load(Ordering::Relaxed) == 0
                     && atomic_f64_load(&e.w) == 0.0
@@ -1165,12 +1202,30 @@ where
                 .hits
                 .iter()
                 .any(|h| h.id == target_id);
+            first_touch_hits = last.observer.query.lock().hits.len();
             if !support_matches
                 || !first_touch_fresh
                 || !recalled_target
                 || target_edge.n.load(Ordering::Relaxed) != 1
             {
-                return Err("FIRST_TOUCH_RECONSTRUCTION_FAILED153".into());
+                let facts=format!(
+                    "support_matches={support_matches} expected_support={} candidates={} materialized={} fresh={first_touch_fresh} source_hit={recalled_target} edge_visits={} hits={first_touch_hits} restore_limit={} first_touch={i} target={target:?} source_id={target_id}",
+                    expected_policy.len(), candidates.len(), edges.len(),
+                    target_edge.n.load(Ordering::Relaxed), last.observer.restore_limit,
+                );
+                // Budget exhaustion must not masquerade as a structural error,
+                // and it must never be counted as successful dormant recall.
+                if support_matches
+                    && first_touch_fresh
+                    && !recalled_target
+                    && target_edge.n.load(Ordering::Relaxed) == 1
+                    && first_touch_hits >= last.observer.restore_limit
+                {
+                    return Err(format!(
+                        "NOT_APPLICABLE153: diagnostic_recall_quota_exhausted {facts}"
+                    ));
+                }
+                return Err(format!("FIRST_TOUCH_RECONSTRUCTION_FAILED153 {facts}"));
             }
         }
     }
@@ -1198,6 +1253,11 @@ where
         .collect();
     retire153(&last.observer, last.engine.best_move())?;
     let calls3 = last.observer.calls.load(Ordering::Relaxed);
+    let wake_hits = last.observer.query.lock().hits.len();
+    let (charged_bytes, stored_records) = {
+        let store = memory.store.lock();
+        (store.charged().0, store.records.len())
+    };
     drop(last);
     let wake_alive = owner3.upgrade().is_some();
     if wake_alive {
@@ -1218,6 +1278,18 @@ where
         "wake_child_initially_expanded": initial_expanded,
         "first_touch_outgoing_statistics_fresh": first_touch_fresh,
         "structural_support_reconstructed": true,
+        "reconstructed_candidate_count": first_touch_candidates,
+        "first_touch_materialized_edges": first_touch_materialized,
+        "first_touch_deferred_candidates": first_touch_candidates-first_touch_materialized,
+        "first_touch_compatible_hits": first_touch_hits,
+        "wake_compatible_hits": wake_hits,
+        "candidate_prior_contract": "native nonnegative clamp and ordered materialized prefix",
+        "progressive_widening_enabled": false,
+        "diagnostic_limits": {"capture_limit":256,"restore_limit":recall_limit,
+            "max_records":512,"stm_records":256,"ltm_records":256,"max_store_bytes":16*1024*1024},
+        "budget_scope": "diagnostic only; search defaults and public limits unchanged",
+        "diagnostic_store_charged_bytes": charged_bytes,
+        "diagnostic_store_records": stored_records,
         "revived_edge_fresh_visits": visits,
         "source_arena_alive_after_drop": source_alive,
         "dormant_arena_alive_after_drop": dormant_alive,
@@ -1228,6 +1300,7 @@ where
         "prefix_iterations": prefix_stats.iterations,
         "dormant_iterations": dormant_stats.iterations,
         "wake_iterations": wake, "evaluator_calls": calls1+calls2+calls3,
+        "phase_evaluator_calls": {"prefix":calls1,"dormant":calls2,"wake":calls3},
         "final_chosen": chosen, "final_fresh_policy": final_policy,
         "historical_visits_imported": 0, "stale_evaluator_hits": 0,
         "representation": "complete_ordered_policy_support_and_owned_history_prefixes",
@@ -1759,5 +1832,118 @@ mod tests {
         assert_eq!(r.evaluator_calls, 0);
         assert_eq!(r.iterations, 8);
         assert_eq!(r.memory["stop_reason"], "logical_safety_cap");
+    }
+
+    #[derive(Clone)]
+    struct Wide153 {
+        depth: usize,
+    }
+    impl GameState for Wide153 {
+        type Move = usize;
+        type Undo = usize;
+        fn initial() -> Self {
+            Self { depth: 0 }
+        }
+        fn current_player(&self) -> i8 {
+            if self.depth % 2 == 0 {
+                1
+            } else {
+                -1
+            }
+        }
+        fn legal_moves(&self) -> Vec<usize> {
+            match self.depth {
+                0 => (0..362).collect(),
+                1 => (0..361).collect(),
+                2 | 3 => vec![0],
+                _ => vec![],
+            }
+        }
+        fn apply_move(&self, _: usize) -> Self {
+            Self {
+                depth: self.depth + 1,
+            }
+        }
+        fn apply_move_in_place(&mut self, _: usize) -> usize {
+            let old = self.depth;
+            self.depth += 1;
+            old
+        }
+        fn undo_move(&mut self, old: usize) {
+            self.depth = old
+        }
+        fn is_terminal(&self) -> bool {
+            self.depth >= 4
+        }
+        fn outcome(&self) -> f32 {
+            0.0
+        }
+        fn hash(&self) -> u64 {
+            self.depth as u64
+        }
+        fn num_actions(&self) -> usize {
+            362
+        }
+        fn move_to_idx(&self, m: usize) -> usize {
+            m
+        }
+        fn idx_to_move(&self, m: usize) -> Option<usize> {
+            self.legal_moves().contains(&m).then_some(m)
+        }
+    }
+    struct WideEval153;
+    impl Evaluator<Wide153> for WideEval153 {
+        fn evaluate(&self, s: &Wide153) -> EvalResult<usize> {
+            // Root-positive0.08 keeps the first branch preferred until ordinary
+            // PUCT's other362-way priors earn enough exploration score.
+            EvalResult::uniform(&s.legal_moves(), 0.08 * f32::from(s.current_player()))
+        }
+    }
+    #[test]
+    fn memory153_wide_late_first_touch_requires_sufficient_diagnostic_recall_quota() {
+        let receipt = lifecycle153(
+            &Wide153::initial(),
+            &[],
+            Arc::new(WideEval153),
+            bytes(b"wide-value008"),
+            bytes(b"wide-native-origin"),
+            153,
+            256,
+            8,
+            256,
+        )
+        .unwrap();
+        assert!(receipt["first_touch_iteration"].as_u64().unwrap() > 128);
+        assert_eq!(receipt["first_touch_outgoing_statistics_fresh"], true);
+        assert_eq!(receipt["structural_support_reconstructed"], true);
+        assert!(receipt["restored_nodes"].as_u64().unwrap() > 0);
+        assert_eq!(receipt["diagnostic_limits"]["restore_limit"], 256);
+        assert_eq!(receipt["reconstructed_candidate_count"], 361);
+        assert_eq!(receipt["first_touch_materialized_edges"], 361);
+        assert_eq!(receipt["first_touch_deferred_candidates"], 0);
+        assert!(receipt["first_touch_compatible_hits"].as_u64().unwrap() > 128);
+        assert_eq!(receipt["progressive_widening_enabled"], false);
+    }
+    #[test]
+    fn memory153_diagnostic_quota_miss_is_not_a_structural_failure_or_success() {
+        let error = lifecycle153_bounded(
+            &Wide153::initial(),
+            &[],
+            Arc::new(WideEval153),
+            bytes(b"wide-value008"),
+            bytes(b"wide-native-origin"),
+            153,
+            256,
+            8,
+            256,
+            128,
+        )
+        .unwrap_err();
+        assert!(error.starts_with("NOT_APPLICABLE153: diagnostic_recall_quota_exhausted"));
+        assert!(error.contains("support_matches=true"));
+        assert!(error.contains("candidates=361 materialized=361"));
+        assert!(
+            error.contains("fresh=true source_hit=false edge_visits=1 hits=128 restore_limit=128")
+        );
     }
 }

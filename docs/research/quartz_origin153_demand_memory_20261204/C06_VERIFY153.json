@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "ASSET_BACKUP153.json": "cf9bca5c2d9a5d75019df4f2a8a7d0805b459f03b530ae609c415fd4b19ff177",
+    "DRIVER_SMOKE153.json": "5fb2dd5fa384607f88a55ed49a4970b2d8f3ba915bec98a5672bfbd020a6fd06",
+    "LIFECYCLE153_VERIFIED.json": "b35f035078aff74cd4516356879e82dc6d44dfbb350ebbd29ff7c90363ce8da2",
+    "NATIVE_FIX153.json": "33d0be4d8b8afbfad25fbf8daf87b62f069d030a5d1ef770d0bafd9990011931",
+    "NATIVE_TESTS153.json": "2e89948bd62b4c54e53b58a54be4cbb0fd6f4a834df4d36db6c060b5e29e2f2a"
+  },
+  "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
+  "driver_sha256": "9932a9de81d01dd1fda6bae519086cb9ff7c9d0822a05c483bd6b02b1301e4e8",
+  "schema": "origin153_integration_verification/v1",
+  "status": "implementation_verified",
+  "tests": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin153_demand_memory_20261204/test_external153.py",
+      "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin153_demand_memory_20261204/test_harness153.py",
+      "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin153_demand_memory_20261204/test_research153.py",
+      "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_harness152.py",
+      "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py",
+      "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_learning152.py"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "........................................................................ [ 56%]\n.......................................................                  [100%]\n127 passed in 1.76s\n",
+    "wall_s": 2.3308901530108415
+  },
+  "verifier_sha256": "1399e354c53a7ab84bb67db5ef94ef2629ff94732d44eb75a00815d4de209f7a"
+}

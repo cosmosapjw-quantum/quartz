@@ -1,13 +1,13 @@
 {
   "schema": "origin153_native_verification/v1",
-  "created_utc": "2026-12-04T14:07:55.680591+00:00",
+  "created_utc": "2026-12-04T14:28:16.141463+00:00",
   "owner": "native153",
   "status": "implementation-verified for the declared focused native scope",
-  "source_head_at_build": "82a98861f0e3d9073daf8923f0be0ee7537320ee",
+  "source_head_at_build": "8daa3a266f48c6380fa2a3588bb132617ce1839d",
   "sources": {
     "src/mcts/memory153.rs": {
-      "sha256": "65963040b337438c6e0fcd1851c3b03cab910b9e30be60a86bc264f3c7e06bf4",
-      "git_blob": "5f8898687b5327344f33c9acb7b9094c5f8885fd"
+      "sha256": "8dbdade344f5ec8c4d4948fa51195c07e9cb6fa3e430049b21a33fe8e3186bd6",
+      "git_blob": "599afd374779aa77a5cc5bf0785a74ebc62342fb"
     },
     "src/mcts/memory152.rs": {
       "sha256": "598db16635dfad0ca00cc2d35ee6de71be3efec82e868f0564155ca45b260e96",
@@ -21,7 +21,7 @@
   "theory_freeze_sha256": "4bef03d478503e1d0abba4c1e4432173f6f8cbfc00db95f04325223081a8efa1",
   "execution_contract_sha256": "80a8f65b4fc2d412213f21f0f15eff10adb21eb0c46f9779b45f7176968daeb7",
   "binary": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/mcts_demo153",
-  "binary_sha256": "e3d79f500a0ea57ffc5785a5f6c0c42b572a5e5999388f3957257a5829ee2c70",
+  "binary_sha256": "0a9f0ab92c40499ee4e0b8513de879082d6353ece8d6d0eefb07bd2aa0c98a67",
   "build_target": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/target",
   "commands": [
     {
@@ -33,23 +33,24 @@
         "--",
         "--test-threads=1"
       ],
-      "target": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/target",
       "returncode": 0,
-      "wall_s": 20.918872356414795,
-      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_tests_attempt01.log",
-      "log_sha256": "44e5563e73f6c9d1f0c131f07e51a2203a1c5857cb1561140c5f6add4bb5dc6f",
+      "wall_s": 7.908950090408325,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_memory153_focused_attempt02.log",
+      "log_sha256": "0b32c0b6bd61d4df69ca6e601cc3b5eb0a66131e2a08b43ea56c12d78b35cfca",
       "passed_counts": [
-        8
+        10
       ],
       "test_names": [
         "mcts::memory152::memory153::tests::memory153_actual_offpath_drop_exclusion_and_natural_first_touch",
+        "mcts::memory152::memory153::tests::memory153_diagnostic_quota_miss_is_not_a_structural_failure_or_success",
         "mcts::memory152::memory153::tests::memory153_history_and_origin_survive_forced_native_hash_collision",
         "mcts::memory152::memory153::tests::memory153_lazy_matches_every_logical_graph_trace_and_ordered_payload",
         "mcts::memory152::memory153::tests::memory153_merge_and_changed_epoch_require_current_forward",
         "mcts::memory152::memory153::tests::memory153_ordered_duplicate_conflict_is_not_silently_merged",
         "mcts::memory152::memory153::tests::memory153_physical_caps_include_root_and_share_terminal_safety_stop",
         "mcts::memory152::memory153::tests::memory153_record_byte_and_two_tier_caps_are_post_transaction_bounds",
-        "mcts::memory152::memory153::tests::memory153_repeated_queries_promote_from_measured_marginal_cpu"
+        "mcts::memory152::memory153::tests::memory153_repeated_queries_promote_from_measured_marginal_cpu",
+        "mcts::memory152::memory153::tests::memory153_wide_late_first_touch_requires_sufficient_diagnostic_recall_quota"
       ],
       "failure_classification": "none"
     },
@@ -63,9 +64,9 @@
         "--test-threads=1"
       ],
       "returncode": 0,
-      "wall_s": 4.314053058624268,
-      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_memory152_regression_attempt01.log",
-      "log_sha256": "dcb1129eef9e0994069e663c6036dddab6dbf2eff33b0ad73996eca7373f1f51",
+      "wall_s": 0.16708898544311523,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_memory152_regression_attempt02.log",
+      "log_sha256": "8dea6c005f174663c490ac62d09c5ada702855641f4f706066972e7f88315ab7",
       "passed_counts": [
         5
       ],
@@ -88,9 +89,9 @@
         "--test-threads=1"
       ],
       "returncode": 0,
-      "wall_s": 0.11549162864685059,
-      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_state152_and_terminal153_attempt01.log",
-      "log_sha256": "9b3928b614f89de733a8f5ec65f0d8279188e0e0ebdd2df1f2c8ed1973054782",
+      "wall_s": 0.07544302940368652,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_state152_and_terminal153_attempt02.log",
+      "log_sha256": "523e8bc26d3ac8f35219515cb7e897231a49c7616cc0fa9819f24124d33fabc5",
       "passed_counts": [
         6
       ],
@@ -112,20 +113,20 @@
         "--release"
       ],
       "returncode": 0,
-      "wall_s": 307.1803207397461,
-      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_release_build_attempt01.log",
-      "log_sha256": "7607aeebfbf6438e0c64e552e29109a378e993283d5358973539128d75305e39",
+      "wall_s": 327.09922647476196,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_release_build_attempt02.log",
+      "log_sha256": "0fa7fd1c3c47a6160b19430b891d898dba9d1d2b3c1768cd64003125e891ed42",
       "passed_counts": [],
       "test_names": [],
       "failure_classification": "none"
     }
   ],
   "native_tests": {
-    "new_memory": 8,
+    "new_memory": 10,
     "new_terminal_api": 1,
     "existing_memory152": 5,
     "existing_state152": 5,
-    "total": 19,
+    "total": 21,
     "failed": 0
   },
   "format_checks": [
@@ -200,7 +201,16 @@
       "cmd": "lifecycle",
       "variant153": true
     },
-    "schema_compatibility": "quartz_state152_v1 preserved; new arm_semantics disambiguate153"
+    "schema_compatibility": "quartz_state152_v1 preserved; new arm_semantics disambiguate153",
+    "lifecycle_diagnostic_limits": {
+      "capture_limit": 256,
+      "restore_limit": 256,
+      "max_records": 512,
+      "stm_records": 256,
+      "ltm_records": 256,
+      "max_store_bytes": 16777216,
+      "scope": "diagnostic only; production default32 and public128 unchanged"
+    }
   },
   "verified_contracts": [
     {
@@ -238,6 +248,14 @@
     {
       "claim": "terminal JSON accounting for all four modes",
       "evidence": "terminal native transcript[0,3,1,4,2], B8, no model_path; all counts zero, chosen null, empty policy, native_terminal, physical_cap8/null and logical_limit16/8"
+    },
+    {
+      "claim": "wide late first-touch recall after diagnostic quota alignment",
+      "evidence": "Portable native362-root/361-child action fixture previously failed at first touch246 after128 hits; default diagnostic256 now passes with actual source hit, complete candidate/prior/materialized support and fresh statistics"
+    },
+    {
+      "claim": "quota miss is not a structural failure or successful recall",
+      "evidence": "Same wide fixture with explicit128 diagnostic quota retains full fresh support but returns precise NOT_APPLICABLE153: diagnostic_recall_quota_exhausted; source hit remains mandatory for success"
     }
   ],
   "cost_accounting": {
@@ -256,20 +274,55 @@
     "Native epoch test uses an explicitly changed deterministic test evaluator/model byte identity; actual neural optimizer update evidence is root-owned and not claimed here.",
     "Positive promotion is demonstrated by an explicitly CPU-expensive mechanism fixture; production SmallNet promotion and net efficiency must be read from measured experiment receipts.",
     "Full serial trace proof here is finite TicTacToe coverage under the shared deterministic History152 comparator; it is not a universal stochastic/GPU MCTS claim.",
-    "No playing-strength, training-quality, all-in speedup or external-engine result is inferred from these tests."
+    "No playing-strength, training-quality, all-in speedup or external-engine result is inferred from these tests.",
+    "The C06 lifecycle proof uses explicit diagnostic recall256; this must not be reported as a successful production default32/public128 performance result."
   ],
   "independent_read": {
     "reviewer": "mcts_theory",
     "source_sha256": "65963040b337438c6e0fcd1851c3b03cab910b9e30be60a86bc264f3c7e06bf4",
     "scope": "exact origin/epoch intern identities, borrowed-header ordered-payload lookup, once-only hit gain, shared no-hint root-inclusive guard",
-    "result": "no blocker reported; no edits or test reruns by reviewer"
+    "result": "no blocker reported; no edits or test reruns by reviewer",
+    "c06_repair": {
+      "reviewer": "mcts_theory",
+      "source_sha256": "8dbdade344f5ec8c4d4948fa51195c07e9cb6fa3e430049b21a33fe8e3186bd6",
+      "result": "no concrete blocker; production prefix unchanged; strict success and precise quota classification verified read-only"
+    }
   },
   "integration_smoke_reference": {
     "file": "DRIVER_SMOKE153.json",
-    "status": "root reported six-family compiled smoke passed; not rerun by native worker",
+    "status": "attempt01 root smoke retained; new-binary runtime gate root-owned and pending at report creation",
     "scope": "fresh/lazy and inherited baseline/fresh exact policy/chosen/value; physical/reinvest budget interface"
   },
-  "failed_attempts": [],
+  "failed_attempts": [
+    {
+      "receipt": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_go19_diagnostic_red.json",
+      "returncode": 101,
+      "classification": "diagnostic recall-budget mismatch",
+      "resolved": true
+    },
+    {
+      "receipt": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/native153_wide_regression_red.json",
+      "returncode": 101,
+      "classification": "portable regression for the same diagnostic recall-budget mismatch",
+      "resolved": true
+    },
+    {
+      "receipt": "LIFECYCLE153_EXTENDED.json",
+      "failed_trials": 6,
+      "classification": "same diagnostic failure; original evidence preserved",
+      "new_binary_runtime_recheck": "root-owned"
+    }
+  ],
   "native_source_edits_after_release_build": false,
-  "commits_or_pushes_by_worker": false
+  "commits_or_pushes_by_worker": false,
+  "attempt": 2,
+  "previous_attempt_report": {
+    "path": "NATIVE_TESTS153_ATTEMPT01.json",
+    "sha256": "163d4a04f69db184018e7fa05ae496d6cffc8b176b903680686c391984b97703"
+  },
+  "correctness_repair": {
+    "path": "NATIVE_FIX153.json",
+    "sha256": "33d0be4d8b8afbfad25fbf8daf87b62f069d030a5d1ef770d0bafd9990011931"
+  },
+  "production_search_prefix_byte_identical_to_attempt01": true
 }

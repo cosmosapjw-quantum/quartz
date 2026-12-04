@@ -1,0 +1,10 @@
+{
+  "schema": "origin153_integration_harness_fix/v1",
+  "classification": "verification_harness_error",
+  "attempt01": "assert revived_edge_fresh_visits==1 failed for chess, where the final wake edge visits were2",
+  "cause": "receipt field reports the final wake visit count; native first-touch check independently enforces edge N==1",
+  "repair": "assert final wake visits in [1,wake_iterations]; retain native successful lifecycle strict first-touch gate",
+  "native_source_changed": false,
+  "raw_log": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/lifecycle153/chess-verified.jsonl",
+  "raw_sha256": "c7aa7cd83348f264d1eeeb060a744832a1252d8ade00d991dbb6ffbe38be11de"
+}

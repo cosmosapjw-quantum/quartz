@@ -5,7 +5,7 @@ The inherited152 helpers are imported as pure protocol/tensor functions. All new
 physical-budget validation, plans, datasets, models and receipts belong to153.
 """
 from pathlib import Path
-import argparse,collections,concurrent.futures,copy,hashlib,json,math,os,statistics
+import argparse,collections,concurrent.futures,copy,functools,hashlib,json,math,os,statistics
 import subprocess,sys,time,traceback
 from common153 import D,ROOT,RUN,PD,PRUN,BASE,PY,read,write,sha,env,git
 sys.path.insert(0,str(ROOT/'docs/research/quartz_origin152_adaptive_memory_20261204'))
@@ -25,7 +25,11 @@ def family(lane):
  if lane.startswith('go'):return 'go'
  return {'tictactoe':'tictactoe','gravity_connect4':'connect4','hex5':'hex'}[lane]
 
-def panel():return read(OUT/'PANEL153.json')
+@functools.lru_cache(maxsize=1)
+def panel():
+ # The immutable107MB parent panel is shared within each process. guard()
+ # authenticates its bytes against the frozen plan at every stage/job boundary.
+ return read(OUT/'PANEL153.json')
 def lanes():return list(panel()['lanes'])
 def roots(lane,split):return panel()['lanes'][lane]['splits'][split]
 def frozen_model(lane):return RUN/'frozen_models'/f'{lane}.bin'
@@ -113,7 +117,7 @@ def prepare():
 def smoke():
  results=[]
  for lane in ('tictactoe','chess','go5_cn','gomoku7','gravity_connect4','hex5'):
-  n=Native(RUN/'smoke'/f'{lane}.jsonl');m=L.frozen_model(lane)
+  n=Native(RUN/'smoke'/sha(BINARY)[:12]/f'{lane}.jsonl');m=L.frozen_model(lane)
   try:
    n.open(lane,features=True)
    pairs={}
@@ -331,13 +335,21 @@ def analyze():
   fam={f:bounds([r for r in eligible if family(r['spec']['lane'])==f])for f in sorted({family(l)for l in lanes()})}
   gameout[kind]={'raw':bounds(raw),'eligible':bounds(eligible),'alias_null_count':len(raw)-len(eligible),'families':fam,'macro_completion_bounds':[statistics.mean(v['bounds'][i]for v in fam.values())for i in (0,1)]}
  fits=[read(model(l,sd,a).with_suffix('.fit.json'))for l in lanes()for sd in SEEDS for a in ARMS]
+ assert len(fits)==184
+ for r in fits:
+  assert r['plan_sha256']==sha(PLAN)and r['status']=='completed'and r['updates']==48
+  assert sha(model(r['lane'],r['seed'],r['arm']))==r['final_sha256']
+  assert sha(OUT/'teachers'/f"{r['lane']}.json")==r['teacher_sha256']
+ fl_equal=sum(sha(model(l,sd,'F'))==sha(model(l,sd,'L'))for l in lanes()for sd in SEEDS)
+ assert fl_equal==46
  fit_index={(r['lane'],r['seed'],r['arm']):r for r in fits};differences=[]
  for lane in lanes():
   for sd in SEEDS:
    p=fit_index[lane,sd,'P'];r=fit_index[lane,sd,'R']
    differences.append({'lane':lane,'family':family(lane),'seed':sd,'alias':p['final_sha256']==r['final_sha256'],'reference_test_loss_P_minus_R':p['heldout_reference']['test']['loss']-r['heldout_reference']['test']['loss']})
  promotions=sum(q['memory'].get('promotions',0)for r in cost for q in r['queries'])
- result={'schema':'origin153_results/v1','plan_sha256':sha(PLAN),'binary_sha256':sha(BINARY),'cost_cells':len(cost),'cost_pairs':len(paired),'cost_summary':summary,'fixed_logical_cost_trace_pairs':276,'training':{'fits':len(fits),'updates_per_fit':48,'all_changed':all(r['changed_parameters']>0 for r in fits),'FL_equal_models':46,'PR_alias_models':sum(r['alias']for r in differences),'common_reference_loss_differences':differences,'mean_test_loss_P_minus_R':statistics.mean(r['reference_test_loss_P_minus_R']for r in differences),'median_test_loss_P_minus_R':statistics.median(r['reference_test_loss_P_minus_R']for r in differences)},'native_games':gameout,'cost_promotion_event_sum':promotions,'default':'baseline unchanged','interpretation':'finite descriptive pilot; logical equivalence independent from cost and playing/learning strength; completion intervals are not confidence intervals'}
+ training_families={f:statistics.mean(r['reference_test_loss_P_minus_R']for r in differences if r['family']==f)for f in sorted({family(l)for l in lanes()})}
+ result={'schema':'origin153_results/v1','plan_sha256':sha(PLAN),'binary_sha256':sha(BINARY),'cost_cells':len(cost),'cost_pairs':len(paired),'cost_summary':summary,'fixed_logical_cost_trace_pairs':276,'training':{'fits':len(fits),'updates_per_fit':48,'all_changed':all(r['changed_parameters']>0 for r in fits),'FL_equal_models':fl_equal,'PR_alias_models':sum(r['alias']for r in differences),'common_reference_loss_differences':differences,'mean_test_loss_P_minus_R':statistics.mean(r['reference_test_loss_P_minus_R']for r in differences),'median_test_loss_P_minus_R':statistics.median(r['reference_test_loss_P_minus_R']for r in differences),'family_mean_test_loss_P_minus_R':training_families,'macro_family_test_loss_P_minus_R':statistics.mean(training_families.values())},'native_games':gameout,'cost_promotion_event_sum':promotions,'default':'baseline unchanged','interpretation':'finite descriptive pilot; logical equivalence independent from cost and playing/learning strength; completion intervals are not confidence intervals'}
  write(D/'COST_PAIRS153.json',paired);write(D/'RESULTS153.json',result)
  print('RESULT153',json.dumps({k:v for k,v in result.items()if k not in ('training','native_games')}),flush=True)
  return result

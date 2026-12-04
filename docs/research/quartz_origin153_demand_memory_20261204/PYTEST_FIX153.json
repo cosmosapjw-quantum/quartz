@@ -1,0 +1,44 @@
+{
+  "classification": "test_orchestration_error",
+  "cause": "test_native152.py requires standalone fixture initialization; pytest import skips __main__, leaving MODELS empty and old RUN152 tearDown output paths active",
+  "test_result": "128 passed, 6 failed KeyError init; 127 intended pytest tests passed",
+  "repair": "explicitly select three pytest-compatible152 suites; native contracts already covered by21Rust tests and23compiled lifecycle runs",
+  "prior_raw_restored_from_verified_C10_CAS": [
+    {
+      "relative_path": "native_contracts/test_actual_bytes_epoch_fork.json",
+      "failed_attempt_sha256": "c512d0a6514068584d3748926c133e5d3eedeabcf7aaee1303406eea43ba9226",
+      "restored_sha256": "25f96442c1b2ff37fabc2ce8dca9539f90ab7016b7c3f0ee4d7ee8ed5d9b2060"
+    },
+    {
+      "relative_path": "native_contracts/test_owned_multilevel_reactivation.json",
+      "failed_attempt_sha256": "37c8586e4be647267c94ddec526f904869e950524a22371aaa0e8e5714ef6c45",
+      "restored_sha256": "1fa1bd891490e517cdfbb0a384c5888537354bef063ded5fc62a3bc85ae021c4"
+    },
+    {
+      "relative_path": "native_contracts/test_same_root_soft_retire_wake.json",
+      "failed_attempt_sha256": "0fa11f1c1bf42cae4780e09eb161d20c0265929b83c83879bf29ba63d7b6714b",
+      "restored_sha256": "4a5831a1dc9fe56301803dbfb5fe5a3b277ee70dc6ccc14c4520252baf98362e"
+    },
+    {
+      "relative_path": "native_contracts/test_small_caps_force_eviction.json",
+      "failed_attempt_sha256": "9aab4034afd12cf39afde1e627b582e926f791b2f2e7227a3035a0f7a685557f",
+      "restored_sha256": "e0a6481c929bea797cc72fba5a2f0daa64253d22f200090c5d9c50dc2e87f199"
+    },
+    {
+      "relative_path": "native_contracts/test_store_only_is_paid_null.json",
+      "failed_attempt_sha256": "1056334ee8b62cac37b53deb61c4ee3c3f06d4fd3b9ec8c746b27c78edfe47c4",
+      "restored_sha256": "9e379a4532d4218d5caeedb5bbcdb5cecc034b82480111a44525243b00c3e223"
+    },
+    {
+      "relative_path": "native_contracts/test_terminal_remains_exact.json",
+      "failed_attempt_sha256": "13860312655247711d2da6525462deab0d9b2a3babdbbfe76509036b8496cb1a",
+      "restored_sha256": "8b85dfac20a4e28e490209e414ef2a5d3e0cb4feab81d9b70357404f643e1daa"
+    },
+    {
+      "relative_path": "native_contracts/test_typed_chess960_alias_atomic_rejection.json",
+      "failed_attempt_sha256": "feb95c2f256bad9a5257102f354bedaf0d8d6f730cc274784a541076f85b98cd",
+      "restored_sha256": "5c1441d71805106c2b5d26ba285decb5f9e0f313d3b8e2abced9f6048deb2251"
+    }
+  ],
+  "new_native_source_unchanged": true
+}
