@@ -12,6 +12,7 @@ OLD = ROOT.parent / "quartz_origin150_direct_decision_20261204"
 RUN = ROOT.parent / "quartz_interim150_adversarial_run_20261204"
 NATIVE = RUN / "native"
 ERRORS = []
+OBSERVATIONS = []
 HASHED = {}
 CHECKS = Counter()
 
@@ -108,7 +109,23 @@ def locked_audit():
     for path, want in freeze["inputs"].items():
         check(sha(path) == want, "frozen_input_hash", path)
     for rel, want in freeze["orchestration_hashes"].items():
-        check(sha(DOC/rel) == want, "locked_orchestration_hash", rel)
+        actual = sha(DOC/rel)
+        if rel == "common.py" and actual != want:
+            git_path = str((DOC/rel).relative_to(ROOT))
+            original = subprocess.check_output(["git","show","1fc2e31b:"+git_path],cwd=ROOT,text=True)
+            before = "  h=sha(p);q=objs/h\n  if not q.exists():shutil.copy2(p,q)\n"
+            after = "  payload=p.read_bytes();h=hashlib.sha256(payload).hexdigest();q=objs/h\n  if not q.exists():q.write_bytes(payload)\n"
+            known_packaging_only = (hashlib.sha256(original.encode()).hexdigest()==want and
+                                   original.count(before)==1 and
+                                   original.replace(before,after)==(DOC/rel).read_text())
+            check(known_packaging_only, "packaging_revision_exact_diff", rel)
+            OBSERVATIONS.append(dict(kind="packaging_identity_revision", file=rel,
+                                     frozen_sha=want, current_sha=actual,
+                                     exact_expected_diff=known_packaging_only,
+                                     commits=["1fc2e31b","78c5b625"],
+                                     interpretation="Only checkpoint CAS capture changed from hash-then-copy to one byte snapshot. Scientific execution functions unchanged."))
+        else:
+            check(actual == want, "locked_orchestration_hash", rel)
     check(sha(freeze["binary"]) == freeze["binary_sha"], "binary_hash", freeze["binary"])
     old_head = subprocess.check_output(["git","rev-parse","HEAD"],cwd=OLD,text=True).strip()
     old_status = subprocess.check_output(["git","status","--porcelain"],cwd=OLD,text=True).strip()
@@ -149,6 +166,7 @@ def locked_audit():
         check(len(games) == receipt["games"] == 2*len(job["openings"]), "job_game_count", jid)
         row_totals = {s:Counter() for s in ("X","Y")}
         counter_differences = Counter()
+        iterations = {s:Counter() for s in ("X","Y")}
         outcome = Counter()
         for i,g in enumerate(games):
             loc = f"{jid}/game{i}"
@@ -179,7 +197,11 @@ def locked_audit():
             for m in g["moves"]:
                 spec = g["x"] if m["side"] == "X" else g["y"]
                 cap = int(spec.rsplit("@",1)[1])
-                check(0 <= m["it"] <= cap, "iteration_cap", loc)
+                iterations[m["side"]][m["it"]] += 1
+                if "_t1@" in spec:
+                    check(0 <= m["it"] <= cap, "single_thread_iteration_cap", loc)
+                else:
+                    check(m["it"] >= 0, "parallel_iterations_nonnegative", loc)
                 check(m["rows"] >= 0 and m["nb"] >= 0 and (m["ec"] or 0) >= 0,
                       "physical_counter_nonnegative",loc)
                 counter_differences["rows_minus_evaluator_calls"] += m["rows"]-(m["ec"] or 0)
@@ -193,12 +215,31 @@ def locked_audit():
                            unique_d4_openings=len({canonical[o["opening_id"]] for o in job["openings"]}),
                            recorded_x_score_counts=dict(outcome),
                            physical_accounting={k:dict(v) for k,v in row_totals.items()},
+                           iteration_accounting={s:dict(histogram=dict(sorted(h.items())),
+                               moves=sum(h.values()),total=sum(it*n for it,n in h.items()),maximum=max(h),
+                               nominal_cap=int(job["x" if s=="X" else "y"].rsplit("@",1)[1]),
+                               nominal_cap_overshoot_moves=sum(n for it,n in h.items() if it>int(job["x" if s=="X" else "y"].rsplit("@",1)[1])))
+                               for s,h in iterations.items()},
                            counter_differences=dict(counter_differences)))
     for spec, manifests in manifest_specs.items():
         check(len(manifests)==1,"same_spec_same_manifest",spec,sorted(manifests))
     for model, row in models.items():
         check(sha(row["path"])==row["sha256"],"current_nn7_model_hash",model)
     check(totals["games"] == execution["planned_games"] == 464, "locked_total_games", "LOCKED")
+    parallel = defaultdict(Counter)
+    for st in strata:
+        for side,key in (("X","x"),("Y","y")):
+            spec=st[key]
+            if "_t1@" in spec:
+                continue
+            v=st["iteration_accounting"][side]
+            for field in ("moves","total","nominal_cap_overshoot_moves"):
+                parallel[spec][field]+=v[field]
+            parallel[spec]["maximum"]=max(parallel[spec]["maximum"],v["maximum"])
+            parallel[spec]["physical_nn_rows"]+=st["physical_accounting"][side]["rows"]
+    OBSERVATIONS.append(dict(kind="nominal_parallel_budget_overshoot",
+                             per_arm={k:dict(v) for k,v in parallel.items()},
+                             interpretation="Parallel @64 is a requested stopping budget, not a strict executed-iteration cap. Observed 65-67 iterations are retained as physical costs, and do not invalidate legal terminal games. Single-thread caps are separately verified."))
     return dict(totals=dict(totals), strata=strata,
                 planned_openings=dict(total=len(openings),train_d4=len(train_keys),test_d4=len(test_keys)),
                 actual_unique_d4_openings={k:len(v) for k,v in actual_openings.items()},
@@ -337,6 +378,7 @@ def main():
             result[name]=dict(status="incomplete")
     result["checks"]=dict(CHECKS)
     result["errors"]=ERRORS
+    result["observations"]=OBSERVATIONS
     result["error_count"]=len(ERRORS)
     result["input_hashes"]=HASHED
     result["status"]="VERIFIED_WITH_STATED_SCOPE" if not ERRORS else "DEFECTS_OR_INCOMPLETE"

@@ -1,0 +1,1643 @@
+{
+  "aggregate": {
+    "combined": {
+      "D": 0,
+      "L": 8,
+      "W": 24,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 38.34723364485982,
+          "ec": 2307.0,
+          "moves": 107,
+          "py_cpu_ms": 3713.154,
+          "rows": 2307.0,
+          "rows_per_move": 21.560747663551403,
+          "srv_cpu_ms": 390.0,
+          "wall_ms": 4071.123
+        },
+        "Y": {
+          "cpu_ms_per_move": 90.85480808080808,
+          "ec": 5705.0,
+          "moves": 99,
+          "py_cpu_ms": 8674.626,
+          "rows": 5705.0,
+          "rows_per_move": 57.62626262626262,
+          "srv_cpu_ms": 320.0,
+          "wall_ms": 8938.723
+        }
+      },
+      "conditional_cluster_interval_degenerate": true,
+      "cpu_per_move_ratio": 0.4220715937317596,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.2873955444194213,
+          0.43647698276040914
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.5,
+          1.0
+        ],
+        "seed": 15115072
+      },
+      "games": 32,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75,
+        0.75
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.30714000797766255,
+        0.4226065462837762
+      ],
+      "percentile95_cluster_score": [
+        0.75,
+        0.75
+      ],
+      "rows_per_move_ratio": 0.37414794367950727,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.75
+    },
+    "learning": {
+      "D": 0,
+      "L": 18,
+      "W": 14,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 87.8314953271028,
+          "ec": 6047.0,
+          "moves": 107,
+          "py_cpu_ms": 9047.97,
+          "rows": 6047.0,
+          "rows_per_move": 56.51401869158879,
+          "srv_cpu_ms": 350.0,
+          "wall_ms": 9347.682999999999
+        },
+        "Y": {
+          "cpu_ms_per_move": 85.60422018348625,
+          "ec": 5960.0,
+          "moves": 109,
+          "py_cpu_ms": 8970.86,
+          "rows": 5960.0,
+          "rows_per_move": 54.678899082568805,
+          "srv_cpu_ms": 360.0,
+          "wall_ms": 9261.698
+        }
+      },
+      "conditional_cluster_interval_degenerate": false,
+      "cpu_per_move_ratio": 1.0260182867017835,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.9348007729968376,
+          1.1338514680483591
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.1875,
+          0.6875
+        ],
+        "seed": 15115072
+      },
+      "games": 32,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.75,
+        0.5,
+        0.5,
+        0.25,
+        0.75,
+        0.5,
+        0.0,
+        0.25
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.94928635686185,
+        1.1096167461813533
+      ],
+      "percentile95_cluster_score": [
+        0.28125,
+        0.59375
+      ],
+      "rows_per_move_ratio": 1.0335617512387882,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.4375
+    },
+    "same_A1_trained_vs_A1": {
+      "D": 0,
+      "L": 3,
+      "W": 29,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 44.2664262295082,
+          "ec": 2692.0,
+          "moves": 122,
+          "py_cpu_ms": 4880.504,
+          "rows": 2692.0,
+          "rows_per_move": 22.065573770491802,
+          "srv_cpu_ms": 520.0,
+          "wall_ms": 5381.854
+        },
+        "Y": {
+          "cpu_ms_per_move": 104.7875504587156,
+          "ec": 6483.0,
+          "moves": 109,
+          "py_cpu_ms": 10941.843,
+          "rows": 6483.0,
+          "rows_per_move": 59.477064220183486,
+          "srv_cpu_ms": 480.0,
+          "wall_ms": 11381.518
+        }
+      },
+      "conditional_cluster_interval_degenerate": false,
+      "cpu_per_move_ratio": 0.42243974628406233,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.28311548966055405,
+          0.45510022134776196
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.75,
+          1.0
+        ],
+        "seed": 15115072
+      },
+      "games": 32,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        0.75,
+        1.0,
+        0.75,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.31138495412192424,
+        0.41900120260775997
+      ],
+      "percentile95_cluster_score": [
+        0.8125,
+        0.96875
+      ],
+      "rows_per_move_ratio": 0.3709929879660044,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.90625
+    },
+    "same_A1_trained_vs_PUCT": {
+      "D": 0,
+      "L": 2,
+      "W": 30,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 42.538183333333336,
+          "ec": 2478.0,
+          "moves": 120,
+          "py_cpu_ms": 4604.582,
+          "rows": 2478.0,
+          "rows_per_move": 20.65,
+          "srv_cpu_ms": 500.0,
+          "wall_ms": 5074.767
+        },
+        "Y": {
+          "cpu_ms_per_move": 106.96938679245282,
+          "ec": 6359.0,
+          "moves": 106,
+          "py_cpu_ms": 10878.755,
+          "rows": 6359.0,
+          "rows_per_move": 59.990566037735846,
+          "srv_cpu_ms": 460.0,
+          "wall_ms": 11372.172
+        }
+      },
+      "conditional_cluster_interval_degenerate": false,
+      "cpu_per_move_ratio": 0.39766688964823155,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.2726815897670169,
+          0.4387828407224959
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.8125,
+          1.0
+        ],
+        "seed": 15115072
+      },
+      "games": 32,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.28782748510356565,
+        0.3954406396138181
+      ],
+      "percentile95_cluster_score": [
+        0.84375,
+        1.0
+      ],
+      "rows_per_move_ratio": 0.34422078943230067,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.9375
+    },
+    "same_C3LI_trained_vs_A1": {
+      "D": 0,
+      "L": 4,
+      "W": 28,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 44.462360360360364,
+          "ec": 2522.0,
+          "moves": 111,
+          "py_cpu_ms": 4445.322,
+          "rows": 2522.0,
+          "rows_per_move": 22.72072072072072,
+          "srv_cpu_ms": 490.0,
+          "wall_ms": 4901.621
+        },
+        "Y": {
+          "cpu_ms_per_move": 99.26345454545455,
+          "ec": 5867.0,
+          "moves": 99,
+          "py_cpu_ms": 9447.082,
+          "rows": 5867.0,
+          "rows_per_move": 59.26262626262626,
+          "srv_cpu_ms": 380.0,
+          "wall_ms": 9782.671
+        }
+      },
+      "conditional_cluster_interval_degenerate": false,
+      "cpu_per_move_ratio": 0.4479227583198833,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.28977622337029085,
+          0.45326838331440256
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.75,
+          1.0
+        ],
+        "seed": 15115072
+      },
+      "games": 32,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.5,
+        0.75,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.32448134116538707,
+        0.4215128962294574
+      ],
+      "percentile95_cluster_score": [
+        0.75,
+        0.96875
+      ],
+      "rows_per_move_ratio": 0.3833903786179225,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.875
+    },
+    "same_C3LI_trained_vs_PUCT": {
+      "D": 0,
+      "L": 3,
+      "W": 29,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 46.126982758620684,
+          "ec": 2784.0,
+          "moves": 116,
+          "py_cpu_ms": 4840.73,
+          "rows": 2784.0,
+          "rows_per_move": 24.0,
+          "srv_cpu_ms": 510.0,
+          "wall_ms": 5321.136
+        },
+        "Y": {
+          "cpu_ms_per_move": 101.92438834951456,
+          "ec": 6263.0,
+          "moves": 103,
+          "py_cpu_ms": 10128.212,
+          "rows": 6263.0,
+          "rows_per_move": 60.80582524271845,
+          "srv_cpu_ms": 370.0,
+          "wall_ms": 10444.819
+        }
+      },
+      "conditional_cluster_interval_degenerate": false,
+      "cpu_per_move_ratio": 0.4525608002713158,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.301433075379765,
+          0.45333148614221835
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.75,
+          1.0
+        ],
+        "seed": 15115072
+      },
+      "games": 32,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.75,
+        0.75,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.3250010204022134,
+        0.4477337590093358
+      ],
+      "percentile95_cluster_score": [
+        0.8125,
+        0.96875
+      ],
+      "rows_per_move_ratio": 0.3946990260258662,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.90625
+    },
+    "same_all_A1": {
+      "D": 0,
+      "L": 7,
+      "W": 57,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 44.35976824034335,
+          "ec": 5214.0,
+          "moves": 233,
+          "py_cpu_ms": 9325.826000000001,
+          "rows": 5214.0,
+          "rows_per_move": 22.377682403433475,
+          "srv_cpu_ms": 1010.0,
+          "wall_ms": 10283.475
+        },
+        "Y": {
+          "cpu_ms_per_move": 102.15829326923077,
+          "ec": 12350.0,
+          "moves": 208,
+          "py_cpu_ms": 20388.925,
+          "rows": 12350.0,
+          "rows_per_move": 59.375,
+          "srv_cpu_ms": 860.0,
+          "wall_ms": 21164.189
+        }
+      },
+      "conditional_cluster_interval_degenerate": false,
+      "cpu_per_move_ratio": 0.4342258158467507,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.292457676826925,
+          0.4486881331008339
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.8125,
+          0.96875
+        ],
+        "seed": 15115072
+      },
+      "games": 64,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.75,
+        0.875,
+        0.875,
+        1.0,
+        0.75,
+        1.0,
+        0.875,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.3252330145212537,
+        0.4162953585450514
+      ],
+      "percentile95_cluster_score": [
+        0.828125,
+        0.953125
+      ],
+      "rows_per_move_ratio": 0.3768872825841427,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.890625
+    },
+    "same_all_PUCT": {
+      "D": 0,
+      "L": 5,
+      "W": 59,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 44.302169491525426,
+          "ec": 5262.0,
+          "moves": 236,
+          "py_cpu_ms": 9445.312,
+          "rows": 5262.0,
+          "rows_per_move": 22.296610169491526,
+          "srv_cpu_ms": 1010.0,
+          "wall_ms": 10395.903
+        },
+        "Y": {
+          "cpu_ms_per_move": 104.4830956937799,
+          "ec": 12622.0,
+          "moves": 209,
+          "py_cpu_ms": 21006.967,
+          "rows": 12622.0,
+          "rows_per_move": 60.39234449760765,
+          "srv_cpu_ms": 830.0,
+          "wall_ms": 21816.990999999998
+        }
+      },
+      "conditional_cluster_interval_degenerate": false,
+      "cpu_per_move_ratio": 0.42401279553743954,
+      "crossed_opening_seed_bootstrap": {
+        "draws": 100000,
+        "openings": 8,
+        "optimizer_seeds": [
+          15171,
+          15181
+        ],
+        "rows_per_move_ratio95": [
+          0.29182410033856054,
+          0.4329928430935026
+        ],
+        "scope": "Exploratory sensitivity only: independently resample eight opening blocks and two optimizer-seed blocks; teacher conditions kept fixed. Two seeds provide weak support for population inference.",
+        "score95": [
+          0.84375,
+          1.0
+        ],
+        "seed": 15115072
+      },
+      "games": 64,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.875,
+        0.875,
+        0.875,
+        1.0,
+        0.875,
+        1.0,
+        0.875,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.3124231017275526,
+        0.4182392080493346
+      ],
+      "percentile95_cluster_score": [
+        0.890625,
+        0.96875
+      ],
+      "rows_per_move_ratio": 0.3691959693728196,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.921875
+    }
+  },
+  "checks": {
+    "game_rules_and_score_replayed": 192,
+    "model_file_and_metadata": 4,
+    "physical_logical_move_parity": 1308,
+    "post_game_roots_overlapping_teacher_D4": 0,
+    "teacher_games_replayed": 64
+  },
+  "input_hashes": {
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/NN7_EXECUTION.json": "f8669b852b4a268058b590fae6f14fa8998b52f68a0df48f7f25b900cb8d5023",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/NN7_FITS.json": "3eb59996580a16915d8b263b22ffc9eb7634d0b4d9400d7621627ee4aab6a73e",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/OPENINGS.json": "2f3af2a03e7be59c6f05ad803cf9bfd5f969706079b753ef3415a53e11d0c060",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/nn7/TRAIN_INPUTS.json": "e4bdac646b39a13d23666d8dc0614091176c50a841a27483e23db2c07bda0215",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_20261204/scripts/p2/exit_train.py": "49d1757ee324e45d8eabf3238a77c31f569bc7077fe180eb503cdd4419539379"
+  },
+  "jobs": {
+    "combined_15171": {
+      "D": 0,
+      "L": 6,
+      "W": 10,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 41.93144827586207,
+          "ec": 1287.0,
+          "moves": 58,
+          "py_cpu_ms": 2212.024,
+          "rows": 1287.0,
+          "rows_per_move": 22.189655172413794,
+          "srv_cpu_ms": 220.0,
+          "wall_ms": 2417.7019999999998
+        },
+        "Y": {
+          "cpu_ms_per_move": 94.88685714285714,
+          "ec": 3213.0,
+          "moves": 56,
+          "py_cpu_ms": 5123.664,
+          "rows": 3213.0,
+          "rows_per_move": 57.375,
+          "srv_cpu_ms": 190.0,
+          "wall_ms": 5282.088
+        }
+      },
+      "cpu_per_move_ratio": 0.44190997086911704,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.5,
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.33068072024593764,
+        0.44168111196712895
+      ],
+      "percentile95_cluster_score": [
+        0.5,
+        0.8125
+      ],
+      "raw_sha": "19bafc200a9e17f3279670575a41278ede35ff93446206fed3cc4df159373b83",
+      "rows_per_move_ratio": 0.3867478025693036,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.625,
+      "x": "C3LI_t1@64",
+      "xm": "C3LI_15171",
+      "y": "A1_t1@64",
+      "ym": "A1_15171"
+    },
+    "combined_15181": {
+      "D": 0,
+      "L": 2,
+      "W": 14,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 34.10469387755102,
+          "ec": 1020.0,
+          "moves": 49,
+          "py_cpu_ms": 1501.1299999999999,
+          "rows": 1020.0,
+          "rows_per_move": 20.816326530612244,
+          "srv_cpu_ms": 170.0,
+          "wall_ms": 1653.421
+        },
+        "Y": {
+          "cpu_ms_per_move": 85.60376744186047,
+          "ec": 2492.0,
+          "moves": 43,
+          "py_cpu_ms": 3550.962,
+          "rows": 2492.0,
+          "rows_per_move": 57.95348837209303,
+          "srv_cpu_ms": 130.0,
+          "wall_ms": 3656.635
+        }
+      },
+      "cpu_per_move_ratio": 0.3984017864717685,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.25059825682232323,
+        0.4525280256234272
+      ],
+      "percentile95_cluster_score": [
+        0.6875,
+        1.0
+      ],
+      "raw_sha": "867464a70326246aceeca7b81291df4ee61c70aab649ee2d14daef30cfe0f664",
+      "rows_per_move_ratio": 0.35919022504667997,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.875,
+      "x": "C3LI_t1@64",
+      "xm": "C3LI_15181",
+      "y": "A1_t1@64",
+      "ym": "A1_15181"
+    },
+    "learning_15171": {
+      "D": 0,
+      "L": 10,
+      "W": 6,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 91.03724528301888,
+          "ec": 3019.0,
+          "moves": 53,
+          "py_cpu_ms": 4654.974,
+          "rows": 3019.0,
+          "rows_per_move": 56.9622641509434,
+          "srv_cpu_ms": 170.0,
+          "wall_ms": 4801.748
+        },
+        "Y": {
+          "cpu_ms_per_move": 86.90927272727274,
+          "ec": 2993.0,
+          "moves": 55,
+          "py_cpu_ms": 4600.01,
+          "rows": 2993.0,
+          "rows_per_move": 54.41818181818182,
+          "srv_cpu_ms": 180.0,
+          "wall_ms": 4750.424
+        }
+      },
+      "cpu_per_move_ratio": 1.0474974928014873,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.5,
+        0.5,
+        0.0,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.9482327740092825,
+        1.167828335347517
+      ],
+      "percentile95_cluster_score": [
+        0.1875,
+        0.625
+      ],
+      "raw_sha": "25d31f9e4aa21abc8620947da6baa46dae631f34a74d23424a7ccfed9ff1d943",
+      "rows_per_move_ratio": 1.0467505941536541,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.375,
+      "x": "A1_t1@64",
+      "xm": "C3LI_15171",
+      "y": "A1_t1@64",
+      "ym": "A1_15171"
+    },
+    "learning_15181": {
+      "D": 0,
+      "L": 8,
+      "W": 8,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 84.68511111111111,
+          "ec": 3028.0,
+          "moves": 54,
+          "py_cpu_ms": 4392.996,
+          "rows": 3028.0,
+          "rows_per_move": 56.074074074074076,
+          "srv_cpu_ms": 180.0,
+          "wall_ms": 4545.9349999999995
+        },
+        "Y": {
+          "cpu_ms_per_move": 84.275,
+          "ec": 2967.0,
+          "moves": 54,
+          "py_cpu_ms": 4370.85,
+          "rows": 2967.0,
+          "rows_per_move": 54.94444444444444,
+          "srv_cpu_ms": 180.0,
+          "wall_ms": 4511.273999999999
+        }
+      },
+      "cpu_per_move_ratio": 1.0048663436500873,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        0.5,
+        1.0,
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.5
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.9048526818134661,
+        1.1283020822542216
+      ],
+      "percentile95_cluster_score": [
+        0.25,
+        0.75
+      ],
+      "raw_sha": "af2fe8a4c00b1c272d01eca1e7fccb991de9addd0c178ff00aee8f972fd3aaca",
+      "rows_per_move_ratio": 1.0205594876980115,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.5,
+      "x": "A1_t1@64",
+      "xm": "C3LI_15181",
+      "y": "A1_t1@64",
+      "ym": "A1_15181"
+    },
+    "same_A1_15171_A1": {
+      "D": 0,
+      "L": 2,
+      "W": 14,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 47.989907692307696,
+          "ec": 1603.0,
+          "moves": 65,
+          "py_cpu_ms": 2829.344,
+          "rows": 1603.0,
+          "rows_per_move": 24.661538461538463,
+          "srv_cpu_ms": 290.0,
+          "wall_ms": 3103.925
+        },
+        "Y": {
+          "cpu_ms_per_move": 102.29742372881356,
+          "ec": 3512.0,
+          "moves": 59,
+          "py_cpu_ms": 5775.548,
+          "rows": 3512.0,
+          "rows_per_move": 59.52542372881356,
+          "srv_cpu_ms": 260.0,
+          "wall_ms": 6007.919
+        }
+      },
+      "cpu_per_move_ratio": 0.46912137122364933,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        0.5,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.33345315121016056,
+        0.47301102192526234
+      ],
+      "percentile95_cluster_score": [
+        0.6875,
+        1.0
+      ],
+      "raw_sha": "4b0d38e93e2dd0683ba5c285e4d05f180f979b24d8580abe4bc395f2259066da",
+      "rows_per_move_ratio": 0.41430261082880676,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.875,
+      "x": "C3LI_t1@64",
+      "xm": "A1_15171",
+      "y": "A1_t1@64",
+      "ym": "A1_15171"
+    },
+    "same_A1_15171_PUCT": {
+      "D": 0,
+      "L": 1,
+      "W": 15,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 45.886852459016396,
+          "ec": 1380.0,
+          "moves": 61,
+          "py_cpu_ms": 2529.098,
+          "rows": 1380.0,
+          "rows_per_move": 22.62295081967213,
+          "srv_cpu_ms": 270.0,
+          "wall_ms": 2777.992
+        },
+        "Y": {
+          "cpu_ms_per_move": 104.37948148148149,
+          "ec": 3231.0,
+          "moves": 54,
+          "py_cpu_ms": 5416.492,
+          "rows": 3231.0,
+          "rows_per_move": 59.833333333333336,
+          "srv_cpu_ms": 220.0,
+          "wall_ms": 5615.544
+        }
+      },
+      "cpu_per_move_ratio": 0.4396156390866669,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.28837393543275897,
+        0.4703805222548455
+      ],
+      "percentile95_cluster_score": [
+        0.8125,
+        1.0
+      ],
+      "raw_sha": "1f496e30ded32d4070eaaf88078c7c644ad858dde6d45b1682f7e26695f2dfa0",
+      "rows_per_move_ratio": 0.3780994565961916,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.9375,
+      "x": "C3LI_t1@64",
+      "xm": "A1_15171",
+      "y": "PUCT_t1@64",
+      "ym": "A1_15171"
+    },
+    "same_A1_15181_A1": {
+      "D": 0,
+      "L": 1,
+      "W": 15,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 40.02035087719298,
+          "ec": 1089.0,
+          "moves": 57,
+          "py_cpu_ms": 2051.16,
+          "rows": 1089.0,
+          "rows_per_move": 19.105263157894736,
+          "srv_cpu_ms": 230.0,
+          "wall_ms": 2277.929
+        },
+        "Y": {
+          "cpu_ms_per_move": 107.7259,
+          "ec": 2971.0,
+          "moves": 50,
+          "py_cpu_ms": 5166.295,
+          "rows": 2971.0,
+          "rows_per_move": 59.42,
+          "srv_cpu_ms": 220.0,
+          "wall_ms": 5373.599
+        }
+      },
+      "cpu_per_move_ratio": 0.37150166187697653,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.26497489239598276,
+        0.36930314613349013
+      ],
+      "percentile95_cluster_score": [
+        0.8125,
+        1.0
+      ],
+      "raw_sha": "cefbe4bb60c430115aeaa51737927fbc1201a1f5a803d3cfd19f15e680aa7377",
+      "rows_per_move_ratio": 0.3215291679214866,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.9375,
+      "x": "C3LI_t1@64",
+      "xm": "A1_15181",
+      "y": "A1_t1@64",
+      "ym": "A1_15181"
+    },
+    "same_A1_15181_PUCT": {
+      "D": 0,
+      "L": 1,
+      "W": 15,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 39.076,
+          "ec": 1098.0,
+          "moves": 59,
+          "py_cpu_ms": 2075.484,
+          "rows": 1098.0,
+          "rows_per_move": 18.610169491525422,
+          "srv_cpu_ms": 230.0,
+          "wall_ms": 2296.775
+        },
+        "Y": {
+          "cpu_ms_per_move": 109.65890384615385,
+          "ec": 3128.0,
+          "moves": 52,
+          "py_cpu_ms": 5462.263,
+          "rows": 3128.0,
+          "rows_per_move": 60.15384615384615,
+          "srv_cpu_ms": 240.0,
+          "wall_ms": 5756.628
+        }
+      },
+      "cpu_per_move_ratio": 0.35634133325663864,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.2589429956150473,
+        0.35028465425702043
+      ],
+      "percentile95_cluster_score": [
+        0.8125,
+        1.0
+      ],
+      "raw_sha": "ec0768f1a9a58d23d834619f9af077593dee08aeb8861054452addf91c2f230c",
+      "rows_per_move_ratio": 0.3093762191685812,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.9375,
+      "x": "C3LI_t1@64",
+      "xm": "A1_15181",
+      "y": "PUCT_t1@64",
+      "ym": "A1_15181"
+    },
+    "same_C3LI_15171_A1": {
+      "D": 0,
+      "L": 2,
+      "W": 14,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 48.827999999999996,
+          "ec": 1521.0,
+          "moves": 61,
+          "py_cpu_ms": 2688.508,
+          "rows": 1521.0,
+          "rows_per_move": 24.934426229508198,
+          "srv_cpu_ms": 290.0,
+          "wall_ms": 2961.747
+        },
+        "Y": {
+          "cpu_ms_per_move": 100.74385454545455,
+          "ec": 3269.0,
+          "moves": 55,
+          "py_cpu_ms": 5310.912,
+          "rows": 3269.0,
+          "rows_per_move": 59.43636363636364,
+          "srv_cpu_ms": 230.0,
+          "wall_ms": 5521.5740000000005
+        }
+      },
+      "cpu_per_move_ratio": 0.48467472502721565,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.3530096504074199,
+        0.46930599369085174
+      ],
+      "percentile95_cluster_score": [
+        0.6875,
+        1.0
+      ],
+      "raw_sha": "98ab6f44a35038719d8ac091330ca60e04e321504d38a1f0030e53c7fe833059",
+      "rows_per_move_ratio": 0.41951466583755,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.875,
+      "x": "C3LI_t1@64",
+      "xm": "C3LI_15171",
+      "y": "A1_t1@64",
+      "ym": "C3LI_15171"
+    },
+    "same_C3LI_15171_PUCT": {
+      "D": 0,
+      "L": 2,
+      "W": 14,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 45.973234375,
+          "ec": 1573.0,
+          "moves": 64,
+          "py_cpu_ms": 2662.287,
+          "rows": 1573.0,
+          "rows_per_move": 24.578125,
+          "srv_cpu_ms": 280.0,
+          "wall_ms": 2930.926
+        },
+        "Y": {
+          "cpu_ms_per_move": 98.20656896551723,
+          "ec": 3482.0,
+          "moves": 58,
+          "py_cpu_ms": 5475.981,
+          "rows": 3482.0,
+          "rows_per_move": 60.03448275862069,
+          "srv_cpu_ms": 220.0,
+          "wall_ms": 5673.102
+        }
+      },
+      "cpu_per_move_ratio": 0.4681278946945223,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.34954674158783117,
+        0.4530345001259129
+      ],
+      "percentile95_cluster_score": [
+        0.6875,
+        1.0
+      ],
+      "raw_sha": "d07627b6cb6084e720e2496405f58f8797f19b21561feb868de011d1d6794483",
+      "rows_per_move_ratio": 0.4094001292360712,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.875,
+      "x": "C3LI_t1@64",
+      "xm": "C3LI_15171",
+      "y": "PUCT_t1@64",
+      "ym": "C3LI_15171"
+    },
+    "same_C3LI_15181_A1": {
+      "D": 0,
+      "L": 2,
+      "W": 14,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 39.13628,
+          "ec": 1001.0,
+          "moves": 50,
+          "py_cpu_ms": 1756.814,
+          "rows": 1001.0,
+          "rows_per_move": 20.02,
+          "srv_cpu_ms": 200.0,
+          "wall_ms": 1939.874
+        },
+        "Y": {
+          "cpu_ms_per_move": 97.41295454545455,
+          "ec": 2598.0,
+          "moves": 44,
+          "py_cpu_ms": 4136.17,
+          "rows": 2598.0,
+          "rows_per_move": 59.04545454545455,
+          "srv_cpu_ms": 150.0,
+          "wall_ms": 4261.097
+        }
+      },
+      "cpu_per_move_ratio": 0.40175642123387545,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.2577997658348447,
+        0.39039426425957485
+      ],
+      "percentile95_cluster_score": [
+        0.6875,
+        1.0
+      ],
+      "raw_sha": "c067500fd4fd7aa5a26f5f91329d0ad695f42af654284d8b3e49723f279d4655",
+      "rows_per_move_ratio": 0.33906081601231713,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.875,
+      "x": "C3LI_t1@64",
+      "xm": "C3LI_15181",
+      "y": "A1_t1@64",
+      "ym": "C3LI_15181"
+    },
+    "same_C3LI_15181_PUCT": {
+      "D": 0,
+      "L": 1,
+      "W": 15,
+      "aggregate": {
+        "X": {
+          "cpu_ms_per_move": 46.316211538461545,
+          "ec": 1211.0,
+          "moves": 52,
+          "py_cpu_ms": 2178.443,
+          "rows": 1211.0,
+          "rows_per_move": 23.28846153846154,
+          "srv_cpu_ms": 230.0,
+          "wall_ms": 2390.21
+        },
+        "Y": {
+          "cpu_ms_per_move": 106.71624444444444,
+          "ec": 2781.0,
+          "moves": 45,
+          "py_cpu_ms": 4652.231,
+          "rows": 2781.0,
+          "rows_per_move": 61.8,
+          "srv_cpu_ms": 150.0,
+          "wall_ms": 4771.717
+        }
+      },
+      "cpu_per_move_ratio": 0.43401275766008957,
+      "games": 16,
+      "opening_clusters": 8,
+      "opening_ids": [
+        "O4_17_18_23_47",
+        "O4_1_44_12_24",
+        "O4_23_13_40_31",
+        "O4_2_43_31_6",
+        "O4_45_16_40_13",
+        "O4_5_29_30_22",
+        "O4_5_8_41_11",
+        "O4_6_35_5_22"
+      ],
+      "pair_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "percentile95_cluster_cost_ratio": [
+        0.2661805551122546,
+        0.4646538102420455
+      ],
+      "percentile95_cluster_score": [
+        0.8125,
+        1.0
+      ],
+      "raw_sha": "5b683f6e34cdc77907be9606359f103b90e8002e8ea0f917b4dee32a72a7539a",
+      "rows_per_move_ratio": 0.3768359472242968,
+      "scope": "Exploratory percentile cluster bootstrap conditional on fixed trained models, 100000 draws seed15115071, resample whole opening including both colors and all included seeds; eight unique openings, not iid games or independent models.",
+      "score": 0.9375,
+      "x": "C3LI_t1@64",
+      "xm": "C3LI_15181",
+      "y": "PUCT_t1@64",
+      "ym": "C3LI_15181"
+    }
+  },
+  "limitations": [
+    "Same eight post openings reused across12 contrasts; aggregated intervals cluster by those eight, conditional on four fixed models.",
+    "Training196 samples contain deterministic color-swap duplicates; unique counts reported.",
+    "Legacy symmetry augmentation precedes random validation split; all validation orbit overlaps quantified; validation loss not independent generalization evidence.",
+    "Actual current checkpoint bytes and trainer logs/metadata match declared game inputs; no separate in-memory weight hash was captured during matches.",
+    "CPU/wall measured on shared host; no isolated latency claim.",
+    "Matched sample/update budgets do not by themselves fix teacher targets/state distributions; comparison measures actual frozen training pipeline.",
+    "Combined pooled conditional opening interval degenerates to [0.75,0.75] because two seeds average to0.75 at each of the8 openings. This is not zero uncertainty across future seeds; crossed opening/seed sensitivity and per-seed results supplied."
+  ],
+  "opening_D4_intersections": {
+    "locked__post_nn7": 0,
+    "train_actual__locked": 0,
+    "train_actual__post_nn7": 0,
+    "train_actual__train_reserved": 16,
+    "train_reserved__locked": 0,
+    "train_reserved__post_nn7": 0
+  },
+  "schema": "interim150_NN7_independent_output_analysis_v1",
+  "scope": "Read-only reaggregation, provenance and independent four-in-row trajectory checks; no new training or games",
+  "source_sha": "7730cae3b7e15756ede88cab3986d4306997f013",
+  "teacher_comparison": {
+    "aligned_sample_count": 196,
+    "common_D4_states": 86,
+    "same_board_player": 172,
+    "same_policy": 104,
+    "same_value": 196
+  },
+  "teacher_positions": {
+    "A1": {
+      "games": 32,
+      "opening_pairs": 16,
+      "recorded_samples": 196,
+      "unique_D4_board_player": 98,
+      "unique_board_player": 98,
+      "unique_board_player_target": 98,
+      "unique_game_trajectories": 16
+    },
+    "C3LI": {
+      "games": 32,
+      "opening_pairs": 16,
+      "recorded_samples": 196,
+      "unique_D4_board_player": 98,
+      "unique_board_player": 98,
+      "unique_board_player_target": 98,
+      "unique_game_trajectories": 16
+    }
+  },
+  "total_games": 192,
+  "training": [
+    {
+      "arm": "A1",
+      "augmented": 1568,
+      "cfg": {
+        "actions": 49,
+        "blocks": 4,
+        "board": 7,
+        "ch": 17,
+        "filters": 64,
+        "vh": 64
+      },
+      "epochs": 8,
+      "final_train": {
+        "elapsed_s": 17.1,
+        "epoch": 7,
+        "train_policy_ce": 2.469853915464158,
+        "train_value_mse": 0.2052305429173796,
+        "val_policy_ce": 3.1123313903808594,
+        "val_value_mse": 0.44801566004753113
+      },
+      "model_sha": "7719dc635743b58dc7d3277c3b8cfbcf184325ac3502ce1544011db2a1e5afa4",
+      "model_state_semantic_sha256": "be443d8838e7c2cf74c2f8028e473e35c8fee9b4436e2df9c2e9a1f32ebb87c1",
+      "optimizer": "existing AdamW lr0.001 weight_decay0.0001",
+      "optimizer_updates": 48,
+      "samples": 196,
+      "seed": 15171,
+      "state_tensor_elements": 327602,
+      "train_examples": 1490,
+      "trainable_parameters": 326302,
+      "updates_per_epoch": 6,
+      "val_examples": 78,
+      "validation_D4_orbits": 57,
+      "validation_D4_orbits_in_training": 57,
+      "validation_scope": "not independent generalization evidence"
+    },
+    {
+      "arm": "A1",
+      "augmented": 1568,
+      "cfg": {
+        "actions": 49,
+        "blocks": 4,
+        "board": 7,
+        "ch": 17,
+        "filters": 64,
+        "vh": 64
+      },
+      "epochs": 8,
+      "final_train": {
+        "elapsed_s": 17.0,
+        "epoch": 7,
+        "train_policy_ce": 2.4992730575919953,
+        "train_value_mse": 0.18772892223908597,
+        "val_policy_ce": 2.903445243835449,
+        "val_value_mse": 0.29893675446510315
+      },
+      "model_sha": "4c6f2bc3ff753b45b5aadb0db12c10f7f72e9ecfc815f6a7005bd15fb2caf998",
+      "model_state_semantic_sha256": "123cf86e36e27557cf8aa30be98f32c7b7e256c4a1b1c89bbc8c0864350b5965",
+      "optimizer": "existing AdamW lr0.001 weight_decay0.0001",
+      "optimizer_updates": 48,
+      "samples": 196,
+      "seed": 15181,
+      "state_tensor_elements": 327602,
+      "train_examples": 1490,
+      "trainable_parameters": 326302,
+      "updates_per_epoch": 6,
+      "val_examples": 78,
+      "validation_D4_orbits": 52,
+      "validation_D4_orbits_in_training": 52,
+      "validation_scope": "not independent generalization evidence"
+    },
+    {
+      "arm": "C3LI",
+      "augmented": 1568,
+      "cfg": {
+        "actions": 49,
+        "blocks": 4,
+        "board": 7,
+        "ch": 17,
+        "filters": 64,
+        "vh": 64
+      },
+      "epochs": 8,
+      "final_train": {
+        "elapsed_s": 18.9,
+        "epoch": 7,
+        "train_policy_ce": 2.166686176133636,
+        "train_value_mse": 0.2149672316624814,
+        "val_policy_ce": 3.12481427192688,
+        "val_value_mse": 1.0832852125167847
+      },
+      "model_sha": "a79f9bf6f4148921fbc2261b4ee7e2c5e7d903212a3ae01758588160e4df112f",
+      "model_state_semantic_sha256": "da1f9da95b329a7be7cdac970d2aa87085cb75f94e6c1fa5f4ca4dae3b57ea8a",
+      "optimizer": "existing AdamW lr0.001 weight_decay0.0001",
+      "optimizer_updates": 48,
+      "samples": 196,
+      "seed": 15171,
+      "state_tensor_elements": 327602,
+      "train_examples": 1490,
+      "trainable_parameters": 326302,
+      "updates_per_epoch": 6,
+      "val_examples": 78,
+      "validation_D4_orbits": 57,
+      "validation_D4_orbits_in_training": 57,
+      "validation_scope": "not independent generalization evidence"
+    },
+    {
+      "arm": "C3LI",
+      "augmented": 1568,
+      "cfg": {
+        "actions": 49,
+        "blocks": 4,
+        "board": 7,
+        "ch": 17,
+        "filters": 64,
+        "vh": 64
+      },
+      "epochs": 8,
+      "final_train": {
+        "elapsed_s": 18.0,
+        "epoch": 7,
+        "train_policy_ce": 2.0968988205762518,
+        "train_value_mse": 0.24282259159040132,
+        "val_policy_ce": 2.818629026412964,
+        "val_value_mse": 0.9600798487663269
+      },
+      "model_sha": "87afa64b68513b1bc35b4a1f79c99f104e07077fbacc5a6d1603b43ba0e6f459",
+      "model_state_semantic_sha256": "1dbc63d69cd2c92e93c801d7860a9537c51ce44611c4a18c489939bb39e246a9",
+      "optimizer": "existing AdamW lr0.001 weight_decay0.0001",
+      "optimizer_updates": 48,
+      "samples": 196,
+      "seed": 15181,
+      "state_tensor_elements": 327602,
+      "train_examples": 1490,
+      "trainable_parameters": 326302,
+      "updates_per_epoch": 6,
+      "val_examples": 78,
+      "validation_D4_orbits": 52,
+      "validation_D4_orbits_in_training": 52,
+      "validation_scope": "not independent generalization evidence"
+    }
+  ],
+  "unique_post_openings": 8
+}

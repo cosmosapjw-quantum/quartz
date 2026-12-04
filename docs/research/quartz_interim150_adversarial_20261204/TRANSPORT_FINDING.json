@@ -1,0 +1,11 @@
+{
+  "evidence": "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_run_20261204/external/TRANSPORT_VALIDATION.json",
+  "evidence_sha": "1a7d7b8c8e7739bdd943e2302c8ae3626f2b523c4187435da906215f3ea5b3b5",
+  "failed_lanes": 9,
+  "kind": "benchmark transport state-history loss",
+  "new_external_plan_sha": "b14484c1947ad9e0b921b28548e4a53c6d862e5b36ef34c9d66603bda0551fda",
+  "prior_results": "generic144 same-weight history-truncated sensitivity retained; no external v1 game run",
+  "repair": "Use existing normal state-session with supported step dispatcher, fresh MCTS each requested search; replay full native state history; account zero-iteration callback overhead; no search/model/rules code edit",
+  "scope": "same predefined80 external cells, unchanged1e-6 parity criterion",
+  "source_reason": "First evaluator callback is root via MctsEngine.new/expand_root; board/FEN reconstruction discards recent_moves, board_ring, board_history."
+}
