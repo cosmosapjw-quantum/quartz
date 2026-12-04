@@ -1,0 +1,866 @@
+{
+  "arms": {
+    "baseline": {
+      "batch_size": 1,
+      "batch_timeout_us": 1,
+      "c_puct": 2.0,
+      "halt_mode": "fixed",
+      "iters": 16,
+      "meta_cert": 0,
+      "n_threads": 1,
+      "prior_refresh_rate": 0.0,
+      "root_only_shaping": false,
+      "search_profile": "baseline",
+      "vl_mode": "off"
+    },
+    "candidate_transfer": {
+      "batch_size": 1,
+      "batch_timeout_us": 1,
+      "c_puct": 2.0,
+      "halt_mode": "fixed",
+      "iters": 16,
+      "meta_cert": 23,
+      "n_threads": 1,
+      "prior_refresh_rate": 0.0,
+      "root_only_shaping": false,
+      "search_profile": "quartz",
+      "vl_mode": "off"
+    }
+  },
+  "blocked": {
+    "go13_kr_GNUgo": "GNU Go has no matching Korean rules contract; Japanese substitution excluded.",
+    "go19_kr_GNUgo": "GNU Go has no matching Korean rules contract; Japanese substitution excluded.",
+    "go5_cn_GNUgo": "Main native server does not dispatch Go5.",
+    "go9_kr_GNUgo": "GNU Go has no matching Korean rules contract; Japanese substitution excluded.",
+    "gomoku15_caro_Rapfi": "No frozen external Rapfi matching Caro rules configuration.",
+    "gomoku15_omok_Rapfi": "No frozen external Rapfi matching Omok rules configuration.",
+    "gomoku15_renju_Rapfi": "Existing Python referee treats every empty cell as legal; no generic native apply/legal endpoint; native/external forbidden-move parity unresolved.",
+    "gravity_connect4_Pons": "No existing arbitrary-history native C4 query/server; do not invent a new MCTS.",
+    "hex5_MoHex": "No existing arbitrary-history native Hex5 query/server; frozen hetero CLI cannot play an external opponent."
+  },
+  "budgets": {
+    "gnugo_level": 1,
+    "native_iterations": 16,
+    "rapfi_ms": 100,
+    "stockfish_nodes": 512,
+    "wall_seconds_per_game": 60
+  },
+  "cells": [
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess_o0_black_baseline",
+      "lane": "chess",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609000
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess_o0_black_candidate_transfer",
+      "lane": "chess",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609000
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess_o0_white_baseline",
+      "lane": "chess",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609000
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess_o0_white_candidate_transfer",
+      "lane": "chess",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609000
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess_o1_black_baseline",
+      "lane": "chess",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609001
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess_o1_black_candidate_transfer",
+      "lane": "chess",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609001
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess_o1_white_baseline",
+      "lane": "chess",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609001
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess_o1_white_candidate_transfer",
+      "lane": "chess",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609001
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess960_o0_black_baseline",
+      "lane": "chess960",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609100
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess960_o0_black_candidate_transfer",
+      "lane": "chess960",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609100
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess960_o0_white_baseline",
+      "lane": "chess960",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609100
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess960_o0_white_candidate_transfer",
+      "lane": "chess960",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609100
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess960_o1_black_baseline",
+      "lane": "chess960",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609101
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess960_o1_black_candidate_transfer",
+      "lane": "chess960",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609101
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "chess960_o1_white_baseline",
+      "lane": "chess960",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609101
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "chess960_o1_white_candidate_transfer",
+      "lane": "chess960",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609101
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_cn_o0_black_baseline",
+      "lane": "go9_cn",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609200
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_cn_o0_black_candidate_transfer",
+      "lane": "go9_cn",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609200
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_cn_o0_white_baseline",
+      "lane": "go9_cn",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609200
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_cn_o0_white_candidate_transfer",
+      "lane": "go9_cn",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609200
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_cn_o1_black_baseline",
+      "lane": "go9_cn",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609201
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_cn_o1_black_candidate_transfer",
+      "lane": "go9_cn",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609201
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_cn_o1_white_baseline",
+      "lane": "go9_cn",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609201
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_cn_o1_white_candidate_transfer",
+      "lane": "go9_cn",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609201
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_jp_o0_black_baseline",
+      "lane": "go9_jp",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609300
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_jp_o0_black_candidate_transfer",
+      "lane": "go9_jp",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609300
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_jp_o0_white_baseline",
+      "lane": "go9_jp",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609300
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_jp_o0_white_candidate_transfer",
+      "lane": "go9_jp",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609300
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_jp_o1_black_baseline",
+      "lane": "go9_jp",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609301
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_jp_o1_black_candidate_transfer",
+      "lane": "go9_jp",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609301
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go9_jp_o1_white_baseline",
+      "lane": "go9_jp",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609301
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go9_jp_o1_white_candidate_transfer",
+      "lane": "go9_jp",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609301
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_cn_o0_black_baseline",
+      "lane": "go13_cn",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609400
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_cn_o0_black_candidate_transfer",
+      "lane": "go13_cn",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609400
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_cn_o0_white_baseline",
+      "lane": "go13_cn",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609400
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_cn_o0_white_candidate_transfer",
+      "lane": "go13_cn",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609400
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_cn_o1_black_baseline",
+      "lane": "go13_cn",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609401
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_cn_o1_black_candidate_transfer",
+      "lane": "go13_cn",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609401
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_cn_o1_white_baseline",
+      "lane": "go13_cn",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609401
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_cn_o1_white_candidate_transfer",
+      "lane": "go13_cn",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609401
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_jp_o0_black_baseline",
+      "lane": "go13_jp",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609500
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_jp_o0_black_candidate_transfer",
+      "lane": "go13_jp",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609500
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_jp_o0_white_baseline",
+      "lane": "go13_jp",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609500
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_jp_o0_white_candidate_transfer",
+      "lane": "go13_jp",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609500
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_jp_o1_black_baseline",
+      "lane": "go13_jp",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609501
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_jp_o1_black_candidate_transfer",
+      "lane": "go13_jp",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609501
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go13_jp_o1_white_baseline",
+      "lane": "go13_jp",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609501
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go13_jp_o1_white_candidate_transfer",
+      "lane": "go13_jp",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609501
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_cn_o0_black_baseline",
+      "lane": "go19_cn",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609600
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_cn_o0_black_candidate_transfer",
+      "lane": "go19_cn",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609600
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_cn_o0_white_baseline",
+      "lane": "go19_cn",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609600
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_cn_o0_white_candidate_transfer",
+      "lane": "go19_cn",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609600
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_cn_o1_black_baseline",
+      "lane": "go19_cn",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609601
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_cn_o1_black_candidate_transfer",
+      "lane": "go19_cn",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609601
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_cn_o1_white_baseline",
+      "lane": "go19_cn",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609601
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_cn_o1_white_candidate_transfer",
+      "lane": "go19_cn",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609601
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_jp_o0_black_baseline",
+      "lane": "go19_jp",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609700
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_jp_o0_black_candidate_transfer",
+      "lane": "go19_jp",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609700
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_jp_o0_white_baseline",
+      "lane": "go19_jp",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609700
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_jp_o0_white_candidate_transfer",
+      "lane": "go19_jp",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609700
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_jp_o1_black_baseline",
+      "lane": "go19_jp",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609701
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_jp_o1_black_candidate_transfer",
+      "lane": "go19_jp",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609701
+    },
+    {
+      "arm": "baseline",
+      "cap": 120,
+      "id": "go19_jp_o1_white_baseline",
+      "lane": "go19_jp",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609701
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 120,
+      "id": "go19_jp_o1_white_candidate_transfer",
+      "lane": "go19_jp",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609701
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_free_o0_black_baseline",
+      "lane": "gomoku15_free",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609800
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_free_o0_black_candidate_transfer",
+      "lane": "gomoku15_free",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609800
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_free_o0_white_baseline",
+      "lane": "gomoku15_free",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609800
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_free_o0_white_candidate_transfer",
+      "lane": "gomoku15_free",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609800
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_free_o1_black_baseline",
+      "lane": "gomoku15_free",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609801
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_free_o1_black_candidate_transfer",
+      "lane": "gomoku15_free",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609801
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_free_o1_white_baseline",
+      "lane": "gomoku15_free",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609801
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_free_o1_white_candidate_transfer",
+      "lane": "gomoku15_free",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609801
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_std_o0_black_baseline",
+      "lane": "gomoku15_std",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609900
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_std_o0_black_candidate_transfer",
+      "lane": "gomoku15_std",
+      "opening": 0,
+      "own_black": true,
+      "seed": 1609900
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_std_o0_white_baseline",
+      "lane": "gomoku15_std",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609900
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_std_o0_white_candidate_transfer",
+      "lane": "gomoku15_std",
+      "opening": 0,
+      "own_black": false,
+      "seed": 1609900
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_std_o1_black_baseline",
+      "lane": "gomoku15_std",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609901
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_std_o1_black_candidate_transfer",
+      "lane": "gomoku15_std",
+      "opening": 1,
+      "own_black": true,
+      "seed": 1609901
+    },
+    {
+      "arm": "baseline",
+      "cap": 225,
+      "id": "gomoku15_std_o1_white_baseline",
+      "lane": "gomoku15_std",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609901
+    },
+    {
+      "arm": "candidate_transfer",
+      "cap": 225,
+      "id": "gomoku15_std_o1_white_candidate_transfer",
+      "lane": "gomoku15_std",
+      "opening": 1,
+      "own_black": false,
+      "seed": 1609901
+    }
+  ],
+  "limitations": [
+    "Chess dense callback aliases differ from native SmallNet at duplicated legal policy ids; same-weight transport variant.",
+    "Go referee is existing Python project adapter; native per-move search reconstructs serialized board/ko/capture/pass, not full superko history. Illegal recommendations are incompatibility, never silently replaced.",
+    "Go official final_score is diagnostic; project-adapter and external score differences remain explicit.",
+    "No cost equality between external engines and native MCTS; controlled comparison is baseline vs candidate against same fixed opponent, colors and opening.",
+    "Timeouts/ply limits are censored, rule incompatibility and runtime failures remain separate.",
+    "Shared host and up to three benchmark workers: elapsed time is diagnostic, not a speedup measurement."
+  ],
+  "locks": {
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqrenju_bs15_black.bin.lz4": "7ab8c974c30da07717ce6a504616a62ac8c981500503f0ced0fadefd3f46c5ec",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqrenju_bs15_white.bin.lz4": "a31f318518d3b5630489054d9eb013fd5353c553999640c2bcfd8d95e6fe4e4e",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqstandard_bs15.bin.lz4": "84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/model210901.bin": "2fa08cb15cf240d9533548c3e011b03d46809f6858362e97ee873d0632aa2015",
+    "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_interim150_adversarial_20261204/external_bench.py": "27a6f0d078a280c7ca8eece10823a9f8b3f84252fe079ca124cd3ee9d6653d58",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/docs/research/quartz_origin150_direct_decision_20261204/rapfi150_teacher.py": "d95ef7d9531b7613a69c1e508b7128390e88a8cb37cf1ab24c74379daa5de9c2",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/quartz/game_adapters.py": "2697ae6243913222817138ad1548ddeddd7ed59b10179bbdb47baaa334ded638",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/quartz/qipc.py": "ccb8796abc0f7e1050751266250b476e634813387c9754d706147503612b51b7",
+    "/home/cosmosapjw/quantum/research/quartz_interim150_adversarial_20261204/src/mcts/hetero139_nn.rs": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/gnugo": "ed73640a51fa6a1fc206eaf91aff8dc7421dfb85c1bb91b343d2f475a92e1e0a",
+    "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/stockfish": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/mcts_demo150": "c44dc7e09d56d935e0bef5269f81e0e29daa46cd98a7cc3342ba605ef51d271a",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/chess/1507/B.bin": "2cd1a9c2e64ba0f811ba7905fa97056b070741b6edb77dc58ce5c3b4b990459b",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/chess960/1507/B.bin": "b72b7684f66316b91db043737ec665afab93e4c28023e1b7fe9229214e85f82a",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go13_cn/1507/B.bin": "f8ac7ff10b498114f8202bd6df9e0a446ce939f45b40f16554ac6a308d211cf4",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go13_jp/1507/B.bin": "f8ac7ff10b498114f8202bd6df9e0a446ce939f45b40f16554ac6a308d211cf4",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go19_cn/1507/B.bin": "c4e5d60168eebc21c4ed6d609918a57d83842865b946c0332bcdb22ecee6b7cd",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go19_jp/1507/B.bin": "c4e5d60168eebc21c4ed6d609918a57d83842865b946c0332bcdb22ecee6b7cd",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go9_cn/1507/B.bin": "47f987bb4a4b6ba115103d4cd1e63e3a095c122057b4d8fe162cbcf6b9464f57",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/go9_jp/1507/B.bin": "47f987bb4a4b6ba115103d4cd1e63e3a095c122057b4d8fe162cbcf6b9464f57",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/gomoku15_free/1507/B.bin": "72ca75050266da5985f4e28eb14e4c82b189f8cf13ca16a3626ae3ad262f35d6",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/models/gomoku15_std/1507/B.bin": "ee76dcabe4578f49299852909cdfce22795e26b1e737df00df8e3239e29bbcf9",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_chess.jsonl": "15d12ebea310aac285f567a26312caec347b3d75fdd7b78875f5f00855ac46ba",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go13_cn.jsonl": "97b5212eaf1724287bba3c7401b05e4779c90bb9f758cb90d6353e09ef4af315",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go13_jp.jsonl": "58d530465433c0dd53eb894e3cdf81807ddc30c7eabc194bf1d3b14a04aef2bd",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go19_cn.jsonl": "44992f60c82da80a24f9826becee93d49adc506442436ebe04bbccb79d6dfbde",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go19_jp.jsonl": "91b1753f3ecf985150964af55c13e2c4c4469578fb3b574b432d5bff06def311",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go9_cn.jsonl": "73952887b6ae4bc9b0f5226a93b310c94a144c942630e0d8733b88e7a4ec514b",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go9_jp.jsonl": "a5e8aaace0dfa598b1e0270c2a5bf0f7649866d32a4855b0f93ac7febc3e5f5a",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_free.jsonl": "51c50b67bef64948ffdf38595a9aa29d395e526fbdccbdb84c3003c7aaae3d28",
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_std.jsonl": "edd3c6c99f2ecd8cfabc247d795e817b8b8f1ae6bba76c40910c98010cc1cf25"
+  },
+  "openings": {
+    "chess": [
+      [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6"
+      ],
+      [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6"
+      ]
+    ],
+    "chess960_indices": [
+      137,
+      731
+    ],
+    "go": "opening0 center/left-neighbor; opening1 (2,2)/(n-3,n-3), exactly two legal initial plies",
+    "gomoku15": [
+      [
+        112,
+        111
+      ],
+      [
+        96,
+        128
+      ]
+    ]
+  },
+  "rapfi_board_colors": "SELF=1, OPPO=2 relative to requested side; source getPosition in command/gomocup.cpp",
+  "schema": "quartz_interim150_external_v1",
+  "scope": "80 actual matched external-opponent games; frozen B1507 same weights per native arm; generic quartz/meta23 partial transfer, not historical A1/C3LI outside Gomoku7. No new algorithm/model/rule development.",
+  "source_commit": "7730cae3b7e15756ede88cab3986d4306997f013",
+  "transport_validation": {
+    "iterations": 1,
+    "lanes": [
+      "chess",
+      "go9_cn",
+      "go9_jp",
+      "go13_cn",
+      "go13_jp",
+      "go19_cn",
+      "go19_jp",
+      "gomoku15_free",
+      "gomoku15_std"
+    ],
+    "requirement": "native QIPC planes signed64 hash vs stored native x; max_abs <= 1e-6",
+    "samples": "first frozen Origin150 training row per lane",
+    "unscored": true
+  }
+}

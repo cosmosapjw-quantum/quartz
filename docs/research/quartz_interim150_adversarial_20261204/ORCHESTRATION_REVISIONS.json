@@ -1,0 +1,17 @@
+{
+  "common": {
+    "introduced_commit": "78c5b6252c47099fc168513e9c03481263904f5c",
+    "new_sha": "934c369b8cd07ba61c72bfbdfa59b86252ef52ae52bdba30336a031ae467e8ed",
+    "old_sha": "b72f5127ef14388643791198e22a32ec757c77ec1442349059575bc21a180eb8",
+    "original_commit": "1fc2e31b4d7db22ef4006f86b6911f22673d3dcf",
+    "reason": "Checkpoint active-file TOCTOU repair: copy exactly one byte snapshot to CAS. Only preservation implementation changed; experiment routines unchanged."
+  },
+  "generic": {
+    "reason": "Go config classifier must not classify gomoku; preflight --plan failed before anygame; same planned cells and algorithms",
+    "script_sha": "449488f519d0b65af3dd87c0626a572d612c374a31d38f05a60a54d0e94d2e9a"
+  },
+  "native": {
+    "reason": "Existing train150 imports had already set interop threads1; avoid duplicate setter; failure before any optimizer or game",
+    "script_sha": "288c4c014410d982f6f5a72946ea1c6a15763c2dd41601fbc71636ae85ed34b8"
+  }
+}
