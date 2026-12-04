@@ -1,0 +1,20 @@
+{
+  "schema": "origin155_design_correction/v1",
+  "status": "prior_draft_preserved",
+  "reason": "Fixed logical search seed repeats the same seed%16 decision and may keep15/16 seeds cold indefinitely; replace with successful155-query controller ordinal schedule",
+  "old_artifacts": [
+    {
+      "original": "NATIVE155_CONTRACT_DRAFT.json",
+      "archive": "design_history/NATIVE155_CONTRACT_DRAFT.json.seed_floor_8f11e0280494",
+      "sha256": "8f11e02804945f5db1a97bbe90f3cf44e9b83c34bab130079c769be1bd740a31",
+      "bytes": 5356
+    },
+    {
+      "original": "NATIVE155_DESIGN.md",
+      "archive": "design_history/NATIVE155_DESIGN.md.seed_floor_62f7dbd86dda",
+      "sha256": "62f7dbd86ddac10c6a5a820d38cd55047ad09bdbf15223d741230c1362efe4c6",
+      "bytes": 11925
+    }
+  ],
+  "new_rule": "per-session0-basedsuccessful155-queryordinal; revivaldue iff ordinal%16==0; resetonopen, preservedonstep; independent of searchseed; no Bernoulli claim"
+}
