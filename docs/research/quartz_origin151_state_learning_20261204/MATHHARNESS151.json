@@ -9,7 +9,7 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 0.1192449931308101,
+      "proposal_weight": 0.10785228063511913,
       "status": "conjectural"
     },
     "N151-02": {
@@ -17,7 +17,7 @@
       "id": "N151-02",
       "log_priority": 0.1,
       "name": "Stabilizer-correct native policy pooling",
-      "proposal_weight": 0.10573049503810487,
+      "proposal_weight": 0.09561515868977968,
       "status": "literature-supported project application"
     },
     "N151-03": {
@@ -25,7 +25,7 @@
       "id": "N151-03",
       "log_priority": 0.2,
       "name": "History-fiber residual risk",
-      "proposal_weight": 0.1145131367570629,
+      "proposal_weight": 0.1035676743496196,
       "status": "derived with explicit assumptions"
     },
     "N151-04": {
@@ -33,7 +33,7 @@
       "id": "N151-04",
       "log_priority": 0.2,
       "name": "Covariance-constrained teacher pooling",
-      "proposal_weight": 0.1145131367570629,
+      "proposal_weight": 0.1035676743496196,
       "status": "derived with explicit assumptions"
     },
     "N151-05": {
@@ -41,7 +41,7 @@
       "id": "N151-05",
       "log_priority": 0.2,
       "name": "Set-valued referee supervision",
-      "proposal_weight": 0.1145131367570629,
+      "proposal_weight": 0.1035676743496196,
       "status": "derived with explicit assumptions"
     },
     "N151-06": {
@@ -70,7 +70,7 @@
         "sample_hits": []
       },
       "priority": "reserve",
-      "proposal_weight": 0.11001205574184329,
+      "proposal_weight": 0.09949203077845171,
       "reused_components": "127 transposition-alias witness;126 exact NN input identity",
       "stage": "R06",
       "title": "Witnessed history-conflict contrastive learning"
@@ -104,7 +104,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.11001205574184329,
+      "proposal_weight": 0.09949203077845171,
       "reused_components": "132 typed rule symmetry and occupancy-defect references;interim augmentation leakage",
       "stage": "R07",
       "title": "Measured symmetry-defect admission"
@@ -140,7 +140,7 @@
         ]
       },
       "priority": "reserve",
-      "proposal_weight": 0.10573049503810487,
+      "proposal_weight": 0.09561515868977968,
       "reused_components": "149 exact prior regret;150 direct decision fit;OpenSpiel opening opportunity analysis",
       "stage": "R08",
       "title": "Opportunity-adjusted error curriculum"
@@ -171,10 +171,43 @@
         "sample_hits": []
       },
       "priority": "reserve",
-      "proposal_weight": 0.10573049503810487,
+      "proposal_weight": 0.09561515868977968,
       "reused_components": "121 empirical proof success/cost;150 proof-vs-ordinary purchases;external Go disagreement",
       "stage": "R09",
       "title": "Priced terminal-adjudication computation"
+    },
+    "N151-10": {
+      "construction": "Fit one canonical policy distribution to several transported teacher policies using an explicit joint KL projection, with legal support and referee-safe mass-transfer constraints; report KL as information displacement.",
+      "equation": "q*=argmin_q Σ_g w_g KL(q||T_g⁻¹p_g), subject q∈Δ_legal and lower_safe_gain(q)≥0.",
+      "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+      "first_stage": "R10",
+      "id": "N151-10",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "limitations": "Support intersections can be empty. With positive support and no constraints, q∝exp(Σ_g w_g log p_g). KL is in nats, not measured joules.",
+      "log_priority": 0.1,
+      "new_delta": "A joint constrained consensus across an orbit, rather than the existing per-root exponential tilt.",
+      "novelty_regex": "orbit.*KL|KL.*orbit|geometric.*pool|logarithmic.*pool",
+      "novelty_search": {
+        "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+        "exit_code": 0,
+        "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+        "matching_line_count_cap2_per_file": 1,
+        "paths": [
+          "docs/research",
+          "scripts/research",
+          "src"
+        ],
+        "regex": "orbit.*KL|KL.*orbit|geometric.*pool|logarithmic.*pool",
+        "result_sha256": "b8212259fe46b1ea641fdba57ba263e579ba463e7d30803281e919337b5b46c6",
+        "sample_hits": [
+          "54bc86f45301bb51baab0101cfe648b3dd132d5e:docs/research/quartz_origin133_graph_obligation_20261203/C09.md:2:Actual saved receipt replay independently recomputed graph bounds, obligations, warm/cold proof kernels, cache kinds, root empirical statistics and proof memory state; 224 games,2016 direct moves,18798 physical NN rows,17720 visits,38230 path checks,45136 bound checks,3246 extra physical proof queries (includes inherited G lane),4020 new-mode logical queries,2125 pruned certificate removals. 12 shadow games88 moves and864 timing/repeat receipts audited; prior M receipts semantically matched on54 roots. Focused Rust regression 24 pass,4 Python harness tests pass, theory exact rerun byte-identical; 19 input hashes match original parent bytes; release binary SHA preserved. Native opt-in modes only, immutable local T5 tags separate from interval proof; cache miss None only from actual local tag, exact from direct/derived fact; independent replay checks. Important limits: root action interval headroom is not calibrated probability; proof min/sum over DAG not unique workload; speculative cone only used as ranking, not evidence; leaf depth differs from root probe; cache classifier calls count but classification and planning still cost. Pruning removes whole unreachable orbit classes; alias map storage allocation and capacity feedback untested. V3 deterministic cohort/family identity excludes CPU noise, prevents duplicate/secondary credit, normalizes debit by fixed cap16, not calibrated CPU price; prior v2 immutable evidence. Updated repair generator demotes L when shadow join"
+        ]
+      },
+      "priority": "reserve",
+      "proposal_weight": 0.09561515868977968,
+      "reused_components": "150 independent Gibbs tilt;139 safe mass transfer;132 orbit transport",
+      "stage": "R10",
+      "title": "Joint orbit-consistent KL teacher projection"
     }
   },
   "context_decisions": {
@@ -263,9 +296,17 @@
       "performance_credit": false,
       "priority_score": 0.1,
       "sha256": "91f0a7ffa498f777e86ad4da7a8af395fb3452b63b898c6ee679c4c8bb7d6df1"
+    },
+    "R10:handoff": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R10.md",
+      "candidate": "N151-10",
+      "kind": "derived",
+      "performance_credit": false,
+      "priority_score": 0.1,
+      "sha256": "04178695d65471cac271719320aa3efe0c1b070aa2276beed83626a893ee5a73"
     }
   },
-  "latest_stage": "R09",
+  "latest_stage": "R10",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -422,6 +463,23 @@
         "N151-07": 0.11001205574184329,
         "N151-08": 0.10573049503810487,
         "N151-09": 0.10573049503810487
+      }
+    },
+    {
+      "candidate": "N151-10",
+      "evidence": "R10:handoff",
+      "stage": "R10",
+      "weights": {
+        "JOC151": 0.10785228063511913,
+        "N151-02": 0.09561515868977968,
+        "N151-03": 0.1035676743496196,
+        "N151-04": 0.1035676743496196,
+        "N151-05": 0.1035676743496196,
+        "N151-06": 0.09949203077845171,
+        "N151-07": 0.09949203077845171,
+        "N151-08": 0.09561515868977968,
+        "N151-09": 0.09561515868977968,
+        "N151-10": 0.09561515868977968
       }
     }
   ]
