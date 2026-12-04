@@ -1,0 +1,3010 @@
+{
+  "schema": "origin152_external_results/v1",
+  "status": "completed_scoped_with_preserved_unscored_attempts",
+  "priority_score": 0,
+  "interpretation": "External diagnostic only; no default promotion or equal-compute/representative strength inference.",
+  "source_commit": "4aff64d02054de64e1f5ce9ac3112af568bfee82",
+  "source_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+  "native_binary_sha256": "ac831173d5d698bffb33488a0c315d0ac6a076407d767643b0aca5c066b28d63",
+  "plan_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/PLAN.json",
+  "plan_sha256": "78e39f94a009b3e5f7af3155ab015c8896caa38c2345429aba9b03e70d0e482f",
+  "bindings_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/BINDINGS.json",
+  "bindings_sha256": "5a8f90be04fc8cc04eea4476306b7b7d557ef52c899658af3924b2b1c1e521ea",
+  "counts": {
+    "D": 2,
+    "L": 50,
+    "N": 76,
+    "W": 4,
+    "external_moves": 1580,
+    "external_searches": 1552,
+    "statuses": {
+      "CENSORED_PLY": 16,
+      "EXECUTION_FAILED": 4,
+      "EXTERNAL_RESIGNATION": 2,
+      "TERMINAL_GNU_ADJUDICATED": 10,
+      "TERMINAL_NATIVE": 36,
+      "TERMINAL_NATIVE_AND_OPENSPIEL": 8
+    },
+    "unscored": 20,
+    "wins_after_opponent_search": 2,
+    "zero_external_move_wins": 0,
+    "zero_opponent_search_wins": 0
+  },
+  "by_panel": {
+    "core": {
+      "D": 2,
+      "L": 44,
+      "N": 68,
+      "W": 2,
+      "external_moves": 1550,
+      "external_searches": 1552,
+      "statuses": {
+        "CENSORED_PLY": 16,
+        "EXECUTION_FAILED": 4,
+        "EXTERNAL_RESIGNATION": 2,
+        "TERMINAL_GNU_ADJUDICATED": 10,
+        "TERMINAL_NATIVE": 28,
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 8
+      },
+      "unscored": 20,
+      "wins_after_opponent_search": 2,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "specialist": {
+      "D": 0,
+      "L": 6,
+      "N": 8,
+      "W": 2,
+      "external_moves": 30,
+      "external_searches": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 8
+      },
+      "unscored": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    }
+  },
+  "by_engine": {
+    "GNU Go": {
+      "D": 0,
+      "L": 10,
+      "N": 28,
+      "W": 2,
+      "external_moves": 1289,
+      "external_searches": 1291,
+      "statuses": {
+        "CENSORED_PLY": 16,
+        "EXTERNAL_RESIGNATION": 2,
+        "TERMINAL_GNU_ADJUDICATED": 10
+      },
+      "unscored": 16,
+      "wins_after_opponent_search": 2,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "MoHex": {
+      "D": 0,
+      "L": 0,
+      "N": 4,
+      "W": 0,
+      "external_moves": 8,
+      "external_searches": 8,
+      "statuses": {
+        "EXECUTION_FAILED": 4
+      },
+      "unscored": 4,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "NN7_X1_policy": {
+      "D": 0,
+      "L": 2,
+      "N": 4,
+      "W": 2,
+      "external_moves": 12,
+      "external_searches": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "unscored": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "OpenSpiel": {
+      "D": 2,
+      "L": 2,
+      "N": 4,
+      "W": 0,
+      "external_moves": 10,
+      "external_searches": 10,
+      "statuses": {
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "unscored": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Pons": {
+      "D": 0,
+      "L": 4,
+      "N": 4,
+      "W": 0,
+      "external_moves": 27,
+      "external_searches": 27,
+      "statuses": {
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "unscored": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Rapfi": {
+      "D": 0,
+      "L": 20,
+      "N": 20,
+      "W": 0,
+      "external_moves": 104,
+      "external_searches": 104,
+      "statuses": {
+        "TERMINAL_NATIVE": 20
+      },
+      "unscored": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Rapfi_NNUE_policy": {
+      "D": 0,
+      "L": 4,
+      "N": 4,
+      "W": 0,
+      "external_moves": 18,
+      "external_searches": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "unscored": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Stockfish": {
+      "D": 0,
+      "L": 8,
+      "N": 8,
+      "W": 0,
+      "external_moves": 112,
+      "external_searches": 112,
+      "statuses": {
+        "TERMINAL_NATIVE": 8
+      },
+      "unscored": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    }
+  },
+  "by_arm": {
+    "adaptive": {
+      "D": 1,
+      "L": 25,
+      "N": 38,
+      "W": 2,
+      "external_moves": 788,
+      "external_searches": 774,
+      "statuses": {
+        "CENSORED_PLY": 8,
+        "EXECUTION_FAILED": 2,
+        "EXTERNAL_RESIGNATION": 1,
+        "TERMINAL_GNU_ADJUDICATED": 5,
+        "TERMINAL_NATIVE": 18,
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "unscored": 10,
+      "wins_after_opponent_search": 1,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "baseline": {
+      "D": 1,
+      "L": 25,
+      "N": 38,
+      "W": 2,
+      "external_moves": 792,
+      "external_searches": 778,
+      "statuses": {
+        "CENSORED_PLY": 8,
+        "EXECUTION_FAILED": 2,
+        "EXTERNAL_RESIGNATION": 1,
+        "TERMINAL_GNU_ADJUDICATED": 5,
+        "TERMINAL_NATIVE": 18,
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "unscored": 10,
+      "wins_after_opponent_search": 1,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    }
+  },
+  "per_lane": [
+    {
+      "panel": "core",
+      "lane": "tictactoe",
+      "engine": "OpenSpiel",
+      "attempted": 4,
+      "W": 0,
+      "D": 2,
+      "L": 2,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 1,
+          "L": 1,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE_AND_OPENSPIEL": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 1,
+          "L": 1,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE_AND_OPENSPIEL": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "chess",
+      "engine": "Stockfish",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "chess960",
+      "engine": "Stockfish",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "go5_cn",
+      "engine": "GNU Go",
+      "attempted": 4,
+      "W": 2,
+      "D": 0,
+      "L": 2,
+      "unscored": 0,
+      "statuses": {
+        "EXTERNAL_RESIGNATION": 2,
+        "TERMINAL_GNU_ADJUDICATED": 2
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 1,
+          "D": 0,
+          "L": 1,
+          "unscored": 0,
+          "statuses": {
+            "EXTERNAL_RESIGNATION": 1,
+            "TERMINAL_GNU_ADJUDICATED": 1
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 1,
+          "D": 0,
+          "L": 1,
+          "unscored": 0,
+          "statuses": {
+            "EXTERNAL_RESIGNATION": 1,
+            "TERMINAL_GNU_ADJUDICATED": 1
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "go9_cn",
+      "engine": "GNU Go",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_GNU_ADJUDICATED": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_GNU_ADJUDICATED": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_GNU_ADJUDICATED": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "go9_jp",
+      "engine": "GNU Go",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_GNU_ADJUDICATED": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_GNU_ADJUDICATED": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_GNU_ADJUDICATED": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "go13_cn",
+      "engine": "GNU Go",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 0,
+      "unscored": 4,
+      "statuses": {
+        "CENSORED_PLY": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "go13_jp",
+      "engine": "GNU Go",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 0,
+      "unscored": 4,
+      "statuses": {
+        "CENSORED_PLY": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "go19_cn",
+      "engine": "GNU Go",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 0,
+      "unscored": 4,
+      "statuses": {
+        "CENSORED_PLY": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "go19_jp",
+      "engine": "GNU Go",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 0,
+      "unscored": 4,
+      "statuses": {
+        "CENSORED_PLY": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "CENSORED_PLY": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "gomoku9",
+      "engine": "Rapfi",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "gomoku15_free",
+      "engine": "Rapfi",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "gomoku15_std",
+      "engine": "Rapfi",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "gomoku15_renju",
+      "engine": "Rapfi",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "rapfi15",
+      "engine": "Rapfi",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "gravity_connect4",
+      "engine": "Pons",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE_AND_OPENSPIEL": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE_AND_OPENSPIEL": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "core",
+      "lane": "hex5",
+      "engine": "MoHex",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 0,
+      "unscored": 4,
+      "statuses": {
+        "EXECUTION_FAILED": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "EXECUTION_FAILED": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 0,
+          "unscored": 2,
+          "statuses": {
+            "EXECUTION_FAILED": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "specialist",
+      "lane": "gomoku7",
+      "engine": "NN7_X1_policy",
+      "attempted": 4,
+      "W": 2,
+      "D": 0,
+      "L": 2,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 1,
+          "D": 0,
+          "L": 1,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 1,
+          "D": 0,
+          "L": 1,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    },
+    {
+      "panel": "specialist",
+      "lane": "rapfi15",
+      "engine": "Rapfi_NNUE_policy",
+      "attempted": 4,
+      "W": 0,
+      "D": 0,
+      "L": 4,
+      "unscored": 0,
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "by_arm": {
+        "baseline": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        },
+        "adaptive": {
+          "attempted": 2,
+          "W": 0,
+          "D": 0,
+          "L": 2,
+          "unscored": 0,
+          "statuses": {
+            "TERMINAL_NATIVE": 2
+          }
+        }
+      }
+    }
+  ],
+  "matched_arm_pairs": {
+    "pairs": 38,
+    "both_scored_pairs": 28,
+    "both_unscored_pairs": 10,
+    "same_status_wdl_pairs": 38,
+    "same_full_history_pairs": 35,
+    "changed_history_pairs": [
+      {
+        "panel": "core",
+        "lane": "go9_jp",
+        "engine": "GNU Go",
+        "own_first": false
+      },
+      {
+        "panel": "core",
+        "lane": "go13_cn",
+        "engine": "GNU Go",
+        "own_first": false
+      },
+      {
+        "panel": "core",
+        "lane": "gravity_connect4",
+        "engine": "Pons",
+        "own_first": false
+      }
+    ]
+  },
+  "external_failures": [
+    {
+      "id": "core_hex5_first_baseline",
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "classification": "external_process_signal",
+      "signal": "SIGSEGV",
+      "exit_code": -11,
+      "native_exit_code": 0,
+      "engine_binary": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-build/src/mohex/mohex",
+      "engine_binary_sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94",
+      "successful_external_moves": 2,
+      "completed_external_searches": 2,
+      "attempted_external_searches": 3,
+      "native_moves": 3,
+      "full_typed_history": [
+        24,
+        18,
+        11,
+        16,
+        13,
+        17,
+        22
+      ],
+      "last_requests": [
+        "10 genmove white",
+        "11 play black D3",
+        "12 genmove white",
+        "13 play black C5",
+        "14 genmove white"
+      ],
+      "gtp_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_baseline.gtp.jsonl",
+      "gtp_log_sha256": "6bbfc2da49f9ffafdfb6131237efe2a7c05b304fab5050cff0294a2d83263c10",
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_baseline.gtp.jsonl.stderr",
+      "stderr_sha256": "fb80c850141108f3a3896663b6ec6ef36c58fcc90b5cb7e5d3fa41fb03cf9896",
+      "raw_receipt": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_baseline.json",
+      "raw_receipt_sha256": "f184bac5f0c063833b33970c35f526dac4787fd12c45239ed04b3445805bde8a",
+      "observed_cause": "MoHex terminated by SIGSEGV during a genmove after two successful external moves; exact internal cause unresolved; no rules mismatch observed on committed prefix."
+    },
+    {
+      "id": "core_hex5_first_adaptive",
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "classification": "external_process_signal",
+      "signal": "SIGSEGV",
+      "exit_code": -11,
+      "native_exit_code": 0,
+      "engine_binary": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-build/src/mohex/mohex",
+      "engine_binary_sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94",
+      "successful_external_moves": 2,
+      "completed_external_searches": 2,
+      "attempted_external_searches": 3,
+      "native_moves": 3,
+      "full_typed_history": [
+        24,
+        18,
+        11,
+        16,
+        13,
+        17,
+        22
+      ],
+      "last_requests": [
+        "10 genmove white",
+        "11 play black D3",
+        "12 genmove white",
+        "13 play black C5",
+        "14 genmove white"
+      ],
+      "gtp_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_adaptive.gtp.jsonl",
+      "gtp_log_sha256": "81bc311dd46f890289c51216607be99835c879ce8705b524c2f771c9de7aeb02",
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_adaptive.gtp.jsonl.stderr",
+      "stderr_sha256": "a5f9b65b77cdf617d8f40dec84bb3afd316d0a9f6c3deb17c6023ad9900a4a7a",
+      "raw_receipt": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_adaptive.json",
+      "raw_receipt_sha256": "2bae4bee37561af5a552c88216e538d2f92e8e2d7ccdb658edcd78176b21ab80",
+      "observed_cause": "MoHex terminated by SIGSEGV during a genmove after two successful external moves; exact internal cause unresolved; no rules mismatch observed on committed prefix."
+    },
+    {
+      "id": "core_hex5_second_baseline",
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "classification": "external_process_signal",
+      "signal": "SIGSEGV",
+      "exit_code": -11,
+      "native_exit_code": 0,
+      "engine_binary": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-build/src/mohex/mohex",
+      "engine_binary_sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94",
+      "successful_external_moves": 2,
+      "completed_external_searches": 2,
+      "attempted_external_searches": 3,
+      "native_moves": 2,
+      "full_typed_history": [
+        24,
+        18,
+        8,
+        11,
+        17,
+        2
+      ],
+      "last_requests": [
+        "9 genmove black",
+        "10 play white B3",
+        "11 genmove black",
+        "12 play white C1",
+        "13 genmove black"
+      ],
+      "gtp_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_baseline.gtp.jsonl",
+      "gtp_log_sha256": "dca3bc79f6028062451c25e805a5ab783f8d1fd676bdde79eccdd169778a92b5",
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_baseline.gtp.jsonl.stderr",
+      "stderr_sha256": "779ef3e1b4491954eda4802e23add6d557d44f933fbc7f16fa98e16cb19ed437",
+      "raw_receipt": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_baseline.json",
+      "raw_receipt_sha256": "4131371c94686ac0aa648d34cd8c338ef04823e2fe11db4326650cb35d1678de",
+      "observed_cause": "MoHex terminated by SIGSEGV during a genmove after two successful external moves; exact internal cause unresolved; no rules mismatch observed on committed prefix."
+    },
+    {
+      "id": "core_hex5_second_adaptive",
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "classification": "external_process_signal",
+      "signal": "SIGSEGV",
+      "exit_code": -11,
+      "native_exit_code": 0,
+      "engine_binary": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-build/src/mohex/mohex",
+      "engine_binary_sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94",
+      "successful_external_moves": 2,
+      "completed_external_searches": 2,
+      "attempted_external_searches": 3,
+      "native_moves": 2,
+      "full_typed_history": [
+        24,
+        18,
+        8,
+        11,
+        17,
+        2
+      ],
+      "last_requests": [
+        "9 genmove black",
+        "10 play white B3",
+        "11 genmove black",
+        "12 play white C1",
+        "13 genmove black"
+      ],
+      "gtp_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_adaptive.gtp.jsonl",
+      "gtp_log_sha256": "7adf83d584459d3e92dc5a34b1de86340545d20633cbcf7412c8e5f4028d6b52",
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_adaptive.gtp.jsonl.stderr",
+      "stderr_sha256": "676f7b7c5548fac81226559e95600baa9b917f0cecea393a0cf60e1c089f75cb",
+      "raw_receipt": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_adaptive.json",
+      "raw_receipt_sha256": "6bf7f49dc8bd6d872f016106e5e5ca7b3dbe93043433bef9b183696303d880ed",
+      "observed_cause": "MoHex terminated by SIGSEGV during a genmove after two successful external moves; exact internal cause unresolved; no rules mismatch observed on committed prefix."
+    }
+  ],
+  "go_scoring": {
+    "primary": "GNU final_score engine judgment, not an exact life/death oracle",
+    "scored_final_score_games": 10,
+    "opponent_resignations": 2,
+    "score_disagreement_games": 6,
+    "disagreements": [
+      {
+        "id": "core_go5_cn_second_baseline",
+        "native_raw_wdl": 1.0,
+        "primary_wdl": -1,
+        "final_score": "B+17.5",
+        "board_agreement": true
+      },
+      {
+        "id": "core_go5_cn_second_adaptive",
+        "native_raw_wdl": 1.0,
+        "primary_wdl": -1,
+        "final_score": "B+17.5",
+        "board_agreement": true
+      },
+      {
+        "id": "core_go9_cn_second_baseline",
+        "native_raw_wdl": 1.0,
+        "primary_wdl": -1,
+        "final_score": "B+73.5",
+        "board_agreement": true
+      },
+      {
+        "id": "core_go9_cn_second_adaptive",
+        "native_raw_wdl": 1.0,
+        "primary_wdl": -1,
+        "final_score": "B+73.5",
+        "board_agreement": true
+      },
+      {
+        "id": "core_go9_jp_second_baseline",
+        "native_raw_wdl": 1.0,
+        "primary_wdl": -1,
+        "final_score": "B+70.5",
+        "board_agreement": true
+      },
+      {
+        "id": "core_go9_jp_second_adaptive",
+        "native_raw_wdl": 1.0,
+        "primary_wdl": -1,
+        "final_score": "B+65.5",
+        "board_agreement": true
+      }
+    ],
+    "all_adjudicated_boards_agreed": true
+  },
+  "parity": {
+    "audit_status": "PASS_SCOPED",
+    "audit_exit_code": 0,
+    "integrity_issues": [],
+    "completed_TTT_C4_full_transcript_legal_player_terminal_outcome_games": 8,
+    "Hex_prefix_full_transcript_legal_player_games": 4,
+    "Hex_terminal_outcome_games": 0,
+    "rule_incompatible_games": 0
+  },
+  "accounting": {
+    "native_known_evaluator_calls": 26359,
+    "native_unknown_count_games": 0,
+    "native_unreported_answered_searches": 0,
+    "external_incomplete_decision_requests": 4,
+    "external_incomplete_search_requests": 4,
+    "specialist_completed_evaluator_queries": 30,
+    "zero_opponent_search_core_wins": 0,
+    "zero_external_move_wins": 0,
+    "actual_wins": [
+      {
+        "id": "core_go5_cn_first_baseline",
+        "status": "EXTERNAL_RESIGNATION",
+        "external_moves": 2,
+        "external_searches": 3
+      },
+      {
+        "id": "core_go5_cn_first_adaptive",
+        "status": "EXTERNAL_RESIGNATION",
+        "external_moves": 2,
+        "external_searches": 3
+      },
+      {
+        "id": "specialist_gomoku7_first_baseline",
+        "status": "TERMINAL_NATIVE",
+        "external_moves": 4,
+        "external_searches": 0
+      },
+      {
+        "id": "specialist_gomoku7_first_adaptive",
+        "status": "TERMINAL_NATIVE",
+        "external_moves": 4,
+        "external_searches": 0
+      }
+    ]
+  },
+  "censored": {
+    "ply": 16,
+    "wall": 0,
+    "void": 0,
+    "external_process_failure": 4,
+    "all_unscored_are_null": true
+  },
+  "cost_by_arm": {
+    "baseline": {
+      "games": 38,
+      "wall_seconds_sum": 76.83239306110772,
+      "runner_cpu_seconds": 2.620526305,
+      "reaped_child_cpu_seconds": 65.032024,
+      "native_operation_cpu_seconds": 3.345605268,
+      "native_operation_wall_seconds": 3.547808274,
+      "known_native_evaluator_calls": 13235,
+      "unknown_native_count_games": 0,
+      "unreported_answered_search_calls": 0,
+      "native_peak_rss_kib_max": 29800,
+      "external_peak_rss_kib_max": 784200
+    },
+    "adaptive": {
+      "games": 38,
+      "wall_seconds_sum": 68.0011829280702,
+      "runner_cpu_seconds": 2.604061077,
+      "reaped_child_cpu_seconds": 64.68431899999999,
+      "native_operation_cpu_seconds": 4.182637757,
+      "native_operation_wall_seconds": 4.196848494,
+      "known_native_evaluator_calls": 13124,
+      "unknown_native_count_games": 0,
+      "unreported_answered_search_calls": 0,
+      "native_peak_rss_kib_max": 30584,
+      "external_peak_rss_kib_max": 784228
+    }
+  },
+  "campaign": {
+    "schema": "origin152_external_campaign_execution_v1",
+    "source_commit": "4aff64d02054de64e1f5ce9ac3112af568bfee82",
+    "source_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+    "plan_sha256": "78e39f94a009b3e5f7af3155ab015c8896caa38c2345429aba9b03e70d0e482f",
+    "bindings_sha256": "5a8f90be04fc8cc04eea4476306b7b7d557ef52c899658af3924b2b1c1e521ea",
+    "before": {
+      "utc": "2026-12-04T12:57:55.052892+00:00",
+      "loadavg": "33.95 105.86 74.15 3/5503 3186413",
+      "pressure": {
+        "io": "some avg10=42.60 avg60=56.39 avg300=70.40 total=3101546276\nfull avg10=40.36 avg60=52.50 avg300=64.42 total=2852647752\n",
+        "cpu": "some avg10=0.01 avg60=0.16 avg300=0.43 total=3208540454\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory": "some avg10=2.29 avg60=11.16 avg300=37.27 total=1248249824\nfull avg10=1.80 avg60=10.34 avg300=34.70 total=1171523923\n"
+      },
+      "memory": {
+        "MemTotal": "32763440 kB",
+        "MemAvailable": "12426580 kB",
+        "SwapFree": "41027456 kB"
+      }
+    },
+    "executions": [
+      {
+        "operation": "matches",
+        "argv": [
+          "./venv/bin/python",
+          "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+          "--run",
+          "--workers",
+          "1"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 174.01769698801218,
+        "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_MATCHES.log",
+        "log_sha256": "df80874f0544b874391f3fdc02e1aaa1de05f7408beb79d2ffb56c117db34bd3"
+      },
+      {
+        "operation": "audit",
+        "argv": [
+          "./venv/bin/python",
+          "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+          "--audit"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 2.848767190997023,
+        "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_AUDIT.log",
+        "log_sha256": "ecb2819c6e3d298efab9c0696f8ff19c16275d49366593edf40743e553afba64"
+      }
+    ],
+    "prior_completed_games": 0,
+    "after": {
+      "utc": "2026-12-04T13:00:52.088125+00:00",
+      "loadavg": "9.84 63.75 63.37 5/5502 3194912",
+      "pressure": {
+        "io": "some avg10=2.27 avg60=9.26 avg300=43.97 total=3127685332\nfull avg10=2.06 avg60=8.55 avg300=40.24 total=2876723216\n",
+        "cpu": "some avg10=0.00 avg60=0.01 avg300=0.23 total=3209085331\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory": "some avg10=0.27 avg60=0.91 avg300=20.67 total=1250714891\nfull avg10=0.15 avg60=0.82 avg300=19.24 total=1173828894\n"
+      },
+      "memory": {
+        "MemTotal": "32763440 kB",
+        "MemAvailable": "10306956 kB",
+        "SwapFree": "41711712 kB"
+      }
+    },
+    "wall_seconds": 176.86747106100665,
+    "reaped_child_cpu_seconds": 150.988918,
+    "child_peak_rss_kib": 783300,
+    "cost_scope": "campaign and final receipt audit; process children costs only, not host workload; per-game operation receipts separately retained"
+  },
+  "engines": {
+    "Stockfish": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/stockfish",
+      "sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca"
+    },
+    "GNU Go": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/unpacked/usr/games/gnugo",
+      "sha256": "ed73640a51fa6a1fc206eaf91aff8dc7421dfb85c1bb91b343d2f475a92e1e0a"
+    },
+    "Pons": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/pascalpons_connect4/c4solver",
+      "sha256": "fca2b665b1b3dbd88f2f50a7e0ba86fd8ae253f2861da1ad51cf110c69f741ed"
+    },
+    "MoHex": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/mohex-build/src/mohex/mohex",
+      "sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94"
+    },
+    "Rapfi": {
+      "original": {
+        "bytes": 1807152,
+        "executable": true,
+        "exists": true,
+        "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+        "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+      },
+      "runtime_copy": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/rapfi_runtime/pbrain-rapfi-linux-clang-avx2",
+      "runtime_copy_sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c",
+      "aliases": [
+        {
+          "executable": true,
+          "execution_status": "selected_for_protocol_and_matches",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": true,
+          "name": "pbrain-rapfi-linux-clang-avx2",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx2",
+          "platform_supported": true,
+          "required_cpu_flag": "avx2",
+          "selected": true,
+          "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": false,
+          "name": "pbrain-rapfi-linux-clang-avx512",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx512",
+          "platform_supported": true,
+          "required_cpu_flag": "avx512f",
+          "selected": false,
+          "sha256": "c38b17d0c7372220d581072ba79e935f02a744ea2f0cc09ad0d3f04df857a734"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": false,
+          "name": "pbrain-rapfi-linux-clang-avx512vnni",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avx512vnni",
+          "platform_supported": true,
+          "required_cpu_flag": "avx512vnni",
+          "selected": false,
+          "sha256": "b1e313a98d8c6d683ecd6e0b2c1f976aee9f643636b20fead44ff89453567801"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": false,
+          "name": "pbrain-rapfi-linux-clang-avxvnni",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-avxvnni",
+          "platform_supported": true,
+          "required_cpu_flag": "avx_vnni",
+          "selected": false,
+          "sha256": "a3b372055b7974d5f4c285b54178da2c07b769860070024449a5beba85a8af43"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": true,
+          "name": "pbrain-rapfi-linux-clang-sse",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-linux-clang-sse",
+          "platform_supported": true,
+          "required_cpu_flag": "sse2",
+          "selected": false,
+          "sha256": "4553babac37221372752b3bf16c225d5818c8e1fdef7e4d777762269a4a5fa03"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": true,
+          "name": "pbrain-rapfi-macos-apple-silicon",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-macos-apple-silicon",
+          "platform_supported": false,
+          "required_cpu_flag": "sse2",
+          "selected": false,
+          "sha256": "e851a094351c2e77348aa5ae0c071a38ec06eb01419f4060f6169fc3c56871f1"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": true,
+          "name": "pbrain-rapfi-windows-avx2.exe",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-windows-avx2.exe",
+          "platform_supported": false,
+          "required_cpu_flag": "avx2",
+          "selected": false,
+          "sha256": "1e02497433fb765626f954c895b0b92e057ac12a76c76318abe74d4050914e8e"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": false,
+          "name": "pbrain-rapfi-windows-avx512.exe",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-windows-avx512.exe",
+          "platform_supported": false,
+          "required_cpu_flag": "avx512f",
+          "selected": false,
+          "sha256": "793487e431411e2b4290fb4f32efe8f74b105caa3ead9b19c35789fe1974ec55"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": false,
+          "name": "pbrain-rapfi-windows-avx512vnni.exe",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-windows-avx512vnni.exe",
+          "platform_supported": false,
+          "required_cpu_flag": "avx512vnni",
+          "selected": false,
+          "sha256": "2be3dd18d28005b0c122883c9ab9ea33de5757d9a150923fca0dcc6902908006"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": false,
+          "name": "pbrain-rapfi-windows-avxvnni.exe",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-windows-avxvnni.exe",
+          "platform_supported": false,
+          "required_cpu_flag": "avx_vnni",
+          "selected": false,
+          "sha256": "94ce6437a441d979cdf1d6e3e8c5154100de27c3dd6e861d28ae9f87a98460f8"
+        },
+        {
+          "executable": false,
+          "execution_status": "alias_inventory_only",
+          "family": "Rapfi",
+          "independent_family": false,
+          "isa_supported": true,
+          "name": "pbrain-rapfi-windows-sse.exe",
+          "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/pbrain-rapfi-windows-sse.exe",
+          "platform_supported": false,
+          "required_cpu_flag": "sse2",
+          "selected": false,
+          "sha256": "dc98082d74e862547fd7f45130399782f21f6023ae15676a2ad471ecd1daca4c"
+        }
+      ]
+    },
+    "OpenSpiel": {
+      "wheel": {
+        "bytes": 16048223,
+        "executable": false,
+        "exists": true,
+        "historical_registry_sha256": "73532021e2990595157e58bc7b744b1997ba705ecf21bf1d5474b51d10196318",
+        "matches_historical_registry": true,
+        "observed_status": "file_verified_only_no_new_engine_execution",
+        "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/wheels/open_spiel-2.0.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "73532021e2990595157e58bc7b744b1997ba705ecf21bf1d5474b51d10196318"
+      },
+      "loaded_modules": [
+        {
+          "path": "/home/cosmosapjw/quantum/research/quartz_multigame_assets_20261130/venv/lib/python3.12/site-packages/pyspiel.so",
+          "sha256": "9a6da95b9c26f467b5240d42f89866dd0ae8865539d85fc38ebdaa8c113ef9b5"
+        }
+      ]
+    },
+    "NN7_X1_policy": {
+      "method": "NN-only/no-search",
+      "model": {
+        "bytes": 1335401,
+        "executable": false,
+        "exists": true,
+        "historical_registry_sha256": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+        "matches_historical_registry": true,
+        "observed_status": "file_verified_only_no_new_engine_execution",
+        "path": "/home/cosmosapjw/quantum/research/quartz_p2_native_20261201/results_p2/exit/exit1.pt",
+        "sha256": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0"
+      }
+    },
+    "Rapfi_NNUE_policy": {
+      "method": "NN-only/no-search",
+      "binary": {
+        "bytes": 1442256,
+        "executable": true,
+        "exists": true,
+        "historical_registry_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+        "matches_historical_registry": true,
+        "observed_status": "file_verified_only_no_new_engine_execution",
+        "path": "/home/cosmosapjw/quantum/research/rapfi_250615_quartz_bridge_build_20261125/pbrain-rapfi",
+        "sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e"
+      },
+      "model": {
+        "bytes": 10030398,
+        "executable": false,
+        "exists": true,
+        "historical_registry_sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+        "matches_historical_registry": true,
+        "observed_status": "file_verified_only_no_new_engine_execution",
+        "path": "/home/cosmosapjw/quantum/research/quartz_external_engines_20261120/rapfi_release_250615/unpacked/mix9svqfreestyle_bsmix.bin.lz4",
+        "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+      }
+    }
+  },
+  "raw_receipts": [
+    {
+      "id": "core_tictactoe_first_baseline",
+      "panel": "core",
+      "lane": "tictactoe",
+      "engine": "OpenSpiel",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -0.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_first_baseline.json",
+      "sha256": "478bd85fb252d130de49ddac9263cecdde0f8a45b866d40a37a18a0890592deb",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_first_baseline.native.jsonl",
+      "external_move_count": 3,
+      "external_search_count": 3,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_tictactoe_first_adaptive",
+      "panel": "core",
+      "lane": "tictactoe",
+      "engine": "OpenSpiel",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -0.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_first_adaptive.json",
+      "sha256": "03ac3ebe945c79302d8941442c4f304e9598cbfd5ce0464d65831d427a666475",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_first_adaptive.native.jsonl",
+      "external_move_count": 3,
+      "external_search_count": 3,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_tictactoe_second_baseline",
+      "panel": "core",
+      "lane": "tictactoe",
+      "engine": "OpenSpiel",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_second_baseline.json",
+      "sha256": "c584cdbb7d3664a8a17522df9d830f84f033eb41ed7069bb10f4a9dd7cc27b7d",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_second_baseline.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 2,
+      "external_search_attempts": 2,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_tictactoe_second_adaptive",
+      "panel": "core",
+      "lane": "tictactoe",
+      "engine": "OpenSpiel",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_second_adaptive.json",
+      "sha256": "80b79a0ad60f20c198728f33278e78d88833129c307cf48b5973ad6efb7ad398",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_tictactoe_second_adaptive.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 2,
+      "external_search_attempts": 2,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess_first_baseline",
+      "panel": "core",
+      "lane": "chess",
+      "engine": "Stockfish",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_first_baseline.json",
+      "sha256": "044d4bbc3f34ca1a5aea58da48b969f3471944660398f7d7637cc96c3ef11b9c",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_first_baseline.native.jsonl",
+      "external_move_count": 15,
+      "external_search_count": 15,
+      "external_search_attempts": 15,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess_first_adaptive",
+      "panel": "core",
+      "lane": "chess",
+      "engine": "Stockfish",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_first_adaptive.json",
+      "sha256": "8755613e30e9b2ca424261a088d0fd3a33db284c02c3b2a56b4b2fbdc8bd17b0",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_first_adaptive.native.jsonl",
+      "external_move_count": 15,
+      "external_search_count": 15,
+      "external_search_attempts": 15,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess_second_baseline",
+      "panel": "core",
+      "lane": "chess",
+      "engine": "Stockfish",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_second_baseline.json",
+      "sha256": "6cbe9f4b4aa184babc642ea9871d77c8798482a34fea60dc0dd527814445844d",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_second_baseline.native.jsonl",
+      "external_move_count": 8,
+      "external_search_count": 8,
+      "external_search_attempts": 8,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess_second_adaptive",
+      "panel": "core",
+      "lane": "chess",
+      "engine": "Stockfish",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_second_adaptive.json",
+      "sha256": "63ec3363f685a9071c08948517b9029b79352f05175bae106fd0097b4793834b",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess_second_adaptive.native.jsonl",
+      "external_move_count": 8,
+      "external_search_count": 8,
+      "external_search_attempts": 8,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess960_first_baseline",
+      "panel": "core",
+      "lane": "chess960",
+      "engine": "Stockfish",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_first_baseline.json",
+      "sha256": "3281db363294e8b397077b35ff44c0cce857b965a0de7f594a5a5b8eba18943f",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_first_baseline.native.jsonl",
+      "external_move_count": 13,
+      "external_search_count": 13,
+      "external_search_attempts": 13,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess960_first_adaptive",
+      "panel": "core",
+      "lane": "chess960",
+      "engine": "Stockfish",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_first_adaptive.json",
+      "sha256": "d9e9b93dc54b2fcaaceee026737e236fac503be8a17d7828506679b9770cb2ee",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_first_adaptive.native.jsonl",
+      "external_move_count": 13,
+      "external_search_count": 13,
+      "external_search_attempts": 13,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess960_second_baseline",
+      "panel": "core",
+      "lane": "chess960",
+      "engine": "Stockfish",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_second_baseline.json",
+      "sha256": "957a3dbd3edde7695f293547c4d2a0678566d555dc4b1b7a8a3a710125091ce0",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_second_baseline.native.jsonl",
+      "external_move_count": 20,
+      "external_search_count": 20,
+      "external_search_attempts": 20,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_chess960_second_adaptive",
+      "panel": "core",
+      "lane": "chess960",
+      "engine": "Stockfish",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_second_adaptive.json",
+      "sha256": "19027bc37d8d15bb6738b13a90d5192e297efac96dc25693e72bbaf5e7837d5c",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_chess960_second_adaptive.native.jsonl",
+      "external_move_count": 20,
+      "external_search_count": 20,
+      "external_search_attempts": 20,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go5_cn_first_baseline",
+      "panel": "core",
+      "lane": "go5_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "EXTERNAL_RESIGNATION",
+      "native_wdl": 1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_first_baseline.json",
+      "sha256": "46dc4e6be5fdf27a4dfe417d80bb70326e38c983f6490f99818402a3457d686c",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_first_baseline.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 3,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go5_cn_first_adaptive",
+      "panel": "core",
+      "lane": "go5_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "EXTERNAL_RESIGNATION",
+      "native_wdl": 1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_first_adaptive.json",
+      "sha256": "117a4665b1751b5f0eb1828a7c7e702b43160b7b90ccab4adbc654826d55c290",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_first_adaptive.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 3,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go5_cn_second_baseline",
+      "panel": "core",
+      "lane": "go5_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_second_baseline.json",
+      "sha256": "0124081e50114ab45f7e4fbc7d3f851e82049a4fec80e6b04d24500d9baf8d86",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_second_baseline.native.jsonl",
+      "external_move_count": 9,
+      "external_search_count": 9,
+      "external_search_attempts": 9,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go5_cn_second_adaptive",
+      "panel": "core",
+      "lane": "go5_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_second_adaptive.json",
+      "sha256": "6bcc4a1a20fa6cdcec2f2c3c3b7dc1f3f664b4d3177ea0b5ad64356592b8fb79",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go5_cn_second_adaptive.native.jsonl",
+      "external_move_count": 9,
+      "external_search_count": 9,
+      "external_search_attempts": 9,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_cn_first_baseline",
+      "panel": "core",
+      "lane": "go9_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_first_baseline.json",
+      "sha256": "27c8331e8f715e5ad7ec99e67d891f26f9592ef9c0a5c804e311715ce919483b",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_first_baseline.native.jsonl",
+      "external_move_count": 37,
+      "external_search_count": 37,
+      "external_search_attempts": 37,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_cn_first_adaptive",
+      "panel": "core",
+      "lane": "go9_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_first_adaptive.json",
+      "sha256": "702e80f463553db505bbcdc5848b2c1552f964334f6984f27d1fbe11246adb25",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_first_adaptive.native.jsonl",
+      "external_move_count": 37,
+      "external_search_count": 37,
+      "external_search_attempts": 37,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_cn_second_baseline",
+      "panel": "core",
+      "lane": "go9_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_second_baseline.json",
+      "sha256": "b73c3406f95df9ec27307a6b09c1d8e4bbf6915d27cbf14a76421b810b509962",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_second_baseline.native.jsonl",
+      "external_move_count": 18,
+      "external_search_count": 18,
+      "external_search_attempts": 18,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_cn_second_adaptive",
+      "panel": "core",
+      "lane": "go9_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_second_adaptive.json",
+      "sha256": "8910e449d431dcd44ed2e91657c2869e7611d207ec2a6e456b910345cb237364",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_cn_second_adaptive.native.jsonl",
+      "external_move_count": 18,
+      "external_search_count": 18,
+      "external_search_attempts": 18,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_jp_first_baseline",
+      "panel": "core",
+      "lane": "go9_jp",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_first_baseline.json",
+      "sha256": "a3458e9ea7738bc7350e0002ec5c22460b52ae15979d888d17e39c269a862e89",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_first_baseline.native.jsonl",
+      "external_move_count": 39,
+      "external_search_count": 39,
+      "external_search_attempts": 39,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_jp_first_adaptive",
+      "panel": "core",
+      "lane": "go9_jp",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_first_adaptive.json",
+      "sha256": "6cf89a2e58fd6ef5c049e932b0bf57c8f0457eeed4e065f71dbbabb720487114",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_first_adaptive.native.jsonl",
+      "external_move_count": 39,
+      "external_search_count": 39,
+      "external_search_attempts": 39,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_jp_second_baseline",
+      "panel": "core",
+      "lane": "go9_jp",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_second_baseline.json",
+      "sha256": "04794ff97caf01d1ccbe10b5248326ec8e9820597e4f7b7ea97e5c9c9d1eb070",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_second_baseline.native.jsonl",
+      "external_move_count": 29,
+      "external_search_count": 29,
+      "external_search_attempts": 29,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go9_jp_second_adaptive",
+      "panel": "core",
+      "lane": "go9_jp",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_GNU_ADJUDICATED",
+      "native_wdl": -1,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_second_adaptive.json",
+      "sha256": "c55cf6eba4b65b6bf9c5e4742ba1f953e2e5ba865943c188e5715140eecb6aa4",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go9_jp_second_adaptive.native.jsonl",
+      "external_move_count": 26,
+      "external_search_count": 26,
+      "external_search_attempts": 26,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_cn_first_baseline",
+      "panel": "core",
+      "lane": "go13_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_first_baseline.json",
+      "sha256": "a4cd156fcfb299cb4837d03d3b817c5369c182246768e83271d7410813d966ed",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_first_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_cn_first_adaptive",
+      "panel": "core",
+      "lane": "go13_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_first_adaptive.json",
+      "sha256": "f7f225c5dcd14f42f8fa940d8142d092e50e912c87db344d0a9567c81a8deca6",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_first_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_cn_second_baseline",
+      "panel": "core",
+      "lane": "go13_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_second_baseline.json",
+      "sha256": "0bca65748d3ba0dc0a62ef4920ca6623ed96bc8387ebafc31e3cd67c88d2169a",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_second_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_cn_second_adaptive",
+      "panel": "core",
+      "lane": "go13_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_second_adaptive.json",
+      "sha256": "d6a39e28e53756937630d23d6b1159995086a62f9765c1e73af104cef7bc2d70",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_cn_second_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_jp_first_baseline",
+      "panel": "core",
+      "lane": "go13_jp",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_first_baseline.json",
+      "sha256": "4c189ee007cb39f8bc2da0790b9431e3cdd207cabd3d93e7f0fde01e55632a4c",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_first_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_jp_first_adaptive",
+      "panel": "core",
+      "lane": "go13_jp",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_first_adaptive.json",
+      "sha256": "b3003326fde1279acab5600c074156d844421eaab005718fb920bce59afd239b",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_first_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_jp_second_baseline",
+      "panel": "core",
+      "lane": "go13_jp",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_second_baseline.json",
+      "sha256": "16ad908d173892086f16377ed38eae8db0247f6329f382d1e99a1b1bcd27ee26",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_second_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go13_jp_second_adaptive",
+      "panel": "core",
+      "lane": "go13_jp",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_second_adaptive.json",
+      "sha256": "8ad39ec386488c55fec8068628ebdd7e78414eaf04cdd42df85bc472d74de2c7",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go13_jp_second_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_cn_first_baseline",
+      "panel": "core",
+      "lane": "go19_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_first_baseline.json",
+      "sha256": "6bcf567a6bb367d9ca2ded98e98eac9dbfb64e1dbe82472a7005035639b791b1",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_first_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_cn_first_adaptive",
+      "panel": "core",
+      "lane": "go19_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_first_adaptive.json",
+      "sha256": "0b4d37de365c25387313eccd565673f23ee9afc45034c6563f9663e38e08f4a7",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_first_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_cn_second_baseline",
+      "panel": "core",
+      "lane": "go19_cn",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_second_baseline.json",
+      "sha256": "3d95dfcc35d48326840850acccf08168efb1f1c1cc11fbf278db8ac5aeec7f6c",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_second_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_cn_second_adaptive",
+      "panel": "core",
+      "lane": "go19_cn",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_second_adaptive.json",
+      "sha256": "b85a21d0727bb94f6119ee47a65dc6cf1e6e624a10b16137f0c2b151ecd85648",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_cn_second_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_jp_first_baseline",
+      "panel": "core",
+      "lane": "go19_jp",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_first_baseline.json",
+      "sha256": "59396af53491bcb00a1c87263e3964f6c82fe75530e36481b0934f52051e3731",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_first_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_jp_first_adaptive",
+      "panel": "core",
+      "lane": "go19_jp",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_first_adaptive.json",
+      "sha256": "be23b3cec1db7893f0cee57468c4f17c38bdbeea37d192e57eeb5368d96fd08d",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_first_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_jp_second_baseline",
+      "panel": "core",
+      "lane": "go19_jp",
+      "engine": "GNU Go",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_second_baseline.json",
+      "sha256": "87c64464ec41e1aa94a68af27e20927ab207978c463c270405d7b7ee89d7e3ab",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_second_baseline.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_go19_jp_second_adaptive",
+      "panel": "core",
+      "lane": "go19_jp",
+      "engine": "GNU Go",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "CENSORED_PLY",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_second_adaptive.json",
+      "sha256": "589347086054e11b2bd29b15485e45fefd58e0f8a8a0dfa9ca08d64c0b7fa78b",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_go19_jp_second_adaptive.native.jsonl",
+      "external_move_count": 64,
+      "external_search_count": 64,
+      "external_search_attempts": 64,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku9_first_baseline",
+      "panel": "core",
+      "lane": "gomoku9",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_first_baseline.json",
+      "sha256": "53cc527dd337ec316fab3cc8c8528c660b37936104a46f5cfc16c7653f8908d1",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_first_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku9_first_adaptive",
+      "panel": "core",
+      "lane": "gomoku9",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_first_adaptive.json",
+      "sha256": "89f6c02e27ccc277fa0b11d98a59268f5e945bde5fc394ccae7c792eadc6619c",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_first_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku9_second_baseline",
+      "panel": "core",
+      "lane": "gomoku9",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_second_baseline.json",
+      "sha256": "f877e7ca337519f8366372e9cc5645cdd909cbaf8a2f8b2a4e35bb027c60d2a1",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_second_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku9_second_adaptive",
+      "panel": "core",
+      "lane": "gomoku9",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_second_adaptive.json",
+      "sha256": "1603c071ab78bcf9ed0ca54994ac74cffca2ead89ee689095770ff4f6d805b6e",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku9_second_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_free_first_baseline",
+      "panel": "core",
+      "lane": "gomoku15_free",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_first_baseline.json",
+      "sha256": "6fa40139c53f62861fb5fcbd507b25b0766ff3a0a81e838edf63cf9994232012",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_first_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_free_first_adaptive",
+      "panel": "core",
+      "lane": "gomoku15_free",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_first_adaptive.json",
+      "sha256": "b2c6d278755fa116f4be3b5e2d4e94625bc881dc288fc1471c33004419919411",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_first_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_free_second_baseline",
+      "panel": "core",
+      "lane": "gomoku15_free",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_second_baseline.json",
+      "sha256": "6115b557126f17b1c264919ba6a2c02f3306676877c896134e602afb12a62981",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_second_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_free_second_adaptive",
+      "panel": "core",
+      "lane": "gomoku15_free",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_second_adaptive.json",
+      "sha256": "b51f49c0cb09af691f9a18640dac393561f404ac18410170732b1de54c42fb1f",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_free_second_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_std_first_baseline",
+      "panel": "core",
+      "lane": "gomoku15_std",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_first_baseline.json",
+      "sha256": "dd87699519bee98d9a6307d6fbfe8c12624b8d58b21ec654a5bcee78f5570e1d",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_first_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_std_first_adaptive",
+      "panel": "core",
+      "lane": "gomoku15_std",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_first_adaptive.json",
+      "sha256": "f232f0694ed8c944af9d6bdede19ce840be91f37fb1a2f1297b02d5441ce16e7",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_first_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_std_second_baseline",
+      "panel": "core",
+      "lane": "gomoku15_std",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_second_baseline.json",
+      "sha256": "872b514ae463ade23e373c1b4b19223e4237a747e3b3cc76bbc1ab875d444d7d",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_second_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_std_second_adaptive",
+      "panel": "core",
+      "lane": "gomoku15_std",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_second_adaptive.json",
+      "sha256": "7145281193ebf3f3664617ee1cb43c6972d7fd26f76bdc3c7f5fa23ed4d2f532",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_std_second_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_renju_first_baseline",
+      "panel": "core",
+      "lane": "gomoku15_renju",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_first_baseline.json",
+      "sha256": "df48c504b317a407d23d59653f792fed45dfe04315065d10c2fe6b580a7ba533",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_first_baseline.native.jsonl",
+      "external_move_count": 6,
+      "external_search_count": 6,
+      "external_search_attempts": 6,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_renju_first_adaptive",
+      "panel": "core",
+      "lane": "gomoku15_renju",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_first_adaptive.json",
+      "sha256": "b72842169714f3163de00f2e65b10f1944c882edbb9d02ad794977a8f282c294",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_first_adaptive.native.jsonl",
+      "external_move_count": 6,
+      "external_search_count": 6,
+      "external_search_attempts": 6,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_renju_second_baseline",
+      "panel": "core",
+      "lane": "gomoku15_renju",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_second_baseline.json",
+      "sha256": "afe867e4f6d13ca6289a4938bef0dcdb739a4baae8a6dc444017c56968fcfc85",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_second_baseline.native.jsonl",
+      "external_move_count": 6,
+      "external_search_count": 6,
+      "external_search_attempts": 6,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gomoku15_renju_second_adaptive",
+      "panel": "core",
+      "lane": "gomoku15_renju",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_second_adaptive.json",
+      "sha256": "0e78458938507407fceea1fcc020982484ee9806a4c4542052ffccb3544bbd31",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gomoku15_renju_second_adaptive.native.jsonl",
+      "external_move_count": 6,
+      "external_search_count": 6,
+      "external_search_attempts": 6,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_rapfi15_first_baseline",
+      "panel": "core",
+      "lane": "rapfi15",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_first_baseline.json",
+      "sha256": "c8b6a992b0ae678db653280c2e38ec7520ba261f22b0375bed913e7c0d0c5683",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_first_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_rapfi15_first_adaptive",
+      "panel": "core",
+      "lane": "rapfi15",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_first_adaptive.json",
+      "sha256": "3a4d1e7a3aebb1c4f96a414d604373dd0460422fe0cb5c132a545cadbe9fc1d3",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_first_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_rapfi15_second_baseline",
+      "panel": "core",
+      "lane": "rapfi15",
+      "engine": "Rapfi",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_second_baseline.json",
+      "sha256": "e9afe31304a53253370b4b647dd6808335770ffc0c544f388a57b1cf7da0246a",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_second_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_rapfi15_second_adaptive",
+      "panel": "core",
+      "lane": "rapfi15",
+      "engine": "Rapfi",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_second_adaptive.json",
+      "sha256": "b5aa5c6d8a52d6d718942d7c4c3bcc2e5625b33b9e2513ed54159ef6e4df166b",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_rapfi15_second_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 5,
+      "external_search_attempts": 5,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gravity_connect4_first_baseline",
+      "panel": "core",
+      "lane": "gravity_connect4",
+      "engine": "Pons",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_first_baseline.json",
+      "sha256": "28a0f801bfd6a4ee00ba9c6a7a6269c5c6d72b5ded1614fd00a9c325c1077009",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_first_baseline.native.jsonl",
+      "external_move_count": 6,
+      "external_search_count": 6,
+      "external_search_attempts": 6,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gravity_connect4_first_adaptive",
+      "panel": "core",
+      "lane": "gravity_connect4",
+      "engine": "Pons",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_first_adaptive.json",
+      "sha256": "5aaa851b9b4b418283dbe062a9c459fff77bca3a26e1183fbbd4ee7a0509ea04",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_first_adaptive.native.jsonl",
+      "external_move_count": 6,
+      "external_search_count": 6,
+      "external_search_attempts": 6,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gravity_connect4_second_baseline",
+      "panel": "core",
+      "lane": "gravity_connect4",
+      "engine": "Pons",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_second_baseline.json",
+      "sha256": "049d28d7fad533b5656d3f729e64ed62927131901568d1404a99e61d7224577e",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_second_baseline.native.jsonl",
+      "external_move_count": 8,
+      "external_search_count": 8,
+      "external_search_attempts": 8,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_gravity_connect4_second_adaptive",
+      "panel": "core",
+      "lane": "gravity_connect4",
+      "engine": "Pons",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_second_adaptive.json",
+      "sha256": "648060d31fad11882cfebeb372f5904b948658cde447b55cd31c0fcd44675003",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_gravity_connect4_second_adaptive.native.jsonl",
+      "external_move_count": 7,
+      "external_search_count": 7,
+      "external_search_attempts": 7,
+      "native_exitcode": 0,
+      "external_exitcode": null,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_hex5_first_baseline",
+      "panel": "core",
+      "lane": "hex5",
+      "engine": "MoHex",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_baseline.json",
+      "sha256": "f184bac5f0c063833b33970c35f526dac4787fd12c45239ed04b3445805bde8a",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_baseline.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 2,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_hex5_first_adaptive",
+      "panel": "core",
+      "lane": "hex5",
+      "engine": "MoHex",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_adaptive.json",
+      "sha256": "2bae4bee37561af5a552c88216e538d2f92e8e2d7ccdb658edcd78176b21ab80",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_adaptive.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 2,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_hex5_second_baseline",
+      "panel": "core",
+      "lane": "hex5",
+      "engine": "MoHex",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_baseline.json",
+      "sha256": "4131371c94686ac0aa648d34cd8c338ef04823e2fe11db4326650cb35d1678de",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_baseline.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 2,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "core_hex5_second_adaptive",
+      "panel": "core",
+      "lane": "hex5",
+      "engine": "MoHex",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "EXECUTION_FAILED",
+      "native_wdl": null,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_adaptive.json",
+      "sha256": "6bf7f49dc8bd6d872f016106e5e5ca7b3dbe93043433bef9b183696303d880ed",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_adaptive.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 2,
+      "external_search_attempts": 3,
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_gomoku7_first_baseline",
+      "panel": "specialist",
+      "lane": "gomoku7",
+      "engine": "NN7_X1_policy",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": 1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_first_baseline.json",
+      "sha256": "adeb7cf5b9b9a19276155a2eb5372e5441b35d4447681c1ea47a2d256935e605",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_first_baseline.native.jsonl",
+      "external_move_count": 4,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_gomoku7_first_adaptive",
+      "panel": "specialist",
+      "lane": "gomoku7",
+      "engine": "NN7_X1_policy",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": 1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_first_adaptive.json",
+      "sha256": "d9c3ea879ec46b1e09ee71b41c102c907e6921833f428bd05c9dd65361fe4e73",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_first_adaptive.native.jsonl",
+      "external_move_count": 4,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_gomoku7_second_baseline",
+      "panel": "specialist",
+      "lane": "gomoku7",
+      "engine": "NN7_X1_policy",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_second_baseline.json",
+      "sha256": "18ed6fcffddb4a353768210b0309ab48b6155efcdc8576ff7601c73bd9b7d8e5",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_second_baseline.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_gomoku7_second_adaptive",
+      "panel": "specialist",
+      "lane": "gomoku7",
+      "engine": "NN7_X1_policy",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_second_adaptive.json",
+      "sha256": "410b0e9c0213063c60f6b640cfda0cb7536d9061503e541d5fce335acaeb3a18",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_gomoku7_second_adaptive.native.jsonl",
+      "external_move_count": 2,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_rapfi15_first_baseline",
+      "panel": "specialist",
+      "lane": "rapfi15",
+      "engine": "Rapfi_NNUE_policy",
+      "arm": "baseline",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_first_baseline.json",
+      "sha256": "12c24873c224680732da849b102b119d57b65e39a86c4b7e40b114e077d3b3a4",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_first_baseline.native.jsonl",
+      "external_move_count": 4,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_rapfi15_first_adaptive",
+      "panel": "specialist",
+      "lane": "rapfi15",
+      "engine": "Rapfi_NNUE_policy",
+      "arm": "adaptive",
+      "own_first": true,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_first_adaptive.json",
+      "sha256": "2dda207a6ed9d05d61c450b6a62d68e06b9c204ac410d5090a017af888f1a6cc",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_first_adaptive.native.jsonl",
+      "external_move_count": 4,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_rapfi15_second_baseline",
+      "panel": "specialist",
+      "lane": "rapfi15",
+      "engine": "Rapfi_NNUE_policy",
+      "arm": "baseline",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_second_baseline.json",
+      "sha256": "d638bb71c84af9cd1bbd577e49e0b0157871e034f4890c2a141bc1a8058100d1",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_second_baseline.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    },
+    {
+      "id": "specialist_rapfi15_second_adaptive",
+      "panel": "specialist",
+      "lane": "rapfi15",
+      "engine": "Rapfi_NNUE_policy",
+      "arm": "adaptive",
+      "own_first": false,
+      "status": "TERMINAL_NATIVE",
+      "native_wdl": -1.0,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_second_adaptive.json",
+      "sha256": "6f122673fb4fbfc19d1de14029a27f9ed51ec46f0312bfdf6bf1740325fd4ecc",
+      "native_protocol_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/specialist_rapfi15_second_adaptive.native.jsonl",
+      "external_move_count": 5,
+      "external_search_count": 0,
+      "external_search_attempts": 0,
+      "native_exitcode": 0,
+      "external_exitcode": 0,
+      "unknown_native_evaluator_count": false
+    }
+  ],
+  "limitations": [
+    "One frozen opening per lane and paired colors/arms; repeated cells are not independent sampled populations.",
+    "16Go13/Go19 games stopped at the predeclared128 extra-ply cap.",
+    "4MoHex games ended with an external SIGSEGV and are unscored; committed prefixes passed OpenSpiel parity.",
+    "Six native/Go-engine outcome disagreements are retained with GNU primary scoring and identical board checks.",
+    "NN7/Rapfi specialist policies have no search; they are separate model-opponent diagnostics.",
+    "Known NN counts measure the native evaluator only; opaque external-engine internal evaluator work is uninstrumented.",
+    "Per-game clocks are sampled before final JSON receipt serialization; campaign command clocks include that overhead.",
+    "Baseline/adaptive aggregate costs have differing game histories and shared-host I/O conditions; matched cost experiment is separate."
+  ],
+  "artifacts": {
+    "SUMMARY.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/SUMMARY.json",
+      "sha256": "b6b1688e52456d56b4f285a6f86e321c19eae29b0396d20e3fb887b182056a3a"
+    },
+    "AUDIT.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/AUDIT.json",
+      "sha256": "d1306d55e7c9ff3dfc0a8926abe752c6a1c15ac92c2a3640d6da642b9c44de95"
+    },
+    "C07_CAMPAIGN_EXECUTION.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_CAMPAIGN_EXECUTION.json",
+      "sha256": "36a462ef7884f589935f6d8f09452827b16c7f95bff96b64eddbef11584d760c"
+    },
+    "C07_DIAGNOSTICS.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_DIAGNOSTICS.json",
+      "sha256": "a9acd8624a6065528a544940de6337b0be67030603b1cff06ccb0b24915abb4d"
+    },
+    "C07_HOST_BEFORE.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_HOST_BEFORE.json",
+      "sha256": "d41c5ba03e072f25e3a5a7d3f95ff0ca6b4d616e59ccbfd5531c1ed765a229c3"
+    },
+    "C07_HOST_AFTER.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_HOST_AFTER.json",
+      "sha256": "511b3acdd8d53f0a79e1b4e424007ca3c18a8530dc337dfb57cc0a64dd397fea"
+    },
+    "C07_MATCHES.log": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_MATCHES.log",
+      "sha256": "df80874f0544b874391f3fdc02e1aaa1de05f7408beb79d2ffb56c117db34bd3"
+    },
+    "C07_AUDIT.log": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_AUDIT.log",
+      "sha256": "ecb2819c6e3d298efab9c0696f8ff19c16275d49366593edf40743e553afba64"
+    },
+    "SOURCE_BINDING_AMENDMENT02.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/SOURCE_BINDING_AMENDMENT02.json",
+      "sha256": "8d82bae6db45f316faf610b5cb2836b3f58df6426dac727d8ff56a45dcc1c09e"
+    },
+    "DEPENDENCY_BINDING_AMENDMENT01.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/DEPENDENCY_BINDING_AMENDMENT01.json",
+      "sha256": "33af90f5ecc37348a2f1b93e58b11dcc58915ad98b2da3c932e6cfdabc383aa9"
+    }
+  }
+}

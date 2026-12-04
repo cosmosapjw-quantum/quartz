@@ -1,0 +1,27 @@
+{
+  "aggregate": {
+    "command": "./venv/bin/python docs/research/quartz_origin152_adaptive_memory_20261204/analyze152.py",
+    "counts": {
+      "actual_fits": 92,
+      "epoch_verified": 23,
+      "lanes": 23,
+      "search_games": 92,
+      "teacher_queries": 2208,
+      "updated_fits": 92,
+      "weight_games": 184
+    },
+    "exit_code": 0
+  },
+  "run_pid": 3246331,
+  "selftest": {
+    "command": "./venv/bin/python docs/research/quartz_origin152_adaptive_memory_20261204/analyze152.py --selftest",
+    "exit_code": 0,
+    "output": "analysis synthetic completion-bound checks passed"
+  },
+  "source_parent": "4aff64d02054de64e1f5ce9ac3112af568bfee82",
+  "tests": {
+    "command": "./venv/bin/python -m pytest -q docs/research/quartz_origin152_adaptive_memory_20261204/test_harness152.py docs/research/quartz_origin152_adaptive_memory_20261204/test_learning152.py docs/research/quartz_origin152_adaptive_memory_20261204/test_external152.py",
+    "exit_code": 0,
+    "output": "44 passed in 2.26s"
+  }
+}

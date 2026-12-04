@@ -1,0 +1,7 @@
+{
+  "cause": "Matplotlib SVG path attributes preserve trailing spaces; inherited figure hashes are authenticated. No code whitespace errors.",
+  "class": "packaging",
+  "failed_check": "git diff --cached --check",
+  "repair": "Exclude only this cycle generated SVGs from text-whitespace check; preserve original figure bytes and hashes, all other files checked",
+  "stage_weights_reapplied": false
+}

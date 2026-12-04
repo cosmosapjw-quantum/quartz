@@ -1,0 +1,68 @@
+{
+  "schema": "origin152_external_campaign_execution_v1",
+  "source_commit": "4aff64d02054de64e1f5ce9ac3112af568bfee82",
+  "source_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+  "plan_sha256": "78e39f94a009b3e5f7af3155ab015c8896caa38c2345429aba9b03e70d0e482f",
+  "bindings_sha256": "5a8f90be04fc8cc04eea4476306b7b7d557ef52c899658af3924b2b1c1e521ea",
+  "before": {
+    "utc": "2026-12-04T12:57:55.052892+00:00",
+    "loadavg": "33.95 105.86 74.15 3/5503 3186413",
+    "pressure": {
+      "io": "some avg10=42.60 avg60=56.39 avg300=70.40 total=3101546276\nfull avg10=40.36 avg60=52.50 avg300=64.42 total=2852647752\n",
+      "cpu": "some avg10=0.01 avg60=0.16 avg300=0.43 total=3208540454\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "memory": "some avg10=2.29 avg60=11.16 avg300=37.27 total=1248249824\nfull avg10=1.80 avg60=10.34 avg300=34.70 total=1171523923\n"
+    },
+    "memory": {
+      "MemTotal": "32763440 kB",
+      "MemAvailable": "12426580 kB",
+      "SwapFree": "41027456 kB"
+    }
+  },
+  "executions": [
+    {
+      "operation": "matches",
+      "argv": [
+        "./venv/bin/python",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "--run",
+        "--workers",
+        "1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 174.01769698801218,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_MATCHES.log",
+      "log_sha256": "df80874f0544b874391f3fdc02e1aaa1de05f7408beb79d2ffb56c117db34bd3"
+    },
+    {
+      "operation": "audit",
+      "argv": [
+        "./venv/bin/python",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.848767190997023,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_AUDIT.log",
+      "log_sha256": "ecb2819c6e3d298efab9c0696f8ff19c16275d49366593edf40743e553afba64"
+    }
+  ],
+  "prior_completed_games": 0,
+  "after": {
+    "utc": "2026-12-04T13:00:52.088125+00:00",
+    "loadavg": "9.84 63.75 63.37 5/5502 3194912",
+    "pressure": {
+      "io": "some avg10=2.27 avg60=9.26 avg300=43.97 total=3127685332\nfull avg10=2.06 avg60=8.55 avg300=40.24 total=2876723216\n",
+      "cpu": "some avg10=0.00 avg60=0.01 avg300=0.23 total=3209085331\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+      "memory": "some avg10=0.27 avg60=0.91 avg300=20.67 total=1250714891\nfull avg10=0.15 avg60=0.82 avg300=19.24 total=1173828894\n"
+    },
+    "memory": {
+      "MemTotal": "32763440 kB",
+      "MemAvailable": "10306956 kB",
+      "SwapFree": "41711712 kB"
+    }
+  },
+  "wall_seconds": 176.86747106100665,
+  "reaped_child_cpu_seconds": 150.988918,
+  "child_peak_rss_kib": 783300,
+  "cost_scope": "campaign and final receipt audit; process children costs only, not host workload; per-game operation receipts separately retained"
+}

@@ -7,7 +7,7 @@ PARENT=ROOT.parent/"quartz_origin151_state_learning_20261204"
 PD=PARENT/"docs/research/quartz_origin151_state_learning_20261204"
 PRUN=ROOT.parent/"quartz_origin151_state_learning_run_20261204"
 BASE="58a044e2588a81ae21e9c52a808b80a93ad117ea"
-BR="research/quartz-origin152-adaptive-memory-20261204"
+BR="research/quartz-origin152-completion-20261204"
 BACKUP=Path("/home/cosmosapjw/Dropbox/personal_projects/quartz_origin152_adaptive_memory_backups")
 PY=ROOT/"venv/bin/python"
 def sha(p):
@@ -55,7 +55,7 @@ def checkpoint(stage,note,extra=()):
   f.write(json.dumps({"stage":stage,"anchor_identity_checked":anchors,"old151_source_and_binary_protected":True,
    "changed_tracked_paths":git("diff","--name-only",BASE).splitlines(),
    "semantic_scope":"owned topology extension; separate controller, fresh counters, real cost; semantic outcome requires stage evidence"})+"\n")
- git("add","--",str(D.relative_to(ROOT)),*extra);git("diff","--cached","--check")
+ git("add","--",str(D.relative_to(ROOT)),*extra);git("diff","--cached","--check","--",".",":(exclude)docs/research/quartz_origin152_adaptive_memory_20261204/figures/*.svg")
  with stages.open("a")as f:f.write(json.dumps({"stage":stage,"note":note,"mathharness_sha":hsha,"utc":datetime.datetime.now(datetime.timezone.utc).isoformat()},ensure_ascii=False)+"\n")
  git("add","--",str(stages.relative_to(ROOT)));git("commit","-m",f"research(origin152 {stage}): {note[:82]}")
  head=git("rev-parse","HEAD");tree=git("rev-parse","HEAD^{tree}")

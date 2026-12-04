@@ -1,0 +1,171 @@
+{
+  "schema": "origin152_figure_data/v1",
+  "counts": {
+    "actual_fits": 92,
+    "epoch_verified": 23,
+    "lanes": 23,
+    "search_games": 92,
+    "teacher_queries": 2208,
+    "updated_fits": 92,
+    "weight_games": 184
+  },
+  "family_outcomes": {
+    "weight": {
+      "chess": {
+        "wins": 6,
+        "losses": 6,
+        "draws": 0,
+        "unresolved": 4
+      },
+      "connect4": {
+        "wins": 4,
+        "losses": 3,
+        "draws": 1,
+        "unresolved": 0
+      },
+      "go": {
+        "wins": 16,
+        "losses": 19,
+        "draws": 0,
+        "unresolved": 13
+      },
+      "gomoku": {
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "hex": {
+        "wins": 4,
+        "losses": 4,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "tictactoe": {
+        "wins": 4,
+        "losses": 3,
+        "draws": 1,
+        "unresolved": 0
+      }
+    },
+    "search": {
+      "chess": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "unresolved": 4
+      },
+      "connect4": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "go": {
+        "wins": 10,
+        "losses": 9,
+        "draws": 0,
+        "unresolved": 21
+      },
+      "gomoku": {
+        "wins": 16,
+        "losses": 16,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "hex": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "tictactoe": {
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "cost_summary": {
+    "forward_descendant:adaptive": {
+      "all_in_cpu_ratio": 1.1008219749570285,
+      "native_lifetime_cpu_ratio": 1.1709193156373816,
+      "pairs": 69,
+      "physical_evaluator_ratio": 1.0,
+      "policy_TV": 0.0,
+      "probe_cpu_ratio": 1.177756288621257
+    },
+    "forward_descendant:stm": {
+      "all_in_cpu_ratio": 1.0887750095745976,
+      "native_lifetime_cpu_ratio": 1.1392251594442289,
+      "pairs": 69,
+      "physical_evaluator_ratio": 1.0,
+      "policy_TV": 0.0,
+      "probe_cpu_ratio": 1.1210623038476448
+    },
+    "forward_descendant:store_only": {
+      "all_in_cpu_ratio": 1.0742148845068635,
+      "native_lifetime_cpu_ratio": 1.1306875531560154,
+      "pairs": 69,
+      "physical_evaluator_ratio": 1.0,
+      "policy_TV": 0.0,
+      "probe_cpu_ratio": 1.149969492099309
+    },
+    "repeat_root:adaptive": {
+      "all_in_cpu_ratio": 1.2568867859124953,
+      "native_lifetime_cpu_ratio": 1.472193841200617,
+      "pairs": 69,
+      "physical_evaluator_ratio": 0.9848484848484849,
+      "policy_TV": 0.03125,
+      "probe_cpu_ratio": 1.886686959535498
+    },
+    "repeat_root:stm": {
+      "all_in_cpu_ratio": 1.2839604623273035,
+      "native_lifetime_cpu_ratio": 1.5055697656599434,
+      "pairs": 69,
+      "physical_evaluator_ratio": 0.9848484848484849,
+      "policy_TV": 0.03125,
+      "probe_cpu_ratio": 1.8187157775407536
+    },
+    "repeat_root:store_only": {
+      "all_in_cpu_ratio": 1.1287931481402853,
+      "native_lifetime_cpu_ratio": 1.2125107347764943,
+      "pairs": 69,
+      "physical_evaluator_ratio": 1.0,
+      "policy_TV": 0.0,
+      "probe_cpu_ratio": 1.2594972387719257
+    },
+    "trained_epoch:adaptive": {
+      "all_in_cpu_ratio": 1.1546125171826778,
+      "native_lifetime_cpu_ratio": 1.2573925122316085,
+      "pairs": 69,
+      "physical_evaluator_ratio": 1.0,
+      "policy_TV": 0.17187500558793545,
+      "probe_cpu_ratio": 1.3734607705018749
+    },
+    "trained_epoch:stm": {
+      "all_in_cpu_ratio": 1.1872780206770712,
+      "native_lifetime_cpu_ratio": 1.3223205263810152,
+      "pairs": 69,
+      "physical_evaluator_ratio": 1.0,
+      "policy_TV": 0.17187500558793545,
+      "probe_cpu_ratio": 1.4903964818705564
+    },
+    "trained_epoch:store_only": {
+      "all_in_cpu_ratio": 1.1126885673618467,
+      "native_lifetime_cpu_ratio": 1.1846115131260126,
+      "pairs": 69,
+      "physical_evaluator_ratio": 1.0,
+      "policy_TV": 0.0,
+      "probe_cpu_ratio": 1.2157351790655244
+    }
+  },
+  "cost_priority": -0.03478287351891014,
+  "cost_balanced_log2": 0.13913149407564057,
+  "provenance": {
+    "RESULTS152_sha256": "c3160329a895d18ddfb3d650ab9bab7e7ca0b785f2b481cac9388ba7ffb725c0",
+    "COST152_sha256": "8f3d5346b73636b7e18855068663232411e5f767e9b6e5f5790433aa117424bf",
+    "source_commit": "4aff64d02054de64e1f5ce9ac3112af568bfee82"
+  }
+}

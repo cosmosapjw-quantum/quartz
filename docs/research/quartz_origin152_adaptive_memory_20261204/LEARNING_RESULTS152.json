@@ -1,0 +1,248 @@
+{
+  "artifacts": {
+    "C07_GAMES_01.log": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/C07_GAMES_01.log",
+      "sha256": "865bee2bf4c946f984b3cc4d57a36b6dcaf3a679e939f086900bdfa598b6f463"
+    },
+    "C07_LEARNING_RECEIPT152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/C07_LEARNING_RECEIPT152.json",
+      "sha256": "3ca23610bdaeb34ccd2d32716182b69c6209b6d0f036de9725b9a4da64b1adf8"
+    },
+    "EXEC_GAMES_01.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/EXEC_GAMES_01.json",
+      "sha256": "3c4f739958f63eb115e20088bdfe73b913dc0f5c6a3220322a42c17186a5f8d3"
+    },
+    "FIT_MANIFEST152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/FIT_MANIFEST152.json",
+      "sha256": "ee5bd7e8731390df8657a445f4f56eb54a54fc67dc2d400c6f7e43448392355a"
+    },
+    "GAME_HOST_AFTER152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/GAME_HOST_AFTER152.json",
+      "sha256": "9a36b11263bd63091f4e7cfddffe654a2792fd8a5f368a689c0234fa526d7848"
+    },
+    "GAME_HOST_BEFORE152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/GAME_HOST_BEFORE152.json",
+      "sha256": "779347853de987b59d9d02e003ce63d0325833b2458081fd0cdfdcfc38bf67c8"
+    },
+    "LEARNING152.json": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/LEARNING152.json",
+      "sha256": "fd9a3b7a71dc8caa39e5d651726846f821cf8422240208613f25d81b74e4c0a3"
+    },
+    "SUMMARY152.md": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/SUMMARY152.md",
+      "sha256": "da71e81cd2b21d78f6296cecb4570791b55a699b0ee5965dc615982aded97ad8"
+    },
+    "game_phase_receipt": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/phase_runs/games_all_20261204T130251.json",
+      "sha256": "cacf8487cc8622f26eafd5f810aa3834b98f76f26c5655a485679f15ba1ed16f"
+    }
+  },
+  "censor_summary": {
+    "reported_final_ply_histogram": {
+      "120": 8,
+      "128": 60
+    },
+    "status_error": 0,
+    "status_void": 0,
+    "total": 68,
+    "unknown_evaluator_count_games": 0
+  },
+  "execution": {
+    "child_hwm_kib": 1467548,
+    "child_tree_cpu_s": 561.1676010000001,
+    "command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/venv/bin/python",
+      "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/learning152.py",
+      "games",
+      "--workers",
+      "2",
+      "--game-kind",
+      "all"
+    ],
+    "deadlines_unchanged": true,
+    "exit_code": 0,
+    "host_after": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/GAME_HOST_AFTER152.json",
+    "host_before": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/GAME_HOST_BEFORE152.json",
+    "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/C07_GAMES_01.log",
+    "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+    "source_commit": "4aff64d02054de64e1f5ce9ac3112af568bfee82",
+    "source_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+    "status": "completed",
+    "utc": "2026-12-04T12:57:53.669446+00:00",
+    "wall_s": 314.2966170189902,
+    "wrapper_pid": 3186246
+  },
+  "game_counts": {
+    "search": {
+      "candidate_losses": 33,
+      "candidate_wins": 34,
+      "fingerprint_scope": "lane/config/opening/full history/model pair/candidate side; singleton groups do not establish independent opening samples",
+      "fingerprint_size_histogram": {
+        "1": 92
+      },
+      "native_cpu_ns": 25173467000,
+      "native_draws": 0,
+      "null_model_alias_control_games": 0,
+      "overlap_games": 2,
+      "physical_evaluator_calls_known": 103923,
+      "raw_outcomes": {
+        "losses": 33,
+        "native_draws": 0,
+        "unresolved": 25,
+        "wins": 34
+      },
+      "repeated_full_binding_groups": 0,
+      "score_all_lower": 0.3695652173913043,
+      "score_all_upper": 0.6413043478260869,
+      "score_completed": 0.5074626865671642,
+      "status_counts": {
+        "censored": 25,
+        "completed": 67
+      },
+      "strength_eligible_games": 92,
+      "total": 92,
+      "unknown_evaluator_count_games": 0,
+      "unresolved": 25,
+      "wall_ns": 39620856985
+    },
+    "weight": {
+      "alias_control_outcomes": {
+        "censored": 26,
+        "losses": 35,
+        "native_draws": 0,
+        "wins": 35
+      },
+      "candidate_losses": 35,
+      "candidate_wins": 34,
+      "fingerprint_scope": "lane/config/opening/full history/model pair/candidate side; singleton groups do not establish independent opening samples",
+      "fingerprint_size_histogram": {
+        "1": 184
+      },
+      "native_cpu_ns": 41232495000,
+      "native_draws": 2,
+      "null_model_alias_control_games": 96,
+      "overlap_games": 0,
+      "physical_evaluator_calls_known": 197578,
+      "raw_outcomes": {
+        "losses": 70,
+        "native_draws": 2,
+        "unresolved": 43,
+        "wins": 69
+      },
+      "repeated_full_binding_groups": 0,
+      "score_all_lower": 0.3977272727272727,
+      "score_all_upper": 0.5909090909090909,
+      "score_completed": 0.49295774647887325,
+      "status_counts": {
+        "censored": 43,
+        "completed": 141
+      },
+      "strength_eligible_games": 88,
+      "total": 184,
+      "unknown_evaluator_count_games": 0,
+      "unresolved": 17,
+      "wall_ns": 66716256888
+    }
+  },
+  "game_job_cost_totals": {
+    "process_tree_cpu_ns": 542760544667,
+    "reaped_children_cpu_ns": 66406231000,
+    "semantics": "per-job totals are subsets of campaign child-tree CPU; do not add nested native totals again",
+    "worker_cpu_ns": 476354313667
+  },
+  "host": {
+    "after": {
+      "disk": {
+        "free": 82848673792,
+        "total": 982293172224,
+        "used": 849471217664
+      },
+      "free_bytes": "               total        used        free      shared  buff/cache   available\nMem:     33549762560 22122070016  1712783360   386142208 10563678208 11427692544\nSwap:    77309403136 34520612864 42788790272\n",
+      "loadavg": "7.35 42.31 55.39 4/5487 3202060\n",
+      "meminfo": "MemTotal:       32763440 kB\nMemFree:         1672888 kB\nMemAvailable:   11160104 kB\nBuffers:          201920 kB\nCached:          8651040 kB\nSwapCached:      8465000 kB\nActive:         13088476 kB\nInactive:       14700536 kB\nActive(anon):   11321808 kB\nInactive(anon):  7991304 kB\nActive(file):    1766668 kB\nInactive(file):  6709232 kB\nUnevictable:        6256 kB\nMlocked:              96 kB\nSwapTotal:      75497464 kB\nSwapFree:       41785928 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:            120844 kB\nWriteback:             0 kB\nAnonPages:      18739416 kB\nMapped:          1114712 kB\nShmem:            377092 kB\nKReclaimable:    1463132 kB\nSlab:            2085800 kB\nSReclaimable:    1463132 kB\nSUnreclaim:       622668 kB\nKernelStack:       88268 kB\nPageTables:       429580 kB\nSecPageTables:      6636 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    91879184 kB\nCommitted_AS:   140395544 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      165044 kB\nVmallocChunk:          0 kB\nPercpu:            30336 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      6144 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    274432 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:          200852 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      284488 kB\nDirectMap2M:    13254656 kB\nDirectMap1G:    19922944 kB\n",
+      "pressure": {
+        "cpu": "some avg10=0.00 avg60=0.00 avg300=0.13 total=3209425712\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "io": "some avg10=14.52 avg60=8.70 avg300=29.29 total=3135673601\nfull avg10=12.97 avg60=7.80 avg300=26.75 total=2883870770\n",
+        "memory": "some avg10=2.73 avg60=1.64 avg300=13.09 total=1252262230\nfull avg10=2.36 avg60=1.40 avg300=12.15 total=1175211505\n"
+      },
+      "utc": "2026-12-04T13:03:14.192940+00:00"
+    },
+    "before": {
+      "disk": {
+        "free": 83545251840,
+        "total": 982293172224,
+        "used": 848774639616
+      },
+      "free_bytes": "               total        used        free      shared  buff/cache   available\nMem:     33549762560 20787187712  3344691200   459190272 10340028416 12762574848\nSwap:    77309403136 35300511744 42008891392\n",
+      "loadavg": "35.16 107.31 74.45 4/5508 3186335\n",
+      "meminfo": "MemTotal:       32763440 kB\nMemFree:         3270164 kB\nMemAvailable:   12464708 kB\nBuffers:          115940 kB\nCached:          8507816 kB\nSwapCached:      7944900 kB\nActive:         19915048 kB\nInactive:        6572068 kB\nActive(anon):   13522296 kB\nInactive(anon):  4789788 kB\nActive(file):    6392752 kB\nInactive(file):  1782280 kB\nUnevictable:        6256 kB\nMlocked:              96 kB\nSwapTotal:      75497464 kB\nSwapFree:       41024284 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:           1736564 kB\nWriteback:          3252 kB\nAnonPages:      17665348 kB\nMapped:          1047612 kB\nShmem:            448428 kB\nKReclaimable:    1471328 kB\nSlab:            2094676 kB\nSReclaimable:    1471328 kB\nSUnreclaim:       623348 kB\nKernelStack:       88496 kB\nPageTables:       428028 kB\nSecPageTables:      6636 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    91879184 kB\nCommitted_AS:   140605120 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      165308 kB\nVmallocChunk:          0 kB\nPercpu:            30336 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      6144 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     59392 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:          757256 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      284488 kB\nDirectMap2M:    13254656 kB\nDirectMap1G:    19922944 kB\n",
+      "pressure": {
+        "cpu": "some avg10=0.01 avg60=0.16 avg300=0.43 total=3208539276\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "io": "some avg10=42.60 avg60=56.39 avg300=70.40 total=3100830506\nfull avg10=40.36 avg60=52.50 avg300=64.42 total=2851970227\n",
+        "memory": "some avg10=2.29 avg60=11.16 avg300=37.27 total=1248122155\nfull avg10=1.80 avg60=10.34 avg300=34.70 total=1171400032\n"
+      },
+      "utc": "2026-12-04T12:57:53.617753+00:00"
+    },
+    "interpretation": "host-global pressure; records environment interference without attributing it to this algorithm"
+  },
+  "interpretation": "descriptive finite-panel counts and completion bounds; aliases excluded from weight strength; root family/opening aggregation and independent review remain authoritative",
+  "models": {
+    "actual_epoch_fixtures": 23,
+    "actual_fits": 92,
+    "byte_identical_fitted_pairs": 24,
+    "initializations": 46,
+    "matched_teacher_pairs": 46,
+    "updates_each": 48
+  },
+  "process_teardown": {
+    "all276_results_returned": true,
+    "native_close_before_save": true,
+    "own_process_tree_empty": true,
+    "wrapper_pid": 3186246
+  },
+  "remaining": "root cost-panel integration, final context aggregation and C09/C10 reporting; no further native games needed",
+  "schema": "origin152_learning_results/v1",
+  "scope": "all23 fresh native teachers -> actual fit -> fixed native games",
+  "source_identity": {
+    "binary_sha256": "ac831173d5d698bffb33488a0c315d0ac6a076407d767643b0aca5c066b28d63",
+    "collection_runner_sha256": "c86807777e2aebe5d112083215b254930ae46cce1bbc309da0a4a0b3d7f9ad99",
+    "game_runner_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+    "game_source_commit": "4aff64d02054de64e1f5ce9ac3112af568bfee82",
+    "source_amendment": {
+      "changes": [
+        "explicit void/null classification with raw native zero retained",
+        "game binding includes actual game_runner_sha256"
+      ],
+      "new_source_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+      "old_source_sha256": "c86807777e2aebe5d112083215b254930ae46cce1bbc309da0a4a0b3d7f9ad99",
+      "panel_sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+      "phase_scope": "games outcome classification only; no panel/teacher/fit rerun",
+      "plan_sha256": "7dd7a4b54b304066b8c9280748007b1c67c8a6f91b5ae97e6884ca0a0cd1d57c",
+      "reason": "Japanese cycle-void native zero is an unscored void, not a draw",
+      "schema": "origin152_c07_learning_source_amendment/v1",
+      "status": "verified",
+      "test_command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/venv/bin/python",
+        "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/test_learning152.py"
+      ],
+      "test_exit_code": 0,
+      "test_log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/TEST_LEARNING152_C07.log",
+      "test_log_sha256": "98dec32797ea5e317889fba0c59873a591921d36153d0b764a695be0d8c0e077",
+      "test_sha256": "6a8d26c229c4042e7246b92ddb37f396c184017b962aca4f7ff3a14ff3a9ef14",
+      "test_wall_s": 2.1791427429998294,
+      "utc": "2026-12-04T12:44:47.048816+00:00"
+    },
+    "test_sha256": "6a8d26c229c4042e7246b92ddb37f396c184017b962aca4f7ff3a14ff3a9ef14"
+  },
+  "status": "completed_scoped",
+  "teacher_policy_change": {
+    "changed_pairs": 49,
+    "pairs": 1104
+  },
+  "totals": {
+    "epoch_verified": 23,
+    "fits": 92,
+    "teacher_queries": 2208
+  },
+  "utc": "2026-12-04T13:06:35.344697+00:00"
+}

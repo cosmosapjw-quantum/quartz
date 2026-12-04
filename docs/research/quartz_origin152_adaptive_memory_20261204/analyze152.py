@@ -61,7 +61,7 @@ def strength(rows,kind,policy):
  return dict(raw=finite_counts(raw),eligible_raw=finite_counts(eligible),unique=finite_counts(dedup),
   alias_null_controls=sum(x["alias_control"]for x in raw),semantic_duplicate_rows=len(eligible)-len(dedup),
   lanes=by_lane,families=by_family,family_balanced_margin_lower=lower,
-  family_balanced_margin_upper=upper,priority_score=clamp(score),components=[r["source_sha256"]for r in eligible],
+  family_balanced_margin_upper=upper,priority_score=clamp(score),components=sorted({"game:"+kind+":"+r["fingerprint"]for r in eligible}),
   missing_family_rule="No eligible contrast in a family gives unknown [-1,1], not zero performance.",
   independent_trials_claim=False)
 def analyze():
@@ -113,7 +113,7 @@ def analyze():
   complete=cost["executed"]==828 and cost["statuses"]=={"COMPLETED":828} and len(pairs)==207
   components=[]
   for p in pairs:
-   for ident in (p["baseline_cell"],p["arm_cell"]):components.append(sha(RUN/"cost152/cells"/(ident+".json")))
+   for ident in (p["baseline_cell"],p["arm_cell"]):components.append("cost-cell:"+ident)
   cost_credit=dict(family_mean_log2_ratios={k:mean(v)for k,v in family_logs.items()},
    family_balanced_mean_log2_ratio=balanced,complete=complete,
    priority_score=clamp(-balanced/4)if complete else 0.,components=sorted(set(components)),

@@ -1,0 +1,261 @@
+{
+  "schema": "origin152_external_c07_diagnostics_v1",
+  "plan_sha256": "78e39f94a009b3e5f7af3155ab015c8896caa38c2345429aba9b03e70d0e482f",
+  "summary_sha256": "b6b1688e52456d56b4f285a6f86e321c19eae29b0396d20e3fb887b182056a3a",
+  "audit_sha256": "d1306d55e7c9ff3dfc0a8926abe752c6a1c15ac92c2a3640d6da642b9c44de95",
+  "campaign_execution_sha256": "36a462ef7884f589935f6d8f09452827b16c7f95bff96b64eddbef11584d760c",
+  "failures": [
+    {
+      "id": "core_hex5_first_baseline",
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "classification": "runtime_or_implementation",
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "played_moves": 5,
+      "external_moves": 2,
+      "history": [
+        24,
+        18,
+        11,
+        16,
+        13,
+        17,
+        22
+      ],
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_baseline.gtp.jsonl.stderr",
+      "stderr_sha256": "fb80c850141108f3a3896663b6ec6ef36c58fcc90b5cb7e5d3fa41fb03cf9896",
+      "stderr_tail": "MoHex 2.0.CMake Nov 30 2026\nCopyright (C) 2007-2012 by the authors of the Benzene project.\nThis program comes with ABSOLUTELY NO WARRANTY. This is\nfree software and you are welcome to redistribute it under\ncertain conditions. Type `benzene-license' for details.\n\nSgRandom::SetSeed: 1796389234\nSgUctSearch: system memory 33549762560, using 1000000000 (5681818 nodes)\nSgRandom::SetSeed: 1\nSgRandom::SetSeed: 1796389234\n98b02 info: Prior Patterns:\n98b02 info: Global:\n98b02 info: Size            = 565 32648 \n98b02 info: TableEntries    = 65932 65910\n98b02 info: MirrorsAdded    = 0 0\n98b02 info: PrunableCount   = 30593 30629\n98b02 info: LargestGamma    = 5820.77\n98b02 info: SmallestGamma   = 6.6e-05\n98b02 info: Local:\n98b02 info: Size            = 550 5318 \n98b02 info: TableEntries    = 11602 11588\n98b02 info: MirrorsAdded    = 0 0\n98b02 info: PrunableCount   = 3659 3667\n98b02 info: LargestGamma    = 11281.8\n98b02 info: SmallestGamma   = 0.026235\n98b02 info: Playout Patterns:\n98b02 info: Global:\n98b02 info: Size            = 565 32648 \n98b02 info: TableEntries    = 70329 70329\n98b02 info: MirrorsAdded    = 4397 4419\n98b02 info: PrunableCount   = 30593 30629\n98b02 info: LargestGamma    = 5820.77\n98b02 info: SmallestGamma   = 6.6e-05\n98b02 info: Local:\n98b02 info: Size            = 550 5318 \n98b02 info: TableEntries    = 11602 11588\n98b02 info: MirrorsAdded    = 0 0\n98b02 info: PrunableCount   = 3659 3667\n98b02 info: LargestGamma    = 11281.8\n98b02 info: SmallestGamma   = 0.026235\n98b02 info: Winning SC.\n98b02 info: Winning SC.\n98b02 info: Fillin caused win! Removing...\n98b02 info: Best move cannot be determined, must search state.\n98b02 info: --- MoHexPlayer::Search() ---\n98b02 info: Color: white\n98b02 info: MaxGames: 128\n98b02 info: NumberThreads: 1\n98b02 info: MaxNodes: 11363636 (999999968 bytes)\n98b02 info: TimeForMove: 1\n"
+    },
+    {
+      "id": "core_hex5_first_adaptive",
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "classification": "runtime_or_implementation",
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "played_moves": 5,
+      "external_moves": 2,
+      "history": [
+        24,
+        18,
+        11,
+        16,
+        13,
+        17,
+        22
+      ],
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_first_adaptive.gtp.jsonl.stderr",
+      "stderr_sha256": "a5f9b65b77cdf617d8f40dec84bb3afd316d0a9f6c3deb17c6023ad9900a4a7a",
+      "stderr_tail": "MoHex 2.0.CMake Nov 30 2026\nCopyright (C) 2007-2012 by the authors of the Benzene project.\nThis program comes with ABSOLUTELY NO WARRANTY. This is\nfree software and you are welcome to redistribute it under\ncertain conditions. Type `benzene-license' for details.\n\nSgRandom::SetSeed: 1796389235\nSgUctSearch: system memory 33549762560, using 1000000000 (5681818 nodes)\nSgRandom::SetSeed: 1\nSgRandom::SetSeed: 1796389235\n00b72 info: Prior Patterns:\n00b72 info: Global:\n00b72 info: Size            = 565 32648 \n00b72 info: TableEntries    = 65932 65910\n00b72 info: MirrorsAdded    = 0 0\n00b72 info: PrunableCount   = 30593 30629\n00b72 info: LargestGamma    = 5820.77\n00b72 info: SmallestGamma   = 6.6e-05\n00b72 info: Local:\n00b72 info: Size            = 550 5318 \n00b72 info: TableEntries    = 11602 11588\n00b72 info: MirrorsAdded    = 0 0\n00b72 info: PrunableCount   = 3659 3667\n00b72 info: LargestGamma    = 11281.8\n00b72 info: SmallestGamma   = 0.026235\n00b72 info: Playout Patterns:\n00b72 info: Global:\n00b72 info: Size            = 565 32648 \n00b72 info: TableEntries    = 70329 70329\n00b72 info: MirrorsAdded    = 4397 4419\n00b72 info: PrunableCount   = 30593 30629\n00b72 info: LargestGamma    = 5820.77\n00b72 info: SmallestGamma   = 6.6e-05\n00b72 info: Local:\n00b72 info: Size            = 550 5318 \n00b72 info: TableEntries    = 11602 11588\n00b72 info: MirrorsAdded    = 0 0\n00b72 info: PrunableCount   = 3659 3667\n00b72 info: LargestGamma    = 11281.8\n00b72 info: SmallestGamma   = 0.026235\n00b72 info: Winning SC.\n00b72 info: Winning SC.\n00b72 info: Fillin caused win! Removing...\n00b72 info: Best move cannot be determined, must search state.\n00b72 info: --- MoHexPlayer::Search() ---\n00b72 info: Color: white\n00b72 info: MaxGames: 128\n00b72 info: NumberThreads: 1\n00b72 info: MaxNodes: 11363636 (999999968 bytes)\n00b72 info: TimeForMove: 1\n"
+    },
+    {
+      "id": "core_hex5_second_baseline",
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "classification": "runtime_or_implementation",
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "played_moves": 4,
+      "external_moves": 2,
+      "history": [
+        24,
+        18,
+        8,
+        11,
+        17,
+        2
+      ],
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_baseline.gtp.jsonl.stderr",
+      "stderr_sha256": "779ef3e1b4491954eda4802e23add6d557d44f933fbc7f16fa98e16cb19ed437",
+      "stderr_tail": "MoHex 2.0.CMake Nov 30 2026\nCopyright (C) 2007-2012 by the authors of the Benzene project.\nThis program comes with ABSOLUTELY NO WARRANTY. This is\nfree software and you are welcome to redistribute it under\ncertain conditions. Type `benzene-license' for details.\n\nSgRandom::SetSeed: 1796389236\nSgUctSearch: system memory 33549762560, using 1000000000 (5681818 nodes)\nSgRandom::SetSeed: 1\nSgRandom::SetSeed: 1796389236\nd4b22 info: Prior Patterns:\nd4b22 info: Global:\nd4b22 info: Size            = 565 32648 \nd4b22 info: TableEntries    = 65932 65910\nd4b22 info: MirrorsAdded    = 0 0\nd4b22 info: PrunableCount   = 30593 30629\nd4b22 info: LargestGamma    = 5820.77\nd4b22 info: SmallestGamma   = 6.6e-05\nd4b22 info: Local:\nd4b22 info: Size            = 550 5318 \nd4b22 info: TableEntries    = 11602 11588\nd4b22 info: MirrorsAdded    = 0 0\nd4b22 info: PrunableCount   = 3659 3667\nd4b22 info: LargestGamma    = 11281.8\nd4b22 info: SmallestGamma   = 0.026235\nd4b22 info: Playout Patterns:\nd4b22 info: Global:\nd4b22 info: Size            = 565 32648 \nd4b22 info: TableEntries    = 70329 70329\nd4b22 info: MirrorsAdded    = 4397 4419\nd4b22 info: PrunableCount   = 30593 30629\nd4b22 info: LargestGamma    = 5820.77\nd4b22 info: SmallestGamma   = 6.6e-05\nd4b22 info: Local:\nd4b22 info: Size            = 550 5318 \nd4b22 info: TableEntries    = 11602 11588\nd4b22 info: MirrorsAdded    = 0 0\nd4b22 info: PrunableCount   = 3659 3667\nd4b22 info: LargestGamma    = 11281.8\nd4b22 info: SmallestGamma   = 0.026235\nd4b22 info: Opponent has won; playing most blocking move.\nd4b22 info: Winning SC.\nd4b22 info: Fillin caused win! Removing...\nd4b22 info: Best move cannot be determined, must search state.\nd4b22 info: --- MoHexPlayer::Search() ---\nd4b22 info: Color: black\nd4b22 info: MaxGames: 128\nd4b22 info: NumberThreads: 1\nd4b22 info: MaxNodes: 11363636 (999999968 bytes)\nd4b22 info: TimeForMove: 1\n"
+    },
+    {
+      "id": "core_hex5_second_adaptive",
+      "error": "RuntimeError('engine EOF, returncode=-11')",
+      "classification": "runtime_or_implementation",
+      "native_exitcode": 0,
+      "external_exitcode": -11,
+      "played_moves": 4,
+      "external_moves": 2,
+      "history": [
+        24,
+        18,
+        8,
+        11,
+        17,
+        2
+      ],
+      "stderr_path": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/core_hex5_second_adaptive.gtp.jsonl.stderr",
+      "stderr_sha256": "676f7b7c5548fac81226559e95600baa9b917f0cecea393a0cf60e1c089f75cb",
+      "stderr_tail": "MoHex 2.0.CMake Nov 30 2026\nCopyright (C) 2007-2012 by the authors of the Benzene project.\nThis program comes with ABSOLUTELY NO WARRANTY. This is\nfree software and you are welcome to redistribute it under\ncertain conditions. Type `benzene-license' for details.\n\nSgRandom::SetSeed: 1796389237\nSgUctSearch: system memory 33549762560, using 1000000000 (5681818 nodes)\nSgRandom::SetSeed: 1\nSgRandom::SetSeed: 1796389237\n33562 info: Prior Patterns:\n33562 info: Global:\n33562 info: Size            = 565 32648 \n33562 info: TableEntries    = 65932 65910\n33562 info: MirrorsAdded    = 0 0\n33562 info: PrunableCount   = 30593 30629\n33562 info: LargestGamma    = 5820.77\n33562 info: SmallestGamma   = 6.6e-05\n33562 info: Local:\n33562 info: Size            = 550 5318 \n33562 info: TableEntries    = 11602 11588\n33562 info: MirrorsAdded    = 0 0\n33562 info: PrunableCount   = 3659 3667\n33562 info: LargestGamma    = 11281.8\n33562 info: SmallestGamma   = 0.026235\n33562 info: Playout Patterns:\n33562 info: Global:\n33562 info: Size            = 565 32648 \n33562 info: TableEntries    = 70329 70329\n33562 info: MirrorsAdded    = 4397 4419\n33562 info: PrunableCount   = 30593 30629\n33562 info: LargestGamma    = 5820.77\n33562 info: SmallestGamma   = 6.6e-05\n33562 info: Local:\n33562 info: Size            = 550 5318 \n33562 info: TableEntries    = 11602 11588\n33562 info: MirrorsAdded    = 0 0\n33562 info: PrunableCount   = 3659 3667\n33562 info: LargestGamma    = 11281.8\n33562 info: SmallestGamma   = 0.026235\n33562 info: Opponent has won; playing most blocking move.\n33562 info: Winning SC.\n33562 info: Fillin caused win! Removing...\n33562 info: Best move cannot be determined, must search state.\n33562 info: --- MoHexPlayer::Search() ---\n33562 info: Color: black\n33562 info: MaxGames: 128\n33562 info: NumberThreads: 1\n33562 info: MaxNodes: 11363636 (999999968 bytes)\n33562 info: TimeForMove: 1\n"
+    }
+  ],
+  "wins": [
+    {
+      "id": "core_go5_cn_first_baseline",
+      "status": "EXTERNAL_RESIGNATION",
+      "external_moves": 2,
+      "external_searches": 3
+    },
+    {
+      "id": "core_go5_cn_first_adaptive",
+      "status": "EXTERNAL_RESIGNATION",
+      "external_moves": 2,
+      "external_searches": 3
+    },
+    {
+      "id": "specialist_gomoku7_first_baseline",
+      "status": "TERMINAL_NATIVE",
+      "external_moves": 4,
+      "external_searches": 0
+    },
+    {
+      "id": "specialist_gomoku7_first_adaptive",
+      "status": "TERMINAL_NATIVE",
+      "external_moves": 4,
+      "external_searches": 0
+    }
+  ],
+  "go_score_disagreements": [
+    {
+      "id": "core_go5_cn_second_baseline",
+      "native_raw_wdl": 1.0,
+      "primary_wdl": -1,
+      "final_score": "B+17.5",
+      "board_agreement": true
+    },
+    {
+      "id": "core_go5_cn_second_adaptive",
+      "native_raw_wdl": 1.0,
+      "primary_wdl": -1,
+      "final_score": "B+17.5",
+      "board_agreement": true
+    },
+    {
+      "id": "core_go9_cn_second_baseline",
+      "native_raw_wdl": 1.0,
+      "primary_wdl": -1,
+      "final_score": "B+73.5",
+      "board_agreement": true
+    },
+    {
+      "id": "core_go9_cn_second_adaptive",
+      "native_raw_wdl": 1.0,
+      "primary_wdl": -1,
+      "final_score": "B+73.5",
+      "board_agreement": true
+    },
+    {
+      "id": "core_go9_jp_second_baseline",
+      "native_raw_wdl": 1.0,
+      "primary_wdl": -1,
+      "final_score": "B+70.5",
+      "board_agreement": true
+    },
+    {
+      "id": "core_go9_jp_second_adaptive",
+      "native_raw_wdl": 1.0,
+      "primary_wdl": -1,
+      "final_score": "B+65.5",
+      "board_agreement": true
+    }
+  ],
+  "cost_by_arm": {
+    "baseline": {
+      "games": 38,
+      "wall_seconds_sum": 76.83239306110772,
+      "runner_cpu_seconds": 2.620526305,
+      "reaped_child_cpu_seconds": 65.032024,
+      "native_operation_cpu_seconds": 3.345605268,
+      "native_operation_wall_seconds": 3.547808274,
+      "known_native_evaluator_calls": 13235,
+      "unknown_native_count_games": 0,
+      "unreported_answered_search_calls": 0,
+      "native_peak_rss_kib_max": 29800,
+      "external_peak_rss_kib_max": 784200
+    },
+    "adaptive": {
+      "games": 38,
+      "wall_seconds_sum": 68.0011829280702,
+      "runner_cpu_seconds": 2.604061077,
+      "reaped_child_cpu_seconds": 64.68431899999999,
+      "native_operation_cpu_seconds": 4.182637757,
+      "native_operation_wall_seconds": 4.196848494,
+      "known_native_evaluator_calls": 13124,
+      "unknown_native_count_games": 0,
+      "unreported_answered_search_calls": 0,
+      "native_peak_rss_kib_max": 30584,
+      "external_peak_rss_kib_max": 784228
+    }
+  },
+  "campaign": {
+    "schema": "origin152_external_campaign_execution_v1",
+    "source_commit": "4aff64d02054de64e1f5ce9ac3112af568bfee82",
+    "source_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+    "plan_sha256": "78e39f94a009b3e5f7af3155ab015c8896caa38c2345429aba9b03e70d0e482f",
+    "bindings_sha256": "5a8f90be04fc8cc04eea4476306b7b7d557ef52c899658af3924b2b1c1e521ea",
+    "before": {
+      "utc": "2026-12-04T12:57:55.052892+00:00",
+      "loadavg": "33.95 105.86 74.15 3/5503 3186413",
+      "pressure": {
+        "io": "some avg10=42.60 avg60=56.39 avg300=70.40 total=3101546276\nfull avg10=40.36 avg60=52.50 avg300=64.42 total=2852647752\n",
+        "cpu": "some avg10=0.01 avg60=0.16 avg300=0.43 total=3208540454\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory": "some avg10=2.29 avg60=11.16 avg300=37.27 total=1248249824\nfull avg10=1.80 avg60=10.34 avg300=34.70 total=1171523923\n"
+      },
+      "memory": {
+        "MemTotal": "32763440 kB",
+        "MemAvailable": "12426580 kB",
+        "SwapFree": "41027456 kB"
+      }
+    },
+    "executions": [
+      {
+        "operation": "matches",
+        "argv": [
+          "./venv/bin/python",
+          "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+          "--run",
+          "--workers",
+          "1"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 174.01769698801218,
+        "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_MATCHES.log",
+        "log_sha256": "df80874f0544b874391f3fdc02e1aaa1de05f7408beb79d2ffb56c117db34bd3"
+      },
+      {
+        "operation": "audit",
+        "argv": [
+          "./venv/bin/python",
+          "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_20261204/docs/research/quartz_origin152_adaptive_memory_20261204/external152.py",
+          "--audit"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 2.848767190997023,
+        "log": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/external152/C07_AUDIT.log",
+        "log_sha256": "ecb2819c6e3d298efab9c0696f8ff19c16275d49366593edf40743e553afba64"
+      }
+    ],
+    "prior_completed_games": 0,
+    "after": {
+      "utc": "2026-12-04T13:00:52.088125+00:00",
+      "loadavg": "9.84 63.75 63.37 5/5502 3194912",
+      "pressure": {
+        "io": "some avg10=2.27 avg60=9.26 avg300=43.97 total=3127685332\nfull avg10=2.06 avg60=8.55 avg300=40.24 total=2876723216\n",
+        "cpu": "some avg10=0.00 avg60=0.01 avg300=0.23 total=3209085331\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory": "some avg10=0.27 avg60=0.91 avg300=20.67 total=1250714891\nfull avg10=0.15 avg60=0.82 avg300=19.24 total=1173828894\n"
+      },
+      "memory": {
+        "MemTotal": "32763440 kB",
+        "MemAvailable": "10306956 kB",
+        "SwapFree": "41711712 kB"
+      }
+    },
+    "wall_seconds": 176.86747106100665,
+    "reaped_child_cpu_seconds": 150.988918,
+    "child_peak_rss_kib": 783300,
+    "cost_scope": "campaign and final receipt audit; process children costs only, not host workload; per-game operation receipts separately retained"
+  },
+  "void_games": 0,
+  "wall_censored_games": 0,
+  "unknown_native_count_games": 0,
+  "interpretation": "All76 immutable attempts;20 unscored are16 predeclared ply caps and4 MoHex process failures. WDL descriptive only, priority_score0. Costs reflect heterogeneous actual game histories and shared-host conditions, not equal-work causal comparison."
+}
