@@ -1,0 +1,2197 @@
+{
+  "base": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+  "claim_status": {
+    "code_implementation": "NOT_STARTED",
+    "conditional_gradient_covariance": "DERIVED_WITH_FIXED_FUNCTION_SAMPLING_ASSUMPTIONS",
+    "hash_rotation": "FULL_PLANE_COUNTEREXAMPLE_NUMERICALLY_CHECKED_NOT_NATIVE_STATE_NO_GO",
+    "playing_strength": "UNRESOLVED_NOT_RUN",
+    "projected_norm_cap": "DERIVED_AND_NUMERICALLY_CHECKED_ON_ACTUAL_GRADIENTS",
+    "signed_correction": "DERIVED_AND_NUMERICALLY_CHECKED_ON_ACTUAL_ARCHIVED_AUX",
+    "teacher_mixture": "DERIVED_CONDITIONAL_ON_VALID_CERTIFICATES",
+    "training_benefit": "CONJECTURAL_NOT_RUN",
+    "weighted_aggregation": "DERIVED_AND_NUMERICALLY_CHECKED"
+  },
+  "environment": {
+    "cpu_count": 24,
+    "cuda_available": false,
+    "cuda_version": null,
+    "disk_free": 107057012736,
+    "local_venv": false,
+    "python": "/home/cosmosapjw/quantum/research/quartz_p2_env_20261201/bin/python",
+    "torch": "2.11.0+cpu",
+    "version": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]"
+  },
+  "implementation_boundary": {
+    "allowed_future_paths": [
+      "scripts/p2/exit_train.py",
+      "focused dataset/group helper and tests",
+      "native/NN7 learning/run glue"
+    ],
+    "not_owned": [
+      "Rust",
+      "search/controller",
+      "game rules",
+      "mathharness"
+    ],
+    "old_sources_weights_immutable": true,
+    "status": "WAIT_FOR_PARENT_R10"
+  },
+  "lanes": {
+    "chess": {
+      "actions": 4672,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "identity full typed history",
+      "mlp_parameters": 162433,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 7,
+          "policy_changed": 7,
+          "value_changed": 7,
+          "value_hist": {
+            "1": 7
+          }
+        },
+        "calibration": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 55,
+          "unique_encoded_mask_inputs": 55
+        },
+        "test": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 7,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "chess960": {
+      "actions": 4672,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "identity full typed history",
+      "mlp_parameters": 162433,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 9,
+          "policy_changed": 9,
+          "value_changed": 9,
+          "value_hist": {
+            "1": 9
+          }
+        },
+        "calibration": {
+          "aux_pairs": 8,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 57,
+          "unique_encoded_mask_inputs": 57
+        },
+        "test": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 9,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go13_cn": {
+      "actions": 170,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 13867,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 15,
+          "policy_changed": 15,
+          "value_changed": 15,
+          "value_hist": {
+            "1": 15
+          }
+        },
+        "calibration": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 63,
+          "unique_encoded_mask_inputs": 63
+        },
+        "test": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go13_jp": {
+      "actions": 170,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 13867,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 15,
+          "policy_changed": 15,
+          "value_changed": 15,
+          "value_hist": {
+            "1": 15
+          }
+        },
+        "calibration": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 63,
+          "unique_encoded_mask_inputs": 63
+        },
+        "test": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go13_kr": {
+      "actions": 170,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 13867,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 15,
+          "policy_changed": 15,
+          "value_changed": 15,
+          "value_hist": {
+            "1": 15
+          }
+        },
+        "calibration": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 63,
+          "unique_encoded_mask_inputs": 63
+        },
+        "test": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go19_cn": {
+      "actions": 362,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 20203,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 0,
+          "policy_changed": 0,
+          "value_changed": 0,
+          "value_hist": {}
+        },
+        "calibration": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 48,
+          "unique_encoded_mask_inputs": 48
+        },
+        "test": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go19_jp": {
+      "actions": 362,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 20203,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 0,
+          "policy_changed": 0,
+          "value_changed": 0,
+          "value_hist": {}
+        },
+        "calibration": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 48,
+          "unique_encoded_mask_inputs": 48
+        },
+        "test": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go19_kr": {
+      "actions": 362,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 20203,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 0,
+          "policy_changed": 0,
+          "value_changed": 0,
+          "value_hist": {}
+        },
+        "calibration": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 48,
+          "unique_encoded_mask_inputs": 48
+        },
+        "test": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go5_cn": {
+      "actions": 26,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 9115,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 47,
+          "policy_changed": 47,
+          "value_changed": 47,
+          "value_hist": {
+            "1": 47
+          }
+        },
+        "calibration": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 95,
+          "unique_encoded_mask_inputs": 95
+        },
+        "test": {
+          "aux_pairs": 16,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 47,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go9_cn": {
+      "actions": 82,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 10963,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 15,
+          "policy_changed": 15,
+          "value_changed": 15,
+          "value_hist": {
+            "1": 15
+          }
+        },
+        "calibration": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 63,
+          "unique_encoded_mask_inputs": 63
+        },
+        "test": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 16,
+            "1": 32
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go9_jp": {
+      "actions": 82,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 10963,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 15,
+          "policy_changed": 15,
+          "value_changed": 15,
+          "value_hist": {
+            "1": 15
+          }
+        },
+        "calibration": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 63,
+          "unique_encoded_mask_inputs": 63
+        },
+        "test": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 16,
+            "1": 32
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "go9_kr": {
+      "actions": 82,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 10963,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 15,
+          "policy_changed": 15,
+          "value_changed": 15,
+          "value_hist": {
+            "1": 15
+          }
+        },
+        "calibration": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 63,
+          "unique_encoded_mask_inputs": 63
+        },
+        "test": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "-1": 5,
+            "1": 11
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 16,
+            "1": 32
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gomoku15_caro": {
+      "actions": 225,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 15682,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 2,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 12,
+          "policy_changed": 12,
+          "value_changed": 12,
+          "value_hist": {
+            "1": 12
+          }
+        },
+        "calibration": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 60,
+          "unique_encoded_mask_inputs": 60
+        },
+        "test": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 12,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 4,
+            "1": 44
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gomoku15_free": {
+      "actions": 225,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 15682,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 12,
+          "policy_changed": 12,
+          "value_changed": 12,
+          "value_hist": {
+            "1": 12
+          }
+        },
+        "calibration": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 60,
+          "unique_encoded_mask_inputs": 60
+        },
+        "test": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 12,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 4,
+            "1": 44
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gomoku15_omok": {
+      "actions": 225,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 15682,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 7,
+          "policy_changed": 7,
+          "value_changed": 7,
+          "value_hist": {
+            "1": 7
+          }
+        },
+        "calibration": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 55,
+          "unique_encoded_mask_inputs": 55
+        },
+        "test": {
+          "aux_pairs": 5,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 7,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 4,
+            "1": 44
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gomoku15_renju": {
+      "actions": 225,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 15682,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 7,
+          "policy_changed": 7,
+          "value_changed": 7,
+          "value_hist": {
+            "1": 7
+          }
+        },
+        "calibration": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 55,
+          "unique_encoded_mask_inputs": 55
+        },
+        "test": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 7,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 8,
+            "1": 40
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gomoku15_std": {
+      "actions": 225,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 15682,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 12,
+          "policy_changed": 12,
+          "value_changed": 12,
+          "value_hist": {
+            "1": 12
+          }
+        },
+        "calibration": {
+          "aux_pairs": 0,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 60,
+          "unique_encoded_mask_inputs": 60
+        },
+        "test": {
+          "aux_pairs": 1,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 12,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 4,
+            "1": 44
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gomoku7": {
+      "actions": 49,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 9874,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 19,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 50,
+          "policy_changed": 50,
+          "value_changed": 47,
+          "value_hist": {
+            "1": 50
+          }
+        },
+        "calibration": {
+          "aux_pairs": 13,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 98,
+          "unique_encoded_mask_inputs": 98
+        },
+        "test": {
+          "aux_pairs": 24,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 50,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 3,
+            "1": 45
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gomoku9": {
+      "actions": 81,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 10930,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 6,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 19,
+          "policy_changed": 19,
+          "value_changed": 19,
+          "value_hist": {
+            "1": 19
+          }
+        },
+        "calibration": {
+          "aux_pairs": 7,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 67,
+          "unique_encoded_mask_inputs": 67
+        },
+        "test": {
+          "aux_pairs": 15,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 19,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 1,
+            "1": 47
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "gravity_connect4": {
+      "actions": 7,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "horizontal reflection full history",
+      "mlp_parameters": 8488,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 20,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 64,
+          "policy_changed": 63,
+          "value_changed": 55,
+          "value_hist": {
+            "-1": 1,
+            "1": 63
+          }
+        },
+        "calibration": {
+          "aux_pairs": 24,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 112,
+          "unique_encoded_mask_inputs": 112
+        },
+        "test": {
+          "aux_pairs": 28,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 64,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "1": 48
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "hex5": {
+      "actions": 25,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "identity full typed history",
+      "mlp_parameters": 9082,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 12,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 28,
+          "policy_changed": 25,
+          "value_changed": 17,
+          "value_hist": {
+            "-1": 3,
+            "1": 25
+          }
+        },
+        "calibration": {
+          "aux_pairs": 19,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 76,
+          "unique_encoded_mask_inputs": 76
+        },
+        "test": {
+          "aux_pairs": 4,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 28,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 1,
+            "1": 47
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "rapfi15": {
+      "actions": 225,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 0,
+        "test": 0
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 15682,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 7,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "aux_train": {
+          "exact_count": 47,
+          "policy_changed": 47,
+          "value_changed": 47,
+          "value_hist": {
+            "1": 47
+          }
+        },
+        "calibration": {
+          "aux_pairs": 10,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 0,
+          "records": 95,
+          "unique_encoded_mask_inputs": 95
+        },
+        "test": {
+          "aux_pairs": 17,
+          "max_orbit_multiplicity": 1,
+          "n": 16,
+          "orbit_history_groups": 16,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "train": {
+          "aux_pairs": 47,
+          "max_orbit_multiplicity": 1,
+          "n": 48,
+          "orbit_history_groups": 48,
+          "player_counts": {
+            "-1": 2,
+            "1": 46
+          },
+          "unique_history": 48,
+          "unique_x": 48
+        }
+      }
+    },
+    "tictactoe": {
+      "actions": 9,
+      "cross_split_orbit_collisions": {
+        "acceptance": 0,
+        "calibration": 2,
+        "test": 3
+      },
+      "group_action": "D4 full history",
+      "mlp_parameters": 8554,
+      "stats": {
+        "acceptance": {
+          "aux_pairs": 32,
+          "max_orbit_multiplicity": 4,
+          "n": 16,
+          "orbit_history_groups": 13,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 15,
+          "unique_x": 15
+        },
+        "aux_train": {
+          "exact_count": 64,
+          "policy_changed": 59,
+          "value_changed": 35,
+          "value_hist": {
+            "-1": 5,
+            "1": 59
+          }
+        },
+        "calibration": {
+          "aux_pairs": 36,
+          "max_orbit_multiplicity": 2,
+          "n": 16,
+          "orbit_history_groups": 14,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 16,
+          "unique_x": 16
+        },
+        "root_plus_exact_aux": {
+          "distinct_typed_histories_same_input": 0,
+          "duplicate_groups": 1,
+          "records": 112,
+          "unique_encoded_mask_inputs": 111
+        },
+        "test": {
+          "aux_pairs": 26,
+          "max_orbit_multiplicity": 3,
+          "n": 16,
+          "orbit_history_groups": 14,
+          "player_counts": {
+            "1": 16
+          },
+          "unique_history": 15,
+          "unique_x": 15
+        },
+        "train": {
+          "aux_pairs": 64,
+          "max_orbit_multiplicity": 3,
+          "n": 48,
+          "orbit_history_groups": 44,
+          "player_counts": {
+            "-1": 1,
+            "1": 47
+          },
+          "unique_history": 47,
+          "unique_x": 47
+        }
+      }
+    }
+  },
+  "markdown_sha256": "1dec08ffb9e6af5003fc12cb1c7b3a33153230d135eac6609328298b64ddbd27",
+  "native_experiment": {
+    "actual_fits": 138,
+    "arms": [
+      "B",
+      "S5",
+      "LC151"
+    ],
+    "common_root_data_weights_masks": true,
+    "lanes": 23,
+    "lr": 0.08,
+    "mutation": {
+      "aux": "same saved exact-selected state paired empirical/certified policy and value targets",
+      "correction_gradient": "-sum((q_exact-q_emp)*grad(logp))+2*(z_emp-z_exact)*grad(v)",
+      "correction_trial_scales": [
+        1,
+        0.5,
+        0.25,
+        0
+      ],
+      "correction_weight": "existing auxiliary/root weight mass ratio, <=0.5",
+      "fallback": "root baseline, zero if no acceptable root step",
+      "no_aux_fallback_lanes": [
+        "go19_cn",
+        "go19_jp",
+        "go19_kr"
+      ],
+      "norm_cap_kappa": 1,
+      "projection": "reuse historical gradient149.G conflict projection",
+      "root_trial_scales": [
+        1,
+        0.5,
+        0.25,
+        0
+      ],
+      "signed_loss": "CE(q_exact,p)-CE(q_emp,p)+(v-z_exact)^2-(v-z_emp)^2"
+    },
+    "optimizer": "plain full-batch SGD",
+    "optimizer_seeds": 2,
+    "postplay": {
+      "comparisons": [
+        "S5_vs_B",
+        "LC151_vs_B"
+      ],
+      "fresh_seed_runtime": "parent/engine-owner implementation requirement; old compiled panels are sensitivity only",
+      "games": 368,
+      "opening_pairs": 2,
+      "search_cap": 16,
+      "search_same_both_sides": true,
+      "swapped_colors": true
+    },
+    "same_initialization": true,
+    "selection": "fixed last step, no post-play model selection",
+    "status": "PROPOSED_FOR_R10_FREEZE",
+    "update_slots": 48
+  },
+  "nn7_experiment": {
+    "BN_semantics": "No gradient-equivalence claim for changed batch composition; training benefit measured",
+    "actual_fits": 6,
+    "arms": [
+      "A1_teacher_corrected",
+      "C3LI_teacher_corrected",
+      "C3LI_teacher_balanced"
+    ],
+    "batch": 64,
+    "learning_postplay_games": 64,
+    "lr": 0.001,
+    "optimizer": "AdamW",
+    "optimizer_seeds": 2,
+    "postplay_opening_families": 8,
+    "same_initialization": true,
+    "search_transfer_postplay_games": 96,
+    "split_before_augmentation": true,
+    "status": "PROPOSED_FOR_R10_FREEZE",
+    "teacher_cap": 32,
+    "teacher_evaluator": "same frozen NN7_X1",
+    "teacher_games_per_opening": 1,
+    "train_opening_families": 32,
+    "update_slots": 48,
+    "validation_cross_orbit_exclusion": true,
+    "validation_opening_families": 8
+  },
+  "numeric_checks": {
+    "hash_rotation_counterexample": {
+      "hash_equal": [
+        175,
+        -1
+      ],
+      "i": 0,
+      "j": 71,
+      "rotated_hash_i": [
+        0,
+        -1
+      ],
+      "rotated_hash_j": [
+        60,
+        -1
+      ],
+      "rotated_i": 6,
+      "rotated_j": 59,
+      "scope": "Nonnegative one-hot plane arrays; does not establish a no-go on every legal game-state subset"
+    },
+    "same_state_signed_correction": {
+      "correction_guarded_norm": 2.2907152156485946,
+      "correction_raw_norm": 7.910908786173381,
+      "data_file": "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku7.jsonl",
+      "direction_norm": 2.561097469641672,
+      "empirical_value": 0.0,
+      "exact_value": 1,
+      "family": 1501003,
+      "loss_difference": 6.661338147750939e-16,
+      "max_gradient_difference": 0.0,
+      "policy_l1_difference": 1.9500000141561031,
+      "root_dot_direction": 5.247376199203986,
+      "root_dot_guard": -5.551115123125783e-17,
+      "root_gradient_norm": 2.2907152156485955,
+      "root_norm_squared": 5.247376199203982,
+      "scope": "One actual archived aux state; float64 pointwise native architecture; no optimizer update or training run",
+      "suffix": [
+        "0"
+      ],
+      "theoretical_direction_norm_bound": 3.4360728234728932
+    },
+    "weighted_duplicate_mean": {
+      "aggregated_loss": 0.6419415694010325,
+      "constant_target_variance": 0.888888888888889,
+      "loss_difference_minus_constant": 0.0,
+      "max_gradient_difference": 9.71445146547012e-17,
+      "original_loss": 1.5308304582899215,
+      "precision": "float64"
+    }
+  },
+  "raw_sources": {
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_chess.jsonl": {
+      "bytes": 795407,
+      "sha256": "9f409ebaab57ed01d9959c2b244d26e3ea50d2f0b2cff2e4fe253d729f04083c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_chess960.jsonl": {
+      "bytes": 839793,
+      "sha256": "8aa1c86eb6d8a3f4673552c68af76354bab0a0bc840cdd4e6aab665c731e4086"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go13_cn.jsonl": {
+      "bytes": 1905371,
+      "sha256": "35c18b6fe3258bf44de01c52ed11892ace46d7123f553c98ffe272be7c7fb544"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go13_jp.jsonl": {
+      "bytes": 1871734,
+      "sha256": "26ea6cfe52837fa7dbe0860812609c9ae7d404e9cf7ce43313e2dace5698afe6"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go13_kr.jsonl": {
+      "bytes": 1871824,
+      "sha256": "21bdcaf221cbfc07a964e144ecf73df80b6bb1c51042f72e2f8354a6b5358208"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go19_cn.jsonl": {
+      "bytes": 3410037,
+      "sha256": "887b053f766f2d37a2ebee9e237e2941f9913d35f529a30e370a8d667be7e662"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go19_jp.jsonl": {
+      "bytes": 3409893,
+      "sha256": "035b196c0ab6aadac3addc824ca7c52f06e1157fe1f695f49c0ee964f7454408"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go19_kr.jsonl": {
+      "bytes": 3409999,
+      "sha256": "2d9822aa8d050982b31c44902f33b1868b9f04a6001806e297d6ef44081de927"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go5_cn.jsonl": {
+      "bytes": 630734,
+      "sha256": "041e334c54ec305b681262bf7ede9d5c8225d490c820236567f7dc3360bd835f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go9_cn.jsonl": {
+      "bytes": 1032275,
+      "sha256": "4aae0fcc2447d242938f27a42c0086dadfe3e9c493bb772a0ac6b2176143a0ca"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go9_jp.jsonl": {
+      "bytes": 1032286,
+      "sha256": "363bb2a953a25c1c639b66ee88daeb19e9935bf7f4761cdc52cee3c37a965d8f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_go9_kr.jsonl": {
+      "bytes": 1032269,
+      "sha256": "f2ae22f2037e818f6179d7e815b8d028a2feb14b5286d4355b90dd1ada873363"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gomoku15_caro.jsonl": {
+      "bytes": 2642631,
+      "sha256": "53fbd31750ac80c03e643fc05389c6a54ca7842bae451654292176af9ee0aecb"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gomoku15_free.jsonl": {
+      "bytes": 2579581,
+      "sha256": "97138eaa77d67abef692ce6763c39e669a0c2121260c36dbe44c22dfbbe40da4"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gomoku15_omok.jsonl": {
+      "bytes": 2524622,
+      "sha256": "de828d60ca4ddc7746d88569afba98fc696b427d1038a630f560230798604bf7"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gomoku15_renju.jsonl": {
+      "bytes": 2162953,
+      "sha256": "f4465dac9fa18ca524fbc2b7354a8fd36913040f58d8843b7aebc5791bf28c61"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gomoku15_std.jsonl": {
+      "bytes": 2579687,
+      "sha256": "51f6f0f8210f384249210edecf888ba5ca0a36c91bbc358d74ba8e5f03a6246f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gomoku7.jsonl": {
+      "bytes": 888463,
+      "sha256": "0fbb0059787d3f225e069695eda1f82c9aa6d43ef355903c10de5fed21047a8c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gomoku9.jsonl": {
+      "bytes": 1074941,
+      "sha256": "4f3ededc4c28afbab8a231701d22c9707629471b986c02ac34fe70e28febcd88"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_gravity_connect4.jsonl": {
+      "bytes": 403161,
+      "sha256": "c6e20958ec1fadd3fe0dd657aad8aaac4ee887e4d8eececeb53b537649607588"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_hex5.jsonl": {
+      "bytes": 470693,
+      "sha256": "ca0fe0552bad159678f6ea1ddf89814c63bc1c9c99f6c47fa619a37c1257dd27"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_rapfi15.jsonl": {
+      "bytes": 3073936,
+      "sha256": "75f3c60a30dc6efafba1acf1ec199f73508570a1755fa4db305083ff16bf18bd"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/acceptance_tictactoe.jsonl": {
+      "bytes": 510324,
+      "sha256": "77393b072dd92993b26e1de6abc27c46690545a0e04bb5a0f8fe76fd1c499a5a"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_chess.jsonl": {
+      "bytes": 812306,
+      "sha256": "adb28c50436435b52c98c4b3362b7e154851935b5ae8139fc30a4a3f142027e0"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_chess960.jsonl": {
+      "bytes": 915310,
+      "sha256": "5f1f6dfef1f0901945602f9890f44803b2a5a48209dd9380678c6c0a37e008b7"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go13_cn.jsonl": {
+      "bytes": 1870245,
+      "sha256": "2cce1872e4de547c80dcbb2f4c6a52d7f762fe48a37c4f43200f0878f25a0ae2"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go13_jp.jsonl": {
+      "bytes": 1870232,
+      "sha256": "e94d685292934128780d9e42221b1b61242d33f1398dded137bf385c7fe9d1a8"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go13_kr.jsonl": {
+      "bytes": 1870248,
+      "sha256": "2184399b716accbcb4c5bd93b440895d02ee17f6359b1dd50929567247037422"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go19_cn.jsonl": {
+      "bytes": 3419522,
+      "sha256": "3b2d4cbf08b6567df2f8007b1dc7a6c901893804fe2d70310de49d69cccab782"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go19_jp.jsonl": {
+      "bytes": 3419555,
+      "sha256": "e0f1b91738f111174d0574b44215b32f5bab233801f68bd1880a95be5b3acbef"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go19_kr.jsonl": {
+      "bytes": 3419587,
+      "sha256": "d71c24fa130a9aca74cc3dbe4d7664800b7710ced258e22dce9565adec709801"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go5_cn.jsonl": {
+      "bytes": 627018,
+      "sha256": "7c8f8b18deb11c00f779070b56c9b6ab7d4b546c323c50625d58cf7bce560d18"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go9_cn.jsonl": {
+      "bytes": 1072233,
+      "sha256": "224e92c17967ddd1e43a7911661c11a7174d5e0886afc43b4d06fde0ee65fb94"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go9_jp.jsonl": {
+      "bytes": 1072161,
+      "sha256": "3350b2547cf563e92d0d6b39f912155b55fdb0902090c6a15027e4ec818ee282"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_go9_kr.jsonl": {
+      "bytes": 1072076,
+      "sha256": "563fefb225f0f555ee9c5248c35c57a393bdd19d3d44386fb74dd4d541bebc63"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gomoku15_caro.jsonl": {
+      "bytes": 2619706,
+      "sha256": "5d6fc74264a0228f2c4c07f529d0d67748334ec8b47e2bcbe07adc8c4a84894e"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gomoku15_free.jsonl": {
+      "bytes": 2619771,
+      "sha256": "4e33d46b32d5dc2df398c73d4f3b9dd55059a4bdde3f6c415e12b6bbba208cdf"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gomoku15_omok.jsonl": {
+      "bytes": 2682327,
+      "sha256": "83025f09a645157c44c14c4479a8f73fd6d74790f49f51a9aeeac5b0b756f38b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gomoku15_renju.jsonl": {
+      "bytes": 2615932,
+      "sha256": "05a64e69358d6ae1e5321beac2ebdc6c79dd002846b7e71f014d09e5c8a4d3d2"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gomoku15_std.jsonl": {
+      "bytes": 2619700,
+      "sha256": "2f7f5de2b0e10f1f4329c549b36e93a9abdf261186298ff3b32f9bddece055f2"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gomoku7.jsonl": {
+      "bytes": 779284,
+      "sha256": "4fe0d58b4ce98e4b0f2991f53ef00917a8c64c7408f62045cecadc2de7a26ce3"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gomoku9.jsonl": {
+      "bytes": 1069085,
+      "sha256": "2039507d9f145be3b864bf1d072276c808553deaa313d41bd41243dfe1a20f9e"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_gravity_connect4.jsonl": {
+      "bytes": 441402,
+      "sha256": "422f42f532eeb497a90c0cd853b7907a01813b828dd527fc06ba89a94bda0cb4"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_hex5.jsonl": {
+      "bytes": 540921,
+      "sha256": "35b7a3cfef8ad79c6b1f2956ad3fd8c2c84e94b1128195a46e14f0938d43f78f"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_rapfi15.jsonl": {
+      "bytes": 3457866,
+      "sha256": "66ebfe6f7167ee6292079d6c11a98b64dfe8fbad00d624f209c4fd52f4a5be00"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/calibration_tictactoe.jsonl": {
+      "bytes": 566706,
+      "sha256": "25c802802a667fc3cb52c218f26658c53be9a65165e7dfed106a3a587f192458"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_chess.jsonl": {
+      "bytes": 1220005,
+      "sha256": "df66864ef008b0763a9ea14b84f0e68dcca98a54d52ff009a02d7fdf74023312"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_chess960.jsonl": {
+      "bytes": 1217504,
+      "sha256": "2b856b23cfb88aa6f7b90b494d191709eaa51b7b83b9d1ff5f2119b09bc80f35"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go13_cn.jsonl": {
+      "bytes": 3572281,
+      "sha256": "6506aa2fe08dbbf1dd638e7f2a208f223d9268d25c9c65aa402205b5482f37d4"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go13_jp.jsonl": {
+      "bytes": 3572345,
+      "sha256": "515e00886e9158edc9b53ff5681e0b5d4d7b3203ca68efa55829bc66beb19763"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go13_kr.jsonl": {
+      "bytes": 3572310,
+      "sha256": "74d0eac78c261fffcde38824b5e376dfc0882e06d326889570e9dfe6889b74b9"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go19_cn.jsonl": {
+      "bytes": 6021483,
+      "sha256": "a511bc162358c49252b16c15fd59f1fc6ea2247e3945555ac525e2b2cad6bd8a"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go19_jp.jsonl": {
+      "bytes": 6021219,
+      "sha256": "bf60f1f2a6fa3f607859002486afbebf37415d2b5d211642cf20af6dd72e33c7"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go19_kr.jsonl": {
+      "bytes": 6021638,
+      "sha256": "115621bf070b15906e73b6d5a77392d419392b2081d5a0e0d29506d9ebd14a41"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go5_cn.jsonl": {
+      "bytes": 1363070,
+      "sha256": "361f54dd89718ec9266d7557aa2e2bb827fbe94bccd61c35a29e4b365590126d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go9_cn.jsonl": {
+      "bytes": 2061140,
+      "sha256": "94cb7bab81ef84dff3c94b82e7a96e010405deb8c951b8f97e89f2ebc67805fd"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go9_jp.jsonl": {
+      "bytes": 2061067,
+      "sha256": "94b95d8e281fbb652c3d9ebc0ada2d1e5ecc879269aedb345515dfdfbd02d16c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_go9_kr.jsonl": {
+      "bytes": 2060804,
+      "sha256": "d091c35e244fb11685bd16b65aa6bcf5fb5a42074a6a322929d48cbbb214c74d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gomoku15_caro.jsonl": {
+      "bytes": 4604960,
+      "sha256": "b29ea763a69051293b56acca4e2149f387448d8b074aa5a082f30660399ec308"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gomoku15_free.jsonl": {
+      "bytes": 4454264,
+      "sha256": "827ae11c3e8c8b6f0dc7b3e517a9500ee22e903bed40a90539c2da2869a0e56e"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gomoku15_omok.jsonl": {
+      "bytes": 5635391,
+      "sha256": "dd3c2a8e98c5033d0d2b9f6fdb8d445bb6f2ec9a91c0ff0ab3db3102e358ac71"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gomoku15_renju.jsonl": {
+      "bytes": 4784621,
+      "sha256": "1685f0e9bde06233c139d262e8a73b9aaa3c33378dfbd567634dd2b42d16b163"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gomoku15_std.jsonl": {
+      "bytes": 4419064,
+      "sha256": "c2745bbcf2771a813fdf5594666c53ff88e7f7212061c61fc60624c6c0f7796c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gomoku7.jsonl": {
+      "bytes": 2242492,
+      "sha256": "7e04cbb1720cd982df46f66437d7bdc627980d6931efcc12ec8f3b5063f6fa68"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gomoku9.jsonl": {
+      "bytes": 3272339,
+      "sha256": "f925c451ea7c0251e51de8fc6a882e35c3b1ef3b7d6b08530b68c70036f0242b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_gravity_connect4.jsonl": {
+      "bytes": 1081721,
+      "sha256": "d32dcb5b0319450157a94cb399f7836b75b4498223a98f53770c23d38681c62c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_hex5.jsonl": {
+      "bytes": 769505,
+      "sha256": "99cc5eb811fe052c6d01c68d9a58a31455e5a04b1d3aab0a6e8c71c65d3c65fc"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_rapfi15.jsonl": {
+      "bytes": 8077221,
+      "sha256": "405741fdc0eabb5326bdbde16e0fcbd12bac5a45623c26d2a92b2c6281391516"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/test_tictactoe.jsonl": {
+      "bytes": 1029178,
+      "sha256": "11a5f826f1d1f45d108cdf7c4a42081bae6287a49bdba3e239db24c9bbe755cb"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_chess.jsonl": {
+      "bytes": 2063629,
+      "sha256": "15d12ebea310aac285f567a26312caec347b3d75fdd7b78875f5f00855ac46ba"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_chess960.jsonl": {
+      "bytes": 2134708,
+      "sha256": "3f71c5879a1cef1615590465b3aaf4d778cd942354327a82fda6160ce3a15320"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go13_cn.jsonl": {
+      "bytes": 4905477,
+      "sha256": "97b5212eaf1724287bba3c7401b05e4779c90bb9f758cb90d6353e09ef4af315"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go13_jp.jsonl": {
+      "bytes": 4905101,
+      "sha256": "58d530465433c0dd53eb894e3cdf81807ddc30c7eabc194bf1d3b14a04aef2bd"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go13_kr.jsonl": {
+      "bytes": 4905228,
+      "sha256": "e859fd490c4d39a670d35fd2505fea4230d18afc9a9c32fc88918746a2816a91"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go19_cn.jsonl": {
+      "bytes": 8629595,
+      "sha256": "44992f60c82da80a24f9826becee93d49adc506442436ebe04bbccb79d6dfbde"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go19_jp.jsonl": {
+      "bytes": 8629365,
+      "sha256": "91b1753f3ecf985150964af55c13e2c4c4469578fb3b574b432d5bff06def311"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go19_kr.jsonl": {
+      "bytes": 8629691,
+      "sha256": "5d7806f40aa0d26532c0edc914d9039728fe01595a34835ece85dc3ee9d9af70"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go5_cn.jsonl": {
+      "bytes": 1696929,
+      "sha256": "74ea2ab52eb673ccb466a3f2399ab6971f5926177f8cfdaa24610a7423be2ab9"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go9_cn.jsonl": {
+      "bytes": 2779901,
+      "sha256": "73952887b6ae4bc9b0f5226a93b310c94a144c942630e0d8733b88e7a4ec514b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go9_jp.jsonl": {
+      "bytes": 2779335,
+      "sha256": "a5e8aaace0dfa598b1e0270c2a5bf0f7649866d32a4855b0f93ac7febc3e5f5a"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_go9_kr.jsonl": {
+      "bytes": 2779330,
+      "sha256": "2fe9340d5c279ccbf31f4c30474ee57f53fde6440d41b979e6200a6ad4d06bed"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_caro.jsonl": {
+      "bytes": 6787996,
+      "sha256": "d012c1994a713e15845308afaef0ff5ccdc95440ac47e9d14c78e5de3f84abb7"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_free.jsonl": {
+      "bytes": 6787777,
+      "sha256": "51c50b67bef64948ffdf38595a9aa29d395e526fbdccbdb84c3003c7aaae3d28"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_omok.jsonl": {
+      "bytes": 6273979,
+      "sha256": "081672f3c1e283406d6674def7951ec60a88b13a320e742d17cb896ab6e92958"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_renju.jsonl": {
+      "bytes": 6382396,
+      "sha256": "3d22ed556fd5101e8ac5aba546bf40d6c30e2c779ef24262b7b51371dddc129d"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku15_std.jsonl": {
+      "bytes": 6787453,
+      "sha256": "edd3c6c99f2ecd8cfabc247d795e817b8b8f1ae6bba76c40910c98010cc1cf25"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku7.jsonl": {
+      "bytes": 2161850,
+      "sha256": "3ed2bf41fb6ffd8d012ff57c5e379753beaad9368124031cc813a4a09fd37470"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gomoku9.jsonl": {
+      "bytes": 2714922,
+      "sha256": "68ff073f9d373597fcd1f9fc3a081bf4c10a3568eca267276beb3b0955c899e5"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_gravity_connect4.jsonl": {
+      "bytes": 1153443,
+      "sha256": "ae8fe80727297a5756f6c9f3799e96bb9c7c4d55d0915ea16d847eb63baa4d0b"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_hex5.jsonl": {
+      "bytes": 1096521,
+      "sha256": "08b1eb0c7fd5ed9ea9f85a09543b81573813ca4da36c5589866b775092c9e82c"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_rapfi15.jsonl": {
+      "bytes": 9335600,
+      "sha256": "cf87a36d28b503469d73048451cf90e83eefff4943a0b073a7747696ad8aeb2e"
+    },
+    "/home/cosmosapjw/quantum/research/quartz_origin150_direct_decision_run_20261204/train_tictactoe.jsonl": {
+      "bytes": 1127808,
+      "sha256": "b0954d29b84052c767087a514e589022d5ccc56007f754cd2fc0c4f32cc71838"
+    }
+  },
+  "schema": "quartz_origin151_learning_contract_R1_R5_v1",
+  "skill": "PhysMath Research Loop 1.3.0 R1-R5 plus POLICY_INTEGRATION",
+  "source_files": {
+    "docs/research/quartz_interim150_adversarial_20261204/NN7_ANALYSIS.json": "ffe6088260f200eef11c10d02993f02d1342e0dd6413af9ec737a71295cec646",
+    "docs/research/quartz_interim150_adversarial_20261204/train_native_bench.py": "288c4c014410d982f6f5a72946ea1c6a15763c2dd41601fbc71636ae85ed34b8",
+    "docs/research/quartz_origin149_decision_learning_20261204/gradient149.py": "1b3e42fbaecb5e7012a00464baa606cf81f5e57588b72f1b05ad7a9dacf0375e",
+    "docs/research/quartz_origin149_decision_learning_20261204/model149.py": "6248863bef29ef7c330c55c7d1ec50bffd9d4a368fcf3a674313b03470781e54",
+    "docs/research/quartz_origin150_direct_decision_20261204/PLAN150.json": "c74f9e840b446b32c780197d1e1fc5840a7becf11929334f4fb5e9d36b1eab03",
+    "docs/research/quartz_origin150_direct_decision_20261204/direct150.py": "709555b2e76d70583979cdeb647ac89b6f4b8a18cc48c294eea3c6c8cedb1ee2",
+    "docs/research/quartz_origin150_direct_decision_20261204/train150.py": "a6c75e3c95208e85265c37c73ba412086b49245fde41a40304a4fc52cf6f5045",
+    "docs/research/quartz_origin150_direct_decision_20261204/value150.py": "e65ab23d93167b0863550be20b7871b02bfb0bb26604b8df9c706f93152059c8",
+    "quartz/models_torch.py": "82feb0cabafd2eaea382acf4fe4f070cbdc324f3c6447a512a769a7b27d30abc",
+    "scripts/p2/exit_train.py": "49d1757ee324e45d8eabf3238a77c31f569bc7077fe180eb503cdd4419539379",
+    "src/mcts/hetero139_nn.rs": "925c2510d7dd1261741c3b651e5fd3c1996c12cf1d731bca9be575c83309559b"
+  },
+  "status": "READ_ONLY_ANALYSIS_NO_IMPLEMENTATION",
+  "totals": {
+    "aux_value_hist": {
+      "-1": 9,
+      "1": 466
+    },
+    "lanes": 23,
+    "train_exact_aux": 475,
+    "train_roots": 1104
+  }
+}

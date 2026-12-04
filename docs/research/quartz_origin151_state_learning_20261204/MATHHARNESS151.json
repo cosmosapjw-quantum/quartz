@@ -1,4 +1,7 @@
 {
+  "candidate_aliases": {
+    "JOC151": "N151-01"
+  },
   "candidates": {
     "JOC151": {
       "first_stage": "R01",
@@ -6,7 +9,7 @@
       "log_priority": 0.25,
       "name": "Joint lineage orbit component split",
       "novelty": "new combined application; history/group split ingredients reused",
-      "proposal_weight": 0.20969299091317448,
+      "proposal_weight": 0.1757015008222609,
       "status": "conjectural"
     },
     "N151-02": {
@@ -14,7 +17,7 @@
       "id": "N151-02",
       "log_priority": 0.1,
       "name": "Stabilizer-correct native policy pooling",
-      "proposal_weight": 0.18605611082239412,
+      "proposal_weight": 0.15587075068007192,
       "status": "literature-supported project application"
     },
     "N151-03": {
@@ -22,7 +25,7 @@
       "id": "N151-03",
       "log_priority": 0.2,
       "name": "History-fiber residual risk",
-      "proposal_weight": 0.20141696608814386,
+      "proposal_weight": 0.1687581233610472,
       "status": "derived with explicit assumptions"
     },
     "N151-04": {
@@ -30,7 +33,7 @@
       "id": "N151-04",
       "log_priority": 0.2,
       "name": "Covariance-constrained teacher pooling",
-      "proposal_weight": 0.20141696608814386,
+      "proposal_weight": 0.1687581233610472,
       "status": "derived with explicit assumptions"
     },
     "N151-05": {
@@ -38,8 +41,39 @@
       "id": "N151-05",
       "log_priority": 0.2,
       "name": "Set-valued referee supervision",
-      "proposal_weight": 0.20141696608814386,
+      "proposal_weight": 0.1687581233610472,
       "status": "derived with explicit assumptions"
+    },
+    "N151-06": {
+      "construction": "Create negative representation pairs only when equal visible boards but distinct native histories have a demonstrated legal-action, feature, or terminal-return conflict. Prevent a compression head from collapsing these pairs.",
+      "equation": "L_conf=Σ_(h,h') max(0,m−||z(h)−z(h')||)² ×1[witness(h,h')].",
+      "evidence_status": "derived_or_conjectural_application; see THEORY_DRAFT for conditions",
+      "first_stage": "R06",
+      "id": "N151-06",
+      "implementation_status": "proposed_not_implemented_by_this_agent",
+      "limitations": "Do not mark different histories negative without a task-relevant witness. A feature difference alone proves evaluator distinction, not different true game values.",
+      "log_priority": 0.15,
+      "new_delta": "Use existing semantic counterexamples as supervised representation constraints, rather than only audit fixtures.",
+      "novelty_regex": "contrastive.*history|history.*contrastive|history.*negative.pair|negative.pair.*history",
+      "novelty_search": {
+        "corpus_commit": "54bc86f45301bb51baab0101cfe648b3dd132d5e",
+        "exit_code": 1,
+        "interpretation": "Related-word matches are not evidence of prior implementation; absence is bounded text-search evidence, not proof of universal novelty.",
+        "matching_line_count_cap2_per_file": 0,
+        "paths": [
+          "docs/research",
+          "scripts/research",
+          "src"
+        ],
+        "regex": "contrastive.*history|history.*contrastive|history.*negative.pair|negative.pair.*history",
+        "result_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sample_hits": []
+      },
+      "priority": "reserve",
+      "proposal_weight": 0.1621533784145256,
+      "reused_components": "127 transposition-alias witness;126 exact NN input identity",
+      "stage": "R06",
+      "title": "Witnessed history-conflict contrastive learning"
     }
   },
   "context_decisions": {
@@ -96,9 +130,17 @@
       "performance_credit": false,
       "priority_score": 0.2,
       "sha256": "ba4d928f52a67ec8a8179806d30a85f1a1f09cc28aedcf8963a65bf1881b7de6"
+    },
+    "R06:proof-check": {
+      "artifact": "/home/cosmosapjw/quantum/research/quartz_origin151_state_learning_20261204/docs/research/quartz_origin151_state_learning_20261204/R06.md",
+      "candidate": "N151-06",
+      "kind": "review",
+      "performance_credit": false,
+      "priority_score": 0.15,
+      "sha256": "03f1dac56b5a2ce9384fcdaddc394bce3d69e60d8b9fa602f38a46a6c9eb06ec"
     }
   },
-  "latest_stage": "R05",
+  "latest_stage": "R06",
   "legacy": {
     "bank": {
       "ALL": 906,
@@ -197,6 +239,19 @@
         "N151-03": 0.20141696608814386,
         "N151-04": 0.20141696608814386,
         "N151-05": 0.20141696608814386
+      }
+    },
+    {
+      "candidate": "N151-06",
+      "evidence": "R06:proof-check",
+      "stage": "R06",
+      "weights": {
+        "JOC151": 0.1757015008222609,
+        "N151-02": 0.15587075068007192,
+        "N151-03": 0.1687581233610472,
+        "N151-04": 0.1687581233610472,
+        "N151-05": 0.1687581233610472,
+        "N151-06": 0.1621533784145256
       }
     }
   ]

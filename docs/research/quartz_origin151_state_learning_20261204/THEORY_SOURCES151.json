@@ -1,0 +1,284 @@
+{
+  "schema": "quartz-origin151-theory-sources-v1",
+  "client_date": "2026-12-04",
+  "scope": "R2–R5 construction; retrieved primary literature and exact project anchors; no numerical/implementation verification claimed by this agent",
+  "retrieval_apps": [
+    "Exa",
+    "SciSpace",
+    "Parallel"
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "A Group-Theoretic Framework for Data Augmentation",
+      "authors": [
+        "Shuxiao Chen",
+        "Edgar Dobriban",
+        "Jane H. Lee"
+      ],
+      "year": 2020,
+      "url": "https://www.jmlr.org/papers/v21/20-163.html",
+      "original_text": "https://arxiv.org/html/1907.10905v4",
+      "locator": "Section3.1 equations1–5; Section4.1 Lemma1 and Proposition2",
+      "retrieval": "Exa original full-text excerpts",
+      "claim": "Under exact distributional invariance, orbit averaging is a conditional expectation; total covariance and convex-loss inequalities follow.",
+      "adaptation": "Apply only to the joint full-history feature/target/action object under an admitted game symmetry. Full-batch duplicate compression is not evidence of stochastic-gradient variance reduction.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S02",
+      "title": "Metrics for Finite Markov Decision Processes",
+      "authors": [
+        "Norm Ferns",
+        "Prakash Panangaden",
+        "Doina Precup"
+      ],
+      "year": 2004,
+      "url": "https://www.cs.mcgill.ca/~prakash/Pubs/Ferns_MetricsForMDPs.pdf",
+      "locator": "Theorem4.5 and Section5 Theorems5.1–5.2",
+      "retrieval": "SciSpace bibliographic discovery, Exa original author-hosted PDF excerpts",
+      "claim": "Bisimulation-style reward/transition metrics control differences in discounted optimal values under their assumptions.",
+      "adaptation": "Motivates semantic state refinement; no direct transfer of discounted MDP constants to adversarial finite game MCTS. Our exact observable-history proposition is proved independently.",
+      "status": "literature-supported; PDF formula extraction has encoding artifacts"
+    },
+    {
+      "id": "S03",
+      "title": "Bandit based Monte-Carlo Planning",
+      "authors": [
+        "Levente Kocsis",
+        "Csaba Szepesvári"
+      ],
+      "year": 2006,
+      "url": "https://sites.ualberta.ca/~szepesva/papers/ecml06.pdf",
+      "locator": "Section2 UCT construction and convergence discussion; equation1 UCB action rule",
+      "retrieval": "Exa original author-hosted PDF excerpts",
+      "claim": "UCT is analysed for finite-horizon or discounted MDP planning, with drifting payoff sequences and consistency conditions.",
+      "adaptation": "Keep interior baseline search fixed. These results do not certify a modified finite-budget neural/proof metacontroller or universal game superiority.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S04",
+      "title": "Bandit Algorithms for Tree Search",
+      "authors": [
+        "Pierre-Arnaud Coquelin",
+        "Rémi Munos"
+      ],
+      "year": 2007,
+      "url": "https://arxiv.org/abs/cs/0703062",
+      "original_text": "https://arxiv.org/pdf/cs/0703062",
+      "locator": "Abstract and UCT counterexample/smooth-tree construction",
+      "retrieval": "Exa original preprint excerpts",
+      "claim": "Tree structure can make standard UCT optimism very costly; improved finite-sample statements need explicit structural assumptions.",
+      "adaptation": "Avoid inferring finite-budget improvement from asymptotic UCT or smoothness claims without verified assumptions.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S05",
+      "title": "Selecting Computations: Theory and Applications",
+      "authors": [
+        "Nicholas Hay",
+        "Stuart Russell",
+        "David Tolpin",
+        "Solomon Eyal Shimony"
+      ],
+      "year": 2012,
+      "url": "https://proceedings.mlr.press/r10/hay12a.html",
+      "original_text": "https://raw.githubusercontent.com/mlresearch/r10/main/assets/hay12a/hay12a.pdf",
+      "locator": "Original proceedings abstract and metalevel Bayesian selection formulation",
+      "retrieval": "Parallel original proceedings entry",
+      "claim": "Computations can be selected for expected improvement in final decision quality minus cost; finite sampling results are conditional, not universal.",
+      "adaptation": "Foundational and already used by Quartz. Whole-pipeline baseline bypass is a new application of the existing framework.",
+      "status": "literature-supported; no exact theorem extracted in this pass"
+    },
+    {
+      "id": "S06",
+      "title": "Metareasoning for Monte Carlo Tree Search",
+      "authors": [
+        "Nicholas Hay",
+        "Stuart Russell"
+      ],
+      "year": 2011,
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2011/Archive/EECS-2011-119.pdf",
+      "locator": "Section3 Theory of metareasoning; Section4 Monte Carlo selection",
+      "retrieval": "Parallel original Berkeley technical-report excerpts",
+      "claim": "Models computation as information acquisition about uncertain action utility, distinct from cumulative-reward bandit objectives.",
+      "adaptation": "Support separation of root metacognition and interior MCTS; already foundational in the repository.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S07",
+      "title": "The expected value of control: An integrative theory of anterior cingulate cortex function",
+      "authors": [
+        "Amitai Shenhav",
+        "Matthew M. Botvinick",
+        "Jonathan D. Cohen"
+      ],
+      "year": 2013,
+      "doi": "10.1016/j.neuron.2013.07.007",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3767969/",
+      "locator": "Equations1–2 and computational basis of cognitive control",
+      "retrieval": "Parallel then Exa original author manuscript formula excerpts",
+      "claim": "Expected outcome value and intrinsic control-signal cost jointly determine a control allocation; future outcome value is recursive.",
+      "adaptation": "Map signal to a feasible computation pipeline and cost to actual paid operations; no claim of neural implementation equivalence or biological validation.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S08",
+      "title": "Static and Dynamic Values of Computation in MCTS",
+      "authors": [
+        "Eren Sezener",
+        "Peter Dayan"
+      ],
+      "year": 2020,
+      "url": "https://proceedings.mlr.press/v124/sezener20a.html",
+      "original_text": "https://proceedings.mlr.press/v124/sezener20a/sezener20a.pdf",
+      "locator": "Definitions1–2; equation1 time-consistency/tower property",
+      "retrieval": "Parallel original proceedings entry then Exa original PDF excerpts",
+      "claim": "Static and dynamic value estimates differ in where future uncertainty is resolved; posterior tower/Jensen reasoning separates expected action values from expected best action value.",
+      "adaptation": "Explain why information gain and decision value differ. Deterministic fitted neural estimates are not automatically calibrated posteriors.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S09",
+      "title": "Rational use of cognitive resources in human planning",
+      "authors": [
+        "Frederick Callaway",
+        "Bas van Opheusden",
+        "Sayan Gul",
+        "Priyam Das",
+        "Paul M. Krueger",
+        "Thomas L. Griffiths",
+        "Falk Lieder"
+      ],
+      "year": 2022,
+      "doi": "10.1038/s41562-022-01332-8",
+      "url": "https://www.nature.com/articles/s41562-022-01332-8",
+      "locator": "Original article abstract; data/code availability",
+      "retrieval": "Exa original publisher excerpt",
+      "claim": "Resource-constrained planning can explain conditional strategy changes; no single heuristic is universally optimal in the reported tasks.",
+      "adaptation": "Motivate contextual control, with GM signatures reserved as external predictions. The paper is not evidence that Quartz reproduces human planning.",
+      "status": "literature-supported at abstract level; publisher correction10.1038/s41562-022-01411-w noted"
+    },
+    {
+      "id": "S10",
+      "title": "Information Theory of Decisions and Actions",
+      "authors": [
+        "Naftali Tishby",
+        "Daniel Polani"
+      ],
+      "year": 2011,
+      "doi": "10.1007/978-1-4419-1452-1_19",
+      "url": "https://doi.org/10.1007/978-1-4419-1452-1_19",
+      "original_text": "https://pages.jh.edu/aandreo1/735/Bibliography/PerceptionAction/Tishby_Perception-reason-action%20cycle%20Models%20algorithms%20and%20systems%20(Springer)_2010.pdf",
+      "locator": "Information-to-go and value-to-go Bellman formulation",
+      "retrieval": "Exa original chapter manuscript excerpt; DOI metadata indexed2010-12-31",
+      "claim": "Information processing requirements can be paired with reward in sequential decision formulations.",
+      "adaptation": "Use KL/conditional information on declared computational probability laws, not raw Shannon entropy as a game-strength objective.",
+      "status": "literature-supported; chapter/year convention2010online/2011volume may differ"
+    },
+    {
+      "id": "S11",
+      "title": "Thermodynamics as a theory of decision-making with information processing costs",
+      "authors": [
+        "Pedro A. Ortega",
+        "Daniel A. Braun"
+      ],
+      "year": 2013,
+      "doi": "10.1098/rspa.2012.0683",
+      "url": "https://arxiv.org/abs/1204.6481",
+      "locator": "Theorem2; equations8–10, especially normalized equation9",
+      "retrieval": "Exa original preprint full-text excerpts; preprint2012, journal2013",
+      "claim": "A utility/KL variational principle produces a prior-weighted exponential tilt under stated axioms.",
+      "adaptation": "Already-used Gibbs tilt is not new. New joint orbit consensus uses the same convex machinery; β has inverse utility units, KL is in nats. One extracted display omitted p0 from Z, so use normalized equation9 and direct derivation.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S12",
+      "title": "Linearly-solvable Markov decision problems",
+      "authors": [
+        "Emanuel Todorov"
+      ],
+      "year": 2006,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2006/file/d806ca13ca3449af72a1ea5aedbed26a-Paper.pdf",
+      "locator": "Section2 equations2–7; exponential transform17–19",
+      "retrieval": "Exa original NeurIPS proceedings PDF excerpts",
+      "claim": "A special control class reweights passive transition probabilities and charges KL cost, allowing a linearized Bellman equation.",
+      "adaptation": "Quartz cannot assume arbitrary transition reweighting or linearly-solvable game dynamics. Useful only as a constrained-control mathematical analogy and source of explicit support restrictions.",
+      "status": "literature-supported"
+    },
+    {
+      "id": "S13",
+      "title": "Stochastic thermodynamics, fluctuation theorems, and molecular machines",
+      "authors": [
+        "Udo Seifert"
+      ],
+      "year": 2012,
+      "url": "https://arxiv.org/html/1205.4176",
+      "locator": "Abstract; Section3.3 equations62–65",
+      "retrieval": "Exa original author review text",
+      "claim": "Physical trajectory entropy production requires an appropriate stochastic dynamics, reservoirs and local detailed-balance structure; fluctuation identities have explicit measure assumptions.",
+      "adaptation": "The computational process can have path measures and KL identities, but no physical heat, work, k_B T conversion, or entropy-production theorem is claimed without that additional physical structure.",
+      "status": "literature-supported scope boundary"
+    },
+    {
+      "id": "S14",
+      "title": "Entropic Risk-Aware Monte Carlo Tree Search",
+      "authors_v2": [
+        "Pedro P. Santos",
+        "Jacopo Silvestrin",
+        "Alberto Sardinha",
+        "Francisco S. Melo"
+      ],
+      "year": 2026,
+      "url": "https://arxiv.org/html/2601.17667v2",
+      "locator": "v2 Theorem6 and stated Assumptions1–2 (parent independently inspected full text)",
+      "retrieval": "Exa explicit v2 original HTML Theorem6 excerpt; parent reported current abstract v3 with different author count",
+      "claim": "Risk-aware UCT has conditional asymptotic correctness and polynomial concentration for its finite-horizon discounted MDP/entropic-return setting.",
+      "adaptation": "Version-pinned v2 only for the extracted theorem; do not merge v3 abstract metadata with v2 theorem. No transfer to adversarial game/proof/NN controller without new assumptions. Reserve for risk-aware pool extensions only.",
+      "status": "literature-supported at explicit v2 theorem excerpt; latest v3 metadata not independently reconstructed here"
+    },
+    {
+      "id": "S15",
+      "title": "Monte-Carlo Tree Search with Uncertainty Propagation via Optimal Transport",
+      "authors": [
+        "Tuan Quang Dam",
+        "Pascal Stenger",
+        "Lukas Schneider",
+        "Joni Pajarinen",
+        "Carlo D’Eramo",
+        "Odalric-Ambrym Maillard"
+      ],
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/dam25c.html",
+      "locator": "ICML2025 original abstract; Gaussian value nodes and Wasserstein barycenter backup",
+      "retrieval": "Exa original proceedings entry",
+      "claim": "Proposes uncertainty propagation by probabilistic Gaussian value representations and optimal-transport backups in stochastic/partially observed settings.",
+      "adaptation": "A possible future uncertainty-model candidate, not support for present signed-gradient or referee-interval guarantees and not a drop-in replacement for adversarial minimax backup.",
+      "status": "literature-supported at abstract level"
+    }
+  ],
+  "novelty_note": "Foundational sources are already used by prior Quartz cycles. New-to-project application status is assessed in candidate_catalog151, never inferred from publication date.",
+  "project_anchors": [
+    {
+      "spec": "15f3a198:docs/CONTROLLER_NOTES.md",
+      "git_blob": "ba08e663510819341ffb2556d586db2f9fc592e0",
+      "sha256": "1491beadd124609730b9778b6ce435b086077b4992186964eb9766bfafd4291b"
+    },
+    {
+      "spec": "15f3a198:docs/QUARTZ_THEORY.md",
+      "git_blob": "78de060129578a72afb931ff6feb0e96a6dac8e3",
+      "sha256": "f0e69d54e2e947b6be70f05babc5a58e00f09ce8e377364a6c1c6b272c3cfed3"
+    },
+    {
+      "spec": "7241ad0c:docs/THESIS.md",
+      "git_blob": "dbb91db955d6cbc21683d27cf415f0245cf9f02d",
+      "sha256": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f"
+    },
+    {
+      "spec": "3bcaa435:docs/legacy/mcts_study/thermodynamic-mcts-research-proposal_1.md",
+      "git_blob": "e830d4bba0ea3b90d0405bb25d742e5ab7a9e62a",
+      "sha256": "995e790cbe97938b44e1c04be51046e850d3760448b7270c8361b4c823a127c7"
+    }
+  ],
+  "legacy_physics_scope": "The archived proposal explicitly distinguishes configuration/information entropy from thermodynamic entropy and rejects unsupported literal thermodynamic claims. The present stochastic effective-state/nonequilibrium computational extension is not falsely attributed to that original document."
+}
