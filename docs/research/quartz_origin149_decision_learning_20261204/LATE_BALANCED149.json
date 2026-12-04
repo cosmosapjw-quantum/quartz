@@ -1,0 +1,2446 @@
+{
+  "lanes": {
+    "gravity_connect4": {
+      "acquisition_evals": {
+        "test": 59,
+        "train": 37
+      },
+      "base_roots": 48,
+      "classes": [
+        -1,
+        1
+      ],
+      "excluded": {},
+      "lane": "gravity_connect4",
+      "per_class": 4,
+      "pools": {
+        "-1": 9,
+        "0": 2,
+        "1": 85
+      },
+      "result": {
+        "1497": {
+          "B": {
+            "classes": {
+              "-1": {
+                "mse": 2.8838398456573486,
+                "n": 4,
+                "prior_expected_regret": 2.2351741790771484e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.09598192572593689,
+                "n": 4,
+                "prior_expected_regret": 0.4370501060038805,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 17625009,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.4899108856916428,
+            "macro_prior_regret": 0.21852506417781115,
+            "model_sha": "862d7ff579c67182d5fbe028c7c5e43d7cb63ab760330377666776ec8dcb3205",
+            "steps": 48
+          },
+          "BA": {
+            "classes": {
+              "-1": {
+                "mse": 3.2348084449768066,
+                "n": 4,
+                "prior_expected_regret": -1.4784745872020721e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.18462622165679932,
+                "n": 4,
+                "prior_expected_regret": 0.14672965365389246,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 27250729,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.709717333316803,
+            "macro_prior_regret": 0.07336481943457329,
+            "model_sha": "5221df0dfdc25581fc34affde4ec9c1950ec4d8970701de736c9df7128739aea",
+            "steps": 48
+          },
+          "E": {
+            "classes": {
+              "-1": {
+                "mse": 2.729757308959961,
+                "n": 4,
+                "prior_expected_regret": -3.725290298461914e-09,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.75751793384552,
+                "n": 4,
+                "prior_expected_regret": 0.4114843849092722,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 18177345,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.7436376214027405,
+            "macro_prior_regret": 0.20574219059199095,
+            "model_sha": "c9085cd979cfadd48cecd09459015efe71395c1997b013b30e66f8c3d54a6a23",
+            "steps": 48
+          },
+          "EA": {
+            "classes": {
+              "-1": {
+                "mse": 2.802586555480957,
+                "n": 4,
+                "prior_expected_regret": 3.045715857297182e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.957940936088562,
+                "n": 4,
+                "prior_expected_regret": 0.09895742339722347,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 28742215,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.8802637457847595,
+            "macro_prior_regret": 0.04947872692719102,
+            "model_sha": "2c78807d1c80639cfec190a2929b4a5ed752a1fddba055033be2561a02830c91",
+            "steps": 48
+          },
+          "X": {
+            "classes": {
+              "-1": {
+                "mse": 2.7132034301757812,
+                "n": 4,
+                "prior_expected_regret": 4.470348358154297e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.7920990586280823,
+                "n": 4,
+                "prior_expected_regret": 0.4096530321985483,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 17479747,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.7526512444019318,
+            "macro_prior_regret": 0.20482653845101595,
+            "model_sha": "ddc5fa45be295ece9668714fbe90a7fcce2508d993916ff89abaa6ffc4bb0f05",
+            "steps": 48
+          },
+          "XA": {
+            "classes": {
+              "-1": {
+                "mse": 2.8358702659606934,
+                "n": 4,
+                "prior_expected_regret": -2.2730091586709023e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 1.0000663995742798,
+                "n": 4,
+                "prior_expected_regret": 0.0901437473949045,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 28656184,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.9179683327674866,
+            "macro_prior_regret": 0.045071862332406454,
+            "model_sha": "0ccbc2366aa960c83fb8969e2c0e204b0bc361e23bdb3a42ab54f6c283430f8c",
+            "steps": 48
+          }
+        },
+        "1498": {
+          "B": {
+            "classes": {
+              "-1": {
+                "mse": 2.7498927116394043,
+                "n": 4,
+                "prior_expected_regret": 2.0489096641540527e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.11483458429574966,
+                "n": 4,
+                "prior_expected_regret": 0.4421873018145561,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 17124520,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.432363647967577,
+            "macro_prior_regret": 0.22109366115182638,
+            "model_sha": "beeb2ad0af6622eed85d11b0dab261f081c74c2972332afcd9ab0b1d2af3f4f6",
+            "steps": 48
+          },
+          "BA": {
+            "classes": {
+              "-1": {
+                "mse": 3.592818021774292,
+                "n": 4,
+                "prior_expected_regret": 6.7229848355054855e-09,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.03675667941570282,
+                "n": 4,
+                "prior_expected_regret": 0.11734997754683718,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 27451265,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.8147873505949974,
+            "macro_prior_regret": 0.05867499213491101,
+            "model_sha": "4f1e259df04ea1abc19d3aeeec728c69b9a69024a17ca09152ed916e0366fa79",
+            "steps": 48
+          },
+          "E": {
+            "classes": {
+              "-1": {
+                "mse": 2.40232253074646,
+                "n": 4,
+                "prior_expected_regret": 3.5390257835388184e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.7555323839187622,
+                "n": 4,
+                "prior_expected_regret": 0.43640947341918945,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 17511747,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.578927457332611,
+            "macro_prior_regret": 0.21820475440472364,
+            "model_sha": "96e48e0159e7be8c84490266fc8f6f559f0fc3fb869d9c78947c4729874f553d",
+            "steps": 48
+          },
+          "EA": {
+            "classes": {
+              "-1": {
+                "mse": 3.806682825088501,
+                "n": 4,
+                "prior_expected_regret": -1.582520781084895e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.8500530123710632,
+                "n": 4,
+                "prior_expected_regret": 0.023912854841910303,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 27820257,
+            "macro_greedy_regret": 0,
+            "macro_mse": 2.328367918729782,
+            "macro_prior_regret": 0.011956419508351246,
+            "model_sha": "fac1893478b7dc2eafb2a53162ac100c642405773c3c8032fe256291146d7041",
+            "steps": 48
+          },
+          "X": {
+            "classes": {
+              "-1": {
+                "mse": 2.400585889816284,
+                "n": 4,
+                "prior_expected_regret": -2.0489096641540527e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.793473482131958,
+                "n": 4,
+                "prior_expected_regret": 0.4364815875887871,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 17847647,
+            "macro_greedy_regret": 0,
+            "macro_mse": 1.597029685974121,
+            "macro_prior_regret": 0.21824078354984522,
+            "model_sha": "997559f6b55048f93b341ae5cf75fb99c04b0ffa9573f3ae37eec85888ec3bce",
+            "steps": 48
+          },
+          "XA": {
+            "classes": {
+              "-1": {
+                "mse": 3.7870678901672363,
+                "n": 4,
+                "prior_expected_regret": -3.5797711461782455e-09,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 1.147294521331787,
+                "n": 4,
+                "prior_expected_regret": 0.0251895448891446,
+                "prior_greedy_regret": 0
+              }
+            },
+            "cpu_ns": 27440565,
+            "macro_greedy_regret": 0,
+            "macro_mse": 2.4671812057495117,
+            "macro_prior_regret": 0.012594770654686727,
+            "model_sha": "3287c4b4a6342bb74474bb59aa9d9f217be962a939ebf095eac115ba4971203c",
+            "steps": 48
+          }
+        }
+      },
+      "scope": "actual probe PB labels and exact external WDL; learned prior decision regret, not actual MCTS or main selection",
+      "status": "PASS",
+      "test": [
+        {
+          "family": 1498518,
+          "history": [
+            2,
+            6,
+            4,
+            5,
+            2,
+            4,
+            5,
+            4,
+            2,
+            0,
+            0,
+            1,
+            0,
+            2,
+            2,
+            5,
+            4,
+            3,
+            4,
+            5,
+            4,
+            5,
+            6,
+            1,
+            6,
+            0,
+            5,
+            1
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498543,
+          "history": [
+            5,
+            3,
+            2,
+            6,
+            0,
+            6,
+            4,
+            4,
+            4,
+            5,
+            0,
+            1,
+            1,
+            4,
+            1,
+            0,
+            4,
+            6,
+            0,
+            4,
+            0,
+            1,
+            0,
+            2,
+            6,
+            2,
+            2,
+            6,
+            6,
+            5
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498541,
+          "history": [
+            2,
+            4,
+            2,
+            4,
+            3,
+            2,
+            2,
+            4,
+            4,
+            4,
+            0,
+            0,
+            5,
+            0,
+            0,
+            1,
+            6,
+            2,
+            6,
+            6,
+            0,
+            4,
+            5,
+            3,
+            2,
+            6,
+            1,
+            0,
+            3,
+            5,
+            6,
+            1
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498564,
+          "history": [
+            1,
+            5,
+            2,
+            6,
+            3,
+            0,
+            6,
+            2,
+            0,
+            3,
+            6,
+            0,
+            6,
+            1,
+            2,
+            2,
+            0,
+            1,
+            5,
+            4,
+            0,
+            5,
+            2,
+            6,
+            6,
+            3,
+            0,
+            3,
+            4,
+            2
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498555,
+          "history": [
+            3,
+            1,
+            3,
+            5,
+            6,
+            3,
+            3,
+            5,
+            3,
+            5,
+            3,
+            0,
+            1,
+            4,
+            5,
+            4,
+            5,
+            6,
+            1,
+            1,
+            4,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            5,
+            4
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498507,
+          "history": [
+            5,
+            3,
+            5,
+            3,
+            4,
+            5,
+            5,
+            2,
+            4,
+            2,
+            1,
+            5,
+            4,
+            5,
+            2,
+            1,
+            2,
+            3,
+            6,
+            1,
+            2,
+            1,
+            6,
+            2,
+            6,
+            6,
+            0,
+            6,
+            6
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498559,
+          "history": [
+            1,
+            5,
+            2,
+            0,
+            0,
+            1,
+            0,
+            5,
+            4,
+            1,
+            6,
+            5,
+            5,
+            4,
+            5,
+            3,
+            1,
+            4,
+            5,
+            1,
+            1,
+            4,
+            6,
+            0,
+            0,
+            3,
+            6,
+            0,
+            3,
+            3,
+            4,
+            3
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498539,
+          "history": [
+            6,
+            2,
+            3,
+            4,
+            2,
+            5,
+            0,
+            2,
+            2,
+            1,
+            1,
+            5,
+            5,
+            1,
+            4,
+            2,
+            4,
+            2,
+            4,
+            1,
+            5,
+            5,
+            1,
+            1,
+            0,
+            0,
+            6,
+            0
+          ],
+          "label": 1
+        }
+      ],
+      "train": [
+        {
+          "family": 1498532,
+          "history": [
+            4,
+            1,
+            0,
+            6,
+            6,
+            1,
+            0,
+            1,
+            5,
+            3,
+            5,
+            5,
+            6,
+            5,
+            3,
+            2,
+            1,
+            3,
+            0,
+            5,
+            6,
+            3,
+            5,
+            0,
+            1,
+            6,
+            1,
+            3,
+            3,
+            4,
+            0,
+            4
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498569,
+          "history": [
+            1,
+            5,
+            5,
+            3,
+            3,
+            1,
+            4,
+            4,
+            5,
+            6,
+            4,
+            1,
+            5,
+            3,
+            6,
+            4,
+            0,
+            0,
+            4,
+            2,
+            6,
+            0,
+            1,
+            5,
+            3,
+            6,
+            4,
+            6
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498556,
+          "history": [
+            1,
+            0,
+            6,
+            2,
+            6,
+            3,
+            4,
+            3,
+            5,
+            4,
+            2,
+            3,
+            1,
+            4,
+            2,
+            0,
+            5,
+            1,
+            4,
+            5,
+            3,
+            2,
+            0,
+            2,
+            5,
+            4,
+            3,
+            0,
+            5,
+            2,
+            0,
+            0
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498538,
+          "history": [
+            6,
+            4,
+            6,
+            4,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            3,
+            1,
+            6,
+            0,
+            6,
+            1,
+            5,
+            4,
+            5,
+            4,
+            3,
+            5,
+            6,
+            2,
+            5,
+            3,
+            5,
+            5,
+            3,
+            4,
+            4
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498581,
+          "history": [
+            4,
+            0,
+            4,
+            1,
+            0,
+            1,
+            2,
+            4,
+            0,
+            2,
+            4,
+            6,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            1,
+            0,
+            3,
+            6,
+            5,
+            5,
+            6,
+            3,
+            3
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498583,
+          "history": [
+            2,
+            4,
+            0,
+            4,
+            4,
+            6,
+            0,
+            2,
+            0,
+            6,
+            6,
+            3,
+            1,
+            0,
+            1,
+            2,
+            5,
+            5,
+            0,
+            4,
+            4,
+            6,
+            3,
+            0,
+            4,
+            6,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498526,
+          "history": [
+            5,
+            5,
+            6,
+            4,
+            0,
+            3,
+            3,
+            5,
+            6,
+            3,
+            4,
+            0,
+            4,
+            3,
+            0,
+            4,
+            2,
+            2,
+            1,
+            0,
+            6,
+            6,
+            6,
+            6,
+            2,
+            0,
+            4,
+            1,
+            1,
+            2,
+            0,
+            2
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498519,
+          "history": [
+            1,
+            4,
+            2,
+            5,
+            6,
+            6,
+            1,
+            4,
+            2,
+            1,
+            5,
+            5,
+            6,
+            2,
+            2,
+            5,
+            2,
+            4,
+            0,
+            5,
+            5,
+            6,
+            2,
+            1,
+            6,
+            0,
+            4,
+            1,
+            4,
+            0
+          ],
+          "label": 1
+        }
+      ]
+    },
+    "hex5": {
+      "acquisition_evals": {
+        "test": 151,
+        "train": 138
+      },
+      "base_roots": 48,
+      "classes": [
+        -1,
+        1
+      ],
+      "excluded": {},
+      "lane": "hex5",
+      "per_class": 12,
+      "pools": {
+        "-1": 30,
+        "1": 66
+      },
+      "result": {
+        "1497": {
+          "B": {
+            "classes": {
+              "-1": {
+                "mse": 2.9078710079193115,
+                "n": 12,
+                "prior_expected_regret": 2.1109978357950847e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.1502615362405777,
+                "n": 12,
+                "prior_expected_regret": 0.9147418135156234,
+                "prior_greedy_regret": 0.5
+              }
+            },
+            "cpu_ns": 18774184,
+            "macro_greedy_regret": 0.25,
+            "macro_mse": 1.5290662720799446,
+            "macro_prior_regret": 0.4573709173128009,
+            "model_sha": "58a0de02bf1c05035396976bd6e9a12d5994eae8dcdb6ea9ccdb09fc6122080e",
+            "steps": 48
+          },
+          "BA": {
+            "classes": {
+              "-1": {
+                "mse": 3.528089761734009,
+                "n": 12,
+                "prior_expected_regret": -9.6285172427694e-10,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.0819786936044693,
+                "n": 12,
+                "prior_expected_regret": 0.8088151313325701,
+                "prior_greedy_regret": 0.6666666666666666
+              }
+            },
+            "cpu_ns": 32568380,
+            "macro_greedy_regret": 0.3333333333333333,
+            "macro_mse": 1.805034227669239,
+            "macro_prior_regret": 0.4044075651848592,
+            "model_sha": "f3499612fb3711c75687b24361fcc5d738069984539b43a3aef4e024f102b4cf",
+            "steps": 48
+          },
+          "E": {
+            "classes": {
+              "-1": {
+                "mse": 1.7863125801086426,
+                "n": 12,
+                "prior_expected_regret": 0.0,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.755824863910675,
+                "n": 12,
+                "prior_expected_regret": 0.92216114141047,
+                "prior_greedy_regret": 0.6666666666666666
+              }
+            },
+            "cpu_ns": 17588340,
+            "macro_greedy_regret": 0.3333333333333333,
+            "macro_mse": 1.2710687220096588,
+            "macro_prior_regret": 0.461080570705235,
+            "model_sha": "53f13d4004e5a287a307ad932b2bd92456af4612dc33aeda9e50755dbea84e7c",
+            "steps": 48
+          },
+          "EA": {
+            "classes": {
+              "-1": {
+                "mse": 1.5488362312316895,
+                "n": 12,
+                "prior_expected_regret": 2.78038593629996e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 1.1576322317123413,
+                "n": 12,
+                "prior_expected_regret": 0.8151989519925943,
+                "prior_greedy_regret": 0.6666666666666666
+              }
+            },
+            "cpu_ns": 29613430,
+            "macro_greedy_regret": 0.3333333333333333,
+            "macro_mse": 1.3532342314720154,
+            "macro_prior_regret": 0.4075994898982268,
+            "model_sha": "f918bc14a902a9f81eaaaf9cbad4e0c8d97964a1b4d480ef5c0702be80310a6e",
+            "steps": 48
+          },
+          "X": {
+            "classes": {
+              "-1": {
+                "mse": 1.9610763788223267,
+                "n": 12,
+                "prior_expected_regret": 6.20881716410319e-09,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.7982659339904785,
+                "n": 12,
+                "prior_expected_regret": 0.9240356789280971,
+                "prior_greedy_regret": 0.6666666666666666
+              }
+            },
+            "cpu_ns": 21405958,
+            "macro_greedy_regret": 0.3333333333333333,
+            "macro_mse": 1.3796711564064026,
+            "macro_prior_regret": 0.4620178425684571,
+            "model_sha": "b01ee378a52ccf74e706366487cb6ca433b935e6942ab771fe775bc8c44f11d5",
+            "steps": 48
+          },
+          "XA": {
+            "classes": {
+              "-1": {
+                "mse": 1.9642056226730347,
+                "n": 12,
+                "prior_expected_regret": 3.29843411842982e-10,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 1.117810606956482,
+                "n": 12,
+                "prior_expected_regret": 0.7989632221566959,
+                "prior_greedy_regret": 0.6666666666666666
+              }
+            },
+            "cpu_ns": 28550816,
+            "macro_greedy_regret": 0.3333333333333333,
+            "macro_mse": 1.5410081148147583,
+            "macro_prior_regret": 0.39948161124326964,
+            "model_sha": "0ecc016ca2dfb4542f46a79188cbb11478d8f24d88d1104d8ec81f6199aa70d1",
+            "steps": 48
+          }
+        },
+        "1498": {
+          "B": {
+            "classes": {
+              "-1": {
+                "mse": 2.9740779399871826,
+                "n": 12,
+                "prior_expected_regret": -1.6763806343078613e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.13121658563613892,
+                "n": 12,
+                "prior_expected_regret": 0.9301674005885919,
+                "prior_greedy_regret": 0.5
+              }
+            },
+            "cpu_ns": 19162572,
+            "macro_greedy_regret": 0.25,
+            "macro_mse": 1.5526472628116608,
+            "macro_prior_regret": 0.4650836919123928,
+            "model_sha": "554dfd33901e53a895d3ce38b09b2fd52fbc3b342bbbee12d0458f8d2076b828",
+            "steps": 48
+          },
+          "BA": {
+            "classes": {
+              "-1": {
+                "mse": 3.3235676288604736,
+                "n": 12,
+                "prior_expected_regret": 3.4973102932175e-09,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.17207692563533783,
+                "n": 12,
+                "prior_expected_regret": 0.8717295583774103,
+                "prior_greedy_regret": 1
+              }
+            },
+            "cpu_ns": 27455032,
+            "macro_greedy_regret": 0.5,
+            "macro_mse": 1.7478222772479057,
+            "macro_prior_regret": 0.4358647809373603,
+            "model_sha": "db9dbebcea58276fa80123522c91285aaa938ec629d9b5fc2b53b419752232f2",
+            "steps": 48
+          },
+          "E": {
+            "classes": {
+              "-1": {
+                "mse": 1.843140959739685,
+                "n": 12,
+                "prior_expected_regret": -1.862645149230957e-09,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.8893200755119324,
+                "n": 12,
+                "prior_expected_regret": 0.9419704638421535,
+                "prior_greedy_regret": 0.6666666666666666
+              }
+            },
+            "cpu_ns": 18586562,
+            "macro_greedy_regret": 0.3333333333333333,
+            "macro_mse": 1.3662305176258087,
+            "macro_prior_regret": 0.4709852309897542,
+            "model_sha": "10e236fae0996918a8ef130db7ffc40cc6ace37cd04c87047c3ed3d8cc17a7a9",
+            "steps": 48
+          },
+          "EA": {
+            "classes": {
+              "-1": {
+                "mse": 1.597420573234558,
+                "n": 12,
+                "prior_expected_regret": 1.0089327891667683e-09,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 1.3236260414123535,
+                "n": 12,
+                "prior_expected_regret": 0.8115706491031839,
+                "prior_greedy_regret": 0.8333333333333334
+              }
+            },
+            "cpu_ns": 27975799,
+            "macro_greedy_regret": 0.4166666666666667,
+            "macro_mse": 1.4605233073234558,
+            "macro_prior_regret": 0.40578532505605835,
+            "model_sha": "75214847514805bab09f2f52b40215a98548b6f65ff0803e0004212e11ba7e20",
+            "steps": 48
+          },
+          "X": {
+            "classes": {
+              "-1": {
+                "mse": 2.0106852054595947,
+                "n": 12,
+                "prior_expected_regret": 1.241763432820638e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 0.9449817538261414,
+                "n": 12,
+                "prior_expected_regret": 0.940862400457263,
+                "prior_greedy_regret": 0.6666666666666666
+              }
+            },
+            "cpu_ns": 18255442,
+            "macro_greedy_regret": 0.3333333333333333,
+            "macro_mse": 1.477833479642868,
+            "macro_prior_regret": 0.4704312064374487,
+            "model_sha": "5482331c11d4b371d16c94b3375fb30e989f075e1f5033e487b3290706275532",
+            "steps": 48
+          },
+          "XA": {
+            "classes": {
+              "-1": {
+                "mse": 1.7769161462783813,
+                "n": 12,
+                "prior_expected_regret": -2.0644317070643108e-08,
+                "prior_greedy_regret": 0
+              },
+              "1": {
+                "mse": 1.464102864265442,
+                "n": 12,
+                "prior_expected_regret": 0.8329842488892609,
+                "prior_greedy_regret": 0.8333333333333334
+              }
+            },
+            "cpu_ns": 29423803,
+            "macro_greedy_regret": 0.4166666666666667,
+            "macro_mse": 1.6205095052719116,
+            "macro_prior_regret": 0.41649211412247195,
+            "model_sha": "b666f32dfa7b9e20a82e7a6c2ff7d18d029b009826e1b7e292699884741968ae",
+            "steps": 48
+          }
+        }
+      },
+      "scope": "actual probe PB labels and exact external WDL; learned prior decision regret, not actual MCTS or main selection",
+      "status": "PASS",
+      "test": [
+        {
+          "family": 1498592,
+          "history": [
+            11,
+            8,
+            21,
+            22,
+            16,
+            24,
+            4,
+            19,
+            15,
+            5,
+            13,
+            0,
+            20,
+            23,
+            12,
+            7,
+            17,
+            3,
+            18,
+            1,
+            2
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498574,
+          "history": [
+            4,
+            21,
+            16,
+            14,
+            15,
+            23,
+            20,
+            17,
+            0,
+            3,
+            8,
+            22,
+            18,
+            24,
+            10,
+            5,
+            7,
+            1,
+            2,
+            12,
+            13
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498567,
+          "history": [
+            11,
+            9,
+            3,
+            4,
+            1,
+            16,
+            23,
+            20,
+            21,
+            15,
+            6,
+            17,
+            24,
+            0,
+            7,
+            22,
+            13,
+            14,
+            19,
+            8
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498536,
+          "history": [
+            19,
+            1,
+            24,
+            11,
+            5,
+            15,
+            13,
+            0,
+            9,
+            22,
+            18,
+            6,
+            2,
+            14,
+            12,
+            23,
+            21,
+            16,
+            20
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498526,
+          "history": [
+            20,
+            13,
+            14,
+            5,
+            3,
+            24,
+            9,
+            12,
+            17,
+            2,
+            6,
+            11,
+            19,
+            23,
+            16,
+            10,
+            7,
+            21,
+            18,
+            1,
+            15
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498509,
+          "history": [
+            7,
+            9,
+            0,
+            2,
+            20,
+            10,
+            11,
+            5,
+            6,
+            23,
+            18,
+            24,
+            1,
+            22,
+            3,
+            8,
+            13,
+            19,
+            17
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498589,
+          "history": [
+            19,
+            15,
+            1,
+            8,
+            0,
+            23,
+            11,
+            4,
+            22,
+            5,
+            18,
+            24,
+            9,
+            13,
+            21,
+            20,
+            2,
+            10,
+            12,
+            14,
+            7
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498510,
+          "history": [
+            18,
+            14,
+            15,
+            12,
+            0,
+            1,
+            17,
+            22,
+            4,
+            7,
+            23,
+            9,
+            6,
+            11,
+            3,
+            2,
+            13,
+            8,
+            5,
+            16
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498564,
+          "history": [
+            1,
+            12,
+            5,
+            16,
+            22,
+            10,
+            17,
+            15,
+            11,
+            4,
+            14,
+            7,
+            9,
+            0,
+            20,
+            24,
+            19,
+            18,
+            2,
+            23
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498575,
+          "history": [
+            17,
+            9,
+            21,
+            23,
+            3,
+            6,
+            13,
+            20,
+            15,
+            4,
+            12,
+            24,
+            10,
+            1,
+            0,
+            8,
+            11,
+            2,
+            19
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498514,
+          "history": [
+            1,
+            2,
+            16,
+            14,
+            4,
+            8,
+            5,
+            6,
+            23,
+            24,
+            15,
+            9,
+            7,
+            19,
+            22,
+            13,
+            20,
+            12,
+            3,
+            17,
+            0
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498554,
+          "history": [
+            8,
+            2,
+            18,
+            11,
+            0,
+            5,
+            17,
+            16,
+            24,
+            13,
+            12,
+            6,
+            4,
+            22,
+            20,
+            7,
+            15,
+            23,
+            3
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498578,
+          "history": [
+            1,
+            8,
+            24,
+            11,
+            19,
+            21,
+            17,
+            16,
+            3,
+            4,
+            7,
+            2,
+            18,
+            14,
+            15,
+            20,
+            22,
+            0,
+            23
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498524,
+          "history": [
+            13,
+            9,
+            16,
+            11,
+            5,
+            1,
+            8,
+            4,
+            18,
+            21,
+            6,
+            22,
+            12,
+            0,
+            23,
+            7,
+            17,
+            24,
+            15
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498520,
+          "history": [
+            12,
+            5,
+            11,
+            6,
+            1,
+            8,
+            22,
+            2,
+            0,
+            18,
+            13,
+            17,
+            10,
+            20,
+            7,
+            15,
+            21,
+            23,
+            9,
+            24,
+            14
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498577,
+          "history": [
+            4,
+            3,
+            15,
+            13,
+            8,
+            1,
+            0,
+            19,
+            17,
+            7,
+            18,
+            16,
+            10,
+            12,
+            6,
+            5,
+            22,
+            9,
+            14,
+            23,
+            11
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498539,
+          "history": [
+            9,
+            12,
+            19,
+            22,
+            6,
+            17,
+            21,
+            10,
+            18,
+            20,
+            0,
+            11,
+            15,
+            1,
+            23,
+            7,
+            14,
+            16,
+            2
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498550,
+          "history": [
+            12,
+            21,
+            3,
+            7,
+            5,
+            1,
+            19,
+            13,
+            9,
+            14,
+            10,
+            20,
+            6,
+            24,
+            22,
+            2,
+            17,
+            8,
+            18,
+            15,
+            23
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498545,
+          "history": [
+            20,
+            16,
+            2,
+            11,
+            13,
+            14,
+            19,
+            7,
+            3,
+            22,
+            1,
+            4,
+            10,
+            21,
+            12,
+            6,
+            0,
+            9,
+            24
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498513,
+          "history": [
+            21,
+            3,
+            19,
+            5,
+            17,
+            9,
+            23,
+            7,
+            0,
+            1,
+            13,
+            14,
+            15,
+            24,
+            18,
+            20,
+            8,
+            16,
+            10,
+            2
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498594,
+          "history": [
+            24,
+            10,
+            19,
+            23,
+            5,
+            2,
+            9,
+            20,
+            8,
+            16,
+            1,
+            11,
+            22,
+            18,
+            7,
+            12,
+            14,
+            6,
+            0,
+            15
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498503,
+          "history": [
+            23,
+            8,
+            24,
+            16,
+            12,
+            21,
+            14,
+            9,
+            7,
+            10,
+            0,
+            18,
+            17,
+            4,
+            20,
+            13,
+            3,
+            5,
+            19
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498585,
+          "history": [
+            9,
+            2,
+            16,
+            8,
+            0,
+            4,
+            20,
+            13,
+            21,
+            12,
+            5,
+            19,
+            6,
+            18,
+            15,
+            22,
+            23,
+            24,
+            3,
+            10
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498549,
+          "history": [
+            12,
+            18,
+            22,
+            17,
+            15,
+            5,
+            16,
+            19,
+            3,
+            23,
+            4,
+            14,
+            6,
+            9,
+            7,
+            0,
+            1,
+            13,
+            2,
+            21
+          ],
+          "label": 1
+        }
+      ],
+      "train": [
+        {
+          "family": 1498565,
+          "history": [
+            19,
+            12,
+            13,
+            11,
+            10,
+            16,
+            7,
+            1,
+            0,
+            21,
+            24,
+            17,
+            20,
+            3,
+            23,
+            22,
+            9,
+            8,
+            4,
+            18,
+            15
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498579,
+          "history": [
+            0,
+            3,
+            9,
+            16,
+            12,
+            23,
+            15,
+            17,
+            18,
+            11,
+            4,
+            22,
+            21,
+            20,
+            13,
+            5,
+            1,
+            2,
+            10,
+            7
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498531,
+          "history": [
+            2,
+            18,
+            22,
+            17,
+            7,
+            3,
+            0,
+            11,
+            4,
+            13,
+            1,
+            20,
+            6,
+            24,
+            10,
+            19,
+            12,
+            5,
+            15,
+            8
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498515,
+          "history": [
+            10,
+            14,
+            4,
+            9,
+            5,
+            7,
+            3,
+            18,
+            8,
+            6,
+            20,
+            22,
+            2,
+            23,
+            17,
+            13,
+            0,
+            12,
+            16
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498511,
+          "history": [
+            10,
+            0,
+            18,
+            5,
+            15,
+            14,
+            3,
+            8,
+            24,
+            21,
+            23,
+            9,
+            6,
+            20,
+            22,
+            13,
+            4,
+            19,
+            17,
+            2,
+            16
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498518,
+          "history": [
+            17,
+            24,
+            10,
+            23,
+            1,
+            9,
+            22,
+            21,
+            18,
+            14,
+            8,
+            11,
+            6,
+            20,
+            16,
+            12,
+            5,
+            4,
+            19
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498573,
+          "history": [
+            6,
+            3,
+            2,
+            17,
+            11,
+            0,
+            23,
+            13,
+            7,
+            9,
+            10,
+            22,
+            8,
+            16,
+            18,
+            19,
+            4,
+            24,
+            12,
+            5
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498572,
+          "history": [
+            24,
+            16,
+            20,
+            2,
+            1,
+            19,
+            15,
+            23,
+            14,
+            0,
+            22,
+            7,
+            11,
+            4,
+            21,
+            17,
+            10,
+            18,
+            12
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498512,
+          "history": [
+            15,
+            10,
+            18,
+            5,
+            12,
+            8,
+            7,
+            24,
+            0,
+            6,
+            17,
+            22,
+            19,
+            9,
+            16,
+            14,
+            2,
+            11,
+            4
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498535,
+          "history": [
+            24,
+            6,
+            5,
+            23,
+            12,
+            8,
+            13,
+            15,
+            2,
+            4,
+            1,
+            3,
+            0,
+            22,
+            21,
+            14,
+            16,
+            19,
+            17,
+            20,
+            10
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498557,
+          "history": [
+            12,
+            14,
+            5,
+            10,
+            4,
+            7,
+            2,
+            6,
+            1,
+            9,
+            17,
+            15,
+            8,
+            21,
+            3,
+            0,
+            18,
+            13,
+            20
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498537,
+          "history": [
+            9,
+            20,
+            4,
+            22,
+            0,
+            3,
+            10,
+            19,
+            6,
+            18,
+            7,
+            23,
+            12,
+            1,
+            14,
+            15,
+            13,
+            16,
+            11,
+            24
+          ],
+          "label": -1
+        },
+        {
+          "family": 1498576,
+          "history": [
+            21,
+            19,
+            11,
+            1,
+            18,
+            10,
+            8,
+            14,
+            15,
+            22,
+            6,
+            20,
+            2,
+            24,
+            3,
+            23,
+            0,
+            17,
+            9,
+            7
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498527,
+          "history": [
+            22,
+            24,
+            4,
+            18,
+            1,
+            19,
+            13,
+            17,
+            9,
+            14,
+            20,
+            8,
+            5,
+            16,
+            2,
+            21,
+            6,
+            11,
+            10
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498508,
+          "history": [
+            2,
+            16,
+            4,
+            7,
+            15,
+            18,
+            24,
+            13,
+            14,
+            22,
+            10,
+            0,
+            5,
+            8,
+            11,
+            6,
+            20,
+            19,
+            9,
+            12,
+            17
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498563,
+          "history": [
+            14,
+            24,
+            7,
+            15,
+            13,
+            12,
+            5,
+            22,
+            23,
+            17,
+            18,
+            2,
+            3,
+            19,
+            11,
+            16,
+            0,
+            1,
+            21
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498568,
+          "history": [
+            17,
+            1,
+            2,
+            11,
+            9,
+            12,
+            8,
+            21,
+            20,
+            16,
+            23,
+            0,
+            7,
+            22,
+            10,
+            3,
+            15,
+            14,
+            4,
+            13,
+            5
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498516,
+          "history": [
+            23,
+            9,
+            14,
+            13,
+            11,
+            5,
+            21,
+            15,
+            24,
+            17,
+            8,
+            10,
+            16,
+            2,
+            3,
+            20,
+            18,
+            4,
+            19,
+            1
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498582,
+          "history": [
+            24,
+            20,
+            5,
+            7,
+            10,
+            6,
+            18,
+            23,
+            15,
+            22,
+            8,
+            4,
+            11,
+            13,
+            2,
+            14,
+            16,
+            1,
+            19,
+            3
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498551,
+          "history": [
+            17,
+            24,
+            4,
+            9,
+            16,
+            11,
+            23,
+            14,
+            7,
+            8,
+            20,
+            12,
+            10,
+            2,
+            22,
+            0,
+            1,
+            18,
+            13
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498534,
+          "history": [
+            23,
+            16,
+            12,
+            11,
+            19,
+            5,
+            22,
+            20,
+            3,
+            9,
+            10,
+            18,
+            0,
+            17,
+            15,
+            2,
+            13,
+            4,
+            14,
+            6
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498501,
+          "history": [
+            22,
+            14,
+            7,
+            19,
+            20,
+            0,
+            9,
+            15,
+            13,
+            6,
+            17,
+            23,
+            21,
+            2,
+            1,
+            16,
+            11,
+            8,
+            10,
+            5
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498538,
+          "history": [
+            13,
+            0,
+            2,
+            3,
+            16,
+            24,
+            22,
+            11,
+            23,
+            9,
+            14,
+            4,
+            19,
+            10,
+            15,
+            20,
+            5,
+            8,
+            21,
+            1,
+            18
+          ],
+          "label": 1
+        },
+        {
+          "family": 1498570,
+          "history": [
+            5,
+            13,
+            24,
+            7,
+            10,
+            4,
+            16,
+            6,
+            23,
+            21,
+            17,
+            1,
+            14,
+            12,
+            11,
+            15,
+            9,
+            18,
+            2,
+            3
+          ],
+          "label": 1
+        }
+      ]
+    }
+  },
+  "models": {
+    "late_model_gravity_connect4_1497_B.bin": "862d7ff579c67182d5fbe028c7c5e43d7cb63ab760330377666776ec8dcb3205",
+    "late_model_gravity_connect4_1497_BA.bin": "5221df0dfdc25581fc34affde4ec9c1950ec4d8970701de736c9df7128739aea",
+    "late_model_gravity_connect4_1497_E.bin": "c9085cd979cfadd48cecd09459015efe71395c1997b013b30e66f8c3d54a6a23",
+    "late_model_gravity_connect4_1497_EA.bin": "2c78807d1c80639cfec190a2929b4a5ed752a1fddba055033be2561a02830c91",
+    "late_model_gravity_connect4_1497_X.bin": "ddc5fa45be295ece9668714fbe90a7fcce2508d993916ff89abaa6ffc4bb0f05",
+    "late_model_gravity_connect4_1497_XA.bin": "0ccbc2366aa960c83fb8969e2c0e204b0bc361e23bdb3a42ab54f6c283430f8c",
+    "late_model_gravity_connect4_1498_B.bin": "beeb2ad0af6622eed85d11b0dab261f081c74c2972332afcd9ab0b1d2af3f4f6",
+    "late_model_gravity_connect4_1498_BA.bin": "4f1e259df04ea1abc19d3aeeec728c69b9a69024a17ca09152ed916e0366fa79",
+    "late_model_gravity_connect4_1498_E.bin": "96e48e0159e7be8c84490266fc8f6f559f0fc3fb869d9c78947c4729874f553d",
+    "late_model_gravity_connect4_1498_EA.bin": "fac1893478b7dc2eafb2a53162ac100c642405773c3c8032fe256291146d7041",
+    "late_model_gravity_connect4_1498_X.bin": "997559f6b55048f93b341ae5cf75fb99c04b0ffa9573f3ae37eec85888ec3bce",
+    "late_model_gravity_connect4_1498_XA.bin": "3287c4b4a6342bb74474bb59aa9d9f217be962a939ebf095eac115ba4971203c",
+    "late_model_hex5_1497_B.bin": "58a0de02bf1c05035396976bd6e9a12d5994eae8dcdb6ea9ccdb09fc6122080e",
+    "late_model_hex5_1497_BA.bin": "f3499612fb3711c75687b24361fcc5d738069984539b43a3aef4e024f102b4cf",
+    "late_model_hex5_1497_E.bin": "53f13d4004e5a287a307ad932b2bd92456af4612dc33aeda9e50755dbea84e7c",
+    "late_model_hex5_1497_EA.bin": "f918bc14a902a9f81eaaaf9cbad4e0c8d97964a1b4d480ef5c0702be80310a6e",
+    "late_model_hex5_1497_X.bin": "b01ee378a52ccf74e706366487cb6ca433b935e6942ab771fe775bc8c44f11d5",
+    "late_model_hex5_1497_XA.bin": "0ecc016ca2dfb4542f46a79188cbb11478d8f24d88d1104d8ec81f6199aa70d1",
+    "late_model_hex5_1498_B.bin": "554dfd33901e53a895d3ce38b09b2fd52fbc3b342bbbee12d0458f8d2076b828",
+    "late_model_hex5_1498_BA.bin": "db9dbebcea58276fa80123522c91285aaa938ec629d9b5fc2b53b419752232f2",
+    "late_model_hex5_1498_E.bin": "10e236fae0996918a8ef130db7ffc40cc6ace37cd04c87047c3ed3d8cc17a7a9",
+    "late_model_hex5_1498_EA.bin": "75214847514805bab09f2f52b40215a98548b6f65ff0803e0004212e11ba7e20",
+    "late_model_hex5_1498_X.bin": "5482331c11d4b371d16c94b3375fb30e989f075e1f5033e487b3290706275532",
+    "late_model_hex5_1498_XA.bin": "b666f32dfa7b9e20a82e7a6c2ff7d18d029b009826e1b7e292699884741968ae"
+  },
+  "scope": "conditional exact classes; actual PB teacher receipts already charged in probe, no fake labels, no main selection. Actual trained prior only; native main arena separate."
+}
