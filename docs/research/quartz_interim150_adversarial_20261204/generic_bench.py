@@ -57,7 +57,7 @@ def config(lane, cap, candidate):
                search_profile="quartz" if candidate else "baseline")
     if candidate:
         out["meta_cert"] = 23
-    if lane.startswith("go"):
+    if lane.startswith(("go9_", "go13_", "go19_")):
         rule = {"cn": "chinese", "jp": "japanese", "kr": "korean"}[lane.rsplit("_", 1)[1]]
         # Frozen Origin150 SmallNet/native lanes all used komi=7.5.
         out.update(go_ruleset=rule, go_scoring="area" if rule == "chinese" else "territory",
@@ -200,7 +200,7 @@ def adapter(lane):
         return GomokuGameAdapter(7, 4, variant=lane)
     if lane.startswith("gomoku15"):
         return GomokuGameAdapter(15, 5, variant=lane)
-    if lane.startswith("go"):
+    if lane.startswith(("go9_", "go13_", "go19_")):
         size = int(lane[2:].split("_")[0])
         rule = {"cn": "chinese", "jp": "japanese", "kr": "korean"}[lane.rsplit("_",1)[1]]
         return GoGameAdapter(size, komi=7.5, ruleset=rule,
@@ -241,7 +241,7 @@ def plan():
         lanes={lane:dict(model=str(ORUN/"models"/lane/"1507"/"B.bin"),
                         model_sha=sha(ORUN/"models"/lane/"1507"/"B.bin"),
                         candidate_cfg=config(lane,16,True), baseline_cfg=config(lane,16,False),
-                        horizon=256 if lane.startswith(("go9", "go13", "go19", "chess"))
+                        horizon=256 if lane.startswith(("go9_", "go13_", "go19_", "chess"))
                                 else 10 if lane=="tictactoe" else 50 if lane=="gomoku7" else 226)
                for lane in LANES})
 
@@ -266,7 +266,8 @@ def play(job):
             raise TimeoutError("fixed per-game 60-second cap")
         return t
     try:
-        ss = {side:Server(net, str(logbase)+f".{side}.stderr") for side in ("X","Y")}
+        for side in ("X","Y"):
+            ss[side] = Server(net, str(logbase)+f".{side}.stderr")
         rng = random.Random(job["opening_seed"])
         chess = lane.startswith("chess")
         if chess:
@@ -290,7 +291,7 @@ def play(job):
                 a=rng.choice([a for a in g.legal_moves() if a < len(g._board)])
                 opening.append(int(a))
                 g.apply_move(a)
-            horizon=256 if lane.startswith("go") else len(g._board)+1
+            horizon=256 if lane.startswith(("go9_", "go13_", "go19_")) else len(g._board)+1
         out["initial_state"] = chess_payload(state,lane) if chess else state_payload(g)
         out["opening_sha"] = hashlib.sha256(json.dumps(out["initial_state"],sort_keys=True).encode()).hexdigest()
         while len(rows)+len(opening) < horizon:
@@ -314,8 +315,12 @@ def play(job):
             rec=dict(ply=len(opening)+len(rows),side=side,player=player)
             try:
                 response=ss[side].request(request,remaining())
-            finally:
+            except Exception:
                 rec["cost"]=ss[side].last_cost
+                rec["search_failed"]=True
+                rows.append(rec)
+                raise
+            rec["cost"]=ss[side].last_cost
             best=int(response.get("best_move",-1))
             rec.update(best=best,iterations=response.get("iterations"),
                 evaluator_calls=response.get("evaluator_calls"),stop=response.get("stop_reason"),
