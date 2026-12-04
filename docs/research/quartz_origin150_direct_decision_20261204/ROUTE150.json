@@ -1,0 +1,196 @@
+{
+  "acceptance": "2970dd58e792d2c30f754582ec142e2c1c48a707c8fc36b6d10a0032a3937eb9",
+  "calibration": "550a7e007e0ef8860fdd2be3e005bf970720730ee893c9812913a7826f0f0415",
+  "lanes": {
+    "gravity_connect4": {
+      "config": "P0:P0",
+      "far": {
+        "acceptance": {
+          "calls": [
+            42,
+            42
+          ],
+          "cert": 0,
+          "changes": 0,
+          "cpu_ns": [
+            1493590,
+            1493590
+          ],
+          "exact": 4,
+          "improved": 0,
+          "mean_cpu_delta_ns": 0,
+          "mean_gain": 0,
+          "n": 4,
+          "net": 0.0,
+          "new_calls": 0,
+          "proof_nodes": 0,
+          "regret": [
+            0,
+            0
+          ],
+          "worse": 0
+        },
+        "choice": "P0",
+        "passed": true,
+        "proposed": "P0"
+      },
+      "near": {
+        "acceptance": {
+          "calls": [
+            76,
+            76
+          ],
+          "cert": 38,
+          "changes": 0,
+          "cpu_ns": [
+            20182911,
+            20182911
+          ],
+          "exact": 44,
+          "improved": 0,
+          "mean_cpu_delta_ns": 0,
+          "mean_gain": 0,
+          "n": 44,
+          "net": 0.0,
+          "new_calls": 0,
+          "proof_nodes": 0,
+          "regret": [
+            0,
+            0
+          ],
+          "worse": 0
+        },
+        "choice": "P0",
+        "passed": true,
+        "proposed": "P0"
+      }
+    },
+    "hex5": {
+      "config": "P0:P0",
+      "far": {
+        "acceptance": {
+          "calls": [
+            77,
+            77
+          ],
+          "cert": 0,
+          "changes": 0,
+          "cpu_ns": [
+            2399228,
+            2399228
+          ],
+          "exact": 8,
+          "improved": 0,
+          "mean_cpu_delta_ns": 0,
+          "mean_gain": 0,
+          "n": 8,
+          "net": 0.0,
+          "new_calls": 0,
+          "proof_nodes": 0,
+          "regret": [
+            0,
+            0
+          ],
+          "worse": 0
+        },
+        "choice": "P0",
+        "passed": true,
+        "proposed": "P0"
+      },
+      "near": {
+        "acceptance": {
+          "calls": [
+            110,
+            144
+          ],
+          "cert": 26,
+          "changes": 13,
+          "cpu_ns": [
+            16664135,
+            6568879
+          ],
+          "exact": 40,
+          "improved": 0,
+          "mean_cpu_delta_ns": -252381.4,
+          "mean_gain": 0,
+          "n": 40,
+          "net": -0.017091971,
+          "new_calls": 34,
+          "proof_nodes": 56,
+          "regret": [
+            0,
+            0
+          ],
+          "worse": 0
+        },
+        "choice": "P0",
+        "passed": false,
+        "proposed": "PH"
+      }
+    },
+    "tictactoe": {
+      "config": "PH:P0",
+      "far": {
+        "acceptance": {
+          "calls": [
+            223,
+            223
+          ],
+          "cert": 0,
+          "changes": 0,
+          "cpu_ns": [
+            6781979,
+            6781979
+          ],
+          "exact": 21,
+          "improved": 0,
+          "mean_cpu_delta_ns": 0,
+          "mean_gain": 0,
+          "n": 21,
+          "net": 0.0,
+          "new_calls": 0,
+          "proof_nodes": 0,
+          "regret": [
+            7,
+            7
+          ],
+          "worse": 0
+        },
+        "choice": "P0",
+        "passed": true,
+        "proposed": "P0"
+      },
+      "near": {
+        "acceptance": {
+          "calls": [
+            159,
+            210
+          ],
+          "cert": 14,
+          "changes": 9,
+          "cpu_ns": [
+            13841504,
+            5361284
+          ],
+          "exact": 27,
+          "improved": 4,
+          "mean_cpu_delta_ns": -314082.22222222225,
+          "mean_gain": 0.18518518518518517,
+          "n": 27,
+          "net": 0.1471455185185185,
+          "new_calls": 51,
+          "proof_nodes": 800,
+          "regret": [
+            7,
+            2
+          ],
+          "worse": 0
+        },
+        "choice": "PH",
+        "passed": true,
+        "proposed": "PH"
+      }
+    }
+  },
+  "scope": "frozen actual pre-prefix gap routing, no exact oracle in deployment"
+}
