@@ -9,7 +9,7 @@
       "log_priority": 0.0027709056830732175,
       "name": "paid shadow gate with forced resident bypass",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07688178476822044,
+      "proposal_weight": 0.07140424809471281,
       "route": "paid_gate_control"
     },
     "N154-C02": {
@@ -21,7 +21,7 @@
       "log_priority": 0.0,
       "name": "objective-preserving repeated-window target compression",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "source_gate_fit"
     },
     "N154-C03": {
@@ -30,7 +30,16 @@
       "log_priority": 0.0,
       "name": "interval-valued worst-member alias targets",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
+      "route": "reserve"
+    },
+    "N154-C04": {
+      "id": "N154-C04",
+      "initial_log_priority": 0.0,
+      "log_priority": 0.0,
+      "name": "startup amortization with waiting and retention price",
+      "prior_status": "explicit_context_transfer_heuristic",
+      "proposal_weight": 0.07124619709810022,
       "route": "reserve"
     },
     "N154-R01": {
@@ -43,7 +52,7 @@
       "name": "CPU-debt-aware resource-price frontier",
       "novelty_scope": "new application to native threshold crossing and client gate tax",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07800101871939896,
+      "proposal_weight": 0.07244379191309241,
       "route": "CPU_comparator"
     },
     "N154-R02": {
@@ -56,7 +65,7 @@
       "name": "competitive admission with explicit victim opportunity loss",
       "novelty_scope": "new concrete construction against canonical153 registry",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "native_or_learning_contract"
     },
     "N154-R03": {
@@ -69,7 +78,7 @@
       "name": "nonpreemptible CPU quantum and tail governor",
       "novelty_scope": "new concrete construction against canonical153 registry",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07800101871939896,
+      "proposal_weight": 0.07244379191309241,
       "route": "native_or_learning_contract"
     },
     "N154-R04": {
@@ -80,7 +89,7 @@
       "name": "typed-alias worst-member action-gap hinge",
       "novelty_scope": "new concrete construction against canonical153 registry",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "native_or_learning_contract"
     },
     "N154-R05": {
@@ -92,7 +101,7 @@
       "log_priority": 0.0,
       "name": "source-to-CPU-target routing regret decomposition",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "paid_shared_gate"
     },
     "N154-R06": {
@@ -101,7 +110,7 @@
       "log_priority": 0.0,
       "name": "conditional runtime risk spending including initial event",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "reserve"
     },
     "N154-R07": {
@@ -110,7 +119,7 @@
       "log_priority": 0.0,
       "name": "bounded renewal work as a CPU reference model",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "reserve"
     },
     "N154-R08": {
@@ -122,7 +131,7 @@
       "log_priority": 0.0,
       "name": "clock-stopping distribution on a coupled logical trace",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "CPU_comparator"
     },
     "N154-R09": {
@@ -131,7 +140,7 @@
       "log_priority": 0.0,
       "name": "smooth alias hinge with explicit approximation bound",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "reserve"
     },
     "N154-R10": {
@@ -140,7 +149,7 @@
       "log_priority": 0.0,
       "name": "episode-scoped reachability before durable consolidation",
       "prior_status": "explicit_context_transfer_heuristic",
-      "proposal_weight": 0.07671161777929816,
+      "proposal_weight": 0.07124619709810022,
       "route": "reserve"
     }
   },
@@ -176,6 +185,13 @@
       "kind": "derived",
       "performance_credit": false,
       "sha256": "5fb00a3e619e731cac5d898a606d1a08de9c33dbc7bbce0ea92f3a18e80fbede"
+    },
+    "C04:8ca16d2540040e4ee7a92604efbd0947bc78f1e554c5b40400adcee40ebecc42": {
+      "artifact": "docs/research/quartz_origin154_cpu_memory_20261205/C04.md",
+      "candidate": "N154-C04",
+      "kind": "derived",
+      "performance_credit": false,
+      "sha256": "8ca16d2540040e4ee7a92604efbd0947bc78f1e554c5b40400adcee40ebecc42"
     },
     "R01:0c5c84f173ae66cb373bc615c1a63f245810651c8d84a5920bbb69887e671cfa": {
       "artifact": "docs/research/quartz_origin154_cpu_memory_20261205/R01.md",
@@ -601,6 +617,26 @@
         "N154-R08": 0.07671161777929816,
         "N154-R09": 0.07671161777929816,
         "N154-R10": 0.07671161777929816
+      }
+    },
+    {
+      "evidence": "C04:8ca16d2540040e4ee7a92604efbd0947bc78f1e554c5b40400adcee40ebecc42",
+      "stage": "C04",
+      "weights": {
+        "N154-C01": 0.07140424809471281,
+        "N154-C02": 0.07124619709810022,
+        "N154-C03": 0.07124619709810022,
+        "N154-C04": 0.07124619709810022,
+        "N154-R01": 0.07244379191309241,
+        "N154-R02": 0.07124619709810022,
+        "N154-R03": 0.07244379191309241,
+        "N154-R04": 0.07124619709810022,
+        "N154-R05": 0.07124619709810022,
+        "N154-R06": 0.07124619709810022,
+        "N154-R07": 0.07124619709810022,
+        "N154-R08": 0.07124619709810022,
+        "N154-R09": 0.07124619709810022,
+        "N154-R10": 0.07124619709810022
       }
     }
   ]
