@@ -1,0 +1,463 @@
+{
+  "heaptrack_version": "heaptrack 1.5.0",
+  "parity": [
+    {
+      "cap": 256,
+      "lane": "tictactoe",
+      "roots": 4
+    },
+    {
+      "cap": 256,
+      "lane": "gomoku7",
+      "roots": 4
+    },
+    {
+      "cap": 256,
+      "lane": "gravity_connect4",
+      "roots": 4
+    },
+    {
+      "cap": 256,
+      "lane": "hex5",
+      "roots": 4
+    },
+    {
+      "cap": 256,
+      "lane": "chess",
+      "roots": 4
+    },
+    {
+      "cap": 256,
+      "lane": "go9_cn",
+      "roots": 4
+    },
+    {
+      "cap": 256,
+      "lane": "rapfi15",
+      "roots": 4
+    }
+  ],
+  "results": [
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/tictactoe/TL/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "tictactoe",
+        "profile"
+      ],
+      "arm": "TL",
+      "files": {
+        "heaptrack/tictactoe/TL/heap.zst": "3d0b2f00b2762b1425734e2595b5f63b868a47b727715267c8c648f5dd5edb2f",
+        "heaptrack/tictactoe/TL/profiler.stderr": "67ef38cc135b9d5215243d278612f771d7fec71b89bb436136002cb8aaf1975c",
+        "heaptrack/tictactoe/TL/raw.jsonl": "ffae7bd1da141afdd5db13f2e7e864bd2560f36db35dae206a2c460e6e3ffa51",
+        "heaptrack/tictactoe/TL/summary.txt": "32f5862bb07d8c3d2b88566c181bcb8a4dd5832688a3793289913d448823eceb"
+      },
+      "lane": "tictactoe",
+      "metrics": {
+        "calls to allocation functions": "19498 (19957/s)",
+        "peak RSS": "19.95M",
+        "peak heap memory consumption": "22.53M",
+        "temporary memory allocations": "3231 (3307/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/tictactoe/CA/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "tictactoe",
+        "profile"
+      ],
+      "arm": "CA",
+      "files": {
+        "heaptrack/tictactoe/CA/heap.zst": "1b0a8ac437daf515111f5759a656088e870903c78369c6084d6a936a0ea63418",
+        "heaptrack/tictactoe/CA/profiler.stderr": "7b920e7d21dde65e2fd2d1a0cf87c77dc526abbe26a29d5f3c14d6da0b1e680f",
+        "heaptrack/tictactoe/CA/raw.jsonl": "2105fd5150b5d5210d7d8e3ee9fa499b83e8b89bbde86ef58eabe7ac55dcb407",
+        "heaptrack/tictactoe/CA/summary.txt": "08fb66123dcb80374994a3674c8c3d03f800bcd5392d0f6619cf5bb1f38d2748"
+      },
+      "lane": "tictactoe",
+      "metrics": {
+        "calls to allocation functions": "19061 (19469/s)",
+        "peak RSS": "23.06M",
+        "peak heap memory consumption": "22.53M",
+        "temporary memory allocations": "3037 (3102/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/gomoku7/TL/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "gomoku7",
+        "profile"
+      ],
+      "arm": "TL",
+      "files": {
+        "heaptrack/gomoku7/TL/heap.zst": "58cae54a2f8ad329e82f2936640c61992a61a177086642759243d385c5176952",
+        "heaptrack/gomoku7/TL/profiler.stderr": "bc1a76e4804442cbf4abba911462eb190fa792f580ad1ddec712ac4212049a56",
+        "heaptrack/gomoku7/TL/raw.jsonl": "1f0c37badb25f71c0e9a6995ca5ee5d61c6a87e27d7a7708dc7a3a1f9c6e4e6b",
+        "heaptrack/gomoku7/TL/summary.txt": "ccd34edb7ed049c6880be346218919ea920432306859ebe3594e16c0f8d09c8b"
+      },
+      "lane": "gomoku7",
+      "metrics": {
+        "calls to allocation functions": "47262 (387393/s)",
+        "peak RSS": "27.71M",
+        "peak heap memory consumption": "23.00M",
+        "temporary memory allocations": "2849 (23352/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/gomoku7/CA/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "gomoku7",
+        "profile"
+      ],
+      "arm": "CA",
+      "files": {
+        "heaptrack/gomoku7/CA/heap.zst": "fbcdb000c4542d84b1d5250a65d25cabd2fd868f4ff4301dd4aab1ac6848339e",
+        "heaptrack/gomoku7/CA/profiler.stderr": "c6ce1e0d06fc5134f644e3f0841e6a478c73f2dd23542a98dfb71cee8a8a7d14",
+        "heaptrack/gomoku7/CA/raw.jsonl": "19ff65970179730b9c85565f3c8a0da3cfebaeb68818499fede375f3e36b26f8",
+        "heaptrack/gomoku7/CA/summary.txt": "79b17bdfe8bf8fb66219509e07f3a1b14766c245da663185c07a02a415fe3ac0"
+      },
+      "lane": "gomoku7",
+      "metrics": {
+        "calls to allocation functions": "44510 (358951/s)",
+        "peak RSS": "27.50M",
+        "peak heap memory consumption": "22.98M",
+        "temporary memory allocations": "1921 (15491/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/gravity_connect4/TL/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "gravity_connect4",
+        "profile"
+      ],
+      "arm": "TL",
+      "files": {
+        "heaptrack/gravity_connect4/TL/heap.zst": "035fb4e96061a7f562cdb350af53f737b2bd54f62767120a3008236acce04f8a",
+        "heaptrack/gravity_connect4/TL/profiler.stderr": "15de5903880b0bca52e8493216ab0d011a8b5d42c4df71027fe3438b14f35e12",
+        "heaptrack/gravity_connect4/TL/raw.jsonl": "ff5300321fb5de054da5ef074e6f7e0e3d1ba8567ae0bfec30861a0122da9fca",
+        "heaptrack/gravity_connect4/TL/summary.txt": "91c0905d08a3db7c6fdb2ab587639e78db5aa8b578581c15df0130d699c5366b"
+      },
+      "lane": "gravity_connect4",
+      "metrics": {
+        "calls to allocation functions": "26581 (258067/s)",
+        "peak RSS": "24.91M",
+        "peak heap memory consumption": "22.53M",
+        "temporary memory allocations": "10687 (103757/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/gravity_connect4/CA/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "gravity_connect4",
+        "profile"
+      ],
+      "arm": "CA",
+      "files": {
+        "heaptrack/gravity_connect4/CA/heap.zst": "f7ce3f634f37a7d9c4b0cac672ed6857c6b62343c680b2c1340b9fbec215dc02",
+        "heaptrack/gravity_connect4/CA/profiler.stderr": "83ebb542d1631e8f726481cb4757ad1819dacd122239ed3926cfd7e659795e97",
+        "heaptrack/gravity_connect4/CA/raw.jsonl": "633feebb32977b25e688f1c6de68b7ef63eb81b88296ab5f150dc1196eaf5bfe",
+        "heaptrack/gravity_connect4/CA/summary.txt": "5f29ba46792b2c4566e6b910cb2fa6531a78144c8de80e4ba2a5c72a7d08f23c"
+      },
+      "lane": "gravity_connect4",
+      "metrics": {
+        "calls to allocation functions": "25275 (238443/s)",
+        "peak RSS": "27.44M",
+        "peak heap memory consumption": "22.52M",
+        "temporary memory allocations": "10243 (96632/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/hex5/TL/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "hex5",
+        "profile"
+      ],
+      "arm": "TL",
+      "files": {
+        "heaptrack/hex5/TL/heap.zst": "251bd833a95fcd7afd32d89a825c79dc9e83f4ec8d13f3a273a3d4b4e435bf6e",
+        "heaptrack/hex5/TL/profiler.stderr": "1d76bdef7b50e94d97fab58a5fd5d3f5b84ea58dfdce958081a2c6efacecf953",
+        "heaptrack/hex5/TL/raw.jsonl": "5cb8bae4c8acb44214a76eb76491d12d390a27bd1aef32abf1cf0ff7e54574f0",
+        "heaptrack/hex5/TL/summary.txt": "99494cb348b3a8c56da0f63a7f445abdd80f07eaf6b0a0b6e78ca25f16213c00"
+      },
+      "lane": "hex5",
+      "metrics": {
+        "calls to allocation functions": "43182 (419242/s)",
+        "peak RSS": "21.26M",
+        "peak heap memory consumption": "22.37M",
+        "temporary memory allocations": "33251 (322825/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/hex5/CA/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "hex5",
+        "profile"
+      ],
+      "arm": "CA",
+      "files": {
+        "heaptrack/hex5/CA/heap.zst": "a358dcfe8967578cc2f7e6107dbef4e9ab54201e2ab7d956befc5ca5ff5aacd3",
+        "heaptrack/hex5/CA/profiler.stderr": "7223179b5fa2a90b35dcb116021119be88af7e0ee3c8213147bfee982e853ab1",
+        "heaptrack/hex5/CA/raw.jsonl": "9444570ffdd0cc0178b23a879de8db8097f2c7e23c0f48866ca641dc3abf6538",
+        "heaptrack/hex5/CA/summary.txt": "811db6003fe5d6b757295f6cd2e31a4e489d4c9c77ac8e3a16070808bd236e23"
+      },
+      "lane": "hex5",
+      "metrics": {
+        "calls to allocation functions": "40978 (379425/s)",
+        "peak RSS": "22.57M",
+        "peak heap memory consumption": "22.35M",
+        "temporary memory allocations": "32508 (301000/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/chess/TL/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "chess",
+        "profile"
+      ],
+      "arm": "TL",
+      "files": {
+        "heaptrack/chess/TL/heap.zst": "f761ed3260762e4fc8bf522eb7154367b57d9865929ad7160908058404725339",
+        "heaptrack/chess/TL/profiler.stderr": "6c4657c88a771262886e347dadafbac6bd63306b44f24d44f1e39ad875f6a44f",
+        "heaptrack/chess/TL/raw.jsonl": "0b501f360b9b7912f398daa466cf298352b7182d523068d8b04d5dd4c2c7dfd2",
+        "heaptrack/chess/TL/summary.txt": "f0f6cd095158435e877d84cb01995d561b6d4ae0b9afd25ee9ca43d2ef817873"
+      },
+      "lane": "chess",
+      "metrics": {
+        "calls to allocation functions": "90399 (655065/s)",
+        "peak RSS": "25.37M",
+        "peak heap memory consumption": "22.54M",
+        "temporary memory allocations": "64188 (465130/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/chess/CA/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "chess",
+        "profile"
+      ],
+      "arm": "CA",
+      "files": {
+        "heaptrack/chess/CA/heap.zst": "9e7781540901c37c63c1db8aa595243ce79a8d601cabd5e3628bf8b98c4e5b5e",
+        "heaptrack/chess/CA/profiler.stderr": "9123513815aa33f45f86763638de08531a847767df24d0a6353f4376eec8e7b9",
+        "heaptrack/chess/CA/raw.jsonl": "31853447db4abf5eca28f66c8d485a13af9477e433f141581368ea6054138643",
+        "heaptrack/chess/CA/summary.txt": "ea630a05133c80a6eb86815254797d5d0cda65096fbaefc3c0393faa2d8488a8"
+      },
+      "lane": "chess",
+      "metrics": {
+        "calls to allocation functions": "87387 (672207/s)",
+        "peak RSS": "21.57M",
+        "peak heap memory consumption": "22.52M",
+        "temporary memory allocations": "63172 (485938/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/go9_cn/TL/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "go9_cn",
+        "profile"
+      ],
+      "arm": "TL",
+      "files": {
+        "heaptrack/go9_cn/TL/heap.zst": "c73c244325a003be7a8470f4739fc1ad4f1e748559ce40d5e440317469fd2d67",
+        "heaptrack/go9_cn/TL/profiler.stderr": "a68df6a265cd9875371c88ff786a2295742df1d2c4f2723370d84258d524ed86",
+        "heaptrack/go9_cn/TL/raw.jsonl": "a67965de50ab8041b46a76447fed7a975752ec534ec5af46cf35dd5137f0c9db",
+        "heaptrack/go9_cn/TL/summary.txt": "8ce6db633069c14e083525809df700d9e7461d8e061d969101d2482cc883b518"
+      },
+      "lane": "go9_cn",
+      "metrics": {
+        "calls to allocation functions": "236095 (1146092/s)",
+        "peak RSS": "26.66M",
+        "peak heap memory consumption": "22.85M",
+        "temporary memory allocations": "132830 (644805/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/go9_cn/CA/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "go9_cn",
+        "profile"
+      ],
+      "arm": "CA",
+      "files": {
+        "heaptrack/go9_cn/CA/heap.zst": "2269811c559ccf5561f4e31942fa58478f1a39e85330e569d4cb75bedee62ef9",
+        "heaptrack/go9_cn/CA/profiler.stderr": "785c0d4d49a1221070e84df64aab52774c9251a55d500845d3f525eaa928dbbf",
+        "heaptrack/go9_cn/CA/raw.jsonl": "8d599008ab42a50dbc0f8195ea978f747aa98cad458d591d62611774b263404f",
+        "heaptrack/go9_cn/CA/summary.txt": "1b7b5c43c5c832de9801a1fbd47b167aeb470ee3a73705282e2880313ec983fc"
+      },
+      "lane": "go9_cn",
+      "metrics": {
+        "calls to allocation functions": "233094 (1220387/s)",
+        "peak RSS": "25.26M",
+        "peak heap memory consumption": "22.84M",
+        "temporary memory allocations": "131819 (690151/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/rapfi15/TL/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "rapfi15",
+        "profile"
+      ],
+      "arm": "TL",
+      "files": {
+        "heaptrack/rapfi15/TL/heap.zst": "fa56f60fe25b239ec0b6e88ec55550657b8c1715dcbd22789900e7346ae1a2ac",
+        "heaptrack/rapfi15/TL/profiler.stderr": "6e09e285dbb39ecf6b81617040417a96b799d01891dcfff851e06e2dbd427ab0",
+        "heaptrack/rapfi15/TL/raw.jsonl": "7d8b188d431a1d571481da7cc620fb0a19060fc7b9f69f1720a128b82b134ad5",
+        "heaptrack/rapfi15/TL/summary.txt": "0a72e4d99115b5a97ecf0b1012d57a0609440e7a9a3185417ce8852fa470a596"
+      },
+      "lane": "rapfi15",
+      "metrics": {
+        "calls to allocation functions": "126680 (246939/s)",
+        "peak RSS": "33.45M",
+        "peak heap memory consumption": "24.60M",
+        "temporary memory allocations": "17673 (34450/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "heaptrack",
+        "--record-only",
+        "-o",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/heaptrack/rapfi15/CA/heap",
+        "/home/cosmosapjw/quantum/research/quartz_origin148_value_learning_run_20261204/mcts_demo148",
+        "--hetero148",
+        "rapfi15",
+        "profile"
+      ],
+      "arm": "CA",
+      "files": {
+        "heaptrack/rapfi15/CA/heap.zst": "1749980b135d2a158c09a4b927029d5523e5b599e215242fa48358f4d7b1af52",
+        "heaptrack/rapfi15/CA/profiler.stderr": "ef1934bda1f54ca76ef9ca4409e4fd973665309e2c7ab7ee4fe737a0a230e3a4",
+        "heaptrack/rapfi15/CA/raw.jsonl": "e8b6e79b6bdc4d370a0253d1c993ec6f9bab8bd5bc0e33f4540ccac32b38d166",
+        "heaptrack/rapfi15/CA/summary.txt": "a97c12348beddc614d4536c520188bc3bf6500a87c33fe264470bd69559fdb2b"
+      },
+      "lane": "rapfi15",
+      "metrics": {
+        "calls to allocation functions": "123883 (238695/s)",
+        "peak RSS": "34.13M",
+        "peak heap memory consumption": "24.59M",
+        "temporary memory allocations": "16730 (32235/s)",
+        "total memory leaked": "548B"
+      },
+      "rows": 4,
+      "scope": "main-process heaptrack instrumentation; no child heap or uninstrumented timing claim",
+      "status": "PASS"
+    }
+  ],
+  "scope": "actual fresh processes; peak live requested heap, total allocation calls, heaptrack overhead; no child memory. Separate from uninstrumented timing."
+}
