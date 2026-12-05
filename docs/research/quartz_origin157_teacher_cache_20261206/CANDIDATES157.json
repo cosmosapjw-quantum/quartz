@@ -3,8 +3,53 @@
     "name": "branch-resolved cached-autograd computation",
     "equation": "E[C_P-C_PC]=sum_b p_b(n_h(b)c_h+n_v(b)c_v-c_s(b))",
     "consumer": "fit157 PC branch counters, whole-fit timings and exact trajectory comparison",
-    "lineage": ["N156-R07", "N156-R03"],
+    "lineage": [
+      "N156-R07",
+      "N156-R03"
+    ],
     "status": "derived_conditional_cost_partition",
     "novelty_scope": "new branch-conditioned construction relative to inspected Origin153-156/FRG corpus"
+  },
+  "R02": {
+    "name": "finite-mask spectral head curvature",
+    "equation": "L_head=||sqrt(m)H||_2^2/(2B)",
+    "consumer": "frozen-head shadow and serialization step margin",
+    "lineage": [
+      "N156-R04"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R03": {
+    "name": "finite-step teacher perturbation transport",
+    "equation": "D_next<=rho D+eta||(Q-P)^T H/B||F",
+    "consumer": "48-step frozen-head shadow; logits and direct-policy margin",
+    "lineage": [
+      "N156-R03",
+      "N156-R07"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R04": {
+    "name": "serialization-aware protected descent",
+    "equation": "Delta f<=-alpha gamma a+||g||r+(L/2)(alpha||d||+r)^2",
+    "consumer": "measured saved-head roundoff and protected-candidate diagnostics",
+    "lineage": [
+      "N156-R06"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R05": {
+    "name": "gradient-cancelling teacher mixture",
+    "equation": "min_w w^T G w; G_jk=<B_j,B_k>; w in simplex",
+    "consumer": "train-only teacher mixture diagnostic and optional future target arm",
+    "lineage": [
+      "N156-R03",
+      "N156-R07"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
   }
 }
