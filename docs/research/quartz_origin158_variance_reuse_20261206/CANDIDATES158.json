@@ -73,5 +73,25 @@
     "stage": "R03",
     "theory_status": "derived",
     "verification": "R03_CHECK.json"
+  },
+  "R04": {
+    "consumer": "Fixed-feature policy-head proposal constructor using static curvature envelopes; exact allocation claim assumes equal marginal row cost",
+    "definition": "Minimize the residual Lipschitz envelope under an explicit exploration floor by convex active-set water filling; keep equal marginal cost as a stated premise.",
+    "empirical_credit": 0,
+    "equation": "min_q sum_i (w_i L_i)^2/q_i s.t. q_i>=epsilon/n,sum q=1; q_i*=max(epsilon/n,w_i L_i/sqrt(lambda))",
+    "historical_components": [],
+    "id": "N158-R04",
+    "implementation_status": "coding loop pending",
+    "lineage": [
+      "N157-R02",
+      "N157-C08"
+    ],
+    "mission_link": "Replace repeated all-row scoring with a reusable full-support variance-envelope allocation whose construction cost is measured.",
+    "name": "floor-constrained curvature-envelope water filling",
+    "novelty_scope": "new concrete composition in inspected Quartz records; not a claim that the underlying mathematics is new",
+    "proof": "R04.md",
+    "stage": "R04",
+    "theory_status": "derived",
+    "verification": "R04_CHECK.json"
   }
 }
