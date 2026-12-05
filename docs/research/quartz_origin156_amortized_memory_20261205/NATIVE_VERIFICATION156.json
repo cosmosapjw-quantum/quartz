@@ -1,0 +1,96 @@
+{
+  "binary_sha256": "2c7ab094852e6044e72aeb8c86767e37d8f162b63de5d96a3f7323bc93a7e50e",
+  "focused_tests": {
+    "memory15": 29,
+    "state152": 21
+  },
+  "full_cost_performance_claim": false,
+  "raw_path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/verification156/native",
+  "source_sha256": {
+    "src/mcts/memory153.rs": "a751cdc01f504d4b310d84954a6fe0149497be7718dc318cb9a313495e91ecc7",
+    "src/mcts/memory155.rs": "1dbe2fcbc95ccfc9b62529319c9a52ff648034312fb450b76b8134727b258484",
+    "src/mcts/memory156.rs": "e38763f75143e7ec612d367622d6bb9ea0855c4e586eb65dceda2bd589f314f8",
+    "src/mcts/state152.rs": "c981f1c40fa1ffce78dc4f67999da412be4e4da78da29e0c683419aad775a0a0"
+  },
+  "status": "implementation_verified",
+  "wire": {
+    "binary_sha256": "2c7ab094852e6044e72aeb8c86767e37d8f162b63de5d96a3f7323bc93a7e50e",
+    "command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/native/mcts_demo156",
+      "--state152"
+    ],
+    "errors": [],
+    "max_feature_abs_error": 0.0,
+    "max_gate_score_abs_error": 1.734723475976807e-17,
+    "max_trace_abs_error": 0.0,
+    "nonzero_model_fresh155_parity": true,
+    "queries": [
+      {
+        "arm": "cpu_gate156",
+        "ordinal": 0,
+        "score_ms": -0.0237763705523469,
+        "trace_event": 0
+      },
+      {
+        "arm": "cpu_gate156",
+        "ordinal": 1,
+        "score_ms": -0.045495493194893696,
+        "trace_event": 0
+      },
+      {
+        "arm": "cpu_trace_memory156",
+        "ordinal": 2,
+        "score_ms": 0.02086253640740111,
+        "trace_event": 0
+      },
+      {
+        "arm": "cpu_trace_memory156",
+        "ordinal": 3,
+        "score_ms": 0.021640386305034114,
+        "trace_event": 1
+      },
+      {
+        "arm": "cpu_trace156",
+        "ordinal": 4,
+        "score_ms": 0.022073951772799617,
+        "trace_event": 2
+      },
+      {
+        "arm": "cpu_trace_blind156",
+        "ordinal": 5,
+        "score_ms": 0.020886072471076517,
+        "trace_event": 3
+      },
+      {
+        "arm": "cpu_trace_bypass156",
+        "ordinal": 6,
+        "score_ms": 0.022493579854598128,
+        "trace_event": 4
+      },
+      {
+        "arm": "cpu_trace156",
+        "ordinal": 7,
+        "score_ms": 0.020842668535055432,
+        "trace_event": 5
+      },
+      {
+        "arm": "cpu_trace156",
+        "ordinal": 8,
+        "score_ms": 0.02196391141902654,
+        "trace_event": 6
+      },
+      {
+        "arm": "cpu_trace156",
+        "ordinal": 9,
+        "score_ms": 0.02229245000684336,
+        "trace_event": 7
+      }
+    ],
+    "returncode": 0,
+    "schema": "origin156_native_wire_acceptance/v1",
+    "status": "implementation_verified",
+    "stderr": "",
+    "wall_seconds": 0.08014581000315957,
+    "whole_cost_performance_claim": false
+  }
+}

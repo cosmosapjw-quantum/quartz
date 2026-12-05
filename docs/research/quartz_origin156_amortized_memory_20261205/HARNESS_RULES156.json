@@ -1,0 +1,111 @@
+{
+  "schema": "origin156_prospective_allocation_rules/v1",
+  "parent_head": "33dab1ff1a06b162fdb64c5401159fb22ff58026",
+  "status": "frozen_before_scientific_campaign",
+  "interpretation": "bounded heuristic research allocation, not Bayesian posterior, confidence interval, or independent-trial likelihood",
+  "namespace": [
+    "cost",
+    "learning",
+    "strength"
+  ],
+  "proposal_floor": 0.2,
+  "lineage_prior_coefficient": 0.25,
+  "log_priority_bounds": [
+    -4,
+    4
+  ],
+  "event_increment_bounds": [
+    -1,
+    1
+  ],
+  "cost_score": "minus equal-family mean of within-lane mean log2(candidate_complete_cpu/baseline_complete_cpu); clip aggregate to [-1,1]; two windows are repeated measurements",
+  "learning_score": "within matched lane/seed mean of 0.5*clip((baseline_test_base-candidate_test_base)/max(abs(baseline_test_base),1e-12))+0.5*clip((baseline_test_proxy-candidate_test_proxy)/max(abs(baseline_test_proxy),1e-12)); lane then equal-family macro; no selection on test",
+  "strength_score": "equal-family interval from all declared nonalias outcomes; if aggregate lower>0 use lower, else if upper<0 use upper, else zero; censor/error/void are unknown, never draws; not a sampling confidence interval",
+  "namespace_semantics": "cost, learning and strength are different objectives on overlapping material, never independent replication; their components retain context IDs",
+  "deduplication": "plan/binary/scoring/panel/rules/namespace/resource_estimand+raw_component_name; relabeling contrast or changing hash cannot create another component",
+  "cpu_adaptive_cost": "reported with realized work/quality, not credited as equal-work speedup",
+  "events": [
+    {
+      "id": "binding_cost",
+      "candidate": "N156-R01",
+      "contrast": "model_gate/legacy155",
+      "namespace": "cost",
+      "resource_estimand": "binding_factorial_fixed_logical_complete_cpu",
+      "require": "policy,chosen,value parity at each matched query; pair both windows lengths1,2,8,32"
+    },
+    {
+      "id": "trace_cost",
+      "candidate": "N156-R09",
+      "contrast": "T/G",
+      "namespace": "cost",
+      "resource_estimand": "main_fixed_logical_complete_cpu",
+      "require": "policy,chosen,value parity at each matched query; all6contexts and bothwindows"
+    },
+    {
+      "id": "Q_fit_cost",
+      "candidate": "N156-R07",
+      "contrast": "Q/P",
+      "namespace": "cost",
+      "resource_estimand": "all48step_training_cpu_with_serialization_and_verification",
+      "require": "all46matchedfits and original-gradient reconciliation"
+    },
+    {
+      "id": "Q_heldout",
+      "candidate": "N156-R03",
+      "contrast": "Q/P",
+      "namespace": "learning",
+      "resource_estimand": "heldout_test_base_and_proxy",
+      "require": "all46matchedfits, sameinit/targets/reference, noselectedcheckpoint"
+    },
+    {
+      "id": "trace_heldout",
+      "candidate": "N156-R09",
+      "contrast": "T/G",
+      "namespace": "learning",
+      "resource_estimand": "heldout_test_base_and_proxy",
+      "require": "all46matchedfits; sameinit/reference, teacher difference explicit"
+    },
+    {
+      "id": "trace_search",
+      "candidate": "N156-R09",
+      "contrast": "T/G",
+      "namespace": "strength",
+      "resource_estimand": "native_search_TG_unknown_bounds",
+      "require": "all46declaredstarts"
+    },
+    {
+      "id": "trace_blind_ablation",
+      "candidate": "N156-R09",
+      "contrast": "T/B",
+      "namespace": "strength",
+      "resource_estimand": "native_search_TB_unknown_bounds",
+      "require": "all46declaredstarts; equal113parameter count is not architecture equivalence"
+    },
+    {
+      "id": "Q_weight_games",
+      "candidate": "N156-R03",
+      "contrast": "Q/P",
+      "namespace": "strength",
+      "resource_estimand": "native_weight_QP_unknown_bounds",
+      "require": "all184declaredstarts two openings; bytealiases receive no strength credit"
+    },
+    {
+      "id": "trace_weight_games",
+      "candidate": "N156-R09",
+      "contrast": "T/G",
+      "namespace": "strength",
+      "resource_estimand": "native_weight_TG_unknown_bounds",
+      "require": "all92declaredstarts; bytealiases receive no strength credit"
+    }
+  ],
+  "uncredited": [
+    "original theory finite witnesses",
+    "implementation tests",
+    "inherited155 performance",
+    "R02 additive amortization diagnostics on already credited binding raw",
+    "external unequal-budget diagnostic WDL",
+    "reserved unexecuted cognitive mechanisms"
+  ],
+  "missing_family_policy": "block performance event; never renormalize away a missing family",
+  "per_lane_shared_conditions": "same exact rule/model/root/seed/resource context; repeated windows and openings are not claimed independent"
+}

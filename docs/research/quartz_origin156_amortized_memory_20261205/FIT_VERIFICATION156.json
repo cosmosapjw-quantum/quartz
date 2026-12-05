@@ -1,0 +1,659 @@
+{
+  "claims": {
+    "P_actual_final_bytes_and_original_all_gradient_arrays_equal_parent": true,
+    "P_source_preservation": {
+      "fit156_sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "parent_sha256": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+      "production_credit": false,
+      "scope": "source AST regression check; not runtime proof",
+      "unchanged_algorithm_functions": {
+        "_correction": true,
+        "_envelope": true,
+        "_finite_mask_inactive": true,
+        "_loss_values": true,
+        "_roundtrip_candidate": true,
+        "_validate_inputs": true,
+        "line_guard": true
+      }
+    },
+    "Q_actual_48step_acceptance": {
+      "accepted": 4,
+      "attempts": 48,
+      "reasons": {
+        "accepted": 4,
+        "nonnegative_hinge_right_derivative": 44
+      },
+      "rejected": 44
+    },
+    "Q_declines_mutated_loaded_nonpolicy_bytes": true,
+    "Q_failed_serialization_preserves_original_gradient_prefix": true,
+    "Q_unsafe_step_declines_and_restores_all_bytes": true,
+    "cached_full_forward_equal_shapes": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        16,
+        49
+      ],
+      [
+        5,
+        362
+      ]
+    ],
+    "general_sentinel_jacobian_and_rounded_tie_witnesses": true,
+    "gradient_max_errors": [
+      {
+        "actions": 3,
+        "ce_max_abs": 2.9802322387695312e-08,
+        "hinge_max_abs": 0.0,
+        "n": 2
+      },
+      {
+        "actions": 17,
+        "ce_max_abs": 2.9802322387695312e-08,
+        "hinge_max_abs": 0.0,
+        "n": 5
+      },
+      {
+        "actions": 49,
+        "ce_max_abs": 7.450580596923828e-09,
+        "hinge_max_abs": 0.0,
+        "n": 16
+      }
+    ],
+    "ordinary_modes_equal_independent_48step_SGD": [
+      "F",
+      "M",
+      "G",
+      "T",
+      "B",
+      "D"
+    ]
+  },
+  "evidence_corrections": [
+    {
+      "new_evidence": "integrated02 same four shapes explicitly check dtype, shape and contiguous tensor bytes for every baseline and loaded candidate return",
+      "old_observation": "green01 all5parts_byte_equal",
+      "old_raw_preserved": true,
+      "supported_scope": "torch.equal exact tensor-value equality only; signed-zero/dtype byte identity was not established by this old comparison"
+    }
+  ],
+  "green": {
+    "after_sources": {
+      "fit156.py": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "fit_test_api156.py": "181a31185849e8216324333fa746f7c74c26fc1f8260ab0606f10753729142a9",
+      "test_fit156.py": "3364c79f246178189d824d9c074d5a5ae5433ace5c0a1814c195a5b035145933"
+    },
+    "before_sources": {
+      "fit156.py": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "fit_test_api156.py": "181a31185849e8216324333fa746f7c74c26fc1f8260ab0606f10753729142a9",
+      "test_fit156.py": "3364c79f246178189d824d9c074d5a5ae5433ace5c0a1814c195a5b035145933"
+    },
+    "child_cpu_ns": 4180275000,
+    "command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/test_fit156.py"
+    ],
+    "elapsed_wall_ns": 25455394886,
+    "exit_code": 0,
+    "log_sha256": "e10dbe4aec15ca100432fe31b8f624537cfc92ee0daccfde9cc4f049b068c452",
+    "pid": 1248506,
+    "production_credit": false,
+    "tests_passed": 19
+  },
+  "independent_review": {
+    "finding": "FIT156-E1",
+    "path": "origin156_build/theory_agent/FIT_REVIEW156.md",
+    "resolution": "Preserve prior green01 as exact tensor-value equality; integrated02 adds dtype, shape and actual raw-byte equality checks, including signed-zero and dtype counterexamples.",
+    "reviewer": "/root/theory156",
+    "sha256": "66fb8ee2e886ccfac7d4491ad3acfb76ca608080fd661da7a4afe84600d7b700",
+    "verdict": "no implementation blocking defect"
+  },
+  "integration": {
+    "after_sources": {
+      "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/common156.py": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/fit156.py": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/root_api/research156.py": "34fecf4614a7686aaa5c6beb98ddb9c6f40ad9acb1ddef58ca36ba0cbb444909",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/test_integration156.py": "c484d3a1c97979d8ec398c6c23f39ea816559fbc0134c0b8efdbefd62446307e"
+    },
+    "api_binding": {
+      "fit_sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "function_AST_sha256": {
+        "actual_fit": "7f08bfd213c02fb728b346462af09d10926cebb299771c9df31b01caec992007",
+        "gap_tensors": "5224ec0900df1b2209c5e03ec3bbca86cf487ee79fd5bdbacb78f730e73542e8",
+        "loss_parts": "a4ae0a33c28981f4a4757b694662c0328dc90a7cf5fdf74e280b99d08a4b60b8",
+        "loss_parts_from_outputs": "1d2fbd767d3aa68c8ddeb43028998a051a4e5dea53c0f64cfa5a97b62e3265b5",
+        "measure": "93137862c378e8ce63d67f0930c462a490f6fdbb05cfcc6ff8435f000f57305f"
+      },
+      "identity_scope": "AST excludes line/column and surrounding unrelated driver code; integration receipt still pins exact whole tested source",
+      "schema": "origin156_actual_fit_api_dependencies/v1",
+      "whole_module_sha256": "34fecf4614a7686aaa5c6beb98ddb9c6f40ad9acb1ddef58ca36ba0cbb444909"
+    },
+    "before_sources": {
+      "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/common156.py": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/fit156.py": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/root_api/research156.py": "34fecf4614a7686aaa5c6beb98ddb9c6f40ad9acb1ddef58ca36ba0cbb444909",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/test_integration156.py": "c484d3a1c97979d8ec398c6c23f39ea816559fbc0134c0b8efdbefd62446307e"
+    },
+    "cases": {
+      "test_actual_api_P_48step_wrapper_and_guard": {
+        "accepted": {
+          "accepted": 4,
+          "attempts": 48,
+          "reasons": {
+            "accepted": 4,
+            "nonnegative_hinge_right_derivative": 44
+          },
+          "rejected": 44
+        },
+        "actual_api_sha256": "34fecf4614a7686aaa5c6beb98ddb9c6f40ad9acb1ddef58ca36ba0cbb444909",
+        "algebraic_head_pulls": 0,
+        "campaign_credit": false,
+        "extra_head_autograd": 96,
+        "final_sha256": "ed8a773d0fb00accc28b0f03fc61cc633fcebf886b997e6a07a7ee7730ab66a2",
+        "fit_source_sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+        "initial_sha256": "c90df62669820fbce4fbe837dd8e4149bc2d4f1da3b926b3de700b5abdcec876",
+        "mode": "P",
+        "own_post_base_guard_checked": true,
+        "primary_autograd": 48,
+        "train_cpu_ns": 1483245675
+      },
+      "test_actual_api_Q_48step_wrapper_and_guard": {
+        "accepted": {
+          "accepted": 4,
+          "attempts": 48,
+          "reasons": {
+            "accepted": 4,
+            "nonnegative_hinge_right_derivative": 44
+          },
+          "rejected": 44
+        },
+        "actual_api_sha256": "34fecf4614a7686aaa5c6beb98ddb9c6f40ad9acb1ddef58ca36ba0cbb444909",
+        "algebraic_head_pulls": 96,
+        "campaign_credit": false,
+        "extra_head_autograd": 0,
+        "final_sha256": "ed8a773d0fb00accc28b0f03fc61cc633fcebf886b997e6a07a7ee7730ab66a2",
+        "fit_source_sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+        "initial_sha256": "c90df62669820fbce4fbe837dd8e4149bc2d4f1da3b926b3de700b5abdcec876",
+        "mode": "Q",
+        "own_post_base_guard_checked": true,
+        "primary_autograd": 48,
+        "train_cpu_ns": 116515221
+      },
+      "test_actual_api_cached_outputs_shape_dtype_raw_bytes": {
+        "campaign_credit": false,
+        "cases": [
+          {
+            "actions": 2,
+            "baseline": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "7d69bc2bd04c168bebc8032ef7d0a93900466ea7c208a1b608e33dd451b4187f",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "6ed4a6a6fad36de3acd117fd80cba06372452be18d859536987b39877797f9cf",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "7abd71f30a42b13373831fc0ba5c76f425801fb3568ea67796a7e75dc6363899",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "169bd0c9b8fce3875ec9e7e7a59f9f57f815aa8c171663c6958c93b91de738a7",
+                "shape": []
+              },
+              {
+                "bytes": 8,
+                "dtype": "torch.float32",
+                "sha256": "bd12492fa4db561230d54c8650043c4cd34dec622886daf4cf0b08f6c59f5667",
+                "shape": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "counts": {
+              "cached_hidden_rows": 1,
+              "cached_policy_rows": 2,
+              "cached_value_rows": 1,
+              "candidate_cached_guard_rows": 1,
+              "candidate_roundtrips": 1,
+              "model_deserializations": 1,
+              "model_serializations": 2
+            },
+            "loaded_candidate": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "7d69bc2bd04c168bebc8032ef7d0a93900466ea7c208a1b608e33dd451b4187f",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "6ed4a6a6fad36de3acd117fd80cba06372452be18d859536987b39877797f9cf",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "7abd71f30a42b13373831fc0ba5c76f425801fb3568ea67796a7e75dc6363899",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "169bd0c9b8fce3875ec9e7e7a59f9f57f815aa8c171663c6958c93b91de738a7",
+                "shape": []
+              },
+              {
+                "bytes": 8,
+                "dtype": "torch.float32",
+                "sha256": "2685fca2032d611c5bda900f365c5af281743a0ee8b3916f8bafe9de1edf8029",
+                "shape": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "n": 1,
+            "shape_dtype_raw_bytes_equal": true
+          },
+          {
+            "actions": 7,
+            "baseline": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "279f2b44d9354529bd52d3537ca6b28c03ada2202fc369e148f9d4ee678f25ff",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "620fe28bd4632ca801d0d593a92ba96d133e788b72e4fffdf77bf2b64c27b21a",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "bc3103a78645bb9ebac9fc2c68ec48048669a60ffb0648691e9c451e521fa41e",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "0b8a2cdd695cd581730e643fc0bd64e2f5aada0bc8116a7db31bdfe97c6bbafa",
+                "shape": []
+              },
+              {
+                "bytes": 84,
+                "dtype": "torch.float32",
+                "sha256": "598c9bd1ca948dbafab9fea1c26396f7bd7c250a1f11796dcdd9e35cc49b5576",
+                "shape": [
+                  3,
+                  7
+                ]
+              }
+            ],
+            "counts": {
+              "cached_hidden_rows": 3,
+              "cached_policy_rows": 6,
+              "cached_value_rows": 3,
+              "candidate_cached_guard_rows": 3,
+              "candidate_roundtrips": 1,
+              "model_deserializations": 1,
+              "model_serializations": 2
+            },
+            "loaded_candidate": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "279f2b44d9354529bd52d3537ca6b28c03ada2202fc369e148f9d4ee678f25ff",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "620fe28bd4632ca801d0d593a92ba96d133e788b72e4fffdf77bf2b64c27b21a",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "bc3103a78645bb9ebac9fc2c68ec48048669a60ffb0648691e9c451e521fa41e",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "0b8a2cdd695cd581730e643fc0bd64e2f5aada0bc8116a7db31bdfe97c6bbafa",
+                "shape": []
+              },
+              {
+                "bytes": 84,
+                "dtype": "torch.float32",
+                "sha256": "8e85f9d1e358215b0999b69418ef870ef9878e0b88ccf9480c3092c3122f1669",
+                "shape": [
+                  3,
+                  7
+                ]
+              }
+            ],
+            "n": 3,
+            "shape_dtype_raw_bytes_equal": true
+          },
+          {
+            "actions": 49,
+            "baseline": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "a1d1613890444c2fc792811183dfa69a7943ee74953abe80321fe6b8d828d5d1",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "f0393c0f1c0368d0fea8dce22d11b495608e1a5eb118833fc8ee3ebc26c9a3b8",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "ba9c8384bba5dc1d4ef603d021bceaaa98df5be9bdb8d7ca57c7b4f4ab91d29b",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "c05bac1f9b5babb3eeaca42c2b3da3d8e7408fd396ef2519d9a6f8c7e32951d0",
+                "shape": []
+              },
+              {
+                "bytes": 3136,
+                "dtype": "torch.float32",
+                "sha256": "50d7783105719f392ca24f8adc68a04097497d0770e5b5a73e1aa5f536bad227",
+                "shape": [
+                  16,
+                  49
+                ]
+              }
+            ],
+            "counts": {
+              "cached_hidden_rows": 16,
+              "cached_policy_rows": 32,
+              "cached_value_rows": 16,
+              "candidate_cached_guard_rows": 16,
+              "candidate_roundtrips": 1,
+              "model_deserializations": 1,
+              "model_serializations": 2
+            },
+            "loaded_candidate": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "a1d1613890444c2fc792811183dfa69a7943ee74953abe80321fe6b8d828d5d1",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "f0393c0f1c0368d0fea8dce22d11b495608e1a5eb118833fc8ee3ebc26c9a3b8",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "ba9c8384bba5dc1d4ef603d021bceaaa98df5be9bdb8d7ca57c7b4f4ab91d29b",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "c05bac1f9b5babb3eeaca42c2b3da3d8e7408fd396ef2519d9a6f8c7e32951d0",
+                "shape": []
+              },
+              {
+                "bytes": 3136,
+                "dtype": "torch.float32",
+                "sha256": "ff4a827f48cdc6b600d09646363bfe598489ab1aee9b699c7c8895417f69ff83",
+                "shape": [
+                  16,
+                  49
+                ]
+              }
+            ],
+            "n": 16,
+            "shape_dtype_raw_bytes_equal": true
+          },
+          {
+            "actions": 362,
+            "baseline": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "aeb080eb4d2715abb0c80750212d0225f8947e89473c4fb3ff7ba872ad5d5233",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "21ff2bd6acdd4724333df9cb4150fa49126021aabdd05a686955db33d1c84dc5",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "540052577692437db977e3c1c9a690ef7f2b15c89cd760198ec7f50428b95fbd",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "f4e2176625b377513cd3cdab75a981940398069185d26b7cf6e507bbb39a0132",
+                "shape": []
+              },
+              {
+                "bytes": 7240,
+                "dtype": "torch.float32",
+                "sha256": "2d9af061128e11a43e4b46f6c7abcd344679b260d6432d10133edfb74fa62e3c",
+                "shape": [
+                  5,
+                  362
+                ]
+              }
+            ],
+            "counts": {
+              "cached_hidden_rows": 5,
+              "cached_policy_rows": 10,
+              "cached_value_rows": 5,
+              "candidate_cached_guard_rows": 5,
+              "candidate_roundtrips": 1,
+              "model_deserializations": 1,
+              "model_serializations": 2
+            },
+            "loaded_candidate": [
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "aeb080eb4d2715abb0c80750212d0225f8947e89473c4fb3ff7ba872ad5d5233",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "21ff2bd6acdd4724333df9cb4150fa49126021aabdd05a686955db33d1c84dc5",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "540052577692437db977e3c1c9a690ef7f2b15c89cd760198ec7f50428b95fbd",
+                "shape": []
+              },
+              {
+                "bytes": 4,
+                "dtype": "torch.float32",
+                "sha256": "f4e2176625b377513cd3cdab75a981940398069185d26b7cf6e507bbb39a0132",
+                "shape": []
+              },
+              {
+                "bytes": 7240,
+                "dtype": "torch.float32",
+                "sha256": "a6b18c55e563e93b2560c3b7ee648ff0692e680e70cb0bce44a841536a408154",
+                "shape": [
+                  5,
+                  362
+                ]
+              }
+            ],
+            "n": 5,
+            "shape_dtype_raw_bytes_equal": true
+          }
+        ],
+        "dtype_discrimination": true,
+        "prior_E1_resolution": "The prior green01 torch.equal observations establish exact tensor-value equality only. This new run explicitly adds dtype/shape/raw bytes checks.",
+        "signed_zero_discrimination": true,
+        "status": "verified"
+      }
+    },
+    "child_cpu_ns": 3833139000,
+    "command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning/test_integration156.py"
+    ],
+    "elapsed_wall_ns": 136911066257,
+    "exit_code": 0,
+    "log_sha256": "795b3f0524831626b28fcfc63d310ed6f9ac6bce9925a3444ebb13f1210dd6a6",
+    "pid": 1294275,
+    "production_credit": false,
+    "tests_passed": 3
+  },
+  "isolation": {
+    "D_RUN_git_mutated": false,
+    "branch": "research/quartz-origin156-amortized-memory-20261205",
+    "mutation_scope": "local origin156_build/learning_agent and remote OPS/learning only",
+    "pre_edit_git_status": "clean",
+    "read_only_survey_pid": 1234025,
+    "remote_root": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205"
+  },
+  "limitations": [
+    "Verification cases do not establish campaign performance, generalization or game strength",
+    "Q algebraic CE reduction differs from autograd rounding; no P/Q trajectory equality claim",
+    "Actual API integration pins tested module34fecf46; future driver edits require dependency assessment against INTEGRATION_API_BINDING156.json",
+    "Raw verification fits remain outside RUN until root includes them in a checkpoint"
+  ],
+  "next_check": "Root integrate fixed fit156 and evidence into C05 checkpoint, preserve all raw verification records, run the prospectively frozen368-fit campaign; no further focused fit rerun needed absent affected dependency changes",
+  "production_credit": false,
+  "red": {
+    "command": [
+      "venv/bin/python",
+      "red_q156.py"
+    ],
+    "exit_code": 1,
+    "expected_red": "ValueError unknown fit mode",
+    "fit155_sha256": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+    "pid": 1235439,
+    "production_credit": false,
+    "stdout_sha256": "45de78c0208a284f30a60feb5fe442c18237a73a5492f206b005c14adfbd46de"
+  },
+  "remote_raw": {
+    "bytes": 3528166,
+    "directory": "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/learning",
+    "files": 52,
+    "index_sha256": "d479433be78f2bf251d2c8a20da68b70dc53b82f1b768c0c9f661a10085d9ed1",
+    "integrated_index_sha256": "c9af0aa976f50ff14485b7e8fec66034f87a161a7910d646e50d0a07569e6ed8",
+    "integrated_indexed_payload_bytes": 3930127,
+    "integrated_indexed_payload_files": 66,
+    "integration_bundle_sha256": "cb6a19de989e07fbaa7037dc6c225fb781ee6a9ccfb4f5ad713820f398fe7ab3"
+  },
+  "schema": "origin156_fit_verification/v1",
+  "source_files": {
+    "DESIGN_FIT156.md": {
+      "bytes": 7889,
+      "sha256": "95d738b6c005959823bb222091ca3059a4e7dd569fca1b6fe9ee9540e8b1d9c9"
+    },
+    "P_SOURCE_PRESERVATION156.json": {
+      "bytes": 506,
+      "sha256": "06fe50ca63988e5c8c06466d1510bb67a19563ec4fff7e5b1e4513f512f167db"
+    },
+    "build_fit156.py": {
+      "bytes": 5497,
+      "sha256": "94a47f966971c4314edbfd0e1210384b59bf26603d5b3461f87be59293a78fd8"
+    },
+    "fit156.py": {
+      "bytes": 43642,
+      "sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3"
+    },
+    "fit_test_api156.py": {
+      "bytes": 1888,
+      "sha256": "181a31185849e8216324333fa746f7c74c26fc1f8260ab0606f10753729142a9"
+    },
+    "new_head156.txt": {
+      "bytes": 2906,
+      "sha256": "6b1b606a867da2b85694dddc4ccbf31cdcb65ef45da96a93b54e087395656620"
+    },
+    "red_q156.py": {
+      "bytes": 591,
+      "sha256": "6c70cbe91cda134adc785fb4e7b3ab8c26086b5399e4ad2bd58f644d03d531aa"
+    },
+    "root_api/research156.py": {
+      "bytes": 45849,
+      "sha256": "34fecf4614a7686aaa5c6beb98ddb9c6f40ad9acb1ddef58ca36ba0cbb444909"
+    },
+    "test_fit156.py": {
+      "bytes": 12704,
+      "sha256": "3364c79f246178189d824d9c074d5a5ae5433ace5c0a1814c195a5b035145933"
+    },
+    "test_integration156.py": {
+      "bytes": 6037,
+      "sha256": "c484d3a1c97979d8ec398c6c23f39ea816559fbc0134c0b8efdbefd62446307e"
+    },
+    "upload_learning156.mjs": {
+      "bytes": 1548,
+      "sha256": "fdb3d56a7b7d558306107b7adc61dd831fb471177bb7d83a94d194f4c61397ff"
+    },
+    "verification/RAW_INDEX156.json": {
+      "bytes": 22234,
+      "sha256": "d479433be78f2bf251d2c8a20da68b70dc53b82f1b768c0c9f661a10085d9ed1"
+    },
+    "verification/green01/pytest.log": {
+      "bytes": 100,
+      "sha256": "e10dbe4aec15ca100432fe31b8f624537cfc92ee0daccfde9cc4f049b068c452"
+    },
+    "verification/green01/receipt.json": {
+      "bytes": 1043,
+      "sha256": "fdb9bd0e7c0bd800cdaa5c120babcc003fd960e6a423b061b765cb6c444fa37d"
+    },
+    "verification/red01/receipt.json": {
+      "bytes": 335,
+      "sha256": "d5cc03232e230b63d2ae03cc320dd1765d568a82351d78f2adb215b48aa09de9"
+    },
+    "verification/red01/stdout_stderr.log": {
+      "bytes": 701,
+      "sha256": "45de78c0208a284f30a60feb5fe442c18237a73a5492f206b005c14adfbd46de"
+    }
+  },
+  "status": "focused_and_actual_root_API_implementation_verified"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "origin156_native_build_host_context/v1",
+  "utc": "2026-12-05T04:25:38.443552+00:00",
+  "linux_load_average_1_5_15min": [
+    19.736328125,
+    30.2734375,
+    33.00927734375
+  ],
+  "logical_cpus": 24,
+  "cpu_sample_seconds": 1.0535289009858388,
+  "build_processes": [
+    {
+      "pid": 1315473,
+      "name": "cargo",
+      "owned_native156_descendant": true,
+      "sampled_cpu_percent_one_core_units": 0.0
+    },
+    {
+      "pid": 1315488,
+      "name": "rustc",
+      "owned_native156_descendant": true,
+      "sampled_cpu_percent_one_core_units": 97.76665823179395
+    }
+  ],
+  "unrelated_build_processes": 0,
+  "notes": [
+    "One short final-build observation, not a time-average of the complete build.",
+    "Linux load average includes runnable and uninterruptible tasks; not CPU utilization.",
+    "Other projects were not interrupted. No idle-host inference is made."
+  ]
+}

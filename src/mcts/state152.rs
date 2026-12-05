@@ -8,6 +8,7 @@ use super::memory152;
 use super::memory152::memory153;
 use super::memory152::memory153::memory154;
 use super::memory152::memory153::memory155;
+use super::memory152::memory153::memory156;
 use serde_json::{json, Value};
 use std::{collections::HashMap, io::{self, BufRead, Write}, sync::Arc,
     time::Instant};
@@ -48,18 +49,60 @@ fn plain_meta<G:GameState>(s:&G)->Value {
 }
 fn plain_wire<G:GameState>(_:&G,m:G::Move)->String {format!("{m:?}")}
 
+#[derive(Clone)]
+struct BoundModel156 {
+    bytes: Arc<[u8]>, net: Arc<nn::SmallNet>, source_path: String, digest: String,
+    encoder: u32, actions: usize,
+}
+impl BoundModel156 {
+    fn read(path: &str, encoder: u32, actions: usize, digest_at_binding: bool) -> Result<Self,String> {
+        let bytes: Arc<[u8]> = std::fs::read(path).map_err(|e|format!("model read156: {e}"))?.into();
+        memory155::validate_model155(&bytes,actions)?;
+        let net=Arc::new(nn::SmallNet::from_bytes(&bytes,actions));
+        // Binding retains its display digest once. The unbound ablation keeps
+        // the155 digest computation after search, outside the stopping polls.
+        let digest=if digest_at_binding{digest(&bytes)}else{String::new()};
+        Ok(Self{bytes,net,source_path:path.into(),digest,encoder,actions})
+    }
+}
+struct Binding156 {
+    id: u64, scope: memory156::Scope156, model: Option<BoundModel156>,
+    gate: Option<Arc<memory156::GateArtifact156>>, trace: memory156::TraceState156,
+}
+fn binding_metadata156(binding:Option<&Binding156>,scope:memory156::Scope156,query:u64,
+    trace:memory156::TraceState156,terminal:bool,replaced:Option<u64>,cpu:u64,wall:u64)->Value {
+    let model=binding.and_then(|b|b.model.as_ref());let gate=binding.and_then(|b|b.gate.as_deref());
+    let model_bytes=model.map_or(0,|m|m.bytes.len());let gate_bytes=gate.map_or(0,|g|g.bytes.len());
+    json!({"schema":"quartz_binding156_v1","status":if terminal{"skipped_terminal"}else{"bound"},
+        "binding_id":binding.map(|b|b.id),"scope":scope.name(),"model_bound":model.is_some(),"gate_bound":gate.is_some(),
+        "model_bytes":model_bytes,"model_digest":model.map(|m|&m.digest),
+        "model_digest_kind":model.map(|_|"fnv1a64_noncryptographic_bytes_index"),
+        "model_source_path":model.map(|m|&m.source_path),"gate_artifact_bytes":gate_bytes,
+        "gate_artifact_digest":gate.map(|g|&g.digest),
+        "gate_artifact_digest_kind":gate.map(|_|"fnv1a64_noncryptographic_bytes_index"),
+        "gate_source_path":gate.map(|g|&g.source_path),"gate_schema":gate.map(|g|g.schema()),
+        "gate_feature_schema":gate.map(|g|g.feature_schema()),"query_index156":query,
+        "trace_event_index":trace.event_index,"trace_state":trace.value,"trace_reset":!terminal,
+        "replaced_binding_id":replaced,"binding_process_cpu_ns":cpu,"binding_wall_ns":wall,
+        "bound_source_bytes":model_bytes+gate_bytes,
+        "bound_numeric_parameter_bytes":model.map_or(0,|m|m.bytes.len()-20)+gate.map_or(0,|_|113*8)})
+}
+
 struct Session<G:GameState> {
     state:G, lane:String, config:Value, history:Vec<G::Move>, version:u64,
     memory:memory152::Memory152<G::Move>,
     memory153:memory153::Memory153<G::Move>,
     memory154:memory153::Memory153<G::Move>,
     memory155:memory153::Memory153<G::Move>, query_index155:u64,
+    memory156:memory153::Memory153<G::Move>, query_index156:u64,
+    binding156:Option<Binding156>, next_binding_id156:u64,
     describe:fn(&G)->Value, wire:fn(&G,G::Move)->String,
 }
 trait StateApi: Send {
     fn inspect(&self,features:bool)->Value;
     fn step(&mut self,v:&Value)->Result<Value,String>;
     fn search(&mut self,v:&Value)->Result<Value,String>;
+    fn bind156(&mut self,v:&Value)->Result<Value,String>;
     fn lifecycle(&mut self,v:&Value)->Result<Value,String>;
     fn certify(&self,v:&Value)->Result<Value,String>;
 }
@@ -185,6 +228,7 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         self.check_version(v)?;
         let t=Instant::now();let c=cpu_ns();
         let arm=v.get("arm").and_then(Value::as_str).unwrap_or("baseline");
+        if let Some(mode)=memory156::Mode156::parse(arm){return self.search156(v,mode,t,c);}
         let mode155=memory155::Mode155::parse(arm);
         let request155=mode155.map(|m|memory155::request155(v,m)).transpose()?;
         let next155=mode155.map(|_|self.query_index155.checked_add(1).ok_or("controller query index overflow155")).transpose()?;
@@ -334,6 +378,43 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         }
         Ok(r)
     }
+    fn bind156(&mut self,v:&Value)->Result<Value,String>{
+        self.check_version(v)?;
+        let t=Instant::now();let c=cpu_ns();
+        let object=v.as_object().ok_or("bind156 needs object")?;
+        for key in object.keys(){
+            if !["cmd","session_id","state_version","scope","model_path","gate_path"].contains(&key.as_str()){
+                return Err(format!("unknown or forbidden bind156 field: {key}"));
+            }
+        }
+        let scope=memory156::Scope156::parse(&v["scope"])?;
+        if self.state.is_terminal(){
+            let trace=self.binding156.as_ref().map_or(memory156::TraceState156::default(),|b|b.trace);
+            let mut r=self.receipt(false);r["binding_id"]=Value::Null;
+            r["binding156"]=binding_metadata156(None,scope,self.query_index156,trace,true,None,cpu_ns()-c,t.elapsed().as_nanos() as u64);
+            return Ok(r)
+        }
+        let next=self.next_binding_id156.checked_add(1).ok_or("binding handle overflow156")?;
+        let model_path=if scope.model(){Some(v["model_path"].as_str().ok_or("model_path required for binding156")?)}else{
+            if v.get("model_path").is_some(){return Err("model_path contradicts gate binding scope156".into());}None};
+        let gate_path=if scope.gate(){Some(v["gate_path"].as_str().ok_or("gate_path required for binding156")?)}else{
+            if v.get("gate_path").is_some(){return Err("gate_path contradicts model binding scope156".into());}None};
+        let model=model_path.map(|p|BoundModel156::read(p,self.state.eval_encoder_revision(),self.state.num_actions(),true)).transpose()?;
+        let gate=gate_path.map(|p|memory156::GateArtifact156::read(p,false).map(Arc::new)).transpose()?;
+        if gate.as_ref().is_some_and(|g|g.trace()) && scope!=memory156::Scope156::ModelGate {
+            return Err("trace gate requires model_gate binding156".into());
+        }
+        let replaced=self.binding156.as_ref().map(|b|b.id);
+        let id=self.next_binding_id156;
+        // Everything fallible is above this installation. Replacement/drop is
+        // inside the paid binding operation; no query ordinal is reset.
+        self.binding156=Some(Binding156{id,scope,model,gate,trace:memory156::TraceState156::default()});
+        self.next_binding_id156=next;
+        let mut r=self.receipt(false);r["binding_id"]=json!(id);
+        r["binding156"]=binding_metadata156(self.binding156.as_ref(),scope,self.query_index156,
+            memory156::TraceState156::default(),false,replaced,cpu_ns()-c,t.elapsed().as_nanos() as u64);
+        Ok(r)
+    }
     fn lifecycle(&mut self,v:&Value)->Result<Value,String>{
         self.check_version(v)?;
         if self.state.is_terminal(){return Err("lifecycle needs nonterminal state".into())}
@@ -357,6 +438,126 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         let mut r=self.receipt(false);r["lifecycle"]=z;Ok(r)
     }
 }
+impl<G:GameState> Session<G> where usize:From<G::Move> {
+    fn search156(&mut self,v:&Value,mode:memory156::Mode156,t:Instant,c:u64)->Result<Value,String>{
+        let mut request=memory156::request156(v,mode)?;
+        let next=self.query_index156.checked_add(1).ok_or("controller query index overflow156")?;
+        let arm=v["arm"].as_str().ok_or("arm required156")?;
+        if self.state.is_terminal(){
+            let trace=self.binding156.as_ref().map_or(memory156::TraceState156::default(),|b|b.trace);
+            let mut r=self.receipt(false);
+            let mut search=json!({"arm":arm,"arm_semantics":mode.semantics(),"chosen":null,"policy":[],
+                "n_actions":self.state.num_actions(),"root_value":self.state.outcome(),
+                "value_target_type":"native_terminal_exact","policy_target_type":"terminal_none",
+                "fallback_type":"terminal_none","evaluator_calls":0,"root_evaluator_calls":0,
+                "iteration_evaluator_calls":0,"revalidation_forwards":0,"work_tokens_used":0,
+                "root_visits":0,"root_visits_delta":0,"iterations":0,"requested_iters":request.physical_cap,
+                "certificate":null,"root_certificate_checked":false,"root_certificate_probes":0,
+                "model_load_policy":"skipped_terminal","model_load_cpu_ns":0,"model_load_wall_ns":0,
+                "physical_budget_used":0,"physical_cap":request.physical_cap,"logical_limit":request.logical_limit,
+                "memory":{"initial_live_visits":0,"initial_live_w":0,"initial_live_m2":0,
+                    "stale_evaluator_hits":0,"epoch_forks":0,"revalidated_nodes":0,
+                    "historical_visits_imported":0,"promotions":0,"source_arena_alive_after_drop":false,
+                    "memory_admit":null},"stop_reason":"native_terminal"});
+            for(k,value)in memory154::terminal_budget(request).as_object().unwrap(){search[k]=value.clone();}
+            search["memory_admit"]=Value::Null;
+            search["controller156"]=memory156::empty_receipt156(mode,self.query_index156,next,true,trace);
+            if request.include_root_action_scores{search["root_action_scores"]=json!([]);add_score_metadata154(&mut search,0,0);}
+            search["process_cpu_ns"]=json!(cpu_ns()-c);search["wall_ns"]=json!(t.elapsed().as_nanos() as u64);
+            r["search"]=search;self.query_index156=next;return Ok(r)
+        }
+        let id=get_u64(v,"binding_id")?;
+        let binding=self.binding156.as_ref().ok_or("no installed binding156")?;
+        if binding.id!=id{return Err("stale or unknown binding_id156".into());}
+        let scope=binding.scope;let trace=binding.trace;
+        if mode.trace() && scope!=memory156::Scope156::ModelGate{return Err("trace arm requires model_gate binding156".into());}
+        if scope.model() && v.get("model_path").is_some(){return Err("model_path overrides immutable binding156".into());}
+        if scope.gate() && v.get("gate_path").is_some(){return Err("gate_path overrides immutable binding156".into());}
+        if mode.trace(){trace.event_index.checked_add(1).ok_or("trace event index overflow156")?;}
+        if mode.paid() && binding.gate.as_ref().is_some_and(|g|g.trace()!=mode.trace()){
+            return Err("gate kind does not match156 arm".into());
+        }
+        let bound_gate=binding.gate.clone();
+        let (model,model_cpu,model_wall)=if let Some(model)=binding.model.as_ref(){
+            if model.encoder!=self.state.eval_encoder_revision() || model.actions!=self.state.num_actions(){
+                return Err("bound model encoder/action contract changed156".into());
+            }
+            (model.clone(),0,0)
+        }else{
+            let path=v["model_path"].as_str().ok_or("unbound model_path required156")?;
+            let mt=Instant::now();let mc=cpu_ns();
+            let model=BoundModel156::read(path,self.state.eval_encoder_revision(),self.state.num_actions(),false)?;
+            (model,cpu_ns()-mc,mt.elapsed().as_nanos() as u64)
+        };
+        let mut gate_loaded=None;let mut gate_load_cpu=0;
+        if mode.paid() && bound_gate.is_none(){
+            let path=v["gate_path"].as_str().ok_or("unbound static gate_path required156")?;
+            let gc=cpu_ns();gate_loaded=Some(memory156::GateArtifact156::read(path,true)?);gate_load_cpu=cpu_ns()-gc;
+        }
+        let gate=bound_gate.as_deref().or(gate_loaded.as_ref());
+        let origin:Arc<[u8]>=serde_json::to_vec(&self.config).map_err(|e|e.to_string())?.into();
+        let mut decision=memory156::decide156(mode,&self.state,&self.history,&model.bytes,&origin,
+            &self.memory156,request,gate,self.query_index156,next,trace,gate_load_cpu)?;
+        decision.receipt["binding_id"]=json!(id);decision.receipt["binding_scope"]=json!(scope.name());
+        decision.receipt["model_bound"]=json!(scope.model());decision.receipt["gate_bound"]=json!(scope.gate());
+        request.memory_admit=decision.admit;
+        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(156);
+        let eval:Arc<dyn Evaluator<G>>=model.net.clone();
+        let result=memory154::search154(&self.state,&self.history,eval,model.bytes.clone(),origin,
+            seed,request,&mut self.memory156,c)?;
+        let q=result.common;
+        let policy:Vec<_>=q.policy.iter().map(|&(m,p,n)|json!({"move_id":usize::from(m),
+            "policy_idx":self.state.move_to_idx(m),"prob":p,"visits":n})).collect();
+        let root_policy:Vec<_>=q.root_eval.iter().map(|&(m,p)|json!({"move_id":usize::from(m),
+            "policy_idx":self.state.move_to_idx(m),"prob":p})).collect();
+        let mut r=self.receipt(false);let mut memory=q.memory;
+        let(rss,peak)=process_memory();memory["rss_bytes"]=json!(rss);memory["peak_rss_bytes"]=json!(peak);
+        let model_digest=if scope.model(){model.digest.clone()}else{digest(&model.bytes)};
+        let mut search=json!({"arm":arm,"arm_semantics":mode.semantics(),
+            "chosen":q.chosen.map(|m|self.descriptor(m)),"policy":policy,"n_actions":self.state.num_actions(),
+            "policy_target_type":if q.fallback_type=="none"{"fresh_visits"}else{"validated_current_epoch_prior"},
+            "fallback_type":q.fallback_type,"root_value":q.root_value,"value_target_type":q.value_target_type,
+            "root_value_perspective":"current_player_at_queried_state",
+            "root_evaluation":{"value":q.root_nn_value,"policy":root_policy,"source":q.root_eval_source},
+            "evaluator_calls":q.evaluator_calls,"root_evaluator_calls":q.root_evaluator_calls,
+            "iteration_evaluator_calls":q.evaluator_calls-q.root_evaluator_calls-q.revalidation_forwards,
+            "revalidation_forwards":q.revalidation_forwards,"work_tokens_used":q.iterations,
+            "iterations":q.iterations,"requested_iters":request.physical_cap,"root_visits":q.root_visits,
+            "root_visits_delta":q.root_visits,"seed":seed,"certificate":null,
+            "root_certificate_checked":false,"root_certificate_probes":0,"memory":memory,
+            "model_path":model.source_path,"model_bytes":model.bytes.len(),"model_digest":model_digest,
+            "model_digest_kind":"fnv1a64_noncryptographic_bytes_index",
+            "model_compatibility":"exact_full_bytes_and_encoder_architecture_contract",
+            "encoder_revision":self.state.eval_encoder_revision(),
+            "evaluator_contract":"QZ139MLP_D256_H32_signedfeatures139_aliasmass_cpu_f32",
+            "model_load_policy":if scope.model(){"bound_immutable_snapshot156"}else{"per_search_exact_bytes"},
+            "model_load_cpu_ns":model_cpu,"model_load_wall_ns":model_wall,
+            "config":{"c_puct":2.0,"n_threads":1,"vl_mode":"off","tt_enabled":true,
+                "history_identity":"exact_interned_typed_path","meta_flags":0,"root_forced_win":true,
+                "historical_NN7_A1_identity":false},
+            "physical_budget_used":q.evaluator_calls,"physical_cap":request.physical_cap,
+            "logical_limit":request.logical_limit,"stop_reason":memory["stop_reason"]});
+        for(k,value)in result.budget.as_object().unwrap(){search[k]=value.clone();}
+        search["cpu_budget_scope"]=json!("state152_search_entry_bound_access_or_unbound_load_through_stopping_poll; binding_setup_separate_paid_event156");
+        if let Some(rows)=result.root_action_scores{
+            let visited=rows.iter().filter(|e|e.visits>0).count();let count=rows.len();
+            search["root_action_scores"]=json!(rows.iter().map(|e|json!({
+                "move_id":usize::from(e.mv),"policy_idx":self.state.move_to_idx(e.mv),
+                "visits":e.visits,"q":e.q,"materialized":e.materialized,
+                "q_source":if e.visits>0{"fresh_edge_w_over_n"}else{"unvisited"}})).collect::<Vec<_>>());
+            add_score_metadata154(&mut search,count,visited);
+        }
+        if let Some(proposed)=decision.next_trace{
+            self.binding156.as_mut().expect("validated binding156").trace=proposed;
+            decision.receipt["trace_after"]=json!(proposed.value);
+            decision.receipt["trace_next_event_index"]=json!(proposed.event_index);
+            decision.receipt["trace_updated"]=json!(true);
+        }
+        search["controller156"]=decision.receipt;self.query_index156=next;
+        search["process_cpu_ns"]=json!(cpu_ns()-c);search["wall_ns"]=json!(t.elapsed().as_nanos() as u64);
+        r["search"]=search;Ok(r)
+    }
+}
 fn add_score_metadata154(search:&mut Value,count:usize,visited:usize){
     search["root_action_scores_perspective"]=json!("current_player_at_queried_state");
     search["root_action_scores_precision"]=json!("f64_sum_over_integer_visits");
@@ -372,7 +573,9 @@ where usize:From<G::Move>{
         memory:memory152::Memory152::new(memory152::Limits::parse(&v["memory_limits"])?),
         memory153:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),
         memory154:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),
-        memory155:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),query_index155:0 };
+        memory155:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),query_index155:0,
+        memory156:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),query_index156:0,
+        binding156:None,next_binding_id156:1 };
     if let Some(history)=v.get("history"){
         let history=history.as_array().ok_or("history must be array")?;
         if history.len()>4096{return Err("history exceeds4096moves".into());}
@@ -427,11 +630,13 @@ impl Server {
     fn request(&mut self,v:&Value)->Result<Value,String>{
         let cmd=v.get("cmd").and_then(Value::as_str).ok_or("cmd required")?;
         if cmd=="capabilities"{return Ok(json!({"schema":SCHEMA,"lanes":LANES,
-            "commands":["open","inspect","step","search","certify","close","lifecycle"],"typed_move_id":"native packed integer",
+            "commands":["open","inspect","step","search","certify","close","lifecycle","bind156"],"typed_move_id":"native packed integer",
             "cpu_clock":"CLOCK_PROCESS_CPUTIME_ID","model_format":"QZ139MLP_D256_H32",
             "explicit_research_arms":["fresh153","lazy153","physical153","reinvest153",
                 "cpu_fresh154","cpu_memory154","cpu_gate154","cpu_fresh155","cpu_memory155",
-                "cpu_gate155","cpu_blind155","cpu_gate_bypass155","cpu_gate_memory155"]}));}
+                "cpu_gate155","cpu_blind155","cpu_gate_bypass155","cpu_gate_memory155",
+                "cpu_fresh156","cpu_memory156","cpu_gate156","cpu_gate_bypass156","cpu_gate_memory156",
+                "cpu_trace156","cpu_trace_blind156","cpu_trace_bypass156","cpu_trace_memory156"]}));}
         if cmd=="open"{
             let session=new_session(v)?;let id=self.next;self.next+=1;
             let mut r=session.inspect(v["include_features"].as_bool().unwrap_or(false));
@@ -445,7 +650,7 @@ impl Server {
         let s=self.sessions.get_mut(&id).ok_or("unknown session_id")?;
         let mut r=match cmd {
             "inspect"=>s.inspect(v["include_features"].as_bool().unwrap_or(false)),
-            "step"=>s.step(v)?,"search"=>s.search(v)?,"certify"=>s.certify(v)?,"lifecycle"=>s.lifecycle(v)?,
+            "step"=>s.step(v)?,"search"=>s.search(v)?,"certify"=>s.certify(v)?,"lifecycle"=>s.lifecycle(v)?,"bind156"=>s.bind156(v)?,
             _=>return Err(format!("unknown command {cmd}"))
         };
         r["session_id"]=json!(id);Ok(r)
@@ -673,9 +878,251 @@ mod tests {
             memory153:memory153::Memory153::new(memory152::Limits::default()),
             memory154:memory153::Memory153::new(memory152::Limits::default()),
             memory155:memory153::Memory153::new(memory152::Limits::default()),query_index155:u64::MAX,
+            memory156:memory153::Memory153::new(memory152::Limits::default()),query_index156:0,
+            binding156:None,next_binding_id156:1,
             describe:plain_meta,wire:plain_wire};
         let request=search_request155(json!(1),0,"cpu_gate155","/no-model155","/no-gate155");
         let error=session.search(&request).unwrap_err();assert!(error.contains("overflow155"));assert_eq!(session.query_index155,u64::MAX);
+    }
+
+    fn bind_request156(id:Value,version:u64,scope:&str,model:&str,gate:&str)->Value{
+        let mut v=json!({"cmd":"bind156","session_id":id,"state_version":version,"scope":scope});
+        if scope!="gate"{v["model_path"]=json!(model);}
+        if scope!="model"{v["gate_path"]=json!(gate);}v
+    }
+    fn search_request156(id:Value,version:u64,arm:&str,binding:Value)->Value{
+        json!({"cmd":"search","session_id":id,"state_version":version,"arm":arm,"binding_id":binding,
+            "iters":4096,"logical_limit":8,"cpu_budget_ns":1_000_000_000_000u64,
+            "include_root_action_scores":true,"seed":155777})
+    }
+    fn trace_fixture156(dir:&std::path::Path,trace_weight:f64)->String{
+        let mut data=json!({"schema":memory156::GATE_SCHEMA156,"feature_schema":memory156::FEATURE_SCHEMA156,
+            "base_feature_schema":memory155::FEATURE_SCHEMA155,"input_dimension":14,"hidden_dimension":7,
+            "trainable_parameters":113,"w1":vec![vec![0.0;14];7],"b1":vec![0.0;7],"w2":vec![0.0;7],"b2":0.0,
+            "output_units":"milliseconds","routing_threshold_ms":0.0,"revival_period":16,"revival_phase":0,
+            "trace_pairs":[[4,5],[7,9]],"trace_decays":[0.5,0.9],
+            "trace_normalization":"softsign_x_over_1_plus_abs_x","trace_update_clock":"successful_active_trace_query",
+            "trace_input_lag":1});
+        data["w1"][0][12]=json!(trace_weight);data["w2"][0]=json!(1.0);
+        let path=dir.join("trace156.json");std::fs::write(&path,serde_json::to_vec(&data).unwrap()).unwrap();
+        path.to_string_lossy().into_owned()
+    }
+    fn direct_session156()->Session<TicTacToe>{
+        Session{state:TicTacToe::initial(),lane:"tictactoe".into(),config:json!({}),history:vec![],version:0,
+            memory:memory152::Memory152::new(memory152::Limits::default()),
+            memory153:memory153::Memory153::new(memory152::Limits::default()),
+            memory154:memory153::Memory153::new(memory152::Limits::default()),
+            memory155:memory153::Memory153::new(memory152::Limits::default()),query_index155:0,
+            memory156:memory153::Memory153::new(memory152::Limits::default()),query_index156:0,
+            binding156:None,next_binding_id156:1,describe:plain_meta,wire:plain_wire}
+    }
+    #[test]
+    fn state156_all_nine_arms_preserve_fixed_logical_search_and_fresh_statistics(){
+        let dir=tempfile::tempdir().unwrap();let(model,gate)=fixture155(dir.path());let trace=trace_fixture156(dir.path(),0.0);
+        let mut server=Server::new();let mut expected=None;
+        for arm in ["cpu_fresh156","cpu_memory156","cpu_gate156","cpu_gate_bypass156","cpu_gate_memory156",
+            "cpu_trace156","cpu_trace_blind156","cpu_trace_bypass156","cpu_trace_memory156"]{
+            let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();let id=opened["session_id"].clone();
+            let temporal=arm.starts_with("cpu_trace");let bare=matches!(arm,"cpu_fresh156"|"cpu_memory156");
+            let bind=server.request(&bind_request156(id.clone(),0,if bare{"model"}else{"model_gate"},&model,if temporal{&trace}else{&gate})).unwrap();
+            for ordinal in 0..2{
+                let response=server.request(&search_request156(id.clone(),0,arm,bind["binding_id"].clone())).unwrap();
+                let search=&response["search"];let ctl=&search["controller156"];
+                let selected=json!([search["chosen"],search["policy"],search["root_value"],search["root_action_scores"]]);
+                if let Some(want)=&expected{assert_eq!(&selected,want,"{arm}/{ordinal}");}else{expected=Some(selected);}
+                assert_eq!(search["root_visits"],8);assert_eq!(search["model_load_cpu_ns"],0);
+                assert_eq!(search["model_load_policy"],"bound_immutable_snapshot156");
+                assert_eq!(ctl["controller_query_index"],ordinal);assert_eq!(ctl["gate_artifact_load_cpu_ns"],0);
+                assert_eq!(ctl["trace_updated"],temporal);assert_eq!(ctl["controller_applicable"],!bare);
+                assert_eq!(search["memory"]["historical_visits_imported"],0);
+                assert_eq!(search["memory"]["stale_evaluator_hits"],0);assert_eq!(search["memory"]["initial_live_visits"],0);
+                if temporal{assert_eq!(ctl["trace_event_index"],ordinal);assert_eq!(ctl["trace_next_event_index"],ordinal+1);
+                    assert_eq!(ctl["feature_vector_used"].as_array().unwrap().len(),14);}
+                if arm.ends_with("bypass156"){assert_eq!(ctl["memory_admit"],false);assert_eq!(ctl["revival_selected"],false);}
+                if arm.ends_with("memory156")&&!bare{assert_eq!(ctl["memory_admit"],true);assert_eq!(ctl["revival_selected"],false);}
+            }
+        }
+    }
+    #[test]
+    fn state156_snapshots_survive_file_changes_and_rebind_forks_exact_model_identity(){
+        let dir=tempfile::tempdir().unwrap();let(model,gate)=fixture155(dir.path());let mut server=Server::new();
+        let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();let id=opened["session_id"].clone();
+        let bind=server.request(&bind_request156(id.clone(),0,"model_gate",&model,&gate)).unwrap();
+        let query=search_request156(id.clone(),0,"cpu_gate156",bind["binding_id"].clone());
+        let first=server.request(&query).unwrap();assert_eq!(first["search"]["root_evaluation"]["value"],0.0);
+        let mut bytes=std::fs::read(&model).unwrap();let count=bytes.len();bytes[count-4..].copy_from_slice(&0.5f32.to_le_bytes());
+        std::fs::write(&model,&bytes).unwrap();std::fs::remove_file(&gate).unwrap();
+        let retained=server.request(&query).unwrap();assert_eq!(retained["search"]["root_evaluation"]["value"],0.0);
+        assert_eq!(retained["search"]["model_digest"],bind["binding156"]["model_digest"]);
+        assert!(server.request(&bind_request156(id.clone(),0,"model_gate",&model,&gate)).is_err());
+        let again=server.request(&query).unwrap();assert_eq!(again["search"]["controller156"]["controller_query_index"],2);
+        let(_,new_gate)=fixture155(dir.path());std::fs::write(&model,&bytes).unwrap();
+        let rebound=server.request(&bind_request156(id.clone(),0,"model_gate",&model,&new_gate)).unwrap();
+        assert_ne!(rebound["binding_id"],bind["binding_id"]);assert_eq!(rebound["binding156"]["query_index156"],3);
+        assert!(server.request(&query).unwrap_err().contains("binding_id156"));
+        let changed=server.request(&search_request156(id,0,"cpu_gate_memory156",rebound["binding_id"].clone())).unwrap();
+        assert_eq!(changed["search"]["root_evaluation"]["value"],json!(0.5f32.tanh()));
+        assert_eq!(changed["search"]["memory"]["stale_evaluator_hits"],0);
+        assert_ne!(changed["search"]["model_digest"],bind["binding156"]["model_digest"]);
+    }
+    #[test]
+    fn state156_scope_factorial_matches155_and_rejects_path_overrides(){
+        let dir=tempfile::tempdir().unwrap();let(model,gate)=fixture155(dir.path());let mut server=Server::new();let mut reference=None;
+        let old=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();
+        let old=server.request(&search_request155(old["session_id"].clone(),0,"cpu_gate155",&model,&gate)).unwrap();
+        let old=json!([old["search"]["chosen"],old["search"]["policy"],old["search"]["root_value"]]);
+        for scope in ["gate","model","model_gate"]{
+            let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();let id=opened["session_id"].clone();
+            let bind=server.request(&bind_request156(id.clone(),0,scope,&model,&gate)).unwrap();
+            let mut q=search_request156(id,0,"cpu_gate156",bind["binding_id"].clone());
+            if scope=="gate"{q["model_path"]=json!(model);}if scope=="model"{q["gate_path"]=json!(gate);}
+            let response=server.request(&q).unwrap();let s=&response["search"];
+            let selected=json!([s["chosen"],s["policy"],s["root_value"]]);assert_eq!(selected,old);
+            if let Some(want)=&reference{assert_eq!(&selected,want);}else{reference=Some(selected);}
+            assert_eq!(s["controller156"]["model_bound"],scope!="gate");assert_eq!(s["controller156"]["gate_bound"],scope!="model");
+            if scope!="gate"{let mut invalid=q.clone();invalid["model_path"]=json!(model);assert!(server.request(&invalid).is_err());}
+            if scope!="model"{let mut invalid=q.clone();invalid["gate_path"]=json!(gate);assert!(server.request(&invalid).is_err());}
+            let mut invalid=q.clone();invalid["plastic_state"]=json!({});assert!(server.request(&invalid).is_err());
+            let next=server.request(&q).unwrap();assert_eq!(next["search"]["controller156"]["controller_query_index"],1);
+        }
+    }
+    #[test]
+    fn state156_trace_lag_blind_cost_rebind_reset_and_step_preservation(){
+        let dir=tempfile::tempdir().unwrap();let(model,_)=fixture155(dir.path());let gate=trace_fixture156(dir.path(),1.0);
+        let mut server=Server::new();let mut scores=vec![];
+        for arm in ["cpu_trace156","cpu_trace_blind156"]{
+            let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();let id=opened["session_id"].clone();
+            let bind=server.request(&bind_request156(id.clone(),0,"model_gate",&model,&gate)).unwrap();
+            let mut previous=json!([0.0,0.0]);
+            for ordinal in 0..3{
+                let mode=if ordinal<2{"cpu_trace_memory156"}else{arm};
+                let r=server.request(&search_request156(id.clone(),0,mode,bind["binding_id"].clone())).unwrap();let ctl=&r["search"]["controller156"];
+                assert_eq!(ctl["trace_before"],previous);assert_eq!(ctl["trace_event_index"],ordinal);
+                let before=ctl["feature_vector_before_blinding"].as_array().unwrap();
+                assert_eq!(before[12],previous[0]);assert_eq!(before[13],previous[1]);
+                for(k,(i,j,lambda))in [(4,5,0.5),(7,9,0.9)].into_iter().enumerate(){
+                    let a=before[i].as_f64().unwrap();let b=before[j].as_f64().unwrap();
+                    let product=(a/(1.0+a.abs()))*(b/(1.0+b.abs()));
+                    let expected=lambda*previous[k].as_f64().unwrap()+(1.0-lambda)*product;
+                    assert_eq!(ctl["trace_after"][k].as_f64().unwrap().to_bits(),expected.to_bits());
+                }
+                assert_eq!(ctl["trace_after"],ctl["trace_proposed"]);previous=ctl["trace_after"].clone();
+                if ordinal==2{scores.push(ctl["learned_score_ms"].as_f64().unwrap());
+                    if arm=="cpu_trace_blind156"{assert_eq!(ctl["feature_vector_used"][12],0.0);assert_eq!(ctl["feature_vector_used"][13],0.0);}}
+            }
+            assert!(previous[0].as_f64().unwrap()>0.0);
+            server.request(&json!({"cmd":"step","session_id":id,"state_version":0,"move_id":0})).unwrap();
+            let r=server.request(&search_request156(id.clone(),1,arm,bind["binding_id"].clone())).unwrap();
+            assert_eq!(r["search"]["controller156"]["trace_before"],previous);
+            assert_eq!(r["search"]["controller156"]["controller_query_index"],3);
+            let rebound=server.request(&bind_request156(id.clone(),1,"model_gate",&model,&gate)).unwrap();
+            assert_eq!(rebound["binding156"]["query_index156"],4);assert_eq!(rebound["binding156"]["trace_event_index"],0);
+            assert_eq!(rebound["binding156"]["trace_state"],json!([0.0,0.0]));
+            let r=server.request(&search_request156(id,1,arm,rebound["binding_id"].clone())).unwrap();
+            assert_eq!(r["search"]["controller156"]["controller_query_index"],4);
+            assert_eq!(r["search"]["controller156"]["trace_event_index"],0);
+        }
+        assert!(scores[0]>0.0);assert_eq!(scores[1],0.0);
+    }
+    #[test]
+    fn state156_failed_bind_and_preflight_preserve_identity_trace_and_ordinals(){
+        let dir=tempfile::tempdir().unwrap();let(model,static_gate)=fixture155(dir.path());let gate=trace_fixture156(dir.path(),0.0);
+        let mut session=direct_session156();let bind=session.bind156(&bind_request156(json!(1),0,"model_gate",&model,&gate)).unwrap();
+        let query=search_request156(json!(1),0,"cpu_trace_memory156",bind["binding_id"].clone());
+        session.search(&query).unwrap();session.search(&query).unwrap();
+        let trace=session.binding156.as_ref().unwrap().trace;let id=session.binding156.as_ref().unwrap().id;let next=session.next_binding_id156;
+        for v in [bind_request156(json!(1),0,"model_gate","/missing156",&gate),
+            bind_request156(json!(1),0,"model_gate",&model,"/missing156"),
+            bind_request156(json!(1),0,"gate",&model,&gate),
+            bind_request156(json!(1),99,"model_gate",&model,&static_gate)]{
+            assert!(session.bind156(&v).is_err());assert_eq!(session.binding156.as_ref().unwrap().id,id);
+            assert_eq!(session.binding156.as_ref().unwrap().trace,trace);assert_eq!(session.next_binding_id156,next);assert_eq!(session.query_index156,2);
+        }
+        for(key,value)in [("cpu_budget_ns",json!(0)),("binding_id",json!(999)),("trace_state",json!([1,1])),("memory_admit",json!(true))]{
+            let mut invalid=query.clone();invalid[key]=value;assert!(session.search(&invalid).is_err());
+            assert_eq!(session.binding156.as_ref().unwrap().trace,trace);assert_eq!(session.query_index156,2);
+        }
+        session.binding156.as_mut().unwrap().trace.event_index=u64::MAX;
+        assert!(session.search(&query).unwrap_err().contains("trace event index overflow156"));assert_eq!(session.query_index156,2);
+        session.query_index156=u64::MAX;
+        assert!(session.search(&query).unwrap_err().contains("query index overflow156"));
+        session.next_binding_id156=u64::MAX;
+        assert!(session.bind156(&bind_request156(json!(1),0,"model","/missing156","")).unwrap_err().contains("binding handle overflow156"));
+    }
+    #[test]
+    fn state156_terminal_skips_bind_files_handle_and_trace_but_consumes_ordinal(){
+        let mut server=Server::new();let opened=server.request(&json!({"cmd":"open","lane":"tictactoe","history":[0,3,1,4,2]})).unwrap();
+        let id=opened["session_id"].clone();
+        let bind=server.request(&bind_request156(id.clone(),5,"model_gate","/missing-model156","/missing-gate156")).unwrap();
+        assert_eq!(bind["binding_id"],Value::Null);assert_eq!(bind["binding156"]["status"],"skipped_terminal");
+        for(ordinal,arm)in ["cpu_fresh156","cpu_memory156","cpu_gate156","cpu_gate_bypass156","cpu_gate_memory156",
+            "cpu_trace156","cpu_trace_blind156","cpu_trace_bypass156","cpu_trace_memory156"].into_iter().enumerate(){
+            let mut q=search_request156(id.clone(),5,arm,json!(999));q.as_object_mut().unwrap().remove("binding_id");
+            q["cpu_budget_ns"]=json!(0);assert!(server.request(&q).is_err());q["cpu_budget_ns"]=json!(1);
+            let r=server.request(&q).unwrap();let s=&r["search"];let ctl=&s["controller156"];
+            assert_eq!(s["evaluator_calls"],0);assert_eq!(s["model_load_cpu_ns"],0);assert_eq!(s["stop_reason"],"native_terminal");
+            assert_eq!(ctl["controller_query_index"],ordinal);assert_eq!(ctl["trace_updated"],false);assert_eq!(ctl["trace_event_index"],0);
+            assert_eq!(ctl["memory_admit"],Value::Null);assert_eq!(ctl["gate_artifact_load_cpu_ns"],0);
+        }
+    }
+    #[test]
+    fn state156_same_seed_revival_at_zero_and_sixteen_not_reset_by_binding(){
+        let dir=tempfile::tempdir().unwrap();let(model,gate)=fixture155(dir.path());let mut server=Server::new();
+        for temporal in [false,true]{
+            let trace=trace_fixture156(dir.path(),0.0);let g=if temporal{&trace}else{&gate};
+            let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();let id=opened["session_id"].clone();
+            let mut bind=server.request(&bind_request156(id.clone(),0,"model_gate",&model,g)).unwrap();
+            for ordinal in 0..17{
+                if ordinal==8{bind=server.request(&bind_request156(id.clone(),0,"model_gate",&model,g)).unwrap();assert_eq!(bind["binding156"]["query_index156"],8);}
+                let r=server.request(&search_request156(id.clone(),0,if temporal{"cpu_trace156"}else{"cpu_gate156"},bind["binding_id"].clone())).unwrap();
+                let ctl=&r["search"]["controller156"];assert_eq!(ctl["controller_query_index"],ordinal);
+                assert_eq!(ctl["memory_admit"],ordinal%16==0);assert_eq!(ctl["revival_selected"],ordinal%16==0);
+            }
+        }
+    }
+    #[test]
+    fn state156_existing_trace_survives_terminal_and_failed_gate_inference(){
+        let dir=tempfile::tempdir().unwrap();let(model,_)=fixture155(dir.path());let gate=trace_fixture156(dir.path(),0.0);
+        let mut session=direct_session156();let bind=session.bind156(&bind_request156(json!(1),0,"model_gate",&model,&gate)).unwrap();
+        let query=search_request156(json!(1),0,"cpu_trace_memory156",bind["binding_id"].clone());
+        session.search(&query).unwrap();session.search(&query).unwrap();
+        assert!(session.binding156.as_ref().unwrap().trace.value[0]>0.0);assert_eq!(session.query_index155,0);
+        let mut huge:Value=serde_json::from_slice(&std::fs::read(&gate).unwrap()).unwrap();
+        huge["w1"][0][0]=json!(f64::MAX);huge["b1"][0]=json!(f64::MAX);
+        std::fs::write(&gate,serde_json::to_vec(&huge).unwrap()).unwrap();
+        let rebound=session.bind156(&bind_request156(json!(1),0,"model_gate",&model,&gate)).unwrap();
+        let invalid=search_request156(json!(1),0,"cpu_trace_memory156",rebound["binding_id"].clone());
+        assert!(session.search(&invalid).unwrap_err().contains("accumulation overflow156"));
+        assert_eq!(session.query_index156,2);assert_eq!(session.binding156.as_ref().unwrap().trace,memory156::TraceState156::default());
+        let gate=trace_fixture156(dir.path(),0.0);
+        let rebound=session.bind156(&bind_request156(json!(1),0,"model_gate",&model,&gate)).unwrap();
+        let query=search_request156(json!(1),0,"cpu_trace_memory156",rebound["binding_id"].clone());
+        session.search(&query).unwrap();session.search(&query).unwrap();
+        let trace=session.binding156.as_ref().unwrap().trace;let id=session.binding156.as_ref().unwrap().id;
+        for mv in [0,3,1,4,2]{session.apply(&json!(mv)).unwrap();}
+        std::fs::remove_file(&model).unwrap();std::fs::remove_file(&gate).unwrap();
+        let skipped=session.bind156(&bind_request156(json!(1),5,"model_gate",&model,&gate)).unwrap();
+        assert_eq!(skipped["binding156"]["trace_state"],json!(trace.value));assert_eq!(skipped["binding_id"],Value::Null);
+        let terminal=session.search(&search_request156(json!(1),5,"cpu_trace156",json!(999))).unwrap();
+        assert_eq!(terminal["search"]["controller156"]["trace_before"],json!(trace.value));
+        assert_eq!(session.binding156.as_ref().unwrap().trace,trace);assert_eq!(session.binding156.as_ref().unwrap().id,id);
+        assert_eq!(session.query_index156,5);
+    }
+    #[test]
+    fn state156_all23_native_lanes_bind_model_with_fresh155_logical_parity(){
+        let dir=tempfile::tempdir().unwrap();let(_,gate)=fixture155(dir.path());let mut server=Server::new();
+        for lane in LANES{
+            let first=server.request(&json!({"cmd":"open","lane":lane})).unwrap();let actions=first["n_actions"].as_u64().unwrap() as usize;
+            let model=dir.path().join(format!("model_{actions}.bin"));let mut bytes=b"QZ139MLP".to_vec();
+            for n in [256u32,32,actions as u32]{bytes.extend(n.to_le_bytes());}bytes.resize(20+4*(8257+33*actions),0);std::fs::write(&model,bytes).unwrap();
+            let model=model.to_string_lossy().into_owned();
+            let bind=server.request(&bind_request156(first["session_id"].clone(),0,"model",&model,"")).unwrap();
+            let mut q=search_request156(first["session_id"].clone(),0,"cpu_fresh156",bind["binding_id"].clone());q["logical_limit"]=json!(1);
+            let new=server.request(&q).unwrap();let old=server.request(&json!({"cmd":"open","lane":lane})).unwrap();
+            let mut q=search_request155(old["session_id"].clone(),0,"cpu_fresh155",&model,&gate);q["logical_limit"]=json!(1);
+            let old=server.request(&q).unwrap();
+            for field in ["chosen","policy","root_value","root_evaluation","root_action_scores"]{assert_eq!(new["search"][field],old["search"][field],"{lane}/{field}");}
+        }
     }
 
 }

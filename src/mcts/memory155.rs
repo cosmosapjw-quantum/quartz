@@ -98,7 +98,7 @@ pub(crate) fn validate_model155(bytes: &[u8], actions: usize) -> Result<(), Stri
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Gate155 {
+pub(super) struct Gate155 {
     schema: String,
     feature_schema: String,
     input_dimension: usize,
@@ -116,7 +116,7 @@ struct Gate155 {
     metadata: Option<serde_json::Map<String, Value>>,
 }
 impl Gate155 {
-    fn parse(bytes: &[u8]) -> Result<Self, String> {
+    pub(super) fn parse(bytes: &[u8]) -> Result<Self, String> {
         let gate: Self = serde_json::from_slice(bytes).map_err(|e| format!("gate JSON155: {e}"))?;
         if gate.schema != GATE_SCHEMA155
             || gate.feature_schema != FEATURE_SCHEMA155
@@ -145,7 +145,7 @@ impl Gate155 {
         let _ = &gate.metadata;
         Ok(gate)
     }
-    fn predict(&self, features: &[f64; 12]) -> Result<f64, String> {
+    pub(super) fn predict(&self, features: &[f64; 12]) -> Result<f64, String> {
         if !features
             .iter()
             .all(|x| x.is_finite() && (-16.0..=16.0).contains(x))
@@ -172,7 +172,7 @@ impl Gate155 {
 
 /// Only borrowed metadata is inspected. No identity interning, payload cloning,
 /// evaluator call, LRU/tier mutation or quadratic prefix-link work occurs here.
-fn header155<G: GameState>(
+pub(super) fn header155<G: GameState>(
     state: &G,
     history: &[G::Move],
     bytes: &[u8],

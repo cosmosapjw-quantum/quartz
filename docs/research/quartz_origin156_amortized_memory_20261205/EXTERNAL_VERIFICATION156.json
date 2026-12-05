@@ -1,0 +1,60 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "origin156_build/external_agent",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "files": {
+    "EXTERNAL_DESIGN156.json": {
+      "bytes": 23907,
+      "sha256": "07f14fe3c1ef6c8976bca636aa70664289ef4062ae63595f0ccac5790cde4028"
+    },
+    "README156.md": {
+      "bytes": 6066,
+      "sha256": "7d11d4ac019d8149d49dedcf7e507526edd9f116348b71526f2d8774bfb5fbe9"
+    },
+    "asset_snapshot156.py": {
+      "bytes": 22667,
+      "sha256": "cdfd31cc07d4556dffd3efe2fcd8e9131afc49801cde9a6f5c554fd38f5585a5"
+    },
+    "external156.py": {
+      "bytes": 51888,
+      "sha256": "dc3735b14c90e9facd765b3f5cf377c79f8515f816a15f54fc1e1c0564c04d5c"
+    },
+    "test_asset_snapshot156.py": {
+      "bytes": 10543,
+      "sha256": "cc4c67a7ea6c0e807653b67b04424b106457252e5c66dc37f9d249a4a46e7c8a"
+    },
+    "test_external156.py": {
+      "bytes": 30299,
+      "sha256": "c0cde9358077ab91adbac6d619512b8fcae38ba40df686d90b373f760d34e531"
+    }
+  },
+  "immutable_protocol152_sha256": "b7a21c9da0b5fa50f8ae1bd45bf0b41d8299f5a31be093daef427df49946af19",
+  "immutable_resolver154_sha256": "9cc5cc523ab4748258e781895418ec3e93459ee51b576fcbfd56cac5a0a40eca",
+  "native_binary_executed": false,
+  "new_fits": 0,
+  "new_games": 0,
+  "new_searches": 0,
+  "parent_head": "33dab1ff1a06b162fdb64c5401159fb22ff58026",
+  "real_engines_executed": false,
+  "runtime_integration": "PENDING_ROOT_C06",
+  "schema": "origin156_external_source_verification/v1",
+  "status": "SOURCE_TESTS_PASSED",
+  "test_log_sha256": "f4c898dea63b7a4947bcd82d6334ba24e57650acfb7a93ecd447456798502bc2",
+  "test_methods": 35,
+  "tool_failures": [
+    {
+      "command": "python -m pytest",
+      "error": "No module named pytest",
+      "resolution": "standard-library unittest"
+    }
+  ]
+}
