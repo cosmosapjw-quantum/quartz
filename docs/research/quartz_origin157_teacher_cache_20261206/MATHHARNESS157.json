@@ -12,7 +12,7 @@
       "log_priority": 0.02284852733148716,
       "name": "exact mean-subtracted cost-variance allocation",
       "novelty_scope": "mean-subtracted finite variance objective/scalar-kappa consumer; generic importance and Neyman inherited",
-      "proposal_weight": 0.07226742728725388,
+      "proposal_weight": 0.0674696638740597,
       "stage": "C01",
       "status": "derived_pending_native_consumer"
     },
@@ -28,7 +28,7 @@
       "log_priority": 0.02284852733148716,
       "name": "Gram-isometric native gradient compression",
       "novelty_scope": "concrete root-gradient input compression for the new exact variance objective; generic Gram algebra inherited",
-      "proposal_weight": 0.07226742728725388,
+      "proposal_weight": 0.0674696638740597,
       "stage": "C02",
       "status": "derived_implementation_verified_on_controls"
     },
@@ -43,7 +43,7 @@
       "log_priority": 8.569189036885897e-05,
       "name": "constrained exploration-floor search",
       "novelty_scope": "finite constrained grid consumer for mean-subtracted objective; current production floor remains fixed",
-      "proposal_weight": 0.07096250727981289,
+      "proposal_weight": 0.06625128695494113,
       "stage": "C03",
       "status": "derived_reserve"
     },
@@ -59,9 +59,25 @@
       "log_priority": 0.02284852733148716,
       "name": "variance-cost Pareto envelope",
       "novelty_scope": "explicit separate-cost current-gradient frontier; generic Pareto theory inherited",
-      "proposal_weight": 0.07226742728725388,
+      "proposal_weight": 0.0674696638740597,
       "stage": "C04",
       "status": "derived_reserve"
+    },
+    "N157-C05": {
+      "consumer": "teacher_route157.py calibration selection and heldout readout",
+      "empirical_events": [],
+      "equation": "chooseM iff max_seed(CE_M,cal-CE_F,cal)<0; elseF",
+      "initial_log_priority": 0.0027001502499627967,
+      "lineage": [
+        "N156-R02",
+        "N156-R03"
+      ],
+      "log_priority": 0.0027001502499627967,
+      "name": "seed-unanimous calibration teacher routing",
+      "novelty_scope": "per-lane all-seed finite calibration dominance gate on actual M/F students; primarycontrast unchanged",
+      "proposal_weight": 0.06638981975636964,
+      "stage": "C05",
+      "status": "implemented_prospective_reserve"
     },
     "N157-R01": {
       "consumer": "fit157 PC branch counters, whole-fit timings and exact trajectory comparison",
@@ -74,7 +90,7 @@
       "log_priority": 0.0,
       "name": "branch-resolved cached-autograd computation",
       "novelty_scope": "new branch-conditioned construction relative to inspected Origin153-156/FRG corpus",
-      "proposal_weight": 0.07095765074636691,
+      "proposal_weight": 0.06624675250974621,
       "stage": "R01",
       "status": "derived_conditional_cost_partition"
     },
@@ -88,7 +104,7 @@
       "log_priority": 0.0,
       "name": "finite-mask spectral head curvature",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07095765074636691,
+      "proposal_weight": 0.06624675250974621,
       "stage": "R02",
       "status": "derived"
     },
@@ -103,7 +119,7 @@
       "log_priority": 0.0,
       "name": "finite-step teacher perturbation transport",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07095765074636691,
+      "proposal_weight": 0.06624675250974621,
       "stage": "R03",
       "status": "derived"
     },
@@ -117,7 +133,7 @@
       "log_priority": 0.0,
       "name": "serialization-aware protected descent",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07095765074636691,
+      "proposal_weight": 0.06624675250974621,
       "stage": "R04",
       "status": "derived"
     },
@@ -132,7 +148,7 @@
       "log_priority": 0.0,
       "name": "gradient-cancelling teacher mixture",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07095765074636691,
+      "proposal_weight": 0.06624675250974621,
       "stage": "R05",
       "status": "derived"
     },
@@ -146,7 +162,7 @@
       "log_priority": 0.0,
       "name": "interval survival binding",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07095765074636691,
+      "proposal_weight": 0.06624675250974621,
       "stage": "R06",
       "status": "derived"
     },
@@ -161,7 +177,7 @@
       "log_priority": -0.009641387237246571,
       "name": "anisotropic minimum replay record allocation",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07041388022478547,
+      "proposal_weight": 0.06573904517978418,
       "stage": "R07",
       "status": "derived"
     },
@@ -176,7 +192,7 @@
       "log_priority": 0.032905258554885575,
       "name": "orphan reservation PUCT score envelope",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07285347571725696,
+      "proposal_weight": 0.06801684521585066,
       "stage": "R08",
       "status": "derived"
     },
@@ -192,7 +208,7 @@
       "log_priority": 0.022896946151878324,
       "name": "family-robust mutation proposal",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07227023476136842,
+      "proposal_weight": 0.06747228515478394,
       "stage": "R09",
       "status": "derived"
     },
@@ -207,7 +223,7 @@
       "log_priority": -0.00010473226655690411,
       "name": "teacher batch gradient budget allocation",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07095171567681328,
+      "proposal_weight": 0.06624121105761407,
       "stage": "R10",
       "status": "derived"
     }

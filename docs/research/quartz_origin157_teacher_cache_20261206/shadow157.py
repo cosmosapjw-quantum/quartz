@@ -42,6 +42,11 @@ def _elapsed(before):
     return {'self_cpu_ns':a,'waited_child_cpu_ns':b,'cpu_ns':a+b,'wall_ns':now[2]-before[2]}
 
 
+def _sum_costs(costs):
+    return {key:sum(value[key] for value in costs)
+            for key in ('self_cpu_ns','waited_child_cpu_ns','cpu_ns','wall_ns')}
+
+
 def ensure_binary(directory):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
     source=Path(__file__).with_name('allocation157.rs');binary=directory/'allocation157'
@@ -240,6 +245,8 @@ def _teacher_cost(row):
 def run_lane(api,binary,lane,producer):
     torch=api.L.torch_runtime();before=_stamp()
     target_path=api.OUT/'teachers'/f'{lane}.json';teachers=api.read(target_path)
+    if teachers['plan_sha256']!=api.sha(api.PLAN):
+        raise ValueError('teacher plan identity differs from current guarded plan')
     init_path=api.model(lane,SEED,'init');init_hash=api.sha(init_path)
     source={'teachers_sha256':api.sha(target_path),'init_sha256':init_hash,
             'plan_sha256':teachers['plan_sha256'],'producer':producer}
@@ -314,14 +321,33 @@ def run(api):
     """Execute all 23 lanes after the primary 414-fit campaign is materialized."""
     before=_stamp();lane_names=list(api.lanes())
     if len(lane_names)!=23:raise ValueError('Origin157 shadow expects the frozen23-lane panel')
+    api.guard();plan_hash=api.sha(api.PLAN)
     for lane in lane_names:
         fit=api.read(api.OUT/'fits'/f'{lane}.json')
         if len(fit['fits'])!=18 or any(f['status']!='completed' for f in fit['fits']):
             raise ValueError('primary fits incomplete before shadow')
-    api.guard()
+        if fit['plan_sha256']!=plan_hash or any(f['plan_sha256']!=plan_hash for f in fit['fits']):
+            raise ValueError('primary fit plan differs from current plan')
+        if {(f['seed'],f['arm']) for f in fit['fits']}!={(s,l) for s in api.SEEDS for l in api.LABELS}:
+            raise ValueError('primary fit identities incomplete or duplicated')
+        teachers=api.read(api.OUT/'teachers'/f'{lane}.json')
+        if teachers['plan_sha256']!=plan_hash:raise ValueError('primary teacher plan changed')
+        if any(f['initial_sha256']!=api.sha(api.model(lane,SEED,'init')) for f in fit['fits'] if f['seed']==SEED):
+            raise ValueError('initial model differs from the primary source-bound fits')
     binary,build=ensure_binary(api.RUN/'shadow157')
     producer={p.name:api.sha(p) for p in (Path(__file__),Path(__file__).with_name('allocation157.rs'))}
     producer.update(binary_sha256=api.sha(binary),research157_sha256=api.sha(Path(api.__file__)),helper_sha256=api.sha(api.L.__file__))
+    summary_path=api.RUN/'shadow157'/'SHADOW157.json'
+    if summary_path.exists():
+        old=api.read(summary_path)
+        if old['producer']!=producer or set(old['reports'])!=set(lane_names):
+            raise ValueError('completed shadow producer or lane registry changed')
+        for lane,digest in old['reports'].items():
+            if api.sha(api.RUN/'shadow157'/lane/'REPORT157.json')!=digest:
+                raise ValueError('completed shadow receipt changed')
+            run_lane(api,binary,lane,producer)  # validates current inputs and archives, without writing
+        print('SHADOW157_REUSED',api.sha(summary_path),flush=True)
+        return old
     rows=[run_lane(api,binary,lane,producer) for lane in lane_names]
     totals={'lanes':len(rows),'full_batch_head_fits':2*len(rows),'sampled_head_fits':2*len(rows),
             'shadow_sgd_steps':4*STEPS*len(rows),'native_sampler_calls':sum(r['sampled']['costvar']['native_calls'] for r in rows),
@@ -332,10 +358,11 @@ def run(api):
             'sample_costvar_over_uniform_cpu':{r['lane']:r['sampled']['costvar']['cost']['cpu_ns']/r['sampled']['uniform']['cost']['cpu_ns'] for r in rows}}
     result={'schema':'quartz_shadow157_summary/v1','status':'completed','producer':producer,'build':build,'totals':totals,
             'reports':{r['lane']:api.sha(api.RUN/'shadow157'/r['lane']/'REPORT157.json') for r in rows},
-            'allin_cost_through_lane_receipts':_elapsed(before),
-            'cost_boundary':'includes input/setup/score/factorization/native invocation/updates/archive writes; final summary write excluded',
+            'materialized_lane_cost_plus_build':_sum_costs([build['cost']]+[r['allin_cost_through_archives'] for r in rows]),
+            'summary_creation_invocation_cost':_elapsed(before),
+            'cost_boundary':'aggregate retained lane input/setup/score/factorization/native invocation/updates/archive costs plus one build; invocation separately includes validation/receipt work; final summary write excluded',
             'selection':'fixed final48, no heldout-based fitting or stopping'}
-    _write(api.RUN/'shadow157'/'SHADOW157.json',result)
+    _write(summary_path,result)
     print('SHADOW157_COMPLETE',json.dumps(totals,sort_keys=True),flush=True)
     return result
 
@@ -411,6 +438,20 @@ def run_coreset(api):
     if len(lane_names)!=23:raise ValueError('coreset reserve requires frozen23-lane panel')
     directory=api.RUN/'coreset157';directory.mkdir(parents=True,exist_ok=True)
     rows=[];producer=api.sha(Path(__file__))
+    summary_path=directory/'CORESET157.json'
+    if summary_path.exists():
+        old=api.read(summary_path)
+        if old['producer_sha256']!=producer or set(old['reports'])!=set(lane_names):
+            raise ValueError('completed coreset producer or lanes changed')
+        for lane,digest in old['reports'].items():
+            receipt=directory/lane/'REPORT157.json';value=api.read(receipt)
+            if api.sha(receipt)!=digest or api.sha(directory/lane/'HEADS157.npz')!=value['head_archive_sha256']:
+                raise ValueError('completed coreset receipt/archive changed')
+            if (api.sha(api.RUN/'shadow157'/lane/'HEADS157.npz')!=value['source']['head_archive_sha256'] or
+                api.sha(api.RUN/'shadow157'/lane/'REPORT157.json')!=value['source']['main_shadow_receipt_sha256']):
+                raise ValueError('completed coreset upstream input changed')
+        print('CORESET157_REUSED',api.sha(summary_path),flush=True)
+        return old
     for lane in lane_names:
         source_path=api.RUN/'shadow157'/lane/'HEADS157.npz'
         source_report=api.RUN/'shadow157'/lane/'REPORT157.json'
@@ -459,8 +500,9 @@ def run_coreset(api):
             'test_ce_full_minus_coreset':{r['lane']:r['evaluation']['test']['full_M']['reference_ce']-
                   r['evaluation']['test']['coreset4_M']['reference_ce'] for r in rows},
             'reports':{r['lane']:api.sha(directory/r['lane']/'REPORT157.json') for r in rows},
-            'allin_cost_through_lane_receipts':_elapsed(before),'selection':'fixed48; no heldout selection'}
-    _write(directory/'CORESET157.json',result)
+            'materialized_lane_cost':_sum_costs([r['allin_cost_through_archive'] for r in rows]),
+            'summary_creation_invocation_cost':_elapsed(before),'selection':'fixed48; no heldout selection'}
+    _write(summary_path,result)
     print('CORESET157_COMPLETE',json.dumps({k:v for k,v in result.items() if k!='reports'},sort_keys=True),flush=True)
     return result
 
