@@ -1,0 +1,169 @@
+{
+  "binary_sha256": "2c7ab094852e6044e72aeb8c86767e37d8f162b63de5d96a3f7323bc93a7e50e",
+  "calibration_sha256": "079a870a91d6426a531c503594e9c95e0f30996cacf3499215565ad8ff4a919f",
+  "contract_sha256": "9bfa4c53a93bf0506fb52ba6de20d72e3ed0fd9123c99926a42763550c3f2cf0",
+  "cost": {
+    "allin": "parent CPU plus waited child CPU; open/bind/query/close/archive boundary; nested timers not summed",
+    "cells": 1472,
+    "controlled_parallel_jobs_in_timed_windows": 0,
+    "horizons": [
+      1,
+      2,
+      8,
+      32
+    ],
+    "primary_equivalence": "fixed-logical policy/chosen/value before cost attribution",
+    "resources": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "scopes": [
+      "legacy155",
+      "gate",
+      "model",
+      "model_gate"
+    ],
+    "selection": "window0 calibrates horizon;window1 validates frozen per-lane rule",
+    "windows": 2
+  },
+  "exclusion_sha256": "3f95ef9dc49bbcb61ea291409b66ed36afc3510181fa67e11635f5986cc6dc62",
+  "families": [
+    "tictactoe",
+    "chess",
+    "go",
+    "gomoku",
+    "connect4",
+    "hex"
+  ],
+  "frozen_models": {
+    "chess": "8564ece814ae46b6b7c1cc7a1e33ee032f08ed9190f15b15a0cc57bf1ac7d437",
+    "chess960": "b5c4e7e9349a188032b719323ba91ccd5faba3365fa7dca6bfcd0bc5b026ba45",
+    "go13_cn": "7fdf76ab80fbd46fff801393878d9504d80c30c40fa00df3cc36d47124a84750",
+    "go13_jp": "e7bdb883e3d28903967611a61b516db2f153bb7eb09e8dda9468545199ec3311",
+    "go13_kr": "15e38d1a6e239f074cf1dfa1a21aa25f7e05dad915d8ebe5ac620cab70657728",
+    "go19_cn": "1906ab286de075071d74fde87ecbc0faca2b53e4a2c648601a59ff2bba0fe614",
+    "go19_jp": "c7f8f78c002407dde77397eb14a3790392e3cb8c767b350549e70c0a0e71e1de",
+    "go19_kr": "e28d1b3f6d4e0df5e439916c98dd9257376f8f82184fe4e604b09ca92e289d1c",
+    "go5_cn": "4b11f961b4ce610651043ce3c2566996717f3f115d88edc924892504c4f0d7c3",
+    "go9_cn": "ca8c5cad27b3cf0c0860f8196f184cf383a610c31142827800d7d43feea69f28",
+    "go9_jp": "da0966c8cb3b837e2cedd07c7b45ba9d43183fff89a7458f3a335aae47382fe4",
+    "go9_kr": "22f15ecfd6c593d6cbbd492bd9c7d19a419576fc076a2f65b57207051e07bb58",
+    "gomoku15_caro": "ac86d42046856b9f2abfb74d31f7b6e37ffbf752498999d404c3b3cce012a8a0",
+    "gomoku15_free": "c708dafe31480bc2482d9f8a0a6b2e8d7df613c7e6d461411b6a72cde692ec28",
+    "gomoku15_omok": "19a7f75a283e9f6cd88072435125b9f7a1473202cfa0920e8e4110e0c277958c",
+    "gomoku15_renju": "285e4ccebd31be956797472ae375e053c9c1e68301f5e1fa9e6865c8388b6f91",
+    "gomoku15_std": "7d4ba1b755a7cfe63b551fc045ffb6704f408fbcb5bf92b69d981e4daf877027",
+    "gomoku7": "2da17f961e28856ce9204e9d6b44e6cd3ebbd5e4c7deec8159e7ee6efe1d99d4",
+    "gomoku9": "9d87ac457121f50ceaca4aa77c538d7aa2747107b7b41560c0520aff9fbf53c1",
+    "gravity_connect4": "c6a23a7b0c7218a3c6f166c9977757e3432549d226e5d2674d88449faf44e5cf",
+    "hex5": "f17ff36fab17033b7e796164d4f1c05f107cc609865f510718b45813b4c5b502",
+    "rapfi15": "ba993a5d791846d615edb4fbb486d7083b1bfb11be7ab5c101d45c2ecee3ec73",
+    "tictactoe": "c6b9cbe86c1bfba5d0e519e6c8d6712c925816cb207238ca7d28baa56f02f3c9"
+  },
+  "games": {
+    "PC_P": "if final bytes equal, no duplicate strength games; otherwise report divergence and evaluate declared additional contrast",
+    "common_search": "cpu_fresh156",
+    "go_ply_limit": 128,
+    "native_starts": 1104,
+    "nominal_cpu_cap": 16,
+    "opening_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "other_ply_limit": 120,
+    "pairs": [
+      [
+        "M",
+        "F"
+      ],
+      [
+        "Q",
+        "P"
+      ]
+    ],
+    "reverse_colors": true,
+    "unknown": "censor,error,void; never substituted for draw",
+    "wall_seconds": 180
+  },
+  "gate_sha256": "0c676ea8dca3647e95897d055ed47515a97050949e6ac31991e1fb5bae95b169",
+  "labels": [
+    "F",
+    "M",
+    "G",
+    "P",
+    "PC",
+    "Q"
+  ],
+  "lanes": [
+    "chess",
+    "chess960",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "go5_cn",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "gomoku15_caro",
+    "gomoku15_free",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_std",
+    "gomoku7",
+    "gomoku9",
+    "gravity_connect4",
+    "hex5",
+    "rapfi15",
+    "tictactoe"
+  ],
+  "panel_sha256": "d3e3801d6544bc3817e8111a1ea441f69f226ddfb98cb45154d631b4cb18ff98",
+  "parent": "fabe6098bac219c3242e4b915252bb8b1007ed64",
+  "producer_identities": {
+    "docs/research/quartz_consolidation_20261205/consolidation_runtime156.py": "665ee0b8510eb78e08504c0b7aee4bb88b81ec9560837a8a64d54150603482d0",
+    "docs/research/quartz_origin152_adaptive_memory_20261204/learning152.py": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+    "docs/research/quartz_origin156_amortized_memory_20261205/research156.py": "ce66f7fb3363d73cd5ce82351fb490a9a64ae94fbfe669c2bbc05ac5fa6cfce0",
+    "docs/research/quartz_origin157_teacher_cache_20261206/EXECUTION_CONTRACT157.json": "9bfa4c53a93bf0506fb52ba6de20d72e3ed0fd9123c99926a42763550c3f2cf0",
+    "docs/research/quartz_origin157_teacher_cache_20261206/common157.py": "00c3f431dea8185c8a48b010d310e785e3f04ec5adcc5f22b857ab5934ceb42a",
+    "docs/research/quartz_origin157_teacher_cache_20261206/fit157.py": "da9250b8df90f86beba39466abb2ad67525050e198e327e510f4b50ff6c771da",
+    "docs/research/quartz_origin157_teacher_cache_20261206/research157.py": "04c3118e3b4692f322611fd46fb3ade4b9a79bda219fa283a853ee2ee777c2de"
+  },
+  "schema": "origin157_plan/v1",
+  "seeds": [
+    1575101,
+    1575103,
+    1575107
+  ],
+  "training": {
+    "correction_targets": "G",
+    "dtype": "float32",
+    "features": 256,
+    "fits": 414,
+    "hidden": 32,
+    "labels": [
+      "F",
+      "M",
+      "G",
+      "P",
+      "PC",
+      "Q"
+    ],
+    "lr": 0.08,
+    "primary_targets": "original stored mass/masks unchanged",
+    "reference_logical_cap": 128,
+    "selection": "fixed final48",
+    "shadow": "separate normalized-target frozen-feature float64 heads,48steps",
+    "steps": 48,
+    "teacher_labels": [
+      "F",
+      "M",
+      "G"
+    ],
+    "teacher_nominal_cpu_cap": 32,
+    "teacher_warmups": 2
+  }
+}
