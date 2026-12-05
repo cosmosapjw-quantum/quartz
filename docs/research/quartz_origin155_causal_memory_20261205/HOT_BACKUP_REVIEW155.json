@@ -1,0 +1,117 @@
+{
+  "schema": "origin155_independent_hot_backup_review/v1",
+  "disposition": "implementation_review_closed_no_remaining_blocker_for_parent_execution",
+  "scope": "Bounded local read-only review of the storage adapter, frozen checkpoint/restore interfaces, and eight tiny temporary-file tests. No actual remote backup, checkpoint, restore, Git publication, engine, fitting or experiment execution.",
+  "closed_findings": [
+    {
+      "id": "H1",
+      "severity": "operational_recovery",
+      "status": "closed",
+      "affected_source_sha256": "de4b0517223dc09bbdd1dfd144a55e27e29dec4d26e60866610fdf4e0f373efd",
+      "defect": "STATE was advanced before the MIRROR receipt was copied externally. A receipt-copy failure after ledger publication left zero publication extension for mirror-only retry.",
+      "correction": "The reviewed source writes advanced STATE only after the mirrored receipt succeeds. With old STATE and already-new external ledger, retry revalidates material, rehashes unindexed new objects, tolerates already-removed exact old bundles and completes.",
+      "verification": "The author's injected post-publication receipt failure/retry test passed in the independent eight-test rerun."
+    }
+  ],
+  "unresolved_blockers": [],
+  "source_review": [
+    {
+      "subject": "Independent HOT CAS and live-source aliases",
+      "status": "implementation_reviewed_and_tiny_checked",
+      "finding": "HOT is required absent at prepare; each object is newly copied into an exclusive partial file, fully hashed/read back and atomically renamed. Source descriptors/stat identity are checked; HOT full-union verification rejects symlinks and nlink != 1. RUN paths may resolve symlinks only as byte sources. Preseed covers the frozen checkpoint's exact RUN filter and prevents its inherited154 hardlink branch under the serial/quiescent RUN precondition."
+    },
+    {
+      "subject": "Historical union and identity",
+      "status": "implementation_reviewed_and_tiny_checked",
+      "finding": "All retained publication manifests are SHA-bound and contribute their CAS digests and sizes. Both saved restore tools are required for every manifest. BASE info, BASE bundle, latest cumulative bundle, saved tools and manifests are fully hashed. Prepare binds exact C08 head/tree/manifest/bundle and expected 21572-object union. A tiny actual-package test rejects corruption of a historical-only object. Real C08 package constants were not independently fetched in this review."
+    },
+    {
+      "subject": "Mirroring and publication order",
+      "status": "implementation_reviewed_and_tiny_checked",
+      "finding": "Missing external objects are copied from full-verified HOT; changed or unindexed objects receive fresh full SHA verification; unchanged prior-stat objects are explicitly labelled reused without a new hash. The current lstat optimization retains the verified stat token and rechecks it immediately before publication. Metadata, authorities, latest bundle verification and remote-head checks precede atomic ledger replacement. Exactly one new C09/C10 record must extend the prior byte prefix."
+    },
+    {
+      "subject": "Bundle cleanup",
+      "status": "implementation_reviewed_and_tiny_checked",
+      "finding": "Cleanup candidates are checked before publication: one-component .bundle, excluding BASE/current latest, and present exactly once in the old ledger. After publication each deletion also requires ancestor proof and the old published bundle hash. BASE, unlisted files, CAS, manifests, historical metadata and the logical alias are not cleanup targets. No HOT deletion API exists."
+    },
+    {
+      "subject": "Retry",
+      "status": "implementation_reviewed_and_tiny_checked",
+      "finding": "A failed MIRROR receipt after external publication leaves old STATE, allowing mirror-only retry when actual ledger equals new. Completed same-stage replay after STATE advancement is intentionally not accepted. Unpublished .partial files from failed copies are retained and can require bounded manual review; this is not an all-failure automatic recovery mechanism."
+    },
+    {
+      "subject": "Late READBACK metadata",
+      "status": "implementation_reviewed_and_tiny_checked",
+      "finding": "Every mirror enumerates HOT metadata afresh. READBACK-C09.json created in HOT after C09 mirror is included in C10 mirror. External-only metadata remains in place. A conflicting existing same-name file fails instead of being overwritten. A tiny actual-metadata enumeration test observes a newly created READBACK file."
+    },
+    {
+      "subject": "Frozen external restore compatibility",
+      "status": "implementation_reviewed_not_executed",
+      "finding": "Manifests, BASE155.json, saved helpers and bundles are copied as exact bytes, without rewriting provenance paths. The frozen restore helper resolves the base bundle through the supplied backup directory plus basename, fully checks current and historical CAS, restores regular files with exact recorded modes, and verifies an isolated Git checkout. CAS storage-file modes need not equal materialized RUN modes. Final restore should materialize on the mode-capable root filesystem and read the external backup."
+    }
+  ],
+  "execution_preconditions": [
+    "Parent serializes prepare/checkpoint/mirror, keeps RUN quiescent across preseed and frozen checkpoint, and permits no concurrent backup mutation.",
+    "Invoke the adapter with Python -B or PYTHONDONTWRITEBYTECODE=1 to avoid incidental import bytecode under the frozen documentation directory.",
+    "Existing C08 external CAS reuse relies on prior published verification and captured unchanged file identity; it is not a new external full-byte verification.",
+    "The parent must perform the full final C10 restore from EXTERNAL before considering HOT duplicate cleanup; the adapter does not implement that cleanup."
+  ],
+  "not_verified": [
+    "Actual remote prepare, C09/C10 checkpoint or mirror execution and their receipts.",
+    "Current real remote HEAD/branch, filesystem capacity, C08 package constants and physical filesystem behavior.",
+    "A new full external hash of unchanged reused CAS; latent corruption preserving stat identity is outside that reuse check.",
+    "Complete power-loss durability, directory fsync semantics, Dropbox cloud synchronization, or recovery from every interrupted partial copy.",
+    "The final full external C10 restore."
+  ],
+  "mutation_scope": {
+    "author_source_edits": false,
+    "science_edits": false,
+    "remote_processes": false,
+    "remote_writes": false,
+    "reviewer_writes": "Only review/test artifacts in origin155_build/proof_agent and tiny owned temporary test directories, cleaned by TemporaryDirectory."
+  },
+  "source_identities": {
+    "adapter": {
+      "bytes": 22983,
+      "path": "/workspace/scratch/65059a36fd14/origin155_build/storage_agent/hot_backup155.py",
+      "sha256": "75654ca1ef1e9dcbea092cce48c8e4c0bc1876f4051aae2a633791b3707b2471"
+    },
+    "author_tests": {
+      "bytes": 8252,
+      "path": "/workspace/scratch/65059a36fd14/origin155_build/storage_agent/test_hot_backup155.py",
+      "sha256": "e7a492e9f968d6bbe1e37eea68ff4b92d21d5a7d005a9646c20641c2e5d607b7"
+    },
+    "frozen_common": {
+      "bytes": 9246,
+      "path": "/workspace/scratch/65059a36fd14/origin155_build/common155.py",
+      "sha256": "56c7eddd8e999c501dceb828653e1fcec2cefd4f01f42fc88917aa177445ab49"
+    },
+    "frozen_restore": {
+      "bytes": 36626,
+      "path": "/workspace/scratch/65059a36fd14/origin155_build/restore_agent/restore155.py",
+      "sha256": "7be24c8f1bb74db9bdeceb7eb2d07afe04d2d4f988dbcb5896370c9458ed7469"
+    },
+    "independent_tests": {
+      "bytes": 4727,
+      "path": "/workspace/scratch/65059a36fd14/origin155_build/proof_agent/test_hot_backup_review155.py",
+      "sha256": "3ef145395ad4a4c955c9a2c97e561902689486b5f89a33d18fb2edd80a64632e"
+    }
+  },
+  "verification": {
+    "tests_passed": 8,
+    "tests_run": 8,
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "elapsed_s": 0.10006356400845107,
+    "receipt_sha256": "f7bdbba012f0e7d436373a2f34e8c64f94cd8740bef00d863e97ae6712f899d8",
+    "receipt_path": "/workspace/scratch/65059a36fd14/origin155_build/proof_agent/HOT_BACKUP_REVIEW155_TEST_RECEIPT.json",
+    "log": {
+      "bytes": 1538,
+      "path": "/workspace/scratch/65059a36fd14/origin155_build/proof_agent/HOT_BACKUP_REVIEW155_TEST.log",
+      "sha256": "4453647321429aa5d104386ecf263e2b4af15e95c7517a6dd12446dcaa5a411e"
+    },
+    "scope": "Eight tiny local tests: six author tests plus two independent real-package/late-metadata tests. Git and remote identity are mocked only in the author mirror test; no remote process, checkpoint, restore, or real backup was invoked."
+  },
+  "reviewed_utc": "2026-12-05T02:04:13.481236+00:00"
+}

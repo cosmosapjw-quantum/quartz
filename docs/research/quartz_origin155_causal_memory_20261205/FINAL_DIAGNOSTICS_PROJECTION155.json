@@ -1,0 +1,63 @@
+{
+  "coverage": {
+    "D/G": {
+      "alias_floor_max": 0,
+      "max": 1,
+      "min": 0.14322375140431062
+    },
+    "G/F": {
+      "alias_floor_max": 0,
+      "max": 1,
+      "min": 0.14322375140431062
+    },
+    "M/F": {
+      "alias_floor_max": 0,
+      "max": 1,
+      "min": 0.14322375140431062
+    },
+    "P/D": {
+      "alias_floor_max": 0,
+      "max": 1,
+      "min": 0.14322375140431062
+    },
+    "P/G": {
+      "alias_floor_max": 0,
+      "max": 1,
+      "min": 0.14322375140431062
+    }
+  },
+  "diagnostics": {
+    "admission_fraction_scope": "nonterminal active decisions; terminal null admission excluded",
+    "cpu_threshold_overrun_ns_max": 6179593,
+    "gate_header_cpu_ns_total": 86568467,
+    "gate_inference_cpu_ns_total": 20940525,
+    "gate_load_cpu_ns_total": 194522844,
+    "learned_admit_fraction": {
+      "C": 0.9782608695652174,
+      "G": 0.640916149068323
+    },
+    "post_stop_cpu_ns_total": 8167375389,
+    "queries": 12880,
+    "raw_gate_input_radius": {
+      "minimum": 0.000008087427703554408,
+      "nonconstant": 5152,
+      "scope": "conditional exact-real fixed-gate Lipschitz; no prediction-error or rounding bound"
+    },
+    "revival_selected_count": 376,
+    "root_minimum_count": 2521,
+    "stop_reasons": {
+      "cpu_budget_exhausted": 3914,
+      "cpu_budget_root_minimum": 2521,
+      "logical_safety_cap": 6445
+    },
+    "terminal_no_admission_queries": 0
+  },
+  "fixed_logical_equal_contrasts": 2208,
+  "paired_contrasts": 4416,
+  "source_sha256": "8d5bdd229507c751a0b8651dfa2f21eca25eb866ebb130687659ed6bbdb85041",
+  "source_commit": "d77350996bea6a0a225db2e0a00abef35f8d09c6",
+  "sources": [
+    "RESULTS155.json",
+    "LEARNING_PAIRS155_ALL.json"
+  ]
+}

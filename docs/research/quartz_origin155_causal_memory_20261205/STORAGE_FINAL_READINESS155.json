@@ -1,0 +1,148 @@
+{
+  "schema": "origin155_final_storage_readiness/v1",
+  "status": "PROVISIONAL_CAPACITY_ONLY_FULL_RESTORE_NOT_RUN",
+  "recorded_at_utc": "2026-12-05T01:41:09Z",
+  "recorded_at_asia_seoul": "2026-12-05T10:41:09+09:00",
+  "observation_timestamp_scope": "UTC above is report assembly time. Exact wall timestamps were not captured by the earlier read-only scripts; ordered tool process IDs identify the observations without inventing timestamps.",
+  "decision": "Do not migrate Origin154 backup or delete either RUN target cache. Keep existing155 external backup placement and unchanged154 local backup; recheck free space and selected manifest immediately before C09/C10 restore.",
+  "observations": [
+    {
+      "order": 0,
+      "source": "parent supplied initial snapshot",
+      "observed_at_utc": null,
+      "root_free_bytes": 8623296512
+    },
+    {
+      "order": 1,
+      "source": "read-only metadata process785937",
+      "observed_at_utc": null,
+      "root_free_bytes": 7086628864,
+      "external_free_bytes": 1512134193152
+    },
+    {
+      "order": 2,
+      "source": "read-only cache/process inspection806703",
+      "observed_at_utc": null,
+      "root_free_bytes": 27597049856
+    }
+  ],
+  "root_free_change_between_direct_observations_bytes": 20510420992,
+  "free_change_cause": "Not investigated or attributed; this agent performed no remote writes, migration or cleanup.",
+  "restore_capacity_baseline": {
+    "source": "parent supplied C07 manifest logical RUN bytes",
+    "run_logical_bytes": 10635307415,
+    "latest_observed_root_free_bytes": 27597049856,
+    "free_minus_RUN_payload_bytes": 16961742441,
+    "scope": "Arithmetic headroom only; Git checkout, asset mirror, logs, current selected-stage growth and safety margin still require the parent's fresh capacity check."
+  },
+  "origin154_backup_preserved": {
+    "source": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups",
+    "destination_proposed_but_not_created": "/mnt/extdrive/QuartzResearch/quartz_origin154_cpu_memory_backups",
+    "regular_files": 8524,
+    "logical_bytes": 6660662918,
+    "allocated_bytes": 6682136576,
+    "observed_symlinks": [],
+    "observed_special_files": [],
+    "file_mode_counts": {
+      "0o664": 8524
+    },
+    "latest_stage": "C10",
+    "latest_head": "25db97642444e38c74facf7eca6fa0ad120a681f",
+    "latest_manifest_sha256": "21665170d4599ed18324c716b8080dbef7bf2c77edb1a3bd84368391d88f1703",
+    "publication_ledger_sha256": "c933e9e37304993175c5efb5113490af2890bff36a2e5e60bc53c01b75d6764d",
+    "saved_publication_manifests_byte_verified": 20,
+    "historical_CAS_names": 8374,
+    "current_CAS_names": 8368,
+    "CAS_name_set_matches_all_retained_manifests": true,
+    "full_CAS_byte_rehash_in_this_task": false,
+    "migration_performed": false
+  },
+  "cache_facts": {
+    "cache_candidates": [
+      {
+        "generation": 154,
+        "target": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/target",
+        "exists": true,
+        "is_symlink": false,
+        "allocated_bytes": 1299226624,
+        "copied_binary": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/mcts_demo154",
+        "binary_sha256": "9e35dfbe26a979aa7087cfe905283b52755598d2a2be7f97e9433488dd73b0fd",
+        "release_binary_sha256": "9e35dfbe26a979aa7087cfe905283b52755598d2a2be7f97e9433488dd73b0fd",
+        "binary_matches_release": true
+      },
+      {
+        "generation": 155,
+        "target": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/target",
+        "exists": true,
+        "is_symlink": false,
+        "allocated_bytes": 173559808,
+        "copied_binary": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/mcts_demo155",
+        "binary_sha256": "68499a1090c4e6c7e4d57f925330363235c0b0527249231a4b44ce64f39b8d51",
+        "release_binary_sha256": "68499a1090c4e6c7e4d57f925330363235c0b0527249231a4b44ce64f39b8d51",
+        "binary_matches_release": true
+      }
+    ],
+    "mapped_open_executing_or_cwd_users": [],
+    "build_processes": [],
+    "unreadable_same_uid_processes": [
+      {
+        "pid": 1548,
+        "comm": "systemd",
+        "error_type": "PermissionError"
+      },
+      {
+        "pid": 1551,
+        "comm": "(sd-pam)",
+        "error_type": "PermissionError"
+      },
+      {
+        "pid": 1640,
+        "comm": "(sd-pam)",
+        "error_type": "PermissionError"
+      },
+      {
+        "pid": 2147,
+        "comm": "ssh-agent",
+        "error_type": "PermissionError"
+      },
+      {
+        "pid": 2166,
+        "comm": "gpg-agent",
+        "error_type": "PermissionError"
+      }
+    ],
+    "scope": "read-only metadata and process references; no deletion authorized or performed",
+    "root_free_bytes": 27597049856
+  },
+  "cache_cleanup_authorization": "Not authorized; root explicitly instructed no cache deletion. Any later request requires a fresh relevant-process and copied-binary identity check.",
+  "process_census_limit": "Only readable same-UID map/fd/exe/cwd references were inspected, alongside readable compiler process names. Five protected same-UID infrastructure processes were unreadable. No complete-process-census claim.",
+  "compatibility_notes": [
+    "common155 resolves the logical Origin154 objects path and uses os.link only for a missing inherited CAS object.",
+    "storage155.preseed_parent_objects copies and verifies missing inherited objects before the frozen checkpoint; retain this wrapper with the current cross-device placement.",
+    "A future154 relocation would preserve the logical path through a symlink; exact restored RUN modes remain in unchanged manifests and must be materialized on ext4.",
+    "The external filesystem exposes0777 for backup files and cannot satisfy the full restore helper's exact RUN mode checks.",
+    "Do not upload the stale local origin155_build/restore155.py. The expected deployed reviewed restore helper SHA is7be24c8f1bb74db9bdeceb7eb2d07afe04d2d4f988dbcb5896370c9458ed7469."
+  ],
+  "unused_local_reserve": {
+    "helper": "origin155_build/storage_agent/relocate154_backup_for155.py",
+    "helper_sha256": "cbe20ea03561a94457f4331492a9ff47674701a9f36034626c7515646d7032e9",
+    "tests": "origin155_build/storage_agent/test_relocate154_backup_for155.py",
+    "tests_sha256": "30c4aaf5bbe561081eed38964eea915a5ac3c7dcb026b0c4acc671a9d372da6c",
+    "test_log": "origin155_build/storage_agent/TEST_RELOCATION154.log",
+    "test_log_sha256": "8f22a5a7f8813ecde71f8c953e0d508d182a6f8dbb9a9f9908b798fadf6bb3c4",
+    "local_tests_passed": 9,
+    "syntax_compilation_passed": true,
+    "remote_uploaded_or_executed": false,
+    "mutation_guard": "Fixed authorized154 paths; explicit --execute plus matching completed/latest C08 publication/head. No migration by default. Prepared as unused reserve only.",
+    "guarantee_scope": "Local temporary-file tests cover exact-byte copy, symlink rejection, source mutation, corrupted/extra destination, atomic alias rollback, guarded duplicate deletion, and isolated real Git bundle verification. This is not verification of an executed live migration."
+  },
+  "operations": {
+    "remote_files_written": 0,
+    "backup_migrations": 0,
+    "cache_deletions": 0,
+    "data_model_or_CAS_deletions": 0,
+    "new_native_or_engine_jobs": 0,
+    "full_restore_runs": 0
+  },
+  "next_check": "Parent waits for C08 completion, then rechecks root ext4 available bytes and selected manifest logical bytes plus overhead before full C09 and C10 restores."
+}

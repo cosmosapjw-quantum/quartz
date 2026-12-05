@@ -1,0 +1,88 @@
+{
+  "schema": "origin155_hot_backup_local_verification/v1",
+  "status": "LOCAL_TESTS_PASSED_REMOTE_NOT_EXECUTED",
+  "recorded_at_utc": "2026-12-05 02:04:31 UTC",
+  "files": {
+    "hot_backup155.py": {
+      "sha256": "75654ca1ef1e9dcbea092cce48c8e4c0bc1876f4051aae2a633791b3707b2471",
+      "bytes": 22983
+    },
+    "test_hot_backup155.py": {
+      "sha256": "e7a492e9f968d6bbe1e37eea68ff4b92d21d5a7d005a9646c20641c2e5d607b7",
+      "bytes": 8252
+    },
+    "TEST_HOT155_FINAL.log": {
+      "sha256": "8a48008c0c9c333b87ba192ee1cc0e96751137ddd9d14c0d58316f3e40e60005",
+      "bytes": 1182
+    }
+  },
+  "bootstrap_authority": {
+    "stage": "C08",
+    "head": "d77350996bea6a0a225db2e0a00abef35f8d09c6",
+    "tree": "a9a6d415f2e871135db47cc43d5ca2885547e658",
+    "manifest_sha256": "7213fc5283635e7b14878ccbbe1918f6c8e005bac5a20419688348759b5bec94",
+    "bundle_sha256": "dc574e0bc694799fb5f456414fcd139fce27163de7a7b3488564b8d0f9a4b18f",
+    "expected_all_history_CAS_objects": 21572,
+    "provenance": "Exact completed C08 publication identities supplied by parent; helper validates these before creating HOT."
+  },
+  "local_validation": {
+    "command": "python origin155_build/storage_agent/test_hot_backup155.py",
+    "exit_code": 0,
+    "tests_run": 6,
+    "tests_passed": 6,
+    "syntax_compilation": "passed",
+    "outcomes": [
+      {
+        "test": "test_independent_regular_copy_does_not_migrate_source",
+        "result": "PASS"
+      },
+      {
+        "test": "test_wrong_sha_keeps_original_and_unpublished_partial",
+        "result": "PASS"
+      },
+      {
+        "test": "test_source_change_during_copy_is_rejected",
+        "result": "PASS"
+      },
+      {
+        "test": "test_publication_prefix_and_exact_one_stage_are_required",
+        "result": "PASS"
+      },
+      {
+        "test": "test_cleanup_cannot_target_base_latest_or_unlisted_files",
+        "result": "PASS"
+      },
+      {
+        "test": "test_mirror_repairs_missing_CAS_then_commits_ledger_and_removes_only_old_delta",
+        "result": "PASS; includes post-publication receipt-copy fault and successful mirror-only retry"
+      }
+    ],
+    "scope": "Real local temporary-file copy/hash/stat/ledger operations. The mirror integration test mocks package/remote Git verification; no live backup bootstrap, Git checkpoint, remote publication, native job or scientific RUN mutation was executed."
+  },
+  "receipt_retry_fix": "Persist advanced STATE only after the completion receipt is successfully mirrored. An injected failure after external ledger commit leaves the prior STATE, allowing mirror-only retry with actual==new; the test verifies this path.",
+  "storage_invariants": [
+    "Fresh HOT contains independent regular-file CAS copies; all current and historical referenced digests are fully hashed in HOT.",
+    "Current C08 objects may be sourced from stable, matching current RUN bytes; history-only digests are copied from external CAS.",
+    "Unchanged common155 is loaded with BACKUP assigned to HOT at runtime; preseed uses independent copies to prevent common155 inherited-CAS hardlink creation.",
+    "External PUBLICATION preserves the exact prior prefix and is committed after required CAS and metadata/helper/base/current-bundle bytes and remote HEAD are verified.",
+    "Only exact old-ledger delta bundle names listed as removed by the new publication may be deleted, after ancestry and old SHA checks; BASE/latest/unlisted files remain.",
+    "Logical external-backup symlink, parent154 backup, scientific RUN, native source, common155 source and restore155 source are not changed by this adapter."
+  ],
+  "external_verification_scope": {
+    "copied_or_changed_objects": "Full expected SHA/size verification and independent readback; changed/unindexed existing CAS is freshly hashed.",
+    "unchanged_existing_objects": "Explicitly reused from previously published digest plus unchanged size/stat identity; not freshly rehashed externally.",
+    "metadata_IO": "One directory-name inventory and two regular-file lstat snapshots per ordinarily reused external CAS object, including the final pre-publication check. No remote speedup is claimed before execution.",
+    "final_requirement": "C10 full independent restore must still run from external backup and verify all referenced CAS bytes. C09 restore may use independent HOT."
+  },
+  "execution_notes": {
+    "approved_actions": "None remotely yet; root uploads and executes only after independent review and explicit go.",
+    "invoke_with": "python -B hot_backup155.py prepare --execute; then python -B hot_backup155.py checkpoint C09 <note> --execute (and C10 after C09 mirror).",
+    "bytecode_note": "Use -B or PYTHONDONTWRITEBYTECODE=1 to prevent incidental importlib __pycache__ writes under docs.",
+    "operations_directory": "/home/cosmosapjw/quantum/research/quartz_origin155_backup_hot_20261205_operations",
+    "phase_receipt_mirror": "external/hot_operations155",
+    "HOT_cleanup": "No cleanup command is implemented. Parent may remove only the verified HOT duplicate after the full external C10 restore and separate exact-identity/active-user checks."
+  },
+  "remote_executions": 0,
+  "remote_writes": 0,
+  "scientific_results_changed": 0
+}

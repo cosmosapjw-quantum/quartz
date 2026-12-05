@@ -1,0 +1,244 @@
+{
+  "C09_checks": 736,
+  "amortization": {
+    "cpu": {
+      "C": {
+        "delta_ns": -628179.028125,
+        "necessary_cells": null,
+        "upper_benefit_ns": {
+          "1000": -474693376015.125,
+          "10000": -480346987268.25,
+          "100000": -536883099799.5,
+          "1000000": -1102244225112
+        }
+      },
+      "G": {
+        "delta_ns": -436209.4760416667,
+        "necessary_cells": null,
+        "upper_benefit_ns": {
+          "1000": -475261508141.0417,
+          "10000": -479187393425.4167,
+          "100000": -518446246269.1667,
+          "1000000": -911034774706.6667
+        }
+      }
+    },
+    "fixed_logical": {
+      "C": {
+        "delta_ns": 215954.6296875,
+        "necessary_cells": 2195208,
+        "upper_benefit_ns": {
+          "1000": -473849242357.3125,
+          "10000": -471905650690.125,
+          "100000": -452469734018.25,
+          "1000000": -258110567299.5
+        }
+      },
+      "G": {
+        "delta_ns": -27416.095572916664,
+        "necessary_cells": null,
+        "upper_benefit_ns": {
+          "1000": -474852714760.57294,
+          "10000": -475099459620.7292,
+          "100000": -477566908222.2917,
+          "1000000": -502241394237.9167
+        }
+      }
+    }
+  },
+  "closing_sha256": "a322cb340d5a0e4d23ea7e6a5a12293290a29492b5b169b4894453eb05a7efff",
+  "cost": {
+    "cpu": {
+      "C/F": {
+        "macro": 0.01546827485615208,
+        "macro_cpu_geomean_ratio": 1.010779475482532,
+        "windows": {
+          "0": 0.9989540610200115,
+          "1": 1.022744876789961
+        }
+      },
+      "G/C": {
+        "macro": -0.0016111722264571021,
+        "macro_cpu_geomean_ratio": 0.9988838438799693,
+        "windows": {
+          "0": 1.0122503621751047,
+          "1": 0.9856938271876099
+        }
+      },
+      "G/F": {
+        "macro": 0.013857102629694997,
+        "macro_cpu_geomean_ratio": 1.009651287784971,
+        "windows": {
+          "0": 1.0111916100637983,
+          "1": 1.008113311839617
+        }
+      },
+      "G/M": {
+        "macro": 0.03194562757309475,
+        "macro_cpu_geomean_ratio": 1.0223899979530495,
+        "windows": {
+          "0": 1.0129534485712817,
+          "1": 1.0319144570648844
+        }
+      },
+      "M/F": {
+        "macro": -0.01808852494339974,
+        "macro_cpu_geomean_ratio": 0.9875402633108863,
+        "windows": {
+          "0": 0.998260691535264,
+          "1": 0.9769349629106217
+        }
+      },
+      "Z/F": {
+        "macro": 0.030308303958265947,
+        "macro_cpu_geomean_ratio": 1.0212303393335902,
+        "windows": {
+          "0": 1.0209243542888202,
+          "1": 1.021536416086279
+        }
+      }
+    },
+    "fixed_logical": {
+      "C/F": {
+        "macro": -0.010706809749441245,
+        "macro_cpu_geomean_ratio": 0.9926060755625709,
+        "windows": {
+          "0": 0.9868322374492011,
+          "1": 0.9984136957163872
+        }
+      },
+      "G/C": {
+        "macro": 0.009600542151495495,
+        "macro_cpu_geomean_ratio": 1.0066767796963216,
+        "windows": {
+          "0": 1.0075928443743472,
+          "1": 1.0057615478690842
+        }
+      },
+      "G/F": {
+        "macro": -0.0011062675979457242,
+        "macro_cpu_geomean_ratio": 0.9992334876543326,
+        "windows": {
+          "0": 0.9943251010517417,
+          "1": 1.0041661040174066
+        }
+      },
+      "G/M": {
+        "macro": 0.039619746126107115,
+        "macro_cpu_geomean_ratio": 1.0278428804492281,
+        "windows": {
+          "0": 1.016468069235368,
+          "1": 1.0393449817709302
+        }
+      },
+      "M/F": {
+        "macro": -0.04072601372405283,
+        "macro_cpu_geomean_ratio": 0.9721655971558694,
+        "windows": {
+          "0": 0.9782157759266522,
+          "1": 0.9661528382100978
+        }
+      },
+      "Z/F": {
+        "macro": 0.012591467166743373,
+        "macro_cpu_geomean_ratio": 1.008765937734055,
+        "windows": {
+          "0": 1.0061440000243613,
+          "1": 1.011394708021743
+        }
+      }
+    }
+  },
+  "cost_cells": 3680,
+  "learning": {
+    "D/G": {
+      "base_CE_MSE_improvement": -0.014001753926277161,
+      "hinge_improvement": 0.686076304075929,
+      "proxy_regret_improvement": 0.019226205524201057
+    },
+    "G/F": {
+      "base_CE_MSE_improvement": 0.013446791966756185,
+      "hinge_improvement": 0.06302984762005508,
+      "proxy_regret_improvement": -0.0000890995077547767
+    },
+    "M/F": {
+      "base_CE_MSE_improvement": 0.012269915640354156,
+      "hinge_improvement": 0.14709668698875855,
+      "proxy_regret_improvement": -0.0005304829642696575
+    },
+    "P/D": {
+      "base_CE_MSE_improvement": 0.01674389441808065,
+      "hinge_improvement": -0.649873046305341,
+      "proxy_regret_improvement": -0.019354434818711252
+    },
+    "P/G": {
+      "base_CE_MSE_improvement": 0.002742140491803487,
+      "hinge_improvement": 0.036203257770588,
+      "proxy_regret_improvement": -0.00012822929451019167
+    }
+  },
+  "native_games": 506,
+  "parent_candidates": {
+    "N154-C01": "paid shadow gate with forced resident bypass",
+    "N154-C02": "objective-preserving repeated-window target compression",
+    "N154-C03": "interval-valued worst-member alias targets",
+    "N154-C04": "startup amortization with waiting and retention price",
+    "N154-C05": "separate adaptive controller and exact evaluator identities",
+    "N154-C06": "roundoff-enclosed sign of approximate admission",
+    "N154-C07": "first-kink directional model for tied-best alias hinge",
+    "N154-C08": "convex-hull complete-pipeline timing selection",
+    "N154-C09": "zero-sum typed residual inside policy-index fibers",
+    "N154-C10": "paid causal-feature routing information value",
+    "N154-R01": "CPU-debt-aware resource-price frontier",
+    "N154-R02": "competitive admission with explicit victim opportunity loss",
+    "N154-R03": "nonpreemptible CPU quantum and tail governor",
+    "N154-R04": "typed-alias worst-member action-gap hinge",
+    "N154-R05": "source-to-CPU-target routing regret decomposition",
+    "N154-R06": "conditional runtime risk spending including initial event",
+    "N154-R07": "bounded renewal work as a CPU reference model",
+    "N154-R08": "clock-stopping distribution on a coupled logical trace",
+    "N154-R09": "smooth alias hinge with explicit approximation bound",
+    "N154-R10": "episode-scoped reachability before durable consolidation"
+  },
+  "results_sha256": "8d5bdd229507c751a0b8651dfa2f21eca25eb866ebb130687659ed6bbdb85041",
+  "setup": {
+    "C": {
+      "allocation": "standalone gate scenario; the shared acquisition is charged in full once",
+      "client_cpu_already_in_coordinator_ns": 56466679705,
+      "coordinator_cpu_ns": 340505940151,
+      "native_children_cpu_ns": 133149294000,
+      "not_observed": "driver imports, preparation before acquisition interval, complete deployment engineering/setup",
+      "observed_setup_cpu_ns": 474065196987,
+      "selected_gate_fit_cpu_ns": 409962836
+    },
+    "G": {
+      "allocation": "standalone gate scenario; the shared acquisition is charged in full once",
+      "client_cpu_already_in_coordinator_ns": 56466679705,
+      "coordinator_cpu_ns": 340505940151,
+      "native_children_cpu_ns": 133149294000,
+      "not_observed": "driver imports, preparation before acquisition interval, complete deployment engineering/setup",
+      "observed_setup_cpu_ns": 474825298665,
+      "selected_gate_fit_cpu_ns": 1170064514
+    }
+  },
+  "stages": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07"
+  ],
+  "windows": 2
+}

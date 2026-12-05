@@ -1,0 +1,212 @@
+{
+  "schema": "origin155_ci_observation/v1",
+  "head": "69c7e56c29f86eef49c18152b2af9ea5a3ff68a0",
+  "run_id": 47455817697,
+  "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47455817697",
+  "jobs": [
+    {
+      "id": 145468882972,
+      "name": "real-loop smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47455817697,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install Python dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build Rust binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run real-loop smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 145468883130,
+      "name": "pytest tests/",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47455817697,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install Python dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check Ruff formatting",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5
+        },
+        {
+          "name": "Run pytest",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 145468883343,
+      "name": "cargo test --release",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47455817697,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Cargo cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run cargo test (release)",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5
+        },
+        {
+          "name": "Post Cargo cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "rust_failure_lines": [
+    "2026-12-05T00:38:38.2609980Z error: rustc interrupted by SIGILL, printing backtrace",
+    "2026-12-05T00:38:40.4788344Z \u001b[1m\u001b[91merror\u001b[0m: could not compile `mcts_demo` (bin \"mcts_demo\" test)",
+    "2026-12-05T00:38:40.5202718Z ##[error]Process completed with exit code 101."
+  ],
+  "scope": "C06 compilation/runtime failure before Rust tests; no assertion result inferred. C07 later failed a distinct parallel-halt assertion. The source tree and Cargo.lock bytes are the same across C06/C07; compiler/cache/ISA causality is not established by these observations.",
+  "source_identity": {
+    "C06_src_tree": "1002d0e713c0d3397c4b620a8adacad7f855b634",
+    "C07_src_tree": "1002d0e713c0d3397c4b620a8adacad7f855b634",
+    "both_Cargo_lock_blob": "142c7705b0f127a6d2491c417d0117592683c924"
+  },
+  "changes_made_to_force_green": false
+}
