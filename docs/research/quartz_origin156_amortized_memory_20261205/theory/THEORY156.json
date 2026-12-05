@@ -34,7 +34,7 @@
       "claim_id": "L3",
       "title": "Finite-mask head pullback",
       "inherited_component": "155 post-base head gradients via autograd",
-      "new_construction": "Stored target mass, finite sentinel chain rule, actual argmax/tie arithmetic order in matrix pullbacks",
+      "new_construction": "Explicit finite-sentinel, non-unit-target-mass CE pullback and full legal/best-mask hinge Jacobian, with exact actual-expression tie order",
       "consumer": "algebraic P correction",
       "evidence_status": "derived",
       "performance_status": "requires_actual156_experiment",
@@ -110,7 +110,8 @@
       "consumer": "matched113-parameter temporal T/B gate",
       "evidence_status": "derived",
       "performance_status": "requires_actual156_experiment",
-      "novelty_scope": "new concrete derivation within inspected155 corpus; broad NEXT156 directions preserved as prior, not a world-novelty claim"
+      "novelty_scope": "new concrete derivation within inspected155 corpus; broad NEXT156 directions preserved as prior, not a world-novelty claim",
+      "scope_boundary": "The signed closed-unit-interval witness uses abstract normalized inputs directly, not finite raw softsign preimages. The positive transformed witness has finite raw preimages, but native boolean/count/timing realizability is unverified."
     },
     {
       "stage": "R10",
@@ -122,7 +123,8 @@
       "consumer": "coupled trace reserve",
       "evidence_status": "derived",
       "performance_status": "requires_actual156_experiment",
-      "novelty_scope": "new concrete derivation within inspected155 corpus; broad NEXT156 directions preserved as prior, not a world-novelty claim"
+      "novelty_scope": "new concrete derivation within inspected155 corpus; broad NEXT156 directions preserved as prior, not a world-novelty claim",
+      "scope_boundary": "Uniform forgetting for each fixed admissible parameter triple and identical forcing, not a common factor for a,b approaching zero or a proved adaptive-coefficient bound."
     }
   ],
   "novelty_scan": {
@@ -333,7 +335,39 @@
     "kind": "self-review",
     "skill": "Mathbox proof-audit",
     "verdict": "proved as written under the stated hypotheses",
-    "independent_agent_review": "pending root/native reviewer"
+    "independent_agent_review": {
+      "reviewer": "native156",
+      "scope": [
+        "L3",
+        "L7",
+        "L9",
+        "L10"
+      ],
+      "finite_check_families": 5,
+      "random_samples": 0,
+      "findings": "No fatal mathematical error reported within scoped statements; normalized-input and fixed-parameter scope clarified; full sentinel mask Jacobian and float32 tie-order counterexamples added.",
+      "recommendations_addressed": true,
+      "raw_check_artifacts": [
+        {
+          "path": "../native_agent/check_review156.py",
+          "sha256": "4c9b631390c4ff6e12807ba39832a2ec3eb72f96f52153fe97b5f4589ee85782",
+          "bytes": 8287
+        },
+        {
+          "path": "../native_agent/THEORY_REVIEW_CHECKS156.json",
+          "sha256": "0b0ae4d628684f6e3f4f76cbd9083a7ab8af1e174364d5902b86a755a49025f6",
+          "bytes": 4810
+        }
+      ],
+      "raw_check_record_pins": "intermediate MD d65d42999723da585aa7a1b8674a1e4f3546acc541f1739ab419b1daea4f7d07; raw evidence preserved without rerun",
+      "final_review_document": {
+        "path": "../native_agent/THEORY_REVIEW156.md",
+        "sha256": "643596f91a15f2464e11b23e855935fff83918b2f096eeb2a84e3f1f78d9d042",
+        "bytes": 21573,
+        "reviewed_md_sha256": "ca21f4eff83ab417507be0bce03acee308fad4476433c668d8c906b15ea673d6",
+        "verdict": "No remaining critical error found in the stated domains of L3/L7/L9/L10; mask-Jacobian and domain clarifications accepted."
+      }
+    }
   },
   "wolfram": {
     "status": "actual symbolic evaluator calls completed",
@@ -364,8 +398,8 @@
       "bytes": 12778
     },
     "THEORY156.md": {
-      "sha256": "610f8d295fac271d5d175cb44d5b1f63430971b32b14c81a1bb9be580d7c978d",
-      "bytes": 27854
+      "sha256": "ca21f4eff83ab417507be0bce03acee308fad4476433c668d8c906b15ea673d6",
+      "bytes": 30509
     },
     "TRACE_CONTRACT156.json": {
       "sha256": "e1c8b5cef223b617f1d407111cece4bf61efdf8d70442c090fdf0f557b27ece1",
@@ -411,5 +445,14 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     }
-  }
+  },
+  "supporting_primary_documentation": [
+    {
+      "title": "torch.max - PyTorch 2.15 documentation",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.max.html",
+      "retrieved_date": "2026-12-05",
+      "supports": "Dimension-specific max returns first maximal index and routes gradient to selected element; all-dimension max and amax have different tie behavior.",
+      "does_not_establish": "Deployed runtime Torch version or implementation bit parity"
+    }
+  ]
 }
