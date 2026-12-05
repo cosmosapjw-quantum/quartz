@@ -1,0 +1,103 @@
+{
+  "schema": "origin155_independent_P_review_closure/v1",
+  "status": "closed_no_remaining_scoped_implementation_blocker",
+  "findings": {
+    "I1_candidate_finite_mask": "closed_source_and_focused_regression",
+    "I2_nonfinite_strict_json_and_failure_prefix": "closed_source_independent_scalar_and_focused_regressions",
+    "I3_numeric_versus_byte_identity": "closed_source_and_independent_byte_reasoning"
+  },
+  "review": {
+    "path": "proof_agent/IMPLEMENTATION_REVIEW155.md",
+    "sha256": "0b11f4573922accc749fe1ab4592ea1db2efe4439ffb16877166b013358c9056",
+    "bytes": 19597
+  },
+  "source_bindings": {
+    "path": "proof_agent/IMPLEMENTATION_REVIEW_SOURCES155.json",
+    "sha256": "83537c554980dcfe428f98067e262812f8935f7bcbec79c1e08e4466e60a218f",
+    "bytes": 3851
+  },
+  "fit_source": {
+    "path": "learning_agent/fit155.py",
+    "sha256": "50bb60d1e7f29f2c3689ad966c5f1812db1934c86eeb66710d3028977d58a3b5",
+    "bytes": 31573
+  },
+  "test_source": {
+    "path": "learning_agent/test_fit155.py",
+    "sha256": "60c6d18e88cbe1b5dc27d456cd2485e32619f928b67eba27f878f2cbbd7ba8c5",
+    "bytes": 22345
+  },
+  "root_source": {
+    "path": "research155.py",
+    "sha256": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+    "bytes": 39853
+  },
+  "frozen_design": {
+    "path": "learning_agent/FIT155_DESIGN.md",
+    "sha256": "d00bea1bf596d2efcebf505c50e0e353af594b82f8cbca4a5beeace95cd59751",
+    "bytes": 11518
+  },
+  "independent_witnesses": [
+    {
+      "path": "proof_agent/MASK_WITNESS155.json",
+      "sha256": "f26ed9f1e74d779bf4df9c2aa21120888570ac3db15c05c0845fd520c243602b",
+      "bytes": 1330
+    },
+    {
+      "path": "proof_agent/LEDGER_WITNESSES155.json",
+      "sha256": "7337a6bc7105680becd074b2ebfc21d3d22dbd1e598ee1939345d5a8afcbda35",
+      "bytes": 740
+    }
+  ],
+  "author_validation_evidence": [
+    {
+      "path": "learning_agent/verification/red02/receipt.json",
+      "sha256": "16245d6d751587ca8873f9a88d8c92cdb0333b320fd2e18225a20c787c5f3821",
+      "bytes": 858
+    },
+    {
+      "path": "learning_agent/verification/red02/pytest.log",
+      "sha256": "2247e2ed9d0e245a2493d96803354edc8a952e39ca160afa4d570b6f8c19ec0a",
+      "bytes": 9140
+    },
+    {
+      "path": "learning_agent/verification/green02/receipt.json",
+      "sha256": "b359cbc830086679625ce819d79d1e2325a4c0bd0cb46c1b55f7b4683241553d",
+      "bytes": 747
+    },
+    {
+      "path": "learning_agent/verification/green02/pytest.log",
+      "sha256": "a6f921d30f4fdb83310fa40d24ab3ab3add846e17ea9387db32fa6cf5f0fdd6f",
+      "bytes": 99
+    },
+    {
+      "path": "learning_agent/verification/green02/ARCHIVE_READBACK.json",
+      "sha256": "28e4d97ccfdeeec0028124745d45ba6cc13ffde8e4843805b5e2ef8a9bdbfe0e",
+      "bytes": 6926
+    }
+  ],
+  "validation_result": {
+    "original_fit_regressions_failed": 3,
+    "fixed_fit_focused_tests_passed": 22,
+    "executed_by": "implementation_author",
+    "reviewer_read_and_hashed_logs": true,
+    "reviewer_reran_fitting_fixtures": false
+  },
+  "reviewer_execution": {
+    "fits": 0,
+    "gradient_calls": 0,
+    "optimizer_updates": 0,
+    "native_searches": 0,
+    "games": 0,
+    "scope": "tiny formula/scalar/byte checks only"
+  },
+  "remaining_boundaries": [
+    "No floating-point interval enclosure",
+    "Observed local nonincrease permits equality",
+    "No final P-versus-independent-G ordering",
+    "No held-out or game-strength implication",
+    "Fresh processes and frozen files required to bind loaded module identity"
+  ],
+  "root_rebind_scope": "Current root7a84536 loss_parts/measure/gap_tensors checked byte-identical to the tested API and parent154; unrelated driver edits are outside this P review",
+  "scientific_campaign_credit": false,
+  "remote_mutations_by_reviewer": false
+}

@@ -7,6 +7,7 @@ use crate::games::gomoku15::GomokuVariant;
 use super::memory152;
 use super::memory152::memory153;
 use super::memory152::memory153::memory154;
+use super::memory152::memory153::memory155;
 use serde_json::{json, Value};
 use std::{collections::HashMap, io::{self, BufRead, Write}, sync::Arc,
     time::Instant};
@@ -52,6 +53,7 @@ struct Session<G:GameState> {
     memory:memory152::Memory152<G::Move>,
     memory153:memory153::Memory153<G::Move>,
     memory154:memory153::Memory153<G::Move>,
+    memory155:memory153::Memory153<G::Move>, query_index155:u64,
     describe:fn(&G)->Value, wire:fn(&G,G::Move)->String,
 }
 trait StateApi: Send {
@@ -183,11 +185,14 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
         self.check_version(v)?;
         let t=Instant::now();let c=cpu_ns();
         let arm=v.get("arm").and_then(Value::as_str).unwrap_or("baseline");
+        let mode155=memory155::Mode155::parse(arm);
+        let request155=mode155.map(|m|memory155::request155(v,m)).transpose()?;
+        let next155=mode155.map(|_|self.query_index155.checked_add(1).ok_or("controller query index overflow155")).transpose()?;
         let mode154=memory154::Mode154::parse(arm);
         let request154=mode154.map(|m|memory154::Request154::parse(v,m)).transpose()?;
         let mode153=memory153::Mode153::parse(arm);
-        let mode=if mode153.is_none() && mode154.is_none(){Some(memory152::Mode::parse(arm)?)}else{None};
-        let semantics=if let Some(new)=mode154{new.semantics()}else if let Some(new)=mode153{new.semantics()}else{match mode.unwrap(){
+        let mode=if mode153.is_none() && mode154.is_none() && mode155.is_none(){Some(memory152::Mode::parse(arm)?)}else{None};
+        let semantics=if let Some(new)=mode155{new.semantics()}else if let Some(new)=mode154{new.semantics()}else if let Some(new)=mode153{new.semantics()}else{match mode.unwrap(){
             memory152::Mode::Baseline=>"baseline_PUCT152_history_exact",
             memory152::Mode::StoreOnly=>"store_only152_capture_no_retrieve",
             memory152::Mode::Stm=>"stm152_eager_structural",
@@ -218,7 +223,7 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
                 search["memory"]["promotions"]=json!(0);
                 search["memory"]["source_arena_alive_after_drop"]=json!(false);
             }
-            if let Some(req)=request154{
+            if let Some(req)=request154.or(request155){
                 let search=&mut r["search"];
                 for(k,value)in memory154::terminal_budget(req).as_object().unwrap(){search[k]=value.clone();}
                 search["physical_budget_used"]=json!(0);search["iteration_evaluator_calls"]=json!(0);
@@ -231,20 +236,37 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
                     add_score_metadata154(search,0,0);
                 }
             }
+            if let Some(new)=mode155{
+                r["search"]["controller155"]=memory155::empty_receipt155(new,self.query_index155,next155.unwrap(),true);
+                r["search"]["memory_admit"]=Value::Null;
+                r["search"]["memory"]["memory_admit"]=Value::Null;
+                self.query_index155=next155.unwrap();
+            }
             return Ok(r)
         }
         let cap=get_u64(v,"iters")?;
         if cap==0||cap>4096{return Err("iters must be1..4096 current work tokens".into())}
-        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(if mode154.is_some(){154}else if mode153.is_some(){153}else{152});
+        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(if mode155.is_some(){155}else if mode154.is_some(){154}else if mode153.is_some(){153}else{152});
         let model=v.get("model_path").and_then(Value::as_str).ok_or("model_path required")?;
         let mt=Instant::now();let mc=cpu_ns();
         let bytes:Arc<[u8]>=std::fs::read(model).map_err(|e|format!("model read: {e}"))?.into();
         if bytes.len()<20||&bytes[..8]!=b"QZ139MLP"{return Err("invalid QZ139MLP header".into())}
+        if mode155.is_some(){memory155::validate_model155(&bytes,self.state.num_actions())?;}
         let net=nn::SmallNet::from_bytes(&bytes,self.state.num_actions());
         let model_cpu=cpu_ns()-mc;let model_wall=mt.elapsed().as_nanos() as u64;
         let eval:Arc<dyn Evaluator<G>>=Arc::new(net);
         let mut extra154=None;
-        let q=if let Some(req)=request154{
+        let mut extra155=None;
+        let q=if let Some(mut req)=request155{
+            let origin:Arc<[u8]>=serde_json::to_vec(&self.config).map_err(|e|e.to_string())?.into();
+            let (admit,receipt)=memory155::decide155(mode155.unwrap(),&self.state,&self.history,
+                bytes.as_ref(),origin.as_ref(),&self.memory155,req,v,self.query_index155,next155.unwrap())?;
+            req.memory_admit=admit;
+            let result=memory154::search154(&self.state,&self.history,eval,bytes.clone(),origin,
+                seed,req,&mut self.memory155,c)?;
+            extra154=Some((result.budget,result.root_action_scores));extra155=Some(receipt);
+            result.common
+        }else if let Some(req)=request154{
             let origin:Arc<[u8]>=serde_json::to_vec(&self.config).map_err(|e|e.to_string())?.into();
             let result=memory154::search154(&self.state,&self.history,eval,bytes.clone(),origin,
                 seed,req,&mut self.memory154,c)?;
@@ -285,7 +307,7 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
             "config":{"c_puct":2.0,"n_threads":1,"vl_mode":"off","tt_enabled":true,"history_identity":"exact_interned_typed_path",
                 "meta_flags":0,"root_forced_win":true,"historical_NN7_A1_identity":false},
             "process_cpu_ns":cpu_ns()-c,"wall_ns":t.elapsed().as_nanos() as u64,"stop_reason":"work_token_cap"});
-        if mode153.is_some() || mode154.is_some(){
+        if mode153.is_some() || mode154.is_some() || mode155.is_some(){
             let search=&mut r["search"];
             search["physical_budget_used"]=json!(q.evaluator_calls);
             search["physical_cap"]=search["memory"]["physical_cap"].clone();
@@ -305,6 +327,10 @@ impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
                     "q_source":if e.visits>0{"fresh_edge_w_over_n"}else{"unvisited"}})).collect::<Vec<_>>());
                 add_score_metadata154(search,count,visited);
             }
+        }
+        if let Some(receipt)=extra155{
+            r["search"]["controller155"]=receipt;
+            self.query_index155=next155.unwrap();
         }
         Ok(r)
     }
@@ -345,7 +371,8 @@ where usize:From<G::Move>{
     let mut s=Session{state,lane:lane.into(),config,history:vec![],version:0,describe,wire,
         memory:memory152::Memory152::new(memory152::Limits::parse(&v["memory_limits"])?),
         memory153:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),
-        memory154:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?) };
+        memory154:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),
+        memory155:memory153::Memory153::new(memory152::Limits::parse(&v["memory_limits"])?),query_index155:0 };
     if let Some(history)=v.get("history"){
         let history=history.as_array().ok_or("history must be array")?;
         if history.len()>4096{return Err("history exceeds4096moves".into());}
@@ -402,7 +429,9 @@ impl Server {
         if cmd=="capabilities"{return Ok(json!({"schema":SCHEMA,"lanes":LANES,
             "commands":["open","inspect","step","search","certify","close","lifecycle"],"typed_move_id":"native packed integer",
             "cpu_clock":"CLOCK_PROCESS_CPUTIME_ID","model_format":"QZ139MLP_D256_H32",
-            "explicit_research_arms":["fresh153","lazy153","physical153","reinvest153"]}));}
+            "explicit_research_arms":["fresh153","lazy153","physical153","reinvest153",
+                "cpu_fresh154","cpu_memory154","cpu_gate154","cpu_fresh155","cpu_memory155",
+                "cpu_gate155","cpu_blind155","cpu_gate_bypass155","cpu_gate_memory155"]}));}
         if cmd=="open"{
             let session=new_session(v)?;let id=self.next;self.next+=1;
             let mut r=session.inspect(v["include_features"].as_bool().unwrap_or(false));
@@ -547,6 +576,106 @@ mod tests {
         let bad=server.request(&json!({"cmd":"search","session_id":id,"state_version":0,"arm":"cpu_fresh154",
             "iters":0,"logical_limit":8,"cpu_budget_ns":1,"model_path":"/no-such-model154"})).unwrap_err();
         assert!(bad.contains("iters"));assert!(!bad.contains("model read"));
+    }
+
+    fn fixture155(dir:&std::path::Path)->(String,String){
+        let model=dir.join("model155.bin");let gate=dir.join("gate155.json");
+        let mut bytes=b"QZ139MLP".to_vec();for n in [256u32,32,9]{bytes.extend(n.to_le_bytes());}
+        bytes.resize(20+4*(8257+33*9),0);std::fs::write(&model,bytes).unwrap();
+        let data=json!({"schema":"quartz_gate155_tanh12x8_v1","feature_schema":"quartz_memory_header155_v1",
+            "input_dimension":12,"hidden_dimension":8,"trainable_parameters":113,
+            "w1":vec![vec![0.0;12];8],"b1":vec![0.0;8],"w2":vec![0.0;8],"b2":0.0,
+            "output_units":"milliseconds","routing_threshold_ms":0.0,"revival_period":16,"revival_phase":0});
+        std::fs::write(&gate,serde_json::to_vec(&data).unwrap()).unwrap();
+        (model.to_string_lossy().into_owned(),gate.to_string_lossy().into_owned())
+    }
+    fn search_request155(id:Value,version:u64,arm:&str,model:&str,gate:&str)->Value{
+        json!({"cmd":"search","session_id":id,"state_version":version,"arm":arm,
+            "model_path":model,"gate_path":gate,"iters":4096,"logical_limit":8,
+            "cpu_budget_ns":1_000_000_000_000u64,"include_root_action_scores":true,"seed":155777})
+    }
+    #[test]
+    fn state155_same_search_seed_has_periodic_ordinal_revival_and_blind_paid_parity(){
+        let dir=tempfile::tempdir().unwrap();let(model,gate)=fixture155(dir.path());let mut server=Server::new();
+        for arm in ["cpu_gate155","cpu_blind155"]{
+            let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();
+            for ordinal in 0..17u64{
+                let response=server.request(&search_request155(opened["session_id"].clone(),0,arm,&model,&gate)).unwrap();
+                let c=&response["search"]["controller155"];
+                assert_eq!(c["controller_query_index"],ordinal);assert_eq!(c["controller_next_query_index"],ordinal+1);
+                assert_eq!(c["learned_memory_admit"],false);assert_eq!(c["revival_due"],ordinal%16==0);
+                assert_eq!(c["revival_selected"],ordinal%16==0);assert_eq!(c["memory_admit"],ordinal%16==0);
+                assert_eq!(c["controller_applicable"],true);assert_eq!(response["search"]["seed"],155777);
+                assert_eq!(c["raw_header"]["evaluator_calls"],0);assert_eq!(c["feature_vector_used"].as_array().unwrap().len(),12);
+                if arm=="cpu_blind155"{assert!(c["feature_vector_used"].as_array().unwrap()[4..].iter().all(|x|x==&json!(0.0)));}
+            }
+        }
+    }
+    #[test]
+    fn state155_all_six_arms_and_old154_have_equal_fixed_logical_outputs(){
+        let dir=tempfile::tempdir().unwrap();let(model,gate)=fixture155(dir.path());let mut server=Server::new();
+        let mut baseline=None;
+        for arm in ["cpu_fresh155","cpu_memory155","cpu_gate155","cpu_blind155","cpu_gate_bypass155","cpu_gate_memory155","cpu_fresh154"]{
+            let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();
+            for ordinal in 0..2u64{
+                let response=server.request(&search_request155(opened["session_id"].clone(),0,arm,&model,&gate)).unwrap();
+                let search=&response["search"];
+                let selected=json!([search["chosen"],search["policy"],search["root_value"],search["root_action_scores"]]);
+                if let Some(expected)=&baseline{assert_eq!(&selected,expected,"{arm}/{ordinal}");}else{baseline=Some(selected);}
+                if arm.ends_with("155"){
+                    let c=&search["controller155"];
+                    let bare=matches!(arm,"cpu_fresh155"|"cpu_memory155");assert_eq!(c["controller_applicable"],!bare);
+                    if bare{assert_eq!(c["raw_header"],Value::Null);assert_eq!(c["gate_artifact_load_cpu_ns"],0);}
+                    if arm=="cpu_gate_bypass155"{assert_eq!(c["memory_admit"],false);assert_eq!(c["revival_selected"],false);}
+                    if arm=="cpu_gate_memory155"{assert_eq!(c["memory_admit"],true);assert_eq!(c["revival_selected"],false);}
+                }
+            }
+        }
+    }
+    #[test]
+    fn state155_invalid_and_legacy_queries_do_not_advance_step_preserves_and_open_resets(){
+        let dir=tempfile::tempdir().unwrap();let(model,gate)=fixture155(dir.path());let mut server=Server::new();
+        let opened=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();let id=opened["session_id"].clone();
+        let mut request=search_request155(id.clone(),0,"cpu_gate155",&model,&gate);
+        let valid=request.clone();request["gate_path"]=json!("/no-such-gate155");assert!(server.request(&request).is_err());
+        request=valid.clone();request["model_path"]=json!("/no-such-model155");assert!(server.request(&request).is_err());
+        request=valid.clone();request["plastic_state"]=json!({});assert!(server.request(&request).is_err());
+        request=valid.clone();request["cpu_budget_ns"]=json!(0);assert!(server.request(&request).is_err());
+        for arm in ["baseline","fresh153","cpu_fresh154"]{
+            request=valid.clone();request["arm"]=json!(arm);request["iters"]=json!(8);assert!(server.request(&request).is_ok());
+        }
+        let first=server.request(&valid).unwrap();assert_eq!(first["search"]["controller155"]["controller_query_index"],0);
+        let stepped=server.request(&json!({"cmd":"step","session_id":id,"state_version":0,"move_id":0})).unwrap();
+        request=valid;request["state_version"]=stepped["state_version"].clone();
+        let second=server.request(&request).unwrap();assert_eq!(second["search"]["controller155"]["controller_query_index"],1);
+        let fresh=server.request(&json!({"cmd":"open","lane":"tictactoe"})).unwrap();
+        let third=server.request(&search_request155(fresh["session_id"].clone(),0,"cpu_gate155",&model,&gate)).unwrap();
+        assert_eq!(third["search"]["controller155"]["controller_query_index"],0);
+    }
+    #[test]
+    fn state155_terminal_skips_model_and_gate_but_validates_budgets_and_consumes_ordinal(){
+        let mut server=Server::new();let opened=server.request(&json!({"cmd":"open","lane":"tictactoe","history":[0,3,1,4,2]})).unwrap();
+        for (ordinal,arm) in ["cpu_fresh155","cpu_memory155","cpu_gate155","cpu_blind155","cpu_gate_bypass155","cpu_gate_memory155"].iter().enumerate(){
+            let mut request=search_request155(opened["session_id"].clone(),5,arm,"/no-model155","/no-gate155");
+            request["cpu_budget_ns"]=json!(0);assert!(server.request(&request).is_err());request["cpu_budget_ns"]=json!(1);
+            let response=server.request(&request).unwrap();let search=&response["search"];let c=&search["controller155"];
+            assert_eq!(search["stop_reason"],"native_terminal");assert_eq!(search["evaluator_calls"],0);
+            assert_eq!(search["model_load_cpu_ns"],0);assert_eq!(c["gate_artifact_load_cpu_ns"],0);
+            assert_eq!(c["controller_query_index"],ordinal);assert_eq!(c["controller_next_query_index"],ordinal+1);
+            assert_eq!(c["memory_admit"],Value::Null);assert_eq!(search["memory_admit"],Value::Null);
+            assert_eq!(c["controller_applicable"],false);assert_eq!(c["terminal_has_no_admission"],true);
+        }
+    }
+    #[test]
+    fn state155_ordinal_exhaustion_rejects_before_model_or_gate_access(){
+        let mut session=Session{state:TicTacToe::initial(),lane:"tictactoe".into(),config:json!({}),history:vec![],version:0,
+            memory:memory152::Memory152::new(memory152::Limits::default()),
+            memory153:memory153::Memory153::new(memory152::Limits::default()),
+            memory154:memory153::Memory153::new(memory152::Limits::default()),
+            memory155:memory153::Memory153::new(memory152::Limits::default()),query_index155:u64::MAX,
+            describe:plain_meta,wire:plain_wire};
+        let request=search_request155(json!(1),0,"cpu_gate155","/no-model155","/no-gate155");
+        let error=session.search(&request).unwrap_err();assert!(error.contains("overflow155"));assert_eq!(session.query_index155,u64::MAX);
     }
 
 }

@@ -1,0 +1,238 @@
+{
+  "schema": "origin155_native_verification/v1",
+  "status": "focused_native_tests_and_release_build_completed",
+  "commands": [
+    {
+      "command": [
+        "rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "src/mcts/memory155.rs"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.019527005002601072,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256_before_command": {
+        "memory155.rs": "318098a77d761b02dbd9d93c570c6525919403013c6f562a9d5f18aad407b514",
+        "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+        "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+        "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--release",
+        "memory15",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "wall_s": 126.59028082698933,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/1.log",
+      "log_sha256": "6d289836d054b6510cf1e8abb106bf3f732829b8d846868f5b47f21303cb68b5",
+      "source_sha256_before_command": {
+        "memory155.rs": "40eca660f3edce2c00af6e575beee7c5086bbb80158ea4ca83a11334ef0ff3bb",
+        "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+        "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+        "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--release",
+        "state152",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.1307861219975166,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/2.log",
+      "log_sha256": "49074c5450efa26cfc22c68d0367234dd4664b729894bc74b39d94d1f1ad8bd7",
+      "source_sha256_before_command": {
+        "memory155.rs": "40eca660f3edce2c00af6e575beee7c5086bbb80158ea4ca83a11334ef0ff3bb",
+        "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+        "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+        "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--bin",
+        "mcts_demo"
+      ],
+      "exit_code": 0,
+      "wall_s": 356.42325200501364,
+      "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/3.log",
+      "log_sha256": "faab41905dc5e7d4e88837609e3f3831a4d663ff2000162e3c96fbf2bc3e337c",
+      "source_sha256_before_command": {
+        "memory155.rs": "40eca660f3edce2c00af6e575beee7c5086bbb80158ea4ca83a11334ef0ff3bb",
+        "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+        "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+        "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+      }
+    }
+  ],
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/mcts_demo155",
+  "binary_sha256": "68499a1090c4e6c7e4d57f925330363235c0b0527249231a4b44ce64f39b8d51",
+  "source_sha256": {
+    "memory155.rs": "40eca660f3edce2c00af6e575beee7c5086bbb80158ea4ca83a11334ef0ff3bb",
+    "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+    "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+    "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+  },
+  "target": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/target",
+  "disk_free_bytes": 17207508992,
+  "scientific_games": 0,
+  "scientific_fits": 0,
+  "broader_ci_status": "not asserted",
+  "attempts": [
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt1/commands.json",
+      "sha256": "49eeac8c3f499bbc86bfec153555f0bb684bdb792045f9c9abbb3fe0c833476a",
+      "commands": [
+        {
+          "command": [
+            "rustfmt",
+            "--edition",
+            "2021",
+            "--config",
+            "skip_children=true",
+            "src/mcts/memory155.rs"
+          ],
+          "exit_code": 0,
+          "wall_s": 0.3614462350087706,
+          "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt1/0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--release",
+            "memory15",
+            "--",
+            "--nocapture"
+          ],
+          "exit_code": 101,
+          "wall_s": 14.191953222005395,
+          "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt1/1.log",
+          "log_sha256": "42fc9e02d6f48573aedb783fa5b8460f4708b7c647f2e0b1c93bef4ca5de0fb1"
+        }
+      ]
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/commands.json",
+      "sha256": "0aaab3023e96ac6c0aedad09818c6dfc0d639fa2ca0f5bdb63e7d566ab890c87",
+      "commands": [
+        {
+          "command": [
+            "rustfmt",
+            "--edition",
+            "2021",
+            "--config",
+            "skip_children=true",
+            "src/mcts/memory155.rs"
+          ],
+          "exit_code": 0,
+          "wall_s": 0.019527005002601072,
+          "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_sha256_before_command": {
+            "memory155.rs": "318098a77d761b02dbd9d93c570c6525919403013c6f562a9d5f18aad407b514",
+            "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+            "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+            "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+          }
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--release",
+            "memory15",
+            "--",
+            "--nocapture"
+          ],
+          "exit_code": 0,
+          "wall_s": 126.59028082698933,
+          "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/1.log",
+          "log_sha256": "6d289836d054b6510cf1e8abb106bf3f732829b8d846868f5b47f21303cb68b5",
+          "source_sha256_before_command": {
+            "memory155.rs": "40eca660f3edce2c00af6e575beee7c5086bbb80158ea4ca83a11334ef0ff3bb",
+            "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+            "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+            "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+          }
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--release",
+            "state152",
+            "--",
+            "--nocapture"
+          ],
+          "exit_code": 0,
+          "wall_s": 0.1307861219975166,
+          "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/2.log",
+          "log_sha256": "49074c5450efa26cfc22c68d0367234dd4664b729894bc74b39d94d1f1ad8bd7",
+          "source_sha256_before_command": {
+            "memory155.rs": "40eca660f3edce2c00af6e575beee7c5086bbb80158ea4ca83a11334ef0ff3bb",
+            "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+            "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+            "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+          }
+        },
+        {
+          "command": [
+            "cargo",
+            "build",
+            "--release",
+            "--bin",
+            "mcts_demo"
+          ],
+          "exit_code": 0,
+          "wall_s": 356.42325200501364,
+          "log": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/native155_verification/attempt2/3.log",
+          "log_sha256": "faab41905dc5e7d4e88837609e3f3831a4d663ff2000162e3c96fbf2bc3e337c",
+          "source_sha256_before_command": {
+            "memory155.rs": "40eca660f3edce2c00af6e575beee7c5086bbb80158ea4ca83a11334ef0ff3bb",
+            "memory153.rs": "9e839343e83f6486693675baac7e442020372c2e84b71760bf18462bef1079ad",
+            "memory154.rs": "3f9876e7a04b884be31629117a9bdb057ed0ce355ffbb46188c8ec87ea2fab7f",
+            "state152.rs": "ed5dc32627ae9c3d86fa9715e3b1ef82c7a42e8003cd314e6b4f30f74e32bfb6"
+          }
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "memory15": 26,
+    "state152": 14,
+    "new155": 9,
+    "total_scoped": 40,
+    "failed": 0
+  },
+  "environment_receipt_sha256": "c5782d76545ec5816d107377cec66a26b9565c58cd4fae2607d041542657f8f7",
+  "parity_receipt_sha256": "7f2112004adad1c4314c1721352b6d33e58888cb678065083f741c997baf2bb9",
+  "implementation_note_sha256": "063887573ad2b09c4297bd64807ce76c15bf598fdb529edcf0d6e49857f130f1",
+  "preserved_compile_failure": {
+    "attempt": "attempt1",
+    "exit_code": 101,
+    "classification": "test_fixture_macro_syntax",
+    "reason": "serde_json json macro does not accept literal Rust array repeat syntax; replaced test-only repeated arrays by vec expressions",
+    "production_algorithm_change_to_fix": false
+  },
+  "target_bytes": 171139071,
+  "disk_free_bytes_now": 17165058048
+}

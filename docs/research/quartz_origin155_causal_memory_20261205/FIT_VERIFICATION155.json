@@ -1,0 +1,428 @@
+{
+  "EOF_canonicalization": {
+    "schema": "origin155_EOF_canonicalization/v1",
+    "scientific_behavior_change": false,
+    "sources": {
+      "fit155.py": {
+        "after_bytes": 31572,
+        "after_sha256": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+        "ast_equal": true,
+        "ast_sha256": "98d51a2d591cfb44c0f22e6118fd018035b92357cdf75f30e9af8d5a45974e75",
+        "before_bytes": 31573,
+        "before_sha256": "50bb60d1e7f29f2c3689ad966c5f1812db1934c86eeb66710d3028977d58a3b5",
+        "change": "remove exactly one trailing LF byte; retain exactly one final LF"
+      },
+      "test_fit155.py": {
+        "after_bytes": 22344,
+        "after_sha256": "b1bec0dfc2740e1a863778bda370620d8ac1a38d66317ddba36f6ebeaad662be",
+        "ast_equal": true,
+        "ast_sha256": "88cc6cdff096909e247c18db111c02c7e424e9aa9247cf20a4461fee3571053d",
+        "before_bytes": 22345,
+        "before_sha256": "60c6d18e88cbe1b5dc27d456cd2485e32619f928b67eba27f878f2cbbd7ba8c5",
+        "change": "remove exactly one trailing LF byte; retain exactly one final LF"
+      }
+    }
+  },
+  "P_fixtures": {
+    "test_P_accepts_real_serialized_joint_descent_and_retains_every_stream": {
+      "acceptance": {
+        "accepted": 5,
+        "attempts": 48,
+        "reasons": {
+          "accepted": 5,
+          "nonnegative_hinge_right_derivative": 43
+        },
+        "rejected": 43
+      },
+      "archive_sha256": "2a9b616dc6231f036506109ceff07c785bef3e681c9a1f8228b04bf4fdfd3ad5",
+      "counts": {
+        "candidate_roundtrips": 5,
+        "extra_head_gradient_calls": 96,
+        "guard_loss_forward_rows": 106,
+        "hidden_feature_rows": 96,
+        "manual_corrections_accepted": 5,
+        "manual_corrections_byte_changed": 5,
+        "manual_corrections_effective": 5,
+        "model_deserializations": 5,
+        "model_serializations": 108,
+        "monitoring_forward_rows": 14,
+        "primary_backward_calls": 48,
+        "primary_optimizer_updates": 48,
+        "training_update_forward_rows": 96
+      },
+      "max_accepted_base_change": -0.020218849182128906,
+      "max_accepted_hinge_change": -0.11078596115112305,
+      "maximum_accepted_changed_parameters": 2,
+      "phase": "green03"
+    },
+    "test_P_correction_changes_head_weights_with_nonzero_hidden_features": {
+      "acceptance": {
+        "accepted": 4,
+        "attempts": 48,
+        "reasons": {
+          "accepted": 4,
+          "nonnegative_hinge_right_derivative": 44
+        },
+        "rejected": 44
+      },
+      "archive_sha256": "6c87f8b70fff17f1fe981229ca188f3e400f26d060df5582104d5641c1dd3d2b",
+      "counts": {
+        "candidate_roundtrips": 4,
+        "extra_head_gradient_calls": 96,
+        "guard_loss_forward_rows": 104,
+        "hidden_feature_rows": 96,
+        "manual_corrections_accepted": 4,
+        "manual_corrections_byte_changed": 4,
+        "manual_corrections_effective": 4,
+        "model_deserializations": 4,
+        "model_serializations": 106,
+        "monitoring_forward_rows": 14,
+        "primary_backward_calls": 48,
+        "primary_optimizer_updates": 48,
+        "training_update_forward_rows": 96
+      },
+      "max_accepted_base_change": -0.017945528030395508,
+      "max_accepted_hinge_change": -0.09911739826202393,
+      "maximum_accepted_changed_parameters": 66,
+      "phase": "green03"
+    },
+    "test_conflicting_hinge_is_rejected_and_P_equals_ordinary_G_bytes": {
+      "acceptance": {
+        "accepted": 0,
+        "attempts": 48,
+        "reasons": {
+          "nonnegative_hinge_right_derivative": 48
+        },
+        "rejected": 48
+      },
+      "archive_sha256": "550b5a16a28fea3b3f9d14be25caa7cfbc5317d3d2b092fe74eec70e6a0c736b",
+      "counts": {
+        "extra_head_gradient_calls": 96,
+        "guard_loss_forward_rows": 96,
+        "hidden_feature_rows": 96,
+        "model_serializations": 98,
+        "monitoring_forward_rows": 14,
+        "primary_backward_calls": 48,
+        "primary_optimizer_updates": 48,
+        "training_update_forward_rows": 96
+      },
+      "max_accepted_base_change": null,
+      "max_accepted_hinge_change": null,
+      "maximum_accepted_changed_parameters": 0,
+      "phase": "green03"
+    },
+    "test_zero_base_gradient_is_explicit_fallback_without_fabricated_direction": {
+      "acceptance": {
+        "accepted": 0,
+        "attempts": 48,
+        "reasons": {
+          "zero_base_head_gradient": 48
+        },
+        "rejected": 48
+      },
+      "archive_sha256": "db099322f60a0ca56fae9e474091afca6b599b378804aecccaf431fe6750d447",
+      "counts": {
+        "extra_head_gradient_calls": 96,
+        "guard_loss_forward_rows": 96,
+        "model_serializations": 98,
+        "monitoring_forward_rows": 14,
+        "primary_backward_calls": 48,
+        "primary_optimizer_updates": 48,
+        "training_update_forward_rows": 96
+      },
+      "max_accepted_base_change": null,
+      "max_accepted_hinge_change": null,
+      "maximum_accepted_changed_parameters": 0,
+      "phase": "green03"
+    }
+  },
+  "archive_count_scope": {
+    "current_green03_base_head_steps_captured": 197,
+    "current_green03_deliberate_corruption_rejected": 1,
+    "current_green03_direction_steps_captured": 149,
+    "current_green03_hinge_head_steps_captured": 197,
+    "current_green03_primary_steps_captured": 435,
+    "current_green03_verified": 15,
+    "current_test_reference_archives_additional": 6,
+    "interpretation": "Container paths and original execution captures; repeated tests supply no independent scientific performance credit",
+    "prior_green02_verified": 15,
+    "red02_original_head_archives_verified": 3,
+    "verified_container_paths_across_these_phases": 33
+  },
+  "archive_readback": {
+    "corrupt_archives_rejected": 1,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/fit155_validation/green03/ARCHIVE_READBACK.json",
+    "sha256": "d202e11701219b2b2d9678e524570c0d6efd0f44619ca9e694d21ea3a9443ca8",
+    "verified_archives": 15
+  },
+  "current_activity": {
+    "fit_processes_running": 0,
+    "last_readback_pid": 594754,
+    "last_test_pid": 591878,
+    "no_further_run_writes_planned_after_this_report": true,
+    "no_main_campaign_started": true,
+    "test_processes_running": 0,
+    "tool_reported_both_finished": true
+  },
+  "evidence_files": {
+    "green02/ARCHIVE_READBACK.json": {
+      "bytes": 6926,
+      "sha256": "28e4d97ccfdeeec0028124745d45ba6cc13ffde8e4843805b5e2ef8a9bdbfe0e"
+    },
+    "green02/pytest.log": {
+      "bytes": 99,
+      "sha256": "a6f921d30f4fdb83310fa40d24ab3ab3add846e17ea9387db32fa6cf5f0fdd6f"
+    },
+    "green02/receipt.json": {
+      "bytes": 747,
+      "sha256": "b359cbc830086679625ce819d79d1e2325a4c0bd0cb46c1b55f7b4683241553d"
+    },
+    "green03/ARCHIVE_READBACK.json": {
+      "bytes": 5621,
+      "sha256": "d202e11701219b2b2d9678e524570c0d6efd0f44619ca9e694d21ea3a9443ca8"
+    },
+    "green03/EOF_CANONICALIZATION155.json": {
+      "bytes": 1035,
+      "sha256": "035f28e4e741a5d9f781ba30a29f4d9775cb3b267fe3132f979e7238ddaf93ea"
+    },
+    "green03/FIXTURE_SUMMARY.json": {
+      "bytes": 5368,
+      "sha256": "eb10c48d1f557e0cd450452d4e0fcb9e9c75666b77ba036d6b862ee987ab5118"
+    },
+    "green03/pytest.log": {
+      "bytes": 99,
+      "sha256": "d642d76919bd0871875c65aceece59bbd25b695a2b973cac18554389ebee0ea8"
+    },
+    "green03/receipt.json": {
+      "bytes": 743,
+      "sha256": "aa0d79b67545a59b7e08a28506881ea7ead8e8703350394dd268bb04cde7d4ae"
+    },
+    "red02/pytest.log": {
+      "bytes": 9140,
+      "sha256": "2247e2ed9d0e245a2493d96803354edc8a952e39ca160afa4d570b6f8c19ec0a"
+    },
+    "red02/receipt.json": {
+      "bytes": 858,
+      "sha256": "16245d6d751587ca8873f9a88d8c92cdb0333b320fd2e18225a20c787c5f3821"
+    }
+  },
+  "failure_fixtures": {
+    "test_P_serialization_failure_preserves_attempt_gradients_and_post_base_bytes": {
+      "archive_sha256": "cadf163b8665ea640402ac859bb79d6e5b699f8061c6b0620cd4f73abb320111",
+      "captured_streams": {
+        "base": 1,
+        "direction": 1,
+        "hinge": 1,
+        "primary": 1
+      },
+      "counts": {
+        "extra_head_gradient_calls": 2,
+        "guard_loss_forward_rows": 2,
+        "hidden_feature_rows": 2,
+        "model_deserializations": 1,
+        "model_serializations": 4,
+        "monitoring_forward_rows": 2,
+        "primary_backward_calls": 1,
+        "primary_optimizer_updates": 1,
+        "training_update_forward_rows": 2
+      },
+      "error": "deliberate candidate load interruption",
+      "phase": "green03"
+    },
+    "test_failure_preserves_two_original_steps_and_current_model": {
+      "archive_sha256": "3ffebedc8ebda689c8bf51d43c45f93493a1b84c3b51e77298a1d5fa733ea3a6",
+      "captured_streams": {
+        "primary": 2
+      },
+      "counts": {
+        "model_serializations": 1,
+        "monitoring_forward_rows": 2,
+        "primary_backward_calls": 2,
+        "primary_optimizer_updates": 2,
+        "training_update_forward_rows": 6
+      },
+      "error": "deliberate fixture interruption",
+      "phase": "green03"
+    }
+  },
+  "frozen_scientific_spec": "NUMERICS155.md and FIT155_DESIGN.md; 48 primary SGD updates lr0.08; P gamma0.05 sigma0.5",
+  "implementation_status": "implementation_verified_22_focused_tests",
+  "independent_review_identities": {
+    "EOF_bind_json_sha256": "24358fbbd847716ba50ddddb1631b952d95308d9d8458f207aaa919a6652d5fd",
+    "EOF_bind_local_path": "origin155_build/proof_agent/IMPLEMENTATION_REVIEW_EOF_BIND155.json",
+    "closure_json_sha256": "e2efc091f6becbe315adca357ecbd1aa633e8f5a6e2bd18d8a1a5964537f9bd5",
+    "review_md_sha256": "0b11f4573922accc749fe1ab4592ea1db2efe4439ffb16877166b013358c9056"
+  },
+  "independent_review_status": "closed; no remaining scoped P implementation blocker; final EOF-only hashes independently rebound",
+  "main_230_campaign_fits": 0,
+  "new_performance_evidence": false,
+  "prior_archive_readback": {
+    "corrupt_archives_rejected": 1,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/fit155_validation/green02/ARCHIVE_READBACK.json",
+    "sha256": "28e4d97ccfdeeec0028124745d45ba6cc13ffde8e4843805b5e2ef8a9bdbfe0e",
+    "verified_archives": 18
+  },
+  "prior_report": {
+    "preserved_path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/fit155_validation/green03/prior_FIT_VERIFICATION155.json",
+    "sha256": "9d8ba5c5ba015bf44bb1352fa478e57668f4bc071020aaecd0ad76c0fbf1833c"
+  },
+  "red01_capture_limitation": {
+    "actual_original_gradient_archives": 0,
+    "ordinary_reference_fits": 2,
+    "reason": "red01 deliberately exercised inherited parent154 without production capture; test-side persistent capture was added before green01",
+    "reconstruct_original_tensors": false,
+    "scientific_campaign_credit": false,
+    "scope": "test fixtures only"
+  },
+  "remote_code_directory": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205",
+  "remote_evidence_directory": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/fit155_validation",
+  "review_surgery_history": [
+    {
+      "phase": "initial implementation",
+      "source_sha256": "0d5eff546b763d28a98ab5ca5fef10cef606d5bbe1eb800bfff8629ca1e81a79",
+      "verification": "green01 17 passed; frozen theoretical loss and update protocol unchanged"
+    },
+    {
+      "findings": [
+        "I1 loaded-candidate finite -1e9 sentinel could dominate a best logit despite nonincreasing observed losses",
+        "I2 nonfinite raw forward logits could write a nonfinite affine diagnostic to the ledger",
+        "I3 explicitly rejected nonfinite losses were still copied as NaN/Inf into strict JSON",
+        "Byte-identical candidates and numerically equal signed-zero parameters need distinct accounting"
+      ],
+      "phase": "independent review counterexamples",
+      "regressions": "red02 3 failed as expected; actual original head tensors and encoded fault ledgers retained"
+    },
+    {
+      "changes": [
+        "Apply identical finite-mask inactivity predicate at theta_B and loaded candidate",
+        "Reject nonfinite affine/raw logits before computing logged rounding diagnostics",
+        "Represent nonfinite observed loss entries as null and classify rejection before comparisons",
+        "Preserve exception audit before all-parameter byte fallback",
+        "Record candidate_bytes_equal_baseline separately from numerical change count"
+      ],
+      "phase": "review fixes",
+      "scope": "No changes to root loss, reference gaps, optimizer, target mass, gamma, sigma, step cap, or heldout exclusion",
+      "source_sha256": "50bb60d1e7f29f2c3689ad966c5f1812db1934c86eeb66710d3028977d58a3b5",
+      "verification": "green02 22 passed in2.92s; subprocess exit0"
+    },
+    {
+      "changes": "Remove exactly one trailing LF byte from each source; retain one final LF; no other source edits",
+      "final_fit_sha256": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+      "final_test_sha256": "b1bec0dfc2740e1a863778bda370620d8ac1a38d66317ddba36f6ebeaad662be",
+      "independent_rebind_sha256": "24358fbbd847716ba50ddddb1631b952d95308d9d8458f207aaa919a6652d5fd",
+      "phase": "C05 publication EOF formatting gate",
+      "semantic_identity": "Both before/after AST dumps are byte-identical",
+      "verification": "Same22 tests rerun once as green03:22 passed in4.32s, exit0"
+    }
+  ],
+  "schema": "origin155_fit_verification/v3",
+  "sources": {
+    "fit155.py": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+    "research155.py": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+    "test_fit155.py": "b1bec0dfc2740e1a863778bda370620d8ac1a38d66317ddba36f6ebeaad662be"
+  },
+  "test_counts": {
+    "green01_passed": 17,
+    "green02_passed": 22,
+    "green03_passed": 22,
+    "red01_failed_expected": 1,
+    "red02_failed_expected": 3
+  },
+  "test_runs": {
+    "green01": {
+      "child_cpu_s": 3.638995,
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/test_fit155.py"
+      ],
+      "exit_code": 0,
+      "phase": "green_candidate",
+      "scientific_campaign_credit": false,
+      "sources": {
+        "fit155.py": "0d5eff546b763d28a98ab5ca5fef10cef606d5bbe1eb800bfff8629ca1e81a79",
+        "research155.py": "c6b329a640c0ee644aa4764047f2bf506e260af3ed7bc6d7cdc5311a4f94ea98",
+        "test_fit155.py": "6d204535c226443c7ce27123f4c2e3ad14f4454eb05bfcaad66dcda5c995c31b"
+      },
+      "wall_s": 4.045444513991242
+    },
+    "green02": {
+      "child_cpu_s": 3.557024,
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/test_fit155.py"
+      ],
+      "exit_code": 0,
+      "phase": "green_independent_review_fixes",
+      "scientific_campaign_credit": false,
+      "sources": {
+        "fit155.py": "50bb60d1e7f29f2c3689ad966c5f1812db1934c86eeb66710d3028977d58a3b5",
+        "research155.py": "c6b329a640c0ee644aa4764047f2bf506e260af3ed7bc6d7cdc5311a4f94ea98",
+        "test_fit155.py": "60c6d18e88cbe1b5dc27d456cd2485e32619f928b67eba27f878f2cbbd7ba8c5"
+      },
+      "wall_s": 3.654791110981023
+    },
+    "green03": {
+      "child_cpu_s": 5.249261,
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/test_fit155.py"
+      ],
+      "exit_code": 0,
+      "phase": "green_EOF_publication_gate",
+      "scientific_campaign_credit": false,
+      "sources": {
+        "fit155.py": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+        "research155.py": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+        "test_fit155.py": "b1bec0dfc2740e1a863778bda370620d8ac1a38d66317ddba36f6ebeaad662be"
+      },
+      "wall_s": 5.471421283000382
+    },
+    "red01": {
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/test_fit155.py",
+        "-k",
+        "plain",
+        "--maxfail=1"
+      ],
+      "exit_code": 1,
+      "phase": "red",
+      "scientific_campaign_credit": false,
+      "test_sha256": "9a8f44dcff589e1beae6ad261db1d8c84b20b72d34d392fb28e2eca228ab1547",
+      "wall_s": 4.428572492994135
+    },
+    "red02": {
+      "child_cpu_s": 1.8344230000000001,
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/test_fit155.py",
+        "-k",
+        "loaded_candidate_sentinel or nonfinite_returned_candidate or nonfinite_illegal"
+      ],
+      "exit_code": 1,
+      "phase": "red_independent_review_regressions",
+      "scientific_campaign_credit": false,
+      "sources": {
+        "fit155.py": "0d5eff546b763d28a98ab5ca5fef10cef606d5bbe1eb800bfff8629ca1e81a79",
+        "research155.py": "c6b329a640c0ee644aa4764047f2bf506e260af3ed7bc6d7cdc5311a4f94ea98",
+        "test_fit155.py": "60c6d18e88cbe1b5dc27d456cd2485e32619f928b67eba27f878f2cbbd7ba8c5"
+      },
+      "wall_s": 2.1340597050148062
+    }
+  }
+}

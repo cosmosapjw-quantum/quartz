@@ -1,0 +1,61 @@
+{
+  "schema": "origin155_native_build_environment/v1",
+  "commands": [
+    {
+      "command": [
+        "rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "-V"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo 1.99.0 (5f94df478 2026-08-27)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "de9460cb37c017df9d0d59367fa61373d32529b5\n",
+      "stderr": ""
+    }
+  ],
+  "build_input_files": {
+    "Cargo.toml": {
+      "sha256": "d09cb11b5533de1bec1063e3a967a20dd57249d6b7edcf9427e9a86e5bb66691",
+      "contents": "[package]\nname = \"mcts_demo\"\nversion = \"0.3.0\"\nedition = \"2021\"\n\n[features]\ndefault = []\nonnx = [\"dep:ort\", \"dep:ndarray\"]\n# Experimental Idea Foundry contracts and coordinator.  This is deliberately\n# excluded from `default` so the production search graph and semantics remain\n# unchanged unless an experiment opts in explicitly.\nidea-foundry = []\n\n[dependencies]\nlibc = \"0.2\"\nrand       = \"0.8\"\nrand_distr = \"0.4\"\nrayon      = \"1.8\"\nserde      = { version = \"1.0\", features = [\"derive\"] }\nserde_json = \"1.0\"\ncrossbeam-channel = \"0.5\"\nparking_lot = \"0.12\"\nbumpalo = \"3\"\nsmallvec = \"1.15\"\n# BQ++ Phase 2: lock-free immutable cache publish for the SearchPolicy\n# hot path. Replaces the parking_lot::Mutex<Cache> pattern from P06.\narc-swap = \"1.7\"\n\n# ONNX Runtime (requires Rust \u22651.82)\nort     = { version = \"2.0.0-rc.12\", optional = true, default-features = false, features = [\"std\", \"download-binaries\", \"tls-rustls\"] }\nndarray = { version = \"0.16\", optional = true }\n\n[dev-dependencies]\n# P05: tempdir for calibration auto-load tests; build-only, not in release.\ntempfile = \"3\"\n\n[profile.release]\nopt-level = 3\nlto = \"fat\"\ncodegen-units = 1\n# panic = \"abort\" intentionally NOT set: tests use catch_unwind / should_panic\n# in places, and some Python FFI consumers expect unwinding panics. If a future\n# audit confirms no live consumer relies on unwind, switching to abort would\n# save ~1-2% binary size with no runtime change.\n"
+    },
+    "Cargo.lock": {
+      "sha256": "fb4339cb104019f8443e291cfe50899fbc0aa724cc91d66bb4e6bf93462e0b72",
+      "contents": null
+    },
+    ".cargo/config.toml": {
+      "sha256": "8ea425180afe0e2fc0cd930d9a5dbd4da07aebe14263eeec4d6df9c7ab996a20",
+      "contents": "[build]\nrustflags = [\"-C\", \"target-cpu=native\"]\n"
+    }
+  },
+  "env": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null
+  },
+  "override": {
+    "CARGO_TARGET_DIR": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/target",
+    "CARGO_BUILD_JOBS": "2"
+  },
+  "cpu_models": [
+    "AMD Ryzen 9 5900X 12-Core Processor"
+  ],
+  "profile": "repository release opt-level3 fatLTO codegen-units1; defaultfeatures",
+  "portability": "target-cpu=native is observed; copied executable requires compatible ISA/OS libraries, not arbitrary machine portability"
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "origin155_review_source_identity/v1",
+  "root_loss_measure_gap_identical_to_parent154": true,
+  "sources": {
+    "origin155_build/research155.py": {
+      "sha256": "9ef02c46231c6bb7de4ae4ced161870dbef4a0f4519c595dd5d54ddbc741e782",
+      "functions": {
+        "gap_tensors": {
+          "sha256": "7db095c36e6f30b2d173004bd73ee69ab2eb0d68e6158828f137f1b0254f7cb4",
+          "start_line": 378,
+          "end_line": 387
+        },
+        "loss_parts": {
+          "sha256": "76be32331817799bf81535a5dac9edb7fb7334a14c45756aa0829db6a9fe5b3f",
+          "start_line": 389,
+          "end_line": 398
+        },
+        "measure": {
+          "sha256": "1ca5c3370a507b206159eb5b1a0f0eddff8e9a442c8c0bdc83778d14e246c064",
+          "start_line": 400,
+          "end_line": 412
+        }
+      }
+    },
+    "origin154_build/research154.py": {
+      "sha256": "f73bb1bf6c04093f517c9d6c0d7f14de21cfe240de5c66c70ce4ca62d9b7be5b",
+      "functions": {
+        "gap_tensors": {
+          "sha256": "7db095c36e6f30b2d173004bd73ee69ab2eb0d68e6158828f137f1b0254f7cb4",
+          "start_line": 335,
+          "end_line": 344
+        },
+        "loss_parts": {
+          "sha256": "76be32331817799bf81535a5dac9edb7fb7334a14c45756aa0829db6a9fe5b3f",
+          "start_line": 346,
+          "end_line": 355
+        },
+        "measure": {
+          "sha256": "1ca5c3370a507b206159eb5b1a0f0eddff8e9a442c8c0bdc83778d14e246c064",
+          "start_line": 357,
+          "end_line": 369
+        }
+      }
+    },
+    "origin154_build/parent153/learning152.py": {
+      "sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+      "functions": {
+        "torch_runtime": {
+          "sha256": "93950fe8f604446e9bd178b3c96872630516b6bfacdf7610ab5728e75f32c6ef",
+          "start_line": 522,
+          "end_line": 535
+        },
+        "Net": {
+          "sha256": "df29d46aa59ad1414474f0671d31503cadeac71c804075c24c06086e9571f382",
+          "start_line": 537,
+          "end_line": 548
+        },
+        "weights": {
+          "sha256": "3a7a726c3592095abb39e78555a5617ec1e1e555d1812591391f539d58e25246",
+          "start_line": 550,
+          "end_line": 552
+        },
+        "bytes_net": {
+          "sha256": "e92697d3c0fce3379c205433a05c2398035029e2809242b3fdd895fc6d36f650",
+          "start_line": 554,
+          "end_line": 556
+        },
+        "load_net": {
+          "sha256": "0afcfbf3ecfd528284dec6516b399f7bdd77f074e05ce2eab1022c69070acd3c",
+          "start_line": 558,
+          "end_line": 576
+        }
+      }
+    }
+  },
+  "final_root_rebind": {
+    "path": "origin155_build/research155.py",
+    "sha256": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+    "functions": {
+      "gap_tensors": {
+        "sha256": "7db095c36e6f30b2d173004bd73ee69ab2eb0d68e6158828f137f1b0254f7cb4",
+        "start_line": 378,
+        "end_line": 387
+      },
+      "loss_parts": {
+        "sha256": "76be32331817799bf81535a5dac9edb7fb7334a14c45756aa0829db6a9fe5b3f",
+        "start_line": 389,
+        "end_line": 398
+      },
+      "measure": {
+        "sha256": "1ca5c3370a507b206159eb5b1a0f0eddff8e9a442c8c0bdc83778d14e246c064",
+        "start_line": 400,
+        "end_line": 412
+      }
+    },
+    "rebind_scope": "Only unchanged loss_parts, measure, gap_tensors; unrelated root-driver changes are outside this P review"
+  },
+  "final_fit_rebind": {
+    "fit155.py": "50bb60d1e7f29f2c3689ad966c5f1812db1934c86eeb66710d3028977d58a3b5",
+    "test_fit155.py": "60c6d18e88cbe1b5dc27d456cd2485e32619f928b67eba27f878f2cbbd7ba8c5"
+  },
+  "independent_final_scalar_check": {
+    "fit_source_sha256": "50bb60d1e7f29f2c3689ad966c5f1812db1934c86eeb66710d3028977d58a3b5",
+    "nonfinite_loss_encoded_null": true,
+    "strict_json_succeeds": true,
+    "fits": 0,
+    "gradient_calls": 0,
+    "native_searches": 0
+  }
+}

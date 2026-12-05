@@ -1,0 +1,135 @@
+{
+  "schema": "origin155_native_red/v1",
+  "test": "new paid155 arm must producecontroller155 receipt",
+  "status": "expected_red_missing155_arm",
+  "parent_binary_sha256": "9e35dfbe26a979aa7087cfe905283b52755598d2a2be7f97e9433488dd73b0fd",
+  "requests": [
+    {
+      "cmd": "open",
+      "lane": "tictactoe"
+    },
+    {
+      "cmd": "search",
+      "session_id": 1,
+      "state_version": 0,
+      "arm": "cpu_gate155",
+      "iters": 4096,
+      "logical_limit": 8,
+      "cpu_budget_ns": 1000000000000
+    }
+  ],
+  "responses": [
+    {
+      "config": {
+        "initial_options": {},
+        "lane": "tictactoe",
+        "origin": "native_initial"
+      },
+      "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+      "current_player": 1,
+      "encoder_revision": 1,
+      "evaluator_calls": 0,
+      "history": [],
+      "history_debug": [],
+      "history_digest": "f3e5cbd0bd203453",
+      "history_digest_kind": "fnv1a64_noncryptographic_transcript_index",
+      "lane": "tictactoe",
+      "legal": [
+        {
+          "display": "0",
+          "move_id": 0,
+          "policy_idx": 0,
+          "wire": "0"
+        },
+        {
+          "display": "1",
+          "move_id": 1,
+          "policy_idx": 1,
+          "wire": "1"
+        },
+        {
+          "display": "2",
+          "move_id": 2,
+          "policy_idx": 2,
+          "wire": "2"
+        },
+        {
+          "display": "3",
+          "move_id": 3,
+          "policy_idx": 3,
+          "wire": "3"
+        },
+        {
+          "display": "4",
+          "move_id": 4,
+          "policy_idx": 4,
+          "wire": "4"
+        },
+        {
+          "display": "5",
+          "move_id": 5,
+          "policy_idx": 5,
+          "wire": "5"
+        },
+        {
+          "display": "6",
+          "move_id": 6,
+          "policy_idx": 6,
+          "wire": "6"
+        },
+        {
+          "display": "7",
+          "move_id": 7,
+          "policy_idx": 7,
+          "wire": "7"
+        },
+        {
+          "display": "8",
+          "move_id": 8,
+          "policy_idx": 8,
+          "wire": "8"
+        }
+      ],
+      "metadata": {
+        "board_record": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "board_record_kind": "GameState::board_state_record"
+      },
+      "n_actions": 9,
+      "native_hash": "0000000000000000",
+      "ok": true,
+      "operation_process_cpu_ns": 787785,
+      "operation_wall_ns": 2369289,
+      "outcome_black": null,
+      "outcome_current": null,
+      "outcome_first": null,
+      "outcome_provenance": "native_GameState_rules_not_external_adjudication",
+      "player_plus_one": "black_or_X",
+      "schema": "quartz_state152_v1",
+      "session_id": 1,
+      "state_version": 0,
+      "terminal": false,
+      "tt_hash": "0000000000000000"
+    },
+    {
+      "cpu_clock": "CLOCK_PROCESS_CPUTIME_ID",
+      "error": "unknown152 arm cpu_gate155",
+      "ok": false,
+      "operation_process_cpu_ns": 59251,
+      "operation_wall_ns": 246002,
+      "schema": "quartz_state152_v1"
+    }
+  ],
+  "exit_code": 0,
+  "stderr": "",
+  "wall_s": 0.04486119101056829
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "origin155_independent_formula_witness/v1",
+  "kind": "finite_mask_candidate_invariant",
+  "fit_source_sha256": "0d5eff546b763d28a98ab5ca5fef10cef606d5bbe1eb800bfff8629ca1e81a79",
+  "scope": "Tiny NumPy float32 formulas only; no model fit/backward/SGD/search",
+  "baseline_logits": [
+    [
+      -999999936.0,
+      -999998976.0,
+      0.0
+    ]
+  ],
+  "direction": [
+    [
+      -512000.0,
+      -513600.0,
+      1025600.0
+    ]
+  ],
+  "target_stored_float32": [
+    [
+      0.10000000149011612,
+      0.8999999761581421,
+      0.0
+    ]
+  ],
+  "line_guard": {
+    "analytic_accepted": true,
+    "reason": "analytic_segment_accepted",
+    "a": -160.0000023841858,
+    "b": -1600.0,
+    "Ldir": 639999.9856948853,
+    "tau": 0.600625,
+    "tau_unbounded": false,
+    "step_size": 0.000250000009313226
+  },
+  "candidate_logits": [
+    [
+      -1000000064.0,
+      -999999104.0,
+      256.4000244140625
+    ]
+  ],
+  "before": {
+    "ce": 96.0,
+    "hinge_computational": 960.0,
+    "hinge_legal_real": 961.0,
+    "best_mask_max": -999999936.0,
+    "true_best_logit": -999999936.0
+  },
+  "after": {
+    "ce": 96.0,
+    "hinge_computational": 896.0,
+    "hinge_legal_real": 961.0,
+    "best_mask_max": -1000000000.0,
+    "true_best_logit": -1000000064.0
+  },
+  "native_searches": 0,
+  "fits": 0,
+  "gradient_calls": 0
+}
