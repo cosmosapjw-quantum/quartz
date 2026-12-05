@@ -1,0 +1,297 @@
+{
+  "schema": "origin155_analysis_review_closure/v1",
+  "reviewed_at_utc": "2026-12-05T01:15:31.652319+00:00",
+  "disposition": "A1 and A2 implementation gaps closed for the exact local source identities; no scientific-results or full-campaign verification claim",
+  "prior_review": {
+    "markdown_sha256": "91a710edbd4bd57772e0110246e83f07ae9f5515643d0ce61cc151b641d3ab03",
+    "json_sha256": "20856d7866b023baa711dcef5e7e49acd90e21e44b2ab64b147e7f3f1bfb92b9",
+    "original_local_bytes_preserved": true
+  },
+  "source_and_evidence_identities": {
+    "origin155_build/EXECUTION_CONTRACT155.json": {
+      "bytes": 1488,
+      "sha256": "01db18c4378b26c77e9f37412def3c3b1351aff50aceeba97f9b2ec28c63cdfe",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/NUMERICS155.md": {
+      "bytes": 8865,
+      "sha256": "62c99b6342651aad637024d30657e69fb8a3a15ced42d48f26f63518ae0f5fd1",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/analyze155.py": {
+      "bytes": 18262,
+      "sha256": "919046a45b4f9b926050049bc98c53d763de7d08bdcdd805b5599e05a559b5d1",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/credit155.py": {
+      "bytes": 13805,
+      "sha256": "533f3ed4f6d9a07482750d9fbe3f2c589c5ead12a6dae4b985cf1e477bf5906a",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/learning_agent/fit155.py": {
+      "bytes": 31572,
+      "sha256": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/proof_agent/ANALYSIS_REVIEW155.json": {
+      "bytes": 5024,
+      "sha256": "20856d7866b023baa711dcef5e7e49acd90e21e44b2ab64b147e7f3f1bfb92b9",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/proof_agent/ANALYSIS_REVIEW155.md": {
+      "bytes": 12468,
+      "sha256": "91a710edbd4bd57772e0110246e83f07ae9f5515643d0ce61cc151b641d3ab03",
+      "terminal_LF_count": 2
+    },
+    "origin155_build/proof_agent/test_credit_reconcile155.py": {
+      "sha256": "c586b43beec55e2bbbdac94ca7f6b466dcb8d11614a1877a099a9db3860de1fa",
+      "bytes": 28270,
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/fixtures/actual_metadata155.json": {
+      "bytes": 193788,
+      "sha256": "923b3075753c299bb578abc7049144e832ca10a48897939564f3ea491511a11a",
+      "terminal_LF_count": 0
+    },
+    "origin155_build/reconcile_agent/reconcile_fit155.py": {
+      "bytes": 25194,
+      "sha256": "02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/test_reconcile_fit155.py": {
+      "bytes": 16487,
+      "sha256": "0ce085df2765647cd442e97ab9f2ddf5a48da9b7037d83abb154277f77af1693",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/verification/green.log": {
+      "bytes": 2243,
+      "sha256": "5880a14a00b68d22ce4833ec8bc2c09886c45a075d47a89eb4e57966cf93c80d",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/verification/legacy_gap.log": {
+      "bytes": 727,
+      "sha256": "d8e9ec4067d4d3f919f67bcbccbb23631fda18796cf560709ca7f980cd6ee1c3",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/verification/receipt.json": {
+      "bytes": 1309,
+      "sha256": "1c89d07e01874f4dcfe4466c61f97fe07e62629b34da5324c40cbbcde3357ea2",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/research155.py": {
+      "bytes": 39853,
+      "sha256": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/RECONCILE_VERIFICATION155.json": {
+      "bytes": 2327,
+      "sha256": "e72419930bd0071930dba55a79032ec30c8d72462f9f6d5d389e7929df390724",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/verification_v2/green.log": {
+      "bytes": 2243,
+      "sha256": "5880cf6167930686227b94c0da73be42f55471e09d96711d018e1292286e1e66",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/verification_v2/legacy_gap.log": {
+      "bytes": 727,
+      "sha256": "17549979ef4250c9068005ecb8c4ef037373a9a386799b2aadb38bc14a36db3e",
+      "terminal_LF_count": 1
+    },
+    "origin155_build/reconcile_agent/verification_v2/receipt.json": {
+      "bytes": 1114,
+      "sha256": "5a28772324b4768b71549f5157a665698bf943f6b6141c57ea1d57c8804ccd1a",
+      "terminal_LF_count": 1
+    }
+  },
+  "findings": {
+    "A1": {
+      "status": "closed_in_implementation",
+      "evidence_status": [
+        "independent_static_review",
+        "author_focused_tests_receipt_read_and_hash_checked",
+        "caller_input_reconstruction_reviewed"
+      ],
+      "archive_integrity_precondition": "analyze155 calls fit155.verify_archive before reconcile_fit; the reviewer did not reload scientific NPZ payloads",
+      "caller_checks": [
+        "Actual F/M/G targets reconstructed in frozen train-root order with R.L.tensors; D/P select G",
+        "Actual reference proxies reconstructed with R.gap_tensors; exact array and proxy byte identities",
+        "Frozen PLAN source hashes compared with current actual source files",
+        "Expected context from actual lane, seed, arm, plan, teacher, initial/final model bytes, archive/ledger paths and digests"
+      ],
+      "reconciler_checks": [
+        "Completed schema, mode, original-execution provenance, source identities, model identities and frozen optimizer",
+        "Actual target mass diagnostics, with no renormalization and a scalar-only double-reduction allowance",
+        "Primary six-float32-parameter layout and steps 1 through 48",
+        "Stage-derived base/hinge/direction sets including valid early rejection and captured nonfinite direction",
+        "All forward, backward, serialization, roundtrip, acceptance, effective-change and byte-change counters",
+        "Accepted analytic slopes/cap, baseline/candidate masks, serialized actual local losses and nonpolicy/value invariants",
+        "Rejected all-parameter fallback and last-attempt final-model identity"
+      ],
+      "author_test_evidence": {
+        "source_sha256": "02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42",
+        "test_sha256": "0ce085df2765647cd442e97ab9f2ddf5a48da9b7037d83abb154277f77af1693",
+        "tests_passed": 14,
+        "reported_test_runtime_seconds": 0.166,
+        "author_green_exit_code": 0,
+        "reviewer_reran_tests": false,
+        "legacy_primary_only_missing_direction_witness": "A self-consistent synthetic truncated NPZ passes actual fit155.verify_archive; its wrapper archive identity and expected archive context are rebound; old primary-only checks accept and new reconciliation rejects",
+        "actual_metadata_fixture_cases": [
+          {
+            "arm": "F",
+            "extra_head_gradient_calls": 0,
+            "lane": "tictactoe",
+            "manual_corrections_accepted": 0,
+            "seed": 1555101,
+            "status": "completed"
+          },
+          {
+            "arm": "P",
+            "extra_head_gradient_calls": 96,
+            "lane": "tictactoe",
+            "manual_corrections_accepted": 48,
+            "seed": 1555101,
+            "status": "completed"
+          },
+          {
+            "arm": "P",
+            "extra_head_gradient_calls": 96,
+            "lane": "chess",
+            "manual_corrections_accepted": 42,
+            "seed": 1555101,
+            "status": "completed"
+          }
+        ],
+        "metadata_fixture_limitation": "Cached actual input identities test schema/count compatibility; they do not independently establish teacher reconstruction or archive payload integrity",
+        "independent_input_fixture": "Separate explicit NumPy tensors test masks, policy raw bytes, proxy identity and nonunit stored mass",
+        "authoritative_verification_directory": "origin155_build/reconcile_agent/verification_v2",
+        "authoritative_receipt_sha256": "5a28772324b4768b71549f5157a665698bf943f6b6141c57ea1d57c8804ccd1a",
+        "summary_sha256": "e72419930bd0071930dba55a79032ec30c8d72462f9f6d5d389e7929df390724",
+        "reviewer_reviewed_corrected_witness_preconditions": true
+      }
+    },
+    "A2": {
+      "status": "closed_in_implementation_and_bounded_regression",
+      "evidence_status": [
+        "independent_static_review",
+        "reviewer_executed_synthetic_old_new_build_credits"
+      ],
+      "checks": [
+        "Exact RESULTS/analyzer/reconciler byte identities bound in score_source",
+        "Validated raw CPU receipts independently recompute ratios/log ratios, lane/family macros and both windows",
+        "Validated raw fit receipts independently recompute loss/hinge/proxy deltas and aliases",
+        "Actual planned game ID/spec set and raw summaries reconcile to RESULTS",
+        "Exact cost and learning key populations; 17 contexts and 5290 context-qualified components",
+        "Original semantic context/dedup and prospective scores/routes unchanged",
+        "Reused credit must retain exact metrics identity"
+      ],
+      "regression": {
+        "analyzer_source_sha256": "919046a45b4f9b926050049bc98c53d763de7d08bdcdd805b5599e05a559b5d1",
+        "credit_source_unchanged_during_run": true,
+        "errors": 0,
+        "failures": 0,
+        "new_credit_sha256": "533f3ed4f6d9a07482750d9fbe3f2c589c5ead12a6dae4b985cf1e477bf5906a",
+        "observations": [
+          {
+            "case": "unmodified",
+            "components": 5290,
+            "contexts": 17,
+            "new": "accepted",
+            "old": "accepted",
+            "same_scores_and_contexts": true
+          },
+          {
+            "case": "RESULTS_cost_macro_plus_0.125",
+            "new": "rejected",
+            "old": "accepted",
+            "old_score_change": -0.125,
+            "raw_hashes_unchanged": true,
+            "rejection": "((-0.1969280948873623, -0.3219280948873623),)"
+          },
+          {
+            "case": "cost_pair_log2_ratio_plus_0.125",
+            "new": "rejected",
+            "old": "accepted",
+            "raw_hashes_unchanged": true,
+            "rejection": "((-0.1969280948873623, -0.3219280948873623),)"
+          },
+          {
+            "case": "one_learning_seed_replaced_by_duplicate",
+            "new": "rejected",
+            "old": "accepted",
+            "old_components": 5288,
+            "raw_hashes_unchanged": true
+          }
+        ],
+        "old_credit_sha256": "1608152905501d5fc581eadaa2cd4d46d157125601bb9b7670830d2f211a69ed",
+        "reconciler_source_sha256": "02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42",
+        "research_source_sha256": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+        "schema": "origin155_independent_credit_regression/v1",
+        "scope": "local synthetic in-memory receipt arithmetic only; no fits, games, archives, or credit application",
+        "test_source_sha256": "c586b43beec55e2bbbdac94ca7f6b466dcb8d11614a1877a099a9db3860de1fa",
+        "tests_run": 4,
+        "exit_code": 0,
+        "reported_test_runtime_seconds": 1.399
+      },
+      "observed_test_stdout": "test_00_unmodified_full_population_and_semantic_context (__main__.CreditReconciliationRegression.test_00_unmodified_full_population_and_semantic_context) ... ok\ntest_01_results_scalar_tamper_raw_hashes_unchanged (__main__.CreditReconciliationRegression.test_01_results_scalar_tamper_raw_hashes_unchanged) ... ok\ntest_02_pair_logratio_tamper_raw_hashes_unchanged (__main__.CreditReconciliationRegression.test_02_pair_logratio_tamper_raw_hashes_unchanged) ... ok\ntest_03_repeated_learning_pair_does_not_replace_missing_seed (__main__.CreditReconciliationRegression.test_03_repeated_learning_pair_does_not_replace_missing_seed) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 1.399s\n\nOK\n{\"analyzer_source_sha256\": \"919046a45b4f9b926050049bc98c53d763de7d08bdcdd805b5599e05a559b5d1\", \"credit_source_unchanged_during_run\": true, \"errors\": 0, \"failures\": 0, \"new_credit_sha256\": \"533f3ed4f6d9a07482750d9fbe3f2c589c5ead12a6dae4b985cf1e477bf5906a\", \"observations\": [{\"case\": \"unmodified\", \"components\": 5290, \"contexts\": 17, \"new\": \"accepted\", \"old\": \"accepted\", \"same_scores_and_contexts\": true}, {\"case\": \"RESULTS_cost_macro_plus_0.125\", \"new\": \"rejected\", \"old\": \"accepted\", \"old_score_change\": -0.125, \"raw_hashes_unchanged\": true, \"rejection\": \"((-0.1969280948873623, -0.3219280948873623),)\"}, {\"case\": \"cost_pair_log2_ratio_plus_0.125\", \"new\": \"rejected\", \"old\": \"accepted\", \"raw_hashes_unchanged\": true, \"rejection\": \"((-0.1969280948873623, -0.3219280948873623),)\"}, {\"case\": \"one_learning_seed_replaced_by_duplicate\", \"new\": \"rejected\", \"old\": \"accepted\", \"old_components\": 5288, \"raw_hashes_unchanged\": true}], \"old_credit_sha256\": \"1608152905501d5fc581eadaa2cd4d46d157125601bb9b7670830d2f211a69ed\", \"reconciler_source_sha256\": \"02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42\", \"research_source_sha256\": \"7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165\", \"schema\": \"origin155_independent_credit_regression/v1\", \"scope\": \"local synthetic in-memory receipt arithmetic only; no fits, games, archives, or credit application\", \"test_source_sha256\": \"c586b43beec55e2bbbdac94ca7f6b466dcb8d11614a1877a099a9db3860de1fa\", \"tests_run\": 4}\n"
+    }
+  },
+  "scope_limits": [
+    "No scientific fits, native searches, games, performance campaigns, or credit events executed by reviewer",
+    "No science or RUN files edited; only the authorized synthetic test and reviewer artifacts were written",
+    "No remote jobs or remote mutations for closure",
+    "Final uploaded source byte binding belongs to root deployment/readback evidence",
+    "No SGD replay or proof of an adversarial producer's honesty",
+    "P safeguard remains same training batch and current post-base theta_B only",
+    "Actual complete C09 populations, archive payload readback and scientific outcomes require separate reconciliation"
+  ],
+  "unresolved_implementation_blockers": [],
+  "pending_result_verification": [
+    "Actual complete output reconciliation at C09",
+    "Final uploaded source identity evidence"
+  ],
+  "superseded_test_evidence": {
+    "reason": "The v1 missing-direction test shortened stream_steps while retaining stale leading array lengths, so it established only the isolated primary-only gate gap. It did not establish the actual archive-verifier precondition. V2 is authoritative.",
+    "prior_test_sha256": "62e2b492af69b54e11d65e78056ac5a83dcd0df647b8a229ba94a40ac926782e",
+    "prior_receipt_sha256": "1c89d07e01874f4dcfe4466c61f97fe07e62629b34da5324c40cbbcde3357ea2",
+    "previous_author_report": {
+      "path": "origin155_build/reconcile_agent/verification/RECONCILE_VERIFICATION155_v1.json",
+      "sha256": "ce9be3b91aafc15539022a38a8267c4b7cfde9c05c33526e530191971d341393"
+    },
+    "reviewer_draft_preserved": [
+      {
+        "path": "origin155_build/proof_agent/history/ANALYSIS_REVIEW_CLOSURE155_pre_archive_witness.md",
+        "sha256": "e362260da295679c0fdaa1bddae4bcef105150184934126edc4eb847448533cd"
+      },
+      {
+        "path": "origin155_build/proof_agent/history/ANALYSIS_REVIEW_CLOSURE155_pre_archive_witness.json",
+        "sha256": "e0b32e13a869d7e1b5bf6c84076b494aad42928ad4bb56961f9b5c2950f15ca8"
+      }
+    ],
+    "scientific_source_changed": false
+  },
+  "final_test_portability_revision": {
+    "scope": "Test-only source/path discovery, no scientific source or scoring changes",
+    "build_resolution": "HERE=file.parent; use HERE when HERE/credit155.py exists, otherwise HERE.parent",
+    "reconciler_resolution": "Prefer BUILD/reconcile_fit155.py; otherwise BUILD/reconcile_agent/reconcile_fit155.py",
+    "duplicate_helper_copies_created": 0,
+    "same_four_cases_rerun_once": true,
+    "previous_exact_bytes_preserved": [
+      {
+        "path": "origin155_build/proof_agent/history/test_credit_reconcile155_before_flat_layout.py",
+        "sha256": "57fa627fe33c64af88f16767197fe37c1537a50102982770ddf2f525f5d2e890"
+      },
+      {
+        "path": "origin155_build/proof_agent/history/ANALYSIS_REVIEW_CLOSURE155_before_flat_layout.md",
+        "sha256": "49b27be0b4d20500d2b77e7852456ffb5c7f5d77dc80e4a0fb20e534342070fb"
+      },
+      {
+        "path": "origin155_build/proof_agent/history/ANALYSIS_REVIEW_CLOSURE155_before_flat_layout.json",
+        "sha256": "29f7b9e37803d4b1ed360183aca673a8eebc28fdac0b58b60712548906e84194"
+      }
+    ],
+    "source_sha256": "c586b43beec55e2bbbdac94ca7f6b466dcb8d11614a1877a099a9db3860de1fa",
+    "result": "4 of 4 passed in 1.399 seconds; exit 0",
+    "flat_deployment_execution": "Not executed by reviewer; path selection reviewed statically and actual local case rerun"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "green": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_reconcile_fit155"
+    ],
+    "exit_code": 0,
+    "log_sha256": "5880a14a00b68d22ce4833ec8bc2c09886c45a075d47a89eb4e57966cf93c80d",
+    "wall_s": 0.22020467999391258
+  },
+  "legacy_gap": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "test_reconcile_fit155.ReconcileTests.test_missing_direction_rejected_legacy_gap"
+    ],
+    "exit_code": 1,
+    "log_sha256": "d8e9ec4067d4d3f919f67bcbccbb23631fda18796cf560709ca7f980cd6ee1c3",
+    "wall_s": 0.1284855220001191
+  },
+  "metadata_fixture_sha256": "923b3075753c299bb578abc7049144e832ca10a48897939564f3ea491511a11a",
+  "remote_metadata_read_probes": {
+    "scope": "read-only selected fit/ledger/NPZ manifest metadata; no gradient arrays loaded and no remote files written",
+    "successful": 1,
+    "syntax_failure": 1
+  },
+  "remote_training_or_test_jobs": 0,
+  "source_sha256": {
+    "reconcile_fit155.py": "02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42",
+    "test_reconcile_fit155.py": "62e2b492af69b54e11d65e78056ac5a83dcd0df647b8a229ba94a40ac926782e"
+  },
+  "training_runs": 0
+}

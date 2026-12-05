@@ -1,0 +1,513 @@
+{
+  "candidates": [
+    {
+      "actual155_application": "Secondary diagnostic only where exact outcome identity is witnessed; otherwise each outcome remains distinct. Frozen primary scoring and alias exclusions are unchanged.",
+      "computational_form": "Validate witnesses; intersect oriented member intervals; reject empty intersections; aggregate signed coefficients; evaluate endpoint linear forms in O(number of references).",
+      "equation": "T=sum_r alpha_r y_r; y_r=s_r v_k; c_k=sum_{r in k}alpha_r s_r; lower=sum_k (c_k)+ L_k-(-c_k)+ U_k; upper=sum_k (c_k)+ U_k-(-c_k)+ L_k; width=sum_k abs(c_k)(U_k-L_k)",
+      "failure_conditions": [
+        "Contradictory intervals or invalid alias witness invalidate the merge.",
+        "Separate games with identical model bytes need not have identical CPU-stopped trajectories.",
+        "An alias-null algorithm control is not a realized zero game score.",
+        "Bounds are not population confidence intervals and add no independent trial."
+      ],
+      "id": "N155-C09",
+      "lineage": [
+        "N151-20 semantic dedup and retained proof130/132 interval-meet history",
+        "NUMERICS155 fixed completion bounds and alias-null eligibility",
+        "N155-C02 immutable evaluator identity versus mutable provenance"
+      ],
+      "name": "witnessed outcome equivalence for sharp censored contrast bounds",
+      "new_scope": "Signed coefficient quotient of the declared censored contrast, including exact shared-outcome cancellation and information-set sharpness.",
+      "performance_credit": false,
+      "required_witness": "Same semantic raw outcome variable with provenance and perspective, or a proved complete-trajectory outcome relation. Same model bytes or CPU-stopped prefix are insufficient.",
+      "reused": "Censor intervals, alias equality, interval intersection and semantic evidence dedup are old components.",
+      "status": "derived_finite_checked_diagnostic_reserve"
+    },
+    {
+      "actual155_application": "A scenario/necessary-condition diagnostic after completed cost cells and setup receipts; never replacement of frozen macro scoring or a retuned deployment mixture.",
+      "computational_form": "Sum disjoint setup CPU intervals; use full-cell additive differences with a declared unit-count vector or hypothetical fixed mixture; report only a benefit upper bound when setup lacks a finite upper bound.",
+      "current_missing_meter_scope": [
+        "Driver import and specification CPU before acquisition interval",
+        "Some gate-preparation and receipt CPU outside the fit interval",
+        "Phase-wrapper CPU is unrecorded; wall-only wrappers cannot backfill it"
+      ],
+      "equation": "d_j=F_j-G_j; B_N(p)=N p.dot(d)-K_actual; K_actual>=K_observed implies B_N(p)<=N p.dot(d)-K_observed. Known full K gives profitable region {p in simplex: p.dot(d)>K/N}.",
+      "failure_conditions": [
+        "Do not add all pair allin CPU to acquisition coordinator CPU: pair-client work is already in the coordinator interval.",
+        "Positive observed benefit upper bound does not prove full repayment.",
+        "No finite upper bound on omitted setup implies no guaranteed finite upper break-even horizon.",
+        "Measured future timing gains and workload distribution are forecasts unless separately bounded.",
+        "Warmup/process protocol must match the deployment unit; do not silently extrapolate query amortization."
+      ],
+      "id": "N155-C10",
+      "lineage": [
+        "N154-C04 startup batching with waiting price",
+        "N154-C08 finite environment mixture",
+        "N155-R03 observation perturbation",
+        "N155-R04 cold-memory investment",
+        "N155-C01 final-operation target versus complete costs"
+      ],
+      "name": "one-sided setup payback over heterogeneous complete deployment units",
+      "new_scope": "Acquisition/training setup as a measured lower bound, CPU-unit workload payback, and nonimplication from the frozen geometric log-score.",
+      "observed_setup_formula": "ACQUISITIONS155.coordinator_cpu_ns + sum(pair arms native_process.cpu_ns) + selected G/C fit train_cpu_ns; shared acquisition counted once.",
+      "performance_credit": false,
+      "reused": "One-time amortization, halfspace geometry, mixture minima and physical-work accounting are classical or historical.",
+      "status": "derived_finite_checked_diagnostic_reserve"
+    }
+  ],
+  "date_utc": "2026-12-05T00:49:09.580420+00:00",
+  "finite_checks": {
+    "all_passed": true,
+    "conditional_positive_delta_horizon_checks": 324,
+    "domain": {
+      "alias_classes": "2;3 outcome references;8 class maps; signed orientations; alpha in {-1/2,0,1/2}; intervals {-1..1,0,1}",
+      "setup": "Kobs in {0,1,3}; missing in {0,1,4}; delta in {-2,-1,0,1/2,1,2}; N=1..12",
+      "workload": "2 types; p=0,1/20,...,1;4 signed gain vectors;K in{0,1,3};N in{1,2,4,8}"
+    },
+    "exact_alias_box_cases": 15552,
+    "exact_setup_cases": 648,
+    "exact_workload_halfspace_cases": 1008,
+    "finite_mixture_hull_endpoint_cases": 48,
+    "geometric_positive_additive_negative_examples": [
+      {
+        "F": [
+          "1",
+          "100"
+        ],
+        "G": [
+          "1/2",
+          "110"
+        ],
+        "additive_saving": "-19/4",
+        "equal_weight_ratio_product": "11/20",
+        "macro_negative_log2_ratio": 0.4312482381250325
+      },
+      {
+        "F": [
+          "1",
+          "1"
+        ],
+        "G": [
+          "1/10",
+          "5"
+        ],
+        "additive_saving": "-31/20",
+        "equal_weight_ratio_product": "1/2",
+        "macro_negative_log2_ratio": 0.5
+      }
+    ],
+    "numerical_checks_are_not_empirical_155_data": true,
+    "positive_upper_bound_counterexamples_to_guaranteed_repayment": 285,
+    "shared_censored_baseline_bound": [
+      "1",
+      "1"
+    ],
+    "signed_interval_intersection_and_contradiction_checked": true,
+    "uncoupled_baseline_bound": [
+      "-1",
+      "3"
+    ]
+  },
+  "frozen_primary_scoring_changed": false,
+  "historical_search": {
+    "context_count": 1051,
+    "current155_coverage": "R01-R10, C01-C06 stage prose, C07/C08 MUTATION_EXTENSIONS155, NUMERICS155 and current THEORY155",
+    "exact_remote1051_wrapper_bytes_rescanned_in_this_local_subtask": false,
+    "final153_candidate_descriptions": 20,
+    "final153_description_source_limitation": "Final153 identities/names are checked through retained MUTATION_EXECUTION153 descriptions, not a new byte reread of the complete MATHHARNESS153 candidate objects. Old pool and final154 objects are read directly from the stated local retained sources.",
+    "final154_candidate_records": 20,
+    "interpretation": "Bounded name/content search plus explicit nearest-mechanism adjudication; absence of narrow regex hits is not global novelty proof.",
+    "queries": {
+      "C09_inherited_alias_interval_meet": {
+        "document_examples": [],
+        "historical_examples": [
+          {
+            "candidate_id": "N151-17",
+            "canonical_context_id": "CANDIDATES151::N151-17",
+            "context_id": "resurrection153:16",
+            "pointer": "/candidates/16",
+            "snippet": "pdates / 43 blocks; no credit to historical fixtures, duplicate model aliases, censored/diagnostic playing strength, or flat reference risk. Stagewise mass snapshots, no invented evidence update ",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-20",
+            "canonical_context_id": "CANDIDATES151::N151-20",
+            "context_id": "resurrection153:19",
+            "pointer": "/candidates/19",
+            "snippet": " map, linear regret, native modes D/S/G/T/F; proof130.rs exact memory aliases and partial interval meet, actual bounded native proof calls; server opt-in only. Observed native red failure on missing orbit; im",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-17",
+            "canonical_context_id": "MATHHARNESS151::N151-17",
+            "context_id": "resurrection153:56",
+            "pointer": "/candidates/56",
+            "snippet": "pdates / 43 blocks; no credit to historical fixtures, duplicate model aliases, censored/diagnostic playing strength, or flat reference risk. Stagewise mass snapshots, no invented evidence update ",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-20",
+            "canonical_context_id": "MATHHARNESS151::N151-20",
+            "context_id": "resurrection153:59",
+            "pointer": "/candidates/59",
+            "snippet": " map, linear regret, native modes D/S/G/T/F; proof130.rs exact memory aliases and partial interval meet, actual bounded native proof calls; server opt-in only. Observed native red failure on missing orbit; im",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N152-R04",
+            "canonical_context_id": "MUTATIONS152::N152-R04",
+            "context_id": "resurrection153:994",
+            "pointer": "/candidates/994",
+            "snippet": " map, linear regret, native modes D/S/G/T/F; proof130.rs exact memory aliases and partial interval meet, actual bounded native proof calls; server opt-in only. Observed native red failure on missing orbit; im",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N152-C01",
+            "canonical_context_id": "MUTATIONS152::N152-C01",
+            "context_id": "resurrection153:1001",
+            "pointer": "/candidates/1001",
+            "snippet": "eight\": 0.05006848686578824, \"reused\": [\"127 typed strict keys\", \"130 interval meet\", \"132 rule-symmetry transport\", \"151 typed action mapping\"], \"stage\": \"C01\", \"title\": \"Typed merge/fork rest",
+            "source": "RESURRECTION153.json"
+          }
+        ],
+        "matching_context_ids_sha256": "ffacdcfa4308227d41b8a40fc29f5073659aa179ef85ee1e9b38e0418979d4e1",
+        "matching_historical_contexts": 6,
+        "matching_prior_or_current_documents": 0,
+        "regex": "alias.{0,50}(interval|censor)|interval.{0,30}meet"
+      },
+      "C09_inherited_censoring_and_identification": {
+        "document_examples": [
+          {
+            "path": "origin155_build/C01.md",
+            "sha256": "bb58f72fa5b6df2340ccc3b14b631e1cc94af16f3fca06de1a88db2e7f344abe",
+            "snippet": "ternal routes; strict post-cast local P acceptance; complete failures/censoring;20 stage publications and final backup-only relocation. No requirement that a hypothesis win is substitute"
+          },
+          {
+            "path": "origin155_build/NUMERICS155.md",
+            "sha256": "62c99b6342651aad637024d30657e69fb8a3a15ced42d48f26f63518ae0f5fd1",
+            "snippet": "Nominal16, Go ply cap128 and other120, wall180s. Nonterminal caps are censored, not draws. Byte-identical paired students are alias null controls without strength credit. Terminal scores"
+          },
+          {
+            "path": "origin154_build/C09.md",
+            "sha256": "cd8f2ab9397223bb24900d6bcc45a0fcd58355ebf8c67bc82b041821f1867291",
+            "snippet": ",30,481 known evaluator calls,830 paid gate calls and0W/0D/60L/16 ply-censored outcomes. All12 empirical increments and3,588 exact-context components replayed under the frozen rules.\n\nTh"
+          },
+          {
+            "path": "origin154_build/C10.md",
+            "sha256": "685af9f1524a68c29b83102d017f18349afaff6eeb89fbac72b5c38940bb0c4f",
+            "snippet": "ORT154.md preserves positive and negative cost/learning outcomes, all censored games, the alias-free reference scope, distinct gradient reconstruction provenance, and the observed red re"
+          }
+        ],
+        "historical_examples": [
+          {
+            "candidate_id": "N151-07",
+            "canonical_context_id": "CANDIDATES151::N151-07",
+            "context_id": "resurrection153:6",
+            "pointer": "/candidates/6",
+            "snippet": "eadout); Xu et al SATzilla doi:10.1613/jair.2490 empirical hardness & censored runtimes (Exa); Bayes DistNet AAAI2021 https://ojs.aaai.org/index.php/AAAI/article/view/17473 (Parallel exc",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-17",
+            "canonical_context_id": "CANDIDATES151::N151-17",
+            "context_id": "resurrection153:16",
+            "pointer": "/candidates/16",
+            "snippet": "a {games}, complete pairs {out['arena_complete_pairs']} all score .5. Censored outcomes not scored, no arena strength credit. No universal NN benefit or A1 P2 result. MathHarness v8 {a['",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-07",
+            "canonical_context_id": "MATHHARNESS151::N151-07",
+            "context_id": "resurrection153:46",
+            "pointer": "/candidates/46",
+            "snippet": "eadout); Xu et al SATzilla doi:10.1613/jair.2490 empirical hardness & censored runtimes (Exa); Bayes DistNet AAAI2021 https://ojs.aaai.org/index.php/AAAI/article/view/17473 (Parallel exc",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-17",
+            "canonical_context_id": "MATHHARNESS151::N151-17",
+            "context_id": "resurrection153:56",
+            "pointer": "/candidates/56",
+            "snippet": "a {games}, complete pairs {out['arena_complete_pairs']} all score .5. Censored outcomes not scored, no arena strength credit. No universal NN benefit or A1 P2 result. MathHarness v8 {a['",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "BROAD4",
+            "canonical_context_id": "multigame100_proposal/lanes/chess::BROAD4",
+            "context_id": "resurrection153:213",
+            "pointer": "/candidates/213",
+            "snippet": "ior best probability, model refit or default promotion\", \"signals\": {\"censor_included\": true, \"families\": 4, \"mean\": 0.2575000000000003, \"mean_interval\": [0.2575000000000003, 0.757500000",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "D100",
+            "canonical_context_id": "multigame100_proposal/lanes/chess::D100",
+            "context_id": "resurrection153:214",
+            "pointer": "/candidates/214",
+            "snippet": "ior best probability, model refit or default promotion\", \"signals\": {\"censor_included\": true, \"families\": 4, \"mean\": 1.3600000000000005, \"mean_interval\": [1.3600000000000005, 1.860000000",
+            "source": "RESURRECTION153.json"
+          }
+        ],
+        "matching_context_ids_sha256": "645cf7fb807db175a171c61c0f88199e5a0c6cb69bf5821eabfe59a364a58e92",
+        "matching_historical_contexts": 113,
+        "matching_prior_or_current_documents": 4,
+        "regex": "\\bcensor|\\bpartial.{0,25}identif|identification.{0,25}interval"
+      },
+      "C09_specific_signed_equivalence_contrast": {
+        "document_examples": [],
+        "historical_examples": [],
+        "matching_context_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matching_historical_contexts": 0,
+        "matching_prior_or_current_documents": 0,
+        "regex": "(signed|weighted).{0,50}(alias|equivalence).{0,50}(contrast|interval)|quotient.{0,50}(contrast|identification)|shared.{0,15}censored.{0,15}baseline"
+      },
+      "C10_existing_macro_log_score": {
+        "document_examples": [
+          {
+            "path": "origin155_build/NUMERICS155.md",
+            "sha256": "62c99b6342651aad637024d30657e69fb8a3a15ced42d48f26f63518ae0f5fd1",
+            "snippet": "Stage artifacts receive no performance credit. Cost score is negative macro log2 CPU ratio; learning score is macro heldout base improvement; strength score is lower bound if wholly positiv"
+          }
+        ],
+        "historical_examples": [],
+        "matching_context_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matching_historical_contexts": 0,
+        "matching_prior_or_current_documents": 1,
+        "regex": "\\bmacro.{0,25}\\blog|\\blog(?:2)?[ _-]{0,3}(?:cpu[ _-]{0,3})?ratio|geometric.mean"
+      },
+      "C10_inherited_amortization_and_setup": {
+        "document_examples": [
+          {
+            "path": "origin155_build/C01.md",
+            "sha256": "bb58f72fa5b6df2340ccc3b14b631e1cc94af16f3fca06de1a88db2e7f344abe",
+            "snippet": "te predicts the final paid native operation CPU difference, while all startup, acquisition, JSON/client and teardown cost remains separately charged in complete experiment cost. The split"
+          },
+          {
+            "path": "origin155_build/NUMERICS155.md",
+            "sha256": "62c99b6342651aad637024d30657e69fb8a3a15ced42d48f26f63518ae0f5fd1",
+            "snippet": "-outcome function at identical hardware state. It omits serialization/startup from the target; the independent full-process cost campaign tests whether any learned effect survives those c"
+          },
+          {
+            "path": "origin154_build/audit_agent/THEORY153.md",
+            "sha256": "ca2ad83dde6e17731643d4241c23f629a11684de3e945456ead97fc35160267b",
+            "snippet": "l on first touch, structural join versus empirical evidence, lifetime break-even, root regret certificates, need times gain, teacher contamination, two timescales, and entropy-priced metacon"
+          },
+          {
+            "path": "origin154_build/audit_agent/THEORY_REVIEW153.md",
+            "sha256": "5065977f6ab3d236335e73017d31a8da8de30afd84a67d90b102a442535d35ed",
+            "snippet": "to factual payload. **Unimplemented reserve.** |\n| R07 / N153-R07 | **Amortized journal compaction using a maintenance potential** | C03/C06 byte/cost accounting adds a rebuild threshold "
+          },
+          {
+            "path": "origin154_build/C04.md",
+            "sha256": "8ca16d2540040e4ee7a92604efbd0947bc78f1e554c5b40400adcee40ebecc42",
+            "snippet": "# C04 — execution DAG and priced batching reserve\n\n## N154-C04: startup amortization with an explicit waiting price\n\nFor a persistent batch of n queries, let a>0 be shared startup C"
+          },
+          {
+            "path": "origin154_build/THEORY154_AGENT.md",
+            "sha256": "c385a81a5c06e17f86fe345c01b44efe086439fab4b3e7d0ff46e36511285dd0",
+            "snippet": "tween request scope and full experiment cost is algebraic. If process startup, JSON preparation, client feature extraction/inference, response serialization, exit work, or source-memory w"
+          }
+        ],
+        "historical_examples": [
+          {
+            "candidate_id": "N151-08",
+            "canonical_context_id": "CANDIDATES151::N151-08",
+            "context_id": "resurrection153:7",
+            "pointer": "/candidates/7",
+            "snippet": "3/theory137.py:62: (\\\"R05\\\",\\\"Derive witness sufficiency and lifetime break-even\\\",\\\"For root intervals B_i, if L_i>=max_{j!=i}U_j then i maximizes every compatible WDL vector, robust chosen",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-09",
+            "canonical_context_id": "CANDIDATES151::N151-09",
+            "context_id": "resurrection153:8",
+            "pointer": "/candidates/8",
+            "snippet": "is not truth without independence and rule authority. External engine startup and scoring calls count.\", \"priority\": \"reserve\"}, \"whole_candidate\": {\"all_original_failure_text_preserved\":",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-12",
+            "canonical_context_id": "CANDIDATES151::N151-12",
+            "context_id": "resurrection153:11",
+            "pointer": "/candidates/11",
+            "snippet": "story transforms, including action transport, followed by one-network amortization.\", \"novelty_regex\": \"equivariant.*residual|residual.*equivariant|orbit.*distill|symmetr.*evaluator.*dist",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-19",
+            "canonical_context_id": "CANDIDATES151::N151-19",
+            "context_id": "resurrection153:18",
+            "pointer": "/candidates/18",
+            "snippet": "al repeats have zero new information. Integer/minimum allocations and setup costs alter the simple solution.\", \"priority\": \"reserve\"}, \"whole_candidate\": {\"all_original_failure_text_preserve",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-08",
+            "canonical_context_id": "MATHHARNESS151::N151-08",
+            "context_id": "resurrection153:47",
+            "pointer": "/candidates/47",
+            "snippet": "3/theory137.py:62: (\\\"R05\\\",\\\"Derive witness sufficiency and lifetime break-even\\\",\\\"For root intervals B_i, if L_i>=max_{j!=i}U_j then i maximizes every compatible WDL vector, robust chosen",
+            "source": "RESURRECTION153.json"
+          },
+          {
+            "candidate_id": "N151-09",
+            "canonical_context_id": "MATHHARNESS151::N151-09",
+            "context_id": "resurrection153:48",
+            "pointer": "/candidates/48",
+            "snippet": "is not truth without independence and rule authority. External engine startup and scoring calls count.\", \"priority\": \"reserve\"}, \"whole_candidate\": {\"all_original_failure_text_preserved\":",
+            "source": "RESURRECTION153.json"
+          }
+        ],
+        "matching_context_ids_sha256": "9ef1b0048790cbb0df0d64d7a973ed3997674e061ebe7085089c3e6c4b6524ea",
+        "matching_historical_contexts": 14,
+        "matching_prior_or_current_documents": 6,
+        "regex": "amortiz|break[- _]?even|startup|setup.{0,30}(cost|training)"
+      },
+      "C10_specific_additive_geometric_payback": {
+        "document_examples": [],
+        "historical_examples": [],
+        "matching_context_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matching_historical_contexts": 0,
+        "matching_prior_or_current_documents": 0,
+        "regex": "(geometric|geomean).{0,60}(amorti|payback|additive)|workload.{0,30}simplex|setup.{0,40}lower.bound"
+      }
+    },
+    "retained_payloads": 791,
+    "retained_registry_contexts": 1011
+  },
+  "local_process_cpu_ns": 1322244047,
+  "new_performance_credit": false,
+  "no_scientific_jobs_or_remote_mutations": true,
+  "schema": "origin155_C09_C10_diagnostic_candidate_proposals/v1",
+  "source_files": {
+    "RESURRECTION153.json": {
+      "bytes": 7182786,
+      "sha256": "693a91eb8609d0525a7dccfabcd955accca72915a7ff9de98a6bb6bb2c36d202"
+    },
+    "origin154_build/C04.md": {
+      "bytes": 2046,
+      "sha256": "8ca16d2540040e4ee7a92604efbd0947bc78f1e554c5b40400adcee40ebecc42"
+    },
+    "origin154_build/C09.md": {
+      "bytes": 4984,
+      "sha256": "cd8f2ab9397223bb24900d6bcc45a0fcd58355ebf8c67bc82b041821f1867291"
+    },
+    "origin154_build/C10.md": {
+      "bytes": 4475,
+      "sha256": "685af9f1524a68c29b83102d017f18349afaff6eeb89fbac72b5c38940bb0c4f"
+    },
+    "origin154_build/THEORY154_AGENT.md": {
+      "bytes": 29077,
+      "sha256": "c385a81a5c06e17f86fe345c01b44efe086439fab4b3e7d0ff46e36511285dd0"
+    },
+    "origin154_build/audit_agent/C10.md": {
+      "bytes": 2524,
+      "sha256": "8af7c5c3e6bb09b20dafcc4bf49e33c82a23b626a4937d61d827dc05deba3cba"
+    },
+    "origin154_build/audit_agent/MUTATION_EXECUTION153.json": {
+      "bytes": 6801,
+      "sha256": "b8c766ca321f30f58dc01db5061ed62030a651f06159c72429afa00532566c58"
+    },
+    "origin154_build/audit_agent/THEORY153.md": {
+      "bytes": 25130,
+      "sha256": "ca2ad83dde6e17731643d4241c23f629a11684de3e945456ead97fc35160267b"
+    },
+    "origin154_build/audit_agent/THEORY_REVIEW153.md": {
+      "bytes": 24241,
+      "sha256": "5065977f6ab3d236335e73017d31a8da8de30afd84a67d90b102a442535d35ed"
+    },
+    "origin154_build/mutation_close_agent/MUTATION_CLOSE154.md": {
+      "bytes": 13908,
+      "sha256": "790a0a34be36792e88735a79473740a823b8993c9d5e70f8948f7e22ade2c9c9"
+    },
+    "origin155_build/C01.md": {
+      "bytes": 1731,
+      "sha256": "bb58f72fa5b6df2340ccc3b14b631e1cc94af16f3fca06de1a88db2e7f344abe"
+    },
+    "origin155_build/C02.md": {
+      "bytes": 1916,
+      "sha256": "6aa4b07003712543561060a931f747c9328c505be3860a3b6a617800ac52d401"
+    },
+    "origin155_build/C03.md": {
+      "bytes": 1169,
+      "sha256": "9a3f66e1ec9df6fa21bc0868ee4ad0acd7d9a675e58083b577f08034231ec151"
+    },
+    "origin155_build/C04.md": {
+      "bytes": 2170,
+      "sha256": "7733075af873879bb8b8c61160b8d45111806793c110bf0aa40688d39655c9c4"
+    },
+    "origin155_build/C05.md": {
+      "bytes": 2501,
+      "sha256": "b8bc2640a684f55eafbc2927b0b164b62a14e2e4622fd1d95ccdb78c99ed0bb1"
+    },
+    "origin155_build/C06.md": {
+      "bytes": 2110,
+      "sha256": "842a998103250ce7d70b2d853e9282ac0a5354625a1cc9fd577562d5ea8af51e"
+    },
+    "origin155_build/NUMERICS155.md": {
+      "bytes": 8865,
+      "sha256": "62c99b6342651aad637024d30657e69fb8a3a15ced42d48f26f63518ae0f5fd1"
+    },
+    "origin155_build/R01.md": {
+      "bytes": 3941,
+      "sha256": "843b37e421122dfd10c2cec0ab7fa9077a2d65dedd130c9f1edf2b1806f3d908"
+    },
+    "origin155_build/R02.md": {
+      "bytes": 3547,
+      "sha256": "3085807c5a4ca0e1dfc112a2345f6bb50f1b3df8eb9579fd9e8751209cdef6e2"
+    },
+    "origin155_build/R03.md": {
+      "bytes": 2895,
+      "sha256": "3056515cce94de039e0854718cab77a41ecedb6d6090614ad55fd9bee144635d"
+    },
+    "origin155_build/R04.md": {
+      "bytes": 2148,
+      "sha256": "3f5863312d237eda9bb78dad6718d88eb797c5ebda65d4f1c50875d4a6430c05"
+    },
+    "origin155_build/R05.md": {
+      "bytes": 2134,
+      "sha256": "2aaec8aadb7e4860cfff7792fcddb3a074a6904cc7a7d7ea56ae0105349066cd"
+    },
+    "origin155_build/R06.md": {
+      "bytes": 2824,
+      "sha256": "0f8d83e531329f2d148b7c2e768ee6ebc1865fc931efe06aaa121e5f164d61b3"
+    },
+    "origin155_build/R07.md": {
+      "bytes": 2572,
+      "sha256": "784e02599e16c05aa16914bf41e275389f4600b793fde5e925cbbda876126cbd"
+    },
+    "origin155_build/R08.md": {
+      "bytes": 2281,
+      "sha256": "53a3bc938588b39d6789bbe768123decd9009922ad504ab93ee88c174d236df5"
+    },
+    "origin155_build/R09.md": {
+      "bytes": 2317,
+      "sha256": "1639b224c4acc02854c34b7dd6a964080cea3a3ad6dac72fe06d4494f163c6ad"
+    },
+    "origin155_build/R10.md": {
+      "bytes": 2004,
+      "sha256": "e0953cec9731a42d524ff9715148e96db0ca27fe7f54d72d189ac8b53c0c1d28"
+    },
+    "origin155_build/audit_agent/SURVEY155_RAW.json": {
+      "bytes": 1492775,
+      "sha256": "3132fdad5eb97732efe2587ff74b8c0c88a04c3390bf85b8008238f26ef1b4b0"
+    },
+    "origin155_build/mutation_agent/MUTATION_EXTENSIONS155.md": {
+      "bytes": 6692,
+      "sha256": "70c1e8fba4bb54c3c19813a522b3f84792cc14ac3f6d9ad274a0d33ff6946be6"
+    },
+    "origin155_build/mutation_agent/PREPARE_CHECK155.json": {
+      "bytes": 2429,
+      "sha256": "08b6045ff8bbed5145dfc13cd76bf3fd5d210c4939e70043d9de22825c9f1152"
+    },
+    "origin155_build/theory_agent/THEORY155_AGENT.md": {
+      "bytes": 20482,
+      "sha256": "05bc83651927b57d374fd8592074ca07ab6ebccb0f35f7f7cf68a0b13748df8c"
+    }
+  },
+  "status": "derived_finite_checked_diagnostic_reserve",
+  "theory_note": {
+    "path": "origin155_build/mutation_agent/C09_C10_CANDIDATES155.md",
+    "sha256": "8bcb94e084c3b44e4fae13b2d264c0d71c084a9a6af55ac87f3cbecbd7ecc4c0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "green": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_reconcile_fit155"
+    ],
+    "exit_code": 0,
+    "log_sha256": "5880cf6167930686227b94c0da73be42f55471e09d96711d018e1292286e1e66",
+    "wall_s": 0.2993501659948379
+  },
+  "legacy_gap": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "test_reconcile_fit155.ReconcileTests.test_missing_direction_rejected_legacy_gap"
+    ],
+    "exit_code": 1,
+    "log_sha256": "17549979ef4250c9068005ecb8c4ef037373a9a386799b2aadb38bc14a36db3e",
+    "wall_s": 0.18086598299851175
+  },
+  "remote_jobs": 0,
+  "source_sha256": {
+    "reconcile_fit155.py": "02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42",
+    "test_reconcile_fit155.py": "0ce085df2765647cd442e97ab9f2ddf5a48da9b7037d83abb154277f77af1693"
+  },
+  "training_runs": 0,
+  "witness": "self-consistent synthetic truncated NPZ passes actual fit155.verify_archive before legacy check; no model call"
+}

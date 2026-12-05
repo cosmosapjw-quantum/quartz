@@ -1,0 +1,200 @@
+{
+  "binary_sha256": "68499a1090c4e6c7e4d57f925330363235c0b0527249231a4b44ce64f39b8d51",
+  "blind_gate_sha256": "e94c3f58e2b0b3d25a042ebec8cec4265ea18f533a6c8c2f5d1b5b0e0fe9a393",
+  "calibration_sha256": "10534c225dc2c6267c99861212a2923967e50116cf77606fbbf07167d8b8fcb3",
+  "common_sha256": "56c7eddd8e999c501dceb828653e1fcec2cefd4f01f42fc88917aa177445ab49",
+  "contract_sha256": "01db18c4378b26c77e9f37412def3c3b1351aff50aceeba97f9b2ec28c63cdfe",
+  "cost": {
+    "arms": [
+      "F",
+      "M",
+      "G",
+      "C",
+      "Z"
+    ],
+    "caps": [
+      16,
+      32
+    ],
+    "cells_per_window": 1840,
+    "contexts": [
+      "repeat_root",
+      "forward_descendant",
+      "trained_epoch",
+      "repeat8"
+    ],
+    "resource_modes": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "windows": 2
+  },
+  "driver_sha256": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+  "families": [
+    "tictactoe",
+    "chess",
+    "go",
+    "gomoku",
+    "connect4",
+    "hex"
+  ],
+  "fit_driver_sha256": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+  "frozen_models": {
+    "chess": {
+      "F": "dcef422346ab514ffe84145870cfe81966cb3fb28d43d19a6eaf150cb406870b",
+      "epoch_D": "9c9f6fc0edfeae9a6a1bdafcec66a60a82301e0db7fbc5510c2ee6e30060cecd"
+    },
+    "chess960": {
+      "F": "508188ca77770513819e51dc82ad8a3b6da02919e85130ef6704e17abb02e967",
+      "epoch_D": "8d91168c704312acf99e0cdb5d0fcc74df1a287a8cc79dc3e31e0da66da33f0c"
+    },
+    "go13_cn": {
+      "F": "cc8a955740d78564235c3ed154f00cd1b04bdc79dfb3adae7ac234fac1fce8c8",
+      "epoch_D": "df045d2b3ae3fab5281de88d0e83ca8ed9bbfb05c4e2d23874a8fd98b1c21140"
+    },
+    "go13_jp": {
+      "F": "e28e357921adb8961b67c874d32e2b1c81cfdd376bae8a873592bf0de5d28278",
+      "epoch_D": "d76f935ff0e84385cfc83637e4a127df2340a0490e81138844d142e164598637"
+    },
+    "go13_kr": {
+      "F": "19a0953a03985f4e23e501e2aba3cc885b0f42cbd7b11e458f403ce76725075c",
+      "epoch_D": "eb9fc40117d47a2f74067910cbfcdd384a41c30772931bdb79503c09416e25c9"
+    },
+    "go19_cn": {
+      "F": "a358335220c3c16fadaf05a04b1b337fa48235a9f09fbd99060dfe8d3dd70ad0",
+      "epoch_D": "319c3db41a1cd2cb5d797914e51b6f1a04d6123d44d109f725b1922babf9f363"
+    },
+    "go19_jp": {
+      "F": "f0c4833d5de1af25ae8c706a6a41eda93524479fabb4f108c7701a0a3f67d125",
+      "epoch_D": "0fcf84f30c4459f5608bc6c4155121c54460c071c641783386804cecccd1c5b8"
+    },
+    "go19_kr": {
+      "F": "d74794e91f2085f2b0ac5016396ea919d0630c835213a9cdfa285b541c09cc18",
+      "epoch_D": "2505b0570457fb8d91756b99d95267e22c173d2bc5bb29d0d4f063a7c7e307b9"
+    },
+    "go5_cn": {
+      "F": "719d4cc04e024458bb7404479b1c405e8e31ab066af58bf32af9117717ef2c3d",
+      "epoch_D": "95ab9843a1b017c82b36343263b49c51a8eabf3310f27ebd7dbef59b6fcf105e"
+    },
+    "go9_cn": {
+      "F": "d2d615ab42dbfff0fc256754a509a8922ebd5a743cb3efd34da543a25fd92954",
+      "epoch_D": "ca267dd608490d09253b1c61ea2fe75d58943d531b4ff8d141884fee6fc3b51a"
+    },
+    "go9_jp": {
+      "F": "14c56bf3ba5222fcb2f3a736e5c8b4a95bbd7e2a2749e4fcab7446667fb04698",
+      "epoch_D": "dd0dc5b0e4411b1a2f250226dcf38212e461f148477149ee66f0030c360fe93c"
+    },
+    "go9_kr": {
+      "F": "a08e4712f7dc215c9b23a8af9cf0d4b1ecf6e8375db311a231ce0235dac42fbc",
+      "epoch_D": "f9b07a4f0dd8f72caa92d8f83e7fc9026a1e64250ca515a6b67528255490ebc7"
+    },
+    "gomoku15_caro": {
+      "F": "76dee0910de74e6bd60a72acf534e2671c149ad84313f5a3f86413fafba16e24",
+      "epoch_D": "f967d657b24209c3d0597cf597bd0d81c31eb472f94f1b2d0707617234bd057b"
+    },
+    "gomoku15_free": {
+      "F": "544e06840f331482a8a69d891f04f96a775791d0d08dce22c1a377353e5e4ed7",
+      "epoch_D": "6f056280e1d56132496f23ac1e5d8c16933f85ff0853eb59d63f6021031b96bf"
+    },
+    "gomoku15_omok": {
+      "F": "c4a9dfad26f4581181cf350764f5cace2f9234baeba065c03d903e0f61e5e5fe",
+      "epoch_D": "c0daf74963c03250dc749b9e209cd0023b5cfb3a32c7ef08ce18f1f6db9b6380"
+    },
+    "gomoku15_renju": {
+      "F": "3d33e281212f02ef1d1d3fc634689c0be5375069d88b9d429800fff9f3745ddf",
+      "epoch_D": "10b7b3393408aa92dd8ca17ce3498ef1e5badf8be40d682aae1d83aba8a6754f"
+    },
+    "gomoku15_std": {
+      "F": "835054704db661f7cae7a322b76f3484ae9711116fc9b008f4850a95ecbaef23",
+      "epoch_D": "6d66bb9615236db2fef0bd70b9c86bc0f3fe2fe6891ab09d0ee7740e3a909a2d"
+    },
+    "gomoku7": {
+      "F": "94de6d0fff44d572f1342b06e33521f0405562419c3a6d805f5b15fb5de66814",
+      "epoch_D": "e9807047e0ae092900baddfa1bf511295b67d89ee93b298b5bd9b66b955cfbb8"
+    },
+    "gomoku9": {
+      "F": "08b408845516315030e867be6d15f21e98ce7ded7c9f2fab2f044d79cf72a284",
+      "epoch_D": "ed2ded16516fd955f61e4e7762d82773bb368bf0bd5fe87e94184ece110e1b6c"
+    },
+    "gravity_connect4": {
+      "F": "e9c60d816c34c17a2c3b7f89aa59cd7c571b70bdca6f1df77ed36fe3b0755017",
+      "epoch_D": "5b22036cd1b556df924385146daa5858eb7c18d07cc5689dbacf8b3040613ed9"
+    },
+    "hex5": {
+      "F": "40baaa0cac66dcb205f63a63decd4349a4b5e4ac401c0d5c4632192b4ee5a032",
+      "epoch_D": "684b6da8b6371f0df7b3df029295cf305308988ec2f021af25ac12f18a166f0f"
+    },
+    "rapfi15": {
+      "F": "6614ac57d55995db6f0665fe0ae660b17e3ced3670f68ae89980b9309ffb7a1f",
+      "epoch_D": "022a84cf70d50f698db84406b37503864b78a428d396cdcbf05eac4666b70732"
+    },
+    "tictactoe": {
+      "F": "a82e141e3053c313b4edc50c5c27a28405c0c58a483a78e0e1e164fdc7d87be1",
+      "epoch_D": "77fabdea058ec624f77a0f26b373e1a694a70e5ccb973ed416bf34457b36d77d"
+    }
+  },
+  "frozen_models_manifest_sha256": "390ac1176f94a685272f84a03648414b6ccc7e6ad6ac05d99a9c252573237a2c",
+  "games": {
+    "native_total": 506,
+    "nominal_cap": 16,
+    "opening_index": 0,
+    "search": 138,
+    "wall_limit_seconds": 180,
+    "weight": 368
+  },
+  "gate_acquisition_manifest_sha256": "d9f6806aec7503f132ffc4fdacb82726c4070a5ced2218416bc4325cd4ad476b",
+  "gate_driver_sha256": "6498b58ecb02dbb29528689e576803301bd11c4b883cb035678cdbe61c7c184b",
+  "gate_sha256": "091cb258a712515b221f622efe1024a080570f274f637868eb8ef769c6abccb0",
+  "helper_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+  "input_amendment_sha256": "c0e1e700270b2a09068e8ec0b60f2324a995204b7a867dce7d4c8ebc63e759ea",
+  "lanes": [
+    "chess",
+    "chess960",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "go5_cn",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "gomoku15_caro",
+    "gomoku15_free",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_std",
+    "gomoku7",
+    "gomoku9",
+    "gravity_connect4",
+    "hex5",
+    "rapfi15",
+    "tictactoe"
+  ],
+  "panel_sha256": "5a154ed03ae6789f7e17a9263534eecfc9b93e17028ea946cd0a78fc536c2d45",
+  "parent": "25db97642444e38c74facf7eca6fa0ad120a681f",
+  "schema": "origin155_frozen_plan/v1",
+  "scoring_sha256": "62c99b6342651aad637024d30657e69fb8a3a15ced42d48f26f63518ae0f5fd1",
+  "seeds": [
+    1555101,
+    1555103
+  ],
+  "source_commit": "69c7e56c29f86eef49c18152b2af9ea5a3ff68a0",
+  "student_labels": [
+    "F",
+    "M",
+    "G",
+    "D",
+    "P"
+  ],
+  "training": {
+    "fits": 230,
+    "gap_lambda": 0.25,
+    "lr": 0.08,
+    "reference_logical_cap": 128,
+    "reference_roots": 48,
+    "train_roots": 32,
+    "updates": 48
+  }
+}

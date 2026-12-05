@@ -1,0 +1,35 @@
+{
+  "attempts": [
+    {
+      "classification": "local_runtime_dependency",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "origin155_build/test_closing_diagnostics155.py"
+      ],
+      "error": "No module named pytest",
+      "exit_code": 1,
+      "source_sha_before_stdlib_runner_change": "not captured",
+      "tests_executed": 0
+    },
+    {
+      "command": [
+        "python",
+        "origin155_build/test_closing_diagnostics155.py"
+      ],
+      "exit_code": 0,
+      "reported_test_wall_s": 0.001,
+      "runner": "Python standard library unittest",
+      "scientific_trials": 0,
+      "tests_passed": 5
+    }
+  ],
+  "schema": "origin155_closing_verification/v1",
+  "scope": "Finite actual pure-function checks; source functions extracted via AST; no claimed execution of final-data main before RESULTS155 exists",
+  "sources": {
+    "closing_diagnostics155.py": "54862e070d5cae06946a531f3ddd6c3a5b23357894f16dfebd8f0db990a4e4d2",
+    "test_closing_diagnostics155.py": "73576891094de0f6a5d6606b410df984048e6f78f70309ee92a066cf39370605"
+  }
+}

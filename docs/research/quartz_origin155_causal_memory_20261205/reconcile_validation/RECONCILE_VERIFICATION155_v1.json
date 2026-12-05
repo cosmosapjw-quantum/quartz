@@ -1,0 +1,21 @@
+{
+  "actual_metadata_fixture_sha256": "923b3075753c299bb578abc7049144e832ca10a48897939564f3ea491511a11a",
+  "core_or_frozen_source_changes": false,
+  "legacy_regression": "one expected failure: primary-only checking does not reject missing direction step",
+  "remaining_integration": "root analyzer must call after verify_archive with independently reconstructed teacher/reference tensors and actual context file hashes",
+  "remote_mutations": 0,
+  "source_sha256": {
+    "RECONCILE_INTEGRATION155.md": "17961917479ee50847e2f778c5fb9e06833d9baf85a7d417b38f9a57d91b49ae",
+    "reconcile_fit155.py": "02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42",
+    "test_reconcile_fit155.py": "62e2b492af69b54e11d65e78056ac5a83dcd0df647b8a229ba94a40ac926782e"
+  },
+  "status": "local_module_verified_independent_review_closed",
+  "tests": {
+    "command": "python -m unittest -v test_reconcile_fit155",
+    "elapsed_s": 0.113,
+    "passed": 14,
+    "scope": "local metadata and independent NumPy input checks; no training"
+  },
+  "training_or_model_inference_runs": 0,
+  "verification_receipt_sha256": "1c89d07e01874f4dcfe4466c61f97fe07e62629b34da5324c40cbbcde3357ea2"
+}

@@ -1,8 +1,8 @@
 """Verify a portable Origin155 Git/CAS backup in an isolated temporary tree.
 
 This is a scoped code/data restore, not a complete OS or virtual-environment
-image. The copied native executable gets a terminal/no-model query and one
-nonterminal CPU155 and gate-lifecycle probes using a copied, SHA-bound fitted model.
+image. The copied native executable gets 25 bounded mechanical queries using
+the copied, SHA-bound fitted P155 model and gates; these are not campaign games.
 """
 import argparse
 import json
@@ -22,8 +22,16 @@ from pathlib import Path
 import common155
 from common155 import BACKUP, BASE, env, read, write, sha
 
-DOCS_RELATIVE = Path('docs/research/quartz_origin155_cpu_memory_20261205')
-RUN_BASENAME = 'quartz_origin155_cpu_memory_run_20261205'
+DOCS_RELATIVE = Path('docs/research/quartz_origin155_causal_memory_20261205')
+RUN_BASENAME = 'quartz_origin155_causal_memory_run_20261205'
+P_MODEL_RELATIVE = Path('learning155/models/tictactoe/1555101/P.bin')
+GATE_RELATIVE = {
+    'G': Path('gate155/GATE155.json'),
+    'C': Path('gate155/BLIND155.json'),
+    'zero_fixture': Path('gate155/FIXTURE155.json'),
+}
+PARENT_DOCS_RELATIVE = Path('docs/research/quartz_origin154_cpu_memory_20261205')
+PROTOCOL_HELPER_RELATIVE = Path('docs/research/quartz_origin152_adaptive_memory_20261204/external152.py')
 
 
 def isolated_environment():
@@ -31,10 +39,10 @@ def isolated_environment():
     # A caller's object-directory/alternates configuration must not make an
     # apparently fresh Git repository borrow the live repository's objects.
     for key in list(result):
-        if key.startswith('GIT_'):
+        if key.startswith('GIT_') or key in ('PYTHONHOME', 'PYTHONPATH'):
             result.pop(key)
     result.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull,
-                  GIT_TERMINAL_PROMPT='0')
+                  GIT_TERMINAL_PROMPT='0', PYTHONNOUSERSITE='1')
     return result
 
 
@@ -180,16 +188,54 @@ def restore_assets(restored_run, restored_docs, manifest, mirror):
                 environment_scope='Ordinary OS shared libraries and whole Python environments remain explicit external requirements.')
 
 
-def native_restore_probe(binary, restored_repo, restored_run, expected_sha, model_sha):
+def restore_probe_inputs(restored_repo, restored_run, manifest):
+    """Bind copied inputs before probes, without importing a live research driver."""
+    root = restored_repo.resolve(strict=True)
+    data = restored_run.resolve(strict=True)
+    assert data == root.parent / RUN_BASENAME, 'restored RUN does not match copied155 module layout'
+    docs = root / DOCS_RELATIVE
+    assert docs.is_dir() and not docs.is_symlink() and docs.resolve().is_relative_to(root)
+    code_files = {}
+    for relative in (DOCS_RELATIVE / 'external155.py', DOCS_RELATIVE / 'asset_snapshot155.py',
+                     DOCS_RELATIVE / 'common155.py', PARENT_DOCS_RELATIVE / 'asset_snapshot154.py',
+                     PROTOCOL_HELPER_RELATIVE):
+        path = root / relative
+        assert path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root), relative
+        code_files[str(relative)] = sha(path)
+    run_files = {}
+    for relative in (Path('mcts_demo155'), P_MODEL_RELATIVE, *GATE_RELATIVE.values(),
+                     Path('learning155/PANEL155.json'), Path('external_assets/ASSET_BACKUP154.json')):
+        key = str(relative)
+        path = data / relative
+        assert path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(data), key
+        assert sha(path) == manifest['data'][key], ('copied probe input identity mismatch', key)
+        metadata = manifest['data_meta'][key]
+        assert path.stat().st_size == metadata['bytes'], ('copied probe input size mismatch', key)
+        assert stat.S_IMODE(path.stat().st_mode) == metadata['mode'], ('copied probe input mode mismatch', key)
+        run_files[key] = manifest['data'][key]
+    assert os.access(data / 'mcts_demo155', os.X_OK), 'copied binary is not executable'
+    return dict(code_files=code_files, run_files=run_files)
+
+
+def native_restore_probe(binary, restored_repo, restored_run, expected_sha, model_sha, gate_shas):
     """Run copied155 binary/model only; actual bounded queries, no campaign games."""
     assert binary.is_file() and not binary.is_symlink() and sha(binary)==expected_sha
     assert os.access(binary,os.X_OK)
-    model=restored_run/'learning155/models/tictactoe/1555101/P.bin'
+    model=restored_run/P_MODEL_RELATIVE
     assert model.is_file() and not model.is_symlink() and sha(model)==model_sha
     raw=model.read_bytes();assert raw[:8]==b'QZ139MLP'
     fnv=0xcbf29ce484222325
     for byte in raw:fnv=((fnv^byte)*0x100000001b3)&0xffffffffffffffff
     model_fnv=format(fnv,'016x')
+    gate_identities={}
+    assert set(gate_shas)==set(GATE_RELATIVE)
+    for name,relative in GATE_RELATIVE.items():
+        path=restored_run/relative
+        assert path.is_file() and not path.is_symlink() and sha(path)==gate_shas[name]
+        data=path.read_bytes();gate_fnv=0xcbf29ce484222325
+        for byte in data:gate_fnv=((gate_fnv^byte)*0x100000001b3)&0xffffffffffffffff
+        gate_identities[str(path)]=dict(relative_path=str(relative),sha256=gate_shas[name],
+                                      bytes=len(data),fnv1a64=format(gate_fnv,'016x'))
     missing=restored_run/'__absent_terminal_model__.bin';assert not missing.exists()
     process=subprocess.Popen([str(binary),'--state152'],cwd=restored_repo,env=isolated_environment(),bufsize=0,
         stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -223,6 +269,10 @@ def native_restore_probe(binary, restored_repo, restored_run, expected_sha, mode
             assert ctl['memory_admit']is None and ctl['controller_applicable']is False
         elif arm in ('cpu_gate155','cpu_blind155','cpu_gate_bypass155','cpu_gate_memory155'):
             assert ctl['controller_applicable'] and len(ctl['feature_vector_used'])==12
+            identity=gate_identities[payload['gate_path']]
+            assert ctl['gate_artifact_digest']==identity['fnv1a64']
+            assert ctl['gate_artifact_bytes']==identity['bytes']
+            assert ctl['gate_artifact_digest_kind']=='fnv1a64_noncryptographic_bytes_index'
             ga=read(Path(payload['gate_path']));xx=ctl['feature_vector_used']
             expected=sum(w*math.tanh(sum(a*b for a,b in zip(row,xx))+bias)for w,row,bias in zip(ga['w2'],ga['w1'],ga['b1']))+ga['b2']
             assert abs(ctl['learned_score_ms']-expected)<=1e-10+1e-10*abs(expected)
@@ -278,17 +328,72 @@ def native_restore_probe(binary, restored_repo, restored_run, expected_sha, mode
         process.stdin.close();process.wait(timeout=10);stderr=process.stderr.read().decode(errors='replace')
         assert process.returncode==0,stderr
         assert sha(model)==model_sha
+        assert sha(binary)==expected_sha
+        assert all(sha(restored_run/relative)==gate_shas[name]for name,relative in GATE_RELATIVE.items())
+        assert len(searches)==25 and sum(q['iterations']for q in searches)==91
     finally:
         if process.poll()is None:process.kill();process.wait(timeout=10)
         for pipe in (process.stdin,process.stdout,process.stderr):
             if pipe is not None:pipe.close()
     return {'status':'implementation_verified','binary_sha256':expected_sha,'model_sha256':model_sha,
         'model_relative_path':str(model.relative_to(restored_run)),'returncode':process.returncode,
+        'gate_artifacts':list(gate_identities.values()),
         'protocol':'--state152','mechanical_search_requests':len(searches),'nonterminal_search_requests':len(searches)-1,
         'completed_iterations':sum(r['iterations']for r in searches),'physical_evaluator_calls':sum(r['evaluator_calls']for r in searches),
         'terminal_missing_model_and_gate_verified':True,'gate_off_then_recall_verified':True,'copied_trained_G_C_parity_verified':True,'same_seed_ordinal_revival_0_16_verified':True,'tiny_CPU_root_minimum_verified':True,
         'transcript':transcript,'stderr':stderr,'new_games':0,'scientific_campaign_rows_created':0,
         'scope':'Copied155 binary and copied actual155 P student; no live repo/model; ambient OS libraries and compatible host CPU ISA.'}
+
+
+def validate_external_receipt(receipt, restored_repo, restored_run):
+    """Reconcile the copied adapter's identities, routes and actual work counts."""
+    root, data = restored_repo.resolve(strict=True), restored_run.resolve(strict=True)
+    docs = root / DOCS_RELATIVE
+    assert receipt['schema'] == 'origin155_relocated_external_runtime_probe/v1'
+    assert receipt['status'] == 'IMPLEMENTATION_VERIFIED'
+    assert receipt['restored_repo'] == str(root) and receipt['restored_run'] == str(data)
+    assert receipt['runtime_root'] == str(data / 'external_assets/runtime')
+    identities = {
+        'native_rule_binary_sha256': data / 'mcts_demo155',
+        'asset_manifest_sha256': data / 'external_assets/ASSET_BACKUP154.json',
+        'code_sha256': docs / 'asset_snapshot155.py',
+        'helper_sha256': root / PROTOCOL_HELPER_RELATIVE,
+        'inherited_asset_resolver_sha256': root / PARENT_DOCS_RELATIVE / 'asset_snapshot154.py',
+        'panel_sha256': data / 'learning155/PANEL155.json',
+    }
+    for field, path in identities.items():
+        assert receipt[field] == sha(path), ('copied external identity mismatch', field)
+    assets = read(identities['asset_manifest_sha256'])
+    assert set(receipt['runtime_paths']) == set(assets['runtime']), 'runtime map coverage mismatch'
+    for name, entry in assets['runtime'].items():
+        target = data / 'external_assets/runtime' / safe_relative(entry['relative_to_runtime'])
+        assert receipt['runtime_paths'][name] == str(target), ('runtime path mismatch', name)
+        assert target.is_file() and not target.is_symlink() and target.resolve().is_relative_to(data)
+        source = assets['source_to_snapshot'][entry['source_path']]
+        assert sha(target) == source['sha256'] and target.stat().st_size == source['bytes']
+        assert stat.S_IMODE(target.stat().st_mode) == int(source['source_mode'], 8)
+    assert receipt['pyspiel_path'] == receipt['runtime_paths']['pyspiel']
+    assert receipt['pyspiel_sha256'] == sha(Path(receipt['pyspiel_path']))
+    expected = {('Stockfish','chess'), ('GNU Go','go5_cn'), ('Rapfi','gomoku9'),
+                ('Pons','gravity_connect4'), ('OpenSpiel','tictactoe'),
+                ('NN7_X1_policy','gomoku7'), ('Rapfi_NNUE_policy','rapfi15'), ('MoHex','hex5')}
+    rows = receipt['rows']
+    assert len(rows) == receipt['route_count'] == 8
+    assert {(row['engine'], row['lane']) for row in rows} == expected
+    for row in rows:
+        assert row['status'] == 'IMPLEMENTATION_VERIFIED'
+        assert row['new_games'] == row['new_native_searches'] == 0
+        decisions = 2 if row['engine'] == 'MoHex' else 1
+        assert row['engine_decision_attempts'] == row['answered_engine_decisions'] == decisions
+        if row['engine'] == 'MoHex':
+            assert row['exitcodes'] == [0, 0] and row['ordinary_uct_completed'] is True
+        else:
+            assert row['native_exitcode'] == 0
+            if row['engine'] != 'OpenSpiel':
+                assert row['external_exitcode'] == 0
+    assert receipt['actual_engine_decision_attempts'] == sum(row['engine_decision_attempts'] for row in rows) == 9
+    assert receipt['answered_engine_decisions'] == sum(row['answered_engine_decisions'] for row in rows) == 9
+    assert receipt['new_games'] == receipt['new_native_searches'] == 0
 
 
 def external_restore_probe(restored_repo, restored_run, backup, stage):
@@ -303,7 +408,6 @@ def external_restore_probe(restored_repo, restored_run, backup, stage):
                '--root', str(restored_repo), '--run-dir', str(restored_run),
                '--output-dir', str(output), '--ambient-python', str(ambient_python)]
     probe_env = isolated_environment()
-    probe_env.pop('PYTHONPATH', None)
     receipt_path = output / 'RUNTIME_PROBE155.json'
     # Retain diagnostic bytes even on a failed external execution. They do not
     # become scientific game or training samples.
@@ -340,15 +444,7 @@ def external_restore_probe(restored_repo, restored_run, backup, stage):
     assert process is not None and failure is None and not timed_out and process.returncode == 0, (
         'restored external probe failed', str(attempt), failure, stderr[-2000:])
     receipt = read(receipt_path)
-    assert receipt['status'] == 'IMPLEMENTATION_VERIFIED'
-    assert receipt['route_count'] == 8 and receipt['answered_engine_decisions'] == 9
-    assert receipt['actual_engine_decision_attempts'] == 9
-    assert receipt['new_games'] == receipt['new_native_searches'] == 0
-    assert receipt['native_rule_binary_sha256'] == sha(restored_run / 'mcts_demo155')
-    assert receipt['asset_manifest_sha256'] == sha(restored_run / 'external_assets/ASSET_BACKUP154.json')
-    assert receipt['code_sha256'] == sha(docs / 'asset_snapshot155.py')
-    for path in receipt['runtime_paths'].values():
-        assert Path(path).resolve().is_relative_to(restored_run)
+    validate_external_receipt(receipt, restored_repo, restored_run)
     artifacts = {str(p.relative_to(backup)): {'sha256': sha(p), 'bytes': p.stat().st_size}
                  for p in attempt.rglob('*') if p.is_file()}
     assert artifacts and all(not p.is_symlink() for p in attempt.rglob('*'))
@@ -432,13 +528,16 @@ def restore(stage, backup_dir=None, scratch_dir=None):
             copied += 1
             if q.suffix in ('.pt', '.pth', '.bin') and ('model' in rel.lower() or 'checkpoint' in rel.lower()):
                 models += 1
+        probe_inputs = restore_probe_inputs(root, data, m)
         assets = restore_assets(data, restored_docs, m, tmp / 'asset_mirror')
         binary = data / 'mcts_demo155'
         release = read(restored_docs / 'RELEASE155.json')
         assert release['binary_sha256'] == m['data']['mcts_demo155']
         probe = native_restore_probe(binary, root, data, m['data']['mcts_demo155'],
-                                     m['data']['learning155/models/tictactoe/1555101/P.bin'])
+                                     m['data'][str(P_MODEL_RELATIVE)],
+                                     {name: m['data'][str(rel)] for name, rel in GATE_RELATIVE.items()})
         external_probe = external_restore_probe(root, data, backup, stage)
+        assert restore_probe_inputs(root, data, m) == probe_inputs, 'copied probe inputs changed during execution'
         out = dict(status='implementation_verified', stage=stage, head=m['head'], tree=tree,
                    bundle=bundle.name, bundle_sha256=m['bundle_sha'], manifest_sha256=sha(mpath),
                    publication=publication, backup_directory_used=str(backup), required_base=BASE,
@@ -453,7 +552,8 @@ def restore(stage, backup_dir=None, scratch_dir=None):
                    data_paths_restored=copied, data_file_modes_and_sizes_verified=copied,
                    restored_model_named_paths=models, unique_data_bytes=byte_count,
                    restored_run_layout='repo.parent/' + RUN_BASENAME,
-                   run_symlink_provenance=run_symlinks, asset_restore=assets, native_restore_probe=probe,
+                   run_symlink_provenance=run_symlinks, asset_restore=assets, probe_input_identities=probe_inputs,
+                   native_restore_probe=probe,
                    external_restore_probe=external_probe,
                    mathharness_sha256=m['mathharness_sha'], elapsed_s=time.monotonic() - started,
                    tests=['Published manifest identity', 'bundle prerequisites in empty Git repository',

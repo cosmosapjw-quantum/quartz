@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Read-only reconciliation of frozen155 costs, actual fits and native games."""
 import argparse,collections,hashlib,json,math,statistics
+from pathlib import Path
 from common155 import D,RUN,read,write,sha
 import research155 as R
+import reconcile_fit155 as RF
 
 def macro(rows,key):
     lane_groups=collections.defaultdict(list)
@@ -85,7 +87,23 @@ def analyze(windows=2):
             cost[resource][comp]=agg
     import fit155
     fits={};fit_paths={};gradient_checks=[];p_attempts=[]
+    expected_sources={key:{'path':str(Path(path).resolve()),'sha256':plan[plan_key]}
+                      for key,path,plan_key in (
+                          ('fit_module',fit155.__file__,'fit_driver_sha256'),
+                          ('research_api',R.__file__,'driver_sha256'),
+                          ('model_helper',R.L.__file__,'helper_sha256'))}
+    for identity in expected_sources.values():assert sha(identity['path'])==identity['sha256']
     for lane in R.lanes():
+        teacher_path=R.OUT/'teachers'/f'{lane}.json';teacher=read(teacher_path)
+        assert teacher['plan_sha256']==sha(R.PLAN)
+        teacher_rows=teacher['queries'];ordered=R.roots(lane,'train')
+        reference={row['root_id']:row for row in teacher_rows if row['arm']=='reference'}
+        teacher_index={(row['root_id'],row['arm']):row for row in teacher_rows}
+        actions=teacher['teacher_model']['n_actions']
+        gaps=R.gap_tensors([reference[root['id']]['proxy']for root in ordered],actions)
+        expected_inputs={label:RF.input_context(
+            R.L.tensors([teacher_index[root['id'],label]['target']for root in ordered],actions),gaps)
+            for label in ('F','M','G')}
         for sd in R.SEEDS:
             for label in R.LABELS:
                 path=R.model(lane,sd,label).with_suffix('.fit.json');x=read(path)
@@ -99,9 +117,19 @@ def analyze(windows=2):
                 gm=fit155.verify_archive(gp)
                 assert gm['stream_steps']['primary']==list(range(1,49))
                 assert gm['initial_model_sha256']==x['initial_sha256'] and gm['final_model_sha256']==x['final_sha256']
-                gradient_checks.append({'lane':lane,'seed':sd,'arm':label,'archive_sha256':sha(gp),'primary_named_step_tensors':48*6,'raw_array_bytes':x['gradient_archive']['raw_array_bytes']})
                 ap=gp.parent/'acceptance.json';assert sha(ap)==x['acceptance_ledger']['sha256']
-                attempts=read(ap)['attempts'];assert len(attempts)==(48 if label=='P'else 0)
+                ledger=read(ap)
+                context={'lane':lane,'seed':sd,'arm':label,'plan_sha256':sha(R.PLAN),
+                         'teacher_sha256':sha(teacher_path),'initial_sha256':sha(R.model(lane,sd,'init')),
+                         'final_sha256':sha(R.model(lane,sd,label)),'model_path':str(R.model(lane,sd,label)),
+                         'gradient_archive_path':str(gp.resolve()),'gradient_archive_sha256':sha(gp),
+                         'acceptance_ledger_path':str(ap.resolve()),'acceptance_ledger_sha256':sha(ap)}
+                reconciliation=RF.reconcile_fit(x,gm,ledger,label,expected_sources=expected_sources,
+                    expected_inputs=expected_inputs['G'if label in ('D','P')else label],expected_context=context)
+                gradient_checks.append({'lane':lane,'seed':sd,'arm':label,'archive_sha256':sha(gp),
+                    'primary_named_step_tensors':48*6,'raw_array_bytes':x['gradient_archive']['raw_array_bytes'],
+                    'stream_counts':reconciliation['stream_counts'],'context_reconciliation':reconciliation})
+                attempts=ledger['attempts'];assert len(attempts)==(48 if label=='P'else 0)
                 for aa in attempts:
                     if aa['accepted']:
                         assert aa['after']['base']<=aa['before']['base'] and aa['after']['hinge']<=aa['before']['hinge']
@@ -162,7 +190,7 @@ def analyze(windows=2):
         'mean':statistics.mean(x['memory'].get(k,0)for x in q),
         'observations':len(q)}for k in memory_keys}
     diagnostics['memory_aggregation_scope']='Per-query receipt observations. Gauge sums (RSS, capacities, retained bytes/records) are not unique allocation or peak memory; cumulative counters may repeat across queries. Use per-observation maximum/mean with the native field definition; timing diagnostics remain nested and are never added to primary all-in CPU.'
-    result={'analyzer_sha256':sha(__file__),'schema':'origin155_reconciled_results/v1','plan_sha256':sha(R.PLAN),'binary_sha256':sha(R.BINARY),
+    result={'analyzer_sha256':sha(__file__),'reconciler_sha256':sha(RF.__file__),'schema':'origin155_reconciled_results/v1','plan_sha256':sha(R.PLAN),'binary_sha256':sha(R.BINARY),
             'panel_sha256':sha(R.OUT/'PANEL155.json'),'gate_sha256':plan['gate_sha256'],'windows':windows,
             'cost_cells':len(raw),'paired_contrasts':len(pairs),'fixed_logical_equal_contrasts':equal_pairs,
             'cost':cost,'training':{'fits':len(fits),'updates_per_fit':48,'total_optimizer_updates':48*len(fits),'comparisons':learning_summary,'extra_head_gradient_calls':sum(v.get('extra_head_gradient_calls',0)for v in fits.values()),'manual_accepted_corrections':sum(v.get('manual_corrections_accepted',0)for v in fits.values()),'training_cpu_ns_by_arm':{a:sum(v['train_cpu_ns']for (lane,sd,label),v in fits.items()if label==a)for a in R.LABELS}},

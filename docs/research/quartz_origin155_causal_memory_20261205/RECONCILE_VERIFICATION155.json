@@ -1,0 +1,35 @@
+{
+  "actual_metadata_fixture_sha256": "923b3075753c299bb578abc7049144e832ca10a48897939564f3ea491511a11a",
+  "core_or_frozen_source_changes": false,
+  "legacy_regression": "one expected failure: self-consistent synthetic truncated NPZ passes actual fit155.verify_archive, wrapper archive identities are rebound, and the old primary-only check still accepts the missing direction; reconciler rejects it",
+  "preserved_previous_report": {
+    "path": "verification/RECONCILE_VERIFICATION155_v1.json",
+    "reason": "previous missing-direction witness had stale leading array dimensions and established only the isolated primary-only gate gap; v2 establishes the archive-verifier precondition too",
+    "sha256": "ce9be3b91aafc15539022a38a8267c4b7cfde9c05c33526e530191971d341393"
+  },
+  "remaining_integration": "root reports analyzer caller integrated using independently reconstructed teacher/reference tensors after verify_archive; independent caller review and full 230-fit readback are root-owned and not claimed here",
+  "remote_mutations": 0,
+  "review_status": "module review closed at unchanged source 02d99f34; test-only witness correction submitted for final evidence rebind",
+  "source_sha256": {
+    "RECONCILE_INTEGRATION155.md": "17961917479ee50847e2f778c5fb9e06833d9baf85a7d417b38f9a57d91b49ae",
+    "reconcile_fit155.py": "02d99f3443b8f9067a6048af8d8afa5d8fab4a0baee0126275321a163a6d5d42",
+    "test_reconcile_fit155.py": "0ce085df2765647cd442e97ab9f2ddf5a48da9b7037d83abb154277f77af1693"
+  },
+  "status": "local_module_verified_corrected_archive_precondition_witness",
+  "test_only_revision": {
+    "changed": "test fixture now serializes a self-consistent truncated NPZ and uses actual fit155.verify_archive before old/new gate comparison",
+    "model_inference_runs": 0,
+    "reconciler_source_changed": false,
+    "remote_jobs": 0,
+    "training_runs": 0
+  },
+  "tests": {
+    "command": "python -m unittest -v test_reconcile_fit155",
+    "elapsed_s": 0.166,
+    "passed": 14,
+    "scope": "local metadata, actual archive-verifier precondition witness, and independent NumPy input checks; no training or inference"
+  },
+  "training_or_model_inference_runs": 0,
+  "verification_directory": "verification_v2",
+  "verification_receipt_sha256": "5a28772324b4768b71549f5157a665698bf943f6b6141c57ea1d57c8804ccd1a"
+}

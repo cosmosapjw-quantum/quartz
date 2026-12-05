@@ -1,0 +1,712 @@
+{
+  "schema": "origin155_bounded_storage_restore_readiness/v1",
+  "status": "immediate_headroom_improved_no_cleanup_or_migration_performed",
+  "authority": {
+    "root_reported_C05": "fcdbc453b2a57d13000a8c54ae6ce88b234bd848",
+    "root_reported_verified_C06": "69c7e56c29f86eef49c18152b2af9ea5a3ff68a0",
+    "scope_update": "Root ended migration/mount/FUSE exploration after free space rose; retain current ext4 for science and restore"
+  },
+  "initial_snapshot": {
+    "utc": "2026-12-05T00:38:40.906108+00:00",
+    "source": "read-only Remote Desktop Commander df -B1 -PT and du -x -B1 -s output",
+    "root_filesystem": {
+      "device": "/dev/nvme0n1p2",
+      "type": "ext4",
+      "mounted_on": "/",
+      "total_bytes": 982293172224,
+      "used_bytes": 924101627904,
+      "available_bytes": 8218263552
+    },
+    "external_filesystem": {
+      "device": "/dev/sda2",
+      "type": "fuseblk",
+      "mounted_on": "/mnt/extdrive",
+      "total_bytes": 4000650883072,
+      "used_bytes": 2478426902528,
+      "available_bytes": 1522223980544
+    },
+    "task_paths_allocated_bytes": {
+      "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205": 261844992,
+      "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205": 8595496960,
+      "/home/cosmosapjw/quantum/research/quartz_origin154_native_pending_20261205": 4096,
+      "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205": 271781888,
+      "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205": 2437058560,
+      "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups": 6682136576,
+      "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups": 1645887488
+    },
+    "temporary_restore_search": {
+      "parents": [
+        "/tmp",
+        "/var/tmp",
+        "/home/cosmosapjw/quantum/research",
+        "/home/cosmosapjw/Dropbox/personal_projects"
+      ],
+      "name_patterns": [
+        "quartz_origin154",
+        "quartz_origin155",
+        "quartz154-restore",
+        "quartz155-restore"
+      ],
+      "depth": "immediate entries only",
+      "stale_restore_tree_found": false
+    }
+  },
+  "second_snapshot": {
+    "utc": "2026-12-05T00:40:49.815254+00:00",
+    "root_available_bytes": 24230031360,
+    "root_used_bytes": 908089860096,
+    "root_available_change_bytes": 16011767808,
+    "details": {
+      "utc": "2026-12-05T00:40:49.815254+00:00",
+      "directories": [
+        {
+          "root": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205",
+          "exit_code": 0,
+          "largest_depth2_directories": [
+            {
+              "allocated_bytes": 261844992,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205"
+            },
+            {
+              "allocated_bytes": 251924480,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/docs"
+            },
+            {
+              "allocated_bytes": 237125632,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/docs/research"
+            },
+            {
+              "allocated_bytes": 13864960,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/docs/legacy"
+            },
+            {
+              "allocated_bytes": 3702784,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/src"
+            },
+            {
+              "allocated_bytes": 2494464,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/src/mcts"
+            },
+            {
+              "allocated_bytes": 2314240,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/quartz"
+            },
+            {
+              "allocated_bytes": 1548288,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/scripts"
+            },
+            {
+              "allocated_bytes": 942080,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/tests"
+            },
+            {
+              "allocated_bytes": 684032,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/quartz/idea_foundry"
+            },
+            {
+              "allocated_bytes": 360448,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/configs"
+            },
+            {
+              "allocated_bytes": 348160,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/src/games"
+            },
+            {
+              "allocated_bytes": 331776,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/quartz/__pycache__"
+            },
+            {
+              "allocated_bytes": 274432,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/docs/idea_foundry"
+            },
+            {
+              "allocated_bytes": 229376,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/scripts/p2"
+            },
+            {
+              "allocated_bytes": 159744,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/prototype"
+            },
+            {
+              "allocated_bytes": 155648,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/quartz/experiments"
+            },
+            {
+              "allocated_bytes": 110592,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_20261205/scripts/idea_foundry"
+            }
+          ],
+          "directory_rows": 33,
+          "stderr": ""
+        },
+        {
+          "root": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205",
+          "exit_code": 0,
+          "largest_depth2_directories": [
+            {
+              "allocated_bytes": 8595496960,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205"
+            },
+            {
+              "allocated_bytes": 4244627456,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/learning154"
+            },
+            {
+              "allocated_bytes": 2261299200,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/learning154/logs"
+            },
+            {
+              "allocated_bytes": 1299226624,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/target"
+            },
+            {
+              "allocated_bytes": 1189613568,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/learning154/games"
+            },
+            {
+              "allocated_bytes": 1152753664,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/target/debug"
+            },
+            {
+              "allocated_bytes": 949702656,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/cost154"
+            },
+            {
+              "allocated_bytes": 660783104,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets"
+            },
+            {
+              "allocated_bytes": 563638272,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/learning154/teachers"
+            },
+            {
+              "allocated_bytes": 514789376,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/sha256"
+            },
+            {
+              "allocated_bytes": 512643072,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external154"
+            },
+            {
+              "allocated_bytes": 490221568,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/cost154/logs"
+            },
+            {
+              "allocated_bytes": 294944768,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/frozen153"
+            },
+            {
+              "allocated_bytes": 259874816,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/gradient_replay154"
+            },
+            {
+              "allocated_bytes": 259330048,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/frozen_provenance153"
+            },
+            {
+              "allocated_bytes": 184987648,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/frozen153/learning153"
+            },
+            {
+              "allocated_bytes": 146460672,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/target/release"
+            },
+            {
+              "allocated_bytes": 145694720,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/external_assets/runtime"
+            }
+          ],
+          "directory_rows": 95,
+          "stderr": ""
+        },
+        {
+          "root": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205",
+          "exit_code": 0,
+          "largest_depth2_directories": [
+            {
+              "allocated_bytes": 271781888,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205"
+            },
+            {
+              "allocated_bytes": 261812224,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs"
+            },
+            {
+              "allocated_bytes": 247017472,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research"
+            },
+            {
+              "allocated_bytes": 13860864,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/legacy"
+            },
+            {
+              "allocated_bytes": 3735552,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/src"
+            },
+            {
+              "allocated_bytes": 2527232,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/src/mcts"
+            },
+            {
+              "allocated_bytes": 2314240,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/quartz"
+            },
+            {
+              "allocated_bytes": 1548288,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/scripts"
+            },
+            {
+              "allocated_bytes": 942080,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/tests"
+            },
+            {
+              "allocated_bytes": 684032,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/quartz/idea_foundry"
+            },
+            {
+              "allocated_bytes": 360448,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/configs"
+            },
+            {
+              "allocated_bytes": 348160,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/src/games"
+            },
+            {
+              "allocated_bytes": 331776,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/quartz/__pycache__"
+            },
+            {
+              "allocated_bytes": 274432,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/idea_foundry"
+            },
+            {
+              "allocated_bytes": 229376,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/scripts/p2"
+            },
+            {
+              "allocated_bytes": 159744,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/prototype"
+            },
+            {
+              "allocated_bytes": 155648,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/quartz/experiments"
+            },
+            {
+              "allocated_bytes": 110592,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/scripts/idea_foundry"
+            }
+          ],
+          "directory_rows": 33,
+          "stderr": ""
+        },
+        {
+          "root": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205",
+          "exit_code": 0,
+          "largest_depth2_directories": [
+            {
+              "allocated_bytes": 2729480192,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205"
+            },
+            {
+              "allocated_bytes": 660910080,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/external_assets"
+            },
+            {
+              "allocated_bytes": 566984704,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/frozen_provenance154"
+            },
+            {
+              "allocated_bytes": 514789376,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/external_assets/sha256"
+            },
+            {
+              "allocated_bytes": 337387520,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155"
+            },
+            {
+              "allocated_bytes": 322805760,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/parent_panels"
+            },
+            {
+              "allocated_bytes": 294957056,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/frozen153"
+            },
+            {
+              "allocated_bytes": 292425728,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/gate155"
+            },
+            {
+              "allocated_bytes": 215728128,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/gate155/logs"
+            },
+            {
+              "allocated_bytes": 184999936,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/frozen153/learning153"
+            },
+            {
+              "allocated_bytes": 173559808,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/target"
+            },
+            {
+              "allocated_bytes": 173547520,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/target/release"
+            },
+            {
+              "allocated_bytes": 145719296,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/external_assets/runtime"
+            },
+            {
+              "allocated_bytes": 140611584,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/logs"
+            },
+            {
+              "allocated_bytes": 109953024,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/frozen153/inputs"
+            },
+            {
+              "allocated_bytes": 89133056,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/panel_lanes"
+            },
+            {
+              "allocated_bytes": 76689408,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/gate155/pairs"
+            },
+            {
+              "allocated_bytes": 55197696,
+              "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/frozen_provenance154/go19_cn"
+            }
+          ],
+          "directory_rows": 62,
+          "stderr": ""
+        },
+        {
+          "root": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups",
+          "exit_code": 0,
+          "largest_depth2_directories": [
+            {
+              "allocated_bytes": 6682136576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups"
+            },
+            {
+              "allocated_bytes": 6617202688,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/objects"
+            },
+            {
+              "allocated_bytes": 888832,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools"
+            },
+            {
+              "allocated_bytes": 741376,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_probe_artifacts"
+            },
+            {
+              "allocated_bytes": 368640,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_probe_artifacts/C09"
+            },
+            {
+              "allocated_bytes": 368640,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_probe_artifacts/C10"
+            },
+            {
+              "allocated_bytes": 69632,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/25db97642444"
+            },
+            {
+              "allocated_bytes": 69632,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/db588b85d6a8"
+            },
+            {
+              "allocated_bytes": 45056,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/2aa4c30ba069"
+            },
+            {
+              "allocated_bytes": 45056,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/d859924e44c3"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/b7d3d6c89354"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/90f70c305f05"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/2f8737b672e8"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/f8fef2b347ed"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/4154f799c897"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/0b00adbfee1a"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/defbb5053b8e"
+            },
+            {
+              "allocated_bytes": 40960,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/restore_tools/c4feb7b1e115"
+            }
+          ],
+          "directory_rows": 26,
+          "stderr": ""
+        },
+        {
+          "root": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups",
+          "exit_code": 0,
+          "largest_depth2_directories": [
+            {
+              "allocated_bytes": 1645887488,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups"
+            },
+            {
+              "allocated_bytes": 1598529536,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/objects"
+            },
+            {
+              "allocated_bytes": 446464,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools"
+            },
+            {
+              "allocated_bytes": 49152,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/69c7e56c29f8"
+            },
+            {
+              "allocated_bytes": 49152,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/fcdbc453b2a5"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/7f93833a5eeb"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/fe8aa547fb17"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/4e8ff8fcc7fe"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/f09e58a6f760"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/60f031e29bba"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/d8da077c6baa"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/de9460cb37c0"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/a9b42fa4bd34"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/ef02c1ebcd8e"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/930ee669a5dd"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/e86cfc04e207"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/696cc45e1b6b"
+            },
+            {
+              "allocated_bytes": 24576,
+              "path": "/home/cosmosapjw/Dropbox/personal_projects/quartz_origin155_causal_memory_backups/restore_tools/286e04cc7883"
+            }
+          ],
+          "directory_rows": 19,
+          "stderr": ""
+        }
+      ],
+      "extra_task_paths": [],
+      "external_mount_writable_access_check": true,
+      "restore_path_contract": [
+        {
+          "line": 25,
+          "text": "DOCS_RELATIVE = Path('docs/research/quartz_origin155_cpu_memory_20261205')"
+        },
+        {
+          "line": 26,
+          "text": "RUN_BASENAME = 'quartz_origin155_cpu_memory_run_20261205'"
+        },
+        {
+          "line": 148,
+          "text": "        assert stat.S_IMODE(target.stat().st_mode) == mode and not target.is_symlink()"
+        },
+        {
+          "line": 169,
+          "text": "        assert stat.S_IMODE(target.stat().st_mode) == mode"
+        },
+        {
+          "line": 399,
+          "text": "    with tempfile.TemporaryDirectory(prefix='quartz155-restore-', dir=scratch) as tmp:"
+        },
+        {
+          "line": 428,
+          "text": "            assert stat.S_IMODE(q.stat().st_mode) == metadata['mode'] and not q.is_symlink()"
+        },
+        {
+          "line": 453,
+          "text": "                   data_paths_restored=copied, data_file_modes_and_sizes_verified=copied,"
+        }
+      ],
+      "df_root": "Filesystem         1-blocks         Used   Available Capacity Mounted on\n/dev/nvme0n1p2 982293172224 908089860096 24230031360      98% /\n"
+    }
+  },
+  "authorized_tiny_external_probe": {
+    "utc": "2026-12-05T00:40:10.086298+00:00",
+    "mount": "/mnt/extdrive",
+    "scope": "Authorized tiny owned probe only; no RUN, backup, job or bulk data touched",
+    "steps": {
+      "read_write": {
+        "success": true,
+        "bytes": 24,
+        "sha256": "d7e0ab081ddb7bd8b330cd2dc4a3feaae2d7aec35558c04af74958a6146e095b"
+      },
+      "chmod_roundtrip": [
+        {
+          "requested": "0o775",
+          "observed": "0o777",
+          "exact": false
+        },
+        {
+          "requested": "0o644",
+          "observed": "0o777",
+          "exact": false
+        }
+      ],
+      "hardlink": {
+        "success": true,
+        "device": 2050,
+        "inode": 284061,
+        "source_links": 2,
+        "destination_links": 2
+      },
+      "os_replace": {
+        "success": true
+      }
+    },
+    "probe_path": "/mnt/extdrive/quartz155-storage-probe-7n_trwtj",
+    "files_created": [
+      "destination",
+      "hardlink",
+      "payload"
+    ],
+    "cleanup_verified": true,
+    "full_requested_capability_success": false
+  },
+  "reclaim_candidates": [
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/target",
+      "observed_allocated_bytes": 1299226624,
+      "debug_bytes": 1152753664,
+      "release_bytes": 146460672,
+      "status": "conditional reproducible build-tree candidate; not deleted or certified unused",
+      "conditions": [
+        "Root verifies independently preserved required binary identity and no current build/runtime dependency",
+        "Use after verified checkpoint and only if space is needed",
+        "Allocated du attribution is not a proof of bytes reclaimed with hardlinks or open files"
+      ]
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/target",
+      "observed_allocated_bytes": 173559808,
+      "release_bytes": 173547520,
+      "status": "conditional reproducible build-tree candidate; active-task tree retained",
+      "conditions": [
+        "Root verifies copied native155 binary and quiescent build users",
+        "Do not modify active155 RUN during acquisition",
+        "Use only after verified checkpoint if needed"
+      ]
+    }
+  ],
+  "duplicate_backup_disposition": {
+    "verified_deletable_duplicate_backups": [],
+    "scope": "No raw CAS, manifest, history, parent worktree, backup or scientific result was modified. Full duplicate-bundle/CAS validation was not pursued after root narrowed and ended the task; no deletion recommendation is made for unverified duplicates."
+  },
+  "peak_estimate": {
+    "status": "planning scenarios, not an upper-bound certificate",
+    "gradient_raw_payload_upper_bytes": 1816802304,
+    "current_RUN_allocated_bytes": 2729480192,
+    "current_root_available_bytes": 24230031360,
+    "formula": "additional peak = 2*(R_final-R_now) + R_final + 1GB + H; H is historical CAS versions, extra assets, in-flight artifact copies and unmodelled overhead",
+    "assumptions": [
+      "Future new RUN bytes create approximately one additional durable CAS copy",
+      "Final restore materializes one complete final RUN; conservative because target is excluded",
+      "1GB is a planning allowance for Git checkout/objects, asset materialization and transient files, not a measured bound",
+      "No NPZ compression savings assumed for the 1.816802304GB raw gradient payload",
+      "Other jobs may independently consume or release root space",
+      "Retained intermediate versions can make H positive; check actual manifest totals before final restore"
+    ],
+    "scenarios": [
+      {
+        "final_run_allocated_bytes": 8000000000,
+        "additional_run_bytes": 5270519808,
+        "assumed_additional_CAS_bytes": 5270519808,
+        "restore_materialization_bytes": 8000000000,
+        "checkout_asset_temporary_allowance_bytes": 1000000000,
+        "total_additional_peak_bytes": 19541039616,
+        "remaining_root_bytes_before_history_and_other_jobs": 4688991744
+      },
+      {
+        "final_run_allocated_bytes": 10000000000,
+        "additional_run_bytes": 7270519808,
+        "assumed_additional_CAS_bytes": 7270519808,
+        "restore_materialization_bytes": 10000000000,
+        "checkout_asset_temporary_allowance_bytes": 1000000000,
+        "total_additional_peak_bytes": 25541039616,
+        "remaining_root_bytes_before_history_and_other_jobs": -1311008256
+      },
+      {
+        "final_run_allocated_bytes": 12000000000,
+        "additional_run_bytes": 9270519808,
+        "assumed_additional_CAS_bytes": 9270519808,
+        "restore_materialization_bytes": 12000000000,
+        "checkout_asset_temporary_allowance_bytes": 1000000000,
+        "total_additional_peak_bytes": 31541039616,
+        "remaining_root_bytes_before_history_and_other_jobs": -7311008256
+      }
+    ]
+  },
+  "restore_readiness": {
+    "external_direct_materialization": "not suitable for current exact-mode contract: chmod0775/0644 both stat0777",
+    "root_ext4_retained": true,
+    "stale_helper_paths_reported_to_native_agent": true,
+    "stale_helper_scope": "remote observed DOCS_RELATIVE and RUN_BASENAME used cpu_memory instead of actual causal_memory; native agent owns correction",
+    "mode_verification_not_weakened": true
+  },
+  "actions": {
+    "files_deleted": "only the newly created 24-byte-payload temporary probe directory and its tiny files were cleaned",
+    "RUN_changes": false,
+    "code_changes": false,
+    "backup_changes": false,
+    "parent_worktree_changes": false,
+    "jobs_stopped": false,
+    "mounts": false,
+    "bulk_copies": false,
+    "remote_mutations": "Only the explicitly authorized tiny /mnt/extdrive probe, with cleanup verified"
+  },
+  "next_decision": "Keep RUN and final restore on root ext4 for now; root monitors df each phase and actual final checkpoint materialization bytes before restore; no immediate deletion needed."
+}
