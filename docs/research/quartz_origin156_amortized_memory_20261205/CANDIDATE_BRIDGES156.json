@@ -1,0 +1,248 @@
+{
+  "schema": "quartz-origin156-candidate-bridges-v1",
+  "evidence_boundary": "All candidates are proposals at literature handoff; root/native/theory agents must supply actual implementation and experiment receipts.",
+  "candidates": [
+    {
+      "id": "N156-L01",
+      "name": "Immutable session binding as a costed computation option",
+      "priority": "implement first; inherited156 target",
+      "sources": [
+        "L156-01"
+      ],
+      "parents": [
+        "155 paid gate",
+        "155 fullcost accounting"
+      ],
+      "newness": "New implementation target, not new mathematical idea or new155 gain identity.",
+      "definition": "For a lifetime of N applicable queries, compare C_unbound=N(l+i) to C_bound=b+N(i+c), where b is verified binding/setup, l repeated loading, c handle validation, and i inference.",
+      "claim": "If l>c, binding saves modeled CPU exactly when N>b/(l−c). If l≤c no positive N suffices in this constant-cost model.",
+      "conditions": [
+        "same bytes/schema/arithmetic",
+        "unchanged per-query semantics",
+        "binding repeated on changed content identity",
+        "terminal zero-load path preserved"
+      ],
+      "first_code": "Bind exact gate bytes and parser/schema/arithmetic contract once; keep neural evaluator binding separate.",
+      "experiment": "Cold-start and declared long-lived sessions; complete-cell CPU includes b; reject source-path/mtime-only identity.",
+      "status": "derived accounting; implementation delegated; observed benefit unresolved"
+    },
+    {
+      "id": "N156-L02",
+      "name": "Two past-only CTM-inspired pair coactivation traces",
+      "priority": "implement first",
+      "sources": [
+        "L156-08",
+        "L156-07"
+      ],
+      "parents": [
+        "155 static113-param gate",
+        "155 R09 independent fast/slow reserve"
+      ],
+      "newness": "New temporal second-order feature within inspected155 corpus; synchronization itself is known.",
+      "definition": "q_k,0=0; gate_t=NN([x_t,q_1,t−1,q_2,t−1]); q_k,t=λ_k q_k,t−1+(1−λ_k)z_i(k),t z_j(k),t. Fixed declared pairs, z∈[−1,1], 0≤λ<1. 14→7→1 has113 parameters.",
+      "claim": "|q_k,t|≤1 by convexity. Causal gating uses only declared pre-query features and prior trace. Product trace is uncentered coactivation, not centered correlation.",
+      "conditions": [
+        "fixed normalizer fitted train-only or schema-fixed",
+        "episode/session reset declared",
+        "one update per eligible clock tick",
+        "no outcome or future leakage",
+        "pair indices fixed before heldout evaluation"
+      ],
+      "first_code": "Native controller-only two-scalar state plus matched trained gate; traceblind arm still updates state and pays cost but zeroes neural trace inputs.",
+      "experiment": "Episode split; same parameter count, measured CPU; query-order perturbation and current-feature-matched histories; retain exact evaluator payload contracts.",
+      "status": "derived boundedness; implementation proposal sent native156; benefit conjectural"
+    },
+    {
+      "id": "N156-L03",
+      "name": "Past-gradient EMA proposal for protected policy head",
+      "priority": "next small training mutation",
+      "sources": [
+        "L156-04",
+        "L156-02",
+        "L156-03"
+      ],
+      "parents": [
+        "155 P correction cost5.6462×G",
+        "155 current-post-base serialized guard"
+      ],
+      "newness": "Known Bloop translated to existing protected correction; differs from155 instantaneous normal.",
+      "definition": "With m_t from past batches, p_t=g_aux,t−m_t(m_t·g_aux,t)/||m_t||² for ||m_t||>0. Propose a head correction using p_t; apply actual serialized guard against θ_B; update m_{t+1}=(1−ρ)m_t+ρg_main,t afterward.",
+      "claim": "The proposal is orthogonal to m_t, not necessarily the current true main gradient. Current guard remains the finite-step protection; Bloop convergence theorem is not imported.",
+      "conditions": [
+        "define zero-normal branch",
+        "main and auxiliary batch gradients use declared post-base parameters",
+        "charge EMA vector/update",
+        "same guard comparator and tolerances"
+      ],
+      "first_code": "Optional EMA-normal strategy behind existing P interface with checkpointed optimizer state.",
+      "experiment": "Compare immediate projection, past-EMA projection and no correction at equal fitCPU/updates; report rejection count and heldout CE+MSE.",
+      "status": "literature-supported proposal; implementation not performed by literature agent"
+    },
+    {
+      "id": "N156-L04",
+      "name": "Successor-demand payload retention",
+      "priority": "reserve after reliable demand labels",
+      "sources": [
+        "L156-05",
+        "L156-12"
+      ],
+      "parents": [
+        "155 need×gain reserve",
+        "11/1241 external eligible prefix queries"
+      ],
+      "newness": "Coarse future-query transition model is a new application; need×gain baseline is inherited.",
+      "definition": "For declared coarse context transition T and horizon H, N_H=Σ(k=0..H−1)γ^k T^k. Retention value v_j=(e_x^T N_H)_j s_j−c_j, with independently measured avoided evaluator CPU s_j and retention cost c_j.",
+      "claim": "For ||T||∞=1 and 0≤γ<1, omitted discounted occupancy tail has infinity norm at most γ^H/(1−γ). This bounds model truncation, not demand-model error.",
+      "conditions": [
+        "train-only past transitions",
+        "policy/context drift calibration",
+        "exact full payload keys distinct from coarse predictor keys",
+        "actual demand exposure logging"
+      ],
+      "first_code": "Sparse coarse transition table and demand-score audit; keep existing exact payload retrieval.",
+      "experiment": "Heldout episodes, demand calibration, actual hitCPU/missCPU, alternative reset/horizon settings; report no-demand regimes.",
+      "status": "derived finite-horizon bound; model validity conjectural"
+    },
+    {
+      "id": "N156-L05",
+      "name": "Temporary inhibition with explicit paid revival",
+      "priority": "reserve",
+      "sources": [
+        "L156-06"
+      ],
+      "parents": [
+        "155 retired-payload recall",
+        "155 deterministic query0/16 revival"
+      ],
+      "newness": "New soft cooldown ordering within inspected155 scope; permanent-pruning replacement is an adaptation.",
+      "definition": "After recall set I_j=1; per declared tick I_j←λ I_j. Proposed score is v_j(1−I_j), with a separate unconditional paid revival path.",
+      "claim": "For gate 1−I_j≥θ, 0<θ<1, earliest post-reset tick is ceil(log(1−θ)/log λ), subject to integer boundary convention. No reward or optimality guarantee follows.",
+      "conditions": [
+        "explicit revival budget",
+        "no synthetic new evaluations inferred from retired metadata",
+        "do not interpret deterministic revival as randomized propensity",
+        "exact merge identity retained"
+      ],
+      "first_code": "Candidate-order cooldown metadata isolated from payload validity.",
+      "experiment": "Burst repetition vs alternating contexts: quantify redundant recall avoided and useful recall delayed; include cooldown-disabled paid control.",
+      "status": "derived exposure timing; performance conjectural"
+    },
+    {
+      "id": "N156-L06",
+      "name": "Coupled passive two-compartment demand state",
+      "priority": "reserve small alternative to pair trace",
+      "sources": [
+        "L156-11"
+      ],
+      "parents": [
+        "155 R09 independent scalar EMA"
+      ],
+      "newness": "New coupled update within inspected155 scope; Benna–Fusi source already inherited.",
+      "definition": "u'=(1−α−κ)u+αv+κd; v'=βu+(1−β)v, using old u on the right. α,κ≥0, α+κ≤1, 0≤β≤1, d∈[0,1].",
+      "claim": "[0,1]^2 is invariant. With α,β,κ>0 the homogeneous update is stable. Continuous counterpart E=(u²+(α/β)v²)/2 obeys E_dot=−κu²−α(u−v)²+κud.",
+      "conditions": [
+        "simultaneous update",
+        "episode reset",
+        "query-clock normalization",
+        "no synaptic capacity claim"
+      ],
+      "first_code": "Two scalar controller states with bidirectional coupling and explicit input injection.",
+      "experiment": "Equal-dimension independent EMA vs coupled state vs traceblind; switching-demand tasks plus real multi-game traces; complete CPU.",
+      "status": "derived local bounds; no full Benna–Fusi/SNN implementation"
+    },
+    {
+      "id": "N156-L07",
+      "name": "CMM-inspired conditional long-memory write with abstention",
+      "priority": "reserve; cost gate required",
+      "sources": [
+        "L156-09"
+      ],
+      "parents": [
+        "155 short/retired store separation"
+      ],
+      "newness": "New state-update scheduling candidate; distinct from scalar fast/slow names.",
+      "definition": "Keep rolling short memory and separate retained summary; choose write/retain/abstain from cheap pre-query evidence. If using attention, distinguish temporary transformed short read from persistent long write.",
+      "claim": "Dense attention with a sink is not compute skipping. Only bypassing the paid write kernel creates a measurable skipped-cost mechanism.",
+      "conditions": [
+        "state ownership and persistence documented",
+        "all context/header costs paid",
+        "exact payload equality independent",
+        "retain low-cost baseline"
+      ],
+      "first_code": "Small explicit conditional write function; avoid full transformer until a measured benefit exists.",
+      "experiment": "Always-write, conditional-write and paid-abstain controls under matched memory capacity and end-to-end time.",
+      "status": "literature-supported architectural distinction; implementation reserve"
+    },
+    {
+      "id": "N156-L08",
+      "name": "Norm-controlled controller plasticity with zero branch",
+      "priority": "reserve; exact state semantics required",
+      "sources": [
+        "L156-10"
+      ],
+      "parents": [
+        "155 evaluator-state identity contract"
+      ],
+      "newness": "New controller-only adaptation proposed; full PlasticCTM unimplemented.",
+      "definition": "S' = D⊙S+zz^T; P=β||W||_F S/||S||_F for nonzero S; explicitly define P=0 when S=0. Restrict to declared selected entries if cost demands.",
+      "claim": "For nonzero S, ||P||_F=|β|||W||_F. This norm identity is not a bound on task error or recurrent dynamics. Selected-entry approximation changes the original architecture.",
+      "conditions": [
+        "zero branch and arithmetic specified",
+        "controller/evaluator ownership explicit",
+        "pay update and normalization",
+        "evaluator dependency triggers state-keying/equivalence proof/invalidation"
+      ],
+      "first_code": "Optional low-dimensional controller plastic state with separately serialized initialization.",
+      "experiment": "Fixed gate vs controller-plastic gate, reset/carry ablations, noise/cost curves; do not mutate evaluator in first experiment.",
+      "status": "derived norm identity; full paper inaccessible; benefit conjectural"
+    },
+    {
+      "id": "N156-L09",
+      "name": "LSNN-inspired event-adaptive paid action threshold",
+      "priority": "reserve",
+      "sources": [
+        "L156-13"
+      ],
+      "parents": [
+        "155 deterministic revival and scalar traces"
+      ],
+      "newness": "A threshold decision law introduces event-triggering beyond a passive feature trace; not a full SNN.",
+      "definition": "Dimensionless query-clock adaptation a'=ρa+(1−ρ)e, e∈{0,1}; threshold h=h0+ηa. Separate forced-revival policy and refractory interval from optional learned decisions.",
+      "claim": "0≤a≤1 is invariant. This rescales original LSNN spikes z∈{0,1/δt}; biological τ and query-index decay cannot be identified without a clock model.",
+      "conditions": [
+        "paid fallback",
+        "account every inactive-state update",
+        "threshold sign and starvation behavior tested",
+        "training cost and state reset reported"
+      ],
+      "first_code": "Event-triggered controller threshold as a cheap baseline before a trained spiking network.",
+      "experiment": "Correlated bursts versus shifted demand; compare action frequency, useful hits lost, and actual CPU rather than spike count.",
+      "status": "literature-supported inspiration; derived bound; SNN absent"
+    },
+    {
+      "id": "N156-L10",
+      "name": "Exact hidden-feature reuse inside protected head transaction",
+      "priority": "implement first; inherited156 target",
+      "sources": [
+        "L156-02",
+        "L156-04"
+      ],
+      "parents": [
+        "155 expensive P",
+        "NEXT156_SPEC hidden feature reuse and inactive hinge certificates"
+      ],
+      "newness": "Constructive recovery of failed cost profile, not a new theorem or unexplored concept.",
+      "definition": "For post-base frozen trunk φ_B, cache H=φ_B(X) once and evaluate head W,b trials from identical H; cache scope ends on any trunk, batch, feature-schema or arithmetic change.",
+      "claim": "In exact arithmetic affine-head outputs coincide if H is identical. Floating arithmetic/order may differ, so serialized actual guard remains authoritative.",
+      "conditions": [
+        "same post-base comparator",
+        "value head/trunk ownership unchanged",
+        "cache not reused after base update",
+        "all binding/cache setup charged"
+      ],
+      "first_code": "Split frozen-hidden extraction from batched head trial evaluation; preserve serialization guard and complete CPU measurement.",
+      "experiment": "Byte/output parity checks and paired fit timing on actual small neural training; compare full baseline quality and guard decisions.",
+      "status": "derived conditional equivalence; implementation delegated"
+    }
+  ]
+}

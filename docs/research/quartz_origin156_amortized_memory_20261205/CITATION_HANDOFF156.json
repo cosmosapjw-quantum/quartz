@@ -1,0 +1,54 @@
+{
+  "schema": "quartz-origin156-primary-citation-handoff-v1",
+  "root_instruction": "Root must open the sources/ref IDs itself before citing a subagent source in its final response. Unusable challenge/error pages must not support substantive claims.",
+  "usable_web_refs": [
+    {
+      "ref": "turn477211847view0",
+      "source_id": "L156-04",
+      "url": "https://proceedings.mlr.press/v235/hsieh24a.html",
+      "scope": "Published identity and abstract; exact Algorithm1 verified separately in official PDF with Parallel."
+    },
+    {
+      "ref": "turn477211847view2",
+      "source_id": "L156-09",
+      "url": "https://arxiv.org/html/2610.07907v1",
+      "scope": "CMM primary full text; includes section3.1 CTM review."
+    },
+    {
+      "ref": "turn477211847view3",
+      "source_id": "L156-01",
+      "url": "https://proceedings.mlr.press/r16/callaway18a.html",
+      "scope": "BMPS published identity and abstract, not original PDF equation verification."
+    }
+  ],
+  "unusable_web_fetches": [
+    {
+      "ref": "turn477211847view1",
+      "url": "https://arxiv.org/html/2505.05522v2",
+      "error": "not accessible via web tool",
+      "independent_primary": "CTM published PDF/author source checked using Parallel; CMM primary also reviews CTM synchronization."
+    },
+    {
+      "ref": "turn477211847view4",
+      "url": "https://arxiv.org/html/2111.14331v2",
+      "error": "not accessible via web tool",
+      "independent_primary": "Primary full text checked using Parallel."
+    },
+    {
+      "ref": "turn477211847view5",
+      "url": "https://elifesciences.org/articles/82301",
+      "error": "Client Challenge",
+      "independent_primary": "eLife full text checked using Parallel."
+    }
+  ],
+  "primary_roots_for_further_root_open": [
+    "https://raw.githubusercontent.com/mlresearch/v235/main/assets/hsieh24a/hsieh24a.pdf",
+    "https://pub.sakana.ai/ctm",
+    "https://proceedings.neurips.cc/paper_files/paper/2025/file/1f1628d502c62ef3725fb3b0b8eb4219-Paper-Conference.pdf",
+    "https://pub.sakana.ai/cmm",
+    "https://arxiv.org/abs/2111.14331",
+    "https://elifesciences.org/articles/82301",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6203620/",
+    "https://arxiv.org/abs/1803.09574"
+  ]
+}

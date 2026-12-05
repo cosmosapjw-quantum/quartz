@@ -1,0 +1,161 @@
+{
+  "schema": "quartz-origin156-literature-witness-v1",
+  "status": "numerically checked constructed witnesses",
+  "production_performance_claim": false,
+  "witnesses": {
+    "binding": {
+      "threshold_N": "18/5",
+      "N3_old": "12",
+      "N3_bound": "27/2",
+      "N4_old": "16",
+      "N4_bound": "15"
+    },
+    "pair_trace": {
+      "params_static": 113,
+      "params_temporal": 113,
+      "same_unweighted_marginal_means": true,
+      "q_same_sign": "3/4",
+      "q_opposite_sign": "-3/4",
+      "interpretation": "This witness distinguishes pair history at equal current features and unweighted past coordinate means; it does not establish dominance over arbitrary scalar trace models."
+    },
+    "ema_projection": {
+      "mean_stochastic_normal": [
+        1,
+        0
+      ],
+      "mean_projection": [
+        "-1/2",
+        "0"
+      ],
+      "projection_with_exact_past_normal": [
+        "0",
+        "0"
+      ],
+      "lambda3_mean_direction": [
+        "-1/2",
+        "0"
+      ],
+      "interpretation": "Finite two-point nonlinear projection bias; not a convergence or real-training result. A finite serialized guard still determines acceptance."
+    },
+    "successor": {
+      "T": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "gamma": "1/2",
+      "H": 4,
+      "finite_first_row": [
+        "5/4",
+        "5/8"
+      ],
+      "infinite_first_row": [
+        "4/3",
+        "2/3"
+      ],
+      "row_absolute_tail": "1/8",
+      "tail_bound": "1/8",
+      "interpretation": "Exact truncation witness under a known transition model, not learned-demand calibration."
+    },
+    "cooldown": {
+      "lambda": "1/2",
+      "activation_threshold": "3/4",
+      "earliest_post_reset_tick": 2,
+      "inhibition": [
+        "1",
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "interpretation": "At r=0 the trace is reset to one; current eligibility is checked before the next decay."
+    },
+    "coupled": {
+      "params": [
+        "1/5",
+        "3/10",
+        "1/10"
+      ],
+      "corner_outputs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "3/10",
+          "0"
+        ],
+        [
+          "1/5",
+          "9/10"
+        ],
+        [
+          "1/2",
+          "9/10"
+        ],
+        [
+          "1/2",
+          "1/10"
+        ],
+        [
+          "4/5",
+          "1/10"
+        ],
+        [
+          "7/10",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "spectral_radius_numeric": 0.9449489742783177,
+      "interpretation": "Corner checks support the derived affine invariant-box proof; no memory-capacity result is asserted."
+    },
+    "sink": {
+      "dense_QK_multiplications_without_sink": 48,
+      "with_sink": 75,
+      "interpretation": "A dense sink token alone does not skip computation; actual conditional kernels need separate accounting."
+    },
+    "plastic": {
+      "nonzero_rescaled_norm": 0.49999999999999994,
+      "target_norm": 0.5,
+      "zero_branch": [
+        0.0,
+        0.0
+      ],
+      "interpretation": "Algebraic normalization, not stability or predictive-utility guarantee."
+    },
+    "event_threshold": {
+      "rho": "3/4",
+      "normalized_events": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "states": [
+        "1/4",
+        "7/16",
+        "21/64",
+        "63/256",
+        "445/1024"
+      ],
+      "interpretation": "Dimensionless query-clock adaptation; not a biological-time LSNN simulation."
+    },
+    "head_reuse": {
+      "logits": [
+        "-7/2",
+        "19/2"
+      ],
+      "exact_frozen_H_copy_equal": true,
+      "interpretation": "Conditional exact-arithmetic witness only; native float32 serialization and stale-trunk invalidation require implementation checks."
+    }
+  }
+}

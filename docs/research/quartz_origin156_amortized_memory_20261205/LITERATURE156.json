@@ -1,0 +1,269 @@
+{
+  "schema": "quartz-origin156-literature-v1",
+  "checked_date": "2026-12-05",
+  "source_records": [
+    {
+      "id": "L156-01",
+      "title": "Learning to select computations",
+      "authors": "Frederick Callaway; Sayan Gul; Paul M. Krueger; Thomas L. Griffiths; Falk Lieder",
+      "research_year": 2018,
+      "version": "UAI 2018, pp. 775–784; PMLR r16 archival landing page",
+      "urls": [
+        "https://proceedings.mlr.press/r16/callaway18a.html",
+        "https://auai.org/uai2018/proceedings/papers/269.pdf"
+      ],
+      "retrieval": [
+        "Exa search",
+        "Exa primary fetch"
+      ],
+      "checked": "Equations 2–5: myopic VOI, VPI, subset VPI and constrained weighted VOC surrogate; Section 5 accounts for per-decision metareasoning time.",
+      "conditions": "Metalevel belief MDP; modeled computation costs. Offline metapolicy learning was excluded from the online time-budget comparison.",
+      "quartz_transfer": "Charge immutable binding, training, metadata reads and gate inference at their actual deployment lifetime; no arbitrary MCTS VOC bound is imported.",
+      "overlap": "adjacent/translated prior art; not a new VOI identity",
+      "status": "literature-supported"
+    },
+    {
+      "id": "L156-02",
+      "title": "Adapting Auxiliary Losses Using Gradient Similarity",
+      "authors": "Yunshu Du and coauthors",
+      "research_year": 2018,
+      "version": "arXiv:1812.02224v2, 2020-11-25",
+      "urls": [
+        "https://arxiv.org/html/1812.02224v2",
+        "http://www.gatsby.ucl.ac.uk/~balaji/CL-NeurIPS2018-adapt.pdf"
+      ],
+      "retrieval": [
+        "Exa search",
+        "Exa primary fetch"
+      ],
+      "checked": "Auxiliary direction scaled by max(0, cosine of main and auxiliary gradients). The discussion distinguishes rejecting harmful local directions from proving acceleration.",
+      "conditions": "Local gradient alignment and sufficiently small steps; not a serialized finite-step acceptance certificate.",
+      "quartz_transfer": "Prior art for protected auxiliary corrections, alongside the actual current-post-base float32 guard.",
+      "overlap": "prior art to inherited P correction",
+      "status": "literature-supported"
+    },
+    {
+      "id": "L156-03",
+      "title": "Gradient Surgery for Multi-Task Learning",
+      "authors": "Tianhe Yu and coauthors",
+      "research_year": 2020,
+      "version": "NeurIPS 2020 published paper",
+      "urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2020/file/3fe78a8acf5fda99de95303940a2420c-Paper.pdf"
+      ],
+      "retrieval": [
+        "Exa search primary PDF extract",
+        "Bloop published comparison"
+      ],
+      "checked": "Negative-dot-product conflicting gradients are projected to the other gradient's normal plane.",
+      "conditions": "Symmetric multitask treatment differs from lexicographic main-loss protection; no convergence result independently verified here.",
+      "quartz_transfer": "Classify projection as established prior art, not a new Quartz mathematical invention.",
+      "overlap": "adjacent prior art",
+      "status": "literature-supported; theorem transfer unresolved"
+    },
+    {
+      "id": "L156-04",
+      "title": "Careful with that Scalpel: Improving Gradient Surgery with an EMA",
+      "authors": "Yu-Guan Hsieh; James Thornton; Eugene Ndiaye; Michal Klein; Marco Cuturi; Pierre Ablin",
+      "research_year": 2024,
+      "version": "ICML 2024, PMLR 235:19085–19100; compare arXiv:2402.02998v2 dated 2025-03-06",
+      "urls": [
+        "https://proceedings.mlr.press/v235/hsieh24a.html",
+        "https://raw.githubusercontent.com/mlresearch/v235/main/assets/hsieh24a/hsieh24a.pdf",
+        "https://arxiv.org/html/2402.02998v2"
+      ],
+      "retrieval": [
+        "Exa search",
+        "Parallel search",
+        "Parallel published PDF fetch"
+      ],
+      "checked": "Eq. 5 uses a previous-gradient EMA as projection normal. Algorithm 1 forms direction and updates parameters before incorporating the current gradient into the EMA. Theorem 2 is for SGD with L-smooth main loss, bounded directions, bounded main-gradient variance and bounded auxiliary gradient.",
+      "conditions": "Unbiased minibatch estimators and prescribed step/EMA scales. The stochastic theorem gives expected main-gradient convergence, not guaranteed test improvement or arbitrary Adam/guarded-Quartz convergence.",
+      "quartz_transfer": "Propose past-EMA policy-head direction, then retain the existing post-base serialized nonincrease guard and charge EMA storage/updates.",
+      "overlap": "new application candidate relative to inspected155 instantaneous projection; known method",
+      "status": "literature-supported mechanism; Quartz benefit conjectural"
+    },
+    {
+      "id": "L156-05",
+      "title": "Improving Experience Replay with Successor Representation",
+      "authors": "Yizhi Yuan; Marcelo G. Mattar",
+      "research_year": 2021,
+      "version": "arXiv:2111.14331v2, 2022-02-16",
+      "urls": [
+        "https://arxiv.org/html/2111.14331v2",
+        "https://arxiv.org/abs/2111.14331"
+      ],
+      "retrieval": [
+        "SciSpace search and fetch metadata",
+        "SciSpace extract_data (insufficient full mathematical context)",
+        "Parallel primary search and fetch"
+      ],
+      "checked": "Discounted occupancy need and tabular M=(I−γT)^{-1}; function-approximation projection of successor features can be negative and is shifted. Tabular sampling and deep need-weighted updates are different implementations.",
+      "conditions": "Policy/environment transition matrix, 0≤γ<1. Approximate need is not a certified occupancy probability.",
+      "quartz_transfer": "Predict future exact-payload demand using a separate coarse context model; never use coarse predictor state as payload equality.",
+      "overlap": "new source/application within inspected155 scope; original need×gain is inherited",
+      "status": "literature-supported mechanism; Quartz adaptation conjectural"
+    },
+    {
+      "id": "L156-06",
+      "title": "A model of hippocampal replay driven by experience and environmental structure facilitates spatial learning",
+      "authors": "Nicolas Diekmann; Sen Cheng",
+      "research_year": 2023,
+      "version": "eLife 82301, published 2023-03-14",
+      "urls": [
+        "https://elifesciences.org/articles/82301"
+      ],
+      "retrieval": [
+        "SciSpace discovery",
+        "Parallel primary search and fetch"
+      ],
+      "checked": "SFMA uses experience strength, similarity and inhibition. After reactivation, inhibition is set to one for experiences sharing the start state and decays by 0<λ<1. The replay budget is externally fixed.",
+      "conditions": "Spatial RL replay model; not a cost-optimal schedule or exact-payload-reuse theorem.",
+      "quartz_transfer": "Temporary candidate cooldown with explicitly paid revival, instead of irreversible exclusion; high-repeat-demand counterexamples required.",
+      "overlap": "new application candidate within inspected155 scope",
+      "status": "literature-supported mechanism; Quartz benefit conjectural"
+    },
+    {
+      "id": "L156-07",
+      "title": "A recurrent network model of planning explains hippocampal replay and human behavior",
+      "authors": "Kristopher T. Jensen; Guillaume Hennequin; Marcelo G. Mattar",
+      "research_year": 2024,
+      "version": "Nature Neuroscience 27, 1340–1348; 2024-06-07",
+      "urls": [
+        "https://www.nature.com/articles/s41593-024-01675-7"
+      ],
+      "retrieval": [
+        "SciSpace preprint discovery",
+        "SciSpace extract_data (metadata insufficient)",
+        "Parallel published primary fetch"
+      ],
+      "checked": "Fixed trained GRU weights with episode-reset hidden state; imagined rollouts adapt recurrent state. Modeled rollout and external-action costs are explicit task assumptions.",
+      "conditions": "100-unit recurrent planning task, with artificial action/rollout timings. Recurrent adaptation does not itself imply evaluator plasticity.",
+      "quartz_transfer": "Controller-only temporal state can change decisions while a pure evaluator cache remains valid; replace assumed costs with measured Quartz costs.",
+      "overlap": "adjacent primary model; not a direct MCTS guarantee",
+      "status": "literature-supported"
+    },
+    {
+      "id": "L156-08",
+      "title": "Continuous Thought Machines",
+      "authors": "Luke Darlow; Ciaran Regan; Sebastian Risi; Jeffrey Seely; Llion Jones",
+      "research_year": 2025,
+      "version": "arXiv:2505.05522v2; NeurIPS 2025 published paper consulted",
+      "urls": [
+        "https://arxiv.org/html/2505.05522v2",
+        "https://proceedings.neurips.cc/paper_files/paper/2025/file/1f1628d502c62ef3725fb3b0b8eb4219-Paper-Conference.pdf",
+        "https://pub.sakana.ai/ctm",
+        "https://github.com/SakanaAI/continuous-thought-machines"
+      ],
+      "retrieval": [
+        "Parallel primary discovery and excerpts",
+        "CMM primary review of CTM synchronization"
+      ],
+      "checked": "Neuron-level models process recent preactivation histories, internal computational ticks, and selected pair synchronization represent activity. Published equations 4–5 include activity matrix and Gram synchronization.",
+      "conditions": "Original internal neural activations differ from Quartz query headers. A pair-product EMA is a deliberate small adaptation, not a full CTM.",
+      "quartz_transfer": "Two past-only bounded pair-coactivation traces augment 12 inputs; 14→7→1 exactly matches 113 trainable parameters of 12→8→1.",
+      "overlap": "new temporal-statistic construction within inspected155 scope; no claim of inventing pair synchronization",
+      "status": "literature-supported inspiration; recurrence derived separately"
+    },
+    {
+      "id": "L156-09",
+      "title": "Continuous Memory Machines",
+      "authors": "Ciaran Regan; Kai Arulkumaran; Luke Darlow; Stefania Druga; Sebastian Risi; Llion Jones",
+      "research_year": 2026,
+      "version": "arXiv:2610.07907v1, 2026-10-06",
+      "urls": [
+        "https://arxiv.org/html/2610.07907v1",
+        "https://pub.sakana.ai/cmm",
+        "https://github.com/SakanaAI/continuous-memory-machines"
+      ],
+      "retrieval": [
+        "Parallel primary search/fetch",
+        "Exa primary fetch"
+      ],
+      "checked": "Distinct matrix STM A and LTM B; joint transformer output of A feeds NLM but original rolling A is retained, whereas transformed B persists. Sink token permits attention bypass.",
+      "conditions": "A sink token does not skip dense transformer FLOPs. CMM and Plastic CTM are separate constructions.",
+      "quartz_transfer": "Reserve a paid write/abstain two-store controller; an actual conditional kernel is required before claiming skipped compute.",
+      "overlap": "distinct from inherited independent fast/slow scalar traces",
+      "status": "literature-supported mechanism; implementation reserve"
+    },
+    {
+      "id": "L156-10",
+      "title": "Plastic Continuous Thought Machine / Differentiable Plastic Recurrent Neural Networks: A Systematic Evaluation",
+      "authors": "Sakana AI author materials",
+      "research_year": 2026,
+      "version": "Author CMM article section 4 and official plastic-rnns repository; full OpenReview paper unavailable in this retrieval",
+      "urls": [
+        "https://pub.sakana.ai/cmm",
+        "https://github.com/SakanaAI/plastic-rnns",
+        "https://openreview.net/forum?id=8z0trg6tku"
+      ],
+      "retrieval": [
+        "Parallel author article and official repository fetch",
+        "Exa OpenReview fetch failed SOURCE_NOT_AVAILABLE"
+      ],
+      "checked": "Slow W plus dynamic P; exponentially decayed coactivation accumulator; Frobenius-norm rescaling to β times the slow-weight norm.",
+      "conditions": "Zero-accumulator handling was not verified in the retrieved author equations. No convergence/review-status claim is made.",
+      "quartz_transfer": "Use only controller-side plasticity initially; if evaluator output depends on plastic state, include its full relevant state or prove equivalence or invalidate.",
+      "overlap": "separate from CMM; proposed low-cost diagonal or selected-pair adaptation is not the full model",
+      "status": "author-supported mechanism; full-paper evidence blocked"
+    },
+    {
+      "id": "L156-11",
+      "title": "Computational principles of biological memory; published as Computational principles of synaptic memory consolidation",
+      "authors": "Marcus K. Benna; Stefano Fusi",
+      "research_year": 2015,
+      "version": "arXiv:1507.07580v1 (2015-07-27) fetched; published Nature Neuroscience 2016 DOI 10.1038/nn.4401",
+      "urls": [
+        "https://arxiv.org/pdf/1507.07580v1",
+        "https://doi.org/10.1038/nn.4401"
+      ],
+      "retrieval": [
+        "Parallel primary PDF extraction"
+      ],
+      "checked": "Bidirectional coupling across timescales, diffusion/coarse-graining interpretation, bounded synaptic memory and ideal-observer SNR scope. Independent heterogeneous decays are expressly distinguished.",
+      "conditions": "Capacity scaling depends on the original synaptic/stimulus model and observable; it does not transfer to a two-variable demand predictor.",
+      "quartz_transfer": "A bounded, coupled two-compartment demand state is a small passive-system adaptation; parent155 R09 independent traces are not this mechanism.",
+      "overlap": "source already used155; new coupled adaptation only",
+      "status": "literature-supported mechanism; local bounds derived"
+    },
+    {
+      "id": "L156-12",
+      "title": "Prioritized memory access explains planning and hippocampal replay",
+      "authors": "Marcelo G. Mattar; Nathaniel D. Daw",
+      "research_year": 2018,
+      "version": "Nature Neuroscience 21, 1609–1617; author manuscript in PMC",
+      "urls": [
+        "https://www.nature.com/articles/s41593-018-0232-z",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6203620/"
+      ],
+      "retrieval": [
+        "SciSpace discovery",
+        "Parallel primary author-manuscript fetch"
+      ],
+      "checked": "Expected backup value decomposes into policy-change gain and expected future state visitation. Simulation recomputes priority after each backup and assumes improved Q estimates.",
+      "conditions": "Bellman-backup learning utility differs from exact evaluator-payload cost saving. PMC indexing dates are not the paper's publication year.",
+      "quartz_transfer": "Use predicted demand times measured avoided CPU as an explicitly different objective; preserve exact cache identity independently.",
+      "overlap": "inherited conceptual baseline; no novelty claim",
+      "status": "literature-supported"
+    },
+    {
+      "id": "L156-13",
+      "title": "Long short-term memory and learning-to-learn in networks of spiking neurons",
+      "authors": "Guillaume Bellec; Darjan Salaj; Anand Subramoney; Robert Legenstein; Wolfgang Maass",
+      "research_year": 2018,
+      "version": "arXiv:1803.09574 PDF fetched, exact retrieved version not pinned by extraction",
+      "urls": [
+        "https://arxiv.org/abs/1803.09574",
+        "https://arxiv.org/pdf/1803.09574"
+      ],
+      "retrieval": [
+        "Parallel primary PDF fetch"
+      ],
+      "checked": "Adaptive threshold B_j=b0_j+βb_j and b_j(t+δt)=ρ_j b_j(t)+(1−ρ_j)z_j(t), ρ_j=exp(−δt/τ_a,j), with spike train z in {0,1/δt}.",
+      "conditions": "Biological time units and spike normalization cannot be silently equated to dimensionless MCTS query index. Sparse firing alone is not measured CPU savings.",
+      "quartz_transfer": "Adapt a normalized event-triggered controller threshold only with explicit query clock, refractory policy, paid fallbacks and actual operation timing.",
+      "overlap": "background source reused; candidate event scheduling differs from155 independent EMA",
+      "status": "literature-supported mechanism; Quartz SNN implementation absent"
+    }
+  ]
+}

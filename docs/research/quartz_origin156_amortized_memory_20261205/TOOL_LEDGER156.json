@@ -1,0 +1,78 @@
+{
+  "date_context": "2026-12-05 Asia/Seoul",
+  "agent": "/root/literature156",
+  "parent_head": "33dab1ff1a06b162fdb64c5401159fb22ff58026",
+  "skills_read": [
+    "Exa Search + searching and papers references",
+    "Parallel web-search",
+    "Parallel deep-research (read; long-running web_research not invoked)",
+    "Mathbox literature-check"
+  ],
+  "actual_services": [
+    "Exa search/fetch",
+    "SciSpace search/fetch/extract_data",
+    "Parallel search/fetch",
+    "Web open for parent citation handoff"
+  ],
+  "exa": {
+    "search_calls": 3,
+    "requested_numResults": [
+      8,
+      8,
+      5
+    ],
+    "sources_reviewed_requested_search_results": 21,
+    "scope": "The Exa skill's requested-result tally; not 21 independently read distinct full papers."
+  },
+  "parallel": {
+    "session_id": "session_8e54b197156510d5ed1802486d1aba8a",
+    "web_research_called": false,
+    "reason": "Focused sequential primary search/fetch sufficed; no claimed deep-research response ID."
+  },
+  "scispace": {
+    "search_used": true,
+    "fetch_ids": [
+      "improving-experience-replay-with-successor-representation-3w0dbibgx9",
+      "prioritizing-replay-when-future-goals-are-unknown-28ee2j9cuq"
+    ],
+    "extract_data_ids": [
+      "improving-experience-replay-with-successor-representation-3w0dbibgx9",
+      "a-recurrent-network-model-of-planning-explains-hippocampal-1n47gpcf"
+    ],
+    "extract_result": "Returned that available context did not contain exact transfer definitions/assumptions or MCTS guarantees. Mathematical details were verified in primary sources using Parallel."
+  },
+  "errors_and_recoveries": [
+    {
+      "service": "Exa fetch",
+      "url": "https://openreview.net/forum?id=8z0trg6tku",
+      "error": "SOURCE_NOT_AVAILABLE",
+      "resolution": "Author CMM article section4 and official plastic-rnns README verified mechanism only; full paper remains unavailable."
+    },
+    {
+      "service": "Parallel fetch",
+      "url": "https://proceedings.mlr.press/v235/hsieh24a/hsieh24a.pdf",
+      "error": "http_error 404",
+      "resolution": "Official PMLR landing lists raw.githubusercontent.com/mlresearch/v235/main/assets/hsieh24a/hsieh24a.pdf; retrieved published primary PDF successfully."
+    },
+    {
+      "service": "Local read",
+      "path": "origin156_build/parent_source/src/mcts/memory155.rs",
+      "error": "No such file or directory",
+      "resolution": "No native feature-index claim made from this absent path; native156 agent owns actual schema integration."
+    }
+  ],
+  "scope_and_exclusions": {
+    "reviewed_local": [
+      "origin155_build/NEXT156_SPEC.md",
+      "origin155_build/report_agent/REPORT155_final.md",
+      "origin155_build/theory_agent/CANDIDATES155_THEORY.json",
+      "origin155_build/CANDIDATES155_CODE.json"
+    ],
+    "full_historical_catalog_exhaustive": false,
+    "raw_copyrighted_sources_saved_to_artifact": false,
+    "remote_mutation": false,
+    "git_mutation": false,
+    "production_implementation_by_this_agent": false
+  },
+  "web_citation_handoff": "CITATION_HANDOFF156.json records usable refs and web-only error/challenge pages; primary facts remain independently checked through Parallel."
+}
