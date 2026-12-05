@@ -1,4 +1,28 @@
 {
+  "C01": {
+    "consumer": "Native Rust policy-head proposal, PRNG-to-grid CDF and current-gradient correction; exact finite Fraction prototype is separate",
+    "current_cycle_dependencies": [
+      "N158-R03",
+      "N158-R04"
+    ],
+    "definition": "Realize the continuous proposal on integer CDF cells and correct with its actual finite-grid probability.",
+    "empirical_credit": 0,
+    "equation": "q_digital,i=k_i/S; sum_i k_i=S; k_i>=ceil(S*epsilon/n); E[w_I*g_I/q_digital,I]=sum_i w_i*g_i",
+    "historical_components": [],
+    "id": "N158-C01",
+    "implementation_status": "exact finite prototype checked; production Rust owned by root",
+    "lineage": [
+      "N157-C08",
+      "N157-R02"
+    ],
+    "mission_link": "Remove executable proposal-denominator mismatch while preserving exploration and complete paid-compute accounting.",
+    "name": "support-preserving finite-grid importance correction",
+    "novelty_scope": "new concrete digital-law realization in the inspected Quartz record; importance sampling and integer apportionment are established",
+    "proof": "C01_DIGITAL_PROPOSAL158.md",
+    "stage": "C01",
+    "theory_status": "derived",
+    "verification": "C01_CHECK.json"
+  },
   "R01": {
     "consumer": "Native policy-head epoch/refresh controller; conditional constant-cost and variance-envelope policy, with whole-CPU timing",
     "definition": "Intersect a strict paid epoch break-even bound with a declared residual-variance envelope acceptance rule to construct a finite integer refresh-age interval.",
