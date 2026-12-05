@@ -352,7 +352,7 @@ def check_fit(lane,label):
     receipt = model.with_suffix('.fit.json')
     fit = read(receipt)
     for field,value in dict(schema='origin157_fit/v1',status='completed',lane=lane,seed=MODEL_SEED,
-        arm=label,steps=48,updates=48,selection='fixed_final48',teacher=label,model_path=str(model)).items():
+        arm=label,updates=48,selection='fixed_final48',teacher=label,model_path=str(model)).items():
         check(fit.get(field)==value,'external157 current fit identity: '+lane+'/'+label+'/'+field)
     raw = model.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()

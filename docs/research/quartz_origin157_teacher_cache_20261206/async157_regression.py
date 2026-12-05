@@ -88,7 +88,12 @@ include!("fixture.rs");
             receipt['build_exit'] = 'timeout360'
     receipt['build_seconds'] = time.monotonic()-start
     if receipt['build_exit'] == 0:
-        binary = runtime/'target/debug/quartz_async_credit_fixture'
+        compiled = runtime/'target/debug/quartz_async_credit_fixture'
+        binary = dest/'quartz_async_credit_fixture'
+        shutil.copyfile(compiled, binary)
+        binary.chmod(compiled.stat().st_mode)
+        assert sha(binary) == sha(compiled)
+        receipt['retained_binary_path'] = str(binary)
         receipt['binary_sha256'] = sha(binary)
         start = time.monotonic()
         with (dest/'run.stdout.bin').open('wb') as out, (dest/'run.stderr').open('wb') as err:
