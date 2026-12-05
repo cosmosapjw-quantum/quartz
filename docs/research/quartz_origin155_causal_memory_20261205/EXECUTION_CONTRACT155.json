@@ -1,0 +1,66 @@
+{
+  "schema": "origin155_execution_contract/v1",
+  "parent": "25db97642444e38c74facf7eca6fa0ad120a681f",
+  "endpoint": "--state152",
+  "native_contract": "NATIVE155_CONTRACT.json",
+  "native_arms": [
+    "cpu_fresh155",
+    "cpu_memory155",
+    "cpu_gate155",
+    "cpu_blind155",
+    "cpu_gate_bypass155",
+    "cpu_gate_memory155"
+  ],
+  "memory": {
+    "game_rules_PUCT_production_default": "unchanged",
+    "old_statistics_import": false,
+    "stale_payload_hits": false
+  },
+  "gate": {
+    "source": "actual155 paired paid-Z/paid-M causal headers",
+    "target": "final operation CPU difference in milliseconds",
+    "architecture": [
+      12,
+      8,
+      1
+    ],
+    "parameters": 113,
+    "updates": 512,
+    "seed": 1550501,
+    "float_arithmetic": "f64",
+    "nominal_caps": [
+      16,
+      32
+    ],
+    "paired_acquisitions": 3680
+  },
+  "science": {
+    "lanes": 23,
+    "families": 6,
+    "fits": 230,
+    "fit_seeds": [
+      1555101,
+      1555103
+    ],
+    "student_labels": [
+      "F",
+      "M",
+      "G",
+      "D",
+      "P"
+    ],
+    "student_updates": 48,
+    "student_lr": 0.08,
+    "hinge_lambda": 0.25,
+    "cost_cells_per_window": 1840,
+    "cost_windows": 2,
+    "native_games": 506,
+    "external_games": 76,
+    "specification": "NUMERICS155.md"
+  },
+  "release": {
+    "theory": "frozen before implementation",
+    "science": "exact verified binary/driver/gates/panel plan required",
+    "negative_outcome": "preserve without heldout tuning"
+  }
+}

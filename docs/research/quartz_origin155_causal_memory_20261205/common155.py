@@ -49,6 +49,9 @@ def checkpoint(stage,note,extra=()):
  frozen=D/'THEORY_FREEZE155.json'
  if frozen.exists():
   for name,digest in read(frozen)['sources'].items():assert sha(D/name)==digest,('frozen theory changed',name)
+ design=D/'DESIGN_FREEZE155.json'
+ if design.exists():
+  for name,digest in read(design)['sources'].items():assert sha(D/name)==digest,('frozen design changed',name)
  allowed={'src/mcts/memory155.rs','src/mcts/memory153.rs','src/mcts/state152.rs'}
  assert set(git('diff','--name-only',BASE,'--','src').splitlines())<=allowed,'out-of-scope native change'
  stagefile=D/'STAGES155.jsonl'
