@@ -1,0 +1,27 @@
+[package]
+name = "quartz_async_credit_fixture"
+version = "0.1.0"
+edition = "2021"
+[[bin]]
+name = "quartz_async_credit_fixture"
+path = "main.rs"
+[features]
+default = []
+onnx = []
+idea-foundry = []
+[dependencies]
+arc-swap = "=1.9.1"
+bumpalo = "=3.20.2"
+crossbeam-channel = "=0.5.15"
+libc = "=0.2.184"
+parking_lot = "=0.12.5"
+rand = "=0.8.5"
+rand_distr = "=0.4.3"
+rayon = "=1.11.0"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+smallvec = "=1.15.1"
+[profile.dev]
+opt-level = 0
+debug = 0
+incremental = false
