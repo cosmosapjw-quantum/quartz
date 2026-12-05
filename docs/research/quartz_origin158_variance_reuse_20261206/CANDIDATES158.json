@@ -72,6 +72,29 @@
     "theory_status": "derived",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "Scalar binary-logit Hessian-control prototype and explicit paid refresh/operator graph",
+    "current_cycle_dependencies": [
+      "N158-R03"
+    ],
+    "definition": "Test whether an additional paid local derivative can reduce residual sampling error enough to justify its complete cost.",
+    "empirical_credit": 0,
+    "equation": "s_i=g_i(theta_s)+J_i(theta_s)*Delta; Var(g_hat)<=||Delta||^4/(4*m)*sum_i w_i^2*M_i^2/q_i",
+    "historical_components": [],
+    "id": "N158-C04",
+    "implementation_status": "finite executable reserve prototype checked; excluded from frozen primary eight-arm campaign",
+    "lineage": [
+      "N157-R02",
+      "N157-R03"
+    ],
+    "mission_link": "Test whether an additional paid local derivative can reduce residual sampling error enough to justify its complete cost.",
+    "name": "Taylor snapshot control with quartic variance envelope",
+    "novelty_scope": "new precise equation/consumer composition in the inspected Quartz record; underlying quantization, dynamic programming and Taylor principles are established",
+    "proof": "C04_RESERVE158.md",
+    "stage": "C04",
+    "theory_status": "derived",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "Native policy-head epoch/refresh controller; conditional constant-cost and variance-envelope policy, with whole-CPU timing",
     "definition": "Intersect a strict paid epoch break-even bound with a declared residual-variance envelope acceptance rule to construct a finite integer refresh-age interval.",
