@@ -1,0 +1,67 @@
+{
+  "cloud_sync_claim": false,
+  "deletion_scope": [
+    "/home/cosmosapjw/quantum/research/quartz_origin155_backup_hot_20261205",
+    "/home/cosmosapjw/quantum/research/quartz_origin155_backup_hot_20261205_operations"
+  ],
+  "execution_command": "python -B cleanup_hot_backup155.py --execute --quiescent; redirect stdout/stderr to external storage, never HOT or OPS",
+  "files": {
+    "TEST_CLEANUP_HOT155.log": {
+      "bytes": 984,
+      "sha256": "bb2a9e661cc63782c4ad22766638edd7a76ade963e9aa2888f95a9f10f0903b4"
+    },
+    "cleanup_hot_backup155.py": {
+      "bytes": 13927,
+      "sha256": "0919dc5d535fe7a3a4a1229074405181f6b42a5ef5e8a5b74bf05726982e4e53"
+    },
+    "test_cleanup_hot_backup155.py": {
+      "bytes": 7387,
+      "sha256": "7e6f7df647213b7d47bd442cad208fd79596f29548138fab9e93583892a3e2cc"
+    }
+  },
+  "live_deletions": 0,
+  "process_census_limit": "Protected or unreadable same-UID infrastructure processes are recorded. No complete process census is claimed; root explicitly acknowledges controlled writer quiescence.",
+  "protected_scope": "No writes to scientific RUN, parent154 backup/worktree, Git worktree source or logical external alias. This is a scoped operation statement, not a new complete byte audit of all protected trees.",
+  "receipt_contract": {
+    "fields": [
+      "head",
+      "tree",
+      "manifest_sha256",
+      "readback_sha256",
+      "publication_sha256",
+      "removed_paths",
+      "archived_ops_directory",
+      "verification_counts",
+      "protected_scope"
+    ],
+    "locations": "external/hot_operations155/CLEANUP-C10-<unix_ns>/BEFORE_DELETE.json and RESULT.json; exact file inventories and all OPS bytes retained beside them",
+    "status": "verified_duplicates_removed"
+  },
+  "recorded_at_utc": "2026-12-05T02:14:37.163907+00:00",
+  "remote_executions": 0,
+  "required_execution_gates": [
+    "Explicit root go and --execute --quiescent after controlled checkpoint/restore/log writers exit",
+    "Matching successful external READBACK-C10, exact C10 head/tree/manifest/publication, all20 stage identities and full historical CAS counts/bytes",
+    "Completed C10 mirror STATE with exact external ledger and CAS coverage",
+    "Every HOT CAS fully hashed; corresponding external stat matches completed mirror STATE after successful full external restore",
+    "Every nonobject HOT file fully byte-matches its external counterpart",
+    "Every OPS file copied and fully hash/readback-verified into a new external hot_operations155 archive before deletion",
+    "No observed HOT/OPS command/map/fd/exe/cwd users at preflight or immediately before deletion; protected-process visibility limitation retained"
+  ],
+  "reviewed_adapter_sha256": "75654ca1ef1e9dcbea092cce48c8e4c0bc1876f4051aae2a633791b3707b2471",
+  "schema": "origin155_HOT_cleanup_local_verification/v1",
+  "scientific_jobs": 0,
+  "status": "LOCAL_TESTS_PASSED_REMOTE_NOT_EXECUTED",
+  "tests": {
+    "command": "python -B origin155_build/storage_agent/test_cleanup_hot_backup155.py",
+    "exit_code": 0,
+    "outcomes": [
+      "Exact external C10 readback/head/manifest/history count binding and rejection of mismatches",
+      "Only fixed HOT/OPS purge scope; any new unverified path blocks deletion",
+      "A real open OPS writer file descriptor is observed, including the cleanup process itself",
+      "Every OPS file including STATE, unmirrored checkpoint receipt, failed partial and execution log is archived before deletion; unrelated file and logical alias remain"
+    ],
+    "passed": 4,
+    "scope": "Local temporary files only. Full workflow test uses a synthetic readback/publication package and mocked process census; real open-writer detection is exercised separately. No actual C10 restore or live deletion was performed."
+  }
+}
