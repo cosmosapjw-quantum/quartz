@@ -1,0 +1,1344 @@
+{
+  "controls": {
+    "cases": 5600,
+    "fixed96_refresh_cap": 9,
+    "fixed96_work_cadence_interval": [
+      11,
+      32
+    ],
+    "status": "finite_integer_controls_passed"
+  },
+  "independent_learning_trajectories_claim": false,
+  "limitations": "forward count alone is not a CPU certificate; no guarantee of variance feasibility or loss/root improvement; original P2 unchanged",
+  "mean_refreshes": 18.565217391304348,
+  "new_empirical_reward": 0,
+  "new_training_runs": 0,
+  "next_consumer": "intersect this exact work constraint with the independently declared variance/step-size condition before a new refresh policy is released",
+  "producer_sha256": "3474622ad243e0cbd3ab59102c4c0dbfab259301a5e0c27eca2a8d7265f30bef",
+  "proof": "C=nR+m(T-R); strict C<bT iff R<=floor(((b-m)T-1)/(n-m)), with 1<=R<=T and n>m",
+  "records": [
+    {
+      "actual_head_forwards": 933,
+      "actual_refreshes": 27,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "chess/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3080,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/chess/1585101/cv_adaptive1.receipt.json",
+        "sha256": "7b085088ae4d7fea5b35d83b11ab854377edeff3bf1d964d84b5606b2a507493"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 778,
+      "actual_refreshes": 22,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "chess/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3088,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/chess/1585103/cv_adaptive1.receipt.json",
+        "sha256": "86123dcaa28227acdaba8c91706f1039f061851a40fb86abf3743e1a1ea57bd7"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 561,
+      "actual_refreshes": 15,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "chess/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3060,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/chess/1585107/cv_adaptive1.receipt.json",
+        "sha256": "6d7b4f0be6a7670de35109b57262cf041bf0063664c4541ac6898846e12854ae"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 933,
+      "actual_refreshes": 27,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "chess960/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3087,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/chess960/1585101/cv_adaptive1.receipt.json",
+        "sha256": "68bcd0a487cdfa8e6fde594d07427609127a0ee4a8e7f0a8d9b49fa3a31cf9e5"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 871,
+      "actual_refreshes": 25,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "chess960/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3079,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/chess960/1585103/cv_adaptive1.receipt.json",
+        "sha256": "05084326a4a1e2c383324a8f0cb16e93d43558c6951ed080cea83d40f114e78d"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 747,
+      "actual_refreshes": 21,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "chess960/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3087,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/chess960/1585107/cv_adaptive1.receipt.json",
+        "sha256": "11f0eea8cad91367e5d37823e47e360425889c240ea329681623d3fa4482df26"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1026,
+      "actual_refreshes": 30,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_cn/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3071,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_cn/1585101/cv_adaptive1.receipt.json",
+        "sha256": "c6de56878661e78d147f97814e9338be0005a47d8f86627961a2b347e54dd661"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 716,
+      "actual_refreshes": 20,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_cn/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3102,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_cn/1585103/cv_adaptive1.receipt.json",
+        "sha256": "8331383b3c8501e8cc7127e23486fd372e97e259b137e770d467b61e64ff5d49"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 716,
+      "actual_refreshes": 20,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_cn/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3090,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_cn/1585107/cv_adaptive1.receipt.json",
+        "sha256": "a665640ef303f52e6513005995ab183a7ce3dd72875a4d0f986ed1fa76a9bb96"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 530,
+      "actual_refreshes": 14,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_jp/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3082,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_jp/1585101/cv_adaptive1.receipt.json",
+        "sha256": "05d88003d04dcac70d7275bd2b5ff859b01da3ef2c8d435ad49c12c5ae78becc"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 406,
+      "actual_refreshes": 10,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_jp/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3070,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_jp/1585103/cv_adaptive1.receipt.json",
+        "sha256": "7e2da9ef7fffcbb5f29d9430cf73653458d81ac1c5da4c72eb1fa079c1c7e344"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 437,
+      "actual_refreshes": 11,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_jp/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3091,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_jp/1585107/cv_adaptive1.receipt.json",
+        "sha256": "9b801a6ac1acda8d1ec1bd86911feeadb65914e0334891d8adbeafda7b6886b4"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1212,
+      "actual_refreshes": 36,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_kr/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3093,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_kr/1585101/cv_adaptive1.receipt.json",
+        "sha256": "b670b2f7fa80831fb059b14a435c1f94ed3b4919cf173caf6dc4a1c5d3823348"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 747,
+      "actual_refreshes": 21,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_kr/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3069,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_kr/1585103/cv_adaptive1.receipt.json",
+        "sha256": "4d2e25c25a26f917a4364dab44514409164c341939bf4e2fdb4911b9973ecefb"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 747,
+      "actual_refreshes": 21,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go13_kr/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3081,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go13_kr/1585107/cv_adaptive1.receipt.json",
+        "sha256": "73088e47a067613eaeaa3ced64efaa459102ec448f677723337105d3b8f78779"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1057,
+      "actual_refreshes": 31,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_cn/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3091,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_cn/1585101/cv_adaptive1.receipt.json",
+        "sha256": "06b4277c5749dea8d6c12f7ddacf4b4d2622a76e69eb0005ae5f3f3ae43b123e"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1026,
+      "actual_refreshes": 30,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_cn/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3091,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_cn/1585103/cv_adaptive1.receipt.json",
+        "sha256": "65fb0daf89fdbdc147dd908950953240cd86f192895823a1eb99240093b6d8a3"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1057,
+      "actual_refreshes": 31,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_cn/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3092,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_cn/1585107/cv_adaptive1.receipt.json",
+        "sha256": "cd35315eb4905ede0305c264d8a792313a2a63304d1cbe8bfdbfcc285a41808c"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1026,
+      "actual_refreshes": 30,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_jp/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3073,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_jp/1585101/cv_adaptive1.receipt.json",
+        "sha256": "a5b18ca1237646f73fad91edb1bb3533f5ff60435521b8683656f40d4a6d865c"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 995,
+      "actual_refreshes": 29,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_jp/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3087,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_jp/1585103/cv_adaptive1.receipt.json",
+        "sha256": "9f2398f58b5f102bbcd618a24dbda883aacfa284ad7bb2c401f6b8062291ce11"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1026,
+      "actual_refreshes": 30,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_jp/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3091,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_jp/1585107/cv_adaptive1.receipt.json",
+        "sha256": "51847fcb662e08e2f66f5459cd24581017fee237d1072ae9fbdfd723c5ef8533"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1026,
+      "actual_refreshes": 30,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_kr/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3082,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_kr/1585101/cv_adaptive1.receipt.json",
+        "sha256": "fec73231e2880a368a0339383d099073ba5fac9d132b4fb59387e929cc82b482"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 995,
+      "actual_refreshes": 29,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_kr/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3088,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_kr/1585103/cv_adaptive1.receipt.json",
+        "sha256": "77fd8ce93305d476298e1bcaddee16dfd9d3945aff8ac5aea18a60a50390d9b7"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1026,
+      "actual_refreshes": 30,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go19_kr/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3082,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go19_kr/1585107/cv_adaptive1.receipt.json",
+        "sha256": "e509c38ad6606cbb72e806cc99433e76e049e9a4b7f5da4af296f5dcdff10052"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 437,
+      "actual_refreshes": 11,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go5_cn/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3076,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go5_cn/1585101/cv_adaptive1.receipt.json",
+        "sha256": "9853da85ae554439c90f150fc2b9cb83fa60d1e03a7ab439dd2d5a09321fffd6"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 468,
+      "actual_refreshes": 12,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go5_cn/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3086,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go5_cn/1585103/cv_adaptive1.receipt.json",
+        "sha256": "2309310e32a61532a0ce86e6a5a9d3e5bcd5e26bac33fef36c0bfbd99a54a3dc"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 406,
+      "actual_refreshes": 10,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go5_cn/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3075,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go5_cn/1585107/cv_adaptive1.receipt.json",
+        "sha256": "e40567acdb4c3db031d0acc9aa9d2f73c2b8bbe1a569fd9eef0cf6e8ae01551b"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 809,
+      "actual_refreshes": 23,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_cn/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3086,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_cn/1585101/cv_adaptive1.receipt.json",
+        "sha256": "01dbbd1b9f46a24fbb24b27e57be1cbcc519f8d351bac5204b97d52c599df0b4"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1057,
+      "actual_refreshes": 31,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_cn/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3076,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_cn/1585103/cv_adaptive1.receipt.json",
+        "sha256": "49e1817ecfa4fc8b2324793918f94eb99dde0ce984961571d5d392d05bfbd2a8"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 468,
+      "actual_refreshes": 12,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_cn/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3067,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_cn/1585107/cv_adaptive1.receipt.json",
+        "sha256": "0e497a41183732994e5c6dd7886eb85eb6e8751b8a7ad01a6f9d62f0583c6de5"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 530,
+      "actual_refreshes": 14,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_jp/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3077,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_jp/1585101/cv_adaptive1.receipt.json",
+        "sha256": "4b6fd90b5c514c2a220d22e18c76473cecfa5c37e356a50cf8ebb2a89191c5f6"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 623,
+      "actual_refreshes": 17,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_jp/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3065,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_jp/1585103/cv_adaptive1.receipt.json",
+        "sha256": "09d2433ad59ff37ff279c2b8a8a31aa132f78a5d5b619edd91329f1f4f9226cc"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 375,
+      "actual_refreshes": 9,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "go9_jp/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3091,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_jp/1585107/cv_adaptive1.receipt.json",
+        "sha256": "58447806c806ee42e64ab680482f411220445d01501834c4efedd0121a3c4b7b"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 747,
+      "actual_refreshes": 21,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_kr/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3084,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_kr/1585101/cv_adaptive1.receipt.json",
+        "sha256": "b66fe15a89b7b5e5a4110db069e2226754417341cb2461ccfbd77a9fbf6469bf"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 995,
+      "actual_refreshes": 29,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_kr/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3071,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_kr/1585103/cv_adaptive1.receipt.json",
+        "sha256": "a8544214f5b1e6565c1d1a7fa21dc45f8da48a69f1b4fbe1e7a24b148c4925a0"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 437,
+      "actual_refreshes": 11,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "go9_kr/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3076,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/go9_kr/1585107/cv_adaptive1.receipt.json",
+        "sha256": "08dc3dc90ff69fb8d86b031686f1377b4b573d47c74c2d914459f640f62df9d2"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1088,
+      "actual_refreshes": 32,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_caro/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3138,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_caro/1585101/cv_adaptive1.receipt.json",
+        "sha256": "99c62ed9c94fe2f365d0124968dde0545dcf5328d7455bde54082adff3e2dd79"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1057,
+      "actual_refreshes": 31,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_caro/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3128,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_caro/1585103/cv_adaptive1.receipt.json",
+        "sha256": "5ea8a791d5c592b2f868cde3b441ff49512adda6884d59b5201ce46ae65ce415"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1119,
+      "actual_refreshes": 33,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_caro/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3137,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_caro/1585107/cv_adaptive1.receipt.json",
+        "sha256": "8e773fd82bea3f0bdb1fa32697cf7f42aaba66617816f6822312be4465ab6b3e"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 716,
+      "actual_refreshes": 20,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_free/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3124,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_free/1585101/cv_adaptive1.receipt.json",
+        "sha256": "3a175638163e1bb633539661e4bd2ee6b555012247e1b35f3aa0a86bafe02b64"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 623,
+      "actual_refreshes": 17,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_free/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3123,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_free/1585103/cv_adaptive1.receipt.json",
+        "sha256": "587fa1b1be2edbf187fb88d5b72e5973b90e86451859ec613fb34c505e579003"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 685,
+      "actual_refreshes": 19,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_free/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3125,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_free/1585107/cv_adaptive1.receipt.json",
+        "sha256": "756c82d35153b06d0b62e1837671153504c65e6782c7db2b31e3aaf329faaa34"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 499,
+      "actual_refreshes": 13,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_omok/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3138,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_omok/1585101/cv_adaptive1.receipt.json",
+        "sha256": "6e7fd9d73ec089e5c51477efeb75bcf8bb8529027c27c9b446d8270968c44786"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 437,
+      "actual_refreshes": 11,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_omok/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3105,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_omok/1585103/cv_adaptive1.receipt.json",
+        "sha256": "4ae7adb7c74c451139de2289b8ba738474399a61f166608d7de4fe7d3d5e64dc"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 499,
+      "actual_refreshes": 13,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_omok/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3115,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_omok/1585107/cv_adaptive1.receipt.json",
+        "sha256": "0f6d6558ffe8a9e5ed0f4b859256a706e2a454771d22f430f318e583e085cb07"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 468,
+      "actual_refreshes": 12,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_renju/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3143,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_renju/1585101/cv_adaptive1.receipt.json",
+        "sha256": "dae7f940b24f51946f57008826c69ef59c533be5b3a72426f132ceeb2816065c"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 406,
+      "actual_refreshes": 10,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_renju/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3125,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_renju/1585103/cv_adaptive1.receipt.json",
+        "sha256": "e39ecc2404464c40e654b1babcb541fc607d3c37aecb801e42303ea3852d84fa"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 468,
+      "actual_refreshes": 12,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_renju/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3131,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_renju/1585107/cv_adaptive1.receipt.json",
+        "sha256": "4dde5db1d73af62e9b49f712feff7040dc7044f181482c923a5af1cbac09e41f"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 499,
+      "actual_refreshes": 13,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_std/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3121,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_std/1585101/cv_adaptive1.receipt.json",
+        "sha256": "2f35d7808e904d93f9addc44a8d2fe77d69ee72c8cc59bf4b63c0e78aa2ac535"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 437,
+      "actual_refreshes": 11,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_std/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3108,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_std/1585103/cv_adaptive1.receipt.json",
+        "sha256": "90deae26fc6506e2b25685040578ac2d6e563648ef6cd76fc2a9ee98044b1d17"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 468,
+      "actual_refreshes": 12,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku15_std/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3123,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku15_std/1585107/cv_adaptive1.receipt.json",
+        "sha256": "8abc79e2aca167b14a93ce8f57b49d8e28c8b77a0621c9b8269e4ec3133fe70a"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 561,
+      "actual_refreshes": 15,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku7/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3082,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku7/1585101/cv_adaptive1.receipt.json",
+        "sha256": "95e6def5499ba01048edb768c6fc8000ad4622e277311433103dcbe494c9bed6"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 561,
+      "actual_refreshes": 15,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku7/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3092,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku7/1585103/cv_adaptive1.receipt.json",
+        "sha256": "1d9586eaa4bd827117e3d41f10177d07707312df37002e3efebd264f28a4c0e5"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 561,
+      "actual_refreshes": 15,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "gomoku7/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3072,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku7/1585107/cv_adaptive1.receipt.json",
+        "sha256": "14a9012fbed90b4b80468d8fdf66afa5782f9f87cf5c15015758c9f3b32b32a9"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 344,
+      "actual_refreshes": 8,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "gomoku9/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3090,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku9/1585101/cv_adaptive1.receipt.json",
+        "sha256": "88936a958d86a072b99cb4e6cc6323d4cc0a61ba32e9899a7312db2c4f2f96d4"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 375,
+      "actual_refreshes": 9,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "gomoku9/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3080,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku9/1585103/cv_adaptive1.receipt.json",
+        "sha256": "66683cd78e7ac0bcc3e25d681c74265e10a4f801861519cfd888d4294e265f3a"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 313,
+      "actual_refreshes": 7,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "gomoku9/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3090,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gomoku9/1585107/cv_adaptive1.receipt.json",
+        "sha256": "c180248e7fd2c3aef55be15518341b1913d2c08456b707cbd9e02b23c0211c50"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 282,
+      "actual_refreshes": 6,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "gravity_connect4/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3163,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gravity_connect4/1585101/cv_adaptive1.receipt.json",
+        "sha256": "84c5aec647bb68d93c2d8e13285c6d20134c51e928e8177d124fb8be93817fb3"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 344,
+      "actual_refreshes": 8,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "gravity_connect4/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3133,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gravity_connect4/1585103/cv_adaptive1.receipt.json",
+        "sha256": "b1fafb90b95f155da88bda5ed60fbabdedebaff328ff0e117edfb2f9356d0ff4"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 251,
+      "actual_refreshes": 5,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "gravity_connect4/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3132,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/gravity_connect4/1585107/cv_adaptive1.receipt.json",
+        "sha256": "4be0ed19fbe5bcc674d3a617bed09408dba35af0ba34285900e830ebf3dab27c"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 468,
+      "actual_refreshes": 12,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "hex5/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3084,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/hex5/1585101/cv_adaptive1.receipt.json",
+        "sha256": "0d489b4f9d5d17c81d49d8114658b9aedcae328f6711221f5bd623c240d2e533"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 499,
+      "actual_refreshes": 13,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "hex5/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3083,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/hex5/1585103/cv_adaptive1.receipt.json",
+        "sha256": "bce007ed2477bae67c9fc7c0bca627fa2a70a57f8add4c0ce15a4d6164ac93e2"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 499,
+      "actual_refreshes": 13,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "hex5/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3082,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/hex5/1585107/cv_adaptive1.receipt.json",
+        "sha256": "c44260cdde2d60609c2cba622d7dbcbb143341ad5a8fa1ac08c6cd2774d46060"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1088,
+      "actual_refreshes": 32,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "rapfi15/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3082,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/rapfi15/1585101/cv_adaptive1.receipt.json",
+        "sha256": "27f5205f2e153e42d39ff5164e29828f256ff80f23f52272b61c4f1f55379147"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1026,
+      "actual_refreshes": 30,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "rapfi15/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3084,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/rapfi15/1585103/cv_adaptive1.receipt.json",
+        "sha256": "518036a476bdd781e7f5032639d064a128bc3b24682db3d8a19df7425582fcad"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 1088,
+      "actual_refreshes": 32,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": false,
+      "input_key": "rapfi15/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3073,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/rapfi15/1585107/cv_adaptive1.receipt.json",
+        "sha256": "e7f8c48d22e68bcdc25c0563ec5fdafb97760def664abfafcd9039452ed8795f"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 220,
+      "actual_refreshes": 4,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "tictactoe/1585101",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3111,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/tictactoe/1585101/cv_adaptive1.receipt.json",
+        "sha256": "73f8e54b47c84c342f8e17093b28d16fe01af734c604f6575cb13a6a74000f47"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 220,
+      "actual_refreshes": 4,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "tictactoe/1585103",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3101,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/tictactoe/1585103/cv_adaptive1.receipt.json",
+        "sha256": "bf27bc705a18d8230fed8cc4aff233523799668261ebbe04ee002a292c70be45"
+      },
+      "updates": 96
+    },
+    {
+      "actual_head_forwards": 220,
+      "actual_refreshes": 4,
+      "baseline_head_forwards": 384,
+      "has_strict_head_forward_saving": true,
+      "input_key": "tictactoe/1585107",
+      "maximum_strictly_cheaper_refreshes": 9,
+      "minimum_work_feasible_cadence": [
+        11,
+        32
+      ],
+      "population": 32,
+      "source_receipt": {
+        "bytes": 3111,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/runs/fixed/0/tictactoe/1585107/cv_adaptive1.receipt.json",
+        "sha256": "d38ef16ca5db02a0f8b5363e05146d26c39d4d7197a90ff39dfe00c7fcd03c23"
+      },
+      "updates": 96
+    }
+  ],
+  "refresh_range": [
+    4,
+    36
+  ],
+  "schema": "origin158_exact_refresh_work_frontier/v1",
+  "source": {
+    "bytes": 12515248,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/HEAD_ANALYSIS158.json",
+    "sha256": "58e5cfcedfb86a0d081f9e1857fc2cea0f8f33f375d2d056d6549ebacf68320d"
+  },
+  "unique_input_trajectories": 69,
+  "without_head_forward_saving": 59
+}
