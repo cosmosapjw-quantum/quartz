@@ -1,26 +1,28 @@
 {
-  "admission_status": "partial",
+  "admission_status": "final",
   "allocation_diagnostic_inputs": 1104,
   "artifacts": {
     "MATHHARNESS157.json": {
-      "bytes": 3182059,
-      "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/updates/3590ad6e9b8187506aacc6f395b32685c5d2a883836e20e17ca951b82fcb83e2/MATHHARNESS157.json",
-      "sha256": "4d02dbe802bda856b623e4cfb2e0d45ed57276e63d74f1b6c4d125fb703ce7cb"
+      "bytes": 3204432,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/updates/4c6e30821c5d44b17cb58253caf6760cdbc5bcca580362ac7b48b9a8e1677e85/MATHHARNESS157.json",
+      "sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
     },
     "MUTATIONS157.json": {
-      "bytes": 5437362,
-      "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/updates/3590ad6e9b8187506aacc6f395b32685c5d2a883836e20e17ca951b82fcb83e2/MUTATIONS157.json",
-      "sha256": "45b04549affcfddb384cc6aa06e3417de8f4636e89539b4adbc73a96392289bc"
+      "bytes": 5440555,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/updates/4c6e30821c5d44b17cb58253caf6760cdbc5bcca580362ac7b48b9a8e1677e85/MUTATIONS157.json",
+      "sha256": "aca7b01b3b10096ca961b9f8950606b55410a18c10dc06374e152ee283dc692f"
     },
     "ROBUST157.json": {
-      "bytes": 147114,
-      "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/updates/3590ad6e9b8187506aacc6f395b32685c5d2a883836e20e17ca951b82fcb83e2/ROBUST157.json",
-      "sha256": "5bce1433a814382ab08807448de91f576953a9e774a7b3e20172df6196b2034b"
+      "bytes": 147113,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/updates/4c6e30821c5d44b17cb58253caf6760cdbc5bcca580362ac7b48b9a8e1677e85/ROBUST157.json",
+      "sha256": "bc158f16ed66d78b392a6a1d68d41a50eaf3ae5c766f697142594a41daf40b81"
     }
   },
   "credit_scope": "direct consumer and declared namespace/unit; no ancestral propagation or probability-of-strength claim",
-  "current_candidates": 19,
-  "deferred_events_admitted_this_stage": [],
+  "current_candidates": 20,
+  "deferred_events_admitted_this_stage": [
+    "empirical157:018d7dbfa3b4417e51b2d68ca4edc64f92a114c55d0d496cfb856a3da85d9921"
+  ],
   "duplicate_event_ids_at_creation": [
     "empirical157:9a90a533d1a0a658f793998ad29f950a4381652e2448b6683d1d295cb5beea51",
     "empirical157:6a9912fda0921fd200d5062b4acc9077e7a46986a8124b5e4ddaf9ed033b5653",
@@ -45,10 +47,10 @@
     "empirical157:b8661f21a8efa273c06917906b858d5c898c28dcb6491d3d5cca2d7c275e539d"
   ],
   "first_materialization_cost": {
-    "cpu_ns": 5669112400,
-    "self_cpu_ns": 5669112400,
+    "cpu_ns": 5630262107,
+    "self_cpu_ns": 5630262107,
     "waited_child_cpu_ns": 0,
-    "wall_ns": 3912911819
+    "wall_ns": 3881860037
   },
   "harness_before": {
     "bytes": 888889,
@@ -62,16 +64,16 @@
   "leave_one_family_out_solves": 84,
   "namespace_event_counts": {
     "cost": 12,
-    "learning": 6,
+    "learning": 7,
     "strength": 3
   },
-  "new_event_ids": [],
-  "nonzero_priority_events": 11,
-  "parent_semantic_sha256": "ec418e886f04bf6227eebc35dff26b6a66b316f3f475672733a755291f9c042e",
-  "parent_unchanged": true,
-  "pending_deferred_event_ids": [
+  "new_event_ids": [
     "empirical157:018d7dbfa3b4417e51b2d68ca4edc64f92a114c55d0d496cfb856a3da85d9921"
   ],
+  "nonzero_priority_events": 12,
+  "parent_semantic_sha256": "ec418e886f04bf6227eebc35dff26b6a66b316f3f475672733a755291f9c042e",
+  "parent_unchanged": true,
+  "pending_deferred_event_ids": [],
   "prior_repairs": {
     "N157-R01": {
       "after_initial_log_priority": 0.022753315253024278,
@@ -158,7 +160,7 @@
       "rule": ".25 * mean(parent lineage log_priority)"
     }
   },
-  "raw_unique_component_files": 2335,
+  "raw_unique_component_files": 2358,
   "robust_groups": 14,
   "schema": "origin157_harness_update/v1",
   "source": {
@@ -471,11 +473,11 @@
       "verified_files": 4535
     }
   },
-  "stage": "C09",
+  "stage": "C10",
   "stage_harness_before": {
-    "bytes": 3178761,
-    "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/C09/MATHHARNESS157_BEFORE.json",
-    "sha256": "f51f62dc94a8f36e618df531f44f8ad0908d71c2019006376e66b1722662f072"
+    "bytes": 3182957,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/harness157/C10/MATHHARNESS157_BEFORE.json",
+    "sha256": "f1875ed4f715d6ae1f2d6494f381e548f71423d7f9010964603ca8f054d1a899"
   },
   "status": "completed",
   "strength_zero_credit_events": [
@@ -483,7 +485,7 @@
     "empirical157:74aaa97454dde3a9d1441dd418e40bcceba31d430a811438fe2b8e4c3ec9b7f1",
     "empirical157:b8661f21a8efa273c06917906b858d5c898c28dcb6491d3d5cca2d7c275e539d"
   ],
-  "unique_events": 21,
-  "unique_semantic_component_atoms": 6206,
-  "update_key": "3590ad6e9b8187506aacc6f395b32685c5d2a883836e20e17ca951b82fcb83e2"
+  "unique_events": 22,
+  "unique_semantic_component_atoms": 6229,
+  "update_key": "4c6e30821c5d44b17cb58253caf6760cdbc5bcca580362ac7b48b9a8e1677e85"
 }
