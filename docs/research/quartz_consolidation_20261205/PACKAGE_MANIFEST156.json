@@ -1,0 +1,649 @@
+{
+  "schema": "origin156_public_consolidation_package/v1",
+  "status": "local_package_complete_six_suites_70_passed",
+  "manifest_self_excluded": true,
+  "core_files": 8,
+  "real_source_fixtures": 13,
+  "test_suites": 6,
+  "tests_passed": 70,
+  "production_core_bytes_modified": false,
+  "original_test_files_modified": false,
+  "test_patch_scope": "Public-copy core import and fixture lookup path expressions only; exact reversible transformations recorded per file.",
+  "original_and_package_sources_rechecked_after_tests": true,
+  "actual_remote_actions": 0,
+  "actual_new_scientific_fits": 0,
+  "actual_new_scientific_games": 0,
+  "actual_native_scientific_queries": 0,
+  "actual_project_archive_or_cleanup_actions": 0,
+  "public_inclusion_policy": "Only enumerated core/fixture/test/document/review/local-check files. No raw kernel/I/O/QMC evidence, private overlays, environment inventory, credentials, or scientific data/model payloads.",
+  "historical_evidence_scope": {
+    "e9d715d45e66b090b6ef78b7894d81975ad3de2d55978667278e255494f01680": "Original 15-test baseline only; current SSD/AUX behavior not attributed to this source.",
+    "8a58be5d65054fe13908faf6c7d834c5a898f7cdab0628aeb61209f992404185": "Actual root original-test 15 rerun, plus current packaged path-only-test 15 run."
+  },
+  "test_receipt": "evidence/PACKAGE_TEST_RUN156.json",
+  "compressed_log_index": "evidence/TEST_LOG_INDEX156.json",
+  "construction_notes": [
+    "The first copy attempt stopped before writing any test because the inverse replacement checker detected an ambiguous filename-only replacement. Expressions were narrowed to full BUILD path expressions; all original files were unchanged and no test suite had run. Existing staged core/fixture copies were byte-checked before continuing."
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "public_package_usage_and_scope",
+      "source": null,
+      "sha256": "cbc8ebec4b94ff8876efe83cca9d69701c9e0021e832b239fb24747a6d9e355d",
+      "bytes": 8372,
+      "mode": 420
+    },
+    {
+      "path": "assemble_consolidation156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/portability_agent/assemble_consolidation156.py",
+      "source_sha256": "8db5dbd0a456091b88e1d629a3866b2ee16fec4d0f420f8be3315348aeb48af4",
+      "sha256": "8db5dbd0a456091b88e1d629a3866b2ee16fec4d0f420f8be3315348aeb48af4",
+      "bytes": 33997,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "close_ssd_operations156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/portability_agent/close_ssd_operations156.py",
+      "source_sha256": "57bf4e3c07f55941c420bf80fbf1e37b9d7102c95cde382f20eac40dcf7e9903",
+      "sha256": "57bf4e3c07f55941c420bf80fbf1e37b9d7102c95cde382f20eac40dcf7e9903",
+      "bytes": 21614,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "compact_legacy156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/portability_agent/compact_legacy156.py",
+      "source_sha256": "21aefca9469cbe2004519c3cc11e0238bc96b0b73439c87f820f9d32691cffdb",
+      "sha256": "21aefca9469cbe2004519c3cc11e0238bc96b0b73439c87f820f9d32691cffdb",
+      "bytes": 4886,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "consolidate156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/native_agent/consolidation156/consolidate156.py",
+      "source_sha256": "8a58be5d65054fe13908faf6c7d834c5a898f7cdab0628aeb61209f992404185",
+      "sha256": "8a58be5d65054fe13908faf6c7d834c5a898f7cdab0628aeb61209f992404185",
+      "bytes": 38043,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "consolidation_runtime156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/portability_agent/consolidation_runtime156.py",
+      "source_sha256": "665ee0b8510eb78e08504c0b7aee4bb88b81ec9560837a8a64d54150603482d0",
+      "sha256": "665ee0b8510eb78e08504c0b7aee4bb88b81ec9560837a8a64d54150603482d0",
+      "bytes": 28890,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "docs/ASSEMBLER_README156.md",
+      "role": "historical_author_documentation",
+      "source": "origin156_build/portability_agent/ASSEMBLER_README156.md",
+      "source_sha256": "276fc47a03564a435d77680ab8719c4cdb5ab38dec9ffe0d0a94b42029eb7408",
+      "sha256": "276fc47a03564a435d77680ab8719c4cdb5ab38dec9ffe0d0a94b42029eb7408",
+      "bytes": 10647,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "docs/CONSOLIDATION_RUNTIME_README156.md",
+      "role": "historical_author_documentation",
+      "source": "origin156_build/portability_agent/CONSOLIDATION_RUNTIME_README156.md",
+      "source_sha256": "71844e3fc1c53d41aec46a4287d01e1d8f9142eecad70bd0971e6440430ccb9a",
+      "sha256": "71844e3fc1c53d41aec46a4287d01e1d8f9142eecad70bd0971e6440430ccb9a",
+      "bytes": 5885,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "docs/README_CONSOLIDATE156.md",
+      "role": "historical_author_documentation",
+      "source": "origin156_build/native_agent/consolidation156/README_CONSOLIDATE156.md",
+      "source_sha256": "86d852bfeeb57519a94ff3909f0dd3df1b1ed61ca7451fb5f5606f234e0e7415",
+      "sha256": "86d852bfeeb57519a94ff3909f0dd3df1b1ed61ca7451fb5f5606f234e0e7415",
+      "bytes": 13633,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "docs/README_SSD_CHECKPOINT156.md",
+      "role": "historical_author_documentation",
+      "source": "origin156_build/ssd_recovery_agent/README_SSD_CHECKPOINT156.md",
+      "source_sha256": "8f1e446c9a1d16b0756d6b24ac2e6f133b7510f3dfea3d8379f38fed329a94d7",
+      "sha256": "8f1e446c9a1d16b0756d6b24ac2e6f133b7510f3dfea3d8379f38fed329a94d7",
+      "bytes": 5714,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "docs/RETENTION_MATERIALIZER_README156.md",
+      "role": "historical_author_documentation",
+      "source": "origin156_build/portability_agent/RETENTION_MATERIALIZER_README156.md",
+      "source_sha256": "414e1b565eb359b955325b7c7ebffca083edc4074dfea725f5a04c70617f7758",
+      "sha256": "414e1b565eb359b955325b7c7ebffca083edc4074dfea725f5a04c70617f7758",
+      "bytes": 6399,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "docs/SSD_CLOSURE_README156.md",
+      "role": "historical_author_documentation",
+      "source": "origin156_build/portability_agent/SSD_CLOSURE_README156.md",
+      "source_sha256": "de4b1b570265ca6d371543513873b0549d367d3f43ae04a7b6f4b5e4c2961f5e",
+      "sha256": "de4b1b570265ca6d371543513873b0549d367d3f43ae04a7b6f4b5e4c2961f5e",
+      "bytes": 4161,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/ASSEMBLY_SSD_HANDOFF156.json",
+      "role": "historical_local_check_receipt",
+      "source": "origin156_build/portability_agent/ASSEMBLY_SSD_HANDOFF156.json",
+      "source_sha256": "ffe13be1cf7f95cff44af94351987f05dc033573156986c0304d9fa3ec5f5cbc",
+      "sha256": "ffe13be1cf7f95cff44af94351987f05dc033573156986c0304d9fa3ec5f5cbc",
+      "bytes": 5228,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/CONSOLIDATION_RUNTIME_VERIFICATION156.json",
+      "role": "historical_local_check_receipt",
+      "source": "origin156_build/portability_agent/CONSOLIDATION_RUNTIME_VERIFICATION156.json",
+      "source_sha256": "f0bb9a03d00bef2d713cc4df90f54726c3476c07722d23223c53365a23fb1f79",
+      "sha256": "f0bb9a03d00bef2d713cc4df90f54726c3476c07722d23223c53365a23fb1f79",
+      "bytes": 2224,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/FINAL_SSD_GENERIC15_CHECKS156.json",
+      "role": "historical_local_check_receipt",
+      "source": "origin156_build/native_agent/consolidation156/FINAL_SSD_GENERIC15_CHECKS156.json",
+      "source_sha256": "4e8197295aa07a0c70b1b97b452f9e0913ed9fa58bea6f517ac3c4964b29ab37",
+      "sha256": "4e8197295aa07a0c70b1b97b452f9e0913ed9fa58bea6f517ac3c4964b29ab37",
+      "bytes": 847,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/ORIGINAL_E9_CONSOLIDATION_CHECKS156.json",
+      "role": "historical_e9_baseline_only",
+      "source": "origin156_build/native_agent/consolidation156/CONSOLIDATION_CHECKS156.json",
+      "source_sha256": "df005d47698d44895b67c3b4240a4a038f16e52e95cd0641e2c9668506a0bca5",
+      "sha256": "df005d47698d44895b67c3b4240a4a038f16e52e95cd0641e2c9668506a0bca5",
+      "bytes": 4182,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/PACKAGE_TEST_RUN156.json",
+      "role": "actual_packaged_six_suite_receipt",
+      "source": "origin156_build/native_agent/consolidation156/public_package_logs156/PACKAGE_TEST_RUN156.json",
+      "source_sha256": "ccf366f2fc59d646ae444d5dbd021fbd4d575a211e753efa57d598011754710b",
+      "sha256": "ccf366f2fc59d646ae444d5dbd021fbd4d575a211e753efa57d598011754710b",
+      "bytes": 7518,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/RETENTION_MATERIALIZER_VERIFICATION156.json",
+      "role": "historical_local_check_receipt",
+      "source": "origin156_build/portability_agent/RETENTION_MATERIALIZER_VERIFICATION156.json",
+      "source_sha256": "48e3de05164feb2afba23b1d8815932b7d7b96d27f4e1332fde4fe094a30bfaa",
+      "sha256": "48e3de05164feb2afba23b1d8815932b7d7b96d27f4e1332fde4fe094a30bfaa",
+      "bytes": 2976,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/SSD_CHECKPOINT_CHECKS156.json",
+      "role": "historical_local_check_receipt",
+      "source": "origin156_build/ssd_recovery_agent/SSD_CHECKPOINT_CHECKS156.json",
+      "source_sha256": "84d9a087cf38906f6292460bf88dc43b842673c3a69c1905d5bc073a89e665af",
+      "sha256": "84d9a087cf38906f6292460bf88dc43b842673c3a69c1905d5bc073a89e665af",
+      "bytes": 2517,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/SSD_CLOSURE_REVIEW_CHECKS156.json",
+      "role": "historical_local_check_receipt",
+      "source": "origin156_build/native_agent/consolidation156/SSD_CLOSURE_REVIEW_CHECKS156.json",
+      "source_sha256": "a7bc72a663535e7182df6652904913184cfb3961a5a4dd08ed13bd5c29bd6001",
+      "sha256": "a7bc72a663535e7182df6652904913184cfb3961a5a4dd08ed13bd5c29bd6001",
+      "bytes": 686,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/SSD_GATE_AMENDMENT156.json",
+      "role": "historical_local_check_receipt",
+      "source": "origin156_build/native_agent/consolidation156/SSD_GATE_AMENDMENT156.json",
+      "source_sha256": "8710fc6679bdb140b5b01e4b051cb3b9881d25a4e093470ecdab2f76d38796bb",
+      "sha256": "8710fc6679bdb140b5b01e4b051cb3b9881d25a4e093470ecdab2f76d38796bb",
+      "bytes": 1751,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "evidence/TEST_LOGS156.tar.gz",
+      "role": "compressed_exact_local_test_logs",
+      "source": null,
+      "sha256": "3d1ce6c59107fb629c096dbfac60392af0d422357af2a0499faed1d0261aded8",
+      "bytes": 2606,
+      "mode": 420
+    },
+    {
+      "path": "evidence/TEST_LOG_INDEX156.json",
+      "role": "exact_test_log_member_index",
+      "source": null,
+      "sha256": "3369536a110ddee0b05a21ce381485a55c2f0c79954fb02362a95a6fc74914df",
+      "bytes": 3546,
+      "mode": 420
+    },
+    {
+      "path": "materialize_retention156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/portability_agent/materialize_retention156.py",
+      "source_sha256": "4e2f7c7339a7592e250b94cf3501c936e2c4d3608a174277fe3c483e9f28ae9b",
+      "sha256": "4e2f7c7339a7592e250b94cf3501c936e2c4d3608a174277fe3c483e9f28ae9b",
+      "bytes": 28924,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "reviews/ASSEMBLER_REVIEW156.md",
+      "role": "bounded_source_review",
+      "source": "origin156_build/theory_agent/ASSEMBLER_REVIEW156.md",
+      "source_sha256": "2286a0f86aafac0a161032d5d648cc5cfc1aac1f8554c1fc73fe783a2aa163cf",
+      "sha256": "2286a0f86aafac0a161032d5d648cc5cfc1aac1f8554c1fc73fe783a2aa163cf",
+      "bytes": 5853,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "reviews/CONSOLIDATE_GATE_REVIEW156.md",
+      "role": "bounded_source_review",
+      "source": "origin156_build/portability_agent/CONSOLIDATE_GATE_REVIEW156.md",
+      "source_sha256": "fa31afdc05408db387cec0524ad9b072a0878406418727c483c4e0763d85c580",
+      "sha256": "fa31afdc05408db387cec0524ad9b072a0878406418727c483c4e0763d85c580",
+      "bytes": 1632,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "reviews/RUNTIME_REVIEW156.md",
+      "role": "bounded_source_review",
+      "source": "origin156_build/native_agent/consolidation156/RUNTIME_REVIEW156.md",
+      "source_sha256": "47418947b25530b696ddcfe590001aa899ca6bcc898aee1a4b6fab7f401913c2",
+      "sha256": "47418947b25530b696ddcfe590001aa899ca6bcc898aee1a4b6fab7f401913c2",
+      "bytes": 2405,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "reviews/SSD_CLOSURE_REVIEW156.md",
+      "role": "bounded_source_review",
+      "source": "origin156_build/native_agent/consolidation156/SSD_CLOSURE_REVIEW156.md",
+      "source_sha256": "ac5fe9051d7bbcb1ba01bd378bb92fc3b48cf559f4fee5856b4002779f29f913",
+      "sha256": "ac5fe9051d7bbcb1ba01bd378bb92fc3b48cf559f4fee5856b4002779f29f913",
+      "bytes": 4481,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "reviews/SSD_DRIVER_REVIEW156.md",
+      "role": "bounded_source_review",
+      "source": "origin156_build/portability_agent/SSD_DRIVER_REVIEW156.md",
+      "source_sha256": "ac0f539d496ea2010857239ea825a563d06dc01818ea92c30b9497cb5054d201",
+      "sha256": "ac0f539d496ea2010857239ea825a563d06dc01818ea92c30b9497cb5054d201",
+      "bytes": 2225,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "select_history156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/portability_agent/select_history156.py",
+      "source_sha256": "bd4929969d17ada69faf54309dcec58d5efd9b532e31d82069315f5cd3202cab",
+      "sha256": "bd4929969d17ada69faf54309dcec58d5efd9b532e31d82069315f5cd3202cab",
+      "bytes": 13732,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "ssd_checkpoint156.py",
+      "role": "core_unchanged",
+      "source": "origin156_build/ssd_recovery_agent/ssd_checkpoint156.py",
+      "source_sha256": "a7c7181a8ec7e9bbaa0697a3d5a6ab484e625d24443b5b4df1c7548a8b25e603",
+      "sha256": "a7c7181a8ec7e9bbaa0697a3d5a6ab484e625d24443b5b4df1c7548a8b25e603",
+      "bytes": 26660,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/analyze156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/analysis_agent/analyze156.py",
+      "source_sha256": "94487d4d27d1956f494fbea693ede82c16cd679cd91d0227a7ab7e4b3ad0f215",
+      "sha256": "94487d4d27d1956f494fbea693ede82c16cd679cd91d0227a7ab7e4b3ad0f215",
+      "bytes": 42328,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/common156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/common156.py",
+      "source_sha256": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+      "sha256": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+      "bytes": 9511,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/credit_results156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/credit_results156.py",
+      "source_sha256": "9c1cec99b9fe0a1d2567d39fab4c8682b61126f4e8d2dd24b1f8315b55519f21",
+      "sha256": "9c1cec99b9fe0a1d2567d39fab4c8682b61126f4e8d2dd24b1f8315b55519f21",
+      "bytes": 20352,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/export_deployment156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/native_agent/export_deployment156.py",
+      "source_sha256": "a94a4ac5abdbd41e3646d4be9b05d7c4c652d5fafc379a072e59cdd3fe31fe74",
+      "sha256": "a94a4ac5abdbd41e3646d4be9b05d7c4c652d5fafc379a072e59cdd3fe31fe74",
+      "bytes": 20458,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/fit156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/learning_agent/fit156.py",
+      "source_sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+      "bytes": 43642,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/gate156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/gate156.py",
+      "source_sha256": "453142e48cfa93ea313c3666cce2113722cd2241c8c25fb9892ec1607b5b40dd",
+      "sha256": "453142e48cfa93ea313c3666cce2113722cd2241c8c25fb9892ec1607b5b40dd",
+      "bytes": 15677,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/harness156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/harness156.py",
+      "source_sha256": "37555e1fca23131379864c24dd5dc82af8f5057ced529c283ca4de1057cf4cee",
+      "sha256": "37555e1fca23131379864c24dd5dc82af8f5057ced529c283ca4de1057cf4cee",
+      "bytes": 5262,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/hot_backup156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/storage_agent/hot_backup156.py",
+      "source_sha256": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac",
+      "sha256": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac",
+      "bytes": 28916,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/learning152.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin154_build/gradient_agent/learning152.py",
+      "source_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+      "sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+      "bytes": 59681,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/reconcile_fit156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/analysis_agent/reconcile_fit156.py",
+      "source_sha256": "3587256cd008750df3fdf3dd1b9f11c74d2d9806d5fa2d89fadbc9de1781bf63",
+      "sha256": "3587256cd008750df3fdf3dd1b9f11c74d2d9806d5fa2d89fadbc9de1781bf63",
+      "bytes": 33289,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/research156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/research156.py",
+      "source_sha256": "ce66f7fb3363d73cd5ce82351fb490a9a64ae94fbfe669c2bbc05ac5fa6cfce0",
+      "sha256": "ce66f7fb3363d73cd5ce82351fb490a9a64ae94fbfe669c2bbc05ac5fa6cfce0",
+      "bytes": 47085,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/restore156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/restore_agent/restore156.py",
+      "source_sha256": "afa53baa06f8a8da70b6103ee5ddd64bd43d013240ec8ae3cd4226c515619ab0",
+      "sha256": "afa53baa06f8a8da70b6103ee5ddd64bd43d013240ec8ae3cd4226c515619ab0",
+      "bytes": 31149,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/fixtures/restore_probe156.py",
+      "role": "exact_real_source_fixture",
+      "source": "origin156_build/restore_agent/restore_probe156.py",
+      "source_sha256": "e40469562a260c0730408e6624f1bcc67ca61147e35e8bcab8f51a3dce77ede8",
+      "sha256": "e40469562a260c0730408e6624f1bcc67ca61147e35e8bcab8f51a3dce77ede8",
+      "bytes": 20309,
+      "mode": 420,
+      "source_bytes_unchanged": true
+    },
+    {
+      "path": "tests/test_assemble_consolidation156.py",
+      "role": "public_test_path_only_patch",
+      "source": "origin156_build/portability_agent/test_assemble_consolidation156.py",
+      "source_sha256": "2a1a169b30941e2709bc44cf2e6ebfa7d3cceb2ce566d80756ec438c7730c6b2",
+      "sha256": "e096577e161e5b8adb297369ebc022126df31bd8d29ddfd2570cb63e607fe75d",
+      "bytes": 22407,
+      "mode": 420,
+      "source_bytes_unchanged": false,
+      "patch_scope": "core import and fixture path expressions only",
+      "reverse_patches_restore_exact_source_bytes": true,
+      "test_count": 15,
+      "patches": [
+        {
+          "before": "HERE / 'assemble_consolidation156.py'",
+          "after": "HERE.parent / 'assemble_consolidation156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE.parent / 'native_agent/consolidation156/consolidate156.py'",
+          "after": "HERE.parent / 'consolidate156.py'",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/test_close_ssd_operations156.py",
+      "role": "public_test_path_only_patch",
+      "source": "origin156_build/portability_agent/test_close_ssd_operations156.py",
+      "source_sha256": "6161334dade6ce60157d87338339fe068308f6708eeb713fed8a9b0ea437ef11",
+      "sha256": "24e0d0a2895f790a377a22c6686e33d24b5ed08b4d7f7e636a567ae977aaf951",
+      "bytes": 13467,
+      "mode": 420,
+      "source_bytes_unchanged": false,
+      "patch_scope": "core import and fixture path expressions only",
+      "reverse_patches_restore_exact_source_bytes": true,
+      "test_count": 6,
+      "patches": [
+        {
+          "before": "HERE / 'close_ssd_operations156.py'",
+          "after": "HERE.parent / 'close_ssd_operations156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE.parent / 'common156.py'",
+          "after": "HERE / 'fixtures/common156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE.parent / 'storage_agent/hot_backup156.py'",
+          "after": "HERE / 'fixtures/hot_backup156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE.parent / 'restore_agent/restore156.py'",
+          "after": "HERE / 'fixtures/restore156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE.parent / 'restore_agent/restore_probe156.py'",
+          "after": "HERE / 'fixtures/restore_probe156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE.parent / 'ssd_recovery_agent/ssd_checkpoint156.py'",
+          "after": "HERE.parent / 'ssd_checkpoint156.py'",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/test_consolidate156.py",
+      "role": "public_test_path_only_patch",
+      "source": "origin156_build/native_agent/consolidation156/test_consolidate156.py",
+      "source_sha256": "5b7bcbb62b8b34f635fa33790be9aea6abd81057dc5748b19f062dd709365e4a",
+      "sha256": "8bfd6fdc85559c69ff45e47f2578de77d2789ac36c84405331d107c062a87234",
+      "bytes": 16548,
+      "mode": 420,
+      "source_bytes_unchanged": false,
+      "patch_scope": "core import and fixture path expressions only",
+      "reverse_patches_restore_exact_source_bytes": true,
+      "test_count": 15,
+      "patches": [
+        {
+          "before": "HERE/'consolidate156.py'",
+          "after": "HERE.parent/'consolidate156.py'",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/test_consolidation_runtime156.py",
+      "role": "public_test_path_only_patch",
+      "source": "origin156_build/portability_agent/test_consolidation_runtime156.py",
+      "source_sha256": "9f3b86b181e4b4e47bc44b63755cea2edad7725b9b09fc73ef702412c7942b5c",
+      "sha256": "804350806fe122dba3bffd7c41280898d97ff7dbfecb4cdc5645ba9e3b5e3e33",
+      "bytes": 18310,
+      "mode": 420,
+      "source_bytes_unchanged": false,
+      "patch_scope": "core import and fixture path expressions only",
+      "reverse_patches_restore_exact_source_bytes": true,
+      "test_count": 14,
+      "patches": [
+        {
+          "before": "BUILD = HERE.parent",
+          "after": "BUILD = HERE / 'fixtures'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE / 'consolidation_runtime156.py'",
+          "after": "HERE.parent / 'consolidation_runtime156.py'",
+          "occurrences": 2
+        },
+        {
+          "before": "BUILD / 'learning_agent/fit156.py'",
+          "after": "BUILD / 'fit156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "BUILD / 'analysis_agent/analyze156.py'",
+          "after": "BUILD / 'analyze156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "BUILD / 'analysis_agent/reconcile_fit156.py'",
+          "after": "BUILD / 'reconcile_fit156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "BUILD.parent / 'origin154_build/gradient_agent/learning152.py'",
+          "after": "BUILD / 'learning152.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "BUILD / 'native_agent/export_deployment156.py'",
+          "after": "BUILD / 'export_deployment156.py'",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "tests/test_materialize_retention156.py",
+      "role": "public_test_path_only_patch",
+      "source": "origin156_build/portability_agent/test_materialize_retention156.py",
+      "source_sha256": "b353a75583d660b0efc50509f81adfc0e3ae0b5b85e7fd60cf7220eb15f17a4a",
+      "sha256": "6d5c4e5594c434b518fb5f39bf0abc4e3f7834e7b244b3c0f751d5f4848eed76",
+      "bytes": 15528,
+      "mode": 420,
+      "source_bytes_unchanged": false,
+      "patch_scope": "core import and fixture path expressions only",
+      "reverse_patches_restore_exact_source_bytes": true,
+      "test_count": 13,
+      "patches": [
+        {
+          "before": "HERE / 'materialize_retention156.py'",
+          "after": "HERE.parent / 'materialize_retention156.py'",
+          "occurrences": 1
+        },
+        {
+          "before": "HERE.parent.parent / 'origin154_build/gradient_agent/learning152.py'",
+          "after": "HERE / 'fixtures/learning152.py'",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "path": "tests/test_ssd_checkpoint156.py",
+      "role": "public_test_path_only_patch",
+      "source": "origin156_build/ssd_recovery_agent/test_ssd_checkpoint156.py",
+      "source_sha256": "a4b4d564a4f21ea4c7023db97f6049f0d5aa536325c278d6b8d0b3144c92a61a",
+      "sha256": "21aaf0e35dc0783b5e5ce36bc2ca951192f00af23d35e65b6498da526d04c9e7",
+      "bytes": 7941,
+      "mode": 420,
+      "source_bytes_unchanged": false,
+      "patch_scope": "core import and fixture path expressions only",
+      "reverse_patches_restore_exact_source_bytes": true,
+      "test_count": 7,
+      "patches": [
+        {
+          "before": "HERE / 'ssd_checkpoint156.py'",
+          "after": "HERE.parent / 'ssd_checkpoint156.py'",
+          "occurrences": 1
+        }
+      ]
+    }
+  ]
+}

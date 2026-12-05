@@ -1,0 +1,66 @@
+{
+  "schema": "origin156_public_test_log_index/v1",
+  "archive": "TEST_LOGS156.tar.gz",
+  "archive_sha256": "3d1ce6c59107fb629c096dbfac60392af0d422357af2a0499faed1d0261aded8",
+  "archive_bytes": 2606,
+  "all_member_bytes_read_back": true,
+  "members": [
+    {
+      "member": "packaged_six_suites/test_consolidation_runtime156.log",
+      "source": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/public_package_logs156/test_consolidation_runtime156.log",
+      "sha256": "3edca265624de6a098edf85e29314973e77f2453a1ed94492edd7bf6784b9184",
+      "bytes": 2009,
+      "scope": "current public copy; path-only test edits"
+    },
+    {
+      "member": "packaged_six_suites/test_materialize_retention156.log",
+      "source": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/public_package_logs156/test_materialize_retention156.log",
+      "sha256": "491f0aac1f23ef0946c79dd39680a45af5d03ab0e4ed710d6488a1456d2b66de",
+      "bytes": 2146,
+      "scope": "current public copy; path-only test edits"
+    },
+    {
+      "member": "packaged_six_suites/test_assemble_consolidation156.log",
+      "source": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/public_package_logs156/test_assemble_consolidation156.log",
+      "sha256": "b82040456e4e0d0d833f8af3c7792eba5f9c4d929f316382799086799a42223e",
+      "bytes": 2371,
+      "scope": "current public copy; path-only test edits"
+    },
+    {
+      "member": "packaged_six_suites/test_consolidate156.log",
+      "source": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/public_package_logs156/test_consolidate156.log",
+      "sha256": "e2dc5420dbad83c402490e48074bc0c8398e7bc67c9da61bd0bc07571bb21d22",
+      "bytes": 2238,
+      "scope": "current public copy; path-only test edits"
+    },
+    {
+      "member": "packaged_six_suites/test_close_ssd_operations156.log",
+      "source": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/public_package_logs156/test_close_ssd_operations156.log",
+      "sha256": "9e288b8b4148d060dcc9bd30fc81beeb79f41c8c5854e11cfb286debb8319b7c",
+      "bytes": 952,
+      "scope": "current public copy; path-only test edits"
+    },
+    {
+      "member": "packaged_six_suites/test_ssd_checkpoint156.log",
+      "source": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/public_package_logs156/test_ssd_checkpoint156.log",
+      "sha256": "182d481810203099612e3ac17dd451007c8138291cc2e7f1402749fa7fd94864",
+      "bytes": 1211,
+      "scope": "current public copy; path-only test edits"
+    },
+    {
+      "member": "original_8a58_after_ssd/FINAL_SSD_GENERIC15_TESTS156.log",
+      "source": "origin156_build/native_agent/consolidation156/FINAL_SSD_GENERIC15_TESTS156.log",
+      "sha256": "05029448a21341cfe1d4c8d8bd1b038ac4057ccd32aeb3e972f442d05baf8d3d",
+      "bytes": 2238,
+      "scope": "actual root rerun of 8a58 source after SSD/AUX changes; original tests unchanged"
+    },
+    {
+      "member": "historical_e9_baseline/TEST_CONSOLIDATE156_04.log",
+      "source": "origin156_build/native_agent/consolidation156/TEST_CONSOLIDATE156_04.log",
+      "sha256": "73d3ff83e5019a56684d27a25424889b391af5364a20b394810d441dc415dcba",
+      "bytes": 2073,
+      "scope": "earlier e9 source baseline; not evidence for 8a58 changes"
+    }
+  ],
+  "privacy": "Only local fixture unittest output is included. No kernel, I/O, process, QMC, live storage, or private-overlay payload logs are included."
+}

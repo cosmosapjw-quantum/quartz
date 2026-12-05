@@ -1,0 +1,116 @@
+{
+  "claim_limits": [
+    "Tests use temporary files and synthetic metadata; they do not establish real C10 publication or restored scientific runtime success.",
+    "Generic archive/verify/cleanup are not called by the assembler.",
+    "SSD checkpoint and planned single SSD archive share a device failure domain; USB copy is incomplete."
+  ],
+  "publish_guidance": "Publish explicit source/test/README/JSON and this evidence tar/index. Raw logs and before-SSD snapshots are preserved inside the tar; do not add loose raw logs or __pycache__.",
+  "reviews": {
+    "SSD_closure_and_generic": "native156 bounded source review; no remaining concrete blocker",
+    "SSD_driver": "learning156 bounded original stage/common/H comparison; final a7c718 source",
+    "assembler": "theory156 bounded interface review; no remaining concrete blocker"
+  },
+  "schema": "origin156_assembly_ssd_local_handoff/v1",
+  "scope": {
+    "Git_mutations": 0,
+    "production_archives_created": 0,
+    "production_deletions": 0,
+    "remote_calls_in_this_addition": 0,
+    "runtime_46_actual_probes_pending_root": true,
+    "scientific_trials": 0
+  },
+  "sources_and_evidence": [
+    {
+      "bytes": 28890,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/consolidation_runtime156.py",
+      "sha256": "665ee0b8510eb78e08504c0b7aee4bb88b81ec9560837a8a64d54150603482d0"
+    },
+    {
+      "bytes": 28924,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/materialize_retention156.py",
+      "sha256": "4e2f7c7339a7592e250b94cf3501c936e2c4d3608a174277fe3c483e9f28ae9b"
+    },
+    {
+      "bytes": 33997,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/assemble_consolidation156.py",
+      "sha256": "8db5dbd0a456091b88e1d629a3866b2ee16fec4d0f420f8be3315348aeb48af4"
+    },
+    {
+      "bytes": 38043,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/consolidate156.py",
+      "sha256": "8a58be5d65054fe13908faf6c7d834c5a898f7cdab0628aeb61209f992404185"
+    },
+    {
+      "bytes": 21614,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/close_ssd_operations156.py",
+      "sha256": "57bf4e3c07f55941c420bf80fbf1e37b9d7102c95cde382f20eac40dcf7e9903"
+    },
+    {
+      "bytes": 22430,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/test_assemble_consolidation156.py",
+      "sha256": "2a1a169b30941e2709bc44cf2e6ebfa7d3cceb2ce566d80756ec438c7730c6b2"
+    },
+    {
+      "bytes": 13513,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/test_close_ssd_operations156.py",
+      "sha256": "6161334dade6ce60157d87338339fe068308f6708eeb713fed8a9b0ea437ef11"
+    },
+    {
+      "bytes": 10647,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/ASSEMBLER_README156.md",
+      "sha256": "276fc47a03564a435d77680ab8719c4cdb5ab38dec9ffe0d0a94b42029eb7408"
+    },
+    {
+      "bytes": 4161,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/SSD_CLOSURE_README156.md",
+      "sha256": "de4b1b570265ca6d371543513873b0549d367d3f43ae04a7b6f4b5e4c2961f5e"
+    },
+    {
+      "bytes": 2225,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/SSD_DRIVER_REVIEW156.md",
+      "sha256": "ac0f539d496ea2010857239ea825a563d06dc01818ea92c30b9497cb5054d201"
+    },
+    {
+      "bytes": 13633,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/README_CONSOLIDATE156.md",
+      "sha256": "86d852bfeeb57519a94ff3909f0dd3df1b1ed61ca7451fb5f5606f234e0e7415"
+    },
+    {
+      "bytes": 4481,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/SSD_CLOSURE_REVIEW156.md",
+      "sha256": "ac5fe9051d7bbcb1ba01bd378bb92fc3b48cf559f4fee5856b4002779f29f913"
+    },
+    {
+      "bytes": 5853,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/theory_agent/ASSEMBLER_REVIEW156.md",
+      "sha256": "2286a0f86aafac0a161032d5d648cc5cfc1aac1f8554c1fc73fe783a2aa163cf"
+    },
+    {
+      "bytes": 25548,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/ASSEMBLY_SSD_EVIDENCE156.tar.gz",
+      "sha256": "afd83fc3c7db9773782b2ba6e31a8aff97af1de01438358f964e405ade8b5923"
+    },
+    {
+      "bytes": 3731,
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/portability_agent/ASSEMBLY_SSD_EVIDENCE_INDEX156.json",
+      "sha256": "3849ab2debbe97c7cc22204c4fe9480bf96128e6a25cb8bd47264fc2e8156149"
+    }
+  ],
+  "status": "implementation_verified_by_local_fixtures_actual_operations_root_owned",
+  "tests": {
+    "assembler_final": {
+      "exit_code": 0,
+      "log_sha256": "a4a78ff95844cb4b7782fc859d6a0f394d3e6ebcfe984b878152cd951bec5961",
+      "methods": 15,
+      "reported_elapsed_s": 0.511
+    },
+    "generic_SSD_and_AUX_boundaries_in_assembler_fixture": true,
+    "generic_original_full_suite_reexecuted": false,
+    "ssd_closure_final": {
+      "exit_code": 0,
+      "log_sha256": "ad25f349b6f96cbf11b79c41de3341926c0ad66c708f3cc1635fab70a9914433",
+      "methods": 6,
+      "reported_elapsed_s": 0.025
+    }
+  }
+}
