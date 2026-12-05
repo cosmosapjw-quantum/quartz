@@ -1,0 +1,56 @@
+{
+  "binary_sha256": "68499a1090c4e6c7e4d57f925330363235c0b0527249231a4b44ce64f39b8d51",
+  "calibration_sha256": "10534c225dc2c6267c99861212a2923967e50116cf77606fbbf07167d8b8fcb3",
+  "driver_probe_sha256": "ceeb7856b5144fbc3a5fe756548f16c7dcf6659ad84617b18dbd915def77fc46",
+  "driver_sha256": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+  "generation_calls": 6359,
+  "generation_searches": 0,
+  "lanes": 23,
+  "panel_sha256": "5a154ed03ae6789f7e17a9263534eecfc9b93e17028ea946cd0a78fc536c2d45",
+  "phases": {
+    "calibrate": {
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/research155.py",
+        "calibrate"
+      ],
+      "exit_code": 0,
+      "phase": "calibrate",
+      "wall_s": 2.289879259013105
+    },
+    "panel": {
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/research155.py",
+        "panel"
+      ],
+      "exit_code": 0,
+      "phase": "panel",
+      "wall_s": 20.294874643994262
+    },
+    "probe": {
+      "command": [
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/venv/bin/python",
+        "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/research155.py",
+        "probe"
+      ],
+      "exit_code": 0,
+      "phase": "probe",
+      "wall_s": 4.520711958990432
+    }
+  },
+  "prior_panels_sha256": {
+    "152": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+    "153": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+    "154": "bcfedb40591dff89eafb941a3bae02daf6625d368e5d908f8e5122cb53d4660a"
+  },
+  "rejected_candidates": 16,
+  "root_counts": {
+    "calibration": 184,
+    "play": 46,
+    "test": 184,
+    "train": 736
+  },
+  "schema": "origin155_panel_integration/v1",
+  "scope": "Rule-only fresh roots, explicit full/feature/available-semantic root-key exclusion; not all trajectory/symmetry disjointness"
+}
