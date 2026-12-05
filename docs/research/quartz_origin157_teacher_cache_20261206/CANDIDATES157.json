@@ -51,5 +51,56 @@
     ],
     "status": "derived",
     "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R06": {
+    "name": "interval survival binding",
+    "equation": "V^-_t=max(0,r^-_t+a^-_t V^-_{t+1}); bind if V^-_0>B^+",
+    "consumer": "causal horizon binding selection",
+    "lineage": [
+      "N156-R08"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R07": {
+    "name": "anisotropic minimum replay record allocation",
+    "equation": "Delta_k(L)=a_k(1-lambda_k)lambda_k^L; greedy largest marginal",
+    "consumer": "offline trace replay window allocator",
+    "lineage": [
+      "N156-R09"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R08": {
+    "name": "orphan reservation PUCT score envelope",
+    "equation": "Sprime=W/(k+m)+c p sqrt(T+M)/(1+k+m)",
+    "consumer": "native cancellation regression and score margin",
+    "lineage": [
+      "N156-R01"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R09": {
+    "name": "family-robust mutation proposal",
+    "equation": "max_x min_f sum_j x_j L_fj",
+    "consumer": "source-bound finite-panel robust allocation",
+    "lineage": [
+      "N156-R07",
+      "N156-R08"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
+  },
+  "R10": {
+    "name": "teacher batch gradient budget allocation",
+    "equation": "min sum_i c_i N_i s.t. sum_i a_i(1-N_i/Nstar_i)<=eps",
+    "consumer": "prospective teacher prefix allocator",
+    "lineage": [
+      "N156-R03"
+    ],
+    "status": "derived",
+    "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim"
   }
 }

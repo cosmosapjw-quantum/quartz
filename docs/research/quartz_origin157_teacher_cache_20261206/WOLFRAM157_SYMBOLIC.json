@@ -1,0 +1,6 @@
+{
+  "context_result": "No direct topical result; not used as proof evidence",
+  "evaluator_code": "Clear[a,b,c,s,e,n,r,k,lam]; {FullSimplify[(r/(n+r)<=e), Assumptions->n>0&&r>=0&&0<e<1], FullSimplify[e n/(1-e)/(n+e n/(1-e)),Assumptions->n>0&&0<e<1], FullSimplify[Sum[lam^(s-k) b,{k,1,s}],Assumptions->Element[s,Integers]&&s>=1&&0<lam<1], FullSimplify[D[-Log[Exp[a]/(Exp[a]+Exp[b])],{a,2}]]}",
+  "actual_result": "{r <= e*(n + r), e, (b*(-1 + lam^s))/(-1 + lam), E^(a + b)/(E^a + E^b)^2}",
+  "status": "symbolic_checks_returned"
+}

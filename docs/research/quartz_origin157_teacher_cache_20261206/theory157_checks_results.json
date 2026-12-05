@@ -1,0 +1,103 @@
+{
+  "checks": {
+    "J10_teacher_batch_allocation": {
+      "exact_small_integer_problems": 80,
+      "largest_rounding_overhead": "17/6"
+    },
+    "J1_snapshot_and_branch_work": {
+      "branch_counts": [
+        {
+          "PC_hidden": 1,
+          "P_hidden": 1,
+          "affine": 0,
+          "candidate": 0,
+          "hidden_eliminated": 0,
+          "value_eliminated": 0
+        },
+        {
+          "PC_hidden": 1,
+          "P_hidden": 2,
+          "affine": 1,
+          "candidate": 0,
+          "hidden_eliminated": 1,
+          "value_eliminated": 0
+        },
+        {
+          "PC_hidden": 1,
+          "P_hidden": 3,
+          "affine": 1,
+          "candidate": 1,
+          "hidden_eliminated": 2,
+          "value_eliminated": 1
+        }
+      ],
+      "cases": 20,
+      "max_directional_derivative_error": 4.716755874767387e-10
+    },
+    "J2_masked_spectral_curvature": {
+      "cases": 100,
+      "max_bound_excess": -3.1584688387274538,
+      "max_hessian_directional_error": 1.970917651306081e-09
+    },
+    "J3_teacher_48step_stability": {
+      "certified_argmax_cases": 362,
+      "max_l2_squared_minus_KL": -2.5783892381206805e-06,
+      "max_step_bound_excess": 3.8163916471489756e-17,
+      "maximum_final_error_over_bound": 0.441647469475635,
+      "problems": 60,
+      "steps_each": 48
+    },
+    "J4_serialization_descent_margin": {
+      "cases": 100,
+      "certified_nonincrease": 100,
+      "max_actual_minus_upper": -1.7162260806057145e-06
+    },
+    "J5_teacher_gradient_mixture": {
+      "exact_half_mixture_equals_reference": true,
+      "single_teacher_l2_squared": "9/50"
+    },
+    "J6_interval_survival_bellman": {
+      "exact_endpoint_models": 1364,
+      "horizons": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "J7_optimal_trace_record_allocation": {
+      "exact_K_optima": 124,
+      "max_total_records": 30,
+      "zero_rate_positive_channel_needs_one_record": true,
+      "zero_tolerance_status": "no finite allocation if any a>0 and 0<lambda<1; analytical geometric positivity"
+    },
+    "J8_orphan_PUCT_contamination": {
+      "certified_unique_winners": 607,
+      "max_actual_minus_bound": 3.0531133177191805e-16,
+      "snapshots": 1000
+    },
+    "J9_robust_family_mixture": {
+      "exact_simplex_grid_points": 101,
+      "optimal_x": [
+        "1/2",
+        "1/2"
+      ],
+      "worst_family_gain": "1"
+    },
+    "attachment_manifest": {
+      "declared_files": 355,
+      "mismatches": []
+    }
+  },
+  "identity": {
+    "attachment_manifest_sha256": "facdfcd9a8286f3b4b951a06f7aa08a9b7be231008e33a728affb13b724f01e8",
+    "memo_sha256": "ad0037d7454028b5994c791e33c440defe085eb5bebdb893f1a4da7cab6b7cca",
+    "script_sha256": "7818fae986512997337c152f246400890f69d839644ea4b9794585716a687b1c"
+  },
+  "numpy_version": "2.3.5",
+  "schema": "quartz157_theory_bounded_checks/v1",
+  "scope": "synthetic exact/numerical proof controls; no native games, no production training",
+  "seed": 1576103,
+  "status": "PASS_BOUNDED_CONTROLS"
+}

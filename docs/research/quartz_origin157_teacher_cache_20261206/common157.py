@@ -1,6 +1,6 @@
 """Origin157 identity, cumulative stage backup, publication, and drift anchors."""
 from pathlib import Path
-import datetime, hashlib, json, os, shutil, subprocess, sys
+import datetime, hashlib, json, math, os, shutil, subprocess, sys
 
 D = Path(__file__).resolve().parent
 ROOT = D.parents[2]
@@ -65,7 +65,10 @@ def checkpoint(stage, note, candidate, extra=()):
     ledger=D/'STAGES157.jsonl'
     stages=[json.loads(x) for x in ledger.read_text().splitlines()] if ledger.exists() else []
     assert [x['stage'] for x in stages]==order[:len(stages)]
-    assert stage==order[len(stages)]
+    published=[json.loads(x)['stage'] for x in (BACKUP/'PUBLICATION157.jsonl').read_text().splitlines()] if (BACKUP/'PUBLICATION157.jsonl').exists() else []
+    pending=bool(stages and stages[-1]['stage']==stage and stage not in published)
+    assert stage not in published, 'already published stage'
+    assert pending or stage==order[len(stages)]
     assert (D/(stage+'.md')).is_file(), 'A real stage artifact is required'
     anchors=json.loads((P156/'DRIFT156.jsonl').read_text().splitlines()[0])['anchors']
     for anchor in anchors:
@@ -75,23 +78,33 @@ def checkpoint(stage, note, candidate, extra=()):
     for name in protected: assert git('hash-object',name)==git('rev-parse',BASE+':'+name)
     harness=read(D/'MATHHARNESS157.json')
     cid='N157-'+stage
-    assert cid not in harness['candidates']
     assert candidate['equation'] and candidate['consumer'] and candidate['novelty_scope']
-    harness['candidates'][cid]={'stage':stage,**candidate,'empirical_events':[],'log_priority':candidate.get('initial_log_priority',0.0)}
-    write(D/'MATHHARNESS157.json',harness)
-    if (BACKUP/'PUBLICATION157.jsonl').exists():
-        shutil.copyfile(BACKUP/'PUBLICATION157.jsonl',D/'PUBLICATION157.jsonl')
-    record={'stage':stage,'note':note,'candidate':cid,'artifact_sha256':sha(D/(stage+'.md')),
-            'utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
-    with ledger.open('a') as stream: stream.write(json.dumps(record,ensure_ascii=False)+'\n')
-    with (D/'DRIFT157.jsonl').open('a') as stream:
-        stream.write(json.dumps({'stage':stage,'anchors':anchors,'protected_bytes':True,
-            'mission':'root decision quality per complete compute; ordinary interior PUCT; native multi-rule games',
-            'application':'teacher M to shared F deployment; protected cached head; horizon-conditioned binding',
-            'P2_status':'original Gomoku7 30% NN-evaluation plus NI criterion remains a separate unpromoted target'})+'\n')
-    git('add','--',str(D.relative_to(ROOT)),*extra)
-    git('diff','--cached','--check')
-    git('commit','-m',f'research(origin157 {stage}): {note[:85]}')
+    title=f'research(origin157 {stage}): {note[:85]}'
+    if not pending:
+        assert cid not in harness['candidates']
+        values=[harness['parent']['candidates'][k].get('log_priority',0.0) for k in candidate.get('lineage',[]) if k in harness['parent']['candidates']]
+        prior=.25*sum(values)/len(values) if values else 0.0
+        harness['candidates'][cid]={'stage':stage,**candidate,'empirical_events':[],'initial_log_priority':prior,'log_priority':prior}
+        n=len(harness['candidates']); maximum=max(x['log_priority'] for x in harness['candidates'].values())
+        denom=sum(math.exp(x['log_priority']-maximum) for x in harness['candidates'].values())
+        for item in harness['candidates'].values(): item['proposal_weight']=.2/n+.8*math.exp(item['log_priority']-maximum)/denom
+        write(D/'MATHHARNESS157.json',harness)
+        if (BACKUP/'PUBLICATION157.jsonl').exists():
+            shutil.copyfile(BACKUP/'PUBLICATION157.jsonl',D/'PUBLICATION157.jsonl')
+        record={'stage':stage,'note':note,'candidate':cid,'artifact_sha256':sha(D/(stage+'.md')),
+                'utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+        with ledger.open('a') as stream: stream.write(json.dumps(record,ensure_ascii=False)+'\n')
+        with (D/'DRIFT157.jsonl').open('a') as stream:
+            stream.write(json.dumps({'stage':stage,'anchors':anchors,'protected_bytes':True,
+                'mission':'root decision quality per complete compute; ordinary interior PUCT; native multi-rule games',
+                'application':'teacher M to shared F deployment; protected cached head; horizon-conditioned binding',
+                'P2_status':'original Gomoku7 30% NN-evaluation plus NI criterion remains a separate unpromoted target'})+'\n')
+    else:
+        assert stages[-1]['note']==note and cid in harness['candidates']
+    if git('log','-1','--format=%s')!=title:
+        git('add','--',str(D.relative_to(ROOT)),*extra)
+        git('diff','--cached','--check')
+        git('commit','-m',title)
     head=git('rev-parse','HEAD'); tree=git('rev-parse','HEAD^{tree}')
     base=read(BACKUP/'BASE157.json')
     bundle=BACKUP/f'{stage}-{head[:12]}.bundle'

@@ -1,0 +1,167 @@
+{
+  "schema": "origin157_execution_contract/v1",
+  "date_kst": "2026-12-06",
+  "parent_head": "fabe6098bac219c3242e4b915252bb8b1007ed64",
+  "objective": "root decision quality per complete compute; offline teacher transfer; exact graph/cost causal decomposition",
+  "data": {
+    "root_counts_per_lane": {
+      "train": 16,
+      "calibration": 8,
+      "test": 8,
+      "play": 4
+    },
+    "lanes": 23,
+    "families": 6,
+    "total_roots": 828,
+    "exclude_panels": [
+      152,
+      153,
+      154,
+      155,
+      156
+    ],
+    "exclusion": "exact per-lane full/feature/semantic bytes; no all-orbit/statistical independence claim",
+    "seeds": [
+      1575101,
+      1575103,
+      1575107
+    ]
+  },
+  "training": {
+    "labels": [
+      "F",
+      "M",
+      "G",
+      "P",
+      "PC",
+      "Q"
+    ],
+    "fits": 414,
+    "steps": 48,
+    "lr": 0.08,
+    "features": 256,
+    "hidden": 32,
+    "dtype": "float32",
+    "teacher_labels": [
+      "F",
+      "M",
+      "G"
+    ],
+    "correction_targets": "G",
+    "reference_logical_cap": 128,
+    "teacher_nominal_cpu_cap": 32,
+    "teacher_warmups": 2,
+    "primary_targets": "original stored mass/masks unchanged",
+    "selection": "fixed final48",
+    "shadow": "separate normalized-target frozen-feature float64 heads,48steps"
+  },
+  "games": {
+    "pairs": [
+      [
+        "M",
+        "F"
+      ],
+      [
+        "Q",
+        "P"
+      ]
+    ],
+    "opening_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reverse_colors": true,
+    "native_starts": 1104,
+    "common_search": "cpu_fresh156",
+    "nominal_cpu_cap": 16,
+    "wall_seconds": 180,
+    "go_ply_limit": 128,
+    "other_ply_limit": 120,
+    "unknown": "censor,error,void; never substituted for draw",
+    "PC_P": "if final bytes equal, no duplicate strength games; otherwise report divergence and evaluate declared additional contrast"
+  },
+  "cost": {
+    "windows": 2,
+    "scopes": [
+      "legacy155",
+      "gate",
+      "model",
+      "model_gate"
+    ],
+    "horizons": [
+      1,
+      2,
+      8,
+      32
+    ],
+    "resources": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "cells": 1472,
+    "selection": "window0 calibrates horizon;window1 validates frozen per-lane rule",
+    "primary_equivalence": "fixed-logical policy/chosen/value before cost attribution",
+    "allin": "parent CPU plus waited child CPU; open/bind/query/close/archive boundary; nested timers not summed",
+    "controlled_parallel_jobs_in_timed_windows": 0
+  },
+  "external": {
+    "routes": [
+      "Stockfish",
+      "GNU Go",
+      "Rapfi",
+      "Pons",
+      "OpenSpiel",
+      "MoHex",
+      "NN7_X1_policy",
+      "Rapfi_NNUE_policy"
+    ],
+    "route_lane_combinations": 19,
+    "student_labels": [
+      "F",
+      "M"
+    ],
+    "seed": 1575101,
+    "reverse_colors": true,
+    "starts": 76,
+    "objective": "fresh common-opening actual model games and per-side compute telemetry",
+    "matched_compute_band": [
+      0.8,
+      1.25
+    ],
+    "unbounded_oracle": "use and record as oracle diagnostic, no matched-compute claim",
+    "no_matching_external_rules": [
+      "go9_kr",
+      "go13_kr",
+      "go19_kr",
+      "gomoku15_omok",
+      "gomoku15_caro"
+    ]
+  },
+  "harness": {
+    "parent_candidates": 20,
+    "parent_events": 9,
+    "parent_components": 1560,
+    "all_resurrection_contexts": 1091,
+    "distinct_historical_payloads": 791,
+    "prior_ancestor_evidence_recredit": false,
+    "proposal_floor": 0.2,
+    "namespaces": [
+      "cost",
+      "learning",
+      "strength"
+    ],
+    "strength_interval_zero_rule": "zero credit if signed finite-completion interval contains zero",
+    "new_allocation": "separate objective weights and computational sampling probabilities; current-gradient exact cost-variance sampler reserve; per-family evidence"
+  },
+  "source_policy": {
+    "old_rules_and_trainers": "byte preserved",
+    "new_source_hashes": "freeze producer identities at C03 before fresh outcomes; every artifact includes actual source/input identity",
+    "async_fix": "separate native correctness path; serial campaign uses retained same evaluator/search binary"
+  },
+  "storage": {
+    "every_stage": "commit; cumulative external Git bundle+immutable raw CAS; push+remote SHA; remove only ancestor-dominated duplicate bundle",
+    "final": "all-object readback and backup-only source/native/fit/engine restore probes; retain failure and provenance bytes"
+  }
+}
