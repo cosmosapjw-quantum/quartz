@@ -159,5 +159,25 @@
     "stage": "R07",
     "theory_status": "derived",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "Fixed-head direct-policy heldout reference-value audit; common-F MCTS deployment is a separate empirical consumer",
+    "definition": "Connect a gauge-reduced model displacement to an explicit bounded root-policy observable without changing the original root-decision objective.",
+    "empirical_credit": 0,
+    "equation": "TV(softmax(z+delta),softmax(z))<=tanh(osc(delta)/4); |<p-q,v>|<=range(v)*tanh(osc(delta)/4)",
+    "historical_components": [],
+    "id": "N158-R08",
+    "implementation_status": "coding loop pending",
+    "lineage": [
+      "N157-R03",
+      "N157-C07"
+    ],
+    "mission_link": "Connect a gauge-reduced model displacement to an explicit bounded root-policy observable without changing the original root-decision objective.",
+    "name": "gauge-invariant direct-policy reference-value envelope",
+    "novelty_scope": "new concrete composition in the inspected Quartz corpus; underlying mathematics has established ancestors",
+    "proof": "R08.md",
+    "stage": "R08",
+    "theory_status": "derived",
+    "verification": "R08_CHECK.json"
   }
 }
