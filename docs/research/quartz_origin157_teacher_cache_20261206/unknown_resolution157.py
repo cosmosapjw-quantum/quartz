@@ -10,7 +10,11 @@ def run(budget_seconds=600.):
     for p in sorted((r.OUT/'games').glob('*.json')):
         g=r.read(p);assert g['plan_sha256']==r.sha(r.PLAN)
         if g['alias_null_control']:continue
-        groups[g['spec']['comparison']].append(g);sources[str(p)]=r.sha(p)
+        # Retain only fields used below; full move histories are several GiB.
+        g['last_state_available']=g.get('last_state') is not None
+        compact={key:g[key] for key in ('id','spec','candidate_outcome','allin_cpu_ns',
+            'status','last_state_available','model_identities')}
+        groups[g['spec']['comparison']].append(compact);sources[str(p)]=r.sha(p)
     proposals={}
     for contrast,games in groups.items():
         lane_n=Counter(g['spec']['lane'] for g in games)
@@ -23,7 +27,7 @@ def run(budget_seconds=600.):
             cost=max(g['allin_cpu_ns']/1e9,1e-6)
             items.append({'game_id':g['id'],'lane':lane,'family':fam,'width_reduction_if_resolved':width,
                 'cpu_proxy_seconds':cost,'density':width/cost,'status':g['status'],
-                'last_state_available':g.get('last_state') is not None,'model_identities':g['model_identities']})
+                'last_state_available':g['last_state_available'],'model_identities':g['model_identities']})
         items.sort(key=lambda x:(-x['density'],x['game_id']))
         remaining=budget_seconds;fractional=0.;whole=[];cost=0.
         for x in items:

@@ -7,6 +7,10 @@ from common157 import D,ROOT,RUN,sha,write
 def main():
     stage=sys.argv[1];args=sys.argv[2:]
     command=[str(ROOT/'venv/bin/python'),str(D/'research157.py'),stage,*args]
+    if stage in ('external','stream'):
+        command=[str(ROOT/'venv/bin/python'),str(D/(stage+'157.py')),'run']
+    if stage=='harness':
+        command=[str(ROOT/'venv/bin/python'),str(D/'harness157.py'),'update',*args]
     if stage in ('shadow','coreset'):
         command=[str(ROOT/'venv/bin/python'),'-c',"import sys;sys.path.insert(0,"+repr(str(D))+");import research157 as r,shadow157 as s;s."+('run' if stage=='shadow' else 'run_coreset')+'(r)']
     stamp=str(time.time_ns());out=RUN/'commands';out.mkdir(parents=True,exist_ok=True)

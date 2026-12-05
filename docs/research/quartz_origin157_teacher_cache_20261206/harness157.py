@@ -32,6 +32,7 @@ DIRECT = {
     ('cost', 'binding_selected_fixed_logical'): 'N157-R06',
     ('cost', 'binding_selected_cpu'): 'N157-R06',
     ('cost', 'shadow_costvar_vs_uniform'): 'N157-C01',
+    ('cost', 'stream_vs_oneshot'): 'N157-C08',
     ('learning', 'm_vs_f_test'): 'N157-R03',
     ('learning', 'q_vs_pc_test'): 'N157-R04',
     ('learning', 'shadow_m_vs_f'): 'N157-R03',
@@ -225,6 +226,7 @@ def add_events(harness, analysis, analysis_identity, stage='C10'):
                            'analysis_evidence_id': event['evidence_id'],
                            'measurement_sha256': digest(measurement), 'event': deepcopy(event),
                            'first_deferred_stage': stage, 'status': 'deferred_until_candidate_registered',
+                           'status_is_historical_at_record_creation': True,
                            'priority_update': {'score': 0., 'reason': 'candidate_not_yet_stage_admitted'},
                            'component_atoms_claimed': False, 'independent_trial_claim': False}
                 # Preserve the original deferral. Registration in a later stage
@@ -244,7 +246,7 @@ def add_events(harness, analysis, analysis_identity, stage='C10'):
             if reused:
                 score = {**score, 'score': 0., 'reason': 'overlapping_semantic_components_require_incremental_analysis'}
             entry = {'event_id': event_id, 'key': key, 'candidate': candidate,
-                     'context': context, 'analysis': analysis_identity,
+                     'context': context, 'analysis': event.get('supplemental_source', analysis_identity),
                      'analysis_evidence_id': event['evidence_id'],
                      'measurement_sha256': digest(measurement), 'event': deepcopy(event),
                      'priority_update': score, 'overlapping_event_ids': reused,
@@ -261,7 +263,7 @@ def add_events(harness, analysis, analysis_identity, stage='C10'):
 
 def namespace_weights(harness):
     buckets = defaultdict(list)
-    for event_id, entry in harness['evidence157'].items():
+    for event_id, entry in sorted(harness['evidence157'].items()):
         namespace, unit = entry['context']['namespace'], entry['context']['unit']
         buckets[(namespace, unit)].append((event_id, entry))
     result = {namespace: {} for namespace in NAMESPACES}
@@ -286,12 +288,19 @@ def namespace_weights(harness):
                                   'score_rule': 'clip(equal-family finite-panel gain, -.25, .25); strength nearest-zero bound',
                                   'no_cross_unit_aggregation': True}
     for cid, candidate in harness['candidates'].items():
-        candidate['empirical_events'] = [key for key, value in harness['evidence157'].items()
+        candidate['empirical_events'] = [key for key, value in sorted(harness['evidence157'].items())
                                          if value['candidate'] == cid]
         candidate['namespace_priorities'] = {
             namespace: {unit: group['candidates'][cid] for unit, group in groups.items()}
             for namespace, groups in result.items()}
     return result
+
+
+def current_consumer_records(harness):
+    return [{'consumer': x['context']['consumer'], 'event_id': key, 'candidate': x['candidate'],
+             'namespace': x['context']['namespace'], 'priority_score': x['priority_update']['score'],
+             'scope': 'named current consumer only; no execution or success transfer to historical registry entries'}
+            for key, x in sorted(harness['evidence157'].items())]
 
 
 def _grid_simplex(k, steps=40):
@@ -679,15 +688,105 @@ def verify_analysis(api, analysis):
             'coverage': coverage}
 
 
+def stream_supplement(api, analysis):
+    """Admit the actual transport rescue without rewriting the frozen analyzer."""
+    summary_path = api.RUN / 'stream157/STREAM157.json'
+    summary = read(summary_path)
+    if (summary.get('schema') != 'origin157_stream_summary/v1' or summary.get('status') != 'completed'
+            or summary['lanes'] != 23 or summary['native_frames'] != 1104
+            or summary['native_process_starts'] != 23 or summary['new_head_updates'] != 1104
+            or not summary['all_heads_and_trajectories_exact']):
+        raise ValueError('complete exact-parity persistent transport study required')
+    if summary['source']['plan_sha256'] != sha(api.PLAN):
+        raise ValueError('stream supplement PLAN changed')
+    checked = {}
+    def check(path, expected=None):
+        value = sha(path)
+        if expected is not None and value != expected:
+            raise ValueError('stream supplement source changed: ' + str(path))
+        checked[str(path)] = value
+        return value
+    check(summary_path)
+    producer = summary['source']['producer']
+    for name in ('stream157.py', 'allocation_stream157.rs', 'shadow157.py', 'allocation157.rs'):
+        check(api.D / name, producer[name])
+    check(api.RUN / 'stream157/allocation_stream157', producer['binary_sha256'])
+    old_summary_path = api.RUN / 'shadow157/SHADOW157.json'
+    check(old_summary_path, summary['source']['original_shadow']['sha256'])
+    old_summary = read(old_summary_path)
+    if set(summary['reports']) != set(api.lanes()):
+        raise ValueError('stream supplement lane coverage changed')
+    families = {f: [] for f in FAMILIES}; components = [sha(summary_path)]
+    lane_details = {}
+    for lane in api.lanes():
+        path = api.RUN / 'stream157' / lane / 'REPORT157.json'
+        check(path, summary['reports'][lane]); row = read(path)
+        if row['source']['producer'] != producer or row['source']['plan_sha256'] != sha(api.PLAN):
+            raise ValueError('stream lane producer/PLAN mismatch')
+        if any(row[key] is not True for key in ('all_native_metrics_equal_excluding_elapsed',
+                  'all_current_gradient_input_bytes_equal', 'trajectory_equal', 'head_bytes_equal', 'evaluation_equal')):
+            raise ValueError('persistent transport changed algorithm outputs')
+        for key, name in [('original_report', 'REPORT157.json'), ('original_heads', 'HEADS157.npz'),
+                          ('original_calls', 'ALLOCATION_CALLS157.jsonl')]:
+            check(api.RUN / 'shadow157' / lane / name, row['source'][key]['sha256'])
+        original_path = api.RUN / 'shadow157' / lane / 'REPORT157.json'
+        check(original_path, old_summary['reports'][lane])
+        original = read(original_path)
+        for name, expected in row['archives'].items():
+            check(api.RUN / 'stream157' / lane / name, expected)
+        a = row['phase_cost']['cpu_ns']; b = original['sampled']['costvar']['cost']['cpu_ns']
+        if a <= 0 or b <= 0 or row['oneshot_reference_phase_cpu_ns'] != b:
+            raise ValueError('stream/oneshot cost boundary or value invalid')
+        gain = 1 - a / b
+        if abs(gain - row['relative_cpu_saving']) > 1e-12:
+            raise ValueError('stream cost ratio inconsistency')
+        family = api.family(lane)
+        if family not in families:
+            raise ValueError('stream lane family unknown')
+        families[family].append(gain)
+        lane_details[lane] = {'gain': gain, 'stream_cpu_ns': a, 'oneshot_cpu_ns': b}
+        components.extend((sha(path), sha(original_path)))
+    fs = {}
+    for family, gains in families.items():
+        if not gains:
+            raise ValueError('stream family missing')
+        value = math.fsum(gains) / len(gains)
+        fs[family] = {'status': 'observed', 'gain': value, 'lower': value, 'upper': value,
+                      'lanes': len(gains), 'expected_lanes': len(gains), 'observations': len(gains),
+                      'unknown': 0, 'alias_excluded': 0}
+    macro_gain = math.fsum(row['gain'] for row in fs.values()) / len(FAMILIES)
+    supplement_source = {'kind': 'supplemental_stream157_frozen_analyzer_unchanged',
+                         'summary': record(summary_path), 'input_files': checked,
+                         'input_manifest_sha256': digest(checked), 'lane_costs': lane_details}
+    event = {'name': 'stream_vs_oneshot', 'namespace': 'cost', 'consumer': 'allocation_stream157',
+             'comparison': 'persistent_stream/oneshot',
+             'estimand': 'relative actual 48-step sampled-head phase CPU saving including native lifecycle, Gram, scoring, updates and query parity audits',
+             'unit': 'dimensionless_relative_cpu_saving', 'lp_group': 'stream_vs_oneshot_same_sampled_head48',
+             'component_ids': sorted(set(components)), 'families': fs,
+             'macro': {'status': 'complete', 'gain': macro_gain, 'lower': macro_gain, 'upper': macro_gain},
+             'credit_eligible': True, 'reason': 'same current-gradient inputs, probabilities, metrics, trajectory and final head bytes; measured complete sampled phase',
+             'evidence_id': digest({'source': supplement_source, 'consumer': 'allocation_stream157',
+                                    'comparison': 'persistent_stream/oneshot', 'components': sorted(set(components))}),
+             'supplemental_source': supplement_source,
+             'limitations': 'historical isolated one-shot versus later stream run; no uniform-sampler advantage or new learning/strength evidence'}
+    effective = deepcopy(analysis)
+    if 'stream_vs_oneshot' in effective['namespaces']['cost']:
+        raise ValueError('stream event already defined in frozen primary analysis')
+    effective['namespaces']['cost']['stream_vs_oneshot'] = event
+    return effective, supplement_source
+
+
 def run(api, stage='C10'):
     before = stamp()
     directory = api.RUN / 'harness157'; directory.mkdir(parents=True, exist_ok=True)
     analysis_path = api.RUN / 'analysis157/ANALYSIS157.json'
     analysis = read(analysis_path)
     verified = verify_analysis(api, analysis)
+    analysis, supplement = stream_supplement(api, analysis)
     plan_path = api.D / 'PLAN157.json'
     source = {'producer': record(__file__), 'analysis': record(analysis_path),
-              'plan': record(plan_path), 'verified_analysis': verified}
+              'plan': record(plan_path), 'verified_analysis': verified,
+              'supplemental_stream': supplement}
     harness_path = api.D / 'MATHHARNESS157.json'
     harness = read(harness_path)
     if stage not in ('C08', 'C09', 'C10'):
@@ -717,12 +816,9 @@ def run(api, stage='C10'):
     mutations = historical_registry(api)
     mutations['materialization_stage'] = stage
     mutations['current157_candidates'] = deepcopy(harness['candidates'])
-    mutations['executed_current_consumers'] = [
-        {'consumer': x['context']['consumer'], 'event_id': key, 'candidate': x['candidate'],
-         'namespace': x['context']['namespace'], 'priority_score': x['priority_update']['score'],
-         'scope': 'named current consumer only; no execution or success transfer to historical registry entries'}
-        for key, x in harness['evidence157'].items()]
+    mutations['executed_current_consumers'] = current_consumer_records(harness)
     pending_ids = sorted(set(harness['deferred_evidence157']) - set(harness['evidence157']))
+    harness['pending_deferred_event_ids'] = pending_ids
     mutations['deferred_current_consumer_events'] = [
         {'event_id': key, 'candidate': harness['deferred_evidence157'][key]['candidate'],
          'execution_evidence_present': True, 'priority_admission_pending': True,
@@ -773,7 +869,7 @@ def run(api, stage='C10'):
                    'raw_unique_component_files': len({c for x in harness['evidence157'].values() for c in x['context']['component_ids']}),
                    'namespace_event_counts': dict(Counter(x['context']['namespace'] for x in harness['evidence157'].values())),
                    'nonzero_priority_events': sum(x['priority_update']['score'] != 0 for x in harness['evidence157'].values()),
-                   'strength_zero_credit_events': [key for key, x in harness['evidence157'].items()
+                   'strength_zero_credit_events': [key for key, x in sorted(harness['evidence157'].items())
                                                    if x['context']['namespace'] == 'strength' and x['priority_update']['score'] == 0],
                    'historical_payloads': mutations['retained_payload_objects'],
                    'historical_contexts': mutations['contexts'], 'historical_individual_mutations_executed': 0,
@@ -789,6 +885,46 @@ def run(api, stage='C10'):
     immutable(api.D / ('HARNESS_UPDATE157_' + stage + '.json'), receipt)
     write(api.D / 'HARNESS_UPDATE157.json', receipt)
     return receipt
+
+
+def ordering_self_test():
+    """A serialized dict reorders keys; all derived lists must be canonical."""
+    keys = ('order_a', 'order_b', 'order_c')
+    harness = {'parent': {'candidates': {'P': {'log_priority': .4}}},
+               'candidates': {'N157-R01': {'lineage': ['P'], 'initial_log_priority': .1,
+                    'log_priority': .1, 'empirical_events': [],
+                    'empirical_consumers': ['cost/' + k for k in keys]}}}
+    events = {}
+    for i, key in enumerate(keys):
+        gain = (.1, .2, -.1)[i]
+        events[key] = {'namespace': 'cost', 'consumer': key, 'comparison': key + '/baseline',
+                       'estimand': 'synthetic CPU ratio', 'evidence_id': 'synthetic_' + key,
+                       'unit': 'relative', 'lp_group': key,
+                       'component_ids': [str(i + 1) * 64], 'credit_eligible': True,
+                       'families': {f: {'status': 'observed', 'gain': gain, 'lower': gain, 'upper': gain} for f in FAMILIES},
+                       'macro': {'gain': gain, 'lower': gain, 'upper': gain}}
+    add_events(harness, {'namespaces': {'cost': events, 'learning': {}, 'strength': {}}},
+               {'source': 'synthetic_ordering_fixture'}, stage='C08')
+    harness['evidence157'] = dict(sorted(harness['evidence157'].items(), reverse=True))
+    first_weights = namespace_weights(harness)
+    first = {'candidates': deepcopy(harness['candidates']), 'weights': first_weights,
+             'consumers': current_consumer_records(harness)}
+    reloaded = json.loads(canonical(harness))
+    second_weights = namespace_weights(reloaded)
+    second = {'candidates': reloaded['candidates'], 'weights': second_weights,
+              'consumers': current_consumer_records(reloaded)}
+    if canonical(first) != canonical(second):
+        raise AssertionError('JSON dict roundtrip changed derived event-list order')
+    before_count = len(reloaded['evidence157']), len(reloaded['components157'])
+    new, duplicate = add_events(reloaded,
+        {'namespaces': {'cost': events, 'learning': {}, 'strength': {}}},
+        {'source': 'reanalysis_same_components'}, stage='C08')
+    if new or len(duplicate) != 3 or before_count != (len(reloaded['evidence157']), len(reloaded['components157'])):
+        raise AssertionError('serialized replay credited repeated components')
+    return {'status': 'passed', 'synthetic_events': 3,
+            'candidate_namespace_and_consumer_lists_byte_equal_after_json_roundtrip': True,
+            'replay_new_event_count': len(new), 'replay_duplicate_count': len(duplicate),
+            'event_and_atom_counts_unchanged': True, 'campaign_data_used': False}
 
 
 def self_test():
@@ -846,9 +982,11 @@ def self_test():
                       {'epsilon': .2, 'cost_mean_scaled': 2., 'variance_scaled': 1.},
                       {'epsilon': .3, 'cost_mean_scaled': 3., 'variance_scaled': 3.}])
     assert pareto == [.1, .2]
+    ordering_self_test()
     return {'schema': 'origin157_harness_self_test/v1', 'status': 'passed',
             'checks': ['early_prior_repair', 'same_raw_new_producer_no_recredit',
                        'stage_deferred_atoms_unclaimed_then_admitted_once',
+                       'canonical_event_order_after_json_roundtrip',
                        'context_mean_not_sum', 'strength_zero_crossing', 'missing_family',
                        'macro_consistency', 'nontrivial_robust_LP', 'Pareto_dominance'],
             'synthetic_controls_are_campaign_evidence': False}

@@ -1,0 +1,46 @@
+{
+  "actual_C08_repeat_acceptance": "pending after the first C08 materialization",
+  "new_actual_green": {
+    "after_sha256": "e90e86ffbfbc5ebfd3342413b99ee2de42ec1715d12b07891ecb6279d8003357",
+    "before_sha256": "e90e86ffbfbc5ebfd3342413b99ee2de42ec1715d12b07891ecb6279d8003357",
+    "event_ids_after": [
+      "empirical157:09f7793a99ab6c2390a7302fee48f75bae313d77d9479dc17aa9a540838b9175",
+      "empirical157:36754e65ed9a66f50099c0885eb87476e13dad74174d8ec1ca8b334fde666030",
+      "empirical157:c84bc8e0169b1d69c1cabefc4471aff27e1e132edb7a5bb63513b6fabc4aba87"
+    ],
+    "event_ids_before": [
+      "empirical157:09f7793a99ab6c2390a7302fee48f75bae313d77d9479dc17aa9a540838b9175",
+      "empirical157:36754e65ed9a66f50099c0885eb87476e13dad74174d8ec1ca8b334fde666030",
+      "empirical157:c84bc8e0169b1d69c1cabefc4471aff27e1e132edb7a5bb63513b6fabc4aba87"
+    ],
+    "roundtrip_equal": true
+  },
+  "new_integrated_order_control": {
+    "campaign_data_used": false,
+    "candidate_namespace_and_consumer_lists_byte_equal_after_json_roundtrip": true,
+    "event_and_atom_counts_unchanged": true,
+    "replay_duplicate_count": 3,
+    "replay_new_event_count": 0,
+    "status": "passed",
+    "synthetic_events": 3
+  },
+  "new_source_sha256": "c1b9d807e1d934fd3c4ee9ad0c76b8941872c95bffd52c317a2a84b6d205ff05",
+  "old_actual_red": {
+    "after_sha256": "e90e86ffbfbc5ebfd3342413b99ee2de42ec1715d12b07891ecb6279d8003357",
+    "before_sha256": "eab8588a527fbf614667a71f69842cbe156ca1e5358c44f603822c4db8bb3b49",
+    "event_ids_after": [
+      "empirical157:09f7793a99ab6c2390a7302fee48f75bae313d77d9479dc17aa9a540838b9175",
+      "empirical157:36754e65ed9a66f50099c0885eb87476e13dad74174d8ec1ca8b334fde666030",
+      "empirical157:c84bc8e0169b1d69c1cabefc4471aff27e1e132edb7a5bb63513b6fabc4aba87"
+    ],
+    "event_ids_before": [
+      "empirical157:c84bc8e0169b1d69c1cabefc4471aff27e1e132edb7a5bb63513b6fabc4aba87",
+      "empirical157:36754e65ed9a66f50099c0885eb87476e13dad74174d8ec1ca8b334fde666030",
+      "empirical157:09f7793a99ab6c2390a7302fee48f75bae313d77d9479dc17aa9a540838b9175"
+    ],
+    "roundtrip_equal": false
+  },
+  "old_source_sha256": "e05fc4b047a7a12088a5dcee672ef865eb1ca7766591eb1a0053953283eb4cf9",
+  "schema": "origin157_canonical_order_regression/v1",
+  "scope": "isolated synthetic serialization/resume control; no campaign or NN rerun"
+}

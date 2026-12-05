@@ -6,8 +6,8 @@ Separate immutable label bindings prevent inherited M or G/T semantics leaking
 into this experiment. Calibration probes are never credited as games.
 """
 from pathlib import Path
-import argparse, collections, copy, datetime, functools, hashlib, importlib.util
-import json, math, os, resource, statistics, subprocess, sys, time, traceback
+import argparse, collections, copy, ctypes, datetime, functools, hashlib, importlib.util
+import json, math, os, resource, select, statistics, subprocess, sys, time, traceback
 
 import research157 as driver
 from common157 import D, ROOT, RUN, DATA, read, write, sha
@@ -85,18 +85,38 @@ def task_delta(before, after):
     return sum(values) if all(value >= 0 for value in values) else None
 
 
+def process_clock_ns(pid):
+    """Whole Linux thread-group CPU, including terminated worker contributions."""
+    try:
+        function=ctypes.CDLL(None).clock_getcpuclockid
+        function.argtypes=(ctypes.c_int,ctypes.POINTER(ctypes.c_int))
+        function.restype=ctypes.c_int
+        clock=ctypes.c_int()
+        error=function(int(pid),ctypes.byref(clock))
+        if error:
+            return None,dict(error_code=error,api='clock_getcpuclockid')
+        return time.clock_gettime_ns(clock.value),dict(clock_id=clock.value,api='clock_getcpuclockid/clock_gettime_ns')
+    except (AttributeError,OSError,ValueError) as error:
+        return None,dict(error=repr(error),api='clock_getcpuclockid/clock_gettime_ns')
+
+
 def measured(engine, call, process=None):
     w0 = time.perf_counter_ns()
     c0 = time.process_time_ns()
     child0 = child_cpu()
     before = task_cpu(process.pid) if process is not None else None
+    clock_before,clock_info_before=process_clock_ns(process.pid) if process is not None else (None,None)
     try:
         action, receipt = call()
     except BaseException as error:
         if ACTIVE_CELL is not None:
+            failed_clock,failed_clock_info=(process_clock_ns(process.pid) if process is not None else (None,None))
+            failed_cpu=(failed_clock-clock_before if clock_before is not None and failed_clock is not None
+                        and failed_clock>=clock_before else None)
             event = dict(engine=engine, status='FAILED_QUERY', error=repr(error),
                          wall_ns=time.perf_counter_ns()-w0,
-                         process_cpu_ns=task_delta(before, task_cpu(process.pid)) if process is not None else None,
+                         process_cpu_ns=failed_cpu,process_clock=failed_clock_info,
+                         schedstat_proxy_cpu_ns=task_delta(before, task_cpu(process.pid)) if process is not None else None,
                          runner_process_cpu_ns=time.process_time_ns()-c0,
                          child_process_cpu_ns=child_cpu()-child0)
             with (ACTIVE/'FAILED_QUERIES157.jsonl').open('a') as f:
@@ -105,9 +125,14 @@ def measured(engine, call, process=None):
     receipt = dict(receipt)
     if process is not None:
         after = task_cpu(process.pid)
-        value = task_delta(before, after)
-        method = 'Linux /proc/pid/task/*/schedstat runtime delta; all surviving and new threads'
-        detail = dict(pid=process.pid, threads_before=before, threads_after=after)
+        clock_after,clock_info_after=process_clock_ns(process.pid)
+        value=(clock_after-clock_before if clock_before is not None and clock_after is not None
+               and clock_after>=clock_before else None)
+        method = 'clock_getcpuclockid(pid)/clock_gettime_ns whole thread-group process CPU delta'
+        detail = dict(pid=process.pid,process_clock_before=clock_info_before,process_clock_after=clock_info_after,
+            threads_before=before,threads_after=after,schedstat_proxy_cpu_ns=task_delta(before,after),
+            schedstat_proxy_complete=False,
+            schedstat_limitation='Threads born and terminated between snapshots may be absent; never used to award matched-compute status.')
     elif engine == 'Pons':
         value = child_cpu()-child0
         method = 'RUSAGE_CHILDREN delta for this completed exact-solver child; includes startup'
@@ -747,11 +772,59 @@ def selftest():
         source_sha256=sha(__file__),inherited_helper_sha256=sha(HELPER),actual_games=0),sort_keys=True),flush=True)
 
 
+def clocktest():
+    """Actual foreign-process clock check with workers born and joined inside."""
+    source='''import json,sys,threading,time
+print("READY",flush=True)
+assert sys.stdin.readline().strip()=="GO"
+start=time.process_time_ns()
+def work():
+    begin=time.thread_time_ns()
+    while time.thread_time_ns()-begin<10_000_000:
+        pass
+workers=[threading.Thread(target=work) for _ in range(2)]
+for worker in workers:worker.start()
+for worker in workers:worker.join()
+print(json.dumps({"process_cpu_ns":time.process_time_ns()-start}),flush=True)
+assert sys.stdin.readline().strip()=="QUIT"
+'''
+    child=subprocess.Popen([sys.executable,'-c',source],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,text=True,bufsize=1)
+    def line():
+        if not select.select([child.stdout],[],[],10)[0]:raise TimeoutError('foreign clock test child timeout')
+        value=child.stdout.readline()
+        check(bool(value),'foreign clock test child EOF')
+        return value.strip()
+    try:
+        check(line()=='READY','foreign clock test handshake')
+        tasks_before=task_cpu(child.pid);before,info=process_clock_ns(child.pid)
+        check(before is not None,'foreign process clock unavailable')
+        child.stdin.write('GO\n');child.stdin.flush()
+        reported=json.loads(line())['process_cpu_ns']
+        after,after_info=process_clock_ns(child.pid);tasks_after=task_cpu(child.pid)
+        check(after is not None and after>=before,'foreign process clock nonmonotonic/unavailable')
+        actual=after-before
+        check(actual>=.99*reported,'foreign process clock omitted ended worker CPU')
+        check(actual<=reported+10_000_000,'foreign clock test unexplained CPU excess')
+        child.stdin.write('QUIT\n');child.stdin.flush()
+        check(child.wait(timeout=10)==0,'foreign clock test process exit')
+        result=dict(schema='origin157_foreign_process_clock_test/v1',status='PASS',new_games=0,
+            source_sha256=sha(__file__),created_utc=utc(),process_cpu_ns=actual,
+            child_reported_process_cpu_ns=reported,schedstat_proxy_cpu_ns=task_delta(tasks_before,tasks_after),
+            threads_before=tasks_before,threads_after=tasks_after,clock_before=info,clock_after=after_info,
+            transient_workers=2,scope='Two CPU worker threads created and joined entirely between parent snapshots')
+        once(OUT/'PROCESS_CLOCK_TEST157.json',result)
+        print('EXTERNAL157_CLOCKTEST',json.dumps(result,sort_keys=True),flush=True)
+    finally:
+        if child.poll() is None:child.kill();child.wait()
+
+
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('command',choices=('selftest','prepare','run','summarize'))
+    parser.add_argument('command',choices=('selftest','clocktest','prepare','run','summarize'))
     args=parser.parse_args()
     if args.command=='selftest':selftest()
+    elif args.command=='clocktest':clocktest()
     elif args.command=='prepare':prepare()
     elif args.command=='run':run()
     else:

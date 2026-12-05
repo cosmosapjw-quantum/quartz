@@ -59,15 +59,25 @@ cap may prevent reaching the CPU target and is retained in each native receipt.
 If opponent timing is unavailable, or the opponent is an unbounded exact oracle,
 the existing lane nominal16 CPU calibration is used and this fallback is explicit.
 
-For persistent external processes, CPU is the sum of Linux per-task `schedstat`
-runtime differences across the decision request. Newly created tasks contribute
-their observed cumulative runtime. A disappeared task, missing sample, or
-negative delta makes the timing unknown. This avoids rounding a sub-millisecond
-decision to zero CPU ticks. OpenSpiel uses the caller's process CPU for complete
+For persistent external processes, CPU comes from Linux
+`clock_getcpuclockid(pid)` followed by `clock_gettime_ns`, measuring the complete
+thread-group process clock across a decision request. A failed clock read or
+negative delta makes the timing unknown. The earlier per-task `schedstat`
+snapshot method remains only a diagnostic proxy: independent review identified
+that a thread created and terminated between snapshots could be missed. The
+proxy never awards matched-compute status. The whole-process clock avoids that
+transient-thread omission and avoids rounding a sub-millisecond decision to zero
+CPU ticks. OpenSpiel uses the caller's process CPU for complete
 minimax. Pons uses the completed child's `RUSAGE_CHILDREN` delta and includes its
 startup; it is an unbounded exact-oracle category. OpenSpiel minimax is also
 reported as an unbounded oracle. NN7 additionally retains its own inference CPU
 receipt. Calibration probes are separate and contribute zero games.
+
+API scope is documented by the Linux man-pages project:
+[clock_getcpuclockid(3)](https://man7.org/linux/man-pages/man3/clock_getcpuclockid.3.html)
+obtains the specified process's CPU clock, and
+[clock_gettime(2)](https://man7.org/linux/man-pages/man2/clock_gettime.2.html)
+defines process CPU time to include every thread in that process.
 
 Each game reports the ratio of mean native complete-search CPU to mean opponent
 decision CPU. The declared band is [0.8, 1.25]. The outcome is one of
@@ -106,12 +116,28 @@ and preservation of unknown outcome/compute states. Run with:
 
 ```text
 ./venv/bin/python docs/research/quartz_origin157_teacher_cache_20261206/external157.py selftest
+./venv/bin/python docs/research/quartz_origin157_teacher_cache_20261206/external157.py clocktest
 ./venv/bin/python docs/research/quartz_origin157_teacher_cache_20261206/external157.py run
 ```
 
 All 14 self-checks ran in the remote venv and exited zero, with no games counted.
 The checked source SHA-256 was
 `c32116d476a8f7540ef22d4a939187a6c227c2dadf4e0335c242fc08a0646f16`.
+Before any external input freeze or engine execution, source review removed the
+legacy152 requirement `fit['steps']==48`: actual Origin157 receipts expose
+`updates==48`, which remains required. This one-condition correction did not
+change the 14 self-check bodies; those earlier test results are not represented
+as a rerun of the corrected source. The first engine preparation directly checks
+all current fit receipts against the corrected contract.
+The process-clock correction above was also made before any calibration/game
+input freeze, following independent source review. Actual opponent clock
+availability and game measurements are established by the later engine receipts,
+not by the prior source-only self-check.
+The scoped `clocktest` creates and joins two CPU worker threads entirely between
+the parent's snapshots, compares the foreign process clock against the child's
+own complete process clock, and preserves the result in
+`PROCESS_CLOCK_TEST157.json`. It runs only after other controlled cost windows
+close and before external calibration.
 The self-check execution and actual calibration/game results are recorded in
 `RUN/external157/SELFTEST157.log`,
 `CALIBRATION157.json`, raw per-game receipts, and `SUMMARY157.json`. A source-only
