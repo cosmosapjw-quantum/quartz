@@ -1,0 +1,53 @@
+{
+  "claim_id": "Origin156-L2-L10-finite-witnesses",
+  "mathematics": {
+    "assertion_tested": "Symbolic CE derivatives; 128 finite gradient/Gram comparisons; exact envelope endpoint witnesses; 64 metric projection KKT cases; 80 finite Bellman cases; exact pair-product trace witness; exact coupled-trace box/contraction witness; one conditional cost witness.",
+    "coefficient_domain": "Exact rationals and symbolic real expressions; float64 sampled gradients with explicit tolerances",
+    "conventions": "Natural-log cross entropy, actual stored target mass, finite masked logits, post-base frozen hidden features; costs use a common time unit.",
+    "inputs": [
+      "fixed seed1560507 and bounds in check_theory156.py",
+      "source-bound parent155 head-gradient/guard contract"
+    ],
+    "bounds": {
+      "head_cases": 128,
+      "gradient_finite_difference_epsilon": 1e-05,
+      "head_gradient_tolerance": 2e-09,
+      "gram_tolerance": 2e-12,
+      "metric_cases": 64,
+      "Bellman_cases": 80,
+      "horizon_max": 12,
+      "endpoint_shapes": 729
+    },
+    "non_claims": [
+      "No universal theorem is inferred from finite sampling",
+      "No Torch/native arithmetic parity",
+      "No measured speedup",
+      "No NN training or game evidence"
+    ]
+  },
+  "execution_artifacts": [
+    "origin156_build/theory_agent/check_theory156.py",
+    "origin155_build/learning_agent/fit155.py",
+    "origin155_build/research155.py",
+    "origin155_build/NEXT156_SPEC.md"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "NumPy PCG64",
+    "seed": 1560507
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "Actual symbolic evaluator responses; first warning retained",
+  "calls": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Symbol::undefined2: Warning: Global symbols \"A, A, A\" are undefined.\nDuring evaluation of In[1]:= <|\"softmax_first_identity\" -> 0, \"softmax_second_identity\" -> 0, \"coupled_trace_characteristic\" -> 1 - a - b + a*b - c - 2*lam + a*lam + b*lam + c*lam + lam^2, \"det_one_minus_A\" -> a*b|>\nGeneral::messages: Messages were generated which may indicate errors.\n\nOut[1]= Null"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "During evaluation of In[1]:= <|\"characteristic\" -> 1 - aa$84104 - bb$84104 + aa$84104*bb$84104 - cc$84104 - 2*ll$84104 + aa$84104*ll$84104 + bb$84104*ll$84104 + cc$84104*ll$84104 + ll$84104^2, \"at_one\" -> aa$84104*bb$84104, \"gram_norm_difference\" -> 0, \"paired_trace\" -> 3/8, \"fast_mean\" -> 0, \"slow_mean\" -> 0|>\n\nOut[1]= Null"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ]
+}

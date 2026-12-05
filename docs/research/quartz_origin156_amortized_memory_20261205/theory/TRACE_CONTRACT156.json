@@ -1,0 +1,36 @@
+{
+  "claim_id": "Origin156-L9-nonnegative-finite-witness",
+  "mathematics": {
+    "assertion_tested": "Two nonnegative finite softsign-range histories have equal marginal EMAs at rates1/2,3/4 and distinct product trace states31/128,25/128; clip-bound recurrence for100 steps at rates1/2,9/10.",
+    "coefficient_domain": "exact rational Fraction",
+    "conventions": "Update after using prior trace; generic bounded channels, not a native game realization",
+    "inputs": [
+      "X=1/2+x/4,Y=1/2+/-x/4 for x=(4/5,-1,3/10)"
+    ],
+    "bounds": {
+      "histories": 2,
+      "history_length": 3,
+      "clip": 16,
+      "bound_steps": 100
+    },
+    "non_claims": [
+      "actual header/trajectory feasibility",
+      "actual performance improvement",
+      "float interval enclosure"
+    ]
+  },
+  "execution_artifacts": [
+    "origin156_build/theory_agent/check_trace156_extra.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

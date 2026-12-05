@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "claim_id": "Origin156-L2-L10-finite-witnesses",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "origin156_build/theory_agent/check_theory156.py",
+    "--output",
+    "origin156_build/theory_agent/finite_run156/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Symbolic CE derivatives; 128 finite gradient/Gram comparisons; exact envelope endpoint witnesses; 64 metric projection KKT cases; 80 finite Bellman cases; exact pair-product trace witness; exact coupled-trace box/contraction witness; one conditional cost witness.",
+    "coefficient_domain": "Exact rationals and symbolic real expressions; float64 sampled gradients with explicit tolerances",
+    "conventions": "Natural-log cross entropy, actual stored target mass, finite masked logits, post-base frozen hidden features; costs use a common time unit.",
+    "inputs": [
+      "fixed seed1560507 and bounds in check_theory156.py",
+      "source-bound parent155 head-gradient/guard contract"
+    ],
+    "bounds": {
+      "head_cases": 128,
+      "gradient_finite_difference_epsilon": 1e-05,
+      "head_gradient_tolerance": 2e-09,
+      "gram_tolerance": 2e-12,
+      "metric_cases": 64,
+      "Bellman_cases": 80,
+      "horizon_max": 12,
+      "endpoint_shapes": 729
+    },
+    "non_claims": [
+      "No universal theorem is inferred from finite sampling",
+      "No Torch/native arithmetic parity",
+      "No measured speedup",
+      "No NN training or game evidence"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "NumPy PCG64",
+    "seed": 1560507
+  },
+  "run": {
+    "started_at": "2026-12-05T03:40:22.013207+00:00",
+    "runtime_seconds": 0.417968,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 45.0,
+    "max_output_bytes": 65536,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 30,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "origin156_build/theory_agent/check_theory156.py",
+    "origin155_build/learning_agent/fit155.py",
+    "origin155_build/research155.py",
+    "origin155_build/NEXT156_SPEC.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "origin156_build/theory_agent/check_theory156.py",
+      "sha256": "fd089ed58344040fdef6a380933a068ba9c3dea3741f8530a5043bd2721a6478",
+      "sha256_after": "fd089ed58344040fdef6a380933a068ba9c3dea3741f8530a5043bd2721a6478"
+    },
+    {
+      "path": "origin155_build/learning_agent/fit155.py",
+      "sha256": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de",
+      "sha256_after": "ddfc65a11aae1e253113b1ebe353dcb4812ebba9d70737cf5ade0dd2246739de"
+    },
+    {
+      "path": "origin155_build/research155.py",
+      "sha256": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165",
+      "sha256_after": "7a84536aa4adee707717427c73962c0564d990493256343abfe162644251c165"
+    },
+    {
+      "path": "origin155_build/NEXT156_SPEC.md",
+      "sha256": "22f910409cd99c3a143d44e35f74f96fba164d2a7ce2cb3e90309327123c6a82",
+      "sha256_after": "22f910409cd99c3a143d44e35f74f96fba164d2a7ce2cb3e90309327123c6a82"
+    }
+  ],
+  "output_directory": "origin156_build/theory_agent/finite_run156",
+  "declared_results": [
+    "origin156_build/theory_agent/finite_run156/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "origin156_build/theory_agent/finite_run156/stdout.txt",
+      "sha256": "0ce34a8b288ceaaf84f24e4ad65c0ba8b5194b9b722b5f2d0d58eb1fa07acd8e",
+      "kind": "log"
+    },
+    {
+      "path": "origin156_build/theory_agent/finite_run156/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "origin156_build/theory_agent/finite_run156/results.json",
+      "sha256": "2e0ca4215726cbb544005e8e0a8b5fd3235c2d344c3f41e9c61300bcb8a8c7c1",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

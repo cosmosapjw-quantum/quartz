@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "claim_id": "Origin156-L9-nonnegative-finite-witness",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "origin156_build/theory_agent/check_trace156_extra.py",
+    "--output",
+    "origin156_build/theory_agent/trace_run156/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Two nonnegative finite softsign-range histories have equal marginal EMAs at rates1/2,3/4 and distinct product trace states31/128,25/128; clip-bound recurrence for100 steps at rates1/2,9/10.",
+    "coefficient_domain": "exact rational Fraction",
+    "conventions": "Update after using prior trace; generic bounded channels, not a native game realization",
+    "inputs": [
+      "X=1/2+x/4,Y=1/2+/-x/4 for x=(4/5,-1,3/10)"
+    ],
+    "bounds": {
+      "histories": 2,
+      "history_length": 3,
+      "clip": 16,
+      "bound_steps": 100
+    },
+    "non_claims": [
+      "actual header/trajectory feasibility",
+      "actual performance improvement",
+      "float interval enclosure"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-05T03:46:25.490341+00:00",
+    "runtime_seconds": 0.068688,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 20.0,
+    "max_output_bytes": 32768,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 10,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "origin156_build/theory_agent/check_trace156_extra.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "origin156_build/theory_agent/check_trace156_extra.py",
+      "sha256": "eba77b2fedc9b052a628167a5fca33d9619d2045933cd0beb0a4fc9c48743742",
+      "sha256_after": "eba77b2fedc9b052a628167a5fca33d9619d2045933cd0beb0a4fc9c48743742"
+    }
+  ],
+  "output_directory": "origin156_build/theory_agent/trace_run156",
+  "declared_results": [
+    "origin156_build/theory_agent/trace_run156/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "origin156_build/theory_agent/trace_run156/stdout.txt",
+      "sha256": "7e1ba27d842c2f76e49b3408d2b0c2badc706662702f4b52540615cea3886f04",
+      "kind": "log"
+    },
+    {
+      "path": "origin156_build/theory_agent/trace_run156/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "origin156_build/theory_agent/trace_run156/results.json",
+      "sha256": "cd6120b45d57b57f55f67069513bc6939d8a1dd03a1f72a08cde108bb1f5c7f7",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}
