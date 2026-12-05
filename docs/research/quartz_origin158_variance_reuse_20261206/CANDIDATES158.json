@@ -119,6 +119,29 @@
     "theory_status": "derived",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "Known finite irreducible Markov replay kernel with exact boundary correction and arbitrary initial law",
+    "current_cycle_dependencies": [
+      "N158-R07"
+    ],
+    "definition": "Make the conditional-law requirement for correlated replay executable and expose offstationary bias before attempting a native approximation.",
+    "empirical_credit": 0,
+    "equation": "(I-P)h=f-mu; mean_t f(X_t)+(h(X_T)-h(X_0))/T has expectation mu for fixed T",
+    "historical_components": [],
+    "id": "N158-C06",
+    "implementation_status": "finite executable reserve prototype checked; excluded from frozen primary eight-arm campaign",
+    "lineage": [
+      "N157-R06",
+      "N157-C06"
+    ],
+    "mission_link": "Make the conditional-law requirement for correlated replay executable and expose offstationary bias before attempting a native approximation.",
+    "name": "fixed-kernel Poisson boundary correction",
+    "novelty_scope": "new precise construction/consumer in the inspected record; generic antithetic sampling, Poisson equations, grouping, survey sampling, cross-fitting and sufficient statistics are established",
+    "proof": "C06_RESERVE158.md",
+    "stage": "C06",
+    "theory_status": "derived",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "Native policy-head epoch/refresh controller; conditional constant-cost and variance-envelope policy, with whole-CPU timing",
     "definition": "Intersect a strict paid epoch break-even bound with a declared residual-variance envelope acceptance rule to construct a finite integer refresh-age interval.",
