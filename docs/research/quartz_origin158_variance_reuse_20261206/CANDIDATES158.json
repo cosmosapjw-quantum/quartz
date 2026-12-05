@@ -47,5 +47,31 @@
     "stage": "R02",
     "theory_status": "derived",
     "verification": "R02_CHECK.json"
+  },
+  "R03": {
+    "consumer": "Complete native Rust fixed-feature policy-head CE training loop, cached snapshot probabilities/mean and fused first update",
+    "definition": "Store snapshot mean and probabilities, evaluate only selected current-gradient innovations, and fuse the first refresh update using the already-paid full mean.",
+    "empirical_credit": 0,
+    "equation": "g_hat=mu_s+(1/m)sum_b w_I/q_I*(g_I(theta_t)-g_I(theta_s)); E[g_hat|F_t]=mu_t; Var(g_hat|F_t)=(sum_i w_i^2||delta_i||^2/q_i-||sum_i w_i delta_i||^2)/m",
+    "historical_components": [
+      {
+        "component": "residual-corrected omitted-node HT audit",
+        "id": "N153-R06",
+        "performance_credit_transferred": false
+      }
+    ],
+    "id": "N158-R03",
+    "implementation_status": "coding loop pending",
+    "lineage": [
+      "N157-C02",
+      "N157-C08"
+    ],
+    "mission_link": "Reduce actual per-update full-population work while preserving the current-gradient objective and tracking paid snapshot cost.",
+    "name": "target-cancelled fixed-head snapshot control variate",
+    "novelty_scope": "new concrete composition in inspected Quartz records; not a claim that the underlying mathematics is new",
+    "proof": "R03.md",
+    "stage": "R03",
+    "theory_status": "derived",
+    "verification": "R03_CHECK.json"
   }
 }
