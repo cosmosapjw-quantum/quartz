@@ -1,0 +1,36 @@
+{
+  "schema": "origin156_storage_local_verification/v1",
+  "status": "local_tests_passed",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "origin156_build/storage_agent",
+    "-p",
+    "test_*156.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests": 23,
+  "log_sha256": "eb0b9f4555a901325443336bc3e35848f9ec48225999caa7ce743f631a4da5ad",
+  "source_sha256": {
+    "test_cleanup_hot_backup156.py": "27e31ce8f6cb7f3a6094bc509b20346242cde119639690348bae34ed3b0243c2",
+    "test_hot_backup156.py": "95fccf6b95fc5b1ff0696bc8379bf80723b97eca44533ff7be2f837a53c058ba",
+    "hot_backup156.py": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac",
+    "fixtures156.py": "abf5dc89dd5e50f51e79d452d46f30ae963e78ce664e1e0d6df27ac7e54a7ac7",
+    "cleanup_hot_backup156.py": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26"
+  },
+  "common156_sha256": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+  "remote_execution_performed": false,
+  "git_commands_performed": false,
+  "actual_external_prepare_performed": false,
+  "actual_full_restore_performed": false,
+  "red_signal": [
+    "parent155 rejects C01: only C09/C10 supported",
+    "parent155 rejects extra keyword: unexpected keyword argument"
+  ],
+  "next_gate": "root change-review, source SHA check, actual R10 prepare, C01 checkpoint"
+}

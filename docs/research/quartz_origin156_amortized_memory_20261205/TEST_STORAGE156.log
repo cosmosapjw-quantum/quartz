@@ -1,0 +1,36 @@
+{"status": "verified_duplicates_removed", "receipt": "/tmp/cleanup-hot156-test-cvdxnnau/external/hot_operations156/CLEANUP-C10-1796443407192980640/RESULT.json", "head": "0000000000000000000000000000000000000014", "removed_paths": ["/tmp/cleanup-hot156-test-cvdxnnau/hot", "/tmp/cleanup-hot156-test-cvdxnnau/ops"]}
+{"event": "HOT156", "phase": "prepared", "receipt": "/tmp/hot156-test-jlh54wzy/ops/PREPARE-1796443407258289443.json", "files": 3}
+{"event": "HOT156", "phase": "prepared", "receipt": "/tmp/hot156-test-5v9bppzb/ops/PREPARE-1796443407277042875.json", "files": 3}
+{"event": "HOT156", "phase": "prepared", "receipt": "/tmp/hot156-test-p9gvur4s/ops/PREPARE-1796443407293806901.json", "files": 3}
+{"event": "HOT156", "phase": "mirror_complete", "stage": "C01", "copied": 0, "reused_without_rehash": 2, "receipt": "/tmp/hot156-test-p9gvur4s/ops/MIRROR-C01-1796443407312794654.json"}
+{"event": "HOT156", "phase": "prepared", "receipt": "/tmp/hot156-test-xlxlxk_2/ops/PREPARE-1796443407327457287.json", "files": 3}
+{"event": "HOT156", "phase": "prepared", "receipt": "/tmp/hot156-test-j7rubml3/ops/PREPARE-1796443407344317557.json", "files": 3}
+{"event": "HOT156", "phase": "prepared", "receipt": "/tmp/hot156-test-4jx0ylf1/ops/PREPARE-1796443407359236384.json", "files": 0}
+test_actual_open_writer_observed (test_cleanup_hot_backup156.CleanupTests.test_actual_open_writer_observed) ... ok
+test_changed_external_CAS_blocks_cleanup (test_cleanup_hot_backup156.CleanupTests.test_changed_external_CAS_blocks_cleanup) ... ok
+test_cleanup_archives_all_OPS_before_deleting_only_HOT_OPS (test_cleanup_hot_backup156.CleanupTests.test_cleanup_archives_all_OPS_before_deleting_only_HOT_OPS) ... ok
+test_readback_strong_exact_stage_history_and_probes (test_cleanup_hot_backup156.CleanupTests.test_readback_strong_exact_stage_history_and_probes) ... ok
+test_scope_and_new_unverified_paths_prevent_purge (test_cleanup_hot_backup156.CleanupTests.test_scope_and_new_unverified_paths_prevent_purge) ... ok
+test_wrong_R10_identity_or_weak_readback_blocks_cleanup (test_cleanup_hot_backup156.CleanupTests.test_wrong_R10_identity_or_weak_readback_blocks_cleanup) ... ok
+test_C01_through_C10_and_extra_files (test_hot_backup156.HotStorageTests.test_C01_through_C10_and_extra_files) ... ok
+test_STATE_pins_source_and_bootstrap_ledger (test_hot_backup156.HotStorageTests.test_STATE_pins_source_and_bootstrap_ledger) ... ok
+test_cleanup_only_exact_prior_delta (test_hot_backup156.HotStorageTests.test_cleanup_only_exact_prior_delta) ... ok
+test_external_alias_and_same_device_rejected (test_hot_backup156.HotStorageTests.test_external_alias_and_same_device_rejected) ... ok
+test_independent_regular_copy (test_hot_backup156.HotStorageTests.test_independent_regular_copy) ... ok
+test_mirror_repairs_and_resumes_after_receipt_failure (test_hot_backup156.HotStorageTests.test_mirror_repairs_and_resumes_after_receipt_failure) ... ok
+test_package_corrupt_authority_and_CAS_rejected (test_hot_backup156.HotStorageTests.test_package_corrupt_authority_and_CAS_rejected) ... ok
+test_prepare_R10_arbitrary_count_and_full_HOT_hash (test_hot_backup156.HotStorageTests.test_prepare_R10_arbitrary_count_and_full_HOT_hash) ... ok
+test_prepare_accepts_zero_CAS (test_hot_backup156.HotStorageTests.test_prepare_accepts_zero_CAS) ... ok
+test_prepare_rejects_unreviewed_R10_identity_before_copy (test_hot_backup156.HotStorageTests.test_prepare_rejects_unreviewed_R10_identity_before_copy) ... ok
+test_prepare_wrong_stage_and_existing_HOT_rejected (test_hot_backup156.HotStorageTests.test_prepare_wrong_stage_and_existing_HOT_rejected) ... ok
+test_publication_prefix_exact_one_complete_stage (test_hot_backup156.HotStorageTests.test_publication_prefix_exact_one_complete_stage) ... ok
+test_remote_checks_branch_head_tree_base_and_exact_ref (test_hot_backup156.HotStorageTests.test_remote_checks_branch_head_tree_base_and_exact_ref) ... ok
+test_source_change_during_copy_rejected (test_hot_backup156.HotStorageTests.test_source_change_during_copy_rejected) ... ok
+test_symlink_and_path_traversal_rejected (test_hot_backup156.HotStorageTests.test_symlink_and_path_traversal_rejected) ... ok
+test_wrong_base_rejected_even_with_rehashed_manifest (test_hot_backup156.HotStorageTests.test_wrong_base_rejected_even_with_rehashed_manifest) ... ok
+test_wrong_sha_preserves_original_and_partial (test_hot_backup156.HotStorageTests.test_wrong_sha_preserves_original_and_partial) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.243s
+
+OK

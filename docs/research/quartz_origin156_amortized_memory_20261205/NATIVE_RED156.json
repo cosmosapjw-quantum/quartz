@@ -1,0 +1,23 @@
+{
+  "schema": "origin156_native_red/v1",
+  "binary": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/mcts_demo155",
+  "binary_sha256": "68499a1090c4e6c7e4d57f925330363235c0b0527249231a4b44ce64f39b8d51",
+  "requests": [
+    {
+      "cmd": "open",
+      "lane": "tictactoe"
+    },
+    {
+      "cmd": "bind156",
+      "session_id": 1,
+      "state_version": 0,
+      "scope": "model",
+      "model_path": "/absent_model156"
+    }
+  ],
+  "returncode": 0,
+  "stdout": "{\"config\":{\"initial_options\":{},\"lane\":\"tictactoe\",\"origin\":\"native_initial\"},\"cpu_clock\":\"CLOCK_PROCESS_CPUTIME_ID\",\"current_player\":1,\"encoder_revision\":1,\"evaluator_calls\":0,\"history\":[],\"history_debug\":[],\"history_digest\":\"f3e5cbd0bd203453\",\"history_digest_kind\":\"fnv1a64_noncryptographic_transcript_index\",\"lane\":\"tictactoe\",\"legal\":[{\"display\":\"0\",\"move_id\":0,\"policy_idx\":0,\"wire\":\"0\"},{\"display\":\"1\",\"move_id\":1,\"policy_idx\":1,\"wire\":\"1\"},{\"display\":\"2\",\"move_id\":2,\"policy_idx\":2,\"wire\":\"2\"},{\"display\":\"3\",\"move_id\":3,\"policy_idx\":3,\"wire\":\"3\"},{\"display\":\"4\",\"move_id\":4,\"policy_idx\":4,\"wire\":\"4\"},{\"display\":\"5\",\"move_id\":5,\"policy_idx\":5,\"wire\":\"5\"},{\"display\":\"6\",\"move_id\":6,\"policy_idx\":6,\"wire\":\"6\"},{\"display\":\"7\",\"move_id\":7,\"policy_idx\":7,\"wire\":\"7\"},{\"display\":\"8\",\"move_id\":8,\"policy_idx\":8,\"wire\":\"8\"}],\"metadata\":{\"board_record\":[0,0,0,0,0,0,0,0,0],\"board_record_kind\":\"GameState::board_state_record\"},\"n_actions\":9,\"native_hash\":\"0000000000000000\",\"ok\":true,\"operation_process_cpu_ns\":927521,\"operation_wall_ns\":193978326,\"outcome_black\":null,\"outcome_current\":null,\"outcome_first\":null,\"outcome_provenance\":\"native_GameState_rules_not_external_adjudication\",\"player_plus_one\":\"black_or_X\",\"schema\":\"quartz_state152_v1\",\"session_id\":1,\"state_version\":0,\"terminal\":false,\"tt_hash\":\"0000000000000000\"}\n{\"cpu_clock\":\"CLOCK_PROCESS_CPUTIME_ID\",\"error\":\"unknown command bind156\",\"ok\":false,\"operation_process_cpu_ns\":32721,\"operation_wall_ns\":60595685,\"schema\":\"quartz_state152_v1\"}\n",
+  "stderr": "",
+  "wall_seconds": 1.4981844425201416,
+  "red_detected": true
+}

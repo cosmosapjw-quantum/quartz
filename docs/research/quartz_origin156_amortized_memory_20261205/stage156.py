@@ -13,4 +13,7 @@ def stage(stage_id, title, definition, lineage, status='derived', extra=()):
  for c in h['candidates'].values():c['proposal_weight']=.2/n+.8*math.exp(c['log_priority']-mx)/z
  h['stage_history'].append({'stage':stage_id,'candidate':cid,'empirical_credit_added':False})
  write(D/'MATHHARNESS156.json',h)
+ if stage_id.startswith('C'):
+  from hot_backup156 import checkpoint as hot_checkpoint
+  return hot_checkpoint(stage_id,title,extra)
  return checkpoint(stage_id,title,extra)
