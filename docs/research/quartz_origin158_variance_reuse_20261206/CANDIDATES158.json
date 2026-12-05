@@ -119,5 +119,25 @@
     "stage": "R05",
     "theory_status": "derived",
     "verification": "R05_CHECK.json"
+  },
+  "R06": {
+    "consumer": "Full-network CE+MSE J-teacher selector at three common initial models using calibration-only gradients, followed by actual float32-target guard",
+    "definition": "Turn earlier teacher-mixture theory into a trainable common coefficient with per-seed initial-gradient protection and separately measured learning/deployment outcomes.",
+    "empirical_credit": 0,
+    "equation": "E_r(alpha)-E_r(0)=A_r alpha^2+2 b_r alpha; alpha*=clip(-sum b_r/sum A_r,0,alpha_max)",
+    "historical_components": [],
+    "id": "N158-R06",
+    "implementation_status": "coding loop pending",
+    "lineage": [
+      "N157-R05",
+      "N157-C05"
+    ],
+    "mission_link": "Turn earlier teacher-mixture theory into a trainable common coefficient with per-seed initial-gradient protection and separately measured learning/deployment outcomes.",
+    "name": "shared-seed gradient-safe teacher mixture with stored-target guard",
+    "novelty_scope": "new concrete composition in the inspected Quartz corpus; underlying mathematics has established ancestors",
+    "proof": "R06.md",
+    "stage": "R06",
+    "theory_status": "derived",
+    "verification": "R06_CHECK.json"
   }
 }
