@@ -38,4 +38,38 @@ stderr=stderr_path.read_text(encoding='utf-8')
 records=[json.loads(line.split('ASYNC157_RESULT=',1)[1]) for line in stderr.splitlines() if 'ASYNC157_RESULT=' in line]
 assert records, 'green fixture result record missing'
 async_receipt={'source_binary_sha256':async_identity,'exit_code':async_exit,'stdout_sha256':r.sha(stdout_path),'stdout_bytes':stdout_path.stat().st_size,'stderr_sha256':r.sha(stderr_path),'records':records,'stdin_contract':'silent open pipe until process exits'}
-print(json.dumps({'native_exit':life['exit_code'],'native_answer':answer,'inference':inference,'restored_model_sha256':r.sha(model),'gradient_archives':archives,'engine_probes':engines,'allocation':allocation,'async':async_receipt,'data_prefix':str(c.DATA),'sources_prefix':str(repo),'runtime_interpreter':sys.executable}))
+corrected=None
+if (d/'INTEGRATED_ENGINE157.json').exists():
+ receipts=list((raw/'integration157').rglob('INTEGRATION157.json'));assert len(receipts)==1
+ original=r.read(receipts[0]);binary=receipts[0].with_name('mcts_demo157')
+ assert original['status']=='pass_scoped' and r.sha(binary)==original['binary']['sha256']
+ for rel,h in original['source_manifest'].items():assert r.sha(repo/rel)==h
+ inputs=r.read(d/'GO_SNAPBACK_INPUT157.json');assert r.sha(d/'GO_SNAPBACK_INPUT157.json')==original['go_input_sha256']
+ native=r.L.Native(binary=binary,log=raw/'restore_corrected_go.jsonl',timeout=30)
+ try:
+  before=native.open(inputs['lane'],inputs['history'],inputs['initial_options'],features=False)
+  assert before['metadata']['board']==inputs['native_before_board']
+  assert any(row['move_id']==inputs['failed_native_action'] for row in before['legal'])
+  after=native.step(inputs['failed_native_action'],features=False)
+  assert after['metadata']['board']==inputs['gnu_after_board'] and after['native_hash']==inputs['native_proposed_hash']
+ finally:corrected_life=native.close()
+ assert corrected_life['exit_code']==0
+ old_binary=r.R0.BINARY;r.R0.BINARY=binary;native=None
+ try:
+  native=r.Native(raw/'restore_corrected_model.jsonl');native.open('gomoku7',[],features=True)
+  corrected_answer=native.search(r.ARMS['F'],model,16,1579001,resource='fixed_logical')
+  corrected_inference=r.L.check_inference(net,native.state,corrected_answer)
+ finally:
+  try:
+   if native is not None:corrected_model_life=native.close()
+  finally:r.R0.BINARY=old_binary
+ assert corrected_model_life['exit_code']==0
+ fixture=raw/'ko157/green_02/go_fixture157';fixture_input=fixture.with_name('input.json')
+ expected=r.read(fixture.with_name('RESULT157.json'));assert r.sha(fixture)==expected['binary_sha256']
+ test=subprocess.run([str(fixture),str(fixture_input)],capture_output=True,text=True,timeout=30)
+ assert test.returncode==0;tests=json.loads(test.stdout.strip().splitlines()[-1]);assert tests['passed']==9 and tests['failed']==0
+ corrected={'binary_sha256':r.sha(binary),'source_files_verified':len(original['source_manifest']),
+  'native_go_exit':corrected_life['exit_code'],'snapback_after_hash':after['native_hash'],
+  'native_model_exit':corrected_model_life['exit_code'],'inference':corrected_inference,
+  'green_fixture_binary_sha256':r.sha(fixture),'green_fixture':tests,'scientific_inputs_from_backup_only':True}
+print(json.dumps({'native_exit':life['exit_code'],'native_answer':answer,'inference':inference,'restored_model_sha256':r.sha(model),'gradient_archives':archives,'engine_probes':engines,'allocation':allocation,'async':async_receipt,'corrected157':corrected,'data_prefix':str(c.DATA),'sources_prefix':str(repo),'runtime_interpreter':sys.executable}))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent backup-only source/data/probe restore, plus full CAS readback."""
 import argparse,hashlib,json,os,shutil,subprocess,sys,tarfile,time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path,PurePosixPath
 from common157 import BACKUP,ROOT,RUN,BASE,read,write,sha
 RESTORE=RUN.parent/'quartz157_independent_restore_20261206'
@@ -20,6 +21,9 @@ def restore_base():
     info=read(BACKUP/'BASE157.json');receipt=RESTORE/'BASE_RESTORE157.json'
     if receipt.exists():
         old=read(receipt)
+        archive=BACKUP/info['archive']
+        assert old['archive_sha256']==info['sha256']
+        assert archive.stat().st_size==info['bytes'] and sha(archive)==info['sha256']
         for name,x in old['selected'].items():assert sha(RESTORE/'base'/name)==x['sha256']
         return old
     dest=RESTORE/'base';dest.mkdir(parents=True,exist_ok=False);observed={};selected={};manifest=None;w0=time.perf_counter_ns()
@@ -70,27 +74,54 @@ def restore_stage(stage):
     repo=RESTORE/'repo';run(['git','bundle','verify',str(bundle)],repo);run(['git','fetch','--quiet',str(bundle),'HEAD'],repo)
     run(['git','checkout','--detach','-f',manifest['head']],repo)
     assert run(['git','rev-parse','HEAD^{tree}'],repo)==manifest['tree']
+    d=repo/'docs/research/quartz_origin157_teacher_cache_20261206'
+    assert sha(__file__)==sha(d/'restore157.py'),'live restore helper differs from published source'
     raw=RESTORE/'raw157';raw.mkdir(exist_ok=True);copied=[];total=0
     # Hash every object retained by every stage, including superseded failures/caches.
-    for obj in sorted((BACKUP/'objects').iterdir()):
-        if len(obj.name)!=64 or not obj.is_file():continue
-        assert sha(obj)==obj.name;total+=1
+    objects=[obj for obj in sorted((BACKUP/'objects').iterdir()) if len(obj.name)==64 and obj.is_file()]
+    publications=[json.loads(line) for line in (BACKUP/'PUBLICATION157.jsonl').read_text().splitlines()]
+    assert publications[-1]['stage']==stage and publications[-1]['head']==manifest['head']
+    required={}
+    for publication in publications:
+        path=BACKUP/publication['manifest'];assert sha(path)==publication['manifest_sha256']
+        for item in read(path)['raw_files'].values():
+            if item['sha256'] in required:assert required[item['sha256']]==item['bytes']
+            required[item['sha256']]=item['bytes']
+    inventory=[{'sha256':obj.name,'bytes':obj.stat().st_size} for obj in objects]
+    present={item['sha256']:item['bytes'] for item in inventory}
+    assert all(present.get(identity)==size for identity,size in required.items()),'a retained manifest object is absent or truncated'
+    inventory_digest=hashlib.sha256(json.dumps(inventory,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    def verify_object(obj):
+        assert sha(obj)==obj.name
+        return obj.stat().st_size
+    readback_bytes=0;readback_started=time.perf_counter_ns()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for size in pool.map(verify_object,objects):
+            total+=1;readback_bytes+=size
+            if total%512==0 or total==len(objects):
+                print(json.dumps({'phase':'all_object_readback','verified':total,'total':len(objects),
+                    'bytes':readback_bytes,'wall_ns':time.perf_counter_ns()-readback_started}),flush=True)
     for name,item in manifest['raw_files'].items():
         p=PurePosixPath(name);assert not p.is_absolute() and '..' not in p.parts
         keep=(name.startswith('budget157/') or name=='learning157/PANEL157.json' or name.startswith('learning157/models/')
               or name.startswith('learning157/teachers/') or name.startswith('learning157/fits/')
               or name.startswith('shadow157/') and (name.endswith('allocation157') or name.endswith('SAMPLER_BUILD157.json'))
               or name.endswith('quartz_async_credit_fixture')
+              or name.startswith('integration157/') and name.endswith(('mcts_demo157','INTEGRATION157.json','GO_SNAPBACK_INPUT157.json'))
+              or name.startswith('ko157/green_02/') and name.endswith(('go_fixture157','input.json','RESULT157.json'))
               or name.startswith('learning157/gradients/gomoku7/1575101/') and name.endswith(('gradients.npz','acceptance.json','receipt.json')))
         if not keep:continue
         dest=raw.joinpath(*p.parts);dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(BACKUP/'objects'/item['sha256'],dest);dest.chmod(item['mode']);assert sha(dest)==item['sha256'];copied.append(name)
-    d=repo/'docs/research/quartz_origin157_teacher_cache_20261206'
     probe=RESTORE/'probe.py'
-    shutil.copyfile(Path(__file__).with_name('restore_probe157.py'),probe)
+    shutil.copyfile(d/'restore_probe157.py',probe)
+    assert sha(probe)==sha(d/'restore_probe157.py')
     output=run([str(ROOT/'venv/bin/python'),str(probe),str(repo),str(RESTORE/'base'),str(raw)],cwd=repo,timeout=90)
     result={'schema':'origin157_backup_only_restore/v1','stage':stage,'head':manifest['head'],'tree':manifest['tree'],'base_archive':base['archive_sha256'],
-        'cas_objects_all_readback':total,'raw_members_restored':copied,'probe':json.loads(output),
+        'manifest_sha256':sha(BACKUP/f'MANIFEST-{stage}.json'),'bundle_sha256':sha(bundle),
+        'all_retained_manifest_objects_present':True,'required_manifest_objects':len(required),
+        'cas_inventory_sha256':inventory_digest,
+        'cas_objects_all_readback':total,'cas_bytes_all_readback':readback_bytes,'raw_members_restored':copied,'probe':json.loads(output),
         'runtime_dependency':'same installed CPython/Torch/system libraries; scientific source, models, native binaries, engine assets and gradients read only from restored backups',
         'source_script_sha256':sha(__file__),'probe_script_sha256':sha(probe),'status':'completed'}
     write(RESTORE/f'RESTORE-{stage}.json',result);write(RUN/f'RESTORE_{stage}157.json',result)

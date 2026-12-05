@@ -1,0 +1,26 @@
+{
+  "actual_first_materialization_and_one_replay": "pending",
+  "corrected_preflight": {
+    "C08_admitted": false,
+    "RUN_written": false,
+    "actual_authorities": [
+      "MATHHARNESS157.json candidates",
+      "STAGES157.jsonl"
+    ],
+    "candidate_count": 16,
+    "last_stage": "C06",
+    "pid": 3068419,
+    "prior_diagnostics_or_updates": [],
+    "status": "atomic_replacement_completed"
+  },
+  "new_sha256": "c1b9d807e1d934fd3c4ee9ad0c76b8941872c95bffd52c317a2a84b6d205ff05",
+  "old_sha256": "e05fc4b047a7a12088a5dcee672ef865eb1ca7766591eb1a0053953283eb4cf9",
+  "preflight": {
+    "classification": "orchestration_preflight_guard_error",
+    "pid": 3067988,
+    "reason": "C08.md was prepared before admission and exists. It is not the admission authority.",
+    "status": "stopped_before_replace"
+  },
+  "regression_receipt_sha256": "d20ce65e37018594426103e689e5d571ab268e72d8147539286ba0b213a2fe8c",
+  "schema": "origin157_order_fix_installation/v1"
+}

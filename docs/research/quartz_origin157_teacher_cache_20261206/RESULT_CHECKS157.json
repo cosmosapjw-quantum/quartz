@@ -1,0 +1,123 @@
+{
+  "analysis_sha256": "cce31509ac12945e408426028a769d3c994dff40e8298d61d2e4f8d67fe4fb75",
+  "checks": [
+    "414 actual48-update distinct trained models and inference tolerances",
+    "canonical manifest4535 and independently fetched raw fit/selector hashes",
+    "all21 event identities, input components, equal-lane/equal-family means and missingness",
+    "three primary learning events recomputed from414 raw fit projections",
+    "C05 calibration-only choices and heldout CE recomputed; shadow/coreset raw summary gains agree",
+    "207 behavior-identical retiming cells and distinct arithmetic/geometric/total-cost estimands",
+    "184 known-horizon choices obey window0 minimum and window1 arithmetic; no hindsight reselection",
+    "1104 native starts, aliases,181 unknowns including Japanese cycle void, and zero-crossing completion bounds",
+    "76 actual external starts,75 losses/one unknown,2 compute-matched diagnostic cells",
+    "23 exact persistent-stream trajectories; phase speedup retains every-lane uniform slowdown",
+    "independent raw void receipt: clean process native Japanese cycle; no draw imputation"
+  ],
+  "cost_estimands": {
+    "PC/P": {
+      "family_geometric_ratio": 0.9806881578148707,
+      "family_mean_relative_saving": -0.07753831640057413,
+      "total_cpu_ratio": 1.0013887760018019
+    },
+    "Q/PC": {
+      "family_geometric_ratio": 1.1145319709353325,
+      "family_mean_relative_saving": -0.14977872529530234,
+      "total_cpu_ratio": 1.1916512407262045
+    }
+  },
+  "external_compute_classes": {
+    "MEASURED_IN_BAND": 2,
+    "MEASURED_OUTSIDE_BAND": 65,
+    "UNBOUNDED_ORACLE": 8,
+    "UNKNOWN": 1
+  },
+  "external_counts": {
+    "L": 75,
+    "U": 1
+  },
+  "games": {
+    "M/F": {
+      "aliases": 0,
+      "allowed_strength_credit": 0,
+      "eligible": {
+        "D": 1,
+        "L": 234,
+        "N": 552,
+        "U": 92,
+        "W": 225
+      },
+      "macro": {
+        "gain": -0.03576388888888889,
+        "lower": -0.16631944444444444,
+        "upper": 0.09479166666666666
+      },
+      "scheduled": {
+        "D": 1,
+        "L": 234,
+        "N": 552,
+        "U": 92,
+        "W": 225
+      },
+      "status": {
+        "censored": 92,
+        "completed": 460
+      }
+    },
+    "Q/P": {
+      "aliases": 16,
+      "allowed_strength_credit": 0,
+      "eligible": {
+        "D": 0,
+        "L": 220,
+        "N": 536,
+        "U": 89,
+        "W": 227
+      },
+      "macro": {
+        "gain": 0.014583333333333332,
+        "lower": -0.10555555555555557,
+        "upper": 0.13472222222222222
+      },
+      "scheduled": {
+        "D": 0,
+        "L": 227,
+        "N": 552,
+        "U": 89,
+        "W": 236
+      },
+      "status": {
+        "censored": 88,
+        "completed": 463,
+        "void": 1
+      }
+    }
+  },
+  "limitations": [
+    "full raw4535 hashes previously checked by producer; independently copied fit summaries/selector hashes re-matched, not all raw bytes re-read here",
+    "native Japanese void classification checked against actual receipt, not external full-rules adjudication",
+    "C08/C10 harness and C09 Go repair reviewed separately"
+  ],
+  "schema": "origin157_independent_result_check/v1",
+  "scope": "independent arithmetic and identities from copied actual aggregates and414 raw fit projections; no scientific reruns or population inference",
+  "selected_horizon_effects": {
+    "cpu": {
+      "1": -0.033679806827628035,
+      "2": -0.04663012142635998,
+      "32": 0.12398203590152362,
+      "8": 0.09597908283106454
+    },
+    "fixed_logical": {
+      "1": -0.4779251485148834,
+      "2": -0.0022331923882399954,
+      "32": 0.1598516990693476,
+      "8": 0.09495291198357511
+    }
+  },
+  "source_sha256": "66de9421670d0137c1fdc4dfe3445de6221df869b49f32e0c5ca8be9fc098010",
+  "status": "pass_scoped",
+  "stream_over_uniform_minmax": [
+    1.8617936370850823,
+    4.261947006173445
+  ],
+  "stream_phase_saving": 0.5482123553214886
+}
