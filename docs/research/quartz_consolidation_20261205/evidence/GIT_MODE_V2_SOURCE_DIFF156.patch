@@ -1,0 +1,27 @@
+--- consolidate156.py (8a58 original)
++++ consolidate156_v2.py
+@@ -438,11 +438,21 @@
+   line=git(bare,'ls-tree',p['repo_head'],'--',member['path'])
+   need('\t'in line,'runtime repository file missing from bundled tree')
+   metadata,name=line.split('\t',1);mode,kind,oid=metadata.split()
+-  need(name==member['path']and kind=='blob'and int(mode,8)&0o7777==member['mode'],'bundled runtime path/mode mismatch')
++  need(name==member['path']and kind=='blob','bundled runtime path/type mismatch')
++  # Git regular-file modes encode the owner-execute bit, not all POSIX permissions.
++  # Current full filesystem mode was checked against retention above; archive
++  # coverage retains its exact mode key. Only this Git-blob fallback is semantic.
++  need(mode in ('100644','100755'),'bundled runtime Git mode is not regular')
++  need(type(member['mode'])is int and 0<=member['mode']<=0o777,'invalid runtime permission mode')
++  need(bool(member['mode']&stat.S_IXUSR)==(mode=='100755'),'bundled runtime executable bit mismatch')
+   content=subprocess.run(['git','-C',str(bare),'cat-file','blob',oid],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True).stdout
+   need((sha_bytes(content),len(content))==key[:2],'bundled runtime bytes differ')
+-  covered.append({'scope':'repo','path':member['path'],'bundle_sha256':proof['bundle_sha256'],'blob':oid})
+- proofs['runtime_archive_coverage']={'files':len(covered),'mapping_sha256':sha_bytes(encoded(covered))}
++  covered.append({'scope':'repo','path':member['path'],'bundle_sha256':proof['bundle_sha256'],'blob':oid,
++   'git_mode':mode,'filesystem_mode':member['mode'],'mode_comparison':'Git owner-execute bit; full filesystem mode checked against retention'})
++ proofs['runtime_archive_coverage']={'files':len(covered),'mapping_sha256':sha_bytes(encoded(covered)),
++  'git_fallback_files':sum('git_mode'in row for row in covered),
++  'git_mode_semantics':'regular 100644/100755 matched to filesystem owner-execute bit (S_IXUSR)',
++  'current_filesystem_mode_exact_retention_check':True,'archive_member_mode_exact_check':True}
+  seen=set()
+  for receipt in p['receipts']:
+   q,qi=load(receipt['path'],receipt['sha256'])

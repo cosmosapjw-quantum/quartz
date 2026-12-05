@@ -1,0 +1,66 @@
+{
+  "actual_failure_scope": "Root-reported PREPARE missing first chess M.bin; this author did not read remote evidence. No new fit/query/game.",
+  "cause": "Original C10 deployment Git tree omitted the 46 ignored M.bin exports; source C10 RUN and immutable deployment manifest contain their exact identities.",
+  "failed_maintenance_head_reported": "58ab8a26d0cbc3b4ae4bab4bc19acaf123a417c5",
+  "files": {
+    "corrected_materializer": {
+      "bytes": 33623,
+      "path": "origin156_build/portability_agent/materialize_retention156_v2.py",
+      "sha256": "af4cba233671ab306c45e16e4ba13d373aed74c5cadcb2adbfe209d4d797649e"
+    },
+    "focused_test": {
+      "bytes": 6926,
+      "path": "origin156_build/portability_agent/test_materialize_retention156_v2.py",
+      "sha256": "5cfc0714f678d961a8512cb22a2c8ea6fa6fa368b043422a4c700740f7c45fc1"
+    },
+    "original_materializer": {
+      "bytes": 28924,
+      "path": "origin156_build/portability_agent/materialize_retention156.py",
+      "sha256": "4e2f7c7339a7592e250b94cf3501c936e2c4d3608a174277fe3c483e9f28ae9b"
+    },
+    "raw_test_log": {
+      "bytes": 1164,
+      "path": "origin156_build/portability_agent/MATERIALIZER_V2_TESTS156.log",
+      "sha256": "8d581525cfe318b3d7b10c471079745c241ae9530686d925042d5e629456a9a9"
+    },
+    "unchanged_runtime": {
+      "bytes": 28890,
+      "path": "origin156_build/portability_agent/consolidation_runtime156.py",
+      "sha256": "665ee0b8510eb78e08504c0b7aee4bb88b81ec9560837a8a64d54150603482d0"
+    }
+  },
+  "local_tests": {
+    "count": 8,
+    "exit_code": 0,
+    "original13_suite_rerun": false,
+    "real_temporary_git_repositories": true,
+    "scientific_trials": 0
+  },
+  "next_steps": [
+    "Root imports exact46 model bytes, with C10 mode, and force-adds only manifest-listed paths to a new maintenance commit.",
+    "Commit V2 correction artifacts before pinning the new HEAD; do not change original frozen dependency bytes.",
+    "Use unchanged runtime665 --prepare with a fresh output and new exact maintenance HEAD; old failed output remains evidence.",
+    "Use materialize_retention156_v2.py with identical original CLI and new preparation identity. Exact runtime665 file must be its sibling.",
+    "Archive/restore/canonical46 probes and cleanup gates remain mandatory and unchanged."
+  ],
+  "original_public_package_repacked": false,
+  "raw_log_archive": {
+    "bytes": 465,
+    "path": "origin156_build/portability_agent/MATERIALIZER_V2_RAW_LOG156.tar.gz",
+    "sha256": "6e0efaf423987af001ba3c9ca8c1907f75f37b404c85a7d7f1813405af4eee55"
+  },
+  "remote_mutations_by_author": 0,
+  "repair_contract": {
+    "C10_rewritten": false,
+    "Git_status": "A only; absent at C10",
+    "difference_scope": "all original required repo dependencies plus complete deployment models subtree",
+    "expected_original_payload_bytes": 4881720,
+    "identities": "deployment manifest SHA/bytes == C10 data SHA/bytes/mode == tracked current repo bytes/mode; source C10 model bytes full-hashed",
+    "models": 46,
+    "other_maintenance_files": "outside dependency/model scope retains original V1 policy",
+    "runtime_git_bound_changed": false,
+    "source_models_duplicated_in_active_data": false
+  },
+  "schema": "origin156_retention_model_import_correction/v1",
+  "status": "local_delta_fixtures_passed_actual_materialization_pending"
+}

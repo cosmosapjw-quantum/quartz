@@ -1,0 +1,122 @@
+{
+  "schema": "origin156_git_mode_gate_correction/v2",
+  "status": "concrete_old_failure_reproduced_four_delta_tests_passed",
+  "original_source": {
+    "path": "origin156_build/native_agent/consolidation156/consolidate156.py",
+    "sha256": "8a58be5d65054fe13908faf6c7d834c5a898f7cdab0628aeb61209f992404185",
+    "bytes": 38043
+  },
+  "new_source": {
+    "path": "origin156_build/native_agent/consolidation156/consolidate156_v2.py",
+    "sha256": "51e4ad5ca4e015bb5204579047ac40cfe00dba3275343f596e77c8d662ed1498",
+    "bytes": 38928
+  },
+  "test_source": {
+    "path": "origin156_build/native_agent/consolidation156/test_consolidate156_v2.py",
+    "sha256": "86183ef830cec76d7d68f3a9fb97a80f560a488836ca3900635f4cc96c58bfc5",
+    "bytes": 8484
+  },
+  "source_diff": {
+    "path": "origin156_build/native_agent/consolidation156/GIT_MODE_V2_SOURCE_DIFF156.patch",
+    "sha256": "0036d672590943fd60d681f661b4c97b4e16a4d0a27bdbebba8ffedac4c02d8c",
+    "bytes": 2163
+  },
+  "documentation": {
+    "path": "origin156_build/native_agent/consolidation156/GIT_MODE_V2_CORRECTION156.md",
+    "sha256": "5d5b5bc6a2efdc2f35352ebd9f0307528f04a6d97821b4bd02ca87e336231958",
+    "bytes": 3041
+  },
+  "changed_functions": [
+    "validate_gates"
+  ],
+  "all_module_ast_nodes_outside_changed_function_identical": true,
+  "raw_bytes_outside_changed_function_identical": true,
+  "original_51_file_package_manifest": {
+    "path": "origin156_build/public_consolidation156/PACKAGE_MANIFEST156.json",
+    "sha256": "264bf71d1741c0043142d0d9d31160020917fc5adca99da12541b71fda5f2eeb",
+    "bytes": 27385
+  },
+  "original_public_package_modified": false,
+  "mode_contract": {
+    "git_regular_modes": [
+      "100644",
+      "100755"
+    ],
+    "git_executable_bit": "S_IXUSR",
+    "filesystem_permission_type": "integer, excluding bool",
+    "filesystem_permission_range": [
+      0,
+      511
+    ],
+    "full_current_mode_retention_check": "unchanged_exact",
+    "git_blob_SHA256_and_bytes": "unchanged_exact",
+    "archive_member_mode_check": "unchanged_exact"
+  },
+  "runs": [
+    {
+      "label": "RED_8A58",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/test_consolidate156_v2.py",
+        "GitModeDelta.test_accepts_0664_and_0775_with_exact_git_executable_semantics"
+      ],
+      "source": "consolidate156.py",
+      "source_sha256": "8a58be5d65054fe13908faf6c7d834c5a898f7cdab0628aeb61209f992404185",
+      "returncode": 1,
+      "expected_returncode": 1,
+      "elapsed_s": 0.128549518994987,
+      "log": {
+        "path": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/GIT_MODE_V2_RED_8A58156.log",
+        "sha256": "ba721107b905198fe05496f66272301c93b58b6bfd077d9bbe73ede2760a3e3a",
+        "bytes": 1640
+      }
+    },
+    {
+      "label": "GREEN_V2",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/test_consolidate156_v2.py"
+      ],
+      "source": "consolidate156_v2.py",
+      "source_sha256": "51e4ad5ca4e015bb5204579047ac40cfe00dba3275343f596e77c8d662ed1498",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_s": 0.21646707200852688,
+      "log": {
+        "path": "/workspace/scratch/65059a36fd14/origin156_build/native_agent/consolidation156/GIT_MODE_V2_GREEN_V2156.log",
+        "sha256": "c08f4ffbe7d8858e656be7fe22ccd84f8232e954dbcbb8316a97edea9db4e88e",
+        "bytes": 708
+      }
+    }
+  ],
+  "green_test_methods": 4,
+  "old_targeted_red_expected": true,
+  "logs_archive": {
+    "path": "origin156_build/native_agent/consolidation156/GIT_MODE_V2_TEST_LOGS156.tar.gz",
+    "sha256": "3715a4df8f723deeb8e5809a665af86c86b742f41b6cabd76d5a715dc5ae39ff",
+    "bytes": 754
+  },
+  "log_members": [
+    {
+      "name": "GIT_MODE_V2_RED_8A58156.log",
+      "sha256": "ba721107b905198fe05496f66272301c93b58b6bfd077d9bbe73ede2760a3e3a",
+      "bytes": 1640
+    },
+    {
+      "name": "GIT_MODE_V2_GREEN_V2156.log",
+      "sha256": "c08f4ffbe7d8858e656be7fe22ccd84f8232e954dbcbb8316a97edea9db4e88e",
+      "bytes": 708
+    }
+  ],
+  "compressed_members_read_back_exact": true,
+  "source_and_test_compile": "passed_without_execution_or_bytecode_output",
+  "test_scope": "real temporary Git bundle and bare clone; synthetic archive/runtime/native/closure metadata; no full scientific runtime or production cleanup",
+  "actual_remote_actions": 0,
+  "actual_scientific_fits": 0,
+  "actual_scientific_games": 0,
+  "actual_native_queries": 0,
+  "actual_project_cleanup": 0,
+  "full_legacy_suite_rerun": false
+}
