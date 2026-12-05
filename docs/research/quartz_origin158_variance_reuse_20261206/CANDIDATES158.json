@@ -23,6 +23,31 @@
     "theory_status": "derived",
     "verification": "C01_CHECK.json"
   },
+  "C02": {
+    "consumer": "Fixed-head compressed probability cache with its own weighted control mean; exact Fraction prototype",
+    "current_cycle_dependencies": [
+      "N158-R03"
+    ],
+    "definition": "Make cache precision changes preserve the target gradient while exposing compression variance and all decoding/mean costs.",
+    "empirical_credit": 0,
+    "equation": "g_hat=mu_store+(w_I/q_I)*(g_I(theta)-s_I); mu_store=sum_i w_i*s_i",
+    "historical_components": [
+      "N153-R06"
+    ],
+    "id": "N158-C02",
+    "implementation_status": "finite executable reserve prototype checked; excluded from frozen primary eight-arm campaign",
+    "lineage": [
+      "N157-C02",
+      "N157-C08"
+    ],
+    "mission_link": "Make cache precision changes preserve the target gradient while exposing compression variance and all decoding/mean costs.",
+    "name": "quantized snapshot with matched population mean",
+    "novelty_scope": "new precise equation/consumer composition in the inspected Quartz record; underlying quantization, dynamic programming and Taylor principles are established",
+    "proof": "C02_RESERVE158.md",
+    "stage": "C02",
+    "theory_status": "derived",
+    "verification": "C02_CHECK.json"
+  },
   "R01": {
     "consumer": "Native policy-head epoch/refresh controller; conditional constant-cost and variance-envelope policy, with whole-CPU timing",
     "definition": "Intersect a strict paid epoch break-even bound with a declared residual-variance envelope acceptance rule to construct a finite integer refresh-age interval.",
