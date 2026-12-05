@@ -1,0 +1,298 @@
+{
+  "schema": "origin156_execution_contract/v1",
+  "date_kst": "2026-12-05",
+  "parent_head": "33dab1ff1a06b162fdb64c5401159fb22ff58026",
+  "objective": "root decision quality per full measured compute; actual small-network training and all compatible inventoried engines",
+  "selected": [
+    "immutable model/gate binding",
+    "causal two-pair trace",
+    "faithful algebraic cached protected head Q"
+  ],
+  "native": {
+    "arms": {
+      "F": "cpu_fresh156",
+      "M": "cpu_memory156",
+      "G": "cpu_gate156",
+      "T": "cpu_trace156",
+      "B": "cpu_trace_blind156"
+    },
+    "forced_paid": [
+      "cpu_gate_memory156",
+      "cpu_gate_bypass156",
+      "cpu_trace_memory156",
+      "cpu_trace_bypass156"
+    ],
+    "scope": [
+      "model",
+      "gate",
+      "model_gate"
+    ],
+    "trace_gate_schema": "quartz_gate156_paircorr14x7_v1",
+    "trace_feature_schema": "quartz_memory_header156_paircorr_v1",
+    "base_feature_schema": "quartz_memory_header155_v1",
+    "trace_pairs": [
+      [
+        4,
+        5
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    "trace_decays": [
+      0.5,
+      0.9
+    ],
+    "trace_normalization": "softsign_x_over_1_plus_abs_x",
+    "trace_update_clock": "successful_active_trace_query",
+    "trace_input_lag": 1,
+    "parameters": 113,
+    "trace_reset": "open and successful rebind; preserve across ordinary advance; no mutation on terminal or failed preflight",
+    "bound_identity": "owned complete bytes with decoder/numerical/action contract; session-local server-issued handle; path not equality",
+    "terminal": "budget and ordinal preflight then skip model/gate/handle/trace; consume successful ordinal only",
+    "binding_failure": "atomic preserve previous handle, resident memory, ordinal and trace",
+    "numeric_equivalence": "pointwise same observed inputs only; time feedback explicitly separates full traces"
+  },
+  "data": {
+    "lanes": 23,
+    "families": 6,
+    "root_counts_per_lane": {
+      "train": 16,
+      "calibration": 4,
+      "test": 4,
+      "play": 2
+    },
+    "total_roots": 598,
+    "exclude_panels": [
+      152,
+      153,
+      154,
+      155
+    ],
+    "exclusion": "full/feature/semantic exact keys; not all symmetry orbit or statistical independence",
+    "model": "final155 seed1555101 F-trained weights, D-trained epoch challenger; complete prior fit provenance copied",
+    "seeds": [
+      1565101,
+      1565103
+    ]
+  },
+  "gate_fit": {
+    "labels": [
+      "G",
+      "T",
+      "B"
+    ],
+    "parameters": 113,
+    "updates": 512,
+    "optimizer": "Adam",
+    "lr": 0.01,
+    "dtype": "float64",
+    "seed": 1560501,
+    "paired_acquisition_roots_per_lane": 4,
+    "contexts": [
+      "cold",
+      "repeat_root",
+      "forward_descendant",
+      "trained_epoch",
+      "repeat8"
+    ],
+    "caps": [
+      16,
+      32
+    ],
+    "modes": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "pairs": 1840,
+    "causal_behavior": "forced temporal memory for warmups; final forced-memory/bypass pair; same paid trace inference work",
+    "features": "bypass prequery14vector; static first12, T14, B14with last2zero",
+    "target": "final native operation F minus M CPU milliseconds; full session and setup cost evaluated separately",
+    "split": "training roots only; no heldout gate selection",
+    "family_weighting": "equal total family mass"
+  },
+  "student_fit": {
+    "labels": [
+      "F",
+      "M",
+      "G",
+      "T",
+      "B",
+      "D",
+      "P",
+      "Q"
+    ],
+    "fits": 368,
+    "updates": 48,
+    "lr": 0.08,
+    "gap_lambda": 0.25,
+    "dtype": "float32",
+    "head_Q": "generalized finite-mask actual-mass and same-rounded-tie Jacobian; one post-base H/value snapshot",
+    "P_Q_targets": "same G teacher/batch/init/primary optimizer; Q separate roundoff implementation arm",
+    "Q_guard": "loaded nonpolicy byte equality and computational base/hinge/value guard relative to own post-base; same loss function",
+    "gradient_recording": "primary and P/Q head streams captured before updates; compressed lossless raw arrays; setup and verification CPU included",
+    "selection": "fixed final48, no test choice",
+    "teacher_warmups": 2,
+    "teacher_cap": 32,
+    "reference_logical_cap": 128
+  },
+  "cost": {
+    "windows": 2,
+    "workers": 1,
+    "main_context_lengths": {
+      "cold": 1,
+      "repeat_root": 2,
+      "repeat8": 8,
+      "repeat32": 32,
+      "forward_descendant": 2,
+      "trained_epoch": 2
+    },
+    "main_cap": 16,
+    "modes": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "main_arms": [
+      "F",
+      "M",
+      "G",
+      "T",
+      "B"
+    ],
+    "main_cells_per_window": 1380,
+    "binding_factorial": {
+      "scopes": [
+        "legacy155",
+        "gate",
+        "model",
+        "model_gate"
+      ],
+      "lengths": [
+        1,
+        2,
+        8,
+        32
+      ],
+      "contexts": [
+        "repeat_root"
+      ],
+      "cap": 16,
+      "modes": [
+        "fixed_logical",
+        "cpu"
+      ],
+      "cells_per_window": 736
+    },
+    "allin": "native complete process start/open/bind/warmups/query/close/destruction + client CPU once; setupfit/acquisition separately",
+    "no_concurrent_controlled_jobs": true
+  },
+  "games": {
+    "nominal_cap": 16,
+    "wall_limit_seconds": 180,
+    "ply_limit_go": 128,
+    "ply_limit_other": 120,
+    "search_pairs": [
+      [
+        "M",
+        "F"
+      ],
+      [
+        "G",
+        "M"
+      ],
+      [
+        "T",
+        "G"
+      ],
+      [
+        "T",
+        "B"
+      ]
+    ],
+    "student_pairs": [
+      [
+        "M",
+        "F"
+      ],
+      [
+        "G",
+        "F"
+      ],
+      [
+        "T",
+        "G"
+      ],
+      [
+        "P",
+        "G"
+      ],
+      [
+        "Q",
+        "P"
+      ]
+    ],
+    "search_opening_indices": [
+      0
+    ],
+    "student_opening_indices": [
+      0
+    ],
+    "Q_P_extra_opening_indices": [
+      1
+    ],
+    "color_reverse": true,
+    "dedicated_native_process_per_player": true,
+    "native_starts": 736,
+    "unknown": "errors, wall/ply censor and Japanese void retained separately; no draw substitution"
+  },
+  "external": {
+    "routes": [
+      "Stockfish",
+      "GNU Go",
+      "Rapfi",
+      "Pons",
+      "OpenSpiel",
+      "MoHex",
+      "NN7_X1_policy",
+      "Rapfi_NNUE_policy"
+    ],
+    "arms": [
+      "G",
+      "T"
+    ],
+    "route_lane_combinations": 19,
+    "starts": 76,
+    "unavailable_matching_contract": [
+      "Korean Go",
+      "Omok",
+      "Caro"
+    ],
+    "current_probe_required": true,
+    "failures": "preserve failed prefixes and exits; no selective replacement"
+  },
+  "harness": {
+    "prior": "0.25 lineage log_priority, inherited evidence not recredited",
+    "weights": "0.2/N +0.8softmax(log_priority)",
+    "new_evidence": "source-bound context-qualified atomic IDs; old aliases and repeated windows are not independent strength trials",
+    "cost_strength_learning": "separate likelihood/utility namespaces",
+    "promotion": "new data only; original P2 target remains pending"
+  },
+  "storage": {
+    "every_stage": "commit; independent verified external material; remote exact head; ancestor-dominated duplicate delta cleanup",
+    "raw": "keep all declared failures and provenance; no original source removal",
+    "final": "external full byte restore, code tree, data modes, native/gate/fit and8route probes before HOT duplicate cleanup"
+  },
+  "reserve": [
+    "Gram head arithmetic",
+    "SPD metric projection",
+    "inactive hinge work scheduling",
+    "Bellman/SR episode demand",
+    "Bloop past-gradient normal",
+    "SFMA inhibition",
+    "coupled passive state",
+    "CMM conditional writes",
+    "plastic controller",
+    "LSNN event threshold"
+  ]
+}
