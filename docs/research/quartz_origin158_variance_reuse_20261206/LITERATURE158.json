@@ -1,0 +1,241 @@
+{
+  "schema": "quartz-origin158-literature-v1",
+  "checked_date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "scope": "Targeted primary-source review; not an exhaustive systematic review",
+  "source_records": [
+    {
+      "id": "L158-01",
+      "title": "Accelerating Stochastic Gradient Descent using Predictive Variance Reduction",
+      "authors": "Rie Johnson; Tong Zhang",
+      "year": 2013,
+      "publication": "NeurIPS2013",
+      "urls": [
+        "https://proceedings.neurips.cc/paper_files/paper/2013/file/ac1dd209cbcc5e5d1c6e28598e8cbbe8-Paper.pdf"
+      ],
+      "refs": [
+        "turn515171594view0",
+        "turn189758308search0"
+      ],
+      "retrieval": [
+        "Exa agent discovery",
+        "primary full PDF"
+      ],
+      "checked": "Section2 Eq(7) centers each current component gradient with its snapshot gradient and an exact snapshot mean. The paper accounts for n+2m gradient computations per stage, or n+m when component snapshot gradients are cached.",
+      "conditions": "Its stated geometric-convergence theorem assumes convex smooth components, a strongly convex mean and the specified snapshot-selection procedure. These conditions do not automatically hold for Quartz full-network training.",
+      "transfer": "Known SVRG mechanism specialized to masked fixed-feature heads: snapshot probabilities reconstruct component gradients; fixed targets cancel from the innovation; the already-paid snapshot mean performs a fused refresh update.",
+      "overlap": "Established method; earlier Quartz N153-R06 already has a different residual-corrected HT audit. New158 claim is the concrete specialization and paid runtime composition.",
+      "status": "literature-supported mechanism; Quartz construction derived; runtime benefit unresolved"
+    },
+    {
+      "id": "L158-02",
+      "title": "Not All Samples Are Created Equal: Deep Learning with Importance Sampling",
+      "authors": "Angelos Katharopoulos; Francois Fleuret",
+      "year": 2018,
+      "publication": "ICML2018, PMLR80",
+      "urls": [
+        "https://proceedings.mlr.press/v80/katharopoulos18a.html",
+        "https://proceedings.mlr.press/v80/katharopoulos18a/katharopoulos18a.pdf"
+      ],
+      "refs": [
+        "turn749004121view1",
+        "turn490777658view0"
+      ],
+      "retrieval": [
+        "Exa discovery",
+        "primary landing page and full PDF"
+      ],
+      "checked": "The method uses a tractable per-sample gradient-norm bound and relates variance reduction to sampling overhead to decide when importance sampling is useful.",
+      "conditions": "Its cost and variance model belongs to its own neural-network implementation. A raw probability score or norm bound does not establish measured speedup in a different runtime.",
+      "transfer": "Avoid full current-gradient scoring on every head update; charge proposal construction, refresh, selection, gradients, dense updates and setup. Compare fixed updates and matched total CPU separately.",
+      "overlap": "Related prior art for cheap scoring and cost-aware switching; not a novel general allocation principle.",
+      "status": "literature-supported motivation; Quartz cost advantage empirical"
+    },
+    {
+      "id": "L158-03",
+      "title": "Variance Reduction in SGD by Distributed Importance Sampling",
+      "authors": "Guillaume Alain; Alex Lamb; Chinnadhurai Sankar; Aaron Courville; Yoshua Bengio",
+      "year": 2015,
+      "publication": "arXiv1511.06481v7,2016-04-16",
+      "urls": [
+        "https://arxiv.org/abs/1511.06481",
+        "https://arxiv.org/html/1511.06481v7"
+      ],
+      "refs": [
+        "turn749004121view3",
+        "turn490777658view1"
+      ],
+      "retrieval": [
+        "SciSpace discovery",
+        "Exa primary extraction",
+        "primary arXiv HTML"
+      ],
+      "checked": "Importance weighting preserves the target gradient while a norm-based proposal minimizes its trace variance under the stated setup. The proposal factors can be stale; stale gradients are a different algorithmic issue.",
+      "conditions": "Use the actual normalized draw probability and a freshly computed current gradient, with positive support. Staleness can worsen variance even when unbiasedness survives.",
+      "transfer": "Reuse a paid proposal or static curvature-envelope allocation while evaluating selected current innovations. Record actual probabilities, snapshot identity, cache invalidations and current-gradient calls.",
+      "overlap": "Stale-proposal/current-gradient distinction is already in the prospective final157 NEXT158 derivation.158 adds snapshot innovation rather than claiming this distinction is new.",
+      "status": "literature-supported identity; conditional Quartz estimator derived"
+    },
+    {
+      "id": "L158-04",
+      "title": "L-SVRG and L-Katyusha with Arbitrary Sampling",
+      "authors": "Xun Qian; Zheng Qu; Peter Richtarik",
+      "year": 2021,
+      "publication": "Journal of Machine Learning Research22(112)",
+      "urls": [
+        "https://www.jmlr.org/papers/v22/20-156.html",
+        "https://www.jmlr.org/papers/volume22/20-156/20-156.pdf"
+      ],
+      "refs": [
+        "turn749004121view2"
+      ],
+      "retrieval": [
+        "Exa discovery and primary PDF extraction",
+        "SciSpace discovery",
+        "primary JMLR landing page"
+      ],
+      "checked": "Loopless snapshot refresh and arbitrary sampling are analyzed through expected-smoothness-style assumptions, covering several convex and nonconvex settings under their corresponding hypotheses.",
+      "conditions": "The paper's sampling objects, refresh law and smoothness assumptions must be matched individually. Its full convergence result is not inherited by a deterministic envelope refresh with measured wall budgets.",
+      "transfer": "Use arbitrary-sampling literature to motivate explicit sampling contracts and separate the conditional unbiasedness proof from a convergence or runtime claim. A loopless randomized refresh is a reserve comparator.",
+      "overlap": "No SVRG/expected-smoothness/JacSketch lexical match was found in the bounded historical text screen; this is not global novelty proof.",
+      "status": "literature-supported; theorem transfer not claimed"
+    },
+    {
+      "id": "L158-05",
+      "title": "Static and Dynamic Values of Computation in MCTS",
+      "authors": "Eren Sezener; Peter Dayan",
+      "year": 2020,
+      "publication": "UAI2020, PMLR124:31-40",
+      "urls": [
+        "https://proceedings.mlr.press/v124/sezener20a.html",
+        "https://proceedings.mlr.press/v124/sezener20a/sezener20a.pdf"
+      ],
+      "refs": [
+        "turn189758308search5",
+        "turn515171594view2",
+        "turn490777658view2"
+      ],
+      "retrieval": [
+        "primary web discovery",
+        "primary full PDF"
+      ],
+      "checked": "Definition3 values a computation by its expected effect on the eventual root-action value; Proposition2 connects greedy choice to one-step Bayesian simple-regret reduction. The implemented Gaussian leaf model treats adaptive UCT samples as iid despite their nonstationarity.",
+      "conditions": "Bayesian model and posterior assumptions are substantive. Infinite-budget or modeled one-step claims do not certify finite-budget Quartz root control.",
+      "transfer": "Retain expected root-decision benefit per paid compute as the scientific target. Head-loss improvements and cache savings remain intermediate quantities; use heldout-reference regret and separately matched strength.",
+      "overlap": "Reinforces original Quartz objective; not a new VOI identity.",
+      "status": "literature-supported framework; Quartz performance requires current evidence"
+    },
+    {
+      "id": "L158-06",
+      "title": "Generalized Prioritized Sweeping",
+      "authors": "David Andre; Nir Friedman; Ronald Parr",
+      "year": 1997,
+      "publication": "NeurIPS1997",
+      "urls": [
+        "https://papers.neurips.cc/paper_files/paper/1997/file/7b5b23f4aadf9513306bcd59afb6e4c9-Paper.pdf"
+      ],
+      "refs": [],
+      "retrieval": [
+        "Parallel discovery",
+        "Exa primary PDF extraction"
+      ],
+      "checked": "A representation-specific priority estimates how a parameter change alters Bellman residuals, using gradient directional changes and conservative actionwise aggregation rather than recomputing every state after every change.",
+      "conditions": "The directional-gradient approximation is not a finite-displacement Lipschitz certificate for a nonlinear model. Representation and update rules determine the validity and cost of the priority.",
+      "transfer": "Use rigorous finite-displacement envelopes for gradient innovation and refresh. A first-order stale score alone cannot be labelled an upper bound. Charge the overhead of maintaining priorities.",
+      "overlap": "Known selective-update mechanism; concrete curvature-envelope application is separately derived.",
+      "status": "literature-supported design analogy; Quartz envelope independently derived"
+    },
+    {
+      "id": "L158-07",
+      "title": "PARSR: Priority-Adjusted Replay for Successor Representations",
+      "authors": "Samuel A. Barnett; Ida Momennejad",
+      "year": null,
+      "publication": "Author-hosted manuscript; archival venue/year not independently verified in this pass",
+      "urls": [
+        "https://samuelabarnett.com/papers/PARSR.pdf"
+      ],
+      "refs": [],
+      "retrieval": [
+        "Exa agent discovery",
+        "Exa primary author PDF extraction"
+      ],
+      "checked": "Algorithm1 distinguishes successor prediction error from reward/value prediction error. It updates an action-conditioned successor map and uses either representation or value error to prioritize replay. Demonstrations use small tabular revaluation tasks.",
+      "conditions": "The source does not establish fixed-head gradient unbiasedness, whole-cost efficiency in Quartz, or biological causation. Publication metadata remains incomplete.",
+      "transfer": "Keep demand-model prediction error and teacher/optimization residuals separately typed. Any learned demand prior entering example sampling must retain full support and actual inverse-probability correction.",
+      "overlap": "Successor replay already appears in Origin156; separating two error objects is the useful mechanism, not the broad SR label.",
+      "status": "source-supported mechanism; Quartz adaptation reserve"
+    },
+    {
+      "id": "L158-08",
+      "title": "Neural learning rules for generating flexible predictions and computing the successor representation",
+      "authors": "Ching Fang; Dmitriy Aronov; L. F. Abbott; Emily L. Mackevicius",
+      "year": 2023,
+      "publication": "eLife12:e80680,2023-03-16",
+      "urls": [
+        "https://elifesciences.org/articles/80680",
+        "https://doi.org/10.7554/eLife.80680"
+      ],
+      "refs": [
+        "turn222688018search2",
+        "turn222688018search4"
+      ],
+      "retrieval": [
+        "Parallel primary extraction",
+        "primary article metadata cross-check"
+      ],
+      "checked": "A recurrent network with transition-matrix synapses computes the successor representation at steady state. Gain controls predictive horizon. Local plasticity rules recover transition structure in an asymptotic limit; the source explicitly notes slow learning in that limit.",
+      "conditions": "The model supplies a proposed neural implementation, not a universal fast-learning theorem. Non-one-hot feature settings need not possess a unique ground-truth transition matrix.",
+      "transfer": "Separate learned transition state, prediction horizon, and exact computational payload identity. A reserve occupancy-cache refresh bound follows from a resolvent perturbation identity under a fixed row-stochastic kernel.",
+      "overlap": "Concrete perturbation budgeting is a proposed new application; SR and eligibility mechanisms themselves were already represented historically.",
+      "status": "literature-supported model; resolvent adaptation derived reserve"
+    },
+    {
+      "id": "L158-09",
+      "title": "Trial-by-trial learning of successor representations in human behavior",
+      "authors": "Ari E. Kahn; Dani S. Bassett; Nathaniel D. Daw",
+      "year": 2025,
+      "publication": "PLOS Computational Biology21(11):e1013696,2025-11-17",
+      "urls": [
+        "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1013696",
+        "https://doi.org/10.1371/journal.pcbi.1013696"
+      ],
+      "refs": [
+        "turn222688018search0"
+      ],
+      "retrieval": [
+        "Parallel discovery and primary extraction",
+        "primary article metadata cross-check"
+      ],
+      "checked": "Human graph-sequence reaction times are better explained by a hybrid of SR-TD(lambda) learning and recency prediction than by either alone; fitted trace parameters support a substantial eligibility-trace contribution without excluding bootstrapping.",
+      "conditions": "Behavioral model fit is evidence about that task and model set, not a proof of algorithmic efficiency. Asymptotically similar representations can have different transient learning dynamics.",
+      "transfer": "Keep recency and multi-step demand predictors separately measurable, with separate update costs. Do not infer transient equivalence from a shared fixed point or rename an existing EMA as a novel neural controller.",
+      "overlap": "Eligibility traces and EMA were already proposed in153–156. Any158 adoption needs an operationally distinct construction and current evidence.",
+      "status": "literature-supported behavioral finding; Quartz use conjectural"
+    }
+  ],
+  "tool_ledger": {
+    "exa": {
+      "agent_run_id": "agent_run_ec6955cb8498404e9bcb30cd7eca66d9",
+      "reported_searches": 3,
+      "reported_cost_usd": 0.025,
+      "subsequent_primary_fetches_used": true
+    },
+    "scispace": {
+      "search_used": true,
+      "results_returned": 8,
+      "role": "Discovery and cross-check of optimization literature; no unverified generated extraction promoted to theorem"
+    },
+    "parallel": {
+      "session_id": "session_67fc34f0c859089ca32b3714008db9f3",
+      "search_used": true,
+      "primary_fetch_id": "extract_4249aedcd8162e7b6e8067e529d2fcde"
+    },
+    "wolfram": {
+      "attempted": true,
+      "status": "blocked_tool_timeout",
+      "error": "MCP -32603 request timed out",
+      "scientific_interpretation": "No Wolfram-verified formula claimed; analytic derivations and source-based review remain separate."
+    }
+  },
+  "status": "literature-supported mechanisms; all current158 empirical claims remain pending coding outcomes"
+}

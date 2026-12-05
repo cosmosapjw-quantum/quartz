@@ -27,5 +27,25 @@
     "stage": "R01",
     "theory_status": "derived",
     "verification": "R01_CHECK.json"
+  },
+  "R02": {
+    "consumer": "Fixed-feature policy-head certificate audit; scalar displacement bound is available for the native fast path",
+    "definition": "Remove constant-logit gauge directions on each legal mask before bounding fixed-head gradient innovation; compose the quotient quadratic form into a sampling second-moment envelope.",
+    "empirical_credit": 0,
+    "equation": "||g_i(Theta+Delta)-g_i(Theta)||_F <= nu_i||h_i|| ||P_i(Delta h_i)_M||/2",
+    "historical_components": [],
+    "id": "N158-R02",
+    "implementation_status": "coding loop pending",
+    "lineage": [
+      "N157-R02",
+      "N157-R03"
+    ],
+    "mission_link": "Remove logit-gauge directions that cannot change policy, avoiding unnecessary refresh work under a valid declared certificate.",
+    "name": "masked softmax quotient displacement certificate",
+    "novelty_scope": "new concrete composition in inspected Quartz records; not a claim that the underlying mathematics is new",
+    "proof": "R02.md",
+    "stage": "R02",
+    "theory_status": "derived",
+    "verification": "R02_CHECK.json"
   }
 }
