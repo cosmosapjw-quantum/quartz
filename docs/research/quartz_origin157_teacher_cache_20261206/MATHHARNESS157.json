@@ -12,7 +12,7 @@
       "log_priority": 0.02284852733148716,
       "name": "exact mean-subtracted cost-variance allocation",
       "novelty_scope": "mean-subtracted finite variance objective/scalar-kappa consumer; generic importance and Neyman inherited",
-      "proposal_weight": 0.0778970510132105,
+      "proposal_weight": 0.07226742728725388,
       "stage": "C01",
       "status": "derived_pending_native_consumer"
     },
@@ -28,7 +28,7 @@
       "log_priority": 0.02284852733148716,
       "name": "Gram-isometric native gradient compression",
       "novelty_scope": "concrete root-gradient input compression for the new exact variance objective; generic Gram algebra inherited",
-      "proposal_weight": 0.0778970510132105,
+      "proposal_weight": 0.07226742728725388,
       "stage": "C02",
       "status": "derived_implementation_verified_on_controls"
     },
@@ -43,8 +43,24 @@
       "log_priority": 8.569189036885897e-05,
       "name": "constrained exploration-floor search",
       "novelty_scope": "finite constrained grid consumer for mean-subtracted objective; current production floor remains fixed",
-      "proposal_weight": 0.07649016384581248,
+      "proposal_weight": 0.07096250727981289,
       "stage": "C03",
+      "status": "derived_reserve"
+    },
+    "N157-C04": {
+      "consumer": "harness157 resource-conditioned replay frontier",
+      "empirical_events": [],
+      "equation": "(C_i<=C_j and V_i<=V_j) => V_i+lambda C_i<=V_j+lambda C_j for lambda>=0",
+      "initial_log_priority": 0.02284852733148716,
+      "lineage": [
+        "N156-R04",
+        "N156-R07"
+      ],
+      "log_priority": 0.02284852733148716,
+      "name": "variance-cost Pareto envelope",
+      "novelty_scope": "explicit separate-cost current-gradient frontier; generic Pareto theory inherited",
+      "proposal_weight": 0.07226742728725388,
+      "stage": "C04",
       "status": "derived_reserve"
     },
     "N157-R01": {
@@ -58,7 +74,7 @@
       "log_priority": 0.0,
       "name": "branch-resolved cached-autograd computation",
       "novelty_scope": "new branch-conditioned construction relative to inspected Origin153-156/FRG corpus",
-      "proposal_weight": 0.07648492782019847,
+      "proposal_weight": 0.07095765074636691,
       "stage": "R01",
       "status": "derived_conditional_cost_partition"
     },
@@ -72,7 +88,7 @@
       "log_priority": 0.0,
       "name": "finite-mask spectral head curvature",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07648492782019847,
+      "proposal_weight": 0.07095765074636691,
       "stage": "R02",
       "status": "derived"
     },
@@ -87,7 +103,7 @@
       "log_priority": 0.0,
       "name": "finite-step teacher perturbation transport",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07648492782019847,
+      "proposal_weight": 0.07095765074636691,
       "stage": "R03",
       "status": "derived"
     },
@@ -101,7 +117,7 @@
       "log_priority": 0.0,
       "name": "serialization-aware protected descent",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07648492782019847,
+      "proposal_weight": 0.07095765074636691,
       "stage": "R04",
       "status": "derived"
     },
@@ -116,7 +132,7 @@
       "log_priority": 0.0,
       "name": "gradient-cancelling teacher mixture",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07648492782019847,
+      "proposal_weight": 0.07095765074636691,
       "stage": "R05",
       "status": "derived"
     },
@@ -130,7 +146,7 @@
       "log_priority": 0.0,
       "name": "interval survival binding",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07648492782019847,
+      "proposal_weight": 0.07095765074636691,
       "stage": "R06",
       "status": "derived"
     },
@@ -145,7 +161,7 @@
       "log_priority": -0.009641387237246571,
       "name": "anisotropic minimum replay record allocation",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07589866677395816,
+      "proposal_weight": 0.07041388022478547,
       "stage": "R07",
       "status": "derived"
     },
@@ -160,7 +176,7 @@
       "log_priority": 0.032905258554885575,
       "name": "orphan reservation PUCT score envelope",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07852889358665835,
+      "proposal_weight": 0.07285347571725696,
       "stage": "R08",
       "status": "derived"
     },
@@ -176,7 +192,7 @@
       "log_priority": 0.022896946151878324,
       "name": "family-robust mutation proposal",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07790007786488112,
+      "proposal_weight": 0.07227023476136842,
       "stage": "R09",
       "status": "derived"
     },
@@ -191,7 +207,7 @@
       "log_priority": -0.00010473226655690411,
       "name": "teacher batch gradient budget allocation",
       "novelty_scope": "specific equation/consumer new relative to inspected153-156/FRG corpus; no global novelty claim",
-      "proposal_weight": 0.07647852898107807,
+      "proposal_weight": 0.07095171567681328,
       "stage": "R10",
       "status": "derived"
     }
