@@ -167,7 +167,7 @@ def checkpoint(stage,note):
     assert read(manifest)==value
     git('push','origin','HEAD:refs/heads/'+BRANCH)
     assert git('ls-remote','origin','refs/heads/'+BRANCH).split()[0]==head
-    oldrows=rows(BACKUP/'PUBLICATION158.jsonl');removed=[]
+    oldrows=rows(BACKUP/'PUBLICATION158.jsonl')+rows(BACKUP/'PHASE_PUBLICATION158.jsonl');removed=[]
     for prior in oldrows:
         old=BACKUP/prior['bundle']
         if not old.exists():continue
