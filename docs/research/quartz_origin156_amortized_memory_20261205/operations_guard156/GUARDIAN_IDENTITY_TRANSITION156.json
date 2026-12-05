@@ -1,0 +1,27 @@
+{
+  "schema": "origin156_guardian_source_identity_transition/v1",
+  "deployed_source": {
+    "file": "qmc_guard_deployed156.py",
+    "sha256": "b87da97cd698d01b3c4157793ae6544228ecbabd48c382e7983c2af331b44b21",
+    "bytes": 21895,
+    "source": "read-only exact UTF-8 download of actual main OPS source"
+  },
+  "local_unexecuted_source": {
+    "file": "qmc_guard156.py",
+    "sha256": "7ebb6cbcef53a3304f70928dab090fe6b4ab0ca3d33da35e28ae22cd9d257135",
+    "bytes": 21991
+  },
+  "difference": "Only PLAN helper_sha256 metadata field added locally; actual deployed file unchanged",
+  "raw_test_log": {
+    "file": "TEST_GUARD156.log",
+    "sha256": "7d1fb58d43b1096a0d55fd8354969a2f5ee2055e1716dd20d1c1d45d0f11686f",
+    "source_sha256": "7ebb6cbcef53a3304f70928dab090fe6b4ab0ca3d33da35e28ae22cd9d257135",
+    "tests": 7,
+    "exit_code": 0,
+    "real_signals": 0
+  },
+  "earlier_deployed_version_tests": "Same seven fake-process tests also returned exit0 in prior tool output before the metadata field was added; that earlier stdout was not a separate retained raw log. Do not attribute final TEST_GUARD156.log to deployed bytes.",
+  "remote_mutation_by_this_download": false,
+  "production_source_replaced": false,
+  "signal_tests_repeated": false
+}

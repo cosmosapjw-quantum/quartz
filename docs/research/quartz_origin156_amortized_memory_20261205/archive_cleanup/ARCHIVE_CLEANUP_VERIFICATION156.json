@@ -1,0 +1,130 @@
+{
+  "actual_C10_restore_claim": false,
+  "actual_cleanup_executed": false,
+  "child_system_cpu_s": 0.114229,
+  "child_user_cpu_s": 0.392687,
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "origin156_build/storage_agent/archive_cleanup",
+    "-p",
+    "test_cleanup_readiness_archive156.py",
+    "-v"
+  ],
+  "elapsed_wall_s": 0.514741001999937,
+  "exit_code": 0,
+  "files": {
+    "ARCHIVE_CLEANUP_HANDOFF156.md": {
+      "bytes": 7963,
+      "sha256": "6032640a685913b2ed97810274e25775b52475500c23fecf64a5ca395a936d99"
+    },
+    "INDEPENDENT_CLEANUP_FINAL_CHECKS156.json": {
+      "bytes": 1624,
+      "sha256": "dc5a5438b1395a3a4733c1a20f97e6c96485b6759cf0dec8fbe0c59b5e016293"
+    },
+    "INDEPENDENT_CLEANUP_FINAL_DIFF156.patch": {
+      "bytes": 2068,
+      "sha256": "5c3d9c534f850bbed77e91ae957181114c4676a9efe17376c94d8fd0ba458a4e"
+    },
+    "INDEPENDENT_CLEANUP_REVIEW156.md": {
+      "bytes": 9183,
+      "sha256": "c37e28544d0a05778a99ba64646a2dba44b1b936b8ce73a7d170aeba5bdf32ae"
+    },
+    "TEST_ARCHIVE_CLEANUP156_01.log": {
+      "bytes": 23308,
+      "sha256": "156b91ebf013de22aa29c026fad19c3a224b7cc41204b740920fec9badb95885"
+    },
+    "TEST_ARCHIVE_CLEANUP156_02.log": {
+      "bytes": 2778,
+      "sha256": "8629c4827c360d014591ce6859b0f42cc71e316b8a42b71fcdf8150f45bdbd0a"
+    },
+    "TEST_ARCHIVE_CLEANUP156_03_FINAL.log": {
+      "bytes": 2778,
+      "sha256": "1e3c0c20e87d9795e9ddd5b7b795a6676239e8ca2a1576d3807aeb6a7f98c481"
+    },
+    "TEST_ARCHIVE_CLEANUP156_04_RED.log": {
+      "bytes": 6939,
+      "sha256": "a6cee4311ad64cd042f4583f81851f988b8e3454e330e086f7a5265d5526e076"
+    },
+    "TEST_ARCHIVE_CLEANUP156_05_GREEN.log": {
+      "bytes": 3488,
+      "sha256": "7490c7807222d24d9221b7e60d44f3787af04d7018b3653707d0ac71bd8513b2"
+    },
+    "TEST_ARCHIVE_CLEANUP156_06_FINAL.log": {
+      "bytes": 3488,
+      "sha256": "6c774de79e1405da0679c539ee77da7327dd2dd9fcda931fd2cfaab8e72e6ccf"
+    },
+    "cleanup_readiness_archive156.py": {
+      "bytes": 14306,
+      "sha256": "6ec341bca1817deb65cfc06254c872f1428a65020e35b8f7d25654e74d13bdc1"
+    },
+    "test_cleanup_readiness_archive156.py": {
+      "bytes": 20985,
+      "sha256": "ffa842cfb3899021306b68e2c111da7b2b8fffe57ad0b48de5f23d014c4f3464"
+    }
+  },
+  "frozen_sources_modified": false,
+  "independent_review": {
+    "actual_runtime_pending": true,
+    "author_full_test_methods": 19,
+    "counts_are_separate_not_additive_unique_tests": true,
+    "final_source_sha256": "6ec341bca1817deb65cfc06254c872f1428a65020e35b8f7d25654e74d13bdc1",
+    "independent_final_errors": 0,
+    "independent_final_failures": 0,
+    "independent_final_test_methods": 4,
+    "reviewer": "native156",
+    "status": "no_remaining_concrete_blocker_in_bounded_source_and_temp_fixture_review"
+  },
+  "initial_failure_classification": "fixture setup rewrote a repeated alias after chmod0444; fixture corrected to reuse existing carrier, no production source change",
+  "initial_log": "TEST_ARCHIVE_CLEANUP156_01.log",
+  "live_Git_mutation": false,
+  "mocked_boundaries": [
+    "fixed deployment paths",
+    "distinct physical devices",
+    "git show committed blob bytes",
+    "live/origin Git verification"
+  ],
+  "performance_claim": null,
+  "real_boundaries": [
+    "gzip/tar fixture",
+    "fresh CAS/archive/receipt SHA checks",
+    "regular file modes and alias reuse",
+    "full declaration/restore coverage checks",
+    "independent inode receipt copies",
+    "stat changes after before-copy",
+    "single-file actual unlink",
+    "before-copy failure retains archive",
+    "after-copy failure records actual deletion locally",
+    "open-file same-UID census",
+    "real fd instrumentation of all six receipt-chain directory fsyncs before unlink",
+    "local parent directory fsync before copy",
+    "local/external EINVAL directory-fsync failure before unlink preserves archive"
+  ],
+  "remote_or_NAS_access": false,
+  "review_fix": {
+    "archive_retained_on_before_unlink_fsync_failure": true,
+    "defect": "file fsync and readback did not persist newly created receipt directories or external copy rename before deletion",
+    "fix": "create_json parent fsync; receipt_pair sync local/external tag-base-existing-root ancestry before return; failure receipt local ancestry; no ignored unsupported fsync",
+    "history": "history/pre_directory_fsync_d0547c61de0d",
+    "old_source_sha256": "d0547c61de0d29d115f185a801469e6b41b5267c5280170177fa26e09bf373ef",
+    "power_failure_simulated": false,
+    "red_failures": 4,
+    "red_test_methods": 19
+  },
+  "reviewed_input_sha256": {
+    "origin156_build/common156.py": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+    "origin156_build/materialize_readiness156.py": "337d8f7663f50ae2b2927f7c1ca8130cac6fc09265c7b5d312b55a6a8d0527ff",
+    "origin156_build/readiness_snapshot156.py": "17591040dea66ae08e37fb2d04ab63de9e17751ccc410890b6d221e196d582d6",
+    "origin156_build/storage_agent/cleanup_hot_backup156.py": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26",
+    "origin156_build/storage_agent/hot_backup156.py": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac"
+  },
+  "runtime_prerequisites": "Root review, completed final external C10 full restore, frozen final HEAD and quiescent controlled writers",
+  "schema": "origin156_readiness_archive_cleanup_source_verification/v1",
+  "started_unix_ns": 1796450625586060989,
+  "status": "implementation_verified_temp_fixtures",
+  "test_methods": 19
+}

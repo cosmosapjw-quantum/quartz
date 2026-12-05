@@ -1,0 +1,85 @@
+{
+  "V1_dispatch": {
+    "candidate_admitted": false,
+    "command": [
+      "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/venv/bin/python",
+      "-B",
+      "-u",
+      "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/bulk_preseed/bulk_preseed_c06_156.py",
+      "--execute",
+      "--quiescent"
+    ],
+    "elapsed_wall_s": 1014.5648947639856,
+    "exit_code": -2,
+    "helper_sha256": "bde0a3da50b113796af37c9d99f69dd7b5b9f17e57930dd8440dc70ae4969b0a",
+    "log_sha256": "d0229d2b54e7cd666c7f16e71512b302396daa9ec00c354f7c4e28a07451dde0",
+    "mirror_or_checkpoint_invoked": false
+  },
+  "controlled_processes": [
+    {
+      "argv": [
+        "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/venv/bin/python",
+        "-B",
+        "-u",
+        "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/run_bulk_preseed156.py",
+        ""
+      ],
+      "exited": true,
+      "io_before": {
+        "cancelled_write_bytes": " 0",
+        "rchar": " 1105307",
+        "read_bytes": " 1019904",
+        "syscr": " 650",
+        "syscw": " 8",
+        "wchar": " 426",
+        "write_bytes": " 0"
+      },
+      "pid": 1704797,
+      "script": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/run_bulk_preseed156.py",
+      "script_sha256": "9af4a2307677373e766901bad911181fa52333c5f410972dabd5fed1d56408bf",
+      "signal": "none_parent_collects_child_exit",
+      "start_ticks": "25068791"
+    },
+    {
+      "argv": [
+        "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/venv/bin/python",
+        "-B",
+        "-u",
+        "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/bulk_preseed/bulk_preseed_c06_156.py",
+        "--execute",
+        "--quiescent",
+        ""
+      ],
+      "exited": true,
+      "io_before": {
+        "cancelled_write_bytes": " 0",
+        "rchar": " 9604494890",
+        "read_bytes": " 8572837888",
+        "syscr": " 50236",
+        "syscw": " 26",
+        "wchar": " 22166",
+        "write_bytes": " 0"
+      },
+      "pid": 1704805,
+      "script": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/bulk_preseed/bulk_preseed_c06_156.py",
+      "script_sha256": "bde0a3da50b113796af37c9d99f69dd7b5b9f17e57930dd8440dc70ae4969b0a",
+      "signal": "SIGINT",
+      "start_ticks": "25068795"
+    }
+  ],
+  "head": "3efec7673ddd1237363584f4b7b2a3d3f72d61bd",
+  "helper_write_bytes_before_signal": 0,
+  "no_PLAN_or_audit": true,
+  "no_quarantine": true,
+  "no_scientific_inputs_or_objects_deleted": true,
+  "original_partial_unchanged": true,
+  "phase": "plan",
+  "publication_and_STATE_unchanged": {
+    "PUBLICATION": "4360b9db32e062634c29632dec42f99217020a8b582ab53ca2a0739c35751734",
+    "STATE": "eeed6b94e2a2cb14dbfa416be62eec08b0c737173603b931a705e66630a36df2"
+  },
+  "reason": "Avoid duplicate full reads of unchanged already-published C05 CAS; separate V2 uses unchanged original mirror exact-stat reuse contract; original full HOT mirror and final full external restore remain required",
+  "schema": "origin156_bulk_v1_prewrite_stop/v1",
+  "source_sha256": "bde0a3da50b113796af37c9d99f69dd7b5b9f17e57930dd8440dc70ae4969b0a",
+  "unix_ns": 1796453464583556112
+}

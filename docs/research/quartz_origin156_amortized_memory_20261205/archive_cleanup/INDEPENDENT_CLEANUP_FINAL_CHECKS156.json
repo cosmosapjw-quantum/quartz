@@ -1,0 +1,31 @@
+{
+  "actual_external_C10_restore_or_archive_delete_verified": false,
+  "dependency_sha256": {
+    "cleanup_hot_backup156.py": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26",
+    "fixtures156.py": "b33f66fdd942a464f424d2c0cbaf421ad0cfb7be83eb07a1c7e27c9a99e04f54",
+    "hot_backup156.py": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac"
+  },
+  "errors": 0,
+  "failures": 0,
+  "limits": [
+    "real temporary files and real fsync descriptors; Git/fixed deployment/device/quiescence guards mocked",
+    "no power-loss simulation; directory sync call ordering verified",
+    "actual external filesystem support remains a runtime prerequisite"
+  ],
+  "preserved_initial_reproduction": "INDEPENDENT_CLEANUP_CHECKS156.json",
+  "production_files_modified": 0,
+  "production_remote_calls": 0,
+  "reviewed_diff_sha256": "5c3d9c534f850bbed77e91ae957181114c4676a9efe17376c94d8fd0ba458a4e",
+  "reviewed_final_source_sha256": "6ec341bca1817deb65cfc06254c872f1428a65020e35b8f7d25654e74d13bdc1",
+  "reviewed_initial_source_sha256": "d0547c61de0d29d115f185a801469e6b41b5267c5280170177fa26e09bf373ef",
+  "schema": "origin156_archive_cleanup_independent_final_check/v1",
+  "status": "focused_boundary_checks_verified",
+  "test_source_sha256": "ffa842cfb3899021306b68e2c111da7b2b8fffe57ad0b48de5f23d014c4f3464",
+  "tests": [
+    "test_receipt_directory_ancestry_fsynced_before_archive_unlink",
+    "test_create_json_fsyncs_file_parent_namespace",
+    "test_external_directory_fsync_unsupported_fails_before_unlink",
+    "test_local_directory_fsync_unsupported_fails_before_unlink"
+  ],
+  "tests_run": 4
+}

@@ -1,0 +1,4226 @@
+{
+  "allocation_credit": false,
+  "default_promotion": false,
+  "entries": [
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/chess/1565101/M.fit.json",
+      "lane": "chess",
+      "model_file": "models/chess/1565101/M.bin",
+      "model_identity": {
+        "bytes": 649752,
+        "n_actions": 4672,
+        "native_digest": "7ad3206ab96e202d",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565101/M.bin",
+        "sha256": "d3de809731e8d743d9d4e232b60ccc9f8591e6cfac7c4508cbc92e862b6047a9"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.9802322387695312e-08,
+        "raw_value_native": -0.06434927135705948,
+        "raw_value_python": -0.0643492266535759,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 4.470348358154297e-08
+      },
+      "original_inference_log": {
+        "bytes": 690515,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/chess.jsonl",
+        "sha256": "41e666556670acbbde4eeba750d6493ae6985b58fc2be03b5c579eba84c53d0a"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "chess",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565101/M.fit.json",
+          "sha256": "17a94f1fb7f07a4c505a6214845bde39e0fa19f000bd2d4020a119b739b6a94e"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess/1565101/M/gradients.npz",
+          "sha256": "6995d78a819b8a16ff6600ad60965615a3e6a5eb1c6b00eb11bbeed457c392cc"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565101/init.bin",
+          "sha256": "09be24bcdd5c1f51cd057c37eb1a26fcf70c83c2ac23340b04099584c482b8d1"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565101/M.bin",
+          "sha256": "d3de809731e8d743d9d4e232b60ccc9f8591e6cfac7c4508cbc92e862b6047a9"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/chess.json",
+          "sha256": "972313ef567c8755ba10b986ce4725b03e939436ba590ad3333eae7b9bc5239b"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/chess/1565103/M.fit.json",
+      "lane": "chess",
+      "model_file": "models/chess/1565103/M.bin",
+      "model_identity": {
+        "bytes": 649752,
+        "n_actions": 4672,
+        "native_digest": "8f20654ebb9dcde2",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565103/M.bin",
+        "sha256": "3c674ab0f220ab5761c72e0174c1e2956ea8f347da2435656597f920de9c0274"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 9.313225746154785e-09,
+        "raw_value_native": -0.035854220390319824,
+        "raw_value_python": -0.03585416451096535,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.587935447692871e-08
+      },
+      "original_inference_log": {
+        "bytes": 690515,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/chess.jsonl",
+        "sha256": "41e666556670acbbde4eeba750d6493ae6985b58fc2be03b5c579eba84c53d0a"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "chess",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565103/M.fit.json",
+          "sha256": "f36c6ef659f21a2c7a36fc17a7d37a74ab5ebc291c06640f28bb8abe690c3341"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess/1565103/M/gradients.npz",
+          "sha256": "e6213a92adfc89430f971c98ab8465a96330186599e490db58486caaf49ee102"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565103/init.bin",
+          "sha256": "bd746c81b726ec139857d0be010b2b1b5ef35c24d69fdd534ebe7f6ff71e8474"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess/1565103/M.bin",
+          "sha256": "3c674ab0f220ab5761c72e0174c1e2956ea8f347da2435656597f920de9c0274"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/chess.json",
+          "sha256": "972313ef567c8755ba10b986ce4725b03e939436ba590ad3333eae7b9bc5239b"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/chess960/1565101/M.fit.json",
+      "lane": "chess960",
+      "model_file": "models/chess960/1565101/M.bin",
+      "model_identity": {
+        "bytes": 649752,
+        "n_actions": 4672,
+        "native_digest": "458bee5bee770dc6",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565101/M.bin",
+        "sha256": "faf849201755e0d68014c0e484e386873325d07efb86ee14805b271908575f8a"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.4901161193847656e-08,
+        "raw_value_native": -0.17370659112930298,
+        "raw_value_python": -0.17370665073394775,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "original_inference_log": {
+        "bytes": 624499,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/chess960.jsonl",
+        "sha256": "87446290b1d2c57477e5ddb67da10bada70b8e3963628890c64f15ae1fe89738"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "chess960",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess960/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565101/M.fit.json",
+          "sha256": "33d89008cd97a67d96c2a1b339761f28eff4e2bb5927ab8cf1ff87f757224d4f"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess960/1565101/M/gradients.npz",
+          "sha256": "330a74bf5a3b47d1137552950d70c73a6d12fcf8c71123ac580ba5b1e9f49312"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565101/init.bin",
+          "sha256": "09be24bcdd5c1f51cd057c37eb1a26fcf70c83c2ac23340b04099584c482b8d1"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565101/M.bin",
+          "sha256": "faf849201755e0d68014c0e484e386873325d07efb86ee14805b271908575f8a"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/chess960.json",
+          "sha256": "aa558538fba885c44a33a0eeeda3822b94db29bd4784a1bac838e82444bade82"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/chess960/1565103/M.fit.json",
+      "lane": "chess960",
+      "model_file": "models/chess960/1565103/M.bin",
+      "model_identity": {
+        "bytes": 649752,
+        "n_actions": 4672,
+        "native_digest": "323c0d63198acb13",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565103/M.bin",
+        "sha256": "a4b4a828bc8c6f73637ee49c79394ab71b45404c5ea1f58b4eca290e9e4994d3"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.384185791015625e-07,
+        "raw_value_native": 0.20905794203281403,
+        "raw_value_python": 0.2090579718351364,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 2.9802322387695312e-08
+      },
+      "original_inference_log": {
+        "bytes": 624499,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/chess960.jsonl",
+        "sha256": "87446290b1d2c57477e5ddb67da10bada70b8e3963628890c64f15ae1fe89738"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "chess960",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess960/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565103/M.fit.json",
+          "sha256": "dcb7c2ae55a19ff13f37a5b50e43dc15b30f7a30dc610b6b8b73663dfbf7128b"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/chess960/1565103/M/gradients.npz",
+          "sha256": "ad2ec1812888feea0dfcaabc760355e8503901cdfba5078125ec4d1ff7a11f09"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565103/init.bin",
+          "sha256": "bd746c81b726ec139857d0be010b2b1b5ef35c24d69fdd534ebe7f6ff71e8474"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/chess960/1565103/M.bin",
+          "sha256": "a4b4a828bc8c6f73637ee49c79394ab71b45404c5ea1f58b4eca290e9e4994d3"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/chess960.json",
+          "sha256": "aa558538fba885c44a33a0eeeda3822b94db29bd4784a1bac838e82444bade82"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go13_cn/1565101/M.fit.json",
+      "lane": "go13_cn",
+      "model_file": "models/go13_cn/1565101/M.bin",
+      "model_identity": {
+        "bytes": 55488,
+        "n_actions": 170,
+        "native_digest": "46f1ebab0a902008",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565101/M.bin",
+        "sha256": "3d9df831a7319ff10101507a0382a37e65c2b7e750b9e255ec32d8ccc2bb6916"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.673470251262188e-10,
+        "raw_value_native": 0.8956642150878906,
+        "raw_value_python": 0.8956641554832458,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "original_inference_log": {
+        "bytes": 1516955,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go13_cn.jsonl",
+        "sha256": "72940f99c21f638224b7bfa09ffacdab9db0fc057f7d4caeaa2fb93c6a1562e4"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go13_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_cn/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565101/M.fit.json",
+          "sha256": "ce02eb9230265e69c4b7ae9caf931d4e0517269ffa9b613d0c7606cd1c5edc10"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_cn/1565101/M/gradients.npz",
+          "sha256": "7fb354e67ef24fd88a0a50944d2afa84bed878ff96f55deb678a6d4827fae15a"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565101/init.bin",
+          "sha256": "a34215bab19371099d5dc510dcf0acc477630ad07b2af6f502218d58daad73b1"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565101/M.bin",
+          "sha256": "3d9df831a7319ff10101507a0382a37e65c2b7e750b9e255ec32d8ccc2bb6916"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go13_cn.json",
+          "sha256": "e79dee993e82210f4059fcee63c9e38a8ae1471c6c15019b0ff52425e7d5b613"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go13_cn/1565103/M.fit.json",
+      "lane": "go13_cn",
+      "model_file": "models/go13_cn/1565103/M.bin",
+      "model_identity": {
+        "bytes": 55488,
+        "n_actions": 170,
+        "native_digest": "5de6d60acb8be10d",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565103/M.bin",
+        "sha256": "bb39ede3826a2ee625538c9ad2bf12f10fb0285a656671a69b50308d069cd9b6"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.5762786865234375e-07,
+        "raw_value_native": 0.8926191329956055,
+        "raw_value_python": 0.8926191329956055,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1516955,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go13_cn.jsonl",
+        "sha256": "72940f99c21f638224b7bfa09ffacdab9db0fc057f7d4caeaa2fb93c6a1562e4"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go13_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_cn/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565103/M.fit.json",
+          "sha256": "f4b8136efc0dafd39a4109aafd59abdec7fe4f627254734461f6ce5dbac1f0d7"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_cn/1565103/M/gradients.npz",
+          "sha256": "a90dc44f498b9972e71e9cbbb27f839610c5f42494be5a4abedcd8a6705e22ec"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565103/init.bin",
+          "sha256": "9b48d644f5532e8eb4ff87049ccd631dd1687a40c9fa22f8cb2d290914735744"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_cn/1565103/M.bin",
+          "sha256": "bb39ede3826a2ee625538c9ad2bf12f10fb0285a656671a69b50308d069cd9b6"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go13_cn.json",
+          "sha256": "e79dee993e82210f4059fcee63c9e38a8ae1471c6c15019b0ff52425e7d5b613"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go13_jp/1565101/M.fit.json",
+      "lane": "go13_jp",
+      "model_file": "models/go13_jp/1565101/M.bin",
+      "model_identity": {
+        "bytes": 55488,
+        "n_actions": 170,
+        "native_digest": "3676db22cee43bb1",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565101/M.bin",
+        "sha256": "d09978ec81fe495d182b019e2015415ff23fbbdd56ab202ca56a16ec7b0ecc7e"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.4901161193847656e-07,
+        "raw_value_native": -0.9989195466041565,
+        "raw_value_python": -0.9989195466041565,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1517521,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go13_jp.jsonl",
+        "sha256": "e6395c0d5eb5830a5f3fa867f321948ae5dcd6f6aae17720406a7e79c66849db"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go13_jp",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_jp/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565101/M.fit.json",
+          "sha256": "d1deba30156226c7c51b9d1a558d55db018b934dab5b25ef5f68aece7a4d2f6b"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_jp/1565101/M/gradients.npz",
+          "sha256": "a0f18b68a4254d1fad5d37cf27e00462f27bc6fe6e7a845c38c9919179d165b2"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565101/init.bin",
+          "sha256": "a34215bab19371099d5dc510dcf0acc477630ad07b2af6f502218d58daad73b1"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565101/M.bin",
+          "sha256": "d09978ec81fe495d182b019e2015415ff23fbbdd56ab202ca56a16ec7b0ecc7e"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go13_jp.json",
+          "sha256": "3a3e595bb0f60281cde29481b86ab017c20b4c6d919c8fe2acbc25cd86f33ca9"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go13_jp/1565103/M.fit.json",
+      "lane": "go13_jp",
+      "model_file": "models/go13_jp/1565103/M.bin",
+      "model_identity": {
+        "bytes": 55488,
+        "n_actions": 170,
+        "native_digest": "a0d741f1a3c6bb98",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565103/M.bin",
+        "sha256": "6f108fdf7f096e42779ed3f80cfc85db8f7a00e4cd6f9321ef33f415e0f67927"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.7881393432617188e-07,
+        "raw_value_native": -0.9978443384170532,
+        "raw_value_python": -0.9978443384170532,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1517521,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go13_jp.jsonl",
+        "sha256": "e6395c0d5eb5830a5f3fa867f321948ae5dcd6f6aae17720406a7e79c66849db"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go13_jp",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_jp/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565103/M.fit.json",
+          "sha256": "154faa3f609fc6797f758cd5af27ffa940dc5870202fb8abbbb4a1f0a501c3b9"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_jp/1565103/M/gradients.npz",
+          "sha256": "0a4a533a0d84cf9097d9d05dd5675f8ba76458f506c12e88ac41f024acdd261c"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565103/init.bin",
+          "sha256": "9b48d644f5532e8eb4ff87049ccd631dd1687a40c9fa22f8cb2d290914735744"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_jp/1565103/M.bin",
+          "sha256": "6f108fdf7f096e42779ed3f80cfc85db8f7a00e4cd6f9321ef33f415e0f67927"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go13_jp.json",
+          "sha256": "3a3e595bb0f60281cde29481b86ab017c20b4c6d919c8fe2acbc25cd86f33ca9"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go13_kr/1565101/M.fit.json",
+      "lane": "go13_kr",
+      "model_file": "models/go13_kr/1565101/M.bin",
+      "model_identity": {
+        "bytes": 55488,
+        "n_actions": 170,
+        "native_digest": "02e044381ab7effb",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565101/M.bin",
+        "sha256": "632538065ec3e1f300df64714723d37d3447d8c0460a2b1bb5ee3040e8aa88ec"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.1920928955078125e-07,
+        "raw_value_native": 0.9233221411705017,
+        "raw_value_python": 0.9233221411705017,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1517750,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go13_kr.jsonl",
+        "sha256": "8ea83cf9c9680063915caf931e70644fa566b5e11385db7683c1577ebbee1b3f"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go13_kr",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_kr/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565101/M.fit.json",
+          "sha256": "aa20f0165030c6eb045ed54d3675210040072a02d90ce95fc39fc0ac7627496b"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_kr/1565101/M/gradients.npz",
+          "sha256": "a7b061988d039a2e637017efaef74a5a0feba47cd77209b664e30fbdfe80cd12"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565101/init.bin",
+          "sha256": "a34215bab19371099d5dc510dcf0acc477630ad07b2af6f502218d58daad73b1"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565101/M.bin",
+          "sha256": "632538065ec3e1f300df64714723d37d3447d8c0460a2b1bb5ee3040e8aa88ec"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go13_kr.json",
+          "sha256": "c73399a6305952c45d7a86fc6effe7185432ac7da2c06b56bc3c09d75c266048"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go13_kr/1565103/M.fit.json",
+      "lane": "go13_kr",
+      "model_file": "models/go13_kr/1565103/M.bin",
+      "model_identity": {
+        "bytes": 55488,
+        "n_actions": 170,
+        "native_digest": "c8485d595943d7a9",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565103/M.bin",
+        "sha256": "58d37c2b1adc5020ce046797674495508fe0f850ebd13af5e3cbb5ef7e602320"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.8189894035458565e-11,
+        "raw_value_native": 0.9128621816635132,
+        "raw_value_python": 0.9128621816635132,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1517750,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go13_kr.jsonl",
+        "sha256": "8ea83cf9c9680063915caf931e70644fa566b5e11385db7683c1577ebbee1b3f"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go13_kr",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_kr/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565103/M.fit.json",
+          "sha256": "8ed0a33455281d20f99b59b5339007e6c058d3569f20f09b5a113a3c1d67cb4d"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go13_kr/1565103/M/gradients.npz",
+          "sha256": "5306a0f312e7cfcc6e9e13829202fd300edd27e8db60bdf0a9233fbe6a433675"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565103/init.bin",
+          "sha256": "9b48d644f5532e8eb4ff87049ccd631dd1687a40c9fa22f8cb2d290914735744"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go13_kr/1565103/M.bin",
+          "sha256": "58d37c2b1adc5020ce046797674495508fe0f850ebd13af5e3cbb5ef7e602320"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go13_kr.json",
+          "sha256": "c73399a6305952c45d7a86fc6effe7185432ac7da2c06b56bc3c09d75c266048"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go19_cn/1565101/M.fit.json",
+      "lane": "go19_cn",
+      "model_file": "models/go19_cn/1565101/M.bin",
+      "model_identity": {
+        "bytes": 80832,
+        "n_actions": 362,
+        "native_digest": "3a5b44fb2ef87264",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565101/M.bin",
+        "sha256": "aa0204c0f19a10a9046b2c4bd40caffdc25da9384eee314e8ec3d20ea565cbcf"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.0186340659856796e-10,
+        "raw_value_native": 0.9240643978118896,
+        "raw_value_python": 0.9240643978118896,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 3034170,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go19_cn.jsonl",
+        "sha256": "071253ed71d836b7b33dc1412de604092f1039fa44a08854a532c18d59f98da1"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go19_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_cn/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565101/M.fit.json",
+          "sha256": "aafac13dd606bbb2b7aa85da8eedff0ba40a6d8d3bd418c8cdf1fa4b1985f9e7"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_cn/1565101/M/gradients.npz",
+          "sha256": "f08f625a8f5951d3f5a924a89130d93e15d25a48f8281ef92a4d3849be86eef8"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565101/init.bin",
+          "sha256": "b80d3c915e1771310394973b93a5146df035f2eada79abe6d3fab74f268415a3"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565101/M.bin",
+          "sha256": "aa0204c0f19a10a9046b2c4bd40caffdc25da9384eee314e8ec3d20ea565cbcf"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go19_cn.json",
+          "sha256": "e330722f9f5af2bac6a21c3c9c298faea321b51ade18aacea4152885574b67ef"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go19_cn/1565103/M.fit.json",
+      "lane": "go19_cn",
+      "model_file": "models/go19_cn/1565103/M.bin",
+      "model_identity": {
+        "bytes": 80832,
+        "n_actions": 362,
+        "native_digest": "3d9f61282bab03fc",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565103/M.bin",
+        "sha256": "358bec57f1d1854e70b58cc399b8878bcc17523fb1f2aed2515f4aed602e0d21"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 4.76837158203125e-07,
+        "raw_value_native": 0.9993841052055359,
+        "raw_value_python": 0.9993841052055359,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 3034170,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go19_cn.jsonl",
+        "sha256": "071253ed71d836b7b33dc1412de604092f1039fa44a08854a532c18d59f98da1"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go19_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_cn/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565103/M.fit.json",
+          "sha256": "ae404a8c1cba6f6d462a6a59edb37ecbd10e9d3caffa68d94cd6a29c0a4a0bd5"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_cn/1565103/M/gradients.npz",
+          "sha256": "e6ffa72d37dccb24b0403059e5f9fef6c1aab7aab0216a7ed8e14a21bcba63bd"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565103/init.bin",
+          "sha256": "9b1f81684e805a671139c92cb299102676ac8f8c3a75922f018e02bc7e6c441d"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_cn/1565103/M.bin",
+          "sha256": "358bec57f1d1854e70b58cc399b8878bcc17523fb1f2aed2515f4aed602e0d21"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go19_cn.json",
+          "sha256": "e330722f9f5af2bac6a21c3c9c298faea321b51ade18aacea4152885574b67ef"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go19_jp/1565101/M.fit.json",
+      "lane": "go19_jp",
+      "model_file": "models/go19_jp/1565101/M.bin",
+      "model_identity": {
+        "bytes": 80832,
+        "n_actions": 362,
+        "native_digest": "051b08526f611479",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565101/M.bin",
+        "sha256": "b47c3edd1efa1b787dbb7a030868f45d660679626c755553520dde55fc837233"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 8.344650268554688e-07,
+        "raw_value_native": 0.9758883118629456,
+        "raw_value_python": 0.9758882522583008,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "original_inference_log": {
+        "bytes": 3035282,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go19_jp.jsonl",
+        "sha256": "404c9fd451153136b0fe742a9f8114fee5ba4386fef5431752f01019a3b387cf"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go19_jp",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_jp/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565101/M.fit.json",
+          "sha256": "f3094d2f3fb0d7eb4951824e6a29f70ccd9c37c8cade46379ce0039719cd2c71"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_jp/1565101/M/gradients.npz",
+          "sha256": "3c22ad9ffb90f04af9b041427e374b1efc54766965cd7d3d3e824e9565bd0d97"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565101/init.bin",
+          "sha256": "b80d3c915e1771310394973b93a5146df035f2eada79abe6d3fab74f268415a3"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565101/M.bin",
+          "sha256": "b47c3edd1efa1b787dbb7a030868f45d660679626c755553520dde55fc837233"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go19_jp.json",
+          "sha256": "33b2e069162805f4f67d2b5d56ea8ab4b07a4a32de507a998fef9b8e8b05bb4a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go19_jp/1565103/M.fit.json",
+      "lane": "go19_jp",
+      "model_file": "models/go19_jp/1565103/M.bin",
+      "model_identity": {
+        "bytes": 80832,
+        "n_actions": 362,
+        "native_digest": "cbe0dbd7d6d9ea2f",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565103/M.bin",
+        "sha256": "498f4975407415a84736ab607f1cd11d3c47cc92a42eb923603c39c59914e407"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.1920928955078125e-07,
+        "raw_value_native": 0.9998013377189636,
+        "raw_value_python": 0.9998013377189636,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 3035282,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go19_jp.jsonl",
+        "sha256": "404c9fd451153136b0fe742a9f8114fee5ba4386fef5431752f01019a3b387cf"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go19_jp",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_jp/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565103/M.fit.json",
+          "sha256": "fe8dc2a06cf8242090704419473e2d775d0e0c3f0d983bf8c75eac98bb2bf176"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_jp/1565103/M/gradients.npz",
+          "sha256": "cc29b9b7a55dcdcbf656fe8a390e47502708e1710ae393e9d7ba15a070de9171"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565103/init.bin",
+          "sha256": "9b1f81684e805a671139c92cb299102676ac8f8c3a75922f018e02bc7e6c441d"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_jp/1565103/M.bin",
+          "sha256": "498f4975407415a84736ab607f1cd11d3c47cc92a42eb923603c39c59914e407"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go19_jp.json",
+          "sha256": "33b2e069162805f4f67d2b5d56ea8ab4b07a4a32de507a998fef9b8e8b05bb4a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go19_kr/1565101/M.fit.json",
+      "lane": "go19_kr",
+      "model_file": "models/go19_kr/1565101/M.bin",
+      "model_identity": {
+        "bytes": 80832,
+        "n_actions": 362,
+        "native_digest": "c5fb4c7c9c3bb5b5",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565101/M.bin",
+        "sha256": "de9d4d7930c76f737ab18a37af155af9383004f895309067827b6f2e5b3f9f13"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.0728836059570312e-06,
+        "raw_value_native": 0.8764357566833496,
+        "raw_value_python": 0.8764356970787048,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "original_inference_log": {
+        "bytes": 3034515,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go19_kr.jsonl",
+        "sha256": "bb2657c81c17f5fcfe5b7870b9ce46db33baf8e5f8df72c6e6c7916a9eb8efc0"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go19_kr",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_kr/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565101/M.fit.json",
+          "sha256": "447e59c65da0990a70a098f6c390702d5eede773999b4f242d5d4132e5f0c9aa"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_kr/1565101/M/gradients.npz",
+          "sha256": "91aa8a149e8bdfc51942bcc73a0f57e41701c483052192f02a764ede272eda07"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565101/init.bin",
+          "sha256": "b80d3c915e1771310394973b93a5146df035f2eada79abe6d3fab74f268415a3"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565101/M.bin",
+          "sha256": "de9d4d7930c76f737ab18a37af155af9383004f895309067827b6f2e5b3f9f13"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go19_kr.json",
+          "sha256": "21be23e95c556ff9d51d2d2bb221427501b9d67b15d6e695b030ae6435d68b91"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go19_kr/1565103/M.fit.json",
+      "lane": "go19_kr",
+      "model_file": "models/go19_kr/1565103/M.bin",
+      "model_identity": {
+        "bytes": 80832,
+        "n_actions": 362,
+        "native_digest": "664c22bc8350ad26",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565103/M.bin",
+        "sha256": "a71f2826b6299b07218598e41433379a13ce132f604578173155063f84662cd9"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.1920928955078125e-07,
+        "raw_value_native": 0.9992292523384094,
+        "raw_value_python": 0.9992292523384094,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 3034515,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go19_kr.jsonl",
+        "sha256": "bb2657c81c17f5fcfe5b7870b9ce46db33baf8e5f8df72c6e6c7916a9eb8efc0"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go19_kr",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_kr/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565103/M.fit.json",
+          "sha256": "1df1bf4d43e8f9af49d54889b352378b0d621b171c7061b3cb4d747804edefb7"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go19_kr/1565103/M/gradients.npz",
+          "sha256": "4a80bb0cb0355823f119d47312144434153fbc5592c838e93fd8a99e4e35f9ff"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565103/init.bin",
+          "sha256": "9b1f81684e805a671139c92cb299102676ac8f8c3a75922f018e02bc7e6c441d"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go19_kr/1565103/M.bin",
+          "sha256": "a71f2826b6299b07218598e41433379a13ce132f604578173155063f84662cd9"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go19_kr.json",
+          "sha256": "21be23e95c556ff9d51d2d2bb221427501b9d67b15d6e695b030ae6435d68b91"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go5_cn/1565101/M.fit.json",
+      "lane": "go5_cn",
+      "model_file": "models/go5_cn/1565101/M.bin",
+      "model_identity": {
+        "bytes": 36480,
+        "n_actions": 26,
+        "native_digest": "b420cc90a46914e8",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565101/M.bin",
+        "sha256": "faf1afd8ed3dabf45ade69ba4773a1c9f896a33b4b886af0e09686868cc87039"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 7.450580596923828e-09,
+        "raw_value_native": -0.001690535107627511,
+        "raw_value_python": -0.0016905202064663172,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 1.4901161193847656e-08
+      },
+      "original_inference_log": {
+        "bytes": 430882,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go5_cn.jsonl",
+        "sha256": "8a2eea6b867da56a497cb45d4c1e1b7932df77cdaf9542365023d691b07ab27b"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go5_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go5_cn/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565101/M.fit.json",
+          "sha256": "64e30afe29b3213fa9696598c0e195497ec950cf09cee7e6a59f93bc68a0dad5"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go5_cn/1565101/M/gradients.npz",
+          "sha256": "9aa313b7470e62572ec0d9d132299804ec64b74f6587a7ba752306a712c2be2f"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565101/init.bin",
+          "sha256": "d77f7565511d1a8904c6f210c2f52fa8a1e87a32438536688f533614ef231b51"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565101/M.bin",
+          "sha256": "faf1afd8ed3dabf45ade69ba4773a1c9f896a33b4b886af0e09686868cc87039"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go5_cn.json",
+          "sha256": "188c110d4c250412aba0e79743fe3fe5dc6ac80a71fb3f425a4a94a31bcd576f"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go5_cn/1565103/M.fit.json",
+      "lane": "go5_cn",
+      "model_file": "models/go5_cn/1565103/M.bin",
+      "model_identity": {
+        "bytes": 36480,
+        "n_actions": 26,
+        "native_digest": "822f74c3b84c9977",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565103/M.bin",
+        "sha256": "3a848e1b4931e71ed27b1e757aa9614b0b7b87eb5f5ddb6465bbbf79b7e835a7"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.725290298461914e-09,
+        "raw_value_native": -0.067676842212677,
+        "raw_value_python": -0.0676768496632576,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 7.450580596923828e-09
+      },
+      "original_inference_log": {
+        "bytes": 430882,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go5_cn.jsonl",
+        "sha256": "8a2eea6b867da56a497cb45d4c1e1b7932df77cdaf9542365023d691b07ab27b"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go5_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go5_cn/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565103/M.fit.json",
+          "sha256": "8e5be424b75e5a8bd10962de62f96cf42fa17ed00f894442de7a5aaeff934028"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go5_cn/1565103/M/gradients.npz",
+          "sha256": "a88d3093b865a0aa50d1ac24ac04015f8ef6b7d867f4fee8d3bef2642da3c41d"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565103/init.bin",
+          "sha256": "25fa9da39af14e2be29a26fe199e208a14fd038646515e347ecaec82d5a21eef"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go5_cn/1565103/M.bin",
+          "sha256": "3a848e1b4931e71ed27b1e757aa9614b0b7b87eb5f5ddb6465bbbf79b7e835a7"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go5_cn.json",
+          "sha256": "188c110d4c250412aba0e79743fe3fe5dc6ac80a71fb3f425a4a94a31bcd576f"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go9_cn/1565101/M.fit.json",
+      "lane": "go9_cn",
+      "model_file": "models/go9_cn/1565101/M.bin",
+      "model_identity": {
+        "bytes": 43872,
+        "n_actions": 82,
+        "native_digest": "088ba43d8978d35d",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565101/M.bin",
+        "sha256": "ae4e412b8f762da9d51608f1d0458f99772995c0d1a294cd5545aea1b1f789d6"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.086162567138672e-07,
+        "raw_value_native": 0.9956154227256775,
+        "raw_value_python": 0.9956154227256775,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 845848,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go9_cn.jsonl",
+        "sha256": "053ce36b902d56d6cf09dd33d48d4b3471268f9f98f064fb8ec24e705ee4ae84"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go9_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_cn/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565101/M.fit.json",
+          "sha256": "a0aff57f3f9760a7c1c3247440f01edcebb8900011bd781cbb8922bfd06a536d"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_cn/1565101/M/gradients.npz",
+          "sha256": "18fdb9ee673917bb72993d98415dc34919cf0e01af7062633970435ac55c0ddb"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565101/init.bin",
+          "sha256": "1ef20cd49fcd3faf69c7ea38c6f4ed6f4770e04296689b8582f3df83842ac9ee"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565101/M.bin",
+          "sha256": "ae4e412b8f762da9d51608f1d0458f99772995c0d1a294cd5545aea1b1f789d6"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go9_cn.json",
+          "sha256": "bccef0f9b57cf13559ddaa1edccff8146bcafa2a2f1f968571214d70531115c5"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go9_cn/1565103/M.fit.json",
+      "lane": "go9_cn",
+      "model_file": "models/go9_cn/1565103/M.bin",
+      "model_identity": {
+        "bytes": 43872,
+        "n_actions": 82,
+        "native_digest": "9312bf6238ff1be8",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565103/M.bin",
+        "sha256": "4799a0b15f5746ae1d29ac146431b041325bd1a1ec00e030331b0788633b053a"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 4.172325134277344e-07,
+        "raw_value_native": 0.9914823770523071,
+        "raw_value_python": 0.9914823770523071,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 845848,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go9_cn.jsonl",
+        "sha256": "053ce36b902d56d6cf09dd33d48d4b3471268f9f98f064fb8ec24e705ee4ae84"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go9_cn",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_cn/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565103/M.fit.json",
+          "sha256": "95234f3fb3e1cfa23f2930d4ad4a6c3252c22171b3e5f9875d8e48c30f62283c"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_cn/1565103/M/gradients.npz",
+          "sha256": "6d422298fcd378227a66ac190b108b6ad68d2c40426cfc353cb8e2cde4c8fa41"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565103/init.bin",
+          "sha256": "1d827f9c6208e431fdf2aefaead516c00ec5b847ae82b5f5078a2ad95166f1bd"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_cn/1565103/M.bin",
+          "sha256": "4799a0b15f5746ae1d29ac146431b041325bd1a1ec00e030331b0788633b053a"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go9_cn.json",
+          "sha256": "bccef0f9b57cf13559ddaa1edccff8146bcafa2a2f1f968571214d70531115c5"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go9_jp/1565101/M.fit.json",
+      "lane": "go9_jp",
+      "model_file": "models/go9_jp/1565101/M.bin",
+      "model_identity": {
+        "bytes": 43872,
+        "n_actions": 82,
+        "native_digest": "c7754bd18e83a342",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565101/M.bin",
+        "sha256": "8b1010cd22b1a0da5dfb70d93ae71b497fbb6566216503ce0598cca611f96599"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 5.960464477539063e-08,
+        "raw_value_native": -0.35810670256614685,
+        "raw_value_python": -0.35810673236846924,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 2.9802322387695312e-08
+      },
+      "original_inference_log": {
+        "bytes": 844961,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go9_jp.jsonl",
+        "sha256": "4c0be73dcbec93554f248f22329cc1878fe5776520f8a5549acece74f3703391"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go9_jp",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_jp/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565101/M.fit.json",
+          "sha256": "1632d264bfc8dd2885c6a209ad417fcf62244ebf581fd656846a3b1c7cc9c084"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_jp/1565101/M/gradients.npz",
+          "sha256": "780404e460d615fb5bb67b333afa9a96ed59d4d93f704a8aecc40bb5603e53f2"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565101/init.bin",
+          "sha256": "1ef20cd49fcd3faf69c7ea38c6f4ed6f4770e04296689b8582f3df83842ac9ee"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565101/M.bin",
+          "sha256": "8b1010cd22b1a0da5dfb70d93ae71b497fbb6566216503ce0598cca611f96599"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go9_jp.json",
+          "sha256": "157c58cf056c993a73806014a53a4725a19a364a631f1170b49ecde2d5908f5d"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go9_jp/1565103/M.fit.json",
+      "lane": "go9_jp",
+      "model_file": "models/go9_jp/1565103/M.bin",
+      "model_identity": {
+        "bytes": 43872,
+        "n_actions": 82,
+        "native_digest": "36ec2b9aac83ab3c",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565103/M.bin",
+        "sha256": "eeeb14db9e73c8e817b60cf815034fa586d64785fbff0efeed19412dc9bd042c"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.9802322387695312e-08,
+        "raw_value_native": -0.10120254009962082,
+        "raw_value_python": -0.10120253264904022,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 7.450580596923828e-09
+      },
+      "original_inference_log": {
+        "bytes": 844961,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go9_jp.jsonl",
+        "sha256": "4c0be73dcbec93554f248f22329cc1878fe5776520f8a5549acece74f3703391"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go9_jp",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_jp/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565103/M.fit.json",
+          "sha256": "b6dd6cfc6fdb2af41aac08eae16ad4ecd7bfb0fa43545be221b480717a8b2bcd"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_jp/1565103/M/gradients.npz",
+          "sha256": "107a9d1348622a725111f1992362f51983eb57d6b8b97a7c36195eed45fd5d48"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565103/init.bin",
+          "sha256": "1d827f9c6208e431fdf2aefaead516c00ec5b847ae82b5f5078a2ad95166f1bd"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_jp/1565103/M.bin",
+          "sha256": "eeeb14db9e73c8e817b60cf815034fa586d64785fbff0efeed19412dc9bd042c"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go9_jp.json",
+          "sha256": "157c58cf056c993a73806014a53a4725a19a364a631f1170b49ecde2d5908f5d"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go9_kr/1565101/M.fit.json",
+      "lane": "go9_kr",
+      "model_file": "models/go9_kr/1565101/M.bin",
+      "model_identity": {
+        "bytes": 43872,
+        "n_actions": 82,
+        "native_digest": "dfaa7af642941ddc",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565101/M.bin",
+        "sha256": "369750fa2263864d5f18f7618cdd8bb4556fe864d0b48c9248e52f995aed3f86"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.7881393432617188e-07,
+        "raw_value_native": -0.10892660170793533,
+        "raw_value_python": -0.1089264377951622,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 1.6391277313232422e-07
+      },
+      "original_inference_log": {
+        "bytes": 846071,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go9_kr.jsonl",
+        "sha256": "24b738d46958085a64b114af48a6dc4b5b3c8e383ba55c108a530c9b22c2c07c"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go9_kr",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_kr/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565101/M.fit.json",
+          "sha256": "0b7a9686f018ada5d7244d722af834cb672881aaf1162afe66e0c2fad0bdf0ca"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_kr/1565101/M/gradients.npz",
+          "sha256": "c9c695245b79ebe2ccfe4481f39147f117130ca04204e034e132ea5566640109"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565101/init.bin",
+          "sha256": "1ef20cd49fcd3faf69c7ea38c6f4ed6f4770e04296689b8582f3df83842ac9ee"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565101/M.bin",
+          "sha256": "369750fa2263864d5f18f7618cdd8bb4556fe864d0b48c9248e52f995aed3f86"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go9_kr.json",
+          "sha256": "611b0d93abfb59146c03bf58976609d8abc4caa7120c45ddbd475bb6cfac2495"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/go9_kr/1565103/M.fit.json",
+      "lane": "go9_kr",
+      "model_file": "models/go9_kr/1565103/M.bin",
+      "model_identity": {
+        "bytes": 43872,
+        "n_actions": 82,
+        "native_digest": "ac3898b5dbf343c8",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565103/M.bin",
+        "sha256": "269501c01fc52cb6fc8335ceb231a6aefdd2a836cb96074db254e03000ed4079"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.9802322387695312e-08,
+        "raw_value_native": 0.9690111875534058,
+        "raw_value_python": 0.9690111875534058,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 846071,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/go9_kr.jsonl",
+        "sha256": "24b738d46958085a64b114af48a6dc4b5b3c8e383ba55c108a530c9b22c2c07c"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "go9_kr",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_kr/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565103/M.fit.json",
+          "sha256": "2dcfdf6e0caba2130304c8ed998a9e313e55cf3ce87e1dae91ebc59ba000cd60"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/go9_kr/1565103/M/gradients.npz",
+          "sha256": "3987f9b524047af730b8462d006c163b82afeff64981e44e6df73d719ca4887a"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565103/init.bin",
+          "sha256": "1d827f9c6208e431fdf2aefaead516c00ec5b847ae82b5f5078a2ad95166f1bd"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/go9_kr/1565103/M.bin",
+          "sha256": "269501c01fc52cb6fc8335ceb231a6aefdd2a836cb96074db254e03000ed4079"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/go9_kr.json",
+          "sha256": "611b0d93abfb59146c03bf58976609d8abc4caa7120c45ddbd475bb6cfac2495"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_caro/1565101/M.fit.json",
+      "lane": "gomoku15_caro",
+      "model_file": "models/gomoku15_caro/1565101/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "1df4fd03a551c76f",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565101/M.bin",
+        "sha256": "caeb8d305996f8a695380334af60d7de77dcfbe3161b88ccd4ddfc6174489fb1"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.1920928955078125e-07,
+        "raw_value_native": 0.9996366500854492,
+        "raw_value_python": 0.9996366500854492,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1923389,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_caro.jsonl",
+        "sha256": "affffdaeb42c93a8c8d58ce6baeedcb77c6d44530300658682e63495293203ae"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_caro",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_caro/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565101/M.fit.json",
+          "sha256": "184da7b53bdf18b5ae07c1d96889f51e8a3bfa77ff3742f89a199c7583db786f"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_caro/1565101/M/gradients.npz",
+          "sha256": "6cf33bfebdc7a967ac82acf2419d0d33c8c5a877c91e6b616531fa485ee2635f"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565101/init.bin",
+          "sha256": "74d5e717d242116de42853a11fdef6455cb9dcbb6a1c527a2f78fa44e83dd2dc"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565101/M.bin",
+          "sha256": "caeb8d305996f8a695380334af60d7de77dcfbe3161b88ccd4ddfc6174489fb1"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_caro.json",
+          "sha256": "875afd78de60a19c28c1dec2a64839efd0ae98f73563a62a416f1ac4edaecf3a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_caro/1565103/M.fit.json",
+      "lane": "gomoku15_caro",
+      "model_file": "models/gomoku15_caro/1565103/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "2c1722092ed54c13",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565103/M.bin",
+        "sha256": "41a3cc8574ca9a1e92703bccf4a9f857bca234e2290d60d024cc25b678f1ce9f"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.384185791015625e-07,
+        "raw_value_native": 0.9986544251441956,
+        "raw_value_python": 0.9986544251441956,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1923389,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_caro.jsonl",
+        "sha256": "affffdaeb42c93a8c8d58ce6baeedcb77c6d44530300658682e63495293203ae"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_caro",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_caro/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565103/M.fit.json",
+          "sha256": "c77648160083d6027520b058a96d1e423f46f3b6e75bed84c4cb56c515752da9"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_caro/1565103/M/gradients.npz",
+          "sha256": "c3bf4d85478f147ce39a24e67eb0665c46c149f24c2467cbc085ccff2d1552f5"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565103/init.bin",
+          "sha256": "2cb71fee5f7ef821e62ed3c4d7cb61171891ea6fa724637e4bb157e7cba9ac32"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_caro/1565103/M.bin",
+          "sha256": "41a3cc8574ca9a1e92703bccf4a9f857bca234e2290d60d024cc25b678f1ce9f"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_caro.json",
+          "sha256": "875afd78de60a19c28c1dec2a64839efd0ae98f73563a62a416f1ac4edaecf3a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_free/1565101/M.fit.json",
+      "lane": "gomoku15_free",
+      "model_file": "models/gomoku15_free/1565101/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "3d1b1ef403bd807a",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565101/M.bin",
+        "sha256": "49e1d3acbfa00cb6d3fb8b678eeaa9e6b0077f961b016cce118200076e91397a"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.887379141862766e-15,
+        "raw_value_native": 0.9992717504501343,
+        "raw_value_python": 0.999271810054779,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "original_inference_log": {
+        "bytes": 1923662,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_free.jsonl",
+        "sha256": "a17fdbeb0f0faf02187b245de4cf29e1a14e3143aa180320b5054c00363d4938"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_free",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_free/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565101/M.fit.json",
+          "sha256": "75c2982a3433a4ad5dc37dd9b894fede170b5f412a369eb8ceb34250d449b369"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_free/1565101/M/gradients.npz",
+          "sha256": "6ecff83e6b61841d7a1068523e555d318d11fb676648bfe18545e9fe5c1db121"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565101/init.bin",
+          "sha256": "74d5e717d242116de42853a11fdef6455cb9dcbb6a1c527a2f78fa44e83dd2dc"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565101/M.bin",
+          "sha256": "49e1d3acbfa00cb6d3fb8b678eeaa9e6b0077f961b016cce118200076e91397a"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_free.json",
+          "sha256": "f635b99ad5bbf83f8687eb06282b8973331b720de0bf9c2ecbb8536a745df548"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_free/1565103/M.fit.json",
+      "lane": "gomoku15_free",
+      "model_file": "models/gomoku15_free/1565103/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "eca78c61897dfb51",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565103/M.bin",
+        "sha256": "844e8075d7aa533568f0a6bbf668c827a70983ecf6f994467bb82f3f631bdc5b"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.0994415283203125e-06,
+        "raw_value_native": 0.6884887218475342,
+        "raw_value_python": 0.6884885430335999,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 1.7881393432617188e-07
+      },
+      "original_inference_log": {
+        "bytes": 1923662,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_free.jsonl",
+        "sha256": "a17fdbeb0f0faf02187b245de4cf29e1a14e3143aa180320b5054c00363d4938"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_free",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_free/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565103/M.fit.json",
+          "sha256": "e52aca39e67af259e4e8b05fb229f2291b6265e469864c18eff33cf19b43f1a0"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_free/1565103/M/gradients.npz",
+          "sha256": "6cc9fd2a87485fc3ae8ec7a605c8f1115bef190a6c1a66056d6abcdb1091176a"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565103/init.bin",
+          "sha256": "2cb71fee5f7ef821e62ed3c4d7cb61171891ea6fa724637e4bb157e7cba9ac32"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_free/1565103/M.bin",
+          "sha256": "844e8075d7aa533568f0a6bbf668c827a70983ecf6f994467bb82f3f631bdc5b"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_free.json",
+          "sha256": "f635b99ad5bbf83f8687eb06282b8973331b720de0bf9c2ecbb8536a745df548"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_omok/1565101/M.fit.json",
+      "lane": "gomoku15_omok",
+      "model_file": "models/gomoku15_omok/1565101/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "2db22dfe60481d45",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565101/M.bin",
+        "sha256": "d41b7bd747a36ddfc227734f976c356b9eb7213d11ded5ed8ace57340c6a848b"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.2351741790771484e-08,
+        "raw_value_native": -0.9983121156692505,
+        "raw_value_python": -0.9983121156692505,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1921253,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_omok.jsonl",
+        "sha256": "c1943c53847d83ce271dae18e9bb6d46dc2b9b2b15c3bce2291ae02b083dd912"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_omok",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_omok/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565101/M.fit.json",
+          "sha256": "8ee9d60c17770d90367aeb67620f838e066e957535dacf242e0306c308c9e6cc"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_omok/1565101/M/gradients.npz",
+          "sha256": "9262c7eaf516d33208421beb22099e329ecf721ed1a0a0d69a9e0a3ae17674db"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565101/init.bin",
+          "sha256": "74d5e717d242116de42853a11fdef6455cb9dcbb6a1c527a2f78fa44e83dd2dc"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565101/M.bin",
+          "sha256": "d41b7bd747a36ddfc227734f976c356b9eb7213d11ded5ed8ace57340c6a848b"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_omok.json",
+          "sha256": "25aeabe2a596d68cdd05455af6fde97ec9b5e74d883122310adb9ab4b1b5f379"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_omok/1565103/M.fit.json",
+      "lane": "gomoku15_omok",
+      "model_file": "models/gomoku15_omok/1565103/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "5ee8f3e709755990",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565103/M.bin",
+        "sha256": "67177f11050cb35eabe4ba29660bee8687ab55381a2423947671733a7ae42872"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.725290298461914e-08,
+        "raw_value_native": 0.1937265843153,
+        "raw_value_python": 0.1937265843153,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1921253,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_omok.jsonl",
+        "sha256": "c1943c53847d83ce271dae18e9bb6d46dc2b9b2b15c3bce2291ae02b083dd912"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_omok",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_omok/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565103/M.fit.json",
+          "sha256": "288058d5bdcfee2e8afc016fde2553c4ca70d5fea0824fb9ecac45fceb8ef715"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_omok/1565103/M/gradients.npz",
+          "sha256": "ff70ebefc225dafad8208160eb599739f87765d7dc04523c39842998caff300a"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565103/init.bin",
+          "sha256": "2cb71fee5f7ef821e62ed3c4d7cb61171891ea6fa724637e4bb157e7cba9ac32"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_omok/1565103/M.bin",
+          "sha256": "67177f11050cb35eabe4ba29660bee8687ab55381a2423947671733a7ae42872"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_omok.json",
+          "sha256": "25aeabe2a596d68cdd05455af6fde97ec9b5e74d883122310adb9ab4b1b5f379"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_renju/1565101/M.fit.json",
+      "lane": "gomoku15_renju",
+      "model_file": "models/gomoku15_renju/1565101/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "7bfcb80373b790e7",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565101/M.bin",
+        "sha256": "b4ba1ac89a9218d65277915cde1f9261c8d0345a0e932a629e4ffa34292d0df1"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.725290298461914e-08,
+        "raw_value_native": -0.2388421893119812,
+        "raw_value_python": -0.2388419508934021,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 2.384185791015625e-07
+      },
+      "original_inference_log": {
+        "bytes": 1920115,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_renju.jsonl",
+        "sha256": "e060d46fd747d9b5e47d4890a4ac64b49edfea7f71f88161b15e655e059ac35c"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_renju",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_renju/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565101/M.fit.json",
+          "sha256": "b8d06da9179600340cecbb4ef99dc53ca4b521345aca5fcfc467d6231d523a6e"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_renju/1565101/M/gradients.npz",
+          "sha256": "4b42ec6fb334b7ed52d1e5be7a2ea52429bd11f064a4a186035382f8fd720791"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565101/init.bin",
+          "sha256": "74d5e717d242116de42853a11fdef6455cb9dcbb6a1c527a2f78fa44e83dd2dc"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565101/M.bin",
+          "sha256": "b4ba1ac89a9218d65277915cde1f9261c8d0345a0e932a629e4ffa34292d0df1"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_renju.json",
+          "sha256": "4e2ec267ece5b1f7c9d293a6494d323eb852cdf7bd9e6e76ac90e9869d67bc64"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_renju/1565103/M.fit.json",
+      "lane": "gomoku15_renju",
+      "model_file": "models/gomoku15_renju/1565103/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "2d6ca6033179af8b",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565103/M.bin",
+        "sha256": "cf4a588d42143aee00d79e9dab3258fb5bd6fed36b46c1cab90405cd3b3b2d06"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.2351741790771484e-08,
+        "raw_value_native": -0.8507145643234253,
+        "raw_value_python": -0.8507145643234253,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1920115,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_renju.jsonl",
+        "sha256": "e060d46fd747d9b5e47d4890a4ac64b49edfea7f71f88161b15e655e059ac35c"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_renju",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_renju/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565103/M.fit.json",
+          "sha256": "ed43fceda92977755ec5e9bb86656e1bbc8407ea6d5f00f8dbb760e72fa3727b"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_renju/1565103/M/gradients.npz",
+          "sha256": "d9293779b6d947fd35176cd5b3cb601940fe8d4dd77f4d004aa895d553869220"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565103/init.bin",
+          "sha256": "2cb71fee5f7ef821e62ed3c4d7cb61171891ea6fa724637e4bb157e7cba9ac32"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_renju/1565103/M.bin",
+          "sha256": "cf4a588d42143aee00d79e9dab3258fb5bd6fed36b46c1cab90405cd3b3b2d06"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_renju.json",
+          "sha256": "4e2ec267ece5b1f7c9d293a6494d323eb852cdf7bd9e6e76ac90e9869d67bc64"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_std/1565101/M.fit.json",
+      "lane": "gomoku15_std",
+      "model_file": "models/gomoku15_std/1565101/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "7418d9e10e3c3dee",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565101/M.bin",
+        "sha256": "208e613d67a4ad976022169b1cd89dd917f54cd8f6d97cd8467ef1a4370dce59"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 4.6566128730773926e-09,
+        "raw_value_native": -0.1568065583705902,
+        "raw_value_python": -0.1568065881729126,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 2.9802322387695312e-08
+      },
+      "original_inference_log": {
+        "bytes": 1919517,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_std.jsonl",
+        "sha256": "93ef8d1a852a43794c02a044f7a60fe8c1d214924698dac903568d366783bca9"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_std",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_std/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565101/M.fit.json",
+          "sha256": "a85a9fcc5b5191e06bf04bfa46c7c86a200f7f8f62038d3aa3ad6520509e56c3"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_std/1565101/M/gradients.npz",
+          "sha256": "118f0c5100395ed2aa055ae107011d3fe57d3337917e4d1cb16d426a66e4830f"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565101/init.bin",
+          "sha256": "74d5e717d242116de42853a11fdef6455cb9dcbb6a1c527a2f78fa44e83dd2dc"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565101/M.bin",
+          "sha256": "208e613d67a4ad976022169b1cd89dd917f54cd8f6d97cd8467ef1a4370dce59"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_std.json",
+          "sha256": "fd22d5159aab7feed811361948191c901f238416d47ef691c58ed97b399611f4"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku15_std/1565103/M.fit.json",
+      "lane": "gomoku15_std",
+      "model_file": "models/gomoku15_std/1565103/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "c415356fb770925e",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565103/M.bin",
+        "sha256": "5ab2a72a896dddc3706c8c242bf4b2e71c0b0eea7a3788ffc272d589e76f00ec"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 5.960464477539063e-08,
+        "raw_value_native": -0.015530514530837536,
+        "raw_value_python": -0.015530469827353954,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 4.470348358154297e-08
+      },
+      "original_inference_log": {
+        "bytes": 1919517,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku15_std.jsonl",
+        "sha256": "93ef8d1a852a43794c02a044f7a60fe8c1d214924698dac903568d366783bca9"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku15_std",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_std/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565103/M.fit.json",
+          "sha256": "7b51144767b5b443c82b3a2680580edbcde255e301fc81c6be09f1b62e64f4dc"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku15_std/1565103/M/gradients.npz",
+          "sha256": "2665929749793a21efd4b566b2ddbe0324f967f76851f239e552535995aaa2e0"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565103/init.bin",
+          "sha256": "2cb71fee5f7ef821e62ed3c4d7cb61171891ea6fa724637e4bb157e7cba9ac32"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku15_std/1565103/M.bin",
+          "sha256": "5ab2a72a896dddc3706c8c242bf4b2e71c0b0eea7a3788ffc272d589e76f00ec"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku15_std.json",
+          "sha256": "fd22d5159aab7feed811361948191c901f238416d47ef691c58ed97b399611f4"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku7/1565101/M.fit.json",
+      "lane": "gomoku7",
+      "model_file": "models/gomoku7/1565101/M.bin",
+      "model_identity": {
+        "bytes": 39516,
+        "n_actions": 49,
+        "native_digest": "5d4c4f6704ff294d",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565101/M.bin",
+        "sha256": "003bf8ae75c49fc84bdc4254b11b02f833c27f56f2fff70003693e4cb7a80d3c"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 5.960464477539063e-08,
+        "raw_value_native": -0.17782454192638397,
+        "raw_value_python": -0.17782460153102875,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "original_inference_log": {
+        "bytes": 583051,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku7.jsonl",
+        "sha256": "cd726a6fd2407f2b553751afc05f8851398ee1f0b9615f17d2c1895a9a72a36f"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku7",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku7/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565101/M.fit.json",
+          "sha256": "119e8730f4e08adc20f2cbecab17f37f72a33372377b55ea81c689266aeaf048"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku7/1565101/M/gradients.npz",
+          "sha256": "587f07c3200193d879c1bc5db5186a9186a6f5bedbe0513dda0bca1cdfde7124"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565101/init.bin",
+          "sha256": "170c5a6396135067c09a304b112b5da3df2559d61de84726d7898203238c7486"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565101/M.bin",
+          "sha256": "003bf8ae75c49fc84bdc4254b11b02f833c27f56f2fff70003693e4cb7a80d3c"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku7.json",
+          "sha256": "f3d970636f051c7c0034db382db76b93ef924b45d4f4f740710031fd7677b84a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku7/1565103/M.fit.json",
+      "lane": "gomoku7",
+      "model_file": "models/gomoku7/1565103/M.bin",
+      "model_identity": {
+        "bytes": 39516,
+        "n_actions": 49,
+        "native_digest": "0553f7d1641b4e93",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565103/M.bin",
+        "sha256": "aab00216c61f60d50f3f59ba3fc9e1d1894a610b6923c36a3eb36c7416d11a60"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 2.9802322387695312e-08,
+        "raw_value_native": -0.15795162320137024,
+        "raw_value_python": -0.15795157849788666,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 4.470348358154297e-08
+      },
+      "original_inference_log": {
+        "bytes": 583051,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku7.jsonl",
+        "sha256": "cd726a6fd2407f2b553751afc05f8851398ee1f0b9615f17d2c1895a9a72a36f"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku7",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku7/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565103/M.fit.json",
+          "sha256": "0533cd42463ddb87d1bbe71aa15a5e23bfca6d02af5b3c49fcd182a719224aa5"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku7/1565103/M/gradients.npz",
+          "sha256": "3e726ef6b77dc74bca8597ce7d08a7d5adae25f875c74d6b49395ea63c38ce4d"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565103/init.bin",
+          "sha256": "80b0e3e09239711f8035189901ee690d64e2a68a267f887afc4c6444d62f971c"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku7/1565103/M.bin",
+          "sha256": "aab00216c61f60d50f3f59ba3fc9e1d1894a610b6923c36a3eb36c7416d11a60"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku7.json",
+          "sha256": "f3d970636f051c7c0034db382db76b93ef924b45d4f4f740710031fd7677b84a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku9/1565101/M.fit.json",
+      "lane": "gomoku9",
+      "model_file": "models/gomoku9/1565101/M.bin",
+      "model_identity": {
+        "bytes": 43740,
+        "n_actions": 81,
+        "native_digest": "e6b3487b57e4326d",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565101/M.bin",
+        "sha256": "4a434f6e5159e0e903805b2653dc7c902981b850f1ca4bc4800eea50c82ae585"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.725290298461914e-09,
+        "raw_value_native": -0.0923546776175499,
+        "raw_value_python": -0.0923546627163887,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 1.4901161193847656e-08
+      },
+      "original_inference_log": {
+        "bytes": 819205,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku9.jsonl",
+        "sha256": "5c5f048f78104076883fa3ac2b071c8956e01b21cb0707b4fd586da99a22b8db"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku9",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku9/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565101/M.fit.json",
+          "sha256": "448fd1eac5b7965c3f60219d991f0ef31420c273359a90b891b53c115ec47144"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku9/1565101/M/gradients.npz",
+          "sha256": "6ad3eb637983ebd2201ad998a1d7938f392742275149ee9a70fc5d9e8aee35ac"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565101/init.bin",
+          "sha256": "bff7193bb399094b875f11a366b5cf2f727a59d5a1a4d407d0eece73962caefc"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565101/M.bin",
+          "sha256": "4a434f6e5159e0e903805b2653dc7c902981b850f1ca4bc4800eea50c82ae585"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku9.json",
+          "sha256": "4b9e6828b02ec6e224ab8d9a15ada08a501045e9fa76b112c45adf0f2c8fb7df"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gomoku9/1565103/M.fit.json",
+      "lane": "gomoku9",
+      "model_file": "models/gomoku9/1565103/M.bin",
+      "model_identity": {
+        "bytes": 43740,
+        "n_actions": 81,
+        "native_digest": "dda7ed38f0a4b80b",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565103/M.bin",
+        "sha256": "d32567bf8a4a2a9da9280ab8a622befa44e2dbf0b0392ff095e00b88bb44e8a9"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.725290298461914e-09,
+        "raw_value_native": -0.12760110199451447,
+        "raw_value_python": -0.12760107219219208,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 2.9802322387695312e-08
+      },
+      "original_inference_log": {
+        "bytes": 819205,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gomoku9.jsonl",
+        "sha256": "5c5f048f78104076883fa3ac2b071c8956e01b21cb0707b4fd586da99a22b8db"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gomoku9",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku9/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565103/M.fit.json",
+          "sha256": "1686965ae2e5d0f059167cbfbed1a23db93a750cd8ec077caf6abebbfe69d8c7"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gomoku9/1565103/M/gradients.npz",
+          "sha256": "b30207197dccdb2ea112053c2858afd597fabb661224d3b4c25ffbe391cf6316"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565103/init.bin",
+          "sha256": "4261738d5edfe4f01d6bfc085d7c9035aff08153b1af3a816c1f192a6907fe4a"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gomoku9/1565103/M.bin",
+          "sha256": "d32567bf8a4a2a9da9280ab8a622befa44e2dbf0b0392ff095e00b88bb44e8a9"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gomoku9.json",
+          "sha256": "4b9e6828b02ec6e224ab8d9a15ada08a501045e9fa76b112c45adf0f2c8fb7df"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gravity_connect4/1565101/M.fit.json",
+      "lane": "gravity_connect4",
+      "model_file": "models/gravity_connect4/1565101/M.bin",
+      "model_identity": {
+        "bytes": 33972,
+        "n_actions": 7,
+        "native_digest": "0baf85e2af0ef75f",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565101/M.bin",
+        "sha256": "93206a35281313116d5782392aef3e47b2ffaa3da630a24b0fccccab97e1f8a7"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.4901161193847656e-08,
+        "raw_value_native": -0.007862694561481476,
+        "raw_value_python": -0.007862694561481476,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 297071,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gravity_connect4.jsonl",
+        "sha256": "077a3e6f6cd367b7f0077c30de9d38c6c77e3fbce267b0f50f402d191336baf7"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gravity_connect4",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gravity_connect4/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565101/M.fit.json",
+          "sha256": "669f1c533e6ccfd67de68d1dcf2337ccbdb3b211ea8bb3db96fbe1a648e3cbb6"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gravity_connect4/1565101/M/gradients.npz",
+          "sha256": "da8d39619cf6255fe5b7dedeb5b5e02aaab9251910f1dc8cec8e0b36e1bb6b91"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565101/init.bin",
+          "sha256": "42a6ddd66f9afb16bd7927cd491b89858ac60d63d3adc0f8ce7f36294dd01386"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565101/M.bin",
+          "sha256": "93206a35281313116d5782392aef3e47b2ffaa3da630a24b0fccccab97e1f8a7"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gravity_connect4.json",
+          "sha256": "832713f44fc7f04987b8efcbade96d9d49b9229cf027f898562fca31036dcd9a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/gravity_connect4/1565103/M.fit.json",
+      "lane": "gravity_connect4",
+      "model_file": "models/gravity_connect4/1565103/M.bin",
+      "model_identity": {
+        "bytes": 33972,
+        "n_actions": 7,
+        "native_digest": "bdbb210027686846",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565103/M.bin",
+        "sha256": "88ca67f0515b3ff7ee29567797c149bb98f70d8ccebc0c99b1fc06e03a669636"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 1.4901161193847656e-08,
+        "raw_value_native": 0.015545072965323925,
+        "raw_value_python": 0.015545072965323925,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 297071,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/gravity_connect4.jsonl",
+        "sha256": "077a3e6f6cd367b7f0077c30de9d38c6c77e3fbce267b0f50f402d191336baf7"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "gravity_connect4",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gravity_connect4/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565103/M.fit.json",
+          "sha256": "f616cd8ecade2145e0f254852722788407df0f760b797a5e0255da520c6f1aa5"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/gravity_connect4/1565103/M/gradients.npz",
+          "sha256": "2ce6f7ed46d2e082c40f2e4a1fe54b31fce479694edb429ee1b1b7d32caf00b4"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565103/init.bin",
+          "sha256": "edba37b0a72d704e9f04a99c954a0b67f0a8c12d4cc838d19bb3fa83cda60d31"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/gravity_connect4/1565103/M.bin",
+          "sha256": "88ca67f0515b3ff7ee29567797c149bb98f70d8ccebc0c99b1fc06e03a669636"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/gravity_connect4.json",
+          "sha256": "832713f44fc7f04987b8efcbade96d9d49b9229cf027f898562fca31036dcd9a"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/hex5/1565101/M.fit.json",
+      "lane": "hex5",
+      "model_file": "models/hex5/1565101/M.bin",
+      "model_identity": {
+        "bytes": 36348,
+        "n_actions": 25,
+        "native_digest": "c4f39b0ea0ab2169",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565101/M.bin",
+        "sha256": "f4eada1798b8a677894a5c4aa19ee8fb2e639cf17f26205966b4f185e7303497"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 7.450580596923828e-09,
+        "raw_value_native": -0.008301209658384323,
+        "raw_value_python": -0.008301208727061749,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 9.313225746154785e-10
+      },
+      "original_inference_log": {
+        "bytes": 377658,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/hex5.jsonl",
+        "sha256": "1623fb74d1f94c75fbbe346b312be58927a54732a6af927c9f0075a864c37ad5"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "hex5",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/hex5/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565101/M.fit.json",
+          "sha256": "f60ee4fe361a21766259f36c9aee42b99d3baac9bde7da6f199263f59faa1393"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/hex5/1565101/M/gradients.npz",
+          "sha256": "cf4322483c65ae03c36d05828e0b807b8817331d4ce381eb3896ec02050762f6"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565101/init.bin",
+          "sha256": "2815c529ad1b7a55801c1597943112f31401656d165276dc67478c5446749f9f"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565101/M.bin",
+          "sha256": "f4eada1798b8a677894a5c4aa19ee8fb2e639cf17f26205966b4f185e7303497"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/hex5.json",
+          "sha256": "498020df81148a171ec0bfb88fa6d8d497c31daf53ad67ada1da56428f8c661c"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/hex5/1565103/M.fit.json",
+      "lane": "hex5",
+      "model_file": "models/hex5/1565103/M.bin",
+      "model_identity": {
+        "bytes": 36348,
+        "n_actions": 25,
+        "native_digest": "32455b6b4290b552",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565103/M.bin",
+        "sha256": "f3ff3b9e5f1785c0571cee672979a37bf035c1078883a9ea164695c2641c16bb"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.725290298461914e-09,
+        "raw_value_native": -0.009823963977396488,
+        "raw_value_python": -0.009823963977396488,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 377658,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/hex5.jsonl",
+        "sha256": "1623fb74d1f94c75fbbe346b312be58927a54732a6af927c9f0075a864c37ad5"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "hex5",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/hex5/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565103/M.fit.json",
+          "sha256": "dc6f5bb609dfa8760645ca908ffb494d7c83f977ea981aeaad18808261186759"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/hex5/1565103/M/gradients.npz",
+          "sha256": "0a8ed04007d9afdfab433bc289e73a77c09b3db032b54bb806d9025d614aa4cf"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565103/init.bin",
+          "sha256": "dcce0ebd6583c38c3ffc4e2f2a299507f2988ae99407f4777c1e4fb3fda831d4"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/hex5/1565103/M.bin",
+          "sha256": "f3ff3b9e5f1785c0571cee672979a37bf035c1078883a9ea164695c2641c16bb"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/hex5.json",
+          "sha256": "498020df81148a171ec0bfb88fa6d8d497c31daf53ad67ada1da56428f8c661c"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/rapfi15/1565101/M.fit.json",
+      "lane": "rapfi15",
+      "model_file": "models/rapfi15/1565101/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "e472453a55d0cb1a",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565101/M.bin",
+        "sha256": "015477ccce376256dee68ff499a966537d0549a2c4f7e5c240d95de65eae5dfc"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 3.5762786865234375e-07,
+        "raw_value_native": 0.855188250541687,
+        "raw_value_python": 0.855188250541687,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 0.0
+      },
+      "original_inference_log": {
+        "bytes": 1922891,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/rapfi15.jsonl",
+        "sha256": "b18a4cd552a648aa3739042c2f3524c589e26acbba9975ea51cc1cd746e44a36"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "rapfi15",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/rapfi15/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565101/M.fit.json",
+          "sha256": "cfba2fe69c4a9d09543ecad73f21ee6ccb2ba69a9620252db3e48f14488c0bae"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/rapfi15/1565101/M/gradients.npz",
+          "sha256": "fff0edd815357d7eeeca75b4dcbd7e9fd8467bd378fef4e6c1633dfe932ce8aa"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565101/init.bin",
+          "sha256": "74d5e717d242116de42853a11fdef6455cb9dcbb6a1c527a2f78fa44e83dd2dc"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565101/M.bin",
+          "sha256": "015477ccce376256dee68ff499a966537d0549a2c4f7e5c240d95de65eae5dfc"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/rapfi15.json",
+          "sha256": "5b8f651347fa1fd68fd5a7bb3af386a5b5215eaa5af8a7906b9106e38629e2d0"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/rapfi15/1565103/M.fit.json",
+      "lane": "rapfi15",
+      "model_file": "models/rapfi15/1565103/M.bin",
+      "model_identity": {
+        "bytes": 62748,
+        "n_actions": 225,
+        "native_digest": "04215403ab2714ee",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565103/M.bin",
+        "sha256": "048252947e806abe0412e0ee21fadbc936621afbf9bd826908039fef6101b8b0"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 8.731149137020111e-11,
+        "raw_value_native": 0.8689025044441223,
+        "raw_value_python": 0.8689025640487671,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 5.960464477539063e-08
+      },
+      "original_inference_log": {
+        "bytes": 1922891,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/rapfi15.jsonl",
+        "sha256": "b18a4cd552a648aa3739042c2f3524c589e26acbba9975ea51cc1cd746e44a36"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "rapfi15",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/rapfi15/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565103/M.fit.json",
+          "sha256": "b510d6443810e93428fed890ca7ab49b71d071cfd6be11ded65dff8e845d7e50"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/rapfi15/1565103/M/gradients.npz",
+          "sha256": "571e9988f508ed50266b1f16d465862aa21578b5ef6f0d47b217f8c35e693c1e"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565103/init.bin",
+          "sha256": "2cb71fee5f7ef821e62ed3c4d7cb61171891ea6fa724637e4bb157e7cba9ac32"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/rapfi15/1565103/M.bin",
+          "sha256": "048252947e806abe0412e0ee21fadbc936621afbf9bd826908039fef6101b8b0"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/rapfi15.json",
+          "sha256": "5b8f651347fa1fd68fd5a7bb3af386a5b5215eaa5af8a7906b9106e38629e2d0"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/tictactoe/1565101/M.fit.json",
+      "lane": "tictactoe",
+      "model_file": "models/tictactoe/1565101/M.bin",
+      "model_identity": {
+        "bytes": 34236,
+        "n_actions": 9,
+        "native_digest": "41da555065eb9b71",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565101/M.bin",
+        "sha256": "835d2ed1b17557182e2d8ccaf7a3e40a11a4345c7f83ca22d90ea2194ff6f624"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 5.960464477539063e-08,
+        "raw_value_native": 0.47102412581443787,
+        "raw_value_python": 0.4710240960121155,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 2.9802322387695312e-08
+      },
+      "original_inference_log": {
+        "bytes": 287919,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/tictactoe.jsonl",
+        "sha256": "6cfe2db72cc6cdb13ee97fec2da7df390b797546703b44d43faec7868dc195c4"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "tictactoe",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565101
+      },
+      "seed": 1565101,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/tictactoe/1565101/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565101/M.fit.json",
+          "sha256": "b31ed5cb8e373a84b223fcc6587a60d5b0ebf7fe2271374218526a201727fa0d"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/tictactoe/1565101/M/gradients.npz",
+          "sha256": "bf6a83fe52b1fc3c6d2b66b22429fc0ed1a6adc37a87f1a3b6003b14ffa3b1dc"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565101/init.bin",
+          "sha256": "d91ed87dc7951d4e144487c7ed2e3facf5ec62d509af05f84f7a03e0c5ef088e"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565101/M.bin",
+          "sha256": "835d2ed1b17557182e2d8ccaf7a3e40a11a4345c7f83ca22d90ea2194ff6f624"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/tictactoe.json",
+          "sha256": "7ed5583349693a5d1a60357ee265a49af96fafde63b5f4d9706ca932ef62f84c"
+        }
+      },
+      "student_label": "M"
+    },
+    {
+      "deployment_arm": "cpu_fresh156",
+      "fit_file": "provenance/tictactoe/1565103/M.fit.json",
+      "lane": "tictactoe",
+      "model_file": "models/tictactoe/1565103/M.bin",
+      "model_identity": {
+        "bytes": 34236,
+        "n_actions": 9,
+        "native_digest": "7c7aef69556ea3dd",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565103/M.bin",
+        "sha256": "7fde8a766ceb99864af66a7699ca48308f2ddfcdfefd394b21a0ebc701dc827f"
+      },
+      "original_inference": {
+        "absolute_tolerance": 2e-05,
+        "policy_max_abs_error": 7.450580596923828e-09,
+        "raw_value_native": 0.46435317397117615,
+        "raw_value_python": 0.464353084564209,
+        "root_source": "physical_root_forward",
+        "value_abs_error": 8.940696716308594e-08
+      },
+      "original_inference_log": {
+        "bytes": 287919,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/logs/inference/tictactoe.jsonl",
+        "sha256": "6cfe2db72cc6cdb13ee97fec2da7df390b797546703b44d43faec7868dc195c4"
+      },
+      "original_reconciliation": {
+        "arm": "M",
+        "context_status": "reconciled",
+        "lane": "tictactoe",
+        "raw_array_status": "raw_arrays_reconciled",
+        "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+        "seed": 1565103
+      },
+      "seed": 1565103,
+      "source_identities": {
+        "acceptance": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/tictactoe/1565103/M/acceptance.json",
+          "sha256": "40e65a888ec3801975c56f603debf86cde269ae7af3893616a00dae2a33ce4de"
+        },
+        "fit": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565103/M.fit.json",
+          "sha256": "7a3e0143f349b944f278b71e76cfcf80f4dbb14d000e325ad97a4657ba818342"
+        },
+        "gradient_archive": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/gradients/tictactoe/1565103/M/gradients.npz",
+          "sha256": "15ddb0751410070692e74a846f7efc5f4ef1b9634c4549fed0f35b112bad3062"
+        },
+        "initial": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565103/init.bin",
+          "sha256": "f5b6405d979c96cafd6d2c6ea463a4afbcb888c0607ff395b8c5b9c3b5d08605"
+        },
+        "model": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/models/tictactoe/1565103/M.bin",
+          "sha256": "7fde8a766ceb99864af66a7699ca48308f2ddfcdfefd394b21a0ebc701dc827f"
+        },
+        "teacher": {
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/learning156/teachers/tictactoe.json",
+          "sha256": "7ed5583349693a5d1a60357ee265a49af96fafde63b5f4d9706ca932ef62f84c"
+        }
+      },
+      "student_label": "M"
+    }
+  ],
+  "execution": {
+    "arm": "cpu_fresh156",
+    "binding_scope": "model",
+    "gate": null,
+    "offline_teacher_arm": "cpu_memory156"
+  },
+  "exporter_sha256": "a94a4ac5abdbd41e3646d4be9b05d7c4c652d5fafc379a072e59cdd3fe31fe74",
+  "launcher": "launch.py",
+  "model_payload_bytes": 4881720,
+  "model_payload_limit_bytes": 5000000,
+  "new_fits": 0,
+  "new_games": 0,
+  "new_native_queries": 0,
+  "new_strength_evidence": false,
+  "pilot_evidence": {
+    "M_student_F_search_vs_F_student_F_search": {
+      "alias_null_controls": 0,
+      "all": {
+        "D": 1,
+        "L": 37,
+        "N": 92,
+        "W": 36,
+        "completion_interval": [
+          -0.20652173913043478,
+          0.18478260869565216
+        ],
+        "empty_coverage": false,
+        "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+        "unknown": 18
+      },
+      "eligible": {
+        "D": 1,
+        "L": 37,
+        "N": 92,
+        "W": 36,
+        "completion_interval": [
+          -0.20652173913043478,
+          0.18478260869565216
+        ],
+        "empty_coverage": false,
+        "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+        "unknown": 18
+      },
+      "eligible_raw_ids": [
+        "weight-MF-chess-1565101-1-o0",
+        "weight-MF-chess-1565101--1-o0",
+        "weight-MF-chess-1565103-1-o0",
+        "weight-MF-chess-1565103--1-o0",
+        "weight-MF-chess960-1565101-1-o0",
+        "weight-MF-chess960-1565101--1-o0",
+        "weight-MF-chess960-1565103-1-o0",
+        "weight-MF-chess960-1565103--1-o0",
+        "weight-MF-go13_cn-1565101-1-o0",
+        "weight-MF-go13_cn-1565101--1-o0",
+        "weight-MF-go13_cn-1565103-1-o0",
+        "weight-MF-go13_cn-1565103--1-o0",
+        "weight-MF-go13_jp-1565101-1-o0",
+        "weight-MF-go13_jp-1565101--1-o0",
+        "weight-MF-go13_jp-1565103-1-o0",
+        "weight-MF-go13_jp-1565103--1-o0",
+        "weight-MF-go13_kr-1565101-1-o0",
+        "weight-MF-go13_kr-1565101--1-o0",
+        "weight-MF-go13_kr-1565103-1-o0",
+        "weight-MF-go13_kr-1565103--1-o0",
+        "weight-MF-go19_cn-1565101-1-o0",
+        "weight-MF-go19_cn-1565101--1-o0",
+        "weight-MF-go19_cn-1565103-1-o0",
+        "weight-MF-go19_cn-1565103--1-o0",
+        "weight-MF-go19_jp-1565101-1-o0",
+        "weight-MF-go19_jp-1565101--1-o0",
+        "weight-MF-go19_jp-1565103-1-o0",
+        "weight-MF-go19_jp-1565103--1-o0",
+        "weight-MF-go19_kr-1565101-1-o0",
+        "weight-MF-go19_kr-1565101--1-o0",
+        "weight-MF-go19_kr-1565103-1-o0",
+        "weight-MF-go19_kr-1565103--1-o0",
+        "weight-MF-go5_cn-1565101-1-o0",
+        "weight-MF-go5_cn-1565101--1-o0",
+        "weight-MF-go5_cn-1565103-1-o0",
+        "weight-MF-go5_cn-1565103--1-o0",
+        "weight-MF-go9_cn-1565101-1-o0",
+        "weight-MF-go9_cn-1565101--1-o0",
+        "weight-MF-go9_cn-1565103-1-o0",
+        "weight-MF-go9_cn-1565103--1-o0",
+        "weight-MF-go9_jp-1565101-1-o0",
+        "weight-MF-go9_jp-1565101--1-o0",
+        "weight-MF-go9_jp-1565103-1-o0",
+        "weight-MF-go9_jp-1565103--1-o0",
+        "weight-MF-go9_kr-1565101-1-o0",
+        "weight-MF-go9_kr-1565101--1-o0",
+        "weight-MF-go9_kr-1565103-1-o0",
+        "weight-MF-go9_kr-1565103--1-o0",
+        "weight-MF-gomoku15_caro-1565101-1-o0",
+        "weight-MF-gomoku15_caro-1565101--1-o0",
+        "weight-MF-gomoku15_caro-1565103-1-o0",
+        "weight-MF-gomoku15_caro-1565103--1-o0",
+        "weight-MF-gomoku15_free-1565101-1-o0",
+        "weight-MF-gomoku15_free-1565101--1-o0",
+        "weight-MF-gomoku15_free-1565103-1-o0",
+        "weight-MF-gomoku15_free-1565103--1-o0",
+        "weight-MF-gomoku15_omok-1565101-1-o0",
+        "weight-MF-gomoku15_omok-1565101--1-o0",
+        "weight-MF-gomoku15_omok-1565103-1-o0",
+        "weight-MF-gomoku15_omok-1565103--1-o0",
+        "weight-MF-gomoku15_renju-1565101-1-o0",
+        "weight-MF-gomoku15_renju-1565101--1-o0",
+        "weight-MF-gomoku15_renju-1565103-1-o0",
+        "weight-MF-gomoku15_renju-1565103--1-o0",
+        "weight-MF-gomoku15_std-1565101-1-o0",
+        "weight-MF-gomoku15_std-1565101--1-o0",
+        "weight-MF-gomoku15_std-1565103-1-o0",
+        "weight-MF-gomoku15_std-1565103--1-o0",
+        "weight-MF-gomoku7-1565101-1-o0",
+        "weight-MF-gomoku7-1565101--1-o0",
+        "weight-MF-gomoku7-1565103-1-o0",
+        "weight-MF-gomoku7-1565103--1-o0",
+        "weight-MF-gomoku9-1565101-1-o0",
+        "weight-MF-gomoku9-1565101--1-o0",
+        "weight-MF-gomoku9-1565103-1-o0",
+        "weight-MF-gomoku9-1565103--1-o0",
+        "weight-MF-gravity_connect4-1565101-1-o0",
+        "weight-MF-gravity_connect4-1565101--1-o0",
+        "weight-MF-gravity_connect4-1565103-1-o0",
+        "weight-MF-gravity_connect4-1565103--1-o0",
+        "weight-MF-hex5-1565101-1-o0",
+        "weight-MF-hex5-1565101--1-o0",
+        "weight-MF-hex5-1565103-1-o0",
+        "weight-MF-hex5-1565103--1-o0",
+        "weight-MF-rapfi15-1565101-1-o0",
+        "weight-MF-rapfi15-1565101--1-o0",
+        "weight-MF-rapfi15-1565103-1-o0",
+        "weight-MF-rapfi15-1565103--1-o0",
+        "weight-MF-tictactoe-1565101-1-o0",
+        "weight-MF-tictactoe-1565101--1-o0",
+        "weight-MF-tictactoe-1565103-1-o0",
+        "weight-MF-tictactoe-1565103--1-o0"
+      ],
+      "families": {
+        "chess": {
+          "D": 0,
+          "L": 3,
+          "N": 8,
+          "W": 2,
+          "completion_interval": [
+            -0.5,
+            0.25
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 3
+        },
+        "connect4": {
+          "D": 0,
+          "L": 1,
+          "N": 4,
+          "W": 3,
+          "completion_interval": [
+            0.5,
+            0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go": {
+          "D": 1,
+          "L": 13,
+          "N": 40,
+          "W": 11,
+          "completion_interval": [
+            -0.425,
+            0.325
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 15
+        },
+        "gomoku": {
+          "D": 0,
+          "L": 17,
+          "N": 32,
+          "W": 15,
+          "completion_interval": [
+            -0.0625,
+            -0.0625
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "hex": {
+          "D": 0,
+          "L": 1,
+          "N": 4,
+          "W": 3,
+          "completion_interval": [
+            0.5,
+            0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "tictactoe": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        }
+      },
+      "family_macro_completion_intervals": {
+        "chess": [
+          -0.5,
+          0.25
+        ],
+        "connect4": [
+          0.5,
+          0.5
+        ],
+        "go": [
+          -0.425,
+          0.325
+        ],
+        "gomoku": [
+          -0.0625,
+          -0.0625
+        ],
+        "hex": [
+          0.5,
+          0.5
+        ],
+        "tictactoe": [
+          0.0,
+          0.0
+        ]
+      },
+      "interval_scope": "equal-family, within-family equal-lane completion bounds; aliases excluded from strength and empty coverage retained explicitly",
+      "lanes": {
+        "chess": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 2
+        },
+        "chess960": {
+          "D": 0,
+          "L": 1,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 1
+        },
+        "go13_cn": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go13_jp": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 1,
+          "completion_interval": [
+            -0.5,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 1
+        },
+        "go13_kr": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go19_cn": {
+          "D": 0,
+          "L": 0,
+          "N": 4,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 4
+        },
+        "go19_jp": {
+          "D": 0,
+          "L": 0,
+          "N": 4,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 4
+        },
+        "go19_kr": {
+          "D": 0,
+          "L": 0,
+          "N": 4,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 4
+        },
+        "go5_cn": {
+          "D": 0,
+          "L": 3,
+          "N": 4,
+          "W": 1,
+          "completion_interval": [
+            -0.5,
+            -0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go9_cn": {
+          "D": 0,
+          "L": 0,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 2
+        },
+        "go9_jp": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go9_kr": {
+          "D": 1,
+          "L": 2,
+          "N": 4,
+          "W": 1,
+          "completion_interval": [
+            -0.25,
+            -0.25
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_caro": {
+          "D": 0,
+          "L": 3,
+          "N": 4,
+          "W": 1,
+          "completion_interval": [
+            -0.5,
+            -0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_free": {
+          "D": 0,
+          "L": 0,
+          "N": 4,
+          "W": 4,
+          "completion_interval": [
+            1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_omok": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_renju": {
+          "D": 0,
+          "L": 3,
+          "N": 4,
+          "W": 1,
+          "completion_interval": [
+            -0.5,
+            -0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_std": {
+          "D": 0,
+          "L": 4,
+          "N": 4,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            -1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku7": {
+          "D": 0,
+          "L": 1,
+          "N": 4,
+          "W": 3,
+          "completion_interval": [
+            0.5,
+            0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku9": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gravity_connect4": {
+          "D": 0,
+          "L": 1,
+          "N": 4,
+          "W": 3,
+          "completion_interval": [
+            0.5,
+            0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "hex5": {
+          "D": 0,
+          "L": 1,
+          "N": 4,
+          "W": 3,
+          "completion_interval": [
+            0.5,
+            0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "rapfi15": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "tictactoe": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 2,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        }
+      },
+      "macro_completion_interval": [
+        0.002083333333333335,
+        0.2520833333333333
+      ],
+      "missing_eligible_families": [],
+      "missing_eligible_lanes": [],
+      "opening_counts": {
+        "0": 92
+      },
+      "overlap_games": 0,
+      "raw_ids": [
+        "weight-MF-chess-1565101-1-o0",
+        "weight-MF-chess-1565101--1-o0",
+        "weight-MF-chess-1565103-1-o0",
+        "weight-MF-chess-1565103--1-o0",
+        "weight-MF-chess960-1565101-1-o0",
+        "weight-MF-chess960-1565101--1-o0",
+        "weight-MF-chess960-1565103-1-o0",
+        "weight-MF-chess960-1565103--1-o0",
+        "weight-MF-go13_cn-1565101-1-o0",
+        "weight-MF-go13_cn-1565101--1-o0",
+        "weight-MF-go13_cn-1565103-1-o0",
+        "weight-MF-go13_cn-1565103--1-o0",
+        "weight-MF-go13_jp-1565101-1-o0",
+        "weight-MF-go13_jp-1565101--1-o0",
+        "weight-MF-go13_jp-1565103-1-o0",
+        "weight-MF-go13_jp-1565103--1-o0",
+        "weight-MF-go13_kr-1565101-1-o0",
+        "weight-MF-go13_kr-1565101--1-o0",
+        "weight-MF-go13_kr-1565103-1-o0",
+        "weight-MF-go13_kr-1565103--1-o0",
+        "weight-MF-go19_cn-1565101-1-o0",
+        "weight-MF-go19_cn-1565101--1-o0",
+        "weight-MF-go19_cn-1565103-1-o0",
+        "weight-MF-go19_cn-1565103--1-o0",
+        "weight-MF-go19_jp-1565101-1-o0",
+        "weight-MF-go19_jp-1565101--1-o0",
+        "weight-MF-go19_jp-1565103-1-o0",
+        "weight-MF-go19_jp-1565103--1-o0",
+        "weight-MF-go19_kr-1565101-1-o0",
+        "weight-MF-go19_kr-1565101--1-o0",
+        "weight-MF-go19_kr-1565103-1-o0",
+        "weight-MF-go19_kr-1565103--1-o0",
+        "weight-MF-go5_cn-1565101-1-o0",
+        "weight-MF-go5_cn-1565101--1-o0",
+        "weight-MF-go5_cn-1565103-1-o0",
+        "weight-MF-go5_cn-1565103--1-o0",
+        "weight-MF-go9_cn-1565101-1-o0",
+        "weight-MF-go9_cn-1565101--1-o0",
+        "weight-MF-go9_cn-1565103-1-o0",
+        "weight-MF-go9_cn-1565103--1-o0",
+        "weight-MF-go9_jp-1565101-1-o0",
+        "weight-MF-go9_jp-1565101--1-o0",
+        "weight-MF-go9_jp-1565103-1-o0",
+        "weight-MF-go9_jp-1565103--1-o0",
+        "weight-MF-go9_kr-1565101-1-o0",
+        "weight-MF-go9_kr-1565101--1-o0",
+        "weight-MF-go9_kr-1565103-1-o0",
+        "weight-MF-go9_kr-1565103--1-o0",
+        "weight-MF-gomoku15_caro-1565101-1-o0",
+        "weight-MF-gomoku15_caro-1565101--1-o0",
+        "weight-MF-gomoku15_caro-1565103-1-o0",
+        "weight-MF-gomoku15_caro-1565103--1-o0",
+        "weight-MF-gomoku15_free-1565101-1-o0",
+        "weight-MF-gomoku15_free-1565101--1-o0",
+        "weight-MF-gomoku15_free-1565103-1-o0",
+        "weight-MF-gomoku15_free-1565103--1-o0",
+        "weight-MF-gomoku15_omok-1565101-1-o0",
+        "weight-MF-gomoku15_omok-1565101--1-o0",
+        "weight-MF-gomoku15_omok-1565103-1-o0",
+        "weight-MF-gomoku15_omok-1565103--1-o0",
+        "weight-MF-gomoku15_renju-1565101-1-o0",
+        "weight-MF-gomoku15_renju-1565101--1-o0",
+        "weight-MF-gomoku15_renju-1565103-1-o0",
+        "weight-MF-gomoku15_renju-1565103--1-o0",
+        "weight-MF-gomoku15_std-1565101-1-o0",
+        "weight-MF-gomoku15_std-1565101--1-o0",
+        "weight-MF-gomoku15_std-1565103-1-o0",
+        "weight-MF-gomoku15_std-1565103--1-o0",
+        "weight-MF-gomoku7-1565101-1-o0",
+        "weight-MF-gomoku7-1565101--1-o0",
+        "weight-MF-gomoku7-1565103-1-o0",
+        "weight-MF-gomoku7-1565103--1-o0",
+        "weight-MF-gomoku9-1565101-1-o0",
+        "weight-MF-gomoku9-1565101--1-o0",
+        "weight-MF-gomoku9-1565103-1-o0",
+        "weight-MF-gomoku9-1565103--1-o0",
+        "weight-MF-gravity_connect4-1565101-1-o0",
+        "weight-MF-gravity_connect4-1565101--1-o0",
+        "weight-MF-gravity_connect4-1565103-1-o0",
+        "weight-MF-gravity_connect4-1565103--1-o0",
+        "weight-MF-hex5-1565101-1-o0",
+        "weight-MF-hex5-1565101--1-o0",
+        "weight-MF-hex5-1565103-1-o0",
+        "weight-MF-hex5-1565103--1-o0",
+        "weight-MF-rapfi15-1565101-1-o0",
+        "weight-MF-rapfi15-1565101--1-o0",
+        "weight-MF-rapfi15-1565103-1-o0",
+        "weight-MF-rapfi15-1565103--1-o0",
+        "weight-MF-tictactoe-1565101-1-o0",
+        "weight-MF-tictactoe-1565101--1-o0",
+        "weight-MF-tictactoe-1565103-1-o0",
+        "weight-MF-tictactoe-1565103--1-o0"
+      ],
+      "status_counts": {
+        "censored": 18,
+        "completed": 74
+      }
+    },
+    "external_campaign": {
+      "M_student_bundle_was_tested": false,
+      "all": {
+        "D": 0,
+        "L": 76,
+        "N": 76,
+        "W": 0,
+        "completion_interval": [
+          -1.0,
+          -1.0
+        ],
+        "empty_coverage": false,
+        "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+        "unknown": 0
+      },
+      "audit_identity": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/external156/AUDIT156.json",
+        "sha256": "5515d7a021df46e192b5cac657def300e92728d77b42f4157e031edea51455f6"
+      },
+      "plan_identity": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/external156/PLAN.json",
+        "sha256": "9552588fabe2773788065be486e850a148ae713bee24550f7484fb8672171f1c"
+      },
+      "scope": "all compatible inventoried routes; unequal external budget diagnostic, no allocation credit"
+    },
+    "online_M_vs_F": {
+      "alias_null_controls": 0,
+      "all": {
+        "D": 0,
+        "L": 21,
+        "N": 46,
+        "W": 14,
+        "completion_interval": [
+          -0.391304347826087,
+          0.08695652173913043
+        ],
+        "empty_coverage": false,
+        "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+        "unknown": 11
+      },
+      "eligible": {
+        "D": 0,
+        "L": 21,
+        "N": 46,
+        "W": 14,
+        "completion_interval": [
+          -0.391304347826087,
+          0.08695652173913043
+        ],
+        "empty_coverage": false,
+        "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+        "unknown": 11
+      },
+      "eligible_raw_ids": [
+        "search-MF-chess-0-1-o0",
+        "search-MF-chess-0--1-o0",
+        "search-MF-chess960-0-1-o0",
+        "search-MF-chess960-0--1-o0",
+        "search-MF-go13_cn-0-1-o0",
+        "search-MF-go13_cn-0--1-o0",
+        "search-MF-go13_jp-0-1-o0",
+        "search-MF-go13_jp-0--1-o0",
+        "search-MF-go13_kr-0-1-o0",
+        "search-MF-go13_kr-0--1-o0",
+        "search-MF-go19_cn-0-1-o0",
+        "search-MF-go19_cn-0--1-o0",
+        "search-MF-go19_jp-0-1-o0",
+        "search-MF-go19_jp-0--1-o0",
+        "search-MF-go19_kr-0-1-o0",
+        "search-MF-go19_kr-0--1-o0",
+        "search-MF-go5_cn-0-1-o0",
+        "search-MF-go5_cn-0--1-o0",
+        "search-MF-go9_cn-0-1-o0",
+        "search-MF-go9_cn-0--1-o0",
+        "search-MF-go9_jp-0-1-o0",
+        "search-MF-go9_jp-0--1-o0",
+        "search-MF-go9_kr-0-1-o0",
+        "search-MF-go9_kr-0--1-o0",
+        "search-MF-gomoku15_caro-0-1-o0",
+        "search-MF-gomoku15_caro-0--1-o0",
+        "search-MF-gomoku15_free-0-1-o0",
+        "search-MF-gomoku15_free-0--1-o0",
+        "search-MF-gomoku15_omok-0-1-o0",
+        "search-MF-gomoku15_omok-0--1-o0",
+        "search-MF-gomoku15_renju-0-1-o0",
+        "search-MF-gomoku15_renju-0--1-o0",
+        "search-MF-gomoku15_std-0-1-o0",
+        "search-MF-gomoku15_std-0--1-o0",
+        "search-MF-gomoku7-0-1-o0",
+        "search-MF-gomoku7-0--1-o0",
+        "search-MF-gomoku9-0-1-o0",
+        "search-MF-gomoku9-0--1-o0",
+        "search-MF-gravity_connect4-0-1-o0",
+        "search-MF-gravity_connect4-0--1-o0",
+        "search-MF-hex5-0-1-o0",
+        "search-MF-hex5-0--1-o0",
+        "search-MF-rapfi15-0-1-o0",
+        "search-MF-rapfi15-0--1-o0",
+        "search-MF-tictactoe-0-1-o0",
+        "search-MF-tictactoe-0--1-o0"
+      ],
+      "families": {
+        "chess": {
+          "D": 0,
+          "L": 2,
+          "N": 4,
+          "W": 1,
+          "completion_interval": [
+            -0.5,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 1
+        },
+        "connect4": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go": {
+          "D": 0,
+          "L": 5,
+          "N": 20,
+          "W": 5,
+          "completion_interval": [
+            -0.5,
+            0.5
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 10
+        },
+        "gomoku": {
+          "D": 0,
+          "L": 10,
+          "N": 16,
+          "W": 6,
+          "completion_interval": [
+            -0.25,
+            -0.25
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "hex": {
+          "D": 0,
+          "L": 2,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            -1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "tictactoe": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        }
+      },
+      "family_macro_completion_intervals": {
+        "chess": [
+          -0.5,
+          0.0
+        ],
+        "connect4": [
+          0.0,
+          0.0
+        ],
+        "go": [
+          -0.5,
+          0.5
+        ],
+        "gomoku": [
+          -0.25,
+          -0.25
+        ],
+        "hex": [
+          -1.0,
+          -1.0
+        ],
+        "tictactoe": [
+          0.0,
+          0.0
+        ]
+      },
+      "interval_scope": "equal-family, within-family equal-lane completion bounds; aliases excluded from strength and empty coverage retained explicitly",
+      "lanes": {
+        "chess": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "chess960": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 1
+        },
+        "go13_cn": {
+          "D": 0,
+          "L": 0,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 2
+        },
+        "go13_jp": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go13_kr": {
+          "D": 0,
+          "L": 0,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 2
+        },
+        "go19_cn": {
+          "D": 0,
+          "L": 0,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 2
+        },
+        "go19_jp": {
+          "D": 0,
+          "L": 0,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 2
+        },
+        "go19_kr": {
+          "D": 0,
+          "L": 0,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 2
+        },
+        "go5_cn": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go9_cn": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go9_jp": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "go9_kr": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_caro": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_free": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_omok": {
+          "D": 0,
+          "L": 2,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            -1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_renju": {
+          "D": 0,
+          "L": 0,
+          "N": 2,
+          "W": 2,
+          "completion_interval": [
+            1.0,
+            1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku15_std": {
+          "D": 0,
+          "L": 2,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            -1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku7": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gomoku9": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "gravity_connect4": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "hex5": {
+          "D": 0,
+          "L": 2,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            -1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "rapfi15": {
+          "D": 0,
+          "L": 2,
+          "N": 2,
+          "W": 0,
+          "completion_interval": [
+            -1.0,
+            -1.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        },
+        "tictactoe": {
+          "D": 0,
+          "L": 1,
+          "N": 2,
+          "W": 1,
+          "completion_interval": [
+            0.0,
+            0.0
+          ],
+          "empty_coverage": false,
+          "interval_kind": "deterministic unknown-outcome completion bounds; not a confidence interval",
+          "unknown": 0
+        }
+      },
+      "macro_completion_interval": [
+        -0.375,
+        -0.125
+      ],
+      "missing_eligible_families": [],
+      "missing_eligible_lanes": [],
+      "opening_counts": {
+        "0": 46
+      },
+      "overlap_games": 0,
+      "raw_ids": [
+        "search-MF-chess-0-1-o0",
+        "search-MF-chess-0--1-o0",
+        "search-MF-chess960-0-1-o0",
+        "search-MF-chess960-0--1-o0",
+        "search-MF-go13_cn-0-1-o0",
+        "search-MF-go13_cn-0--1-o0",
+        "search-MF-go13_jp-0-1-o0",
+        "search-MF-go13_jp-0--1-o0",
+        "search-MF-go13_kr-0-1-o0",
+        "search-MF-go13_kr-0--1-o0",
+        "search-MF-go19_cn-0-1-o0",
+        "search-MF-go19_cn-0--1-o0",
+        "search-MF-go19_jp-0-1-o0",
+        "search-MF-go19_jp-0--1-o0",
+        "search-MF-go19_kr-0-1-o0",
+        "search-MF-go19_kr-0--1-o0",
+        "search-MF-go5_cn-0-1-o0",
+        "search-MF-go5_cn-0--1-o0",
+        "search-MF-go9_cn-0-1-o0",
+        "search-MF-go9_cn-0--1-o0",
+        "search-MF-go9_jp-0-1-o0",
+        "search-MF-go9_jp-0--1-o0",
+        "search-MF-go9_kr-0-1-o0",
+        "search-MF-go9_kr-0--1-o0",
+        "search-MF-gomoku15_caro-0-1-o0",
+        "search-MF-gomoku15_caro-0--1-o0",
+        "search-MF-gomoku15_free-0-1-o0",
+        "search-MF-gomoku15_free-0--1-o0",
+        "search-MF-gomoku15_omok-0-1-o0",
+        "search-MF-gomoku15_omok-0--1-o0",
+        "search-MF-gomoku15_renju-0-1-o0",
+        "search-MF-gomoku15_renju-0--1-o0",
+        "search-MF-gomoku15_std-0-1-o0",
+        "search-MF-gomoku15_std-0--1-o0",
+        "search-MF-gomoku7-0-1-o0",
+        "search-MF-gomoku7-0--1-o0",
+        "search-MF-gomoku9-0-1-o0",
+        "search-MF-gomoku9-0--1-o0",
+        "search-MF-gravity_connect4-0-1-o0",
+        "search-MF-gravity_connect4-0--1-o0",
+        "search-MF-hex5-0-1-o0",
+        "search-MF-hex5-0--1-o0",
+        "search-MF-rapfi15-0-1-o0",
+        "search-MF-rapfi15-0--1-o0",
+        "search-MF-tictactoe-0-1-o0",
+        "search-MF-tictactoe-0--1-o0"
+      ],
+      "status_counts": {
+        "censored": 11,
+        "completed": 35
+      }
+    }
+  },
+  "plan": {
+    "bytes": 10398,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/PLAN156.json",
+    "sha256": "393508e97fdad17b7177eff31080fb037f39877963e47f537320d183476d98fc"
+  },
+  "results": {
+    "bytes": 5094819,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/RESULTS156.json",
+    "sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86"
+  },
+  "runtime": {
+    "binary": {
+      "bytes": 24940520,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/mcts_demo156",
+      "sha256": "2c7ab094852e6044e72aeb8c86767e37d8f162b63de5d96a3f7323bc93a7e50e"
+    },
+    "game_rule_source_snapshot": {
+      "src/games/chess.rs": {
+        "bytes": 101943,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/src/games/chess.rs",
+        "sha256": "93f5d392522944a2536589407ba0023ea30cca684f47dc96cf6e05c8fcb13eef"
+      },
+      "src/games/go.rs": {
+        "bytes": 89830,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/src/games/go.rs",
+        "sha256": "43fc6ad6a0823702ba9e6085b42a316a67c712b0bc90ca8f7f2cb4beb3ea66aa"
+      },
+      "src/games/gomoku.rs": {
+        "bytes": 45940,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/src/games/gomoku.rs",
+        "sha256": "ce0197e7eabbeca4101813718b2ddc76af5ff9b06ac44694e009021b7e1933c2"
+      },
+      "src/games/gomoku15.rs": {
+        "bytes": 83991,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/src/games/gomoku15.rs",
+        "sha256": "0f8cc3c3fae1819b807f0c0eae27cf77ff8f2d1d893f09f82b019682bcf2ef0d"
+      },
+      "src/games/mod.rs": {
+        "bytes": 253,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/src/games/mod.rs",
+        "sha256": "84445ec4677b11f0fca0719905fc4cab3634e9c63305ff08b8fe6396a1ca00db"
+      },
+      "src/games/tictactoe.rs": {
+        "bytes": 11026,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/src/games/tictactoe.rs",
+        "sha256": "45f552117481ef00e966d461c111e2de41de2d5f504390c376d675d8c1de35f8"
+      }
+    },
+    "python_command": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/venv/bin/python",
+    "rule_runtime_authority": "The exact native binary determines executed rules; source hashes describe the frozen checkout.",
+    "sources": {
+      "allocation_rules": {
+        "bytes": 4724,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/HARNESS_RULES156.json",
+        "sha256": "57062ac8b104fa9554405b865a116e1076809cdb0e941de88d8d0a1847f1316f"
+      },
+      "analyzer": {
+        "bytes": 42328,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/analyze156.py",
+        "sha256": "94487d4d27d1956f494fbea693ede82c16cd679cd91d0227a7ab7e4b3ad0f215"
+      },
+      "common": {
+        "bytes": 9511,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/common156.py",
+        "sha256": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e"
+      },
+      "execution_contract": {
+        "bytes": 7717,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/EXECUTION_CONTRACT156.json",
+        "sha256": "fe3586270a4f03d63884a5b0b19aba3fc3b9b79ae88f4e7b445549152fb651f4"
+      },
+      "fit_producer": {
+        "bytes": 43642,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/fit156.py",
+        "sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3"
+      },
+      "fit_reconciler": {
+        "bytes": 33289,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/reconcile_fit156.py",
+        "sha256": "3587256cd008750df3fdf3dd1b9f11c74d2d9806d5fa2d89fadbc9de1781bf63"
+      },
+      "model_helper": {
+        "bytes": 59681,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin152_adaptive_memory_20261204/learning152.py",
+        "sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47"
+      },
+      "provenance_validator": {
+        "bytes": 20352,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/credit_results156.py",
+        "sha256": "9c1cec99b9fe0a1d2567d39fab4c8682b61126f4e8d2dd24b1f8315b55519f21"
+      },
+      "research_driver": {
+        "bytes": 47085,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/research156.py",
+        "sha256": "ce66f7fb3363d73cd5ce82351fb490a9a64ae94fbfe669c2bbc05ac5fa6cfce0"
+      },
+      "scoring": {
+        "bytes": 6874,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/NUMERICS156.md",
+        "sha256": "b61b8c137613bea19e0e18d7ee26334fc04cc34f6fd9a40e890c6b6592e514a2"
+      }
+    }
+  },
+  "schema": "origin156_optional_M_student_deployment/v1",
+  "selection": {
+    "arm_choice": "optional post-pilot component rescue; no independent validation or default promotion",
+    "checkpoint": "fixed_final_update48",
+    "lanes": [
+      "chess",
+      "chess960",
+      "go13_cn",
+      "go13_jp",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "go5_cn",
+      "go9_cn",
+      "go9_jp",
+      "go9_kr",
+      "gomoku15_caro",
+      "gomoku15_free",
+      "gomoku15_omok",
+      "gomoku15_renju",
+      "gomoku15_std",
+      "gomoku7",
+      "gomoku9",
+      "gravity_connect4",
+      "hex5",
+      "rapfi15",
+      "tictactoe"
+    ],
+    "models": 46,
+    "seeds": [
+      1565101,
+      1565103
+    ],
+    "student_label": "M",
+    "winner_or_seed_selection": false
+  },
+  "status": "source_bound_optional_export"
+}

@@ -1,0 +1,28 @@
+{
+  "V1_STOP_sha256": "8819bdf256aecc4e5bdb0bd9f355732632b1862514e765960abfe641b5483824",
+  "V1_general_suite_rerun": false,
+  "V1_source_preserved_sha256": "bde0a3da50b113796af37c9d99f69dd7b5b9f17e57930dd8440dc70ae4969b0a",
+  "checks": [
+    "published exact-stat C05 source/destination full reads skipped and count sets honest",
+    "unindexed external full pre/post hashes while its source remains explicitly deferred",
+    "original H.mirror full-HOT and unknown-external gate unchanged",
+    "corrupt deferred HOT never claimed source-verified and original mirror refuses before C05 publication/STATE advance",
+    "post-barrier C05 stat drift and missing valid V1-stop/fresh-boundary proofs refuse"
+  ],
+  "errors": 0,
+  "failures": 0,
+  "limits": [
+    "only five new delta tests; original fixture construction reused without its 13-test suite",
+    "real temporary files and original mirror on temporary packages",
+    "syncfs/mount/census/Git boundaries mocked; production V2 success and speed not observed"
+  ],
+  "log_sha256": "60ed0651d88d3b77949cd9ca04a1b7cb2b03e76d5ede1737e3c70afb54b9addb",
+  "original_adapter_sha256": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac",
+  "production_files_modified": 0,
+  "production_remote_calls": 0,
+  "schema": "origin156_bulk_preseed_v2_independent_delta_check/v1",
+  "source_sha256": "fc218544d1ba0ea1064d52f294385da2d042ba2c444784461ad38cf1f1faaee4",
+  "status": "five_delta_checks_verified",
+  "test_source_sha256": "38821b379f8cb34f162e2792fd48558f84b4b1ec1c6dbb1b151372afd421076e",
+  "tests_run": 5
+}

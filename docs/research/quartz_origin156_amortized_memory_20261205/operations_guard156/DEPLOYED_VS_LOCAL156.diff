@@ -1,0 +1,10 @@
+--- actually_deployed_b87.py
++++ local_unexecuted_7ebb.py
+@@ -199,6 +199,7 @@
+         fsync_dir(self.path)
+         fsync_dir(BASE)
+         self.plan = dict(schema='origin156_exact_QMC_pause_plan/v1', session=args.session,
++                         helper_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                          boot_id=args.boot_id, parent_pid=args.parent, parent_startticks=args.startticks,
+                          script_basename=SCRIPT, created_unix_ns=time.time_ns(), created_boottime_ns=clock(),
+                          clock='CLOCK_BOOTTIME', lease_stale_seconds=600, absolute_limit_seconds=7200,

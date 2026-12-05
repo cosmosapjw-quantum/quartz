@@ -1,0 +1,99 @@
+{
+  "actual_runtime": {
+    "completion_observed_by_author": false,
+    "performance_claim": null,
+    "root_reports_dispatched_once": true,
+    "root_wrapper_pid": 1704797
+  },
+  "author_remote_scope": {
+    "calls": 1,
+    "external_NAS_reads": 0,
+    "reader_pid": 1684150,
+    "remote_mutations": 0,
+    "scope": "read-only two mainOPS JSON receipts only"
+  },
+  "author_tests": {
+    "CPU_not_measured": true,
+    "elapsed_s": 0.365,
+    "exit_code": 0,
+    "methods": 13
+  },
+  "exclude_from_D_and_Git": [
+    "*.log",
+    "unpacked raw log copies"
+  ],
+  "files": {
+    "AUTHOR_BULK_CHECKS156.json": {
+      "bytes": 1071,
+      "sha256": "c0bbe9f9a4d5f27b6348d7c2d63d0e7f4290e92ee912b9f8e7d3891db45e4bb3"
+    },
+    "BULK_HANDOFF156.md": {
+      "bytes": 6912,
+      "sha256": "d34e9e223eab0b7cb6ca703c49c1121ad311ec18cca556ed64e5883820231f4a"
+    },
+    "BULK_RAW_EVIDENCE156.tar.gz": {
+      "bytes": 1914,
+      "sha256": "5d8734c9de94ae789902f9c74963c86488ad84ae0490944d2b2011726fc5c7c0"
+    },
+    "BULK_RAW_EVIDENCE_INDEX156.json": {
+      "bytes": 1548,
+      "sha256": "36d8ba49506152d53174e53117426c65022e9d6dcf569f9dd8133707803147b7"
+    },
+    "INDEPENDENT_BULK_CHECKS156.json": {
+      "bytes": 1369,
+      "sha256": "09037f31827dcf7db74727647d9c5ef4d2cbef35ffb317b8fcd20565d1c66365"
+    },
+    "INDEPENDENT_BULK_REVIEW156.md": {
+      "bytes": 7133,
+      "sha256": "4c99b9878f74065d015b150cb9c7cc4d358ab791dcf455a6fcd37020ef904cfd"
+    },
+    "bulk_preseed_c06_156.py": {
+      "bytes": 18640,
+      "sha256": "bde0a3da50b113796af37c9d99f69dd7b5b9f17e57930dd8440dc70ae4969b0a"
+    },
+    "inputs/C06_MIRROR_INTERRUPT156.json": {
+      "bytes": 1584,
+      "sha256": "788a320e0e6cf3de5852612c3c2dcc1b3fe7b137fff272e66151c1797f52110e"
+    },
+    "inputs/C06_POST_INTERRUPT_PARTIALS156.json": {
+      "bytes": 1058,
+      "sha256": "5719d4f8e01865318139883d2d3800f677ccafd5aad4fcd66244d1651f735a74"
+    },
+    "test_bulk_preseed_c06_156.py": {
+      "bytes": 13807,
+      "sha256": "0f1f0b73dad2e771e3f3e2503d725a622b1b1acabd91b8a850c73fa30613e609"
+    }
+  },
+  "frozen_sources_modified": false,
+  "independent_review_sha256": "4c99b9878f74065d015b150cb9c7cc4d358ab791dcf455a6fcd37020ef904cfd",
+  "independent_tests": {
+    "errors": 0,
+    "failures": 0,
+    "methods": 13,
+    "same_unique_13_tests_not_26": true
+  },
+  "pinned_dependencies": {
+    "origin156_build/common156.py": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+    "origin156_build/storage_agent/cleanup_hot_backup156.py": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26",
+    "origin156_build/storage_agent/hot_backup156.py": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac"
+  },
+  "publish_files": [
+    "bulk_preseed_c06_156.py",
+    "test_bulk_preseed_c06_156.py",
+    "BULK_HANDOFF156.md",
+    "INDEPENDENT_BULK_REVIEW156.md",
+    "AUTHOR_BULK_CHECKS156.json",
+    "INDEPENDENT_BULK_CHECKS156.json",
+    "inputs/C06_MIRROR_INTERRUPT156.json",
+    "inputs/C06_POST_INTERRUPT_PARTIALS156.json",
+    "BULK_RAW_EVIDENCE156.tar.gz",
+    "BULK_RAW_EVIDENCE_INDEX156.json",
+    "BULK_VERIFICATION156.json"
+  ],
+  "published_STATE_or_ledger_modified_by_author": false,
+  "raw_evidence_archive_sha256": "5d8734c9de94ae789902f9c74963c86488ad84ae0490944d2b2011726fc5c7c0",
+  "runtime_source_verified_read_only_guarding_required": true,
+  "schema": "origin156_bulk_preseed_source_verification/v1",
+  "status": "implementation_verified_temporary_fixtures_and_bounded_independent_review",
+  "verification_note": "No extra test loop; focused author and independent original mirror integration plus concrete refusal/barrier checks. Actual production result remains separate."
+}

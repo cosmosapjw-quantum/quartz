@@ -1,0 +1,196 @@
+{
+  "checks": {
+    "completion_rows": 279,
+    "cost_ratio_summaries": 22,
+    "external_routes": 8,
+    "macro_summaries": 80,
+    "native_contrasts": 9
+  },
+  "elapsed_wall_ns": 9482162,
+  "family_lane_counts": {
+    "chess": 2,
+    "connect4": 1,
+    "go": 10,
+    "gomoku": 8,
+    "hex": 1,
+    "tictactoe": 1
+  },
+  "input": {
+    "bytes": 289306,
+    "full_results_source": {
+      "scope": "Exact copied scalar and summary values; bulky raw identity tables remain in complete RESULTS156. No new calculation or statistical inference.",
+      "script_sha256": "c533ab782711ac36ad43e774be1a9f8d6e650ecd68f5feecf82a1f80f6b50e6c",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/RESULTS156.json",
+      "source_bytes": 5094819,
+      "source_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86"
+    },
+    "path": "/workspace/scratch/65059a36fd14/origin156_build/RESULTS_BRIEF156.json",
+    "sha256": "44cb7cec3081e612457edc781ed114956af51ff369e81e2e87b5ee944be6845c"
+  },
+  "native": {
+    "search G/M": {
+      "aliases": 0,
+      "equal_family_exact": [
+        "-9/40",
+        "3/40"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-6/23",
+        "8/23"
+      ],
+      "unknown": 14
+    },
+    "search M/F": {
+      "aliases": 0,
+      "equal_family_exact": [
+        "-3/8",
+        "-1/8"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-9/23",
+        "2/23"
+      ],
+      "unknown": 11
+    },
+    "search T/B": {
+      "aliases": 0,
+      "equal_family_exact": [
+        "-7/24",
+        "13/120"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-9/23",
+        "3/23"
+      ],
+      "unknown": 12
+    },
+    "search T/G": {
+      "aliases": 0,
+      "equal_family_exact": [
+        "-19/240",
+        "49/240"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-6/23",
+        "7/23"
+      ],
+      "unknown": 13
+    },
+    "weight G/F": {
+      "aliases": 4,
+      "equal_family_exact": [
+        "-23/80",
+        "67/240"
+      ],
+      "missing_eligible_lanes": [
+        "tictactoe"
+      ],
+      "pooled_exact": [
+        "-7/23",
+        "1/23"
+      ],
+      "unknown": 16
+    },
+    "weight M/F": {
+      "aliases": 0,
+      "equal_family_exact": [
+        "1/480",
+        "121/480"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-19/92",
+        "17/92"
+      ],
+      "unknown": 18
+    },
+    "weight P/G": {
+      "aliases": 0,
+      "equal_family_exact": [
+        "-49/480",
+        "131/480"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-17/46",
+        "2/23"
+      ],
+      "unknown": 21
+    },
+    "weight Q/P": {
+      "aliases": 4,
+      "equal_family_exact": [
+        "-11/64",
+        "91/960"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-21/92",
+        "11/92"
+      ],
+      "unknown": 32
+    },
+    "weight T/G": {
+      "aliases": 0,
+      "equal_family_exact": [
+        "-7/60",
+        "1/5"
+      ],
+      "missing_eligible_lanes": [],
+      "pooled_exact": [
+        "-7/23",
+        "2/23"
+      ],
+      "unknown": 18
+    }
+  },
+  "native_alias_games_total": 8,
+  "native_total": 736,
+  "native_unknown_total": 155,
+  "python": "3.12.16",
+  "schema": "origin156_independent_scientific_summary_check/v1",
+  "scope": "recompute copied summary arithmetic and descriptive sensitivity; no raw episode replay, new fit, game, source mutation or publication verification",
+  "script_sha256": "240b29b381ea1888b75678fed37b08a894e3307aaa1632ced83a57a1949cc9fd",
+  "sensitivity": {
+    "Q_P": {
+      "base_improvement": 0.001382585366566976,
+      "base_without_renju_lane_posthoc": -0.0005980968475341797,
+      "families_with_lower_fit_cpu": 6,
+      "geometric_fit_ratio": 0.8937760321870813,
+      "go9_cn_contribution_to_original_macro": -0.0005465567111968995,
+      "hinge_improvement": -0.0009573331413169702,
+      "lanes_with_lower_mean_log_fit_cpu": 23,
+      "pooled_total_fit_cpu_ratio": 0.9536634905447618,
+      "pooled_total_fit_cpu_saved_ns": 2065657089,
+      "proxy_improvement": 0.0,
+      "relative_geometric_fit_cost_reduction": 0.10622396781291865,
+      "renju_contribution_to_original_macro": 0.001981752614180247
+    },
+    "T_B": {
+      "base_improvement": 0.010691534479459128,
+      "base_without_tictactoe_family_posthoc": -0.0007355320453643798,
+      "fixed_logical_search_cost_ratio": 1.0145306584164224
+    },
+    "T_G": {
+      "base_improvement": 0.010183249165614446,
+      "base_without_tictactoe_family_posthoc": -0.0013454744219779967,
+      "cpu_threshold_search_cost_ratio": 1.005246549731744,
+      "fixed_logical_search_cost_ratio": 1.0086327152895846,
+      "student_fit_cost_ratio": 1.0009341277468955,
+      "tictactoe_contribution_to_original_macro": 0.01130447785059611
+    },
+    "binding_fixed_logical": {
+      "additive_saving_ns_per_query": 525547.6381347657,
+      "additive_saving_ns_per_query_without_chess_family_posthoc": -206942.47642578126,
+      "ratio": 0.9385821040910467,
+      "ratio_without_chess_family_posthoc": 0.989092090549442,
+      "relative_cost_reduction": 0.0614178959089533
+    },
+    "scope": "posthoc descriptive concentration checks; exclusions do not replace the frozen primary estimand or create new heldout evidence"
+  },
+  "status": "completed"
+}

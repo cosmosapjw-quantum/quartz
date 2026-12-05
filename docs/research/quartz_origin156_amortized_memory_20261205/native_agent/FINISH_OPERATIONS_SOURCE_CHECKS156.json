@@ -1,0 +1,57 @@
+{
+  "child_source_pins": {
+    "archive_cleanup/cleanup_readiness_archive156.py": {
+      "expected_sha256": "6ec341bca1817deb65cfc06254c872f1428a65020e35b8f7d25654e74d13bdc1",
+      "local_sha256": "6ec341bca1817deb65cfc06254c872f1428a65020e35b8f7d25654e74d13bdc1"
+    },
+    "cleanup_hot_backup156.py": {
+      "expected_sha256": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26",
+      "local_sha256": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26"
+    },
+    "cleanup_interrupted_partial156.py": {
+      "expected_sha256": "6a0691c787fd1b357156938d650e4f17398acc8b0741bd3c02bbcb5897a37fbe",
+      "local_sha256": "6a0691c787fd1b357156938d650e4f17398acc8b0741bd3c02bbcb5897a37fbe"
+    },
+    "finalize_research156.py": {
+      "expected_sha256": "fc4acb296718cebcfc03c284937589ca75b1092aa4c9831e17d03b17734eb920",
+      "local_sha256": "fc4acb296718cebcfc03c284937589ca75b1092aa4c9831e17d03b17734eb920"
+    },
+    "publish_remaining156.py": {
+      "expected_sha256": "1386b67f22fa9f4431a6d28fbbe630f01a58011587e7816a62c2419142b06226",
+      "local_sha256": "1386b67f22fa9f4431a6d28fbbe630f01a58011587e7816a62c2419142b06226"
+    },
+    "restore156.py": {
+      "expected_sha256": "afa53baa06f8a8da70b6103ee5ddd64bd43d013240ec8ae3cd4226c515619ab0",
+      "local_sha256": "afa53baa06f8a8da70b6103ee5ddd64bd43d013240ec8ae3cd4226c515619ab0"
+    },
+    "resume_C06_mirror_v2_156.py": {
+      "expected_sha256": "9722cc86d91349d2cf1771768c64d2a772ec0a136116df65baaed438a9dad7c9",
+      "local_sha256": "9722cc86d91349d2cf1771768c64d2a772ec0a136116df65baaed438a9dad7c9"
+    }
+  },
+  "corrected_issue": "Wait until both actual V2 writer PIDs are absent before requiring/reading the directly-written dispatch; mere file existence was not completion.",
+  "final_source_sha256": "93423ca774fd536470105fb20d650e803f0b2552f20d7452fc7728a2944ac193",
+  "initial_source_sha256": "6386b653d14c08e56adeadce7244ad29b009760a6833995ac091188d98237f27",
+  "new_tests_run": 0,
+  "production_files_modified": 0,
+  "production_remote_calls": 0,
+  "readiness_scope": "Root-reported actual readiness; not remotely re-observed by this source reviewer",
+  "root_reported_readiness": {
+    "actual_deployment_46_probes_complete": true,
+    "final_C07_documents_and_artifacts_deployed": true,
+    "further_production_D_writers_after_launch": "stage/finalizer owned writes only"
+  },
+  "schema": "origin156_finish_operations_source_review/v1",
+  "source_checks": [
+    "V2 dispatch and audit filenames agree with actual producer",
+    "completed evidence copied exclusively with independent readback before mirror resume",
+    "original mirror-only resume and attempt02 preservation names match",
+    "C07-C10 original publisher and callback source pins match",
+    "full restore CLI accepts supplied stage/backup/scratch arguments and C10 mandates runtime probes",
+    "main OPS outputs are outside HOT/helper OPS/RUN/external quiescence targets",
+    "HOT cleanup precedes readiness/partial cleanup without deleting their required main OPS inputs",
+    "child nonzero exit stops before the next action; no automatic retry/admission repetition",
+    "ready phase explicitly leaves exact-final-HEAD CI and final operational receipt separate"
+  ],
+  "status": "corrected_source_review_no_remaining_concrete_blocker"
+}

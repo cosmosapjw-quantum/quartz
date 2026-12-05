@@ -1,0 +1,36 @@
+{
+  "schema": "origin156_owned_storage_interrupt/v1",
+  "unix_ns": 1796451595681932156,
+  "reason": "Observed per-file external synchronization bottleneck; replace unpublished staging only with reviewed bulk-copy/barrier/readback before resuming unchanged original mirror",
+  "head": "3efec7673ddd1237363584f4b7b2a3d3f72d61bd",
+  "external_published_stage": "C05",
+  "HOT_published_stage": "C06",
+  "controlled_processes": [
+    {
+      "pid": 1656861,
+      "owned_script": "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/wait_C06_then_publish156.py",
+      "script_sha256": "38107924901cc8a1a13e0f6cbc0b9492870dd186e884d345f288556e2283f8e6",
+      "signal": "SIGTERM",
+      "open_files": []
+    },
+    {
+      "pid": 1633904,
+      "owned_script": "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/run_C06_checkpoint_retry156.py",
+      "script_sha256": "3423c4cc9fa79db0aff6269a8f7683adaa9b72a6a05f8108f6f86105886b0f62",
+      "signal": "SIGINT",
+      "open_files": [
+        {
+          "fd": "3",
+          "target": "/home/cosmosapjw/quantum/research/quartz_origin156_backup_hot_20261205/objects/dbcdf32735aa9979beeee5a881dbcda8ca7c74635ea2ee2b01e69518df196811"
+        },
+        {
+          "fd": "4",
+          "target": "/mnt/extdrive/QuartzResearch/quartz_origin156_amortized_memory_backups/objects/dbcdf32735aa9979beeee5a881dbcda8ca7c74635ea2ee2b01e69518df196811.partial"
+        }
+      ]
+    }
+  ],
+  "data_or_partial_deleted": false,
+  "STATE_or_ledger_or_adapter_changed": false,
+  "interruption_is_not_success": true
+}

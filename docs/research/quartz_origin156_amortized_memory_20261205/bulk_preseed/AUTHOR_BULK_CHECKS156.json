@@ -1,0 +1,35 @@
+{
+  "actual_staging_executed_by_author": false,
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "origin156_build/storage_agent/bulk_preseed",
+    "-p",
+    "test_bulk_preseed_c06_156.py",
+    "-v"
+  ],
+  "errors": 0,
+  "exit_code": 0,
+  "extra_test_runs_after_focused_pass": 0,
+  "failures": 0,
+  "log_sha256": "80db089f9e759454e973059634f70c4b12bb03d7239a80c0d8e561fa9ed41509",
+  "process_CPU_s": null,
+  "remote_input_fetch": {
+    "calls": 1,
+    "external_NAS_reads": 0,
+    "reader_pid": 1684150,
+    "remote_mutations": 0,
+    "scope": "read-only two mainOPS JSON receipts only"
+  },
+  "runtime_boundaries": "Real temp file/copy/rename/fsync/readback; syncfs/mount/Git/census mocked",
+  "schema": "origin156_bulk_preseed_author_check/v1",
+  "source_sha256": "bde0a3da50b113796af37c9d99f69dd7b5b9f17e57930dd8440dc70ae4969b0a",
+  "status": "focused_temporary_checks_verified",
+  "test_source_sha256": "0f1f0b73dad2e771e3f3e2503d725a622b1b1acabd91b8a850c73fa30613e609",
+  "tests_run": 13,
+  "unittest_elapsed_s": 0.365
+}

@@ -1,0 +1,196 @@
+{
+  "attempt": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb",
+  "base": {
+    "bytes": 0,
+    "ctime_ns": 1796456783236518200,
+    "device": 2050,
+    "inode": 327854,
+    "mode": 511,
+    "mtime_ns": 1796456783236518200,
+    "nlink": 1,
+    "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205"
+  },
+  "completed": true,
+  "directory_fsync": [
+    {
+      "elapsed_wall_s": 1.2978015599946957,
+      "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/target",
+      "phase": "before_source_unlink",
+      "supported": true
+    },
+    {
+      "elapsed_wall_s": 1.2253850570123177,
+      "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/source",
+      "phase": "after_source_unlink",
+      "supported": true
+    },
+    {
+      "elapsed_wall_s": 9.785598376765847e-05,
+      "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/target",
+      "phase": "after_source_unlink",
+      "supported": true
+    },
+    {
+      "elapsed_wall_s": 8.072401396930218e-05,
+      "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb",
+      "phase": "new_fixture_ancestry",
+      "supported": true
+    },
+    {
+      "elapsed_wall_s": 7.295797695405781e-05,
+      "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205",
+      "phase": "new_fixture_ancestry",
+      "supported": true
+    },
+    {
+      "elapsed_wall_s": 6.079502054490149e-05,
+      "path": "/mnt/extdrive/QuartzResearch",
+      "phase": "new_fixture_ancestry",
+      "supported": true
+    }
+  ],
+  "elapsed_wall_s": 5.883382654021261,
+  "end_unix_ns": 1796456789119375372,
+  "fixture_preserved": true,
+  "hardlink_exclusive_identity_unlink_and_parent_fsync_verified": true,
+  "mutations_scope": "one newly created attempt, this source, and one mainOPS receipt",
+  "pid": 1846730,
+  "probe_exit_code": 0,
+  "production_files_opened": false,
+  "read_only_metadata": {
+    "source_directory": {
+      "bytes": 0,
+      "ctime_ns": 1796456783273233800,
+      "device": 2050,
+      "inode": 327856,
+      "mode": 511,
+      "mtime_ns": 1796456783273233800,
+      "nlink": 1,
+      "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/source"
+    },
+    "statvfs": {
+      "available_blocks": 365479470,
+      "block_size": 4096,
+      "blocks": 976721407,
+      "flags": 4096,
+      "fragment_size": 4096,
+      "name_max": 255
+    },
+    "target_directory": {
+      "bytes": 0,
+      "ctime_ns": 1796456783276691700,
+      "device": 2050,
+      "inode": 327858,
+      "mode": 511,
+      "mtime_ns": 1796456783276691700,
+      "nlink": 1,
+      "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/target"
+    },
+    "uid": 1000,
+    "uname": [
+      "Linux",
+      "cosmosapjw",
+      "7.0.0-44-generic",
+      "#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2",
+      "x86_64"
+    ]
+  },
+  "receipt_paths": [
+    "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/FS_PORTABILITY_PROBE156.json",
+    "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/FS_PORTABILITY_PROBE156.json"
+  ],
+  "schema": "origin156_owned_filesystem_portability_probe/v1",
+  "scientific_trial": false,
+  "source": {
+    "bytes": 11157,
+    "ctime_ns": 1796456783192271851,
+    "device": 66306,
+    "inode": 8582486,
+    "mode": 384,
+    "mtime_ns": 1796456783192271851,
+    "nlink": 1,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin156_operations_20261205/fs_portability_probe156.py",
+    "sha256": "0d6c3eae23799e20449bad794666f3fbf06dbbe2f044dadf0e8b3ec7ca577d24"
+  },
+  "start_unix_ns": 1796456783235995563,
+  "status": "capabilities_observed_in_fresh_owned_fixture",
+  "steps": [
+    {
+      "elapsed_wall_s": 0.0005125229945406318,
+      "errno": 22,
+      "errno_name": "EINVAL",
+      "error": "[Errno 22] Invalid argument",
+      "failed_call_preserved_source_and_absent_target": true,
+      "operation": "renameat2_RENAME_NOREPLACE",
+      "source_before": {
+        "bytes": 47,
+        "ctime_ns": 1796456783286198300,
+        "device": 2050,
+        "inode": 327859,
+        "mode": 511,
+        "mtime_ns": 1796456783286198300,
+        "nlink": 1,
+        "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/source/rename.bin"
+      },
+      "supported": false,
+      "target_absent_before": true
+    },
+    {
+      "elapsed_wall_s": 0.004329660005168989,
+      "operation": "exclusive_hardlink_creation",
+      "source_after": {
+        "bytes": 47,
+        "ctime_ns": 1796456785376606200,
+        "device": 2050,
+        "inode": 327860,
+        "mode": 511,
+        "mtime_ns": 1796456784331489700,
+        "nlink": 2,
+        "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/source/link.bin"
+      },
+      "source_before": {
+        "bytes": 47,
+        "ctime_ns": 1796456784331489700,
+        "device": 2050,
+        "inode": 327860,
+        "mode": 511,
+        "mtime_ns": 1796456784331489700,
+        "nlink": 1,
+        "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/source/link.bin"
+      },
+      "supported": true,
+      "target_after": {
+        "bytes": 47,
+        "ctime_ns": 1796456785376606200,
+        "device": 2050,
+        "inode": 327860,
+        "mode": 511,
+        "mtime_ns": 1796456784331489700,
+        "nlink": 2,
+        "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/target/link.bin"
+      }
+    },
+    {
+      "elapsed_wall_s": 0.0005178739957045764,
+      "errno": 17,
+      "errno_name": "EEXIST",
+      "no_overwrite_verified": true,
+      "operation": "hardlink_owned_target_collision"
+    },
+    {
+      "operation": "unlink_owned_source_only",
+      "remaining_sha256": "11235067fbf23d6b04728b64d62666a667c8795a1c32e30c93f9b05b0bb4e099",
+      "remaining_target": {
+        "bytes": 47,
+        "ctime_ns": 1796456787891733600,
+        "device": 2050,
+        "inode": 327860,
+        "mode": 511,
+        "mtime_ns": 1796456784331489700,
+        "nlink": 1,
+        "path": "/mnt/extdrive/QuartzResearch/quartz_origin156_fs_probe_20261205/attempt-1796456783243217855-e856de209276407683847ada970f38cb/target/link.bin"
+      },
+      "source_absent": true
+    }
+  ]
+}

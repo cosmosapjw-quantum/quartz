@@ -1,0 +1,47 @@
+{
+  "actual_update_brief_event_count": 9,
+  "actual_update_brief_source_report_sha256": "d283a0039109ff46378c147955af75e1c33ca6e7b33584fe3df2001da58f9877",
+  "checks": [
+    "stage admission initializes empirical_events for every candidate",
+    "C10 callback runs only after actual twentieth admission and before checkpoint",
+    "exact stage history and R01..C09 STAGES19 required",
+    "candidate-listed events and update contain exactly nine matching unique IDs",
+    "neither helper invokes empirical credit",
+    "frozen actual RESULTS SHA and exact mutation source SHA checked",
+    "final mutation uses immutable actual harness snapshot and require-current-complete",
+    "failure preserves admission and logs without automatic retry",
+    "closure status explicitly excludes later publication/restore/CI/cleanup"
+  ],
+  "evidence_scope": "local sources and already copied actual HARNESS_UPDATE brief only; no live remote state observed",
+  "findings": [
+    {
+      "detail": "The exporter SUMMARY is not copied directly; root maps nested manifest SHA and new_fits/new_games into finalizer fields and preserves original SUMMARY/manifest/46 receipt identities.",
+      "id": "deployment_aggregate_schema",
+      "status": "explicit_producer_mapping_confirmed_by_root_actual_generation_pending"
+    }
+  ],
+  "new_tests_run": 0,
+  "not_executed": [
+    "final C10 admission",
+    "mutation subprocess",
+    "publication/mirror",
+    "deployment aggregate production",
+    "remote reads or writes"
+  ],
+  "production_source_changes": 0,
+  "remaining_concrete_source_blockers": [],
+  "schema": "origin156_final_publication_bounded_source_review/v1",
+  "source_sha256": {
+    "HARNESS_UPDATE_BRIEF156.json": "7b26a45c4a04713918591043952badf6ee024d9832339503ee039a261a25663a",
+    "common156.py": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+    "credit_results156.py": "9c1cec99b9fe0a1d2567d39fab4c8682b61126f4e8d2dd24b1f8315b55519f21",
+    "finalize_research156.py": "fc4acb296718cebcfc03c284937589ca75b1092aa4c9831e17d03b17734eb920",
+    "harness156.py": "37555e1fca23131379864c24dd5dc82af8f5057ced529c283ca4de1057cf4cee",
+    "mutation_agent/mutation156.py": "e5724b0c8cba02204b215029e015807a4cff3aa3e70723929a476144b3c858e1",
+    "native_agent/export_deployment156.py": "a94a4ac5abdbd41e3646d4be9b05d7c4c652d5fafc379a072e59cdd3fe31fe74",
+    "publish_remaining156.py": "1386b67f22fa9f4431a6d28fbbe630f01a58011587e7816a62c2419142b06226",
+    "stage156.py": "c599dbad10cd67c6e0aa84ba394f94521e664c7391299fb598998deb9befaa4b",
+    "storage_agent/hot_backup156.py": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac"
+  },
+  "status": "source_review_complete_actual_execution_pending"
+}

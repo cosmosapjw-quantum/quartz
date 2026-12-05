@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FixedLocator, FormatStrFormatter
 import numpy as np
 
 
@@ -24,7 +25,7 @@ def main():
     colors = ['#235789', '#C55A11', '#32856D']
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False,
                          'savefig.facecolor': 'white', 'font.family': 'DejaVu Sans'})
-    fig, axes = plt.subplots(1, 3, figsize=(16, 6.6), gridspec_kw={'width_ratios': [1.05, 1, 1.35]})
+    fig, axes = plt.subplots(1, 3, figsize=(16, 8.3), gridspec_kw={'width_ratios': [1.05, 1, 1.35]})
     ax = axes[0]
     definitions = [
         (r['binding_cost']['fixed_logical']['model_gate/legacy155'], 'Bound / legacy static G'),
@@ -36,6 +37,8 @@ def main():
         ax.scatter(values, np.arange(6) + offset, color=color, s=35, label=label, zorder=3)
     ax.axvline(1, color='#555555', lw=1, ls='--')
     ax.set_xscale('log', base=2)
+    ax.xaxis.set_major_locator(FixedLocator([.7, .8, .9, 1., 1.05]))
+    ax.xaxis.set_major_formatter(FormatStrFormatter('%.2f'))
     ax.set_yticks(range(6), names)
     ax.invert_yaxis()
     ax.set_xlabel('Complete process + client CPU ratio\nLower is cheaper; fixed logical work')
@@ -52,12 +55,12 @@ def main():
     ax.invert_yaxis()
     ax.set_xlabel('Baseline minus candidate test CE + MSE\nPositive means lower heldout loss')
     ax.set_title('B  Actual small-network fits', loc='left', fontweight='bold')
-    ax.ticklabel_format(axis='x', style='sci', scilimits=(-2, 2), useOffset=False)
+    ax.ticklabel_format(axis='x', style='plain', useOffset=False)
     ax.grid(axis='x', alpha=.2)
     ax.legend(loc='upper center', bbox_to_anchor=(.5, -.17), fontsize=8, frameon=False, ncol=2)
     ax = axes[2]
     groups = [('search', x) for x in ('M/F', 'G/M', 'T/G', 'T/B')]
-    groups += [('weight', x) for x in ('P/G', 'Q/P', 'T/G')]
+    groups += [('weight', x) for x in ('M/F', 'P/G', 'Q/P', 'T/G')]
     labels = []
     bounds = []
     for y, (kind, comparison) in enumerate(groups):
@@ -79,17 +82,19 @@ def main():
     ax.set_title('C  Native game outcomes', loc='left', fontweight='bold')
     ax.grid(axis='x', alpha=.2)
     fig.suptitle('Quartz Origin156 — source-bound descriptive pilot', x=.04, ha='left', fontsize=17, fontweight='bold')
-    fig.text(.04, .045,
+    fig.text(.04, .04,
         '23 rule lanes / 6 families; 2 repeated cost windows; 368 fits × 48 updates; 736 native starts.\n'
         'Panel C shows deterministic completion bounds, not confidence intervals. Model-byte aliases earn no strength credit.\n'
         f"Fixed-logical parity violations: {len(r['fixed_logical_parity_violations'])}. No Elo, universal speedup, or noninferiority claim.",
         fontsize=9, color='#444444', va='bottom')
-    fig.subplots_adjust(left=.09, right=.98, top=.84, bottom=.28, wspace=.62)
+    fig.subplots_adjust(left=.09, right=.98, top=.84, bottom=.30, wspace=.62)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     outputs = []
     for extension in ('png', 'svg', 'pdf'):
         p = args.output_dir / ('QUARTZ156_RESULTS.' + extension)
         fig.savefig(p, dpi=190)
+        if extension == 'svg':
+            p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines()) + '\n')
         outputs.append({'name': p.name, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'bytes': p.stat().st_size})
     plt.close(fig)
     receipt = {'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

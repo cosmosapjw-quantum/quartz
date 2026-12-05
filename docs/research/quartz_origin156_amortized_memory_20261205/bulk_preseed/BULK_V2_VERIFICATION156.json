@@ -1,0 +1,110 @@
+{
+  "V1_evidence_archive_preserved_sha256": "5d8734c9de94ae789902f9c74963c86488ad84ae0490944d2b2011726fc5c7c0",
+  "V1_general_suite_rerun": false,
+  "V1_source_preserved_sha256": "bde0a3da50b113796af37c9d99f69dd7b5b9f17e57930dd8440dc70ae4969b0a",
+  "actual_V1_stop": {
+    "dispatch_sha256": "cfe78c58464f0d4109876a17d65188af48a6833b3c2f356f09cbac6db9a5e128",
+    "elapsed_wall_s": 1014.5648947639856,
+    "exit_code": -2,
+    "helper_write_bytes_before_signal": 0,
+    "phase": "plan",
+    "receipt_sha256": "8819bdf256aecc4e5bdb0bd9f355732632b1862514e765960abfe641b5483824",
+    "staging_or_scientific_success_claim": false
+  },
+  "actual_V2": {
+    "completion_observed_here": false,
+    "performance_claim": null,
+    "root_reports_dispatched_once": true,
+    "root_wrapper_pid": 1762929
+  },
+  "additional_test_loop": false,
+  "author_tests": {
+    "elapsed_s": 0.205,
+    "exit_code": 0,
+    "methods": 5
+  },
+  "exclude_from_D_and_Git": [
+    "*.log",
+    "BULK_V2_SOURCE_DIFF156.patch"
+  ],
+  "files": {
+    "AUTHOR_BULK_V2_CHECKS156.json": {
+      "bytes": 955,
+      "sha256": "33873612622332b268b8f698e1f0202e0694b315ba96a8ce1feb8ae0e626f387"
+    },
+    "BULK_V2_HANDOFF156.md": {
+      "bytes": 5505,
+      "sha256": "53fe381829dae2098b796299ee35ae7fb6f72502f960d2e4a4f6d73e4edf0764"
+    },
+    "BULK_V2_RAW_EVIDENCE156.tar.gz": {
+      "bytes": 5523,
+      "sha256": "921b7c00fe00c719edc0033dafb694338af2680834f40e3837af0c7ce6331447"
+    },
+    "BULK_V2_RAW_EVIDENCE_INDEX156.json": {
+      "bytes": 1879,
+      "sha256": "a9242dc355a13c191189cbb4bf7f466deb60ef572c7d8036f9d66d979fcfdf96"
+    },
+    "INDEPENDENT_BULK_V2_CHECKS156.json": {
+      "bytes": 1577,
+      "sha256": "32ec20a8a63af7e9939af2f2ba3db3c0d9abe4948d9560985913d022612f811a"
+    },
+    "INDEPENDENT_BULK_V2_REVIEW156.md": {
+      "bytes": 5481,
+      "sha256": "95da81f2e6c263a39dc6a494f3d554cfb22078f65afd85a19cbb16b8d74065c3"
+    },
+    "bulk_preseed_c06_v2_156.py": {
+      "bytes": 23032,
+      "sha256": "fc218544d1ba0ea1064d52f294385da2d042ba2c444784461ad38cf1f1faaee4"
+    },
+    "inputs/BULK_C06_PRESEED_DISPATCH156.json": {
+      "bytes": 658,
+      "sha256": "cfe78c58464f0d4109876a17d65188af48a6833b3c2f356f09cbac6db9a5e128"
+    },
+    "inputs/C06_BULK_V1_STOP156.json": {
+      "bytes": 3614,
+      "sha256": "8819bdf256aecc4e5bdb0bd9f355732632b1862514e765960abfe641b5483824"
+    },
+    "test_bulk_preseed_c06_v2_156.py": {
+      "bytes": 8578,
+      "sha256": "38821b379f8cb34f162e2792fd48558f84b4b1ec1c6dbb1b151372afd421076e"
+    }
+  },
+  "independent_tests": {
+    "errors": 0,
+    "failures": 0,
+    "methods": 5,
+    "same_unique_five_tests_not_ten": true
+  },
+  "pinned_dependencies_unchanged": {
+    "origin156_build/common156.py": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+    "origin156_build/storage_agent/cleanup_hot_backup156.py": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26",
+    "origin156_build/storage_agent/hot_backup156.py": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac"
+  },
+  "production_mutations_by_author": 0,
+  "publish_files": [
+    "bulk_preseed_c06_v2_156.py",
+    "test_bulk_preseed_c06_v2_156.py",
+    "BULK_V2_HANDOFF156.md",
+    "INDEPENDENT_BULK_V2_REVIEW156.md",
+    "AUTHOR_BULK_V2_CHECKS156.json",
+    "INDEPENDENT_BULK_V2_CHECKS156.json",
+    "inputs/C06_BULK_V1_STOP156.json",
+    "inputs/BULK_C06_PRESEED_DISPATCH156.json",
+    "BULK_V2_RAW_EVIDENCE156.tar.gz",
+    "BULK_V2_RAW_EVIDENCE_INDEX156.json",
+    "BULK_V2_VERIFICATION156.json"
+  ],
+  "raw_archive_sha256": "921b7c00fe00c719edc0033dafb694338af2680834f40e3837af0c7ce6331447",
+  "receipt_contract": {
+    "destination_fresh_hash": "new/unindexed after barrier, existing unindexed also before barrier",
+    "destination_reuse": "only exact unchanged published C05 STATE stats",
+    "final_publication_and_C10_restore_guards_unchanged": true,
+    "schema": "origin156_C06_bulk_preseed/v2",
+    "source_deferred": "all uncopied CAS; original H full_cas=True required",
+    "source_hash_count": "actual copied CAS only",
+    "success": "unpublished_staging_barrier_and_incremental_readback_verified"
+  },
+  "remote_calls_by_author_for_V2": 0,
+  "schema": "origin156_bulk_v2_delta_verification/v1",
+  "status": "five_delta_checks_and_bounded_independent_review_verified"
+}

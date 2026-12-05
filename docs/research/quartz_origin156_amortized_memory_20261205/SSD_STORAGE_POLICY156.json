@@ -1,0 +1,38 @@
+{
+  "backend": "/home/cosmosapjw/quantum/research/quartz_origin156_backup_hot_20261205",
+  "evidence_sha256": {
+    "FINISH_OPERATIONS_V3_156.json": "1c8129f6375697038078b077e880512edb352780a089d15e55d54e9e27d1ad78",
+    "consolidation156/IO_HEALTH156.json": "18639b767d0bc970216d64a3c77aef0fa901e7cbb10cad67861fb396b8cc87b9",
+    "consolidation156/IO_HEALTH156.txt": "d8468b361a1e16a65163c13d8a9330b77339e4196f1ec1b543beac089305604d",
+    "consolidation156/STOP_V3_FOR_SSD156.json": "6ded1888d7495bc677a3f2dbbe8c2babf2bb6aab211e6d77b21c37162befd86f",
+    "consolidation156/STOP_V3_VERIFIED156.json": "3b75746c111b71177812d982512d9cc532c07e6131fa8e3143610790298525e7"
+  },
+  "final_full_restore_required": true,
+  "final_restore_source_sha256": "afa53baa06f8a8da70b6103ee5ddd64bd43d013240ec8ae3cd4226c515619ab0",
+  "independent_physical_device": false,
+  "operational_authority": "New SSD publication and subsequent SSD full-restore closure; legacy external mirror/cleanup wording is superseded for storage only.",
+  "original_hot_state_sha256": "eeed6b94e2a2cb14dbfa416be62eec08b0c737173603b931a705e66630a36df2",
+  "original_hot_state_unchanged": true,
+  "prior_usb_stage_verified": "C05",
+  "private_evidence_index_sha256": "3d10297885b02cf39dcde50993457e1c7f8b1916cc24c98e565215ffe69a08cd",
+  "protocol": "origin156_explicit_same_device_ssd_checkpoint/v1",
+  "raw_forensics_publicly_embedded": false,
+  "reason_classification": "observed_USB_UAS_read_write_aborts_and_resets_with_intermittent_progress",
+  "same_device_failure_domain": true,
+  "schema": "origin156_ssd_storage_policy/v1",
+  "scientific_source_bytes_changed": false,
+  "source_pins": {
+    "RESULTS156.json": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+    "common156.py": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+    "finalize_research156.py": "fc4acb296718cebcfc03c284937589ca75b1092aa4c9831e17d03b17734eb920",
+    "hot_backup156.py": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac",
+    "mutation156.py": "e5724b0c8cba02204b215029e015807a4cff3aa3e70723929a476144b3c858e1",
+    "publish_remaining156.py": "1386b67f22fa9f4431a6d28fbbe630f01a58011587e7816a62c2419142b06226",
+    "restore156.py": "afa53baa06f8a8da70b6103ee5ddd64bd43d013240ec8ae3cd4226c515619ab0",
+    "ssd_checkpoint156.py": "a7c7181a8ec7e9bbaa0697a3d5a6ab484e625d24443b5b4df1c7548a8b25e603",
+    "stage156.py": "c599dbad10cd67c6e0aa84ba394f94521e664c7391299fb598998deb9befaa4b"
+  },
+  "stage_semantics": "Original C07-C10 definitions, admission, drift and common checkpoint; H checkpoint dispatch is explicitly replaced in this process only.",
+  "status": "explicit_storage_policy_change_after_preserved_usb_failure",
+  "usb_copy_complete": false
+}

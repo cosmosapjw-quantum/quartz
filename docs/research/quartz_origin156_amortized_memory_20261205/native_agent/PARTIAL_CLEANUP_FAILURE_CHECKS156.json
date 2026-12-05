@@ -1,0 +1,63 @@
+{
+  "exact_deletion_AST_sha256": "3e2b2230a8ebb573e09baa0480d03b06f8e7173ae2e8a5d53ff654f693806a73",
+  "fixture_sha256": "bb3c7714ab6996b4d3631639ca03a888123c3295038af7f9da41b9a5ba444ce7",
+  "fixtures_run": 2,
+  "production_files_modified": 0,
+  "production_remote_calls": 0,
+  "results": [
+    {
+      "both_BEFORE_copies_byte_identical": true,
+      "canonical_bytes_and_stat_preserved": true,
+      "case": "post_unlink_directory_fsync_failure",
+      "failure_receipt": {
+        "before": {
+          "bytes": 120,
+          "external_path": "/tmp/partial-cleanup-failure156-11njexi9/external/supplemental_partial_cleanup156/C10-fixture/BEFORE_DELETE.json",
+          "local_path": "/tmp/partial-cleanup-failure156-11njexi9/ops/interrupted_partial_cleanup156/C10-fixture/BEFORE_DELETE.json",
+          "sha256": "94c5e8ae64653cf7962ad47d680d0a4f50acb7b349d6547e54747b9f90ac2487"
+        },
+        "error": "OSError('injected post-unlink parent fsync failure')",
+        "failed_unix_ns": 1796453193276681261,
+        "no_rollback_or_other_deletion": true,
+        "removed_paths": [
+          "/tmp/partial-cleanup-failure156-11njexi9/external/bulk_preseed156_quarantine/C06-fixture/objects/fixture.partial"
+        ],
+        "schema": "origin156_interrupted_partial_cleanup/v1",
+        "status": "failed_after_delete",
+        "target_path": "/tmp/partial-cleanup-failure156-11njexi9/external/bulk_preseed156_quarantine/C06-fixture/objects/fixture.partial",
+        "target_path_exists": false
+      },
+      "local_AFTER_exists": false,
+      "status": "verified"
+    },
+    {
+      "both_BEFORE_copies_byte_identical": true,
+      "canonical_bytes_and_stat_preserved": true,
+      "case": "external_after_receipt_copy_failure",
+      "failure_receipt": {
+        "before": {
+          "bytes": 120,
+          "external_path": "/tmp/partial-cleanup-failure156-wgng4s2c/external/supplemental_partial_cleanup156/C10-fixture/BEFORE_DELETE.json",
+          "local_path": "/tmp/partial-cleanup-failure156-wgng4s2c/ops/interrupted_partial_cleanup156/C10-fixture/BEFORE_DELETE.json",
+          "sha256": "94c5e8ae64653cf7962ad47d680d0a4f50acb7b349d6547e54747b9f90ac2487"
+        },
+        "error": "OSError('injected external AFTER receipt copy failure')",
+        "failed_unix_ns": 1796453193278606526,
+        "no_rollback_or_other_deletion": true,
+        "removed_paths": [
+          "/tmp/partial-cleanup-failure156-wgng4s2c/external/bulk_preseed156_quarantine/C06-fixture/objects/fixture.partial"
+        ],
+        "schema": "origin156_interrupted_partial_cleanup/v1",
+        "status": "failed_after_delete",
+        "target_path": "/tmp/partial-cleanup-failure156-wgng4s2c/external/bulk_preseed156_quarantine/C06-fixture/objects/fixture.partial",
+        "target_path_exists": false
+      },
+      "local_AFTER_exists": true,
+      "status": "verified"
+    }
+  ],
+  "schema": "origin156_partial_cleanup_failure_checks/v1",
+  "scope": "Exact main() BEFORE-through-AFTER try/except AST, actual temporary file deletion and A/H receipts; full C10/digest/ownership preflight and mount independence not executed",
+  "source_sha256": "4431b5f116b2f8d61d72fc3dcf07fd88c6a682da5d01a49def87bc0012bacad7",
+  "status": "two_focused_failure_boundaries_verified"
+}
