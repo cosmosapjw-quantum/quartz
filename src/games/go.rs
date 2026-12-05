@@ -929,7 +929,11 @@ impl Go {
 
             // Ko check
             next.ko_point = u16::MAX;
-            if total_captured == 1 && placed_libs == 1 {
+            // A multi-stone snapback group must not create a ko ban.
+            if total_captured == 1
+                && placed_libs == 1
+                && next.neighbors(pos).all(|nb| next.board[nb] != color)
+            {
                 next.ko_point = single_cap;
             }
 
@@ -1042,7 +1046,11 @@ impl Go {
 
             let placed_libs = self.group_liberties_with_scratch(&self.board, pos, &mut scratch);
             self.ko_point = u16::MAX;
-            if total_captured == 1 && placed_libs == 1 {
+            // A multi-stone snapback group must not create a ko ban.
+            if total_captured == 1
+                && placed_libs == 1
+                && self.neighbors(pos).all(|nb| self.board[nb] != color)
+            {
                 self.ko_point = single_cap;
             }
 
