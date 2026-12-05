@@ -1,0 +1,78 @@
+{
+  "binary": {
+    "bytes": 563128,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/bin/head158",
+    "sha256": "226968854ce43fb587709b1c8759433b7770cbb9a4caf3fadd24f85d01ede014"
+  },
+  "build": {
+    "bytes": 1232,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head158/BUILD158.json",
+    "sha256": "3ce6738e11cf6599bb7d6a80139c4bca06e50a23f647fb6c5868a9d3edfc0ee3"
+  },
+  "contract": {
+    "bytes": 1488,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/HEAD_CONTRACT158.json",
+    "sha256": "b3e99227bd88b0996ab37e4818fddee8017e381da0c068038a48fc67f6a095b0"
+  },
+  "release": {
+    "bytes": 745,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/RELEASE158.json",
+    "sha256": "34c4f7f09b0fe2e0da2b0d7167b973217786e567509a51acbfe589e4362aed5d"
+  },
+  "runtime": {
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.13"
+  },
+  "schema": "origin158_native_head_plan/v1",
+  "source_contract": "all code and contract bytes frozen before campaign inputs/timing",
+  "sources": {
+    "HEAD_CONTRACT158.json": "b3e99227bd88b0996ab37e4818fddee8017e381da0c068038a48fc67f6a095b0",
+    "HEAD_CONTRACT158.md": "dd1798695ec0f1b0bf6876c3a791fbf05b95e4e941fd4a4c2ea5eb38aa3eb25f",
+    "head158.py": "9242dc0d360268f599b3acbc0bee564a50a9f8ead9ddf2036133e0cdde31e0f5",
+    "head_verify158.py": "a51a579b635a16a4c5797a6ab0289dbdeeaef99f313c198546bf550abda3e301",
+    "native_head158/Cargo.lock": "5152fcbe179b93be3ec4c30482170fe059a2ab3ae064fa5af8a1e390c629fe13",
+    "native_head158/Cargo.toml": "d7550be91bff70daf16d66f9c56f7a5024d64bb27ecba0b3c7b80284351ff98c",
+    "native_head158/src/main.rs": "baf40e3eee439c5c76ea604243d9e43be8f6f10fc21dfd043ef8fc3cccc36db7"
+  },
+  "study": {
+    "adaptive_variance_fraction": 0.25,
+    "aggregation": "paired three seeds per lane, equal lanes within family, equal six-family mean",
+    "arithmetic": "float64 fixed features and policy head; actual storedfloat32 targets castfloat64",
+    "arms": [
+      "uniform1",
+      "uniform4",
+      "fullbatch",
+      "fresh4",
+      "stale4",
+      "cv_fixed1",
+      "cv_adaptive1",
+      "cv_damped1"
+    ],
+    "clock_stop_rule": "pre-draw process CPU clock; finishing atomic operation and serialization overshoot retained",
+    "cpu_budget_rule": "max(0.02,median(three uniform4 fixed-update whole-child CPU observations for the same input))",
+    "cpu_update_cap": 4096,
+    "date": "2026-12-06",
+    "exploration_floor_share": 0.2,
+    "fixed_updates": 96,
+    "initial_seeds": [
+      1585101,
+      1585103,
+      1585107
+    ],
+    "lanes": 23,
+    "learning_rate_rule": "min(0.08,1/Lmean), or0.08 if Lmean=0",
+    "maximum_snapshot_age": 32,
+    "objective": "fixed_feature_masked_policy_cross_entropy_actual_target_mass",
+    "original_P2_promotion": false,
+    "other_origin158_science_during_timing": false,
+    "primary_baseline": "uniform4",
+    "primary_candidate": "cv_adaptive1",
+    "reference_targets": "named fresh128 frozen-teacher reference on calibration/test; J actual stored target on train",
+    "rng": "SplitMix64 indexed by initial seed, global update and slot; top53 bits; actual integer-CDF cell masses in correction",
+    "schema": "origin158_native_head_contract/v1",
+    "timing_windows": 3,
+    "uniform_integer_cells": 9007199254740992,
+    "validation_test_selection": false
+  }
+}
