@@ -10,6 +10,38 @@
     "novelty_scope": "mean-subtracted finite variance objective/scalar-kappa consumer; generic importance and Neyman inherited",
     "status": "derived_pending_native_consumer"
   },
+  "C02": {
+    "consumer": "shadow157 current-gradient Gram factor fed to Rust allocation157",
+    "equation": "K_ij=(e_i.e_j)(h_i.h_j)=Z_i.Z_j; J(g)=J(Z) in exact arithmetic",
+    "lineage": [
+      "N156-R04",
+      "N156-R07"
+    ],
+    "name": "Gram-isometric native gradient compression",
+    "novelty_scope": "concrete root-gradient input compression for the new exact variance objective; generic Gram algebra inherited",
+    "status": "derived_implementation_verified_on_controls"
+  },
+  "C03": {
+    "consumer": "harness157 finite current-gradient epsilon frontier reserve",
+    "equation": "epsilon*=argmin_grid J((1-epsilon)p*+epsilon u); J(selected)<=J(epsilon=.2)",
+    "lineage": [
+      "N156-R04"
+    ],
+    "name": "constrained exploration-floor search",
+    "novelty_scope": "finite constrained grid consumer for mean-subtracted objective; current production floor remains fixed",
+    "status": "derived_reserve"
+  },
+  "C04": {
+    "consumer": "harness157 resource-conditioned replay frontier",
+    "equation": "(C_i<=C_j and V_i<=V_j) => V_i+lambda C_i<=V_j+lambda C_j for lambda>=0",
+    "lineage": [
+      "N156-R04",
+      "N156-R07"
+    ],
+    "name": "variance-cost Pareto envelope",
+    "novelty_scope": "explicit separate-cost current-gradient frontier; generic Pareto theory inherited",
+    "status": "derived_reserve"
+  },
   "R01": {
     "consumer": "fit157 PC branch counters, whole-fit timings and exact trajectory comparison",
     "equation": "E[C_P-C_PC]=sum_b p_b(n_h(b)c_h+n_v(b)c_v-c_s(b))",

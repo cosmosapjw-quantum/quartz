@@ -135,7 +135,7 @@ def calibrate():
 
 def producer_identities():
     return {str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),D/'fit157.py',D/'common157.py',
-            Path(R0.__file__),Path(L.__file__),CONTRACT)}
+            Path(R0.__file__),Path(L.__file__),Path(relocation.__file__),CONTRACT)}
 
 def prepare():
     validate_panel(panel());c=read(CONTRACT)
@@ -153,6 +153,8 @@ def guard():
     assert p['producer_identities']==producer_identities(),'157 producer identity changed'
     assert p['contract_sha256']==sha(CONTRACT) and p['panel_sha256']==sha(OUT/'PANEL157.json')
     assert p['binary_sha256']==sha(BINARY) and p['calibration_sha256']==sha(BUDGET)
+    assert p['exclusion_sha256']==sha(EXCLUSION) and p['gate_sha256']==sha(DATA/'gate156/GATE156.json')
+    assert p['frozen_models']=={lane:sha(frozen_model(lane)) for lane in lanes()}
     return p
 
 def teacher_lane(lane):
@@ -189,6 +191,17 @@ def teacher_lane(lane):
 def fit_lane(lane):
     from fit157 import actual_fit,verify_archive
     guard();torch=L.torch_runtime();tp=OUT/'teachers'/f'{lane}.json';teachers=read(tp)
+    summary=OUT/'fits'/f'{lane}.json';calls=OUT/'fit_calls'/f'{lane}.jsonl'
+    def valid_fit(fit):
+        assert fit['plan_sha256']==sha(PLAN) and fit['teacher_sha256']==sha(tp)
+        assert fit['final_sha256']==sha(fit['model_path']) and fit['status']=='completed' and fit['updates']==48
+        for name in ('gradient_archive','acceptance_ledger'):
+            assert fit[name]['sha256']==sha(fit[name]['path'])
+        verify_archive(fit['gradient_archive']['path'])
+    if summary.exists():
+        old=read(summary);assert old['plan_sha256']==sha(PLAN) and len(old['fits'])==18
+        for fit in old['fits']:valid_fit(fit)
+        return {'lane':lane,'fits':18,'reused':True,'preserved_summary_sha256':sha(summary)}
     assert teachers['plan_sha256']==sha(PLAN)
     c0=time.process_time_ns();w0=time.perf_counter_ns();actions=teachers['teacher_model']['n_actions'];rows=teachers['queries']
     refs={q['root_id']:q for q in rows if q['arm']=='reference'};ordered=roots(lane,'train')
@@ -199,10 +212,11 @@ def fit_lane(lane):
     try:
         for sd in SEEDS:
             torch.manual_seed(sd);initial=L.Net(actions);init=L.write_model(model(lane,sd,'init'),initial,actions)
-            for label in LABELS:
+            order=list(LABELS);offset=(lanes().index(lane)+SEEDS.index(sd))%len(order);order=order[offset:]+order[:offset]
+            for label in order:
                 dest=model(lane,sd,label);rp=dest.with_suffix('.fit.json')
                 if rp.exists():
-                    fit=read(rp);assert fit['plan_sha256']==sha(PLAN) and fit['teacher_sha256']==sha(tp) and fit['final_sha256']==sha(dest)
+                    fit=read(rp);valid_fit(fit);assert fit['plan_sha256']==sha(PLAN) and fit['teacher_sha256']==sha(tp) and fit['final_sha256']==sha(dest)
                     assert fit['initial_sha256']==init['sha256'] and fit['updates']==48 and fit['status']=='completed'
                 else:
                     net=copy.deepcopy(initial)
@@ -214,16 +228,23 @@ def fit_lane(lane):
                     inference=L.check_inference(net,n.state,r)
                     fit={'schema':'origin157_fit/v1','status':'completed','lane':lane,'seed':sd,'arm':label,
                         'plan_sha256':sha(PLAN),'teacher_sha256':sha(tp),'initial_sha256':init['sha256'],'final_sha256':identity['sha256'],
-                        'model_path':str(dest),'inference':inference,'selection':'fixed_final48','teacher':'G' if label in ('P','PC','Q') else label,
+                        'model_path':str(dest),'inference':inference,'fit_order':order,'selection':'fixed_final48','teacher':'G' if label in ('P','PC','Q') else label,
                         'heldout_reference':{s:measure(net,*data) for s,data in held.items()},
                         'initial_heldout_reference':{s:measure(initial,*data) for s,data in held.items()},**training}
                     write(rp,fit)
                 receipts.append(fit)
-    finally:life=n.close()
+    finally:
+        life=n.close();calls.parent.mkdir(parents=True,exist_ok=True)
+        with calls.open('a') as stream:
+            stream.write(json.dumps({'client_cpu_ns':time.process_time_ns()-c0,'native_process':life,'wall_ns':time.perf_counter_ns()-w0,'plan_sha256':sha(PLAN),'finished_fit_receipts':len(receipts)})+'\n')
     assert life['exit_code']==0
+    invocation_costs=[json.loads(x) for x in calls.read_text().splitlines()]
+    assert all(x['plan_sha256']==sha(PLAN) for x in invocation_costs)
     aliases=[{'seed':sd,'comparison':a+'/'+b,'equal':sha(model(lane,sd,a))==sha(model(lane,sd,b))} for sd in SEEDS for a,b in (('M','F'),('G','F'),('PC','P'),('Q','PC'),('Q','P'))]
     result={'lane':lane,'plan_sha256':sha(PLAN),'fits':receipts,'aliases':aliases,'native_process':life,
-        'allin_cpu_ns':life['cpu_ns']+time.process_time_ns()-c0,'allin_wall_ns':time.perf_counter_ns()-w0}
+        'invocations':invocation_costs,'cost_scope':'sum of actual fit-lane invocations including partial attempts; primary fit timers separately retained',
+        'allin_cpu_ns':sum(x['client_cpu_ns']+x['native_process']['cpu_ns'] for x in invocation_costs),
+        'allin_wall_ns':sum(x['wall_ns'] for x in invocation_costs)}
     write(OUT/'fits'/f'{lane}.json',result);print('FIT157',lane,len(receipts),flush=True);return {'lane':lane,'fits':len(receipts)}
 
 def binding_specs(window):

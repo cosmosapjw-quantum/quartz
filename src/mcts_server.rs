@@ -3930,6 +3930,12 @@ where
             PreparedIteration::Pending(selection) => {
                 // Acquire global credit before submitting to broker
                 let Some(permit) = credit.try_acquire() else {
+                    // Preparation already reserved each selected edge. No pending
+                    // job owns this path on denial, so release only its reservation.
+                    for step in &selection.path {
+                        step.parent.read_edges()[step.edge_idx]
+                            .remove_vl(step.applied_vl.0, step.applied_vl.1);
+                    }
                     break; // global budget exhausted — drain first
                 };
                 let ticket = if job.model_tag == 1 {
