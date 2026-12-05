@@ -1,0 +1,405 @@
+{
+  "checks": [
+    {
+      "file": "R01_CHECK.json",
+      "sha256": "4d95b5bb5dd0bdaab80db8fe2c39418bddbf608f19fa90192281622558a9e8e4",
+      "stage": "R01",
+      "summary": {
+        "arithmetic": "exact fractions.Fraction",
+        "integer_cases": 30,
+        "rows": [
+          {
+            "certified_epoch": false,
+            "tau": 1
+          },
+          {
+            "certified_epoch": false,
+            "tau": 2
+          },
+          {
+            "certified_epoch": false,
+            "tau": 3
+          },
+          {
+            "certified_epoch": false,
+            "tau": 4
+          },
+          {
+            "certified_epoch": false,
+            "tau": 5
+          },
+          {
+            "certified_epoch": true,
+            "tau": 6
+          },
+          {
+            "certified_epoch": true,
+            "tau": 7
+          },
+          {
+            "certified_epoch": true,
+            "tau": 8
+          },
+          {
+            "certified_epoch": true,
+            "tau": 9
+          },
+          {
+            "certified_epoch": true,
+            "tau": 10
+          },
+          {
+            "certified_epoch": true,
+            "tau": 11
+          },
+          {
+            "certified_epoch": true,
+            "tau": 12
+          },
+          {
+            "certified_epoch": true,
+            "tau": 13
+          },
+          {
+            "certified_epoch": true,
+            "tau": 14
+          },
+          {
+            "certified_epoch": true,
+            "tau": 15
+          },
+          {
+            "certified_epoch": false,
+            "tau": 16
+          },
+          {
+            "certified_epoch": false,
+            "tau": 17
+          },
+          {
+            "certified_epoch": false,
+            "tau": 18
+          },
+          {
+            "certified_epoch": false,
+            "tau": 19
+          },
+          {
+            "certified_epoch": false,
+            "tau": 20
+          },
+          {
+            "certified_epoch": false,
+            "tau": 21
+          },
+          {
+            "certified_epoch": false,
+            "tau": 22
+          },
+          {
+            "certified_epoch": false,
+            "tau": 23
+          },
+          {
+            "certified_epoch": false,
+            "tau": 24
+          },
+          {
+            "certified_epoch": false,
+            "tau": 25
+          },
+          {
+            "certified_epoch": false,
+            "tau": 26
+          },
+          {
+            "certified_epoch": false,
+            "tau": 27
+          },
+          {
+            "certified_epoch": false,
+            "tau": 28
+          },
+          {
+            "certified_epoch": false,
+            "tau": 29
+          },
+          {
+            "certified_epoch": false,
+            "tau": 30
+          }
+        ],
+        "schema": "origin158_theory_R01_check/v1",
+        "scope": "equivalence of the stated envelope rule and integer window, not actual-variance necessity",
+        "scope_counterexample": "actual V=0 with a loose upper envelope can remain feasible at tau=30",
+        "source_sha256": "f80298049d89e67dc9a1830d846b0783833bad0f03000ec73fe7e12e9e56db6a",
+        "status": "passed",
+        "window": [
+          6,
+          15
+        ]
+      }
+    },
+    {
+      "file": "R02_CHECK.json",
+      "sha256": "024836d96df81512c40c7fe0fe6098c4a714a9e268e62b68d22e62b64c9cc62e",
+      "stage": "R02",
+      "summary": {
+        "arithmetic": "numpy binary64 with explicit finite tolerances",
+        "cases": 506,
+        "max_gauge_residual": 5.132549305396203e-15,
+        "max_quotient_bound_excess": 0.0,
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "random_seed": 1580203,
+        "scope": "finite discriminating checks; analytic proofs are in the stage documents",
+        "source_sha256": "64bbf26b9f33973676daabe87fd3f857b1fe7118baac422b2f7ac6aaf2a87ddd",
+        "status": "passed"
+      }
+    },
+    {
+      "file": "R03_CHECK.json",
+      "sha256": "042b48730f95d1ac8361565a54aa3fc369bcfc35a19c3699d2937c2bc3f1b6d3",
+      "stage": "R03",
+      "summary": {
+        "arithmetic": "numpy binary64 with explicit finite tolerances",
+        "m2_all_indices_enumerated": true,
+        "max_mean_residual": 2.0350724194510405e-15,
+        "max_variance_formula_residual": 1.4210854715202004e-14,
+        "minibatch_sizes": [
+          1,
+          2
+        ],
+        "numpy": "2.3.5",
+        "populations": 120,
+        "python": "3.12.16",
+        "random_seed": 1580203,
+        "scope": "finite discriminating checks; analytic proofs are in the stage documents",
+        "source_sha256": "64bbf26b9f33973676daabe87fd3f857b1fe7118baac422b2f7ac6aaf2a87ddd",
+        "status": "passed"
+      }
+    },
+    {
+      "file": "R04_CHECK.json",
+      "sha256": "a0894aa9f4d0a4dd1ff4ec38e9fafe07000bf472368aaa5289486a899211f300",
+      "stage": "R04",
+      "summary": {
+        "arithmetic": "numpy binary64 with explicit finite tolerances",
+        "exact_examples_checked": true,
+        "max_objective_excess": 0.0,
+        "numpy": "2.3.5",
+        "problems": 100,
+        "python": "3.12.16",
+        "random_feasible_competitors": 100000,
+        "random_seed": 1580203,
+        "scope": "finite discriminating checks; analytic proofs are in the stage documents",
+        "source_sha256": "64bbf26b9f33973676daabe87fd3f857b1fe7118baac422b2f7ac6aaf2a87ddd",
+        "status": "passed"
+      }
+    },
+    {
+      "file": "R05_CHECK.json",
+      "sha256": "99193add7b5dc818882a862aa14c5e0923e7e1601db79db8bdf4ad347ad9b904",
+      "stage": "R05",
+      "summary": {
+        "finite_populations": 200,
+        "max_bound_excess": 1.8491030757612148e-32,
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "random_seed": 1580510,
+        "schema": "origin158_finite_theory_check/v1",
+        "scope": "finite synthetic theorem controls, no new game or campaign training evidence",
+        "source_sha256": "f0e1de6afee0a92dc7289efebf253147eb0fc04fa660ef3598086ec1472343eb",
+        "status": "passed",
+        "zero_snapshot_and_zero_innovation_cases": true
+      }
+    },
+    {
+      "file": "R06_CHECK.json",
+      "sha256": "8f5bb95a72874ebc449c66cb1b526327a8104ed737970e146b40a01e10924581",
+      "stage": "R06",
+      "summary": {
+        "actual_nonunit_target_mass_included": true,
+        "affine_checks": 300,
+        "max_full_network_affine_gradient_residual": 7.454101174853379e-16,
+        "max_seedwise_discrepancy_increase": 0.0,
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "random_seed": 1580510,
+        "schema": "origin158_finite_theory_check/v1",
+        "scope": "finite synthetic theorem controls, no new game or campaign training evidence",
+        "source_sha256": "f0e1de6afee0a92dc7289efebf253147eb0fc04fa660ef3598086ec1472343eb",
+        "status": "passed",
+        "synthetic_three_seed_networks": 100,
+        "zero_and_opposed_directions_checked": true
+      }
+    },
+    {
+      "file": "R07_CHECK.json",
+      "sha256": "2676df0163db484551f6a005a054ad13cc36058f6bc35be17b38746bf22cb63b",
+      "stage": "R07",
+      "summary": {
+        "clock_before_draw": {
+          "actual_max_synthetic_cost": 4,
+          "arithmetic": "Fraction exact",
+          "expected_updates": "9/4",
+          "left": "38241/125000",
+          "paths": 16,
+          "right": "109/200"
+        },
+        "hard_reservation": {
+          "actual_max_synthetic_cost": 3,
+          "arithmetic": "Fraction exact",
+          "expected_updates": "3/2",
+          "left": "531/2500",
+          "paths": 16,
+          "right": "53/100"
+        },
+        "numpy": "2.3.5",
+        "post_draw_selection_counterexample": true,
+        "python": "3.12.16",
+        "random_seed": 1580510,
+        "schema": "origin158_finite_theory_check/v1",
+        "scope": "finite synthetic theorem controls, no new game or campaign training evidence",
+        "source_sha256": "f0e1de6afee0a92dc7289efebf253147eb0fc04fa660ef3598086ec1472343eb",
+        "status": "passed"
+      }
+    },
+    {
+      "file": "R08_CHECK.json",
+      "sha256": "01feda7fbd7431e767f7d69c0078aafca869f7cd1bf8e7d6ba25c67a679ca395",
+      "stage": "R08",
+      "summary": {
+        "max_sharpness_residual": 1.1102230246251565e-16,
+        "max_tv_excess": 0.0,
+        "max_value_excess": 0.0,
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "random_policies": 200,
+        "random_seed": 1580510,
+        "schema": "origin158_finite_theory_check/v1",
+        "scope": "finite synthetic theorem controls, no new game or campaign training evidence",
+        "sharp_two_action_cases": 81,
+        "source_sha256": "f0e1de6afee0a92dc7289efebf253147eb0fc04fa660ef3598086ec1472343eb",
+        "status": "passed"
+      }
+    },
+    {
+      "file": "R09_CHECK.json",
+      "sha256": "3f7e884d4431fe61447197226104b7ba4b2f0df91d48f691d4d3be2396bf3adb",
+      "stage": "R09",
+      "summary": {
+        "declared_prior_to_current_bound_nats": 0.025,
+        "fixed_candidate_set_cases": 200,
+        "max_kl_bound_excess": 0.0,
+        "max_mixture_kl_bound_excess": 0.0,
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "random_seed": 1580510,
+        "schema": "origin158_finite_theory_check/v1",
+        "scope": "finite synthetic theorem controls, no new game or campaign training evidence",
+        "source_sha256": "f0e1de6afee0a92dc7289efebf253147eb0fc04fa660ef3598086ec1472343eb",
+        "status": "passed"
+      }
+    },
+    {
+      "file": "R10_CHECK.json",
+      "sha256": "67d529c2bb6051ab55e0292225a5292b78bb0bcfbedf75337d00a18473a75ec1",
+      "stage": "R10",
+      "summary": {
+        "finite_path_enumeration": [
+          {
+            "U_bound": 0.0,
+            "paths": 2,
+            "rms_actual": 0.005000009999990005,
+            "rms_bound": 0.0050100000000000006,
+            "step": 1
+          },
+          {
+            "U_bound": 0.005256975024999998,
+            "paths": 4,
+            "rms_actual": 0.011563203027275789,
+            "rms_bound": 0.011573468953994732,
+            "step": 2
+          },
+          {
+            "U_bound": 0.017991997023062496,
+            "paths": 8,
+            "rms_actual": 0.018795432271714988,
+            "rms_bound": 0.019586328547130435,
+            "step": 3
+          },
+          {
+            "U_bound": 0.0,
+            "paths": 16,
+            "rms_actual": 0.01867329096703635,
+            "rms_bound": 0.02067906283770435,
+            "step": 4
+          },
+          {
+            "U_bound": 0.0015191334480039057,
+            "paths": 32,
+            "rms_actual": 0.01949657601279704,
+            "rms_bound": 0.02190298898467128,
+            "step": 5
+          },
+          {
+            "U_bound": 0.005199234225793369,
+            "paths": 64,
+            "rms_actual": 0.021156960428689538,
+            "rms_bound": 0.023658476633208074,
+            "step": 6
+          }
+        ],
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "quadrature_rounding_counterexample": {
+          "aligned_actual": 0.3,
+          "incorrect_independence_bound": 0.223606797749979
+        },
+        "random_seed": 1580510,
+        "rounding_can_depend_on_current_draw": true,
+        "schema": "origin158_finite_theory_check/v1",
+        "scope": "finite synthetic theorem controls, no new game or campaign training evidence",
+        "source_sha256": "f0e1de6afee0a92dc7289efebf253147eb0fc04fa660ef3598086ec1472343eb",
+        "status": "passed"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": "python work158/theory/check_R01.py",
+      "exit_code": 0,
+      "observation": "previously executed in this theory task; saved result provenance revalidated here",
+      "source_sha256": "f80298049d89e67dc9a1830d846b0783833bad0f03000ec73fe7e12e9e56db6a"
+    },
+    {
+      "command": "python work158/theory/check_R02_R04.py",
+      "exit_code": 0,
+      "observation": "previously executed in this theory task; saved result provenance revalidated here",
+      "source_sha256": "64bbf26b9f33973676daabe87fd3f857b1fe7118baac422b2f7ac6aaf2a87ddd"
+    },
+    {
+      "command": "python work158/theory/check_R05_R10.py",
+      "exit_code": 0,
+      "observation": "previously executed in this theory task; saved result provenance revalidated here",
+      "source_sha256": "f0e1de6afee0a92dc7289efebf253147eb0fc04fa660ef3598086ec1472343eb"
+    }
+  ],
+  "date": "2026-12-06",
+  "integrity_validation": {
+    "candidate_required_fields": true,
+    "direct157_lineage": true,
+    "independent_reviews_name_current_sources": true,
+    "ten_result_source_hashes_match_current_scripts": true
+  },
+  "parent_independent_recheck": {
+    "not_counted_as_additional_scientific_evidence": true,
+    "receipt_owned_by": "root",
+    "status": "parent_reported_all_three_commands_exit_zero"
+  },
+  "schema": "origin158_theory_check_index/v1",
+  "scope": "finite synthetic mathematical controls and artifact-integrity validation; no campaign training/game credit",
+  "status": "pass_scoped",
+  "timezone": "Asia/Seoul"
+}

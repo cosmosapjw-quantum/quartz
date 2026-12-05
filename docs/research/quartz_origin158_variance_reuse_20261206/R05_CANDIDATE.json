@@ -1,0 +1,26 @@
+{
+  "consumer": "Optional fixed-feature policy-head damped-CV consumer under the same actual q; cached target term retained for beta<1",
+  "definition": "Use a conservative correlation certificate to retain useful old-gradient information while limiting stale control-variate variance.",
+  "empirical_credit": 0,
+  "equation": "beta=max(0,1-sqrt(U/V_s)); Var(G_t-beta*(G_s-mu_s)) <= V_t-V_s*beta^2 when U<V_s",
+  "historical_components": [
+    {
+      "component": "residual-corrected HT audit",
+      "id": "N153-R06",
+      "performance_credit_transferred": false
+    }
+  ],
+  "id": "N158-R05",
+  "implementation_status": "coding loop pending",
+  "lineage": [
+    "N157-R02",
+    "N157-C08"
+  ],
+  "mission_link": "Use a conservative correlation certificate to retain useful old-gradient information while limiting stale control-variate variance.",
+  "name": "drift-certified covariance damping",
+  "novelty_scope": "new concrete composition in the inspected Quartz corpus; underlying mathematics has established ancestors",
+  "proof": "R05.md",
+  "stage": "R05",
+  "theory_status": "derived",
+  "verification": "R05_CHECK.json"
+}

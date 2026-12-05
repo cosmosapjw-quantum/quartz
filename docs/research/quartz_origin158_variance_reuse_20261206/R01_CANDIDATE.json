@@ -1,0 +1,29 @@
+{
+  "consumer": "Native policy-head epoch/refresh controller; conditional constant-cost and variance-envelope policy, with whole-CPU timing",
+  "definition": "Intersect a strict paid epoch break-even bound with a declared residual-variance envelope acceptance rule to construct a finite integer refresh-age interval.",
+  "empirical_credit": 0,
+  "equation": "K+tau*r < tau*u; Lambda*a*(tau-1)<=delta; tau_min=floor(K/(u-r))+1, tau_max=1+floor(delta/(Lambda*a))",
+  "historical_components": [
+    {
+      "component": "residual-corrected Horvitz-Thompson control-variate audit",
+      "id": "N153-R06",
+      "performance_credit_transferred": false
+    }
+  ],
+  "id": "N158-R01",
+  "implementation_status": "coding loop pending",
+  "lineage": [
+    "N157-C08",
+    "N157-R03"
+  ],
+  "mission_link": "Construct a concrete paid-cost improvement window while retaining an explicit learning-variance budget.",
+  "name": "cost-and-drift feasible refresh epoch",
+  "new_application": "The feasible integer interval couples snapshot acquisition cost, actual selected-gradient/update cost, per-update parameter movement and variance budget for a fixed-head native training consumer.",
+  "novelty_scope": "new concrete composition in the inspected Quartz record; no global mathematical novelty claim",
+  "proof": "R01.md",
+  "scope_correction": "The interval exactly characterizes the declared envelope rule; it is sufficient rather than necessary for actual variance feasibility.",
+  "skill_purpose": "research position and contract",
+  "stage": "R01",
+  "theory_status": "derived",
+  "verification": "R01_CHECK.json"
+}

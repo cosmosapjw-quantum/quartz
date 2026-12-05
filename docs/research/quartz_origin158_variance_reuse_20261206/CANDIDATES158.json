@@ -199,5 +199,25 @@
     "stage": "R09",
     "theory_status": "derived",
     "verification": "R09_CHECK.json"
+  },
+  "R10": {
+    "consumer": "Fixed-feature policy-head stochastic/teacher/numerical trace interpretation and coding handoff; no full-network trajectory certificate",
+    "definition": "Keep teacher approximation, stochastic sampling and numerical disturbance separately traceable to learning and eventual root-decision comparisons.",
+    "empirical_credit": 0,
+    "equation": "R_(t+1)<=sqrt((rho_t R_t+eta_t B_t)^2+eta_t^2 U_t/m)+eps_t",
+    "historical_components": [],
+    "id": "N158-R10",
+    "implementation_status": "coding loop pending",
+    "lineage": [
+      "N157-R03",
+      "N157-R10"
+    ],
+    "mission_link": "Keep teacher approximation, stochastic sampling and numerical disturbance separately traceable to learning and eventual root-decision comparisons.",
+    "name": "separated stochastic teacher and rounding drift recurrence",
+    "novelty_scope": "new concrete composition in the inspected Quartz corpus; underlying mathematics has established ancestors",
+    "proof": "R10.md",
+    "stage": "R10",
+    "theory_status": "derived",
+    "verification": "R10_CHECK.json"
   }
 }
