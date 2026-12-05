@@ -1,0 +1,56 @@
+{
+  "attempts": [
+    {
+      "outcome": "SyntaxError",
+      "reason": "reserved class keyword used as keyword argument",
+      "resolution": "renamed realization_class; no result artifact created by failed attempt"
+    },
+    {
+      "exit_code": 0,
+      "outcome": "completed"
+    }
+  ],
+  "command": "python origin156_build/reserve_agent/reserve156.py --output origin156_build/reserve_agent/results.json",
+  "exit_code": 0,
+  "files": {
+    "THEORY_RESERVES156.md": {
+      "bytes": 13978,
+      "sha256": "f61e5ccc08646b08b901c3806d00ec327b3d975731c733ba82761aeb2846dca4"
+    },
+    "reserve156.py": {
+      "bytes": 16799,
+      "sha256": "42b88ea24237fc1b699ee8e939f52ffb37a02316caa546f5a008ccb9e23002b4"
+    },
+    "results.json": {
+      "bytes": 12772,
+      "sha256": "accf7f5b8eb59afc0ee35207a0de0566f13da1d90dede4b9ac37f2ed7154d513"
+    }
+  },
+  "finite_checks": [
+    {
+      "finite_cost_tables_checked": 256,
+      "stage": "C07"
+    },
+    {
+      "finite_parameter_cases_checked": 81,
+      "nonzero_determinants": 24,
+      "stage": "C08"
+    },
+    {
+      "exact_associative_cases_checked": 100,
+      "stage": "C09"
+    },
+    {
+      "actual_elimination_rounds": 325,
+      "finite_convex_inputs_checked": 150,
+      "stage": "C10"
+    }
+  ],
+  "git_commands": 0,
+  "new_fits": 0,
+  "new_games": 0,
+  "new_native_queries": 0,
+  "remote_commands": 0,
+  "schema": "origin156_reserve_source_verification/v1",
+  "status": "exact_finite_witnesses_verified"
+}

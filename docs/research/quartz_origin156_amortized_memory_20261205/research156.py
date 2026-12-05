@@ -35,6 +35,26 @@ def lanes():return list(read(ROOT/'docs/research/quartz_origin154_cpu_memory_202
 @functools.lru_cache(maxsize=1)
 def panel():return read(OUT/'PANEL156.json')
 def roots(lane,split):return panel()['lanes'][lane]['splits'][split]
+
+def validate_panel156(value):
+    """Use the frozen156 counts while retaining152 exact-key/terminal guards."""
+    targets=read(CONTRACT)['data']['root_counts_per_lane']
+    assert targets=={'train':16,'calibration':4,'test':4,'play':2}
+    for lane,entry in value['lanes'].items():
+        assert set(entry['splits'])==set(targets)
+        seen={k:{}for k in ('full','feature','semantic')}
+        for split,count in targets.items():
+            records=entry['splits'][split]
+            assert len(records)==count,('156 panel count',lane,split,len(records),count)
+            for root in records:
+                assert not root['state']['terminal'],'terminal156 panel root'
+                assert root['keys']==L.root_keys(root['state']),'panel156 keys do not bind state'
+                for kind,key in L.key_bytes(root['state']).items():
+                    if key is None:continue
+                    assert key not in seen[kind],('panel156 alias',lane,kind,split,seen[kind].get(key))
+                    seen[kind][key]=split
+            if split=='train':assert len({r['family_id']for r in records})>=8
+    return True
 def frozen_model(lane):return RUN/'frozen_models'/f'{lane}.bin'
 def epoch_model(lane):return RUN/'epoch_models'/f'{lane}.bin'
 def model(lane,sd,label):return OUT/'models'/lane/str(sd)/(label+'.bin')
@@ -269,7 +289,7 @@ def generate_panel():
                 assert len(chosen)==count,('fresh panel shortfall',lane,split,len(chosen))
                 entry['splits'][split]=chosen
             assert not any(x['request']['cmd']=='search'for x in n.operations)
-            L.validate_panel({'lanes':{lane:entry}})
+            validate_panel156({'lanes':{lane:entry}})
         finally:life=n.close()
         assert life['exit_code']==0
         entry.update(status='completed',evaluator_calls=0,generation_calls=len(n.operations),native_process=life,
@@ -278,7 +298,7 @@ def generate_panel():
         write(path,entry);entries[lane]=entry;print('PANEL156',lane,flush=True)
     result={'schema':'origin156_fresh_panel/v1','lanes':entries,'generation':'native rules only; one root per independently seeded trajectory',
             'prior_panels_sha256':{str(n):sha(RUN/'parent_panels'/f'PANEL{n}.json')for n in (152,153,154,155)},'binary_sha256':sha(BINARY)}
-    L.validate_panel(result)
+    validate_panel156(result)
     for lane in lanes():
         oldkeys={k:{r['keys'][k]for old in old_panels.values()for rs in old['lanes'][lane]['splits'].values()for r in rs if r['keys'][k]is not None}for k in ('full','feature','semantic')}
         for rs in entries[lane]['splits'].values():
@@ -322,7 +342,7 @@ def input_identities():
     return {k:sha(p)for k,p in names.items()}
 
 def prepare():
-    L.validate_panel(panel());c=read(CONTRACT)
+    validate_panel156(panel());c=read(CONTRACT)
     p={'schema':'origin156_frozen_plan/v1','parent':BASE,'source_commit':git('rev-parse','HEAD'),**input_identities(),
        'frozen_models':{lane:{'F':sha(frozen_model(lane)),'epoch_D':sha(epoch_model(lane))}for lane in lanes()},
        'lanes':lanes(),'families':list(FAMILIES),'student_labels':list(LABELS),'seeds':list(SEEDS),

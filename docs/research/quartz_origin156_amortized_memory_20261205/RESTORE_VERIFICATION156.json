@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "origin156_build/restore_agent",
+    "-p",
+    "test_restore156.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "files": {
+    "README156.md": {
+      "bytes": 7489,
+      "sha256": "c65eb76db16fb577dcf18b4b840e853a87355de8896d39de91159965c9b9ed0e"
+    },
+    "restore156.py": {
+      "bytes": 31149,
+      "sha256": "afa53baa06f8a8da70b6103ee5ddd64bd43d013240ec8ae3cd4226c515619ab0"
+    },
+    "restore_probe156.py": {
+      "bytes": 20309,
+      "sha256": "e40469562a260c0730408e6624f1bcc67ca61147e35e8bcab8f51a3dce77ede8"
+    },
+    "test_restore156.py": {
+      "bytes": 18543,
+      "sha256": "1a8de3f5001e4bedd853c25993b375f490952460f6beb3f8deea6b3430f7165e"
+    }
+  },
+  "frozen_common_sha256": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+  "git_commands_executed": 0,
+  "native_wire_review": "native156 reviewed source contract; fixed conditional carry check by empty tic-tac-toe start and explicit observed check count; no runtime execution",
+  "real_external_decisions": 0,
+  "real_fits": 0,
+  "real_native_queries": 0,
+  "remote_commands_executed": 0,
+  "runtime_integration": "PENDING_ROOT_FINAL_RESTORE",
+  "schema": "origin156_restore_source_verification/v1",
+  "status": "SOURCE_TESTS_PASSED",
+  "test_log_sha256": "407a2a2215211cd4197775d2af4b17f1a2017059694e261ac4b32a9c862f01a1",
+  "test_methods": 16
+}

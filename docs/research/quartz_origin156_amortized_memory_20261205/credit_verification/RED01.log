@@ -1,0 +1,45 @@
+HARNESS156_UPDATED 1 BLOCKED 0
+HARNESS156_UPDATED 1 BLOCKED 0
+HARNESS156_UPDATED 1 BLOCKED 0
+HARNESS156_UPDATED 1 BLOCKED 0
+FFFF
+======================================================================
+FAIL: test_derived_fit_cost_flip_is_rejected (__main__.CreditTests.test_derived_fit_cost_flip_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/65059a36fd14/origin156_build/native_agent/test_credit156.py", line 179, in test_derived_fit_cost_flip_is_rejected
+    with f.updater()as c, self.assertRaises((AssertionError,ValueError)):c.main()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_duplicate_seed_is_rejected (__main__.CreditTests.test_duplicate_seed_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/65059a36fd14/origin156_build/native_agent/test_credit156.py", line 184, in test_duplicate_seed_is_rejected
+    with f.updater()as c, self.assertRaises((AssertionError,ValueError)):c.main()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_derived_complete_cpu_flip_is_rejected (__main__.CreditTests.test_derived_complete_cpu_flip_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/65059a36fd14/origin156_build/native_agent/test_credit156.py", line 191, in test_derived_complete_cpu_flip_is_rejected
+    with f.updater()as c, self.assertRaises((AssertionError,ValueError)):c.main()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_strength_interval_flip_is_rejected (__main__.CreditTests.test_strength_interval_flip_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/65059a36fd14/origin156_build/native_agent/test_credit156.py", line 196, in test_strength_interval_flip_is_rejected
+    with f.updater()as c, self.assertRaises((AssertionError,ValueError)):c.main()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'ValueError'>) not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.874s
+
+FAILED (failures=4)

@@ -1,0 +1,981 @@
+{
+  "lanes": {
+    "chess": {
+      "F": {
+        "bytes": 649752,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/chess.bin",
+        "sha256": "8564ece814ae46b6b7c1cc7a1e33ee032f08ed9190f15b15a0cc57bf1ac7d437",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 649752,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/chess.bin",
+        "sha256": "4432ecd152484544249bd3c09baba0b2a37911cb5c1b9cd3cb50490a2bb28bf5",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21046,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess/D.fit.json",
+          "sha256": "bff591d34a7f3fd0eee5a01c4be49b5d53b035e48af5be83602a9708a949b02d",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21056,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess/F.fit.json",
+          "sha256": "8f827af0fe4dcdc0deab5b26f6d35e446e086f05c54974bfee5b39ea8214bf89",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 649752,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess/init.bin",
+          "sha256": "c532df0dcb3ecf6a0b4b4721b765b7f5ecc4711ddc27937ac4ce9a352dd436bf",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 8147863,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess/teachers.json",
+          "sha256": "671a3a661d8636980311e744969e2acad72d0640e9e4ce963ab269b3e0406f1d",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/chess.json"
+        }
+      }
+    },
+    "chess960": {
+      "F": {
+        "bytes": 649752,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/chess960.bin",
+        "sha256": "b5c4e7e9349a188032b719323ba91ccd5faba3365fa7dca6bfcd0bc5b026ba45",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess960/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 649752,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/chess960.bin",
+        "sha256": "6f7c0c5f4a0dd734b9c14fdeb4e825c8ecea7bb3d89d64d48c5e640775d44720",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess960/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21166,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess960/D.fit.json",
+          "sha256": "96c4ad578aa47015eb4bd23e181f093e727f539965732fb84b3768a849ea9d12",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess960/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21153,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess960/F.fit.json",
+          "sha256": "2fca3b92d7b8dba05afe5e1cdfe4633a8e3340980b4e07e9b49ddf7f53fa981c",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess960/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 649752,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess960/init.bin",
+          "sha256": "c532df0dcb3ecf6a0b4b4721b765b7f5ecc4711ddc27937ac4ce9a352dd436bf",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/chess960/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 8015436,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/chess960/teachers.json",
+          "sha256": "3570a5a48516f85b9229e78caa3be2c6290884be62edb36987e3e69cc10ad179",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/chess960.json"
+        }
+      }
+    },
+    "go13_cn": {
+      "F": {
+        "bytes": 55488,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go13_cn.bin",
+        "sha256": "7fdf76ab80fbd46fff801393878d9504d80c30c40fa00df3cc36d47124a84750",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_cn/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 55488,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go13_cn.bin",
+        "sha256": "d23ed56d10512856d5fc6064ef7c1287a3b4f723660c88bbe09c11f2611734d5",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_cn/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21169,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_cn/D.fit.json",
+          "sha256": "3c137015c063380efa035592ab5a3e6a849fb52027d27700dddc93807458f117",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_cn/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21160,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_cn/F.fit.json",
+          "sha256": "d33761e40f7287b76bb8884dd7ee66476f15b8157c4fc3e1491ca07978eee887",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_cn/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 55488,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_cn/init.bin",
+          "sha256": "da35272d22221a95b748260d420f89de728c964ce15b004c971e68ac609c73b9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_cn/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 28032916,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_cn/teachers.json",
+          "sha256": "b49d368478caf666c610d3657a72808dbffb9c6e962bd702d9ffe8143ac77fcf",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go13_cn.json"
+        }
+      }
+    },
+    "go13_jp": {
+      "F": {
+        "bytes": 55488,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go13_jp.bin",
+        "sha256": "e7bdb883e3d28903967611a61b516db2f153bb7eb09e8dda9468545199ec3311",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_jp/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 55488,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go13_jp.bin",
+        "sha256": "74c025768cb62b2ff5a42e22227a22d6d4548e3ca135cb3be9b96e30c389c7c8",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_jp/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21118,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_jp/D.fit.json",
+          "sha256": "02b6f4e22d7f3bac1dbd6c17a42e13a4cd3494f2a63666700ab9d7d9d27c6c0f",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_jp/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21088,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_jp/F.fit.json",
+          "sha256": "f64025a429b3d2b618d6310f4470c834892c58d15794d40414217d2563a432fe",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_jp/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 55488,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_jp/init.bin",
+          "sha256": "da35272d22221a95b748260d420f89de728c964ce15b004c971e68ac609c73b9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_jp/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 27935819,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_jp/teachers.json",
+          "sha256": "d838852388c538ae794cd62952b17b0ecb278a2721a883309aa401d355073007",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go13_jp.json"
+        }
+      }
+    },
+    "go13_kr": {
+      "F": {
+        "bytes": 55488,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go13_kr.bin",
+        "sha256": "15e38d1a6e239f074cf1dfa1a21aa25f7e05dad915d8ebe5ac620cab70657728",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_kr/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 55488,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go13_kr.bin",
+        "sha256": "c94e7dd8a8a836ad206dfb77fa663d504faedfa69f121c79b684fda619b57471",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_kr/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21197,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_kr/D.fit.json",
+          "sha256": "d989d23cae791b52833c3f6e44022326d3b0fb590029fe24106eed7c9713821f",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_kr/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21175,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_kr/F.fit.json",
+          "sha256": "75234bbd81ff8f1e81136b7add4d5cdb78f91575d33e9d8852673f680e734b77",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_kr/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 55488,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_kr/init.bin",
+          "sha256": "da35272d22221a95b748260d420f89de728c964ce15b004c971e68ac609c73b9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go13_kr/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 27956228,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go13_kr/teachers.json",
+          "sha256": "3cadf35921a93a2eab1afeecab398e8f492c9f6edb39288feb6b506274324a37",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go13_kr.json"
+        }
+      }
+    },
+    "go19_cn": {
+      "F": {
+        "bytes": 80832,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go19_cn.bin",
+        "sha256": "1906ab286de075071d74fde87ecbc0faca2b53e4a2c648601a59ff2bba0fe614",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_cn/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 80832,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go19_cn.bin",
+        "sha256": "7ff1b47677a28d24fbfdaa56820c661221fa40cfdae4bddc2cf1cbf643064df5",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_cn/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21190,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_cn/D.fit.json",
+          "sha256": "18f95faa84ef5bfd2954f2dcfa01aaa3cfe49a0896b946e3709c29c70211ceeb",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_cn/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21146,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_cn/F.fit.json",
+          "sha256": "01405614eaa6cf4d809a45efddb3211c39d044dd54291d93743edec8b7fb1553",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_cn/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 80832,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_cn/init.bin",
+          "sha256": "30dd9242ccf26450ced0b2f6b548915f01572ca4af0954e3eb95c1c217efb5a5",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_cn/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 55801273,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_cn/teachers.json",
+          "sha256": "49205588a9a8eede1c986e0fa8f16fab8d6ff0383effa125e477728731eadcf6",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go19_cn.json"
+        }
+      }
+    },
+    "go19_jp": {
+      "F": {
+        "bytes": 80832,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go19_jp.bin",
+        "sha256": "c7f8f78c002407dde77397eb14a3790392e3cb8c767b350549e70c0a0e71e1de",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_jp/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 80832,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go19_jp.bin",
+        "sha256": "22d3b0df9c2397e72c2c4b0318f7fe523dbd728beec2bba088d240c9844b45b9",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_jp/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21153,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_jp/D.fit.json",
+          "sha256": "4226c4c357983ee78a4cf4110d6c55b956c15ab7fa80951ad39289eb8be6e9cb",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_jp/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21131,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_jp/F.fit.json",
+          "sha256": "77f155da857f0b4ccf0f7bbb9fa2612218fb2ba2c5223f87eaaaa74de0c2533c",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_jp/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 80832,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_jp/init.bin",
+          "sha256": "30dd9242ccf26450ced0b2f6b548915f01572ca4af0954e3eb95c1c217efb5a5",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_jp/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 55795517,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_jp/teachers.json",
+          "sha256": "4d9b1eb21533a74167aa994723b8484b36d3bc69ed2d0b3619b56319fb4c9f5b",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go19_jp.json"
+        }
+      }
+    },
+    "go19_kr": {
+      "F": {
+        "bytes": 80832,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go19_kr.bin",
+        "sha256": "e28d1b3f6d4e0df5e439916c98dd9257376f8f82184fe4e604b09ca92e289d1c",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_kr/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 80832,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go19_kr.bin",
+        "sha256": "7cb0d2050ead86bc9f366260f7cdc1329f5bfcb3f86c6386a34aac3141a238dd",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_kr/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21193,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_kr/D.fit.json",
+          "sha256": "0532c9071cf1b1b6c2650da488237ffa5dd151c741fd0362a08e57830629efad",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_kr/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21181,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_kr/F.fit.json",
+          "sha256": "396c0c8bc6d9224406b1b3c95dc21f97787f1f17b2e9566b579485104ceedca9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_kr/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 80832,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_kr/init.bin",
+          "sha256": "30dd9242ccf26450ced0b2f6b548915f01572ca4af0954e3eb95c1c217efb5a5",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go19_kr/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 55791064,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go19_kr/teachers.json",
+          "sha256": "92028a91d09b6d9a38b2c08aeaa93bab5ff72aab84b34c39070a72b3e0070332",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go19_kr.json"
+        }
+      }
+    },
+    "go5_cn": {
+      "F": {
+        "bytes": 36480,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go5_cn.bin",
+        "sha256": "4b11f961b4ce610651043ce3c2566996717f3f115d88edc924892504c4f0d7c3",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go5_cn/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 36480,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go5_cn.bin",
+        "sha256": "b7903cea84d3fdda65dffd3a453edce34bb60eed7f781fa892967f46665b168b",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go5_cn/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21075,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go5_cn/D.fit.json",
+          "sha256": "9f6034186a6f6f9cf2a18cc0bb89e9144d02a9dfead3bae5f7f47fbffe56df8e",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go5_cn/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21076,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go5_cn/F.fit.json",
+          "sha256": "e038149e1bf74c90004e991ba2fc22562ba7f96b4ecff434daecc1114a5ff070",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go5_cn/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 36480,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go5_cn/init.bin",
+          "sha256": "735b02006c248ec2ce18088cb8db5fae744c09aae26ed3c517a16aa420d04358",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go5_cn/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 7446069,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go5_cn/teachers.json",
+          "sha256": "0ebefb2155e7ce484f93e2d8b32219b709e88514c9717574766a2bd79b68d063",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go5_cn.json"
+        }
+      }
+    },
+    "go9_cn": {
+      "F": {
+        "bytes": 43872,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go9_cn.bin",
+        "sha256": "ca8c5cad27b3cf0c0860f8196f184cf383a610c31142827800d7d43feea69f28",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_cn/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 43872,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go9_cn.bin",
+        "sha256": "bbd97d6f92d12106f8374c8a1176c0df04409a32f81993eefb70ee3abb9359f5",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_cn/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21171,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_cn/D.fit.json",
+          "sha256": "f551355543d92cc516cfaf8002701180fac27d139a9460910652feb7c7e35507",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_cn/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21139,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_cn/F.fit.json",
+          "sha256": "58663616872029f88d4d55a6b162f1667901de65663f4c9554a5600c3dabe6dc",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_cn/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 43872,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_cn/init.bin",
+          "sha256": "e9fe3a627b902df52e1e54acef4ef5d55d644d87a4c19e14581d0e7b94ec8195",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_cn/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 15422002,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_cn/teachers.json",
+          "sha256": "65dadd8731a8aaa0f8f3a58bb296f0101aa73f0abfae94345acb2461b2cedd30",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go9_cn.json"
+        }
+      }
+    },
+    "go9_jp": {
+      "F": {
+        "bytes": 43872,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go9_jp.bin",
+        "sha256": "da0966c8cb3b837e2cedd07c7b45ba9d43183fff89a7458f3a335aae47382fe4",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_jp/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 43872,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go9_jp.bin",
+        "sha256": "0bb11a438de3c275d1da81878a20977f1f3edfe654b2b45c062168a4fe01b364",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_jp/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21183,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_jp/D.fit.json",
+          "sha256": "734f09c381ea2d1015da80a6e41c1ef7d5d4ec4f6993987259d91d3409b0b7b3",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_jp/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21159,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_jp/F.fit.json",
+          "sha256": "7e5ff9236cc1de3dc08638bc6c4133b19fe751021ddf91deadb8249e88468fa9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_jp/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 43872,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_jp/init.bin",
+          "sha256": "e9fe3a627b902df52e1e54acef4ef5d55d644d87a4c19e14581d0e7b94ec8195",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_jp/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 15449003,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_jp/teachers.json",
+          "sha256": "6f77a349fc76b65022deac5943c871b6435bcba159bf51554b82ce07b50b9bfc",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go9_jp.json"
+        }
+      }
+    },
+    "go9_kr": {
+      "F": {
+        "bytes": 43872,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/go9_kr.bin",
+        "sha256": "22f15ecfd6c593d6cbbd492bd9c7d19a419576fc076a2f65b57207051e07bb58",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_kr/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 43872,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/go9_kr.bin",
+        "sha256": "595fb13fb54d9b44771010c6a012e2a625433a30acf4baf1b53d63fe396dbc22",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_kr/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21129,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_kr/D.fit.json",
+          "sha256": "c8bed07472ba4b42033a74642c177a8f933cd617b1ae4eac2c41d775659fab03",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_kr/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21091,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_kr/F.fit.json",
+          "sha256": "e905c47d93d387552c082817515e0e7be77864d7fb47471a2ee9763d1aed63d9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_kr/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 43872,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_kr/init.bin",
+          "sha256": "e9fe3a627b902df52e1e54acef4ef5d55d644d87a4c19e14581d0e7b94ec8195",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/go9_kr/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 15427317,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/go9_kr/teachers.json",
+          "sha256": "490edaeb2b1a2987da3c669d587aab663194e23e706f34a0e73936837f439b94",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/go9_kr.json"
+        }
+      }
+    },
+    "gomoku15_caro": {
+      "F": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gomoku15_caro.bin",
+        "sha256": "ac86d42046856b9f2abfb74d31f7b6e37ffbf752498999d404c3b3cce012a8a0",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_caro/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gomoku15_caro.bin",
+        "sha256": "da04f8332ccefc681b8e5eb89e176b1dff76919d192c3aa8421d40e36d0ecf04",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_caro/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 20916,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_caro/D.fit.json",
+          "sha256": "8e305ea4969d68e6fcca9839758eb6ee6385d180300479bd867a5b447b41f947",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_caro/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 20987,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_caro/F.fit.json",
+          "sha256": "2b9f48dfaba3baebc24c53a813cd446f1270785d89ef79419e432aea09e9e4a6",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_caro/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 62748,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_caro/init.bin",
+          "sha256": "f2421a5afa9239f972c5f32c1260aba129d7aa874932e20ccc3b7f9a6f94b553",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_caro/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 35916337,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_caro/teachers.json",
+          "sha256": "1d37dc1d8cda85022d464f641151ba83231d12de8c361d7be732da44930325c4",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gomoku15_caro.json"
+        }
+      }
+    },
+    "gomoku15_free": {
+      "F": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gomoku15_free.bin",
+        "sha256": "c708dafe31480bc2482d9f8a0a6b2e8d7df613c7e6d461411b6a72cde692ec28",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_free/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gomoku15_free.bin",
+        "sha256": "f281cc1c0e22948c04d2ad7b995264b93c10639e14b8fef2330ce1f26d81830e",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_free/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21123,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_free/D.fit.json",
+          "sha256": "5d631378e4acc9fad9425438d5b12d45ee378437daec7888c486f8664e2be073",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_free/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21126,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_free/F.fit.json",
+          "sha256": "198c73fc505b64cee292efdeb807a820d5cf7597e92031587fb2368ef68ff22c",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_free/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 62748,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_free/init.bin",
+          "sha256": "f2421a5afa9239f972c5f32c1260aba129d7aa874932e20ccc3b7f9a6f94b553",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_free/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 35751661,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_free/teachers.json",
+          "sha256": "64704918ef4ef9f6a9179c7342e69c8c765ef945ba1fe25d9185232b431014db",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gomoku15_free.json"
+        }
+      }
+    },
+    "gomoku15_omok": {
+      "F": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gomoku15_omok.bin",
+        "sha256": "19a7f75a283e9f6cd88072435125b9f7a1473202cfa0920e8e4110e0c277958c",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_omok/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gomoku15_omok.bin",
+        "sha256": "7aad74540a2a9aee9fbd54c07fc70ed6a894272e3d2d9fa05ca6595a437823ae",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_omok/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21092,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_omok/D.fit.json",
+          "sha256": "52d529f255557b581eef64c9d422bbd9e30475b839041dbfab8bc8099378a038",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_omok/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21074,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_omok/F.fit.json",
+          "sha256": "80e34ef6c8bc394b83a1d17fa180f1219a1b4076954f1e51fc7ee5a82fdb78b9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_omok/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 62748,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_omok/init.bin",
+          "sha256": "f2421a5afa9239f972c5f32c1260aba129d7aa874932e20ccc3b7f9a6f94b553",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_omok/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 35827280,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_omok/teachers.json",
+          "sha256": "1605adf8de2abdc94c076c94e14e6de4d0f417e3034caf1d0415061d837d4e8c",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gomoku15_omok.json"
+        }
+      }
+    },
+    "gomoku15_renju": {
+      "F": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gomoku15_renju.bin",
+        "sha256": "285e4ccebd31be956797472ae375e053c9c1e68301f5e1fa9e6865c8388b6f91",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_renju/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gomoku15_renju.bin",
+        "sha256": "ff85c056331872906d1c70284ffbd4f530e3a7cc6241d21a57567678ba55a539",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_renju/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21136,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_renju/D.fit.json",
+          "sha256": "742a337e862480339f715fd6b773f61bdabdbfb5f3a5f9fea2adde1e4bcf2ee3",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_renju/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21104,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_renju/F.fit.json",
+          "sha256": "9bd6296b8edf7a6422597bb603d3a8ebee26cefccadeeb6bbc9b5be1b970dd7d",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_renju/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 62748,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_renju/init.bin",
+          "sha256": "f2421a5afa9239f972c5f32c1260aba129d7aa874932e20ccc3b7f9a6f94b553",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_renju/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 35884004,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_renju/teachers.json",
+          "sha256": "0b474a3a615495f6db86d583bff6cac48a65a15f846236cf5ee298e7ca0cdfd0",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gomoku15_renju.json"
+        }
+      }
+    },
+    "gomoku15_std": {
+      "F": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gomoku15_std.bin",
+        "sha256": "7d4ba1b755a7cfe63b551fc045ffb6704f408fbcb5bf92b69d981e4daf877027",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_std/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gomoku15_std.bin",
+        "sha256": "122b7f63cf6cb9535cd8930e3b150c8ce43dca0b5a47d3e98c303ec9185cd1ec",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_std/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21121,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_std/D.fit.json",
+          "sha256": "7be76d871192687b0bb9936aca2b27821eb37df0a05f9a4f1a203bbab698796c",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_std/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21102,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_std/F.fit.json",
+          "sha256": "de98958a7d98c01a2521488436d94945f71d7c92c7b64fd14399a50e147a5222",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_std/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 62748,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_std/init.bin",
+          "sha256": "f2421a5afa9239f972c5f32c1260aba129d7aa874932e20ccc3b7f9a6f94b553",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku15_std/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 35881395,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku15_std/teachers.json",
+          "sha256": "f969fdb36a1faac082914d0e4ea99b5ad39161c41f925c4ad681ec52c7b183ea",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gomoku15_std.json"
+        }
+      }
+    },
+    "gomoku7": {
+      "F": {
+        "bytes": 39516,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gomoku7.bin",
+        "sha256": "2da17f961e28856ce9204e9d6b44e6cd3ebbd5e4c7deec8159e7ee6efe1d99d4",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku7/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 39516,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gomoku7.bin",
+        "sha256": "772317faa585db86a8872f3ebd2fc1838ffe5aaae2de9565ebf813ea68b05e31",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku7/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21109,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku7/D.fit.json",
+          "sha256": "d03619e198f0ac2d1d21e2fda0f09a65de13e192826fdf196a343623038445d5",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku7/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21094,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku7/F.fit.json",
+          "sha256": "486c8f3c1de482ac91c2af82c6c8e9ba30466196a4f7cd3739afde1ee4fa52fc",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku7/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 39516,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku7/init.bin",
+          "sha256": "24e395ac63e32240761ffe252e1c9a05f9aca23db437bc7a0072b5350d21c490",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku7/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 10830960,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku7/teachers.json",
+          "sha256": "e3ee1c132095bbc54bd3774839b76680e47072c90de0828add3550bf1833ae9f",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gomoku7.json"
+        }
+      }
+    },
+    "gomoku9": {
+      "F": {
+        "bytes": 43740,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gomoku9.bin",
+        "sha256": "9d87ac457121f50ceaca4aa77c538d7aa2747107b7b41560c0520aff9fbf53c1",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku9/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 43740,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gomoku9.bin",
+        "sha256": "9b75c79dfe41a201f78d4b1d3cada2d44e0ae9de2d2bd8c4bddb54edd9630822",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku9/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21136,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku9/D.fit.json",
+          "sha256": "8f8c343022c44c039732c8951d7446aec8635ddc41bc862c2b06c393d047be0d",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku9/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21105,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku9/F.fit.json",
+          "sha256": "e60ee4eb97a086f3a197d78125a1a869f6f299afd2680d634c10c60707c4ff75",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku9/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 43740,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku9/init.bin",
+          "sha256": "7de37bf2923ba1d4a66cbc5958a5a45a757289880390d7deb92990db3e8723ef",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gomoku9/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 15473445,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gomoku9/teachers.json",
+          "sha256": "a345883922a4dce8856c0636e9e71a020cc74c71d003359db3a6d34b92a39f78",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gomoku9.json"
+        }
+      }
+    },
+    "gravity_connect4": {
+      "F": {
+        "bytes": 33972,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/gravity_connect4.bin",
+        "sha256": "c6a23a7b0c7218a3c6f166c9977757e3432549d226e5d2674d88449faf44e5cf",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gravity_connect4/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 33972,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/gravity_connect4.bin",
+        "sha256": "384982997ea9f76ec01bf1abe61f5aca6ae5f35aa28f17acde11118e6c60bfbc",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gravity_connect4/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21034,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gravity_connect4/D.fit.json",
+          "sha256": "cd353a4e07f16d1eeb3af52948711e49715458c70c39e12694ae78c4356b5bb0",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gravity_connect4/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21054,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gravity_connect4/F.fit.json",
+          "sha256": "9ebd185a0b904ab04d95d18fd81f6000276e51b5c0d00358ef3a141e80a75e2c",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gravity_connect4/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 33972,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gravity_connect4/init.bin",
+          "sha256": "5e8aea5c5a7f76a72e8e83bf211604a6de549ade9254fb5d0be2a89dd9167105",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/gravity_connect4/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 5166355,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/gravity_connect4/teachers.json",
+          "sha256": "ca632f49c86a332436d4afd0f6f902a8ff9a59b3060460a709a68cc4c2149907",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/gravity_connect4.json"
+        }
+      }
+    },
+    "hex5": {
+      "F": {
+        "bytes": 36348,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/hex5.bin",
+        "sha256": "f17ff36fab17033b7e796164d4f1c05f107cc609865f510718b45813b4c5b502",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/hex5/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 36348,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/hex5.bin",
+        "sha256": "e886c96c39857d1cd661b4a0743e74c8d342ad7e0bd31feaa582cd2cb6998c2f",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/hex5/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21021,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/hex5/D.fit.json",
+          "sha256": "96ade245c3062f7c7a6982fec62b9716b848b59de942022ddac47a26ff04fe1b",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/hex5/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21040,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/hex5/F.fit.json",
+          "sha256": "2908bb9e7671f26cc49fe07fc5fc0a2bda7ca7f32bb62370ed048e345154e791",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/hex5/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 36348,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/hex5/init.bin",
+          "sha256": "0281f4d4d8950ad5a08eb8e30184643be25e37b91ab8e86c33afbdceb9e500c3",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/hex5/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 7274450,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/hex5/teachers.json",
+          "sha256": "46bbf70493039d10bb14f7582041823e3b8f6e794f0aecf227ae7c7bcfe645e4",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/hex5.json"
+        }
+      }
+    },
+    "rapfi15": {
+      "F": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/rapfi15.bin",
+        "sha256": "ba993a5d791846d615edb4fbb486d7083b1bfb11be7ab5c101d45c2ecee3ec73",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/rapfi15/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 62748,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/rapfi15.bin",
+        "sha256": "952242396c8f0d38efe7e23202602e54f10d145e7bf6b1c8d65580aca50c1f66",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/rapfi15/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 21212,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/rapfi15/D.fit.json",
+          "sha256": "9d39d68cbef4d699244c69e353a99f429d000088ab823f6bdc942b1e224bebd9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/rapfi15/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 21162,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/rapfi15/F.fit.json",
+          "sha256": "174e451542ce34ec4f23dbd2fddd43343521e29c1ebfaa189fbb6300be460974",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/rapfi15/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 62748,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/rapfi15/init.bin",
+          "sha256": "f2421a5afa9239f972c5f32c1260aba129d7aa874932e20ccc3b7f9a6f94b553",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/rapfi15/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 35920953,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/rapfi15/teachers.json",
+          "sha256": "2a6fb48e2cb374a9ee640a17e55373da59a1cf4c8c2bf64432c55889e7d4fa86",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/rapfi15.json"
+        }
+      }
+    },
+    "tictactoe": {
+      "F": {
+        "bytes": 34236,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_models/tictactoe.bin",
+        "sha256": "c6b9cbe86c1bfba5d0e519e6c8d6712c925816cb207238ca7d28baa56f02f3c9",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/tictactoe/1555101/F.bin"
+      },
+      "epoch_D": {
+        "bytes": 34236,
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/epoch_models/tictactoe.bin",
+        "sha256": "e76a424e4981bf32266a798f838fbeb1a3150b0240fac36356ad152b4529e3ed",
+        "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/tictactoe/1555101/D.bin"
+      },
+      "historical_fit_only": true,
+      "provenance": {
+        "D.fit.json": {
+          "bytes": 20978,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/tictactoe/D.fit.json",
+          "sha256": "49b3f7290e25d0e58363a8f3cce5cb25bc24274489ba59869d1cbd1f2b052ab9",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/tictactoe/1555101/D.fit.json"
+        },
+        "F.fit.json": {
+          "bytes": 20996,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/tictactoe/F.fit.json",
+          "sha256": "854e96b58b68dea073f7a8821c29a48fe1695b6ae8c9da99e8876e7b13eda4b5",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/tictactoe/1555101/F.fit.json"
+        },
+        "init.bin": {
+          "bytes": 34236,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/tictactoe/init.bin",
+          "sha256": "6090e972982b81414d243efbccfe84981624ffe6d95d1b6e537315b959e6c01c",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/models/tictactoe/1555101/init.bin"
+        },
+        "teachers.json": {
+          "bytes": 4886257,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/tictactoe/teachers.json",
+          "sha256": "f89abbfb62b664bd1ea8dfb1f0902f0cb1a6911cff52224c99351cea391e61b5",
+          "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/teachers/tictactoe.json"
+        }
+      }
+    }
+  },
+  "parent": "33dab1ff1a06b162fdb64c5401159fb22ff58026",
+  "parent_panels": {
+    "152": {
+      "bytes": 107577334,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/parent_panels/PANEL152.json",
+      "sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin152_adaptive_memory_run_20261204/learning152/PANEL152.json"
+    },
+    "153": {
+      "bytes": 107577334,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/parent_panels/PANEL153.json",
+      "sha256": "84942a4583001511b3c46b37c37fa36c7e739b6c3080643cabeb6fad3a514267",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin153_demand_memory_run_20261204/learning153/PANEL153.json"
+    },
+    "154": {
+      "bytes": 107633302,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/parent_panels/PANEL154.json",
+      "sha256": "bcfedb40591dff89eafb941a3bae02daf6625d368e5d908f8e5122cb53d4660a",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin154_cpu_memory_run_20261205/learning154/PANEL154.json"
+    },
+    "155": {
+      "bytes": 107634373,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/parent_panels/PANEL155.json",
+      "sha256": "5a154ed03ae6789f7e17a9263534eecfc9b93e17028ea946cd0a78fc536c2d45",
+      "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_run_20261205/learning155/PANEL155.json"
+    }
+  },
+  "plan": {
+    "bytes": 7194,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_run_20261205/frozen_provenance155/PLAN155.json",
+    "sha256": "313c7eff0e29ed0f8632cfbcfa1bb9d0a2e8726364944fb4367a95e6e749825f",
+    "source": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/PLAN155.json"
+  },
+  "schema": "origin156_frozen155_models/v1"
+}

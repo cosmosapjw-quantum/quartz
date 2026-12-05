@@ -1,0 +1,248 @@
+{
+  "commit": "d2cf35ba306237dbb37ad9b234882051c3071960",
+  "jobs": {
+    "jobs": [
+      {
+        "conclusion": "failure",
+        "id": 145545998123,
+        "logs_url": null,
+        "name": "pytest tests/",
+        "run_id": 47479248929,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install Python dependencies",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "name": "Check Ruff formatting",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Run pytest",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Post Set up Python",
+            "number": 11,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout",
+            "number": 12,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "id": 145545998322,
+        "logs_url": null,
+        "name": "cargo test --release",
+        "run_id": 47479248929,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Rust",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Cargo cache",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run cargo test (release)",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Cargo cache",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "id": 145545998391,
+        "logs_url": null,
+        "name": "real-loop smoke",
+        "run_id": 47479248929,
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Rust",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install Python dependencies",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Build Rust binary",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run real-loop smoke",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Set up Python",
+            "number": 13,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout",
+            "number": 14,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "status": "completed"
+          }
+        ]
+      }
+    ]
+  },
+  "log_observations": {
+    "pytest": "skipped_after_format_failure",
+    "ruff": {
+      "already_formatted": 213,
+      "would_reformat": 764
+    },
+    "rust_feature": {
+      "failed": 0,
+      "ignored": 89,
+      "passed": 880
+    },
+    "rust_release": {
+      "failed": 0,
+      "ignored": 89,
+      "passed": 839
+    }
+  },
+  "observed_utc": "2026-12-05 05:07:07 UTC",
+  "raw_logs": {
+    "ci/C05_job_145545998123.log": {
+      "bytes": 120343,
+      "sha256": "90967265289ffcb6c60910a40b1c88eb2f7bb971474eff40c6e1ca084bbf7dca",
+      "transport": "GitHub connector decoded text, newline normalized when saved"
+    },
+    "ci/C05_job_145545998322.log": {
+      "bytes": 331647,
+      "sha256": "40089dd1b9dc1e5957441562bb71dacb38965416667e1bb0b8a02d5365f030ba",
+      "transport": "GitHub connector decoded text, newline normalized when saved"
+    }
+  },
+  "repository": "cosmosapjw-quantum/quartz",
+  "run_url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47479248929",
+  "runs": {
+    "workflow_runs": [
+      {
+        "conclusion": "failure",
+        "id": 47479248929,
+        "jobs_url": "https://api.github.com/repos/cosmosapjw-quantum/quartz/actions/runs/47479248929/jobs",
+        "logs_url": "https://api.github.com/repos/cosmosapjw-quantum/quartz/actions/runs/47479248929/logs",
+        "name": "tests-gate",
+        "run_number": 4144,
+        "status": "completed",
+        "workflow_id": 311719200
+      }
+    ]
+  },
+  "schema": "origin156_ci_observation/v1",
+  "scope": "Exact C05 commit only; pending current Python source additions are not covered. Actual logs support counts, not an all-CI-pass claim. Parent155 had737 formatting failures; no unrelated bulk formatting performed.",
+  "source": "GitHub connector exact-commit push workflow and jobs"
+}

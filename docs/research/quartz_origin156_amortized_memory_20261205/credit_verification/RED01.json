@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic fixtures only; no live research module or remote writes",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "origin156_build/native_agent/test_credit156.py",
+    "CreditTests.test_derived_fit_cost_flip_is_rejected",
+    "CreditTests.test_duplicate_seed_is_rejected",
+    "CreditTests.test_derived_complete_cpu_flip_is_rejected",
+    "CreditTests.test_strength_interval_flip_is_rejected"
+  ],
+  "source_sha256": "adf560bab7d0a95ebd8688c61c955b803e25fd931a3d6bf51c5cd9220f8fcb4d",
+  "test_sha256": "3ae95dc7378b52fb71beaf7b00a5feed2eaa097ce9b4748175db417ce05424f5",
+  "returncode": 1,
+  "expected_red_failures": 4,
+  "observed_harness_updates_before_rejection": 4,
+  "log_sha256": "7359a0038b43afb94801d9371185b761b0ac92ff5f9026cd78539bb602dfd7e9"
+}

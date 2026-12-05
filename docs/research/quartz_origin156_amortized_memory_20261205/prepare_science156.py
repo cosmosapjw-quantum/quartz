@@ -15,6 +15,41 @@ from common156 import D, ROOT, RUN, PY, read, write, sha, env
 OPS = ROOT.parent / 'quartz_origin156_operations_20261205' / 'preparation'
 
 
+def input_identity(name):
+    """Bind retries to actual code and relevant completed upstream artifacts."""
+    sources = ['common156.py', 'research156.py', 'gate156.py', 'fit156.py',
+               'external156.py', 'asset_snapshot156.py', 'prepare_science156.py',
+               'run_campaign156.py', 'EXECUTION_CONTRACT156.json', 'NUMERICS156.md',
+               'HARNESS_RULES156.json', 'harness156.py']
+    paths = [D / n for n in sources] + [RUN / 'mcts_demo156',
+        ROOT / 'docs/research/quartz_origin152_adaptive_memory_20261204/learning152.py',
+        ROOT / 'docs/research/quartz_origin154_cpu_memory_20261205/PLAN154.json']
+    campaign = name in {'teachers', 'students', 'cost_window0', 'cost_window1',
+        'binding_window0', 'binding_window1', 'native_games', 'external_games',
+        'external_audit', 'external_summary'}
+    model_users = {'calibration', 'fixture_probe', 'dual_player', 'gate_acquisition',
+        'gate_training', 'plan', 'trained_gate_probe', 'external_plan'}
+    if name in model_users or campaign:
+        paths += [D / 'FROZEN_MODELS156.json']
+        paths += sorted((RUN / 'frozen_models').glob('*.bin')) + sorted((RUN / 'epoch_models').glob('*.bin'))
+    if name == 'panel': paths += sorted((RUN / 'parent_panels').glob('*.json'))
+    if name not in {'models', 'assets', 'panel'}: paths += [RUN / 'learning156/PANEL156.json']
+    if name in {'fixture_probe', 'dual_player', 'gate_acquisition', 'gate_training',
+                'plan', 'trained_gate_probe', 'external_plan'} or campaign:
+        paths += [RUN / 'budget156/CALIBRATION156.json']
+    if name == 'gate_training': paths += [RUN / 'gate156/ACQUISITIONS156.json']
+    if name in {'plan', 'trained_gate_probe', 'external_plan'} or campaign:
+        paths += [RUN / 'gate156' / x for x in ('GATE156.json', 'TRACE156.json', 'BLIND156.json', 'ACQUISITIONS156.json')]
+    if name in {'trained_gate_probe', 'external_plan'} or campaign: paths += [D / 'PLAN156.json']
+    if campaign: paths += [D / 'RELEASE156.json']
+    if name == 'students': paths += sorted((RUN / 'learning156/teachers').glob('*.json'))
+    if name == 'native_games': paths += sorted((RUN / 'learning156/models').rglob('*.bin')) + sorted((RUN / 'learning156/models').rglob('*.fit.json'))
+    if name in {'absolute_assets', 'runtime_assets', 'external_plan', 'external_games', 'external_audit', 'external_summary'}:
+        paths += [D / 'ASSET_MATERIALIZATION156.json', RUN / 'external_assets/ASSET_BACKUP154.json']
+    if name in {'external_games', 'external_audit', 'external_summary'}: paths += [RUN / 'external156/PLAN.json']
+    return {str(p): sha(p) for p in paths}
+
+
 def host_context():
     return {'utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'logical_cpus': os.cpu_count(), 'load_average': list(os.getloadavg()),
@@ -25,9 +60,11 @@ def execute(name, args):
     OPS.mkdir(parents=True, exist_ok=True)
     receipt = OPS / (name + '.json')
     command = [str(PY), '-B', *map(str, args)]
+    inputs = input_identity(name)
     if receipt.exists():
         old = read(receipt)
         assert old['command'] == command and old['returncode'] == 0, 'failed prefix requires explicit diagnosis'
+        assert old['input_sha256_after'] == old['input_sha256'] == inputs, 'historical receipt has changed or unstable code/input bytes'
         assert sha(OPS / old['log']) == old['log_sha256']
         return old
     log = OPS / (name + '.log')
@@ -40,12 +77,14 @@ def execute(name, args):
     after = resource.getrusage(resource.RUSAGE_CHILDREN)
     result = {'schema': 'origin156_preparation_step/v1', 'name': name, 'command': command,
               'returncode': proc.returncode, 'log': log.name, 'log_sha256': sha(log),
+              'input_sha256': inputs, 'input_sha256_after': input_identity(name),
               'wall_ns': time.perf_counter_ns() - w0, 'coordinator_cpu_ns': time.process_time_ns() - c0,
               'child_cpu_ns': round(1e9 * (after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime)),
               'host_before': host, 'host_after': host_context()}
     write(receipt, result)
     print('PREP156_DONE', name, proc.returncode, result['wall_ns'], flush=True)
     assert proc.returncode == 0, (name, str(log))
+    assert result['input_sha256_after'] == inputs, 'input changed during phase'
     return result
 
 

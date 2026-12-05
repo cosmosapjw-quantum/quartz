@@ -1,0 +1,509 @@
+{
+  "arithmetic": "Python Fraction; no floating-point theorem check",
+  "corpus_novelty_scope": "Root reports no previous Shapley/Hankel/Caratheodory/affine-monoid construction in reviewed Quartz corpus; this agent does not claim independent exhaustive corpus search.",
+  "date_kst": "2026-12-05",
+  "excluded_as_not_new": [
+    "Neyman allocation",
+    "directed asymmetric lag"
+  ],
+  "global_mathematical_novelty_claimed": false,
+  "new_fits": 0,
+  "new_games": 0,
+  "new_native_queries": 0,
+  "production_algorithm_changed": false,
+  "schema": "origin156_exact_reserves/v1",
+  "source_scope": "local reserve_agent only",
+  "source_sha256": "42b88ea24237fc1b699ee8e939f52ffb37a02316caa546f5a008ccb9e23002b4",
+  "stages": [
+    {
+      "dummy_component_witness": {
+        "cost_interaction": "0",
+        "costs": {
+          "00": "100",
+          "01": "90",
+          "10": "100",
+          "11": "90"
+        },
+        "exact_efficiency": true,
+        "path_marginals": {
+          "gate_then_model": {
+            "gate": "10",
+            "model": "0"
+          },
+          "model_then_gate": {
+            "gate": "10",
+            "model": "0"
+          }
+        },
+        "phi_gate": "10",
+        "phi_model": "0",
+        "total_saving": "10"
+      },
+      "evidence_status": {
+        "code": "implementation-verified with exact rational witnesses",
+        "derivation": "derived",
+        "performance": "unresolved"
+      },
+      "exact_identity": true,
+      "finite_cost_tables_checked": 256,
+      "harmful_component_witness": {
+        "cost_interaction": "10",
+        "costs": {
+          "00": "100",
+          "01": "80",
+          "10": "120",
+          "11": "110"
+        },
+        "exact_efficiency": true,
+        "path_marginals": {
+          "gate_then_model": {
+            "gate": "20",
+            "model": "-30"
+          },
+          "model_then_gate": {
+            "gate": "10",
+            "model": "-20"
+          }
+        },
+        "phi_gate": "15",
+        "phi_model": "-25",
+        "total_saving": "-10"
+      },
+      "idea": "two-factor full-cost attribution",
+      "input_kind": "constructed exact cost tables; not observed Quartz measurements",
+      "scientific_limit": "measurement-table counterfactual allocation, not a causal mechanism proof or equal-compute comparison",
+      "stage": "C07",
+      "witness": {
+        "cost_interaction": "-10",
+        "costs": {
+          "00": "100",
+          "01": "90",
+          "10": "80",
+          "11": "60"
+        },
+        "exact_efficiency": true,
+        "path_marginals": {
+          "gate_then_model": {
+            "gate": "10",
+            "model": "30"
+          },
+          "model_then_gate": {
+            "gate": "20",
+            "model": "20"
+          }
+        },
+        "phi_gate": "15",
+        "phi_model": "25",
+        "total_saving": "40"
+      }
+    },
+    {
+      "evidence_status": {
+        "code": "implementation-verified with exact rational witnesses",
+        "controller_benefit": "unresolved",
+        "derivation": "derived"
+      },
+      "feedthrough_boundary_witness": {
+        "a": "1",
+        "b": "1",
+        "determinant": "1/4",
+        "dynamic_markov_hankel": [
+          [
+            "2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/4"
+          ]
+        ],
+        "h": [
+          "2",
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/16"
+        ],
+        "index": "h[k]=C A^k B; separate direct feedthrough D is excluded from h[0]",
+        "lambda1": "0",
+        "lambda2": "1/2",
+        "realization_class": "finite-dimensional scalar-input scalar-output LTI over rational/real numbers; zero initial state",
+        "scalar_LTI_even_with_free_feedthrough_impossible": false,
+        "scalar_dynamic_LTI_impossible": true,
+        "tail_determinant": "0"
+      },
+      "finite_parameter_cases_checked": 81,
+      "idea": "two-mode Hankel obstruction to scalar LTI state",
+      "nonzero_determinants": 24,
+      "scientific_limit": "dynamic Markov sequence and scalar LTI class only; no lower bound for nonlinear/time-varying coding or arbitrary finite-horizon lookup",
+      "stage": "C08",
+      "two_state_convolution_witness": {
+        "drives": [
+          "1",
+          "0",
+          "1/2",
+          "-1/3",
+          "0",
+          "2/5"
+        ],
+        "outputs": [
+          "19/15",
+          "131/150",
+          "643/500",
+          "24083/45000",
+          "211747/450000",
+          "4160723/4500000"
+        ]
+      },
+      "witness": {
+        "a": "2/3",
+        "b": "3/5",
+        "determinant": "8/125",
+        "dynamic_markov_hankel": [
+          [
+            "19/15",
+            "131/150"
+          ],
+          [
+            "131/150",
+            "979/1500"
+          ]
+        ],
+        "h": [
+          "19/15",
+          "131/150",
+          "979/1500",
+          "7811/15000",
+          "65299/150000"
+        ],
+        "index": "h[k]=C A^k B; separate direct feedthrough D is excluded from h[0]",
+        "lambda1": "1/2",
+        "lambda2": "9/10",
+        "realization_class": "finite-dimensional scalar-input scalar-output LTI over rational/real numbers; zero initial state",
+        "scalar_LTI_even_with_free_feedthrough_impossible": true,
+        "scalar_dynamic_LTI_impossible": true,
+        "tail_determinant": "18/625"
+      }
+    },
+    {
+      "evidence_status": {
+        "code": "implementation-verified with exact rational replay",
+        "derivation": "derived",
+        "production_integration": "reserve only"
+      },
+      "exact_associative_cases_checked": 100,
+      "idea": "ordered affine segment composition for exact offline trace replay",
+      "identity": {
+        "a": "1",
+        "b": "0"
+      },
+      "noncommutative_witness": {
+        "f": {
+          "a": "1/2",
+          "b": "1/2"
+        },
+        "f_after_g": {
+          "a": "9/20",
+          "b": "1/2"
+        },
+        "g": {
+          "a": "9/10",
+          "b": "0"
+        },
+        "g_after_f": {
+          "a": "9/20",
+          "b": "9/20"
+        }
+      },
+      "scientific_limit": "frozen observed drives; no native float bitwise equality, online feedback equivalence, changed-cost equivalence, or speedup claim",
+      "stage": "C09",
+      "trace_channels": [
+        {
+          "chunk_transforms": [
+            {
+              "a": "1/16",
+              "b": "-15/256"
+            },
+            {
+              "a": "1/16",
+              "b": "49/144"
+            },
+            {
+              "a": "1/16",
+              "b": "23/192"
+            }
+          ],
+          "final": "83065/589824",
+          "frozen_drives": [
+            "9/16",
+            "0",
+            "-3/8",
+            "0",
+            "1/3",
+            "-4/9",
+            "3/8",
+            "9/16",
+            "0",
+            "-3/8",
+            "0",
+            "1/3"
+          ],
+          "lambda_value": "1/2",
+          "serial_states": [
+            "0",
+            "9/32",
+            "9/64",
+            "-15/128",
+            "-15/256",
+            "211/1536",
+            "-1415/9216",
+            "2041/18432",
+            "12409/36864",
+            "12409/73728",
+            "-15239/147456",
+            "-15239/294912",
+            "83065/589824"
+          ],
+          "total_transform": {
+            "a": "1/4096",
+            "b": "83065/589824"
+          }
+        },
+        {
+          "chunk_transforms": [
+            {
+              "a": "6561/10000",
+              "b": "72113/1125000"
+            },
+            {
+              "a": "6561/10000",
+              "b": "-8777/400000"
+            },
+            {
+              "a": "6561/10000",
+              "b": "273/12500"
+            }
+          ],
+          "final": "109489578843/3125000000000",
+          "frozen_drives": [
+            "16/25",
+            "-1/3",
+            "0",
+            "4/9",
+            "-8/15",
+            "-9/16",
+            "1/4",
+            "2/5",
+            "0",
+            "16/25",
+            "-1/3",
+            "0"
+          ],
+          "lambda_value": "9/10",
+          "serial_states": [
+            "0",
+            "8/125",
+            "91/3750",
+            "273/12500",
+            "72113/1125000",
+            "16339/3750000",
+            "-163527/3125000",
+            "-690493/31250000",
+            "6285563/312500000",
+            "56570067/3125000000",
+            "2509130603/31250000000",
+            "36496526281/937500000000",
+            "109489578843/3125000000000"
+          ],
+          "total_transform": {
+            "a": "282429536481/1000000000000",
+            "b": "109489578843/3125000000000"
+          }
+        }
+      ]
+    },
+    {
+      "actual_elimination_rounds": 325,
+      "evidence_status": {
+        "code": "implementation-verified with exact rational Gaussian elimination",
+        "derivation": "derived",
+        "search_performance": "unresolved"
+      },
+      "finite_convex_inputs_checked": 150,
+      "idea": "constructive convex-support elimination for affine metadata",
+      "nonlinear_nonpreservation_witness": {
+        "after": "1",
+        "before": "5/3",
+        "function": "x squared",
+        "mean": [
+          "1"
+        ]
+      },
+      "one_dimensional_witness": {
+        "dimension": 1,
+        "final_support": 1,
+        "initial_positive_support": 3,
+        "original_indices": [
+          0,
+          1,
+          2
+        ],
+        "original_points": [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        "original_weights": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "preserved_functions": "all affine functions of the supplied metadata coordinates only",
+        "preserved_mean": [
+          "1"
+        ],
+        "source_nodes_or_payloads_deleted": 0,
+        "steps": [
+          {
+            "active_indices": [
+              0,
+              1,
+              2
+            ],
+            "alpha": [
+              "1",
+              "-2",
+              "1"
+            ],
+            "removed_summary_indices": [
+              0,
+              2
+            ],
+            "t": "1/3",
+            "weights_after": [
+              "0",
+              "1",
+              "0"
+            ],
+            "weights_before": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ]
+          }
+        ],
+        "summary_weights": [
+          "1"
+        ],
+        "support_bound": 2,
+        "surviving_summary_indices": [
+          1
+        ]
+      },
+      "scientific_limit": "summary coordinates and affine observables only; no payload/state identity merging, nonlinear future utility preservation, or optimal minimum support claim",
+      "stage": "C10",
+      "two_dimensional_witness": {
+        "dimension": 2,
+        "final_support": 3,
+        "initial_positive_support": 5,
+        "original_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "original_points": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "original_weights": [
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5",
+          "1/5"
+        ],
+        "preserved_functions": "all affine functions of the supplied metadata coordinates only",
+        "preserved_mean": [
+          "1/2",
+          "1/2"
+        ],
+        "source_nodes_or_payloads_deleted": 0,
+        "steps": [
+          {
+            "active_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "alpha": [
+              "-1",
+              "1",
+              "-1",
+              "1",
+              "0"
+            ],
+            "removed_summary_indices": [
+              1,
+              3
+            ],
+            "t": "1/5",
+            "weights_after": [
+              "2/5",
+              "0",
+              "2/5",
+              "0",
+              "1/5"
+            ],
+            "weights_before": [
+              "1/5",
+              "1/5",
+              "1/5",
+              "1/5",
+              "1/5"
+            ]
+          }
+        ],
+        "summary_weights": [
+          "2/5",
+          "2/5",
+          "1/5"
+        ],
+        "support_bound": 3,
+        "surviving_summary_indices": [
+          0,
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "status": "exact_finite_witnesses_verified"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "origin156_preseed_independent_review_tests/v1",
+  "reviewer": "/root/literature156",
+  "source": {
+    "path": "/workspace/scratch/65059a36fd14/origin156_build/storage_agent/preseed_external_dedup156.py",
+    "sha256": "1a79c55ae6cab14dce8cc1bbe08e0eb2b05556d7c5754e20ae2bf9bc3d3ec42c",
+    "bytes": 18725
+  },
+  "tests": {
+    "path": "/workspace/scratch/65059a36fd14/origin156_build/storage_agent/test_preseed_external_dedup156.py",
+    "sha256": "d203c551ed9ba1e8d7bd678bec205d750c8fc422d16b32e4572483a4d858f673",
+    "bytes": 21893
+  },
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "origin156_build/storage_agent",
+    "-p",
+    "test_preseed_external_dedup156.py",
+    "-v"
+  ],
+  "observed_exit_code": 0,
+  "test_methods": 30,
+  "reported_elapsed_seconds": 0.552,
+  "wall_seconds": 0.677453816999332,
+  "log": {
+    "path": "/workspace/scratch/65059a36fd14/origin156_build/storage_agent/PRESEED_REVIEW_TEST156.log",
+    "sha256": "09258b2f29cae91735d745427023ebee26351bbedf3fd1910f1b1c84771edcc8",
+    "bytes": 5023
+  },
+  "scope": "local temporary filesystem only; actual device separation/Git/process gates mocked; no remote/NAS/scientific execution"
+}

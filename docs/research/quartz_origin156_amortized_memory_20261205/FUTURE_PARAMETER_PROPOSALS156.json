@@ -1,0 +1,586 @@
+{
+  "observed_mechanism_flags": {
+    "Q_local_acceptance": 2062,
+    "Q_over_P_training_cpu_log2": -0.16201473745413247,
+    "Q_rejection_reasons": {
+      "accepted": 2062,
+      "observed_base_increased": 146
+    },
+    "Q_selected_vs_true_descent_disagreements": 0,
+    "T_offline_pair_route_flips": 35,
+    "binding_horizon_eligibility": {
+      "all_declared_lengths_eligible": true,
+      "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+      "declared_lengths": [
+        1,
+        2,
+        8,
+        32
+      ],
+      "eligible_lengths": [
+        1,
+        2,
+        8,
+        32
+      ],
+      "status": "all_declared_lengths_eligible"
+    },
+    "binding_observed_positive_lengths": [
+      1,
+      8,
+      32
+    ],
+    "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+    "observed_cost_available": true,
+    "physical_savings_without_cpu_gain": 712
+  },
+  "rows": [
+    {
+      "acceptance_boundary": "Both windows and complete lifetimes; no model/policy/work parity substitution under CPU adaptation.",
+      "component": "immutable_binding",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "retain_control_or_reserve",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P01",
+      "implementation_requirement": "existing_api_future_contract",
+      "motivation": "Extend the paid episode length beyond measured1/2/8/32 to test residual-aware amortization; inspect all lengths, not a presumed universal break-even.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": false,
+      "parameters": {
+        "arms": [
+          "G"
+        ],
+        "binding_scopes": [
+          "legacy155",
+          "model_gate"
+        ],
+        "cap": 16,
+        "context": "repeat_root",
+        "kind": "binding",
+        "query_lengths": [
+          64,
+          128
+        ],
+        "resources": [
+          "fixed_logical",
+          "cpu"
+        ]
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    },
+    {
+      "acceptance_boundary": "Use new roots/run/context; observed156 windows are not a new independent trial.",
+      "component": "immutable_binding",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "prioritize_mechanism_test",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P02",
+      "implementation_requirement": "existing_api_future_contract",
+      "motivation": "Replicate the full factorial on a fresh declared root panel to localize binding overhead independently of physical forward savings.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": true,
+      "parameters": {
+        "arms": [
+          "G"
+        ],
+        "binding_scopes": [
+          "legacy155",
+          "gate",
+          "model",
+          "model_gate"
+        ],
+        "cap": 16,
+        "context": "repeat_root",
+        "kind": "binding",
+        "query_lengths": [
+          1,
+          2,
+          8,
+          32
+        ],
+        "resources": [
+          "fixed_logical",
+          "cpu"
+        ]
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    },
+    {
+      "acceptance_boundary": "No old-epoch evaluator output or visits may be imported; a future contract must explicitly permit these additional lengths.",
+      "component": "epoch_retention",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "prioritize_mechanism_test",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P03",
+      "implementation_requirement": "existing_api_future_contract",
+      "motivation": "Test the measured epoch invalidation boundary over longer episodes while retaining fresh live statistics and current evaluator identity.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": true,
+      "parameters": {
+        "arms": [
+          "F",
+          "M",
+          "G",
+          "T",
+          "B"
+        ],
+        "cap": 16,
+        "context": "trained_epoch",
+        "kind": "main",
+        "query_lengths": [
+          2,
+          8,
+          32
+        ],
+        "resources": [
+          "fixed_logical",
+          "cpu"
+        ]
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    },
+    {
+      "acceptance_boundary": "Native/artifact validation currently freezes .5/.9; other decays require implementation parity and new actual training before use.",
+      "component": "past_pair_gate",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "prioritize_mechanism_test",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P04",
+      "implementation_requirement": "requires_source_and_contract_change",
+      "motivation": "Use actual lag exposure and fixed-gate pair sensitivity to motivate a declared trace-timescale grid, keeping causal order and the113-parameter/blind comparison.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": true,
+      "parameters": {
+        "feature_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "include_blind": true,
+        "input_lag": 1,
+        "parameter_count": 113,
+        "trace_decay_pairs": [
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.5,
+            0.9
+          ],
+          [
+            0.75,
+            0.975
+          ]
+        ]
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    },
+    {
+      "acceptance_boundary": "Keep the independent hinge right derivative and actual serialized loss guard. No current fit or heldout-selected checkpoint is changed.",
+      "component": "guarded_cached_Q",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "retain_control_or_reserve",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P05",
+      "implementation_requirement": "requires_source_and_contract_change",
+      "motivation": "Use observed beta, orthogonal energy and rejection reasons to test the cost of the imposed base-descent margin on new training roots.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": false,
+      "parameters": {
+        "candidate_cast": "serialized_float32",
+        "comparator": "own_current_post_base",
+        "gamma_grid": [
+          0.0,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "primary_sgd_lr": 0.08,
+        "primary_steps": 48,
+        "sigma": 0.5
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    },
+    {
+      "acceptance_boundary": "Any arithmetic reorder is a separate roundoff arm with actual-update/guard tests and full gradient provenance; no algebraic equality implies byte equality.",
+      "component": "guarded_cached_Q",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "retain_control_or_reserve",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P06",
+      "implementation_requirement": "requires_source_and_contract_change",
+      "motivation": "Compare direct head arithmetic with the derived sample-Gram geometry where actual Q/P CPU and action dimension suggest useful savings.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": false,
+      "parameters": {
+        "head_geometry_providers": [
+          "current_direct_head",
+          "sample_residual_Gram"
+        ],
+        "hidden_width": 32,
+        "preserve_actual_expression_ties": true,
+        "preserve_general_mask_jacobian": true
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    },
+    {
+      "acceptance_boundary": "An endpoint-only claim across a changing best envelope is invalid; prove each segment and retain full serialized fallback.",
+      "component": "guarded_cached_Q",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "retain_control_or_reserve",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P07",
+      "implementation_requirement": "requires_source_and_contract_change",
+      "motivation": "Investigate the reserved whole-segment inactive-hinge certificate using measured rejection/tie behavior as motivation.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": false,
+      "parameters": {
+        "inactive_row_certificate": [
+          "none",
+          "whole_segment_endpoints"
+        ],
+        "retain_full_candidate_guard": true,
+        "skip_uncertified_rows": false
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    },
+    {
+      "acceptance_boundary": "New retention policy and exposure contract need implementation and complete cost. No entire historical pruning/branch-merging algorithm is declared implemented.",
+      "component": "conditional_long_memory",
+      "current_model_or_contract_changed": false,
+      "evidence_status": "observed_mechanism_motivated_proposal",
+      "execution_status": "not_executed_prospective_recipe",
+      "followup_triage": "prioritize_mechanism_test",
+      "heldout_used_to_select_parameters": false,
+      "id": "M156-P08",
+      "implementation_requirement": "requires_source_and_contract_change",
+      "motivation": "Retain failed retention/audit components as a future paid long-memory write and retrieval experiment informed by measured epoch/horizon burden.",
+      "new_performance_credit": false,
+      "observed_mechanism_flags": {
+        "Q_local_acceptance": 2062,
+        "Q_over_P_training_cpu_log2": -0.16201473745413247,
+        "Q_rejection_reasons": {
+          "accepted": 2062,
+          "observed_base_increased": 146
+        },
+        "Q_selected_vs_true_descent_disagreements": 0,
+        "T_offline_pair_route_flips": 35,
+        "binding_horizon_eligibility": {
+          "all_declared_lengths_eligible": true,
+          "condition": "Complete declared lane/window/family population and upstream fixed-logical policy/chosen/value/model/work parity. No selective deletion or renormalization of failed pairs.",
+          "declared_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "eligible_lengths": [
+            1,
+            2,
+            8,
+            32
+          ],
+          "status": "all_declared_lengths_eligible"
+        },
+        "binding_observed_positive_lengths": [
+          1,
+          8,
+          32
+        ],
+        "epoch_fixed_logical_worst_observed_log2_cpu_ratio": 0.09590121596226742,
+        "observed_cost_available": true,
+        "physical_savings_without_cpu_gain": 712
+      },
+      "observed_mechanism_followup_trigger": true,
+      "parameters": {
+        "identity": "complete_rule_history_evaluator_contract",
+        "revival_period_candidates": [
+          8,
+          16,
+          32
+        ],
+        "write_policy": [
+          "current_exact_store",
+          "costed_conditional_write"
+        ]
+      },
+      "requires_new_frozen_plan_and_output_run": true,
+      "triage_scope": "Planning label from declared cost/training mechanism diagnostics only; not a proposal weight, performance credit, parameter optimum or heldout selection."
+    }
+  ],
+  "schema": "origin156_prospective_parameter_table/v1",
+  "selection_scope": "Parameters are a disclosed future grid. This module neither ranks by heldout outcome nor selects a present model/threshold/trace/optimizer.",
+  "separate_cognitive_recipes": "All retained model/entropy/proof/audit recipes remain in the context catalog; no CTM/CMM/plastic/SNN implementation or experiment is asserted."
+}

@@ -1,0 +1,137 @@
+{
+  "after_harness_sha256": "0052f88fef1637aff8a371c4528f787586396e370cf2180017c8b25ac6aa13e2",
+  "after_weights": {
+    "N156-C01": 0.06654053964149681,
+    "N156-C02": 0.06554068736025176,
+    "N156-C03": 0.06536149862284718,
+    "N156-C04": 0.06546450792295062,
+    "N156-C05": 0.06548354235479756,
+    "N156-R01": 0.07279811096429532,
+    "N156-R02": 0.06662517534549948,
+    "N156-R03": 0.06544267323257101,
+    "N156-R04": 0.06548237986132695,
+    "N156-R05": 0.06543245452047845,
+    "N156-R06": 0.06543245452047845,
+    "N156-R07": 0.07589849382725543,
+    "N156-R08": 0.06550258373660484,
+    "N156-R09": 0.06349231435254128,
+    "N156-R10": 0.06550258373660484
+  },
+  "before_weights": {
+    "N156-C01": 0.06749041749575488,
+    "N156-C02": 0.0664727154229988,
+    "N156-C03": 0.06629032773144491,
+    "N156-C04": 0.06639517599772869,
+    "N156-C05": 0.06641455024041207,
+    "N156-R01": 0.06857038578641925,
+    "N156-R02": 0.06757656415262446,
+    "N156-R03": 0.06636255036417592,
+    "N156-R04": 0.06641336699360971,
+    "N156-R05": 0.06636255036417592,
+    "N156-R06": 0.06636255036417592,
+    "N156-R07": 0.06749041749575488,
+    "N156-R08": 0.06643393155712943,
+    "N156-R09": 0.06493056447646581,
+    "N156-R10": 0.06643393155712943
+  },
+  "blocked_events": [],
+  "new_independence_claim": false,
+  "preempirical_snapshot_sha256": "69e39c0c608d94851f9a417e9daaf6e5ca388826ac2b53f1368048854b03d00f",
+  "results_sha256": "e3dddb971e1b8453d10481d0a0e8e46a5b41965e7bbbdc79ea82b7f825b04e86",
+  "rules_sha256": "57062ac8b104fa9554405b865a116e1076809cdb0e941de88d8d0a1847f1316f",
+  "schema": "origin156_reconciled_allocation_update/v1",
+  "source_sha256": "9c1cec99b9fe0a1d2567d39fab4c8682b61126f4e8d2dd24b1f8315b55519f21",
+  "status": "source_bound_exploratory_update",
+  "weight_snapshot_scope": "after empirical updates, before subsequent stage candidates are admitted",
+  "source_report_sha256": "d283a0039109ff46378c147955af75e1c33ca6e7b33584fe3df2001da58f9877",
+  "events": [
+    {
+      "candidate": "N156-R01",
+      "event_id": "empirical156:3ff1328c9223f8ea74af5f5ff88ca7ae1d8cca876bb5a2c1efde7f48a50fd82d",
+      "raw_components": 368,
+      "reused_without_recredit": false,
+      "rule": "binding_cost",
+      "score": 0.09144514206991441,
+      "unclipped_score": 0.09144514206991441
+    },
+    {
+      "candidate": "N156-R09",
+      "event_id": "empirical156:daa763ae9871d107d6606646b9819b27dbc67ae0db96e03759db90eeeb8028bb",
+      "raw_components": 552,
+      "reused_without_recredit": false,
+      "rule": "trace_cost",
+      "score": -0.012400925391607583,
+      "unclipped_score": -0.012400925391607583
+    },
+    {
+      "candidate": "N156-R07",
+      "event_id": "empirical156:9de1842e11b126f3d7e9af283f61fb3c14872620da009e11d6e3776cee375c42",
+      "raw_components": 92,
+      "reused_without_recredit": false,
+      "rule": "Q_fit_cost",
+      "score": 0.16201473745413247,
+      "unclipped_score": 0.16201473745413247
+    },
+    {
+      "candidate": "N156-R03",
+      "event_id": "empirical156:9a29affe8c70b9ba545efb3d55b9a413b0a69f8664a1c7b90d8005226c358386",
+      "raw_components": 92,
+      "reused_without_recredit": false,
+      "rule": "Q_heldout",
+      "score": 0.00019612058404411723,
+      "unclipped_score": 0.00019612058404411723
+    },
+    {
+      "candidate": "N156-R09",
+      "event_id": "empirical156:e19781a9425cf38140e04d041c9a67bdd6e38039108f61092f86df523618f214",
+      "raw_components": 92,
+      "reused_without_recredit": false,
+      "rule": "trace_heldout",
+      "score": 0.00182544145635541,
+      "unclipped_score": 0.00182544145635541
+    },
+    {
+      "candidate": "N156-R09",
+      "event_id": "empirical156:fa8c53ce37e04348f14afd1b37c6abcf2d48f58eec60905ec5f73b34b4f9f6be",
+      "raw_components": 46,
+      "reused_without_recredit": false,
+      "rule": "trace_search",
+      "score": 0.0,
+      "unclipped_score": 0.0
+    },
+    {
+      "candidate": "N156-R09",
+      "event_id": "empirical156:bfa3d62752f566cdf28e2f76d75ab4b3bcb5be909816be62ca22d0b7f5aea5d9",
+      "raw_components": 46,
+      "reused_without_recredit": false,
+      "rule": "trace_blind_ablation",
+      "score": 0.0,
+      "unclipped_score": 0.0
+    },
+    {
+      "candidate": "N156-R03",
+      "event_id": "empirical156:694c991a06754bb48b728e985812562a6a5f94fbbea9d2c5896d8024c7796ef2",
+      "raw_components": 180,
+      "reused_without_recredit": false,
+      "rule": "Q_weight_games",
+      "score": 0.0,
+      "unclipped_score": 0.0
+    },
+    {
+      "candidate": "N156-R09",
+      "event_id": "empirical156:8225399d8fdd22eed2b76773b1226870ccfc19e0a7c29c5ba1f5960fd471f337",
+      "raw_components": 92,
+      "reused_without_recredit": false,
+      "rule": "trace_weight_games",
+      "score": 0.0,
+      "unclipped_score": 0.0
+    }
+  ],
+  "reconstruction": {
+    "analyzer_sha256": "94487d4d27d1956f494fbea693ede82c16cd679cd91d0227a7ab7e4b3ad0f215",
+    "reconciler_sha256": "3587256cd008750df3fdf3dd1b9f11c74d2d9806d5fa2d89fadbc9de1781bf63",
+    "scope": "raw cost/fit/game report reconstruction and exact declared coverage; no new training or independent trials",
+    "status": "raw_reports_reconstructed_before_credit"
+  },
+  "scope": "Exact scalar fields copied from actual update; detailed raw provenance remains in bound source_report"
+}

@@ -1,0 +1,291 @@
+{
+  "schema": "origin156_mutation_implementation_verification/v1",
+  "status": "corrected_local_tests_pass_actual_results_pending",
+  "source": {
+    "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/mutation156.py",
+    "sha256": "e5724b0c8cba02204b215029e015807a4cff3aa3e70723929a476144b3c858e1",
+    "bytes": 64848
+  },
+  "evidence": {
+    "mutation156.py": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/mutation156.py",
+      "sha256": "e5724b0c8cba02204b215029e015807a4cff3aa3e70723929a476144b3c858e1",
+      "bytes": 64848
+    },
+    "test_mutation156.py": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/test_mutation156.py",
+      "sha256": "81eddbbe0383da4d0ca3c48f497e52fb40928d29f6df61f2bbd22dff1512f22b",
+      "bytes": 22473
+    },
+    "MUTATION_INPUTS156.json": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/MUTATION_INPUTS156.json",
+      "sha256": "74ef7cc80b76dfa498c62c6dc336861719bc71e36ab375bc5c5734196fe7b788",
+      "bytes": 1996
+    },
+    "MUTATION_HANDOFF156.md": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/MUTATION_HANDOFF156.md",
+      "sha256": "a264b73db5af66a71d17f3f28b008eb03883112fabed33d8786ab377bc150d80",
+      "bytes": 13030
+    },
+    "verification/CATALOG_CHECK01_TRANSCRIPTION.json": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/CATALOG_CHECK01_TRANSCRIPTION.json",
+      "sha256": "9bb99ec16b3b7d795675eaed6633c4a194129ff7f3eaefd5ee61f0d8fa5d9d0e",
+      "bytes": 3110
+    },
+    "verification/REMOTE_CATALOG_TOOL01.json": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/REMOTE_CATALOG_TOOL01.json",
+      "sha256": "75bfb21e85b334468f9ee6eaa1312b13de131975ee22402a6d714ac19f6ee069",
+      "bytes": 3042
+    },
+    "verification/TEST01.log": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST01.log",
+      "sha256": "30bdc5a485a61dcce8dbd62258059739a156884404cd40eb361af26109073b20",
+      "bytes": 1315
+    },
+    "verification/TEST02.log": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST02.log",
+      "sha256": "fb59d25128ed2f75cd2b8083dd9ae55c87c80a28a75a82045c62be81253a11bd",
+      "bytes": 1315
+    },
+    "verification/TEST03.log": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST03.log",
+      "sha256": "8d41c0323a73fa0f568fcccf28736c9f3bf6dca9fc5add31555c937d1aea1c30",
+      "bytes": 1911
+    },
+    "verification/TEST04.log": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST04.log",
+      "sha256": "c66c5e4c12f9f471cbaa9d45cc3f30a9776a2673dbaaae841c4c853021d2e757",
+      "bytes": 2367
+    },
+    "verification/TEST05.log": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST05.log",
+      "sha256": "3c9fb404c15053ef22542cd6f6af6eabf94be558bc1e11fb451424aac534b5ef",
+      "bytes": 3457
+    },
+    "verification/TEST05_RESULT.json": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST05_RESULT.json",
+      "sha256": "9019b5422c23ca85741e306b19208b2f0789f25a36f19b2c086d953b679bca9a",
+      "bytes": 348
+    },
+    "verification/TEST06.log": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST06.log",
+      "sha256": "13ccf180049762683d23ea48501dd43edaf3a719802440e939d42d70577d39f0",
+      "bytes": 3457
+    },
+    "verification/TEST06_RESULT.json": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST06_RESULT.json",
+      "sha256": "bcb924f6e0953286f0a131e8f52f28cd19726eafa60169db24dffb22b2f0b7da",
+      "bytes": 958
+    },
+    "../reserve_agent/MUTATION_REVIEW156.md": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/reserve_agent/MUTATION_REVIEW156.md",
+      "sha256": "3324d951a60361a4bafcd208f8c920f47bb808205e78c883c89b12f04e3a05bd",
+      "bytes": 14120
+    }
+  },
+  "test_dependencies": {
+    "synthetic156.py": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/analysis_agent/synthetic156.py",
+      "sha256": "702c8757da755413f60f4c72957c91f47ef8f7eabe5021873f6db89602067851",
+      "bytes": 8804
+    },
+    "reconcile_fit156.py": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/analysis_agent/reconcile_fit156.py",
+      "sha256": "3587256cd008750df3fdf3dd1b9f11c74d2d9806d5fa2d89fadbc9de1781bf63",
+      "bytes": 33289
+    }
+  },
+  "synthetic_suite": {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "origin156_build/mutation_agent",
+      "-p",
+      "test_mutation156.py",
+      "-v"
+    ],
+    "observed_exit_code": 0,
+    "wall_seconds": 0.26633172000583727,
+    "test_count": 23,
+    "reported_elapsed_seconds": 0.177,
+    "source": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/mutation156.py",
+      "sha256": "e5724b0c8cba02204b215029e015807a4cff3aa3e70723929a476144b3c858e1",
+      "bytes": 64848
+    },
+    "tests": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/test_mutation156.py",
+      "sha256": "81eddbbe0383da4d0ca3c48f497e52fb40928d29f6df61f2bbd22dff1512f22b",
+      "bytes": 22473
+    },
+    "raw_log": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/verification/TEST06.log",
+      "sha256": "13ccf180049762683d23ea48501dd43edaf3a719802440e939d42d70577d39f0",
+      "bytes": 3457
+    }
+  },
+  "preserved_original": {
+    "source": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/history/pre_review_d69ed4d18b28/mutation156.py",
+      "sha256": "d69ed4d18b2850408fb235693fcd52efcc5bcb0a47dc2ba65ce9669bb044313c",
+      "bytes": 55991
+    },
+    "tests": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/history/pre_review_d69ed4d18b28/test_mutation156.py",
+      "sha256": "3c358289f8a82474b7b5c353624f9ba64f0183408239dfdf80e7cbcf2c4b6196",
+      "bytes": 15837
+    },
+    "handoff": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/history/pre_review_d69ed4d18b28/MUTATION_HANDOFF156.md",
+      "sha256": "825e40b863152e549c8f732fb10f52a50b98121720e450a235dcfcee0e448295",
+      "bytes": 10074
+    },
+    "verification": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/history/pre_review_d69ed4d18b28/MUTATION_VERIFICATION156.json",
+      "sha256": "5382f1b320c90fabf391a4de4aba8e65f4b24cf1ae5a75a473ee53726a1b17ff",
+      "bytes": 7238
+    },
+    "preservation_manifest": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/history/pre_review_d69ed4d18b28/PRESERVATION156.json",
+      "sha256": "f8f5919e68ccf66008fd0c6be943ef0a0d80dc75cd5c04e3692218ee83db31e4",
+      "bytes": 2097
+    },
+    "all_11_files_rehashed_equal": true,
+    "original_17_test_proof": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/mutation_agent/history/pre_review_d69ed4d18b28/verification/TEST04.log",
+      "sha256": "c66c5e4c12f9f471cbaa9d45cc3f30a9776a2673dbaaae841c4c853021d2e757",
+      "bytes": 2367
+    }
+  },
+  "actual_catalog_check": {
+    "remote_process_id": 1426579,
+    "receipt": {
+      "all_whole_candidates_rerun": false,
+      "cpu_ns": 635585416,
+      "current_available": 15,
+      "elapsed_wall_ns": 671876020,
+      "final155": 20,
+      "historic": 1051,
+      "missing_current": [
+        "N156-C06",
+        "N156-C07",
+        "N156-C08",
+        "N156-C09",
+        "N156-C10"
+      ],
+      "new_performance_credit": false,
+      "new_scientific_experiments": 0,
+      "payload_kinds": {
+        "exact_AST_source_segment": 24,
+        "literal_text_payload": 35,
+        "registry_numeric_literal_only": 593,
+        "structured_registry_payload": 139
+      },
+      "payload_resolution": {
+        "embedded_final_candidate_only_no_separate_payload_reference": 40,
+        "no_resolvable_retained_payload_reference": 20,
+        "retained_numeric_literals_only_no_algorithm_payload": 779,
+        "retained_payload_reference_resolved": 212
+      },
+      "payloads": 791,
+      "recovered_contexts": 1071,
+      "source_sha256": "d69ed4d18b2850408fb235693fcd52efcc5bcb0a47dc2ba65ce9669bb044313c",
+      "sources": {
+        "current_harness_snapshot": {
+          "bytes": 26827,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/MATHHARNESS156.json",
+          "sha256": "6b956dd45923f5a1393121cf3b9e10788aebff45bea4700dd9549433b317bb19"
+        },
+        "parent_harness": {
+          "bytes": 1974109,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/MATHHARNESS155.json",
+          "sha256": "d193d38583cb383dd9c4779d2c928a29f9e86e51d07dcfd13ebad71d79378938"
+        },
+        "parent_mutation": {
+          "bytes": 29991168,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/MUTATION_CLOSE155.json",
+          "sha256": "333c32f203c8a10e36a1e3994e6e88cc27531d8b3c2d789f33ab0d49f1fc980b"
+        },
+        "payload_library": {
+          "bytes": 7182786,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin153_demand_memory_20261204/RESURRECTION153.json",
+          "sha256": "693a91eb8609d0525a7dccfabcd955accca72915a7ff9de98a6bb6bb2c36d202"
+        },
+        "recovery": {
+          "bytes": 3408668,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin156_amortized_memory_20261205/docs/research/quartz_origin156_amortized_memory_20261205/RESURRECTION156.json",
+          "sha256": "1cd85bba5a6f9472aa29b1d48ea864816f19e7a380d60e781a824c87fdd409eb"
+        },
+        "registry": {
+          "bytes": 6197067,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin155_causal_memory_20261205/docs/research/quartz_origin155_causal_memory_20261205/RESURRECTION155.json",
+          "sha256": "4e5b0b20bb3a0a2072feb257650eedce938ac287d9e46b640b9ed271b191abba"
+        }
+      },
+      "status": "catalog_only_readback_verified"
+    },
+    "scope": "Parsed transcription of exact tool stdout; remote raw receipt remains OPS/mutation/CATALOG_CHECK01.json",
+    "applies_to_original_source_sha256": "d69ed4d18b2850408fb235693fcd52efcc5bcb0a47dc2ba65ce9669bb044313c",
+    "revised_source_remote_catalog_rerun": false,
+    "large_source_files_remotely_rehashed_by_this_revision": false
+  },
+  "source_change_scope": {
+    "changed_functions": [
+      "cost_diagnostics",
+      "gate_diagnostics",
+      "markdown_report",
+      "pair_sensitivity",
+      "prospective_parameters"
+    ],
+    "added_functions": [
+      "cost_pair_ids",
+      "expected_cost_pairs"
+    ],
+    "all_other_function_texts_byte_equal": true,
+    "unchanged_function_source_sha256": {
+      "build_catalog": "22ad3410d28ea2886cc2aa2a5adc00c92100240f2594f3db46b42e9f9750f495",
+      "head_diagnostics": "fd64f20eb36b911cb52e8c41800beec7707f3ae97c5b8a0c1d52e57a644951d5",
+      "expand_executable_probes": "32f9446459775a9b9f9528fa89e623e870e05754cc72b278931a64d39f140dec"
+    }
+  },
+  "independent_review": {
+    "reviewer": "/root/literature156/mutation_cost_review",
+    "status": "no_blocker_in_changed_core",
+    "reviewed_core_source_sha256": "77fadfca2ebab099f04589a6163da83a800146c6f9674177876bc0c893f7991c",
+    "final_source_delta_after_core_review": "Only two markdown_report output lines expose already computed pair population and eligibility/provenance limits; final-source TEST06 passed.",
+    "checks": [
+      {
+        "windows": 1,
+        "synthetic_raw_cells": 2116,
+        "synthetic_main_pairs": 1656,
+        "synthetic_binding_pairs": 920,
+        "accepted": true
+      },
+      {
+        "windows": 2,
+        "synthetic_raw_cells": 4232,
+        "synthetic_main_pairs": 3312,
+        "synthetic_binding_pairs": 1840,
+        "accepted": true
+      }
+    ],
+    "actual_analyzer_cost_pair_helper_used": true,
+    "actual_results_or_receipt_file_validation": false,
+    "reviewer_initial_script_syntax_error_corrected": true,
+    "report": {
+      "path": "/workspace/scratch/65059a36fd14/origin156_build/reserve_agent/MUTATION_REVIEW156.md",
+      "sha256": "3324d951a60361a4bafcd208f8c920f47bb808205e78c883c89b12f04e3a05bd",
+      "bytes": 14120
+    }
+  },
+  "actual_origin156_experiments_run": 0,
+  "actual_results_analysis": "not_run",
+  "revised_source_deployed_remotely": false,
+  "D_RUN_Git_mutations": false,
+  "NAS_access": false,
+  "new_performance_credit": false
+}

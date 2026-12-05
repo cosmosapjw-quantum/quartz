@@ -1,0 +1,332 @@
+{
+  "allocation_driver_sha256": "37555e1fca23131379864c24dd5dc82af8f5057ced529c283ca4de1057cf4cee",
+  "allocation_rules_sha256": "57062ac8b104fa9554405b865a116e1076809cdb0e941de88d8d0a1847f1316f",
+  "binary_sha256": "2c7ab094852e6044e72aeb8c86767e37d8f162b63de5d96a3f7323bc93a7e50e",
+  "blind_gate_sha256": "44959b4aeac91d81c8a74c88a0a8b7775aa847f4323f48507b7a840c11870df8",
+  "calibration_sha256": "3a4b393bab6c2423e1ae519c143191d1ff5e46bf8f2a86f85a13e712b8d31304",
+  "common_sha256": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+  "contract_sha256": "fe3586270a4f03d63884a5b0b19aba3fc3b9b79ae88f4e7b445549152fb651f4",
+  "cost": {
+    "allin": "native complete process start/open/bind/warmups/query/close/destruction + client CPU once; setupfit/acquisition separately",
+    "binding_factorial": {
+      "cap": 16,
+      "cells_per_window": 736,
+      "contexts": [
+        "repeat_root"
+      ],
+      "lengths": [
+        1,
+        2,
+        8,
+        32
+      ],
+      "modes": [
+        "fixed_logical",
+        "cpu"
+      ],
+      "scopes": [
+        "legacy155",
+        "gate",
+        "model",
+        "model_gate"
+      ]
+    },
+    "main_arms": [
+      "F",
+      "M",
+      "G",
+      "T",
+      "B"
+    ],
+    "main_cap": 16,
+    "main_cells_per_window": 1380,
+    "main_context_lengths": {
+      "cold": 1,
+      "forward_descendant": 2,
+      "repeat32": 32,
+      "repeat8": 8,
+      "repeat_root": 2,
+      "trained_epoch": 2
+    },
+    "modes": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "no_concurrent_controlled_jobs": true,
+    "windows": 2,
+    "workers": 1
+  },
+  "driver_sha256": "ce66f7fb3363d73cd5ce82351fb490a9a64ae94fbfe669c2bbc05ac5fa6cfce0",
+  "families": [
+    "tictactoe",
+    "chess",
+    "go",
+    "gomoku",
+    "connect4",
+    "hex"
+  ],
+  "fit_driver_sha256": "96e5ae8d31ff58cb54f10fd561d6c7edfd4d6d9b8bd50620df4010eda064b2b3",
+  "frozen_models": {
+    "chess": {
+      "F": "8564ece814ae46b6b7c1cc7a1e33ee032f08ed9190f15b15a0cc57bf1ac7d437",
+      "epoch_D": "4432ecd152484544249bd3c09baba0b2a37911cb5c1b9cd3cb50490a2bb28bf5"
+    },
+    "chess960": {
+      "F": "b5c4e7e9349a188032b719323ba91ccd5faba3365fa7dca6bfcd0bc5b026ba45",
+      "epoch_D": "6f7c0c5f4a0dd734b9c14fdeb4e825c8ecea7bb3d89d64d48c5e640775d44720"
+    },
+    "go13_cn": {
+      "F": "7fdf76ab80fbd46fff801393878d9504d80c30c40fa00df3cc36d47124a84750",
+      "epoch_D": "d23ed56d10512856d5fc6064ef7c1287a3b4f723660c88bbe09c11f2611734d5"
+    },
+    "go13_jp": {
+      "F": "e7bdb883e3d28903967611a61b516db2f153bb7eb09e8dda9468545199ec3311",
+      "epoch_D": "74c025768cb62b2ff5a42e22227a22d6d4548e3ca135cb3be9b96e30c389c7c8"
+    },
+    "go13_kr": {
+      "F": "15e38d1a6e239f074cf1dfa1a21aa25f7e05dad915d8ebe5ac620cab70657728",
+      "epoch_D": "c94e7dd8a8a836ad206dfb77fa663d504faedfa69f121c79b684fda619b57471"
+    },
+    "go19_cn": {
+      "F": "1906ab286de075071d74fde87ecbc0faca2b53e4a2c648601a59ff2bba0fe614",
+      "epoch_D": "7ff1b47677a28d24fbfdaa56820c661221fa40cfdae4bddc2cf1cbf643064df5"
+    },
+    "go19_jp": {
+      "F": "c7f8f78c002407dde77397eb14a3790392e3cb8c767b350549e70c0a0e71e1de",
+      "epoch_D": "22d3b0df9c2397e72c2c4b0318f7fe523dbd728beec2bba088d240c9844b45b9"
+    },
+    "go19_kr": {
+      "F": "e28d1b3f6d4e0df5e439916c98dd9257376f8f82184fe4e604b09ca92e289d1c",
+      "epoch_D": "7cb0d2050ead86bc9f366260f7cdc1329f5bfcb3f86c6386a34aac3141a238dd"
+    },
+    "go5_cn": {
+      "F": "4b11f961b4ce610651043ce3c2566996717f3f115d88edc924892504c4f0d7c3",
+      "epoch_D": "b7903cea84d3fdda65dffd3a453edce34bb60eed7f781fa892967f46665b168b"
+    },
+    "go9_cn": {
+      "F": "ca8c5cad27b3cf0c0860f8196f184cf383a610c31142827800d7d43feea69f28",
+      "epoch_D": "bbd97d6f92d12106f8374c8a1176c0df04409a32f81993eefb70ee3abb9359f5"
+    },
+    "go9_jp": {
+      "F": "da0966c8cb3b837e2cedd07c7b45ba9d43183fff89a7458f3a335aae47382fe4",
+      "epoch_D": "0bb11a438de3c275d1da81878a20977f1f3edfe654b2b45c062168a4fe01b364"
+    },
+    "go9_kr": {
+      "F": "22f15ecfd6c593d6cbbd492bd9c7d19a419576fc076a2f65b57207051e07bb58",
+      "epoch_D": "595fb13fb54d9b44771010c6a012e2a625433a30acf4baf1b53d63fe396dbc22"
+    },
+    "gomoku15_caro": {
+      "F": "ac86d42046856b9f2abfb74d31f7b6e37ffbf752498999d404c3b3cce012a8a0",
+      "epoch_D": "da04f8332ccefc681b8e5eb89e176b1dff76919d192c3aa8421d40e36d0ecf04"
+    },
+    "gomoku15_free": {
+      "F": "c708dafe31480bc2482d9f8a0a6b2e8d7df613c7e6d461411b6a72cde692ec28",
+      "epoch_D": "f281cc1c0e22948c04d2ad7b995264b93c10639e14b8fef2330ce1f26d81830e"
+    },
+    "gomoku15_omok": {
+      "F": "19a7f75a283e9f6cd88072435125b9f7a1473202cfa0920e8e4110e0c277958c",
+      "epoch_D": "7aad74540a2a9aee9fbd54c07fc70ed6a894272e3d2d9fa05ca6595a437823ae"
+    },
+    "gomoku15_renju": {
+      "F": "285e4ccebd31be956797472ae375e053c9c1e68301f5e1fa9e6865c8388b6f91",
+      "epoch_D": "ff85c056331872906d1c70284ffbd4f530e3a7cc6241d21a57567678ba55a539"
+    },
+    "gomoku15_std": {
+      "F": "7d4ba1b755a7cfe63b551fc045ffb6704f408fbcb5bf92b69d981e4daf877027",
+      "epoch_D": "122b7f63cf6cb9535cd8930e3b150c8ce43dca0b5a47d3e98c303ec9185cd1ec"
+    },
+    "gomoku7": {
+      "F": "2da17f961e28856ce9204e9d6b44e6cd3ebbd5e4c7deec8159e7ee6efe1d99d4",
+      "epoch_D": "772317faa585db86a8872f3ebd2fc1838ffe5aaae2de9565ebf813ea68b05e31"
+    },
+    "gomoku9": {
+      "F": "9d87ac457121f50ceaca4aa77c538d7aa2747107b7b41560c0520aff9fbf53c1",
+      "epoch_D": "9b75c79dfe41a201f78d4b1d3cada2d44e0ae9de2d2bd8c4bddb54edd9630822"
+    },
+    "gravity_connect4": {
+      "F": "c6a23a7b0c7218a3c6f166c9977757e3432549d226e5d2674d88449faf44e5cf",
+      "epoch_D": "384982997ea9f76ec01bf1abe61f5aca6ae5f35aa28f17acde11118e6c60bfbc"
+    },
+    "hex5": {
+      "F": "f17ff36fab17033b7e796164d4f1c05f107cc609865f510718b45813b4c5b502",
+      "epoch_D": "e886c96c39857d1cd661b4a0743e74c8d342ad7e0bd31feaa582cd2cb6998c2f"
+    },
+    "rapfi15": {
+      "F": "ba993a5d791846d615edb4fbb486d7083b1bfb11be7ab5c101d45c2ecee3ec73",
+      "epoch_D": "952242396c8f0d38efe7e23202602e54f10d145e7bf6b1c8d65580aca50c1f66"
+    },
+    "tictactoe": {
+      "F": "c6b9cbe86c1bfba5d0e519e6c8d6712c925816cb207238ca7d28baa56f02f3c9",
+      "epoch_D": "e76a424e4981bf32266a798f838fbeb1a3150b0240fac36356ad152b4529e3ed"
+    }
+  },
+  "frozen_models_manifest_sha256": "3bd80c269c37d87f3efb7a5462fce51501801fbb963313dfb582be6a53728601",
+  "games": {
+    "Q_P_extra_opening_indices": [
+      1
+    ],
+    "color_reverse": true,
+    "dedicated_native_process_per_player": true,
+    "native_starts": 736,
+    "nominal_cap": 16,
+    "ply_limit_go": 128,
+    "ply_limit_other": 120,
+    "search_opening_indices": [
+      0
+    ],
+    "search_pairs": [
+      [
+        "M",
+        "F"
+      ],
+      [
+        "G",
+        "M"
+      ],
+      [
+        "T",
+        "G"
+      ],
+      [
+        "T",
+        "B"
+      ]
+    ],
+    "student_opening_indices": [
+      0
+    ],
+    "student_pairs": [
+      [
+        "M",
+        "F"
+      ],
+      [
+        "G",
+        "F"
+      ],
+      [
+        "T",
+        "G"
+      ],
+      [
+        "P",
+        "G"
+      ],
+      [
+        "Q",
+        "P"
+      ]
+    ],
+    "unknown": "errors, wall/ply censor and Japanese void retained separately; no draw substitution",
+    "wall_limit_seconds": 180
+  },
+  "gate_acquisition_manifest_sha256": "5a103f83604feadf97db9864c13222d8039a46c92ead04f97b65543d8c7f7f86",
+  "gate_driver_sha256": "453142e48cfa93ea313c3666cce2113722cd2241c8c25fb9892ec1607b5b40dd",
+  "gate_fit": {
+    "caps": [
+      16,
+      32
+    ],
+    "causal_behavior": "forced temporal memory for warmups; final forced-memory/bypass pair; same paid trace inference work",
+    "contexts": [
+      "cold",
+      "repeat_root",
+      "forward_descendant",
+      "trained_epoch",
+      "repeat8"
+    ],
+    "dtype": "float64",
+    "family_weighting": "equal total family mass",
+    "features": "bypass prequery14vector; static first12, T14, B14with last2zero",
+    "labels": [
+      "G",
+      "T",
+      "B"
+    ],
+    "lr": 0.01,
+    "modes": [
+      "fixed_logical",
+      "cpu"
+    ],
+    "optimizer": "Adam",
+    "paired_acquisition_roots_per_lane": 4,
+    "pairs": 1840,
+    "parameters": 113,
+    "seed": 1560501,
+    "split": "training roots only; no heldout gate selection",
+    "target": "final native operation F minus M CPU milliseconds; full session and setup cost evaluated separately",
+    "updates": 512
+  },
+  "gate_sha256": "0c676ea8dca3647e95897d055ed47515a97050949e6ac31991e1fb5bae95b169",
+  "helper_sha256": "44d01d3ba8fe6c71240c8c6f033cf2bacdc50b1c11a306ab59665fe375e12c47",
+  "lanes": [
+    "chess",
+    "chess960",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "go5_cn",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "gomoku15_caro",
+    "gomoku15_free",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_std",
+    "gomoku7",
+    "gomoku9",
+    "gravity_connect4",
+    "hex5",
+    "rapfi15",
+    "tictactoe"
+  ],
+  "panel_sha256": "b6db721d8f9e757860859e82619c49c5566fd18fe6556e66e4b4d3baf357892f",
+  "parent": "33dab1ff1a06b162fdb64c5401159fb22ff58026",
+  "schema": "origin156_frozen_plan/v1",
+  "scoring_sha256": "b61b8c137613bea19e0e18d7ee26334fc04cc34f6fd9a40e890c6b6592e514a2",
+  "seeds": [
+    1565101,
+    1565103
+  ],
+  "source_commit": "d2cf35ba306237dbb37ad9b234882051c3071960",
+  "student_labels": [
+    "F",
+    "M",
+    "G",
+    "T",
+    "B",
+    "D",
+    "P",
+    "Q"
+  ],
+  "trace_gate_sha256": "055bbd020aa91ac5c46ffb563f93371d7c91688d41b47d11b882c61c9ccd621c",
+  "training": {
+    "P_Q_targets": "same G teacher/batch/init/primary optimizer; Q separate roundoff implementation arm",
+    "Q_guard": "loaded nonpolicy byte equality and computational base/hinge/value guard relative to own post-base; same loss function",
+    "dtype": "float32",
+    "fits": 368,
+    "gap_lambda": 0.25,
+    "gradient_recording": "primary and P/Q head streams captured before updates; compressed lossless raw arrays; setup and verification CPU included",
+    "head_Q": "generalized finite-mask actual-mass and same-rounded-tie Jacobian; one post-base H/value snapshot",
+    "labels": [
+      "F",
+      "M",
+      "G",
+      "T",
+      "B",
+      "D",
+      "P",
+      "Q"
+    ],
+    "lr": 0.08,
+    "reference_logical_cap": 128,
+    "selection": "fixed final48, no test choice",
+    "teacher_cap": 32,
+    "teacher_warmups": 2,
+    "updates": 48
+  }
+}

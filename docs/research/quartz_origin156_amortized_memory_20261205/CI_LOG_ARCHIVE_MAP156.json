@@ -1,0 +1,30 @@
+{
+  "schema": "origin156_raw_CI_log_archive_transition/v1",
+  "reason": "git diff --cached --check refused trailing whitespace and terminal blank lines in two preserved CI evidence logs, before stage commit or stage-ledger append",
+  "raw_bytes_edited": false,
+  "scientific_sources_or_params_changed": false,
+  "stage_candidate_already_admitted": "N156-C06",
+  "candidate_readmission": false,
+  "historical_receipts_rewritten": false,
+  "files": [
+    {
+      "original_observed_document_path": "ci/C05_job_145545998123.log",
+      "raw_RUN_path": "verification156/raw_ci_logs/C05_job_145545998123.log",
+      "raw_sha256": "90967265289ffcb6c60910a40b1c88eb2f7bb971474eff40c6e1ca084bbf7dca",
+      "raw_bytes": 120343,
+      "gzip_document_path": "ci/C05_job_145545998123.log.gz",
+      "gzip_sha256": "2dba665a75913ac049704145e4e5533cffac453cbe07ab679cd6687c80346086",
+      "roundtrip_byte_identity": true
+    },
+    {
+      "original_observed_document_path": "ci/C05_job_145545998322.log",
+      "raw_RUN_path": "verification156/raw_ci_logs/C05_job_145545998322.log",
+      "raw_sha256": "40089dd1b9dc1e5957441562bb71dacb38965416667e1bb0b8a02d5365f030ba",
+      "raw_bytes": 331647,
+      "gzip_document_path": "ci/C05_job_145545998322.log.gz",
+      "gzip_sha256": "b5e9800949ec70b2091bf812baeb9db50be791d4105dbf1bb23903f3e2edc6de",
+      "roundtrip_byte_identity": true
+    }
+  ],
+  "failed_attempt_RUN_path": "failures156/publication_whitespace_attempt01"
+}

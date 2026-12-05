@@ -1,0 +1,105 @@
+{
+  "actual_external_execution": false,
+  "actual_scientific_execution": false,
+  "adapter_common_or_pins_modified": false,
+  "child_system_cpu_s": 0.123914,
+  "child_user_cpu_s": 0.49765899999999996,
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "origin156_build/storage_agent",
+    "-p",
+    "test_preseed_external_dedup156.py",
+    "-v"
+  ],
+  "common156_sha256": "0ee03cadfc579b39fd24d5860bf1f8f155d9d018ec0e4a4b712c98a02e8cf42e",
+  "elapsed_wall_s": 0.6238346839963924,
+  "exit_code": 0,
+  "files": {
+    "EXTERNAL_DEDUP_HANDOFF156.md": {
+      "bytes": 8107,
+      "sha256": "05466045d9627cc1f9f3eb80725214ee72518596c13a1613cb217021b194e148"
+    },
+    "TEST_DEDUP156_01.log": {
+      "bytes": 8512,
+      "sha256": "8110af8100c9cb19af3512764752aca2442d94e122060aaf22336aaadca5ad13"
+    },
+    "TEST_DEDUP156_02.log": {
+      "bytes": 3057,
+      "sha256": "d0ccb4e2035eda344dfde8a2136c1e903a55c301d1e0b0eb58bc66ef14569d9b"
+    },
+    "TEST_DEDUP156_03.log": {
+      "bytes": 3057,
+      "sha256": "d6f33075f088e465ea5986cee9fc20befe67e1a65fb35fea30e5bbf4c8e321bf"
+    },
+    "TEST_DEDUP156_04_RED.log": {
+      "bytes": 16033,
+      "sha256": "dc68394ca9ab2cb2b39e013bc110b0549eb070ab6edf3b5bb8ef55dd7468878d"
+    },
+    "TEST_DEDUP156_05_GREEN.log": {
+      "bytes": 5023,
+      "sha256": "7e5fc30f148f85b02b6a869d119cce1479963b3d943f29db70d74ec798b6a61d"
+    },
+    "TEST_DEDUP156_06_FINAL.log": {
+      "bytes": 5023,
+      "sha256": "f34033cadfef99c46e884b0474e980aa213351d9cf96eb65aa90d00579f08d81"
+    },
+    "cleanup_hot_backup156.py": {
+      "bytes": 14984,
+      "sha256": "5c45d96bc731976878da80e1be86d07523be37e9f43e1f83e750dc2e063cfa26"
+    },
+    "hot_backup156.py": {
+      "bytes": 28916,
+      "sha256": "78dcc8343549b1df8247d4cc16787cfb9a2aae5d3b43d0df41530b984436ddac"
+    },
+    "preseed_external_dedup156.py": {
+      "bytes": 18725,
+      "sha256": "1a79c55ae6cab14dce8cc1bbe08e0eb2b05556d7c5754e20ae2bf9bc3d3ec42c"
+    },
+    "test_preseed_external_dedup156.py": {
+      "bytes": 21893,
+      "sha256": "d203c551ed9ba1e8d7bd678bec205d750c8fc422d16b32e4572483a4d858f673"
+    }
+  },
+  "initial_failure_classification": "fixture BASE path bytes differed across two separately generated ledgers; replaced fixture generation with independent ordinary file copy, preserving refusal behavior",
+  "mocked_boundaries": [
+    "fixed deployment paths",
+    "different physical devices",
+    "read-only remote Git",
+    "same-UID process census"
+  ],
+  "performance_claim": null,
+  "raw_failures_preserved": [
+    "TEST_DEDUP156_01.log",
+    "TEST_DEDUP156_04_RED.log"
+  ],
+  "real_boundaries": [
+    "full file hashing",
+    "regular-file/symlink checks",
+    "hardlink shared inode and nlink",
+    "no-overwrite OS link",
+    "readback failure preserving names",
+    "original adapter C06 mirror full SHA of unknown existing object",
+    "unchanged STATE/pub/source identities",
+    "final completed source/destination stat comparison after all context/authority checks"
+  ],
+  "remote_Git_or_NAS_mutation": false,
+  "review_fix": {
+    "added_cases": "source/destination x same-size byte write/mode change/unlink x new hardlink/existing verified object",
+    "defect": "CAS change after link_one readback could produce stale success because new digest not in C05 STATE and parent authority ignores current CAS stats",
+    "minimal_change": "After final RUN/context/parent checks, all completed source/destination paths must exist and exactly match recorded after/before stat before success",
+    "old_test_results_scope": "18 tests did not cover this temporal change boundary; no actual external execution occurred",
+    "pre_fix_source_sha256": "bb77450f7536e32357bfce440a8f677fb9d0e3cbff2e339f86748d2570cf3269",
+    "preserved_history": "history/pre_final_recheck_bb77450f7536",
+    "red_failures": 12,
+    "red_tests": 30
+  },
+  "schema": "origin156_external_dedup_source_verification/v1",
+  "started_unix_ns": 1796448978042336239,
+  "status": "implementation_verified_temp_fixtures",
+  "test_methods": 30
+}
