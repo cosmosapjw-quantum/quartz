@@ -1,0 +1,216 @@
+{
+  "schema": "origin155_ci_observation/v1",
+  "head": "d03f0fdfa69b23925609165d5faf2464585b4d75",
+  "event": "push",
+  "run_id": 47461196009,
+  "url": "https://github.com/cosmosapjw-quantum/quartz/actions/runs/47461196009",
+  "jobs": [
+    {
+      "id": 145486881679,
+      "name": "cargo test --release",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47461196009,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Cargo cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run cargo test (release)",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5
+        },
+        {
+          "name": "Post Cargo cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": 145486882211,
+      "name": "pytest tests/",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47461196009,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install Python dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check Ruff formatting",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5
+        },
+        {
+          "name": "Run pytest",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 145486882363,
+      "name": "real-loop smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47461196009,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install Python dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build Rust binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run real-loop smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "rust_failure_lines": [
+    "2026-12-05T01:29:58.9086728Z test mcts::tests::test_phase8c_run_par_quartz_honors_search_policy_halt ... FAILED",
+    "2026-12-05T01:29:59.4424636Z thread 'mcts::tests::test_phase8c_run_par_quartz_honors_search_policy_halt' (4135) panicked at src/mcts/mod.rs:3633:9:",
+    "2026-12-05T01:29:59.4425102Z run_par_quartz policy halt did not fire; iterations=974",
+    "2026-12-05T01:29:59.4426486Z test result: FAILED. 867 passed; 1 failed; 89 ignored; 0 measured; 0 filtered out; finished in 1.54s"
+  ],
+  "ruff_summary_lines": [
+    "2026-12-05T01:25:41.3223019Z 723 files would be reformatted, 213 files already formatted"
+  ],
+  "source_identity": {
+    "path": "src/mcts/mod.rs",
+    "current_blob": "ce3cb40bfd197d435ed5964aebb6b83b9701139e",
+    "parent154_blob": "ce3cb40bfd197d435ed5964aebb6b83b9701139e"
+  },
+  "interpretation": "Full CI is not green. This exact failure is in an unchanged parallel policy-halt test; unchanged source alone does not establish harmlessness or causal independence. Origin155 focused release tests and actual frozen campaigns are separate evidence. No source or threshold changes were made to obtain a passing CI result."
+}

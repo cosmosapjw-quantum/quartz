@@ -69,22 +69,30 @@ def preseed_parent_objects():
     parent = Path('/home/cosmosapjw/Dropbox/personal_projects/quartz_origin154_cpu_memory_backups/objects')
     copied = []
     seen = set()
+    # Directory membership avoids one FUSE metadata round-trip per raw file.
+    # The authoritative checkpoint still fully hashes the referenced objects.
+    present = {path.name for path in objects.iterdir()}
+    files_seen = 0
     for path in C.RUN.rglob('*'):
         if not path.is_file() or any(part in path.parts for part in ('target', '__pycache__', '.git')) or path.suffix == '.partial':
             continue
         digest = C.sha(path)
+        files_seen += 1
+        if files_seen % 5000 == 0:
+            print('PRESEED155_PROGRESS', files_seen, len(seen), flush=True)
         if digest in seen:
             continue
         seen.add(digest)
         target = objects / digest
         inherited = parent / digest
-        if not target.exists() and inherited.is_file():
+        if digest not in present and inherited.is_file():
             assert C.sha(inherited) == digest
             temporary = objects / (digest + '.preseed.partial')
             assert not temporary.exists()
             shutil.copyfile(inherited, temporary)
             assert C.sha(temporary) == digest
             os.replace(temporary, target)
+            present.add(digest)
             copied.append(digest)
     print('PRESEED155', json.dumps({'unique_run_objects_seen': len(seen), 'inherited_objects_copied': copied}), flush=True)
 
