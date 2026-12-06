@@ -1,0 +1,1314 @@
+{
+  "candidate_count": 20,
+  "candidate_ids": [
+    "N158-C01",
+    "N158-C02",
+    "N158-C03",
+    "N158-C04",
+    "N158-C05",
+    "N158-C06",
+    "N158-C07",
+    "N158-C08",
+    "N158-C09",
+    "N158-C10",
+    "N158-R01",
+    "N158-R02",
+    "N158-R03",
+    "N158-R04",
+    "N158-R05",
+    "N158-R06",
+    "N158-R07",
+    "N158-R08",
+    "N158-R09",
+    "N158-R10"
+  ],
+  "canonical_output_bytes_preserved": true,
+  "canonical_outputs": [
+    {
+      "bytes": 14238060,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/ANALYSIS158.json",
+      "sha256": "3109db3657abe457c8f675ceac33706bd4d1010dd996b75f8596c134bc834015"
+    },
+    {
+      "bytes": 23606312,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/MATHHARNESS158.json",
+      "sha256": "3dc98df2858b7e426a1fc6f315d3760c76ef4a1aafb99a178decc694edb9ba06"
+    },
+    {
+      "bytes": 9731013,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/MUTATIONS158.json",
+      "sha256": "e19a5cd950b0f2a2595a84ff70f532231c6b57c993e71e53af8d03501b822cac"
+    },
+    {
+      "bytes": 882,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/HARNESS_SUMMARY158.json",
+      "sha256": "34a1ec715b029e2b077658216ea6640a0475c634f2aebd3673b4d4a1e65cf576"
+    },
+    {
+      "bytes": 5753,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/WEIGHT_TRANSITIONS158.json",
+      "sha256": "bdfabe2e72eb4a9e879e3329c897063d23a9f3a23837470002508cf2d59848ec"
+    }
+  ],
+  "complete_controller_receipt": {
+    "bytes": 2326,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/complete_command_costs158/1796516445150440385-harness_c10.json",
+    "sha256": "6b7ee0eb58b7d68a1b75b593f68a2c2fb06e5300fc649628f3e79afeb1be4dd2"
+  },
+  "context_weights": [
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R03",
+      "context": "head_cpu_limited",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": 0.010500907169870267,
+      "event_id": "empirical158:57021b8d40b87e7ede803aa2626233eb91c3ea67569152c1c96565fef88e5be9",
+      "event_ids": [
+        "empirical158:57021b8d40b87e7ede803aa2626233eb91c3ea67569152c1c96565fef88e5be9"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.010632450078269962,
+        "connect4": 0.06357306589588915,
+        "go": -0.0027293182926081084,
+        "gomoku": -0.002657404815067127,
+        "hex": 0.00006474226417821053,
+        "tictactoe": 0.015386808045099435
+      },
+      "inherited_log_priority": 0.037300840637628896,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02284852733148716,
+            "log_priority": 0.02284852733148716
+          },
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0.25,
+            "historical_event_ids": [
+              "empirical157:6b0f3b3fcc81fbedb8e5207e154dc18d89098f48f8bf5cc9bab9608ac6a71f18"
+            ],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.275558197769544
+          }
+        ],
+        "consulted_parents": [
+          "N157-C02",
+          "N157-C08"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0.03125,
+        "historical_lineage_component": 0.006050840637628892,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.037300840637628896,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": 0.04780174780749916,
+      "namespace": "cost",
+      "panel_gain": 0.010500907169870267,
+      "panel_lower": 0.010500907169870267,
+      "panel_upper": 0.010500907169870267,
+      "proposal_weight": 0.05104222771483191,
+      "score": 0.010500907169870267,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R03",
+      "context": "head_fixed96",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": -0.25,
+      "event_id": "empirical158:21f8fb454fbda9e13620198499bf25c715e43c23cbb249e10a1b624ce0893338",
+      "event_ids": [
+        "empirical158:21f8fb454fbda9e13620198499bf25c715e43c23cbb249e10a1b624ce0893338"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.5007013318097155,
+        "connect4": -0.0178927755608897,
+        "go": -0.6514733087433229,
+        "gomoku": -0.47321368813808856,
+        "hex": -0.13576189464468627,
+        "tictactoe": -0.019790835457855822
+      },
+      "inherited_log_priority": 0.037300840637628896,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02284852733148716,
+            "log_priority": 0.02284852733148716
+          },
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0.25,
+            "historical_event_ids": [
+              "empirical157:6b0f3b3fcc81fbedb8e5207e154dc18d89098f48f8bf5cc9bab9608ac6a71f18"
+            ],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.275558197769544
+          }
+        ],
+        "consulted_parents": [
+          "N157-C02",
+          "N157-C08"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0.03125,
+        "historical_lineage_component": 0.006050840637628892,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.037300840637628896,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": -0.2126991593623711,
+      "namespace": "cost",
+      "panel_gain": -0.29980563905909313,
+      "panel_lower": -0.29980563905909313,
+      "panel_upper": -0.29980563905909313,
+      "proposal_weight": 0.042001022453087504,
+      "score": -0.25,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R03",
+      "context": "head_cpu_limited",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": -0.007359346817912007,
+      "event_id": "empirical158:c11abafd91a6f9e14a72a2e3d2099b67c6b19e4ba92f05ba9bd17cf09de0d661",
+      "event_ids": [
+        "empirical158:c11abafd91a6f9e14a72a2e3d2099b67c6b19e4ba92f05ba9bd17cf09de0d661"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.03049394220834853,
+        "connect4": 0.00031458984565994424,
+        "go": -0.0061883320371016294,
+        "gomoku": -0.010674150085917516,
+        "hex": 0.000004172898802501379,
+        "tictactoe": 0.0028815806794331897
+      },
+      "inherited_log_priority": 0.006050840637628892,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02284852733148716,
+            "log_priority": 0.02284852733148716
+          },
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.02555819776954398
+          }
+        ],
+        "consulted_parents": [
+          "N157-C02",
+          "N157-C08"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0.006050840637628892,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.006050840637628892,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": -0.001308506180283115,
+      "namespace": "learning",
+      "panel_gain": -0.007359346817912007,
+      "panel_lower": -0.007359346817912007,
+      "panel_upper": -0.007359346817912007,
+      "proposal_weight": 0.04980799395294562,
+      "score": -0.007359346817912007,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "nats_per_root"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R03",
+      "context": "head_fixed96",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": 0.0005954920112926298,
+      "event_id": "empirical158:2b765d3f9529ce13b65213461c031dc28530f7ab090702125a512d704427476b",
+      "event_ids": [
+        "empirical158:2b765d3f9529ce13b65213461c031dc28530f7ab090702125a512d704427476b"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.00011482608864558468,
+        "connect4": 0.00012489164867142874,
+        "go": -0.0004214497130492341,
+        "gomoku": -0.0017745131615225875,
+        "hex": 0.000006286982904057936,
+        "tictactoe": 0.005752562399397698
+      },
+      "inherited_log_priority": 0.006050840637628892,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02284852733148716,
+            "log_priority": 0.02284852733148716
+          },
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.02555819776954398
+          }
+        ],
+        "consulted_parents": [
+          "N157-C02",
+          "N157-C08"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0.006050840637628892,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.006050840637628892,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": 0.006646332648921522,
+      "namespace": "learning",
+      "panel_gain": 0.0005954920112926298,
+      "panel_lower": 0.0005954920112926298,
+      "panel_upper": 0.0005954920112926298,
+      "proposal_weight": 0.050129735385697906,
+      "score": 0.0005954920112926298,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "nats_per_root"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R03",
+      "context": "head_deploy_cpu_limited",
+      "eligibility": {
+        "all_required_families": true,
+        "nonnull_outcomes": 552
+      },
+      "empirical_score": -0.00218054532327167,
+      "event_id": "empirical158:4976acc84781912013bb00c5dd5a43716f3f71fbbe632ce5684e9314eb0cb74f",
+      "event_ids": [
+        "empirical158:4976acc84781912013bb00c5dd5a43716f3f71fbbe632ce5684e9314eb0cb74f"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": 0.00047984662139131316,
+        "connect4": 0.000849796397936082,
+        "go": 0.002039201098331685,
+        "gomoku": 0.0005832875277035595,
+        "hex": -0.0007909626066652959,
+        "tictactoe": -0.016244440978327366
+      },
+      "inherited_log_priority": 0,
+      "inherited_prior": {
+        "compatible_parents": [],
+        "consulted_parents": [
+          "N157-C02",
+          "N157-C08"
+        ],
+        "factor": 0.25,
+        "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": -0.00218054532327167,
+      "namespace": "root_proxy",
+      "panel_gain": -0.00218054532327167,
+      "panel_lower": -0.00218054532327167,
+      "panel_upper": -0.00218054532327167,
+      "proposal_weight": 0.049917220537481946,
+      "score": -0.00218054532327167,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1_deployed_root",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R03",
+      "context": "head_deploy_fixed96",
+      "eligibility": {
+        "all_required_families": true,
+        "nonnull_outcomes": 552
+      },
+      "empirical_score": -0.009971554692390286,
+      "event_id": "empirical158:798325319cc21dcf9f83fe27747163e42409b1008181806f5ae691d62fbd5c54",
+      "event_ids": [
+        "empirical158:798325319cc21dcf9f83fe27747163e42409b1008181806f5ae691d62fbd5c54"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": 0.00435513265846968,
+        "connect4": 0.0019518644252392904,
+        "go": 0.010685848378979937,
+        "gomoku": 0.001431317306916037,
+        "hex": -0.003344674095500431,
+        "tictactoe": -0.07490881682844623
+      },
+      "inherited_log_priority": 0,
+      "inherited_prior": {
+        "compatible_parents": [],
+        "consulted_parents": [
+          "N157-C02",
+          "N157-C08"
+        ],
+        "factor": 0.25,
+        "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": -0.009971554692390286,
+      "namespace": "root_proxy",
+      "panel_gain": -0.009971554692390286,
+      "panel_lower": -0.009971554692390286,
+      "panel_upper": -0.009971554692390286,
+      "proposal_weight": 0.049622776723492835,
+      "score": -0.009971554692390286,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1_deployed_root",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R05",
+      "context": "head_cpu_limited",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": 0.007034286965840051,
+      "event_id": "empirical158:63936488eb0a7fba54f64ea36ff6d30ae7ecabfd964c7789f9ce9cce8dd174b8",
+      "event_ids": [
+        "empirical158:63936488eb0a7fba54f64ea36ff6d30ae7ecabfd964c7789f9ce9cce8dd174b8"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.008865236071507318,
+        "connect4": 0.04743831843840865,
+        "go": -0.001071147496312736,
+        "gomoku": -0.00034514725643497446,
+        "hex": 0.0031970018419220647,
+        "tictactoe": 0.0018519323389646224
+      },
+      "inherited_log_priority": 0.0344554862074891,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0.25,
+            "historical_event_ids": [
+              "empirical157:6b0f3b3fcc81fbedb8e5207e154dc18d89098f48f8bf5cc9bab9608ac6a71f18"
+            ],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.275558197769544
+          },
+          {
+            "candidate_id": "N157-R02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.00008569189036885897,
+            "log_priority": 0.00008569189036885897
+          }
+        ],
+        "consulted_parents": [
+          "N157-C08",
+          "N157-R02"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0.03125,
+        "historical_lineage_component": 0.0032054862074891045,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.0344554862074891,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": 0.04148977317332915,
+      "namespace": "cost",
+      "panel_gain": 0.007034286965840051,
+      "panel_lower": 0.007034286965840051,
+      "panel_upper": 0.007034286965840051,
+      "proposal_weight": 0.05078398607927631,
+      "score": 0.007034286965840051,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R05",
+      "context": "head_fixed96",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": 0.0102855536866702,
+      "event_id": "empirical158:8a824f57c0063daf6b68827af615b03a56b7de86f11da24002d9f579ab504c87",
+      "event_ids": [
+        "empirical158:8a824f57c0063daf6b68827af615b03a56b7de86f11da24002d9f579ab504c87"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.28454507336231416,
+        "connect4": 0.0022117890139153017,
+        "go": 0.13844268150037423,
+        "gomoku": 0.15543047034874638,
+        "hex": 0.06571714887453169,
+        "tictactoe": -0.01554369425523224
+      },
+      "inherited_log_priority": 0.0344554862074891,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0.25,
+            "historical_event_ids": [
+              "empirical157:6b0f3b3fcc81fbedb8e5207e154dc18d89098f48f8bf5cc9bab9608ac6a71f18"
+            ],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.275558197769544
+          },
+          {
+            "candidate_id": "N157-R02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.00008569189036885897,
+            "log_priority": 0.00008569189036885897
+          }
+        ],
+        "consulted_parents": [
+          "N157-C08",
+          "N157-R02"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0.03125,
+        "historical_lineage_component": 0.0032054862074891045,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.0344554862074891,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": 0.0447410398941593,
+      "namespace": "cost",
+      "panel_gain": 0.0102855536866702,
+      "panel_lower": 0.0102855536866702,
+      "panel_upper": 0.0102855536866702,
+      "proposal_weight": 0.05139698504605141,
+      "score": 0.0102855536866702,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R05",
+      "context": "head_cpu_limited",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": -0.0013211601178784067,
+      "event_id": "empirical158:0d2418f1b5b11f526e840d39c43603ea136d1b3020c7ce1e9d1deb705bee6b5f",
+      "event_ids": [
+        "empirical158:0d2418f1b5b11f526e840d39c43603ea136d1b3020c7ce1e9d1deb705bee6b5f"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.017710953926324245,
+        "connect4": 0.0002918074913140778,
+        "go": 0.0034154880449314114,
+        "gomoku": 0.0023344622197171553,
+        "hex": 0.0000051563935266803656,
+        "tictactoe": 0.0037370790695644787
+      },
+      "inherited_log_priority": 0.0032054862074891045,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.02555819776954398
+          },
+          {
+            "candidate_id": "N157-R02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.00008569189036885897,
+            "log_priority": 0.00008569189036885897
+          }
+        ],
+        "consulted_parents": [
+          "N157-C08",
+          "N157-R02"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0.0032054862074891045,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.0032054862074891045,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": 0.0018843260896106977,
+      "namespace": "learning",
+      "panel_gain": -0.0013211601178784067,
+      "panel_lower": -0.0013211601178784067,
+      "panel_upper": -0.0013211601178784067,
+      "proposal_weight": 0.04993529732164406,
+      "score": -0.0013211601178784067,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "nats_per_root"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R05",
+      "context": "head_fixed96",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": -0.01123435131163461,
+      "event_id": "empirical158:91c45b95ef822460f98feefe11bc0fdc6aa8fd7383fd953e489ada3e3a1f0cc6",
+      "event_ids": [
+        "empirical158:91c45b95ef822460f98feefe11bc0fdc6aa8fd7383fd953e489ada3e3a1f0cc6"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.0021811511284714293,
+        "connect4": 0.00007604019127827044,
+        "go": -0.0020253694101193117,
+        "gomoku": -0.07025652470182571,
+        "hex": -0.000030027452310547414,
+        "tictactoe": 0.007010924631641065
+      },
+      "inherited_log_priority": 0.0032054862074891045,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C08",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.02555819776954398,
+            "log_priority": 0.02555819776954398
+          },
+          {
+            "candidate_id": "N157-R02",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.00008569189036885897,
+            "log_priority": 0.00008569189036885897
+          }
+        ],
+        "consulted_parents": [
+          "N157-C08",
+          "N157-R02"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0.0032054862074891045,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.0032054862074891045,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": -0.008028865104145506,
+      "namespace": "learning",
+      "panel_gain": -0.01123435131163461,
+      "panel_lower": -0.01123435131163461,
+      "panel_upper": -0.01123435131163461,
+      "proposal_weight": 0.049545123720892065,
+      "score": -0.01123435131163461,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "nats_per_root"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R06",
+      "context": "fullnetwork48_test",
+      "eligibility": {
+        "all_required_families": true
+      },
+      "empirical_score": 0.0002831605030186004,
+      "event_id": "empirical158:ca77d40ad0648409c01fd3d9c532db44aa0ae2daef9519f8ebd546ee33eaa993",
+      "event_ids": [
+        "empirical158:ca77d40ad0648409c01fd3d9c532db44aa0ae2daef9519f8ebd546ee33eaa993"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": 0.008053526331306862,
+        "connect4": -0.001065755486653815,
+        "go": 0.0005133222096963298,
+        "gomoku": -0.001155165451789676,
+        "hex": 0.00001534916044166456,
+        "tictactoe": -0.004662313744889763
+      },
+      "inherited_log_priority": 0.003181683187873384,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C05",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.0027001502499627967,
+            "log_priority": 0.0027001502499627967
+          },
+          {
+            "candidate_id": "N157-R05",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.022753315253024278,
+            "log_priority": 0.022753315253024278
+          }
+        ],
+        "consulted_parents": [
+          "N157-C05",
+          "N157-R05"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0.003181683187873384,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.003181683187873384,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 23,
+      "log_priority": 0.0034648436908919847,
+      "namespace": "learning",
+      "panel_gain": 0.0002831605030186004,
+      "panel_lower": 0.0002831605030186004,
+      "panel_upper": 0.0002831605030186004,
+      "proposal_weight": 0.0499781530461119,
+      "score": 0.0002831605030186004,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "engine158:J_vs_F_learning",
+      "unit": "dimensionless_relative_test_loss_reduction"
+    },
+    {
+      "bounds_kind": "finite_panel_point",
+      "candidate_id": "N158-R06",
+      "context": "named512_horizon3",
+      "eligibility": {
+        "all_required_families": true,
+        "nonnull_outcomes": 504
+      },
+      "empirical_score": -0.010168921663578965,
+      "event_id": "empirical158:83218fcdc56861e0977f9e9c6ebd139332d511d2d4685711c217310a17283c43",
+      "event_ids": [
+        "empirical158:83218fcdc56861e0977f9e9c6ebd139332d511d2d4685711c217310a17283c43"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": -0.0017619661687982293,
+        "connect4": -0.000594492405960116,
+        "go": -0.0019261299723621725,
+        "gomoku": -0.004138822926764015,
+        "hex": -0.0007932193912511274,
+        "tictactoe": -0.051798899116338136
+      },
+      "inherited_log_priority": 0,
+      "inherited_prior": {
+        "compatible_parents": [],
+        "consulted_parents": [
+          "N157-C05",
+          "N157-R05"
+        ],
+        "factor": 0.25,
+        "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 21,
+      "log_priority": -0.010168921663578965,
+      "namespace": "root_proxy",
+      "panel_gain": -0.010168921663578965,
+      "panel_lower": -0.010168921663578965,
+      "panel_upper": -0.010168921663578965,
+      "proposal_weight": 0.049615344480779124,
+      "score": -0.010168921663578965,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "engine158:J_vs_F_root",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "bounds_kind": "finite_completion_range",
+      "candidate_id": "N158-R06",
+      "context": "native_transfer",
+      "eligibility": {
+        "all_required_families": true,
+        "nonnull_outcomes": 252,
+        "undefined_cycle_voids": 1
+      },
+      "empirical_score": 0,
+      "event_id": "empirical158:a96037f62d621d55bbb4db0c90b12c688212604468c71a0cdc355ce3da59e3b7",
+      "event_ids": [
+        "empirical158:a96037f62d621d55bbb4db0c90b12c688212604468c71a0cdc355ce3da59e3b7"
+      ],
+      "family_count": 6,
+      "family_values": {
+        "chess": 0,
+        "connect4": 0.16666666666666666,
+        "go": -0.08333333333333333,
+        "gomoku": -0.02380952380952381,
+        "hex": 0,
+        "tictactoe": 0
+      },
+      "inherited_log_priority": 0.003181683187873384,
+      "inherited_prior": {
+        "compatible_parents": [
+          {
+            "candidate_id": "N157-C05",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.0027001502499627967,
+            "log_priority": 0.0027001502499627967
+          },
+          {
+            "candidate_id": "N157-R05",
+            "empirical_score": 0,
+            "historical_event_ids": [],
+            "initial_log_priority": 0.022753315253024278,
+            "log_priority": 0.022753315253024278
+          }
+        ],
+        "consulted_parents": [
+          "N157-C05",
+          "N157-R05"
+        ],
+        "factor": 0.25,
+        "fallback": null,
+        "historical_empirical_component": 0,
+        "historical_lineage_component": 0.003181683187873384,
+        "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+        "log_prior": 0.003181683187873384,
+        "new_empirical_credit": 0,
+        "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+        "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+      },
+      "lane_count": 21,
+      "log_priority": 0.003181683187873384,
+      "namespace": "strength",
+      "panel_gain": 0.00992063492063492,
+      "panel_lower": -0.06106701940035273,
+      "panel_upper": 0.08090828924162256,
+      "proposal_weight": 0.04996985075797264,
+      "score": 0,
+      "score_reason": "typed_cycle_void_has_no_defined_terminal_utility",
+      "semantic_consumer": "engine158:J_vs_F_transfer",
+      "unit": "signed_terminal_utility"
+    }
+  ],
+  "diagnostic_events": [
+    {
+      "active_state": "diagnostic",
+      "candidate_id": "N158-R07",
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:0fa3e225c1da0f6ef9bf18869789fbc2bc76fca08738b4c4cabca0df8817765c",
+      "namespace": "stopping",
+      "score": 0,
+      "score_reason": "diagnostic_or_nonempirical_no_performance_credit",
+      "semantic_consumer": "head158:predictable_stop",
+      "unit": "dimensionless_budget_overshoot_fraction"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:1b0db4db38d3119f40d41881661784a35b183e5b708d490d894d807370f4c5be",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:288d8aadb60c8916cd6e9d22c09821826a8b4a001342673800cb9ea2bdbe846d",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:2969b71cc47dfa254eb6d047524b7c98d8890c9f252e05e5eda21c5e9a040143",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:3138622f19aef0ec67f7d8959330220eb000f85b165257c9aea69b187ffbceb1",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:34f59d4bd296146892ffb8214a886c38da099c6eb59452e64247e9d8f0585d35",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:3c46df0ad12b9c6ee5001c45a0e36f2a38a1521c28d201a0db2e0397c135d1c8",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:54cd37e33c6780cf1049cd09cffe89586b9448826701dd757a97a7e26c514da2",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:5c5779da663f4c247ca2f0dfdb456416930d311a4be71d105fc11e8192b0bec2",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:646f35131514db451704e75f048f373863a2c01152ed967b1fee058172567d6c",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "native_search_diagnostic",
+      "event_id": "empirical158:653abbbf69208ecdf2f690e1ac703db7a719a38541e3f3e62c0b3d75cfcdff2d",
+      "namespace": "strength",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:memory_search_diagnostic",
+      "unit": "signed_terminal_utility"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "named512_horizon3",
+      "event_id": "empirical158:661e681d4388018c3c3dda6517a95024b00ad0fe0e46a9d9c725a25aad59d7b4",
+      "namespace": "root_proxy",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:memory_root_diagnostic",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:720f7e1f779c16eed37f152ab03d432f32b316e4f1c70eac9a845c9676d9f94c",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:7d747675372b85bb64f033b515a52a25bbd833d513f9f3c4fe9a897da94382f8",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:877bc6f53f44a1e14e675ab98a940ab4dcc9698d7592f7df0fd57f5e88d7cfc4",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:892c7205c08b2c0bf8735e7ad4a2f25e446f8ad57ea3c3cdbbb34b2717729d76",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:90ac2dc3c798806b99c45ba3982f7108a0c5929dde3e97d02e1c87ff1d1c4981",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:9bdd4145094cf1eadaac66d979c3b15520512b815d0d6c20d37a9c9b8c8c93ac",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "fullnetwork48_test",
+      "event_id": "empirical158:9db087a993ed4747a9612899fa7ac9c9651c8d9f5ba80e18d7c06296fb0c5435",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:M_vs_F_learning_diagnostic",
+      "unit": "dimensionless_relative_test_loss_reduction"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:a059318243ffde9220a8cc9c16679dc91d764e87e47489466e1f425519e8431c",
+      "namespace": "learning",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "external_diagnostic",
+      "event_id": "empirical158:c46ca4ed746cdca958b2d53dbc4c58133ba5ab81e2ac5ae21f625c499e2a4288",
+      "namespace": "strength",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:external_diagnostic",
+      "unit": "expected_score_difference"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:d499eafaf195b8f7d9cafd990d2195599e312641ee12e0820be29d3b79e412a3",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "event_id": "empirical158:e4c85306e30cba26f6546475fb286b6ead51e1db36229d73b04530fab811623b",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:f84eac35523e8e0f0b1b4653fc4ea93e65a2196127996e7e06c497ed1f25d15d",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "event_id": "empirical158:fef720e2e1c91aea247a4ad945cc7d55f9f34614468f1310db3849231cd47ce4",
+      "namespace": "cost",
+      "score": 0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "dimensionless_relative_cpu_saving"
+    }
+  ],
+  "enclosing_controller_cost": {
+    "complete_cpu_ns": 6342655369,
+    "excluded_tail": "this final receipt write and completion print",
+    "observed_wall_ns": 6504764680,
+    "scope": "complete scientific process lifetime including imports and waited descendants; add launcher self CPU once; inner phase/query/fit clocks nonadditive"
+  },
+  "first_creation_receipt": {
+    "bytes": 3165,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C10/f0f19b93bf706a14165e/MATERIALIZATION158.json",
+    "sha256": "f196a04c58c369b561c69b508d0b093e72a16b5ce8db6541a592577e2cc6a418"
+  },
+  "first_creation_receipt_preserved": true,
+  "first_materialization_cost": {
+    "nested_timers_are_not_added": true,
+    "scope": "source reads, analysis adapter, materialization and all output writes; final small receipt write excluded",
+    "self_cpu_ns": 3990808000,
+    "total_cpu_ns": 3990808000,
+    "waited_child_cpu_ns": 0,
+    "wall_ns": 4151062716
+  },
+  "immutable_output_bytes_preserved": true,
+  "immutable_outputs": [
+    {
+      "bytes": 14238060,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C10/f0f19b93bf706a14165e/ANALYSIS158.json",
+      "sha256": "3109db3657abe457c8f675ceac33706bd4d1010dd996b75f8596c134bc834015"
+    },
+    {
+      "bytes": 23606312,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C10/f0f19b93bf706a14165e/MATHHARNESS158.json",
+      "sha256": "3dc98df2858b7e426a1fc6f315d3760c76ef4a1aafb99a178decc694edb9ba06"
+    },
+    {
+      "bytes": 9731013,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C10/f0f19b93bf706a14165e/MUTATIONS158.json",
+      "sha256": "e19a5cd950b0f2a2595a84ff70f532231c6b57c993e71e53af8d03501b822cac"
+    },
+    {
+      "bytes": 882,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C10/f0f19b93bf706a14165e/HARNESS_SUMMARY158.json",
+      "sha256": "34a1ec715b029e2b077658216ea6640a0475c634f2aebd3673b4d4a1e65cf576"
+    },
+    {
+      "bytes": 5753,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C10/f0f19b93bf706a14165e/WEIGHT_TRANSITIONS158.json",
+      "sha256": "bdfabe2e72eb4a9e879e3329c897063d23a9f3a23837470002508cf2d59848ec"
+    }
+  ],
+  "new_admission_state_assignments": 0,
+  "new_empirical_event_credit": 0,
+  "new_observed_events": 0,
+  "new_support_components": 0,
+  "observed_event_count": 38,
+  "projection_scope": "read-only extraction from immutable actual C10 artifacts; zero new scientific queries or tests",
+  "replay": {
+    "creation_receipt_preserved": true,
+    "first_materialization_cost": {
+      "nested_timers_are_not_added": true,
+      "scope": "source reads, analysis adapter, materialization and all output writes; final small receipt write excluded",
+      "self_cpu_ns": 3990808000,
+      "total_cpu_ns": 3990808000,
+      "waited_child_cpu_ns": 0,
+      "wall_ns": 4151062716
+    },
+    "new_empirical_credit": 0,
+    "new_event_count": 0,
+    "receipt": {
+      "bytes": 3165,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C10/f0f19b93bf706a14165e/MATERIALIZATION158.json",
+      "sha256": "f196a04c58c369b561c69b508d0b093e72a16b5ce8db6541a592577e2cc6a418"
+    },
+    "status": "exact_replay"
+  },
+  "schema": "origin158_compact_C10_harness_projection/v1",
+  "science_snapshot": {
+    "bytes": 14459,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/SCIENCE_COMMAND_SNAPSHOT158.json",
+    "sha256": "b12983c3bf3c09e758068adc2417762b5044a318c4aa58b56f0ff66fd64d2b8e"
+  },
+  "science_snapshot_totals": {
+    "attempts_by_phase": {
+      "calibrate": 1,
+      "engine_observations": 1,
+      "export": 1,
+      "export_closure": 1,
+      "external_observations": 1,
+      "external_prepare": 1,
+      "external_run": 1,
+      "fits": 1,
+      "freeze-inputs": 1,
+      "games": 1,
+      "head_analyze": 1,
+      "head_cpu": 1,
+      "head_deploy_controls": 1,
+      "head_deploy_freeze": 1,
+      "head_deploy_prepare": 1,
+      "head_deploy_roots": 1,
+      "head_deploy_summary": 1,
+      "head_fixed": 1,
+      "head_prepare": 1,
+      "head_verify": 1,
+      "mixtures": 1,
+      "panel": 1,
+      "refresh_work_frontier": 1,
+      "root_iterations": 1,
+      "roots": 1,
+      "summarize": 1,
+      "teachers": 1
+    },
+    "complete_cpu_ns": 1297866970934,
+    "failed_and_repeated_attempts_included": true,
+    "receipts": 27,
+    "same_receipt_path_aliases_counted_twice": false,
+    "statuses": {
+      "0": 27
+    },
+    "unique_receipt_contents": 27
+  },
+  "scientific_analysis_bytes_unchanged": true,
+  "source_mathharness_sha256": "3dc98df2858b7e426a1fc6f315d3760c76ef4a1aafb99a178decc694edb9ba06",
+  "source_verification": {
+    "bytes": 97376,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/C10_MATERIALIZATION_VERIFICATION158.json",
+    "sha256": "51c8988ef853a694892d5648491b9601c2b58780c838120adf91dd8637aa1c6f"
+  },
+  "stage": "C10",
+  "summary": {
+    "active_admitted_events": 13,
+    "admitted_events_by_score_sign": {
+      "negative": 7,
+      "positive": 5,
+      "zero": 1
+    },
+    "admitted_support_components": 3113,
+    "admitted_support_definition": "source bytes supporting admitted events, including zero and negative scores; neither positive gains nor independent replications",
+    "current_candidates": 20,
+    "deferred_events": 0,
+    "diagnostic_events": 25,
+    "historical_contexts": {
+      "final157_candidates_added": 20,
+      "inherited157": 1091,
+      "retained158_contexts": 1111
+    },
+    "independent_replication_count": null,
+    "inherited157_new_event_credit": 0,
+    "newly_admitted_support_components": 0,
+    "original_P2_promoted": false,
+    "raw_content_components": 6858,
+    "schema": "origin158_harness_summary/v1",
+    "stage": "C10",
+    "superseded_events": 0
+  },
+  "weight_semantics": {
+    "K": 20,
+    "context_resource_contracts_remain_separate": true,
+    "empirical_score_clip": [
+      -0.25,
+      0.25
+    ],
+    "interpretation": "declared exploration scheduler; not posterior probability, causal attribution, or statistical significance",
+    "minimum_proposal_weight": 0.01,
+    "prior_factor": 0.25,
+    "proposal_rule": "0.2/K + 0.8*softmax(inherited_log_priority+empirical_score)"
+  }
+}
