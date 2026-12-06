@@ -1,0 +1,24 @@
+{
+  "consumer": "Fixed-head feature/mask equality grouping with target barycenters and explicit group weights",
+  "current_cycle_dependencies": [
+    "N158-R02",
+    "N158-R06"
+  ],
+  "definition": "Recover a precise objective-preserving compression route from earlier approximate coreset work while keeping all original provenance.",
+  "empirical_credit": 0,
+  "equation": "W_G=sum_(i in G)w_i; ybar_G=sum_(i in G)w_i*y_i/W_G; sum_(i in G)w_i CE(y_i,p_G)=W_G CE(ybar_G,p_G)",
+  "historical_components": [],
+  "id": "N158-C07",
+  "implementation_status": "finite executable reserve prototype checked; excluded from frozen primary eight-arm campaign",
+  "lineage": [
+    "N157-C05",
+    "N157-R05"
+  ],
+  "mission_link": "Recover a precise objective-preserving compression route from earlier approximate coreset work while keeping all original provenance.",
+  "name": "exact equal-feature-mask row coalescing",
+  "novelty_scope": "new precise construction/consumer in the inspected record; generic antithetic sampling, Poisson equations, grouping, survey sampling, cross-fitting and sufficient statistics are established",
+  "proof": "C07_RESERVE158.md",
+  "stage": "C07",
+  "theory_status": "derived",
+  "verification": "C07_CHECK.json"
+}

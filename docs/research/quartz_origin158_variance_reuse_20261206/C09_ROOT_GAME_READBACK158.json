@@ -1,0 +1,525 @@
+{
+  "schema": "origin158_root_game_claim_readback/v1",
+  "date": "2026-12-06",
+  "scope": "Read-only actual-closed-artifact inspection and signed-utility arithmetic; no new scientific query",
+  "records": [
+    {
+      "artifact": "ITER",
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/learning158/ROOT_ITERATIONS158.json",
+      "sha256": "6dc01df3f7f3af04c6d7238096ac81850a5a9e13cd13620f5c8087d13108b55f",
+      "bytes": 2350271,
+      "keys": [
+        "analysis_cpu_ns_before_write",
+        "analysis_wall_ns_before_write",
+        "by_consumer",
+        "by_consumer_horizon",
+        "by_family",
+        "by_family_consumer_horizon",
+        "by_lane_consumer_horizon",
+        "by_scope",
+        "claim_limit",
+        "classification",
+        "consumer_contract",
+        "cost_contract",
+        "grouping",
+        "metric_contract",
+        "new_engine_queries",
+        "query_scalar_field_inventory",
+        "schema",
+        "shared_reference_counting",
+        "source",
+        "sources"
+      ]
+    },
+    {
+      "group": "by_scope",
+      "scope": "full_network_consumer",
+      "queries": 4968,
+      "zero_iteration_queries": 1486,
+      "zero_iteration_fraction": 0.29911433172302737,
+      "cpu_budget_root_minimum_queries": 1486,
+      "consumer": null,
+      "mean_iterations": 24.370169082125603,
+      "min_iterations": 0,
+      "max_iterations": 1084,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 3482,
+        "cpu_budget_root_minimum": 1486
+      }
+    },
+    {
+      "group": "by_scope",
+      "scope": "head_deployment_consumer",
+      "queries": 6624,
+      "zero_iteration_queries": 2141,
+      "zero_iteration_fraction": 0.32321859903381644,
+      "cpu_budget_root_minimum_queries": 2141,
+      "consumer": null,
+      "mean_iterations": 21.005434782608695,
+      "min_iterations": 0,
+      "max_iterations": 1013,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 4483,
+        "cpu_budget_root_minimum": 2141
+      }
+    },
+    {
+      "group": "by_scope",
+      "scope": "shared_reference",
+      "queries": 184,
+      "zero_iteration_queries": 0,
+      "zero_iteration_fraction": 0,
+      "cpu_budget_root_minimum_queries": 0,
+      "consumer": null,
+      "mean_iterations": 512,
+      "min_iterations": 512,
+      "max_iterations": 512,
+      "stop_reasons": {
+        "logical_safety_cap": 184
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "full_network_consumer",
+      "queries": 1656,
+      "zero_iteration_queries": 495,
+      "zero_iteration_fraction": 0.29891304347826086,
+      "cpu_budget_root_minimum_queries": 495,
+      "consumer": "F_model/fresh",
+      "mean_iterations": 24.120169082125603,
+      "min_iterations": 0,
+      "max_iterations": 971,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 1161,
+        "cpu_budget_root_minimum": 495
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "full_network_consumer",
+      "queries": 1656,
+      "zero_iteration_queries": 480,
+      "zero_iteration_fraction": 0.2898550724637681,
+      "cpu_budget_root_minimum_queries": 480,
+      "consumer": "F_model/memory",
+      "mean_iterations": 30.016304347826086,
+      "min_iterations": 0,
+      "max_iterations": 1084,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 1176,
+        "cpu_budget_root_minimum": 480
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "full_network_consumer",
+      "queries": 1656,
+      "zero_iteration_queries": 511,
+      "zero_iteration_fraction": 0.3085748792270531,
+      "cpu_budget_root_minimum_queries": 511,
+      "consumer": "J_model/fresh",
+      "mean_iterations": 18.97403381642512,
+      "min_iterations": 0,
+      "max_iterations": 788,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 1145,
+        "cpu_budget_root_minimum": 511
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "head_deployment_consumer",
+      "queries": 1656,
+      "zero_iteration_queries": 484,
+      "zero_iteration_fraction": 0.2922705314009662,
+      "cpu_budget_root_minimum_queries": 484,
+      "consumer": "head/cpu/cv_adaptive1",
+      "mean_iterations": 25.77475845410628,
+      "min_iterations": 0,
+      "max_iterations": 1013,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 1172,
+        "cpu_budget_root_minimum": 484
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "head_deployment_consumer",
+      "queries": 1656,
+      "zero_iteration_queries": 617,
+      "zero_iteration_fraction": 0.3725845410628019,
+      "cpu_budget_root_minimum_queries": 617,
+      "consumer": "head/cpu/uniform4",
+      "mean_iterations": 17.292874396135264,
+      "min_iterations": 0,
+      "max_iterations": 828,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 1039,
+        "cpu_budget_root_minimum": 617
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "head_deployment_consumer",
+      "queries": 1656,
+      "zero_iteration_queries": 426,
+      "zero_iteration_fraction": 0.2572463768115942,
+      "cpu_budget_root_minimum_queries": 426,
+      "consumer": "head/fixed/cv_adaptive1",
+      "mean_iterations": 21.198067632850243,
+      "min_iterations": 0,
+      "max_iterations": 860,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 1230,
+        "cpu_budget_root_minimum": 426
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "head_deployment_consumer",
+      "queries": 1656,
+      "zero_iteration_queries": 614,
+      "zero_iteration_fraction": 0.37077294685990336,
+      "cpu_budget_root_minimum_queries": 614,
+      "consumer": "head/fixed/uniform4",
+      "mean_iterations": 19.756038647342994,
+      "min_iterations": 0,
+      "max_iterations": 870,
+      "stop_reasons": {
+        "cpu_budget_exhausted": 1042,
+        "cpu_budget_root_minimum": 614
+      }
+    },
+    {
+      "group": "by_consumer",
+      "scope": "shared_reference",
+      "queries": 184,
+      "zero_iteration_queries": 0,
+      "zero_iteration_fraction": 0,
+      "cpu_budget_root_minimum_queries": 0,
+      "consumer": "frozen_teacher/fresh512",
+      "mean_iterations": 512,
+      "min_iterations": 512,
+      "max_iterations": 512,
+      "stop_reasons": {
+        "logical_safety_cap": 184
+      }
+    },
+    {
+      "artifact": "GAMES",
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/learning158/GAME_SUMMARY158.json",
+      "sha256": "b48fffea0e3bf00dc7b5b9221eb6967e34aa734771c8508b14a75288999d7b22",
+      "bytes": 1011947,
+      "keys": [
+        "claim",
+        "completed",
+        "expected",
+        "plan_sha256",
+        "records",
+        "schema"
+      ]
+    },
+    {
+      "contrast": "search",
+      "all_attempts": 276,
+      "nonnull_attempts": 276,
+      "null_aliases": 0,
+      "statuses_all": {
+        "completed": 268,
+        "censored": 8
+      },
+      "stops_all": {
+        "native_terminal": 268,
+        "ply_limit": 8
+      },
+      "unknown_nonnull": 8,
+      "family_coverage_nonnull": 6,
+      "diagnostic_signed_utility_completion_range": {
+        "lower": 0.05138888888888889,
+        "midpoint": 0.10694444444444444,
+        "upper": 0.16249999999999998
+      },
+      "voids": []
+    },
+    {
+      "contrast": "transfer",
+      "all_attempts": 276,
+      "nonnull_attempts": 252,
+      "null_aliases": 24,
+      "statuses_all": {
+        "censored": 10,
+        "completed": 265,
+        "void": 1
+      },
+      "stops_all": {
+        "ply_limit": 10,
+        "native_terminal": 265,
+        "native_japanese_cycle_void": 1
+      },
+      "unknown_nonnull": 11,
+      "family_coverage_nonnull": 6,
+      "diagnostic_signed_utility_completion_range": {
+        "lower": -0.06106701940035273,
+        "midpoint": 0.00992063492063492,
+        "upper": 0.08090828924162256
+      },
+      "voids": [
+        {
+          "lane": "go13_jp",
+          "status": "void",
+          "stop_reason": "native_japanese_cycle_void"
+        }
+      ]
+    },
+    {
+      "artifact": "OBS",
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/learning158/ENGINE_OBSERVATIONS158.json",
+      "sha256": "cb9d1562fce7fdd75f9aa3ab575e5999e738d0e4263ea9eac085af0f194c2ac0",
+      "bytes": 40484,
+      "keys": [
+        "all_games",
+        "by_contrast",
+        "by_contrast_family",
+        "by_contrast_lane",
+        "claim",
+        "eligible_by_contrast",
+        "new_queries",
+        "root_by_consumer_horizon",
+        "root_zero_by_family",
+        "schema",
+        "sources"
+      ]
+    },
+    {
+      "claim": "Descriptive finite-panel counts; unknown outcomes remain unknown; null transfer controls have no strength credit; nested query CPU is not added to outer receipts",
+      "new_queries": 0,
+      "schema": "origin158_engine_closed_observations/v1"
+    },
+    {
+      "field": "all_games",
+      "keys": [
+        "cpu_overrun_max_ns",
+        "draws",
+        "eligible",
+        "losses",
+        "n",
+        "nullaliases",
+        "statuses",
+        "stops",
+        "unknown",
+        "wall_overrun_max_seconds",
+        "wins"
+      ],
+      "value": {
+        "cpu_overrun_max_ns": 0,
+        "draws": 1,
+        "eligible": 528,
+        "losses": 265,
+        "n": 552,
+        "nullaliases": 24,
+        "statuses": {
+          "censored": 18,
+          "completed": 533,
+          "void": 1
+        },
+        "stops": {
+          "native_japanese_cycle_void": 1,
+          "native_terminal": 533,
+          "ply_limit": 18
+        },
+        "unknown": 19,
+        "wall_overrun_max_seconds": 0,
+        "wins": 267
+      }
+    },
+    {
+      "field": "eligible_by_contrast",
+      "keys": [
+        "search",
+        "transfer"
+      ],
+      "value": {
+        "search": {
+          "cpu_overrun_max_ns": 0,
+          "draws": 1,
+          "eligible": 276,
+          "losses": 128,
+          "n": 276,
+          "nullaliases": 0,
+          "statuses": {
+            "censored": 8,
+            "completed": 268
+          },
+          "stops": {
+            "native_terminal": 268,
+            "ply_limit": 8
+          },
+          "unknown": 8,
+          "wall_overrun_max_seconds": 0,
+          "wins": 139
+        },
+        "transfer": {
+          "cpu_overrun_max_ns": 0,
+          "draws": 0,
+          "eligible": 252,
+          "losses": 125,
+          "n": 252,
+          "nullaliases": 0,
+          "statuses": {
+            "censored": 10,
+            "completed": 241,
+            "void": 1
+          },
+          "stops": {
+            "native_japanese_cycle_void": 1,
+            "native_terminal": 241,
+            "ply_limit": 10
+          },
+          "unknown": 11,
+          "wall_overrun_max_seconds": 0,
+          "wins": 116
+        }
+      }
+    },
+    {
+      "field": "sources",
+      "keys": [
+        "native_games",
+        "root_iterations"
+      ],
+      "value": {
+        "native_games": {
+          "bytes": 1011947,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/learning158/GAME_SUMMARY158.json",
+          "sha256": "b48fffea0e3bf00dc7b5b9221eb6967e34aa734771c8508b14a75288999d7b22"
+        },
+        "root_iterations": {
+          "bytes": 2350271,
+          "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/learning158/ROOT_ITERATIONS158.json",
+          "sha256": "6dc01df3f7f3af04c6d7238096ac81850a5a9e13cd13620f5c8087d13108b55f"
+        }
+      }
+    },
+    {
+      "artifact": "DEPLOY",
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/head_deploy158/SUMMARY158.json",
+      "sha256": "40345537d66fb3161b55e7d9a5b856ccc3f1bf6d3fee40e18b103cc9a632a344",
+      "bytes": 9850700,
+      "keys": [
+        "aggregation",
+        "all3_horizons_paid",
+        "artifacts",
+        "claim",
+        "completed_consumer_records",
+        "consumer_queries",
+        "contract",
+        "derived_models",
+        "engine_inputs",
+        "expected_consumer_records",
+        "fixed_window",
+        "head_analysis",
+        "inputs",
+        "new_reference_queries",
+        "paired_rows",
+        "plan",
+        "primary_horizon",
+        "records",
+        "reference_correlation",
+        "schema",
+        "shared_reference_artifacts",
+        "shared_reference_roots",
+        "summaries",
+        "true_score_error_bound",
+        "unit"
+      ]
+    },
+    {
+      "summaries": [
+        {
+          "all_pairs": {
+            "eligible_six_family": true,
+            "families": {
+              "chess": 0.00435513265846968,
+              "connect4": 0.0019518644252392904,
+              "go": 0.010685848378979937,
+              "gomoku": 0.001431317306916037,
+              "hex": -0.003344674095500431,
+              "tictactoe": -0.07490881682844623
+            },
+            "family_coverage": 6,
+            "value": -0.009971554692390286
+          },
+          "mode": "fixed",
+          "nonnull": {
+            "eligible_six_family": true,
+            "families": {
+              "chess": 0.00435513265846968,
+              "connect4": 0.0019518644252392904,
+              "go": 0.010685848378979937,
+              "gomoku": 0.001431317306916037,
+              "hex": -0.003344674095500431,
+              "tictactoe": -0.07490881682844623
+            },
+            "family_coverage": 6,
+            "value": -0.009971554692390286
+          },
+          "nonnull_pairs": 552,
+          "null_control": {
+            "eligible_six_family": false,
+            "families": {},
+            "family_coverage": 0,
+            "value": null
+          },
+          "null_pairs": 0,
+          "pairs": 552
+        },
+        {
+          "all_pairs": {
+            "eligible_six_family": true,
+            "families": {
+              "chess": 0.00047984662139131327,
+              "connect4": 0.000849796397936082,
+              "go": 0.002039201098331684,
+              "gomoku": 0.0005832875277035595,
+              "hex": -0.0007909626066652959,
+              "tictactoe": -0.016244440978327366
+            },
+            "family_coverage": 6,
+            "value": -0.0021805453232716706
+          },
+          "mode": "cpu",
+          "nonnull": {
+            "eligible_six_family": true,
+            "families": {
+              "chess": 0.00047984662139131327,
+              "connect4": 0.000849796397936082,
+              "go": 0.002039201098331684,
+              "gomoku": 0.0005832875277035595,
+              "hex": -0.0007909626066652959,
+              "tictactoe": -0.016244440978327366
+            },
+            "family_coverage": 6,
+            "value": -0.0021805453232716706
+          },
+          "nonnull_pairs": 552,
+          "null_control": {
+            "eligible_six_family": false,
+            "families": {},
+            "family_coverage": 0,
+            "value": null
+          },
+          "null_pairs": 0,
+          "pairs": 552
+        }
+      ],
+      "completed_consumer_records": 2208,
+      "consumer_queries": 6624,
+      "shared_reference_roots": 184,
+      "new_reference_queries": 0
+    }
+  ],
+  "transfer_void_qualification": "The transfer contrast contains an undefined native Japanese cycle void. The reported numerical interval is a diagnostic artificial-completion envelope only, not a defined terminal-strength estimate or confidence interval.",
+  "search_qualification": "The positive completion envelope is finite-panel same-F-model memory/fresh search diagnostic, not new R03/R06 evidence, population inference or original P2 promotion.",
+  "new_scientific_queries": 0,
+  "original_P2_promoted": false
+}
