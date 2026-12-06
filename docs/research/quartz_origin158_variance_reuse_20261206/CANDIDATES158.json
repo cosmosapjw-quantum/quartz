@@ -213,6 +213,30 @@
     "theory_status": "derived",
     "verification": "C09_CHECK.json"
   },
+  "C10": {
+    "consumer": "Fixed-feature policy-head CE target statistic retained across snapshot means; per-row masses preserved",
+    "current_cycle_dependencies": [
+      "N158-R03",
+      "N158-R06"
+    ],
+    "definition": "Turn teacher-gradient affinity into an exact reusable target representation, with explicit invalidation and storage/reduction costs.",
+    "empirical_credit": 0,
+    "equation": "T=sum_i w_i*y_i*h_i^T; F(Theta)=sum_i w_i*nu_i*log Z_i(Theta h_i)-<Theta,T>; grad F=sum_i w_i*nu_i*p_i*h_i^T-T",
+    "historical_components": [],
+    "id": "N158-C10",
+    "implementation_status": "finite executable reserve prototype checked; excluded from frozen primary eight-arm campaign",
+    "lineage": [
+      "N157-C02",
+      "N157-R05"
+    ],
+    "mission_link": "Turn teacher-gradient affinity into an exact reusable target representation, with explicit invalidation and storage/reduction costs.",
+    "name": "exact CE target-moment closure",
+    "novelty_scope": "new precise construction/consumer in the inspected record; generic antithetic sampling, Poisson equations, grouping, survey sampling, cross-fitting and sufficient statistics are established",
+    "proof": "C10_RESERVE158.md",
+    "stage": "C10",
+    "theory_status": "derived",
+    "verification": "C10_CHECK.json"
+  },
   "R01": {
     "consumer": "Native policy-head epoch/refresh controller; conditional constant-cost and variance-envelope policy, with whole-CPU timing",
     "definition": "Intersect a strict paid epoch break-even bound with a declared residual-variance envelope acceptance rule to construct a finite integer refresh-age interval.",
