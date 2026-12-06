@@ -1,0 +1,2345 @@
+{
+  "candidate_count": 19,
+  "canonical_output_bytes_preserved": true,
+  "canonical_outputs_after_replay": [
+    {
+      "bytes": 14238060,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/ANALYSIS158.json",
+      "sha256": "3109db3657abe457c8f675ceac33706bd4d1010dd996b75f8596c134bc834015"
+    },
+    {
+      "bytes": 23585217,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/MATHHARNESS158.json",
+      "sha256": "b16c83d822a6ef83085c77991a24aa9b0d0c8ed8449276b54f87bd54f017d260"
+    },
+    {
+      "bytes": 9713497,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/MUTATIONS158.json",
+      "sha256": "53f9c152d6342593299fc91bee667bfd7eb6faf576aac64c44f4e7adc0f2a64f"
+    },
+    {
+      "bytes": 882,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/HARNESS_SUMMARY158.json",
+      "sha256": "6597c285aefc78d1b116de92b3f6ca2132d6d688f2a6be48b400b5f1c96aefc8"
+    },
+    {
+      "bytes": 5754,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/WEIGHT_TRANSITIONS158.json",
+      "sha256": "216e6bdaf73340dfdd9175ec08963f2f88c236ddbfd1d583c1e8c3bd02f9b73a"
+    }
+  ],
+  "canonical_outputs_before_replay": [
+    {
+      "bytes": 14238060,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/ANALYSIS158.json",
+      "sha256": "3109db3657abe457c8f675ceac33706bd4d1010dd996b75f8596c134bc834015"
+    },
+    {
+      "bytes": 23585217,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/MATHHARNESS158.json",
+      "sha256": "b16c83d822a6ef83085c77991a24aa9b0d0c8ed8449276b54f87bd54f017d260"
+    },
+    {
+      "bytes": 9713497,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/MUTATIONS158.json",
+      "sha256": "53f9c152d6342593299fc91bee667bfd7eb6faf576aac64c44f4e7adc0f2a64f"
+    },
+    {
+      "bytes": 882,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/HARNESS_SUMMARY158.json",
+      "sha256": "6597c285aefc78d1b116de92b3f6ca2132d6d688f2a6be48b400b5f1c96aefc8"
+    },
+    {
+      "bytes": 5754,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/WEIGHT_TRANSITIONS158.json",
+      "sha256": "216e6bdaf73340dfdd9175ec08963f2f88c236ddbfd1d583c1e8c3bd02f9b73a"
+    }
+  ],
+  "commits_or_publication_by_controller": false,
+  "controller": {
+    "bytes": 9212,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/ROSTER_CONTROL158_1796516313742.py",
+    "sha256": "43acfa2d65d05b61fcce835d8ce78f35646fe7f05b280a9da9de981a7c347064"
+  },
+  "controller_cost": {
+    "controller_cpu_ns": 6163848722,
+    "scope": "controller span before final verification/attempt writes; complete launch158 command is enclosing; nested clocks not additive",
+    "waited_child_cpu_ns": 1471000,
+    "wall_ns": 6336852651
+  },
+  "creation_receipt_after_replay": {
+    "bytes": 3165,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MATERIALIZATION158.json",
+    "sha256": "e3cc0c7d4bfe1a6dce0930b58275a54d22c3d77522053c9d1b8bc952417a1a3e"
+  },
+  "creation_receipt_before_replay": {
+    "bytes": 3165,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MATERIALIZATION158.json",
+    "sha256": "e3cc0c7d4bfe1a6dce0930b58275a54d22c3d77522053c9d1b8bc952417a1a3e"
+  },
+  "direct_consumer_priorities": {
+    "N158-R03": {
+      "cost": {
+        "dimensionless_relative_cpu_saving": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.010500907169870267,
+              "event_ids": [
+                "empirical158:57021b8d40b87e7ede803aa2626233eb91c3ea67569152c1c96565fef88e5be9"
+              ],
+              "initial_log_priority": 0.037300840637628896,
+              "log_priority": 0.04780174780749916,
+              "proposal_weight": 0.05369175185959981
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": -0.25,
+              "event_ids": [
+                "empirical158:21f8fb454fbda9e13620198499bf25c715e43c23cbb249e10a1b624ce0893338"
+              ],
+              "initial_log_priority": 0.037300840637628896,
+              "log_priority": -0.2126991593623711,
+              "proposal_weight": 0.04420326997241415
+            }
+          },
+          "empirical_score": -0.25,
+          "event_ids": [
+            "empirical158:21f8fb454fbda9e13620198499bf25c715e43c23cbb249e10a1b624ce0893338"
+          ],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.25,
+                "historical_event_ids": [
+                  "empirical157:6b0f3b3fcc81fbedb8e5207e154dc18d89098f48f8bf5cc9bab9608ac6a71f18"
+                ],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.275558197769544
+              }
+            ],
+            "consulted_parents": [
+              "N157-C02",
+              "N157-C08"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.03125,
+            "historical_lineage_component": 0.006050840637628892,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.037300840637628896,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.037300840637628896,
+          "log_priority": -0.2126991593623711,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.04420326997241415
+        }
+      },
+      "learning": {
+        "dimensionless_relative_test_loss_reduction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "fullnetwork48_test",
+          "contexts": {
+            "fullnetwork48_test": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "fullnetwork48_test",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.006050840637628892,
+              "log_priority": 0.006050840637628892,
+              "proposal_weight": 0.05272130182060002
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              }
+            ],
+            "consulted_parents": [
+              "N157-C02",
+              "N157-C08"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.006050840637628892,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.006050840637628892,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.006050840637628892,
+          "log_priority": 0.006050840637628892,
+          "primary_context": "fullnetwork48_test",
+          "proposal_weight": 0.05272130182060002
+        },
+        "nats_per_root": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": -0.007359346817912007,
+              "event_ids": [
+                "empirical158:c11abafd91a6f9e14a72a2e3d2099b67c6b19e4ba92f05ba9bd17cf09de0d661"
+              ],
+              "initial_log_priority": 0.006050840637628892,
+              "log_priority": -0.001308506180283115,
+              "proposal_weight": 0.05243431859554631
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": 0.0005954920112926298,
+              "event_ids": [
+                "empirical158:2b765d3f9529ce13b65213461c031dc28530f7ab090702125a512d704427476b"
+              ],
+              "initial_log_priority": 0.006050840637628892,
+              "log_priority": 0.006646332648921522,
+              "proposal_weight": 0.052773244745374835
+            }
+          },
+          "empirical_score": 0.0005954920112926298,
+          "event_ids": [
+            "empirical158:2b765d3f9529ce13b65213461c031dc28530f7ab090702125a512d704427476b"
+          ],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              }
+            ],
+            "consulted_parents": [
+              "N157-C02",
+              "N157-C08"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.006050840637628892,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.006050840637628892,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.006050840637628892,
+          "log_priority": 0.006646332648921522,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.052773244745374835
+        }
+      },
+      "root_proxy": {
+        "dimensionless_named512_reference_proxy_regret": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "named512_horizon3",
+          "contexts": {
+            "head_deploy_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_cpu_limited",
+              "empirical_score": -0.00218054532327167,
+              "event_ids": [
+                "empirical158:4976acc84781912013bb00c5dd5a43716f3f71fbbe632ce5684e9314eb0cb74f"
+              ],
+              "initial_log_priority": 0.0,
+              "log_priority": -0.00218054532327167,
+              "proposal_weight": 0.05254468354761942
+            },
+            "head_deploy_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_fixed96",
+              "empirical_score": -0.009971554692390286,
+              "event_ids": [
+                "empirical158:798325319cc21dcf9f83fe27747163e42409b1008181806f5ae691d62fbd5c54"
+              ],
+              "initial_log_priority": 0.0,
+              "log_priority": -0.009971554692390286,
+              "proposal_weight": 0.05223559140628116
+            },
+            "named512_horizon3": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "named512_horizon3",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.05265401170818033
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C02",
+              "N157-C08"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": 0.0,
+          "primary_context": "named512_horizon3",
+          "proposal_weight": 0.05265401170818033
+        }
+      },
+      "stopping": {
+        "dimensionless_budget_overshoot_fraction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_cpu_limited",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.05263157894736842
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C02",
+              "N157-C08"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": 0.0,
+          "primary_context": "head_cpu_limited",
+          "proposal_weight": 0.05263157894736842
+        }
+      },
+      "strength": {
+        "expected_score_difference": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "external_diagnostic",
+          "contexts": {
+            "external_diagnostic": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "external_diagnostic",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.006050840637628892,
+              "log_priority": 0.006050840637628892,
+              "proposal_weight": 0.05272465424210527
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              }
+            ],
+            "consulted_parents": [
+              "N157-C02",
+              "N157-C08"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.006050840637628892,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.006050840637628892,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.006050840637628892,
+          "log_priority": 0.006050840637628892,
+          "primary_context": "external_diagnostic",
+          "proposal_weight": 0.05272465424210527
+        },
+        "signed_terminal_utility": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "native_transfer",
+          "contexts": {
+            "native_transfer": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "native_transfer",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.006050840637628892,
+              "log_priority": 0.006050840637628892,
+              "proposal_weight": 0.05272465424210527
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              }
+            ],
+            "consulted_parents": [
+              "N157-C02",
+              "N157-C08"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.006050840637628892,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.006050840637628892,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.006050840637628892,
+          "log_priority": 0.006050840637628892,
+          "primary_context": "native_transfer",
+          "proposal_weight": 0.05272465424210527
+        }
+      }
+    },
+    "N158-R05": {
+      "cost": {
+        "dimensionless_relative_cpu_saving": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.007034286965840051,
+              "event_ids": [
+                "empirical158:63936488eb0a7fba54f64ea36ff6d30ae7ecabfd964c7789f9ce9cce8dd174b8"
+              ],
+              "initial_log_priority": 0.0344554862074891,
+              "log_priority": 0.04148977317332915,
+              "proposal_weight": 0.05342015079331092
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": 0.0102855536866702,
+              "event_ids": [
+                "empirical158:8a824f57c0063daf6b68827af615b03a56b7de86f11da24002d9f579ab504c87"
+              ],
+              "initial_log_priority": 0.0344554862074891,
+              "log_priority": 0.0447410398941593,
+              "proposal_weight": 0.054091310337741255
+            }
+          },
+          "empirical_score": 0.0102855536866702,
+          "event_ids": [
+            "empirical158:8a824f57c0063daf6b68827af615b03a56b7de86f11da24002d9f579ab504c87"
+          ],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.25,
+                "historical_event_ids": [
+                  "empirical157:6b0f3b3fcc81fbedb8e5207e154dc18d89098f48f8bf5cc9bab9608ac6a71f18"
+                ],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.275558197769544
+              },
+              {
+                "candidate_id": "N157-R02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 8.569189036885897e-05,
+                "log_priority": 8.569189036885897e-05
+              }
+            ],
+            "consulted_parents": [
+              "N157-C08",
+              "N157-R02"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.03125,
+            "historical_lineage_component": 0.0032054862074891045,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0344554862074891,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0344554862074891,
+          "log_priority": 0.0447410398941593,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.054091310337741255
+        }
+      },
+      "learning": {
+        "dimensionless_relative_test_loss_reduction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "fullnetwork48_test",
+          "contexts": {
+            "fullnetwork48_test": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "fullnetwork48_test",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0032054862074891045,
+              "log_priority": 0.0032054862074891045,
+              "proposal_weight": 0.052601412774466484
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              },
+              {
+                "candidate_id": "N157-R02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 8.569189036885897e-05,
+                "log_priority": 8.569189036885897e-05
+              }
+            ],
+            "consulted_parents": [
+              "N157-C08",
+              "N157-R02"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0032054862074891045,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0032054862074891045,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0032054862074891045,
+          "log_priority": 0.0032054862074891045,
+          "primary_context": "fullnetwork48_test",
+          "proposal_weight": 0.052601412774466484
+        },
+        "nats_per_root": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": -0.0013211601178784067,
+              "event_ids": [
+                "empirical158:0d2418f1b5b11f526e840d39c43603ea136d1b3020c7ce1e9d1deb705bee6b5f"
+              ],
+              "initial_log_priority": 0.0032054862074891045,
+              "log_priority": 0.0018843260896106977,
+              "proposal_weight": 0.05256833765561105
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": -0.01123435131163461,
+              "event_ids": [
+                "empirical158:91c45b95ef822460f98feefe11bc0fdc6aa8fd7383fd953e489ada3e3a1f0cc6"
+              ],
+              "initial_log_priority": 0.0032054862074891045,
+              "log_priority": -0.008028865104145506,
+              "proposal_weight": 0.05215778971601907
+            }
+          },
+          "empirical_score": -0.01123435131163461,
+          "event_ids": [
+            "empirical158:91c45b95ef822460f98feefe11bc0fdc6aa8fd7383fd953e489ada3e3a1f0cc6"
+          ],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              },
+              {
+                "candidate_id": "N157-R02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 8.569189036885897e-05,
+                "log_priority": 8.569189036885897e-05
+              }
+            ],
+            "consulted_parents": [
+              "N157-C08",
+              "N157-R02"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0032054862074891045,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0032054862074891045,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0032054862074891045,
+          "log_priority": -0.008028865104145506,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.05215778971601907
+        }
+      },
+      "root_proxy": {
+        "dimensionless_named512_reference_proxy_regret": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "named512_horizon3",
+          "contexts": {
+            "head_deploy_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.0526364064695767
+            },
+            "head_deploy_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_fixed96",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.0526535782552066
+            },
+            "named512_horizon3": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "named512_horizon3",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.05265401170818033
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C08",
+              "N157-R02"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": 0.0,
+          "primary_context": "named512_horizon3",
+          "proposal_weight": 0.05265401170818033
+        }
+      },
+      "stopping": {
+        "dimensionless_budget_overshoot_fraction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_cpu_limited",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.05263157894736842
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C08",
+              "N157-R02"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": 0.0,
+          "primary_context": "head_cpu_limited",
+          "proposal_weight": 0.05263157894736842
+        }
+      },
+      "strength": {
+        "expected_score_difference": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "external_diagnostic",
+          "contexts": {
+            "external_diagnostic": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "external_diagnostic",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0032054862074891045,
+              "log_priority": 0.0032054862074891045,
+              "proposal_weight": 0.05260475567070217
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              },
+              {
+                "candidate_id": "N157-R02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 8.569189036885897e-05,
+                "log_priority": 8.569189036885897e-05
+              }
+            ],
+            "consulted_parents": [
+              "N157-C08",
+              "N157-R02"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0032054862074891045,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0032054862074891045,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0032054862074891045,
+          "log_priority": 0.0032054862074891045,
+          "primary_context": "external_diagnostic",
+          "proposal_weight": 0.05260475567070217
+        },
+        "signed_terminal_utility": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "native_transfer",
+          "contexts": {
+            "native_transfer": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "native_transfer",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0032054862074891045,
+              "log_priority": 0.0032054862074891045,
+              "proposal_weight": 0.05260475567070217
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C08",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02555819776954398,
+                "log_priority": 0.02555819776954398
+              },
+              {
+                "candidate_id": "N157-R02",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 8.569189036885897e-05,
+                "log_priority": 8.569189036885897e-05
+              }
+            ],
+            "consulted_parents": [
+              "N157-C08",
+              "N157-R02"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0032054862074891045,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0032054862074891045,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0032054862074891045,
+          "log_priority": 0.0032054862074891045,
+          "primary_context": "native_transfer",
+          "proposal_weight": 0.05260475567070217
+        }
+      }
+    },
+    "N158-R06": {
+      "cost": {
+        "dimensionless_relative_cpu_saving": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.003181683187873384,
+              "log_priority": 0.003181683187873384,
+              "proposal_weight": 0.05180804538522843
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.003181683187873384,
+              "log_priority": 0.003181683187873384,
+              "proposal_weight": 0.052317883670067254
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.0027001502499627967,
+                "log_priority": 0.0027001502499627967
+              },
+              {
+                "candidate_id": "N157-R05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.022753315253024278,
+                "log_priority": 0.022753315253024278
+              }
+            ],
+            "consulted_parents": [
+              "N157-C05",
+              "N157-R05"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.003181683187873384,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.003181683187873384,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.003181683187873384,
+          "log_priority": 0.003181683187873384,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.052317883670067254
+        }
+      },
+      "learning": {
+        "dimensionless_relative_test_loss_reduction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "fullnetwork48_test",
+          "contexts": {
+            "fullnetwork48_test": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "fullnetwork48_test",
+              "empirical_score": 0.0002831605030186004,
+              "event_ids": [
+                "empirical158:ca77d40ad0648409c01fd3d9c532db44aa0ae2daef9519f8ebd546ee33eaa993"
+              ],
+              "initial_log_priority": 0.003181683187873384,
+              "log_priority": 0.0034648436908919847,
+              "proposal_weight": 0.05261232668097492
+            }
+          },
+          "empirical_score": 0.0002831605030186004,
+          "event_ids": [
+            "empirical158:ca77d40ad0648409c01fd3d9c532db44aa0ae2daef9519f8ebd546ee33eaa993"
+          ],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.0027001502499627967,
+                "log_priority": 0.0027001502499627967
+              },
+              {
+                "candidate_id": "N157-R05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.022753315253024278,
+                "log_priority": 0.022753315253024278
+              }
+            ],
+            "consulted_parents": [
+              "N157-C05",
+              "N157-R05"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.003181683187873384,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.003181683187873384,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.003181683187873384,
+          "log_priority": 0.0034648436908919847,
+          "primary_context": "fullnetwork48_test",
+          "proposal_weight": 0.05261232668097492
+        },
+        "nats_per_root": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0035512068604673487,
+              "log_priority": 0.0035512068604673487,
+              "proposal_weight": 0.0526384751325938
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0035512068604673487,
+              "log_priority": 0.0035512068604673487,
+              "proposal_weight": 0.05264268733610876
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C05",
+                "empirical_score": 0.002956189380751716,
+                "historical_event_ids": [
+                  "empirical157:8f02bdd8ffdd33c2f342dcaa27baf29a0be9f11f7453bcdddd3d209e4b406871"
+                ],
+                "initial_log_priority": 0.0027001502499627967,
+                "log_priority": 0.0056563396307145125
+              },
+              {
+                "candidate_id": "N157-R05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.022753315253024278,
+                "log_priority": 0.022753315253024278
+              }
+            ],
+            "consulted_parents": [
+              "N157-C05",
+              "N157-R05"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0003695236725939645,
+            "historical_lineage_component": 0.003181683187873384,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0035512068604673487,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0035512068604673487,
+          "log_priority": 0.0035512068604673487,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.05264268733610876
+        }
+      },
+      "root_proxy": {
+        "dimensionless_named512_reference_proxy_regret": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "named512_horizon3",
+          "contexts": {
+            "head_deploy_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.0526364064695767
+            },
+            "head_deploy_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_fixed96",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.0526535782552066
+            },
+            "named512_horizon3": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "named512_horizon3",
+              "empirical_score": -0.010168921663578965,
+              "event_ids": [
+                "empirical158:83218fcdc56861e0977f9e9c6ebd139332d511d2d4685711c217310a17283c43"
+              ],
+              "initial_log_priority": 0.0,
+              "log_priority": -0.010168921663578965,
+              "proposal_weight": 0.052227789252754155
+            }
+          },
+          "empirical_score": -0.010168921663578965,
+          "event_ids": [
+            "empirical158:83218fcdc56861e0977f9e9c6ebd139332d511d2d4685711c217310a17283c43"
+          ],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C05",
+              "N157-R05"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": -0.010168921663578965,
+          "primary_context": "named512_horizon3",
+          "proposal_weight": 0.052227789252754155
+        }
+      },
+      "stopping": {
+        "dimensionless_budget_overshoot_fraction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_cpu_limited",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.05263157894736842
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C05",
+              "N157-R05"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": 0.0,
+          "primary_context": "head_cpu_limited",
+          "proposal_weight": 0.05263157894736842
+        }
+      },
+      "strength": {
+        "expected_score_difference": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "external_diagnostic",
+          "contexts": {
+            "external_diagnostic": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "external_diagnostic",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.003181683187873384,
+              "log_priority": 0.003181683187873384,
+              "proposal_weight": 0.05260375408869267
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.0027001502499627967,
+                "log_priority": 0.0027001502499627967
+              },
+              {
+                "candidate_id": "N157-R05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.022753315253024278,
+                "log_priority": 0.022753315253024278
+              }
+            ],
+            "consulted_parents": [
+              "N157-C05",
+              "N157-R05"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.003181683187873384,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.003181683187873384,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.003181683187873384,
+          "log_priority": 0.003181683187873384,
+          "primary_context": "external_diagnostic",
+          "proposal_weight": 0.05260375408869267
+        },
+        "signed_terminal_utility": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "native_transfer",
+          "contexts": {
+            "native_transfer": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "native_transfer",
+              "empirical_score": 0.0,
+              "event_ids": [
+                "empirical158:a96037f62d621d55bbb4db0c90b12c688212604468c71a0cdc355ce3da59e3b7"
+              ],
+              "initial_log_priority": 0.003181683187873384,
+              "log_priority": 0.003181683187873384,
+              "proposal_weight": 0.05260375408869267
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [
+            "empirical158:a96037f62d621d55bbb4db0c90b12c688212604468c71a0cdc355ce3da59e3b7"
+          ],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.0027001502499627967,
+                "log_priority": 0.0027001502499627967
+              },
+              {
+                "candidate_id": "N157-R05",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.022753315253024278,
+                "log_priority": 0.022753315253024278
+              }
+            ],
+            "consulted_parents": [
+              "N157-C05",
+              "N157-R05"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.003181683187873384,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.003181683187873384,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.003181683187873384,
+          "log_priority": 0.003181683187873384,
+          "primary_context": "native_transfer",
+          "proposal_weight": 0.05260375408869267
+        }
+      }
+    },
+    "N158-R07": {
+      "cost": {
+        "dimensionless_relative_cpu_saving": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.004903034425330748,
+              "log_priority": 0.004903034425330748,
+              "proposal_weight": 0.05187916693657628
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.004903034425330748,
+              "log_priority": 0.004903034425330748,
+              "proposal_weight": 0.05238988358794939
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C04",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C06",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.01637574807115882,
+                "log_priority": 0.01637574807115882
+              }
+            ],
+            "consulted_parents": [
+              "N157-C04",
+              "N157-C06"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.004903034425330748,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.004903034425330748,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.004903034425330748,
+          "log_priority": 0.004903034425330748,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.05238988358794939
+        }
+      },
+      "learning": {
+        "dimensionless_relative_test_loss_reduction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "fullnetwork48_test",
+          "contexts": {
+            "fullnetwork48_test": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "fullnetwork48_test",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.004903034425330748,
+              "log_priority": 0.004903034425330748,
+              "proposal_weight": 0.05267289793795842
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C04",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C06",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.01637574807115882,
+                "log_priority": 0.01637574807115882
+              }
+            ],
+            "consulted_parents": [
+              "N157-C04",
+              "N157-C06"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.004903034425330748,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.004903034425330748,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.004903034425330748,
+          "log_priority": 0.004903034425330748,
+          "primary_context": "fullnetwork48_test",
+          "proposal_weight": 0.05267289793795842
+        },
+        "nats_per_root": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_fixed96",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.004903034425330748,
+              "log_priority": 0.004903034425330748,
+              "proposal_weight": 0.05269544200642963
+            },
+            "head_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_fixed96",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.004903034425330748,
+              "log_priority": 0.004903034425330748,
+              "proposal_weight": 0.05269965990796791
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C04",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C06",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.01637574807115882,
+                "log_priority": 0.01637574807115882
+              }
+            ],
+            "consulted_parents": [
+              "N157-C04",
+              "N157-C06"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.004903034425330748,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.004903034425330748,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.004903034425330748,
+          "log_priority": 0.004903034425330748,
+          "primary_context": "head_fixed96",
+          "proposal_weight": 0.05269965990796791
+        }
+      },
+      "root_proxy": {
+        "dimensionless_named512_reference_proxy_regret": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "named512_horizon3",
+          "contexts": {
+            "head_deploy_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.0526364064695767
+            },
+            "head_deploy_fixed96": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_deploy_fixed96",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.0526535782552066
+            },
+            "named512_horizon3": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "named512_horizon3",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.05265401170818033
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C04",
+              "N157-C06"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": 0.0,
+          "primary_context": "named512_horizon3",
+          "proposal_weight": 0.05265401170818033
+        }
+      },
+      "stopping": {
+        "dimensionless_budget_overshoot_fraction": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "head_cpu_limited",
+          "contexts": {
+            "head_cpu_limited": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "head_cpu_limited",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.0,
+              "log_priority": 0.0,
+              "proposal_weight": 0.05263157894736842
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [],
+            "consulted_parents": [
+              "N157-C04",
+              "N157-C06"
+            ],
+            "factor": 0.25,
+            "fallback": "no_compatible_parent_namespace_zero_empirical_fallback",
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.0,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.0,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.0,
+          "log_priority": 0.0,
+          "primary_context": "head_cpu_limited",
+          "proposal_weight": 0.05263157894736842
+        }
+      },
+      "strength": {
+        "expected_score_difference": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "external_diagnostic",
+          "contexts": {
+            "external_diagnostic": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "external_diagnostic",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.004903034425330748,
+              "log_priority": 0.004903034425330748,
+              "proposal_weight": 0.05267624651374095
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C04",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C06",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.01637574807115882,
+                "log_priority": 0.01637574807115882
+              }
+            ],
+            "consulted_parents": [
+              "N157-C04",
+              "N157-C06"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.004903034425330748,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.004903034425330748,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.004903034425330748,
+          "log_priority": 0.004903034425330748,
+          "primary_context": "external_diagnostic",
+          "proposal_weight": 0.05267624651374095
+        },
+        "signed_terminal_utility": {
+          "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+          "context": "native_transfer",
+          "contexts": {
+            "native_transfer": {
+              "aggregation": "fixed_equal_compatible_context_mean_not_likelihood",
+              "context": "native_transfer",
+              "empirical_score": 0.0,
+              "event_ids": [],
+              "initial_log_priority": 0.004903034425330748,
+              "log_priority": 0.004903034425330748,
+              "proposal_weight": 0.05267624651374095
+            }
+          },
+          "empirical_score": 0.0,
+          "event_ids": [],
+          "inherited_prior": {
+            "compatible_parents": [
+              {
+                "candidate_id": "N157-C04",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.02284852733148716,
+                "log_priority": 0.02284852733148716
+              },
+              {
+                "candidate_id": "N157-C06",
+                "empirical_score": 0.0,
+                "historical_event_ids": [],
+                "initial_log_priority": 0.01637574807115882,
+                "log_priority": 0.01637574807115882
+              }
+            ],
+            "consulted_parents": [
+              "N157-C04",
+              "N157-C06"
+            ],
+            "factor": 0.25,
+            "fallback": null,
+            "historical_empirical_component": 0.0,
+            "historical_lineage_component": 0.004903034425330748,
+            "interpretation": "declared scheduling prior, not new outcomes or a Bayesian posterior",
+            "log_prior": 0.004903034425330748,
+            "new_empirical_credit": 0,
+            "rule": "0.25_mean_same_namespace_and_unit_final157_log_priority",
+            "source_sha256": "a6365d9cdef8c106ef3047af1c54a8729cfa94a2f46c90434f794ec8b0bd4fe2"
+          },
+          "initial_log_priority": 0.004903034425330748,
+          "log_priority": 0.004903034425330748,
+          "primary_context": "native_transfer",
+          "proposal_weight": 0.05267624651374095
+        }
+      }
+    }
+  },
+  "event_count": 38,
+  "event_states": {
+    "admitted": 13,
+    "diagnostic": 25
+  },
+  "events": [
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R05",
+      "context": "head_cpu_limited",
+      "diagnostic": false,
+      "event_id": "empirical158:0d2418f1b5b11f526e840d39c43603ea136d1b3020c7ce1e9d1deb705bee6b5f",
+      "namespace": "learning",
+      "score": -0.0013211601178784067,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": "N158-R07",
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:0fa3e225c1da0f6ef9bf18869789fbc2bc76fca08738b4c4cabca0df8817765c",
+      "namespace": "stopping",
+      "score": 0.0,
+      "score_reason": "diagnostic_or_nonempirical_no_performance_credit",
+      "semantic_consumer": "head158:predictable_stop",
+      "unit": "dimensionless_budget_overshoot_fraction"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:1b0db4db38d3119f40d41881661784a35b183e5b708d490d894d807370f4c5be",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R03",
+      "context": "head_fixed96",
+      "diagnostic": false,
+      "event_id": "empirical158:21f8fb454fbda9e13620198499bf25c715e43c23cbb249e10a1b624ce0893338",
+      "namespace": "cost",
+      "score": -0.25,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:288d8aadb60c8916cd6e9d22c09821826a8b4a001342673800cb9ea2bdbe846d",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:2969b71cc47dfa254eb6d047524b7c98d8890c9f252e05e5eda21c5e9a040143",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R03",
+      "context": "head_fixed96",
+      "diagnostic": false,
+      "event_id": "empirical158:2b765d3f9529ce13b65213461c031dc28530f7ab090702125a512d704427476b",
+      "namespace": "learning",
+      "score": 0.0005954920112926298,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:3138622f19aef0ec67f7d8959330220eb000f85b165257c9aea69b187ffbceb1",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:34f59d4bd296146892ffb8214a886c38da099c6eb59452e64247e9d8f0585d35",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:3c46df0ad12b9c6ee5001c45a0e36f2a38a1521c28d201a0db2e0397c135d1c8",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R03",
+      "context": "head_deploy_cpu_limited",
+      "diagnostic": false,
+      "event_id": "empirical158:4976acc84781912013bb00c5dd5a43716f3f71fbbe632ce5684e9314eb0cb74f",
+      "namespace": "root_proxy",
+      "score": -0.00218054532327167,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1_deployed_root",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:54cd37e33c6780cf1049cd09cffe89586b9448826701dd757a97a7e26c514da2",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R03",
+      "context": "head_cpu_limited",
+      "diagnostic": false,
+      "event_id": "empirical158:57021b8d40b87e7ede803aa2626233eb91c3ea67569152c1c96565fef88e5be9",
+      "namespace": "cost",
+      "score": 0.010500907169870267,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:5c5779da663f4c247ca2f0dfdb456416930d311a4be71d105fc11e8192b0bec2",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R05",
+      "context": "head_cpu_limited",
+      "diagnostic": false,
+      "event_id": "empirical158:63936488eb0a7fba54f64ea36ff6d30ae7ecabfd964c7789f9ce9cce8dd174b8",
+      "namespace": "cost",
+      "score": 0.007034286965840051,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:646f35131514db451704e75f048f373863a2c01152ed967b1fee058172567d6c",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "native_search_diagnostic",
+      "diagnostic": true,
+      "event_id": "empirical158:653abbbf69208ecdf2f690e1ac703db7a719a38541e3f3e62c0b3d75cfcdff2d",
+      "namespace": "strength",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:memory_search_diagnostic",
+      "unit": "signed_terminal_utility"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "named512_horizon3",
+      "diagnostic": true,
+      "event_id": "empirical158:661e681d4388018c3c3dda6517a95024b00ad0fe0e46a9d9c725a25aad59d7b4",
+      "namespace": "root_proxy",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:memory_root_diagnostic",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:720f7e1f779c16eed37f152ab03d432f32b316e4f1c70eac9a845c9676d9f94c",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fullbatch",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R03",
+      "context": "head_deploy_fixed96",
+      "diagnostic": false,
+      "event_id": "empirical158:798325319cc21dcf9f83fe27747163e42409b1008181806f5ae691d62fbd5c54",
+      "namespace": "root_proxy",
+      "score": -0.009971554692390286,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1_deployed_root",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:7d747675372b85bb64f033b515a52a25bbd833d513f9f3c4fe9a897da94382f8",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R06",
+      "context": "named512_horizon3",
+      "diagnostic": false,
+      "event_id": "empirical158:83218fcdc56861e0977f9e9c6ebd139332d511d2d4685711c217310a17283c43",
+      "namespace": "root_proxy",
+      "score": -0.010168921663578965,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "engine158:J_vs_F_root",
+      "unit": "dimensionless_named512_reference_proxy_regret"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:877bc6f53f44a1e14e675ab98a940ab4dcc9698d7592f7df0fd57f5e88d7cfc4",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:892c7205c08b2c0bf8735e7ad4a2f25e446f8ad57ea3c3cdbbb34b2717729d76",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R05",
+      "context": "head_fixed96",
+      "diagnostic": false,
+      "event_id": "empirical158:8a824f57c0063daf6b68827af615b03a56b7de86f11da24002d9f579ab504c87",
+      "namespace": "cost",
+      "score": 0.0102855536866702,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:90ac2dc3c798806b99c45ba3982f7108a0c5929dde3e97d02e1c87ff1d1c4981",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:cv_fixed1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R05",
+      "context": "head_fixed96",
+      "diagnostic": false,
+      "event_id": "empirical158:91c45b95ef822460f98feefe11bc0fdc6aa8fd7383fd953e489ada3e3a1f0cc6",
+      "namespace": "learning",
+      "score": -0.01123435131163461,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_damped1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:9bdd4145094cf1eadaac66d979c3b15520512b815d0d6c20d37a9c9b8c8c93ac",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "fullnetwork48_test",
+      "diagnostic": true,
+      "event_id": "empirical158:9db087a993ed4747a9612899fa7ac9c9651c8d9f5ba80e18d7c06296fb0c5435",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:M_vs_F_learning_diagnostic",
+      "unit": "dimensionless_relative_test_loss_reduction"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:a059318243ffde9220a8cc9c16679dc91d764e87e47489466e1f425519e8431c",
+      "namespace": "learning",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R06",
+      "context": "native_transfer",
+      "diagnostic": false,
+      "event_id": "empirical158:a96037f62d621d55bbb4db0c90b12c688212604468c71a0cdc355ce3da59e3b7",
+      "namespace": "strength",
+      "score": 0.0,
+      "score_reason": "typed_cycle_void_has_no_defined_terminal_utility",
+      "semantic_consumer": "engine158:J_vs_F_transfer",
+      "unit": "signed_terminal_utility"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R03",
+      "context": "head_cpu_limited",
+      "diagnostic": false,
+      "event_id": "empirical158:c11abafd91a6f9e14a72a2e3d2099b67c6b19e4ba92f05ba9bd17cf09de0d661",
+      "namespace": "learning",
+      "score": -0.007359346817912007,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "head158:cv_adaptive1",
+      "unit": "nats_per_root"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "external_diagnostic",
+      "diagnostic": true,
+      "event_id": "empirical158:c46ca4ed746cdca958b2d53dbc4c58133ba5ab81e2ac5ae21f625c499e2a4288",
+      "namespace": "strength",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "engine158:external_diagnostic",
+      "unit": "expected_score_difference"
+    },
+    {
+      "active_state": "admitted",
+      "candidate_id": "N158-R06",
+      "context": "fullnetwork48_test",
+      "diagnostic": false,
+      "event_id": "empirical158:ca77d40ad0648409c01fd3d9c532db44aa0ae2daef9519f8ebd546ee33eaa993",
+      "namespace": "learning",
+      "score": 0.0002831605030186004,
+      "score_reason": "finite_panel_exploration_heuristic",
+      "semantic_consumer": "engine158:J_vs_F_learning",
+      "unit": "dimensionless_relative_test_loss_reduction"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:d499eafaf195b8f7d9cafd990d2195599e312641ee12e0820be29d3b79e412a3",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_cpu_limited",
+      "diagnostic": true,
+      "event_id": "empirical158:e4c85306e30cba26f6546475fb286b6ead51e1db36229d73b04530fab811623b",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:fresh4",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:f84eac35523e8e0f0b1b4653fc4ea93e65a2196127996e7e06c497ed1f25d15d",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:uniform1",
+      "unit": "dimensionless_relative_cpu_saving"
+    },
+    {
+      "active_state": "diagnostic",
+      "candidate_id": null,
+      "context": "head_fixed96",
+      "diagnostic": true,
+      "event_id": "empirical158:fef720e2e1c91aea247a4ad945cc7d55f9f34614468f1310db3849231cd47ce4",
+      "namespace": "cost",
+      "score": 0.0,
+      "score_reason": "no_registered_direct_consumer",
+      "semantic_consumer": "head158:stale4",
+      "unit": "dimensionless_relative_cpu_saving"
+    }
+  ],
+  "existing_38_event_values_preserved": true,
+  "first_creation_receipt_preserved": true,
+  "first_result": {
+    "active_admitted_events": 13,
+    "admitted_events_by_score_sign": {
+      "negative": 7,
+      "positive": 5,
+      "zero": 1
+    },
+    "admitted_support_components": 3113,
+    "admitted_support_definition": "source bytes supporting admitted events, including zero and negative scores; neither positive gains nor independent replications",
+    "current_candidates": 19,
+    "deferred_events": 0,
+    "diagnostic_events": 25,
+    "historical_contexts": {
+      "final157_candidates_added": 20,
+      "inherited157": 1091,
+      "retained158_contexts": 1111
+    },
+    "independent_replication_count": null,
+    "inherited157_new_event_credit": 0,
+    "new_observed_event_ids": [],
+    "newly_admitted_event_ids": [],
+    "newly_admitted_support_components": 0,
+    "original_P2_promoted": false,
+    "raw_content_components": 6858,
+    "receipt": {
+      "bytes": 3165,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MATERIALIZATION158.json",
+      "sha256": "e3cc0c7d4bfe1a6dce0930b58275a54d22c3d77522053c9d1b8bc952417a1a3e"
+    },
+    "schema": "origin158_harness_summary/v1",
+    "stage": "C09",
+    "status": "materialized",
+    "superseded_events": 0
+  },
+  "harness_summary": {
+    "active_admitted_events": 13,
+    "admitted_events_by_score_sign": {
+      "negative": 7,
+      "positive": 5,
+      "zero": 1
+    },
+    "admitted_support_components": 3113,
+    "admitted_support_definition": "source bytes supporting admitted events, including zero and negative scores; neither positive gains nor independent replications",
+    "current_candidates": 19,
+    "deferred_events": 0,
+    "diagnostic_events": 25,
+    "historical_contexts": {
+      "final157_candidates_added": 20,
+      "inherited157": 1091,
+      "retained158_contexts": 1111
+    },
+    "independent_replication_count": null,
+    "inherited157_new_event_credit": 0,
+    "new_observed_event_ids": [],
+    "newly_admitted_event_ids": [],
+    "newly_admitted_support_components": 0,
+    "original_P2_promoted": false,
+    "raw_content_components": 6858,
+    "schema": "origin158_harness_summary/v1",
+    "stage": "C09",
+    "superseded_events": 0
+  },
+  "head_before_materialization": "961d56df488251c1c1e772ab8181eb94ac75467c",
+  "historical_contexts": {
+    "final157_candidates_added": 20,
+    "inherited157": 1091,
+    "retained158_contexts": 1111
+  },
+  "immutable_output_bytes_preserved": true,
+  "immutable_outputs_after_replay": [
+    {
+      "bytes": 14238060,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/ANALYSIS158.json",
+      "sha256": "3109db3657abe457c8f675ceac33706bd4d1010dd996b75f8596c134bc834015"
+    },
+    {
+      "bytes": 23585217,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MATHHARNESS158.json",
+      "sha256": "b16c83d822a6ef83085c77991a24aa9b0d0c8ed8449276b54f87bd54f017d260"
+    },
+    {
+      "bytes": 9713497,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MUTATIONS158.json",
+      "sha256": "53f9c152d6342593299fc91bee667bfd7eb6faf576aac64c44f4e7adc0f2a64f"
+    },
+    {
+      "bytes": 882,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/HARNESS_SUMMARY158.json",
+      "sha256": "6597c285aefc78d1b116de92b3f6ca2132d6d688f2a6be48b400b5f1c96aefc8"
+    },
+    {
+      "bytes": 5754,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/WEIGHT_TRANSITIONS158.json",
+      "sha256": "216e6bdaf73340dfdd9175ec08963f2f88c236ddbfd1d583c1e8c3bd02f9b73a"
+    }
+  ],
+  "immutable_outputs_before_replay": [
+    {
+      "bytes": 14238060,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/ANALYSIS158.json",
+      "sha256": "3109db3657abe457c8f675ceac33706bd4d1010dd996b75f8596c134bc834015"
+    },
+    {
+      "bytes": 23585217,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MATHHARNESS158.json",
+      "sha256": "b16c83d822a6ef83085c77991a24aa9b0d0c8ed8449276b54f87bd54f017d260"
+    },
+    {
+      "bytes": 9713497,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MUTATIONS158.json",
+      "sha256": "53f9c152d6342593299fc91bee667bfd7eb6faf576aac64c44f4e7adc0f2a64f"
+    },
+    {
+      "bytes": 882,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/HARNESS_SUMMARY158.json",
+      "sha256": "6597c285aefc78d1b116de92b3f6ca2132d6d688f2a6be48b400b5f1c96aefc8"
+    },
+    {
+      "bytes": 5754,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/WEIGHT_TRANSITIONS158.json",
+      "sha256": "216e6bdaf73340dfdd9175ec08963f2f88c236ddbfd1d583c1e8c3bd02f9b73a"
+    }
+  ],
+  "input_registry": {
+    "bytes": 23563731,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09_attempts/C09_1796516321546900782/INPUT_MATHHARNESS158.json",
+    "sha256": "75ce19abad383c313e436929d4320c75ee44123defd05402bd7b9f791fd8ece1"
+  },
+  "new_empirical_event_credit": 0,
+  "new_scientific_runs": 0,
+  "newly_supported_components": 0,
+  "operation": "C09_1796516321546900782",
+  "original_creation_cost": {
+    "nested_timers_are_not_added": true,
+    "scope": "source reads, analysis adapter, materialization and all output writes; final small receipt write excluded",
+    "self_cpu_ns": 3934933000,
+    "total_cpu_ns": 3934933000,
+    "waited_child_cpu_ns": 0,
+    "wall_ns": 4103052780
+  },
+  "previous_published_stage": "C08",
+  "previous_stage_materialization_receipt": {
+    "bytes": 9789,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C08/3bf5d8b4121aceca431f/MATERIALIZATION158.json",
+    "sha256": "0d9405cb32f0f220b0fbdd5941723f490acaed9b00474e232afaf5c9c8b48c3a"
+  },
+  "previous_stage_receipt_preserved": true,
+  "replay_result": {
+    "creation_receipt_preserved": true,
+    "first_materialization_cost": {
+      "nested_timers_are_not_added": true,
+      "scope": "source reads, analysis adapter, materialization and all output writes; final small receipt write excluded",
+      "self_cpu_ns": 3934933000,
+      "total_cpu_ns": 3934933000,
+      "waited_child_cpu_ns": 0,
+      "wall_ns": 4103052780
+    },
+    "new_empirical_credit": 0,
+    "new_event_count": 0,
+    "receipt": {
+      "bytes": 3165,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/harness158/C09/e12e99eb86d65626da09/MATERIALIZATION158.json",
+      "sha256": "e3cc0c7d4bfe1a6dce0930b58275a54d22c3d77522053c9d1b8bc952417a1a3e"
+    },
+    "status": "exact_replay"
+  },
+  "reviewed_sources": [
+    {
+      "bytes": 37458,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/harness158.py",
+      "sha256": "b85f6dcd5726abea081f6a4ffa711b36247c3349461bef488dfdbb109291a9ef"
+    },
+    {
+      "bytes": 41509,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/analysis_adapter158.py",
+      "sha256": "c892ac1a0a88b624b5c6c3ff6647d069d30b6b9e7ce3aeebe5c3c9d2c51ce75b"
+    },
+    {
+      "bytes": 19014,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/head_deploy_adapter158.py",
+      "sha256": "6e21d3cd5d4e4974063b1f269c8879e321c95631f5ba2dc7b02bd15333f01276"
+    },
+    {
+      "bytes": 8625,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/command_snapshot158.py",
+      "sha256": "a3fd835ec1b908a231c6dd6447f585499a169eb9661ebd439d1bf574f742b418"
+    },
+    {
+      "bytes": 16294,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/test_harness158.py",
+      "sha256": "3735b3c5bba7cc3f8916014baeebf075bd5672322c74b28650d4a91721aca980"
+    },
+    {
+      "bytes": 16128,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/test_analysis_adapter158.py",
+      "sha256": "64bf5ee888c827f32f07dff41325c06f7a9422bd0939ff82d223b4582ec2d4c7"
+    },
+    {
+      "bytes": 11837,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/test_head_deploy_adapter158.py",
+      "sha256": "c903fab50d8d9c97a97eee7052e1ff53d2429d7c6f335783c931bb248f07ed1f"
+    },
+    {
+      "bytes": 3681,
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/test_command_snapshot158.py",
+      "sha256": "093635c389c929fd492e863e5952863486f3224376e307d7f83b71c9aff2bc13"
+    }
+  ],
+  "schema": "origin158_actual_roster_materialization_verification/v1",
+  "science_command_snapshot": {
+    "bytes": 14459,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/SCIENCE_COMMAND_SNAPSHOT158.json",
+    "sha256": "b12983c3bf3c09e758068adc2417762b5044a318c4aa58b56f0ff66fd64d2b8e"
+  },
+  "science_snapshot_after_replay": {
+    "bytes": 14459,
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/SCIENCE_COMMAND_SNAPSHOT158.json",
+    "sha256": "b12983c3bf3c09e758068adc2417762b5044a318c4aa58b56f0ff66fd64d2b8e"
+  },
+  "scientific_analysis_bytes_unchanged": true,
+  "scientific_producer_changes": false,
+  "stage": "C09",
+  "started_utc": "2026-12-06T00:18:41.547027+00:00",
+  "status": "verified"
+}

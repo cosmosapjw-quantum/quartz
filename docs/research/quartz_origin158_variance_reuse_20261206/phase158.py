@@ -13,8 +13,12 @@ def checkpoint(phase,note,receipt_path):
     # The caller must have closed and waited every phase writer before entry.
     anchors=c.anchor_check()
     records=c.rows(c.D/'PHASES158.jsonl')
+    completed=[x['stage'] for x in c.rows(c.BACKUP/'PUBLICATION158.jsonl')]
+    stage_scope=('R01-R10 and C01-C10 completed; post-stage restoration/attestation, not an additional R/C stage'
+                 if completed==c.ORDER else
+                 'C07 in progress; phase is not a completed additional R/C stage')
     record=dict(phase=phase,note=note,receipt=dict(path=str(receipt),sha256=c.sha(receipt)),
-                science_stage='C07 in progress; phase is not a completed additional R/C stage',
+                science_stage=stage_scope,
                 original_mission='root decision quality per whole paid compute; ordinary interior PUCT',
                 P2='separate unpromoted Gomoku7 criterion',anchors=anchors)
     if records and records[-1]['phase']==phase:

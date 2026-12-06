@@ -1,0 +1,23 @@
+{
+  "consumer": "Exact iid-batch prototype adapting control coefficients from other draws only",
+  "current_cycle_dependencies": [
+    "N158-R05"
+  ],
+  "definition": "Enable current-batch coefficient adaptation while exposing the dependence and variance cost omitted by an iid-term approximation.",
+  "empirical_credit": 0,
+  "equation": "g_hat=(1/m)sum_b[G_t,b-beta_minus_b*(G_s,b-mu_s)]; E[g_hat]=mu_t for bounded excluded-sample coefficients",
+  "historical_components": [],
+  "id": "N158-C09",
+  "implementation_status": "finite executable reserve prototype checked; excluded from frozen primary eight-arm campaign",
+  "lineage": [
+    "N157-C08",
+    "N157-R09"
+  ],
+  "mission_link": "Enable current-batch coefficient adaptation while exposing the dependence and variance cost omitted by an iid-term approximation.",
+  "name": "within-minibatch leave-one-out coefficient centering",
+  "novelty_scope": "new precise construction/consumer in the inspected record; generic antithetic sampling, Poisson equations, grouping, survey sampling, cross-fitting and sufficient statistics are established",
+  "proof": "C09_RESERVE158.md",
+  "stage": "C09",
+  "theory_status": "derived",
+  "verification": "C09_CHECK.json"
+}
