@@ -1,0 +1,550 @@
+{
+  "schema": "origin158_c09_external_independent_readback/v1",
+  "scope": "Read-only 76-summary-row reaggregation and five raw winner/unknown compute witnesses; no scientific execution",
+  "sources": [
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/SUMMARY158.json",
+      "sha256": "7b5d7322fa23a00316692d44193a4ae0de6e18429b26446bf0d68a394486cc28",
+      "bytes": 229639
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/OBSERVATIONS158.json",
+      "sha256": "594d31cd42faa683b0a931787be51571289f09696ced987c6369bb17e57bfb36",
+      "bytes": 30404
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/external158.py",
+      "sha256": "9144314587c513491f53b4cf8796ca1c387f63ded5469ade507f19ecbe6b24df",
+      "bytes": 48459
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/PLAN158.json",
+      "sha256": "8f24aa1636594e4518c5a7fa00970204ee6b19341cd770d5ed91af363c262730",
+      "bytes": 29791
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/INPUTS158.json",
+      "sha256": "a181e48ec9e0880cd2410133f25fb7ecbba009d393976cf5f500d4abd40fe699",
+      "bytes": 92917
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/CALIBRATION158.json",
+      "sha256": "3150553dc69a679644a4d2ebb7cdc8b8c8af193280f4dbecef14cbc6048c34a5",
+      "bytes": 2226518
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/complete_command_costs158/1796515120110259113-external_run.json",
+      "sha256": "5f05e699b075afb939040627aadc267259158c08664944c84e8c2030346a9467",
+      "bytes": 2186
+    }
+  ],
+  "recomputed": {
+    "count": 76,
+    "wdl": {
+      "W": 3,
+      "L": 65,
+      "U": 8
+    },
+    "statuses": {
+      "TERMINAL_NATIVE_AND_OPENSPIEL": 12,
+      "TERMINAL_NATIVE": 36,
+      "TERMINAL_GNU_ADJUDICATED": 20,
+      "CENSORED_CPU": 8
+    },
+    "compute_classes": {
+      "UNBOUNDED_ORACLE": 8,
+      "MEASURED_OUTSIDE_BAND": 63,
+      "MEASURED_IN_BAND": 3,
+      "UNKNOWN": 2
+    },
+    "native_process_starts": 76,
+    "nullaliases": 0,
+    "unique_route_lane_pairs": 19,
+    "unique_routes": 8
+  },
+  "by_student": {
+    "F": {
+      "D": 0,
+      "L": 32,
+      "N": 38,
+      "W": 2,
+      "actual_native_process_starts": 38,
+      "compute_classes": {
+        "MEASURED_IN_BAND": 1,
+        "MEASURED_OUTSIDE_BAND": 32,
+        "UNBOUNDED_ORACLE": 4,
+        "UNKNOWN": 1
+      },
+      "statuses": {
+        "CENSORED_CPU": 4,
+        "TERMINAL_GNU_ADJUDICATED": 10,
+        "TERMINAL_NATIVE": 18,
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 6
+      },
+      "unknown": 4,
+      "wins_after_opponent_search": 1,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "J": {
+      "D": 0,
+      "L": 33,
+      "N": 38,
+      "W": 1,
+      "actual_native_process_starts": 38,
+      "compute_classes": {
+        "MEASURED_IN_BAND": 2,
+        "MEASURED_OUTSIDE_BAND": 31,
+        "UNBOUNDED_ORACLE": 4,
+        "UNKNOWN": 1
+      },
+      "statuses": {
+        "CENSORED_CPU": 4,
+        "TERMINAL_GNU_ADJUDICATED": 10,
+        "TERMINAL_NATIVE": 18,
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 6
+      },
+      "unknown": 4,
+      "wins_after_opponent_search": 1,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    }
+  },
+  "by_route": {
+    "GNU Go": {
+      "D": 0,
+      "L": 20,
+      "N": 28,
+      "W": 0,
+      "actual_native_process_starts": 28,
+      "compute_classes": {
+        "MEASURED_IN_BAND": 3,
+        "MEASURED_OUTSIDE_BAND": 23,
+        "UNKNOWN": 2
+      },
+      "statuses": {
+        "CENSORED_CPU": 8,
+        "TERMINAL_GNU_ADJUDICATED": 20
+      },
+      "unknown": 8,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "MoHex": {
+      "D": 0,
+      "L": 4,
+      "N": 4,
+      "W": 0,
+      "actual_native_process_starts": 4,
+      "compute_classes": {
+        "MEASURED_OUTSIDE_BAND": 4
+      },
+      "statuses": {
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "unknown": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "NN7_X1_policy": {
+      "D": 0,
+      "L": 3,
+      "N": 4,
+      "W": 1,
+      "actual_native_process_starts": 4,
+      "compute_classes": {
+        "MEASURED_OUTSIDE_BAND": 4
+      },
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "unknown": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "OpenSpiel": {
+      "D": 0,
+      "L": 2,
+      "N": 4,
+      "W": 2,
+      "actual_native_process_starts": 4,
+      "compute_classes": {
+        "UNBOUNDED_ORACLE": 4
+      },
+      "statuses": {
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "unknown": 0,
+      "wins_after_opponent_search": 2,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Pons": {
+      "D": 0,
+      "L": 4,
+      "N": 4,
+      "W": 0,
+      "actual_native_process_starts": 4,
+      "compute_classes": {
+        "UNBOUNDED_ORACLE": 4
+      },
+      "statuses": {
+        "TERMINAL_NATIVE_AND_OPENSPIEL": 4
+      },
+      "unknown": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Rapfi": {
+      "D": 0,
+      "L": 20,
+      "N": 20,
+      "W": 0,
+      "actual_native_process_starts": 20,
+      "compute_classes": {
+        "MEASURED_OUTSIDE_BAND": 20
+      },
+      "statuses": {
+        "TERMINAL_NATIVE": 20
+      },
+      "unknown": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Rapfi_NNUE_policy": {
+      "D": 0,
+      "L": 4,
+      "N": 4,
+      "W": 0,
+      "actual_native_process_starts": 4,
+      "compute_classes": {
+        "MEASURED_OUTSIDE_BAND": 4
+      },
+      "statuses": {
+        "TERMINAL_NATIVE": 4
+      },
+      "unknown": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    },
+    "Stockfish": {
+      "D": 0,
+      "L": 8,
+      "N": 8,
+      "W": 0,
+      "actual_native_process_starts": 8,
+      "compute_classes": {
+        "MEASURED_OUTSIDE_BAND": 8
+      },
+      "statuses": {
+        "TERMINAL_NATIVE": 8
+      },
+      "unknown": 0,
+      "wins_after_opponent_search": 0,
+      "zero_external_move_wins": 0,
+      "zero_opponent_search_wins": 0
+    }
+  },
+  "special_raw_witnesses": [
+    {
+      "identity": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/F/core_tictactoe_first_F.json.gz",
+        "sha256": "97d51f868770958d34b412f29227d5b93e07e99579f91066fc2c5881cce957e8",
+        "bytes": 9873
+      },
+      "cell": {
+        "arm": "cpu_fresh156",
+        "engine": "OpenSpiel",
+        "id": "core_tictactoe_first_F",
+        "lane": "tictactoe",
+        "max_plies": 9,
+        "model_seed": 1585101,
+        "native_cap": 16,
+        "own_first": true,
+        "panel": "core",
+        "seed": 2148160783725645800,
+        "student_label": "F",
+        "wall_seconds": 60,
+        "whole_cpu_ns": 10000000000
+      },
+      "native_wdl": 1,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "external_decision_attempts": 2,
+      "external_decision_count": 2,
+      "external_search_count": 2,
+      "external_move_count": 2,
+      "win_after_opponent_search": true,
+      "zero_opponent_search_win": false,
+      "compute158": {
+        "claim": "Band is a measured compute diagnostic, not evidence of population strength or matching every encountered position.",
+        "classification": "UNBOUNDED_ORACLE",
+        "complete": true,
+        "external_answered_decisions": 2,
+        "external_mean_decision_cpu_ns": 274244.5,
+        "external_total_decision_cpu_ns": 548489,
+        "matched_band": [
+          0.8,
+          1.25
+        ],
+        "native_answered_searches": 2,
+        "native_cpu_target_ns": 1101197,
+        "native_mean_search_cpu_ns": 3180449,
+        "native_to_external_mean_cpu_ratio": 11.597129568687794,
+        "native_total_search_cpu_ns": 6360898,
+        "scope": "Per-decision process CPU; native complete search operation versus opponent request runtime. Model binding/startup separate."
+      },
+      "native_search_receipts": 2,
+      "external_answered_receipts": 2
+    },
+    {
+      "identity": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/J/core_tictactoe_first_J.json.gz",
+        "sha256": "77ab61ced04c694411edcef9bb15a43b2b06fc4ed3d91a7a5ea00298151f8eba",
+        "bytes": 9897
+      },
+      "cell": {
+        "arm": "cpu_fresh156",
+        "engine": "OpenSpiel",
+        "id": "core_tictactoe_first_J",
+        "lane": "tictactoe",
+        "max_plies": 9,
+        "model_seed": 1585101,
+        "native_cap": 16,
+        "own_first": true,
+        "panel": "core",
+        "seed": 2148160783725645800,
+        "student_label": "J",
+        "wall_seconds": 60,
+        "whole_cpu_ns": 10000000000
+      },
+      "native_wdl": 1,
+      "status": "TERMINAL_NATIVE_AND_OPENSPIEL",
+      "external_decision_attempts": 2,
+      "external_decision_count": 2,
+      "external_search_count": 2,
+      "external_move_count": 2,
+      "win_after_opponent_search": true,
+      "zero_opponent_search_win": false,
+      "compute158": {
+        "claim": "Band is a measured compute diagnostic, not evidence of population strength or matching every encountered position.",
+        "classification": "UNBOUNDED_ORACLE",
+        "complete": true,
+        "external_answered_decisions": 2,
+        "external_mean_decision_cpu_ns": 239620,
+        "external_total_decision_cpu_ns": 479240,
+        "matched_band": [
+          0.8,
+          1.25
+        ],
+        "native_answered_searches": 2,
+        "native_cpu_target_ns": 1101197,
+        "native_mean_search_cpu_ns": 3083016,
+        "native_to_external_mean_cpu_ratio": 12.866271596694766,
+        "native_total_search_cpu_ns": 6166032,
+        "scope": "Per-decision process CPU; native complete search operation versus opponent request runtime. Model binding/startup separate."
+      },
+      "native_search_receipts": 2,
+      "external_answered_receipts": 2
+    },
+    {
+      "identity": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/F/core_go19_jp_first_F.json.gz",
+        "sha256": "e53ba6adcf256e6201b99408479100d21ab4fee8cfe079f34ef253d2ede71517",
+        "bytes": 3078164
+      },
+      "cell": {
+        "arm": "cpu_fresh156",
+        "engine": "GNU Go",
+        "id": "core_go19_jp_first_F",
+        "lane": "go19_jp",
+        "max_plies": 1147,
+        "model_seed": 1585101,
+        "native_cap": 16,
+        "own_first": true,
+        "panel": "core",
+        "seed": 4451234723964184600,
+        "student_label": "F",
+        "wall_seconds": 60,
+        "whole_cpu_ns": 10000000000
+      },
+      "native_wdl": null,
+      "status": "CENSORED_CPU",
+      "external_decision_attempts": 65,
+      "external_decision_count": 64,
+      "external_search_count": 64,
+      "external_move_count": 64,
+      "win_after_opponent_search": false,
+      "zero_opponent_search_win": false,
+      "compute158": {
+        "claim": "Band is a measured compute diagnostic, not evidence of population strength or matching every encountered position.",
+        "classification": "UNKNOWN",
+        "complete": false,
+        "external_answered_decisions": 64,
+        "external_mean_decision_cpu_ns": 128958393.171875,
+        "external_total_decision_cpu_ns": 8253337163,
+        "matched_band": [
+          0.8,
+          1.25
+        ],
+        "native_answered_searches": 65,
+        "native_cpu_target_ns": 18889560,
+        "native_mean_search_cpu_ns": 20409665.953846153,
+        "native_to_external_mean_cpu_ratio": 0.15826551069571926,
+        "native_total_search_cpu_ns": 1326628287,
+        "scope": "Per-decision process CPU; native complete search operation versus opponent request runtime. Model binding/startup separate."
+      },
+      "native_search_receipts": 65,
+      "external_answered_receipts": 64
+    },
+    {
+      "identity": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/J/core_go19_jp_first_J.json.gz",
+        "sha256": "4c4e26dd4427f1f1d2d1f158cf6572209fa5cbcb8835a6f41f1df6a0c4bc4e09",
+        "bytes": 2826109
+      },
+      "cell": {
+        "arm": "cpu_fresh156",
+        "engine": "GNU Go",
+        "id": "core_go19_jp_first_J",
+        "lane": "go19_jp",
+        "max_plies": 1147,
+        "model_seed": 1585101,
+        "native_cap": 16,
+        "own_first": true,
+        "panel": "core",
+        "seed": 4451234723964184600,
+        "student_label": "J",
+        "wall_seconds": 60,
+        "whole_cpu_ns": 10000000000
+      },
+      "native_wdl": null,
+      "status": "CENSORED_CPU",
+      "external_decision_attempts": 59,
+      "external_decision_count": 58,
+      "external_search_count": 58,
+      "external_move_count": 58,
+      "win_after_opponent_search": false,
+      "zero_opponent_search_win": false,
+      "compute158": {
+        "claim": "Band is a measured compute diagnostic, not evidence of population strength or matching every encountered position.",
+        "classification": "UNKNOWN",
+        "complete": false,
+        "external_answered_decisions": 58,
+        "external_mean_decision_cpu_ns": 146029728.87931034,
+        "external_total_decision_cpu_ns": 8469724275,
+        "matched_band": [
+          0.8,
+          1.25
+        ],
+        "native_answered_searches": 59,
+        "native_cpu_target_ns": 18889560,
+        "native_mean_search_cpu_ns": 20334810,
+        "native_to_external_mean_cpu_ratio": 0.1392511658828469,
+        "native_total_search_cpu_ns": 1199753790,
+        "scope": "Per-decision process CPU; native complete search operation versus opponent request runtime. Model binding/startup separate."
+      },
+      "native_search_receipts": 59,
+      "external_answered_receipts": 58
+    },
+    {
+      "identity": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/external158/F/specialist_gomoku7_first_F.json.gz",
+        "sha256": "545a347d4b5a49fa9ef26315de3bc922ee347f139a870977a5adcfbe761f111e",
+        "bytes": 72520
+      },
+      "cell": {
+        "arm": "cpu_fresh156",
+        "engine": "NN7_X1_policy",
+        "id": "specialist_gomoku7_first_F",
+        "lane": "gomoku7",
+        "max_plies": 225,
+        "model_seed": 1585101,
+        "native_cap": 16,
+        "own_first": true,
+        "panel": "specialist",
+        "seed": 8089542772260654000,
+        "student_label": "F",
+        "wall_seconds": 60,
+        "whole_cpu_ns": 10000000000
+      },
+      "native_wdl": 1,
+      "status": "TERMINAL_NATIVE",
+      "external_decision_attempts": 6,
+      "external_decision_count": 6,
+      "external_search_count": 0,
+      "external_move_count": 6,
+      "win_after_opponent_search": null,
+      "zero_opponent_search_win": null,
+      "compute158": {
+        "claim": "Band is a measured compute diagnostic, not evidence of population strength or matching every encountered position.",
+        "classification": "MEASURED_OUTSIDE_BAND",
+        "complete": true,
+        "external_answered_decisions": 6,
+        "external_mean_decision_cpu_ns": 1544699.8333333333,
+        "external_total_decision_cpu_ns": 9268199,
+        "matched_band": [
+          0.8,
+          1.25
+        ],
+        "native_answered_searches": 7,
+        "native_cpu_target_ns": 2999740,
+        "native_mean_search_cpu_ns": 3473453,
+        "native_to_external_mean_cpu_ratio": 2.248626513090623,
+        "native_total_search_cpu_ns": 24314171,
+        "scope": "Per-decision process CPU; native complete search operation versus opponent request runtime. Model binding/startup separate."
+      },
+      "native_search_receipts": 7,
+      "external_answered_receipts": 6
+    }
+  ],
+  "max_cpu_overrun_ns": 429059071,
+  "max_wall_overrun_seconds": 0,
+  "complete_command_cost_receipt": {
+    "argv": [
+      "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/venv/bin/python",
+      "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/external158.py",
+      "run"
+    ],
+    "argv_file": null,
+    "command_peak_rss_kib": 1248716,
+    "command_pid": 3295188,
+    "command_system_cpu_seconds": 18.318266,
+    "command_user_cpu_seconds": 175.961136,
+    "command_wait4_cpu_ns": 194279402000,
+    "complete_cpu_ns": 194328678839,
+    "cwd": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206",
+    "engine_plan_sha256": "5c5dd2ff00ab4a8197162a48bb9963bb52aaebdc7bf4e2ef4fcfce0ef35cbbfe",
+    "entry_files": {
+      "/home/cosmosapjw/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12": "021044895e95be79dc2f110367607e684119afbc8ce75f6f0eec94844e0acec7",
+      "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_20261206/docs/research/quartz_origin158_variance_reuse_20261206/external158.py": "9144314587c513491f53b4cf8796ca1c387f63ded5469ade507f19ecbe6b24df"
+    },
+    "excluded_tail": "this final receipt write and completion print",
+    "exit_code": 0,
+    "launcher_path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/launch158.py",
+    "launcher_self_cpu_ns": 49276839,
+    "launcher_sha256": "56c5061662726e8b8c236e7c10e74b9bf34bef8921790c702f998be6906d243b",
+    "observed_wall_ns": 197544242113,
+    "phase": "external_run",
+    "schema": "origin158_complete_command_cost/v1",
+    "scientific_source_sha256": "9144314587c513491f53b4cf8796ca1c387f63ded5469ade507f19ecbe6b24df",
+    "scope": "complete scientific process lifetime including imports and waited descendants; add launcher self CPU once; inner phase/query/fit clocks nonadditive",
+    "stdout_gzip": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin158_variance_reuse_run_20261206/complete_command_costs158/1796515120110259113-external_run.stdout.log.gz",
+      "raw_bytes": 5375,
+      "raw_sha256": "3e476697ac3cf09bce937688502dadef6ea2d3662a9f8a408f1f4f1952bd5b10",
+      "sha256": "8e7bccd3902e2095914622df88f14fcabd810f40a7b100338c9a1c23d23319fb"
+    }
+  },
+  "readback_runtime_note": {
+    "initial_attempt": "reader assumed UTF-8 JSON for compressed .json.gz raw witnesses and failed with UnicodeDecodeError before a result was issued",
+    "correction": "detect gzip magic and decompress before JSON parsing",
+    "scientific_inputs_modified": false,
+    "scientific_executions": 0
+  }
+}

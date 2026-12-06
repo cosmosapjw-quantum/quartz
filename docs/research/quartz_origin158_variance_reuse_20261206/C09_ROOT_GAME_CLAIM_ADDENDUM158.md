@@ -26,8 +26,10 @@ selected source values and independently recomputed signed-utility summaries.
 | Shared named references | 184 | 0 | 184 | exactly512 |
 
 All zero-iteration consumer queries in this artifact have the exact
-`cpu_budget_root_minimum` stop reason. Such a query consumed initialization and a
-root evaluation; it supplies no evidence of tree expansion beyond the root.
+`cpu_budget_root_minimum` stop reason. Such a query performed initialization and
+a root decision using a fresh or cached root value; it supplies no evidence of
+tree expansion beyond the root. A cache hit need not perform a new root neural
+evaluation. Tree-iteration counts and new evaluator-call counts remain distinct.
 The remaining queries did perform positive native tree iterations. Therefore
 neither "all consumers only initialized" nor "every query exercised multistep
 planning" is supported. The actual nominal16 regime is mixed, with roughly
