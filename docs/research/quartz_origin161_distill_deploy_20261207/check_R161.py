@@ -481,7 +481,33 @@ def r09():
     return value
 
 
-STAGES = dict(R01=r01, R02=r02, R03=r03, R04=r04, R05=r05, R06=r06, R07=r07, R08=r08, R09=r09)
+def r10():
+    """Forecast recomputed from its parts; every earlier theory stage passed its check; executed C03 receipt."""
+    import glob
+    f = C.read(C.RUN / "theory161" / "FORECAST161.json")
+    stages = {s: C.read(C.D / f"{s}_CHECK.json")["pass"] for s in ("R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09")}
+    pubs = [json.loads(line) for line in (C.BACKUP / "PUBLICATION161.jsonl").read_text().splitlines() if line.strip()]
+    u_receipts = [C.read(p) for p in sorted(glob.glob(str(C.RUN / "cost161" / "unlabelled-*.json")))]
+    full = [r for r in u_receipts if len(r["lanes"]) == 23]
+    text = (C.RUN / "pending_stage_drafts" / "R10.md").read_text() if (C.RUN / "pending_stage_drafts" / "R10.md").exists() \
+        else (C.D / "R10.md").read_text()
+    predictions = [line for line in text.splitlines() if line.startswith("* P")]
+    checks = dict(total_is_sum=abs(sum(f["native_cpu_s"].values()) - f["native_total_cpu_s"]) < 1e-6,
+                  under_cap=f["native_total_cpu_s"] < f["cpu_cap_s"],
+                  table_total_matches=f"**{round(f['native_total_cpu_s']):,}**" in text,
+                  theory_checks_all_pass=all(stages.values()) and len(stages) == 9,
+                  nine_predictions=len(predictions) == 9,
+                  executed_c03_recorded=len(full) == 1 and abs(full[0]["cost"]["whole_command_cpu_s"] - 1064.8) < 0.1,
+                  publication_cost_small=all(p["backup_cpu_seconds"] < 2 for p in pubs) and len(pubs) >= 9)
+    value = dict(stage="R10", checks=checks, forecast=f["native_cpu_s"], total=f["native_total_cpu_s"], gpu=f["gpu_s"],
+                 theory_checks=stages, predictions=predictions,
+                 executed_c03_cpu_s=full[0]["cost"]["whole_command_cpu_s"] if full else None,
+                 publication_backup_cpu_s=[p["backup_cpu_seconds"] for p in pubs])
+    value["pass"] = bool(all(checks.values()))
+    return value
+
+
+STAGES = dict(R01=r01, R02=r02, R03=r03, R04=r04, R05=r05, R06=r06, R07=r07, R08=r08, R09=r09, R10=r10)
 
 if __name__ == "__main__":
     for stage in sys.argv[1:]:

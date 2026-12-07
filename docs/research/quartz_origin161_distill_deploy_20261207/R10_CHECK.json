@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "executed_c03_recorded": true,
+    "nine_predictions": true,
+    "publication_cost_small": true,
+    "table_total_matches": true,
+    "theory_checks_all_pass": true,
+    "total_is_sum": true,
+    "under_cap": true
+  },
+  "executed_c03_cpu_s": 1064.8293259999998,
+  "forecast": {
+    "C02_identity": 266.052532,
+    "C03_unlabelled": 664.6236837778702,
+    "C05_timing": 970.3776639999999,
+    "C06_regime": 615.59879,
+    "C07_frontier": 10943.998199422691,
+    "C08_gate": 133.026266,
+    "C09_games": 4639.206282
+  },
+  "gpu": 2267.3671187747786,
+  "pass": true,
+  "predictions": [
+    "* P1 (C02): b161_V, b161_robust, b161_resident and b161_V2 give the b160_V decisions on every fixed-N query.",
+    "* P2 (C06): V2 has zero initialization-only queries, reach ≥ 0.95, ≤ 0.1% above 1.5× budget, none above 3×.",
+    "* P3 (C05): V/V2 complete-CPU ratio at N = 128 has a lower 95% bound ≥ 1.00; small lanes gain 3–11%.",
+    "* P4 (C07): LW lowers typed regret of widths 2–8 at N = 32 relative to L (macro difference < 0, upper 95% bound",
+    "* P5 (C07): KS changes typed regret of widths 2–8 at N = 32 by less than 0.005 in absolute value relative to L.",
+    "* P6 (C07): KSW lowers typed regret of widths 4–8 at N = 32 relative to L by more than LW does.",
+    "* P7 (C07): widths 64 and 128 are within ±0.003 of width 32 at N = 32 (no resolved difference).",
+    "* P8 (C09): V2 vs V score ≥ 0.5 with lower 95% bound ≥ 0.45.",
+    "* P9 (C08): the V2 bundle reaches D2 or D3."
+  ],
+  "publication_backup_cpu_s": [
+    0.777341449,
+    0.75269339,
+    0.44680325299999996,
+    0.457008877,
+    0.789480184,
+    1.7538403120000001,
+    0.890859081,
+    0.904872064,
+    0.8981755419999999
+  ],
+  "stage": "R10",
+  "theory_checks": {
+    "R01": true,
+    "R02": true,
+    "R03": true,
+    "R04": true,
+    "R05": true,
+    "R06": true,
+    "R07": true,
+    "R08": true,
+    "R09": true
+  },
+  "total": 18232.883417200563
+}

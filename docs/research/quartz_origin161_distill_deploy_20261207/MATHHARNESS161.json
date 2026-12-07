@@ -29,7 +29,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.11111229418776142,
+      "proposal_weight": 0.1000009582908113,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -66,7 +66,7 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.11111086358298145,
+      "proposal_weight": 0.099999670748223,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
@@ -103,7 +103,7 @@
       "name": "allocator residency for the per-query transposition table",
       "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
       "proof": "R03.md",
-      "proposal_weight": 0.11111229418776142,
+      "proposal_weight": 0.1000009582908113,
       "reserves": [
         "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
       ],
@@ -140,7 +140,7 @@
       "name": "Holm step-down width certification on calibration roots disjoint from the stopping rows",
       "novelty_scope": "standard closed testing applied to the Quartz width frontier",
       "proof": "R04.md",
-      "proposal_weight": 0.11110947336434641,
+      "proposal_weight": 0.09999841955311677,
       "reserves": [
         "family-level closed testing with lane weights"
       ],
@@ -179,7 +179,7 @@
       "name": "teacher-mixture bound and decision-stake weighting for narrow students",
       "novelty_scope": "decision-weighted imitation and Q-informed MCTS targets exist; stake-weighted distillation of a search policy into narrow networks is new to Quartz",
       "proof": "R05.md",
-      "proposal_weight": 0.11110972916268955,
+      "proposal_weight": 0.09999864977131917,
       "reserves": [
         "frozen-network teacher with search-improved targets",
         "stake weighting combined with the ensemble teacher (KSW, R06)"
@@ -219,7 +219,7 @@
       "name": "held-out-disjoint prefix set for distillation and padded multi-width GPU training",
       "novelty_scope": "on-trajectory unlabelled distillation is standard; the prefix construction with an input-level leakage proof is new to Quartz",
       "proof": "R06.md",
-      "proposal_weight": 0.11111058264760788,
+      "proposal_weight": 0.09999941790672331,
       "reserves": [
         "symmetry-augmented U",
         "teacher-labelled U from deeper searches (paid)"
@@ -257,7 +257,7 @@
       "name": "equal-CPU break-even rule for wider students and a serving-placement bound",
       "novelty_scope": "standard equal-cost and device-placement accounting applied to Quartz",
       "proof": "R07.md",
-      "proposal_weight": 0.11110936071814333,
+      "proposal_weight": 0.09999831817166892,
       "reserves": [
         "batched search with leaf queues for GPU serving (not value-identical)"
       ],
@@ -295,7 +295,7 @@
       "name": "seven-criterion production gate with deploy levels D0-D3",
       "novelty_scope": "release-gating practice applied to the Quartz search program; executable thresholds",
       "proof": "R08.md",
-      "proposal_weight": 0.11111229418776142,
+      "proposal_weight": 0.1000009582908113,
       "reserves": [
         "canary deployment with live overshoot telemetry"
       ],
@@ -334,13 +334,50 @@
       "name": "geometric tail bound with sign-flip and surprise conditions for per-line convergence",
       "novelty_scope": "diminishing-returns stopping rules exist; per-typed-unit application with sign-flip and surprise conditions to a recorded programme is new to Quartz",
       "proof": "R09.md",
-      "proposal_weight": 0.11111310796094719,
+      "proposal_weight": 0.1000016906857037,
       "reserves": [
         "value-of-information allocation across lines with cost-weighted priors"
       ],
       "stage": "R09",
       "theory_status": "derived (Proposition R09.1); numerically checked by source tracing and recomputation",
       "verification": "R09_CHECK.json"
+    },
+    "N161-R10": {
+      "consumer": "C01 CONTRACT161.json, every coding stage, C10 prediction audit",
+      "definition": "The coding-loop protocol frozen before C01: executable and switches, identity panel, unlabelled set, GPU training arms (L 2-128, LW, KS, KSW 2-32, three seeds, disjoint stopping), timing, regime, frontier with Holm step-down, production gate and equal-CPU games, with nine falsifiable predictions and a receipt-based forecast.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "forecast = sum over stages of receipt-scaled CPU = 18,233 CPU-s (cap 40,000); GPU 2,267-3,000 s",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin160 command receipts",
+        "Origin161 R05/R06 GPU receipts"
+      ],
+      "id": "N161-R10",
+      "implementation_status": "r10_forecast161.py, check_R161.r10",
+      "initial_log_priority": 8.548416838399827e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "design fixed with nine predictions; the C03 extraction already ran during the theory loop and is recorded as such",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N160-R10"
+      ],
+      "log_priority": 8.548416838399827e-05,
+      "mission_link": "Fixes what the coding loop measures and how its results will be judged before they are seen.",
+      "name": "frozen Origin161 design with nine predictions and typed compute caps",
+      "novelty_scope": "protocol freeze; no new method",
+      "proof": "R10.md",
+      "proposal_weight": 0.1000009582908113,
+      "reserves": [
+        "staged C07 (test roots only for certified widths) if the frontier runs 25% over its forecast"
+      ],
+      "stage": "R10",
+      "theory_status": "specified; forecast numerically checked from receipts",
+      "verification": "R10_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",
