@@ -161,5 +161,39 @@
     "stage": "R05",
     "theory_status": "endpoints E1-E4",
     "verification": "R05_CHECK.json"
+  },
+  "R06": {
+    "consumer": "C03 diagnosis, C04 GPU retraining or its refusal, NEXT163",
+    "definition": "Three hypotheses for the flat priors of seven large-board lanes (side to move absent; a data loop in which a flat prior spreads the teacher's visits and the near-uniform targets keep the prior flat; a representational limit of 256 hashed features dominated by the colour plane), four tests (target concentration, provenance, network fit, ridge ceiling) and a fixed rule for GPU retraining.",
+    "empirical_credit": 0,
+    "equation": "retrain iff #lanes{ridge top-1 - best network top-1 >= 0.05 on concentrated-side calibration rows} >= 4 of 7",
+    "historical_components": [
+      "NEXT162 fact 9",
+      "Origin159 training rows (research159.py)",
+      "Weinberger et al. 2009 feature hashing"
+    ],
+    "id": "N162-R06",
+    "implementation_status": "probe_flat162.py run; tests T1-T4 pending C03",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D0",
+      "novelty": "N2",
+      "rationale": "refutes the encoding hypothesis of NEXT162 item 4 and replaces it with a data-loop and a representation hypothesis, each with a test and a retraining rule",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-C09"
+    ],
+    "mission_link": "Decides whether the seven lanes whose priors decide many ties under the new rule can be repaired by retraining.",
+    "name": "flat-prior diagnosis: encoding, data loop, representation",
+    "novelty_scope": "Quartz-internal diagnosis linking the data generation to the tie mechanism",
+    "proof": "R06.md",
+    "reserves": [
+      "probe numbers seen before the retraining rule was written (disclosed)",
+      "the strict one-visit form of the fan-out is not what the data show (single-visit share 0.07-0.52)"
+    ],
+    "stage": "R06",
+    "theory_status": "H1 refuted by code; probe: spread side 95-281 visited moves, target max 2.9-10x uniform; raw priors 0.007-0.037 on 13-19 line boards",
+    "verification": "R06_CHECK.json"
   }
 }
