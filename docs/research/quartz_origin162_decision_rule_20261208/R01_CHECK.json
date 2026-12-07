@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "entry_share_go5_cn": 0.11674041851046277,
+    "entry_share_range": [
+      0.056697374606292844,
+      0.1763379813696621
+    ],
+    "model_load_nonzero": 0,
+    "perf": {
+      "1": {
+        "copies": 1,
+        "init_median_ns": 102301.5,
+        "queries": 2000,
+        "shares": {
+          "<mcts_demo::mcts::MctsEngine<mcts_demo::mcts::memory152::History152<mcts_demo::g": 10.8,
+          "<mcts_demo::mcts::state152::BoundModel156>::read                                ": 4.37,
+          "<mcts_demo::mcts::tt::TranspositionTable<mcts_demo::games::chess::ChessMove>>::s": 10.55,
+          "__memset_avx2_unaligned_erms                                                    ": 13.89,
+          "_int_malloc                                                                     ": 4.33,
+          "core::ptr::drop_glue::<lock_api::rwlock::RwLock<parking_lot::raw_rwlock::RawRwLo": 10.21
+        }
+      },
+      "8": {
+        "copies": 8,
+        "init_median_ns": 479714.25,
+        "queries": 2000,
+        "shares": {
+          "<mcts_demo::mcts::MctsEngine<mcts_demo::mcts::memory152::History152<mcts_demo::g": 18.4,
+          "<mcts_demo::mcts::tt::TranspositionTable<mcts_demo::games::chess::ChessMove>>::s": 10.79,
+          "__memset_avx2_unaligned_erms                                                    ": 26.23,
+          "_int_malloc                                                                     ": 4.33,
+          "core::ptr::drop_glue::<lock_api::rwlock::RwLock<parking_lot::raw_rwlock::RawRwLo": 8.45
+        }
+      }
+    },
+    "queries": 736,
+    "ratio_8_over_1": 4.689220099412032
+  },
+  "pass": true,
+  "problems": [],
+  "stage": "R01"
+}

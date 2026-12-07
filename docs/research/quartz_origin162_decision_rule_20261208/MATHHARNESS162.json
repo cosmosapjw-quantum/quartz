@@ -1,0 +1,47 @@
+{
+  "candidates": {
+    "N162-R01": {
+      "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
+      "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "entry ~ table fill (4 MiB stores) + root expansion + first simulation; final move = last argmax_visits over prior-descending edges",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 R01 Proposition R01.1",
+        "Origin161 C09 diagnostics"
+      ],
+      "id": "N162-R01",
+      "implementation_status": "probes probe_entry162.py and probe_entryperf162.py; check_R162 R01 pass",
+      "initial_log_priority": 1.1110017213390761e-05,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "corrects the Origin161 model-read attribution and re-scopes NEXT162 item 2 to the per-search table, which costs 5.7-17.6% of a move budget at idle and 4.7x more entry CPU with 8 processes",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N161-C09"
+      ],
+      "log_priority": 1.1110017213390761e-05,
+      "mission_link": "Locates the two defects that cost decision quality and budget at small N before any change is made.",
+      "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
+      "novelty_scope": "lineage-internal correction and decomposition",
+      "proof": "R01.md",
+      "proposal_weight": 1.0,
+      "reserves": [
+        "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
+      ],
+      "stage": "R01",
+      "theory_status": "measured: model load 0 in 736/736 V2 searches; entry 102 us idle, 480 us with 8 processes (go5_cn, 1 ns budget)",
+      "verification": "R01_CHECK.json"
+    }
+  },
+  "namespace_state": "pending current-consumer evidence; inherited161 empirical evidence enters named compatible priors, not new credit",
+  "parent": {
+    "path": "docs/research/quartz_origin161_distill_deploy_20261207/MATHHARNESS161.json",
+    "sha256": "c66359e5b7dbdb3a31e3b3c43227ba51a445d75de8c2dd85426ab8be47108d57"
+  },
+  "schema": "origin162_stage_registry/v1"
+}
