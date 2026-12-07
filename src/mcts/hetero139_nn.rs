@@ -80,6 +80,65 @@ pub(super) fn features<G: GameState>(s: &G) -> Vec<f32> {
     }
     y
 }
+/// Origin160 switch `QUARTZ160_FEATURES=table` (or `QUARTZ160_V=1`): the signed bucket of
+/// every input index is read from a lazily grown table and the encoder writes into a
+/// reused buffer. Addends, their order and the normalization are those of `features`,
+/// so the feature vector is bit-identical.
+fn features_table160() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| {
+        std::env::var("QUARTZ160_FEATURES").as_deref() == Ok("table")
+            || std::env::var("QUARTZ160_V").as_deref() == Ok("1")
+    })
+}
+#[derive(Default)]
+struct Features160 {
+    planes: Vec<f32>,
+    table: Vec<(u16, bool)>,
+}
+thread_local! {
+    static FEATURES160: RefCell<Features160> = RefCell::new(Features160::default());
+}
+fn bucket160(i: usize) -> (u16, bool) {
+    let mut k = (i as u64).wrapping_add(0x9e3779b97f4a7c15);
+    k = (k ^ (k >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    k = (k ^ (k >> 27)).wrapping_mul(0x94d049bb133111eb);
+    k ^= k >> 31;
+    (((k as usize) % D) as u16, k >> 63 != 0)
+}
+pub(super) fn features160<G: GameState>(s: &G) -> Vec<f32> {
+    FEATURES160.with(|cell| {
+        let sc = &mut *cell.borrow_mut();
+        // An empty buffer selects every encoder's full (non-incremental) path, exactly as
+        // `encode_planes` does with a new vector; only the allocation is reused.
+        sc.planes.clear();
+        s.encode_planes_into(&mut sc.planes);
+        if sc.planes.is_empty() {
+            // encoders that override only `encode_planes`
+            sc.planes = s.encode_planes();
+        }
+        assert!(!sc.planes.is_empty(), "native encoder absent");
+        while sc.table.len() < sc.planes.len() {
+            let i = sc.table.len();
+            sc.table.push(bucket160(i));
+        }
+        let mut y = vec![0f32; D];
+        let mut nonzero = 0usize;
+        for (&v, &(b, negative)) in sc.planes.iter().zip(&sc.table) {
+            assert!(v.is_finite());
+            if v == 0. {
+                continue;
+            }
+            nonzero += 1;
+            y[b as usize] += if negative { -v } else { v };
+        }
+        let norm = ((nonzero as f32 / D as f32).max(1.)).sqrt();
+        for v in &mut y {
+            *v /= norm;
+        }
+        y
+    })
+}
 #[derive(Clone)]
 pub(super) struct SmallNet {
     n: usize,
@@ -299,7 +358,7 @@ impl<G: GameState> Evaluator<G> for SmallNet {
         assert!(!s.is_terminal());
         let profile = profile159();
         let t0 = if profile { Some(Instant::now()) } else { None };
-        let x = features(s);
+        let x = if features_table160() { features160(s) } else { features(s) };
         let t1 = if profile { Some(Instant::now()) } else { None };
         let result = if kernel159() == Kernel159::Transposed {
             let l = s.legal_moves();

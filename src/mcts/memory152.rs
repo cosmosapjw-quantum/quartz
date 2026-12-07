@@ -52,14 +52,44 @@ impl Limits{
         Ok(x)
     }
 }
+/// Origin160 switch: `QUARTZ160_HASH=fx` (or `QUARTZ160_V=1`) hashes the exact
+/// (parent id, move) keys of the history interner with a deterministic
+/// multiply-rotate hasher instead of SipHash. The map is only queried by exact key
+/// (get/insert) and by capacity, so path ids, TT keys and charged bytes are unchanged.
+pub(crate) fn hash160()->bool{
+    static ON:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
+    *ON.get_or_init(||matches!(std::env::var("QUARTZ160_HASH").as_deref(),Ok("fx"))
+        ||std::env::var("QUARTZ160_V").as_deref()==Ok("1"))
+}
+/// Same size as `RandomState`, so `size_of::<HistoryRegistry>()` and the charged bytes do not change.
+#[derive(Clone,Default)]
+pub(crate) struct State160{sip:std::collections::hash_map::RandomState}
+pub(crate) enum Hasher160{Sip(std::collections::hash_map::DefaultHasher),Fx(u64)}
+impl std::hash::BuildHasher for State160{
+    type Hasher=Hasher160;
+    fn build_hasher(&self)->Hasher160{if hash160(){Hasher160::Fx(0)}else{Hasher160::Sip(self.sip.build_hasher())}}
+}
+impl Hasher160{
+    #[inline] fn add(h:&mut u64,w:u64){*h=(h.rotate_left(5)^w).wrapping_mul(0x51_7c_c1_b7_27_22_0a_95);}
+}
+impl std::hash::Hasher for Hasher160{
+    #[inline] fn finish(&self)->u64{match self{Self::Sip(s)=>s.finish(),Self::Fx(h)=>*h}}
+    #[inline] fn write(&mut self,bytes:&[u8]){match self{Self::Sip(s)=>s.write(bytes),Self::Fx(h)=>{
+        for c in bytes.chunks(8){let mut b=[0u8;8];b[..c.len()].copy_from_slice(c);Self::add(h,u64::from_le_bytes(b));}}}}
+    #[inline] fn write_u8(&mut self,i:u8){match self{Self::Sip(s)=>s.write_u8(i),Self::Fx(h)=>Self::add(h,i as u64)}}
+    #[inline] fn write_u16(&mut self,i:u16){match self{Self::Sip(s)=>s.write_u16(i),Self::Fx(h)=>Self::add(h,i as u64)}}
+    #[inline] fn write_u32(&mut self,i:u32){match self{Self::Sip(s)=>s.write_u32(i),Self::Fx(h)=>Self::add(h,i as u64)}}
+    #[inline] fn write_u64(&mut self,i:u64){match self{Self::Sip(s)=>s.write_u64(i),Self::Fx(h)=>Self::add(h,i)}}
+    #[inline] fn write_usize(&mut self,i:usize){match self{Self::Sip(s)=>s.write_usize(i),Self::Fx(h)=>Self::add(h,i as u64)}}
+}
 #[derive(Clone)]
 struct PathEntry<M>{parent:u64,mv:Option<M>}
 struct HistoryRegistry<M:Copy+Eq+Hash>{
-    base:Vec<M>,paths:Vec<PathEntry<M>>,children:HashMap<(u64,M),u64>,
+    base:Vec<M>,paths:Vec<PathEntry<M>>,children:HashMap<(u64,M),u64,State160>,
 }
 impl<M:Copy+Eq+Hash> HistoryRegistry<M>{
     fn new(base:Vec<M>)->Self{Self{base,paths:vec![PathEntry{parent:0,mv:None},
-        PathEntry{parent:0,mv:None}],children:HashMap::new()}}
+        PathEntry{parent:0,mv:None}],children:HashMap::with_hasher(State160::default())}}
     fn child(&mut self,parent:u64,mv:M)->u64{
         if let Some(&id)=self.children.get(&(parent,mv)){return id}
         let id=u64::try_from(self.paths.len()).expect("history identity exhaustion");
@@ -85,6 +115,8 @@ impl<G:GameState> History152<G>{
         Self{inner,id:1,registry:Arc::new(Mutex::new(HistoryRegistry::new(history)))}
     }
     fn history(&self)->Vec<G::Move>{self.registry.lock().history(self.id)}
+    /// Interned exact-path id; the query root is always id 1 (Origin160 root identity).
+    pub(crate) fn path_id(&self)->u64{self.id}
 }
 impl<G:GameState> GameState for History152<G>{
     type Move=G::Move;type Undo=(G::Undo,u64);

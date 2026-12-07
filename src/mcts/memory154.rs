@@ -43,18 +43,82 @@ impl Request154 {
     }
 }
 
+/// Origin160 switch `QUARTZ160_POLL=deadline` (or `QUARTZ160_V=1`): counter conditions
+/// are checked after every simulation; the process CPU clock is read at entry, at the
+/// stop, and after m_j = max(1, floor(theta (B - e_j) / qbar_j)) simulations (theta = 1/2,
+/// qbar = largest mean simulation cost over a read interval, initially the entry CPU).
+/// In this mode the quantum fields hold the CPU between consecutive clock reads.
+pub(crate) fn deadline160() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ160_POLL").as_deref() == Ok("deadline")
+        || std::env::var("QUARTZ160_V").as_deref() == Ok("1"))
+}
+/// Origin160 switch `QUARTZ160_ROOT_MINIMUM=1`: the CPU condition cannot stop a search
+/// before its first simulation; the first simulation is followed by a clock read.
+pub(crate) fn root_minimum160() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ160_ROOT_MINIMUM").as_deref() == Ok("1"))
+}
+const THETA160: f64 = 0.5;
 #[derive(Clone, Debug, Default)]
 struct Poll154 {
     initial_cpu: Option<u64>, previous_cpu: Option<u64>, stop_cpu: Option<u64>,
     final_quantum: u64, max_quantum: u64, last_visits: u32,
     cpu_met: bool, physical_met: bool, logical_met: bool,
+    // Origin160 deadline polling and root-minimum state
+    clock_reads: u64, wait: u64, since: u64, qbar: u64, final_interval_iterations: u64,
+    first_simulation_cpu: Option<u64>, observed: bool,
 }
 struct Budget154 {
     start: u64, request: Request154, calls: Arc<AtomicU64>, poll: Mutex<Poll154>,
+    deadline: bool, root_minimum: bool,
 }
 impl Budget154 {
     fn new(start: u64, request: Request154, calls: Arc<AtomicU64>) -> Self {
-        Self { start, request, calls, poll: Mutex::new(Poll154::default()) }
+        Self { start, request, calls, poll: Mutex::new(Poll154::default()),
+            deadline: deadline160(), root_minimum: root_minimum160() }
+    }
+    /// Deadline-scheduled poll: exact counters every simulation, clock reads on schedule.
+    fn poll_deadline(&self, visits: u32, clock: impl FnOnce() -> u64) -> bool {
+        let mut p = self.poll.lock();
+        p.last_visits = visits;
+        p.physical_met = self.calls.load(Ordering::Relaxed) >= u64::from(self.request.physical_cap);
+        p.logical_met = visits >= self.request.logical_limit;
+        let counter_stop = p.physical_met || p.logical_met;
+        let first = p.previous_cpu.is_none();
+        if !first { p.since += 1; }
+        if !(first || counter_stop || p.since >= p.wait) { return false; }
+        let now = clock();
+        p.clock_reads += 1;
+        assert!(now >= self.start, "nonmonotone CPU clock160");
+        let elapsed = now - self.start;
+        if let Some(previous) = p.previous_cpu {
+            assert!(now >= previous, "nonmonotone CPU poll160");
+            let interval = now - previous;
+            p.final_quantum = interval;
+            p.max_quantum = p.max_quantum.max(interval);
+            p.final_interval_iterations = p.since;
+            if p.since > 0 {
+                // The entry CPU schedules only the first interval; afterwards qbar is the
+                // largest observed mean simulation cost (R03).
+                let mean = (interval / p.since).max(1);
+                p.qbar = if p.observed { p.qbar.max(mean) } else { mean };
+                p.observed = true;
+            }
+            if p.first_simulation_cpu.is_none() && p.since == 1 && visits == 1 { p.first_simulation_cpu = Some(interval); }
+        } else {
+            p.initial_cpu = Some(elapsed);
+            p.qbar = elapsed.max(1);
+        }
+        p.previous_cpu = Some(now);
+        p.since = 0;
+        p.cpu_met = elapsed >= self.request.cpu_budget_ns;
+        let cpu_stop = p.cpu_met && !(self.root_minimum && visits == 0);
+        if cpu_stop || counter_stop { p.stop_cpu = Some(now); return true; }
+        let remaining = self.request.cpu_budget_ns.saturating_sub(elapsed) as f64;
+        let m = (THETA160 * remaining / p.qbar.max(1) as f64).floor();
+        p.wait = if self.root_minimum && visits == 0 { 1 } else if m.is_finite() && m >= 1.0 { m.min(u32::MAX as f64) as u64 } else { 1 };
+        false
     }
     fn poll_at(&self, visits: u32, now: u64) -> bool {
         assert!(now >= self.start, "nonmonotone CPU clock154");
@@ -66,13 +130,17 @@ impl Budget154 {
             // serial simulation. Controlled tests also exercise zero-cost work.
             p.final_quantum = now - previous;
             p.max_quantum = p.max_quantum.max(p.final_quantum);
+            if visits == 1 && p.first_simulation_cpu.is_none() { p.first_simulation_cpu = Some(p.final_quantum); }
         } else { p.initial_cpu = Some(elapsed); }
+        p.clock_reads += 1;
+        p.final_interval_iterations = u64::from(p.previous_cpu.is_some());
         p.previous_cpu = Some(now);
         p.last_visits = visits;
         p.cpu_met = elapsed >= self.request.cpu_budget_ns;
         p.physical_met = self.calls.load(Ordering::Relaxed) >= u64::from(self.request.physical_cap);
         p.logical_met = visits >= self.request.logical_limit;
-        let stop = p.cpu_met || p.physical_met || p.logical_met;
+        let cpu_stop = p.cpu_met && !(self.root_minimum && visits == 0);
+        let stop = cpu_stop || p.physical_met || p.logical_met;
         if stop { p.stop_cpu = Some(now); }
         stop
     }
@@ -85,6 +153,20 @@ impl Budget154 {
     fn receipt(&self, tail_end: u64, retirement: u64, tree_drop: u64) -> Value {
         let p = self.poll.lock();
         let stop = p.stop_cpu.expect("missing stopping poll154");
+        let mut value = self.receipt154(&p, stop, tail_end, retirement, tree_drop);
+        if self.deadline || self.root_minimum {
+            value["cpu_poll_mode"] = json!(if self.deadline { "deadline160_theta_half" } else { "every_simulation154" });
+            value["quantum_semantics"] = json!(if self.deadline { "cpu_between_consecutive_clock_reads160" } else { "cpu_of_one_simulation154" });
+            value["cpu_clock_reads"] = json!(p.clock_reads);
+            value["final_interval_iterations"] = json!(p.final_interval_iterations);
+            value["max_mean_simulation_cpu_ns"] = json!(if self.deadline { p.qbar } else { p.max_quantum });
+            value["root_minimum_contract"] = json!(self.root_minimum);
+            value["first_simulation_cpu_ns"] = json!(p.first_simulation_cpu);
+            value["budget_overshoot_ns"] = json!((stop - self.start).saturating_sub(self.request.cpu_budget_ns));
+        }
+        value
+    }
+    fn receipt154(&self, p: &Poll154, stop: u64, tail_end: u64, retirement: u64, tree_drop: u64) -> Value {
         json!({"cpu_budget_ns":self.request.cpu_budget_ns,
             "cpu_clock":"CLOCK_PROCESS_CPUTIME_ID",
             "cpu_budget_scope":"state152_search_entry_before_model_read_through_stopping_poll",
@@ -102,7 +184,9 @@ impl Budget154 {
     }
 }
 impl SearchController for Budget154 {
-    fn should_stop(&self, root_visits: u32, _: u64) -> bool { self.poll_at(root_visits, cpu_ns()) }
+    fn should_stop(&self, root_visits: u32, _: u64) -> bool {
+        if self.deadline { self.poll_deadline(root_visits, cpu_ns) } else { self.poll_at(root_visits, cpu_ns()) }
+    }
     fn reset(&mut self) { *self.poll.lock() = Poll154::default(); } // inherited start is deliberately retained
     fn needs_elapsed_ms(&self) -> bool { false }
     fn stop_reason(&self) -> StopReason { StopReason::BudgetExhausted { iterations: self.poll.lock().last_visits } }
@@ -172,6 +256,46 @@ mod tests154 {
         assert_eq!(q["final_completed_quantum_cpu_ns"],40);assert_eq!(q["cpu_threshold_overrun_ns"],10);assert_eq!(q["post_stop_cpu_ns"],20);
         for k in ["cpu_condition_met","physical_condition_met","logical_condition_met"]{assert_eq!(q[k],true);}
         assert_eq!(q["cpu_exhausted_before_simulation"],false);
+    }
+    fn deadline_budget(start:u64,r:Request154,calls:Arc<AtomicU64>,root_minimum:bool)->Budget154{
+        let mut b=Budget154::new(start,r,calls);b.deadline=true;b.root_minimum=root_minimum;b
+    }
+    #[test]
+    fn memory160_deadline_fixed_logical_reads_clock_at_entry_and_stop_only(){
+        let calls=Arc::new(AtomicU64::new(1));let b=deadline_budget(0,req(false,64),calls,false);
+        let mut reads=0u64;let mut t=1000u64;
+        let mut clock=|t:u64|{reads+=1;t};
+        assert!(!b.poll_deadline(0,||clock(t)));
+        for v in 1..64{t+=100;assert!(!b.poll_deadline(v,||clock(t)));}
+        t+=100;assert!(b.poll_deadline(64,||clock(t)));
+        assert_eq!(reads,2);assert_eq!(b.reason(),"logical_safety_cap");
+        let q=b.receipt(t,0,0);assert_eq!(q["cpu_clock_reads"],2);assert_eq!(q["cpu_used_at_stop_ns"],7400);
+        assert_eq!(q["final_interval_iterations"],64);assert_eq!(q["final_completed_quantum_cpu_ns"],6400);
+    }
+    #[test]
+    fn memory160_deadline_cpu_budget_overshoot_within_one_simulation_and_few_reads(){
+        // entry 1000, constant simulation cost 100, budget 1000 + 50*100
+        let calls=Arc::new(AtomicU64::new(1));let mut r=req(false,8192);r.cpu_budget_ns=6000;
+        let b=deadline_budget(0,r,calls,false);let mut reads=0u64;let mut t=1000u64;let mut v=0u32;
+        let mut stopped=b.poll_deadline(0,||{reads+=1;t});
+        while !stopped{v+=1;t+=100;stopped=b.poll_deadline(v,||{reads+=1;t});}
+        assert_eq!(v,50);assert_eq!(b.reason(),"cpu_budget_exhausted");
+        let q=b.receipt(t,0,0);
+        assert!(q["cpu_threshold_overrun_ns"].as_u64().unwrap()<=q["final_completed_quantum_cpu_ns"].as_u64().unwrap());
+        assert!(reads<=12,"reads {reads}");assert_eq!(q["cpu_threshold_overrun_ns"],0);
+    }
+    #[test]
+    fn memory160_root_minimum_runs_one_simulation_after_exhausted_entry(){
+        let calls=Arc::new(AtomicU64::new(1));let mut r=req(false,8192);r.cpu_budget_ns=500;
+        for deadline in [true,false]{
+            let mut b=deadline_budget(0,r,calls.clone(),true);b.deadline=deadline;
+            let poll=|v:u32,t:u64|if deadline{b.poll_deadline(v,||t)}else{b.poll_at(v,t)};
+            assert!(!poll(0,1000));assert!(poll(1,1100));
+            assert_eq!(b.reason(),"cpu_budget_exhausted");
+            let q=b.receipt(1100,0,0);assert_eq!(q["first_simulation_cpu_ns"],100);
+            assert_eq!(q["cpu_exhausted_before_simulation"],false);assert_eq!(q["root_minimum_contract"],true);
+            assert_eq!(q["budget_overshoot_ns"],600);
+        }
     }
     #[test]
     fn memory154_zero_cost_quanta_have_logical_stop_and_physical_precedence(){
@@ -409,6 +533,18 @@ pub(crate) fn search154<G: GameState>(
         "native_lifecycle_cpu_ns": cpu_ns()-native_cpu,
         "native_lifecycle_wall_ns": started.elapsed().as_nanos() as u64,
     });
+    let features160 = std::env::var("QUARTZ160_FEATURES").as_deref() == Ok("table")
+        || std::env::var("QUARTZ160_V").as_deref() == Ok("1");
+    if fast160() || crate::mcts::memory152::hash160() || features160 || prior_temperature160().is_some()
+        || deadline160() || root_minimum160() {
+        mem["origin160"] = json!({
+            "receipt_clocks": if fast160() && !mode.memory() { "omitted_fresh160" } else { "measured" },
+            "root_identity": if fast160() && !mode.memory() { "interned_path_id160" } else { "history_vector_equality" },
+            "history_hasher": if crate::mcts::memory152::hash160() { "fx160_deterministic" } else { "sip_random_state" },
+            "features": if features160 { "table160_scratch" } else { "inherited" },
+            "prior_temperature": prior_temperature160(),
+            "deadline_poll": deadline160(), "root_minimum": root_minimum160()});
+    }
     // Release locks, observer/evaluator and scratch memory before sampling the
     // declared post-stop tail. The returned payload's serialization is outer work.
     drop(store);

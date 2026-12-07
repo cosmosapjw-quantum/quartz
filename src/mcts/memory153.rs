@@ -381,8 +381,69 @@ fn full_support<G: GameState>(s: &G, eval: &Evaluation<G::Move>) -> bool {
         && legal.len() == support.len()
         && legal.iter().all(|m| support.contains(m))
 }
+/// Origin160 switch `QUARTZ160_FAST=1` (or `QUARTZ160_V=1`): in the fresh arm the
+/// observer reads no receipt clocks and identifies the query root by its interned
+/// path id. Fresh queries journal nothing, so the omitted clocks reach receipts only.
+pub(crate) fn fast160() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| {
+        std::env::var("QUARTZ160_FAST").as_deref() == Ok("1")
+            || std::env::var("QUARTZ160_V").as_deref() == Ok("1")
+    })
+}
+/// Origin160 switch `QUARTZ160_PRIOR_TEMPERATURE=tau`: the priors handed to the search
+/// become p^(1/tau)/Z; receipts keep the untempered network output. tau = 1 is identity.
+pub(crate) fn prior_temperature160() -> Option<f64> {
+    static TAU: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
+    *TAU.get_or_init(|| match std::env::var("QUARTZ160_PRIOR_TEMPERATURE") {
+        Err(_) => None,
+        Ok(s) => {
+            let tau: f64 = s.parse().expect("QUARTZ160_PRIOR_TEMPERATURE must be a positive number");
+            assert!(tau.is_finite() && tau > 0.0, "QUARTZ160_PRIOR_TEMPERATURE must be positive");
+            if tau == 1.0 { None } else { Some(tau) }
+        }
+    })
+}
+fn temper160<M>(policy: &mut [(M, f32)]) {
+    let Some(tau) = prior_temperature160() else { return };
+    let inv = 1.0 / tau;
+    let mut total = 0.0f64;
+    let mut weights = Vec::with_capacity(policy.len());
+    for (_, p) in policy.iter() {
+        let w = if *p > 0.0 { (f64::from(*p).ln() * inv).exp() } else { 0.0 };
+        total += w;
+        weights.push(w);
+    }
+    assert!(total > 0.0 && total.is_finite(), "tempered prior has no mass160");
+    for ((_, p), w) in policy.iter_mut().zip(weights) {
+        *p = (w / total) as f32;
+    }
+}
+impl<G: GameState> Observer153<G> {
+    fn evaluate_fresh160(&self, s: &History152<G>) -> EvalResult<G::Move> {
+        let is_root = s.path_id() == 1;
+        let mut result = self.inner.evaluate(&s.inner);
+        self.calls.fetch_add(1, Ordering::Relaxed);
+        {
+            let mut q = self.query.lock();
+            q.requests += 1;
+            if is_root {
+                q.root_eval = Some(Evaluation { policy: result.policy.clone(), value: result.value, cpu: 0 });
+                q.root_hit = false;
+            }
+            if s.eval_encoder_revision() != self.epoch.encoder || s.num_actions() != self.epoch.actions {
+                q.error = Some("ENCODER_ACTION_CONTRACT_CHANGED153".into());
+            }
+        }
+        temper160(&mut result.policy);
+        result
+    }
+}
 impl<G: GameState> Evaluator<History152<G>> for Observer153<G> {
     fn evaluate(&self, s: &History152<G>) -> EvalResult<G::Move> {
+        if !self.mode.memory() && fast160() {
+            return self.evaluate_fresh160(s);
+        }
         let started = cpu_ns();
         let history = s.history();
         let player = s.current_player();
@@ -441,10 +502,11 @@ impl<G: GameState> Evaluator<History152<G>> for Observer153<G> {
                 elapsed,
             )
         };
-        let result = EvalResult {
+        let mut result = EvalResult {
             policy: evaluation.policy.clone(),
             value: evaluation.value,
         };
+        temper160(&mut result.policy);
         let journal_start = cpu_ns();
         let mut q = self.query.lock();
         q.requests += 1;

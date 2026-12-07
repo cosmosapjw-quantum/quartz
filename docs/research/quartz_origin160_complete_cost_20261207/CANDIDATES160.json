@@ -23,6 +23,34 @@
     "theory_status": "not a theory result",
     "verification": "C01_CHECK.json"
   },
+  "C02": {
+    "consumer": "C03 data generation (package V), C05 timing, C06 temperature, C08 regime, C09 games",
+    "definition": "Implement deadline polling, the clock-free fresh observer with path-id root identity, the deterministic interner hasher and the feature table as separate environment switches (package V = all four), plus the prior temperature and the root-minimum contract; verify decision identity of every V switch against mcts_demo159 on a 1,472-query panel.",
+    "empirical_credit": 0,
+    "equation": "identity: (chosen, visits, Q, root value, iterations, evaluator calls)_160,switch == (...)_159 for every panel query",
+    "historical_components": [
+      "Budget154 controller",
+      "Observer153",
+      "HistoryRegistry",
+      "hetero139 features"
+    ],
+    "id": "N160-C02",
+    "implementation_status": "implemented; unit tests and identity panel verified",
+    "lineage": [
+      "N159-C02"
+    ],
+    "mission_link": "Makes the complete per-iteration cost reduction available without changing any decision, and keeps every new behaviour opt-in and named in the receipts.",
+    "name": "opt-in native switches with an identity panel against the Origin159 executable",
+    "novelty_scope": "new in the Quartz record: deadline-polled CPU controller, clock-free fresh observer, root-minimum contract; the techniques are standard engineering",
+    "proof": "C02.md",
+    "reserves": [
+      "lazy interior child materialization as a separate search arm",
+      "cycle-counter interpolation between clock reads"
+    ],
+    "stage": "C02",
+    "theory_status": "implements N160-R02, R03, R07, R08",
+    "verification": "C02_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",

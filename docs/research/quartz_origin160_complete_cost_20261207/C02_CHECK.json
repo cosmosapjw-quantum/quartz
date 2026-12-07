@@ -1,0 +1,83 @@
+{
+  "binary": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin160_complete_cost_run_20261207/native160/mcts_demo160",
+    "sha256": "fc33e4a10cd052a27d3e091310e0fa082a122a708bee72b7a462b0b677c6e1b7"
+  },
+  "checks": {
+    "deadline_clock_reads": {
+      "b160_POLL": {
+        "max": 2,
+        "min": 2
+      },
+      "b160_V": {
+        "max": 2,
+        "min": 2
+      }
+    },
+    "identity_all_equal": true,
+    "identity_panel": {
+      "b159": {
+        "equal": 1472,
+        "queries": 1472
+      },
+      "b160_FAST": {
+        "equal": 1472,
+        "queries": 1472
+      },
+      "b160_FEATURES": {
+        "equal": 1472,
+        "queries": 1472
+      },
+      "b160_HASH": {
+        "equal": 1472,
+        "queries": 1472
+      },
+      "b160_POLL": {
+        "equal": 1472,
+        "queries": 1472
+      },
+      "b160_V": {
+        "equal": 1472,
+        "queries": 1472
+      },
+      "b160_default": {
+        "equal": 1472,
+        "queries": 1472
+      }
+    },
+    "native_unit_tests": {
+      "memory160_tests_ok": [
+        "mcts::memory152::memory153::memory154::tests154::memory160_deadline_cpu_budget_overshoot_within_one_simulation_and_few_reads",
+        "mcts::memory152::memory153::memory154::tests154::memory160_deadline_fixed_logical_reads_clock_at_entry_and_stop_only",
+        "mcts::memory152::memory153::memory154::tests154::memory160_root_minimum_runs_one_simulation_after_exhausted_entry"
+      ],
+      "ok": true,
+      "results": [
+        [
+          61,
+          0
+        ]
+      ]
+    },
+    "root_minimum": {
+      "first_simulation_recorded": true,
+      "inherited_contract_init_only": 48,
+      "median_overrun_over_first": 44.19711870486954,
+      "min_iterations": 1,
+      "queries": 48,
+      "stops": [
+        "cpu_budget_exhausted"
+      ]
+    },
+    "source_diff_stat": " 4 files changed, 296 insertions(+), 7 deletions(-)",
+    "temperature_tau1_identity": true,
+    "temperature_tau2": {
+      "receipt": 2.0,
+      "roots": 48,
+      "visit_vectors_changed": 31
+    }
+  },
+  "identity_summary_sha256": "cb6466ff404f52a9a1ff4f3b4b7f0f3aca122df8120241ade3d81c89fc0ab889",
+  "pass": true,
+  "stage": "C02"
+}

@@ -192,6 +192,39 @@ class Native(R0.Native):
                            cpu_budget_ns=int(budget_ns), logical_limit=int(logical_limit), physical_cap=4096)
 
 
+_VALIDATE156 = Native.search.__globals__["validate_search"]
+
+
+def validate_search160(state, response, arm, identity, physical_cap, logical_limit, budget, include_scores=False):
+    """Inherited validator; under the Origin160 root-minimum contract two rules change by design.
+
+    With QUARTZ160_ROOT_MINIMUM=1 a non-terminal search completes at least one simulation, so
+    'cpu_budget_root_minimum' cannot occur, and when the entry CPU already exceeds the budget
+    the overrun equals the first simulation plus the entry excess:
+    overrun <= final_completed_quantum + max(0, initialization_cpu - budget).
+    Every other inherited check is applied unchanged.
+    """
+    r = response["search"]
+    if not r.get("root_minimum_contract"):
+        return _VALIDATE156(state, response, arm, identity, physical_cap, logical_limit, budget, include_scores)
+    if state["terminal"]:
+        raise L.ContractError("root-minimum receipt on a terminal state")
+    if r["iterations"] < 1 or r["stop_reason"] == "cpu_budget_root_minimum" or r["cpu_exhausted_before_simulation"]:
+        raise L.ContractError("root-minimum contract violated")
+    # The inherited rule overrun <= final quantum becomes overrun <= final quantum + entry excess:
+    # the inherited validator is applied to a copy whose quantum fields carry the excess.
+    excess = max(0, r["initialization_cpu_ns"] - budget)
+    patched = dict(response)
+    patched["search"] = dict(r, final_completed_quantum_cpu_ns=r["final_completed_quantum_cpu_ns"] + excess,
+                             max_completed_quantum_cpu_ns=max(r["max_completed_quantum_cpu_ns"],
+                                                              r["final_completed_quantum_cpu_ns"] + excess))
+    _VALIDATE156(state, patched, arm, identity, physical_cap, logical_limit, budget, include_scores)
+    return r
+
+
+Native.search.__globals__["validate_search"] = validate_search160
+
+
 def invocation_cost(function):
     """Whole-command CPU: this process plus all waited children, measured once."""
     import resource

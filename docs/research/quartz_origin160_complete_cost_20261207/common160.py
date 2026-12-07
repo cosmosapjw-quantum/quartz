@@ -23,7 +23,8 @@ PARENT_TREE = 'fc7c09ddcc7b549f1f0c60a50bd23b39907fa97c'
 PARENT_HARNESS_SHA = '4804849cd0eed76c962db209a7a3a104fca7a6fc6386ffb358348bb0fd39c4a3'
 BRANCH = 'research/quartz-origin160-complete-cost-20261207'
 ORDER = [f'{p}{i:02d}' for p in ('R', 'C') for i in range(1, 11)]
-SOURCE_PATHS = ()          # Rust files changed in Origin160 are added here as they change
+SOURCE_PATHS = ('src/mcts/memory152.rs', 'src/mcts/memory153.rs', 'src/mcts/memory154.rs',
+                'src/mcts/hetero139_nn.rs')   # Rust files changed in Origin160 (C02)
 RAW_EXCLUDED_TOP = ('cargo_target', 'cargo_target_head')
 TRAILER = ('Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
            'Claude-Session: https://claude.ai/code/session_01SQWgxnt2hik6WEqCFqmeTC')
