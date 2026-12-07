@@ -1,0 +1,47 @@
+{
+  "candidates": {
+    "N161-R01": {
+      "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
+      "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "e0 = c_open + 4 MiB c_s + P c_f + c_alloc; share_g = macro over families of perf self-time of group g",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "perf160 grouping rule",
+        "Origin160 C05 kappa"
+      ],
+      "id": "N161-R01",
+      "implementation_status": "perf161.py, perfsum161.py run on 23 lanes",
+      "initial_log_priority": 8.548416838399827e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "standard profiling of the V-on program; memory work (26%) is the largest value-identical target; the search-cost line is narrowing while the student line is exploring",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N160-R01"
+      ],
+      "log_priority": 8.548416838399827e-05,
+      "mission_link": "Locates the remaining complete per-iteration cost after package V without touching decisions.",
+      "name": "residual cost map of the package-V program and the per-stage judgment rubric",
+      "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
+      "proof": "R01.md",
+      "proposal_weight": 1.0,
+      "reserves": [
+        "hardware-counter (cache-miss) decomposition of the TT share"
+      ],
+      "stage": "R01",
+      "theory_status": "numerically checked decomposition; entry model is a proposition checked in R03",
+      "verification": "R01_CHECK.json"
+    }
+  },
+  "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",
+  "parent": {
+    "path": "docs/research/quartz_origin160_complete_cost_20261207/MATHHARNESS160.json",
+    "sha256": "7c29b42a93f366e417f6e55143d3292efff25e582cd19cc42d15271664534e5b"
+  },
+  "schema": "origin161_stage_registry/v1"
+}
