@@ -29,7 +29,7 @@
       "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
       "novelty_scope": "lineage-internal correction and decomposition",
       "proof": "R01.md",
-      "proposal_weight": 0.12499960731991225,
+      "proposal_weight": 0.11111067689762573,
       "reserves": [
         "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
       ],
@@ -67,7 +67,7 @@
       "name": "visit-level final-move tie rule",
       "novelty_scope": "Quartz-internal combination of catalogued final-move criteria with a mechanism for the two tie regimes",
       "proof": "R02.md",
-      "proposal_weight": 0.12499960731991225,
+      "proposal_weight": 0.11111067689762573,
       "reserves": [
         "test-root validation pending (C07); disclosed test-root pilot not used for selection",
         "prior rule kept as the NEXT162 arm"
@@ -105,7 +105,7 @@
       "name": "lazy transposition-table buckets",
       "novelty_scope": "standard lazy allocation applied to the identified entry cost, with a value-identity proof",
       "proof": "R03.md",
-      "proposal_weight": 0.12500063342363563,
+      "proposal_weight": 0.11111158898895042,
       "reserves": [
         "memset callers not resolved by DWARF unwinding; attribution rests on the size match at three loads",
         "prefetch hint skipped in lazy mode; timing cost measured in C05"
@@ -142,7 +142,7 @@
       "name": "per-switch identity criteria for V3",
       "novelty_scope": "verification design",
       "proof": "R04.md",
-      "proposal_weight": 0.12500023106641947,
+      "proposal_weight": 0.11111123133843429,
       "reserves": [
         "replay identity under a CPU budget assumes the iteration count and seed determine the tree (single-threaded search)"
       ],
@@ -180,7 +180,7 @@
       "name": "one-search re-measurement of every tie rule on the Origin161 C07 panel",
       "novelty_scope": "measurement design",
       "proof": "R05.md",
-      "proposal_weight": 0.12500000944219222,
+      "proposal_weight": 0.11111103433930991,
       "reserves": [
         "absolute Origin159-161 regrets at N <= 128 carry the engine tie rule"
       ],
@@ -218,7 +218,7 @@
       "name": "flat-prior diagnosis: encoding, data loop, representation",
       "novelty_scope": "Quartz-internal diagnosis linking the data generation to the tie mechanism",
       "proof": "R06.md",
-      "proposal_weight": 0.12499960731991225,
+      "proposal_weight": 0.11111067689762573,
       "reserves": [
         "probe numbers seen before the retraining rule was written (disclosed)",
         "the strict one-visit form of the fan-out is not what the data show (single-visit share 0.07-0.52)"
@@ -256,7 +256,7 @@
       "name": "GPU package for the flat-prior lanes",
       "novelty_scope": "standard target cleaning and capacity probing applied to a located defect",
       "proof": "R07.md",
-      "proposal_weight": 0.12499967068438037,
+      "proposal_weight": 0.11111073322154343,
       "reserves": [
         "the MLP probe is a diagnostic, not a deployable network",
         "retraining is conditional on the R06 rule"
@@ -293,13 +293,49 @@
       "name": "V3 gate criteria",
       "novelty_scope": "deployment criteria",
       "proof": "R08.md",
-      "proposal_weight": 0.12500063342363563,
+      "proposal_weight": 0.11111158898895042,
       "reserves": [
         "games can only lower a level"
       ],
       "stage": "R08",
       "theory_status": "criteria",
       "verification": "R08_CHECK.json"
+    },
+    "N162-R09": {
+      "consumer": "C10 convergence162.py, REPORT162, NEXT163",
+      "definition": "Labels converged / converging / narrowing / exploring per research line from the round's effect relative to a stated resolution, prediction outcomes, new mechanisms and the size of the open set, with at most one step toward convergence per round and a round verdict over the deployment-relevant lines.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "resolution: regret 0.005, CPU 5%, game score 0.025",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 convergence161.py"
+      ],
+      "id": "N162-R09",
+      "implementation_status": "pending C10",
+      "initial_log_priority": 2.3659738242881985e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "makes the meta-cognitive verdict reproducible from the evidence",
+        "significance": "S1"
+      },
+      "lineage": [
+        "N161-R09"
+      ],
+      "log_priority": 2.3659738242881985e-05,
+      "mission_link": "Answers whether the work is converging or needs more focused research, from evidence.",
+      "name": "per-line convergence rule",
+      "novelty_scope": "process rule",
+      "proof": "R09.md",
+      "proposal_weight": 0.11111179242993444,
+      "reserves": [
+        "open-set counts depend on how questions are listed; the lists are part of the evidence file"
+      ],
+      "stage": "R09",
+      "theory_status": "rule",
+      "verification": "R09_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited161 empirical evidence enters named compatible priors, not new credit",

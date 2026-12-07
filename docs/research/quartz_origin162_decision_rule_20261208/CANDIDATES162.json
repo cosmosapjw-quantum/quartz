@@ -259,5 +259,36 @@
     "stage": "R08",
     "theory_status": "criteria",
     "verification": "R08_CHECK.json"
+  },
+  "R09": {
+    "consumer": "C10 convergence162.py, REPORT162, NEXT163",
+    "definition": "Labels converged / converging / narrowing / exploring per research line from the round's effect relative to a stated resolution, prediction outcomes, new mechanisms and the size of the open set, with at most one step toward convergence per round and a round verdict over the deployment-relevant lines.",
+    "empirical_credit": 0,
+    "equation": "resolution: regret 0.005, CPU 5%, game score 0.025",
+    "historical_components": [
+      "Origin161 convergence161.py"
+    ],
+    "id": "N162-R09",
+    "implementation_status": "pending C10",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "makes the meta-cognitive verdict reproducible from the evidence",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N161-R09"
+    ],
+    "mission_link": "Answers whether the work is converging or needs more focused research, from evidence.",
+    "name": "per-line convergence rule",
+    "novelty_scope": "process rule",
+    "proof": "R09.md",
+    "reserves": [
+      "open-set counts depend on how questions are listed; the lists are part of the evidence file"
+    ],
+    "stage": "R09",
+    "theory_status": "rule",
+    "verification": "R09_CHECK.json"
   }
 }
