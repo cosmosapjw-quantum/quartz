@@ -97,5 +97,36 @@
     "stage": "R03",
     "theory_status": "Proposition R03.1 (value identity); memset CPU per query 0.96-1.14 x the entry median at three loads; B(33)=31.0, B(129)=101.5",
     "verification": "R03_CHECK.json"
+  },
+  "R04": {
+    "consumer": "C02 tests and identity panels, C05-C07 large-sample check, C08 gate",
+    "definition": "Value identity for lazy buckets (fixed N; replay identity under a CPU budget), inertness of the unset tie switch, report-only identity, rule-consistency of the decision with unchanged search statistics, and equality of the reported per-rule choices with the decisions of searches run under each rule.",
+    "empirical_credit": 0,
+    "equation": "decision(rule) = rule(statistics(V2)); statistics(V3) = statistics(V2)",
+    "historical_components": [
+      "Origin161 C02 identity panel (1,472 queries)"
+    ],
+    "id": "N162-R04",
+    "implementation_status": "pending C02",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "fixes the identity part of the gate and turns the one-search evaluation of all rules into a tested property",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N161-C02"
+    ],
+    "mission_link": "Separates the deliberate decision change from any change of the search.",
+    "name": "per-switch identity criteria for V3",
+    "novelty_scope": "verification design",
+    "proof": "R04.md",
+    "reserves": [
+      "replay identity under a CPU budget assumes the iteration count and seed determine the tree (single-threaded search)"
+    ],
+    "stage": "R04",
+    "theory_status": "criteria I1-I6",
+    "verification": "R04_CHECK.json"
   }
 }

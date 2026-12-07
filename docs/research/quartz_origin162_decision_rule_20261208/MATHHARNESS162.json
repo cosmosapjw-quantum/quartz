@@ -29,7 +29,7 @@
       "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
       "novelty_scope": "lineage-internal correction and decomposition",
       "proof": "R01.md",
-      "proposal_weight": 0.33333242124067286,
+      "proposal_weight": 0.24999917507504793,
       "reserves": [
         "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
       ],
@@ -67,7 +67,7 @@
       "name": "visit-level final-move tie rule",
       "novelty_scope": "Quartz-internal combination of catalogued final-move criteria with a mechanism for the two tie regimes",
       "proof": "R02.md",
-      "proposal_weight": 0.33333242124067286,
+      "proposal_weight": 0.24999917507504793,
       "reserves": [
         "test-root validation pending (C07); disclosed test-root pilot not used for selection",
         "prior rule kept as the NEXT162 arm"
@@ -105,7 +105,7 @@
       "name": "lazy transposition-table buckets",
       "novelty_scope": "standard lazy allocation applied to the identified entry cost, with a value-identity proof",
       "proof": "R03.md",
-      "proposal_weight": 0.33333515751865433,
+      "proposal_weight": 0.2500012272820887,
       "reserves": [
         "memset callers not resolved by DWARF unwinding; attribution rests on the size match at three loads",
         "prefetch hint skipped in lazy mode; timing cost measured in C05"
@@ -113,6 +113,42 @@
       "stage": "R03",
       "theory_status": "Proposition R03.1 (value identity); memset CPU per query 0.96-1.14 x the entry median at three loads; B(33)=31.0, B(129)=101.5",
       "verification": "R03_CHECK.json"
+    },
+    "N162-R04": {
+      "consumer": "C02 tests and identity panels, C05-C07 large-sample check, C08 gate",
+      "definition": "Value identity for lazy buckets (fixed N; replay identity under a CPU budget), inertness of the unset tie switch, report-only identity, rule-consistency of the decision with unchanged search statistics, and equality of the reported per-rule choices with the decisions of searches run under each rule.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "decision(rule) = rule(statistics(V2)); statistics(V3) = statistics(V2)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 C02 identity panel (1,472 queries)"
+      ],
+      "id": "N162-R04",
+      "implementation_status": "pending C02",
+      "initial_log_priority": 1.7347487326049443e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "fixes the identity part of the gate and turns the one-search evaluation of all rules into a tested property",
+        "significance": "S1"
+      },
+      "lineage": [
+        "N161-C02"
+      ],
+      "log_priority": 1.7347487326049443e-05,
+      "mission_link": "Separates the deliberate decision change from any change of the search.",
+      "name": "per-switch identity criteria for V3",
+      "novelty_scope": "verification design",
+      "proof": "R04.md",
+      "proposal_weight": 0.2500004225678156,
+      "reserves": [
+        "replay identity under a CPU budget assumes the iteration count and seed determine the tree (single-threaded search)"
+      ],
+      "stage": "R04",
+      "theory_status": "criteria I1-I6",
+      "verification": "R04_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited161 empirical evidence enters named compatible priors, not new credit",
