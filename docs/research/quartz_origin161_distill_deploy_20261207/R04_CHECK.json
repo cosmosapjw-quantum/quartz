@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "counts_match": true,
+    "holm_certifies_more": true,
+    "lanes_23": true,
+    "recomputed_selections_match": true,
+    "validation_counts_match": true
+  },
+  "differ": {
+    "go13_cn": [
+      32,
+      2
+    ],
+    "go13_jp": [
+      32,
+      4
+    ],
+    "gomoku7": [
+      16,
+      4
+    ],
+    "gomoku9": [
+      32,
+      4
+    ]
+  },
+  "mismatches": [],
+  "pass": true,
+  "recomputed": {
+    "counts": {
+      "fixed": {
+        "16": 3,
+        "2": 8,
+        "32": 9,
+        "8": 3
+      },
+      "holm": {
+        "16": 2,
+        "2": 9,
+        "32": 6,
+        "4": 3,
+        "8": 3
+      }
+    },
+    "smaller": {
+      "fixed": 14,
+      "holm": 17
+    },
+    "validated": {
+      "fixed": 13,
+      "holm": 16
+    }
+  },
+  "stage": "R04"
+}

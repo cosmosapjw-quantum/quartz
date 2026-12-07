@@ -29,7 +29,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.3333347639267475,
+      "proposal_weight": 0.25000239142512537,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -66,7 +66,7 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.3333304721465051,
+      "proposal_weight": 0.24999917256872384,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
@@ -103,13 +103,50 @@
       "name": "allocator residency for the per-query transposition table",
       "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
       "proof": "R03.md",
-      "proposal_weight": 0.3333347639267475,
+      "proposal_weight": 0.25000239142512537,
       "reserves": [
         "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
       ],
       "stage": "R03",
       "theory_status": "derived cost model (Proposition R03.1); numerically checked in a paired 8-lane pilot",
       "verification": "R03_CHECK.json"
+    },
+    "N161-R04": {
+      "consumer": "C04 stopping split, C07 frontier v2, C08 deploy gate",
+      "definition": "Per lane, noninferiority nulls H_h: Delta_h >= delta for h in {16, 8, 4, 2} tested with game-cluster bootstrap p-values (maximum over N = 32 and 128) by Holm's step-down procedure; early stopping reads calibration rows 128-255 only, selection reads calibration roots 0-127, validation the test roots.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "reject H_(i) while p_(i) <= alpha / (4 - i + 1); deploy min{h certified}; p = (1 + #{Delta* >= delta}) / (B + 1)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin160 fixed-sequence frontier",
+        "game-cluster bootstrap"
+      ],
+      "id": "N161-R04",
+      "implementation_status": "r04_stepdown161.py, check_R161.r04",
+      "initial_log_priority": 5.374982380133042e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "same data, same error control, 17 instead of 14 lanes below width 32; settles the selection method while the student question remains open",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N160-R04"
+      ],
+      "log_priority": 5.374982380133042e-05,
+      "mission_link": "Certifies the smallest deployable width per lane with family-wise error control and without reusing stopping rows.",
+      "name": "Holm step-down width certification on calibration roots disjoint from the stopping rows",
+      "novelty_scope": "standard closed testing applied to the Quartz width frontier",
+      "proof": "R04.md",
+      "proposal_weight": 0.24999604458102553,
+      "reserves": [
+        "family-level closed testing with lane weights"
+      ],
+      "stage": "R04",
+      "theory_status": "literature-supported procedure; numerically checked by recomputation on the Origin160 C07 arrays",
+      "verification": "R04_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",
