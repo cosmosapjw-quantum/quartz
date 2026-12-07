@@ -228,5 +228,36 @@
     "stage": "R07",
     "theory_status": "plan",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "C05, C06, C08 verdict, C09 games",
+    "definition": "Seven criteria (build and suite, identity, decision quality on test roots, CPU-budget contract, timing, games at equal CPU, rollback) applied per candidate (lazy, tie rule, bundle) with D0-D3 levels, plus the student levels under V3; fixed before data, verdict before games.",
+    "empirical_credit": 0,
+    "equation": "D3 = all applicable of G1-G7; D2 = G1, G2, G7 and (G3 or G5) with no failure",
+    "historical_components": [
+      "Origin161 R08 gate and DEPLOY161.json levels"
+    ],
+    "id": "N162-R08",
+    "implementation_status": "pending gate162",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "fixes in advance a no-family-loss bound and game evidence for the decision-changing switch",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-R08"
+    ],
+    "mission_link": "Makes a decision-changing default deployable only on test-root quality and game evidence.",
+    "name": "V3 gate criteria",
+    "novelty_scope": "deployment criteria",
+    "proof": "R08.md",
+    "reserves": [
+      "games can only lower a level"
+    ],
+    "stage": "R08",
+    "theory_status": "criteria",
+    "verification": "R08_CHECK.json"
   }
 }
