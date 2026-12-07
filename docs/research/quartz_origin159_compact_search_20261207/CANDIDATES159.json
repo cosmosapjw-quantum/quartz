@@ -127,6 +127,32 @@
     "theory_status": "not a theory claim",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "C07 target-arm regret (w8 and w32 calgrid minus F)",
+    "definition": "Train students for every grid coefficient alpha in {0,.25,.5,.75,1} of the raw-network mixture and select, per lane and width, the coefficient with the lowest seed-mean calibration loss; no test row is read.",
+    "empirical_credit": 0,
+    "equation": "alpha_hat(lane,h) = argmin_alpha mean_seed L_cal(theta_alpha); paid cost = grid training",
+    "historical_components": [
+      "R07 K-grid arms"
+    ],
+    "id": "N159-C06",
+    "implementation_status": "implementation-verified: 1,449 student files match receipts",
+    "lineage": [
+      "N158-R06",
+      "N158-R10"
+    ],
+    "mission_link": "Replaces a derivative selector refuted in C03 by a selector whose paid cost is explicit and whose choice uses only calibration rows.",
+    "name": "calibration-selected teacher mixture over a fully trained grid",
+    "novelty_scope": "grid search with a held-out split is standard; new here is its use as the C03 replacement for the paid pilot in Quartz",
+    "proof": "C06.md",
+    "reserves": [
+      "data-size sweep rows x width",
+      "width-specific regularisation for the width-32 reference"
+    ],
+    "stage": "C06",
+    "theory_status": "not a theory claim",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",
