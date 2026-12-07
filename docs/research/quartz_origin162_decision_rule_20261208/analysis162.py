@@ -125,9 +125,28 @@ def regime():
 
 
 # ----------------------------------------------------------------------------- C06 frozen networks (E1)
+class Frontier(dict):
+    """The frontier arrays with the engine's own move as the `last` baseline (C07 correction).
+
+    The report's `last` field is the visit rule's last maximum; where the engine overrode the visit rule (a forced win
+    or a reinvestment at the root) it differs from the engine's move, while `prior`, `q` and `hybrid` all return the
+    engine's move there. V2's decision is therefore `last` where not overridden and any other rule's choice where
+    overridden. The C06 publication used the raw `last` field (100 of 5,888 frozen-network test queries affected);
+    every analysis from C07 on reads the corrected arrays."""
+
+    def __init__(self, a):
+        super().__init__({k: a[k] for k in a.files})
+        for split in ("cal", "test"):
+            ov = self[f"{split}__overridden"]
+            self[f"{split}__regret_visitlast"] = self[f"{split}__regret_last"]
+            self[f"{split}__chosen_visitlast"] = self[f"{split}__chosen_last"]
+            self[f"{split}__regret_last"] = np.where(ov, self[f"{split}__regret_prior"], self[f"{split}__regret_last"])
+            self[f"{split}__chosen_last"] = np.where(ov, self[f"{split}__chosen_prior"], self[f"{split}__chosen_last"])
+
+
 def load_frontier(lane):
     meta = E.read(E.RUN / "learning162" / "frontier162" / f"{lane}.json")
-    a = np.load(E.RUN / "learning162" / "frontier162" / f"{lane}.npz")
+    a = Frontier(np.load(E.RUN / "learning162" / "frontier162" / f"{lane}.npz"))
     return meta, a
 
 

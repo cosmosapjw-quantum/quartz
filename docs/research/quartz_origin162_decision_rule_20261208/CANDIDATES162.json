@@ -201,6 +201,41 @@
     "theory_status": "R02 mechanism (one-visit fan-out; equal-visit ties) confirmed on test roots",
     "verification": "C06_CHECK.json"
   },
+  "C07": {
+    "consumer": "C08 student levels, C09 student games, NEXT163 width line",
+    "definition": "The Origin161 C07 student panel read under the engine rule, the prior rule and the hybrid rule from one search per root; the engine's move (not the report's visit-rule field) is the V2 baseline, which reproduces Origin161's decisions and point estimates exactly and corrects the C06 effects on overridden queries.",
+    "empirical_credit": 0,
+    "equation": "E4 0/1,165,824; narrow gap N=32: 0.0058 (V2) -> 0.0053 (hybrid); KS, KSW, LW - L within +-0.002, no resolved pooled cell; lanes deployed below 32: 19 (V2) -> 21 (hybrid)",
+    "historical_components": [
+      "Origin161 C07 frontier",
+      "Origin161 C04 students",
+      "R04 E4 criterion"
+    ],
+    "id": "N162-C07",
+    "implementation_status": "check_C07.py pass; check_C06.py correction pass",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "student conclusions survive the rule; the reading correction lowers the C06 headline by 18% and restores exact identity with Origin161",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-C07",
+      "N161-R04"
+    ],
+    "mission_link": "Checks that the compact-network conclusions survive a decision rule that no longer favours the least likely move.",
+    "name": "student line under the final-move rules, with V2 reproduced exactly",
+    "novelty_scope": "re-measurement and a reading correction",
+    "proof": "C07.md",
+    "reserves": [
+      "certification flips with the bootstrap replicate set in 1 of 23 lanes (gomoku15_omok)",
+      "pooled arm contrasts unresolved under every rule"
+    ],
+    "stage": "C07",
+    "theory_status": "P7 hypothesis (narrow students lose more to the engine rule) not supported",
+    "verification": "C07_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
     "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",
