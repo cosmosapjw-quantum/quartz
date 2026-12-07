@@ -29,13 +29,52 @@
       "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
       "novelty_scope": "lineage-internal correction and decomposition",
       "proof": "R01.md",
-      "proposal_weight": 1.0,
+      "proposal_weight": 0.5,
       "reserves": [
         "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
       ],
       "stage": "R01",
       "theory_status": "measured: model load 0 in 736/736 V2 searches; entry 102 us idle, 480 us with 8 processes (go5_cn, 1 ns budget)",
       "verification": "R01_CHECK.json"
+    },
+    "N162-R02": {
+      "consumer": "C02 switch QUARTZ162_TIE=hybrid, C05-C07 re-measurement, C08 gate, C09 games",
+      "definition": "Among root edges with the largest visit count n*, choose by mean value Q (then prior, then move id) when n* >= 2 and by prior (then move id) when n* <= 1; a zero-visit root answers the prior argmax; engine overrides (root forced win) are kept.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "a = argmax_{a in T} Q_a if n* >= 2; a = argmax_{a in T} p_a if n* <= 1; T = {a : n_a = n*}",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Browne et al. 2012 robust/max child",
+        "Origin161 C09 tie diagnosis",
+        "NEXT162 item 1 prior rule"
+      ],
+      "id": "N162-R02",
+      "implementation_status": "offline rule evaluation over native root statistics (r02_pilot162.py); native switch pending C02",
+      "initial_log_priority": 1.1110017213390761e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N2",
+        "rationale": "two tie regimes with distinct best criteria; the hybrid lowers calibration regret by 0.017/0.011 and worsens no family, while the NEXT162 prior rule worsens hex, chess and tictactoe",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N161-C09"
+      ],
+      "log_priority": 1.1110017213390761e-05,
+      "mission_link": "Removes the lowest-prior tie answer that costs decision quality at small N without changing the search.",
+      "name": "visit-level final-move tie rule",
+      "novelty_scope": "Quartz-internal combination of catalogued final-move criteria with a mechanism for the two tie regimes",
+      "proof": "R02.md",
+      "proposal_weight": 0.5,
+      "reserves": [
+        "test-root validation pending (C07); disclosed test-root pilot not used for selection",
+        "prior rule kept as the NEXT162 arm"
+      ],
+      "stage": "R02",
+      "theory_status": "Propositions R02.1 (one-visit fan-out) and R02.2 (approximate inverse prior-value order at equal visits); calibration macro -0.0173 [-0.0223,-0.0125] at N=32 and -0.0108 [-0.0118,-0.0098] at N=128 vs the engine rule",
+      "verification": "R02_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited161 empirical evidence enters named compatible priors, not new credit",
