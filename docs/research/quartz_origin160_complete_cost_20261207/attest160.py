@@ -47,6 +47,10 @@ def main(source):
         C.sync_directory(C.BACKUP)
         C.git("push", "origin", "HEAD:refs/heads/" + C.BRANCH)
         assert C.git("ls-remote", "origin", "refs/heads/" + C.BRANCH).split()[0] == head
+        # independent restore of the final bundle before any covered bundle is removed (Origin160 addition)
+        import restore_check160
+        final_restore = restore_check160.main("FINAL_ATTESTATION")
+        assert final_restore["head_matches"] and not final_restore["raw_failures"] and final_restore["all_prior_heads_covered"]
         removed = []
         for prior in published:
             old = C.BACKUP / prior["bundle"]
@@ -58,6 +62,9 @@ def main(source):
         result = dict(stage="FINAL_ATTESTATION", head=head, tree=tree, remote_verified=head, bundle=bundle.name,
                       bundle_sha256=record["bundle_sha256"], manifest=manifest.name, manifest_sha256=C.sha(manifest),
                       raw_files=len(files), deferred=readback["deferred_active_files"], removed_covered_bundles=removed,
+                      final_restore=dict((k, final_restore[k]) for k in ("restored_head", "restored_tree", "head_matches",
+                                                                         "raw_files", "raw_bytes", "raw_failures",
+                                                                         "remaining_bundles", "all_prior_heads_covered", "cost")),
                       backup_cpu_seconds=time.process_time() - cpu0, backup_wall_seconds=time.perf_counter() - wall0,
                       cost_scope="publication and backup only; not scientific computation")
         C.append(C.BACKUP / "ATTESTATION160.jsonl", result)

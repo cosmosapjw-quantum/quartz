@@ -70,10 +70,12 @@ def main(stage):
                  all_prior_heads_covered=all(c["ancestor_of_restored"] for c in covered),
                  cost=dict(cpu_seconds=time.process_time() - c0, wall_seconds=time.perf_counter() - t0,
                            scope="backup verification only; not scientific computation"))
-    C.write(C.BACKUP / "RESTORE160.json", value)
+    # the C10 record keeps its name (cited by EVIDENCE160 and FINAL_ATTESTATION160); later checks get their own file
+    C.write(C.BACKUP / ("RESTORE160.json" if stage == "C10" else f"RESTORE160_{stage}.json"), value)
     C.sync_directory(C.BACKUP)
     print("RESTORE160", json.dumps({k: value[k] for k in ("head_matches", "raw_files", "raw_bytes", "remaining_bundles",
                                                           "all_prior_heads_covered")}), "failures", len(bad), flush=True)
+    return value
 
 
 if __name__ == "__main__":
