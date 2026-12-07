@@ -1,0 +1,87 @@
+{
+  "binary": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin159_compact_search_run_20261207/native159/mcts_demo159",
+    "sha256": "75fb7d76dfc1455a4e0a7558b38dcfc3fa9480985a7830db246f7967242d0e73"
+  },
+  "checks": {
+    "kernel_identity": {
+      "equal": true,
+      "queries": 1104
+    },
+    "native_unit_tests": {
+      "ok": true,
+      "results": [
+        [
+          33,
+          0
+        ]
+      ]
+    },
+    "single_run_costs": {
+      "c_iter_saving_transposed_vs_binary157_families": {
+        "chess": 0.22538839398809385,
+        "connect4": 0.43362672368325483,
+        "go": 0.19814035775433037,
+        "gomoku": 0.24067719104517837,
+        "hex": 0.46036892468515955,
+        "tictactoe": 0.1642994857390374
+      },
+      "c_iter_saving_transposed_vs_binary157_macro": 0.2870835128158424,
+      "c_iter_saving_transposed_vs_reference159_macro": 0.3028314585476431,
+      "evaluator_share_reference_macro": 0.23382046774843482,
+      "evaluator_share_transposed_macro": 0.09545974710528767,
+      "forward_speedup_macro": 5.8363264122359055,
+      "status": "single run under load; replaced by interleaved paired timing in C08"
+    },
+    "source_diff_stat": " 2 files changed, 222 insertions(+), 13 deletions(-)",
+    "undeclared_widths_refused": true,
+    "width_acceptance": true
+  },
+  "pass": true,
+  "probes": {
+    "student_w16": {
+      "accepted": true,
+      "hidden": 16,
+      "iterations": 8,
+      "parameter_identity": true,
+      "parameters": 4282
+    },
+    "student_w2": {
+      "accepted": true,
+      "hidden": 2,
+      "iterations": 8,
+      "parameter_identity": true,
+      "parameters": 544
+    },
+    "student_w32": {
+      "accepted": true,
+      "hidden": 32,
+      "iterations": 8,
+      "parameter_identity": true,
+      "parameters": 8554
+    },
+    "student_w4": {
+      "accepted": true,
+      "hidden": 4,
+      "iterations": 8,
+      "parameter_identity": true,
+      "parameters": 1078
+    },
+    "student_w8": {
+      "accepted": true,
+      "hidden": 8,
+      "iterations": 8,
+      "parameter_identity": true,
+      "parameters": 2146
+    },
+    "synthetic_w3": {
+      "accepted": false,
+      "error": "invalid SmallNet shape or byte count"
+    },
+    "synthetic_w64": {
+      "accepted": false,
+      "error": "invalid SmallNet shape or byte count"
+    }
+  },
+  "stage": "C02"
+}

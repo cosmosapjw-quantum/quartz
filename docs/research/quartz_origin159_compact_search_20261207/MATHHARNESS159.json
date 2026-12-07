@@ -17,7 +17,7 @@
       "name": "machine-checked execution contract with active-writer-safe raw snapshots",
       "novelty_scope": "infrastructure; new in the Quartz record only as the deferral rule replacing a blocking assertion",
       "proof": "C01.md",
-      "proposal_weight": 0.09083687322585624,
+      "proposal_weight": 0.08326648577681478,
       "reserves": [
         "gate predicates evaluated over result files",
         "content-defined chunking of growing logs"
@@ -25,6 +25,38 @@
       "stage": "C01",
       "theory_status": "not a theory claim",
       "verification": "C01_CHECK.json"
+    },
+    "N159-C02": {
+      "consumer": "all Origin159 searches (data generation, references, evaluation, games)",
+      "definition": "Accept QZ139MLP models with hidden width in {2,4,8,16,32} and exact byte count 20+4P(h); evaluate them with column-major copies of W1 and Wp that skip zero inputs and zero hidden units and switch between a dense and a gathered head pass while preserving the reference accumulation order.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "P(h)=258h+1+A(h+1); out_k = fold_j (z_j * Wp[k,j]) in reference order, zero terms skipped (a+(+-0)=a)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "QZ139MLP format",
+        "Origin156 bind receipts"
+      ],
+      "id": "N159-C02",
+      "implementation_status": "implementation-verified: 33 native tests, 1,104/1,104 identical queries, widths 3/64 refused",
+      "initial_log_priority": 0.0011102391888671644,
+      "lineage": [
+        "N158-C07",
+        "N158-C10"
+      ],
+      "log_priority": 0.0011102391888671644,
+      "mission_link": "Lowers paid CPU per iteration without changing any decision, and lets students of every declared width run in the unchanged native search.",
+      "name": "width-general evaluator header with a value-identical sparse/dense transposed forward",
+      "novelty_scope": "the exact-order zero-skipping transposed forward and the width family are new in the Quartz native evaluator; zero-skipping sparse inference is standard",
+      "proof": "R02.md, C02.md",
+      "proposal_weight": 0.08334046856765973,
+      "reserves": [
+        "int8/bf16 first layer with per-query exactness certificate",
+        "feature-hash caching across sibling expansions"
+      ],
+      "stage": "C02",
+      "theory_status": "R01.1 derived; R02.1 derived",
+      "verification": "C02_CHECK.json"
     },
     "N159-R01": {
       "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
@@ -46,7 +78,7 @@
       "name": "evaluator-share ceiling and two-unit miniaturization contract",
       "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
       "proof": "R01.md",
-      "proposal_weight": 0.09093631492723234,
+      "proposal_weight": 0.08335763978281807,
       "stage": "R01",
       "theory_status": "derived; numerically checked",
       "verification": "R01_CHECK.json"
@@ -71,7 +103,7 @@
       "name": "value-identical zero-skipping evaluation kernel",
       "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
       "proof": "R02.md",
-      "proposal_weight": 0.09091758251025026,
+      "proposal_weight": 0.08334046856765973,
       "stage": "R02",
       "theory_status": "derived; implementation-verified on 1,104 native queries",
       "verification": "R02_CHECK.json"
@@ -96,7 +128,7 @@
       "name": "typed regret estimands, evaluation exchange rate and equal-CPU dominance",
       "novelty_scope": "regret proxies are inherited (Origin156-158); the exchange-rate envelope and the explicit monotonicity premise with its counterexample are new in the Quartz record",
       "proof": "R03.md",
-      "proposal_weight": 0.09090726644944538,
+      "proposal_weight": 0.08333101227059798,
       "stage": "R03",
       "theory_status": "derived; counterexample checked",
       "verification": "R03_CHECK.json"
@@ -121,7 +153,7 @@
       "name": "off-trajectory sibling augmentation for in-search covariate shift",
       "novelty_scope": "covariate-shift correction by aggregating learner-visited states is established (DAgger, Ross et al. 2011); the fixed-budget sibling-deviation construction for a search evaluator is new in the Quartz record",
       "proof": "R04.md",
-      "proposal_weight": 0.09089150089253573,
+      "proposal_weight": 0.08331656065071115,
       "stage": "R04",
       "theory_status": "derived bound; performance conjectural",
       "verification": "R04_CHECK.json"
@@ -147,7 +179,7 @@
       "name": "anytime work-credit refresh gate with damped variance fallback",
       "novelty_scope": "loopless/epoch refresh (L-SVRG) and token-bucket credit are established; the prefix-feasible two-condition gate that reproduces the exact Origin158 frontier online and composes with R05(158) damping is new in the Quartz record",
       "proof": "R05.md",
-      "proposal_weight": 0.09092953880193516,
+      "proposal_weight": 0.08335142839506555,
       "stage": "R05",
       "theory_status": "derived; exhaustively checked on 2,538 geometries and 24,832 request patterns",
       "verification": "R05_CHECK.json"
@@ -172,7 +204,7 @@
       "name": "exact active-action union compaction for fixed-feature masked CE",
       "novelty_scope": "zero gradients outside the support are elementary; the exactness contract (row-separable optimizer, no decay, order-preserving reductions) and its application to both baseline and candidate arms are new in the Quartz record",
       "proof": "R06.md",
-      "proposal_weight": 0.09091758251025026,
+      "proposal_weight": 0.08334046856765973,
       "stage": "R06",
       "theory_status": "derived; checked bitwise on 300 random instances; decay counterexample",
       "verification": "R06_CHECK.json"
@@ -197,7 +229,7 @@
       "name": "paid path-sensitivity teacher coefficient",
       "novelty_scope": "forward-mode hypergradients through SGD are established (Franceschi et al. 2017); the paid pilot selector with fallback for Quartz teacher mixtures and the explicit counterexample to the initial-gradient rule are new in the Quartz record",
       "proof": "R07.md",
-      "proposal_weight": 0.09089150089253573,
+      "proposal_weight": 0.08331656065071115,
       "stage": "R07",
       "theory_status": "derived; exact tangent recursion and counterexample checked symbolically",
       "verification": "R07_CHECK.json"
@@ -221,7 +253,7 @@
       "name": "decision-disagreement regret transfer certificate",
       "novelty_scope": "elementary inequality; its use as an always-on audit of the native regret pipeline and as a width prescreen is new in the Quartz record",
       "proof": "R08.md",
-      "proposal_weight": 0.09088855232704089,
+      "proposal_weight": 0.08331385782530593,
       "stage": "R08",
       "theory_status": "derived; checked",
       "verification": "R08_CHECK.json"
@@ -245,7 +277,7 @@
       "name": "size namespace and width-family correlation accounting",
       "novelty_scope": "extends the Origin158 typed-event contract; size units and width-family grouping are new in the Quartz record",
       "proof": "R09.md",
-      "proposal_weight": 0.09094697253568582,
+      "proposal_weight": 0.0833674091621781,
       "stage": "R09",
       "theory_status": "derived; checked",
       "verification": "R09_CHECK.json"
@@ -270,7 +302,7 @@
       "name": "prospective regime-typed budget schedule",
       "novelty_scope": "the cost model is R01; predicting the inherited 1,486/4,968 zero-iteration queries from init-versus-budget and designing budgets by it are new in the Quartz record",
       "proof": "R10.md",
-      "proposal_weight": 0.09093631492723234,
+      "proposal_weight": 0.08335763978281807,
       "stage": "R10",
       "theory_status": "derived; retrospectively checked on 506 Origin158 cells (98.8%)",
       "verification": "R10_CHECK.json"

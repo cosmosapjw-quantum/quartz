@@ -20,6 +20,33 @@
     "theory_status": "not a theory claim",
     "verification": "C01_CHECK.json"
   },
+  "C02": {
+    "consumer": "all Origin159 searches (data generation, references, evaluation, games)",
+    "definition": "Accept QZ139MLP models with hidden width in {2,4,8,16,32} and exact byte count 20+4P(h); evaluate them with column-major copies of W1 and Wp that skip zero inputs and zero hidden units and switch between a dense and a gathered head pass while preserving the reference accumulation order.",
+    "empirical_credit": 0,
+    "equation": "P(h)=258h+1+A(h+1); out_k = fold_j (z_j * Wp[k,j]) in reference order, zero terms skipped (a+(+-0)=a)",
+    "historical_components": [
+      "QZ139MLP format",
+      "Origin156 bind receipts"
+    ],
+    "id": "N159-C02",
+    "implementation_status": "implementation-verified: 33 native tests, 1,104/1,104 identical queries, widths 3/64 refused",
+    "lineage": [
+      "N158-C07",
+      "N158-C10"
+    ],
+    "mission_link": "Lowers paid CPU per iteration without changing any decision, and lets students of every declared width run in the unchanged native search.",
+    "name": "width-general evaluator header with a value-identical sparse/dense transposed forward",
+    "novelty_scope": "the exact-order zero-skipping transposed forward and the width family are new in the Quartz native evaluator; zero-skipping sparse inference is standard",
+    "proof": "R02.md, C02.md",
+    "reserves": [
+      "int8/bf16 first layer with per-query exactness certificate",
+      "feature-hash caching across sibling expansions"
+    ],
+    "stage": "C02",
+    "theory_status": "R01.1 derived; R02.1 derived",
+    "verification": "C02_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",
