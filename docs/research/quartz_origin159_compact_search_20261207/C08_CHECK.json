@@ -1,0 +1,521 @@
+{
+  "kernel": {
+    "iterations_exact": true,
+    "lanes": {
+      "chess": {
+        "bind_cpu_ns": {
+          "binary157": 1919260,
+          "reference159": 1869165,
+          "transposed159": 2274015
+        },
+        "c_iter_ns": {
+          "binary157": 30069.18334224275,
+          "reference159": 30260.981910964954,
+          "transposed159": 25155.7103826855
+        }
+      },
+      "chess960": {
+        "bind_cpu_ns": {
+          "binary157": 1991955,
+          "reference159": 2058130,
+          "transposed159": 2365175
+        },
+        "c_iter_ns": {
+          "binary157": 34024.406471582515,
+          "reference159": 31914.076352103813,
+          "transposed159": 26875.131120082693
+        }
+      },
+      "go13_cn": {
+        "bind_cpu_ns": {
+          "binary157": 304942,
+          "reference159": 243767,
+          "transposed159": 273322
+        },
+        "c_iter_ns": {
+          "binary157": 68734.05690542124,
+          "reference159": 66566.49877017431,
+          "transposed159": 55754.504828030644
+        }
+      },
+      "go13_jp": {
+        "bind_cpu_ns": {
+          "binary157": 283141,
+          "reference159": 241954,
+          "transposed159": 280597
+        },
+        "c_iter_ns": {
+          "binary157": 80793.72986653032,
+          "reference159": 82331.01737682652,
+          "transposed159": 72450.45948864734
+        }
+      },
+      "go13_kr": {
+        "bind_cpu_ns": {
+          "binary157": 279224,
+          "reference159": 229931,
+          "transposed159": 255579
+        },
+        "c_iter_ns": {
+          "binary157": 77495.24759374383,
+          "reference159": 79699.77330145003,
+          "transposed159": 70500.89625645388
+        }
+      },
+      "go19_cn": {
+        "bind_cpu_ns": {
+          "binary157": 561513,
+          "reference159": 458530,
+          "transposed159": 504045
+        },
+        "c_iter_ns": {
+          "binary157": 196901.34995064774,
+          "reference159": 198428.8826513923,
+          "transposed159": 166798.36242185207
+        }
+      },
+      "go19_jp": {
+        "bind_cpu_ns": {
+          "binary157": 688351,
+          "reference159": 418034,
+          "transposed159": 494407
+        },
+        "c_iter_ns": {
+          "binary157": 190444.2233067794,
+          "reference159": 187274.44534350792,
+          "transposed159": 175214.844978256
+        }
+      },
+      "go19_kr": {
+        "bind_cpu_ns": {
+          "binary157": 564799,
+          "reference159": 423534,
+          "transposed159": 467357
+        },
+        "c_iter_ns": {
+          "binary157": 182163.17351221316,
+          "reference159": 182771.4936352488,
+          "transposed159": 158724.4167220357
+        }
+      },
+      "go5_cn": {
+        "bind_cpu_ns": {
+          "binary157": 131918,
+          "reference159": 118362,
+          "transposed159": 124123
+        },
+        "c_iter_ns": {
+          "binary157": 17413.71796092736,
+          "reference159": 17425.09143201696,
+          "transposed159": 12704.628287991978
+        }
+      },
+      "go9_cn": {
+        "bind_cpu_ns": {
+          "binary157": 191900,
+          "reference159": 212399,
+          "transposed159": 234209
+        },
+        "c_iter_ns": {
+          "binary157": 33757.82604919058,
+          "reference159": 35558.83828435335,
+          "transposed159": 27442.395269203807
+        }
+      },
+      "go9_jp": {
+        "bind_cpu_ns": {
+          "binary157": 193153,
+          "reference159": 149671,
+          "transposed159": 177804
+        },
+        "c_iter_ns": {
+          "binary157": 27231.811777862815,
+          "reference159": 27274.176279167783,
+          "transposed159": 22821.102404071353
+        }
+      },
+      "go9_kr": {
+        "bind_cpu_ns": {
+          "binary157": 177934,
+          "reference159": 198221,
+          "transposed159": 162996
+        },
+        "c_iter_ns": {
+          "binary157": 26282.6551710056,
+          "reference159": 26910.64500181932,
+          "transposed159": 21580.3236518166
+        }
+      },
+      "gomoku15_caro": {
+        "bind_cpu_ns": {
+          "binary157": 408436,
+          "reference159": 342342,
+          "transposed159": 441888
+        },
+        "c_iter_ns": {
+          "binary157": 89135.36157814632,
+          "reference159": 88387.81381545714,
+          "transposed159": 73780.95694160339
+        }
+      },
+      "gomoku15_free": {
+        "bind_cpu_ns": {
+          "binary157": 404509,
+          "reference159": 338945,
+          "transposed159": 368110
+        },
+        "c_iter_ns": {
+          "binary157": 82115.86243042797,
+          "reference159": 81319.58610025398,
+          "transposed159": 67825.67350424977
+        }
+      },
+      "gomoku15_omok": {
+        "bind_cpu_ns": {
+          "binary157": 435226,
+          "reference159": 342282,
+          "transposed159": 370765
+        },
+        "c_iter_ns": {
+          "binary157": 86052.54544311092,
+          "reference159": 86445.08861544458,
+          "transposed159": 72061.56258430422
+        }
+      },
+      "gomoku15_renju": {
+        "bind_cpu_ns": {
+          "binary157": 504005,
+          "reference159": 475171,
+          "transposed159": 382327
+        },
+        "c_iter_ns": {
+          "binary157": 97893.62059908011,
+          "reference159": 101743.48801170081,
+          "transposed159": 79871.8392875301
+        }
+      },
+      "gomoku15_std": {
+        "bind_cpu_ns": {
+          "binary157": 358893,
+          "reference159": 288010,
+          "transposed159": 323467
+        },
+        "c_iter_ns": {
+          "binary157": 78797.074507059,
+          "reference159": 80630.78305205045,
+          "transposed159": 67308.49752197169
+        }
+      },
+      "gomoku7": {
+        "bind_cpu_ns": {
+          "binary157": 155873,
+          "reference159": 126467,
+          "transposed159": 206697
+        },
+        "c_iter_ns": {
+          "binary157": 22765.189103413584,
+          "reference159": 22601.1898593184,
+          "transposed159": 17643.94599629766
+        }
+      },
+      "gomoku9": {
+        "bind_cpu_ns": {
+          "binary157": 188062,
+          "reference159": 189525,
+          "transposed159": 215194
+        },
+        "c_iter_ns": {
+          "binary157": 26274.924007267473,
+          "reference159": 27588.37456329243,
+          "transposed159": 21773.175034436346
+        }
+      },
+      "gravity_connect4": {
+        "bind_cpu_ns": {
+          "binary157": 113293,
+          "reference159": 110968,
+          "transposed159": 124073
+        },
+        "c_iter_ns": {
+          "binary157": 11981.591215985818,
+          "reference159": 12200.245056296739,
+          "transposed159": 8059.737380657087
+        }
+      },
+      "hex5": {
+        "bind_cpu_ns": {
+          "binary157": 146494,
+          "reference159": 124033,
+          "transposed159": 174597
+        },
+        "c_iter_ns": {
+          "binary157": 15648.385919833254,
+          "reference159": 15780.8293754168,
+          "transposed159": 10576.311112005002
+        }
+      },
+      "rapfi15": {
+        "bind_cpu_ns": {
+          "binary157": 437430,
+          "reference159": 350688,
+          "transposed159": 399670
+        },
+        "c_iter_ns": {
+          "binary157": 85430.81570787363,
+          "reference159": 87092.39228417611,
+          "transposed159": 73454.41860465116
+        }
+      },
+      "tictactoe": {
+        "bind_cpu_ns": {
+          "binary157": 130154,
+          "reference159": 106460,
+          "transposed159": 137027
+        },
+        "c_iter_ns": {
+          "binary157": 1671.0021472433982,
+          "reference159": 1877.9327087487718,
+          "transposed159": 1487.0745642316954
+        }
+      }
+    },
+    "load_at_end": [
+      3.35498046875,
+      5.20849609375,
+      13.72705078125
+    ],
+    "load_at_start": [
+      4.88720703125,
+      8.04248046875,
+      17.58740234375
+    ],
+    "macro": {
+      "log_ratio_n1": {
+        "binary157": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "families": {
+            "chess": 1.0,
+            "connect4": 1.0,
+            "go": 1.0,
+            "gomoku": 1.0,
+            "hex": 1.0,
+            "tictactoe": 1.0
+          },
+          "ratio": 1.0
+        },
+        "reference159": {
+          "ci95": [
+            0.834479631212175,
+            0.9846539366209869
+          ],
+          "families": {
+            "chess": 0.5656475444770918,
+            "connect4": 1.08276559837813,
+            "go": 0.9495344114633278,
+            "gomoku": 1.0489656138605752,
+            "hex": 1.000941067760821,
+            "tictactoe": 0.9057219808626996
+          },
+          "ratio": 0.9059953219215404
+        },
+        "transposed159": {
+          "ci95": [
+            0.8266216731042199,
+            0.9756474201946237
+          ],
+          "families": {
+            "chess": 0.5468887198689966,
+            "connect4": 0.9691781671281858,
+            "go": 0.9282309018335346,
+            "gomoku": 0.9392743081766644,
+            "hex": 1.3428513250125842,
+            "tictactoe": 0.8478476677671745
+          },
+          "ratio": 0.8984959749615905
+        }
+      },
+      "log_ratio_n512": {
+        "binary157": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "families": {
+            "chess": 1.0,
+            "connect4": 1.0,
+            "go": 1.0,
+            "gomoku": 1.0,
+            "hex": 1.0,
+            "tictactoe": 1.0
+          },
+          "ratio": 1.0
+        },
+        "reference159": {
+          "ci95": [
+            0.9916154638829193,
+            1.0110948239632616
+          ],
+          "families": {
+            "chess": 0.9598301924999795,
+            "connect4": 1.0134129239898857,
+            "go": 0.9991257819796107,
+            "gomoku": 1.0098218191912762,
+            "hex": 1.003851712440596,
+            "tictactoe": 1.023382531662356
+          },
+          "ratio": 1.0013645692254016
+        },
+        "transposed159": {
+          "ci95": [
+            0.772172370425814,
+            0.7967771393883009
+          ],
+          "families": {
+            "chess": 0.7984595350562227,
+            "connect4": 0.6814605757748369,
+            "go": 0.8399555865325704,
+            "gomoku": 0.8217802599812648,
+            "hex": 0.7191379934231603,
+            "tictactoe": 0.8582860786086708
+          },
+          "ratio": 0.7837754623591664
+        }
+      },
+      "log_ratio_slope": {
+        "binary157": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "families": {
+            "chess": 1.0,
+            "connect4": 1.0,
+            "go": 1.0,
+            "gomoku": 1.0,
+            "hex": 1.0,
+            "tictactoe": 1.0
+          },
+          "ratio": 1.0
+        },
+        "reference159": {
+          "ci95": [
+            0.9938530840577193,
+            1.0158371662163137
+          ],
+          "families": {
+            "chess": 0.9759886346022774,
+            "connect4": 1.0085887519997132,
+            "go": 1.0005323368831682,
+            "gomoku": 1.0102151868990554,
+            "hex": 1.0125095785155103,
+            "tictactoe": 1.0235985414143367
+          },
+          "ratio": 1.00512972576996
+        },
+        "transposed159": {
+          "ci95": [
+            0.7675029907895916,
+            0.7930912885512698
+          ],
+          "families": {
+            "chess": 0.8109942869872365,
+            "connect4": 0.6700850533902005,
+            "go": 0.8378499896679329,
+            "gomoku": 0.8186081942799635,
+            "hex": 0.7096038177603051,
+            "tictactoe": 0.8532360092464896
+          },
+          "ratio": 0.7802717202360793
+        }
+      }
+    }
+  },
+  "pass": true,
+  "regime": {
+    "frozen32_N128": {
+      "init_only": 0,
+      "iterations_quantiles": {
+        "1": 120.0,
+        "5": 137.0,
+        "50": 175.0,
+        "95": 911.9500000000005
+      },
+      "pass_": true,
+      "queries": 1472,
+      "reach_half_share": 0.998641304347826
+    },
+    "frozen32_N32": {
+      "init_only": 18,
+      "iterations_quantiles": {
+        "1": 0.0,
+        "5": 36.0,
+        "50": 56.0,
+        "95": 226.45000000000005
+      },
+      "pass_": false,
+      "queries": 1472,
+      "reach_half_share": 0.9836956521739131
+    },
+    "frozen32_N8": {
+      "init_only": 25,
+      "iterations_quantiles": {
+        "1": 0.0,
+        "5": 11.0,
+        "50": 24.0,
+        "95": 161.45000000000005
+      },
+      "pass_": false,
+      "queries": 1472,
+      "reach_half_share": 0.9775815217391305
+    },
+    "w8_N128": {
+      "init_only": 1,
+      "iterations_quantiles": {
+        "1": 121.71000000000001,
+        "5": 136.0,
+        "50": 179.0,
+        "95": 1066.4000000000005
+      },
+      "pass_": false,
+      "queries": 1472,
+      "reach_half_share": 0.9993206521739131
+    },
+    "w8_N32": {
+      "init_only": 10,
+      "iterations_quantiles": {
+        "1": 14.71,
+        "5": 38.0,
+        "50": 58.0,
+        "95": 335.2500000000002
+      },
+      "pass_": false,
+      "queries": 1472,
+      "reach_half_share": 0.9891304347826086
+    },
+    "w8_N8": {
+      "init_only": 25,
+      "iterations_quantiles": {
+        "1": 0.0,
+        "5": 12.0,
+        "50": 23.0,
+        "95": 194.45000000000005
+      },
+      "pass_": false,
+      "queries": 1472,
+      "reach_half_share": 0.9816576086956522
+    }
+  },
+  "regime_budgets": "C_k = c0^q99 + N_k c_it^q99 from timing roots 0-15",
+  "regime_pass": {
+    "frozen32_N128": true,
+    "frozen32_N32": false,
+    "frozen32_N8": false,
+    "w8_N128": false,
+    "w8_N32": false,
+    "w8_N8": false
+  },
+  "stage": "C08"
+}

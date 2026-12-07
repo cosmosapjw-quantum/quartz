@@ -178,6 +178,31 @@
     "theory_status": "R03 estimator derived; exclusion rule from measurement",
     "verification": "C07_CHECK.json"
   },
+  "C08": {
+    "consumer": "R02 kernel CPU claim, R01 width-cost prediction (C07), R10 regime budgets",
+    "definition": "Bind each executable/kernel/model to its own native process, discard the bind search, run all arms on the same seeds in a rotated order per (root, budget, repeat), and compare per-root slopes as paired log-ratios with a root bootstrap.",
+    "empirical_credit": 0,
+    "equation": "ratio = exp(mean_f mean_lane mean_root [log c_iter,arm - log c_iter,ref])",
+    "historical_components": [
+      "C02 cost probes"
+    ],
+    "id": "N159-C08",
+    "implementation_status": "implementation-verified; empirical panel",
+    "lineage": [
+      "N158-R07",
+      "N158-R01"
+    ],
+    "mission_link": "Turns the kernel saving from a single-run probe into paired evidence at unchanged decisions.",
+    "name": "process-per-arm interleaved paired timing",
+    "novelty_scope": "paired interleaved benchmarking is standard; new here is its process-per-arm form for Quartz native search",
+    "proof": "C08.md",
+    "reserves": [
+      "hardware performance counters per arm (cycles, cache misses) beside CPU time"
+    ],
+    "stage": "C08",
+    "theory_status": "R02 value identity derived and verified",
+    "verification": "C08_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",
