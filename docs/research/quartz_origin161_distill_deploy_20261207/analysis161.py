@@ -96,12 +96,23 @@ def timing():
 
 # ----------------------------------------------------------------------------- C06 regime
 def regime():
-    pooled, lanes_out = {}, {}
+    """Budget compliance per arm (V_rm and V2 measured here, paired; O160 = the Origin160 C08 measurement of
+    the same budgets, roots and seeds on mcts_demo160, kept as a separate earlier-load reference)."""
+    pooled, lanes_out, paired = {}, {}, {}
     for lane in E.lanes():
         d = E.read(E.RUN / "regime161" / f"{lane}.json")
+        old = E.read(E.RUN160 / "regime160" / f"{lane}.json")
         lanes_out[lane] = {}
         for name, m in d["models"].items():
-            for arm, recs in m["records"].items():
+            arms = dict(m["records"], O160=old["models"][name]["records"])
+            a, b = m["records"]["V_rm"], m["records"]["V2"]
+            for ra, rb in zip(a, b):
+                assert (ra["root"], ra["target"]) == (rb["root"], rb["target"])
+                cell = paired.setdefault(f"{name}|N{ra['target']}", dict(n=0, iters_V2_minus_Vrm=[], log_cpu_ratio=[]))
+                cell["n"] += 1
+                cell["iters_V2_minus_Vrm"].append(rb["iterations"] - ra["iterations"])
+                cell["log_cpu_ratio"].append(math.log(max(rb["cpu_ns"], 1) / max(ra["cpu_ns"], 1)))
+            for arm, recs in arms.items():
                 for r in recs:
                     key = (arm, name, r["target"])
                     p = pooled.setdefault(key, dict(n=0, reach=0, init_only=0, over15=0, over3=0, ratios=[], reads=[]))
@@ -121,14 +132,19 @@ def regime():
                                           ratio_q99=float(np.percentile(r, 99)), ratio_median=float(np.median(r)),
                                           reads_median=float(np.median(p["reads"])), reads_p99=float(np.percentile(p["reads"], 99)))
     arm_tot = {}
-    for arm in ("V_rm", "V2"):
+    for arm in ("V_rm", "V2", "O160"):
         sel = [v for k, v in cells.items() if k.startswith(arm + "|")]
         q = sum(v["queries"] for v in sel)
         arm_tot[arm] = dict(queries=q, init_only=sum(v["init_only"] for v in sel), over_1_5=sum(v["over_1_5"] for v in sel),
                             over_3=sum(v["over_3"] for v in sel), share_over_1_5=sum(v["over_1_5"] for v in sel) / q,
+                            share_over_3=sum(v["over_3"] for v in sel) / q,
                             min_reach=min(v["reach"] for v in sel), max_ratio=max(v["ratio_max"] for v in sel))
+    pair = {k: dict(queries=v["n"], iters_median=float(np.median(v["iters_V2_minus_Vrm"])),
+                    iters_mean=float(np.mean(v["iters_V2_minus_Vrm"])),
+                    cpu_ratio_geomean=float(np.exp(np.mean(v["log_cpu_ratio"]))))
+            for k, v in sorted(paired.items())}
     v2 = arm_tot["V2"]
-    value = dict(schema="origin161_regime_analysis/v1", cells=cells, arms=arm_tot,
+    value = dict(schema="origin161_regime_analysis/v1", cells=cells, arms=arm_tot, paired_V2_vs_Vrm=pair,
                  acceptance=dict(init_only=v2["init_only"] == 0, reach=v2["min_reach"] >= 0.95,
                                  over_1_5=v2["share_over_1_5"] <= 0.001, over_3=v2["over_3"] == 0))
     value["pass"] = all(value["acceptance"].values())
@@ -216,6 +232,38 @@ def frontier():
     return value
 
 
+# ----------------------------------------------------------------------------- C09 games
+def games():
+    """Equal-CPU game score per matchup: completed games only, (1 + outcome)/2 per game, clusters = (seed,
+    opening) within lane, lanes within family, six families equal (the Origin160 C09 estimator)."""
+    import gzip
+    by = {}
+    for f in sorted((E.RUN / "games161").glob("*.json.gz")):
+        with gzip.open(f, "rt") as s:
+            v = json.load(s)
+        for r in v["records"]:
+            by.setdefault(r["matchup"], {}).setdefault(v["lane"], []).append(r)
+    result = {}
+    for key, lanes_ in sorted(by.items()):
+        items, counts, ratio = {}, dict(games=0, completed=0, censored=0, void=0), []
+        for lane, recs in sorted(lanes_.items()):
+            counts["games"] += len(recs)
+            done = [r for r in recs if r["status"] == "completed"]
+            counts["completed"] += len(done)
+            counts["censored"] += sum(r["status"] == "censored" for r in recs)
+            counts["void"] += sum(r["status"] == "void" for r in recs)
+            ratio.append(sum(r["iterations"]["candidate"] for r in recs) / max(1, sum(r["iterations"]["baseline"] for r in recs)))
+            if done:
+                clusters = [f"{r['seed']}:{r['opening']}" for r in done]
+                items[lane] = Boot(clusters, f"games:{key}:{lane}")([(1 + r["candidate_outcome"]) / 2 for r in done])
+        m = macro(items)
+        result[key] = dict(score=m["value"], ci95=m["ci95"], families=m["families"], lanes=sorted(lanes_), **counts,
+                           strength_margin_met=bool(m["ci95"][0] >= 0.45),
+                           candidate_over_baseline_iterations_median_lane=float(np.median(ratio)))
+    E.write(E.RUN / "games161" / "GAMES161.json", result)
+    return result
+
+
 if __name__ == "__main__":
-    result = dict(timing=timing, regime=regime, frontier=frontier)[sys.argv[1]]()
+    result = dict(timing=timing, regime=regime, frontier=frontier, games=games)[sys.argv[1]]()
     print("ANALYSIS161", sys.argv[1], json.dumps(result)[:3000])

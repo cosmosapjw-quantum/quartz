@@ -98,6 +98,39 @@
     "theory_status": "Lemma R06.1 verified on the produced data",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "C05 width panel, C07 frontier, C08 model registry, C09 student games",
+    "definition": "Per lane, L at widths 2-128 and LW, KS (ensemble teacher on U) and KSW at widths 2-32, three seeds, early stopped on calibration rows 128-255; the trainer works on move slots with logits l[a(m)] - ln n[a(m)], the native prior when several legal moves share an action index.",
+    "empirical_credit": 0,
+    "equation": "p(m) = exp(l[a(m)] - ln n[a(m)]) / sum_m' exp(l[a(m')] - ln n[a(m')])",
+    "historical_components": [
+      "Origin159 train rows",
+      "Origin160 train2 rows",
+      "Origin160 initialisation and optimiser"
+    ],
+    "id": "N161-C04",
+    "implementation_status": "1,518 receipts with SHA; frozen identity; chess960 shared-action semantics checked in float64 to 3e-8",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "proxy effects of LW/KS/KSW replicate on 23 lanes; decisions are judged at C07; 2,390 GPU-s plus 487 GPU-s superseded",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N160-C04"
+    ],
+    "mission_link": "Supplies the narrow students whose native decisions C07 certifies against a non-overfitted comparator.",
+    "name": "66 students per lane from one padded GPU path under the native prior convention",
+    "novelty_scope": "implementation of R05/R06; correctness finding on the inherited action encoding",
+    "proof": "C04.md",
+    "reserves": [
+      "train on search-improved targets at larger N instead of reweighting the same targets"
+    ],
+    "stage": "C04",
+    "theory_status": "R05 stake weighting and R06 ensemble teacher executed as frozen",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",

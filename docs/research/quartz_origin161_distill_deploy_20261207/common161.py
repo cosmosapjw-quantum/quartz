@@ -27,7 +27,8 @@ BRANCH = 'research/quartz-origin161-distill-deploy-20261207'
 ORDER = [f'{p}{i:02d}' for p in ('R', 'C') for i in range(1, 11)]
 SOURCE_PATHS = ('src/main.rs', 'src/mcts/memory152.rs', 'src/mcts/memory153.rs', 'src/mcts/memory154.rs',
                 'src/mcts/memory155.rs', 'src/mcts/hetero139_nn.rs')   # Rust files changed in Origin161 (C02)
-RAW_EXCLUDED_TOP = ('cargo_target', 'cargo_target_head', 'cargo_target161')   # build trees; the binary is kept in native161/
+RAW_EXCLUDED_TOP = ('cargo_target', 'cargo_target_head', 'cargo_target161', 'cargo_target161_c08',
+                    'src161_c08')   # build trees and the clean source export; binaries are kept in native161/
 TRAILER = ('Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
            'Claude-Session: https://claude.ai/code/session_01SQWgxnt2hik6WEqCFqmeTC')
 MISSION = ('root decision quality per whole paid compute; ordinary interior PUCT; '
