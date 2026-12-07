@@ -1,0 +1,3654 @@
+{
+  "lanes": {
+    "chess": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "chess",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.021686567716583813,
+        "hybrid_N32": 0.01950042228710096,
+        "hybrid_minus_last_N128": -0.002758293535826029,
+        "hybrid_minus_last_N32": -0.012726530253683158,
+        "last_N128": 0.02444486125240984,
+        "last_N32": 0.03222695254078412,
+        "prior_N128": 0.02267200191534719,
+        "prior_N32": 0.023656394918030326,
+        "prior_minus_last_N128": -0.0017728593370626485,
+        "prior_minus_last_N32": -0.008570557622753792,
+        "q_N128": 0.021686567716583813,
+        "q_N32": 0.019343258181844146,
+        "q_minus_last_N128": -0.002758293535826029,
+        "q_minus_last_N32": -0.012883694358939973
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 37,
+          "completed": 59,
+          "entry_median_over_budget": {
+            "baseline": 0.4405986225672064,
+            "candidate": 0.44327857468056353
+          },
+          "points": 36.5,
+          "score": 0.6186440677966102
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 38,
+          "completed": 58,
+          "entry_median_over_budget": {
+            "baseline": 0.43626853153119316,
+            "candidate": 0.08742145450735991
+          },
+          "points": 39.5,
+          "score": 0.6810344827586207
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 46,
+          "completed": 50,
+          "entry_median_over_budget": {
+            "baseline": 0.052102419962167704,
+            "candidate": 0.0421548066843639
+          },
+          "points": 21.5,
+          "score": 0.43
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.02340683932854108,
+        "hybrid_KS8_N32": 0.02669552479898098,
+        "hybrid_KSW8_N128": 0.024495995616766162,
+        "hybrid_KSW8_N32": 0.025445207115719626,
+        "hybrid_L128_N128": 0.023956219861042644,
+        "hybrid_L128_N32": 0.025052191905425777,
+        "hybrid_L2_N128": 0.02485012731607755,
+        "hybrid_L2_N32": 0.026565647108126294,
+        "hybrid_L32_N128": 0.02523482523267173,
+        "hybrid_L32_N32": 0.025975149559931413,
+        "hybrid_L8_N128": 0.025351509351593655,
+        "hybrid_L8_N32": 0.02631091092340181,
+        "hybrid_LW8_N128": 0.02605223634303577,
+        "hybrid_LW8_N32": 0.026795822434251094,
+        "last_KS8_N128": 0.024157657747308315,
+        "last_KS8_N32": 0.0289672953079685,
+        "last_KSW8_N128": 0.025463292291704145,
+        "last_KSW8_N32": 0.030088990344941422,
+        "last_L128_N128": 0.024310241407471428,
+        "last_L128_N32": 0.02730417365909758,
+        "last_L2_N128": 0.02454371552837335,
+        "last_L2_N32": 0.029089254507525777,
+        "last_L32_N128": 0.025131433550271975,
+        "last_L32_N32": 0.028508132032111475,
+        "last_L8_N128": 0.026191058056902555,
+        "last_L8_N32": 0.029593615366749686,
+        "last_LW8_N128": 0.026875355694923424,
+        "last_LW8_N32": 0.030239814791424405
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.8693371047009171,
+            0.9181696323147803
+          ],
+          "ratio": 0.8926766490677519
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.51953125
+        },
+        "32": {
+          "one_visit_share": 0.0078125,
+          "overridden": 1,
+          "tied_share": 0.82421875
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9986582037304366,
+        "N32": 1.0646272390772895,
+        "buckets_median": 254.5
+      }
+    },
+    "chess960": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "chess",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.015101658742493668,
+        "hybrid_N32": 0.01736360005875313,
+        "hybrid_minus_last_N128": -0.002999629646028892,
+        "hybrid_minus_last_N32": -0.006892047010369775,
+        "last_N128": 0.018101288388522558,
+        "last_N32": 0.024255647069122907,
+        "prior_N128": 0.020871793071000358,
+        "prior_N32": 0.02590015198020324,
+        "prior_minus_last_N128": 0.0027705046824777996,
+        "prior_minus_last_N32": 0.001644504911080336,
+        "q_N128": 0.015101658742493668,
+        "q_N32": 0.01714428376482713,
+        "q_minus_last_N128": -0.002999629646028892,
+        "q_minus_last_N32": -0.007111363304295773
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 28,
+          "completed": 68,
+          "entry_median_over_budget": {
+            "baseline": 0.35283223402372776,
+            "candidate": 0.34714345003711045
+          },
+          "points": 50.0,
+          "score": 0.7352941176470589
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 25,
+          "completed": 71,
+          "entry_median_over_budget": {
+            "baseline": 0.35585549457474475,
+            "candidate": 0.07594816249158172
+          },
+          "points": 42.5,
+          "score": 0.5985915492957746
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 11,
+          "completed": 85,
+          "entry_median_over_budget": {
+            "baseline": 0.05404249305849956,
+            "candidate": 0.04204906981984563
+          },
+          "points": 33.5,
+          "score": 0.3941176470588235
+        }
+      },
+      "over_1_5": {
+        "V2": 1,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.01979980337282464,
+        "hybrid_KS8_N32": 0.02204162028736586,
+        "hybrid_KSW8_N128": 0.0191657118510325,
+        "hybrid_KSW8_N32": 0.02169403663285474,
+        "hybrid_L128_N128": 0.02066394218736865,
+        "hybrid_L128_N32": 0.02048298061570812,
+        "hybrid_L2_N128": 0.020806963284152845,
+        "hybrid_L2_N32": 0.02074540155683902,
+        "hybrid_L32_N128": 0.02043161831923921,
+        "hybrid_L32_N32": 0.02080557666725678,
+        "hybrid_L8_N128": 0.020411913238470508,
+        "hybrid_L8_N32": 0.021555142278647608,
+        "hybrid_LW8_N128": 0.020059425310456788,
+        "hybrid_LW8_N32": 0.022180163721035154,
+        "last_KS8_N128": 0.019514298216098323,
+        "last_KS8_N32": 0.023281979691580208,
+        "last_KSW8_N128": 0.019416978582913285,
+        "last_KSW8_N32": 0.023257850970678905,
+        "last_L128_N128": 0.020797148157782216,
+        "last_L128_N32": 0.021940113825135138,
+        "last_L2_N128": 0.020774920062450648,
+        "last_L2_N32": 0.022071004249750715,
+        "last_L32_N128": 0.020741643233121106,
+        "last_L32_N32": 0.022452781813427955,
+        "last_L8_N128": 0.020935077464546047,
+        "last_L8_N32": 0.02258239107200348,
+        "last_LW8_N128": 0.020586886456060986,
+        "last_LW8_N32": 0.02282198863994621
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.8811200754293436,
+            0.9308586491660504
+          ],
+          "ratio": 0.9051856859545906
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.48828125
+        },
+        "32": {
+          "one_visit_share": 0.00390625,
+          "overridden": 0,
+          "tied_share": 0.859375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9919460761854528,
+        "N32": 1.0473313628446659,
+        "buckets_median": 254.0
+      }
+    },
+    "go13_cn": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 8,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.0426341663000931,
+        "hybrid_N32": 0.043319356267324194,
+        "hybrid_minus_last_N128": -0.0024299125716775913,
+        "hybrid_minus_last_N32": -0.0008764287010057085,
+        "last_N128": 0.045064078871770684,
+        "last_N32": 0.044195784968329904,
+        "prior_N128": 0.040566704503786855,
+        "prior_N32": 0.0485818527531946,
+        "prior_minus_last_N128": -0.004497374367983826,
+        "prior_minus_last_N32": 0.0043860677848647014,
+        "q_N128": 0.04143175415955867,
+        "q_N32": 0.037570225041146044,
+        "q_minus_last_N128": -0.0036323247122120143,
+        "q_minus_last_N32": -0.006625559927183862
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 37,
+          "completed": 59,
+          "entry_median_over_budget": {
+            "baseline": 0.2944201333348473,
+            "candidate": 0.28873045460655744
+          },
+          "points": 3.0,
+          "score": 0.05084745762711865
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 38,
+          "completed": 58,
+          "entry_median_over_budget": {
+            "baseline": 0.29153600996879625,
+            "candidate": 0.13992302167048398
+          },
+          "points": 5.0,
+          "score": 0.08620689655172414
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.14524220372811586,
+            "candidate": 0.14174693484056922
+          },
+          "points": 48.0,
+          "score": 0.5
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.04645643394098106,
+        "hybrid_KS8_N32": 0.04687338117383618,
+        "hybrid_KSW8_N128": 0.04631677495043801,
+        "hybrid_KSW8_N32": 0.04546595873214717,
+        "hybrid_L128_N128": 0.04493009684646207,
+        "hybrid_L128_N32": 0.04599095420093185,
+        "hybrid_L2_N128": 0.04490217104622161,
+        "hybrid_L2_N32": 0.04650629908637941,
+        "hybrid_L32_N128": 0.04750025807172074,
+        "hybrid_L32_N32": 0.04787881274716426,
+        "hybrid_L8_N128": 0.04734052864014668,
+        "hybrid_L8_N32": 0.0471725685040979,
+        "hybrid_LW8_N128": 0.04527909040799549,
+        "hybrid_LW8_N32": 0.04567086115393793,
+        "last_KS8_N128": 0.04763354693116828,
+        "last_KS8_N32": 0.048734561691726706,
+        "last_KSW8_N128": 0.04605748569430207,
+        "last_KSW8_N32": 0.050550941253629876,
+        "last_L128_N128": 0.04518985534403256,
+        "last_L128_N32": 0.04867477500056999,
+        "last_L2_N128": 0.04580448949584123,
+        "last_L2_N32": 0.049469698472708094,
+        "last_L32_N128": 0.04797840625566715,
+        "last_L32_N32": 0.05024162094456645,
+        "last_L8_N128": 0.047697793696151965,
+        "last_L8_N32": 0.050859807559373416,
+        "last_LW8_N128": 0.04690000232951332,
+        "last_LW8_N32": 0.048444417567584774
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9692459329908096,
+            1.0240354764066784
+          ],
+          "ratio": 0.996348599349678
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.12890625,
+          "overridden": 0,
+          "tied_share": 0.296875
+        },
+        "32": {
+          "one_visit_share": 0.3984375,
+          "overridden": 0,
+          "tied_share": 0.4296875
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9420127692394245,
+        "N32": 1.0039377559884193,
+        "buckets_median": 256.0
+      }
+    },
+    "go13_jp": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 4,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 4,
+            "validated": true
+          },
+          "LW": {
+            "selected": 4,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.05179480212854497,
+        "hybrid_N32": 0.05062440457339398,
+        "hybrid_minus_last_N128": -0.0009628222491774735,
+        "hybrid_minus_last_N32": -0.011029840284474044,
+        "last_N128": 0.05275762437772244,
+        "last_N32": 0.06165424485786803,
+        "prior_N128": 0.04751203515344971,
+        "prior_N32": 0.049133632518836554,
+        "prior_minus_last_N128": -0.005245589224272728,
+        "prior_minus_last_N32": -0.012520612339031479,
+        "q_N128": 0.05179480212854497,
+        "q_N32": 0.05149642735307984,
+        "q_minus_last_N128": -0.0009628222491774735,
+        "q_minus_last_N32": -0.010157817504788188
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 12,
+          "completed": 84,
+          "entry_median_over_budget": {
+            "baseline": 0.27913250759912134,
+            "candidate": 0.2758224523529542
+          },
+          "points": 44.0,
+          "score": 0.5238095238095238
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 13,
+          "completed": 82,
+          "entry_median_over_budget": {
+            "baseline": 0.27722926050009983,
+            "candidate": 0.1387463668434248
+          },
+          "points": 47.0,
+          "score": 0.573170731707317
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 9,
+          "completed": 86,
+          "entry_median_over_budget": {
+            "baseline": 0.13028038400523617,
+            "candidate": 0.12463997775731624
+          },
+          "points": 52.0,
+          "score": 0.6046511627906976
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.0496747671098719,
+        "hybrid_KS8_N32": 0.056578109409780676,
+        "hybrid_KSW8_N128": 0.04964245112500407,
+        "hybrid_KSW8_N32": 0.058263684569290965,
+        "hybrid_L128_N128": 0.05127432108311983,
+        "hybrid_L128_N32": 0.06399989790546991,
+        "hybrid_L2_N128": 0.048765686718212124,
+        "hybrid_L2_N32": 0.053215343570107244,
+        "hybrid_L32_N128": 0.05069700834214103,
+        "hybrid_L32_N32": 0.06085851447271748,
+        "hybrid_L8_N128": 0.049531054045393035,
+        "hybrid_L8_N32": 0.05646877204776037,
+        "hybrid_LW8_N128": 0.04920076235732409,
+        "hybrid_LW8_N32": 0.05612769997314462,
+        "last_KS8_N128": 0.04984770678172915,
+        "last_KS8_N32": 0.05404097146633045,
+        "last_KSW8_N128": 0.04937974173489396,
+        "last_KSW8_N32": 0.05120939444913356,
+        "last_L128_N128": 0.05096919241950932,
+        "last_L128_N32": 0.053108199922846565,
+        "last_L2_N128": 0.049663473118944305,
+        "last_L2_N32": 0.054832414676014456,
+        "last_L32_N128": 0.05058393514969706,
+        "last_L32_N32": 0.053753100866615056,
+        "last_L8_N128": 0.050014676260320225,
+        "last_L8_N32": 0.052756224927844375,
+        "last_LW8_N128": 0.049088282936113725,
+        "last_LW8_N32": 0.05330333393567325
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9551586987169756,
+            1.004681245039824
+          ],
+          "ratio": 0.9797315398712089
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.3125
+        },
+        "32": {
+          "one_visit_share": 0.1015625,
+          "overridden": 0,
+          "tied_share": 0.40234375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9510552660311807,
+        "N32": 0.9581937964212288,
+        "buckets_median": 256.0
+      }
+    },
+    "go13_kr": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.029889629664308942,
+        "hybrid_N32": 0.03655846026090488,
+        "hybrid_minus_last_N128": -0.002372335090053762,
+        "hybrid_minus_last_N32": 0.005412856295062663,
+        "last_N128": 0.0322619647543627,
+        "last_N32": 0.03114560396584222,
+        "prior_N128": 0.030463770659172565,
+        "prior_N32": 0.03744170832412237,
+        "prior_minus_last_N128": -0.001798194095190142,
+        "prior_minus_last_N32": 0.006296104358280152,
+        "q_N128": 0.028705563863553715,
+        "q_N32": 0.026450090484030648,
+        "q_minus_last_N128": -0.0035564008908089886,
+        "q_minus_last_N32": -0.004695513481811573
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 44,
+          "completed": 52,
+          "entry_median_over_budget": {
+            "baseline": 0.3179186003865949,
+            "candidate": 0.3112889939180832
+          },
+          "points": 9.0,
+          "score": 0.17307692307692307
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 41,
+          "completed": 55,
+          "entry_median_over_budget": {
+            "baseline": 0.32022849271088893,
+            "candidate": 0.14490742133720852
+          },
+          "points": 6.0,
+          "score": 0.10909090909090909
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 10,
+          "completed": 86,
+          "entry_median_over_budget": {
+            "baseline": 0.13787629776427146,
+            "candidate": 0.13546272254212577
+          },
+          "points": 36.0,
+          "score": 0.4186046511627907
+        }
+      },
+      "over_1_5": {
+        "V2": 1,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.035443947861171526,
+        "hybrid_KS8_N32": 0.03640225617460877,
+        "hybrid_KSW8_N128": 0.03553054275167878,
+        "hybrid_KSW8_N32": 0.036015129848530315,
+        "hybrid_L128_N128": 0.03512786666834356,
+        "hybrid_L128_N32": 0.034854882840820355,
+        "hybrid_L2_N128": 0.034538671523288315,
+        "hybrid_L2_N32": 0.03598710430446228,
+        "hybrid_L32_N128": 0.0353226486469056,
+        "hybrid_L32_N32": 0.033948251482097846,
+        "hybrid_L8_N128": 0.034871815603104254,
+        "hybrid_L8_N32": 0.03525347557505236,
+        "hybrid_LW8_N128": 0.033143318800294405,
+        "hybrid_LW8_N32": 0.033241020814724506,
+        "last_KS8_N128": 0.03574689780920876,
+        "last_KS8_N32": 0.03910633734319569,
+        "last_KSW8_N128": 0.03575857692251727,
+        "last_KSW8_N32": 0.037267481991980406,
+        "last_L128_N128": 0.03513932697838054,
+        "last_L128_N32": 0.03767294621385849,
+        "last_L2_N128": 0.03402333926997119,
+        "last_L2_N32": 0.03764448759069772,
+        "last_L32_N128": 0.03563014723523746,
+        "last_L32_N32": 0.03531947232207059,
+        "last_L8_N128": 0.03529363409144827,
+        "last_L8_N32": 0.038495261247923,
+        "last_LW8_N128": 0.03364226249021054,
+        "last_LW8_N32": 0.03638372267498383
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9733047765723257,
+            1.0146350067533842
+          ],
+          "ratio": 0.9930189141769785
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.140625,
+          "overridden": 0,
+          "tied_share": 0.3203125
+        },
+        "32": {
+          "one_visit_share": 0.4453125,
+          "overridden": 0,
+          "tied_share": 0.48046875
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9389620021609107,
+        "N32": 1.0184384994788274,
+        "buckets_median": 256.0
+      }
+    },
+    "go19_cn": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.03750903901991921,
+        "hybrid_N32": 0.03632619094938927,
+        "hybrid_minus_last_N128": -0.0530171974107464,
+        "hybrid_minus_last_N32": -0.04965251197245499,
+        "last_N128": 0.09052623643066561,
+        "last_N32": 0.08597870292184426,
+        "prior_N128": 0.03636019482807096,
+        "prior_N32": 0.03636019482807096,
+        "prior_minus_last_N128": -0.05416604160259465,
+        "prior_minus_last_N32": -0.0496185080937733,
+        "q_N128": 0.08287087656366371,
+        "q_N32": 0.067309140182963,
+        "q_minus_last_N128": -0.007655359867001898,
+        "q_minus_last_N32": -0.01866956273888126
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 96,
+          "completed": 0,
+          "entry_median_over_budget": {
+            "baseline": 0.13871244339825078,
+            "candidate": 0.13734149258042835
+          },
+          "points": 0.0,
+          "score": null
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 96,
+          "completed": 0,
+          "entry_median_over_budget": {
+            "baseline": 0.13903646215234997,
+            "candidate": 0.10527234928217441
+          },
+          "points": 0.0,
+          "score": null
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 96,
+          "completed": 0,
+          "entry_median_over_budget": {
+            "baseline": 0.06255806751316198,
+            "candidate": 0.06215784380139866
+          },
+          "points": 0.0,
+          "score": null
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.06423599670561454,
+        "hybrid_KS8_N32": 0.06427396981846258,
+        "hybrid_KSW8_N128": 0.0637808156734805,
+        "hybrid_KSW8_N32": 0.06386554370788289,
+        "hybrid_L128_N128": 0.06415346987761773,
+        "hybrid_L128_N32": 0.06378451217411343,
+        "hybrid_L2_N128": 0.06477781168350684,
+        "hybrid_L2_N32": 0.06473699891552326,
+        "hybrid_L32_N128": 0.06516263786736899,
+        "hybrid_L32_N32": 0.06526803232367956,
+        "hybrid_L8_N128": 0.06370213544891172,
+        "hybrid_L8_N32": 0.0637457196134373,
+        "hybrid_LW8_N128": 0.06719822477914957,
+        "hybrid_LW8_N32": 0.06800297079443793,
+        "last_KS8_N128": 0.09779749870488641,
+        "last_KS8_N32": 0.09641026452729956,
+        "last_KSW8_N128": 0.09778533322884786,
+        "last_KSW8_N32": 0.09596160171078862,
+        "last_L128_N128": 0.09391454694652741,
+        "last_L128_N32": 0.0935159028861221,
+        "last_L2_N128": 0.09998034551178359,
+        "last_L2_N32": 0.09731321347405897,
+        "last_L32_N128": 0.09639718916051088,
+        "last_L32_N32": 0.09712730565089232,
+        "last_L8_N128": 0.09870859721190794,
+        "last_L8_N32": 0.09579782399219376,
+        "last_LW8_N128": 0.09137200426445292,
+        "last_LW8_N32": 0.09363853858105514
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9666763722606116,
+            1.0030245627924144
+          ],
+          "ratio": 0.9852442697195443
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.46484375,
+          "overridden": 0,
+          "tied_share": 0.4765625
+        },
+        "32": {
+          "one_visit_share": 0.46875,
+          "overridden": 0,
+          "tied_share": 0.4765625
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9066418089980355,
+        "N32": 0.9323893697704502,
+        "buckets_median": 256.0
+      }
+    },
+    "go19_jp": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.020208936162793248,
+        "hybrid_N32": 0.020208936162793248,
+        "hybrid_minus_last_N128": -0.004330492773760124,
+        "hybrid_minus_last_N32": -0.0011477796184806034,
+        "last_N128": 0.02453942893655337,
+        "last_N32": 0.02135671578127385,
+        "prior_N128": 0.020208936162793248,
+        "prior_N32": 0.020208936162793248,
+        "prior_minus_last_N128": -0.004330492773760124,
+        "prior_minus_last_N32": -0.0011477796184806034,
+        "q_N128": 0.01888789484514636,
+        "q_N32": 0.017762635422639964,
+        "q_minus_last_N128": -0.005651534091407009,
+        "q_minus_last_N32": -0.0035940803586338847
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 96,
+          "completed": 0,
+          "entry_median_over_budget": {
+            "baseline": 0.14858515537390493,
+            "candidate": 0.1484726899247059
+          },
+          "points": 0.0,
+          "score": null
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 96,
+          "completed": 0,
+          "entry_median_over_budget": {
+            "baseline": 0.1480180302526366,
+            "candidate": 0.11170396946924928
+          },
+          "points": 0.0,
+          "score": null
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 96,
+          "completed": 0,
+          "entry_median_over_budget": {
+            "baseline": 0.06924610741873496,
+            "candidate": 0.06732256603380796
+          },
+          "points": 0.0,
+          "score": null
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.016172623305695803,
+        "hybrid_KS8_N32": 0.016119779703290503,
+        "hybrid_KSW8_N128": 0.01736320106035021,
+        "hybrid_KSW8_N32": 0.01730717684936352,
+        "hybrid_L128_N128": 0.017273210721217586,
+        "hybrid_L128_N32": 0.01722096189546002,
+        "hybrid_L2_N128": 0.017292060207692653,
+        "hybrid_L2_N32": 0.0173268712142636,
+        "hybrid_L32_N128": 0.017208488735971236,
+        "hybrid_L32_N32": 0.017288247473252305,
+        "hybrid_L8_N128": 0.01596146472029757,
+        "hybrid_L8_N32": 0.015948788673321435,
+        "hybrid_LW8_N128": 0.016649458464094786,
+        "hybrid_LW8_N32": 0.01672204422136933,
+        "last_KS8_N128": 0.02373567280850625,
+        "last_KS8_N32": 0.020737342570504535,
+        "last_KSW8_N128": 0.023241081777109984,
+        "last_KSW8_N32": 0.021116101662671694,
+        "last_L128_N128": 0.023225791719899424,
+        "last_L128_N32": 0.021590904246153553,
+        "last_L2_N128": 0.02343420796677941,
+        "last_L2_N32": 0.02120241245957818,
+        "last_L32_N128": 0.023946878414010938,
+        "last_L32_N32": 0.02098070544172802,
+        "last_L8_N128": 0.023750161822063368,
+        "last_L8_N32": 0.021151783374658988,
+        "last_LW8_N128": 0.023304855148499077,
+        "last_LW8_N32": 0.02098019224551338
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.984836704687464,
+            1.013677990076712
+          ],
+          "ratio": 0.9983137087589843
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.52734375,
+          "overridden": 0,
+          "tied_share": 0.52734375
+        },
+        "32": {
+          "one_visit_share": 0.52734375,
+          "overridden": 0,
+          "tied_share": 0.52734375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.8762844758401536,
+        "N32": 0.9384968410420509,
+        "buckets_median": 256.0
+      }
+    },
+    "go19_kr": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 4,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 8,
+            "validated": true
+          },
+          "L": {
+            "selected": 16,
+            "validated": true
+          },
+          "LW": {
+            "selected": 4,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KS",
+          "width": 4
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.04042532695264017,
+        "hybrid_N32": 0.040511740028325305,
+        "hybrid_minus_last_N128": -0.0493845954463189,
+        "hybrid_minus_last_N32": -0.0479192045290084,
+        "last_N128": 0.08980992239895907,
+        "last_N32": 0.08843094455733369,
+        "prior_N128": 0.03941072228062045,
+        "prior_N32": 0.03941072228062045,
+        "prior_minus_last_N128": -0.050399200118338615,
+        "prior_minus_last_N32": -0.04902022227671324,
+        "q_N128": 0.08149077268872479,
+        "q_N32": 0.07424553836953496,
+        "q_minus_last_N128": -0.008319149710234284,
+        "q_minus_last_N32": -0.01418540618779873
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 95,
+          "completed": 1,
+          "entry_median_over_budget": {
+            "baseline": 0.13029006593247366,
+            "candidate": 0.1312673929068291
+          },
+          "points": 0.0,
+          "score": 0.0
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 95,
+          "completed": 1,
+          "entry_median_over_budget": {
+            "baseline": 0.1318262499434451,
+            "candidate": 0.09859255023130412
+          },
+          "points": 0.0,
+          "score": 0.0
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 94,
+          "completed": 2,
+          "entry_median_over_budget": {
+            "baseline": 0.060653336826765665,
+            "candidate": 0.06021537272192837
+          },
+          "points": 2.0,
+          "score": 1.0
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.07268887315392981,
+        "hybrid_KS8_N32": 0.07286652593141169,
+        "hybrid_KSW8_N128": 0.07341162550396936,
+        "hybrid_KSW8_N32": 0.07371881941141883,
+        "hybrid_L128_N128": 0.07352992999917668,
+        "hybrid_L128_N32": 0.07369712950534475,
+        "hybrid_L2_N128": 0.07244146349062948,
+        "hybrid_L2_N32": 0.07198191151536772,
+        "hybrid_L32_N128": 0.0753485136186835,
+        "hybrid_L32_N32": 0.0749923334185796,
+        "hybrid_L8_N128": 0.07076641763762824,
+        "hybrid_L8_N32": 0.07098677499987738,
+        "hybrid_LW8_N128": 0.0694146746158739,
+        "hybrid_LW8_N32": 0.0697687706429383,
+        "last_KS8_N128": 0.09658745585106769,
+        "last_KS8_N32": 0.0972490969845828,
+        "last_KSW8_N128": 0.09746255577091435,
+        "last_KSW8_N32": 0.09659249875006624,
+        "last_L128_N128": 0.09714383948693557,
+        "last_L128_N32": 0.09882570902881509,
+        "last_L2_N128": 0.10081392828338524,
+        "last_L2_N32": 0.09800869287094498,
+        "last_L32_N128": 0.09711239258571187,
+        "last_L32_N32": 0.10005372030942487,
+        "last_L8_N128": 0.10041269980274121,
+        "last_L8_N32": 0.10007314898721503,
+        "last_LW8_N128": 0.0951656696632636,
+        "last_LW8_N32": 0.09704966928838209
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            1.0029639348497859,
+            1.033753390155297
+          ],
+          "ratio": 1.0179366886584134
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.46484375,
+          "overridden": 0,
+          "tied_share": 0.4765625
+        },
+        "32": {
+          "one_visit_share": 0.46484375,
+          "overridden": 0,
+          "tied_share": 0.4765625
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9289106703624858,
+        "N32": 0.9552137170011425,
+        "buckets_median": 256.0
+      }
+    },
+    "go5_cn": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "L",
+          "width": 32
+        },
+        "last": {
+          "arm": "L",
+          "width": 32
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.03977219771139791,
+        "hybrid_N32": 0.07233775845243408,
+        "hybrid_minus_last_N128": -0.0004397379927250694,
+        "hybrid_minus_last_N32": -0.007153919282956637,
+        "last_N128": 0.04021193570412298,
+        "last_N32": 0.07949167773539073,
+        "prior_N128": 0.045747566680672605,
+        "prior_N32": 0.07766259423914115,
+        "prior_minus_last_N128": 0.00553563097654962,
+        "prior_minus_last_N32": -0.001829083496249559,
+        "q_N128": 0.03977219771139791,
+        "q_N32": 0.07233775845243408,
+        "q_minus_last_N128": -0.0004397379927250694,
+        "q_minus_last_N32": -0.007153919282956637
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.8056870171754293,
+            "candidate": 0.8774550613765344
+          },
+          "points": 40.0,
+          "score": 0.4166666666666667
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.7422854321358034,
+            "candidate": 0.10463011575289383
+          },
+          "points": 59.0,
+          "score": 0.6145833333333334
+        }
+      },
+      "over_1_5": {
+        "V2": 2,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.049539918579801646,
+        "hybrid_KS8_N32": 0.06517822722825185,
+        "hybrid_KSW8_N128": 0.04780020972767377,
+        "hybrid_KSW8_N32": 0.06883586909474453,
+        "hybrid_L128_N128": 0.05291657568229644,
+        "hybrid_L128_N32": 0.06763506452801431,
+        "hybrid_L2_N128": 0.05631540617335157,
+        "hybrid_L2_N32": 0.07420717982900964,
+        "hybrid_L32_N128": 0.05352196269954664,
+        "hybrid_L32_N32": 0.06473500973064296,
+        "hybrid_L8_N128": 0.05401496611487796,
+        "hybrid_L8_N32": 0.07442956648290176,
+        "hybrid_LW8_N128": 0.05258534827923678,
+        "hybrid_LW8_N32": 0.07507076151613815,
+        "last_KS8_N128": 0.049381559403821274,
+        "last_KS8_N32": 0.06571888968250353,
+        "last_KSW8_N128": 0.047920534670222094,
+        "last_KSW8_N32": 0.07049479151497245,
+        "last_L128_N128": 0.05298073209222707,
+        "last_L128_N32": 0.06796497624521808,
+        "last_L2_N128": 0.05641316245740635,
+        "last_L2_N32": 0.07309184756762184,
+        "last_L32_N128": 0.053605559088959226,
+        "last_L32_N32": 0.06459398534275015,
+        "last_L8_N128": 0.054004387136407817,
+        "last_L8_N32": 0.07457231180017915,
+        "last_LW8_N128": 0.052578053294916126,
+        "last_LW8_N32": 0.07558656670628877
+      },
+      "student_gate": {
+        "kappa_N128": null,
+        "level": "D0"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.1484375
+        },
+        "32": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.40234375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 1.054549431774729,
+        "N32": 1.4140876664094766,
+        "buckets_median": 234.5
+      }
+    },
+    "go9_cn": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.03479007614657798,
+        "hybrid_N32": 0.04345623094628853,
+        "hybrid_minus_last_N128": -0.0010455268075140643,
+        "hybrid_minus_last_N32": -0.0015650246257386475,
+        "last_N128": 0.03583560295409205,
+        "last_N32": 0.04502125557202717,
+        "prior_N128": 0.037010000290654044,
+        "prior_N32": 0.04806742207277038,
+        "prior_minus_last_N128": 0.0011743973365620035,
+        "prior_minus_last_N32": 0.003046166500743202,
+        "q_N128": 0.03479007614657798,
+        "q_N32": 0.036413778026501996,
+        "q_minus_last_N128": -0.0010455268075140643,
+        "q_minus_last_N32": -0.00860747754552518
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 6,
+          "completed": 90,
+          "entry_median_over_budget": {
+            "baseline": 0.5105192577463458,
+            "candidate": 0.5034590532122896
+          },
+          "points": 54.0,
+          "score": 0.6
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 4,
+          "completed": 92,
+          "entry_median_over_budget": {
+            "baseline": 0.518649740879918,
+            "candidate": 0.10229501166585503
+          },
+          "points": 56.0,
+          "score": 0.6086956521739131
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 3,
+          "completed": 93,
+          "entry_median_over_budget": {
+            "baseline": 0.09836314607394916,
+            "candidate": 0.0920930215654778
+          },
+          "points": 52.0,
+          "score": 0.5591397849462365
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.03418643986346085,
+        "hybrid_KS8_N32": 0.037136062889249956,
+        "hybrid_KSW8_N128": 0.03408189366175688,
+        "hybrid_KSW8_N32": 0.036988545451075355,
+        "hybrid_L128_N128": 0.03474293576548829,
+        "hybrid_L128_N32": 0.04004613365575876,
+        "hybrid_L2_N128": 0.03347105799702731,
+        "hybrid_L2_N32": 0.03812136358943142,
+        "hybrid_L32_N128": 0.035248790023174846,
+        "hybrid_L32_N32": 0.03636484751405664,
+        "hybrid_L8_N128": 0.03445625189250599,
+        "hybrid_L8_N32": 0.037942014302734486,
+        "hybrid_LW8_N128": 0.03509560636241487,
+        "hybrid_LW8_N32": 0.03856104923859028,
+        "last_KS8_N128": 0.034393805403512674,
+        "last_KS8_N32": 0.04577323139662631,
+        "last_KSW8_N128": 0.03448235348971098,
+        "last_KSW8_N32": 0.04562041421569348,
+        "last_L128_N128": 0.03498210003225558,
+        "last_L128_N32": 0.04648505002086193,
+        "last_L2_N128": 0.033596054238375854,
+        "last_L2_N32": 0.04630217535317249,
+        "last_L32_N128": 0.03548909837167769,
+        "last_L32_N32": 0.04345447083664458,
+        "last_L8_N128": 0.03446007612662232,
+        "last_L8_N32": 0.04664415628740327,
+        "last_LW8_N128": 0.03546662557336069,
+        "last_LW8_N32": 0.046222275081899335
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9292152114080194,
+            0.9880400976727467
+          ],
+          "ratio": 0.9580340954685259
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.3203125
+        },
+        "32": {
+          "one_visit_share": 0.2109375,
+          "overridden": 1,
+          "tied_share": 0.578125
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 1.0429576214520797,
+        "N32": 1.1384695888435556,
+        "buckets_median": 255.0
+      }
+    },
+    "go9_jp": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 16,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 16,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "L",
+          "width": 16
+        },
+        "last": {
+          "arm": "L",
+          "width": 16
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.09810530621522937,
+        "hybrid_N32": 0.0981091332442218,
+        "hybrid_minus_last_N128": -0.00011327899929902308,
+        "hybrid_minus_last_N32": 0.021957087351252104,
+        "last_N128": 0.09821858521452839,
+        "last_N32": 0.0761520458929697,
+        "prior_N128": 0.09660901061375962,
+        "prior_N32": 0.09814680791678522,
+        "prior_minus_last_N128": -0.0016095746007687589,
+        "prior_minus_last_N32": 0.021994762023815527,
+        "q_N128": 0.09810530621522937,
+        "q_N32": 0.07313525023604708,
+        "q_minus_last_N128": -0.00011327899929902308,
+        "q_minus_last_N32": -0.0030167956569226067
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 10,
+          "completed": 86,
+          "entry_median_over_budget": {
+            "baseline": 0.5602338029902172,
+            "candidate": 0.5581496749318074
+          },
+          "points": 52.0,
+          "score": 0.6046511627906976
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 15,
+          "completed": 81,
+          "entry_median_over_budget": {
+            "baseline": 0.5732607313521607,
+            "candidate": 0.1091978916712812
+          },
+          "points": 43.0,
+          "score": 0.5308641975308642
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 13,
+          "completed": 82,
+          "entry_median_over_budget": {
+            "baseline": 0.08922168215098751,
+            "candidate": 0.08734346479624275
+          },
+          "points": 38.0,
+          "score": 0.4634146341463415
+        }
+      },
+      "over_1_5": {
+        "V2": 1,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.0619603163579896,
+        "hybrid_KS8_N32": 0.08244034747716524,
+        "hybrid_KSW8_N128": 0.06272586226556857,
+        "hybrid_KSW8_N32": 0.08301502616091587,
+        "hybrid_L128_N128": 0.06566256469504168,
+        "hybrid_L128_N32": 0.08402673072420046,
+        "hybrid_L2_N128": 0.0734604229841091,
+        "hybrid_L2_N32": 0.07790330321521277,
+        "hybrid_L32_N128": 0.06519887879333228,
+        "hybrid_L32_N32": 0.08083747963294259,
+        "hybrid_L8_N128": 0.06538913871869363,
+        "hybrid_L8_N32": 0.08181872007795478,
+        "hybrid_LW8_N128": 0.07485315690936695,
+        "hybrid_LW8_N32": 0.08319221968786503,
+        "last_KS8_N128": 0.06228080281554102,
+        "last_KS8_N32": 0.0840048944426917,
+        "last_KSW8_N128": 0.0626303927099755,
+        "last_KSW8_N32": 0.08386690508971717,
+        "last_L128_N128": 0.06555065034660423,
+        "last_L128_N32": 0.08448152066854187,
+        "last_L2_N128": 0.07484531178705249,
+        "last_L2_N32": 0.07943860048376808,
+        "last_L32_N128": 0.06568943875538162,
+        "last_L32_N32": 0.0828406145647825,
+        "last_L8_N128": 0.06547294257571003,
+        "last_L8_N32": 0.08493307382407801,
+        "last_LW8_N128": 0.07487541928291035,
+        "last_LW8_N32": 0.08351228070383089
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9772532559954267,
+            1.021076293528609
+          ],
+          "ratio": 0.9990752869120934
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.08984375
+        },
+        "32": {
+          "one_visit_share": 0.38671875,
+          "overridden": 0,
+          "tied_share": 0.4453125
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9762688526615434,
+        "N32": 1.175402163036893,
+        "buckets_median": 254.0
+      }
+    },
+    "go9_kr": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 4,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 4,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 16,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KS",
+          "width": 4
+        },
+        "last": {
+          "arm": "L",
+          "width": 2
+        }
+      },
+      "family": "go",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.10063417389578543,
+        "hybrid_N32": 0.10834520448664653,
+        "hybrid_minus_last_N128": 0.000465549489818956,
+        "hybrid_minus_last_N32": -0.0065011599246912535,
+        "last_N128": 0.10016862440596647,
+        "last_N32": 0.11484636441133778,
+        "prior_N128": 0.09828698579990422,
+        "prior_N32": 0.11104699524225375,
+        "prior_minus_last_N128": -0.001881638606062256,
+        "prior_minus_last_N32": -0.0037993691690840197,
+        "q_N128": 0.10063417389578543,
+        "q_N32": 0.08560554350130455,
+        "q_minus_last_N128": 0.000465549489818956,
+        "q_minus_last_N32": -0.02924082091003324
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 6,
+          "completed": 90,
+          "entry_median_over_budget": {
+            "baseline": 0.4780050295629993,
+            "candidate": 0.4648938058040054
+          },
+          "points": 57.5,
+          "score": 0.6388888888888888
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 7,
+          "completed": 89,
+          "entry_median_over_budget": {
+            "baseline": 0.4819154193505968,
+            "candidate": 0.09293556376141178
+          },
+          "points": 55.0,
+          "score": 0.6179775280898876
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 19,
+          "completed": 77,
+          "entry_median_over_budget": {
+            "baseline": 0.07795504501084177,
+            "candidate": 0.07464666153388239
+          },
+          "points": 31.5,
+          "score": 0.4090909090909091
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.09002545156619064,
+        "hybrid_KS8_N32": 0.09534015231898428,
+        "hybrid_KSW8_N128": 0.08885685668273398,
+        "hybrid_KSW8_N32": 0.09284080016634057,
+        "hybrid_L128_N128": 0.09199378225782111,
+        "hybrid_L128_N32": 0.10117857590269164,
+        "hybrid_L2_N128": 0.08564947464513888,
+        "hybrid_L2_N32": 0.09313751930830909,
+        "hybrid_L32_N128": 0.08893042871345702,
+        "hybrid_L32_N32": 0.09682437552797563,
+        "hybrid_L8_N128": 0.0879167610503702,
+        "hybrid_L8_N32": 0.09550911902105359,
+        "hybrid_LW8_N128": 0.08878239221871742,
+        "hybrid_LW8_N32": 0.09485769583604081,
+        "last_KS8_N128": 0.09080005601568593,
+        "last_KS8_N32": 0.09495243890202804,
+        "last_KSW8_N128": 0.08912062353909507,
+        "last_KSW8_N32": 0.09422711906360966,
+        "last_L128_N128": 0.09178825918271782,
+        "last_L128_N32": 0.1019856506647611,
+        "last_L2_N128": 0.08578324899761047,
+        "last_L2_N32": 0.09186445441144876,
+        "last_L32_N128": 0.08924485197383275,
+        "last_L32_N32": 0.09719453347349367,
+        "last_L8_N128": 0.08788093188378472,
+        "last_L8_N32": 0.09445695474436673,
+        "last_LW8_N128": 0.08896680035380339,
+        "last_LW8_N32": 0.0941615455921867
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9401070870127621,
+            0.9989839674043974
+          ],
+          "ratio": 0.9701387849447571
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 0,
+          "tied_share": 0.12890625
+        },
+        "32": {
+          "one_visit_share": 0.359375,
+          "overridden": 1,
+          "tied_share": 0.44140625
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 1.0047001164283842,
+        "N32": 1.110582728794421,
+        "buckets_median": 255.0
+      }
+    },
+    "gomoku15_caro": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 4,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 4,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 4,
+            "validated": true
+          },
+          "L": {
+            "selected": 16,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "LW",
+          "width": 2
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.057076883061765525,
+        "hybrid_N32": 0.057144577790652164,
+        "hybrid_minus_last_N128": -0.014215033996012049,
+        "hybrid_minus_last_N32": -0.013414681325100881,
+        "last_N128": 0.07129191705777758,
+        "last_N32": 0.07055925911575306,
+        "prior_N128": 0.05722377031813468,
+        "prior_N32": 0.05722377031813468,
+        "prior_minus_last_N128": -0.014068146739642896,
+        "prior_minus_last_N32": -0.013335488797618363,
+        "q_N128": 0.059366504431086306,
+        "q_N32": 0.055233883372884596,
+        "q_minus_last_N128": -0.011925412626691268,
+        "q_minus_last_N32": -0.01532537574286845
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.23517002711147858,
+            "candidate": 0.2352884609995584
+          },
+          "points": 51.0,
+          "score": 0.53125
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.23576131161622582,
+            "candidate": 0.1504986464909204
+          },
+          "points": 59.0,
+          "score": 0.6145833333333334
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.13590812244087672,
+            "candidate": 0.13264993685984122
+          },
+          "points": 54.0,
+          "score": 0.5625
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.04549978048072669,
+        "hybrid_KS8_N32": 0.045737482684746124,
+        "hybrid_KSW8_N128": 0.04533166353602647,
+        "hybrid_KSW8_N32": 0.04560501745770274,
+        "hybrid_L128_N128": 0.04623286871185774,
+        "hybrid_L128_N32": 0.04565905634681478,
+        "hybrid_L2_N128": 0.04689576717688334,
+        "hybrid_L2_N32": 0.046452599564363546,
+        "hybrid_L32_N128": 0.04565317017266768,
+        "hybrid_L32_N32": 0.04594834424627936,
+        "hybrid_L8_N128": 0.04625025642521486,
+        "hybrid_L8_N32": 0.04592532417994833,
+        "hybrid_LW8_N128": 0.04625153676038372,
+        "hybrid_LW8_N32": 0.04646282302754845,
+        "last_KS8_N128": 0.0527300156140559,
+        "last_KS8_N32": 0.05423920801218055,
+        "last_KSW8_N128": 0.05350893152487569,
+        "last_KSW8_N32": 0.05465944972741633,
+        "last_L128_N128": 0.051620095023136,
+        "last_L128_N32": 0.054222504654219926,
+        "last_L2_N128": 0.05283650844839611,
+        "last_L2_N32": 0.053298346965739395,
+        "last_L32_N128": 0.051098051026644796,
+        "last_L32_N32": 0.05096842946227922,
+        "last_L8_N128": 0.05434931084711289,
+        "last_L8_N32": 0.05223854175454604,
+        "last_LW8_N128": 0.05186796065526783,
+        "last_LW8_N32": 0.05230459870030638
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.938807046431141,
+            0.980709583972861
+          ],
+          "ratio": 0.9603814341704531
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.4765625,
+          "overridden": 5,
+          "tied_share": 0.484375
+        },
+        "32": {
+          "one_visit_share": 0.4921875,
+          "overridden": 5,
+          "tied_share": 0.49609375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9229697769418084,
+        "N32": 0.9399990572406661,
+        "buckets_median": 256.0
+      }
+    },
+    "gomoku15_free": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 16,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 16,
+            "validated": true
+          },
+          "L": {
+            "selected": 8,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "L",
+          "width": 8
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.18265763809013416,
+        "hybrid_N32": 0.18206187705881677,
+        "hybrid_minus_last_N128": -0.22491404208929672,
+        "hybrid_minus_last_N32": -0.301627091266243,
+        "last_N128": 0.4075716801794309,
+        "last_N32": 0.48368896832505975,
+        "prior_N128": 0.18265763809013416,
+        "prior_N32": 0.18206187705881677,
+        "prior_minus_last_N128": -0.22491404208929672,
+        "prior_minus_last_N32": -0.301627091266243,
+        "q_N128": 0.3622354074851994,
+        "q_N32": 0.3307059433016758,
+        "q_minus_last_N128": -0.04533627269423149,
+        "q_minus_last_N32": -0.1529830250233839
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.24483497840885943,
+            "candidate": 0.24784415894416384
+          },
+          "points": 63.0,
+          "score": 0.65625
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.24623216862249955,
+            "candidate": 0.1509400815783713
+          },
+          "points": 55.0,
+          "score": 0.5729166666666666
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.13470295930915657,
+            "candidate": 0.12850907412476187
+          },
+          "points": 40.0,
+          "score": 0.4166666666666667
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.17824575250172767,
+        "hybrid_KS8_N32": 0.17721768104270305,
+        "hybrid_KSW8_N128": 0.1785264069598026,
+        "hybrid_KSW8_N32": 0.17857930529730778,
+        "hybrid_L128_N128": 0.18242788356502096,
+        "hybrid_L128_N32": 0.18300411911457867,
+        "hybrid_L2_N128": 0.1728336582356127,
+        "hybrid_L2_N32": 0.1726715000141886,
+        "hybrid_L32_N128": 0.17731636591888444,
+        "hybrid_L32_N32": 0.1778998940588424,
+        "hybrid_L8_N128": 0.17622313730265424,
+        "hybrid_L8_N32": 0.1763523238579229,
+        "hybrid_LW8_N128": 0.1772986069583976,
+        "hybrid_LW8_N32": 0.1765980502569132,
+        "last_KS8_N128": 0.17807843975653714,
+        "last_KS8_N32": 0.17928274722660362,
+        "last_KSW8_N128": 0.17835131055139186,
+        "last_KSW8_N32": 0.1804508961650794,
+        "last_L128_N128": 0.18164373638570352,
+        "last_L128_N32": 0.18497119990114608,
+        "last_L2_N128": 0.1733128429445309,
+        "last_L2_N32": 0.17405362301050933,
+        "last_L32_N128": 0.17838295976609939,
+        "last_L32_N32": 0.1825965419291946,
+        "last_L8_N128": 0.17666317109480625,
+        "last_L8_N32": 0.1772408933773341,
+        "last_LW8_N128": 0.1782038814130805,
+        "last_LW8_N32": 0.1782941530773935
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9604568298034869,
+            0.9984700534448266
+          ],
+          "ratio": 0.979642408974133
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.69921875,
+          "overridden": 1,
+          "tied_share": 0.69921875
+        },
+        "32": {
+          "one_visit_share": 0.90234375,
+          "overridden": 2,
+          "tied_share": 0.90234375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.8680062972712527,
+        "N32": 0.9643240406098706,
+        "buckets_median": 256.0
+      }
+    },
+    "gomoku15_omok": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": false
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": false
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": false
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "L",
+          "width": 32
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.09074231458764218,
+        "hybrid_N32": 0.09598598974908704,
+        "hybrid_minus_last_N128": -0.02081428109869462,
+        "hybrid_minus_last_N32": -0.033760528138045476,
+        "last_N128": 0.1115565956863368,
+        "last_N32": 0.12974651788713254,
+        "prior_N128": 0.09159792369083933,
+        "prior_N32": 0.09522663892579968,
+        "prior_minus_last_N128": -0.01995867199549748,
+        "prior_minus_last_N32": -0.03451987896133285,
+        "q_N128": 0.10261597552577696,
+        "q_N32": 0.103307467005088,
+        "q_minus_last_N128": -0.00894062016055984,
+        "q_minus_last_N32": -0.026439050882044537
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.2570410262786984,
+            "candidate": 0.2511786854709137
+          },
+          "points": 43.0,
+          "score": 0.4479166666666667
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.25620949943615434,
+            "candidate": 0.1604793208615537
+          },
+          "points": 36.0,
+          "score": 0.375
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.14122020974690344,
+            "candidate": 0.13885441634166168
+          },
+          "points": 47.0,
+          "score": 0.4895833333333333
+        }
+      },
+      "over_1_5": {
+        "V2": 1,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.0869467328741814,
+        "hybrid_KS8_N32": 0.08797486266468572,
+        "hybrid_KSW8_N128": 0.08701006073941202,
+        "hybrid_KSW8_N32": 0.08623807059520883,
+        "hybrid_L128_N128": 0.08733254030822586,
+        "hybrid_L128_N32": 0.08804862538290724,
+        "hybrid_L2_N128": 0.08265446753836268,
+        "hybrid_L2_N32": 0.0839255023023494,
+        "hybrid_L32_N128": 0.0852481586497082,
+        "hybrid_L32_N32": 0.0838927851540745,
+        "hybrid_L8_N128": 0.08298034875194404,
+        "hybrid_L8_N32": 0.08703908085602767,
+        "hybrid_LW8_N128": 0.0861239234649956,
+        "hybrid_LW8_N32": 0.08542923691418863,
+        "last_KS8_N128": 0.09769431379160343,
+        "last_KS8_N32": 0.13420305465641805,
+        "last_KSW8_N128": 0.095910583701085,
+        "last_KSW8_N32": 0.13213823518733933,
+        "last_L128_N128": 0.09717865982246547,
+        "last_L128_N32": 0.12483406870579174,
+        "last_L2_N128": 0.09755666002805867,
+        "last_L2_N32": 0.13674319827673376,
+        "last_L32_N128": 0.09466981073071605,
+        "last_L32_N32": 0.12933300616206578,
+        "last_L8_N128": 0.09942562520500474,
+        "last_L8_N32": 0.13648978362944994,
+        "last_LW8_N128": 0.0996053213181383,
+        "last_LW8_N32": 0.13072669310466975
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9586512972183285,
+            1.0079220130778042
+          ],
+          "ratio": 0.983324774822031
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.1171875,
+          "overridden": 3,
+          "tied_share": 0.3359375
+        },
+        "32": {
+          "one_visit_share": 0.21484375,
+          "overridden": 5,
+          "tied_share": 0.43359375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.8612034889041917,
+        "N32": 0.9285844506099696,
+        "buckets_median": 256.0
+      }
+    },
+    "gomoku15_renju": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "LW",
+          "width": 2
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.08477831922422717,
+        "hybrid_N32": 0.07426400726683464,
+        "hybrid_minus_last_N128": -0.016325853747519135,
+        "hybrid_minus_last_N32": -0.025176790596979984,
+        "last_N128": 0.1011041729717463,
+        "last_N32": 0.09944079786381463,
+        "prior_N128": 0.07092642508764563,
+        "prior_N32": 0.07138048296762226,
+        "prior_minus_last_N128": -0.030177747884100676,
+        "prior_minus_last_N32": -0.028060314896192366,
+        "q_N128": 0.08724155896635508,
+        "q_N32": 0.09449092475627524,
+        "q_minus_last_N128": -0.013862614005391231,
+        "q_minus_last_N32": -0.004949873107539391
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.26618480788795246,
+            "candidate": 0.2616969669955197
+          },
+          "points": 40.0,
+          "score": 0.4166666666666667
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.2591655133425139,
+            "candidate": 0.16693955116568662
+          },
+          "points": 49.0,
+          "score": 0.5104166666666666
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.14852753805341903,
+            "candidate": 0.145878057669242
+          },
+          "points": 42.0,
+          "score": 0.4375
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.07634892716265045,
+        "hybrid_KS8_N32": 0.07638781083721663,
+        "hybrid_KSW8_N128": 0.07607102535111909,
+        "hybrid_KSW8_N32": 0.07668570965014052,
+        "hybrid_L128_N128": 0.07783393389529437,
+        "hybrid_L128_N32": 0.07837209271945017,
+        "hybrid_L2_N128": 0.07878978223669654,
+        "hybrid_L2_N32": 0.07892932337441516,
+        "hybrid_L32_N128": 0.07881976779607609,
+        "hybrid_L32_N32": 0.07853692553851274,
+        "hybrid_L8_N128": 0.07759329491670904,
+        "hybrid_L8_N32": 0.07773226083792913,
+        "hybrid_LW8_N128": 0.07704298258034453,
+        "hybrid_LW8_N32": 0.07687167230798808,
+        "last_KS8_N128": 0.10138410828645565,
+        "last_KS8_N32": 0.13062956770519019,
+        "last_KSW8_N128": 0.09999842269261583,
+        "last_KSW8_N32": 0.12984873077050227,
+        "last_L128_N128": 0.09400249929114436,
+        "last_L128_N32": 0.12253733711428484,
+        "last_L2_N128": 0.11339056418453347,
+        "last_L2_N32": 0.13444083090554204,
+        "last_L32_N128": 0.09832003904066118,
+        "last_L32_N32": 0.12738331849505932,
+        "last_L8_N128": 0.10501118557924545,
+        "last_L8_N32": 0.12935687745594981,
+        "last_LW8_N128": 0.08614407149925285,
+        "last_LW8_N32": 0.11897224345463102
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9620441128051279,
+            1.0088215585316664
+          ],
+          "ratio": 0.9855291607437456
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0078125,
+          "overridden": 4,
+          "tied_share": 0.4921875
+        },
+        "32": {
+          "one_visit_share": 0.08984375,
+          "overridden": 5,
+          "tied_share": 0.46484375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.8735815484862822,
+        "N32": 0.9433340167630415,
+        "buckets_median": 256.0
+      }
+    },
+    "gomoku15_std": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 4,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 2
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.057040679733620266,
+        "hybrid_N32": 0.05710747729857213,
+        "hybrid_minus_last_N128": -0.010222989112158177,
+        "hybrid_minus_last_N32": -0.016762857428554483,
+        "last_N128": 0.06726366884577845,
+        "last_N32": 0.07387033472712662,
+        "prior_N128": 0.058226041124657235,
+        "prior_N32": 0.05920139493509598,
+        "prior_minus_last_N128": -0.0090376277211212,
+        "prior_minus_last_N32": -0.01466893979203064,
+        "q_N128": 0.05767436565531513,
+        "q_N32": 0.05348866196727946,
+        "q_minus_last_N128": -0.009589303190463316,
+        "q_minus_last_N32": -0.02038167275984716
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.25591143147139794,
+            "candidate": 0.25138842721745946
+          },
+          "points": 51.0,
+          "score": 0.53125
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.25566331945620446,
+            "candidate": 0.1613451957227584
+          },
+          "points": 52.0,
+          "score": 0.5416666666666666
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.14658308641187484,
+            "candidate": 0.1462986227322673
+          },
+          "points": 44.0,
+          "score": 0.4583333333333333
+        }
+      },
+      "over_1_5": {
+        "V2": 1,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.05281504003591971,
+        "hybrid_KS8_N32": 0.053998888658036016,
+        "hybrid_KSW8_N128": 0.05272288512338905,
+        "hybrid_KSW8_N32": 0.05379586759770553,
+        "hybrid_L128_N128": 0.05247161958821852,
+        "hybrid_L128_N32": 0.05310759897410008,
+        "hybrid_L2_N128": 0.04928507370240851,
+        "hybrid_L2_N32": 0.04930987090877901,
+        "hybrid_L32_N128": 0.05304434458504494,
+        "hybrid_L32_N32": 0.05391232303072993,
+        "hybrid_L8_N128": 0.05083773920772345,
+        "hybrid_L8_N32": 0.05279705251859667,
+        "hybrid_LW8_N128": 0.05237699698582831,
+        "hybrid_LW8_N32": 0.05250770557350105,
+        "last_KS8_N128": 0.05531610180814886,
+        "last_KS8_N32": 0.06540980681664149,
+        "last_KSW8_N128": 0.05577577270571282,
+        "last_KSW8_N32": 0.06731778935690486,
+        "last_L128_N128": 0.054286790973260536,
+        "last_L128_N32": 0.06648630014902003,
+        "last_L2_N128": 0.05326691728654483,
+        "last_L2_N32": 0.06423338066997776,
+        "last_L32_N128": 0.05627447693605294,
+        "last_L32_N32": 0.06622094280982023,
+        "last_L8_N128": 0.05444156266000091,
+        "last_L8_N32": 0.0633817597108403,
+        "last_LW8_N128": 0.05464841404818515,
+        "last_LW8_N32": 0.07100555501918103
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9328421897846847,
+            0.9796964810755211
+          ],
+          "ratio": 0.9570143823744182
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.05078125,
+          "overridden": 2,
+          "tied_share": 0.484375
+        },
+        "32": {
+          "one_visit_share": 0.22265625,
+          "overridden": 5,
+          "tied_share": 0.53125
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.8999836890907749,
+        "N32": 0.9711175034530423,
+        "buckets_median": 256.0
+      }
+    },
+    "gomoku7": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 8,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": false
+          },
+          "L": {
+            "selected": 2,
+            "validated": false
+          },
+          "LW": {
+            "selected": 2,
+            "validated": false
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 8,
+            "validated": false
+          },
+          "KSW": {
+            "selected": 8,
+            "validated": false
+          },
+          "L": {
+            "selected": 16,
+            "validated": false
+          },
+          "LW": {
+            "selected": 4,
+            "validated": false
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KS",
+          "width": 8
+        },
+        "last": {
+          "arm": "L",
+          "width": 32
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.07185930285908262,
+        "hybrid_N32": 0.09831447520151687,
+        "hybrid_minus_last_N128": 0.00030953572452574837,
+        "hybrid_minus_last_N32": -0.002425738302389703,
+        "last_N128": 0.07154976713455688,
+        "last_N32": 0.10074021350390659,
+        "prior_N128": 0.0786789742037231,
+        "prior_N32": 0.10201087209440585,
+        "prior_minus_last_N128": 0.007129207069166232,
+        "prior_minus_last_N32": 0.0012706585904992658,
+        "q_N128": 0.07185930285908262,
+        "q_N32": 0.09552045192232309,
+        "q_minus_last_N128": 0.00030953572452574837,
+        "q_minus_last_N32": -0.0052197615815835
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.5647083053829363,
+            "candidate": 0.5659514949292259
+          },
+          "points": 55.0,
+          "score": 0.5729166666666666
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.5657074889969868,
+            "candidate": 0.12922595528322472
+          },
+          "points": 50.0,
+          "score": 0.5208333333333334
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.09761188499131918,
+            "candidate": 0.09727648022683452
+          },
+          "points": 42.0,
+          "score": 0.4375
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.07971221223473235,
+        "hybrid_KS8_N32": 0.07498403959306504,
+        "hybrid_KSW8_N128": 0.07136039146317226,
+        "hybrid_KSW8_N32": 0.07546588722729734,
+        "hybrid_L128_N128": 0.0755233902582728,
+        "hybrid_L128_N32": 0.08151152834824554,
+        "hybrid_L2_N128": 0.08150256067473907,
+        "hybrid_L2_N32": 0.08557868721103802,
+        "hybrid_L32_N128": 0.07928594418920408,
+        "hybrid_L32_N32": 0.07677370386260675,
+        "hybrid_L8_N128": 0.08123850650515313,
+        "hybrid_L8_N32": 0.08774611829408237,
+        "hybrid_LW8_N128": 0.07451665757845001,
+        "hybrid_LW8_N32": 0.08314789706616245,
+        "last_KS8_N128": 0.07966886978384459,
+        "last_KS8_N32": 0.08527142181316409,
+        "last_KSW8_N128": 0.0718611173995583,
+        "last_KSW8_N32": 0.08390849435168134,
+        "last_L128_N128": 0.07546584343132379,
+        "last_L128_N32": 0.08348733713252406,
+        "last_L2_N128": 0.08163772766396814,
+        "last_L2_N32": 0.09449508042389136,
+        "last_L32_N128": 0.07893618998292155,
+        "last_L32_N32": 0.08063064190360286,
+        "last_L8_N128": 0.08166482117531676,
+        "last_L8_N32": 0.09555519635236505,
+        "last_LW8_N128": 0.07438108284206191,
+        "last_LW8_N32": 0.0893561107758486
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9305110182754136,
+            0.9931988264619297
+          ],
+          "ratio": 0.9607181906091083
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 3,
+          "tied_share": 0.15234375
+        },
+        "32": {
+          "one_visit_share": 0.296875,
+          "overridden": 13,
+          "tied_share": 0.359375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 1.0092512424708802,
+        "N32": 1.0620480695894203,
+        "buckets_median": 255.0
+      }
+    },
+    "gomoku9": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 4,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 4,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "L",
+          "width": 4
+        },
+        "last": {
+          "arm": "L",
+          "width": 4
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.04153306048237777,
+        "hybrid_N32": 0.050776861240854586,
+        "hybrid_minus_last_N128": 0.0014363303162470897,
+        "hybrid_minus_last_N32": -0.004472463632753464,
+        "last_N128": 0.04009673016613069,
+        "last_N32": 0.05524932487360805,
+        "prior_N128": 0.048684101360342756,
+        "prior_N32": 0.059215287625914326,
+        "prior_minus_last_N128": 0.00858737119421207,
+        "prior_minus_last_N32": 0.0039659627523062745,
+        "q_N128": 0.04153306048237777,
+        "q_N32": 0.049525842093738164,
+        "q_minus_last_N128": 0.0014363303162470897,
+        "q_minus_last_N32": -0.005723482779869891
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.5188438279697213,
+            "candidate": 0.509194260018889
+          },
+          "points": 48.0,
+          "score": 0.5
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.5181763719146897,
+            "candidate": 0.15998223876178796
+          },
+          "points": 46.0,
+          "score": 0.4791666666666667
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.13504144288916142,
+            "candidate": 0.1308894010515781
+          },
+          "points": 43.0,
+          "score": 0.4479166666666667
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.04240661533270787,
+        "hybrid_KS8_N32": 0.04337338543023239,
+        "hybrid_KSW8_N128": 0.042689260580601206,
+        "hybrid_KSW8_N32": 0.04386573835092716,
+        "hybrid_L128_N128": 0.042581358575045525,
+        "hybrid_L128_N32": 0.044966031882779194,
+        "hybrid_L2_N128": 0.043937194653601734,
+        "hybrid_L2_N32": 0.04579863384055501,
+        "hybrid_L32_N128": 0.04294655928501249,
+        "hybrid_L32_N32": 0.04553829956043876,
+        "hybrid_L8_N128": 0.04383795740146775,
+        "hybrid_L8_N32": 0.04415988586362666,
+        "hybrid_LW8_N128": 0.04489969713876776,
+        "hybrid_LW8_N32": 0.045950839383428484,
+        "last_KS8_N128": 0.04240746195348733,
+        "last_KS8_N32": 0.05060829028875738,
+        "last_KSW8_N128": 0.04300223619029154,
+        "last_KSW8_N32": 0.05009137886614747,
+        "last_L128_N128": 0.04301983138186313,
+        "last_L128_N32": 0.04955080517858083,
+        "last_L2_N128": 0.04483566684320218,
+        "last_L2_N32": 0.05073110290912824,
+        "last_L32_N128": 0.04297023945302855,
+        "last_L32_N32": 0.04949921534757179,
+        "last_L8_N128": 0.0438952406117901,
+        "last_L8_N32": 0.050861752049001265,
+        "last_LW8_N128": 0.045143765007974936,
+        "last_LW8_N32": 0.05075763812116501
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.8922635006038889,
+            0.9572607202160691
+          ],
+          "ratio": 0.924099782312839
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 1,
+          "tied_share": 0.48046875
+        },
+        "32": {
+          "one_visit_share": 0.29296875,
+          "overridden": 3,
+          "tied_share": 0.66015625
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.9407379732907316,
+        "N32": 1.0355951454373873,
+        "buckets_median": 256.0
+      }
+    },
+    "gravity_connect4": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 32,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "L",
+          "width": 32
+        },
+        "last": {
+          "arm": "L",
+          "width": 32
+        }
+      },
+      "family": "connect4",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.04075728937835126,
+        "hybrid_N32": 0.09792479790396774,
+        "hybrid_minus_last_N128": -0.0005813386668438795,
+        "hybrid_minus_last_N32": -0.006643283573281649,
+        "last_N128": 0.04133862804519514,
+        "last_N32": 0.1045680814772494,
+        "prior_N128": 0.043878540860278474,
+        "prior_N32": 0.09757064140926126,
+        "prior_minus_last_N128": 0.0025399128150833342,
+        "prior_minus_last_N32": -0.006997440067988132,
+        "q_N128": 0.04075728937835126,
+        "q_N32": 0.09792479790396774,
+        "q_minus_last_N128": -0.0005813386668438795,
+        "q_minus_last_N32": -0.006643283573281649
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.7907505931877412,
+            "candidate": 0.9129299800758071
+          },
+          "points": 37.0,
+          "score": 0.3854166666666667
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.7036150236770868,
+            "candidate": 0.06878384627685552
+          },
+          "points": 68.5,
+          "score": 0.7135416666666666
+        }
+      },
+      "over_1_5": {
+        "V2": 0,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.0522710554183094,
+        "hybrid_KS8_N32": 0.0801532972836397,
+        "hybrid_KSW8_N128": 0.04514650732545664,
+        "hybrid_KSW8_N32": 0.08192255982111102,
+        "hybrid_L128_N128": 0.0483386805565037,
+        "hybrid_L128_N32": 0.0746428107404321,
+        "hybrid_L2_N128": 0.04299733019474041,
+        "hybrid_L2_N32": 0.08132453336915878,
+        "hybrid_L32_N128": 0.0515745684844765,
+        "hybrid_L32_N32": 0.0784149156373881,
+        "hybrid_L8_N128": 0.053513157376526586,
+        "hybrid_L8_N32": 0.07456457675373097,
+        "hybrid_LW8_N128": 0.053894111881399094,
+        "hybrid_LW8_N32": 0.08097830741881738,
+        "last_KS8_N128": 0.05220234229987423,
+        "last_KS8_N32": 0.08130109924213404,
+        "last_KSW8_N128": 0.045058078673657374,
+        "last_KSW8_N32": 0.08245732194756349,
+        "last_L128_N128": 0.04832237352794533,
+        "last_L128_N32": 0.07739994572441643,
+        "last_L2_N128": 0.042993782712281936,
+        "last_L2_N32": 0.08177581497476388,
+        "last_L32_N128": 0.0515745684844765,
+        "last_L32_N32": 0.07824464153182617,
+        "last_L8_N128": 0.053543524704174526,
+        "last_L8_N32": 0.07422431593116666,
+        "last_LW8_N128": 0.053932635572949306,
+        "last_LW8_N32": 0.0812974752093175
+      },
+      "student_gate": {
+        "kappa_N128": null,
+        "level": "D0"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 2,
+          "tied_share": 0.0859375
+        },
+        "32": {
+          "one_visit_share": 0.0,
+          "overridden": 2,
+          "tied_share": 0.34375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 1.1480297933860255,
+        "N32": 1.8939455079211704,
+        "buckets_median": 165.0
+      }
+    },
+    "hex5": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 16,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 4,
+            "validated": false
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 16,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KS",
+          "width": 16
+        },
+        "last": {
+          "arm": "KS",
+          "width": 16
+        }
+      },
+      "family": "hex",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.12011858293783217,
+        "hybrid_N32": 0.1387797645508567,
+        "hybrid_minus_last_N128": 0.0002425725380312822,
+        "hybrid_minus_last_N32": -0.011746887618305666,
+        "last_N128": 0.11987601039980089,
+        "last_N32": 0.1505266521691624,
+        "prior_N128": 0.12754353457221013,
+        "prior_N32": 0.15551593793748839,
+        "prior_minus_last_N128": 0.007667524172409217,
+        "prior_minus_last_N32": 0.004989285768326017,
+        "q_N128": 0.12011858293783217,
+        "q_N32": 0.1387797645508567,
+        "q_minus_last_N128": 0.0002425725380312822,
+        "q_minus_last_N32": -0.011746887618305666
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.8412365398579882,
+            "candidate": 0.932022877013873
+          },
+          "points": 51.0,
+          "score": 0.53125
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.8239938714137442,
+            "candidate": 0.09731982070463535
+          },
+          "points": 57.0,
+          "score": 0.59375
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.07736009499562153,
+            "candidate": 0.07765917406021375
+          },
+          "points": 43.0,
+          "score": 0.4479166666666667
+        }
+      },
+      "over_1_5": {
+        "V2": 1,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.10566005013202613,
+        "hybrid_KS8_N32": 0.14283163326059672,
+        "hybrid_KSW8_N128": 0.11499516642926533,
+        "hybrid_KSW8_N32": 0.13945443358450085,
+        "hybrid_L128_N128": 0.10503594592433191,
+        "hybrid_L128_N32": 0.14103904274025705,
+        "hybrid_L2_N128": 0.11460004900199182,
+        "hybrid_L2_N32": 0.14067903811245078,
+        "hybrid_L32_N128": 0.11301935001376007,
+        "hybrid_L32_N32": 0.1412460361703087,
+        "hybrid_L8_N128": 0.11276880544388845,
+        "hybrid_L8_N32": 0.1426582539932678,
+        "hybrid_LW8_N128": 0.10854220526682423,
+        "hybrid_LW8_N32": 0.1351387151071463,
+        "last_KS8_N128": 0.10570411387662981,
+        "last_KS8_N32": 0.14329771945300515,
+        "last_KSW8_N128": 0.11501972322774003,
+        "last_KSW8_N32": 0.13966461943603933,
+        "last_L128_N128": 0.10498438963398314,
+        "last_L128_N32": 0.14170286439407306,
+        "last_L2_N128": 0.11463294495770864,
+        "last_L2_N32": 0.1407647531033238,
+        "last_L32_N128": 0.11426766033381759,
+        "last_L32_N32": 0.14166158752631644,
+        "last_L8_N128": 0.11277403687713332,
+        "last_L8_N32": 0.14198094081790644,
+        "last_LW8_N128": 0.10742170940533624,
+        "last_LW8_N32": 0.1366495790209341
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9432030031521601,
+            0.992704971573017
+          ],
+          "ratio": 0.9670338232913316
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 1,
+          "tied_share": 0.26171875
+        },
+        "32": {
+          "one_visit_share": 0.0,
+          "overridden": 1,
+          "tied_share": 0.78125
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 1.0706930439009839,
+        "N32": 1.341247460710578,
+        "buckets_median": 239.0
+      }
+    },
+    "rapfi15": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 2,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 2,
+            "validated": true
+          },
+          "L": {
+            "selected": 2,
+            "validated": true
+          },
+          "LW": {
+            "selected": 2,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 8,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 8,
+            "validated": true
+          },
+          "L": {
+            "selected": 8,
+            "validated": true
+          },
+          "LW": {
+            "selected": 16,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KSW",
+          "width": 2
+        },
+        "last": {
+          "arm": "KSW",
+          "width": 8
+        }
+      },
+      "family": "gomoku",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.03921487374239313,
+        "hybrid_N32": 0.040148693718496824,
+        "hybrid_minus_last_N128": -0.026603244229071794,
+        "hybrid_minus_last_N32": -0.01623757773563879,
+        "last_N128": 0.06581811797146492,
+        "last_N32": 0.05638627145413562,
+        "prior_N128": 0.03964607311428871,
+        "prior_N32": 0.04024840845776762,
+        "prior_minus_last_N128": -0.026172044857176224,
+        "prior_minus_last_N32": -0.016137862996367998,
+        "q_N128": 0.052954092469880185,
+        "q_N32": 0.04371747964943418,
+        "q_minus_last_N128": -0.012864025501584744,
+        "q_minus_last_N32": -0.012668791804701447
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.27624870512163563,
+            "candidate": 0.2707843268023316
+          },
+          "points": 52.0,
+          "score": 0.5416666666666666
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.2724561484058795,
+            "candidate": 0.1697239927597406
+          },
+          "points": 57.0,
+          "score": 0.59375
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.1508659389095574,
+            "candidate": 0.14483216600181442
+          },
+          "points": 34.0,
+          "score": 0.3541666666666667
+        }
+      },
+      "over_1_5": {
+        "V2": 1,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.033756433581952995,
+        "hybrid_KS8_N32": 0.033485440538363255,
+        "hybrid_KSW8_N128": 0.034644326279991665,
+        "hybrid_KSW8_N32": 0.034853297608520746,
+        "hybrid_L128_N128": 0.035148752276865335,
+        "hybrid_L128_N32": 0.03545652482994451,
+        "hybrid_L2_N128": 0.03763669063459183,
+        "hybrid_L2_N32": 0.03726618306230828,
+        "hybrid_L32_N128": 0.036276482905954775,
+        "hybrid_L32_N32": 0.035459151470097434,
+        "hybrid_L8_N128": 0.03644203205992009,
+        "hybrid_L8_N32": 0.03605469691085685,
+        "hybrid_LW8_N128": 0.03771528858434138,
+        "hybrid_LW8_N32": 0.038246706612032305,
+        "last_KS8_N128": 0.04678625981491793,
+        "last_KS8_N32": 0.04757519812274077,
+        "last_KSW8_N128": 0.04692801400620542,
+        "last_KSW8_N32": 0.04948753438991699,
+        "last_L128_N128": 0.047119703734509154,
+        "last_L128_N32": 0.04959532410493339,
+        "last_L2_N128": 0.05515129112193479,
+        "last_L2_N32": 0.054126841776682526,
+        "last_L32_N128": 0.04494913299058947,
+        "last_L32_N32": 0.04837307210535965,
+        "last_L8_N128": 0.04937445701408808,
+        "last_L8_N32": 0.05058136798320775,
+        "last_LW8_N128": 0.04843695902678524,
+        "last_LW8_N32": 0.050889418087637174
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9721428868477333,
+            0.9931949270775046
+          ],
+          "ratio": 0.9830367904895778
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.4609375,
+          "overridden": 7,
+          "tied_share": 0.47265625
+        },
+        "32": {
+          "one_visit_share": 0.4765625,
+          "overridden": 11,
+          "tied_share": 0.484375
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 0.8931697638625391,
+        "N32": 0.9849827059595997,
+        "buckets_median": 256.0
+      }
+    },
+    "tictactoe": {
+      "certification": {
+        "hybrid": {
+          "KS": {
+            "selected": 16,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        },
+        "last": {
+          "KS": {
+            "selected": 16,
+            "validated": true
+          },
+          "KSW": {
+            "selected": 32,
+            "validated": true
+          },
+          "L": {
+            "selected": 32,
+            "validated": true
+          },
+          "LW": {
+            "selected": 32,
+            "validated": true
+          }
+        }
+      },
+      "deploy": {
+        "hybrid": {
+          "arm": "KS",
+          "width": 16
+        },
+        "last": {
+          "arm": "KS",
+          "width": 16
+        }
+      },
+      "family": "tictactoe",
+      "frozen_rule_effects": {
+        "hybrid_N128": 0.036178199705667366,
+        "hybrid_N32": 0.08018494478034828,
+        "hybrid_minus_last_N128": 0.0,
+        "hybrid_minus_last_N32": -0.007169248773126535,
+        "last_N128": 0.036178199705667366,
+        "last_N32": 0.08735419355347482,
+        "prior_N128": 0.03663579614306035,
+        "prior_N32": 0.1001506238278605,
+        "prior_minus_last_N128": 0.0004575964373929778,
+        "prior_minus_last_N32": 0.012796430274385685,
+        "q_N128": 0.036178199705667366,
+        "q_N32": 0.08018494478034828,
+        "q_minus_last_N128": 0.0,
+        "q_minus_last_N32": -0.007169248773126535
+      },
+      "games": {
+        "V2hybrid_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 1.2839382674475677,
+            "candidate": 1.5559044078644737
+          },
+          "points": 45.0,
+          "score": 0.46875
+        },
+        "V3_vs_V2_frozen32": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 1.0454586472453873,
+            "candidate": 0.09508371354933565
+          },
+          "points": 60.0,
+          "score": 0.625
+        },
+        "student_V3_vs_L_w32_V3": {
+          "censored": 0,
+          "completed": 96,
+          "entry_median_over_budget": {
+            "baseline": 0.057364745447862533,
+            "candidate": 0.05428890253484671
+          },
+          "points": 47.0,
+          "score": 0.4895833333333333
+        }
+      },
+      "over_1_5": {
+        "V2": 2,
+        "V3": 0
+      },
+      "regret_test": {
+        "hybrid_KS8_N128": 0.04072948242154031,
+        "hybrid_KS8_N32": 0.05884948359228529,
+        "hybrid_KSW8_N128": 0.040954533415785505,
+        "hybrid_KSW8_N32": 0.06587147164576629,
+        "hybrid_L128_N128": 0.02935265086825196,
+        "hybrid_L128_N32": 0.028588912247532804,
+        "hybrid_L2_N128": 0.036591919072817954,
+        "hybrid_L2_N32": 0.08083875772606126,
+        "hybrid_L32_N128": 0.04177112463785799,
+        "hybrid_L32_N32": 0.0429068421300619,
+        "hybrid_L8_N128": 0.04275215579343661,
+        "hybrid_L8_N32": 0.06516756488188728,
+        "hybrid_LW8_N128": 0.0456226798369981,
+        "hybrid_LW8_N32": 0.06500703113904523,
+        "last_KS8_N128": 0.04072948242154031,
+        "last_KS8_N32": 0.06093924698454817,
+        "last_KSW8_N128": 0.040954533415785505,
+        "last_KSW8_N32": 0.06585554641573359,
+        "last_L128_N128": 0.02935265086825196,
+        "last_L128_N32": 0.028588912247532804,
+        "last_L2_N128": 0.03660777514427591,
+        "last_L2_N32": 0.08284430084629112,
+        "last_L32_N128": 0.041776552364435025,
+        "last_L32_N32": 0.0429068421300619,
+        "last_L8_N128": 0.042753860081170623,
+        "last_L8_N32": 0.06527307686299162,
+        "last_LW8_N128": 0.0456226798369981,
+        "last_LW8_N32": 0.06592409613258197
+      },
+      "student_gate": {
+        "kappa_N128": {
+          "ci95": [
+            0.9615286495150144,
+            1.0387498939984745
+          ],
+          "ratio": 0.9999431520998866
+        },
+        "level": "D1"
+      },
+      "ties": {
+        "128": {
+          "one_visit_share": 0.0,
+          "overridden": 8,
+          "tied_share": 0.0078125
+        },
+        "32": {
+          "one_visit_share": 0.0,
+          "overridden": 8,
+          "tied_share": 0.09765625
+        }
+      },
+      "timing_V2_over_lazy": {
+        "N128": 2.23473723158355,
+        "N32": 3.3246505130627737,
+        "buckets_median": 59.5
+      }
+    }
+  },
+  "producer_sha256": "f33bc1daa419de394c25ec199828daa1fa74989e724d225d8072ef863e52072d",
+  "schema": "origin162_lane_table/v1"
+}

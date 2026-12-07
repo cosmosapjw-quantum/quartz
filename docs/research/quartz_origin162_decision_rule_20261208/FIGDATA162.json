@@ -1129,7 +1129,58 @@
   }
  },
  "figure4": {
-  "games": {},
+  "games": {
+   "V2hybrid_vs_V2_frozen32": {
+    "ci95": [
+     0.4651843534046495,
+     0.5214251000001896
+    ],
+    "completed": 1741,
+    "families": {
+     "chess": 0.6769690927218346,
+     "connect4": 0.3854166666666667,
+     "go": 0.3759925778574773,
+     "gomoku": 0.5247395833333333,
+     "hex": 0.53125,
+     "tictactoe": 0.46875
+    },
+    "games": 2208,
+    "score": 0.49385298676321865
+   },
+   "V3_vs_V2_frozen32": {
+    "ci95": [
+     0.5543156691201188,
+     0.6105961816951353
+    ],
+    "completed": 1739,
+    "families": {
+     "chess": 0.6398130160271976,
+     "connect4": 0.7135416666666666,
+     "go": 0.3925736560597436,
+     "gomoku": 0.5260416666666667,
+     "hex": 0.59375,
+     "tictactoe": 0.625
+    },
+    "games": 2208,
+    "score": 0.5817866675700457
+   },
+   "student_V3_vs_L_w32_V3": {
+    "ci95": [
+     0.4491341787582561,
+     0.4981966202969961
+    ],
+    "completed": 1617,
+    "families": {
+     "chess": 0.41205882352941176,
+     "go": 0.5649858774481393,
+     "gomoku": 0.4505208333333333,
+     "hex": 0.4479166666666667,
+     "tictactoe": 0.4895833333333333
+    },
+    "games": 2016,
+    "score": 0.4730131068621769
+   }
+  },
   "gaps": {
    "hybrid_w128_N128": {
     "ci95": [
@@ -1436,6 +1487,30 @@
     "significance": "S2",
     "source": "JUDGMENTS162.jsonl",
     "stage": "C07"
+   },
+   {
+    "convergence": "narrowing",
+    "deploy": "D3",
+    "novelty": "N0",
+    "significance": "S2",
+    "source": "JUDGMENTS162.jsonl",
+    "stage": "C08"
+   },
+   {
+    "convergence": "exploring",
+    "deploy": "D3",
+    "novelty": "N1",
+    "significance": "S2",
+    "source": "JUDGMENTS162.jsonl",
+    "stage": "C09"
+   },
+   {
+    "convergence": "exploring",
+    "deploy": "D0",
+    "novelty": "N0",
+    "significance": "S2",
+    "source": "candidate draft at figure time",
+    "stage": "C10"
    }
   ]
  },

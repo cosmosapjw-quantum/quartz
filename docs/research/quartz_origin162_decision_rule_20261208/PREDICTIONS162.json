@@ -1,0 +1,198 @@
+{
+  "counts": {
+    "held": 9,
+    "refuted": 5,
+    "untested": 2
+  },
+  "frozen_sha256": "ae27762a5a8d98d65b9c8e7d6a0e43079eda8ff1d8fbf6e02c6643fdd410ea8a",
+  "predictions": {
+    "P1": {
+      "evidence": {
+        "point": -0.016158502863200513,
+        "upper95": -0.01278656907949991
+      },
+      "same_verdict_as_published_C06": true,
+      "statement": "V3h (hybrid) on frozen networks: macro V3h - V2 typed regret < 0 at N=32 with upper bound < 0.",
+      "verdict": "held"
+    },
+    "P10": {
+      "evidence": "no retraining (P9 refuted)",
+      "statement": "If retrained: width 32, seven-lane mean of (LC - L) typed regret under V3h at N=32 on test roots < 0.",
+      "verdict": "untested"
+    },
+    "P2a": {
+      "evidence": {
+        "point": -0.008547519539091412,
+        "upper95": -0.004651100261139604
+      },
+      "same_verdict_as_published_C06": true,
+      "statement": "NEXT162 (a) for V3p (prior): macro V3p - V2 < 0 at N=32 with upper bound < 0.",
+      "verdict": "held"
+    },
+    "P2b": {
+      "evidence": {
+        "worst_N128": [
+          "hex",
+          0.007667524172409217
+        ],
+        "worst_N32": [
+          "tictactoe",
+          0.012796430274385685
+        ]
+      },
+      "same_verdict_as_published_C06": true,
+      "statement": "NEXT162 (b) for V3p: no family's V3p - V2 point estimate above +0.002 at N=32 or N=128.",
+      "verdict": "refuted"
+    },
+    "P2c": {
+      "evidence": {
+        "share": 0.2200445148625256
+      },
+      "same_verdict_as_published_C06": true,
+      "statement": "NEXT162 (c) for V3p: the tie-heavy lanes (go13_*, go19_*, rapfi15, gomoku15_caro, hex5, go5_cn, go9_jp) carry at least half of the summed per-lane gain V2 - V3p at N=32.",
+      "verdict": "refuted"
+    },
+    "P2d": {
+      "evidence": "games were played with the hybrid rule (R10)",
+      "statement": "NEXT162 (d) for V3p is not played (games use V3h); recorded as untested unless V3p games are run.",
+      "verdict": "untested"
+    },
+    "P3a": {
+      "evidence": {
+        "worst_N128": [
+          "hex",
+          0.0002425725380312822
+        ],
+        "worst_N32": [
+          "connect4",
+          -0.006643283573281649
+        ]
+      },
+      "same_verdict_as_published_C06": true,
+      "statement": "V3h: no family's V3h - V2 point estimate above +0.002 at N=32 or N=128.",
+      "verdict": "held"
+    },
+    "P3b": {
+      "evidence": {
+        "share": 0.2364150756234797
+      },
+      "same_verdict_as_published_C06": true,
+      "statement": "V3h: the tie-heavy lanes carry at least half of the summed per-lane gain V2 - V3h at N=32.",
+      "verdict": "refuted"
+    },
+    "P3c": {
+      "evidence": {
+        "ci95": [
+          0.5543156691201188,
+          0.6105961816951353
+        ],
+        "score": 0.5817866675700457
+      },
+      "statement": "Games, equal CPU per move, every lane: V3 bundle vs V2 score >= 0.50 with lower bound >= 0.45.",
+      "verdict": "held"
+    },
+    "P4": {
+      "evidence": {
+        "N128": -0.0023941742493263176,
+        "N32": -0.007610983324109102
+      },
+      "same_verdict_as_published_C06": true,
+      "statement": "macro V3h - V3p < 0 at N=32 and at N=128 (point estimates).",
+      "verdict": "held"
+    },
+    "P5a": {
+      "evidence": {
+        "entry_ratio_c1": 0.2281482805404132,
+        "entry_ratio_c8": 0.07709346664178772
+      },
+      "statement": "1 ns entry probe (go5_cn): entry median with lazy buckets <= 0.5 x V2's, with 1 process and with 8 processes.",
+      "verdict": "held"
+    },
+    "P5b": {
+      "evidence": {
+        "N128": {
+          "ci95": [
+            1.1129256118192645,
+            1.1997944569365762
+          ],
+          "lower95": 1.118093321097764,
+          "ratio": 1.1557715885199926
+        },
+        "N32": {
+          "ci95": [
+            1.4105960899516488,
+            1.4866858567837378
+          ],
+          "lower95": 1.4157981140218459,
+          "ratio": 1.4477010284703682
+        }
+      },
+      "statement": "Timing panel (Origin161 C05 protocol): complete query CPU ratio V2 / V2+lazy, lower bound >= 1.15 at N=32 and >= 1.05 at N=128.",
+      "verdict": "held"
+    },
+    "P6": {
+      "evidence": {
+        "E4": {
+          "decisions": 1165824,
+          "lanes": 23,
+          "mismatches": 0
+        },
+        "panel": {
+          "I1": 1472,
+          "I2": 1472,
+          "I3": 1472,
+          "I4": 1472,
+          "I5": 1472,
+          "I6": 1472,
+          "hybrid_changed": 504,
+          "overridden": 15,
+          "prior_changed": 632,
+          "queries": 1472,
+          "replay_control": 368,
+          "replay_lazy": 368,
+          "replay_n": 368,
+          "rule_recomputed": 1472,
+          "tied": 636
+        }
+      },
+      "statement": "Zero identity mismatches on the C02 panels (I1-I6) and on the R05 E4 check against Origin161 C07 decisions.",
+      "verdict": "held"
+    },
+    "P7": {
+      "evidence": {
+        "gap_hybrid": 0.005274648056231107,
+        "gap_last": 0.005780455772419087,
+        "ratio": 0.9124969144126325
+      },
+      "statement": "Students: pooled widths 2-8, N=32, (L - L-w32) under V3h <= 0.75 x the same gap under V2.",
+      "verdict": "refuted"
+    },
+    "P8": {
+      "evidence": {
+        "KSW_hybrid": -0.0009732920775341074,
+        "KSW_last": -0.00026548779310750113,
+        "KS_hybrid": -0.0008309678105798724,
+        "KS_last": -2.813785517764855e-05
+      },
+      "statement": "Students: pooled widths 2-8, N=32, (KS - L) and (KSW - L) under V3h below their values under V2 (point estimates).",
+      "verdict": "held"
+    },
+    "P9": {
+      "evidence": {
+        "headroom": {
+          "go13_cn": -0.5,
+          "go13_kr": -0.5,
+          "go19_cn": -0.9090909090909091,
+          "go19_jp": -0.8928571428571429,
+          "go19_kr": -0.8571428571428572,
+          "gomoku15_caro": -0.43939393939393945,
+          "rapfi15": -0.4054054054054055
+        }
+      },
+      "statement": "Flat-prior rule of R06 triggers: ridge headroom >= 0.05 on concentrated-side calibration rows in >= 4 of the 7 lanes.",
+      "verdict": "refuted"
+    }
+  },
+  "producer_sha256": "cc3e5a134b44e021f9d8effe1b168755cc25f0be8e4a139564bf6e9d1f763f0c",
+  "schema": "origin162_predictions_audit/v1"
+}

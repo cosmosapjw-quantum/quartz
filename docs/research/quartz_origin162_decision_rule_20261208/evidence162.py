@@ -71,8 +71,10 @@ def main():
                         "whole-command RUSAGE_SELF+CHILDREN) + receipted probes; games_per_lane_cpu_s repeats the games "
                         "command's per-lane parts; the superseded R02 pilot runs and the C03 host CPU are listed apart; "
                         "no GPU training ran (C04: P9 refuted)")
-    engineering = dict(builds=[read(RUN / "native162/BUILD162.json"), read(RUN / "native162/BUILD162_C08.json")],
-                       note="release builds and native test runs; not science compute")
+    engineering = dict(builds=[read(RUN / "native162/BUILD162.json"), read(RUN / "native162/BUILD162_C08_attempt1.json"),
+                               read(RUN / "native162/BUILD162_C08.json")],
+                       note="release builds and native test runs; not science compute (C08 attempt 1 was not bit-identical; "
+                            "attempt 2 after the test-only line fix df1e0aec was)")
     publication = C.rows(C.BACKUP / "PUBLICATION162.jsonl")
     backup = dict(stages=[p["stage"] for p in publication],
                   backup_cpu_s=sum(p.get("backup_cpu_seconds", 0) for p in publication),

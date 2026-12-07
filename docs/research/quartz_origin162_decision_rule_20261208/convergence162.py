@@ -69,15 +69,25 @@ def main():
                            effect_bound=rg["V2"]["over_1_5"] / rg["V2"]["queries"], r=0.05, refuted=[], new_mechanism=None,
                            open_start=[], open_end=[], engineering_only=True)
     g = games.get("V3_vs_V2_frozen32")
+    low = C.read(E.RUN / "games162_lowload" / "LOWLOAD_COMPARE162.json")["composite_every_lane"]
     lines["deployment"] = dict(
-        previous=prev["deployment"], effect=dict(V3_level=v3, games_V3_vs_V2=None if g is None else dict(score=g["score"], ci95=g["ci95"])),
+        previous=prev["deployment"],
+        effect=dict(V3_level=v3, hybrid_alone_level=dep["subjects"]["hybrid"]["level"],
+                    games_V3_vs_V2=None if g is None else dict(score=g["score"], ci95=g["ci95"]),
+                    games_V3_vs_V2_low_load_composite=dict(score=low["V3_vs_V2_frozen32"]["score"], ci95=low["V3_vs_V2_frozen32"]["ci95"]),
+                    games_rule_alone=dict(score=games["V2hybrid_vs_V2_frozen32"]["score"], ci95=games["V2hybrid_vs_V2_frozen32"]["ci95"]),
+                    games_rule_alone_low_load_composite=dict(score=low["V2hybrid_vs_V2_frozen32"]["score"],
+                                                             ci95=low["V2hybrid_vs_V2_frozen32"]["ci95"])),
         effect_bound=None, r=0.025, refuted=refuted(("P3c",)) if g is not None else [],
-        new_mechanism=None if v3 == "D3" else "gate blocker: " + ", ".join(dep["subjects"]["V3"]["blockers"]),
+        new_mechanism="C09: the baseline's entry under concurrent load carries most of V3's game margin (0.582 under the "
+                      "protocol, 0.507 with the eight entry-dominated lanes at low load); the hybrid rule loses games "
+                      "outright where the prior has a fixed favourite (go13_cn, go13_kr: the pass)",
         open_start=["the decision-changing rule needs its own gate cycle (NEXT162 item 1)",
                     "the entry under contention in games (NEXT162 item 2)"],
-        open_end=(["large-board CPU regression of lazy buckets (engineering)"] if v3 == "D3" else
-                  ["large-board CPU regression of lazy buckets (engineering)", "V3 gate blocker"]),
-        engineering_only=v3 == "D3")
+        open_end=["large-board CPU regression of lazy buckets (engineering)",
+                  "game protocol at low load with a lane-level loss bound (gate revision)",
+                  "go13_cn and go13_kr collapse under the rule (network repair)"],
+        engineering_only=False)
     h32 = fz["hybrid_N32"]
     lines["decision_rule"] = dict(
         previous=prev["decision_rule"], effect=dict(hybrid_N32=h32["value"], ci95=h32["ci95"], hybrid_N128=fz["hybrid_N128"]["value"]),

@@ -1,0 +1,266 @@
+{
+  "exploring_lines": [
+    "entry",
+    "deployment",
+    "decision_rule",
+    "selection",
+    "flat_prior"
+  ],
+  "games": {
+    "V2hybrid_vs_V2_frozen32": {
+      "ci95": [
+        0.4651843534046495,
+        0.5214251000001896
+      ],
+      "score": 0.49385298676321865
+    },
+    "V3_vs_V2_frozen32": {
+      "ci95": [
+        0.5543156691201188,
+        0.6105961816951353
+      ],
+      "score": 0.5817866675700457
+    },
+    "student_V3_vs_L_w32_V3": {
+      "ci95": [
+        0.4491341787582561,
+        0.4981966202969961
+      ],
+      "score": 0.4730131068621769
+    }
+  },
+  "lines": {
+    "P2": {
+      "status": "unresolved; not promoted; outside the rule (separate gate)",
+      "verdict": "outside"
+    },
+    "budget": {
+      "effect": {
+        "V2_over_1_5": 11,
+        "V3_over_1_5": 0,
+        "queries": 8832
+      },
+      "effect_bound": 0.0012454710144927535,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "cost": {
+      "effect": "not worked on (NEXT162 item 5)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "decision_rule": {
+      "effect": {
+        "ci95": [
+          -0.019681149825597908,
+          -0.01278656907949991
+        ],
+        "hybrid_N128": -0.008916576663980475,
+        "hybrid_N32": -0.016158502863200513
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "position-independent priors on fan-out roots (go9_jp, go13_kr); gomoku15_free fans out on both sides",
+      "open_end": [
+        "one-visit fan-outs decide by a degenerate prior in several lanes (network repair)",
+        "q at n* <= 1 vs prior per family (go favours q, gomoku prior)",
+        "games with the rule alone vs with lazy buckets"
+      ],
+      "open_start": [
+        "fix the temperature-0 tie rule (NEXT162 item 1)",
+        "zero-visit answer (NEXT162 item 1)"
+      ],
+      "previous": "exploring",
+      "r": 0.005,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P2b",
+        "P2c",
+        "P3b"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "deployment": {
+      "effect": {
+        "V3_level": "D3",
+        "games_V3_vs_V2": {
+          "ci95": [
+            0.5543156691201188,
+            0.6105961816951353
+          ],
+          "score": 0.5817866675700457
+        },
+        "games_V3_vs_V2_low_load_composite": {
+          "ci95": [
+            0.4789366314027819,
+            0.5345584819839598
+          ],
+          "score": 0.5066012071188848
+        },
+        "games_rule_alone": {
+          "ci95": [
+            0.4651843534046495,
+            0.5214251000001896
+          ],
+          "score": 0.49385298676321865
+        },
+        "games_rule_alone_low_load_composite": {
+          "ci95": [
+            0.49904018284360063,
+            0.5506037065294161
+          ],
+          "score": 0.5244715480647283
+        },
+        "hybrid_alone_level": "D1"
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "C09: the baseline's entry under concurrent load carries most of V3's game margin (0.582 under the protocol, 0.507 with the eight entry-dominated lanes at low load); the hybrid rule loses games outright where the prior has a fixed favourite (go13_cn, go13_kr: the pass)",
+      "open_end": [
+        "large-board CPU regression of lazy buckets (engineering)",
+        "game protocol at low load with a lane-level loss bound (gate revision)",
+        "go13_cn and go13_kr collapse under the rule (network repair)"
+      ],
+      "open_start": [
+        "the decision-changing rule needs its own gate cycle (NEXT162 item 1)",
+        "the entry under contention in games (NEXT162 item 2)"
+      ],
+      "previous": "converged",
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [],
+      "verdict": "exploring"
+    },
+    "entry": {
+      "effect": {
+        "complete_cpu_N128": 1.1557715885199926,
+        "complete_cpu_N32": 1.4477010284703682
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "the fill moves into the search; a bucket materialized there costs less than one filled at the entry (unexplained); 13-19-line boards lose 5-16% at N = 128 (R03 cost model refuted at C02)",
+      "open_end": [
+        "per-bucket cost difference (profile both arms)",
+        "large-board regression: prefetch kept in lazy mode",
+        "reuse of the table across searches",
+        "per-lane switch or size rule"
+      ],
+      "open_start": [
+        "what the entry segment is (R01: model read or table fill)",
+        "how it grows under contention (NEXT162 item 2)"
+      ],
+      "previous": null,
+      "r": 0.05,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [],
+      "verdict": "exploring"
+    },
+    "flat_prior": {
+      "effect": "value-side asymmetry in seven lanes (C03); retraining not triggered (P9 refuted)",
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "value-side asymmetry makes both sides' visit targets uninformative (C03)",
+      "open_end": [
+        "value-bias repair of the seven lanes",
+        "gomoku15_free flat on both sides",
+        "position-independent priors in go9_jp and go13_kr"
+      ],
+      "open_start": [
+        "side-to-move encoding and training balance in seven lanes (NEXT162 item 4)"
+      ],
+      "previous": null,
+      "r": 0.005,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P9"
+      ],
+      "verdict": "exploring"
+    },
+    "selection": {
+      "effect": {
+        "lanes_below_32_hybrid": {
+          "KS": 19,
+          "KSW": 15,
+          "L": 17,
+          "LW": 15
+        },
+        "lanes_below_32_last": {
+          "KS": 16,
+          "KSW": 13,
+          "L": 16,
+          "LW": 14
+        }
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [
+        "delta = 0.010 is wide relative to the measured gaps",
+        "certification flips with the bootstrap replicate set in 1 of 23 lanes (C07)"
+      ],
+      "open_start": [
+        "delta = 0.010 is wide relative to the measured gaps (NEXT162 fact 5)"
+      ],
+      "previous": "converging",
+      "r": null,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [],
+      "verdict": "exploring"
+    },
+    "students": {
+      "effect": {
+        "change": -0.0005058077161879801,
+        "narrow_gap_N32_hybrid": 0.005274648056231107,
+        "narrow_gap_N32_last": 0.005780455772419087
+      },
+      "effect_bound": 0.00100580771618798,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [
+        "do P6, P7, the upward gain and the student score survive a sane rule (NEXT162 item 3)"
+      ],
+      "previous": "narrowing",
+      "r": 0.005,
+      "reason": "effect below 2r or engineering-only remainder; open set did not grow",
+      "refuted": [
+        "P7"
+      ],
+      "refuted_above_r": false,
+      "verdict": "converging"
+    }
+  },
+  "measurement_to_move": {
+    "decision_rule": "the same test-root panel after the network repair of the flat lanes, and q versus prior at n* <= 1 by family; the line moves when no lane is worse than the engine rule by more than r",
+    "deployment": "the large-board CPU regression closed or switched off per lane",
+    "entry": "a profile of both arms per family (perf with call graphs) and a lazy variant that keeps the slot prefetch; the line moves when the 13-19-line boards are no slower at N = 128",
+    "flat_prior": "the value-bias repair (side-balanced value targets) trained on the GPU for the seven lanes plus gomoku15_free, judged by the fan-out share and the test-root regret",
+    "selection": "the step-down with more replicates or an analytic bound at the margin; the line moves when the certified set does not depend on the replicate seed"
+  },
+  "predictions": {
+    "held": 9,
+    "surprise_rate": 0.35714285714285715,
+    "tested": 14,
+    "untested": 2
+  },
+  "producer_sha256": "01f7e7eb07104bcad1bfef2ebee5579b1f03109bc5c9b7e3e386fccd1948a43f",
+  "round_verdict": "more focused work needed",
+  "rule": "R09",
+  "schema": "origin162_convergence/v1"
+}
