@@ -225,6 +225,32 @@
     "theory_status": "not a theory claim",
     "verification": "C09_CHECK.json"
   },
+  "C10": {
+    "consumer": "Origin160 scheduling and the portable Origin159 package",
+    "definition": "Materialize the Origin159 evidence as typed events (one score per candidate, namespace, unit and resource contract; widths averaged, never summed), keep size as an exact diagnostic, mark identical-decision comparisons as alias null controls, carry the 1,111 inherited contexts plus 20 final158 candidates, and verify recovery by restoring the final bundle onto a clone of the parent branch and re-hashing every raw entry.",
+    "empirical_credit": 0,
+    "equation": "l = 0.25 mean(compatible parent l) + mean_{events in contract} clip(g, -0.25, 0.25); q = 0.2/N + 0.8 softmax(l); KL <= (1-rho) b^2/2 = 0.025",
+    "historical_components": [
+      "harness158 materializer",
+      "MUTATIONS158 1,111 contexts"
+    ],
+    "id": "N159-C10",
+    "implementation_status": "implementation-verified (9 unit tests, idempotent replay)",
+    "lineage": [
+      "N158-R09"
+    ],
+    "mission_link": "Schedules the next round from typed, non-double-counted evidence and keeps the published state recoverable.",
+    "name": "typed MathHarness159 with size and decision namespaces, alias null controls and a parent-branch restore check",
+    "novelty_scope": "new in the Quartz record: size/decision namespaces, width-family averaging, alias null controls and the parent-branch restore check; the scheduling rule is inherited",
+    "proof": "C10.md",
+    "reserves": [
+      "correction events for re-analysed panels",
+      "namespace-specific exploration share"
+    ],
+    "stage": "C10",
+    "theory_status": "R09 accounting derived; KL bound checked (5,000 random rosters)",
+    "verification": "C10_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",

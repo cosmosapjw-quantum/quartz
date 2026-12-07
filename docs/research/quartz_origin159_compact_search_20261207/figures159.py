@@ -58,7 +58,7 @@ def figure_width_family(F, out, helpers=None):
     ax = axes[0]
     for i, w in enumerate(WIDTHS):
         y = [F["levels"][f"({w}, 'F')"][str(n)][0] for n in BUDGETS]
-        ax.plot(BUDGETS, y, marker="o", ms=2.5, lw=1.1, color=RAMP[i], label=f"student h = {w}")
+        ax.plot(BUDGETS, y, marker="o", ms=2.5, lw=1.1, color=RAMP[i], label=f"h = {w}")
     y = [F["levels"]["frozen32"][str(n)][0] for n in BUDGETS]
     ax.plot(BUDGETS, y, marker="s", ms=2.5, lw=1.1, ls="--", color=INHERITED, label="inherited h = 32")
     ax.set_xscale("log")
@@ -66,8 +66,9 @@ def figure_width_family(F, out, helpers=None):
     ax.minorticks_off()
     ax.set_xlabel("Search iterations per move")
     ax.set_ylabel("Typed regret (value units)")
-    ax.set_title("Regret falls with search at every width")
-    ax.legend(loc="lower left", handlelength=1.6)
+    ax.set_title("Regret falls with search")
+    ax.set_ylim(top=0.165)
+    ax.legend(loc="upper right", handlelength=1.4, fontsize=7, labelspacing=0.3)
     ax.margins(0.04)
     ax = axes[1]
     for n, marker, off in (("32", "o", -0.14), ("128", "s", 0.14)):
@@ -75,15 +76,16 @@ def figure_width_family(F, out, helpers=None):
             ci(ax, k + off, F["m1"][f"w{w}"][n], RAMP[k], marker=marker)
     ax.axhline(0, color=GREY, lw=0.7)
     ax.axhline(0.010, color=MARGIN, lw=1, ls=":")
-    ax.text(3.45, 0.0103, "margin δ", color=MARGIN, fontsize=7, ha="right", va="bottom")
+    ax.text(3.3, 0.0096, "margin δ", color=MARGIN, fontsize=7, ha="right", va="top")
     ax.set_xticks(range(4), ["2", "4", "8", "16"])
     ax.set_xlabel("Student width h")
     ax.set_ylabel("Regret minus h = 32 student")
     ax.set_title("Inside the margin")
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color="0.3", ms=4, label="N = 32"),
                        Line2D([], [], marker="s", ls="", color="0.3", ms=4, label="N = 128")],
-              loc="lower left", handlelength=1)
+              loc="lower left", ncol=2, columnspacing=0.8, handlelength=1)
     ax.margins(0.06)
+    ax.set_ylim(-0.0135, 0.0125)
     ax = axes[2]
     if F.get("games"):
         for k, w in enumerate((2, 4, 8, 16)):
@@ -93,11 +95,12 @@ def figure_width_family(F, out, helpers=None):
         ax.axhline(0.5, color=GREY, lw=0.7)
         ax.axhline(0.45, color=MARGIN, lw=1, ls=":")
         ax.set_xticks([0, 1, 2, 3, 4.7, 5.7], ["2", "4", "8", "16", "8", "32"])
-        ax.text(5.2, ax.get_ylim()[0], "vs inherited", ha="center", va="bottom", fontsize=7, color=INHERITED)
+        ax.set_ylim(0.43, 0.665)
+        ax.text(5.2, 0.652, "vs inherited", ha="center", va="center", fontsize=7, color=INHERITED)
         ax.set_xlabel("Student width h")
         ax.set_ylabel("Score rate vs h = 32 student")
         ax.set_title("Game score holds at every width")
-        ax.margins(0.06)
+        ax.set_xlim(-0.5, 6.2)
     letters(axes, helpers)
     if helpers and "goodness_arrow" in helpers:
         helpers["goodness_arrow"](axes[1], "lower = better", loc="upper left")
@@ -131,10 +134,9 @@ def figure_cost(F, out, helpers=None):
         ax.set_xticks(range(4), ["2", "4", "8", "16"])
         ax.set_xlabel("Student width h")
         ax.set_ylabel("CPU per iteration / h = 32 student")
-        ax.set_title("No search CPU saved by width")
-        ax.legend(handles=[Line2D([], [], marker="o", ls="", color=RAMP[2], ms=4, label="measured"),
-                           Line2D([], [], marker="D", ls="", color="0.3", mfc="white", ms=4, label="R01 prediction")],
-                  loc="lower right", handlelength=1)
+        ax.set_title("Width saves no CPU")
+        ax.set_ylim(0.90, 1.065)
+        ax.text(1.5, 0.909, "\u25c7 R01 prediction", ha="center", va="center", fontsize=7, color="0.3")
     ax = axes[2]
     if "timing_width" in F:
         pts = F["timing_width"]["bind_bytes"]
@@ -146,7 +148,8 @@ def figure_cost(F, out, helpers=None):
         ax.set_xlabel("Model file size (bytes)")
         ax.set_ylabel("Bind CPU (µs)")
         ax.set_title("Bind cost grows with bytes")
-        ax.legend(loc="upper left", handlelength=1, markerscale=1.5)
+        ax.set_ylim(top=9e3)
+        ax.legend(loc="upper left", ncol=3, handlelength=1, markerscale=1.5, columnspacing=0.6, fontsize=7)
     letters(axes, helpers)
     fig.savefig(out / "fig2_cost.png")
     return fig
@@ -156,7 +159,7 @@ def figure_fd(F, out, helpers=None):
     fig, ax = plt.subplots(figsize=(3.5, 2.6))
     eps = ["0.01", "0.001", "0.0001", "1e-05"]
     x = [float(e) for e in eps]
-    for name, ls, label in (("FD_GATE159", "-", "ReLU"), ("FD_GATE159_softplus", "--", "softplus control")):
+    for name, ls, label in (("FD_GATE159", "-", "ReLU"), ("FD_GATE159_softplus", "--", "softplus")):
         for h, color in (("4", "#1f5fa8"), ("96", MARGIN)):
             worst = [max(max(F[name][lane][h][e]) for lane in F[name]) for e in eps]
             ax.plot(x, worst, ls=ls, marker="o", ms=3, lw=1.1, color=color, label=f"{label}, T = {h}")
@@ -165,8 +168,9 @@ def figure_fd(F, out, helpers=None):
     ax.set_xlabel("Central-difference step ε")
     ax.set_ylabel("Worst |JVP − FD| / |JVP|")
     ax.set_title("ReLU paths: exact slope, kinked loss")
-    ax.legend(loc="lower right", fontsize=7, handlelength=2)
     ax.margins(0.05)
+    ax.set_ylim(top=1e3)
+    ax.legend(loc="upper center", ncol=2, fontsize=7, handlelength=2, columnspacing=1.0)
     fig.savefig(out / "fig3_fd_gate.png")
     return fig
 
