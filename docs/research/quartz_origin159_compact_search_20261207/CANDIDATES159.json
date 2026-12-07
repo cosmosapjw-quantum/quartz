@@ -139,5 +139,24 @@
     "stage": "R07",
     "theory_status": "derived; exact tangent recursion and counterexample checked symbolically",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "analysis159.py per-root bound audit and direct-policy prescreen across widths",
+    "definition": "Bound the mean regret difference between two decision rules on the same roots by the regret range times their disagreement indicator, giving a search-free certificate from top-1 agreement and a per-root falsification test of the regret pipeline.",
+    "empirical_credit": 0,
+    "equation": "mean(r_s-r_b)<=mean(dq*1[a_s!=a_b])<=sqrt(mean(dq^2)*P(disagree)); dq=q*-q_min",
+    "historical_components": [],
+    "id": "N159-R08",
+    "implementation_status": "pending C07 analysis",
+    "lineage": [
+      "N158-R08"
+    ],
+    "mission_link": "Lets the size-reduction study spend terminal games only where the cheap certificate cannot decide.",
+    "name": "decision-disagreement regret transfer certificate",
+    "novelty_scope": "elementary inequality; its use as an always-on audit of the native regret pipeline and as a width prescreen is new in the Quartz record",
+    "proof": "R08.md",
+    "stage": "R08",
+    "theory_status": "derived; checked",
+    "verification": "R08_CHECK.json"
   }
 }

@@ -20,7 +20,7 @@
       "name": "evaluator-share ceiling and two-unit miniaturization contract",
       "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
       "proof": "R01.md",
-      "proposal_weight": 0.14289371418859043,
+      "proposal_weight": 0.12503621020070071,
       "stage": "R01",
       "theory_status": "derived; numerically checked",
       "verification": "R01_CHECK.json"
@@ -45,7 +45,7 @@
       "name": "value-identical zero-skipping evaluation kernel",
       "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
       "proof": "R02.md",
-      "proposal_weight": 0.14286427913206026,
+      "proposal_weight": 0.12501045344219622,
       "stage": "R02",
       "theory_status": "derived; implementation-verified on 1,104 native queries",
       "verification": "R02_CHECK.json"
@@ -70,7 +70,7 @@
       "name": "typed regret estimands, evaluation exchange rate and equal-CPU dominance",
       "novelty_scope": "regret proxies are inherited (Origin156-158); the exchange-rate envelope and the explicit monotonicity premise with its counterexample are new in the Quartz record",
       "proof": "R03.md",
-      "proposal_weight": 0.1428480690597962,
+      "proposal_weight": 0.12499626903197714,
       "stage": "R03",
       "theory_status": "derived; counterexample checked",
       "verification": "R03_CHECK.json"
@@ -95,7 +95,7 @@
       "name": "off-trajectory sibling augmentation for in-search covariate shift",
       "novelty_scope": "covariate-shift correction by aggregating learner-visited states is established (DAgger, Ross et al. 2011); the fixed-budget sibling-deviation construction for a search evaluator is new in the Quartz record",
       "proof": "R04.md",
-      "proposal_weight": 0.14282329595874313,
+      "proposal_weight": 0.12497459165620664,
       "stage": "R04",
       "theory_status": "derived bound; performance conjectural",
       "verification": "R04_CHECK.json"
@@ -121,7 +121,7 @@
       "name": "anytime work-credit refresh gate with damped variance fallback",
       "novelty_scope": "loopless/epoch refresh (L-SVRG) and token-bucket credit are established; the prefix-feasible two-condition gate that reproduces the exact Origin158 frontier online and composes with R05(158) damping is new in the Quartz record",
       "proof": "R05.md",
-      "proposal_weight": 0.14288306657000666,
+      "proposal_weight": 0.1250268931423071,
       "stage": "R05",
       "theory_status": "derived; exhaustively checked on 2,538 geometries and 24,832 request patterns",
       "verification": "R05_CHECK.json"
@@ -146,7 +146,7 @@
       "name": "exact active-action union compaction for fixed-feature masked CE",
       "novelty_scope": "zero gradients outside the support are elementary; the exactness contract (row-separable optimizer, no decay, order-preserving reductions) and its application to both baseline and candidate arms are new in the Quartz record",
       "proof": "R06.md",
-      "proposal_weight": 0.14286427913206026,
+      "proposal_weight": 0.12501045344219622,
       "stage": "R06",
       "theory_status": "derived; checked bitwise on 300 random instances; decay counterexample",
       "verification": "R06_CHECK.json"
@@ -171,10 +171,34 @@
       "name": "paid path-sensitivity teacher coefficient",
       "novelty_scope": "forward-mode hypergradients through SGD are established (Franceschi et al. 2017); the paid pilot selector with fallback for Quartz teacher mixtures and the explicit counterexample to the initial-gradient rule are new in the Quartz record",
       "proof": "R07.md",
-      "proposal_weight": 0.14282329595874313,
+      "proposal_weight": 0.12497459165620664,
       "stage": "R07",
       "theory_status": "derived; exact tangent recursion and counterexample checked symbolically",
       "verification": "R07_CHECK.json"
+    },
+    "N159-R08": {
+      "consumer": "analysis159.py per-root bound audit and direct-policy prescreen across widths",
+      "definition": "Bound the mean regret difference between two decision rules on the same roots by the regret range times their disagreement indicator, giving a search-free certificate from top-1 agreement and a per-root falsification test of the regret pipeline.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "mean(r_s-r_b)<=mean(dq*1[a_s!=a_b])<=sqrt(mean(dq^2)*P(disagree)); dq=q*-q_min",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N159-R08",
+      "implementation_status": "pending C07 analysis",
+      "initial_log_priority": 0.0007110411016570087,
+      "lineage": [
+        "N158-R08"
+      ],
+      "log_priority": 0.0007110411016570087,
+      "mission_link": "Lets the size-reduction study spend terminal games only where the cheap certificate cannot decide.",
+      "name": "decision-disagreement regret transfer certificate",
+      "novelty_scope": "elementary inequality; its use as an always-on audit of the native regret pipeline and as a width prescreen is new in the Quartz record",
+      "proof": "R08.md",
+      "proposal_weight": 0.12497053742820938,
+      "stage": "R08",
+      "theory_status": "derived; checked",
+      "verification": "R08_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited158 empirical evidence enters named compatible priors, not new credit",
