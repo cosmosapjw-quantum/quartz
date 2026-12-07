@@ -41,10 +41,12 @@ def costs(prefix):
 
 def c04():
     t = constants(C.D / "train160.py")
+    protocols = [C.read(p)["protocol"] for p in sorted((C.RUN / "learning160" / "selector").glob("*.json"))]
     checks = dict(widths=list(t["WIDTHS"]) == CONTRACT["widths"], rows=list(t["ROWS"]) == CONTRACT["rows"],
                   seeds=list(t["SEEDS"]) == CONTRACT["seeds"],
-                  selector=t["SELECTOR"]["alphas"] == CONTRACT["selector"]["alphas"]
-                  and t["SELECTOR"]["truncation"] == CONTRACT["selector"]["truncation"])
+                  selector=len(protocols) == 23 and all(p["alphas"] == CONTRACT["selector"]["alphas"]
+                                                        and p["truncation"] == CONTRACT["selector"]["truncation"]
+                                                        and p["widths"] == CONTRACT["selector"]["widths"] for p in protocols))
     models, bad = 0, []
     for lane in A.lanes():
         for rows in CONTRACT["rows"]:

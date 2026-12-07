@@ -77,6 +77,32 @@
     "theory_status": "implements N160-R05 data design and N160-R04 calibration references",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "C07 frontier (early-stopped students), MathHarness160 learning namespace",
+    "definition": "Train widths {2,4,8,16,32} x seeds on nested row prefixes {512,1024,2048,4096} with the Origin159 recipe; from one optimisation path keep the 200-epoch weights and the best-calibration-loss weights (every 10 epochs); run the truncated grid selector at 10% and 25% of the schedule for widths 8 and 32.",
+    "empirical_credit": 0,
+    "equation": "es = argmin_{epoch in 10,20,...,200} L_cal(theta_epoch); selector alpha_s = argmin_alpha L_cal after T_s steps",
+    "historical_components": [
+      "train159 batched ensemble trainer",
+      "same-round dependency: N160-R05 design, N160-R06 selector"
+    ],
+    "id": "N160-C04",
+    "implementation_status": "implemented; 2,760 student files and 23 selector receipts verified",
+    "lineage": [
+      "N159-C06"
+    ],
+    "mission_link": "Removes the comparator's overfitting before judging small networks and tests whether more data changes the width frontier.",
+    "name": "single-path fixed-and-early-stopped students on nested row prefixes, with a truncated teacher selector",
+    "novelty_scope": "inherited trainer (N159-C06) with early-stopping snapshots on the same path and nested row prefixes",
+    "proof": "C04.md",
+    "reserves": [
+      "weight-decay sweep",
+      "distillation from the 512-iteration search policy with label smoothing"
+    ],
+    "stage": "C04",
+    "theory_status": "tests N160-R05 predictions (iii), (iv) and N160-R06 prediction (vii)",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",
