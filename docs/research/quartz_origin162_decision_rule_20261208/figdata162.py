@@ -73,8 +73,15 @@ def main():
         if stage not in have and draft.exists():
             judgments.append(dict(read(draft)["judgment"], stage=stage, source="candidate draft at figure time"))
     judgments.sort(key=lambda j: ORDER.index(j["stage"]))
+    games = read(RUN / "games162" / "GAMES162.json") or {}
     fig4 = dict(gaps=gaps, judgments=[{k: j[k] for k in ("stage", "novelty", "significance", "deploy", "convergence", "source")}
-                                      for j in judgments])
+                                      for j in judgments],
+                games={k: dict(score=v["score"], ci95=v["ci95"], families=v["families"], completed=v["completed"],
+                               games=v["games"]) for k, v in games.items()})
+    unc = read(RUN / "learning162" / "FROZEN162_C06_uncorrected.json")
+    if unc:
+        fig1["test_as_published_C06"] = {f"{r}_N{n}": ci(unc["effects"][f"{r}_N{n}"]) for r in ("prior", "q", "hybrid")
+                                         for n in (32, 128)}
     out = dict(schema="origin162_figure_data/v1", figure1=fig1, figure2=fig2, figure3=fig3, figure4=fig4)
     (D / "FIGDATA162.json").write_text(json.dumps(out, sort_keys=True, indent=1) + "\n")
     print("FIGDATA162", len(json.dumps(out)))

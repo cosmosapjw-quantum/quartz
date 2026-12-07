@@ -236,6 +236,42 @@
     "theory_status": "P7 hypothesis (narrow students lose more to the engine rule) not supported",
     "verification": "C07_CHECK.json"
   },
+  "C08": {
+    "consumer": "C09 games (G6), NEXT163 per-lane timing bound",
+    "definition": "R08 criteria G1-G7 applied to lazy buckets, the hybrid and prior rules, the V3 bundle and the per-lane students, with G6 pending; the clean build from the published head reproduces the C02 executable bit for bit after a test-only line-layout fix found by the gate.",
+    "empirical_credit": 0,
+    "equation": "lazy D3; hybrid D3 and V3 D3 provisional on G6; prior D1 (G3); students D2 3, D1 18, D0 2; build f4b04a4a, 856/0/89",
+    "historical_components": [
+      "Origin161 gate161.py",
+      "R08 criteria",
+      "C02 identity panels"
+    ],
+    "id": "N162-C08",
+    "implementation_status": "check_C08.py pass; build attempt 2 bit-identical",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D3",
+      "novelty": "N0",
+      "rationale": "two decision-changing subjects pass every criterion but games; the frozen macro timing bound hides a per-lane regression",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-C08",
+      "N161-R08"
+    ],
+    "mission_link": "Decides which decision-changing and value-identical switches may become defaults, on the executable the published source builds.",
+    "name": "V3 gate before the games",
+    "novelty_scope": "gate application with a provenance repair",
+    "proof": "C08.md",
+    "reserves": [
+      "lazy buckets slower at N=128 in 16 of 23 lanes (macro carried by single-lane families)",
+      "build attempt 1 not bit-identical (cause found and fixed)",
+      "student kappa measured beside 8 workers"
+    ],
+    "stage": "C08",
+    "theory_status": "criteria frozen at R08; R08 section 3 reading recorded",
+    "verification": "C08_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
     "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",

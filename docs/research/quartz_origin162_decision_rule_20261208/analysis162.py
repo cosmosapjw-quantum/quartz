@@ -281,12 +281,13 @@ def students():
 
 
 # ----------------------------------------------------------------------------- C09 games
-def games():
+def games(folder="games162"):
     """Equal-CPU game score per matchup: completed games only, (1 + outcome)/2 per game, clusters = (seed, opening)
-    within lane, lanes within family, six families equal (Origin160/161 estimator); per-move entry cost by side."""
+    within lane, lanes within family, six families equal (Origin160/161 estimator); per-move entry cost by side.
+    folder games162_lowload: the C09 low-load replicate (written to GAMES162_LOWLOAD.json; families present only)."""
     import gzip
     by = {}
-    for f in sorted((E.RUN / "games162").glob("*.json.gz")):
+    for f in sorted((E.RUN / folder).glob("*.json.gz")):
         with gzip.open(f, "rt") as s:
             v = json.load(s)
         for r in v["records"]:
@@ -314,10 +315,11 @@ def games():
         result[key] = dict(score=m["value"], ci95=m["ci95"], families=m["families"], lanes=sorted(lanes_), **counts,
                            strength_margin_met=bool(m["ci95"][0] >= 0.45),
                            candidate_over_baseline_iterations_median_lane=float(np.median(ratio)), entry=entry)
-    E.write(E.RUN / "games162" / "GAMES162.json", result)
+    E.write(E.RUN / folder / ("GAMES162.json" if folder == "games162" else "GAMES162_" + folder.split("_")[-1].upper() + ".json"),
+            result)
     return result
 
 
 if __name__ == "__main__":
-    result = {"timing": timing, "regime": regime, "frozen": frozen, "students": students, "games": games}[sys.argv[1]]()
+    result = {"timing": timing, "regime": regime, "frozen": frozen, "students": students, "games": games}[sys.argv[1]](*sys.argv[2:])
     print(json.dumps({k: v for k, v in result.items() if k not in ("per_lane",)}, indent=1)[:6000])

@@ -9,7 +9,10 @@ import engine162 as E
 
 def main():
     frozen = C.read(C.D / "PREDICTIONS162_FROZEN.json")
-    c06 = C.read(C.D / "C06_CHECK.json")["checks"]
+    # C07 correction: the engine's move is the V2 baseline; the corrected C06 check is the authority for P1-P4
+    # (the published C06_CHECK.json, which read the report's visit-rule field, gives the same verdicts)
+    c06 = C.read(C.D / "C06_CORRECTION_CHECK.json")["checks"]
+    c06_published = C.read(C.D / "C06_CHECK.json")["checks"]["predictions"]
     c05 = C.read(C.D / "C05_CHECK.json")["checks"]
     c03 = C.read(C.D / "C03_CHECK.json")["checks"]
     c02 = C.read(C.D / "C02_CHECK.json")
@@ -18,7 +21,7 @@ def main():
     out = {}
     p = c06["predictions"]
     for key in ("P1", "P2a", "P2b", "P2c", "P3a", "P3b", "P4"):
-        out[key] = dict(verdict="held" if p[key] else "refuted")
+        out[key] = dict(verdict="held" if p[key] else "refuted", same_verdict_as_published_C06=p[key] == c06_published[key])
     out["P1"]["evidence"] = dict(point=c06["hybrid_N32"]["point"], upper95=c06["hybrid_N32"]["upper95"])
     out["P2a"]["evidence"] = dict(point=c06["prior_N32"]["point"], upper95=c06["prior_N32"]["upper95"])
     out["P2b"]["evidence"] = dict(worst_N32=c06["prior_N32"]["worst_family"], worst_N128=c06["prior_N128"]["worst_family"])

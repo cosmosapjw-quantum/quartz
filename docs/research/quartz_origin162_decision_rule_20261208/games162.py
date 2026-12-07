@@ -29,7 +29,9 @@ import engine162 as E
 L = E.L
 OPENINGS = 16
 SEEDS = (1595101, 1595103, 1595107)
-OUT = E.RUN / "games162"
+# GAMES162_OUT: output folder under RUN (default games162); the C09 low-load replicate of the entry-dominated lanes
+# writes to games162_lowload with fewer workers (same seeds, openings and budgets)
+OUT = E.RUN / os.environ.get("GAMES162_OUT", "games162")
 
 
 def play(natives, models, lane, opening, budget, tag, cap):
@@ -140,8 +142,9 @@ def main():
             return list(pool.map(lane_games, order))
 
     value, cost = E.invocation_cost(run)
-    E.write(E.RUN / "cost162" / f"games-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin162_command_cost/v1", command="games", argv=sys.argv[1:], workers=args.workers,
+    command = "games" if OUT.name == "games162" else "games_" + OUT.name.replace("games162_", "")
+    E.write(E.RUN / "cost162" / f"{command}-{time.strftime('%Y%m%dT%H%M%S')}.json",
+            dict(schema="origin162_command_cost/v1", command=command, argv=sys.argv[1:], workers=args.workers,
                  lanes=order, cost=cost, result=value))
     print("COMMAND162 games", json.dumps(cost), flush=True)
 
