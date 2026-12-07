@@ -131,6 +131,38 @@
     "theory_status": "R05 stake weighting and R06 ensemble teacher executed as frozen",
     "verification": "C04_CHECK.json"
   },
+  "C05": {
+    "consumer": "C08 timing criterion, C10 convergence rule (cost line), R07 width economics",
+    "definition": "Per lane, three native processes (Origin160 V, Origin161 V as control, Origin161 V2) answer the same 64 roots at N in {32, 128} three times in rotated order with the frozen network; kappa of widths 64/128 from the C04 students under V2.",
+    "empirical_credit": 0,
+    "equation": "ratio = exp(mean_families mean_lanes mean_roots log(min_rep CPU_V / min_rep CPU_V2))",
+    "historical_components": [
+      "Origin160 C05 timing protocol",
+      "game-cluster bootstrap"
+    ],
+    "id": "N161-C05",
+    "implementation_status": "timing161.py on 23 lanes; check_C05.py recomputation equal",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D2",
+      "novelty": "N1",
+      "rationale": "V/V2 = 1.076 [1.047, 1.106] at N = 128 with identical decisions; faults 0 under V2; kappa64 1.01, kappa128 1.05-1.09",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-C05"
+    ],
+    "mission_link": "Measures the deployable search-cost reduction of V2 at unchanged decisions.",
+    "name": "paired complete-CPU ratio of package V to the V2 bundle at identical decisions, and measured width cost",
+    "novelty_scope": "measurement with an executable control arm",
+    "proof": "C05.md",
+    "reserves": [
+      "isolate the 3% executable effect at N = 32 (layout or allocator start-up)"
+    ],
+    "stage": "C05",
+    "theory_status": "R03 residency prediction and R07 kappa assumption tested",
+    "verification": "C05_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",

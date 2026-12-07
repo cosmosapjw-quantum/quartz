@@ -83,7 +83,7 @@ def main():
             chosen = min(rejected) if rejected else 32
             mine[arm] = dict(rejected=sorted(rejected), selected=chosen, validated=bool(chosen == 32 or ok[chosen]))
         best = min((m["selected"] if m["validated"] else 32, PREFERENCE.index(arm), arm) for arm, m in mine.items())
-        deploy = dict(arm=best[2], width=best[0])
+        deploy = dict(arm=best[2] if best[0] < 32 else "L", width=best[0])
         theirs = produced["per_lane"][lane]
         for arm in ARMS:
             t = theirs["certification"][arm]

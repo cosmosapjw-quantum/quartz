@@ -217,7 +217,8 @@ def frontier():
             cert[arm] = dict(p=pv, rejected=sorted(rejected), selected=chosen,
                              validated=bool(chosen == 32 or valid[chosen]), test_upper_ok=valid)
         best = min((cert[arm]["selected"] if cert[arm]["validated"] else 32, PREFERENCE.index(arm), arm) for arm in ARMS)
-        lanes_out[lane] = dict(certification=cert, deploy=dict(arm=best[2], width=best[0]))
+        # no validated width below 32 in any arm: the lane keeps the comparator L-w32 (labelled as such)
+        lanes_out[lane] = dict(certification=cert, deploy=dict(arm=best[2] if best[0] < 32 else "L", width=best[0]))
     value = dict(schema="origin161_frontier_analysis/v1", delta=DELTA, alpha=ALPHA, preference=list(PREFERENCE),
                  contrasts_vs_L_same_width={f"{a}_w{h}_N{n}": macro(v) for (a, h, n), v in sorted(contrasts.items())},
                  pooled={f"{a}_{w}_N{n}": macro(v) for (a, w, n), v in sorted(pooled.items())},
