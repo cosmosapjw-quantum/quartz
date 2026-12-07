@@ -29,7 +29,7 @@
       "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
       "novelty_scope": "lineage-internal correction and decomposition",
       "proof": "R01.md",
-      "proposal_weight": 0.5,
+      "proposal_weight": 0.33333242124067286,
       "reserves": [
         "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
       ],
@@ -67,7 +67,7 @@
       "name": "visit-level final-move tie rule",
       "novelty_scope": "Quartz-internal combination of catalogued final-move criteria with a mechanism for the two tie regimes",
       "proof": "R02.md",
-      "proposal_weight": 0.5,
+      "proposal_weight": 0.33333242124067286,
       "reserves": [
         "test-root validation pending (C07); disclosed test-root pilot not used for selection",
         "prior rule kept as the NEXT162 arm"
@@ -75,6 +75,44 @@
       "stage": "R02",
       "theory_status": "Propositions R02.1 (one-visit fan-out) and R02.2 (approximate inverse prior-value order at equal visits); calibration macro -0.0173 [-0.0223,-0.0125] at N=32 and -0.0108 [-0.0118,-0.0098] at N=128 vs the engine rule",
       "verification": "R02_CHECK.json"
+    },
+    "N162-R03": {
+      "consumer": "C02 switch QUARTZ162_LAZY_TT=1 and bundle QUARTZ162_V3=1; C05 timing and concurrency probe; C09 games",
+      "definition": "Allocate a bucket's 1,024-slot array and 64 KiB arena chunk at the first insertion into that bucket instead of at table construction; untouched buckets answer every probe as a miss and contribute nothing to size, digest, statistics walks or drop.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "table work per search ~ B(m) = 256 (1 - (1 - 1/256)^m) buckets, m ~ N + 1 insertions",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 R01 Proposition R01.1 (entry segment)",
+        "Origin161 C09 concurrency probe"
+      ],
+      "id": "N162-R03",
+      "implementation_status": "design; native switch pending C02",
+      "initial_log_priority": 2.1371042095999567e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "the 4 MiB per-search fill matches the entry at three loads; lazy buckets remove 88% (N=32) to 60% (N=128) of the table work without changing any table answer",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N161-R01"
+      ],
+      "log_priority": 2.1371042095999567e-05,
+      "mission_link": "Removes the per-search 4 MiB fill that forms the entry segment of a move budget, value-identically.",
+      "name": "lazy transposition-table buckets",
+      "novelty_scope": "standard lazy allocation applied to the identified entry cost, with a value-identity proof",
+      "proof": "R03.md",
+      "proposal_weight": 0.33333515751865433,
+      "reserves": [
+        "memset callers not resolved by DWARF unwinding; attribution rests on the size match at three loads",
+        "prefetch hint skipped in lazy mode; timing cost measured in C05"
+      ],
+      "stage": "R03",
+      "theory_status": "Proposition R03.1 (value identity); memset CPU per query 0.96-1.14 x the entry median at three loads; B(33)=31.0, B(129)=101.5",
+      "verification": "R03_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited161 empirical evidence enters named compatible priors, not new credit",

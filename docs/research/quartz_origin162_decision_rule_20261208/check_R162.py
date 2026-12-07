@@ -128,7 +128,28 @@ def r02():
     return out, problems, not problems
 
 
-CHECKS = {"R01": r01, "R02": r02}
+def r03():
+    out, problems = {}, []
+    buckets = lambda m: 256.0 * (1.0 - (1.0 - 1.0 / 256.0) ** m)
+    out["touched_buckets"] = {m: buckets(m) for m in (2, 33, 129, 513, 2049)}
+    out["untouched_fraction"] = {m: 1.0 - buckets(m) / 256.0 for m in (2, 33, 129, 513, 2049)}
+    per = {}
+    for tag in ("c1", "c8", "c1_dwarf"):
+        d = C.read(P / "entryperf" / f"{tag}.json")
+        r0 = d["results"][0]
+        q = r0["life"]["cpu_ns"] / d["queries"]
+        sh = perf_shares(P / "entryperf" / f"{tag}.perf.txt")
+        get = lambda key: sum(v for k, v in sh.items() if key in k)
+        per[tag] = dict(per_query_cpu_ns=q, entry_median_ns=st.median(r["init_median_ns"] for r in d["results"]),
+                        memset_pct=get("memset"), malloc_pct=get("_int_malloc"), size_pct=get("TranspositionTable") ,
+                        drop_pct=get("drop_glue::<lock_api::rwlock::RwLock"), bind_pct=get("BoundModel156"),
+                        memset_ns=get("memset") / 100 * q, size_drop_ns=(get("TranspositionTable") + get("drop_glue::<lock_api::rwlock::RwLock")) / 100 * q)
+    out["profiles"] = per
+    ok = abs(out["touched_buckets"][33] - 31.0) < 0.1 and abs(out["touched_buckets"][129] - 101.5) < 0.2
+    return out, problems, ok
+
+
+CHECKS = {"R01": r01, "R02": r02, "R03": r03}
 
 
 def main(stage):

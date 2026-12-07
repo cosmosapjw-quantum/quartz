@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "profiles": {
+      "c1": {
+        "bind_pct": 4.37,
+        "drop_pct": 10.21,
+        "entry_median_ns": 102301.5,
+        "malloc_pct": 4.33,
+        "memset_ns": 107588.39805,
+        "memset_pct": 13.89,
+        "per_query_cpu_ns": 774574.5,
+        "size_drop_ns": 160801.6662,
+        "size_pct": 10.55
+      },
+      "c1_dwarf": {
+        "bind_pct": 4.06,
+        "drop_pct": 9.78,
+        "entry_median_ns": 154434.5,
+        "malloc_pct": 4.25,
+        "memset_ns": 176438.54880000002,
+        "memset_pct": 19.26,
+        "per_query_cpu_ns": 916088.0,
+        "size_drop_ns": 172041.32640000002,
+        "size_pct": 9.0
+      },
+      "c8": {
+        "bind_pct": 1.89,
+        "drop_pct": 8.45,
+        "entry_median_ns": 479714.25,
+        "malloc_pct": 4.33,
+        "memset_ns": 462229.12564999994,
+        "memset_pct": 26.23,
+        "per_query_cpu_ns": 1762215.5,
+        "size_drop_ns": 339050.2622,
+        "size_pct": 10.79
+      }
+    },
+    "touched_buckets": {
+      "2": 1.99609375,
+      "33": 31.018367197813973,
+      "129": 101.4860425015845,
+      "513": 221.6243971689367,
+      "2049": 255.91578668749986
+    },
+    "untouched_fraction": {
+      "2": 0.9922027587890625,
+      "33": 0.8788345031335392,
+      "129": 0.6035701464781855,
+      "513": 0.13427969855884103,
+      "2049": 0.00032895825195367046
+    }
+  },
+  "pass": true,
+  "problems": [],
+  "stage": "R03"
+}

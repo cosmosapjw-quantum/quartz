@@ -19,6 +19,10 @@ import engine162 as E
 
 OUT = E.RUN / "probe162" / "entryperf"
 LANE = "go5_cn"
+# ENTRYPERF_DWARF=1: DWARF call graphs (the binary has no frame pointers), outputs tagged _dwarf (R03 attribution)
+DWARF = os.environ.get("ENTRYPERF_DWARF") == "1"
+CALLGRAPH = ["--call-graph", "dwarf,8192"] if DWARF else ["-g"]
+TAG = "_dwarf" if DWARF else ""
 
 
 def worker(index, k, copies):
@@ -30,7 +34,7 @@ def worker(index, k, copies):
     frozen = str(E.frozen_model(LANE))
     perf = None
     if index == 0:
-        perf = subprocess.Popen(["perf", "record", "-F", "4999", "-g", "-o", str(OUT / f"c{copies}.perf.data"),
+        perf = subprocess.Popen(["perf", "record", "-F", "4999", *CALLGRAPH, "-o", str(OUT / f"c{copies}{TAG}.perf.data"),
                                  "-p", str(native.p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         time.sleep(0.5)
     init, used, fields = [], [], []
@@ -65,10 +69,11 @@ def main(copies, k):
                               text=True, cwd=str(E.D)) for i in range(copies)]
     load0 = open("/proc/loadavg").read().split()[:3]
     results = [json.loads(p.communicate()[0].strip().splitlines()[-1]) for p in procs]
-    report = subprocess.run(["perf", "report", "-i", str(OUT / f"c{copies}.perf.data"), "--stdio", "--no-children",
-                             "--sort", "symbol", "--percent-limit", "0.8"], capture_output=True, text=True).stdout
-    (OUT / f"c{copies}.perf.txt").write_text(report)
-    E.write(OUT / f"c{copies}.json", dict(schema="origin162_entry_perf/v1", lane=LANE, copies=copies, queries=k,
+    graph = ["-g", "caller,1,callee,function,percent"] if DWARF else []
+    report = subprocess.run(["perf", "report", "-i", str(OUT / f"c{copies}{TAG}.perf.data"), "--stdio", "--no-children",
+                             "--sort", "symbol", "--percent-limit", "0.8", *graph], capture_output=True, text=True).stdout
+    (OUT / f"c{copies}{TAG}.perf.txt").write_text(report)
+    E.write(OUT / f"c{copies}{TAG}.json", dict(schema="origin162_entry_perf/v1", lane=LANE, copies=copies, queries=k,
                                           loadavg_start=load0, results=results,
                                           init_median_over_copies_ns=st.median(r["init_median_ns"] for r in results),
                                           producer_sha256=E.sha(__file__),
