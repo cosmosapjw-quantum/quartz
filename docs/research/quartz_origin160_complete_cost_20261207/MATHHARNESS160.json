@@ -21,7 +21,7 @@
       "name": "execution contract as data with the compute forecast attached",
       "novelty_scope": "inherited mechanism (N159-C01) with the forecast and prediction list added",
       "proof": "C01.md",
-      "proposal_weight": 0.06665281184694184,
+      "proposal_weight": 0.062487066440620964,
       "reserves": [
         "machine-checked stage gates evaluated from the contract file itself"
       ],
@@ -53,7 +53,7 @@
       "name": "opt-in native switches with an identity panel against the Origin159 executable",
       "novelty_scope": "new in the Quartz record: deadline-polled CPU controller, clock-free fresh observer, root-minimum contract; the techniques are standard engineering",
       "proof": "C02.md",
-      "proposal_weight": 0.06666761324462724,
+      "proposal_weight": 0.06250094276631167,
       "reserves": [
         "lazy interior child materialization as a separate search arm",
         "cycle-counter interpolation between clock reads"
@@ -84,7 +84,7 @@
       "name": "alias-excluded trajectory extension with package-V teacher searches",
       "novelty_scope": "inherited protocol (N159-C03) extended; package-V executable used for labelling",
       "proof": "C03.md",
-      "proposal_weight": 0.06666283144504709,
+      "proposal_weight": 0.06249645982424282,
       "reserves": [
         "off-trajectory rows for the 4,096-row point",
         "references for all 256 calibration roots"
@@ -115,7 +115,7 @@
       "name": "single-path fixed-and-early-stopped students on nested row prefixes, with a truncated teacher selector",
       "novelty_scope": "inherited trainer (N159-C06) with early-stopping snapshots on the same path and nested row prefixes",
       "proof": "C04.md",
-      "proposal_weight": 0.06666283144504709,
+      "proposal_weight": 0.06249645982424282,
       "reserves": [
         "weight-decay sweep",
         "distillation from the 512-iteration search policy with label smoothing"
@@ -146,7 +146,7 @@
       "name": "paired interleaved timing of package V and an equal-CPU decision panel",
       "novelty_scope": "inherited timing design (N159-C08) applied to the complete iteration; equal-CPU panel added",
       "proof": "C05.md",
-      "proposal_weight": 0.06667104684948985,
+      "proposal_weight": 0.06250416177443371,
       "reserves": [
         "quiet-machine replication",
         "cycle-count timing"
@@ -154,6 +154,37 @@
       "stage": "C05",
       "theory_status": "tests N160-R01 prediction (i)",
       "verification": "C05_CHECK.json"
+    },
+    "N160-C06": {
+      "consumer": "MathHarness160 decision/typed_regret_difference_vs_tau1",
+      "definition": "Select tau per width by six-family macro typed regret at N = 8 on calibration roots 0-127 over {0.8, 1.0, 1.25, 1.6, 2.0}; test the selected tau on the 256 test roots at N in {8, 32, 128} with the Origin159 evaluation seeds so that tau = 1 is the Origin159 evaluation itself.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "tau_hat(h) = argmin_tau r_cal(h, tau, N = 8); effect = r_test(tau_hat) - r_test(1), paired by root and seed",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin159 evaluation arrays and seeds",
+        "same-round dependency: N160-R07 temperature switch"
+      ],
+      "id": "N160-C06",
+      "implementation_status": "run and analysed; no deployable change",
+      "initial_log_priority": 0.00024209996349871195,
+      "lineage": [
+        "N159-C07"
+      ],
+      "log_priority": 0.00024209996349871195,
+      "mission_link": "Tests whether a search-side temperature removes the low-budget deficit of narrow students at no network cost.",
+      "name": "calibration-selected prior temperature tested with paired Origin159 seeds",
+      "novelty_scope": "inherited idea (N160-R07) under a paired-seed held-out test; no new mechanism",
+      "proof": "C06.md",
+      "proposal_weight": 0.06249916977263065,
+      "reserves": [
+        "width-specific c_puct",
+        "per-node temperature from root entropy"
+      ],
+      "stage": "C06",
+      "theory_status": "R07 prediction (v) partly refuted: tau_hat does not increase with width",
+      "verification": "C06_CHECK.json"
     },
     "N160-R01": {
       "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
@@ -178,7 +209,7 @@
       "name": "sampled cost-share ceiling with a regret-transfer prediction",
       "novelty_scope": "new in the Quartz record: whole-iteration sampled decomposition with a regret-transfer prediction; Amdahl ceilings themselves are standard",
       "proof": "R01.md",
-      "proposal_weight": 0.06667104684948985,
+      "proposal_weight": 0.06250416177443371,
       "reserves": [
         "per-phase instrumentation counters in the engine",
         "hardware cache-miss counters per term",
@@ -210,7 +241,7 @@
       "name": "decision-flow audit for value identity",
       "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
       "proof": "R02.md",
-      "proposal_weight": 0.06666761324462724,
+      "proposal_weight": 0.06250094276631167,
       "reserves": [
         "a static taint check over receipt fields in CI",
         "identity tests over randomized protocol sequences"
@@ -242,7 +273,7 @@
       "name": "geometric deadline polling of the process CPU clock",
       "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
       "proof": "R03.md",
-      "proposal_weight": 0.06667104684948985,
+      "proposal_weight": 0.06250416177443371,
       "reserves": [
         "cycle-counter interpolation between clock reads",
         "per-lane theta from the measured interval dispersion"
@@ -274,7 +305,7 @@
       "name": "monotone fixed-sequence width frontier with held-out validation",
       "novelty_scope": "new in the Quartz record: fixed-sequence frontier selection for student width; fixed-sequence testing itself is standard",
       "proof": "R04.md",
-      "proposal_weight": 0.06666427672966967,
+      "proposal_weight": 0.06249781478007638,
       "reserves": [
         "Bayesian hierarchical frontier sharing strength across lanes of a family"
       ],
@@ -305,7 +336,7 @@
       "name": "calibration-stopped rows-by-width design",
       "novelty_scope": "new in the Quartz record: rows-by-width learning-curve design with calibration early stopping; learning curves and early stopping are standard",
       "proof": "R05.md",
-      "proposal_weight": 0.06666694989875079,
+      "proposal_weight": 0.06250032087886409,
       "reserves": [
         "weight decay sweep as the regularization alternative",
         "distillation from the 512-iteration search policy with label smoothing"
@@ -337,7 +368,7 @@
       "name": "truncated-path grid selector for the teacher mixture",
       "novelty_scope": "new in the Quartz record: truncated grid selection with an explicit consistency condition; short-horizon selection is standard (and known to be biased)",
       "proof": "R06.md",
-      "proposal_weight": 0.06666283144504709,
+      "proposal_weight": 0.06249645982424282,
       "reserves": [
         "successive halving over the grid",
         "full grid at width 32 only"
@@ -369,7 +400,7 @@
       "name": "width-specific prior temperature selected by low-budget regret",
       "novelty_scope": "new in the Quartz record: width-dependent search-prior temperature; prior temperature in PUCT is standard",
       "proof": "R07.md",
-      "proposal_weight": 0.06666400638642996,
+      "proposal_weight": 0.062497561333008586,
       "reserves": [
         "width-specific c_puct",
         "per-node temperature from root entropy"
@@ -402,7 +433,7 @@
       "name": "root-minimum contract with jitter-scaled regime budgets",
       "novelty_scope": "new in the Quartz record: root-minimum contract and jitter-scaled coefficients; anytime-search minimum work is standard practice",
       "proof": "R08.md",
-      "proposal_weight": 0.06667104684948985,
+      "proposal_weight": 0.06250416177443371,
       "reserves": [
         "cycle-count budget unit",
         "admission control under measured interference"
@@ -433,7 +464,7 @@
       "name": "complete-cost and selection namespaces for MathHarness160",
       "novelty_scope": "new in the Quartz record: complete-iteration cost unit, selection and regime namespaces; the scheduling rule is inherited",
       "proof": "R09.md",
-      "proposal_weight": 0.06667300006636272,
+      "proposal_weight": 0.06250599291727904,
       "reserves": [
         "context-specific exploration share",
         "hierarchical pooling of correlated contexts"
@@ -464,7 +495,7 @@
       "name": "frozen Origin160 coding contract with a receipt-based compute forecast",
       "novelty_scope": "new in the Quartz record: receipt-based compute forecast in the frozen contract; pre-registration itself is standard",
       "proof": "R10.md",
-      "proposal_weight": 0.06667104684948985,
+      "proposal_weight": 0.06250416177443371,
       "reserves": [
         "sequential stopping of the frontier evaluation when the macro decision is settled"
       ],

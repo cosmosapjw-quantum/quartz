@@ -129,6 +129,32 @@
     "theory_status": "tests N160-R01 prediction (i)",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "MathHarness160 decision/typed_regret_difference_vs_tau1",
+    "definition": "Select tau per width by six-family macro typed regret at N = 8 on calibration roots 0-127 over {0.8, 1.0, 1.25, 1.6, 2.0}; test the selected tau on the 256 test roots at N in {8, 32, 128} with the Origin159 evaluation seeds so that tau = 1 is the Origin159 evaluation itself.",
+    "empirical_credit": 0,
+    "equation": "tau_hat(h) = argmin_tau r_cal(h, tau, N = 8); effect = r_test(tau_hat) - r_test(1), paired by root and seed",
+    "historical_components": [
+      "Origin159 evaluation arrays and seeds",
+      "same-round dependency: N160-R07 temperature switch"
+    ],
+    "id": "N160-C06",
+    "implementation_status": "run and analysed; no deployable change",
+    "lineage": [
+      "N159-C07"
+    ],
+    "mission_link": "Tests whether a search-side temperature removes the low-budget deficit of narrow students at no network cost.",
+    "name": "calibration-selected prior temperature tested with paired Origin159 seeds",
+    "novelty_scope": "inherited idea (N160-R07) under a paired-seed held-out test; no new mechanism",
+    "proof": "C06.md",
+    "reserves": [
+      "width-specific c_puct",
+      "per-node temperature from root entropy"
+    ],
+    "stage": "C06",
+    "theory_status": "R07 prediction (v) partly refuted: tau_hat does not increase with width",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",
