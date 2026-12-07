@@ -155,6 +155,31 @@
     "theory_status": "R07 prediction (v) partly refuted: tau_hat does not increase with width",
     "verification": "C06_CHECK.json"
   },
+  "C07": {
+    "consumer": "C09 frontier games; MathHarness160 selection and decision namespaces",
+    "definition": "Evaluate early-stopped students (rows 2,048 and 4,096; widths 2-32; three seeds) at N in {32, 128} on 128 calibration and 256 test roots; select per lane and per family by the fixed sequence 16 -> 8 -> 4 -> 2 with one-sided 95% game-cluster bounds <= 0.010 at both budgets on calibration roots; validate the selection on test roots.",
+    "empirical_credit": 0,
+    "equation": "h_hat = smallest certified width in the sequence; valid if upper95_test(Delta(h_hat)) <= 0.010 at N = 32 and 128",
+    "historical_components": [
+      "Origin159 M1 certificate",
+      "same-round dependency: N160-R04, N160-C04"
+    ],
+    "id": "N160-C07",
+    "implementation_status": "implemented and run",
+    "lineage": [
+      "N159-C07"
+    ],
+    "mission_link": "Turns the size-quality question into a per-lane deployable width with a held-out check, against a comparator that is not overfitted.",
+    "name": "fixed-sequence width frontier of early-stopped students with held-out validation",
+    "novelty_scope": "implements N160-R04 on early-stopped students",
+    "proof": "C07.md",
+    "reserves": [
+      "hierarchical frontier across lanes of a family"
+    ],
+    "stage": "C07",
+    "theory_status": "tests the size-quality frontier after early stopping",
+    "verification": "C07_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",
