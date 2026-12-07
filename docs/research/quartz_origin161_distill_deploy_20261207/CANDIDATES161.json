@@ -195,6 +195,39 @@
     "theory_status": "R02 guarantee domain (>= 16 simulations of room) confirmed: 0 overshoot there",
     "verification": "C06_CHECK.json"
   },
+  "C07": {
+    "consumer": "C08 student gate, C09 student games, C10 convergence rule (students line), NEXT162 direction",
+    "definition": "Native typed regret of all 1,518 C04 students at N in {32, 128} on calibration roots 0-127 (Holm step-down certification at delta 0.010) and 256 test roots (validation, contrasts), mcts_demo161 with QUARTZ161_V2=1.",
+    "empirical_credit": 0,
+    "equation": "regret = q* - qhat(chosen); gap(h) = mean_seeds regret(h) - mean_seeds regret(L-w32)",
+    "historical_components": [
+      "Origin159/160 typed-regret references",
+      "R04 Holm step-down"
+    ],
+    "id": "N161-C07",
+    "implementation_status": "evaluate161.py on 23 lanes; check_C07.py recomputation equal",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D0",
+      "novelty": "N2",
+      "rationale": "arm effects on native decisions <= 0.003 (2/30 cells resolved, width 16); widths 64/128 better than 32 by 0.003-0.004; 20 lanes certify a student below 32",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-C07"
+    ],
+    "mission_link": "Judges student quality by native search decisions against a non-overfitted comparator.",
+    "name": "per-lane certified widths and arm contrasts under the frozen R04/R10 protocol",
+    "novelty_scope": "proxy-to-search transfer gap; upward-width result",
+    "proof": "C07.md",
+    "reserves": [
+      "superiority certification for widths 64/128 at equal CPU",
+      "per-lane margin smaller than 0.010 for deployment"
+    ],
+    "stage": "C07",
+    "theory_status": "P4, P5 held; P6, P7 refuted",
+    "verification": "C07_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",
