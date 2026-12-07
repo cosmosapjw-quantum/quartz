@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "anchors": 3,
+    "base_receipt_equals_parent_record": true,
+    "binaries": {
+      "head159": true,
+      "mcts_demo157_reference": true,
+      "mcts_demo159": true
+    },
+    "branch": true,
+    "credit_arm_declared": true,
+    "engine_plan_sha": true,
+    "engine_widths_equal": true,
+    "frozen_constants_equal": true,
+    "game_seeds_equal": true,
+    "kernel_identity": {
+      "all_equal": true,
+      "queries": 1104
+    },
+    "mathharness158_sha": true,
+    "parent_is_ancestor": true,
+    "parent_tree": true
+  },
+  "contract_sha256": "5d1f6af8abbbe45fbfdce140f9da2426cbbf30502b95714e923f55117e967f32",
+  "frozen_found": {
+    "bootstrap": 2000,
+    "budgets": [
+      8,
+      22,
+      32,
+      90,
+      128,
+      358,
+      512
+    ],
+    "delta": 0.01,
+    "games_iterations": 32,
+    "games_openings": 16,
+    "head_cap": 4096,
+    "head_updates": 96,
+    "head_windows": 3,
+    "secondary": [
+      32,
+      128
+    ],
+    "seeds": [
+      1595101,
+      1595103,
+      1595107
+    ],
+    "strength_margin": 0.45,
+    "widths": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "pass": true,
+  "stage": "C01"
+}

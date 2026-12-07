@@ -137,21 +137,32 @@ def admit(stage, note):
 
 
 def snapshot_raw():
-    objects = BACKUP / 'objects'; objects.mkdir(exist_ok=True); files = {}; new = []
+    """C01 change: a file whose bytes change while it is hashed (an active log or receipt writer),
+    or that disappears during the walk (pending_ prefix renamed to its final name), is not
+    entered with a torn digest; it is listed as deferred and captured by a later manifest."""
+    objects = BACKUP / 'objects'; objects.mkdir(exist_ok=True); files = {}; new = []; deferred = []
     for path in sorted(RUN.rglob('*')):
         relative = path.relative_to(RUN)
         if relative.parts[0] in RAW_EXCLUDED_TOP: continue
-        if not path.is_file() or path.is_symlink() or '__pycache__' in path.parts: continue
         if path.name.endswith('.partial') or any(part.startswith('pending_') for part in relative.parts): continue
-        before = path.stat(); digest = sha(path); after = path.stat()
-        assert (before.st_size, before.st_mtime_ns, before.st_ctime_ns) == (after.st_size, after.st_mtime_ns, after.st_ctime_ns), 'raw writer active: ' + str(path)
+        try:
+            if not path.is_file() or path.is_symlink() or '__pycache__' in path.parts: continue
+            before = path.stat(); digest = sha(path); after = path.stat()
+        except FileNotFoundError:
+            deferred.append({'path': str(relative), 'reason': 'vanished during walk'}); continue
+        if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+            deferred.append({'path': str(relative), 'reason': 'changed while hashed'}); continue
         parent = PARENT_BACKUP / 'objects' / digest; obj = objects / digest; store = 'origin159'
         if parent.is_file():
             assert parent.stat().st_size == after.st_size; store = 'parent158'
         elif not obj.exists():
             temp = obj.with_name(obj.name + '.partial')
             if temp.exists(): temp.unlink()
-            with path.open('rb') as src, temp.open('xb') as dst: shutil.copyfileobj(src, dst, 4 * 1024 * 1024)
+            copied = hashlib.sha256()
+            with path.open('rb') as src, temp.open('xb') as dst:
+                for block in iter(lambda: src.read(4 * 1024 * 1024), b''): copied.update(block); dst.write(block)
+            if copied.hexdigest() != digest:          # changed between hashing and copying
+                temp.unlink(); deferred.append({'path': str(relative), 'reason': 'changed while copied'}); continue
             os.replace(temp, obj); new.append(obj)
         else: assert obj.stat().st_size == after.st_size
         files[str(relative)] = {'sha256': digest, 'bytes': after.st_size, 'mode': after.st_mode & 0o777, 'store': store}
@@ -161,7 +172,7 @@ def snapshot_raw():
         return path.stat().st_size
     with ThreadPoolExecutor(max_workers=4) as pool: new_bytes = sum(pool.map(check, new))
     return files, {'new_objects': len(new), 'new_bytes': new_bytes, 'all_new_objects_post_sync_readback': True,
-                   'excluded_top_level': list(RAW_EXCLUDED_TOP),
+                   'excluded_top_level': list(RAW_EXCLUDED_TOP), 'deferred_active_files': deferred,
                    'parent_store_reuse': 'identical SHA-addressed parent objects; dependent on retained verified158 store'}
 
 

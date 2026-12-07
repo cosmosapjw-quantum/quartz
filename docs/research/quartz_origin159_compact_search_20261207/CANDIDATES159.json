@@ -1,4 +1,25 @@
 {
+  "C01": {
+    "consumer": "every C-stage checkpoint and the final C10 manifest",
+    "definition": "Freeze stage gates, thresholds, producer and binary SHAs as data checked against the producer sources; enter a raw file into a stage manifest only if its bytes are stable across hashing and copying, deferring active files to a later manifest.",
+    "empirical_credit": 0,
+    "equation": "enter(f) iff stat_before(f)=stat_after(f) and sha(copy(f))=sha(f); final gate: deferred=empty",
+    "historical_components": [],
+    "id": "N159-C01",
+    "implementation_status": "implementation-verified (C01_CHECK.json)",
+    "lineage": [],
+    "mission_link": "Keeps compute claims tied to fixed producers and keeps backup cost typed apart from scientific compute.",
+    "name": "machine-checked execution contract with active-writer-safe raw snapshots",
+    "novelty_scope": "infrastructure; new in the Quartz record only as the deferral rule replacing a blocking assertion",
+    "proof": "C01.md",
+    "reserves": [
+      "gate predicates evaluated over result files",
+      "content-defined chunking of growing logs"
+    ],
+    "stage": "C01",
+    "theory_status": "not a theory claim",
+    "verification": "C01_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",

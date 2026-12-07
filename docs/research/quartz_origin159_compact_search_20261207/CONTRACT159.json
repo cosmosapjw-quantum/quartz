@@ -1,0 +1,117 @@
+{
+  "binaries": {
+    "head159": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin159_compact_search_run_20261207/native159/head159",
+      "sha256": "1f47d523a16359c10c6668087a1836a6b686bfb79bc8d1d03e7909f3cdb30672"
+    },
+    "mcts_demo157_reference": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin157_teacher_cache_run_20261206/integration157/1796498687534812664/mcts_demo157",
+      "sha256": "9847d014a312a264a34ffe0aa5b070a48ed1cca755bfa12415f762a32e543066"
+    },
+    "mcts_demo159": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin159_compact_search_run_20261207/native159/mcts_demo159",
+      "sha256": "75fb7d76dfc1455a4e0a7558b38dcfc3fa9480985a7830db246f7967242d0e73"
+    }
+  },
+  "change_rule": "a producer changed after C01 is recorded in the stage that runs it with old and new SHA and the reason; outputs of different producer SHAs are never pooled",
+  "engine_plan": {
+    "path": "ENGINE_PLAN159.json",
+    "sha256": "aaaa7b600a8955b067f789b2ee8fbe4223490425f077770c189a7764b1fa26b1"
+  },
+  "frozen": {
+    "bootstrap": 2000,
+    "budgets": [
+      8,
+      22,
+      32,
+      90,
+      128,
+      358,
+      512
+    ],
+    "delta": 0.01,
+    "games_iterations": 32,
+    "games_openings": 16,
+    "head_cap": 4096,
+    "head_updates": 96,
+    "head_windows": 3,
+    "secondary": [
+      32,
+      128
+    ],
+    "seeds": [
+      1595101,
+      1595103,
+      1595107
+    ],
+    "strength_margin": 0.45,
+    "widths": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "producers": {
+    "analysis159.py": "5283c4297c1e4c52f129fbbe536a858cc71c95522366efba3638d8c0ebb913f8",
+    "common159.py": "7a7696657edeb9fbf8857125af338aedde1c860e0c44c40338fe7e7dd03a8ee2",
+    "cost_probe159.py": "b2b4a3338d9b3ffe2c0add1fcd89dce18015fb5066dfa6577669190db00d7595",
+    "cost_summary159.py": "e75d7032382cd938f81e69c5b4e895634939ce19c97b1bb134bf6e564ebe29b2",
+    "engine159.py": "f0b30639c11a75d7f5ba43dcccc997a76867c18719ba470d895461cf377f01cd",
+    "evaluate159.py": "3d2b1565e2161edd05c739883a64843743fe1754ad1aed27ba6524314303456f",
+    "games159.py": "e9fb801fa67ff49ccbcc2218b7d84e0af5794946341b55c91cbfa40c120d6ad6",
+    "head159.py": "5036deef7a5113c85b216638641755d89dfed30d14599fae203efef17edf05c8",
+    "kernel_check159.py": "f9395405018048b7e08e874157c5356aad57870e58a7a72380e9edfb18230a92",
+    "native_head159/Cargo.toml": "ce7fe393cce36017d580df967afc99ab2be1c2b46849a7ba31ed6bbd85abd8db",
+    "native_head159/src/main.rs": "5c1d186212c8f70a459f2a31983fae7d0e722a6f62b75a7c4da023ec67bd8e62",
+    "research159.py": "f6e047b5537500d21b663efe72870753bae29268cc655127e1dc86c8a9109256",
+    "stage159.py": "0f261e501f39116806b0c1d14242027eea268eea56dc85c490ebc09c272ff73e",
+    "train159.py": "a0c8113b20d129bfded827b5b7063ffee230e3d5891f39d306044e16bd28b1eb"
+  },
+  "raw_snapshot_rule": "files changing while hashed or copied are deferred, listed, and captured later",
+  "schema": "origin159_execution_contract/v1",
+  "separation": "oracle, unmatched-compute and external-evaluator results stay diagnostics; backup and verification cost is typed apart from scientific compute; P2 is not claimed",
+  "stages": {
+    "C01": {
+      "gate": "all identity checks true; contract constants equal the R10 frozen table",
+      "work": "baseline identities, execution contract, active-writer-safe raw snapshots"
+    },
+    "C02": {
+      "gate": "native unit tests pass; 1,104/1,104 kernel queries value-identical",
+      "work": "native width family (header check h in {2,4,8,16,32}) and transposed kernel; native tests; value identity; single-run cost probes"
+    },
+    "C03": {
+      "gate": "23 lanes x {test,calibration,train} receipts; reference rows aligned; pilot |JVP-FD| relative error <= 1e-2 or recorded",
+      "work": "data generation, named 2048-iteration references, pair teachers; R04 count correction; pilot FD agreement gate"
+    },
+    "C04": {
+      "gate": "345/345 dense=union weight bytes; 276/276 Origin158 shared-arm weight bytes; 138/138 credit traces S>=-(n-b), S(T)>0",
+      "work": "native_head159: union compaction and credit-gated refresh; dense/union bit identity; Origin158 regression; credit invariants"
+    },
+    "C05": {
+      "gate": "direction A/B effect sizes typed by CPU and test CE; run on a quiet machine; no P2 claim",
+      "work": "head timing panels (fixed 96 updates; CPU threshold) for uniform1, uniform4, cv_adaptive1, cv_damped1, cv_credit1, dense and union"
+    },
+    "C06": {
+      "gate": "63 models per lane with byte SHA receipts; GPU cost typed separately",
+      "work": "GPU student training for 23 lanes (widths 2-32, targets F, Fmix, K-grid, Kpilot, PF, PM, PJpilot, PJig), paid pilots"
+    },
+    "C07": {
+      "gate": "M1: upper 95% bound of macro typed-regret difference <= 0.010 at N=32 and N=128; M2 at equal measured CPU",
+      "work": "root-decision evaluation, width cost probes, M1/M2, exchange rates, R04/R07 discriminators, R08 certificate audit"
+    },
+    "C08": {
+      "gate": "paired CPU ratio with interval; >=95% of CPU-panel queries reach >= N_k/2 iterations, none init-only",
+      "work": "interleaved paired kernel timing; regime-typed CPU panel"
+    },
+    "C09": {
+      "gate": "lower 95% bound of the macro score rate >= 0.45; censoring reported",
+      "work": "terminal games (M3) and independent review"
+    },
+    "C10": {
+      "gate": "no deferred raw files at the final manifest; restore from the final bundle and stores verified",
+      "work": "MathHarness159, report, figures, evidence JSON, NEXT160, portable ZIP, backup coverage and deduplication"
+    }
+  }
+}
