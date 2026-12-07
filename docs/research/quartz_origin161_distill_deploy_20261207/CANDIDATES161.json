@@ -161,5 +161,40 @@
     "stage": "R05",
     "theory_status": "derived (Lemma R05.1, Proposition R05.2); numerically checked (per-root sensitivity on 5,888 roots; GPU pilot on 6 lanes)",
     "verification": "R05_CHECK.json"
+  },
+  "R06": {
+    "consumer": "C03 extraction on 23 lanes, C04 distillation arms KS and KSW, C07 frontier",
+    "definition": "U = proper prefixes of the labelled training histories minus labelled and held-out histories and minus every position whose 256-feature input equals a labelled or held-out input, sampled up to 32,768 per lane and opened natively; students of all widths of a lane train as zero-padded slices of one batched GPU computation.",
+    "empirical_credit": 0,
+    "equation": "U* = {h[:k] : h in H_lab, k < |h|} \\ (H_lab u H_out); x256(U) n x256(labelled u held-out) = empty; steps = 200 ceil((4096 + |U|)/256)",
+    "historical_components": [
+      "Origin159 train rows",
+      "Origin160 train2 rows",
+      "Origin160 x256 alias rule"
+    ],
+    "id": "N161-R06",
+    "implementation_status": "unlabeled161.py, train161.py (KS, KSW with U), check_R161.r06",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "U triples the ensemble-teacher decision effect at widths 4-8 and KSW with U closes 32-41% of the raw-policy gap at widths 4-8; the arm set changed on pilot evidence",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-R03",
+      "N160-C03"
+    ],
+    "mission_link": "Supplies the positions on which an ensemble teacher improves narrow students' decisions without touching held-out inputs.",
+    "name": "held-out-disjoint prefix set for distillation and padded multi-width GPU training",
+    "novelty_scope": "on-trajectory unlabelled distillation is standard; the prefix construction with an input-level leakage proof is new to Quartz",
+    "proof": "R06.md",
+    "reserves": [
+      "symmetry-augmented U",
+      "teacher-labelled U from deeper searches (paid)"
+    ],
+    "stage": "R06",
+    "theory_status": "derived (Lemma R06.1); numerically checked by independent recomputation and a 6-lane GPU pilot",
+    "verification": "R06_CHECK.json"
   }
 }

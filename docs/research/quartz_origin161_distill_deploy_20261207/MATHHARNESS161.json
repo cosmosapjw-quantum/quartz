@@ -29,7 +29,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.2000024539281512,
+      "proposal_weight": 0.16666879867073633,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -66,7 +66,7 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.1999998788343265,
+      "proposal_weight": 0.16666665275781453,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
@@ -103,7 +103,7 @@
       "name": "allocator residency for the per-query transposition table",
       "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
       "proof": "R03.md",
-      "proposal_weight": 0.2000024539281512,
+      "proposal_weight": 0.16666879867073633,
       "reserves": [
         "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
       ],
@@ -140,7 +140,7 @@
       "name": "Holm step-down width certification on calibration roots disjoint from the stopping rows",
       "novelty_scope": "standard closed testing applied to the Quartz width frontier",
       "proof": "R04.md",
-      "proposal_weight": 0.19999737643571006,
+      "proposal_weight": 0.1666645674242725,
       "reserves": [
         "family-level closed testing with lane weights"
       ],
@@ -179,7 +179,7 @@
       "name": "teacher-mixture bound and decision-stake weighting for narrow students",
       "novelty_scope": "decision-weighted imitation and Q-informed MCTS targets exist; stake-weighted distillation of a search policy into narrow networks is new to Quartz",
       "proof": "R05.md",
-      "proposal_weight": 0.1999978368736612,
+      "proposal_weight": 0.16666495112281568,
       "reserves": [
         "frozen-network teacher with search-improved targets",
         "stake weighting combined with the ensemble teacher (KSW, R06)"
@@ -187,6 +187,46 @@
       "stage": "R05",
       "theory_status": "derived (Lemma R05.1, Proposition R05.2); numerically checked (per-root sensitivity on 5,888 roots; GPU pilot on 6 lanes)",
       "verification": "R05_CHECK.json"
+    },
+    "N161-R06": {
+      "consumer": "C03 extraction on 23 lanes, C04 distillation arms KS and KSW, C07 frontier",
+      "definition": "U = proper prefixes of the labelled training histories minus labelled and held-out histories and minus every position whose 256-feature input equals a labelled or held-out input, sampled up to 32,768 per lane and opened natively; students of all widths of a lane train as zero-padded slices of one batched GPU computation.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "U* = {h[:k] : h in H_lab, k < |h|} \\ (H_lab u H_out); x256(U) n x256(labelled u held-out) = empty; steps = 200 ceil((4096 + |U|)/256)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin159 train rows",
+        "Origin160 train2 rows",
+        "Origin160 x256 alias rule"
+      ],
+      "id": "N161-R06",
+      "implementation_status": "unlabeled161.py, train161.py (KS, KSW with U), check_R161.r06",
+      "initial_log_priority": 6.622941255599057e-05,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "U triples the ensemble-teacher decision effect at widths 4-8 and KSW with U closes 32-41% of the raw-policy gap at widths 4-8; the arm set changed on pilot evidence",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N160-R03",
+        "N160-C03"
+      ],
+      "log_priority": 6.622941255599057e-05,
+      "mission_link": "Supplies the positions on which an ensemble teacher improves narrow students' decisions without touching held-out inputs.",
+      "name": "held-out-disjoint prefix set for distillation and padded multi-width GPU training",
+      "novelty_scope": "on-trajectory unlabelled distillation is standard; the prefix construction with an input-level leakage proof is new to Quartz",
+      "proof": "R06.md",
+      "proposal_weight": 0.16666623135362466,
+      "reserves": [
+        "symmetry-augmented U",
+        "teacher-labelled U from deeper searches (paid)"
+      ],
+      "stage": "R06",
+      "theory_status": "derived (Lemma R06.1); numerically checked by independent recomputation and a 6-lane GPU pilot",
+      "verification": "R06_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",
