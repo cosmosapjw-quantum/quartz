@@ -228,6 +228,38 @@
     "theory_status": "P4, P5 held; P6, P7 refuted",
     "verification": "C07_CHECK.json"
   },
+  "C08": {
+    "consumer": "C09 games refresh, C10 harness deploy namespace, NEXT162 deployment decision",
+    "definition": "R08 gate executed: reproducible release build from the published head with the full native test suite, identity and rollback from C02, budget from C06, timing from C05 for the bundle; model registry, certification and CPU ratio against L-w32 for the 20 per-lane students; games from C09.",
+    "empirical_credit": 0,
+    "equation": "D3 iff all criteria; D2 iff build, identity, budget, timing, rollback; D1 otherwise",
+    "historical_components": [
+      "R08 gate",
+      "Origin160 release"
+    ],
+    "id": "N161-C08",
+    "implementation_status": "binary bit-identical to C02 (988608b7); full suite 846/0/89 ignored; check_C08 recomputation equal",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D2",
+      "novelty": "N0",
+      "rationale": "bundle D2 with games pending; students 7 D2, 13 D1 (no measurable CPU saving), 3 D0",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-C08"
+    ],
+    "mission_link": "Turns the measured search-cost reductions into a deployment decision with explicit criteria.",
+    "name": "deploy levels of the V2 bundle and the per-lane students under the frozen thresholds",
+    "novelty_scope": "executed gate; reproducible build",
+    "proof": "C08.md",
+    "reserves": [
+      "run the 89 ignored tests once in a long-test job"
+    ],
+    "stage": "C08",
+    "theory_status": "R08 thresholds applied unchanged",
+    "verification": "C08_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",

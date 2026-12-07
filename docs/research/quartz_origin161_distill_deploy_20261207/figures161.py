@@ -43,7 +43,7 @@ def letters(axes, helpers):
 def figure_budget_tail(d, helpers=None):
     f = d["figure1"]
     fig, ax = plt.subplots(figsize=(3.5, 2.9))
-    grid = [g for g in f["grid"] if g >= 1.5]
+    grid = [g for g in f["grid"] if g >= 1.1]
     x = np.arange(len(grid))
     labels = {"V2": "V2 bundle", "V_rm": "Origin160 configuration, same session", "O160": "Origin160 C08 records"}
     for i, arm in enumerate(("V2", "V_rm", "O160")):

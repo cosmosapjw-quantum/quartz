@@ -85,8 +85,9 @@ def _boot_ratio(num, den, games, tag, replicates=2000):
     return dict(ratio=float(num.sum() / den.sum()), ci95=[float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))])
 
 
-def deploy():
-    """C08 (and C09 refresh): the V2 bundle and the per-lane certified students against the frozen criteria."""
+def deploy(with_games=True):
+    """C08 (games pending) and C09 (with games): the V2 bundle and the per-lane certified students against the
+    frozen criteria. The C08 record is kept as DEPLOY161_C08.json; DEPLOY161.json is the latest."""
     import struct
     build = E.read(E.RUN / "native161" / "BUILD161_C08.json")
     c02 = E.read(E.D / "C02_CHECK.json")
@@ -102,7 +103,7 @@ def deploy():
                     domain.append(r)
     timing = E.read(E.RUN / "timing161" / "TIMING161.json")["bundle_ratio_V_over_V2"]
     games_path = E.RUN / "games161" / "GAMES161.json"
-    games = E.read(games_path) if games_path.exists() else {}
+    games = E.read(games_path) if with_games and games_path.exists() else {}
     g = games.get("V2_vs_V_frozen32")
     budget = budget_from_records(records)
     budget_domain = budget_from_records(domain)
@@ -159,7 +160,10 @@ def deploy():
                  students=students,
                  student_levels={k: sum(v["level"] == k for v in students.values()) for k in ("D0", "D1", "D2", "D3")},
                  student_games=sg, producer_sha256=E.sha(__file__))
+    value["stage"] = "C09" if with_games else "C08"
     E.write(E.RUN / "deploy161" / "DEPLOY161.json", value)
+    if not with_games:
+        E.write(E.RUN / "deploy161" / "DEPLOY161_C08.json", value)
     print("DEPLOY161", level_b, json.dumps(bundle), json.dumps(value["student_levels"]))
     return value
 
@@ -168,6 +172,8 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["dry-run"]:
         dry_run()
     elif sys.argv[1:] == ["deploy"]:
-        deploy()
+        deploy(with_games=True)
+    elif sys.argv[1:] == ["deploy-c08"]:
+        deploy(with_games=False)
     else:
         raise SystemExit(__doc__)
