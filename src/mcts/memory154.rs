@@ -292,8 +292,7 @@ mod tests154 {
     }
     fn req(admit:bool,logical:u32)->Request154 { Request154 {physical_cap:4096,
         logical_limit:logical,cpu_budget_ns:1_000_000_000_000,memory_admit:admit,include_root_action_scores:true} }
-    fn query<G:GameState>(state:&G,memory:&mut Memory153<G::Move>,request:Request154,model:&'static[u8])->Search154<G::Move>
-    where usize: From<G::Move> {
+    fn query<G:GameState>(state:&G,memory:&mut Memory153<G::Move>,request:Request154,model:&'static[u8])->Search154<G::Move> where usize: From<G::Move> {
         search154(state,&[],Arc::new(Constant154),Arc::from(model),Arc::from(b"native154-test-origin".as_slice()),154,
             request,memory,cpu_ns()).unwrap()
     }
