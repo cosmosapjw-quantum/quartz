@@ -261,5 +261,39 @@
     "stage": "R08",
     "theory_status": "specification; numerically checked by a dry run on the Origin160 package with independent recomputation",
     "verification": "R08_CHECK.json"
+  },
+  "R09": {
+    "consumer": "every stage convergence judgment, C10 final verdict, NEXT162 direction allocation, MathHarness161 judgment metadata",
+    "definition": "A research line (typed unit) is converged when its geometric tail bound g_r q/(1-q) is below the S2 threshold of its unit and its main finding neither flipped sign in the last two rounds nor had a refuted prediction in the last round; converging below twice the threshold or with a falling defect count and a specified fix; narrowing when a method was fixed or a direction retired; exploring after a sign flip or a mechanism change.",
+    "empirical_credit": 0,
+    "equation": "remaining gain <= g_r q / (1 - q), q = g_r / g_(r-1); converged iff bound < theta_S and no flip and no refuted prediction",
+    "historical_components": [
+      "Origin159 NEXT160 facts",
+      "Origin160 NEXT161 facts",
+      "Origin160 prediction outcomes",
+      "MathHarness160 contexts"
+    ],
+    "id": "N161-R09",
+    "implementation_status": "check_R161.r09",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D0",
+      "novelty": "N2",
+      "rationale": "classifies cost, budget and deployment as converging and the student line as exploring, which moves effort to the student line; the rule itself is fixed and C10 re-applies it",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N160-R09"
+    ],
+    "mission_link": "Decides where the next round's effort goes by line instead of by habit.",
+    "name": "geometric tail bound with sign-flip and surprise conditions for per-line convergence",
+    "novelty_scope": "diminishing-returns stopping rules exist; per-typed-unit application with sign-flip and surprise conditions to a recorded programme is new to Quartz",
+    "proof": "R09.md",
+    "reserves": [
+      "value-of-information allocation across lines with cost-weighted priors"
+    ],
+    "stage": "R09",
+    "theory_status": "derived (Proposition R09.1); numerically checked by source tracing and recomputation",
+    "verification": "R09_CHECK.json"
   }
 }

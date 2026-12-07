@@ -38,12 +38,13 @@ def main():
     c07 = per_model_lane * 23 * (models + wide)
     # U extraction: CPU per opened position on the six pilot lanes, applied to the 17 remaining lanes
     cand = E.read(E.RUN / "theory161" / "UNLABELED161.json")["lanes"]
+    pilot = ("chess", "gravity_connect4", "go9_cn", "gomoku9", "hex5", "tictactoe")
     rates = {}
-    for p in glob.glob(str(E.RUN / "learning161" / "unlabeled" / "*" / "U161.json")):
-        d = json.load(open(p))
-        rates[d["lane"]] = d["allin_cpu_ns"] / 1e9 / max(1, d["stats"]["opened"])
+    for lane in pilot:
+        d = E.read(E.RUN / "learning161" / "unlabeled" / lane / "U161.json")
+        rates[lane] = d["allin_cpu_ns"] / 1e9 / max(1, d["stats"]["opened"])
     rate_hi = max(rates.values())
-    remaining = [l for l in cand if l not in rates]
+    remaining = [l for l in cand if l not in pilot]
     c03 = sum(min(CAP, cand[l]["u"]) * rate_hi * (2.0 if E.family(l) == "go" and "19" in l else 1.0) for l in remaining)
     native = dict(
         C02_identity=2 * max(r160["identity"]),             # V, V2, robust-only, resident-only cells (Origin160: 7 binaries)
