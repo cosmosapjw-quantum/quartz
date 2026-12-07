@@ -180,6 +180,32 @@
     "theory_status": "tests the size-quality frontier after early stopping",
     "verification": "C07_CHECK.json"
   },
+  "C08": {
+    "consumer": "MathHarness160 regime namespace",
+    "definition": "Calibrate c0 and c_it at q99 over 64 calibration roots per lane and model with two rotated repeats, scale by the in-session q90 repeat jitter, and run 8,832 CPU-budgeted test queries under the root-minimum contract with deadline polling.",
+    "empirical_credit": 0,
+    "equation": "C_k = J_q90 (c0_q99 + N_k c_it_q99); pass: reach(N_k/2) >= 0.95 for every (model, N_k), zero init-only",
+    "historical_components": [
+      "Origin159 regime panel",
+      "same-round dependency: N160-R08 contract"
+    ],
+    "id": "N160-C08",
+    "implementation_status": "run and analysed; controller correction specified for Origin161",
+    "lineage": [
+      "N159-C08"
+    ],
+    "mission_link": "Removes the Origin159 initialization-only answers by contract and reports the overspend that replaces them.",
+    "name": "root-minimum regime panel with jitter-scaled q99 budgets",
+    "novelty_scope": "new in the Quartz record: contract-level root minimum with in-session jitter scaling",
+    "proof": "C08.md",
+    "reserves": [
+      "q-bar from the first scheduled interval of at least two simulations",
+      "cycle-count budget unit"
+    ],
+    "stage": "C08",
+    "theory_status": "R08.1 confirmed (zero init-only); R03.2 condition violated in 37/8,832 queries by a forced one-simulation interval",
+    "verification": "C08_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",

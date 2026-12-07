@@ -21,7 +21,7 @@
       "name": "execution contract as data with the compute forecast attached",
       "novelty_scope": "inherited mechanism (N159-C01) with the forecast and prediction list added",
       "proof": "C01.md",
-      "proposal_weight": 0.058811402602296496,
+      "proposal_weight": 0.05554389458065272,
       "reserves": [
         "machine-checked stage gates evaluated from the contract file itself"
       ],
@@ -53,7 +53,7 @@
       "name": "opt-in native switches with an identity panel against the Origin159 executable",
       "novelty_scope": "new in the Quartz record: deadline-polled CPU controller, clock-free fresh observer, root-minimum contract; the techniques are standard engineering",
       "proof": "C02.md",
-      "proposal_weight": 0.0588244626862911,
+      "proposal_weight": 0.055556229046719065,
       "reserves": [
         "lazy interior child materialization as a separate search arm",
         "cycle-counter interpolation between clock reads"
@@ -84,7 +84,7 @@
       "name": "alias-excluded trajectory extension with package-V teacher searches",
       "novelty_scope": "inherited protocol (N159-C03) extended; package-V executable used for labelling",
       "proof": "C03.md",
-      "proposal_weight": 0.058820243442575776,
+      "proposal_weight": 0.05555224422407522,
       "reserves": [
         "off-trajectory rows for the 4,096-row point",
         "references for all 256 calibration roots"
@@ -115,7 +115,7 @@
       "name": "single-path fixed-and-early-stopped students on nested row prefixes, with a truncated teacher selector",
       "novelty_scope": "inherited trainer (N159-C06) with early-stopping snapshots on the same path and nested row prefixes",
       "proof": "C04.md",
-      "proposal_weight": 0.058820243442575776,
+      "proposal_weight": 0.05555224422407522,
       "reserves": [
         "weight-decay sweep",
         "distillation from the 512-iteration search policy with label smoothing"
@@ -146,7 +146,7 @@
       "name": "paired interleaved timing of package V and an equal-CPU decision panel",
       "novelty_scope": "inherited timing design (N159-C08) applied to the complete iteration; equal-CPU panel added",
       "proof": "C05.md",
-      "proposal_weight": 0.058827492343953375,
+      "proposal_weight": 0.055559090376680144,
       "reserves": [
         "quiet-machine replication",
         "cycle-count timing"
@@ -177,7 +177,7 @@
       "name": "calibration-selected prior temperature tested with paired Origin159 seeds",
       "novelty_scope": "inherited idea (N160-R07) under a paired-seed held-out test; no new mechanism",
       "proof": "C06.md",
-      "proposal_weight": 0.058822793984726125,
+      "proposal_weight": 0.05555465305816979,
       "reserves": [
         "width-specific c_puct",
         "per-node temperature from root entropy"
@@ -208,13 +208,44 @@
       "name": "fixed-sequence width frontier of early-stopped students with held-out validation",
       "novelty_scope": "implements N160-R04 on early-stopped students",
       "proof": "C07.md",
-      "proposal_weight": 0.058822793984726125,
+      "proposal_weight": 0.05555465305816979,
       "reserves": [
         "hierarchical frontier across lanes of a family"
       ],
       "stage": "C07",
       "theory_status": "tests the size-quality frontier after early stopping",
       "verification": "C07_CHECK.json"
+    },
+    "N160-C08": {
+      "consumer": "MathHarness160 regime namespace",
+      "definition": "Calibrate c0 and c_it at q99 over 64 calibration roots per lane and model with two rotated repeats, scale by the in-session q90 repeat jitter, and run 8,832 CPU-budgeted test queries under the root-minimum contract with deadline polling.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "C_k = J_q90 (c0_q99 + N_k c_it_q99); pass: reach(N_k/2) >= 0.95 for every (model, N_k), zero init-only",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin159 regime panel",
+        "same-round dependency: N160-R08 contract"
+      ],
+      "id": "N160-C08",
+      "implementation_status": "run and analysed; controller correction specified for Origin161",
+      "initial_log_priority": 0.0003419366735359931,
+      "lineage": [
+        "N159-C08"
+      ],
+      "log_priority": 0.0003419366735359931,
+      "mission_link": "Removes the Origin159 initialization-only answers by contract and reports the overspend that replaces them.",
+      "name": "root-minimum regime panel with jitter-scaled q99 budgets",
+      "novelty_scope": "new in the Quartz record: contract-level root minimum with in-session jitter scaling",
+      "proof": "C08.md",
+      "proposal_weight": 0.055559090376680144,
+      "reserves": [
+        "q-bar from the first scheduled interval of at least two simulations",
+        "cycle-count budget unit"
+      ],
+      "stage": "C08",
+      "theory_status": "R08.1 confirmed (zero init-only); R03.2 condition violated in 37/8,832 queries by a forced one-simulation interval",
+      "verification": "C08_CHECK.json"
     },
     "N160-R01": {
       "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
@@ -239,7 +270,7 @@
       "name": "sampled cost-share ceiling with a regret-transfer prediction",
       "novelty_scope": "new in the Quartz record: whole-iteration sampled decomposition with a regret-transfer prediction; Amdahl ceilings themselves are standard",
       "proof": "R01.md",
-      "proposal_weight": 0.058827492343953375,
+      "proposal_weight": 0.055559090376680144,
       "reserves": [
         "per-phase instrumentation counters in the engine",
         "hardware cache-miss counters per term",
@@ -271,7 +302,7 @@
       "name": "decision-flow audit for value identity",
       "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
       "proof": "R02.md",
-      "proposal_weight": 0.0588244626862911,
+      "proposal_weight": 0.055556229046719065,
       "reserves": [
         "a static taint check over receipt fields in CI",
         "identity tests over randomized protocol sequences"
@@ -303,7 +334,7 @@
       "name": "geometric deadline polling of the process CPU clock",
       "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
       "proof": "R03.md",
-      "proposal_weight": 0.058827492343953375,
+      "proposal_weight": 0.055559090376680144,
       "reserves": [
         "cycle-counter interpolation between clock reads",
         "per-lane theta from the measured interval dispersion"
@@ -335,7 +366,7 @@
       "name": "monotone fixed-sequence width frontier with held-out validation",
       "novelty_scope": "new in the Quartz record: fixed-sequence frontier selection for student width; fixed-sequence testing itself is standard",
       "proof": "R04.md",
-      "proposal_weight": 0.0588215186963706,
+      "proposal_weight": 0.05555344862480225,
       "reserves": [
         "Bayesian hierarchical frontier sharing strength across lanes of a family"
       ],
@@ -366,7 +397,7 @@
       "name": "calibration-stopped rows-by-width design",
       "novelty_scope": "new in the Quartz record: rows-by-width learning-curve design with calibration early stopping; learning curves and early stopping are standard",
       "proof": "R05.md",
-      "proposal_weight": 0.05882387737988639,
+      "proposal_weight": 0.05555567625992303,
       "reserves": [
         "weight decay sweep as the regularization alternative",
         "distillation from the 512-iteration search policy with label smoothing"
@@ -398,7 +429,7 @@
       "name": "truncated-path grid selector for the teacher mixture",
       "novelty_scope": "new in the Quartz record: truncated grid selection with an explicit consistency condition; short-horizon selection is standard (and known to be biased)",
       "proof": "R06.md",
-      "proposal_weight": 0.058820243442575776,
+      "proposal_weight": 0.05555224422407522,
       "reserves": [
         "successive halving over the grid",
         "full grid at width 32 only"
@@ -430,7 +461,7 @@
       "name": "width-specific prior temperature selected by low-budget regret",
       "novelty_scope": "new in the Quartz record: width-dependent search-prior temperature; prior temperature in PUCT is standard",
       "proof": "R07.md",
-      "proposal_weight": 0.05882128015772087,
+      "proposal_weight": 0.05555322333935371,
       "reserves": [
         "width-specific c_puct",
         "per-node temperature from root entropy"
@@ -463,7 +494,7 @@
       "name": "root-minimum contract with jitter-scaled regime budgets",
       "novelty_scope": "new in the Quartz record: root-minimum contract and jitter-scaled coefficients; anytime-search minimum work is standard practice",
       "proof": "R08.md",
-      "proposal_weight": 0.058827492343953375,
+      "proposal_weight": 0.055559090376680144,
       "reserves": [
         "cycle-count budget unit",
         "admission control under measured interference"
@@ -494,7 +525,7 @@
       "name": "complete-cost and selection namespaces for MathHarness160",
       "novelty_scope": "new in the Quartz record: complete-iteration cost unit, selection and regime namespaces; the scheduling rule is inherited",
       "proof": "R09.md",
-      "proposal_weight": 0.05882921577419702,
+      "proposal_weight": 0.05556071805318413,
       "reserves": [
         "context-specific exploration share",
         "hierarchical pooling of correlated contexts"
@@ -525,7 +556,7 @@
       "name": "frozen Origin160 coding contract with a receipt-based compute forecast",
       "novelty_scope": "new in the Quartz record: receipt-based compute forecast in the frozen contract; pre-registration itself is standard",
       "proof": "R10.md",
-      "proposal_weight": 0.058827492343953375,
+      "proposal_weight": 0.055559090376680144,
       "reserves": [
         "sequential stopping of the frontier evaluation when the macro decision is settled"
       ],
