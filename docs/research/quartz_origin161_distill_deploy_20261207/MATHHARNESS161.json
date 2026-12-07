@@ -29,7 +29,7 @@
       "name": "CONTRACT161 as data with baseline identity checks",
       "novelty_scope": "protocol engineering",
       "proof": "C01.md",
-      "proposal_weight": 0.08332886432502987,
+      "proposal_weight": 0.07691904664890137,
       "reserves": [
         "contract-diff check at every later stage"
       ],
@@ -68,13 +68,51 @@
       "name": "opt-in native robust deadline, allocator residency, V2 bundle and widths 64/128",
       "novelty_scope": "implementation of R02/R03/R07",
       "proof": "C02.md",
-      "proposal_weight": 0.08333349017203767,
+      "proposal_weight": 0.07692331666811375,
       "reserves": [
         "robust rule for fixed-N searches could skip clock reads entirely (7-9 reads now)"
       ],
       "stage": "C02",
       "theory_status": "Lemmas R02.1-R02.2 encoded as native tests",
       "verification": "C02_CHECK.json"
+    },
+    "N161-C03": {
+      "consumer": "C04 distillation arms KS and KSW",
+      "definition": "663,515 native-feature positions (up to 32,768 per lane) from prefixes of the labelled training histories, with no labelled or held-out input, no held-out history and no duplicate input, recomputed independently from the stored arrays.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "|U(lane)| = min(32768, |U*| - terminal - aliases)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin159 train rows",
+        "Origin160 train2 rows",
+        "mcts_demo160 feature encoder"
+      ],
+      "id": "N161-C03",
+      "implementation_status": "unlabeled161.py run on 23 lanes; check_C03.py",
+      "initial_log_priority": 4.6974656727982855e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "all 23 lanes pass the leakage and integrity checks; cost 1,156 CPU-s, above the 665 CPU-s forecast for the long Go histories",
+        "significance": "S1"
+      },
+      "lineage": [
+        "N160-C03"
+      ],
+      "log_priority": 4.6974656727982855e-05,
+      "mission_link": "Provides the positions on which the ensemble teacher transfers decision quality to narrow students.",
+      "name": "held-out-disjoint unlabelled prefix positions for all lanes",
+      "novelty_scope": "as R06",
+      "proof": "C03.md",
+      "proposal_weight": 0.07692193727557953,
+      "reserves": [
+        "U capped at 65,536 for lanes with larger candidate sets"
+      ],
+      "stage": "C03",
+      "theory_status": "Lemma R06.1 verified on the produced data",
+      "verification": "C03_CHECK.json"
     },
     "N161-R01": {
       "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
@@ -105,7 +143,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.08333456313113473,
+      "proposal_weight": 0.07692430709342414,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -142,7 +180,7 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.08333349017203767,
+      "proposal_weight": 0.07692331666811375,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
@@ -179,7 +217,7 @@
       "name": "allocator residency for the per-query transposition table",
       "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
       "proof": "R03.md",
-      "proposal_weight": 0.08333456313113473,
+      "proposal_weight": 0.07692430709342414,
       "reserves": [
         "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
       ],
@@ -216,7 +254,7 @@
       "name": "Holm step-down width certification on calibration roots disjoint from the stopping rows",
       "novelty_scope": "standard closed testing applied to the Quartz width frontier",
       "proof": "R04.md",
-      "proposal_weight": 0.08333244750270494,
+      "proposal_weight": 0.07692235420262897,
       "reserves": [
         "family-level closed testing with lane weights"
       ],
@@ -255,7 +293,7 @@
       "name": "teacher-mixture bound and decision-stake weighting for narrow students",
       "novelty_scope": "decision-weighted imitation and Q-informed MCTS targets exist; stake-weighted distillation of a search policy into narrow networks is new to Quartz",
       "proof": "R05.md",
-      "proposal_weight": 0.08333263935244788,
+      "proposal_weight": 0.07692253129497266,
       "reserves": [
         "frozen-network teacher with search-improved targets",
         "stake weighting combined with the ensemble teacher (KSW, R06)"
@@ -295,7 +333,7 @@
       "name": "held-out-disjoint prefix set for distillation and padded multi-width GPU training",
       "novelty_scope": "on-trajectory unlabelled distillation is standard; the prefix construction with an input-level leakage proof is new to Quartz",
       "proof": "R06.md",
-      "proposal_weight": 0.08333327946942506,
+      "proposal_weight": 0.07692312217309427,
       "reserves": [
         "symmetry-augmented U",
         "teacher-labelled U from deeper searches (paid)"
@@ -333,7 +371,7 @@
       "name": "equal-CPU break-even rule for wider students and a serving-placement bound",
       "novelty_scope": "standard equal-cost and device-placement accounting applied to Quartz",
       "proof": "R07.md",
-      "proposal_weight": 0.0833323630176186,
+      "proposal_weight": 0.07692227621627507,
       "reserves": [
         "batched search with leaf queues for GPU serving (not value-identical)"
       ],
@@ -371,7 +409,7 @@
       "name": "seven-criterion production gate with deploy levels D0-D3",
       "novelty_scope": "release-gating practice applied to the Quartz search program; executable thresholds",
       "proof": "R08.md",
-      "proposal_weight": 0.08333456313113473,
+      "proposal_weight": 0.07692430709342414,
       "reserves": [
         "canary deployment with live overshoot telemetry"
       ],
@@ -410,7 +448,7 @@
       "name": "geometric tail bound with sign-flip and surprise conditions for per-line convergence",
       "novelty_scope": "diminishing-returns stopping rules exist; per-typed-unit application with sign-flip and surprise conditions to a recorded programme is new to Quartz",
       "proof": "R09.md",
-      "proposal_weight": 0.08333517346415949,
+      "proposal_weight": 0.07692487047862415,
       "reserves": [
         "value-of-information allocation across lines with cost-weighted priors"
       ],
@@ -447,7 +485,7 @@
       "name": "frozen Origin161 design with nine predictions and typed compute caps",
       "novelty_scope": "protocol freeze; no new method",
       "proof": "R10.md",
-      "proposal_weight": 0.08333456313113473,
+      "proposal_weight": 0.07692430709342414,
       "reserves": [
         "staged C07 (test roots only for certified widths) if the frontier runs 25% over its forecast"
       ],

@@ -65,6 +65,39 @@
     "theory_status": "Lemmas R02.1-R02.2 encoded as native tests",
     "verification": "C02_CHECK.json"
   },
+  "C03": {
+    "consumer": "C04 distillation arms KS and KSW",
+    "definition": "663,515 native-feature positions (up to 32,768 per lane) from prefixes of the labelled training histories, with no labelled or held-out input, no held-out history and no duplicate input, recomputed independently from the stored arrays.",
+    "empirical_credit": 0,
+    "equation": "|U(lane)| = min(32768, |U*| - terminal - aliases)",
+    "historical_components": [
+      "Origin159 train rows",
+      "Origin160 train2 rows",
+      "mcts_demo160 feature encoder"
+    ],
+    "id": "N161-C03",
+    "implementation_status": "unlabeled161.py run on 23 lanes; check_C03.py",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "all 23 lanes pass the leakage and integrity checks; cost 1,156 CPU-s, above the 665 CPU-s forecast for the long Go histories",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N160-C03"
+    ],
+    "mission_link": "Provides the positions on which the ensemble teacher transfers decision quality to narrow students.",
+    "name": "held-out-disjoint unlabelled prefix positions for all lanes",
+    "novelty_scope": "as R06",
+    "proof": "C03.md",
+    "reserves": [
+      "U capped at 65,536 for lanes with larger candidate sets"
+    ],
+    "stage": "C03",
+    "theory_status": "Lemma R06.1 verified on the produced data",
+    "verification": "C03_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",
