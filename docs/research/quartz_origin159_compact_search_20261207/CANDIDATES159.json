@@ -99,5 +99,25 @@
     "stage": "R05",
     "theory_status": "derived; exhaustively checked on 2,538 geometries and 24,832 request patterns",
     "verification": "R05_CHECK.json"
+  },
+  "R06": {
+    "consumer": "native_head159 union mode for every arm (uniform1, uniform4, cv arms) with bitwise final-weight comparison",
+    "definition": "Store and update only head rows in the union of training legal classes; inactive rows keep their initial values for held-out inference; every scalar reduction preserves the ordered subsequence of active terms.",
+    "empirical_credit": 0,
+    "equation": "a not in U=union_i L_i => dL_i/dW_a=0 for all i, all W => W_a(t)=W_a(0); dense cost A*d -> |U|*d per update",
+    "historical_components": [],
+    "id": "N159-R06",
+    "implementation_status": "native union mode pending C05",
+    "lineage": [
+      "N158-C10",
+      "N158-C07"
+    ],
+    "mission_link": "Reduces the dominant dense update of large action spaces for every comparator equally, so the refresh comparison is not decided by an unshared optimization.",
+    "name": "exact active-action union compaction for fixed-feature masked CE",
+    "novelty_scope": "zero gradients outside the support are elementary; the exactness contract (row-separable optimizer, no decay, order-preserving reductions) and its application to both baseline and candidate arms are new in the Quartz record",
+    "proof": "R06.md",
+    "stage": "R06",
+    "theory_status": "derived; checked bitwise on 300 random instances; decay counterexample",
+    "verification": "R06_CHECK.json"
   }
 }

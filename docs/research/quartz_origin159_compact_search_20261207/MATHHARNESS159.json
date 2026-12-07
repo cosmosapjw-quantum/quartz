@@ -20,7 +20,7 @@
       "name": "evaluator-share ceiling and two-unit miniaturization contract",
       "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
       "proof": "R01.md",
-      "proposal_weight": 0.20004371884587568,
+      "proposal_weight": 0.16670275009758634,
       "stage": "R01",
       "theory_status": "derived; numerically checked",
       "verification": "R01_CHECK.json"
@@ -45,7 +45,7 @@
       "name": "value-identical zero-skipping evaluation kernel",
       "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
       "proof": "R02.md",
-      "proposal_weight": 0.20000251169290376,
+      "proposal_weight": 0.16666841089328632,
       "stage": "R02",
       "theory_status": "derived; implementation-verified on 1,104 native queries",
       "verification": "R02_CHECK.json"
@@ -70,7 +70,7 @@
       "name": "typed regret estimands, evaluation exchange rate and equal-CPU dominance",
       "novelty_scope": "regret proxies are inherited (Origin156-158); the exchange-rate envelope and the explicit monotonicity premise with its counterexample are new in the Quartz record",
       "proof": "R03.md",
-      "proposal_weight": 0.19997981865248826,
+      "proposal_weight": 0.1666495000757507,
       "stage": "R03",
       "theory_status": "derived; counterexample checked",
       "verification": "R03_CHECK.json"
@@ -95,7 +95,7 @@
       "name": "off-trajectory sibling augmentation for in-search covariate shift",
       "novelty_scope": "covariate-shift correction by aggregating learner-visited states is established (DAgger, Ross et al. 2011); the fixed-budget sibling-deviation construction for a search evaluator is new in the Quartz record",
       "proof": "R04.md",
-      "proposal_weight": 0.1999451379321154,
+      "proposal_weight": 0.16662059955105374,
       "stage": "R04",
       "theory_status": "derived bound; performance conjectural",
       "verification": "R04_CHECK.json"
@@ -121,10 +121,35 @@
       "name": "anytime work-credit refresh gate with damped variance fallback",
       "novelty_scope": "loopless/epoch refresh (L-SVRG) and token-bucket credit are established; the prefix-feasible two-condition gate that reproduces the exact Origin158 frontier online and composes with R05(158) damping is new in the Quartz record",
       "proof": "R05.md",
-      "proposal_weight": 0.20002881287661692,
+      "proposal_weight": 0.16669032848903662,
       "stage": "R05",
       "theory_status": "derived; exhaustively checked on 2,538 geometries and 24,832 request patterns",
       "verification": "R05_CHECK.json"
+    },
+    "N159-R06": {
+      "consumer": "native_head159 union mode for every arm (uniform1, uniform4, cv arms) with bitwise final-weight comparison",
+      "definition": "Store and update only head rows in the union of training legal classes; inactive rows keep their initial values for held-out inference; every scalar reduction preserves the ordered subsequence of active terms.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "a not in U=union_i L_i => dL_i/dW_a=0 for all i, all W => W_a(t)=W_a(0); dense cost A*d -> |U|*d per update",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N159-R06",
+      "implementation_status": "native union mode pending C05",
+      "initial_log_priority": 0.0011102391888671644,
+      "lineage": [
+        "N158-C10",
+        "N158-C07"
+      ],
+      "log_priority": 0.0011102391888671644,
+      "mission_link": "Reduces the dominant dense update of large action spaces for every comparator equally, so the refresh comparison is not decided by an unshared optimization.",
+      "name": "exact active-action union compaction for fixed-feature masked CE",
+      "novelty_scope": "zero gradients outside the support are elementary; the exactness contract (row-separable optimizer, no decay, order-preserving reductions) and its application to both baseline and candidate arms are new in the Quartz record",
+      "proof": "R06.md",
+      "proposal_weight": 0.16666841089328632,
+      "stage": "R06",
+      "theory_status": "derived; checked bitwise on 300 random instances; decay counterexample",
+      "verification": "R06_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited158 empirical evidence enters named compatible priors, not new credit",
