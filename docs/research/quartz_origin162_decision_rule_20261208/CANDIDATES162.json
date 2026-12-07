@@ -96,6 +96,39 @@
     "theory_status": "H1 refuted (R06); H2 confirmed in value-mediated form; H3 not tested by the circular frozen agreement",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "C06 lane reporting, NEXT163 repair design",
+    "definition": "No GPU retraining under the frozen R06/R07 rule (no headroom); the R07 fallback attribution to the encoder is not adopted; in the seven value-biased lanes the hybrid rule's calibration gain comes from the disfavoured side, where 89-99% of searches end in ties (mostly one-visit fan-outs).",
+    "empirical_credit": 0,
+    "equation": "hybrid - last: -0.036 (N=32) and -0.049 (N=128) on the disfavoured side vs -0.002 and -0.001 on the favoured side",
+    "historical_components": [
+      "R02 calibration pilot",
+      "C03 value-side diagnosis"
+    ],
+    "id": "N162-C04",
+    "implementation_status": "check_C04.py pass",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "closes the retraining question for the round and shows the rule's gain in seven lanes measures the value-bias damage",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-C09"
+    ],
+    "mission_link": "Separates the rule's quality from the damage of a network defect in the lanes that carry most of the rule's gain.",
+    "name": "retraining decision and side split of the tie-rule gain",
+    "novelty_scope": "side-stratified analysis",
+    "proof": "C04.md",
+    "reserves": [
+      "calibration roots only (64-74 per side per lane)",
+      "go13_cn N=32 disfavoured side +0.026"
+    ],
+    "stage": "C04",
+    "theory_status": "measured on calibration roots",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
     "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",
