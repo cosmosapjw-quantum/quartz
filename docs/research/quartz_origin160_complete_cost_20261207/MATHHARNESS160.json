@@ -23,7 +23,7 @@
       "name": "sampled cost-share ceiling with a regret-transfer prediction",
       "novelty_scope": "new in the Quartz record: whole-iteration sampled decomposition with a regret-transfer prediction; Amdahl ceilings themselves are standard",
       "proof": "R01.md",
-      "proposal_weight": 0.1428661907516725,
+      "proposal_weight": 0.1250069272256965,
       "reserves": [
         "per-phase instrumentation counters in the engine",
         "hardware cache-miss counters per term",
@@ -55,7 +55,7 @@
       "name": "decision-flow audit for value identity",
       "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
       "proof": "R02.md",
-      "proposal_weight": 0.1428588330487392,
+      "proposal_weight": 0.12500048929934043,
       "reserves": [
         "a static taint check over receipt fields in CI",
         "identity tests over randomized protocol sequences"
@@ -87,7 +87,7 @@
       "name": "geometric deadline polling of the process CPU clock",
       "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
       "proof": "R03.md",
-      "proposal_weight": 0.1428661907516725,
+      "proposal_weight": 0.1250069272256965,
       "reserves": [
         "cycle-counter interpolation between clock reads",
         "per-lane theta from the measured interval dispersion"
@@ -119,7 +119,7 @@
       "name": "monotone fixed-sequence width frontier with held-out validation",
       "novelty_scope": "new in the Quartz record: fixed-sequence frontier selection for student width; fixed-sequence testing itself is standard",
       "proof": "R04.md",
-      "proposal_weight": 0.1428516833949868,
+      "proposal_weight": 0.12499423341421617,
       "reserves": [
         "Bayesian hierarchical frontier sharing strength across lanes of a family"
       ],
@@ -150,7 +150,7 @@
       "name": "calibration-stopped rows-by-width design",
       "novelty_scope": "new in the Quartz record: rows-by-width learning-curve design with calibration early stopping; learning curves and early stopping are standard",
       "proof": "R05.md",
-      "proposal_weight": 0.1428574115974959,
+      "proposal_weight": 0.12499924554181097,
       "reserves": [
         "weight decay sweep as the regularization alternative",
         "distillation from the 512-iteration search policy with label smoothing"
@@ -182,7 +182,7 @@
       "name": "truncated-path grid selector for the teacher mixture",
       "novelty_scope": "new in the Quartz record: truncated grid selection with an explicit consistency condition; short-horizon selection is standard (and known to be biased)",
       "proof": "R06.md",
-      "proposal_weight": 0.14284858636567432,
+      "proposal_weight": 0.12499152354038504,
       "reserves": [
         "successive halving over the grid",
         "full grid at width 32 only"
@@ -214,7 +214,7 @@
       "name": "width-specific prior temperature selected by low-budget regret",
       "novelty_scope": "new in the Quartz record: width-dependent search-prior temperature; prior temperature in PUCT is standard",
       "proof": "R07.md",
-      "proposal_weight": 0.1428511040897588,
+      "proposal_weight": 0.1249937265271579,
       "reserves": [
         "width-specific c_puct",
         "per-node temperature from root entropy"
@@ -222,6 +222,39 @@
       "stage": "R07",
       "theory_status": "mechanism derived (R07.1, first-visit order); tau* measured (width 2: 1.09 to width 32: 2.03)",
       "verification": "R07_CHECK.json"
+    },
+    "N160-R08": {
+      "consumer": "C02 controller flag; C08 prospective regime panel",
+      "definition": "Answer a query only after the root expansion and one simulation; apply the CPU budget to later simulations under the R03 deadline controller; report actual CPU and overshoot; estimate c0 and c_it at q99 on 64 calibration roots and scale by the session's q90 repeat jitter.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "C_k = J_q90 (c0^q99 + N_k c_it^q99); E[paid - B] <= E[max(0, c0 + c1 - B)] + deadline overshoot",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Budget154 cpu_budget_root_minimum reason",
+        "Origin159 regime rule",
+        "same-round dependency: N160-R03 deadline controller"
+      ],
+      "id": "N160-R08",
+      "implementation_status": "jitter analysis implemented (check_R160.py R08); contract in C02",
+      "initial_log_priority": 0.0003419366735359931,
+      "lineage": [
+        "N159-R10",
+        "N159-C08"
+      ],
+      "log_priority": 0.0003419366735359931,
+      "mission_link": "Makes the zero initialization-only condition hold by construction and moves CPU-time jitter into a reported overshoot.",
+      "name": "root-minimum contract with jitter-scaled regime budgets",
+      "novelty_scope": "new in the Quartz record: root-minimum contract and jitter-scaled coefficients; anytime-search minimum work is standard practice",
+      "proof": "R08.md",
+      "proposal_weight": 0.1250069272256965,
+      "reserves": [
+        "cycle-count budget unit",
+        "admission control under measured interference"
+      ],
+      "stage": "R08",
+      "theory_status": "derived (R08.1); jitter quantified (p99 3.57, p99.9 8.09)",
+      "verification": "R08_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited159 empirical evidence enters named compatible priors, not new credit",

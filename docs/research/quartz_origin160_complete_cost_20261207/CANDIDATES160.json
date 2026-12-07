@@ -186,5 +186,33 @@
     "stage": "R07",
     "theory_status": "mechanism derived (R07.1, first-visit order); tau* measured (width 2: 1.09 to width 32: 2.03)",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "C02 controller flag; C08 prospective regime panel",
+    "definition": "Answer a query only after the root expansion and one simulation; apply the CPU budget to later simulations under the R03 deadline controller; report actual CPU and overshoot; estimate c0 and c_it at q99 on 64 calibration roots and scale by the session's q90 repeat jitter.",
+    "empirical_credit": 0,
+    "equation": "C_k = J_q90 (c0^q99 + N_k c_it^q99); E[paid - B] <= E[max(0, c0 + c1 - B)] + deadline overshoot",
+    "historical_components": [
+      "Budget154 cpu_budget_root_minimum reason",
+      "Origin159 regime rule",
+      "same-round dependency: N160-R03 deadline controller"
+    ],
+    "id": "N160-R08",
+    "implementation_status": "jitter analysis implemented (check_R160.py R08); contract in C02",
+    "lineage": [
+      "N159-R10",
+      "N159-C08"
+    ],
+    "mission_link": "Makes the zero initialization-only condition hold by construction and moves CPU-time jitter into a reported overshoot.",
+    "name": "root-minimum contract with jitter-scaled regime budgets",
+    "novelty_scope": "new in the Quartz record: root-minimum contract and jitter-scaled coefficients; anytime-search minimum work is standard practice",
+    "proof": "R08.md",
+    "reserves": [
+      "cycle-count budget unit",
+      "admission control under measured interference"
+    ],
+    "stage": "R08",
+    "theory_status": "derived (R08.1); jitter quantified (p99 3.57, p99.9 8.09)",
+    "verification": "R08_CHECK.json"
   }
 }
