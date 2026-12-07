@@ -1,0 +1,22 @@
+{
+  "R01": {
+    "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
+    "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",
+    "empirical_credit": 0,
+    "equation": "C(N;h)=c0(h)+N*c_it(h); c_it(h')/c_it(h)>=1-s_f(h), s_f=e*c_f/c_it; P(h)=(258h+1)+A(h+1)",
+    "historical_components": [],
+    "id": "N159-R01",
+    "implementation_status": "consumer implemented (cost probes); width probes pending C07",
+    "lineage": [
+      "N158-R01",
+      "N158-R07"
+    ],
+    "mission_link": "Prevents a smaller evaluator from being credited with CPU gains it cannot produce; keeps decision quality, CPU, bytes and strength in distinct units.",
+    "name": "evaluator-share ceiling and two-unit miniaturization contract",
+    "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
+    "proof": "R01.md",
+    "stage": "R01",
+    "theory_status": "derived; numerically checked",
+    "verification": "R01_CHECK.json"
+  }
+}

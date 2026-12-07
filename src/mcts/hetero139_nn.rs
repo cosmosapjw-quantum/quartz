@@ -1,7 +1,62 @@
 //! Fixed signed feature hashing and small actual trained policy/value MLP.
+//!
+//! Origin159 additions (the inherited behaviour is the default):
+//! * the hidden width comes from the QZ139MLP header and must belong to the
+//!   declared family `WIDTHS159`;
+//! * `QUARTZ159_EVAL=transposed` selects a value-identical evaluation kernel:
+//!   column-major zero-skipping accumulation (each output keeps its own ascending
+//!   addition order), one legal-move generation and hash-free alias counts;
+//! * `QUARTZ159_EVAL_PROFILE=1` accumulates evaluator wall time and reports it on
+//!   stderr at process exit (diagnostic only).
 use crate::game::{EvalResult, Evaluator, GameState};
+use std::cell::RefCell;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::OnceLock;
+use std::time::Instant;
 use std::{collections::HashMap, path::Path};
 const D: usize = 256;
+#[allow(dead_code)]
+pub(super) const WIDTHS159: [usize; 5] = [2, 4, 8, 16, 32];
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kernel159 {
+    Reference,
+    Transposed,
+}
+fn kernel159() -> Kernel159 {
+    static KERNEL: OnceLock<Kernel159> = OnceLock::new();
+    *KERNEL.get_or_init(|| match std::env::var("QUARTZ159_EVAL").as_deref() {
+        Ok("transposed") => Kernel159::Transposed,
+        Ok("reference") | Err(_) => Kernel159::Reference,
+        Ok(other) => panic!("unknown QUARTZ159_EVAL value: {other}"),
+    })
+}
+static PROFILE_CALLS159: AtomicU64 = AtomicU64::new(0);
+static PROFILE_FEATURE_NS159: AtomicU64 = AtomicU64::new(0);
+static PROFILE_FORWARD_NS159: AtomicU64 = AtomicU64::new(0);
+extern "C" fn profile_dump159() {
+    eprintln!(
+        "{{\"quartz159_eval_profile\":{{\"module\":\"{}\",\"kernel\":\"{}\",\"calls\":{},\"feature_ns\":{},\"forward_ns\":{}}}}}",
+        module_path!(),
+        if kernel159() == Kernel159::Transposed { "transposed" } else { "reference" },
+        PROFILE_CALLS159.load(Ordering::Relaxed),
+        PROFILE_FEATURE_NS159.load(Ordering::Relaxed),
+        PROFILE_FORWARD_NS159.load(Ordering::Relaxed)
+    );
+}
+fn profile159() -> bool {
+    static PROFILE: OnceLock<bool> = OnceLock::new();
+    *PROFILE.get_or_init(|| {
+        let on = std::env::var("QUARTZ159_EVAL_PROFILE").as_deref() == Ok("1");
+        if on {
+            unsafe {
+                libc::atexit(profile_dump159);
+            }
+        }
+        on
+    })
+}
+
 pub(super) fn features<G: GameState>(s: &G) -> Vec<f32> {
     let x = s.encode_planes();
     assert!(!x.is_empty(), "native encoder absent");
@@ -35,6 +90,22 @@ pub(super) struct SmallNet {
     bp: Vec<f32>,
     wv: Vec<f32>,
     bv: f32,
+    /// Column-major first layer: `w1t[i * h + j] == w1[j * D + i]` (transposed kernel only).
+    w1t: Vec<f32>,
+    /// Hidden-major policy layer: `wpt[j * n + k] == wp[k * h + j]` (transposed kernel only).
+    wpt: Vec<f32>,
+}
+#[derive(Default)]
+struct Scratch159 {
+    z: Vec<f32>,
+    counts: Vec<u32>,
+    index: Vec<usize>,
+    logit: Vec<f32>,
+    dense: Vec<f32>,
+    gathered: Vec<f32>,
+}
+thread_local! {
+    static SCRATCH159: RefCell<Scratch159> = RefCell::new(Scratch159::default());
 }
 fn dot(a: &[f32], b: &[f32]) -> f32 {
     a.iter().zip(b).map(|(x, y)| x * y).sum()
@@ -49,7 +120,7 @@ impl SmallNet {
         let num = |i: usize| u32::from_le_bytes(b[i..i + 4].try_into().unwrap()) as usize;
         assert_eq!(num(8), D);
         let h = num(12);
-        assert_eq!(h, 32);
+        assert!(WIDTHS159.contains(&h), "hidden width outside the declared family159");
         assert_eq!(num(16), n);
         let mut i = 20;
         let mut get = |k: usize| {
@@ -67,6 +138,21 @@ impl SmallNet {
         let wv = get(h);
         let bv = get(1)[0];
         assert_eq!(i, b.len());
+        let (mut w1t, mut wpt) = (Vec::new(), Vec::new());
+        if kernel159() == Kernel159::Transposed {
+            w1t = vec![0f32; h * D];
+            for j in 0..h {
+                for c in 0..D {
+                    w1t[c * h + j] = w1[j * D + c];
+                }
+            }
+            wpt = vec![0f32; h * n];
+            for k in 0..n {
+                for j in 0..h {
+                    wpt[j * n + k] = wp[k * h + j];
+                }
+            }
+        }
         Self {
             n,
             h,
@@ -76,13 +162,15 @@ impl SmallNet {
             bp,
             wv,
             bv,
+            w1t,
+            wpt,
         }
     }
-    pub(super) fn predict<G: GameState>(&self, s: &G) -> (Vec<f32>, f32) {
+    /// Inherited reference arithmetic, with the feature vector supplied by the caller.
+    fn predict_from<G: GameState>(&self, s: &G, x: &[f32]) -> (Vec<f32>, f32) {
         assert_eq!(self.n, s.num_actions());
-        let x = features(s);
         let z = (0..self.h)
-            .map(|j| (dot(&self.w1[j * D..(j + 1) * D], &x) + self.b1[j]).max(0.))
+            .map(|j| (dot(&self.w1[j * D..(j + 1) * D], x) + self.b1[j]).max(0.))
             .collect::<Vec<_>>();
         let l = s.legal_moves();
         let mut counts = HashMap::new();
@@ -107,16 +195,134 @@ impl SmallNet {
         }
         (p, (dot(&self.wv, &z) + self.bv).tanh())
     }
+    pub(super) fn predict<G: GameState>(&self, s: &G) -> (Vec<f32>, f32) {
+        let x = features(s);
+        self.predict_from(s, &x)
+    }
+    /// Value-identical kernel. Every hidden unit and every logit receives the same
+    /// ordered sequence of nonzero addends as the reference dot product; removed
+    /// addends are exact zeros, so results agree except possibly in the sign of zero.
+    fn forward159<G: GameState>(&self, s: &G, x: &[f32], legal: &[G::Move]) -> (Vec<f32>, f32) {
+        let (n, h) = (self.n, self.h);
+        assert_eq!(n, s.num_actions());
+        SCRATCH159.with(|cell| {
+            let sc = &mut *cell.borrow_mut();
+            sc.z.clear();
+            sc.z.resize(h, 0.0);
+            for (c, &xc) in x.iter().enumerate() {
+                if xc == 0.0 {
+                    continue;
+                }
+                let column = &self.w1t[c * h..(c + 1) * h];
+                for (a, &w) in sc.z.iter_mut().zip(column) {
+                    *a += w * xc;
+                }
+            }
+            for (a, &b) in sc.z.iter_mut().zip(&self.b1) {
+                *a = (*a + b).max(0.);
+            }
+            let count = legal.len();
+            if sc.counts.len() < n {
+                sc.counts.resize(n, 0);
+            }
+            sc.index.clear();
+            for &m in legal {
+                let k = s.move_to_idx(m);
+                assert!(k < n);
+                sc.counts[k] += 1;
+                sc.index.push(k);
+            }
+            sc.logit.clear();
+            sc.logit.resize(count, 0.0);
+            if n <= 8 * count {
+                sc.dense.clear();
+                sc.dense.resize(n, 0.0);
+                for j in 0..h {
+                    let zj = sc.z[j];
+                    if zj == 0.0 {
+                        continue;
+                    }
+                    let row = &self.wpt[j * n..(j + 1) * n];
+                    for (a, &w) in sc.dense.iter_mut().zip(row) {
+                        *a += w * zj;
+                    }
+                }
+                for r in 0..count {
+                    sc.logit[r] = sc.dense[sc.index[r]];
+                }
+            } else {
+                sc.gathered.clear();
+                sc.gathered.resize(h * count, 0.0);
+                for r in 0..count {
+                    let k = sc.index[r];
+                    let row = &self.wp[k * h..(k + 1) * h];
+                    for j in 0..h {
+                        sc.gathered[j * count + r] = row[j];
+                    }
+                }
+                for j in 0..h {
+                    let zj = sc.z[j];
+                    if zj == 0.0 {
+                        continue;
+                    }
+                    let column = &sc.gathered[j * count..(j + 1) * count];
+                    for (a, &w) in sc.logit.iter_mut().zip(column) {
+                        *a += w * zj;
+                    }
+                }
+            }
+            for r in 0..count {
+                let k = sc.index[r];
+                let multiplicity = sc.counts[k];
+                let mut v = sc.logit[r] + self.bp[k];
+                if multiplicity != 1 {
+                    v -= (multiplicity as f32).ln();
+                }
+                sc.logit[r] = v;
+            }
+            for r in 0..count {
+                sc.counts[sc.index[r]] = 0;
+            }
+            let mx = sc.logit.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+            let mut p = sc.logit.iter().map(|v| (v - mx).exp()).collect::<Vec<_>>();
+            let sum: f32 = p.iter().sum();
+            assert!(sum > 0. && sum.is_finite());
+            for v in &mut p {
+                *v /= sum
+            }
+            (p, (dot(&self.wv, &sc.z) + self.bv).tanh())
+        })
+    }
 }
 impl<G: GameState> Evaluator<G> for SmallNet {
     fn evaluate(&self, s: &G) -> EvalResult<G::Move> {
         assert!(!s.is_terminal());
-        let (p, v) = self.predict(s);
-        let l = s.legal_moves();
-        assert_eq!(p.len(), l.len());
-        EvalResult {
-            policy: l.into_iter().zip(p).collect(),
-            value: v,
+        let profile = profile159();
+        let t0 = if profile { Some(Instant::now()) } else { None };
+        let x = features(s);
+        let t1 = if profile { Some(Instant::now()) } else { None };
+        let result = if kernel159() == Kernel159::Transposed {
+            let l = s.legal_moves();
+            let (p, v) = self.forward159(s, &x, &l);
+            assert_eq!(p.len(), l.len());
+            EvalResult {
+                policy: l.into_iter().zip(p).collect(),
+                value: v,
+            }
+        } else {
+            let (p, v) = self.predict_from(s, &x);
+            let l = s.legal_moves();
+            assert_eq!(p.len(), l.len());
+            EvalResult {
+                policy: l.into_iter().zip(p).collect(),
+                value: v,
+            }
+        };
+        if let (Some(t0), Some(t1)) = (t0, t1) {
+            PROFILE_CALLS159.fetch_add(1, Ordering::Relaxed);
+            PROFILE_FEATURE_NS159.fetch_add((t1 - t0).as_nanos() as u64, Ordering::Relaxed);
+            PROFILE_FORWARD_NS159.fetch_add(t1.elapsed().as_nanos() as u64, Ordering::Relaxed);
         }
+        result
     }
 }

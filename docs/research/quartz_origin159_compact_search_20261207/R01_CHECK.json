@@ -1,0 +1,388 @@
+{
+ "lane_max_ceiling": {
+  "reference": 1.7391709191360596,
+  "transposed": 1.1456989929431025
+ },
+ "measured_forward_share": {
+  "chess": {
+   "reference": {
+    "c_iter_ns": 30319.881499311276,
+    "equal_cpu_iteration_ceiling": 1.3257101195221666,
+    "evaluations_per_iteration": 1.00390625,
+    "forward_ns_per_call": 7420.22410660206,
+    "forward_share": 0.24568728466790626
+   },
+   "transposed": {
+    "c_iter_ns": 21078.959867212314,
+    "equal_cpu_iteration_ceiling": 1.138570037252462,
+    "evaluations_per_iteration": 1.00390625,
+    "forward_ns_per_call": 2555.439491217444,
+    "forward_share": 0.1217053257319612
+   }
+  },
+  "chess960": {
+   "reference": {
+    "c_iter_ns": 28962.93270134695,
+    "equal_cpu_iteration_ceiling": 1.347925099627345,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 7438.391779606324,
+    "forward_share": 0.2581190154583029
+   },
+   "transposed": {
+    "c_iter_ns": 21512.907469042002,
+    "equal_cpu_iteration_ceiling": 1.1456989929431025,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 2722.084745079058,
+    "forward_share": 0.12717039452817108
+   }
+  },
+  "go13_cn": {
+   "reference": {
+    "c_iter_ns": 97953.01003585137,
+    "equal_cpu_iteration_ceiling": 1.2096568983297102,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 16892.006897386254,
+    "forward_share": 0.17331930948288193
+   },
+   "transposed": {
+    "c_iter_ns": 82402.55989141883,
+    "equal_cpu_iteration_ceiling": 1.0474201037910813,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 3711.921748951275,
+    "forward_share": 0.04527324195845279
+   }
+  },
+  "go13_jp": {
+   "reference": {
+    "c_iter_ns": 106969.44218640057,
+    "equal_cpu_iteration_ceiling": 1.1762431189771128,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 15947.45256534366,
+    "forward_share": 0.14983562167860132
+   },
+   "transposed": {
+    "c_iter_ns": 87073.27312201961,
+    "equal_cpu_iteration_ceiling": 1.0382712313128877,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 3193.4711600516293,
+    "forward_share": 0.03686053331603337
+   }
+  },
+  "go13_kr": {
+   "reference": {
+    "c_iter_ns": 131546.7872721617,
+    "equal_cpu_iteration_ceiling": 1.1349721350752573,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 15565.234874152953,
+    "forward_share": 0.11892110026675472
+   },
+   "transposed": {
+    "c_iter_ns": 78648.71189163649,
+    "equal_cpu_iteration_ceiling": 1.0421321821395841,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 3163.728985156502,
+    "forward_share": 0.04042882741907379
+   }
+  },
+  "go19_cn": {
+   "reference": {
+    "c_iter_ns": 231691.78377472365,
+    "equal_cpu_iteration_ceiling": 1.1516302636100009,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 30352.884398192964,
+    "forward_share": 0.131665751067263
+   },
+   "transposed": {
+    "c_iter_ns": 182301.11535619,
+    "equal_cpu_iteration_ceiling": 1.0429580738356363,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 7471.086923201033,
+    "forward_share": 0.04118868717095344
+   }
+  },
+  "go19_jp": {
+   "reference": {
+    "c_iter_ns": 209701.80432152134,
+    "equal_cpu_iteration_ceiling": 1.1605392010373732,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 28862.899927395934,
+    "forward_share": 0.13833156251324544
+   },
+   "transposed": {
+    "c_iter_ns": 185993.48868715545,
+    "equal_cpu_iteration_ceiling": 1.0354950631097128,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 6343.576395611488,
+    "forward_share": 0.03427835088186411
+   }
+  },
+  "go19_kr": {
+   "reference": {
+    "c_iter_ns": 257351.77527258112,
+    "equal_cpu_iteration_ceiling": 1.1237445533504415,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 28196.952646014845,
+    "forward_share": 0.11011804504991597
+   },
+   "transposed": {
+    "c_iter_ns": 175005.01028261284,
+    "equal_cpu_iteration_ceiling": 1.0366515250358306,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 6156.391860277509,
+    "forward_share": 0.035355685252634744
+   }
+  },
+  "go5_cn": {
+   "reference": {
+    "c_iter_ns": 24738.072707343956,
+    "equal_cpu_iteration_ceiling": 1.3348824022176833,
+    "evaluations_per_iteration": 1.0023941532258065,
+    "forward_ns_per_call": 6191.225969509483,
+    "forward_share": 0.2508703400848887
+   },
+   "transposed": {
+    "c_iter_ns": 14061.529540625497,
+    "equal_cpu_iteration_ceiling": 1.080542500048458,
+    "evaluations_per_iteration": 1.0023941532258065,
+    "forward_ns_per_call": 1045.6282097941687,
+    "forward_share": 0.07453894691309788
+   }
+  },
+  "go9_cn": {
+   "reference": {
+    "c_iter_ns": 60684.856144033976,
+    "equal_cpu_iteration_ceiling": 1.2094420735710691,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 10456.243707647629,
+    "forward_share": 0.17317247195862664
+   },
+   "transposed": {
+    "c_iter_ns": 42066.4152088478,
+    "equal_cpu_iteration_ceiling": 1.0523184867485766,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 2080.9420780897062,
+    "forward_share": 0.049717350219921456
+   }
+  },
+  "go9_jp": {
+   "reference": {
+    "c_iter_ns": 60849.22581609951,
+    "equal_cpu_iteration_ceiling": 1.1945597169541717,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 9860.90174249758,
+    "forward_share": 0.16287148661788994
+   },
+   "transposed": {
+    "c_iter_ns": 36327.868289404956,
+    "equal_cpu_iteration_ceiling": 1.0493677921164597,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 1700.483422071636,
+    "forward_share": 0.04704527095966055
+   }
+  },
+  "go9_kr": {
+   "reference": {
+    "c_iter_ns": 55488.400366303475,
+    "equal_cpu_iteration_ceiling": 1.2176003302610376,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 9866.736084220716,
+    "forward_share": 0.1787124435276615
+   },
+   "transposed": {
+    "c_iter_ns": 37552.29591192709,
+    "equal_cpu_iteration_ceiling": 1.0496140120563207,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 1766.1506131010003,
+    "forward_share": 0.047268816428165564
+   }
+  },
+  "gomoku15_caro": {
+   "reference": {
+    "c_iter_ns": 115655.8921232758,
+    "equal_cpu_iteration_ceiling": 1.1723746539284676,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 16919.645651823168,
+    "forward_share": 0.14703034849044513
+   },
+   "transposed": {
+    "c_iter_ns": 89918.16565974646,
+    "equal_cpu_iteration_ceiling": 1.0336654676830674,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 2913.8594304614394,
+    "forward_share": 0.03256901651027161
+   }
+  },
+  "gomoku15_free": {
+   "reference": {
+    "c_iter_ns": 101566.4822248533,
+    "equal_cpu_iteration_ceiling": 1.2024368580670486,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 17013.522224911263,
+    "forward_share": 0.16835549967461216
+   },
+   "transposed": {
+    "c_iter_ns": 81697.85872226766,
+    "equal_cpu_iteration_ceiling": 1.0395673704550723,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 3093.9389319135203,
+    "forward_share": 0.03806138166663656
+   }
+  },
+  "gomoku15_omok": {
+   "reference": {
+    "c_iter_ns": 98756.00239277974,
+    "equal_cpu_iteration_ceiling": 1.2233039870873927,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 17936.68171184253,
+    "forward_share": 0.18254169809342724
+   },
+   "transposed": {
+    "c_iter_ns": 84941.21950362046,
+    "equal_cpu_iteration_ceiling": 1.0462391272336415,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 3735.1984107776702,
+    "forward_share": 0.04419556297411876
+   }
+  },
+  "gomoku15_renju": {
+   "reference": {
+    "c_iter_ns": 103990.49424378073,
+    "equal_cpu_iteration_ceiling": 1.2768513686029312,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 22434.504638593095,
+    "forward_share": 0.2168234889436259
+   },
+   "transposed": {
+    "c_iter_ns": 84567.75012460588,
+    "equal_cpu_iteration_ceiling": 1.0782818871863824,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 6108.720676024524,
+    "forward_share": 0.07259872220486555
+   }
+  },
+  "gomoku15_std": {
+   "reference": {
+    "c_iter_ns": 99780.62210568292,
+    "equal_cpu_iteration_ceiling": 1.2050597416398767,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 16894.080106485962,
+    "forward_share": 0.1701656229597598
+   },
+   "transposed": {
+    "c_iter_ns": 84562.88720489187,
+    "equal_cpu_iteration_ceiling": 1.0376462334060008,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 3052.5903920619553,
+    "forward_share": 0.03628041252790913
+   }
+  },
+  "gomoku7": {
+   "reference": {
+    "c_iter_ns": 23134.119024074203,
+    "equal_cpu_iteration_ceiling": 1.4299164602010481,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 6920.586277831559,
+    "forward_share": 0.30065844555744287
+   },
+   "transposed": {
+    "c_iter_ns": 16451.554392731963,
+    "equal_cpu_iteration_ceiling": 1.0734668658567157,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 1120.279323975476,
+    "forward_share": 0.0684388761250521
+   }
+  },
+  "gomoku9": {
+   "reference": {
+    "c_iter_ns": 44264.35230881754,
+    "equal_cpu_iteration_ceiling": 1.2630484046485497,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 9172.470111326234,
+    "forward_share": 0.20826470599259764
+   },
+   "transposed": {
+    "c_iter_ns": 30506.486928073882,
+    "equal_cpu_iteration_ceiling": 1.0543019206577469,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 1563.3596724749918,
+    "forward_share": 0.05150509507169407
+   }
+  },
+  "gravity_connect4": {
+   "reference": {
+    "c_iter_ns": 13562.52904659208,
+    "equal_cpu_iteration_ceiling": 1.5493016631907808,
+    "evaluations_per_iteration": 0.9669858870967742,
+    "forward_ns_per_call": 4972.73679142594,
+    "forward_share": 0.3545479077712317
+   },
+   "transposed": {
+    "c_iter_ns": 8401.181550133724,
+    "equal_cpu_iteration_ceiling": 1.0710756532115628,
+    "evaluations_per_iteration": 0.9669858870967742,
+    "forward_ns_per_call": 576.5287197521561,
+    "forward_share": 0.06635913438835665
+   }
+  },
+  "hex5": {
+   "reference": {
+    "c_iter_ns": 17410.289665911307,
+    "equal_cpu_iteration_ceiling": 1.5083324163599674,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 5838.123144562762,
+    "forward_share": 0.33701617153247776
+   },
+   "transposed": {
+    "c_iter_ns": 10799.190239772111,
+    "equal_cpu_iteration_ceiling": 1.073812766692429,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 738.6022507260407,
+    "forward_share": 0.06873895429627651
+   }
+  },
+  "rapfi15": {
+   "reference": {
+    "c_iter_ns": 103225.23167124797,
+    "equal_cpu_iteration_ceiling": 1.2050067620044214,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 17473.547394320747,
+    "forward_share": 0.1701291382493247
+   },
+   "transposed": {
+    "c_iter_ns": 86543.57684552467,
+    "equal_cpu_iteration_ceiling": 1.0398561588543023,
+    "evaluations_per_iteration": 1.0050403225806452,
+    "forward_ns_per_call": 3300.452807357212,
+    "forward_share": 0.038328530840472434
+   }
+  },
+  "tictactoe": {
+   "reference": {
+    "c_iter_ns": 2858.128341387198,
+    "equal_cpu_iteration_ceiling": 1.7391709191360596,
+    "evaluations_per_iteration": 0.2583165322580645,
+    "forward_ns_per_call": 4702.5360321561875,
+    "forward_share": 0.42501338482778095
+   },
+   "transposed": {
+    "c_iter_ns": 2050.4048321552355,
+    "equal_cpu_iteration_ceiling": 1.1247969618209444,
+    "evaluations_per_iteration": 0.2583165322580645,
+    "forward_ns_per_call": 880.6782945736434,
+    "forward_share": 0.11095065692470349
+   }
+  }
+ },
+ "pass": true,
+ "six_family_macro_equal_cpu_iteration_ceiling": {
+  "reference": 1.428699909520403,
+  "transposed": 1.0849458537931316
+ },
+ "source": "cost_probe159/COST_SUMMARY159.json (single-run probes; forward time from in-binary Instant profile)",
+ "stage": "R01",
+ "symbolic": {
+  "h32_formula_residual": "0",
+  "parameter_closed_form_residual": "0",
+  "ratio_minus_bound": "c_fprime/(c_f + c_phi + c_s)"
+ }
+}

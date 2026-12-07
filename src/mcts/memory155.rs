@@ -73,12 +73,15 @@ pub(crate) fn validate_model155(bytes: &[u8], actions: usize) -> Result<(), Stri
         return Err("invalid QZ139MLP header155".into());
     }
     let number = |i| u32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()) as usize;
-    if number(8) != 256 || number(12) != 32 || number(16) != actions || actions == 0 {
+    // Origin159: the hidden width is declared by the header; 32 remains the inherited value.
+    let hidden = number(12);
+    if number(8) != 256 || ![2usize, 4, 8, 16, 32].contains(&hidden) || number(16) != actions || actions == 0 {
         return Err("model architecture/action dimension mismatch155".into());
     }
+    // 256*h + h (hidden) + actions*h + actions (policy) + h + 1 (value); 8257 + 33*actions at h=32.
     let parameter_count = actions
-        .checked_mul(33)
-        .and_then(|x| x.checked_add(8257))
+        .checked_mul(hidden + 1)
+        .and_then(|x| x.checked_add(258 * hidden + 1))
         .ok_or("model dimension overflow155")?;
     let expected = parameter_count
         .checked_mul(4)
