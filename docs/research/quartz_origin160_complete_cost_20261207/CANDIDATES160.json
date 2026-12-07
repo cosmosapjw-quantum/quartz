@@ -232,6 +232,33 @@
     "theory_status": "strength check of N160-R01 and N160-R04 consequences",
     "verification": "C09_CHECK.json"
   },
+  "C10": {
+    "consumer": "Origin161 research scheduling",
+    "definition": "Build typed events from the Origin160 analysis files (signed panels, raw-component SHAs, correlation groups), admit them under the R09 accounting (one score per candidate, namespace, unit and resource contract; diagnostics without credit), carry 1,131 inherited plus 20 final159 contexts (1,151), and check the KL drift bound per context.",
+    "empirical_credit": 0,
+    "equation": "q = 0.2/N + 0.8 softmax(l_prior + clip(mean event gain, -0.25, 0.25)); KL(q||q_prior) <= 0.025 per context",
+    "historical_components": [
+      "harness159 materializer",
+      "MUTATIONS159 registry",
+      "same-round dependency: N160-R09 accounting"
+    ],
+    "id": "N160-C10",
+    "implementation_status": "implemented; unit tests, dry and real materialization",
+    "lineage": [
+      "N159-C10"
+    ],
+    "mission_link": "Records which Origin160 mechanisms earned scheduling weight under typed units, without double-counting correlated components.",
+    "name": "MathHarness160 materialization with complete-cost and selection namespaces",
+    "novelty_scope": "inherited materializer (N159-C10) with the Origin160 units and consumers",
+    "proof": "C10.md",
+    "reserves": [
+      "context-specific exploration share",
+      "hierarchical pooling of correlated contexts"
+    ],
+    "stage": "C10",
+    "theory_status": "implements N160-R09",
+    "verification": "C10_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",

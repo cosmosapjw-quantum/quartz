@@ -86,6 +86,21 @@ class Scoring(unittest.TestCase):
         self.assertAlmostEqual(slot["equal_search_cpu"]["empirical_score"], 0.02)
 
 
+class ParentPrior(unittest.TestCase):
+    def test_per_contract_and_flat_parent_slots(self):
+        parent = dict(candidates={
+            "N159-A": dict(namespace_priorities=dict(decision=dict(u=dict(c1=dict(log_priority=0.2),
+                                                                         c2=dict(log_priority=0.4))))),
+            "N159-B": dict(namespace_priorities=dict(decision=dict(u=dict(log_priority=-0.2)))),
+            "N159-C": dict(namespace_priorities=dict(size=dict(u={})))})
+        p = H.compatible_prior(dict(lineage=["N159-A", "N159-B", "N159-C"]), parent, "decision", "u")
+        self.assertAlmostEqual(p["log_prior"], H.PRIOR_FACTOR * (0.3 - 0.2) / 2)
+        self.assertEqual([x["candidate_id"] for x in p["compatible_parents"]], ["N159-A", "N159-B"])
+        q = H.compatible_prior(dict(lineage=["N159-C"]), parent, "size", "u")
+        self.assertEqual(q["log_prior"], 0.0)
+        self.assertEqual(q["fallback"], "no_compatible_parent_namespace_zero")
+
+
 class DriftBound(unittest.TestCase):
     def test_kl_bound_random_rosters(self):
         rng = random.Random(1605)

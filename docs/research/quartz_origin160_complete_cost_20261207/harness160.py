@@ -200,16 +200,36 @@ def admit(events, registered):
     return dict(sorted(ledger.items())), dict(sorted(atoms.items()))
 
 
+def parent_unit_priority(slot, cid):
+    """Log priority of one parent candidate for one (namespace, unit).
+
+    Origin159 stores one record per resource contract under the unit ({contract: record}); a flat
+    record ({"log_priority": ...}) is also accepted. The unit value is the mean over the parent's
+    contract records; an empty slot gives None. (C10 correction: the first version read a flat
+    record only and failed on the Origin159 layout.)"""
+    if slot is None:
+        return None, []
+    if "log_priority" in slot:
+        return finite(slot["log_priority"], cid), [None]
+    contracts = sorted(k for k, v in slot.items() if isinstance(v, dict) and "log_priority" in v)
+    if not contracts:
+        return None, []
+    values = [finite(slot[k]["log_priority"], f"{cid}/{k}") for k in contracts]
+    return math.fsum(values) / len(values), contracts
+
+
 def compatible_prior(candidate, parent, namespace, unit):
     used = []
     for cid in sorted(set(candidate.get("lineage", []))):
         slot = parent["candidates"][cid].get("namespace_priorities", {}).get(namespace, {}).get(unit)
-        if slot is not None:
-            used.append(dict(candidate_id=cid, log_priority=finite(slot["log_priority"], cid)))
+        value, contracts = parent_unit_priority(slot, cid)
+        if value is not None:
+            used.append(dict(candidate_id=cid, log_priority=value, parent_contracts=contracts))
     value = PRIOR_FACTOR * math.fsum(x["log_priority"] for x in used) / len(used) if used else 0.0
     return dict(log_prior=value, compatible_parents=used, factor=PRIOR_FACTOR,
                 fallback=None if used else "no_compatible_parent_namespace_zero",
-                rule="0.25 mean of same-namespace-and-unit final159 log priority", new_empirical_credit=0)
+                rule="0.25 mean over lineage parents of the mean same-namespace-and-unit final159 log priority "
+                     "over the parent's resource contracts", new_empirical_credit=0)
 
 
 def typed_priorities(candidates, parent, ledger):

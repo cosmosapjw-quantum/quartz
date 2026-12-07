@@ -1,0 +1,149 @@
+{
+  "context_accounting": {
+    "final159_candidates_added": 20,
+    "inherited159": 1131,
+    "retained160_contexts": 1151
+  },
+  "diagnostic_comparisons": [
+    "deadline vs per-simulation polling",
+    "fixed-sequence per-lane selection, calibration to test",
+    "root-minimum contract panel",
+    "truncated selector steps vs full grid steps"
+  ],
+  "dry_summary": {
+    "admitted_by_score_sign": {
+      "negative": 3,
+      "positive": 6,
+      "zero": 1
+    },
+    "admitted_events": 10,
+    "current_candidates": 20,
+    "deferred_events": 0,
+    "diagnostic_events": 5,
+    "historical_contexts": {
+      "final159_candidates_added": 20,
+      "inherited159": 1131,
+      "retained160_contexts": 1151
+    },
+    "independent_replication_count": null,
+    "max_kl": 0.0011195635487312953,
+    "original_P2_promoted": false,
+    "raw_components": 300,
+    "schema": "origin160_harness_summary/v1",
+    "shared_components": 93,
+    "stage": "C10"
+  },
+  "dry_summary_matches_file": true,
+  "kl": {
+    "cost/complete_iteration_cpu_saving/same_decisions_fixed_N128": {
+      "bound": 0.025,
+      "kl": 0.0011195635487312953
+    },
+    "decision/typed_regret_difference_V_on_minus_off/equal_search_cpu": {
+      "bound": 2.4252677708769235e-05,
+      "kl": 9.263496827031876e-07
+    },
+    "decision/typed_regret_difference_vs_tau1/equal_logical_iterations_N8": {
+      "bound": 3.0154951525222986e-09,
+      "kl": 1.1458223835037674e-10
+    },
+    "learning/heldout_loss_difference_w32_minus_w2/rows4096_early_stopped": {
+      "bound": 0.003587212537726689,
+      "kl": 0.0001450921307088557
+    },
+    "learning/selector_argmin_agreement/truncated_T10_T25": {
+      "bound": 0.0010654416682795763,
+      "kl": 3.912998607376233e-05
+    },
+    "strength/score_rate/equal_search_cpu_games": {
+      "bound": 0.0008242892796292149,
+      "kl": 3.227499068069775e-05
+    }
+  },
+  "pass": true,
+  "stage": "C10",
+  "typed_scores": [
+    {
+      "candidate": "N160-R02",
+      "contract": "same_decisions_fixed_N128",
+      "events": 1,
+      "log_priority": 0.25,
+      "namespace": "cost",
+      "prior": 0.0,
+      "score": 0.25,
+      "unit": "complete_iteration_cpu_saving",
+      "weight": 0.06064183820757271
+    },
+    {
+      "candidate": "N160-R01",
+      "contract": "equal_search_cpu",
+      "events": 4,
+      "log_priority": 0.0077866356195678684,
+      "namespace": "decision",
+      "prior": 0.0,
+      "score": 0.0077866356195678684,
+      "unit": "typed_regret_difference_V_on_minus_off",
+      "weight": 0.050296931095669566
+    },
+    {
+      "candidate": "N160-R07",
+      "contract": "equal_logical_iterations_N8",
+      "events": 1,
+      "log_priority": -8.68259055887455e-05,
+      "namespace": "decision",
+      "prior": 0.0,
+      "score": -8.68259055887455e-05,
+      "unit": "typed_regret_difference_vs_tau1",
+      "weight": 0.04999670074449708
+    },
+    {
+      "candidate": "N160-R05",
+      "contract": "rows4096_early_stopped",
+      "events": 1,
+      "log_priority": 0.09469969030739606,
+      "namespace": "learning",
+      "prior": 0.0,
+      "score": 0.09469969030739606,
+      "unit": "heldout_loss_difference_w32_minus_w2",
+      "weight": 0.05375583621667089
+    },
+    {
+      "candidate": "N160-R06",
+      "contract": "truncated_T10_T25",
+      "events": 1,
+      "log_priority": -0.05161011694134146,
+      "namespace": "learning",
+      "prior": 0.0,
+      "score": -0.05161011694134146,
+      "unit": "selector_argmin_agreement",
+      "weight": 0.04808374504674038
+    },
+    {
+      "candidate": "N160-R01",
+      "contract": "equal_search_cpu_games",
+      "events": 1,
+      "log_priority": 0.0453951891622123,
+      "namespace": "strength",
+      "prior": 0.0,
+      "score": 0.0453951891622123,
+      "unit": "score_rate",
+      "weight": 0.051760681758740865
+    },
+    {
+      "candidate": "N160-R04",
+      "contract": "equal_search_cpu_games",
+      "events": 1,
+      "log_priority": 0.0,
+      "namespace": "strength",
+      "prior": 0.0,
+      "score": 0.0,
+      "unit": "score_rate",
+      "weight": 0.04990733253901364
+    }
+  ],
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 12
+  }
+}
