@@ -126,5 +126,40 @@
     "stage": "R04",
     "theory_status": "literature-supported procedure; numerically checked by recomputation on the Origin160 C07 arrays",
     "verification": "R04_CHECK.json"
+  },
+  "R05": {
+    "consumer": "R06 unlabelled-set pilot, C04 training arms (L, LW, KS), C07 native frontier, C09 equal-CPU games",
+    "definition": "Label arm with the policy cross-entropy of each labelled row weighted by its search decision stake s(x) = max_a q(a) - sum_a pi_s(a) q(a) (plus 0.01, normalised to mean one), compared with distillation from the frozen network and from the early-stopped width-32 ensemble; a bound on the search-target cost of any teacher mixture.",
+    "empirical_credit": 0,
+    "equation": "0 <= R_pi(theta_lambda) - R_pi(theta_0) <= lambda/(1-lambda) [R_t(theta_0) - R_t(theta_lambda)]; w(x) = (s(x)+0.01)/mean(s+0.01)",
+    "historical_components": [
+      "Origin160 early-stopped students",
+      "Origin159 raw-policy regret column",
+      "Origin160 truncated teacher selector"
+    ],
+    "id": "N161-R05",
+    "implementation_status": "train161.py arms L, LW, KF*, KS*; pilotsum161.py; check_R161.r05",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D0",
+      "novelty": "N2",
+      "rationale": "pilot moves the raw decision proxy of widths 2-8 by 14-36% of their gap at <0.01 nats loss cost; frozen-teacher distillation is refuted on both readouts; the typed-regret effect is untested",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-R05",
+      "N160-R06"
+    ],
+    "mission_link": "Targets the decision quality of narrow students rather than their average loss, which the sensitivity check shows does not drive the regret gap.",
+    "name": "teacher-mixture bound and decision-stake weighting for narrow students",
+    "novelty_scope": "decision-weighted imitation and Q-informed MCTS targets exist; stake-weighted distillation of a search policy into narrow networks is new to Quartz",
+    "proof": "R05.md",
+    "reserves": [
+      "frozen-network teacher with search-improved targets",
+      "stake weighting combined with the ensemble teacher (KSW, R06)"
+    ],
+    "stage": "R05",
+    "theory_status": "derived (Lemma R05.1, Proposition R05.2); numerically checked (per-root sensitivity on 5,888 roots; GPU pilot on 6 lanes)",
+    "verification": "R05_CHECK.json"
   }
 }

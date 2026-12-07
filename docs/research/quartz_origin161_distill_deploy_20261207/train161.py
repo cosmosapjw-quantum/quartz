@@ -55,7 +55,8 @@ CONFIGS = dict(L=dict(teacher=None, lam=0.0, T=1.0),
                KFt2=dict(teacher="frozen", lam=0.5, T=2.0),
                KFl1=dict(teacher="frozen", lam=1.0, T=1.0),
                KS=dict(teacher="students32", lam=0.5, T=1.0),
-               KSt2=dict(teacher="students32", lam=0.5, T=2.0))
+               KSt2=dict(teacher="students32", lam=0.5, T=2.0),
+               KSW=dict(teacher="students32", lam=0.5, T=1.0, weight="stake"))
 NEG = -1e9
 NAMES = ("w1", "b1", "wp", "bp", "wv", "bv")
 
@@ -418,7 +419,8 @@ def run_lane(lane, tag, configs, label_widths, kd_widths, use_u, device):
             for h in kd_widths:
                 for s in SEEDS:
                     specs_k.append(dict(name=f"{c}_w{h}_s{s}", arm=c, width=h, seed=s, lam=cfg["lam"], T=cfg["T"],
-                                        tid=tid_of[(cfg["teacher"], cfg["T"])], teacher=cfg["teacher"]))
+                                        tid=tid_of[(cfg["teacher"], cfg["T"])], teacher=cfg["teacher"],
+                                        weight=cfg.get("weight")))
         t0 = time.perf_counter()
         final_k, best_k, hmask_k, steps_k = train_group(specs_k, pool_k, teacher, es, device)
         groups["KD"] = dict(models=len(specs_k), steps=steps_k, gpu_wall_s=time.perf_counter() - t0)

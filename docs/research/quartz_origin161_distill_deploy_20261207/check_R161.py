@@ -237,7 +237,85 @@ def r04():
     return value
 
 
-STAGES = dict(R01=r01, R02=r02, R03=r03, R04=r04)
+def _pilot_cells(tag):
+    """Mean over seeds of the recorded metrics per lane and (arm, width), read from TRAIN161.json files."""
+    base = C.RUN / "learning161" / tag
+    out = {}
+    for path in sorted(base.glob("*/TRAIN161.json")):
+        d = C.read(path)
+        cells = {}
+        for r in d["models"].values():
+            cells.setdefault((r["arm"], r["width"]), []).append(r)
+        out[d["lane"]] = dict(cells=cells, identity=d["frozen_identity"], u=d["unlabelled_rows"], cost=d["cost"]["gpu_wall_s"])
+    return out
+
+
+def _mean(rs, split, key):
+    return float(np.mean([r["metrics"][split][key] for r in rs]))
+
+
+def r05():
+    """Distillation pre-checks: per-root sensitivity null, frozen-forward identity, pilot arm deltas, Lemma R05.1."""
+    sens = C.read(C.RUN / "theory161" / "SENSITIVITY161.json")
+    pilot = _pilot_cells("pilot_r05")
+    lanes = sorted(pilot)
+    widths = (2, 4, 8, 16, 32)
+    arms = sorted({a for v in pilot.values() for a, _ in v["cells"]})
+    delta = {}
+    for arm in arms:
+        if arm == "L":
+            continue
+        for h in widths:
+            d_loss = [_mean(pilot[l]["cells"][(arm, h)], "sel", "loss") - _mean(pilot[l]["cells"][("L", h)], "sel", "loss") for l in lanes]
+            d_reg = [_mean(pilot[l]["cells"][(arm, h)], "sel", "raw_regret") - _mean(pilot[l]["cells"][("L", h)], "sel", "raw_regret") for l in lanes]
+            delta[f"{arm}_w{h}"] = dict(loss=float(np.mean(d_loss)), loss_lanes_better=int(sum(x < 0 for x in d_loss)),
+                                        raw_regret=float(np.mean(d_reg)), regret_lanes_better=int(sum(x < 0 for x in d_reg)))
+    # Lemma R05.1 on the pilot: cost in search-target loss of a mixture target is bounded by
+    # lam/(1-lam) times the teacher-loss reduction; checked with empirical risks on the selection rows
+    # (CE to the frozen prior K is the teacher risk of KF; the ensemble teacher is not stored per row).
+    lemma = []
+    for l in lanes:
+        for h in widths:
+            L_rs, K_rs = pilot[l]["cells"][("L", h)], pilot[l]["cells"][("KF", h)]
+            cost = _mean(K_rs, "sel", "ce") - _mean(L_rs, "sel", "ce")
+            gain_t = _mean(L_rs, "sel", "kl_frozen") - _mean(K_rs, "sel", "kl_frozen")
+            lemma.append(dict(lane=l, width=h, cost=cost, teacher_gain=gain_t, ratio=cost / gain_t if gain_t > 0 else None))
+    gap_regret = {f"L_w{h}": float(np.mean([_mean(pilot[l]["cells"][("L", h)], "sel", "raw_regret")
+                                             - _mean(pilot[l]["cells"][("L", 32)], "sel", "raw_regret") for l in lanes]))
+                  for h in widths}
+    summ = C.read(C.RUN / "theory161" / "PILOT_pilot_r05.json")
+    # Origin160 early-stopped students: spread of test loss across widths, and the 2,048 -> 4,096 change
+    o160 = C.RUN.parent / "quartz_origin160_complete_cost_run_20261207" / "learning160" / "models"
+    spread, doubling = {}, {}
+    for l in lanes:
+        loss = {}
+        for rows in (2048, 4096):
+            models = C.read(o160 / l / f"rows{rows}" / "TRAIN160.json")["models"].values()
+            for h in widths:
+                loss[(rows, h)] = float(np.mean([r["metrics"]["test"]["loss"] for r in models
+                                                 if r["width"] == h and r["stopping"] == "es"]))
+        spread[l] = max(loss[(4096, h)] for h in widths) - min(loss[(4096, h)] for h in widths)
+        doubling[l] = [loss[(2048, h)] - loss[(4096, h)] for h in widths]
+    lemma_share = float(np.mean([x["cost"] <= x["teacher_gain"] + 1e-3 for x in lemma]))
+    checks = dict(
+        sensitivity_null=all(abs(v) <= 0.05 for b in sens["spearman_macro"].values() for v in b.values())
+        and all(v["r2"] <= 0.01 for v in sens["lane_centred_fit"].values()),
+        six_pilot_lanes=len(lanes) == 6,
+        frozen_forward_identity=all(v["identity"]["max_abs_policy"] <= 1e-6 and v["identity"]["max_abs_value"] <= 1e-6
+                                    for v in pilot.values()),
+        summary_matches_recomputation=all(abs(summ["delta_vs_label_same_width"][k]["mean_loss_minus_L"] - v["loss"]) < 1e-9
+                                          for k, v in delta.items()),
+        lemma_r05_1_sign=all(x["cost"] >= -0.02 for x in lemma),
+        frozen_teacher_costs_search_loss=all(delta[f"KFl1_w{h}"]["loss"] > 0 for h in widths))
+    value = dict(stage="R05", checks=checks, delta_vs_label=delta, raw_regret_gap_to_L32=gap_regret, lemma_r05_1=lemma,
+                 lemma_r05_1_bound_share=lemma_share, origin160_width_spread=spread, origin160_doubling_change=doubling,
+                 spearman_macro=sens["spearman_macro"], lane_centred_fit=sens["lane_centred_fit"],
+                 gpu_wall_s={l: v["cost"] for l, v in pilot.items()})
+    value["pass"] = bool(all(checks.values()))
+    return value
+
+
+STAGES = dict(R01=r01, R02=r02, R03=r03, R04=r04, R05=r05)
 
 if __name__ == "__main__":
     for stage in sys.argv[1:]:

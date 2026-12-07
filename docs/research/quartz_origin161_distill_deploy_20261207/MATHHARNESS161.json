@@ -29,7 +29,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.25000239142512537,
+      "proposal_weight": 0.2000024539281512,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -66,7 +66,7 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.24999917256872384,
+      "proposal_weight": 0.1999998788343265,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
@@ -103,7 +103,7 @@
       "name": "allocator residency for the per-query transposition table",
       "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
       "proof": "R03.md",
-      "proposal_weight": 0.25000239142512537,
+      "proposal_weight": 0.2000024539281512,
       "reserves": [
         "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
       ],
@@ -140,13 +140,53 @@
       "name": "Holm step-down width certification on calibration roots disjoint from the stopping rows",
       "novelty_scope": "standard closed testing applied to the Quartz width frontier",
       "proof": "R04.md",
-      "proposal_weight": 0.24999604458102553,
+      "proposal_weight": 0.19999737643571006,
       "reserves": [
         "family-level closed testing with lane weights"
       ],
       "stage": "R04",
       "theory_status": "literature-supported procedure; numerically checked by recomputation on the Origin160 C07 arrays",
       "verification": "R04_CHECK.json"
+    },
+    "N161-R05": {
+      "consumer": "R06 unlabelled-set pilot, C04 training arms (L, LW, KS), C07 native frontier, C09 equal-CPU games",
+      "definition": "Label arm with the policy cross-entropy of each labelled row weighted by its search decision stake s(x) = max_a q(a) - sum_a pi_s(a) q(a) (plus 0.01, normalised to mean one), compared with distillation from the frozen network and from the early-stopped width-32 ensemble; a bound on the search-target cost of any teacher mixture.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "0 <= R_pi(theta_lambda) - R_pi(theta_0) <= lambda/(1-lambda) [R_t(theta_0) - R_t(theta_lambda)]; w(x) = (s(x)+0.01)/mean(s+0.01)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin160 early-stopped students",
+        "Origin159 raw-policy regret column",
+        "Origin160 truncated teacher selector"
+      ],
+      "id": "N161-R05",
+      "implementation_status": "train161.py arms L, LW, KF*, KS*; pilotsum161.py; check_R161.r05",
+      "initial_log_priority": 5.662760404300158e-05,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D0",
+        "novelty": "N2",
+        "rationale": "pilot moves the raw decision proxy of widths 2-8 by 14-36% of their gap at <0.01 nats loss cost; frozen-teacher distillation is refuted on both readouts; the typed-regret effect is untested",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N160-R05",
+        "N160-R06"
+      ],
+      "log_priority": 5.662760404300158e-05,
+      "mission_link": "Targets the decision quality of narrow students rather than their average loss, which the sensitivity check shows does not drive the regret gap.",
+      "name": "teacher-mixture bound and decision-stake weighting for narrow students",
+      "novelty_scope": "decision-weighted imitation and Q-informed MCTS targets exist; stake-weighted distillation of a search policy into narrow networks is new to Quartz",
+      "proof": "R05.md",
+      "proposal_weight": 0.1999978368736612,
+      "reserves": [
+        "frozen-network teacher with search-improved targets",
+        "stake weighting combined with the ensemble teacher (KSW, R06)"
+      ],
+      "stage": "R05",
+      "theory_status": "derived (Lemma R05.1, Proposition R05.2); numerically checked (per-root sensitivity on 5,888 roots; GPU pilot on 6 lanes)",
+      "verification": "R05_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",
