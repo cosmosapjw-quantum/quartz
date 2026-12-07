@@ -1,0 +1,86 @@
+{
+  "budgets_ms": {
+    "go5_cn": 0.79998,
+    "gravity_connect4": 0.694131,
+    "hex5": 0.789089,
+    "tictactoe": 0.454347
+  },
+  "checks": {
+    "eight_lanes": true,
+    "identical_choices": true,
+    "quiet_budget_held_default": true,
+    "quiet_budget_held_resident_root_set": true,
+    "resident_not_slower_in_most": true,
+    "resident_zero_faults": true,
+    "tictactoe_resident_game_exception_recorded": true,
+    "tunables_recorded": true
+  },
+  "cpu_over_budget_median": {
+    "gravity_connect4": {
+      "default": {
+        "cpu": 1.0024404615267146,
+        "game": 1.001985936372241
+      },
+      "resident": {
+        "cpu": 1.0018123380168873,
+        "game": 1.0021732209049876
+      }
+    },
+    "tictactoe": {
+      "default": {
+        "cpu": 1.0017871802829115,
+        "game": 1.0015010553607706
+      },
+      "resident": {
+        "cpu": 1.001619907251506,
+        "game": 1.3125606639858962
+      }
+    }
+  },
+  "cpu_ratio_resident_over_default_N128": {
+    "chess": 1.007062054095536,
+    "go13_cn": 0.9707974375275525,
+    "go19_cn": 0.9489822137636594,
+    "go5_cn": 0.945880668571014,
+    "gomoku9": 0.9652475863267432,
+    "gravity_connect4": 0.8869997269880814,
+    "hex5": 0.8870288333046574,
+    "tictactoe": 0.9694340651410427
+  },
+  "faults_N128": {
+    "chess": [
+      0.0,
+      0.0
+    ],
+    "go13_cn": [
+      62.5,
+      0.0
+    ],
+    "go19_cn": [
+      572.5,
+      0.0
+    ],
+    "go5_cn": [
+      32.5,
+      0.0
+    ],
+    "gomoku9": [
+      74.0,
+      0.0
+    ],
+    "gravity_connect4": [
+      17.5,
+      0.0
+    ],
+    "hex5": [
+      46.5,
+      0.0
+    ],
+    "tictactoe": [
+      6.0,
+      0.0
+    ]
+  },
+  "pass": true,
+  "stage": "R03"
+}

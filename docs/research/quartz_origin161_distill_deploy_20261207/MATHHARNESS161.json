@@ -29,7 +29,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.5000032188438159,
+      "proposal_weight": 0.3333347639267475,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -66,13 +66,50 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.4999967811561842,
+      "proposal_weight": 0.3333304721465051,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
       "stage": "R02",
       "theory_status": "derived (Lemmas R02.1, R02.2); numerically checked on a C08 replay, a synthetic workload and an independent second implementation",
       "verification": "R02_CHECK.json"
+    },
+    "N161-R03": {
+      "consumer": "C02 identity panel (profile on), C05 paired timing, C08 deploy gate (V2 bundle), C09 games",
+      "definition": "glibc malloc tunables that keep the per-query 4 MiB slot arrays and 16 MiB bump chunks resident across queries (mmap threshold 32 MiB, trim threshold 1 GiB, top pad 64 MiB), removing first-touch page faults from the entry segment without a code change.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "e0 = c_open + 4 MiB c_s + P c_f + c_alloc; residency sets P -> 0",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin160 package V",
+        "Origin160 C09 small-lane overshoot"
+      ],
+      "id": "N161-R03",
+      "implementation_status": "environment profile; pilot probe_entry161.py and probe_cpu161.py",
+      "initial_log_priority": 8.548416838399827e-05,
+      "judgment": {
+        "convergence": "converging",
+        "deploy": "D2",
+        "novelty": "N0",
+        "rationale": "value-identical and environment-only (rollback by unsetting a variable); 3-11% query CPU in small lanes; the C09 overshoot was mostly machine load, and an entry tail remains at sub-millisecond budgets",
+        "significance": "S1"
+      },
+      "lineage": [
+        "N160-R01"
+      ],
+      "log_priority": 8.548416838399827e-05,
+      "mission_link": "Lowers the fixed per-query cost that dominates small lanes at deployment budgets, at value identity.",
+      "name": "allocator residency for the per-query transposition table",
+      "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
+      "proof": "R03.md",
+      "proposal_weight": 0.3333347639267475,
+      "reserves": [
+        "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
+      ],
+      "stage": "R03",
+      "theory_status": "derived cost model (Proposition R03.1); numerically checked in a paired 8-lane pilot",
+      "verification": "R03_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",
