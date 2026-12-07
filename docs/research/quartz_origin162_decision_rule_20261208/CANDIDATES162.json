@@ -195,5 +195,38 @@
     "stage": "R06",
     "theory_status": "H1 refuted by code; probe: spread side 95-281 visited moves, target max 2.9-10x uniform; raw priors 0.007-0.037 on 13-19 line boards",
     "verification": "R06_CHECK.json"
+  },
+  "R07": {
+    "consumer": "C03 ceiling probe, C04 retraining and evaluation, NEXT163",
+    "definition": "An MLP ceiling probe of the hashed features in every case, and, when the R06 rule triggers, GPU retraining of L students at widths 32/64/128 on the full and on the cleaned training rows of the seven lanes, evaluated by prior sharpness and typed regret under all tie rules.",
+    "empirical_credit": 0,
+    "equation": "cleaned rows: max target share >= 8 / legal moves",
+    "historical_components": [
+      "Origin161 train161.py trainer and hyperparameters",
+      "Origin161 C04 L students"
+    ],
+    "id": "N162-R07",
+    "implementation_status": "pending C03/C04",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "turns NEXT162 item 4 into a measured repair or refusal with a bounded GPU budget",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-C04"
+    ],
+    "mission_link": "Uses the GPU where the decision rule now depends on the prior and the prior is known to be defective.",
+    "name": "GPU package for the flat-prior lanes",
+    "novelty_scope": "standard target cleaning and capacity probing applied to a located defect",
+    "proof": "R07.md",
+    "reserves": [
+      "the MLP probe is a diagnostic, not a deployable network",
+      "retraining is conditional on the R06 rule"
+    ],
+    "stage": "R07",
+    "theory_status": "plan",
+    "verification": "R07_CHECK.json"
   }
 }
