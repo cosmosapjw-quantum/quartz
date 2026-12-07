@@ -1,0 +1,58 @@
+{
+  "evaluation_cpu_readers": {
+    "memory152.rs": [
+      339,
+      351
+    ],
+    "memory153.rs": [
+      495
+    ],
+    "memory154.rs": [
+      162
+    ],
+    "memory155.rs": [
+      224,
+      408
+    ],
+    "memory156.rs": [],
+    "state152.rs": []
+  },
+  "fresh_journal_guarded_by_memory_mode": true,
+  "fresh_lookup_guarded_by_memory_mode": true,
+  "implied_ns_per_clock_read": {
+    "chess": 300.6,
+    "chess960": 278.0,
+    "go13_cn": 243.1,
+    "go13_jp": 210.7,
+    "go13_kr": 296.2,
+    "go19_cn": 196.0,
+    "go19_jp": 197.5,
+    "go19_kr": 212.1,
+    "go5_cn": 281.1,
+    "go9_cn": 311.1,
+    "go9_jp": 295.8,
+    "go9_kr": 310.3,
+    "gomoku15_caro": 318.4,
+    "gomoku15_free": 345.6,
+    "gomoku15_omok": 317.7,
+    "gomoku15_renju": 262.4,
+    "gomoku15_std": 386.6,
+    "gomoku7": 418.8,
+    "gomoku9": 418.8,
+    "gravity_connect4": 325.5,
+    "hex5": 299.0,
+    "rapfi15": 354.4,
+    "tictactoe": 59.9
+  },
+  "implied_ns_per_clock_read_median": 299.0,
+  "pass": true,
+  "registry_map_operations": [
+    "capacity",
+    "get",
+    "insert"
+  ],
+  "registry_ops_count": 3,
+  "stage": "R02",
+  "stopping_poll_reads_clock_every_iteration": true,
+  "wrapper_clock_reads_per_evaluation": 8
+}

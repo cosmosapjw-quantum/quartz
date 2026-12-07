@@ -26,5 +26,31 @@
     "stage": "R01",
     "theory_status": "derived (R01.1, R01.2); shares numerically measured",
     "verification": "R01_CHECK.json"
+  },
+  "R02": {
+    "consumer": "C02 package V (which changes may be applied, and only in fresh mode for receipt clocks)",
+    "definition": "Partition program state into decision and receipt variables; a change is value-identical for a contract when every value it alters reaches only receipts, or alters an exact-key map whose observable operations are get/insert with insertion-count capacity, or reproduces bit-identical values. Applied to the identity-registry hasher, root identity by path id, a feature-hash table, and receipt clocks in fresh searches.",
+    "empirical_credit": 0,
+    "equation": "history(id) == root_history <=> id == 1 (interned exact paths); features: same ordered addends => bit-identical",
+    "historical_components": [
+      "Origin159 value-identical transposed kernel and its identity panel"
+    ],
+    "id": "N160-R02",
+    "implementation_status": "audit implemented (check_R160.py R02); consumers built in C02",
+    "lineage": [
+      "N159-R02",
+      "N159-C02"
+    ],
+    "mission_link": "Lets the round remove paid CPU from the search loop without changing any root decision.",
+    "name": "decision-flow audit for value identity",
+    "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
+    "proof": "R02.md",
+    "reserves": [
+      "a static taint check over receipt fields in CI",
+      "identity tests over randomized protocol sequences"
+    ],
+    "stage": "R02",
+    "theory_status": "derived (Lemma R02.1); source audit machine-checked",
+    "verification": "R02_CHECK.json"
   }
 }
