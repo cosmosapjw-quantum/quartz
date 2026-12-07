@@ -240,5 +240,30 @@
     "stage": "R09",
     "theory_status": "accounting derived; KL bound, event identity and coverage checked",
     "verification": "R09_CHECK.json"
+  },
+  "R10": {
+    "consumer": "C01-C10",
+    "definition": "Freeze switches, panels, widths, rows, seeds, budgets, thresholds and seven pre-registered predictions before any coding-stage result, and forecast the science CPU of every stage from Origin159 receipts with a fitted per-query plus per-iteration cost model.",
+    "empirical_credit": 0,
+    "equation": "CPU_forecast = a * queries + c * iterations (+ generation, reference and game receipts); total in [26,345, 33,275] CPU-s <= cap 40,000",
+    "historical_components": [
+      "Origin159 frozen thresholds",
+      "Origin159 cost receipts"
+    ],
+    "id": "N160-R10",
+    "implementation_status": "forecast implemented (check_R160.py R10); contract file written in C01",
+    "lineage": [
+      "N159-R10"
+    ],
+    "mission_link": "Fixes what counts as success for each direction before measurement and keeps the round's compute bounded and typed.",
+    "name": "frozen Origin160 coding contract with a receipt-based compute forecast",
+    "novelty_scope": "new in the Quartz record: receipt-based compute forecast in the frozen contract; pre-registration itself is standard",
+    "proof": "R10.md",
+    "reserves": [
+      "sequential stopping of the frontier evaluation when the macro decision is settled"
+    ],
+    "stage": "R10",
+    "theory_status": "frozen; forecast computed",
+    "verification": "R10_CHECK.json"
   }
 }
