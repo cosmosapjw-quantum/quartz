@@ -206,6 +206,32 @@
     "theory_status": "R08.1 confirmed (zero init-only); R03.2 condition violated in 37/8,832 queries by a forced one-simulation interval",
     "verification": "C08_CHECK.json"
   },
+  "C09": {
+    "consumer": "MathHarness160 strength/score_rate",
+    "definition": "Play 16 openings x 2 colours x 3 seeds per lane at a CPU budget per move equal to the median V-off CPU of a 32-iteration search: V on vs V off (frozen h = 32 both sides) and the C07-selected width vs width 32 (4,096 rows, early stopped, V on); score by game-cluster bootstrap and family macro; recompute the scores from the raw records without the analysis module.",
+    "empirical_credit": 0,
+    "equation": "score = macro mean (1 + outcome)/2 over completed games; strength margin: lower 95% bound >= 0.45",
+    "historical_components": [
+      "games159 protocol",
+      "same-round dependency: N160-C05 budgets, N160-C07 selection"
+    ],
+    "id": "N160-C09",
+    "implementation_status": "implemented and run",
+    "lineage": [
+      "N159-C09"
+    ],
+    "mission_link": "Checks that the complete-cost saving and the selected small network hold up in whole games at equal CPU.",
+    "name": "equal-CPU terminal games for package V and for the selected width, with an independent recomputation",
+    "novelty_scope": "inherited game protocol (N159-C09) at equal CPU instead of equal iterations",
+    "proof": "C09.md",
+    "reserves": [
+      "longer time controls",
+      "more openings per lane"
+    ],
+    "stage": "C09",
+    "theory_status": "strength check of N160-R01 and N160-R04 consequences",
+    "verification": "C09_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",

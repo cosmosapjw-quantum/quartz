@@ -65,11 +65,15 @@ def build_events():
     for lane in sorted({Path(p).parts[-3] for p in glob.glob(str(OUT / "models/*/rows4096/TRAIN160.json"))}):
         m = C.read(OUT / "models" / lane / "rows4096" / "TRAIN160.json")["models"]
         f = lambda w, s: sum(m[f"w{w}_F_r4096_{s}_s{seed}"]["metrics"]["test"]["loss"] for seed in (1595101, 1595103, 1595107)) / 3
-        per_lane.append((lane, f(32, "fixed200") - f(32, "es")))
+        # registered unit (R09): held-out loss of width 32 minus width 2, both early stopped, 4,096 rows;
+        # signed as width 2 minus width 32 so that a positive gain favours the R05 design (C10 correction:
+        # the first draft measured the early-stopping gain of width 32, a different estimand)
+        per_lane.append((lane, f(2, "es") - f(32, "es")))
     gains = sorted(g for _, g in per_lane)
     mean = sum(gains) / len(gains)
     events.append(ev("learning", "heldout_loss_difference_w32_minus_w2", "learning:early_stop_rows", "N160-R05",
-                     "width 32 fixed200 minus early stopped, 4,096 rows", "held-out loss reduction by calibration early stopping",
+                     "width 2 minus width 32, both early stopped, 4,096 rows",
+                     "minus (held-out loss of width 32 minus width 2), lane mean; interval = lane range",
                      "rows4096_early_stopped", "23 lanes x 3 seeds", dict(gain=mean, lower=gains[0], upper=gains[-1]),
                      lcomp, False, "finite_empirical_panel", "width_family"))
     sel = learning["selector_per_lane"]

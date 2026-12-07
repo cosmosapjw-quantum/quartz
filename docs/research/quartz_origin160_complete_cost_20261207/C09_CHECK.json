@@ -1,0 +1,61 @@
+{
+  "command_costs": [
+    {
+      "boundary": "RUSAGE_SELF+RUSAGE_CHILDREN; nested clocks are subsets",
+      "file": "games-20261207T224938.json",
+      "wall_s": 480.0612423429993,
+      "whole_command_cpu_s": 3092.804188
+    }
+  ],
+  "games": {
+    "V_on_vs_V_off": {
+      "candidate_over_baseline_iterations_median_lane": 1.3485084284848385,
+      "censored": 516,
+      "ci95": [
+        0.5453951891622123,
+        0.6015456766001788
+      ],
+      "completed": 1692,
+      "families": {
+        "chess": 0.5261082693947143,
+        "connect4": 0.5625,
+        "go": 0.6501661519493993,
+        "gomoku": 0.5104166666666667,
+        "hex": 0.6354166666666666,
+        "tictactoe": 0.5572916666666666
+      },
+      "games": 2208,
+      "score": 0.5736499035573522,
+      "strength_margin_met": true,
+      "void": 0
+    },
+    "frontier_vs_w32": {
+      "candidate_over_baseline_iterations_median_lane": 1.0677504813469028,
+      "censored": 444,
+      "ci95": [
+        0.4914871319137973,
+        0.5489110859738915
+      ],
+      "completed": 1760,
+      "families": {
+        "chess": 0.471684350132626,
+        "connect4": 0.4895833333333333,
+        "go": 0.5094546321729477,
+        "gomoku": 0.5130208333333334,
+        "hex": 0.6145833333333334,
+        "tictactoe": 0.5208333333333334
+      },
+      "games": 2208,
+      "score": 0.5198599692731513,
+      "strength_margin_met": true,
+      "void": 4
+    }
+  },
+  "independent_score_recomputation": {
+    "V_on_vs_V_off": 0.5736499035573522,
+    "frontier_vs_w32": 0.5198599692731513
+  },
+  "pass": true,
+  "recomputation_equal": true,
+  "stage": "C09"
+}
