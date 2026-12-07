@@ -105,5 +105,32 @@
     "stage": "R04",
     "theory_status": "derived (R04.1); power checked on Origin159 arrays",
     "verification": "R04_CHECK.json"
+  },
+  "R05": {
+    "consumer": "C03 data generation (4096 rows); C04 GPU training; C07 frontier evaluation",
+    "definition": "Train widths {2, 8, 32} on nested row sets {512, 1024, 2048, 4096} with three seeds under two stopping rules (fixed 200 epochs; best calibration loss evaluated every 10 epochs) and judge the width frontier only after the comparator's overfitting is removed.",
+    "empirical_credit": 0,
+    "equation": "L(h, n) ~ Linf(h) + a(h) n^(-beta), a increasing in width; early stopping bounds the variance term at its best point on the training path",
+    "historical_components": [
+      "Origin159 2048-row students",
+      "TRAIN159 receipts"
+    ],
+    "id": "N160-R05",
+    "implementation_status": "measurement implemented (check_R160.py R05); training in C04",
+    "lineage": [
+      "N159-R03",
+      "N159-C04"
+    ],
+    "mission_link": "Checks whether the small-network noninferiority survives a comparator that is not handicapped by overfitting and whether the frontier is data-limited.",
+    "name": "calibration-stopped rows-by-width design",
+    "novelty_scope": "new in the Quartz record: rows-by-width learning-curve design with calibration early stopping; learning curves and early stopping are standard",
+    "proof": "R05.md",
+    "reserves": [
+      "weight decay sweep as the regularization alternative",
+      "distillation from the 512-iteration search policy with label smoothing"
+    ],
+    "stage": "R05",
+    "theory_status": "design with pre-registered predictions; overfitting measured",
+    "verification": "R05_CHECK.json"
   }
 }

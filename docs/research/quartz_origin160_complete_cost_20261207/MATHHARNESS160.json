@@ -23,7 +23,7 @@
       "name": "sampled cost-share ceiling with a regret-transfer prediction",
       "novelty_scope": "new in the Quartz record: whole-iteration sampled decomposition with a regret-transfer prediction; Amdahl ceilings themselves are standard",
       "proof": "R01.md",
-      "proposal_weight": 0.2500095656638025,
+      "proposal_weight": 0.20000858016071088,
       "reserves": [
         "per-phase instrumentation counters in the engine",
         "hardware cache-miss counters per term",
@@ -55,7 +55,7 @@
       "name": "decision-flow audit for value identity",
       "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
       "proof": "R02.md",
-      "proposal_weight": 0.24999669008718023,
+      "proposal_weight": 0.1999982796396971,
       "reserves": [
         "a static taint check over receipt fields in CI",
         "identity tests over randomized protocol sequences"
@@ -87,7 +87,7 @@
       "name": "geometric deadline polling of the process CPU clock",
       "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
       "proof": "R03.md",
-      "proposal_weight": 0.2500095656638025,
+      "proposal_weight": 0.20000858016071088,
       "reserves": [
         "cycle-counter interpolation between clock reads",
         "per-lane theta from the measured interval dispersion"
@@ -119,13 +119,45 @@
       "name": "monotone fixed-sequence width frontier with held-out validation",
       "novelty_scope": "new in the Quartz record: fixed-sequence frontier selection for student width; fixed-sequence testing itself is standard",
       "proof": "R04.md",
-      "proposal_weight": 0.24998417858521477,
+      "proposal_weight": 0.19998827038009728,
       "reserves": [
         "Bayesian hierarchical frontier sharing strength across lanes of a family"
       ],
       "stage": "R04",
       "theory_status": "derived (R04.1); power checked on Origin159 arrays",
       "verification": "R04_CHECK.json"
+    },
+    "N160-R05": {
+      "consumer": "C03 data generation (4096 rows); C04 GPU training; C07 frontier evaluation",
+      "definition": "Train widths {2, 8, 32} on nested row sets {512, 1024, 2048, 4096} with three seeds under two stopping rules (fixed 200 epochs; best calibration loss evaluated every 10 epochs) and judge the width frontier only after the comparator's overfitting is removed.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "L(h, n) ~ Linf(h) + a(h) n^(-beta), a increasing in width; early stopping bounds the variance term at its best point on the training path",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin159 2048-row students",
+        "TRAIN159 receipts"
+      ],
+      "id": "N160-R05",
+      "implementation_status": "measurement implemented (check_R160.py R05); training in C04",
+      "initial_log_priority": 0.00026512220543208125,
+      "lineage": [
+        "N159-R03",
+        "N159-C04"
+      ],
+      "log_priority": 0.00026512220543208125,
+      "mission_link": "Checks whether the small-network noninferiority survives a comparator that is not handicapped by overfitting and whether the frontier is data-limited.",
+      "name": "calibration-stopped rows-by-width design",
+      "novelty_scope": "new in the Quartz record: rows-by-width learning-curve design with calibration early stopping; learning curves and early stopping are standard",
+      "proof": "R05.md",
+      "proposal_weight": 0.199996289658784,
+      "reserves": [
+        "weight decay sweep as the regularization alternative",
+        "distillation from the 512-iteration search policy with label smoothing"
+      ],
+      "stage": "R05",
+      "theory_status": "design with pre-registered predictions; overfitting measured",
+      "verification": "R05_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited159 empirical evidence enters named compatible priors, not new credit",
