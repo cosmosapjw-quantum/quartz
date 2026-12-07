@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "active_fraction_family": {
+      "chess": 0.04056078767123288,
+      "connect4": 1.0,
+      "go": 1.0,
+      "gomoku": 1.0,
+      "hex": 1.0,
+      "tictactoe": 1.0
+    },
+    "active_fraction_macro": 0.8400934646118721,
+    "binary_sha": true,
+    "credit_final_min": 9,
+    "credit_invariants": "138/138",
+    "credit_min_slack": 0,
+    "dense_union_identical": "345/345",
+    "origin158_regression_identical": "276/276",
+    "refreshes_per_trajectory": {
+      "at_frontier": 61,
+      "inputs": 69,
+      "max": 9,
+      "median": 9.0,
+      "min": 4
+    },
+    "setup_cpu_seconds_median": {
+      "dense": 0.0004860420000000001,
+      "note": "single untimed-protocol run under load; indicative only, C05 measures",
+      "union": 0.000546635
+    },
+    "unit_tests": {
+      "ok": true,
+      "results": [
+        [
+          6,
+          0
+        ]
+      ]
+    }
+  },
+  "equivalence_sha256": "dd8256709106b4bb01347fc0c71f79fd07f63bd33c784ade6a2102ea76165bb6",
+  "pass": true,
+  "source_sha256": "5c1d186212c8f70a459f2a31983fae7d0e722a6f62b75a7c4da023ec67bd8e62",
+  "stage": "C04"
+}

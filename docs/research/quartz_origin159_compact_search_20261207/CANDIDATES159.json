@@ -74,6 +74,33 @@
     "theory_status": "R07 smoothness premise refuted (theory failure); diagnosis numerically checked by the softplus control",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "C05 head timing panels (directions A and B)",
+    "definition": "Train the fixed-feature policy head on the ascending-remapped union of legal classes and write inactive rows back at their initial values; grant a control-variate snapshot refresh only when the projected terminal credit stays positive and the running credit stays above -(n-b).",
+    "empirical_credit": 0,
+    "equation": "grant iff P(t)-(n-m)>0 and S(t)+(b-n) >= -(n-b); S(t)=b t - forwards; P(t)=S(t)+(b-1)(T-t); else beta=max(0,1-sqrt(U/V_s))",
+    "historical_components": [
+      "native_head158 arms",
+      "Origin158 head inputs"
+    ],
+    "id": "N159-C04",
+    "implementation_status": "implementation-verified: 345/345 dense=union, 276/276 Origin158 regression, 138/138 credit invariants",
+    "lineage": [
+      "N158-R01",
+      "N158-C07"
+    ],
+    "mission_link": "Bounds refresh work by the uniform4 work rate at every prefix, so the adaptive arm cannot front-load paid forwards; removes inactive-class work exactly.",
+    "name": "layout-exact compacted head trainer with an anytime work-credit refresh gate",
+    "novelty_scope": "new in the Quartz record: exact union compaction for the head trainer and the two-condition anytime credit gate; row-separable optimizers are standard",
+    "proof": "R05.md, R06.md, C04.md",
+    "reserves": [
+      "per-row union with shared remap",
+      "credit rate adapted to the measured refresh cost"
+    ],
+    "stage": "C04",
+    "theory_status": "R05 and R06 derived; R05 terminal-only defect corrected before implementation",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",
