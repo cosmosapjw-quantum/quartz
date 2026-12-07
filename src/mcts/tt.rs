@@ -191,6 +191,23 @@ impl<M: Copy + Send + Sync + 'static> TtBucket<M> {
             arena: Bump::with_capacity(64 * 1024),
         }
     }
+
+    /// Origin162 `QUARTZ162_LAZY_TT=1` (R03): an untouched bucket holds an empty slot slice and an
+    /// empty arena; `ensure` gives it the eager layout at its first insertion. Every reader treats
+    /// an empty slice as a bucket of vacant slots, so the table's answers are unchanged.
+    fn lazy() -> Self {
+        TtBucket {
+            slots: Vec::new().into_boxed_slice(),
+            arena: Bump::new(),
+        }
+    }
+
+    #[inline]
+    fn ensure(&mut self) {
+        if self.slots.is_empty() {
+            *self = TtBucket::new();
+        }
+    }
 }
 
 impl<M: Copy + Send + Sync + 'static> Drop for TtBucket<M> {
@@ -277,6 +294,8 @@ pub fn leak_node<M: Copy + Send + Sync + 'static>(
 
 pub struct TranspositionTable<M: Copy + Send + Sync + 'static> {
     enabled: bool,
+    /// Origin162 R03: buckets are materialized at their first insertion (`TtBucket::lazy`).
+    lazy: bool,
     /// Per-bucket `RwLock<TtBucket>` (Phase 6.2, 2026-04-25). The hit path
     /// in `get_or_create` and `get` takes a read lock so multiple threads
     /// can probe the same bucket in parallel; the miss path of
@@ -454,8 +473,13 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         std::array::from_fn(|i|self.proof111_stats[i].load(Ordering::Relaxed))
     }
     pub fn new_enabled(enabled: bool) -> Self {
+        Self::with_layout(enabled, crate::mcts::tie162::lazy_tt162())
+    }
+
+    /// `lazy = true`: Origin162 R03 lazy buckets (value-identical; see `TtBucket::lazy`).
+    pub(crate) fn with_layout(enabled: bool, lazy: bool) -> Self {
         let buckets = (0..NUM_BUCKETS)
-            .map(|_| RwLock::new(TtBucket::new()))
+            .map(|_| RwLock::new(if lazy { TtBucket::lazy() } else { TtBucket::new() }))
             .collect();
         let stats = (0..NUM_BUCKETS)
             .map(|_| TtBucketStats::new())
@@ -463,6 +487,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
             .into_boxed_slice();
         TranspositionTable {
             enabled,
+            lazy,
             buckets,
             stats,
             decided_leaf: std::sync::atomic::AtomicBool::new(false),
@@ -499,6 +524,9 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         hash: u64,
         slot_start: usize,
     ) -> Option<ArenaRef<MctsNode<M>>> {
+        if bucket.slots.is_empty() {
+            return None; // lazy bucket (R03): equivalent to a first vacant slot
+        }
         for offset in 0..PROBE_WINDOW {
             let i = (slot_start + offset) & SLOT_MASK;
             // SAFETY: `i & SLOT_MASK` is in [0, MAX_ENTRIES_PER_BUCKET);
@@ -531,6 +559,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         // arena leak contract). This matches the pre-Phase-7 HashMap
         // eviction policy (which `bucket.map.remove(victim_hash)`
         // dropped the ArenaRef without touching the body).
+        bucket.ensure(); // lazy bucket (R03): eager layout before the first insertion
         let mut insert_idx = slot_start;
         let mut min_n: u32 = u32::MAX;
         let mut min_idx = slot_start;
@@ -776,10 +805,11 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         // Slab alloc requires bucket write lock (per the unsafe Sync
         // discipline on TtBucket: only write guards may touch arena).
         let t0 = crate::mcts::profiling::maybe_start_timer();
-        let bucket = self.buckets[idx].write();
+        let mut bucket = self.buckets[idx].write();
         if let Some(t0) = t0 {
             self.record_write_lock_wait(t0.elapsed().as_nanos() as u64);
         }
+        bucket.ensure(); // no-op: the node was inserted into this bucket
 
         // Double-check after acquiring the write lock.
         let existing = node.edges_ptr.load(Ordering::Relaxed);
@@ -818,7 +848,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
     /// non-x86_64 targets this fn is a no-op.
     #[inline(always)]
     pub fn prefetch(&self, hash: u64) {
-        if !self.enabled {
+        if !self.enabled || self.lazy {
             return;
         }
         #[cfg(target_arch = "x86_64")]
@@ -869,6 +899,9 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         if let Some(t0) = t0 {
             self.record_read_lock_wait(t0.elapsed().as_nanos() as u64);
         }
+        if bucket.slots.is_empty() {
+            return None; // lazy bucket (R03)
+        }
         for offset in 0..PROBE_WINDOW {
             let i = (slot_start + offset) & SLOT_MASK;
             let slot = unsafe { bucket.slots.get_unchecked(i) };
@@ -880,6 +913,15 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
             }
         }
         None
+    }
+
+    /// Origin162 R03 diagnostic: buckets holding a slot array (every bucket of an eager table).
+    pub fn materialized_buckets(&self) -> usize {
+        self.buckets.iter().filter(|b| !b.read().slots.is_empty()).count()
+    }
+
+    pub fn is_lazy(&self) -> bool {
+        self.lazy
     }
 
     pub fn size(&self) -> usize {
@@ -1123,5 +1165,63 @@ mod tests {
             &tt.get(0xfeed_beef_cafe_babe).unwrap()
         ));
         assert_eq!(tt.size(), 1);
+    }
+
+    // Origin162 R03/R04: lazy buckets answer exactly as eager ones.
+    #[test]
+    fn lazy_bucket_probe_is_a_miss_and_first_insert_materializes_one_bucket() {
+        use super::NUM_BUCKETS;
+        let tt = TranspositionTable::<usize>::with_layout(true, true);
+        assert!(tt.is_lazy());
+        assert_eq!(tt.materialized_buckets(), 0);
+        assert!(tt.get(0).is_none(), "hash 0 equals the vacant pattern and must still miss");
+        assert!(tt.get(0x1234_5678_9abc_def0).is_none());
+        assert_eq!(tt.materialized_buckets(), 0, "lookups do not materialize");
+        let node = tt.get_or_create(0x1234_5678_9abc_def0, None);
+        assert_eq!(tt.materialized_buckets(), 1);
+        assert!(ArenaRef::ptr_eq(&node, &tt.get(0x1234_5678_9abc_def0).unwrap()));
+        assert_eq!(tt.size(), 1);
+        let eager = TranspositionTable::<usize>::with_layout(true, false);
+        assert_eq!(eager.materialized_buckets(), NUM_BUCKETS);
+        assert!(eager.get(0).is_none());
+    }
+
+    #[test]
+    fn lazy_and_eager_tables_agree_on_a_colliding_operation_sequence() {
+        use super::NUM_BUCKETS;
+        use std::sync::atomic::Ordering;
+        let eager = TranspositionTable::<usize>::with_layout(true, false);
+        let lazy = TranspositionTable::<usize>::with_layout(true, true);
+        let mut x: u64 = 0x9e37_79b9_7f4a_7c15;
+        for step in 0..20_000u64 {
+            x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            // few buckets and few probe windows, so windows overflow and evict
+            let bucket = (x >> 33) % 7;
+            let slot = (x >> 41) % 24;
+            let tag = (x >> 50) % 64;
+            let hash = bucket | (slot << BUCKET_INDEX_BITS) | (tag << 40) | 1;
+            match step % 3 {
+                0 | 1 => {
+                    let a = eager.get_or_create(hash, None);
+                    let b = lazy.get_or_create(hash, None);
+                    assert_eq!(a.hash, b.hash);
+                    // give nodes different visit counts so the eviction choice is exercised
+                    let n = ((x >> 20) % 5) as u32;
+                    a.n_total.store(n, Ordering::Relaxed);
+                    b.n_total.store(n, Ordering::Relaxed);
+                }
+                _ => {
+                    let a = eager.get(hash).map(|n| n.hash);
+                    let b = lazy.get(hash).map(|n| n.hash);
+                    assert_eq!(a, b, "lookup differs at step {step}");
+                }
+            }
+            if step % 997 == 0 {
+                assert_eq!(eager.size(), lazy.size());
+            }
+        }
+        assert_eq!(eager.size(), lazy.size());
+        assert!(lazy.materialized_buckets() <= 7);
+        assert_eq!(eager.materialized_buckets(), NUM_BUCKETS);
     }
 }

@@ -63,7 +63,7 @@ pub(crate) fn root_minimum160() -> bool {
 /// deadline rule and allocator residency together. Every part keeps its own switch.
 pub(crate) fn v2_161() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var("QUARTZ161_V2").as_deref() == Ok("1"))
+    *ON.get_or_init(|| std::env::var("QUARTZ161_V2").as_deref() == Ok("1") || crate::mcts::tie162::v3_162())
 }
 /// Origin161 switch `QUARTZ161_DEADLINE=robust` (or `QUARTZ161_V2=1`), R02 rule. Within deadline
 /// polling: (a) an interval of fewer than S_MIN161 simulations may raise qbar but never replaces
@@ -292,7 +292,8 @@ mod tests154 {
     }
     fn req(admit:bool,logical:u32)->Request154 { Request154 {physical_cap:4096,
         logical_limit:logical,cpu_budget_ns:1_000_000_000_000,memory_admit:admit,include_root_action_scores:true} }
-    fn query<G:GameState>(state:&G,memory:&mut Memory153<G::Move>,request:Request154,model:&'static[u8])->Search154<G::Move>{
+    fn query<G:GameState>(state:&G,memory:&mut Memory153<G::Move>,request:Request154,model:&'static[u8])->Search154<G::Move>
+    where usize: From<G::Move> {
         search154(state,&[],Arc::new(Constant154),Arc::from(model),Arc::from(b"native154-test-origin".as_slice()),154,
             request,memory,cpu_ns()).unwrap()
     }
@@ -492,7 +493,7 @@ pub(crate) fn search154<G: GameState>(
     state: &G, history: &[G::Move], eval: Arc<dyn Evaluator<G>>,
     bytes: Arc<[u8]>, origin: Arc<[u8]>, seed: u64, request: Request154,
     memory: &mut Memory153<G::Move>, cpu_start: u64,
-) -> Result<Search154<G::Move>, String> {
+) -> Result<Search154<G::Move>, String> where usize: From<G::Move> {
     if request.physical_cap == 0 || request.physical_cap > 4096 || request.logical_limit == 0
         || request.logical_limit > 8192 || request.cpu_budget_ns == 0 {
         return Err("INVALID_NATIVE_BUDGET154".into());
@@ -558,6 +559,28 @@ pub(crate) fn search154<G: GameState>(
         .collect();
     let action_scores = request.include_root_action_scores.then(||scores154(state, &edges));
     let chosen = engine.best_move();
+    // Origin162 R02/R04: the final-move rule over the finished root; the tree is unchanged.
+    let tie = crate::mcts::tie162::tie162()?;
+    let mut report162 = serde_json::Value::Null;
+    let chosen = match tie {
+        Some(rule) if chosen.is_some() => {
+            let rows: Vec<crate::mcts::tie162::Edge162> = edges.iter()
+                .map(|e| crate::mcts::tie162::Edge162 { id: usize::from(e.mv), p: e.p, n: e.n, w: e.w })
+                .collect();
+            let native = chosen.and_then(|m| edges.iter().position(|e| e.mv == m));
+            match crate::mcts::tie162::decide162(&rows, native) {
+                Some(d) => {
+                    let id = |i: usize| if i < rows.len() { json!(rows[i].id) } else { serde_json::Value::Null };
+                    report162 = json!({"rule": rule.name(), "native": chosen.map(usize::from), "last": id(d.last),
+                        "prior": id(d.prior), "q": id(d.q), "hybrid": id(d.hybrid), "top": d.top, "tied": d.tied,
+                        "overridden": d.overridden});
+                    if d.overridden { chosen } else { Some(edges[d.pick(rule)].mv) }
+                }
+                None => chosen,
+            }
+        }
+        _ => chosen,
+    };
     let (root_eval, root_hit) = {
         let q = observer.query.lock();
         (
@@ -571,6 +594,7 @@ pub(crate) fn search154<G: GameState>(
         root_eval.value
     };
     let tt_slots = engine.tt.size();
+    let tt_buckets162 = engine.tt.materialized_buckets();
     let registry_bytes = engine.root_state().registry.lock().charged_bytes();
     // All durable records were observed at actual expansion requests. No graph
     // traversal, speculative successor replay, or eager child publication occurs.
@@ -657,6 +681,11 @@ pub(crate) fn search154<G: GameState>(
     if robust161() || v2_161() || resident161() {
         mem["origin161"] = json!({"robust_deadline": robust161(), "v2_bundle": v2_161(),
             "allocator_residency": resident161(), "residency_applied": RESIDENCY161.get().copied()});
+    }
+    if tie.is_some() || crate::mcts::tie162::lazy_tt162() {
+        mem["origin162"] = json!({"v3_bundle": crate::mcts::tie162::v3_162(),
+            "lazy_tt": crate::mcts::tie162::lazy_tt162(), "tt_materialized_buckets": tt_buckets162,
+            "tie_rule": tie.map(|t| t.name()), "decision": report162});
     }
     // Release locks, observer/evaluator and scratch memory before sampling the
     // declared post-stop tail. The returned payload's serialization is outer work.

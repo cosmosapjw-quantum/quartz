@@ -51,6 +51,7 @@ pub mod rng;
 pub mod root;
 pub mod search;
 pub mod select;
+pub(crate) mod tie162;
 pub mod tt;
 
 pub use mod_types::PwConfig;

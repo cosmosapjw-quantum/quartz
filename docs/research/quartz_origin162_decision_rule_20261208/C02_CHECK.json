@@ -1,0 +1,62 @@
+{
+  "build": {
+    "sha256": "f4b04a4a9ef58f66b92256aaddca17885696b25e6cfd1971a015e60e49ef039d",
+    "wall_seconds": 374
+  },
+  "panel": {
+    "buckets": {
+      "128": {
+        "mean": 245.4701086956522,
+        "model_B_at_N_plus_1": 101.4860425015845
+      },
+      "32": {
+        "mean": 232.3953804347826,
+        "model_B_at_N_plus_1": 31.018367197813973
+      }
+    },
+    "problems": [],
+    "totals": {
+      "I1": 1472,
+      "I2": 1472,
+      "I3": 1472,
+      "I4": 1472,
+      "I5": 1472,
+      "I6": 1472,
+      "hybrid_changed": 504,
+      "overridden": 15,
+      "prior_changed": 632,
+      "queries": 1472,
+      "replay_control": 368,
+      "replay_lazy": 368,
+      "replay_n": 368,
+      "rule_recomputed": 1472,
+      "tied": 636
+    }
+  },
+  "pass": true,
+  "stage": "C02",
+  "tests": {
+    "exit_ok": true,
+    "failed": 0,
+    "new_tests": [
+      "mcts::tie162::tests162::engine_override_is_kept_by_every_rule",
+      "mcts::tie162::tests162::equal_values_fall_to_prior_then_id",
+      "mcts::tie162::tests162::multi_visit_tie_goes_to_value_under_q_and_hybrid",
+      "mcts::tie162::tests162::one_visit_fan_out_goes_to_prior_under_hybrid",
+      "mcts::tie162::tests162::only_edges_at_the_top_count_compete",
+      "mcts::tie162::tests162::parser_accepts_the_contract_values_only",
+      "mcts::tie162::tests162::unique_top_is_the_engine_answer_for_every_rule",
+      "mcts::tie162::tests162::zero_visits_answer_the_prior_argmax",
+      "mcts::tt::tests::lazy_and_eager_tables_agree_on_a_colliding_operation_sequence",
+      "mcts::tt::tests::lazy_bucket_probe_is_a_miss_and_first_insert_materializes_one_bucket"
+    ],
+    "passed": 34,
+    "results": [
+      [
+        34,
+        0,
+        0
+      ]
+    ]
+  }
+}

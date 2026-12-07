@@ -26,7 +26,7 @@ PARENT_TREE = '806b658fec69d5aca613ebe206c46d1599ce6ebd'
 PARENT_HARNESS_SHA = 'c66359e5b7dbdb3a31e3b3c43227ba51a445d75de8c2dd85426ab8be47108d57'
 BRANCH = 'research/quartz-origin162-decision-rule-20261208'
 ORDER = [f'{p}{i:02d}' for p in ('R', 'C') for i in range(1, 11)]
-SOURCE_PATHS = ()          # Rust files changed in Origin162 are added here as they change (C02)
+SOURCE_PATHS = ('src/mcts/tie162.rs', 'src/mcts/tt.rs', 'src/mcts/memory154.rs', 'src/mcts/mod.rs')  # C02
 RAW_EXCLUDED_TOP = ('cargo_target', 'cargo_target_head', 'cargo_target162', 'cargo_target162_c08',
                     'src162_c08')   # build trees and the clean source export; binaries are kept in native162/
 TRAILER = ('Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
