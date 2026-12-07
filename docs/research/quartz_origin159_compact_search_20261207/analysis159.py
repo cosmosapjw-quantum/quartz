@@ -5,6 +5,7 @@ Estimator: per lane, seeds averaged per root; lanes within family; six families 
 Uncertainty: 2,000 bootstrap replicates resampling games (cluster) within each lane.
 """
 import gzip
+import hashlib
 import json
 import math
 import sys
@@ -48,7 +49,9 @@ class Lane:
         games = np.asarray(self.meta["games"])
         self.cluster_ids, self.cluster = np.unique(games, return_inverse=True)
         self.k = len(self.cluster_ids)
-        rng = np.random.default_rng(abs(hash(lane)) % (2 ** 32))
+        # Stable per-lane seed. The first version used abs(hash(lane)), which Python salts per
+        # process (PYTHONHASHSEED), so interval endpoints were not reproducible across runs.
+        rng = np.random.default_rng(int.from_bytes(hashlib.sha256(("origin159:" + lane).encode()).digest()[:8], "little"))
         draws = rng.integers(0, self.k, size=(B, self.k))
         self.weights = np.zeros((B, self.k))
         for b in range(B):
@@ -325,7 +328,24 @@ def main():
             arms[f"w{w}_{t}_minus_F"] = {str(n): macro(lanes, diff_fn((w, t), (w, "F"), n)) for n in (32, 128)}
     for t in ("PM", "PJpilot", "PJig"):
         arms[f"w32_{t}_minus_PF"] = {str(n): macro(lanes, diff_fn((32, t), (32, "PF"), n)) for n in (32, 128)}
+    # C03 reserve: calibration-selected K-grid coefficient (selection on calibration rows only, C06_CHECK.json)
+    check6 = D.parents[3] / "quartz_origin159_compact_search_run_20261207/pending_stage_drafts/C06_CHECK.json"
+    if not check6.exists():
+        check6 = D / "C06_CHECK.json"
+    if check6.exists():
+        selection = json.loads(check6.read_text())["calibration_grid_selection"]
+        for w in (8, 32):
+            def sel_fn(lane, w=w, n=None):
+                return diff_fn((w, selection[f"w{w}"][lane.lane]["target"]), (w, "F"), n)(lane)
+            arms[f"w{w}_calgrid_minus_F"] = {str(n): macro(lanes, lambda lane, n=n, f=sel_fn: f(lane, n=n)) for n in (32, 128)}
     report["target_arms"] = arms
+    # the inherited production model as the second baseline (data and training differ from the students)
+    vs_frozen = {}
+    for w in WIDTHS:
+        vs_frozen[f"w{w}"] = {str(n): macro(lanes, diff_fn((w, "F"), ("frozen", "inherited"), n)) for n in (8, 32, 128, 512)}
+        vs_frozen[f"w{w}"]["direct_policy"] = macro(lanes, direct_fn((w, "F"), ("frozen", "inherited")))
+        vs_frozen[f"w{w}"]["noninferior_delta"] = all(vs_frozen[f"w{w}"][str(n)]["ci95"][1] <= DELTA for n in (32, 128))
+    report["students_vs_frozen32"] = vs_frozen
     report["exchange_rate_vs_w32_student"] = {
         lane.lane: {f"w{w}": {str(n): exchange_rate(lane, (w, "F"), (32, "F"), n) for n in (32, 128)} for w in (2, 4, 8, 16)}
         for lane in lanes}
@@ -358,6 +378,9 @@ def main():
                                           for n in (32, 128)) + f"  pass={row['pass_M2']}")
     for k, v in arms.items():
         print(f"ARM {k:22s} " + "  ".join(f"N{n}={v[str(n)]['value']:+.4f}[{v[str(n)]['ci95'][0]:+.4f},{v[str(n)]['ci95'][1]:+.4f}]" for n in (32, 128)))
+    for w, row in vs_frozen.items():
+        print(f"VSFROZEN {w:4s} " + "  ".join(f"N{n}={row[str(n)]['value']:+.4f}[{row[str(n)]['ci95'][0]:+.4f},{row[str(n)]['ci95'][1]:+.4f}]"
+                                        for n in (8, 32, 128, 512)) + f"  direct={row['direct_policy']['value']:+.4f}  nonInf={row['noninferior_delta']}")
     print("R08", report["R08_audit"])
     if report["games"]:
         for k, v in report["games"].items():

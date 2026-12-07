@@ -101,6 +101,32 @@
     "theory_status": "R05 and R06 derived; R05 terminal-only defect corrected before implementation",
     "verification": "C04_CHECK.json"
   },
+  "C05": {
+    "consumer": "C05 head panels (cv_credit1, union) and the MathHarness159 cost/learning events",
+    "definition": "Report every head-panel effect with a 95% interval from resampling inputs (seeds) inside lanes, windows averaged per input, and verify that the re-measured CPU thresholds match the inherited Origin158 budgets before comparing arms.",
+    "empirical_credit": 0,
+    "equation": "macro = mean_f mean_lane mean_seed mean_window x; CI by seed resampling within lane; drift = median(B159/B158)",
+    "historical_components": [
+      "Origin158 head panels"
+    ],
+    "id": "N159-C05",
+    "implementation_status": "implementation-verified; empirical panel",
+    "lineage": [
+      "N158-R01",
+      "N158-R05"
+    ],
+    "mission_link": "Keeps head-training CPU and CE effects typed and paired so a refresh rule is credited only at equal work or equal CPU.",
+    "name": "seed-cluster intervals and a budget-drift check for the inherited head panels",
+    "novelty_scope": "new in the Quartz record: seed-cluster intervals for the head panels; the panels themselves are inherited",
+    "proof": "C05.md",
+    "reserves": [
+      "window-level random effects model for the three timing windows",
+      "CPU-threshold sweep instead of one inherited threshold"
+    ],
+    "stage": "C05",
+    "theory_status": "not a theory claim",
+    "verification": "C05_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",

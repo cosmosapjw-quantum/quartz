@@ -199,14 +199,29 @@ def loss(h, q, mask, w):
     return float(rows.mean())
 
 
-def family_macro(rows, field):
-    lanes, fam = {}, {}
+def family_macro(rows, field, reps=2000):
+    """Windows averaged per input, inputs (seeds) per lane, lanes per family, families equal.
+    Interval: inputs resampled with replacement inside each lane (2,000 replicates)."""
+    per_input = {}
     for r in rows:
-        lanes.setdefault((r["family"], r["lane"]), []).append(r[field])
+        per_input.setdefault((r["family"], r["lane"], r["key"]), []).append(r[field])
+    lanes = {}
+    for (family, lane, key), values in per_input.items():
+        lanes.setdefault((family, lane), []).append(float(np.mean(values)))
+    fam = {}
     for (family, lane), values in lanes.items():
         fam.setdefault(family, []).append(float(np.mean(values)))
     means = {k: float(np.mean(v)) for k, v in sorted(fam.items())}
-    return dict(value=float(np.mean(list(means.values()))), families=means)
+    rng = np.random.default_rng(1595777)
+    boot = np.zeros(reps)
+    for b in range(reps):
+        fb = {}
+        for (family, lane), values in lanes.items():
+            v = np.asarray(values)
+            fb.setdefault(family, []).append(float(v[rng.integers(0, len(v), len(v))].mean()))
+        boot[b] = np.mean([np.mean(x) for x in fb.values()])
+    return dict(value=float(np.mean(list(means.values()))), families=means,
+                ci95=[float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))])
 
 
 def analyze():
@@ -247,8 +262,10 @@ def analyze():
           loss="policy CE against the Origin158 named128 reference on test rows"))
     for mode, comps in out.items():
         for c in comps:
-            print(f"HEAD159 {mode:5s} {c['candidate']:20s} vs {c['baseline']:16s} cpu_saving={c['cpu_saving']['value']:+.4f} "
-                  f"ce_gain={c['test_ce_gain']['value']:+.6f} updates={c['mean_updates']:.0f}/{c['mean_base_updates']:.0f}", flush=True)
+            cs, cg = c["cpu_saving"], c["test_ce_gain"]
+            print(f"HEAD159 {mode:5s} {c['candidate']:20s} vs {c['baseline']:16s} cpu_saving={cs['value']:+.4f}"
+                  f"[{cs['ci95'][0]:+.4f},{cs['ci95'][1]:+.4f}] ce_gain={cg['value']:+.6f}[{cg['ci95'][0]:+.6f},{cg['ci95'][1]:+.6f}] "
+                  f"updates={c['mean_updates']:.0f}/{c['mean_base_updates']:.0f}", flush=True)
 
 
 if __name__ == "__main__":
