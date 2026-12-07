@@ -159,5 +159,32 @@
     "stage": "R06",
     "theory_status": "derived (R06.1); horizon agreement measured (78% endpoint sign agreement)",
     "verification": "R06_CHECK.json"
+  },
+  "R07": {
+    "consumer": "C02 native switch QUARTZ160_PRIOR_TEMPERATURE; C06 temperature calibration",
+    "definition": "Replace the search prior P by P^(1/tau)/Z at expansion (stored targets unchanged), select tau per width from {0.8, 1.0, 1.25, 1.6, 2.0} by typed regret at N = 8 on calibration roots, and report test-root regret at N = 8, 32, 128; the CE-optimal tau* is a pre-registered predictor.",
+    "empirical_credit": 0,
+    "equation": "P_tau(a) = P(a)^(1/tau) / sum_b P(b)^(1/tau); tau_hat(h) = argmin_tau r_cal(h, tau, N = 8)",
+    "historical_components": [
+      "QZ139MLP students",
+      "PUCT c_puct 2.0"
+    ],
+    "id": "N160-R07",
+    "implementation_status": "tau* measurement implemented (check_R160.py R07); native switch in C02",
+    "lineage": [
+      "N159-C07",
+      "N159-R08"
+    ],
+    "mission_link": "Targets the low-budget deficit of narrow students (Origin159: +0.023 at width 2, N = 8) without changing the network.",
+    "name": "width-specific prior temperature selected by low-budget regret",
+    "novelty_scope": "new in the Quartz record: width-dependent search-prior temperature; prior temperature in PUCT is standard",
+    "proof": "R07.md",
+    "reserves": [
+      "width-specific c_puct",
+      "per-node temperature from root entropy"
+    ],
+    "stage": "R07",
+    "theory_status": "mechanism derived (R07.1, first-visit order); tau* measured (width 2: 1.09 to width 32: 2.03)",
+    "verification": "R07_CHECK.json"
   }
 }
