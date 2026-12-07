@@ -103,6 +103,32 @@
     "theory_status": "tests N160-R05 predictions (iii), (iv) and N160-R06 prediction (vii)",
     "verification": "C04_CHECK.json"
   },
+  "C05": {
+    "consumer": "MathHarness160 cost/complete_iteration_cpu_saving and decision/typed_regret_difference_V_on_minus_off",
+    "definition": "Time mcts_demo159, mcts_demo160 without switches and mcts_demo160 with package V on the same roots, seeds and budgets in rotated order (min over three repeats, paired per-root log-ratios, root bootstrap, family macro); then run V on and V off at the median V-off CPU of N = 32 and N = 128 and compare typed regret by game-cluster bootstrap.",
+    "empirical_credit": 0,
+    "equation": "kappa = exp(macro mean log(cpu_off / cpu_on)); equal-CPU effect = macro mean (r_on - r_off) at C(N) = median cpu_off(N)",
+    "historical_components": [
+      "timing159 interleaved design",
+      "same-round dependency: N160-R01 prediction, N160-C02 executable"
+    ],
+    "id": "N160-C05",
+    "implementation_status": "implemented and run",
+    "lineage": [
+      "N159-C08"
+    ],
+    "mission_link": "Measures the complete per-iteration cost saving at identical decisions and whether it buys decision quality at equal CPU.",
+    "name": "paired interleaved timing of package V and an equal-CPU decision panel",
+    "novelty_scope": "inherited timing design (N159-C08) applied to the complete iteration; equal-CPU panel added",
+    "proof": "C05.md",
+    "reserves": [
+      "quiet-machine replication",
+      "cycle-count timing"
+    ],
+    "stage": "C05",
+    "theory_status": "tests N160-R01 prediction (i)",
+    "verification": "C05_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",
