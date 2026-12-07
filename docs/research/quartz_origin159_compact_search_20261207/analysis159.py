@@ -128,20 +128,33 @@ def interp_logn(xs, ys, x):
     return np.interp(np.log(x), lx, ys)
 
 
+def steady_budgets(lane, key):
+    """Budgets whose searches never follow a model switch: every budget after the model's first one.
+
+    In the evaluation protocol each model is re-bound once per root, at its first budget; that
+    search also carries the switch overhead (C07: 0.5-1.3 ms on TicTacToe, beyond the bind
+    receipt). Deployment runs one model per process, so equal-CPU curves use steady searches.
+    """
+    first = lane.meta["models"][lane.groups[key][0]]["budgets"][0]
+    return [n for n in lane.budgets if n > first]
+
+
 def equal_cpu_fn(cand, base, n0):
-    """Regret of cand at the CPU the base spends for n0 iterations, minus base regret at n0."""
+    """Regret of cand at the steady-state CPU the base spends for n0 iterations, minus base regret at n0."""
     def fn(lane):
         if cand not in lane.groups or base not in lane.groups:
             return None
         rc, rb = curve(lane, cand), curve(lane, base)
-        cc = {n: np.median(lane.per_root(cand, "cpu_ns", n)) for n in rc}
+        if n0 not in rb or n0 not in steady_budgets(lane, base):
+            return None
+        cost_ns = [n for n in steady_budgets(lane, cand) if n in rc]
+        cpus = np.array([np.median(lane.per_root(cand, "cpu_ns", n)) for n in cost_ns])
         cb = np.median(lane.per_root(base, "cpu_ns", n0))
-        ns = sorted(rc)
-        cpus = np.array([cc[n] for n in ns])
-        if not (cpus.min() <= cb <= cpus.max()) or n0 not in rb:
+        if not (cpus.min() <= cb <= cpus.max()):
             return None
         cpus = np.maximum.accumulate(cpus)
-        n_eq = float(np.exp(np.interp(cb, cpus, np.log(ns))))
+        n_eq = float(np.exp(np.interp(cb, cpus, np.log(cost_ns))))
+        ns = sorted(rc)
         stack = np.stack([rc[n] for n in ns])                       # (budgets, n_roots)
         point_curve = stack.mean(1)
         boot_curves = (lane.root_weights @ stack.T) / lane.root_weights.sum(1, keepdims=True)   # (B, budgets)
@@ -199,27 +212,35 @@ def r08_audit(lane):
 
 
 def costs(lane):
+    """Per-iteration and intercept CPU from the evaluation panel (concurrent workers), bind CPU per model."""
     out = {}
-    for w in WIDTHS:
-        key = (w, "F")
+    keys = [(f"w{w}", (w, "F")) for w in WIDTHS] + [("frozen32", ("frozen", "inherited"))]
+    for name, key in keys:
         if key not in lane.groups:
             continue
-        ns = sorted(curve(lane, key))
+        ns = [n for n in steady_budgets(lane, key) if n in curve(lane, key)]
         med = [np.median(lane.per_root(key, "cpu_ns", n)) for n in ns]
         it = [np.mean(lane.per_root(key, "iterations", n)) for n in ns]
         slope, intercept = np.polyfit(it, med, 1)
+        first = lane.meta["models"][lane.groups[key][0]]["budgets"][0]
+        first_cpu = float(np.median(lane.per_root(key, "cpu_ns", first)))
         bind = lane.arr["bind_cpu_ns"][lane.groups[key]]
-        out[w] = dict(c_it_ns=float(slope), c0_ns=float(intercept), bind_cpu_ns_median=float(np.median(bind[bind >= 0])))
-    if "frozen" not in out and ("frozen", "inherited") in lane.groups:
-        key = ("frozen", "inherited")
-        ns = sorted(curve(lane, key))
-        med = [np.median(lane.per_root(key, "cpu_ns", n)) for n in ns]
-        it = [np.mean(lane.per_root(key, "iterations", n)) for n in ns]
-        slope, intercept = np.polyfit(it, med, 1)
-        bind = lane.arr["bind_cpu_ns"][lane.groups[key]]
-        out["frozen32"] = dict(c_it_ns=float(slope), c0_ns=float(intercept),
-                               bind_cpu_ns_median=float(np.median(bind[bind >= 0])))
+        out[name] = dict(c_it_ns=float(slope), c0_ns=float(intercept), steady_budgets=ns,
+                         first_search_after_switch_overhead_ns=first_cpu - float(intercept + slope * first),
+                         bind_cpu_ns_median=float(np.median(bind[bind >= 0])) if (bind >= 0).any() else None)
     return out
+
+
+def equal_cpu_ratio(lane, cand, base, n0):
+    """Iterations the candidate reaches at the base's steady CPU for n0 iterations, divided by n0."""
+    if cand not in lane.groups or base not in lane.groups:
+        return None
+    cost_ns = [n for n in steady_budgets(lane, cand) if n in curve(lane, cand)]
+    cpus = np.maximum.accumulate([np.median(lane.per_root(cand, "cpu_ns", n)) for n in cost_ns])
+    cb = np.median(lane.per_root(base, "cpu_ns", n0))
+    if not (cpus.min() <= cb <= cpus.max()):
+        return None
+    return float(np.exp(np.interp(cb, cpus, np.log(cost_ns))) / n0)
 
 
 def games():
@@ -288,6 +309,16 @@ def main():
         m2[f"w{w}"] = {str(n0): macro(lanes, equal_cpu_fn((w, "F"), (32, "F"), n0)) for n0 in (32, 128)}
         m2[f"w{w}"]["pass_M2"] = all(m2[f"w{w}"][str(n0)]["ci95"][1] <= DELTA for n0 in (32, 128))
     report["M2_equal_cpu_vs_w32_student"] = m2
+    ratios = {}
+    for w in (2, 4, 8, 16):
+        for n0 in (32, 128):
+            per_lane = {lane.lane: equal_cpu_ratio(lane, (w, "F"), (32, "F"), n0) for lane in lanes}
+            fam = {}
+            for lane in lanes:
+                if per_lane[lane.lane] is not None:
+                    fam.setdefault(lane.family, []).append(per_lane[lane.lane])
+            ratios[f"w{w}_N{n0}"] = dict(lanes=per_lane, family_macro=float(np.mean([np.mean(v) for v in fam.values()])) if fam else None)
+    report["equal_cpu_iteration_ratio_vs_w32_student"] = ratios
     arms = {}
     for w in (8, 32):
         for t in ("Fmix", "K025", "K050", "K075", "K100", f"Kpilot{w}") + (("PF", "PM", "PJpilot", "PJig") if w == 32 else ()):

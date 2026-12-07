@@ -47,6 +47,33 @@
     "theory_status": "R01.1 derived; R02.1 derived",
     "verification": "C02_CHECK.json"
   },
+  "C03": {
+    "consumer": "R07 selector (train159 pilots) and the C07 target-arm analysis",
+    "definition": "Per seed and horizon T, compare the exact forward-over-reverse derivative of the unrolled calibration loss with central differences over decreasing steps; the agreement radius certifies the implementation and bounds the alpha-scale on which local derivatives may drive selection; a smooth-activation control separates non-smoothness from chaos.",
+    "empirical_credit": 0,
+    "equation": "r_T = max{eps: |J_JVP(0) - (J_T(eps)-J_T(-eps))/(2 eps)| <= 1e-6 |J_JVP(0)|}; derivative-based selection admissible only if r_T >~ alpha-scale",
+    "historical_components": [
+      "Origin158 initial-gradient safe-alpha rule"
+    ],
+    "id": "N159-C03",
+    "implementation_status": "data 23/23 lanes verified; JVP exact (agreement <=1e-8 where no kink lies within eps)",
+    "lineage": [
+      "N158-R06",
+      "N158-R10"
+    ],
+    "mission_link": "Prevents a paid teacher-selection signal from being credited when it cannot predict loss changes at the scale it acts on.",
+    "name": "horizon-resolved derivative audit of the unrolled teacher selector",
+    "novelty_scope": "new in the Quartz record: horizon/step resolved JVP-FD audit with a softplus control; the chaos failure mode (Metz et al. 2021) is known and ruled out here",
+    "proof": "C03.md",
+    "reserves": [
+      "derivative-free secant/grid selector on the unrolled path",
+      "calibration selection over trained grid models",
+      "softplus students"
+    ],
+    "stage": "C03",
+    "theory_status": "R07 smoothness premise refuted (theory failure); diagnosis numerically checked by the softplus control",
+    "verification": "C03_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",

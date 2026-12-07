@@ -17,7 +17,7 @@
       "name": "machine-checked execution contract with active-writer-safe raw snapshots",
       "novelty_scope": "infrastructure; new in the Quartz record only as the deferral rule replacing a blocking assertion",
       "proof": "C01.md",
-      "proposal_weight": 0.08326648577681478,
+      "proposal_weight": 0.07686256127483829,
       "reserves": [
         "gate predicates evaluated over result files",
         "content-defined chunking of growing logs"
@@ -49,7 +49,7 @@
       "name": "width-general evaluator header with a value-identical sparse/dense transposed forward",
       "novelty_scope": "the exact-order zero-skipping transposed forward and the width family are new in the Quartz native evaluator; zero-skipping sparse inference is standard",
       "proof": "R02.md, C02.md",
-      "proposal_weight": 0.08334046856765973,
+      "proposal_weight": 0.07693085440345551,
       "reserves": [
         "int8/bf16 first layer with per-query exactness certificate",
         "feature-hash caching across sibling expansions"
@@ -57,6 +57,38 @@
       "stage": "C02",
       "theory_status": "R01.1 derived; R02.1 derived",
       "verification": "C02_CHECK.json"
+    },
+    "N159-C03": {
+      "consumer": "R07 selector (train159 pilots) and the C07 target-arm analysis",
+      "definition": "Per seed and horizon T, compare the exact forward-over-reverse derivative of the unrolled calibration loss with central differences over decreasing steps; the agreement radius certifies the implementation and bounds the alpha-scale on which local derivatives may drive selection; a smooth-activation control separates non-smoothness from chaos.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "r_T = max{eps: |J_JVP(0) - (J_T(eps)-J_T(-eps))/(2 eps)| <= 1e-6 |J_JVP(0)|}; derivative-based selection admissible only if r_T >~ alpha-scale",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin158 initial-gradient safe-alpha rule"
+      ],
+      "id": "N159-C03",
+      "implementation_status": "data 23/23 lanes verified; JVP exact (agreement <=1e-8 where no kink lies within eps)",
+      "initial_log_priority": 0.0007515945076477257,
+      "lineage": [
+        "N158-R06",
+        "N158-R10"
+      ],
+      "log_priority": 0.0007515945076477257,
+      "mission_link": "Prevents a paid teacher-selection signal from being credited when it cannot predict loss changes at the scale it acts on.",
+      "name": "horizon-resolved derivative audit of the unrolled teacher selector",
+      "novelty_scope": "new in the Quartz record: horizon/step resolved JVP-FD audit with a softplus control; the chaos failure mode (Metz et al. 2021) is known and ruled out here",
+      "proof": "C03.md",
+      "proposal_weight": 0.07690878512993268,
+      "reserves": [
+        "derivative-free secant/grid selector on the unrolled path",
+        "calibration selection over trained grid models",
+        "softplus students"
+      ],
+      "stage": "C03",
+      "theory_status": "R07 smoothness premise refuted (theory failure); diagnosis numerically checked by the softplus control",
+      "verification": "C03_CHECK.json"
     },
     "N159-R01": {
       "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
@@ -78,7 +110,7 @@
       "name": "evaluator-share ceiling and two-unit miniaturization contract",
       "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
       "proof": "R01.md",
-      "proposal_weight": 0.08335763978281807,
+      "proposal_weight": 0.07694670506266868,
       "stage": "R01",
       "theory_status": "derived; numerically checked",
       "verification": "R01_CHECK.json"
@@ -103,7 +135,7 @@
       "name": "value-identical zero-skipping evaluation kernel",
       "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
       "proof": "R02.md",
-      "proposal_weight": 0.08334046856765973,
+      "proposal_weight": 0.07693085440345551,
       "stage": "R02",
       "theory_status": "derived; implementation-verified on 1,104 native queries",
       "verification": "R02_CHECK.json"
@@ -128,7 +160,7 @@
       "name": "typed regret estimands, evaluation exchange rate and equal-CPU dominance",
       "novelty_scope": "regret proxies are inherited (Origin156-158); the exchange-rate envelope and the explicit monotonicity premise with its counterexample are new in the Quartz record",
       "proof": "R03.md",
-      "proposal_weight": 0.08333101227059798,
+      "proposal_weight": 0.07692212534492575,
       "stage": "R03",
       "theory_status": "derived; counterexample checked",
       "verification": "R03_CHECK.json"
@@ -153,7 +185,7 @@
       "name": "off-trajectory sibling augmentation for in-search covariate shift",
       "novelty_scope": "covariate-shift correction by aggregating learner-visited states is established (DAgger, Ross et al. 2011); the fixed-budget sibling-deviation construction for a search evaluator is new in the Quartz record",
       "proof": "R04.md",
-      "proposal_weight": 0.08331656065071115,
+      "proposal_weight": 0.07690878512993268,
       "stage": "R04",
       "theory_status": "derived bound; performance conjectural",
       "verification": "R04_CHECK.json"
@@ -179,7 +211,7 @@
       "name": "anytime work-credit refresh gate with damped variance fallback",
       "novelty_scope": "loopless/epoch refresh (L-SVRG) and token-bucket credit are established; the prefix-feasible two-condition gate that reproduces the exact Origin158 frontier online and composes with R05(158) damping is new in the Quartz record",
       "proof": "R05.md",
-      "proposal_weight": 0.08335142839506555,
+      "proposal_weight": 0.07694097136300922,
       "stage": "R05",
       "theory_status": "derived; exhaustively checked on 2,538 geometries and 24,832 request patterns",
       "verification": "R05_CHECK.json"
@@ -204,7 +236,7 @@
       "name": "exact active-action union compaction for fixed-feature masked CE",
       "novelty_scope": "zero gradients outside the support are elementary; the exactness contract (row-separable optimizer, no decay, order-preserving reductions) and its application to both baseline and candidate arms are new in the Quartz record",
       "proof": "R06.md",
-      "proposal_weight": 0.08334046856765973,
+      "proposal_weight": 0.07693085440345551,
       "stage": "R06",
       "theory_status": "derived; checked bitwise on 300 random instances; decay counterexample",
       "verification": "R06_CHECK.json"
@@ -229,7 +261,7 @@
       "name": "paid path-sensitivity teacher coefficient",
       "novelty_scope": "forward-mode hypergradients through SGD are established (Franceschi et al. 2017); the paid pilot selector with fallback for Quartz teacher mixtures and the explicit counterexample to the initial-gradient rule are new in the Quartz record",
       "proof": "R07.md",
-      "proposal_weight": 0.08331656065071115,
+      "proposal_weight": 0.07690878512993268,
       "stage": "R07",
       "theory_status": "derived; exact tangent recursion and counterexample checked symbolically",
       "verification": "R07_CHECK.json"
@@ -253,7 +285,7 @@
       "name": "decision-disagreement regret transfer certificate",
       "novelty_scope": "elementary inequality; its use as an always-on audit of the native regret pipeline and as a width prescreen is new in the Quartz record",
       "proof": "R08.md",
-      "proposal_weight": 0.08331385782530593,
+      "proposal_weight": 0.07690629016588874,
       "stage": "R08",
       "theory_status": "derived; checked",
       "verification": "R08_CHECK.json"
@@ -277,7 +309,7 @@
       "name": "size namespace and width-family correlation accounting",
       "novelty_scope": "extends the Origin158 typed-event contract; size units and width-family grouping are new in the Quartz record",
       "proof": "R09.md",
-      "proposal_weight": 0.0833674091621781,
+      "proposal_weight": 0.07695572312583614,
       "stage": "R09",
       "theory_status": "derived; checked",
       "verification": "R09_CHECK.json"
@@ -302,7 +334,7 @@
       "name": "prospective regime-typed budget schedule",
       "novelty_scope": "the cost model is R01; predicting the inherited 1,486/4,968 zero-iteration queries from init-versus-budget and designing budgets by it are new in the Quartz record",
       "proof": "R10.md",
-      "proposal_weight": 0.08335763978281807,
+      "proposal_weight": 0.07694670506266868,
       "stage": "R10",
       "theory_status": "derived; retrospectively checked on 506 Origin158 cells (98.8%)",
       "verification": "R10_CHECK.json"
