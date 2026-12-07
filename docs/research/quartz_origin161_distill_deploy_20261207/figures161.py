@@ -44,21 +44,24 @@ def letters(axes, helpers):
 
 def figure_budget_tail(d, helpers=None):
     f = d["figure1"]
-    fig, ax = plt.subplots(figsize=(3.5, 2.9))
+    fig, ax = plt.subplots(figsize=(7.2, 2.8))
     grid = [g for g in f["grid"] if g >= 1.1]
     x = np.arange(len(grid))
     labels = {"V2": "V2 bundle", "V_rm": "Origin160 configuration, same session", "O160": "Origin160 C08 records"}
+    top = 0
     for i, arm in enumerate(("V2", "V_rm", "O160")):
         counts = [f["count_above"][arm][f["grid"].index(g)] for g in grid]
+        top = max(top, max(counts))
         bars = ax.bar(x + (i - 1) * 0.27, counts, width=0.25, color=REGIME_COLOURS[arm], label=labels[arm])
         for b, c in zip(bars, counts):
-            ax.text(b.get_x() + b.get_width() / 2, c + 0.6, str(c), ha="center", va="bottom", fontsize=6)
+            ax.text(b.get_x() + b.get_width() / 2, c + 0.8, str(c), ha="center", va="bottom", fontsize=7)
     ax.set_xticks(x, [f"> {g:g}×" for g in grid])
+    ax.set_xlim(-0.6, len(grid) - 0.4)
+    ax.set_ylim(0, top * 1.45)
     ax.set_xlabel("query CPU / budget")
     ax.set_ylabel(f"queries (of {f['queries']['V2']:,} per arm)")
-    ax.set_title("The robust deadline removes the overshoot tail")
-    ax.legend(loc="upper right")
-    ax.margins(y=0.12)
+    ax.set_title("The robust deadline nearly removes the overshoot tail")
+    ax.legend(loc="upper center", ncol=3)
     return fig
 
 
@@ -80,7 +83,7 @@ def figure_students(d, helpers=None):
     ax.set_xlabel("student width")
     ax.set_ylabel("typed regret, arm − L (same width)")
     ax.set_title("Native search erases the arm differences")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
     ax = axes[1]
     for arm, dx in (("L", -0.12), ("LW", -0.04), ("KS", 0.04), ("KSW", 0.12)):
         hs = (2, 4, 8, 16, 64, 128) if arm == "L" else (2, 4, 8, 16)
@@ -95,14 +98,14 @@ def figure_students(d, helpers=None):
     ax.set_xlabel("width")
     ax.set_ylabel("typed regret − L-w32 (N = 32)")
     ax.set_title("Gap to width 32 at N = 32")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3)
     letters(axes, helpers)
     return fig
 
 
 def figure_deploy(d, helpers=None):
     f = d["figure3"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(width_ratios=[1, 1.35], wspace=0.3))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 4.2), gridspec_kw=dict(width_ratios=[1, 1.35], wspace=0.35))
     ax = axes[0]
     x = np.arange(len(FAMILIES))
     for n, dx, colour in (("32", -0.15, "#2f855a"), ("128", 0.15, "#2b6cb0")):
@@ -113,23 +116,21 @@ def figure_deploy(d, helpers=None):
     ax.set_xticks(x, FAMILIES, rotation=30, ha="right")
     ax.set_ylabel("query CPU, V / V2 (same decisions)")
     ax.set_title("V2 bundle against package V")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=1)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=1)
     ax.margins(y=0.15)
     ax = axes[1]
     rows = ("novelty", "significance", "deploy", "convergence")
     levels = {"novelty": ["N0", "N1", "N2", "N3"], "significance": ["S0", "S1", "S2", "S3"],
               "deploy": ["D0", "D1", "D2", "D3"], "convergence": ["exploring", "narrowing", "converging", "converged"]}
     stages = [j["stage"] for j in f["judgments"]]
-    grid = np.array([[levels[r].index(j[r]) for j in f["judgments"]] for r in rows], dtype=float)
+    grid = np.array([[levels[r].index(j[r]) for r in rows] for j in f["judgments"]], dtype=float)
     ax.imshow(grid, cmap="Blues", vmin=-0.6, vmax=3.4, aspect="auto")
-    short = {"exploring": "exp", "narrowing": "nar", "converging": "cvg", "converged": "done"}
-    for i, r in enumerate(rows):
-        for k, j in enumerate(f["judgments"]):
-            v = j[r]
-            ax.text(k, i, short.get(v, v), ha="center", va="center", fontsize=5.5,
-                    color="white" if grid[i, k] >= 2.5 else "0.1")
-    ax.set_xticks(range(len(stages)), stages, rotation=90)
-    ax.set_yticks(range(len(rows)), rows)
+    for k, j in enumerate(f["judgments"]):
+        for i, r in enumerate(rows):
+            ax.text(i, k, j[r], ha="center", va="center", fontsize=7,
+                    color="white" if grid[k, i] >= 2.5 else "0.1")
+    ax.set_yticks(range(len(stages)), stages)
+    ax.set_xticks(range(len(rows)), rows)
     ax.set_title("Per-stage judgments")
     for s in ax.spines.values():
         s.set_visible(False)
@@ -140,7 +141,7 @@ def figure_deploy(d, helpers=None):
 
 def figure_diagnosis(d, helpers=None):
     f = d["figure4"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), gridspec_kw=dict(width_ratios=[1, 2.7], wspace=0.28))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), gridspec_kw=dict(width_ratios=[1, 2.7], wspace=0.38))
     ax = axes[0]
     copies = sorted(f["concurrency"], key=int)
     rng = np.random.default_rng(161)
@@ -157,7 +158,7 @@ def figure_diagnosis(d, helpers=None):
     ax.set_ylim(0, 0.62)
     ax.set_xlabel("copies at once (32 games each);\nmedian entry CPU / budget")
     ax.set_ylabel("V2 score against package V (go5_cn)")
-    ax.set_title("Losses grow with contention")
+    ax.set_title("Losses grow with load")
     ax = axes[1]
     t = f["ties"]
     lanes = t["lanes"]
