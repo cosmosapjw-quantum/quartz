@@ -163,6 +163,38 @@
     "theory_status": "R03 residency prediction and R07 kappa assumption tested",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "C08 budget criterion, C10 convergence rule (budget line)",
+    "definition": "Paired regime panel: per lane and model, the Origin160 C08 budgets and roots, two mcts_demo161 processes (Origin160 configuration V + root minimum, and V2) queried alternately, with the Origin160 C08 records as a third column; acceptance as frozen in R08.",
+    "empirical_credit": 0,
+    "equation": "share{CPU > 1.5 C_k} <= 0.001, #{CPU > 3 C_k} = 0, reach >= 0.95, init-only = 0",
+    "historical_components": [
+      "Origin160 C08 regime protocol and budgets",
+      "root-minimum contract"
+    ],
+    "id": "N161-C06",
+    "implementation_status": "regime161.py on 23 lanes; check_C06.py recount equal",
+    "judgment": {
+      "convergence": "converged",
+      "deploy": "D2",
+      "novelty": "N1",
+      "rationale": "V2: 1/8,832 above 1.5x (entry excess), 0 above 3x, reach >= 0.997; Origin160 configuration in the same session: 36 and 24",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-C08"
+    ],
+    "mission_link": "Shows that CPU-budgeted search under V2 honours its budget contract, the deployment blocker of Origin160.",
+    "name": "the V2 bundle meets the R08 budget criterion at the Origin160 budgets",
+    "novelty_scope": "prospective replication of R02",
+    "proof": "C06.md",
+    "reserves": [
+      "budgets below the entry cost (N = 8 in hex5) need an entry-aware floor if they are ever deployed"
+    ],
+    "stage": "C06",
+    "theory_status": "R02 guarantee domain (>= 16 simulations of room) confirmed: 0 overshoot there",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",
