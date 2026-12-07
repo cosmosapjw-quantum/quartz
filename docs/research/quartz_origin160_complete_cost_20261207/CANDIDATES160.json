@@ -79,5 +79,31 @@
     "stage": "R03",
     "theory_status": "derived (R03.1-R03.3); simulated",
     "verification": "R03_CHECK.json"
+  },
+  "R04": {
+    "consumer": "C07 frontier evaluation (per-lane and per-family selection)",
+    "definition": "Test H_k: Delta(h_k) > delta for widths in decreasing order at one-sided level alpha, stop at the first non-rejection, select the smallest width whose larger neighbours were all rejected, and re-estimate the selected width on disjoint test roots.",
+    "empirical_credit": 0,
+    "equation": "hhat = min{h_k : H_1..H_k rejected}; FWER(false certification) <= alpha; Delta_test(hhat) unbiased for the selected configuration",
+    "historical_components": [
+      "Origin159 M1 noninferiority certificate",
+      "game-cluster bootstrap"
+    ],
+    "id": "N160-R04",
+    "implementation_status": "power analysis implemented (check_R160.py R04); selection implemented in C07",
+    "lineage": [
+      "N159-R04",
+      "N159-C07"
+    ],
+    "mission_link": "Turns the Origin159 macro certificate into a deployable per-lane width choice without multiplicity inflation or winner's-curse bias.",
+    "name": "monotone fixed-sequence width frontier with held-out validation",
+    "novelty_scope": "new in the Quartz record: fixed-sequence frontier selection for student width; fixed-sequence testing itself is standard",
+    "proof": "R04.md",
+    "reserves": [
+      "Bayesian hierarchical frontier sharing strength across lanes of a family"
+    ],
+    "stage": "R04",
+    "theory_status": "derived (R04.1); power checked on Origin159 arrays",
+    "verification": "R04_CHECK.json"
   }
 }

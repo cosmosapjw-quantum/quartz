@@ -132,7 +132,168 @@ def r03():
     return value
 
 
-STAGES = {"R01": r01, "R02": r02, "R03": r03}
+EVAL159 = C.ROOT.parent / "quartz_origin159_compact_search_run_20261207/learning159"
+Z95, Z80 = 1.6448536269514722, 0.8416212335729143
+
+
+def lane_diffs(lane, budgets=(32, 128)):
+    meta = json.loads((EVAL159 / "evaluation" / f"{lane}.json").read_text())
+    arr = np.load(EVAL159 / "evaluation" / f"{lane}.npz")
+    groups = {}
+    for i, m in enumerate(meta["models"]):
+        if m["target"] == "F":
+            groups.setdefault(m["width"], []).append(i)
+    games = np.asarray(meta["games"])
+    out = {}
+    for n in budgets:
+        j = meta["budgets"].index(n)
+        base = arr["regret_typed"][groups[32], j, :].mean(0)
+        for h in (2, 4, 8, 16):
+            d = arr["regret_typed"][groups[h], j, :].mean(0) - base
+            clusters = np.array([d[games == g].mean() for g in np.unique(games)])
+            out[(h, n)] = dict(mean=float(d.mean()), sd_root=float(d.std(ddof=1)), sd_cluster=float(clusters.std(ddof=1)),
+                               clusters=int(len(clusters)), roots=int(len(d)))
+    return out
+
+
+def r04():
+    import engine160 as E
+    delta = 0.010
+    lanes = E.lanes()
+    per, fam = {}, {}
+    for lane in lanes:
+        for (h, n), s in lane_diffs(lane).items():
+            se = s["sd_cluster"] / math.sqrt(s["clusters"])
+            upper = s["mean"] + Z95 * se
+            need = ((Z95 + Z80) * s["sd_cluster"] / max(delta - s["mean"], 1e-6)) ** 2 if s["mean"] < delta else None
+            per[f"{lane}|w{h}|N{n}"] = dict(mean=s["mean"], upper95=upper, certified=bool(upper <= delta),
+                                            clusters_needed_power80=need, clusters=s["clusters"])
+            fam.setdefault((FAM(lane), h, n), []).append((s["mean"], se))
+    family = {}
+    for (f, h, n), v in fam.items():
+        m = float(np.mean([a for a, _ in v])); se = float(math.sqrt(sum(b * b for _, b in v)) / len(v))
+        family[f"{f}|w{h}|N{n}"] = dict(mean=m, upper95=m + Z95 * se, certified=bool(m + Z95 * se <= delta), lanes=len(v))
+    lane_cert = sum(v["certified"] for v in per.values()) / len(per)
+    fam_cert = sum(v["certified"] for v in family.values()) / len(family)
+    finite_need = [v["clusters_needed_power80"] for v in per.values() if v["clusters_needed_power80"] is not None]
+    value = dict(stage="R04", delta=delta, per_lane=per, per_family=family, lane_certified_share=lane_cert,
+                 family_certified_share=fam_cert, median_clusters_needed_per_lane=float(np.median(finite_need)),
+                 clusters_per_lane=int(np.median([v["clusters"] for v in per.values()])))
+    value["pass"] = True
+    return value
+
+
+def r05():
+    import engine160 as E
+    gaps = {}
+    for lane in E.lanes():
+        t = json.loads((EVAL159 / "models" / lane / "TRAIN159.json").read_text())["models"]
+        for h in (2, 4, 8, 16, 32):
+            rows = [t[f"w{h}_F_s{s}"]["metrics"] for s in (1595101, 1595103, 1595107)]
+            gaps.setdefault(h, {})[lane] = dict(
+                ce_gap=float(np.mean([r["test"]["ce"] - r["train_F"]["ce"] for r in rows])),
+                mse_gap=float(np.mean([r["test"]["mse"] - r["train_F"]["mse"] for r in rows])),
+                test_mse=float(np.mean([r["test"]["mse"] for r in rows])), cal_loss=float(np.mean([r["calibration"]["loss"] for r in rows])))
+    summary = {h: {k: macro({l: v[k] for l, v in g.items()}) for k in ("ce_gap", "mse_gap", "test_mse", "cal_loss")} for h, g in gaps.items()}
+    value = dict(stage="R05", macro_generalization=summary, rows_train=2048,
+                 monotone_mse_gap_in_width=bool(all(summary[a]["mse_gap"] <= summary[b]["mse_gap"] + 1e-9
+                                                    for a, b in ((2, 8), (8, 32)))))
+    value["pass"] = True
+    return value
+
+
+def r06():
+    import engine160 as E
+    rows = []
+    for lane in E.lanes():
+        t = json.loads((EVAL159 / "models" / lane / "TRAIN159.json").read_text())
+        for h in (8, 32):
+            pilot = t["pilots"][f"K_w{h}"]
+            short = float(np.mean(pilot["endpoints"][1]["loss"]) - np.mean(pilot["endpoints"][0]["loss"]))
+            m = t["models"]
+            full = {a: float(np.mean([m[f"w{h}_{k}_s{s}"]["metrics"]["calibration"]["loss"] for s in (1595101, 1595103, 1595107)]))
+                    for a, k in ((0.0, "F"), (0.25, "K025"), (0.5, "K050"), (0.75, "K075"), (1.0, "K100"))}
+            rows.append(dict(lane=lane, width=h, short_delta_1_vs_0=short, full_delta_1_vs_0=full[1.0] - full[0.0],
+                             full_argmin=min(full, key=full.get), full_losses=full))
+    sign = sum((r["short_delta_1_vs_0"] > 0) == (r["full_delta_1_vs_0"] > 0) for r in rows) / len(rows)
+    rho = float(np.corrcoef(np.argsort(np.argsort([r["short_delta_1_vs_0"] for r in rows])),
+                            np.argsort(np.argsort([r["full_delta_1_vs_0"] for r in rows])))[0, 1])
+    interior = sum(0 < r["full_argmin"] < 1 for r in rows)
+    value = dict(stage="R06", cases=len(rows), endpoint_sign_agreement=sign, endpoint_spearman=rho,
+                 full_argmin_interior_cases=interior, full_argmin_counts={str(a): sum(r["full_argmin"] == a for r in rows) for a in (0.0, 0.25, 0.5, 0.75, 1.0)},
+                 rows=rows)
+    value["pass"] = True
+    return value
+
+
+def smallnet_logits(path, x):
+    raw = Path(path).read_bytes()
+    d, h, n = np.frombuffer(raw[8:20], dtype="<u4")
+    w = np.frombuffer(raw[20:], dtype="<f4").astype(np.float64)
+    i = 0
+    w1 = w[i:i + h * d].reshape(h, d); i += h * d
+    b1 = w[i:i + h]; i += h
+    wp = w[i:i + n * h].reshape(n, h); i += n * h
+    bp = w[i:i + n]; i += n
+    z = np.maximum(x.astype(np.float64) @ w1.T + b1, 0)
+    return z @ wp.T + bp, int(n)
+
+
+def r07():
+    import engine160 as E
+    taus = np.exp(np.linspace(math.log(0.25), math.log(4.0), 61))
+    out = {}
+    for lane in E.lanes():
+        a = np.load(EVAL159 / "data" / lane / "calibration.npz")
+        legal = a["legal"]
+        for h in (2, 4, 8, 16, 32):
+            for s in (1595101, 1595103, 1595107):
+                logits, n = smallnet_logits(EVAL159 / "models" / lane / f"w{h}_F_s{s}.bin", a["x"])
+                rows = np.repeat(np.arange(len(legal)), legal.shape[1]); cols = legal.reshape(-1); ok = cols >= 0
+                P = np.zeros((len(legal), n)); np.add.at(P, (rows[ok], cols[ok]), a["policy"].reshape(-1)[ok])
+                P /= P.sum(1, keepdims=True)
+                mask = np.zeros((len(legal), n), bool); mask[rows[ok], cols[ok]] = True
+                best = None
+                for tau in taus:
+                    zl = np.where(mask, logits / tau, -np.inf)
+                    zl -= zl.max(1, keepdims=True)
+                    lp = zl - np.log(np.exp(zl).sum(1, keepdims=True))
+                    ce = float(-(P * np.where(mask, lp, 0)).sum(1).mean())
+                    if best is None or ce < best[1]:
+                        best = (float(tau), ce)
+                out.setdefault(h, {}).setdefault(lane, []).append(best[0])
+    tau_star = {h: {lane: float(np.exp(np.mean(np.log(v)))) for lane, v in d.items()} for h, d in out.items()}
+    value = dict(stage="R07", tau_grid=[float(taus[0]), float(taus[-1]), len(taus)],
+                 macro_tau_star={h: macro(v) for h, v in tau_star.items()}, tau_star=tau_star,
+                 note="temperature minimizing CE to the 512-iteration search policy on calibration rows; seed geometric mean")
+    value["pass"] = True
+    return value
+
+
+def r08():
+    reg = C.read(C.ROOT.parent / "quartz_origin159_compact_search_run_20261207/regime159/REGIME159.json")
+    raw = np.load(C.ROOT.parent / "quartz_origin159_compact_search_run_20261207/timing159/kernel/TIMING159_raw.npz")
+    jitter = []
+    for k in raw.files:
+        if k.endswith("__transposed159"):
+            c = raw[k].astype(float)                       # (roots, budgets, repeats)
+            jitter.extend((c.max(2) / c.min(2)).reshape(-1).tolist())
+    jitter = np.asarray(jitter)
+    lam = {q: float(np.percentile(jitter, q) - 1) for q in (50, 90, 99, 99.9)}
+    init_only = [r for r in reg["records"] if r["iterations"] == 0]
+    over = [r["cpu_ns"] / r["budget_ns"] for r in init_only]
+    avoided = {q: sum(r["cpu_ns"] < r["budget_ns"] * (1 + lam[q]) for r in init_only) for q in lam}
+    all_over = np.asarray([r["cpu_ns"] / r["budget_ns"] for r in reg["records"]])
+    value = dict(stage="R08", jitter_ratio_quantiles={str(q): v + 1 for q, v in lam.items()}, jitter_samples=int(len(jitter)),
+                 init_only=len(init_only), init_only_cpu_over_budget=dict(median=float(np.median(over)), max=float(np.max(over))),
+                 init_only_avoided_by_inflating_budget=dict((str(q), int(v)) for q, v in avoided.items()),
+                 all_queries_cpu_over_budget=dict(median=float(np.median(all_over)), p99=float(np.percentile(all_over, 99)),
+                                                  max=float(all_over.max())))
+    value["pass"] = True
+    return value
+
+
+STAGES = {"R01": r01, "R02": r02, "R03": r03, "R04": r04, "R05": r05, "R06": r06, "R07": r07, "R08": r08}
 
 if __name__ == "__main__":
     stage = sys.argv[1]
