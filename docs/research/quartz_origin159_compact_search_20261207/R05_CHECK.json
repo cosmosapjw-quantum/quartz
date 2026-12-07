@@ -1,0 +1,56 @@
+{
+ "exhaustive_patterns": 24832,
+ "failures": [],
+ "greedy_geometries": 2538,
+ "greedy_refreshes_over_frontier": {
+  "mean": 1.0,
+  "min": 1.0
+ },
+ "origin158_geometry": {
+  "T": 96,
+  "b": 4,
+  "final_row_saving": 9,
+  "frontier_formula": 9,
+  "m": 1,
+  "mean_spacing_limit": 10.333333333333334,
+  "min_running_saving": -28,
+  "n": 32,
+  "overdraft_bound": -28,
+  "refresh_steps": [
+   0,
+   11,
+   21,
+   31,
+   42,
+   52,
+   62,
+   73,
+   83
+  ],
+  "refreshes": 9,
+  "spacing_lower_bound": 10
+ },
+ "pass": true,
+ "spacing_violations": 0,
+ "stage": "R05",
+ "terminal_condition_only_counterexample": {
+  "T": 96,
+  "b": 4,
+  "conclusion": "the terminal certificate alone front-loads refreshes into consecutive steps",
+  "final_saving": 9,
+  "m": 1,
+  "min_running_saving": -252,
+  "n": 32,
+  "refresh_steps": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ }
+}

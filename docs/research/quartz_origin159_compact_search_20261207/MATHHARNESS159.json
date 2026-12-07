@@ -20,7 +20,7 @@
       "name": "evaluator-share ceiling and two-unit miniaturization contract",
       "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
       "proof": "R01.md",
-      "proposal_weight": 0.25006365544706327,
+      "proposal_weight": 0.20004371884587568,
       "stage": "R01",
       "theory_status": "derived; numerically checked",
       "verification": "R01_CHECK.json"
@@ -45,7 +45,7 @@
       "name": "value-identical zero-skipping evaluation kernel",
       "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
       "proof": "R02.md",
-      "proposal_weight": 0.25001214418680523,
+      "proposal_weight": 0.20000251169290376,
       "stage": "R02",
       "theory_status": "derived; implementation-verified on 1,104 native queries",
       "verification": "R02_CHECK.json"
@@ -70,7 +70,7 @@
       "name": "typed regret estimands, evaluation exchange rate and equal-CPU dominance",
       "novelty_scope": "regret proxies are inherited (Origin156-158); the exchange-rate envelope and the explicit monotonicity premise with its counterexample are new in the Quartz record",
       "proof": "R03.md",
-      "proposal_weight": 0.24998377660917415,
+      "proposal_weight": 0.19997981865248826,
       "stage": "R03",
       "theory_status": "derived; counterexample checked",
       "verification": "R03_CHECK.json"
@@ -95,10 +95,36 @@
       "name": "off-trajectory sibling augmentation for in-search covariate shift",
       "novelty_scope": "covariate-shift correction by aggregating learner-visited states is established (DAgger, Ross et al. 2011); the fixed-budget sibling-deviation construction for a search evaluator is new in the Quartz record",
       "proof": "R04.md",
-      "proposal_weight": 0.24994042375695746,
+      "proposal_weight": 0.1999451379321154,
       "stage": "R04",
       "theory_status": "derived bound; performance conjectural",
       "verification": "R04_CHECK.json"
+    },
+    "N159-R05": {
+      "consumer": "native_head159 arm cv_credit1 on the Origin158 head inputs (fixed-update and CPU panels)",
+      "definition": "Grant a requested snapshot refresh only when both the projected terminal row-forward saving and the running overdraft certificate stay valid; when a variance trigger is denied, replace the refresh by the drift-certified damped control coefficient.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "S(t)=b*t-C_row(t); grant iff P(t)-(n-m)>0 and S(t)+(b-n)>=-(n-b), P(t)=S(t)+(b-m)(T-t); denied trigger => beta=max(0,1-sqrt(U/V_s))",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N159-R05",
+      "implementation_status": "native arm pending C05",
+      "initial_log_priority": 0.0012746054977449191,
+      "lineage": [
+        "N158-R01",
+        "N158-R05",
+        "N158-R03"
+      ],
+      "log_priority": 0.0012746054977449191,
+      "mission_link": "Removes the structural cause of the Origin158 adaptive-refresh failure (59/69 trajectories over the work frontier) by construction rather than tuning.",
+      "name": "anytime work-credit refresh gate with damped variance fallback",
+      "novelty_scope": "loopless/epoch refresh (L-SVRG) and token-bucket credit are established; the prefix-feasible two-condition gate that reproduces the exact Origin158 frontier online and composes with R05(158) damping is new in the Quartz record",
+      "proof": "R05.md",
+      "proposal_weight": 0.20002881287661692,
+      "stage": "R05",
+      "theory_status": "derived; exhaustively checked on 2,538 geometries and 24,832 request patterns",
+      "verification": "R05_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited158 empirical evidence enters named compatible priors, not new credit",

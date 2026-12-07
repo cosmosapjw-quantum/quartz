@@ -78,5 +78,26 @@
     "stage": "R04",
     "theory_status": "derived bound; performance conjectural",
     "verification": "R04_CHECK.json"
+  },
+  "R05": {
+    "consumer": "native_head159 arm cv_credit1 on the Origin158 head inputs (fixed-update and CPU panels)",
+    "definition": "Grant a requested snapshot refresh only when both the projected terminal row-forward saving and the running overdraft certificate stay valid; when a variance trigger is denied, replace the refresh by the drift-certified damped control coefficient.",
+    "empirical_credit": 0,
+    "equation": "S(t)=b*t-C_row(t); grant iff P(t)-(n-m)>0 and S(t)+(b-n)>=-(n-b), P(t)=S(t)+(b-m)(T-t); denied trigger => beta=max(0,1-sqrt(U/V_s))",
+    "historical_components": [],
+    "id": "N159-R05",
+    "implementation_status": "native arm pending C05",
+    "lineage": [
+      "N158-R01",
+      "N158-R05",
+      "N158-R03"
+    ],
+    "mission_link": "Removes the structural cause of the Origin158 adaptive-refresh failure (59/69 trajectories over the work frontier) by construction rather than tuning.",
+    "name": "anytime work-credit refresh gate with damped variance fallback",
+    "novelty_scope": "loopless/epoch refresh (L-SVRG) and token-bucket credit are established; the prefix-feasible two-condition gate that reproduces the exact Origin158 frontier online and composes with R05(158) damping is new in the Quartz record",
+    "proof": "R05.md",
+    "stage": "R05",
+    "theory_status": "derived; exhaustively checked on 2,538 geometries and 24,832 request patterns",
+    "verification": "R05_CHECK.json"
   }
 }
