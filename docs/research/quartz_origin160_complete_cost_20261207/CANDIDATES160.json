@@ -51,6 +51,32 @@
     "theory_status": "implements N160-R02, R03, R07, R08",
     "verification": "C02_CHECK.json"
   },
+  "C03": {
+    "consumer": "C04 rows sweep (4,096 rows); C06 and C07 calibration-root selection",
+    "definition": "Generate 2,048 additional trajectory rows per lane with new game seeds and the Origin159 recording protocol, exclude every x256 key of the Origin159 splits and repeated keys, label by the 512-iteration frozen-model teacher run with package V, and add 2,048-iteration references for 128 calibration roots.",
+    "empirical_credit": 0,
+    "equation": "train2 keys disjoint from Origin159 keys; |train2| = 2048 per lane; refcal aligned with calibration roots 0-127",
+    "historical_components": [
+      "research159 recording protocol",
+      "inherited reference proxy"
+    ],
+    "id": "N160-C03",
+    "implementation_status": "implemented and verified (check_C03.py)",
+    "lineage": [
+      "N159-C03"
+    ],
+    "mission_link": "Supplies the larger training sample that decides whether the width frontier is data-limited, and the calibration references that make held-out selection possible.",
+    "name": "alias-excluded trajectory extension with package-V teacher searches",
+    "novelty_scope": "inherited protocol (N159-C03) extended; package-V executable used for labelling",
+    "proof": "C03.md",
+    "reserves": [
+      "off-trajectory rows for the 4,096-row point",
+      "references for all 256 calibration roots"
+    ],
+    "stage": "C03",
+    "theory_status": "implements N160-R05 data design and N160-R04 calibration references",
+    "verification": "C03_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",
