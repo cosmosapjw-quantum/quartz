@@ -1,0 +1,228 @@
+{
+  "binary160": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin160_complete_cost_run_20261207/native160/mcts_demo160",
+    "sha256": "fc33e4a10cd052a27d3e091310e0fa082a122a708bee72b7a462b0b677c6e1b7"
+  },
+  "frozen": {
+    "P2": "unchanged, separate, unpromoted",
+    "bootstrap": {
+      "macro": "six families",
+      "replicates": 2000,
+      "seed": "sha256",
+      "unit": "game cluster within lane"
+    },
+    "cpu_cap_s": 40000.0,
+    "frontier": {
+      "alpha": 0.05,
+      "budgets": [
+        32,
+        128
+      ],
+      "calibration_roots": [
+        0,
+        128
+      ],
+      "delta": 0.01,
+      "procedure": "Holm step-down over {16,8,4,2}",
+      "switches": "QUARTZ161_V2=1",
+      "test_roots": 256
+    },
+    "games": {
+      "colours": 2,
+      "cpu_budget": "C(32) per move",
+      "matchups": [
+        "V2_vs_V_frozen32",
+        "best_certified_student_vs_L_w32"
+      ],
+      "openings": 16,
+      "seeds": [
+        1595101,
+        1595103,
+        1595107
+      ],
+      "strength_margin": 0.45
+    },
+    "gate": {
+      "levels": [
+        "D0",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "thresholds": "gate161.THRESHOLDS"
+    },
+    "identity_panel": {
+      "arms": [
+        "b160_default",
+        "b160_V",
+        "b161_default",
+        "b161_V",
+        "b161_robust",
+        "b161_resident",
+        "b161_V2"
+      ],
+      "budgets": [
+        32,
+        128
+      ],
+      "lanes": 23,
+      "models": [
+        "frozen32",
+        "w8_F_s1595101"
+      ],
+      "roots": 16
+    },
+    "kernel": "QUARTZ159_EVAL=transposed",
+    "predictions": [
+      "P1 identity",
+      "P2 budget",
+      "P3 timing",
+      "P4 LW",
+      "P5 KS",
+      "P6 KSW > LW",
+      "P7 widths 64/128",
+      "P8 games",
+      "P9 gate level"
+    ],
+    "regime": {
+      "acceptance": {
+        "init_only": 0,
+        "over_1_5": 0.001,
+        "over_3": 0.0,
+        "reach": 0.95
+      },
+      "protocol": "Origin160 C08",
+      "targets": [
+        8,
+        32,
+        128
+      ]
+    },
+    "residency": {
+      "mmap_threshold": 33554432,
+      "top_pad": 67108864,
+      "trim_threshold": 1073741824
+    },
+    "robust_rule": {
+      "first_interval": 1,
+      "rho": 2,
+      "s_min": 2,
+      "theta": 0.5
+    },
+    "students": {
+      "T": 1.0,
+      "arms": {
+        "KS": [
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "KSW": [
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "L": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "LW": [
+          2,
+          4,
+          8,
+          16,
+          32
+        ]
+      },
+      "lam": 0.5,
+      "q_visits": 4,
+      "rows": 4096,
+      "seeds": [
+        1595101,
+        1595103,
+        1595107
+      ],
+      "stake_eps": 0.01,
+      "stopping": "calibration rows 128-255 every 10 epochs",
+      "teacher": "mean of the three early-stopped L-w32 students"
+    },
+    "switches": {
+      "bundle": "QUARTZ161_V2=1",
+      "reference": "QUARTZ160_V=1",
+      "resident": "QUARTZ161_RESIDENT=1",
+      "robust": "QUARTZ161_DEADLINE=robust",
+      "root_minimum": "QUARTZ160_ROOT_MINIMUM=1"
+    },
+    "unlabelled": {
+      "cap": 32768,
+      "rule": "prefixes of labelled histories minus labelled/held-out histories and x256 aliases"
+    },
+    "widths": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "parent": {
+    "head": "57ece99d2d9819515a74b45ac2a8552c1c4d014c",
+    "tree": "0c7669fcfed09d1ae30e717b80356bbc467b8b1d"
+  },
+  "r10_check_sha256": "603e7414bce991ba41eb2867ac6fdd83c51fd11239459fb8dafa0da1d9fbe010",
+  "r10_sha256": "ba2245a7d6dbe16656076229e2f9c9fa707b379929c33d147e9a9e02d9efc9df",
+  "schema": "origin161_execution_contract/v1",
+  "stages": {
+    "C01": {
+      "gate": "all identity checks true; contract equals the R10 frozen table",
+      "work": "baseline identities and execution contract"
+    },
+    "C02": {
+      "gate": "native tests pass; fixed-N decisions, root visits, root Q, iterations and evaluator calls equal to b160_V for every 161 arm; width-64/128 priors equal the torch forward",
+      "work": "native switches QUARTZ161_{DEADLINE=robust,RESIDENT,V2}; widths 64/128; release build; native tests; identity panel"
+    },
+    "C03": {
+      "gate": "23 receipts; no labelled or held-out feature or history in U; no duplicate feature",
+      "work": "unlabelled set U for 23 lanes (R06 producer, cap 32,768)"
+    },
+    "C04": {
+      "gate": "66 x 23 model receipts with SHA; frozen-forward identity per lane; GPU cost typed separately",
+      "work": "GPU students: L widths 2-128, LW/KS/KSW widths 2-32, three seeds, stopping on calibration rows 128-255"
+    },
+    "C05": {
+      "gate": "ratio with interval; prediction P3",
+      "work": "paired timing V vs V2 and control; entry segment and faults; kappa of widths 64/128"
+    },
+    "C06": {
+      "gate": "prediction P2 (R02/R08 budget criterion)",
+      "work": "regime panel under V2 (C08 protocol)"
+    },
+    "C07": {
+      "gate": "predictions P4-P7; per-lane certified widths with test validation",
+      "work": "frontier v2: all C04 students at N in {32,128} on calibration and test roots; Holm step-down; arm contrasts"
+    },
+    "C08": {
+      "gate": "DEPLOY161.json; prediction P9",
+      "work": "production gate on the V2 bundle and the certified students"
+    },
+    "C09": {
+      "gate": "prediction P8; recomputation equal",
+      "work": "equal-CPU games: V2 vs V; best certified student arm vs L-w32"
+    },
+    "C10": {
+      "gate": "restore from the final bundle verified; no deferred raw files at the final manifest",
+      "work": "MathHarness161, convergence verdict, report, figures, evidence JSON, NEXT162, portable ZIP, backup coverage and deduplication"
+    }
+  }
+}

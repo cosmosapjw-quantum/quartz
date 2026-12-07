@@ -1,4 +1,36 @@
 {
+  "C01": {
+    "consumer": "every coding-stage check, C10 prediction audit",
+    "definition": "Machine-readable execution contract holding the R10 frozen design (switches, rule constants, panels, arms, procedures, thresholds, predictions, cap) together with parent, harness, binary and anchor identity checks.",
+    "empirical_credit": 0,
+    "equation": "contract = {stages, frozen}; pass iff all identity checks hold and anchors >= 3",
+    "historical_components": [
+      "CONTRACT160",
+      "Origin160 final head and harness"
+    ],
+    "id": "N161-C01",
+    "implementation_status": "check_C01.py run; CONTRACT161.json written",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "identities hold; protocol fixed as data; work run ahead of its stage is disclosed",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N160-C01"
+    ],
+    "mission_link": "Keeps the coding loop's acceptance rules fixed before its measurements.",
+    "name": "CONTRACT161 as data with baseline identity checks",
+    "novelty_scope": "protocol engineering",
+    "proof": "C01.md",
+    "reserves": [
+      "contract-diff check at every later stage"
+    ],
+    "stage": "C01",
+    "theory_status": "specification",
+    "verification": "C01_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",
