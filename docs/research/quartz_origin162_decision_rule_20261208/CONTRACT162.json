@@ -1,0 +1,112 @@
+{
+  "binary161": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin161_distill_deploy_run_20261207/native161/mcts_demo161",
+    "sha256": "988608b7d9eb54e00151b76ea4692861fdcc42115865df060305c5ce3355eaec"
+  },
+  "frozen": {
+    "P2": "unchanged, separate, unpromoted",
+    "bootstrap": {
+      "macro": "six families",
+      "replicates": 2000,
+      "unit": "game cluster within lane"
+    },
+    "cpu_cap_s": 40000.0,
+    "flat_prior": {
+      "arms": {
+        "L": "all labelled rows",
+        "LC": "rows with max target share >= 8/legal"
+      },
+      "gpu_cap_s": 2000.0,
+      "lanes": [
+        "go13_cn",
+        "go13_kr",
+        "go19_cn",
+        "go19_jp",
+        "go19_kr",
+        "gomoku15_caro",
+        "rapfi15"
+      ],
+      "retraining_rule": "ridge top-1 headroom >= 0.05 on concentrated-side calibration rows in >= 4 of 7 lanes",
+      "seeds": 3,
+      "tests": "R06 T1-T4",
+      "trainer": "Origin161 train161.py hyperparameters",
+      "widths": [
+        32,
+        64,
+        128
+      ]
+    },
+    "games": {
+      "margin": 0.45,
+      "matchups": [
+        "V3 vs V2 (frozen32)",
+        "certified students under V3 vs L-w32 under V3"
+      ],
+      "protocol": "Origin161 C09 (C(32) per move, 16 openings, 2 colours, seeds 1595101/1595103/1595107)"
+    },
+    "gate": "R08 G1-G7, levels D0-D3",
+    "identity": {
+      "criteria": "R04 I1-I6",
+      "panel": {
+        "budgets": [
+          32,
+          128
+        ],
+        "lanes": 23,
+        "models": [
+          "frozen32"
+        ],
+        "replay_cpu_queries": "16 roots per lane",
+        "test_roots": 32
+      }
+    },
+    "remeasurement": {
+      "budgets": [
+        32,
+        128
+      ],
+      "calibration": "roots 0-127, seeds frontier161-cal (origin161 namespace), Origin160 references",
+      "certification": "Holm step-down over {16,8,4,2}, alpha 0.05, delta 0.010, intersection over budgets, test validation",
+      "env": "QUARTZ161_V2=1 QUARTZ162_LAZY_TT=1 QUARTZ162_TIE=last",
+      "panel": "Origin161 C07 + frozen network (67 models)",
+      "test": "256 roots, Origin159 eval seeds and references"
+    },
+    "rules": {
+      "hybrid": "q when n* >= 2, prior when n* <= 1",
+      "last": "max visits, ties to the last edge in descending-prior order",
+      "override": "every rule keeps the engine answer where it differs from the last rule",
+      "prior": "max visits, ties to max prior then min move id; zero visits -> prior argmax",
+      "q": "max visits, ties to max Q then max prior then min move id"
+    },
+    "switches": {
+      "QUARTZ162_LAZY_TT": "1 = lazy transposition-table buckets (R03)",
+      "QUARTZ162_TIE": "unset = engine rule, no report; last = engine rule + report; prior | q | hybrid (R02)",
+      "QUARTZ162_V3": "1 = QUARTZ161_V2 + QUARTZ162_LAZY_TT + QUARTZ162_TIE=hybrid unless QUARTZ162_TIE is set"
+    },
+    "timing": {
+      "arms": [
+        "V2",
+        "V2+lazy"
+      ],
+      "concurrency_probe": {
+        "budget_ns": 1,
+        "copies": [
+          1,
+          8,
+          16
+        ],
+        "lane": "go5_cn",
+        "queries": 2000
+      },
+      "protocol": "Origin161 C05 (64 test roots, N in {32,128}, 3 repeats, rotated arms, min over repeats, game-cluster bootstrap)"
+    }
+  },
+  "parent": {
+    "harness161_sha256": "c66359e5b7dbdb3a31e3b3c43227ba51a445d75de8c2dd85426ab8be47108d57",
+    "head": "a6511dd139f2eae711bc3aab9ddcb99a2c812432",
+    "tree": "806b658fec69d5aca613ebe206c46d1599ce6ebd"
+  },
+  "predictions_commit": "e00e972a854f35528f379ea0ffd7ada7867cd58c",
+  "predictions_sha256": "ae27762a5a8d98d65b9c8e7d6a0e43079eda8ff1d8fbf6e02c6643fdd410ea8a",
+  "schema": "origin162_contract/v1"
+}

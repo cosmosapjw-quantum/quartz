@@ -1,4 +1,35 @@
 {
+  "C01": {
+    "consumer": "every C-stage check",
+    "definition": "Machine-readable contract with the frozen switches, rules, panels, protocols, retraining rule, gate, bootstrap, caps and predictions hash, plus baseline identity checks of the parent, executable, harness and anchors.",
+    "empirical_credit": 0,
+    "equation": "CONTRACT162.json; C01_CHECK.json pass",
+    "historical_components": [
+      "Origin161 CONTRACT161.json"
+    ],
+    "id": "N162-C01",
+    "implementation_status": "check_C01.py pass",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "contract and identities; corrects the mission wording that rested on the Origin161 model-read claim",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N161-C01"
+    ],
+    "mission_link": "Fixes the protocol against which every measurement of the round is checked.",
+    "name": "CONTRACT162 execution contract",
+    "novelty_scope": "contract",
+    "proof": "C01.md",
+    "reserves": [
+      "mission text corrected at this stage (drift ledger keeps both versions)"
+    ],
+    "stage": "C01",
+    "theory_status": "contract",
+    "verification": "C01_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
     "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",

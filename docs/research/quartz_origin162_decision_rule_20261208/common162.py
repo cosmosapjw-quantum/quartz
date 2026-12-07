@@ -31,10 +31,12 @@ RAW_EXCLUDED_TOP = ('cargo_target', 'cargo_target_head', 'cargo_target162', 'car
                     'src162_c08')   # build trees and the clean source export; binaries are kept in native162/
 TRAILER = ('Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
            'Claude-Session: https://claude.ai/code/session_01SQWgxnt2hik6WEqCFqmeTC')
+# C01 (Origin162): the R10 wording "a model load outside the move budget" rested on the Origin161 claim that
+# R01 corrected (the model is not read inside the budget); from C01 the mission names the measured entry cost.
 MISSION = ('root decision quality per whole paid compute; ordinary interior PUCT; '
            'a final-move rule that uses the prior and the values when visit counts tie or no simulation runs, '
-           'a model load outside the move budget, and student and width results re-measured under that rule, '
-           'judged at equal complete CPU')
+           'the per-search transposition-table fill removed from the move budget, and student and width results '
+           're-measured under that rule, judged at equal complete CPU')
 
 # Per-stage judgments required since the Origin161 request (frozen rubric: Origin162 R01, CONTRACT162).
 JUDGMENT_CODES = {
@@ -161,7 +163,7 @@ def admit(stage, note):
     append(D / 'JUDGMENTS162.jsonl', judged)
     append(D / 'DRIFT162.jsonl', {'stage': stage, 'anchors': anchors, 'protected_bytes': True,
            'mission': MISSION, 'mission_link': candidate['mission_link'],
-           'application': 'prior- and value-ordered tie rules with a prior answer at zero visits, a per-process model cache outside the move budget, re-measured student and width frontier, flat-prior network diagnosis with GPU retraining on a found defect, V3 gate, research-convergence audit',
+           'application': 'prior- and value-ordered tie rules (visit-level hybrid) with a prior answer at zero visits, lazy transposition-table buckets that remove the per-search fill from the move budget, re-measured student and width frontier, flat-prior network diagnosis with GPU retraining on a found defect, V3 gate, research-convergence audit',
            'P2_status': 'Gomoku7 >=30% NN-evaluation reduction plus original preregistered noninferiority remains separate and unpromoted'})
     return record
 
