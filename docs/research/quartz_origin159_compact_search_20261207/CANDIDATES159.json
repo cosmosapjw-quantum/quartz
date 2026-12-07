@@ -203,6 +203,28 @@
     "theory_status": "R02 value identity derived and verified",
     "verification": "C08_CHECK.json"
   },
+  "C09": {
+    "consumer": "C07/C09 claims and the final report",
+    "definition": "Recompute M1 points and game score rates from raw arrays and raw game records with separate aggregation code, and redraw the M1 interval with another generator and resampling path.",
+    "empirical_credit": 0,
+    "equation": "max |point_review - point_analysis| < 1e-9; interval endpoint gap < Monte-Carlo tolerance",
+    "historical_components": [],
+    "id": "N159-C09",
+    "implementation_status": "implementation-verified",
+    "lineage": [
+      "N158-R08"
+    ],
+    "mission_link": "Separates coding errors from sampling error before any miniaturization claim is reported.",
+    "name": "code-disjoint recomputation of the headline estimands",
+    "novelty_scope": "independent re-implementation is standard practice; new as a recorded Quartz stage gate",
+    "proof": "C09.md",
+    "reserves": [
+      "second reviewer agent or person on the raw files"
+    ],
+    "stage": "C09",
+    "theory_status": "not a theory claim",
+    "verification": "C09_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",
