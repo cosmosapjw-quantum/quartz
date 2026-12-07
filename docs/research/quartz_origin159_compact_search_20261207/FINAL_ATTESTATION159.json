@@ -1,0 +1,219 @@
+{
+  "backup_cost": {
+    "c10_checkpoint": "see c10 below",
+    "restore_checks": "C04 test 2.5 CPU-s / 79 s wall; C10 in restore below",
+    "stage_checkpoints_R01_C09_cpu_s": 71.1,
+    "stage_checkpoints_R01_C09_wall_s": 267.6
+  },
+  "c10": {
+    "backup_cpu_seconds": 6.733651878,
+    "backup_wall_seconds": 12.86779281300187,
+    "bundle": "C10-225cb92c03e9.bundle",
+    "bundle_sha256": "66625e2b272c3249b33137a105535d0c6626b2ab6e823cc7ef177e1e62d6634b",
+    "cost_scope": "publication and backup only; not scientific computation",
+    "head": "225cb92c03e9658ad587640f5b9b70307af0c36d",
+    "manifest": "MANIFEST-C10.json",
+    "manifest_sha256": "ab0b44336baead88b3a0a6506dda58ec3555fb992c90cad409fc69f808bda598",
+    "raw_bytes": 4652492497,
+    "raw_files": 18218,
+    "readback": {
+      "all_new_objects_post_sync_readback": true,
+      "deferred_active_files": [],
+      "excluded_top_level": [
+        "cargo_target",
+        "cargo_target_head"
+      ],
+      "new_bytes": 9545362,
+      "new_objects": 6,
+      "parent_store_reuse": "identical SHA-addressed parent objects; dependent on retained verified158 store"
+    },
+    "remote_verified": "225cb92c03e9658ad587640f5b9b70307af0c36d",
+    "removed_duplicate_cumulative_bundles": [
+      "C09-cf610f96a904.bundle"
+    ],
+    "stage": "C10",
+    "tree": "3c47b13bfc83b6a717b43c95f5f1676878e124aa"
+  },
+  "date_kst": "2026-12-07",
+  "decision": {
+    "direction_A_credit_refresh": "not adopted; uniform4 kept",
+    "direction_B_union_layout": "value-identical option for small active fractions (chess), not default",
+    "direction_C_teacher": "derivative pilot is an alias null; calibration grid retained (width 32: -0.0039 [-0.0072, -0.0007] at N = 128)",
+    "direction_D_regime_budget": "validated prospectively only at N_k = 128 for the inherited model",
+    "miniaturization": "widths 2, 4, 8, 16 pass M1 and M2 (delta 0.010 at N = 32 and 128) and M3 (games lower bound >= 0.45) against the width-32 student",
+    "search_cpu": "width does not change per-iteration CPU (R01 cost model refuted); the value-identical transposed kernel lowers it by 22.0% [20.7%, 23.2%]"
+  },
+  "execution_environment": "Workstation cosmosapjw (24 logical CPU, NVIDIA GeForce RTX 3070) through the Desktop Commander shell; figures and the portable package were made in the cloud container from the published branch. The claude-science remote sandbox was detached during the session and was not used.",
+  "figure_sources": {
+    "FIGDATA159.json": "c0a16468b40a6a3d7d0aadedeaf9e8ee77e2cf5ff0b2918ad6b356dad64fb1ff",
+    "drawn_in": "recorded claude-science compute cell run_dp6jd1f70xgahz44w7g5esrbwf (figure-style helpers loaded; layout check found no overlap, cut, small text or legend on data)",
+    "figures159.py": "6aea87d23a8532e82f3a694051560348067782d8788283245f60275ca13e7c32"
+  },
+  "figures": {
+    "fig1_width_family.png": "4d57f9ecfdabcba7a6478ade08735a2b4da139eb4d627e6efe4939e5d81064c6",
+    "fig2_cost.png": "b9038bf703a69c4e1560efa1c87c579e090084d47b51696fc9600d73876af2f3",
+    "fig3_fd_gate.png": "9019ff5681cbb724ef531aba5299fabc52240aa8c83254cf1e7f48384dff7ffd"
+  },
+  "final_package": "Assembled by the same assembler from the commit that adds this file, so it contains this file and its ZIP SHA-256 cannot be recorded here; it is recorded on the backup drive (PACKAGE159.json) and reported with the delivery.",
+  "original_P2_promoted": false,
+  "pre_attestation_package": {
+    "assembler_sha256": "588d91fa87b27c332abf47b0861785538a7983203a86cacdf5637e4401adc569",
+    "files": 334,
+    "harness_unit_tests": 9,
+    "source_head": "225cb92c03e9658ad587640f5b9b70307af0c36d",
+    "verify_offline_exit_code": 0,
+    "verify_offline_pass_lines": 4,
+    "zip_bytes": 9844148,
+    "zip_sha256": "842f346affdf3bcd7b5a11d028d44c8b5eff78a9416bea76e410a84683c65e13"
+  },
+  "restore": {
+    "all_prior_heads_covered": true,
+    "bundle": "C10-225cb92c03e9.bundle",
+    "bundle_sha256": "66625e2b272c3249b33137a105535d0c6626b2ab6e823cc7ef177e1e62d6634b",
+    "cost": {
+      "cpu_seconds": 6.3908946879999995,
+      "scope": "backup verification only; not scientific computation",
+      "wall_seconds": 12.563662348002254
+    },
+    "deferred_in_manifest": [],
+    "head_matches": true,
+    "manifest_head": "225cb92c03e9658ad587640f5b9b70307af0c36d",
+    "manifest_tree": "3c47b13bfc83b6a717b43c95f5f1676878e124aa",
+    "prior_stage_heads_covered": [
+      {
+        "ancestor_of_restored": true,
+        "head": "c4a1c4480082dba7cda5ac64f06991a1f16b7105",
+        "stage": "R01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "074a7dbb6adb6761cd3a37ae213d571a0d4962dd",
+        "stage": "R02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "6a52eff6589d1c1e2ce585123c141bb981d6bf05",
+        "stage": "R03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "410daa6f07c3f2b52a647d8aafd793773544684c",
+        "stage": "R04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "ee26f4d8160b0d3beabcb70e504cfe357472aae3",
+        "stage": "R05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "0cf3aef7b0ea4a15dac4e133c99101dfb0b3a9bc",
+        "stage": "R06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "7938f407435b129cbfd20129bfa5fce9b4269c51",
+        "stage": "R07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "4f8763a4ceaecde804cdc6f6db0c64ce4fbabfe5",
+        "stage": "R08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "5f5a5ef7dfbaa57cdb0c8b970ce8c58bd4c50ffa",
+        "stage": "R09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "fa9b0f5290a185dc16cf2dec2fe520fb4832c859",
+        "stage": "R10"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "c09116422e241b31126a2b6bab5d79b4235c0b41",
+        "stage": "C01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "e5e9b5b01d1862e0095a7be1eb986aafcedae4c3",
+        "stage": "C02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "20ec9877b68b2f30027b8e4d8e9e1c4271911a4e",
+        "stage": "C03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "93bb6f6cb325f55fecd119974e6a87bb0ca60381",
+        "stage": "C04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "aa85e14039873f797baa6840d0455dd7e0361c8f",
+        "stage": "C05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "0de9e863dba5e64c32e4de8cb9e015eea3d89af8",
+        "stage": "C06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "95c51895c7ec1cbab0d047a1be6be81d33b8696f",
+        "stage": "C07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "adcc6f35b1052d4785ca2cee267936d4959b1a23",
+        "stage": "C08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "cf610f96a904ec3824a9257b8bb3254805eca2ca",
+        "stage": "C09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "225cb92c03e9658ad587640f5b9b70307af0c36d",
+        "stage": "C10"
+      }
+    ],
+    "raw_bytes": 4652492497,
+    "raw_failures": [],
+    "raw_files": 18218,
+    "remaining_bundles": [
+      "C10-225cb92c03e9.bundle"
+    ],
+    "remote_head": "225cb92c03e9658ad587640f5b9b70307af0c36d",
+    "restored_head": "225cb92c03e9658ad587640f5b9b70307af0c36d",
+    "restored_tree": "3c47b13bfc83b6a717b43c95f5f1676878e124aa",
+    "schema": "origin159_restore_check/v1",
+    "stage": "C10"
+  },
+  "schema": "origin159_final_attestation/v1",
+  "science_cost": {
+    "gpu_fd_gate_wall_s": 97.0,
+    "gpu_training_wall_s": 792.5,
+    "native_commands": {
+      "eval": 26639.5,
+      "games": 14490.9,
+      "gen": 19716.2,
+      "mteach": 3917.4,
+      "prepare": 0.3,
+      "ref": 1454.3
+    },
+    "native_commands_cpu_s": 66218.6,
+    "not_metered": "analysis, independent recomputation and figure cells (minutes each)",
+    "origin158_complete_cpu_s": 1297.9,
+    "panels_cpu_s": {
+      "head_cpu_threshold": 43.35,
+      "head_fixed": 12.97,
+      "regime": 54.81,
+      "timing_kernel": 269.95,
+      "timing_width": 498.11
+    }
+  }
+}
