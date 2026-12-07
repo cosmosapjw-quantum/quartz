@@ -119,5 +119,25 @@
     "stage": "R06",
     "theory_status": "derived; checked bitwise on 300 random instances; decay counterexample",
     "verification": "R06_CHECK.json"
+  },
+  "R07": {
+    "consumer": "train159.py pilot() for raw-network (K) and pair-teacher (PJpilot) mixtures, against PJig (Origin158 rule) and F",
+    "definition": "Differentiate the calibration loss through an actual short SGD path with respect to the teacher-mixture coefficient by forward-over-reverse automatic differentiation, interpolate endpoint values and derivatives by a cubic Hermite, and accept a coefficient only under seed-consistent descent and a two-standard-error predicted gain.",
+    "empirical_credit": 0,
+    "equation": "S_{t+1}=(I-eta H_t)S_t-eta d_alpha g_t; J'(alpha)=grad L_cal(theta_T)^T S_T; |J-H|<=max|J''''|/384 on [0,1]",
+    "historical_components": [],
+    "id": "N159-R07",
+    "implementation_status": "implemented in train159.py; runs pending C07",
+    "lineage": [
+      "N158-R06",
+      "N158-R10"
+    ],
+    "mission_link": "Replaces an initial-gradient criterion that does not control the learning path (Origin158 J/F: 8 better, 13 worse lanes) by a criterion evaluated on the path itself, with all pilot work paid.",
+    "name": "paid path-sensitivity teacher coefficient",
+    "novelty_scope": "forward-mode hypergradients through SGD are established (Franceschi et al. 2017); the paid pilot selector with fallback for Quartz teacher mixtures and the explicit counterexample to the initial-gradient rule are new in the Quartz record",
+    "proof": "R07.md",
+    "stage": "R07",
+    "theory_status": "derived; exact tangent recursion and counterexample checked symbolically",
+    "verification": "R07_CHECK.json"
   }
 }
