@@ -29,7 +29,7 @@
       "name": "CONTRACT161 as data with baseline identity checks",
       "novelty_scope": "protocol engineering",
       "proof": "C01.md",
-      "proposal_weight": 0.05555255472797809,
+      "proposal_weight": 0.052628787202759146,
       "reserves": [
         "contract-diff check at every later stage"
       ],
@@ -68,7 +68,7 @@
       "name": "opt-in native robust deadline, allocator residency, V2 bundle and widths 64/128",
       "novelty_scope": "implementation of R02/R03/R07",
       "proof": "C02.md",
-      "proposal_weight": 0.055555638624492136,
+      "proposal_weight": 0.0526317087924794,
       "reserves": [
         "robust rule for fixed-N searches could skip clock reads entirely (7-9 reads now)"
       ],
@@ -106,7 +106,7 @@
       "name": "held-out-disjoint unlabelled prefix positions for all lanes",
       "novelty_scope": "as R06",
       "proof": "C03.md",
-      "proposal_weight": 0.05555464239856991,
+      "proposal_weight": 0.05263076499835395,
       "reserves": [
         "U capped at 65,536 for lanes with larger candidate sets"
       ],
@@ -144,7 +144,7 @@
       "name": "66 students per lane from one padded GPU path under the native prior convention",
       "novelty_scope": "implementation of R05/R06; correctness finding on the inherited action encoding",
       "proof": "C04.md",
-      "proposal_weight": 0.05555464239856991,
+      "proposal_weight": 0.05263076499835395,
       "reserves": [
         "train on search-improved targets at larger N instead of reweighting the same targets"
       ],
@@ -181,7 +181,7 @@
       "name": "paired complete-CPU ratio of package V to the V2 bundle at identical decisions, and measured width cost",
       "novelty_scope": "measurement with an executable control arm",
       "proof": "C05.md",
-      "proposal_weight": 0.05555635393021097,
+      "proposal_weight": 0.052632386451352015,
       "reserves": [
         "isolate the 3% executable effect at N = 32 (layout or allocator start-up)"
       ],
@@ -218,7 +218,7 @@
       "name": "the V2 bundle meets the R08 budget criterion at the Origin160 budgets",
       "novelty_scope": "prospective replication of R02",
       "proof": "C06.md",
-      "proposal_weight": 0.05555635393021097,
+      "proposal_weight": 0.052632386451352015,
       "reserves": [
         "budgets below the entry cost (N = 8 in hex5) need an entry-aware floor if they are ever deployed"
       ],
@@ -255,7 +255,7 @@
       "name": "per-lane certified widths and arm contrasts under the frozen R04/R10 protocol",
       "novelty_scope": "proxy-to-search transfer gap; upward-width result",
       "proof": "C07.md",
-      "proposal_weight": 0.0555552446273497,
+      "proposal_weight": 0.05263133553157524,
       "reserves": [
         "superiority certification for widths 64/128 at equal CPU",
         "per-lane margin smaller than 0.010 for deployment"
@@ -293,13 +293,53 @@
       "name": "deploy levels of the V2 bundle and the per-lane students under the frozen thresholds",
       "novelty_scope": "executed gate; reproducible build",
       "proof": "C08.md",
-      "proposal_weight": 0.05555635393021097,
+      "proposal_weight": 0.052632386451352015,
       "reserves": [
         "run the 89 ignored tests once in a long-test job"
       ],
       "stage": "C08",
       "theory_status": "R08 thresholds applied unchanged",
       "verification": "C08_CHECK.json"
+    },
+    "N161-C09": {
+      "consumer": "R08 games criterion (DEPLOY161.json), C10 harness deploy namespace, NEXT162 first item (decision rule)",
+      "definition": "Terminal games at the Origin160 C09 budget and ply limit: V2 bundle vs the Origin160 release (frozen hidden-32 network) and each lane's C07 student vs L-w32; six-family macro score with a game-cluster bootstrap. Follow-up probes on go5_cn under 1/8/16 simultaneous copies, the zero- and one-simulation answers, and visit ties at fixed N in {32, 128} over 736 positions in 23 lanes.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "score = mean((1 + outcome)/2) over completed games; margin: lower 95% bound >= 0.45; decision = last argmax of root visits over edges in descending prior order",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin160 game protocol",
+        "R08 gate",
+        "root.rs select_move_with_temperature"
+      ],
+      "id": "N161-C09",
+      "implementation_status": "games checked by check_C09; diagnostics recomputed by diag_summary161 (DIAG161_C09.json); no engine change in this round",
+      "initial_log_priority": 4.4440068853563043e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D3",
+        "novelty": "N1",
+        "rationale": "bundle D3 under the frozen gate (games 0.535 [0.504, 0.567]); students miss the margin (0.476 [0.448, 0.502]); the diagnostics show a shared tie rule that picks the lowest-prior edge in 23-40% of decisions at N = 128/32 and a least-likely-move answer without search in the release, which sets Origin162's first priority",
+        "significance": "S3"
+      },
+      "lineage": [
+        "N160-C09"
+      ],
+      "log_priority": 4.4440068853563043e-05,
+      "mission_link": "Strength check for deployment; the diagnosis bounds how far the lineage's absolute regret and strength numbers can be read.",
+      "name": "equal-CPU game strength of the V2 bundle and of the certified students, with the small-N decision-rule diagnosis",
+      "novelty_scope": "lineage-internal diagnosis of a shared decision-rule defect; game protocol inherited",
+      "proof": "C09.md",
+      "proposal_weight": 0.052630658281062774,
+      "reserves": [
+        "measure the strength effect of a prior-ordered tie rule (needs its own gate cycle)",
+        "record per-move entry cost in game runs",
+        "move the per-search model read out of the move budget or set a budget floor"
+      ],
+      "stage": "C09",
+      "theory_status": "P8 held; zero-simulation answer = prior argmin in 727/736 positions; ties resolved to the lowest prior in 468/469 tied decisions",
+      "verification": "C09_CHECK.json"
     },
     "N161-R01": {
       "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
@@ -330,7 +370,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.05555635393021097,
+      "proposal_weight": 0.052632386451352015,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -367,7 +407,7 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.055555638624492136,
+      "proposal_weight": 0.0526317087924794,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
@@ -404,7 +444,7 @@
       "name": "allocator residency for the per-query transposition table",
       "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
       "proof": "R03.md",
-      "proposal_weight": 0.05555635393021097,
+      "proposal_weight": 0.052632386451352015,
       "reserves": [
         "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
       ],
@@ -441,7 +481,7 @@
       "name": "Holm step-down width certification on calibration roots disjoint from the stopping rows",
       "novelty_scope": "standard closed testing applied to the Quartz width frontier",
       "proof": "R04.md",
-      "proposal_weight": 0.05555494351193976,
+      "proposal_weight": 0.05263105026399824,
       "reserves": [
         "family-level closed testing with lane weights"
       ],
@@ -480,7 +520,7 @@
       "name": "teacher-mixture bound and decision-stake weighting for narrow students",
       "novelty_scope": "decision-weighted imitation and Q-informed MCTS targets exist; stake-weighted distillation of a search policy into narrow networks is new to Quartz",
       "proof": "R05.md",
-      "proposal_weight": 0.055555071411706534,
+      "proposal_weight": 0.05263117143234553,
       "reserves": [
         "frozen-network teacher with search-improved targets",
         "stake weighting combined with the ensemble teacher (KSW, R06)"
@@ -520,7 +560,7 @@
       "name": "held-out-disjoint prefix set for distillation and padded multi-width GPU training",
       "novelty_scope": "on-trajectory unlabelled distillation is standard; the prefix construction with an input-level leakage proof is new to Quartz",
       "proof": "R06.md",
-      "proposal_weight": 0.055555498156151656,
+      "proposal_weight": 0.05263157571704781,
       "reserves": [
         "symmetry-augmented U",
         "teacher-labelled U from deeper searches (paid)"
@@ -558,7 +598,7 @@
       "name": "equal-CPU break-even rule for wider students and a serving-placement bound",
       "novelty_scope": "standard equal-cost and device-placement accounting applied to Quartz",
       "proof": "R07.md",
-      "proposal_weight": 0.055554887188576096,
+      "proposal_weight": 0.05263099690495732,
       "reserves": [
         "batched search with leaf queues for GPU serving (not value-identical)"
       ],
@@ -596,7 +636,7 @@
       "name": "seven-criterion production gate with deploy levels D0-D3",
       "novelty_scope": "release-gating practice applied to the Quartz search program; executable thresholds",
       "proof": "R08.md",
-      "proposal_weight": 0.05555635393021097,
+      "proposal_weight": 0.052632386451352015,
       "reserves": [
         "canary deployment with live overshoot telemetry"
       ],
@@ -635,7 +675,7 @@
       "name": "geometric tail bound with sign-flip and surprise conditions for per-line convergence",
       "novelty_scope": "diminishing-returns stopping rules exist; per-typed-unit application with sign-flip and surprise conditions to a recorded programme is new to Quartz",
       "proof": "R09.md",
-      "proposal_weight": 0.0555567608186974,
+      "proposal_weight": 0.05263277192512321,
       "reserves": [
         "value-of-information allocation across lines with cost-weighted priors"
       ],
@@ -672,7 +712,7 @@
       "name": "frozen Origin161 design with nine predictions and typed compute caps",
       "novelty_scope": "protocol freeze; no new method",
       "proof": "R10.md",
-      "proposal_weight": 0.05555635393021097,
+      "proposal_weight": 0.052632386451352015,
       "reserves": [
         "staged C07 (test roots only for certified widths) if the frontier runs 25% over its forecast"
       ],

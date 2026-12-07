@@ -14,7 +14,8 @@ LANE = "go5_cn"
 OUT = E.RUN / "games161"
 
 
-def main(seed=1595101):
+def main(seed=1595101, tag=""):
+    """tag names the output (diag_go5_cn{tag}.json) so that several copies can run at once (concurrency probe)."""
     E.protocol_log("lifetime")
     openings = E.read(E.OUT159 / "data" / LANE / "play.json")[:16]
     with gzip.open(E.RUN160 / "games160" / f"{LANE}.json.gz", "rt") as f:
@@ -23,9 +24,9 @@ def main(seed=1595101):
     frozen = str(E.frozen_model(LANE))
     E.bind_binary(E.BINARY161, E.read(E.RUN / "native161" / "BUILD161.json")["sha256"], kernel="transposed",
                   extra_env={"QUARTZ161_V2": "1"})
-    v2 = E.Native(OUT / "logs" / f"diag-{LANE}-v2.jsonl")
+    v2 = E.Native(OUT / "logs" / f"diag-{LANE}-v2{tag}.jsonl")
     E.bind_binary(E.BINARY160, E.BINARY160_SHA, kernel="transposed", extra_env={"QUARTZ160_V": "1"})
-    v160 = E.Native(OUT / "logs" / f"diag-{LANE}-v160.jsonl")
+    v160 = E.Native(OUT / "logs" / f"diag-{LANE}-v160{tag}.jsonl")
     games, cpu0 = [], time.process_time_ns()
     try:
         for index, opening in enumerate(openings):
@@ -52,8 +53,9 @@ def main(seed=1595101):
                                   candidate_outcome=outcome["candidate_outcome"], moves=moves))
     finally:
         lives = dict(V2=v2.close(), V160=v160.close())
-    E.write(OUT / "diag_go5_cn.json", dict(schema="origin161_go5_diagnostic/v1", lane=LANE, seed=seed, budget_ns=budget,
-                                          ply_limit=cap, games=games, lives=lives,
+    E.write(OUT / f"diag_go5_cn{tag}.json", dict(schema="origin161_go5_diagnostic/v1", lane=LANE, seed=seed, budget_ns=budget,
+                                          ply_limit=cap, tag=tag, games=games, lives=lives,
+                                          loadavg=open("/proc/loadavg").read().split()[:3],
                                           allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values()),
                                           producer_sha256=E.sha(__file__)))
     done = [g for g in games if g["status"] == "completed"]
@@ -61,4 +63,4 @@ def main(seed=1595101):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1595101)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1595101, sys.argv[2] if len(sys.argv) > 2 else "")

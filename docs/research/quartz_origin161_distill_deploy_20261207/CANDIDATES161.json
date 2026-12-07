@@ -260,6 +260,41 @@
     "theory_status": "R08 thresholds applied unchanged",
     "verification": "C08_CHECK.json"
   },
+  "C09": {
+    "consumer": "R08 games criterion (DEPLOY161.json), C10 harness deploy namespace, NEXT162 first item (decision rule)",
+    "definition": "Terminal games at the Origin160 C09 budget and ply limit: V2 bundle vs the Origin160 release (frozen hidden-32 network) and each lane's C07 student vs L-w32; six-family macro score with a game-cluster bootstrap. Follow-up probes on go5_cn under 1/8/16 simultaneous copies, the zero- and one-simulation answers, and visit ties at fixed N in {32, 128} over 736 positions in 23 lanes.",
+    "empirical_credit": 0,
+    "equation": "score = mean((1 + outcome)/2) over completed games; margin: lower 95% bound >= 0.45; decision = last argmax of root visits over edges in descending prior order",
+    "historical_components": [
+      "Origin160 game protocol",
+      "R08 gate",
+      "root.rs select_move_with_temperature"
+    ],
+    "id": "N161-C09",
+    "implementation_status": "games checked by check_C09; diagnostics recomputed by diag_summary161 (DIAG161_C09.json); no engine change in this round",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D3",
+      "novelty": "N1",
+      "rationale": "bundle D3 under the frozen gate (games 0.535 [0.504, 0.567]); students miss the margin (0.476 [0.448, 0.502]); the diagnostics show a shared tie rule that picks the lowest-prior edge in 23-40% of decisions at N = 128/32 and a least-likely-move answer without search in the release, which sets Origin162's first priority",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N160-C09"
+    ],
+    "mission_link": "Strength check for deployment; the diagnosis bounds how far the lineage's absolute regret and strength numbers can be read.",
+    "name": "equal-CPU game strength of the V2 bundle and of the certified students, with the small-N decision-rule diagnosis",
+    "novelty_scope": "lineage-internal diagnosis of a shared decision-rule defect; game protocol inherited",
+    "proof": "C09.md",
+    "reserves": [
+      "measure the strength effect of a prior-ordered tie rule (needs its own gate cycle)",
+      "record per-move entry cost in game runs",
+      "move the per-search model read out of the move budget or set a budget floor"
+    ],
+    "stage": "C09",
+    "theory_status": "P8 held; zero-simulation answer = prior argmin in 727/736 positions; ties resolved to the lowest prior in 468/469 tied decisions",
+    "verification": "C09_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",
