@@ -1,0 +1,240 @@
+{
+  "binary159": {
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin159_compact_search_run_20261207/native159/mcts_demo159",
+    "sha256": "75fb7d76dfc1455a4e0a7558b38dcfc3fa9480985a7830db246f7967242d0e73"
+  },
+  "frozen": {
+    "P2": "unchanged, separate, unpromoted",
+    "bootstrap": {
+      "macro": "six families",
+      "replicates": 2000,
+      "seed": "sha256",
+      "unit": "game cluster within lane"
+    },
+    "cpu_cap_s": 40000.0,
+    "equal_cpu": {
+      "nominal": [
+        32,
+        128
+      ],
+      "roots": 128,
+      "seed": 1595101,
+      "widths": [
+        2,
+        32
+      ]
+    },
+    "frontier": {
+      "alpha": 0.05,
+      "budgets": [
+        32,
+        128
+      ],
+      "calibration_roots": [
+        0,
+        128
+      ],
+      "delta": 0.01,
+      "order": [
+        16,
+        8,
+        4,
+        2
+      ],
+      "rows": [
+        2048,
+        4096
+      ],
+      "test_roots": 256
+    },
+    "games": {
+      "colours": 2,
+      "cpu_budget": "C(32) per move",
+      "matchups": [
+        "V_on_vs_V_off_frozen32",
+        "frontier_width_vs_w32_rows4096_es"
+      ],
+      "openings": 16,
+      "seeds": [
+        1595101,
+        1595103,
+        1595107
+      ],
+      "strength_margin": 0.45
+    },
+    "identity_panel": {
+      "budgets": [
+        32,
+        128
+      ],
+      "lanes": 23,
+      "models": [
+        "frozen32",
+        "w8_F_s1595101"
+      ],
+      "roots": 16
+    },
+    "kernel": "QUARTZ159_EVAL=transposed",
+    "package_v_switches": [
+      "QUARTZ160_POLL=deadline",
+      "QUARTZ160_FAST=1",
+      "QUARTZ160_HASH=fx",
+      "QUARTZ160_FEATURES=table"
+    ],
+    "predictions": [
+      "kappa macro in [1.10, 1.35]",
+      "package V decisions identical on the C02 panel",
+      "early stopping helps width 32 more than width 2",
+      "w32 - w2 held-out loss falls from 2048 to 4096 rows",
+      "tau_hat increases with width; width-2 N=8 deficit not removed",
+      "zero init-only; reach >= 0.95",
+      "truncated selection agrees with full-grid argmin in >= 60% of cases at T_s = 25%"
+    ],
+    "regime": {
+      "calibration_roots": [
+        64,
+        128
+      ],
+      "jitter_quantile": 90,
+      "models": [
+        "frozen32",
+        "w8_F_s1595101"
+      ],
+      "pass_reach": 0.95,
+      "quantile": 99,
+      "targets": [
+        8,
+        32,
+        128
+      ],
+      "test_roots": 64
+    },
+    "rows": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "seeds": [
+      1595101,
+      1595103,
+      1595107
+    ],
+    "selector": {
+      "alphas": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "truncation": [
+        0.1,
+        0.25
+      ],
+      "widths": [
+        8,
+        32
+      ]
+    },
+    "stopping": [
+      "fixed200",
+      "calibration_early_stop_every10"
+    ],
+    "temperature": {
+      "calibration_roots": [
+        0,
+        128
+      ],
+      "select_budget": 8,
+      "taus": [
+        0.8,
+        1.0,
+        1.25,
+        1.6,
+        2.0
+      ],
+      "test_budgets": [
+        8,
+        32,
+        128
+      ],
+      "widths": [
+        2,
+        8,
+        32
+      ]
+    },
+    "theta": 0.5,
+    "timing": {
+      "arms": [
+        "binary159",
+        "v_off",
+        "v_on"
+      ],
+      "budget": 128,
+      "repeats": 3,
+      "roots": 64,
+      "widths": [
+        2,
+        32
+      ]
+    },
+    "widths": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "parent": {
+    "head": "f7d048d30bf24546134adc65815457c2cff8bb7c",
+    "tree": "fc7c09ddcc7b549f1f0c60a50bd23b39907fa97c"
+  },
+  "r10_check_sha256": "1f7994e4b0f365da2207a0ed245d52ce2a2ef44b09f748fa10e1ae2849392381",
+  "r10_sha256": "b3ee8a8de13f0ed0a57b79356a511c7f7bd4a2fd6d3829d188b90a0715d984ca",
+  "schema": "origin160_execution_contract/v1",
+  "stages": {
+    "C01": {
+      "gate": "all identity checks true; contract equals the R10 frozen table",
+      "work": "baseline identities and execution contract"
+    },
+    "C02": {
+      "gate": "native tests pass; chosen move, root visits, root Q, iterations and evaluator calls equal on 23 lanes x 16 roots x N {32,128} x 2 models for default, each V switch and package V",
+      "work": "native switches QUARTZ160_{POLL,FAST,HASH,FEATURES,V,PRIOR_TEMPERATURE,ROOT_MINIMUM}; build; native tests; identity panel"
+    },
+    "C03": {
+      "gate": "23 lanes; no feature alias with any Origin159 row; teacher identity receipts",
+      "work": "gen2: 2,048 extra trajectory rows per lane; refcal: references for calibration roots 0-127"
+    },
+    "C04": {
+      "gate": "2,760 model receipts with SHA; 1,380 selector receipts; GPU cost typed separately",
+      "work": "GPU students: 5 widths x 4 row sizes x {fixed, early stop} x 3 seeds; truncated selector"
+    },
+    "C05": {
+      "gate": "kappa_hat with interval; prediction (i) [1.10, 1.35]; regret difference typed at equal CPU",
+      "work": "paired interleaved timing binary159 vs binary160 V off vs V on; equal-CPU regret panel"
+    },
+    "C06": {
+      "gate": "tau_hat per width; predictions (v)",
+      "work": "prior temperature calibration at N=8 and test at N in {8,32,128}"
+    },
+    "C07": {
+      "gate": "per-lane and per-family frontier with validation pass share; predictions (iii), (iv)",
+      "work": "frontier evaluation of early-stopped students; fixed-sequence selection; held-out validation"
+    },
+    "C08": {
+      "gate": "reach share >= 0.95 for every N_k; zero initialization-only queries; overshoot distribution reported",
+      "work": "regime panel under the root-minimum contract and deadline polling"
+    },
+    "C09": {
+      "gate": "score rates with intervals; recomputation equal",
+      "work": "equal-CPU games (V on vs off; frontier width vs width 32) and independent recomputation"
+    },
+    "C10": {
+      "gate": "restore from the final bundle verified; no deferred raw files at the final manifest",
+      "work": "MathHarness160, report, figures, evidence JSON, NEXT161, portable ZIP, backup coverage and deduplication"
+    }
+  }
+}

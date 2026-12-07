@@ -1,4 +1,28 @@
 {
+  "C01": {
+    "consumer": "C02-C10 stage checks",
+    "definition": "Write the R10 frozen design, stage gates, predictions, CPU cap and the hashes of R10 and its forecast into CONTRACT160.json before any coding result, and compare every later producer's constants with it.",
+    "empirical_credit": 0,
+    "equation": "stage passes only if producer constants == CONTRACT160.frozen and its gate holds",
+    "historical_components": [
+      "CONTRACT159.json"
+    ],
+    "id": "N160-C01",
+    "implementation_status": "implemented and verified (check_C01.py)",
+    "lineage": [
+      "N159-C01"
+    ],
+    "mission_link": "Prevents post-hoc changes of budgets, thresholds or panels after results are seen.",
+    "name": "execution contract as data with the compute forecast attached",
+    "novelty_scope": "inherited mechanism (N159-C01) with the forecast and prediction list added",
+    "proof": "C01.md",
+    "reserves": [
+      "machine-checked stage gates evaluated from the contract file itself"
+    ],
+    "stage": "C01",
+    "theory_status": "not a theory result",
+    "verification": "C01_CHECK.json"
+  },
   "R01": {
     "consumer": "C02 package V (which terms to remove), C05 paired timing and C07 equal-CPU regret (predictions to test)",
     "definition": "Measure the self-time shares of every term of a native search iteration by sampling the process during fixed-budget searches on calibration roots, group symbols by a declared rule, and convert the shares that a value-identical change removes into an equal-CPU iteration ceiling and, through the measured regret-budget curve, into a pre-registered equal-CPU regret prediction.",
