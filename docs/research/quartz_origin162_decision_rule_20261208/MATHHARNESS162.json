@@ -29,7 +29,7 @@
       "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
       "novelty_scope": "lineage-internal correction and decomposition",
       "proof": "R01.md",
-      "proposal_weight": 0.11111067689762573,
+      "proposal_weight": 0.09999956619909084,
       "reserves": [
         "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
       ],
@@ -67,7 +67,7 @@
       "name": "visit-level final-move tie rule",
       "novelty_scope": "Quartz-internal combination of catalogued final-move criteria with a mechanism for the two tie regimes",
       "proof": "R02.md",
-      "proposal_weight": 0.11111067689762573,
+      "proposal_weight": 0.09999956619909084,
       "reserves": [
         "test-root validation pending (C07); disclosed test-root pilot not used for selection",
         "prior rule kept as the NEXT162 arm"
@@ -105,7 +105,7 @@
       "name": "lazy transposition-table buckets",
       "novelty_scope": "standard lazy allocation applied to the identified entry cost, with a value-identity proof",
       "proof": "R03.md",
-      "proposal_weight": 0.11111158898895042,
+      "proposal_weight": 0.10000038708084175,
       "reserves": [
         "memset callers not resolved by DWARF unwinding; attribution rests on the size match at three loads",
         "prefetch hint skipped in lazy mode; timing cost measured in C05"
@@ -142,7 +142,7 @@
       "name": "per-switch identity criteria for V3",
       "novelty_scope": "verification design",
       "proof": "R04.md",
-      "proposal_weight": 0.11111123133843429,
+      "proposal_weight": 0.10000006519555027,
       "reserves": [
         "replay identity under a CPU budget assumes the iteration count and seed determine the tree (single-threaded search)"
       ],
@@ -180,7 +180,7 @@
       "name": "one-search re-measurement of every tie rule on the Origin161 C07 panel",
       "novelty_scope": "measurement design",
       "proof": "R05.md",
-      "proposal_weight": 0.11111103433930991,
+      "proposal_weight": 0.09999988789643365,
       "reserves": [
         "absolute Origin159-161 regrets at N <= 128 carry the engine tie rule"
       ],
@@ -218,7 +218,7 @@
       "name": "flat-prior diagnosis: encoding, data loop, representation",
       "novelty_scope": "Quartz-internal diagnosis linking the data generation to the tie mechanism",
       "proof": "R06.md",
-      "proposal_weight": 0.11111067689762573,
+      "proposal_weight": 0.09999956619909084,
       "reserves": [
         "probe numbers seen before the retraining rule was written (disclosed)",
         "the strict one-visit form of the fan-out is not what the data show (single-visit share 0.07-0.52)"
@@ -256,7 +256,7 @@
       "name": "GPU package for the flat-prior lanes",
       "novelty_scope": "standard target cleaning and capacity probing applied to a located defect",
       "proof": "R07.md",
-      "proposal_weight": 0.11111073322154343,
+      "proposal_weight": 0.09999961689058952,
       "reserves": [
         "the MLP probe is a diagnostic, not a deployable network",
         "retraining is conditional on the R06 rule"
@@ -293,7 +293,7 @@
       "name": "V3 gate criteria",
       "novelty_scope": "deployment criteria",
       "proof": "R08.md",
-      "proposal_weight": 0.11111158898895042,
+      "proposal_weight": 0.10000038708084175,
       "reserves": [
         "games can only lower a level"
       ],
@@ -329,13 +329,50 @@
       "name": "per-line convergence rule",
       "novelty_scope": "process rule",
       "proof": "R09.md",
-      "proposal_weight": 0.11111179242993444,
+      "proposal_weight": 0.10000057017762892,
       "reserves": [
         "open-set counts depend on how questions are listed; the lists are part of the evidence file"
       ],
       "stage": "R09",
       "theory_status": "rule",
       "verification": "R09_CHECK.json"
+    },
+    "N162-R10": {
+      "consumer": "C01 contract, C10 predictions audit and convergence",
+      "definition": "Sixteen predictions frozen before any C-stage data (rule quality for the hybrid and the NEXT162 prior rule, family bounds, tie-heavy share, games, entry and timing, identity, student gaps, flat-prior retraining), the stage order C01-C10 and the science compute budget.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "PREDICTIONS162_FROZEN.json",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "NEXT162 predictions (a)-(d)",
+        "Origin161 R10 contract"
+      ],
+      "id": "N162-R10",
+      "implementation_status": "PREDICTIONS162_FROZEN.json committed with this stage",
+      "initial_log_priority": 2.1371042095999567e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "pre-registers the round, including two NEXT162 statements the calibration evidence expects to fail",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N161-R10"
+      ],
+      "log_priority": 2.1371042095999567e-05,
+      "mission_link": "Fixes what Origin162 must show before it is measured.",
+      "name": "Origin162 contract",
+      "novelty_scope": "pre-registration",
+      "proof": "R10.md",
+      "proposal_weight": 0.10000038708084175,
+      "reserves": [
+        "P2d is untested unless prior-rule games are played"
+      ],
+      "stage": "R10",
+      "theory_status": "frozen predictions P1-P10 (16 statements)",
+      "verification": "R10_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited161 empirical evidence enters named compatible priors, not new credit",

@@ -1,0 +1,26 @@
+{
+  "schema": "origin162_predictions_frozen/v1",
+  "frozen_at": "R10, before any C-stage data",
+  "estimator": "test roots unless stated; six-family macro (lanes within family, families equal); game-cluster bootstrap 2,000 replicates; 95% intervals",
+  "predictions": {
+    "P1": "V3h (hybrid) on frozen networks: macro V3h - V2 typed regret < 0 at N=32 with upper bound < 0.",
+    "P2a": "NEXT162 (a) for V3p (prior): macro V3p - V2 < 0 at N=32 with upper bound < 0.",
+    "P2b": "NEXT162 (b) for V3p: no family's V3p - V2 point estimate above +0.002 at N=32 or N=128.",
+    "P2c": "NEXT162 (c) for V3p: the tie-heavy lanes (go13_*, go19_*, rapfi15, gomoku15_caro, hex5, go5_cn, go9_jp) carry at least half of the summed per-lane gain V2 - V3p at N=32.",
+    "P2d": "NEXT162 (d) for V3p is not played (games use V3h); recorded as untested unless V3p games are run.",
+    "P3a": "V3h: no family's V3h - V2 point estimate above +0.002 at N=32 or N=128.",
+    "P3b": "V3h: the tie-heavy lanes carry at least half of the summed per-lane gain V2 - V3h at N=32.",
+    "P3c": "Games, equal CPU per move, every lane: V3 bundle vs V2 score >= 0.50 with lower bound >= 0.45.",
+    "P4": "macro V3h - V3p < 0 at N=32 and at N=128 (point estimates).",
+    "P5a": "1 ns entry probe (go5_cn): entry median with lazy buckets <= 0.5 x V2's, with 1 process and with 8 processes.",
+    "P5b": "Timing panel (Origin161 C05 protocol): complete query CPU ratio V2 / V2+lazy, lower bound >= 1.15 at N=32 and >= 1.05 at N=128.",
+    "P6": "Zero identity mismatches on the C02 panels (I1-I6) and on the R05 E4 check against Origin161 C07 decisions.",
+    "P7": "Students: pooled widths 2-8, N=32, (L - L-w32) under V3h <= 0.75 x the same gap under V2.",
+    "P8": "Students: pooled widths 2-8, N=32, (KS - L) and (KSW - L) under V3h below their values under V2 (point estimates).",
+    "P9": "Flat-prior rule of R06 triggers: ridge headroom >= 0.05 on concentrated-side calibration rows in >= 4 of the 7 lanes.",
+    "P10": "If retrained: width 32, seven-lane mean of (LC - L) typed regret under V3h at N=32 on test roots < 0."
+  },
+  "expectations_from_calibration": {
+    "P2b": "expected to fail (R02: prior worsens hex +0.0098 at N=32; chess +0.0058 and tictactoe +0.0067 at N=128)"
+  }
+}

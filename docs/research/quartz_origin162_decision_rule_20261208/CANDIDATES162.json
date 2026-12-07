@@ -290,5 +290,37 @@
     "stage": "R09",
     "theory_status": "rule",
     "verification": "R09_CHECK.json"
+  },
+  "R10": {
+    "consumer": "C01 contract, C10 predictions audit and convergence",
+    "definition": "Sixteen predictions frozen before any C-stage data (rule quality for the hybrid and the NEXT162 prior rule, family bounds, tie-heavy share, games, entry and timing, identity, student gaps, flat-prior retraining), the stage order C01-C10 and the science compute budget.",
+    "empirical_credit": 0,
+    "equation": "PREDICTIONS162_FROZEN.json",
+    "historical_components": [
+      "NEXT162 predictions (a)-(d)",
+      "Origin161 R10 contract"
+    ],
+    "id": "N162-R10",
+    "implementation_status": "PREDICTIONS162_FROZEN.json committed with this stage",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "pre-registers the round, including two NEXT162 statements the calibration evidence expects to fail",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-R10"
+    ],
+    "mission_link": "Fixes what Origin162 must show before it is measured.",
+    "name": "Origin162 contract",
+    "novelty_scope": "pre-registration",
+    "proof": "R10.md",
+    "reserves": [
+      "P2d is untested unless prior-rule games are played"
+    ],
+    "stage": "R10",
+    "theory_status": "frozen predictions P1-P10 (16 statements)",
+    "verification": "R10_CHECK.json"
   }
 }
