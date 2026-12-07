@@ -46,9 +46,29 @@ def summarize(by, tag):
     return out
 
 
+def composite():
+    """Every-lane estimate with the eight entry-dominated lanes taken from the low-load replicate and the other fifteen
+    from the protocol run (a sensitivity of G6 / P3c, not the frozen criterion)."""
+    out = {}
+    for key in ("V3_vs_V2_frozen32", "V2hybrid_vs_V2_frozen32", "student_V3_vs_L_w32_V3"):
+        items = {}
+        for lane in E.lanes():
+            folder = "games162_lowload" if lane in LANES else "games162"
+            with gzip.open(E.RUN / folder / f"{lane}.json.gz", "rt") as s:
+                v = json.load(s)
+            done = [r for r in v["records"] if r["matchup"] == key and r["status"] == "completed"]
+            if done:
+                items[lane] = A.Boot([f"{r['seed']}:{r['opening']}" for r in done], f"games:composite:{key}:{lane}")(
+                    [(1 + r["candidate_outcome"]) / 2 for r in done])
+        m = A.macro(items)
+        out[key] = dict(score=m["value"], ci95=m["ci95"], families=m["families"], lanes_used=m["lanes_used"])
+    return out
+
+
 def main():
     value = dict(schema="origin162_lowload_compare/v1", lanes=list(LANES),
                  protocol=summarize(load("games162"), "protocol-subset"), lowload=summarize(load("games162_lowload"), "lowload"),
+                 composite_every_lane=composite(),
                  note="families present: go (3 lanes), gomoku (2), connect4, hex, tictactoe; chess has no entry-dominated lane")
     E.write(E.RUN / "games162_lowload" / "LOWLOAD_COMPARE162.json", value)
     for key in value["protocol"]:

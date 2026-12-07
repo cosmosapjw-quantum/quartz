@@ -272,6 +272,42 @@
     "theory_status": "criteria frozen at R08; R08 section 3 reading recorded",
     "verification": "C08_CHECK.json"
   },
+  "C09": {
+    "consumer": "gate levels, NEXT163 game protocol and network repair",
+    "definition": "V3, the hybrid rule alone and the certified students at equal CPU per move (Origin161 protocol), with a low-load replicate of the eight lanes where V2's entry takes at least half the move budget, decided before any score; the gate updated under R08 section 3.",
+    "empirical_credit": 0,
+    "equation": "V3 vs V2 0.582 [0.554, 0.611] (low-load composite 0.507 [0.479, 0.535]); rule alone 0.494 [0.465, 0.521] (composite 0.525); students 0.473 [0.449, 0.498]; go13_cn and go13_kr 0.05-0.17",
+    "historical_components": [
+      "Origin161 C09 protocol",
+      "Origin160 C09 budgets",
+      "C05 entry probe"
+    ],
+    "id": "N162-C09",
+    "implementation_status": "check_C09.py pass",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D3",
+      "novelty": "N1",
+      "rationale": "V3 passes the frozen game criterion mostly through the baseline's entry under load; the rule alone fails it under load and passes at low load; two lanes collapse through a network defect",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-C09",
+      "N161-R08"
+    ],
+    "mission_link": "Tests whether the decision-quality and entry gains become strength at equal paid compute, and how much of a game score is load.",
+    "name": "equal-CPU games with the load share separated",
+    "novelty_scope": "contention share of equal-CPU game scores; rule failure on fixed-favourite priors",
+    "proof": "C09.md",
+    "reserves": [
+      "low-load replicate covers eight lanes only",
+      "go19 lanes censored at the ply limit",
+      "frozen G6 includes tictactoe below V2's median entry under load"
+    ],
+    "stage": "C09",
+    "theory_status": "mechanisms identified (entry under load; pass-favouring prior on the disfavoured side)",
+    "verification": "C09_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
     "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",

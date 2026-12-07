@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "P3c": true,
+    "V2hybrid_vs_V2_frozen32": {
+      "ci95": [
+        0.4651843534046495,
+        0.5214251000001896
+      ],
+      "counts": {
+        "censored": 467,
+        "completed": 1741,
+        "games": 2208,
+        "void": 0
+      },
+      "entry_median_over_budget": {
+        "baseline": 0.3170405381014548,
+        "candidate": 0.3156316562792213
+      },
+      "moves_with_entry_over_budget": {
+        "baseline": 1361,
+        "candidate": 1574
+      },
+      "score": 0.49385298676321865
+    },
+    "V3_vs_V2_frozen32": {
+      "ci95": [
+        0.5543156691201188,
+        0.6105961816951353
+      ],
+      "counts": {
+        "censored": 468,
+        "completed": 1739,
+        "games": 2208,
+        "void": 1
+      },
+      "entry_median_over_budget": {
+        "baseline": 0.3187864872315528,
+        "candidate": 0.12259804475815406
+      },
+      "moves_with_entry_over_budget": {
+        "baseline": 1472,
+        "candidate": 1
+      },
+      "score": 0.5817866675700457
+    },
+    "levels_C08": {
+      "V3": "D3",
+      "hybrid": "D3",
+      "lazy": "D3",
+      "prior": "D1"
+    },
+    "levels_C09": {
+      "V3": "D3",
+      "hybrid": "D1",
+      "lazy": "D3",
+      "prior": "D1"
+    },
+    "student_V3_vs_L_w32_V3": {
+      "ci95": [
+        0.4491341787582561,
+        0.4981966202969961
+      ],
+      "counts": {
+        "censored": 397,
+        "completed": 1617,
+        "games": 2016,
+        "void": 2
+      },
+      "entry_median_over_budget": {
+        "baseline": 0.1120126786070866,
+        "candidate": 0.10980507803404482
+      },
+      "moves_with_entry_over_budget": {
+        "baseline": 0,
+        "candidate": 0
+      },
+      "score": 0.4730131068621769
+    },
+    "student_levels": {
+      "C08": {
+        "D0": 2,
+        "D1": 18,
+        "D2": 3,
+        "D3": 0
+      },
+      "C09": {
+        "D0": 2,
+        "D1": 21,
+        "D2": 0,
+        "D3": 0
+      }
+    }
+  },
+  "pass": true,
+  "problems": [],
+  "stage": "C09"
+}
