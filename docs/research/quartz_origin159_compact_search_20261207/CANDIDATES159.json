@@ -158,5 +158,24 @@
     "stage": "R08",
     "theory_status": "derived; checked",
     "verification": "R08_CHECK.json"
+  },
+  "R09": {
+    "consumer": "harness159.py materializer and MATHHARNESS159.json",
+    "definition": "Add size and decision-difference namespaces with explicit resource contracts; treat all widths trained on the same rows and judged on the same references as one correlation group sharing the baseline component, with order-invariant event identities.",
+    "empirical_credit": 0,
+    "equation": "event_id=sha256(canonical(origin,namespace,unit,consumer,comparison,resource,workload,sorted(components))); KL(q'||q)<=(1-rho)b^2/2",
+    "historical_components": [],
+    "id": "N159-R09",
+    "implementation_status": "pending C10",
+    "lineage": [
+      "N158-R09"
+    ],
+    "mission_link": "Stops five widths x three seeds sharing one baseline from being counted as fifteen independent successes.",
+    "name": "size namespace and width-family correlation accounting",
+    "novelty_scope": "extends the Origin158 typed-event contract; size units and width-family grouping are new in the Quartz record",
+    "proof": "R09.md",
+    "stage": "R09",
+    "theory_status": "derived; checked",
+    "verification": "R09_CHECK.json"
   }
 }
