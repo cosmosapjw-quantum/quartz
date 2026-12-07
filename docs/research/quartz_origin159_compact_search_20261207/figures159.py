@@ -96,7 +96,7 @@ def figure_width_family(F, out, helpers=None):
         ax.text(5.2, ax.get_ylim()[0], "vs inherited", ha="center", va="bottom", fontsize=7, color=INHERITED)
         ax.set_xlabel("Student width h")
         ax.set_ylabel("Score rate vs h = 32 student")
-        ax.set_title("No games lost to width")
+        ax.set_title("Game score holds at every width")
         ax.margins(0.06)
     letters(axes, helpers)
     if helpers and "goodness_arrow" in helpers:
@@ -131,7 +131,7 @@ def figure_cost(F, out, helpers=None):
         ax.set_xticks(range(4), ["2", "4", "8", "16"])
         ax.set_xlabel("Student width h")
         ax.set_ylabel("CPU per iteration / h = 32 student")
-        ax.set_title("Width saves little search CPU")
+        ax.set_title("No search CPU saved by width")
         ax.legend(handles=[Line2D([], [], marker="o", ls="", color=RAMP[2], ms=4, label="measured"),
                            Line2D([], [], marker="D", ls="", color="0.3", mfc="white", ms=4, label="R01 prediction")],
                   loc="lower right", handlelength=1)

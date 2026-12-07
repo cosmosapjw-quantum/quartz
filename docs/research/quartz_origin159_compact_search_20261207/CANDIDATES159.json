@@ -153,6 +153,31 @@
     "theory_status": "not a theory claim",
     "verification": "C06_CHECK.json"
   },
+  "C07": {
+    "consumer": "M2 judgement and the equal-CPU MathHarness159 events",
+    "definition": "Interpolate a candidate regret at the base CPU using only searches that do not follow a model switch, report the switch overhead per width separately, and refuse extrapolation outside the steady range.",
+    "empirical_credit": 0,
+    "equation": "n_eq = exp(interp(C_base(N0); cummax C_cand(N>N_first); log N)); Delta = r_cand(n_eq) - r_base(N0)",
+    "historical_components": [
+      "R03 exchange rate"
+    ],
+    "id": "N159-C07",
+    "implementation_status": "implementation-verified; empirical panel",
+    "lineage": [
+      "N158-R08",
+      "N158-R07"
+    ],
+    "mission_link": "Measures miniaturization at complete paid CPU without charging a deployment for a protocol artefact.",
+    "name": "steady-state equal-CPU estimator with switch-overhead exclusion",
+    "novelty_scope": "new in the Quartz record: the first-search-after-switch overhead as a separate cost term and its exclusion rule",
+    "proof": "C07.md",
+    "reserves": [
+      "interleaved per-root equal-CPU search (CPU-budgeted queries per width) as a direct M2 measurement"
+    ],
+    "stage": "C07",
+    "theory_status": "R03 estimator derived; exclusion rule from measurement",
+    "verification": "C07_CHECK.json"
+  },
   "R01": {
     "consumer": "cost_probe159.py width probes and the frozen M1/M2/M3 judgement in evaluate159/analysis159",
     "definition": "Decompose native search CPU into initialization, non-evaluator search, feature hashing and forward pass; bound the equal-CPU iteration gain of any narrower evaluator by the measured forward share, and fix separate equal-evaluation, equal-CPU, size and strength acceptance units for a miniaturization claim.",
