@@ -38,5 +38,25 @@
     "stage": "R02",
     "theory_status": "derived; implementation-verified on 1,104 native queries",
     "verification": "R02_CHECK.json"
+  },
+  "R03": {
+    "consumer": "analysis159.py estimators (exchange rate, equal-CPU interpolation) over evaluate159 outputs",
+    "definition": "Fix typed and class-worst-member regret against a named reference, define the baseline-budget exchange rate of a candidate through the monotone envelope of the baseline curve, and state when equal-evaluation noninferiority transfers to equal CPU.",
+    "empirical_credit": 0,
+    "equation": "r=q*-qhat(a); kappa_m(N)=inf{N': env r_B(N')<=r_m(N)}/N; [r_h nonincreasing, r_h(N)<=r_32(N)+delta, C_h<=C_32] => r_h(N_h(C))<=r_32(N_32(C))+delta",
+    "historical_components": [],
+    "id": "N159-R03",
+    "implementation_status": "estimators pending C07",
+    "lineage": [
+      "N158-R08",
+      "N158-R07"
+    ],
+    "mission_link": "Makes the miniaturization and budget-scaling judgements comparable across evaluations and CPU without inferring one unit from the other.",
+    "name": "typed regret estimands, evaluation exchange rate and equal-CPU dominance",
+    "novelty_scope": "regret proxies are inherited (Origin156-158); the exchange-rate envelope and the explicit monotonicity premise with its counterexample are new in the Quartz record",
+    "proof": "R03.md",
+    "stage": "R03",
+    "theory_status": "derived; counterexample checked",
+    "verification": "R03_CHECK.json"
   }
 }

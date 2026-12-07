@@ -20,7 +20,7 @@
       "name": "evaluator-share ceiling and two-unit miniaturization contract",
       "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
       "proof": "R01.md",
-      "proposal_weight": 0.5000515015007708,
+      "proposal_weight": 0.33339172313476817,
       "stage": "R01",
       "theory_status": "derived; numerically checked",
       "verification": "R01_CHECK.json"
@@ -45,10 +45,35 @@
       "name": "value-identical zero-skipping evaluation kernel",
       "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
       "proof": "R02.md",
-      "proposal_weight": 0.4999484984992292,
+      "proposal_weight": 0.33332304827340786,
       "stage": "R02",
       "theory_status": "derived; implementation-verified on 1,104 native queries",
       "verification": "R02_CHECK.json"
+    },
+    "N159-R03": {
+      "consumer": "analysis159.py estimators (exchange rate, equal-CPU interpolation) over evaluate159 outputs",
+      "definition": "Fix typed and class-worst-member regret against a named reference, define the baseline-budget exchange rate of a candidate through the monotone envelope of the baseline curve, and state when equal-evaluation noninferiority transfers to equal CPU.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "r=q*-qhat(a); kappa_m(N)=inf{N': env r_B(N')<=r_m(N)}/N; [r_h nonincreasing, r_h(N)<=r_32(N)+delta, C_h<=C_32] => r_h(N_h(C))<=r_32(N_32(C))+delta",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N159-R03",
+      "implementation_status": "estimators pending C07",
+      "initial_log_priority": 0.0009683998539948478,
+      "lineage": [
+        "N158-R08",
+        "N158-R07"
+      ],
+      "log_priority": 0.0009683998539948478,
+      "mission_link": "Makes the miniaturization and budget-scaling judgements comparable across evaluations and CPU without inferring one unit from the other.",
+      "name": "typed regret estimands, evaluation exchange rate and equal-CPU dominance",
+      "novelty_scope": "regret proxies are inherited (Origin156-158); the exchange-rate envelope and the explicit monotonicity premise with its counterexample are new in the Quartz record",
+      "proof": "R03.md",
+      "proposal_weight": 0.33328522859182397,
+      "stage": "R03",
+      "theory_status": "derived; counterexample checked",
+      "verification": "R03_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited158 empirical evidence enters named compatible priors, not new credit",
