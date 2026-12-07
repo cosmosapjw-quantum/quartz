@@ -165,6 +165,42 @@
     "theory_status": "R03 cost model refuted at C02; per-bucket cost difference unexplained",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "C08 gate (G3), C09 games, NEXT163 network repair",
+    "definition": "Paired typed regret (rule minus the engine's last-maximum rule) on 23 lanes x 256 test roots at N=32 and 128, all rules read from one search per root; the hybrid rule lowers the six-family macro regret with no family worse than +0.0002; the prior rule loses in hex, tictactoe and connect4.",
+    "empirical_credit": 0,
+    "equation": "hybrid - last: -0.0196 [-0.0234, -0.0161] (N=32), -0.0097 [-0.0105, -0.0088] (N=128); prior - last: -0.0120, -0.0073; macro regret last 0.0984 -> hybrid 0.0787 at N=32",
+    "historical_components": [
+      "Origin161 C07 panel",
+      "Origin159 test references",
+      "R02 calibration pilot"
+    ],
+    "id": "N162-C06",
+    "implementation_status": "check_C06.py pass",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D2",
+      "novelty": "N1",
+      "rationale": "largest decision-quality effect since Origin159 with no family loss, but two frozen share predictions refuted and the flat-prior set grew",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N161-C09",
+      "N161-C07"
+    ],
+    "mission_link": "Measures root decision quality per paid search with the engine's final-move rule as the only change.",
+    "name": "test-root effect of the final-move rules on frozen networks",
+    "novelty_scope": "measured cost of a temperature-0 tie rule on a fixed typed-regret panel",
+    "proof": "C06.md",
+    "reserves": [
+      "go9_jp +0.022 and go13_kr +0.005 at N=32 (position-independent priors on fan-out roots)",
+      "gomoku15_free outside the frozen tie-heavy list carries 44% of the gain",
+      "test roots 0-63 seen by the mistaken R02 pilot run (roots 64-255 reported beside)"
+    ],
+    "stage": "C06",
+    "theory_status": "R02 mechanism (one-visit fan-out; equal-visit ties) confirmed on test roots",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
     "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",

@@ -28,7 +28,7 @@
       "name": "CONTRACT162 execution contract",
       "novelty_scope": "contract",
       "proof": "C01.md",
-      "proposal_weight": 0.06666586217794662,
+      "proposal_weight": 0.06249925192811713,
       "reserves": [
         "mission text corrected at this stage (drift ledger keeps both versions)"
       ],
@@ -64,7 +64,7 @@
       "name": "C02 executable with lazy buckets, tie rules and per-rule report",
       "novelty_scope": "implementation and verification instruments",
       "proof": "C02.md",
-      "proposal_weight": 0.06666678737133969,
+      "proposal_weight": 0.06250011929702959,
       "reserves": [
         "full native suite at C08",
         "lazy buckets defer rather than remove the fill on large boards"
@@ -103,7 +103,7 @@
       "name": "value-side asymmetry behind the flat priors",
       "novelty_scope": "Quartz-internal mechanism linking value bias, fan-out and teacher targets",
       "proof": "C03.md",
-      "proposal_weight": 0.06666645470655162,
+      "proposal_weight": 0.062499807423752496,
       "reserves": [
         "frozen-network agreement is circular (its own search made the targets)",
         "run before C02 publication, disclosed"
@@ -141,7 +141,7 @@
       "name": "retraining decision and side split of the tie-rule gain",
       "novelty_scope": "side-stratified analysis",
       "proof": "C04.md",
-      "proposal_weight": 0.06666645470655162,
+      "proposal_weight": 0.062499807423752496,
       "reserves": [
         "calibration roots only (64-74 per side per lane)",
         "go13_cn N=32 disfavoured side +0.026"
@@ -181,7 +181,7 @@
       "name": "measured CPU of lazy buckets and of the V3 bundle",
       "novelty_scope": "measured cost shape of a standard technique in this engine",
       "proof": "C05.md",
-      "proposal_weight": 0.06666700196184479,
+      "proposal_weight": 0.0625003204756528,
       "reserves": [
         "13-19-line boards: 5-16% more CPU at N=128 (go19, gomoku15, rapfi15)",
         "probe order: V2 always first at each copy count",
@@ -190,6 +190,47 @@
       "stage": "C05",
       "theory_status": "R03 cost model refuted at C02; per-bucket cost difference unexplained",
       "verification": "C05_CHECK.json"
+    },
+    "N162-C06": {
+      "consumer": "C08 gate (G3), C09 games, NEXT163 network repair",
+      "definition": "Paired typed regret (rule minus the engine's last-maximum rule) on 23 lanes x 256 test roots at N=32 and 128, all rules read from one search per root; the hybrid rule lowers the six-family macro regret with no family worse than +0.0002; the prior rule loses in hex, tictactoe and connect4.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "hybrid - last: -0.0196 [-0.0234, -0.0161] (N=32), -0.0097 [-0.0105, -0.0088] (N=128); prior - last: -0.0120, -0.0073; macro regret last 0.0984 -> hybrid 0.0787 at N=32",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 C07 panel",
+        "Origin159 test references",
+        "R02 calibration pilot"
+      ],
+      "id": "N162-C06",
+      "implementation_status": "check_C06.py pass",
+      "initial_log_priority": 1.312063246603013e-05,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D2",
+        "novelty": "N1",
+        "rationale": "largest decision-quality effect since Origin159 with no family loss, but two frozen share predictions refuted and the flat-prior set grew",
+        "significance": "S3"
+      },
+      "lineage": [
+        "N161-C09",
+        "N161-C07"
+      ],
+      "log_priority": 1.312063246603013e-05,
+      "mission_link": "Measures root decision quality per paid search with the engine's final-move rule as the only change.",
+      "name": "test-root effect of the final-move rules on frozen networks",
+      "novelty_scope": "measured cost of a temperature-0 tie rule on a fixed typed-regret panel",
+      "proof": "C06.md",
+      "proposal_weight": 0.062499907954228995,
+      "reserves": [
+        "go9_jp +0.022 and go13_kr +0.005 at N=32 (position-independent priors on fan-out roots)",
+        "gomoku15_free outside the frozen tie-heavy list carries 44% of the gain",
+        "test roots 0-63 seen by the mistaken R02 pilot run (roots 64-255 reported beside)"
+      ],
+      "stage": "C06",
+      "theory_status": "R02 mechanism (one-visit fan-out; equal-visit ties) confirmed on test roots",
+      "verification": "C06_CHECK.json"
     },
     "N162-R01": {
       "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
@@ -220,7 +261,7 @@
       "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
       "novelty_scope": "lineage-internal correction and decomposition",
       "proof": "R01.md",
-      "proposal_weight": 0.06666645470655162,
+      "proposal_weight": 0.062499807423752496,
       "reserves": [
         "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
       ],
@@ -258,7 +299,7 @@
       "name": "visit-level final-move tie rule",
       "novelty_scope": "Quartz-internal combination of catalogued final-move criteria with a mechanism for the two tie regimes",
       "proof": "R02.md",
-      "proposal_weight": 0.06666645470655162,
+      "proposal_weight": 0.062499807423752496,
       "reserves": [
         "test-root validation pending (C07); disclosed test-root pilot not used for selection",
         "prior rule kept as the NEXT162 arm"
@@ -296,7 +337,7 @@
       "name": "lazy transposition-table buckets",
       "novelty_scope": "standard lazy allocation applied to the identified entry cost, with a value-identity proof",
       "proof": "R03.md",
-      "proposal_weight": 0.06666700196184479,
+      "proposal_weight": 0.0625003204756528,
       "reserves": [
         "memset callers not resolved by DWARF unwinding; attribution rests on the size match at three loads",
         "prefetch hint skipped in lazy mode; timing cost measured in C05"
@@ -333,7 +374,7 @@
       "name": "per-switch identity criteria for V3",
       "novelty_scope": "verification design",
       "proof": "R04.md",
-      "proposal_weight": 0.06666678737133969,
+      "proposal_weight": 0.06250011929702959,
       "reserves": [
         "replay identity under a CPU budget assumes the iteration count and seed determine the tree (single-threaded search)"
       ],
@@ -371,7 +412,7 @@
       "name": "one-search re-measurement of every tie rule on the Origin161 C07 panel",
       "novelty_scope": "measurement design",
       "proof": "R05.md",
-      "proposal_weight": 0.06666666917175743,
+      "proposal_weight": 0.06250000848490761,
       "reserves": [
         "absolute Origin159-161 regrets at N <= 128 carry the engine tie rule"
       ],
@@ -409,7 +450,7 @@
       "name": "flat-prior diagnosis: encoding, data loop, representation",
       "novelty_scope": "Quartz-internal diagnosis linking the data generation to the tie mechanism",
       "proof": "R06.md",
-      "proposal_weight": 0.06666645470655162,
+      "proposal_weight": 0.062499807423752496,
       "reserves": [
         "probe numbers seen before the retraining rule was written (disclosed)",
         "the strict one-visit form of the fan-out is not what the data show (single-visit share 0.07-0.52)"
@@ -447,7 +488,7 @@
       "name": "GPU package for the flat-prior lanes",
       "novelty_scope": "standard target cleaning and capacity probing applied to a located defect",
       "proof": "R07.md",
-      "proposal_weight": 0.06666648850093301,
+      "proposal_weight": 0.06249983910598894,
       "reserves": [
         "the MLP probe is a diagnostic, not a deployable network",
         "retraining is conditional on the R06 rule"
@@ -484,7 +525,7 @@
       "name": "V3 gate criteria",
       "novelty_scope": "deployment criteria",
       "proof": "R08.md",
-      "proposal_weight": 0.06666700196184479,
+      "proposal_weight": 0.0625003204756528,
       "reserves": [
         "games can only lower a level"
       ],
@@ -520,7 +561,7 @@
       "name": "per-line convergence rule",
       "novelty_scope": "process rule",
       "proof": "R09.md",
-      "proposal_weight": 0.06666712402654637,
+      "proposal_weight": 0.06250043491132458,
       "reserves": [
         "open-set counts depend on how questions are listed; the lists are part of the evidence file"
       ],
@@ -557,7 +598,7 @@
       "name": "Origin162 contract",
       "novelty_scope": "pre-registration",
       "proof": "R10.md",
-      "proposal_weight": 0.06666700196184479,
+      "proposal_weight": 0.0625003204756528,
       "reserves": [
         "P2d is untested unless prior-rule games are played"
       ],
