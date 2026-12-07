@@ -23,7 +23,7 @@
       "name": "sampled cost-share ceiling with a regret-transfer prediction",
       "novelty_scope": "new in the Quartz record: whole-iteration sampled decomposition with a regret-transfer prediction; Amdahl ceilings themselves are standard",
       "proof": "R01.md",
-      "proposal_weight": 0.1250069272256965,
+      "proposal_weight": 0.11111622271230243,
       "reserves": [
         "per-phase instrumentation counters in the engine",
         "hardware cache-miss counters per term",
@@ -55,7 +55,7 @@
       "name": "decision-flow audit for value identity",
       "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
       "proof": "R02.md",
-      "proposal_weight": 0.12500048929934043,
+      "proposal_weight": 0.11111050017842877,
       "reserves": [
         "a static taint check over receipt fields in CI",
         "identity tests over randomized protocol sequences"
@@ -87,7 +87,7 @@
       "name": "geometric deadline polling of the process CPU clock",
       "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
       "proof": "R03.md",
-      "proposal_weight": 0.1250069272256965,
+      "proposal_weight": 0.11111622271230243,
       "reserves": [
         "cycle-counter interpolation between clock reads",
         "per-lane theta from the measured interval dispersion"
@@ -119,7 +119,7 @@
       "name": "monotone fixed-sequence width frontier with held-out validation",
       "novelty_scope": "new in the Quartz record: fixed-sequence frontier selection for student width; fixed-sequence testing itself is standard",
       "proof": "R04.md",
-      "proposal_weight": 0.12499423341421617,
+      "proposal_weight": 0.11110493945707946,
       "reserves": [
         "Bayesian hierarchical frontier sharing strength across lanes of a family"
       ],
@@ -150,7 +150,7 @@
       "name": "calibration-stopped rows-by-width design",
       "novelty_scope": "new in the Quartz record: rows-by-width learning-curve design with calibration early stopping; learning curves and early stopping are standard",
       "proof": "R05.md",
-      "proposal_weight": 0.12499924554181097,
+      "proposal_weight": 0.1111093946291883,
       "reserves": [
         "weight decay sweep as the regularization alternative",
         "distillation from the 512-iteration search policy with label smoothing"
@@ -182,7 +182,7 @@
       "name": "truncated-path grid selector for the teacher mixture",
       "novelty_scope": "new in the Quartz record: truncated grid selection with an explicit consistency condition; short-horizon selection is standard (and known to be biased)",
       "proof": "R06.md",
-      "proposal_weight": 0.12499152354038504,
+      "proposal_weight": 0.11110253070868215,
       "reserves": [
         "successive halving over the grid",
         "full grid at width 32 only"
@@ -214,7 +214,7 @@
       "name": "width-specific prior temperature selected by low-budget regret",
       "novelty_scope": "new in the Quartz record: width-dependent search-prior temperature; prior temperature in PUCT is standard",
       "proof": "R07.md",
-      "proposal_weight": 0.1249937265271579,
+      "proposal_weight": 0.11110448889610675,
       "reserves": [
         "width-specific c_puct",
         "per-node temperature from root entropy"
@@ -247,7 +247,7 @@
       "name": "root-minimum contract with jitter-scaled regime budgets",
       "novelty_scope": "new in the Quartz record: root-minimum contract and jitter-scaled coefficients; anytime-search minimum work is standard practice",
       "proof": "R08.md",
-      "proposal_weight": 0.1250069272256965,
+      "proposal_weight": 0.11111622271230243,
       "reserves": [
         "cycle-count budget unit",
         "admission control under measured interference"
@@ -255,6 +255,37 @@
       "stage": "R08",
       "theory_status": "derived (R08.1); jitter quantified (p99 3.57, p99.9 8.09)",
       "verification": "R08_CHECK.json"
+    },
+    "N160-R09": {
+      "consumer": "C10 MathHarness160 materialization",
+      "definition": "Add eleven namespace/unit/resource-contract contexts (complete iteration CPU at identical decisions, equal-CPU regret, held-out selection, learning loss, selector agreement, temperature regret, regime reach and overshoot, equal-CPU strength) to the inherited twelve, keep one score per candidate per context, treat the four V components as one correlation group and exact counts as diagnostics.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "q = 0.2/N + 0.8 softmax(l_prior + clip(g, -0.25, 0.25)); KL(q'||q) <= (1 - 0.2) 0.25^2 / 2 = 0.025",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "MathHarness159 scheduling rule",
+        "width-family correlation group"
+      ],
+      "id": "N160-R09",
+      "implementation_status": "check implemented (check_R160.py R09); materialized in C10",
+      "initial_log_priority": 0.00037855581188611176,
+      "lineage": [
+        "N159-R09"
+      ],
+      "log_priority": 0.00037855581188611176,
+      "mission_link": "Keeps the complete-cost result separate from the Origin159 kernel saving and stops correlated V components from being counted as independent evidence.",
+      "name": "complete-cost and selection namespaces for MathHarness160",
+      "novelty_scope": "new in the Quartz record: complete-iteration cost unit, selection and regime namespaces; the scheduling rule is inherited",
+      "proof": "R09.md",
+      "proposal_weight": 0.1111194779936073,
+      "reserves": [
+        "context-specific exploration share",
+        "hierarchical pooling of correlated contexts"
+      ],
+      "stage": "R09",
+      "theory_status": "accounting derived; KL bound, event identity and coverage checked",
+      "verification": "R09_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited159 empirical evidence enters named compatible priors, not new credit",

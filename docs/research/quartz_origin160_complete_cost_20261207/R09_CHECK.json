@@ -1,0 +1,53 @@
+{
+  "bound": 0.025,
+  "candidates_without_context": [],
+  "collisions": [],
+  "contexts159": 12,
+  "contexts160_new": 11,
+  "contexts_after": 23,
+  "event_id_order_invariant": true,
+  "event_id_unit_sensitive": true,
+  "max_kl_excess": -0.006431196478598432,
+  "new_contexts": {
+    "cost/clock_reads_per_search/fixed_logical_diagnostic": [
+      "N160-R03"
+    ],
+    "cost/complete_iteration_cpu_saving/same_decisions_fixed_N128": [
+      "N160-R01",
+      "N160-R02",
+      "N160-R03"
+    ],
+    "cost/paid_gpu_seconds_ratio_vs_full_grid/teacher_selection": [
+      "N160-R06"
+    ],
+    "decision/typed_regret_difference_V_on_minus_off/equal_search_cpu": [
+      "N160-R01",
+      "N160-R03"
+    ],
+    "decision/typed_regret_difference_vs_tau1/equal_logical_iterations_N8": [
+      "N160-R07"
+    ],
+    "learning/heldout_loss_difference_w32_minus_w2/rows4096_early_stopped": [
+      "N160-R05"
+    ],
+    "learning/selector_argmin_agreement/truncated_T10_T25": [
+      "N160-R06"
+    ],
+    "regime/overshoot_ratio_q99/root_minimum_jitter_q90": [
+      "N160-R08"
+    ],
+    "regime/reach_half_share/root_minimum_jitter_q90": [
+      "N160-R08"
+    ],
+    "selection/heldout_validation_pass_share/fixed_sequence_calibration_to_test": [
+      "N160-R04"
+    ],
+    "strength/score_rate/equal_search_cpu_games": [
+      "N160-R01",
+      "N160-R04"
+    ]
+  },
+  "pass": true,
+  "stage": "R09",
+  "trials": 50000
+}

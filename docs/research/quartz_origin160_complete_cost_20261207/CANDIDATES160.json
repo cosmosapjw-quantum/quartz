@@ -214,5 +214,31 @@
     "stage": "R08",
     "theory_status": "derived (R08.1); jitter quantified (p99 3.57, p99.9 8.09)",
     "verification": "R08_CHECK.json"
+  },
+  "R09": {
+    "consumer": "C10 MathHarness160 materialization",
+    "definition": "Add eleven namespace/unit/resource-contract contexts (complete iteration CPU at identical decisions, equal-CPU regret, held-out selection, learning loss, selector agreement, temperature regret, regime reach and overshoot, equal-CPU strength) to the inherited twelve, keep one score per candidate per context, treat the four V components as one correlation group and exact counts as diagnostics.",
+    "empirical_credit": 0,
+    "equation": "q = 0.2/N + 0.8 softmax(l_prior + clip(g, -0.25, 0.25)); KL(q'||q) <= (1 - 0.2) 0.25^2 / 2 = 0.025",
+    "historical_components": [
+      "MathHarness159 scheduling rule",
+      "width-family correlation group"
+    ],
+    "id": "N160-R09",
+    "implementation_status": "check implemented (check_R160.py R09); materialized in C10",
+    "lineage": [
+      "N159-R09"
+    ],
+    "mission_link": "Keeps the complete-cost result separate from the Origin159 kernel saving and stops correlated V components from being counted as independent evidence.",
+    "name": "complete-cost and selection namespaces for MathHarness160",
+    "novelty_scope": "new in the Quartz record: complete-iteration cost unit, selection and regime namespaces; the scheduling rule is inherited",
+    "proof": "R09.md",
+    "reserves": [
+      "context-specific exploration share",
+      "hierarchical pooling of correlated contexts"
+    ],
+    "stage": "R09",
+    "theory_status": "accounting derived; KL bound, event identity and coverage checked",
+    "verification": "R09_CHECK.json"
   }
 }

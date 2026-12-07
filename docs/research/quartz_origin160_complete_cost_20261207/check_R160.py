@@ -293,7 +293,133 @@ def r08():
     return value
 
 
-STAGES = {"R01": r01, "R02": r02, "R03": r03, "R04": r04, "R05": r05, "R06": r06, "R07": r07, "R08": r08}
+NEW_CONTEXTS160 = {
+    # namespace/unit/resource contract -> consumer candidates (materialized in C10)
+    "cost/complete_iteration_cpu_saving/same_decisions_fixed_N128": ["N160-R01", "N160-R02", "N160-R03"],
+    "cost/clock_reads_per_search/fixed_logical_diagnostic": ["N160-R03"],
+    "decision/typed_regret_difference_V_on_minus_off/equal_search_cpu": ["N160-R01", "N160-R03"],
+    "selection/heldout_validation_pass_share/fixed_sequence_calibration_to_test": ["N160-R04"],
+    "learning/heldout_loss_difference_w32_minus_w2/rows4096_early_stopped": ["N160-R05"],
+    "learning/selector_argmin_agreement/truncated_T10_T25": ["N160-R06"],
+    "cost/paid_gpu_seconds_ratio_vs_full_grid/teacher_selection": ["N160-R06"],
+    "decision/typed_regret_difference_vs_tau1/equal_logical_iterations_N8": ["N160-R07"],
+    "regime/reach_half_share/root_minimum_jitter_q90": ["N160-R08"],
+    "regime/overshoot_ratio_q99/root_minimum_jitter_q90": ["N160-R08"],
+    "strength/score_rate/equal_search_cpu_games": ["N160-R01", "N160-R04"],
+}
+
+
+def r09():
+    import hashlib
+    rng = np.random.default_rng(1602209)
+    rho, b = 0.2, 0.25
+    worst = -1.0
+    for _ in range(50000):
+        K = rng.integers(2, 40)
+        ell = rng.normal(0, 1, K)
+        s = rng.uniform(-b, b, K)
+        mix = lambda v: rho / K + (1 - rho) * np.exp(v - v.max()) / np.exp(v - v.max()).sum()
+        q, qp = mix(ell), mix(ell + s)
+        worst = max(worst, float(np.sum(qp * np.log(qp / q))) - (1 - rho) * b * b / 2)
+
+    def event_id(event):
+        canonical = dict(event)
+        canonical["components"] = sorted(set(canonical["components"]))
+        return hashlib.sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    e1 = dict(origin=160, namespace="cost", unit="complete_iteration_cpu_saving", consumer="N160-R02",
+              comparison="V_on_vs_V_off", resource="same_decisions_fixed_N128", workload="test64x23",
+              components=["sha:b", "sha:a", "sha:a"])
+    e2 = dict(reversed(list(e1.items())))
+    e2["components"] = ["sha:a", "sha:b"]
+    e3 = dict(e1, unit="relative_iteration_cpu_saving")        # the Origin159 kernel unit
+    parent = C.read(C.P159 / "MATHHARNESS159.json")
+    keys159 = set()
+    for ns, units in parent["namespace_weights159"].items():
+        for unit, body in units.items():
+            for ctx in body.get("contexts", {}):
+                keys159.add(f"{ns}/{unit}/{ctx}")
+    collisions = sorted(set(NEW_CONTEXTS160) & keys159)
+    registered = C.read(C.D / "MATHHARNESS160.json")["candidates"]
+    covered = sorted({c for v in NEW_CONTEXTS160.values() for c in v})
+    uncovered = sorted(c for c in registered if c not in covered)
+    ok = (worst <= 1e-12 and event_id(e1) == event_id(e2) != event_id(e3) and not collisions
+          and set(f"N160-R0{i}" for i in range(1, 9)) <= set(covered))
+    value = dict(stage="R09", trials=50000, max_kl_excess=worst, bound=(1 - rho) * b * b / 2,
+                 event_id_order_invariant=event_id(e1) == event_id(e2),
+                 event_id_unit_sensitive=event_id(e1) != event_id(e3),
+                 contexts159=len(keys159), contexts160_new=len(NEW_CONTEXTS160),
+                 contexts_after=len(keys159) + len(NEW_CONTEXTS160), collisions=collisions,
+                 new_contexts=NEW_CONTEXTS160, candidates_without_context=uncovered)
+    value["pass"] = bool(ok)
+    return value
+
+
+def r10():
+    """Compute forecast for the frozen C-stage design from Origin159 receipts (no new run)."""
+    import gzip
+    R9 = C.ROOT.parent / "quartz_origin159_compact_search_run_20261207/learning159"
+    import engine160 as E
+    gen_low = gen_high = ref = 0.0
+    per_iter = {}
+    for lane in E.lanes():
+        g = C.read(R9 / "data" / lane / "GEN159.json")
+        teacher = {}
+        for split in ("test", "calibration", "train", "train_off"):
+            with gzip.open(R9 / "data" / lane / f"{split}.rows.json.gz", "rt") as f:
+                teacher[split] = sum(r["cpu_ns"] for r in json.load(f))
+        allin = g["allin_cpu_ns"] / 1e9
+        gen_low += allin * teacher["train"] / sum(teacher.values())
+        on = g["train"]["rows"] / (g["test"]["rows"] + g["calibration"]["rows"] + g["train"]["rows"])
+        gen_high += allin * on
+        with gzip.open(R9 / "reference" / f"{lane}.json.gz", "rt") as f:
+            ref += json.load(f)["allin_cpu_ns"] / 1e9 * 128 / 256
+        ev = C.read(R9 / "evaluation" / f"{lane}.json")
+        its = np.load(R9 / "evaluation" / f"{lane}.npz")["iterations"]
+        queries = int(np.isfinite(np.load(R9 / "evaluation" / f"{lane}.npz")["regret_typed"]).sum())
+        per_iter[lane] = dict(cpu_s=ev["allin_cpu_ns"] / 1e9, iterations=int(its.sum()), queries=queries)
+    tot_cpu = sum(v["cpu_s"] for v in per_iter.values()); tot_it = sum(v["iterations"] for v in per_iter.values())
+    tot_q = sum(v["queries"] for v in per_iter.values())
+    # two-term model: cpu = a * queries + c * iterations, fitted across lanes (least squares, non-negative check)
+    A = np.array([[v["queries"], v["iterations"]] for v in per_iter.values()], float)
+    y = np.array([v["cpu_s"] for v in per_iter.values()])
+    coef = np.linalg.lstsq(A, y, rcond=None)[0]
+    a, c = (float(coef[0]), float(coef[1])) if coef.min() > 0 else (0.0, tot_cpu / tot_it)
+
+    def cost(queries, iterations):
+        return a * queries + c * iterations
+    lanes = len(per_iter)
+    design = {
+        "C02_identity_panel": (lanes * 16 * 2 * 2 * 7, lanes * 16 * (32 + 128) * 2 * 7),
+        "C05_paired_timing": (lanes * 64 * 2 * 3 * 3, lanes * 64 * 2 * 3 * 3 * 128),
+        "C05_equal_cpu_panel": (lanes * 128 * 2 * 2 * 2, lanes * 128 * 2 * 2 * (32 + 128)),
+        "C06_temperature_selection": (lanes * 128 * 5 * 3 * 3, lanes * 128 * 5 * 3 * 3 * 8),
+        "C06_temperature_test": (lanes * 256 * 2 * 3 * 3 * 3, lanes * 256 * 2 * 3 * 3 * (8 + 32 + 128)),
+        "C07_frontier_evaluation": (lanes * 384 * 30 * 2, lanes * 384 * 30 * (32 + 128)),
+        "C08_regime_panel": (lanes * (64 * 3 * 2 + 64 * 3 * 2), lanes * (64 * 3 * 2 * 56 + 64 * 3 * 2 * 56)),
+    }
+    forecast = {k: cost(*v) for k, v in design.items()}
+    forecast["C03_gen2_low"] = gen_low
+    forecast["C03_gen2_high"] = gen_high
+    forecast["C03_refcal"] = ref
+    games = C.read(C.ROOT.parent / "quartz_origin159_compact_search_run_20261207/cost159/games-20261207T200422.json")
+    per_game = games["cost"]["whole_command_cpu_s"] / 13248
+    forecast["C09_games"] = per_game * 2 * 96 * lanes
+    gpu_per_model = 792.0 / 1449
+    gpu = dict(C04_F_sweep=2760 * gpu_per_model * (0.25 + 0.5 + 1 + 2) / 4,
+               C04_G_truncated=1380 * gpu_per_model * (0.10 + 0.25) / 2)
+    total_high = sum(v for k, v in forecast.items() if k != "C03_gen2_low")
+    total_low = sum(v for k, v in forecast.items() if k != "C03_gen2_high")
+    cap = 40000.0
+    value = dict(stage="R10", per_query_cpu_s=a, per_iteration_cpu_s=c, eval159_cpu_s=tot_cpu, eval159_iterations=tot_it,
+                 eval159_queries=tot_q, design_queries_iterations=design, cpu_forecast_s=forecast,
+                 cpu_total_low_s=total_low, cpu_total_high_s=total_high, gpu_forecast_s=gpu, cpu_cap_s=cap,
+                 note="no credit for the value-identical package V; Origin159 receipts under similar load")
+    value["pass"] = bool(total_high <= cap)
+    return value
+
+
+STAGES = {"R01": r01, "R02": r02, "R03": r03, "R04": r04, "R05": r05, "R06": r06, "R07": r07, "R08": r08,
+          "R09": r09, "R10": r10}
 
 if __name__ == "__main__":
     stage = sys.argv[1]
