@@ -28,7 +28,7 @@
       "name": "CONTRACT162 execution contract",
       "novelty_scope": "contract",
       "proof": "C01.md",
-      "proposal_weight": 0.07142773513634111,
+      "proposal_weight": 0.06666586217794662,
       "reserves": [
         "mission text corrected at this stage (drift ledger keeps both versions)"
       ],
@@ -64,7 +64,7 @@
       "name": "C02 executable with lazy buckets, tie rules and per-rule report",
       "novelty_scope": "implementation and verification instruments",
       "proof": "C02.md",
-      "proposal_weight": 0.07142872641542168,
+      "proposal_weight": 0.06666678737133969,
       "reserves": [
         "full native suite at C08",
         "lazy buckets defer rather than remove the fill on large boards"
@@ -103,7 +103,7 @@
       "name": "value-side asymmetry behind the flat priors",
       "novelty_scope": "Quartz-internal mechanism linking value bias, fan-out and teacher targets",
       "proof": "C03.md",
-      "proposal_weight": 0.07142836998870297,
+      "proposal_weight": 0.06666645470655162,
       "reserves": [
         "frozen-network agreement is circular (its own search made the targets)",
         "run before C02 publication, disclosed"
@@ -141,7 +141,7 @@
       "name": "retraining decision and side split of the tie-rule gain",
       "novelty_scope": "side-stratified analysis",
       "proof": "C04.md",
-      "proposal_weight": 0.07142836998870297,
+      "proposal_weight": 0.06666645470655162,
       "reserves": [
         "calibration roots only (64-74 per side per lane)",
         "go13_cn N=32 disfavoured side +0.026"
@@ -149,6 +149,47 @@
       "stage": "C04",
       "theory_status": "measured on calibration roots",
       "verification": "C04_CHECK.json"
+    },
+    "N162-C05": {
+      "consumer": "C08 gate (G4, G5), C09 entry receipts, NEXT163 large-board repair",
+      "definition": "Paired complete-query CPU (Origin161 C05 protocol), the CPU-budget contract on the Origin160 C08 budgets, and the go5_cn entry probe at 1, 8 and 16 simultaneous copies, for V2 + lazy buckets and V3 against V2; decisions identical on every timing query.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "V2 / lazy complete CPU 1.448 [1.411, 1.487] (N=32), 1.156 [1.113, 1.200] (N=128); V3 0/8832 above 1.5x budget vs V2 11/8832; entry lazy/V2 0.228, 0.077, 0.020 at 1, 8, 16 copies",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 C05 timing protocol",
+        "Origin160 C08 budgets",
+        "R01 entry probe"
+      ],
+      "id": "N162-C05",
+      "implementation_status": "check_C05.py pass",
+      "initial_log_priority": 2.1371042095999567e-05,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D2",
+        "novelty": "N1",
+        "rationale": "macro CPU and budget criteria pass with identical decisions, but the cost shape is unexplained and large boards regress",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N161-C05",
+        "N161-R03"
+      ],
+      "log_priority": 2.1371042095999567e-05,
+      "mission_link": "Removes the per-search table fill from the move budget's start and measures what it costs inside the search.",
+      "name": "measured CPU of lazy buckets and of the V3 bundle",
+      "novelty_scope": "measured cost shape of a standard technique in this engine",
+      "proof": "C05.md",
+      "proposal_weight": 0.06666700196184479,
+      "reserves": [
+        "13-19-line boards: 5-16% more CPU at N=128 (go19, gomoku15, rapfi15)",
+        "probe order: V2 always first at each copy count",
+        "timing panel under load 11.7-16.1"
+      ],
+      "stage": "C05",
+      "theory_status": "R03 cost model refuted at C02; per-bucket cost difference unexplained",
+      "verification": "C05_CHECK.json"
     },
     "N162-R01": {
       "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
@@ -179,7 +220,7 @@
       "name": "map of the final-move rule and of the entry segment of a CPU-budgeted search",
       "novelty_scope": "lineage-internal correction and decomposition",
       "proof": "R01.md",
-      "proposal_weight": 0.07142836998870297,
+      "proposal_weight": 0.06666645470655162,
       "reserves": [
         "Origin161 documents keep the wrong model-read sentence; the correction lives in Origin162 R01, the Origin162 report and NEXT163"
       ],
@@ -217,7 +258,7 @@
       "name": "visit-level final-move tie rule",
       "novelty_scope": "Quartz-internal combination of catalogued final-move criteria with a mechanism for the two tie regimes",
       "proof": "R02.md",
-      "proposal_weight": 0.07142836998870297,
+      "proposal_weight": 0.06666645470655162,
       "reserves": [
         "test-root validation pending (C07); disclosed test-root pilot not used for selection",
         "prior rule kept as the NEXT162 arm"
@@ -255,7 +296,7 @@
       "name": "lazy transposition-table buckets",
       "novelty_scope": "standard lazy allocation applied to the identified entry cost, with a value-identity proof",
       "proof": "R03.md",
-      "proposal_weight": 0.07142895633392325,
+      "proposal_weight": 0.06666700196184479,
       "reserves": [
         "memset callers not resolved by DWARF unwinding; attribution rests on the size match at three loads",
         "prefetch hint skipped in lazy mode; timing cost measured in C05"
@@ -292,7 +333,7 @@
       "name": "per-switch identity criteria for V3",
       "novelty_scope": "verification design",
       "proof": "R04.md",
-      "proposal_weight": 0.07142872641542168,
+      "proposal_weight": 0.06666678737133969,
       "reserves": [
         "replay identity under a CPU budget assumes the iteration count and seed determine the tree (single-threaded search)"
       ],
@@ -330,7 +371,7 @@
       "name": "one-search re-measurement of every tie rule on the Origin161 C07 panel",
       "novelty_scope": "measurement design",
       "proof": "R05.md",
-      "proposal_weight": 0.07142859977295524,
+      "proposal_weight": 0.06666666917175743,
       "reserves": [
         "absolute Origin159-161 regrets at N <= 128 carry the engine tie rule"
       ],
@@ -368,7 +409,7 @@
       "name": "flat-prior diagnosis: encoding, data loop, representation",
       "novelty_scope": "Quartz-internal diagnosis linking the data generation to the tie mechanism",
       "proof": "R06.md",
-      "proposal_weight": 0.07142836998870297,
+      "proposal_weight": 0.06666645470655162,
       "reserves": [
         "probe numbers seen before the retraining rule was written (disclosed)",
         "the strict one-visit form of the fan-out is not what the data show (single-visit share 0.07-0.52)"
@@ -406,7 +447,7 @@
       "name": "GPU package for the flat-prior lanes",
       "novelty_scope": "standard target cleaning and capacity probing applied to a located defect",
       "proof": "R07.md",
-      "proposal_weight": 0.07142840619698501,
+      "proposal_weight": 0.06666648850093301,
       "reserves": [
         "the MLP probe is a diagnostic, not a deployable network",
         "retraining is conditional on the R06 rule"
@@ -443,7 +484,7 @@
       "name": "V3 gate criteria",
       "novelty_scope": "deployment criteria",
       "proof": "R08.md",
-      "proposal_weight": 0.07142895633392325,
+      "proposal_weight": 0.06666700196184479,
       "reserves": [
         "games can only lower a level"
       ],
@@ -479,7 +520,7 @@
       "name": "per-line convergence rule",
       "novelty_scope": "process rule",
       "proof": "R09.md",
-      "proposal_weight": 0.0714290871175908,
+      "proposal_weight": 0.06666712402654637,
       "reserves": [
         "open-set counts depend on how questions are listed; the lists are part of the evidence file"
       ],
@@ -516,7 +557,7 @@
       "name": "Origin162 contract",
       "novelty_scope": "pre-registration",
       "proof": "R10.md",
-      "proposal_weight": 0.07142895633392325,
+      "proposal_weight": 0.06666700196184479,
       "reserves": [
         "P2d is untested unless prior-rule games are played"
       ],

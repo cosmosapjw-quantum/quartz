@@ -129,6 +129,42 @@
     "theory_status": "measured on calibration roots",
     "verification": "C04_CHECK.json"
   },
+  "C05": {
+    "consumer": "C08 gate (G4, G5), C09 entry receipts, NEXT163 large-board repair",
+    "definition": "Paired complete-query CPU (Origin161 C05 protocol), the CPU-budget contract on the Origin160 C08 budgets, and the go5_cn entry probe at 1, 8 and 16 simultaneous copies, for V2 + lazy buckets and V3 against V2; decisions identical on every timing query.",
+    "empirical_credit": 0,
+    "equation": "V2 / lazy complete CPU 1.448 [1.411, 1.487] (N=32), 1.156 [1.113, 1.200] (N=128); V3 0/8832 above 1.5x budget vs V2 11/8832; entry lazy/V2 0.228, 0.077, 0.020 at 1, 8, 16 copies",
+    "historical_components": [
+      "Origin161 C05 timing protocol",
+      "Origin160 C08 budgets",
+      "R01 entry probe"
+    ],
+    "id": "N162-C05",
+    "implementation_status": "check_C05.py pass",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D2",
+      "novelty": "N1",
+      "rationale": "macro CPU and budget criteria pass with identical decisions, but the cost shape is unexplained and large boards regress",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N161-C05",
+      "N161-R03"
+    ],
+    "mission_link": "Removes the per-search table fill from the move budget's start and measures what it costs inside the search.",
+    "name": "measured CPU of lazy buckets and of the V3 bundle",
+    "novelty_scope": "measured cost shape of a standard technique in this engine",
+    "proof": "C05.md",
+    "reserves": [
+      "13-19-line boards: 5-16% more CPU at N=128 (go19, gomoku15, rapfi15)",
+      "probe order: V2 always first at each copy count",
+      "timing panel under load 11.7-16.1"
+    ],
+    "stage": "C05",
+    "theory_status": "R03 cost model refuted at C02; per-bucket cost difference unexplained",
+    "verification": "C05_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 final-move rules, R03 entry-segment design, R10 contract",
     "definition": "Code map of how the temperature-0 move is chosen (prior-descending edge order, Q = 0 for unvisited edges, last maximum of visits, forced-win precedence) and measured composition of the entry segment (per-search table fill, post-stop scan and drop), with the correction that the V2 searches do not read the model inside the move budget.",
