@@ -18,5 +18,25 @@
     "stage": "R01",
     "theory_status": "derived; numerically checked",
     "verification": "R01_CHECK.json"
+  },
+  "R02": {
+    "consumer": "src/mcts/hetero139_nn.rs forward159 behind QUARTZ159_EVAL=transposed; kernel_check159.py",
+    "definition": "Evaluate the QZ139MLP evaluator with column-major first-layer accumulation over nonzero hashed inputs, zero-skipping hidden-major policy accumulation, a single legal-move generation and array alias counts, preserving every accumulator's ordered nonzero addends.",
+    "empirical_credit": 0,
+    "equation": "fl-fold over i of w_i x_i equals fl-fold over {i: x_i != 0} as real numbers (IEEE-754 binary32 RNE, no contraction); identical logits, softmax and tanh value up to the sign of zero",
+    "historical_components": [],
+    "id": "N159-R02",
+    "implementation_status": "implemented in the native evaluator; default unchanged",
+    "lineage": [
+      "N158-C07",
+      "N158-C10"
+    ],
+    "mission_link": "Lowers complete paid CPU per tree iteration without changing a single search decision; classified as an engineering (P4) gain, not P2.",
+    "name": "value-identical zero-skipping evaluation kernel",
+    "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
+    "proof": "R02.md",
+    "stage": "R02",
+    "theory_status": "derived; implementation-verified on 1,104 native queries",
+    "verification": "R02_CHECK.json"
   }
 }

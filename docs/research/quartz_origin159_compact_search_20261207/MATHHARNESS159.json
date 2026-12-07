@@ -20,10 +20,35 @@
       "name": "evaluator-share ceiling and two-unit miniaturization contract",
       "novelty_scope": "Amdahl form is established; the measured kernel-dependent ceiling and the width/size estimand separation are new in the inspected Quartz record (no width estimand among 1,111 contexts)",
       "proof": "R01.md",
-      "proposal_weight": 1.0,
+      "proposal_weight": 0.5000515015007708,
       "stage": "R01",
       "theory_status": "derived; numerically checked",
       "verification": "R01_CHECK.json"
+    },
+    "N159-R02": {
+      "consumer": "src/mcts/hetero139_nn.rs forward159 behind QUARTZ159_EVAL=transposed; kernel_check159.py",
+      "definition": "Evaluate the QZ139MLP evaluator with column-major first-layer accumulation over nonzero hashed inputs, zero-skipping hidden-major policy accumulation, a single legal-move generation and array alias counts, preserving every accumulator's ordered nonzero addends.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "fl-fold over i of w_i x_i equals fl-fold over {i: x_i != 0} as real numbers (IEEE-754 binary32 RNE, no contraction); identical logits, softmax and tanh value up to the sign of zero",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N159-R02",
+      "implementation_status": "implemented in the native evaluator; default unchanged",
+      "initial_log_priority": 0.0011102391888671644,
+      "lineage": [
+        "N158-C07",
+        "N158-C10"
+      ],
+      "log_priority": 0.0011102391888671644,
+      "mission_link": "Lowers complete paid CPU per tree iteration without changing a single search decision; classified as an engineering (P4) gain, not P2.",
+      "name": "value-identical zero-skipping evaluation kernel",
+      "novelty_scope": "input-sparsity exploitation is established (NNUE, Nasu 2018); the exact value-identity contract for this hashed-feature evaluator and its native consumer are new in the Quartz record",
+      "proof": "R02.md",
+      "proposal_weight": 0.4999484984992292,
+      "stage": "R02",
+      "theory_status": "derived; implementation-verified on 1,104 native queries",
+      "verification": "R02_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited158 empirical evidence enters named compatible priors, not new credit",
