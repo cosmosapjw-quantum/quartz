@@ -23,7 +23,7 @@
       "name": "sampled cost-share ceiling with a regret-transfer prediction",
       "novelty_scope": "new in the Quartz record: whole-iteration sampled decomposition with a regret-transfer prediction; Amdahl ceilings themselves are standard",
       "proof": "R01.md",
-      "proposal_weight": 0.20000858016071088,
+      "proposal_weight": 0.16667604825622948,
       "reserves": [
         "per-phase instrumentation counters in the engine",
         "hardware cache-miss counters per term",
@@ -55,7 +55,7 @@
       "name": "decision-flow audit for value identity",
       "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
       "proof": "R02.md",
-      "proposal_weight": 0.1999982796396971,
+      "proposal_weight": 0.1666674643450685,
       "reserves": [
         "a static taint check over receipt fields in CI",
         "identity tests over randomized protocol sequences"
@@ -87,7 +87,7 @@
       "name": "geometric deadline polling of the process CPU clock",
       "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
       "proof": "R03.md",
-      "proposal_weight": 0.20000858016071088,
+      "proposal_weight": 0.16667604825622948,
       "reserves": [
         "cycle-counter interpolation between clock reads",
         "per-lane theta from the measured interval dispersion"
@@ -119,7 +119,7 @@
       "name": "monotone fixed-sequence width frontier with held-out validation",
       "novelty_scope": "new in the Quartz record: fixed-sequence frontier selection for student width; fixed-sequence testing itself is standard",
       "proof": "R04.md",
-      "proposal_weight": 0.19998827038009728,
+      "proposal_weight": 0.16665912315581433,
       "reserves": [
         "Bayesian hierarchical frontier sharing strength across lanes of a family"
       ],
@@ -150,7 +150,7 @@
       "name": "calibration-stopped rows-by-width design",
       "novelty_scope": "new in the Quartz record: rows-by-width learning-curve design with calibration early stopping; learning curves and early stopping are standard",
       "proof": "R05.md",
-      "proposal_weight": 0.199996289658784,
+      "proposal_weight": 0.16666580599988892,
       "reserves": [
         "weight decay sweep as the regularization alternative",
         "distillation from the 512-iteration search policy with label smoothing"
@@ -158,6 +158,38 @@
       "stage": "R05",
       "theory_status": "design with pre-registered predictions; overfitting measured",
       "verification": "R05_CHECK.json"
+    },
+    "N160-R06": {
+      "consumer": "C04 GPU training; C07 frontier evaluation",
+      "definition": "Train every grid coefficient alpha in {0, 1/4, 1/2, 3/4, 1} for T_s of the T steps, choose the calibration-loss argmin, and charge |grid| T_s paid steps instead of |grid| T.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "alpha_s = argmin_alpha L_{T_s}(alpha); alpha_s = alpha* if max|e(alpha) - e(alpha*)| < min_{alpha != alpha*}(L_T(alpha) - L_T(alpha*))/2",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin159 calibration grid",
+        "Origin159 96-step pilots"
+      ],
+      "id": "N160-R06",
+      "implementation_status": "agreement check implemented (check_R160.py R06); selector in C04",
+      "initial_log_priority": 0.00018789862691193142,
+      "lineage": [
+        "N159-R07",
+        "N159-C06"
+      ],
+      "log_priority": 0.00018789862691193142,
+      "mission_link": "Replaces the failed derivative pilot with a derivative-free selector whose cost is a fraction of the full grid.",
+      "name": "truncated-path grid selector for the teacher mixture",
+      "novelty_scope": "new in the Quartz record: truncated grid selection with an explicit consistency condition; short-horizon selection is standard (and known to be biased)",
+      "proof": "R06.md",
+      "proposal_weight": 0.16665550998676926,
+      "reserves": [
+        "successive halving over the grid",
+        "full grid at width 32 only"
+      ],
+      "stage": "R06",
+      "theory_status": "derived (R06.1); horizon agreement measured (78% endpoint sign agreement)",
+      "verification": "R06_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited159 empirical evidence enters named compatible priors, not new credit",

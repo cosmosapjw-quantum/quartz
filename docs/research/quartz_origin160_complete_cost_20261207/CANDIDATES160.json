@@ -132,5 +132,32 @@
     "stage": "R05",
     "theory_status": "design with pre-registered predictions; overfitting measured",
     "verification": "R05_CHECK.json"
+  },
+  "R06": {
+    "consumer": "C04 GPU training; C07 frontier evaluation",
+    "definition": "Train every grid coefficient alpha in {0, 1/4, 1/2, 3/4, 1} for T_s of the T steps, choose the calibration-loss argmin, and charge |grid| T_s paid steps instead of |grid| T.",
+    "empirical_credit": 0,
+    "equation": "alpha_s = argmin_alpha L_{T_s}(alpha); alpha_s = alpha* if max|e(alpha) - e(alpha*)| < min_{alpha != alpha*}(L_T(alpha) - L_T(alpha*))/2",
+    "historical_components": [
+      "Origin159 calibration grid",
+      "Origin159 96-step pilots"
+    ],
+    "id": "N160-R06",
+    "implementation_status": "agreement check implemented (check_R160.py R06); selector in C04",
+    "lineage": [
+      "N159-R07",
+      "N159-C06"
+    ],
+    "mission_link": "Replaces the failed derivative pilot with a derivative-free selector whose cost is a fraction of the full grid.",
+    "name": "truncated-path grid selector for the teacher mixture",
+    "novelty_scope": "new in the Quartz record: truncated grid selection with an explicit consistency condition; short-horizon selection is standard (and known to be biased)",
+    "proof": "R06.md",
+    "reserves": [
+      "successive halving over the grid",
+      "full grid at width 32 only"
+    ],
+    "stage": "R06",
+    "theory_status": "derived (R06.1); horizon agreement measured (78% endpoint sign agreement)",
+    "verification": "R06_CHECK.json"
   }
 }
