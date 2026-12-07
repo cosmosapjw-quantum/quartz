@@ -1,9 +1,171 @@
 {
   "backup_cost": {
-    "backup_cpu_s": 6.956596989,
-    "backup_wall_s": 65.99595011500787,
-    "dedup": null,
-    "restore": null,
+    "backup_cpu_s": 7.691753595,
+    "backup_wall_s": 69.8209129920142,
+    "dedup": {
+      "decision": "no object deleted: referenced objects are unique to their manifests; unreferenced objects are kept as possibly unpublished work; parent161 copies are not duplicated by construction",
+      "deleted_objects": 0,
+      "objects_also_in_parent161_store": 0,
+      "objects_bytes": 327433177,
+      "objects_present": 996,
+      "objects_referenced_by_manifests": 996,
+      "objects_unreferenced": 0,
+      "objects_unreferenced_bytes": 0,
+      "removal_rule": "a stage bundle is removed only after the next bundle verifies and its head is an ancestor of the new head",
+      "removed_stage_bundles": [
+        "R01-c820442d3ffe.bundle",
+        "R02-934111dd6701.bundle",
+        "R03-b2e079be97bc.bundle",
+        "R04-539e9313e613.bundle",
+        "R05-9634afe73b26.bundle",
+        "R06-2c457738eae1.bundle",
+        "R07-c7cd0d78245b.bundle",
+        "R08-64d6e2105750.bundle",
+        "R09-909b26a49bfa.bundle",
+        "R10-e00e972a854f.bundle",
+        "C01-6ec936850887.bundle",
+        "C02-c1fef5817106.bundle",
+        "C03-e5d9759e0205.bundle",
+        "C04-a49de41f7045.bundle",
+        "C05-c6b7cee4f80e.bundle",
+        "C06-14e6435d1c46.bundle",
+        "C07-99393838600c.bundle",
+        "C08-92bd4f5e4488.bundle",
+        "C09-04afb955aa07.bundle"
+      ],
+      "retained_bundles": [
+        "C10-a85536a1ccb8.bundle"
+      ],
+      "schema": "origin162_duplicate_audit/v1",
+      "stage": "C10"
+    },
+    "restore": {
+      "all_prior_heads_covered": true,
+      "bundle": "C10-a85536a1ccb8.bundle",
+      "bundle_sha256": "4f9c7891766529d59ec5bf46b33a0c93edb6b9d35c9e1f3184f1fb00c5074b01",
+      "cost": {
+        "cpu_seconds": 0.607784827,
+        "scope": "backup verification only; not scientific computation",
+        "wall_seconds": 1.5049291130053462
+      },
+      "deferred_in_manifest": [],
+      "head_matches": true,
+      "manifest_head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+      "manifest_tree": "633c250bfd4732bd64326afb4260cf6547f48368",
+      "prior_stage_heads_covered": [
+        {
+          "ancestor_of_restored": true,
+          "head": "c820442d3ffe095dc331da9edd80c121a8f957ca",
+          "stage": "R01"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "934111dd670139777aff663ba018c64adc5d790c",
+          "stage": "R02"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "b2e079be97bc23e4cf2acf18c17e40d7c8c1f0bc",
+          "stage": "R03"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "539e9313e6134c5c9f841f12bee3c7163186482f",
+          "stage": "R04"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "9634afe73b2620776bd28143aab3d52f71982cd0",
+          "stage": "R05"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "2c457738eae1e1fecf977953dbaba290f89185b7",
+          "stage": "R06"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "c7cd0d78245bb16472c0281c99f30565f6d6cf5d",
+          "stage": "R07"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "64d6e210575049685c665d2543a1fd3ce0c91d4c",
+          "stage": "R08"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "909b26a49bfa220ed3ea0207cf92fc38b265847e",
+          "stage": "R09"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "e00e972a854f35528f379ea0ffd7ada7867cd58c",
+          "stage": "R10"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "6ec93685088795530c4e925581d5c387b4416c94",
+          "stage": "C01"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "c1fef581710612472e520a583a3c48fa76924a68",
+          "stage": "C02"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "e5d9759e02050fdc627860e1e082b9d4d0180476",
+          "stage": "C03"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "a49de41f70453270493dd17c394a6dcd217bd185",
+          "stage": "C04"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "c6b7cee4f80e48adebc5b50781a03fb4033aa4b8",
+          "stage": "C05"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "14e6435d1c461766017c766f5db261e5e47811d7",
+          "stage": "C06"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "99393838600c4efd535f308131833aba3baf013b",
+          "stage": "C07"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "92bd4f5e4488205afd1082432871b441712ce3e9",
+          "stage": "C08"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "04afb955aa07e1fa6e557acbeff4f9654cd0a869",
+          "stage": "C09"
+        },
+        {
+          "ancestor_of_restored": true,
+          "head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+          "stage": "C10"
+        }
+      ],
+      "raw_bytes": 353499802,
+      "raw_failures": [],
+      "raw_files": 1601,
+      "remaining_bundles": [
+        "C10-a85536a1ccb8.bundle"
+      ],
+      "remote_head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+      "restored_head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+      "restored_tree": "633c250bfd4732bd64326afb4260cf6547f48368",
+      "schema": "origin162_restore_check/v1",
+      "stage": "C10"
+    },
     "stages": [
       "R01",
       "R02",
@@ -23,7 +185,8 @@
       "C06",
       "C07",
       "C08",
-      "C09"
+      "C09",
+      "C10"
     ]
   },
   "branch": "research/quartz-origin162-decision-rule-20261208",
@@ -48,9 +211,9 @@
     ],
     "application": "prior- and value-ordered tie rules (visit-level hybrid) with a prior answer at zero visits, lazy transposition-table buckets that remove the per-search fill from the move budget, re-measured student and width frontier, flat-prior network diagnosis with GPU retraining on a found defect, V3 gate, research-convergence audit",
     "mission": "root decision quality per whole paid compute; ordinary interior PUCT; a final-move rule that uses the prior and the values when visit counts tie or no simulation runs, the per-search transposition-table fill removed from the move budget, and student and width results re-measured under that rule, judged at equal complete CPU",
-    "mission_link": "Tests whether the decision-quality and entry gains become strength at equal paid compute, and how much of a game score is load.",
+    "mission_link": "Closes the round with the deployment levels, the corrections and the measurements that would move each open line.",
     "protected_bytes": true,
-    "stage": "C09"
+    "stage": "C10"
   },
   "engineering_cost": {
     "builds": [
@@ -71,6 +234,41 @@
         "sha256": "f4b04a4a9ef58f66b92256aaddca17885696b25e6cfd1971a015e60e49ef039d",
         "wall_seconds": 374,
         "working_tree_changes": " M src/mcts/memory154.rs;  M src/mcts/mod.rs;  M src/mcts/tt.rs; ?? src/mcts/tie162.rs"
+      },
+      {
+        "bit_identical_to_c02": false,
+        "build_exit": 0,
+        "build_wall_seconds": 332.66422939300537,
+        "c02_sha256": "f4b04a4a9ef58f66b92256aaddca17885696b25e6cfd1971a015e60e49ef039d",
+        "head": "99393838600c4efd535f308131833aba3baf013b",
+        "head_published": true,
+        "jobs": 8,
+        "note": "engineering cost, typed separately from science compute",
+        "origin162_tests_passed": [
+          "mcts::tie162::tests162::engine_override_is_kept_by_every_rule",
+          "mcts::tie162::tests162::equal_values_fall_to_prior_then_id",
+          "mcts::tie162::tests162::multi_visit_tie_goes_to_value_under_q_and_hybrid",
+          "mcts::tie162::tests162::one_visit_fan_out_goes_to_prior_under_hybrid",
+          "mcts::tie162::tests162::only_edges_at_the_top_count_compete",
+          "mcts::tie162::tests162::parser_accepts_the_contract_values_only",
+          "mcts::tie162::tests162::unique_top_is_the_engine_answer_for_every_rule",
+          "mcts::tie162::tests162::zero_visits_answer_the_prior_argmax",
+          "mcts::tt::tests::lazy_and_eager_tables_agree_on_a_colliding_operation_sequence",
+          "mcts::tt::tests::lazy_bucket_probe_is_a_miss_and_first_insert_materializes_one_bucket"
+        ],
+        "remote_head": "99393838600c4efd535f308131833aba3baf013b",
+        "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+        "schema": "origin162_gate_build/v1",
+        "sha256": "b882da0c70058ab3d408e57905bec1d48d590dfc97705ddaa61f1e4731fdf681",
+        "source": "git archive of the published head into RUN/src162_c08",
+        "test_exit": 0,
+        "test_wall_seconds": 132.15794205665588,
+        "tests": {
+          "failed": 0,
+          "ignored": 89,
+          "passed": 856,
+          "suites": 1
+        }
       },
       {
         "bit_identical_to_c02": true,
@@ -108,9 +306,9 @@
         }
       }
     ],
-    "note": "release builds and native test runs; not science compute"
+    "note": "release builds and native test runs; not science compute (C08 attempt 1 was not bit-identical; attempt 2 after the test-only line fix df1e0aec was)"
   },
-  "head": "04afb955aa07e1fa6e557acbeff4f9654cd0a869",
+  "head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
   "p2": {
     "gate": "Gomoku7 >= 30% full-NN evaluation reduction plus the original preregistered noninferiority",
     "status": "unresolved; not promoted"
@@ -722,9 +920,41 @@
       ],
       "stage": "C09",
       "tree": "2e8e9531706cb26fec32e85e3fbdfb2628f08cbe"
+    },
+    {
+      "backup_cpu_seconds": 0.735156606,
+      "backup_wall_seconds": 3.824962877006328,
+      "bundle": "C10-a85536a1ccb8.bundle",
+      "bundle_sha256": "4f9c7891766529d59ec5bf46b33a0c93edb6b9d35c9e1f3184f1fb00c5074b01",
+      "cost_scope": "publication and backup only; not scientific computation",
+      "head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+      "manifest": "MANIFEST-C10.json",
+      "manifest_sha256": "63cbc07de33ee05c6a6b01ff79699e357d72547568416b073768c0b4221514d5",
+      "raw_bytes": 353499802,
+      "raw_files": 1601,
+      "readback": {
+        "all_new_objects_post_sync_readback": true,
+        "deferred_active_files": [],
+        "excluded_top_level": [
+          "cargo_target",
+          "cargo_target_head",
+          "cargo_target162",
+          "cargo_target162_c08",
+          "src162_c08"
+        ],
+        "new_bytes": 1358,
+        "new_objects": 2,
+        "parent_store_reuse": "identical SHA-addressed parent objects; dependent on retained verified161 store"
+      },
+      "remote_verified": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+      "removed_duplicate_cumulative_bundles": [
+        "C09-04afb955aa07.bundle"
+      ],
+      "stage": "C10",
+      "tree": "633c250bfd4732bd64326afb4260cf6547f48368"
     }
   ],
-  "remote_head": "04afb955aa07e1fa6e557acbeff4f9654cd0a869",
+  "remote_head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
   "results": {
     "convergence": {
       "exploring_lines": [
@@ -5934,7 +6164,57 @@
         "void": 2
       }
     },
-    "harness": null,
+    "harness": {
+      "admitted_by_score_sign": {
+        "negative": 1,
+        "positive": 8,
+        "zero": 1
+      },
+      "admitted_events": 10,
+      "cost": {
+        "cpu_s": 0.22627500000000023,
+        "scope": "harness materialization only; not scientific computation",
+        "wall_ns": 226311446
+      },
+      "current_candidates": 20,
+      "deferred_events": 0,
+      "diagnostic_events": 10,
+      "historical_contexts": {
+        "final161_candidates_added": 20,
+        "inherited161": 1171,
+        "retained162_contexts": 1191
+      },
+      "independent_replication_count": null,
+      "judgment_counts": {
+        "convergence": {
+          "converging": 1,
+          "exploring": 7,
+          "narrowing": 12
+        },
+        "deploy": {
+          "D0": 15,
+          "D2": 3,
+          "D3": 2
+        },
+        "novelty": {
+          "N0": 8,
+          "N1": 9,
+          "N2": 3
+        },
+        "significance": {
+          "S1": 3,
+          "S2": 16,
+          "S3": 1
+        }
+      },
+      "judgments_enter_scores": false,
+      "max_kl": 0.0011195635487312953,
+      "original_P2_promoted": false,
+      "raw_components": 105,
+      "schema": "origin162_harness_summary/v1",
+      "shared_components": 69,
+      "stage": "C10"
+    },
     "identity": {
       "buckets": {
         "128": {
@@ -6136,6 +6416,15 @@
         "rationale": "V3 passes the frozen game criterion mostly through the baseline's entry under load; the rule alone fails it under load and passes at low load; two lanes collapse through a network defect",
         "significance": "S2",
         "stage": "C09"
+      },
+      {
+        "artifact_sha256": "e142f3628ab74a83b5889c14ba4df1f6d96416d0280ba6652756ed927f17b079",
+        "convergence": "exploring",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "the round fixed the decision rule and the entry but opened the network-repair and gate-protocol questions",
+        "significance": "S2",
+        "stage": "C10"
       }
     ],
     "predictions": {
@@ -16639,6 +16928,10 @@
     "C09_CHECK": {
       "pass_": true,
       "sha256": "ef3df2128182d9259d2a6af9b72488433149de637682763b807451dcf8725934"
+    },
+    "C10_CHECK": {
+      "pass_": true,
+      "sha256": "0df6caa6020998fdc6550dec2657819eb3abeefe8f417a56013e90a8cf7c39d2"
     },
     "R01_CHECK": {
       "pass_": true,
