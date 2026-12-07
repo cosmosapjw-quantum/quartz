@@ -58,5 +58,25 @@
     "stage": "R03",
     "theory_status": "derived; counterexample checked",
     "verification": "R03_CHECK.json"
+  },
+  "R04": {
+    "consumer": "research159 gen (train_off rows) and train159 target Fmix at widths 8 and 32",
+    "definition": "Label one random 1-2 ply deviation of each training state with the same teacher search and train on an equal-size mixture of trajectory and deviation rows, targeting the distribution of states the evaluator meets inside the tree.",
+    "empirical_credit": 0,
+    "equation": "TV(d_tree,(1-l)d_traj+l d_off)<=(1-l)TV(d_tree,d_traj)+l TV(d_tree,d_off); fixed row count n",
+    "historical_components": [],
+    "id": "N159-R04",
+    "implementation_status": "data generated in C02; student arm pending",
+    "lineage": [
+      "N158-R06",
+      "N158-R10"
+    ],
+    "mission_link": "Tests whether a small evaluator keeps decision quality when trained on states resembling tree expansions rather than played trajectories.",
+    "name": "off-trajectory sibling augmentation for in-search covariate shift",
+    "novelty_scope": "covariate-shift correction by aggregating learner-visited states is established (DAgger, Ross et al. 2011); the fixed-budget sibling-deviation construction for a search evaluator is new in the Quartz record",
+    "proof": "R04.md",
+    "stage": "R04",
+    "theory_status": "derived bound; performance conjectural",
+    "verification": "R04_CHECK.json"
   }
 }
