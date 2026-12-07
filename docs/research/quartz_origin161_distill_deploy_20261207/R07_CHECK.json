@@ -1,0 +1,63 @@
+{
+  "batch1_gpu_us": [
+    174.869,
+    246.3795
+  ],
+  "checks": {
+    "gpu_batch1_latency_over_100us": true,
+    "lanes_23": true,
+    "macro_break_even_small": true,
+    "no_lane_pays_at_batch_32": true,
+    "recomputation_matches": true,
+    "sequential_search_never_pays": true
+  },
+  "family_macro": {
+    "128": {
+      "break_even_regret_gain": 0.0017618071741105788,
+      "iteration_cost_ratio": 1.200250723597218
+    },
+    "64": {
+      "break_even_regret_gain": 0.0006304473604025484,
+      "iteration_cost_ratio": 1.0667502411990728
+    }
+  },
+  "k_star": {
+    "chess": null,
+    "chess960": null,
+    "go13_cn": 194.86595825395355,
+    "go13_jp": 153.86656023419178,
+    "go13_kr": 205.108755922623,
+    "go19_cn": 72.55594094096998,
+    "go19_jp": 78.78524875538575,
+    "go19_kr": 70.99179781915005,
+    "go5_cn": 537.0737181807268,
+    "go9_cn": 189.15925981438764,
+    "go9_jp": 189.36563768230434,
+    "go9_kr": 204.81843581462047,
+    "gomoku15_caro": 131.0940324971976,
+    "gomoku15_free": 123.16826419990109,
+    "gomoku15_omok": 119.63274595557382,
+    "gomoku15_renju": 106.01445668702846,
+    "gomoku15_std": 114.10015094596521,
+    "gomoku7": 364.4106386111046,
+    "gomoku9": 208.19983613584523,
+    "gravity_connect4": 2585.353169903434,
+    "hex5": 1541.3476381306991,
+    "rapfi15": 110.84335402231437,
+    "tictactoe": null
+  },
+  "lanes_k_star_at_most_128": [
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "gomoku15_free",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_std",
+    "rapfi15"
+  ],
+  "mismatches": [],
+  "pass": true,
+  "slope_macro": 0.008739670190255589,
+  "stage": "R07"
+}

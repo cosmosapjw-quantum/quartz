@@ -29,7 +29,7 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 0.16666879867073633,
+      "proposal_weight": 0.1428592480345821,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
@@ -66,7 +66,7 @@
       "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
       "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
       "proof": "R02.md",
-      "proposal_weight": 0.16666665275781453,
+      "proposal_weight": 0.14285740867617908,
       "reserves": [
         "adaptive rho from the observed spread of interval means"
       ],
@@ -103,7 +103,7 @@
       "name": "allocator residency for the per-query transposition table",
       "novelty_scope": "standard allocator tuning applied to MCTS entry cost; corrects the Origin160 C09 small-lane diagnosis",
       "proof": "R03.md",
-      "proposal_weight": 0.16666879867073633,
+      "proposal_weight": 0.1428592480345821,
       "reserves": [
         "lazy generation-counter table reset in tt.rs (removes the 4 MiB store floor)"
       ],
@@ -140,7 +140,7 @@
       "name": "Holm step-down width certification on calibration roots disjoint from the stopping rows",
       "novelty_scope": "standard closed testing applied to the Quartz width frontier",
       "proof": "R04.md",
-      "proposal_weight": 0.1666645674242725,
+      "proposal_weight": 0.1428556212430849,
       "reserves": [
         "family-level closed testing with lane weights"
       ],
@@ -179,7 +179,7 @@
       "name": "teacher-mixture bound and decision-stake weighting for narrow students",
       "novelty_scope": "decision-weighted imitation and Q-informed MCTS targets exist; stake-weighted distillation of a search policy into narrow networks is new to Quartz",
       "proof": "R05.md",
-      "proposal_weight": 0.16666495112281568,
+      "proposal_weight": 0.14285595012834973,
       "reserves": [
         "frozen-network teacher with search-improved targets",
         "stake weighting combined with the ensemble teacher (KSW, R06)"
@@ -219,7 +219,7 @@
       "name": "held-out-disjoint prefix set for distillation and padded multi-width GPU training",
       "novelty_scope": "on-trajectory unlabelled distillation is standard; the prefix construction with an input-level leakage proof is new to Quartz",
       "proof": "R06.md",
-      "proposal_weight": 0.16666623135362466,
+      "proposal_weight": 0.14285704747170994,
       "reserves": [
         "symmetry-augmented U",
         "teacher-labelled U from deeper searches (paid)"
@@ -227,6 +227,43 @@
       "stage": "R06",
       "theory_status": "derived (Lemma R06.1); numerically checked by independent recomputation and a 6-lane GPU pilot",
       "verification": "R06_CHECK.json"
+    },
+    "N161-R07": {
+      "consumer": "C02 width family 64/128, C04 upward students, C05 native kappa_h, C07 frontier, C08 deploy gate (CPU serving)",
+      "definition": "Width h is preferred at equal CPU iff its fixed-N regret advantage over width 32 exceeds b ln kappa_h, with kappa_h the measured complete-iteration cost ratio; a device serves the network only for batches k > l/(f - pi) given its call latency l, per-position cost pi and the native forward cost f.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "kappa_h = 1 + s (r_h - 1); rho_32(N) - rho_h(N) > b ln kappa_h; k* = l / (f - pi)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "R01 V-on profile",
+        "Origin160 C07 regret arrays"
+      ],
+      "id": "N161-R07",
+      "implementation_status": "r07_upward161.py, serve161.py, check_R161.r07",
+      "initial_log_priority": 5.248252986412052e-05,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "width has <0.002 equal-CPU leverage through cost, so frontier decisions rest on fixed-N regret; GPU serving of the sequential search is 50-7000x slower per leaf and is excluded",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N160-R07"
+      ],
+      "log_priority": 5.248252986412052e-05,
+      "mission_link": "Decides whether the comparator width is on the frontier and fixes where the network runs in deployment.",
+      "name": "equal-CPU break-even rule for wider students and a serving-placement bound",
+      "novelty_scope": "standard equal-cost and device-placement accounting applied to Quartz",
+      "proof": "R07.md",
+      "proposal_weight": 0.1428554764115122,
+      "reserves": [
+        "batched search with leaf queues for GPU serving (not value-identical)"
+      ],
+      "stage": "R07",
+      "theory_status": "derived (Proposition R07.1, Lemma R07.2); numerically checked by recomputation and a GPU/CPU microbenchmark",
+      "verification": "R07_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",

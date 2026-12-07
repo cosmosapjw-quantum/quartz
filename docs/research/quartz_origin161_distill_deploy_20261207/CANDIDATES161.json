@@ -196,5 +196,37 @@
     "stage": "R06",
     "theory_status": "derived (Lemma R06.1); numerically checked by independent recomputation and a 6-lane GPU pilot",
     "verification": "R06_CHECK.json"
+  },
+  "R07": {
+    "consumer": "C02 width family 64/128, C04 upward students, C05 native kappa_h, C07 frontier, C08 deploy gate (CPU serving)",
+    "definition": "Width h is preferred at equal CPU iff its fixed-N regret advantage over width 32 exceeds b ln kappa_h, with kappa_h the measured complete-iteration cost ratio; a device serves the network only for batches k > l/(f - pi) given its call latency l, per-position cost pi and the native forward cost f.",
+    "empirical_credit": 0,
+    "equation": "kappa_h = 1 + s (r_h - 1); rho_32(N) - rho_h(N) > b ln kappa_h; k* = l / (f - pi)",
+    "historical_components": [
+      "R01 V-on profile",
+      "Origin160 C07 regret arrays"
+    ],
+    "id": "N161-R07",
+    "implementation_status": "r07_upward161.py, serve161.py, check_R161.r07",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "width has <0.002 equal-CPU leverage through cost, so frontier decisions rest on fixed-N regret; GPU serving of the sequential search is 50-7000x slower per leaf and is excluded",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-R07"
+    ],
+    "mission_link": "Decides whether the comparator width is on the frontier and fixes where the network runs in deployment.",
+    "name": "equal-CPU break-even rule for wider students and a serving-placement bound",
+    "novelty_scope": "standard equal-cost and device-placement accounting applied to Quartz",
+    "proof": "R07.md",
+    "reserves": [
+      "batched search with leaf queues for GPU serving (not value-identical)"
+    ],
+    "stage": "R07",
+    "theory_status": "derived (Proposition R07.1, Lemma R07.2); numerically checked by recomputation and a GPU/CPU microbenchmark",
+    "verification": "R07_CHECK.json"
   }
 }
