@@ -37,3 +37,16 @@ python3 verify_offline.py
 
 전체 Git 저장소, 학습 행·비표지 집합 U·평가 배열·대국 기록·timing raw 등 run 디렉터리(백업 드라이브의
 SHA 주소 CAS에 보존), 1,518개 학생 모델 파일, 빌드 산출물, 비공개 인증자료는 담지 않았다.
+
+## Origin161 결과 요약 (C10 close에서 덧붙임)
+
+* V2 bundle(`QUARTZ161_V2=1`)은 동결된 production gate의 모든 기준을 통과해 D3다. 같은 결정에서 N = 128 질의
+  CPU가 7.1% 적고, CPU 예산 8,832 질의 중 1.5배 초과 1건, 3배 초과 0건이다. 같은 CPU 대국에서 Origin160
+  릴리스에 0.535 [0.504, 0.567]이다.
+* 학생 계열: 학습 방식(LW, KS, KSW)의 네이티브 효과는 0.003 이하다. 인증 학생은 같은 CPU 대국에서 L-w32에
+  0.476 [0.448, 0.502]로 마진에 못 미쳤다. 폭 64/128 학생이 폭 32보다 낫다.
+* C09 진단: 온도 0의 동률은 prior가 가장 낮은 수로 결정되고, 시뮬레이션 없는 답은 가장 가능성이 낮은
+  합법수다(Origin160 릴리스와 V2 공통). 그림 `fig161_4_decision_rule.png`, 근거는 `FIGDATA161.json`의
+  `figure4`와 `C09.md` 4절.
+* 수렴 판정(`CONVERGENCE161.json`): cost·budget·deployment converged, selection converging, students narrowing,
+  decision rule exploring. 다음 회차 계약은 `NEXT162.md`.
