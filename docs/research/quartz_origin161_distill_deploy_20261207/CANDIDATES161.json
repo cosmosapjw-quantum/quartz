@@ -228,5 +228,38 @@
     "stage": "R07",
     "theory_status": "derived (Proposition R07.1, Lemma R07.2); numerically checked by recomputation and a GPU/CPU microbenchmark",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "every stage judgment, C02 switch layout, C05/C06/C08/C09 gate measurements, DEPLOY161.json",
+    "definition": "Executable release gate over build, fixed-N identity, CPU-budget tail (no initialization-only answer, reach >= 0.95, <= 0.1% above 1.5x, none above 3x), paired timing, equal-CPU games, rollback and model registry; D3 when all pass, D2 when build/identity/budget/timing/rollback pass, D1 otherwise.",
+    "empirical_credit": 0,
+    "equation": "level = D3 if all criteria else D2 if {build, identity, budget, timing, rollback} else D1",
+    "historical_components": [
+      "Origin160 identity panel",
+      "Origin160 C08 regime panel",
+      "Origin160 C09 games"
+    ],
+    "id": "N161-R08",
+    "implementation_status": "gate161.py (dry-run), check_R161.r08",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "the Origin160 package measures D1 with one named blocker (budget tail 0.42% > 0.1%); a weaker gate would have passed it at D3",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-R08"
+    ],
+    "mission_link": "Makes the per-stage deploy judgment a measurement and separates the budget tail from average cost.",
+    "name": "seven-criterion production gate with deploy levels D0-D3",
+    "novelty_scope": "release-gating practice applied to the Quartz search program; executable thresholds",
+    "proof": "R08.md",
+    "reserves": [
+      "canary deployment with live overshoot telemetry"
+    ],
+    "stage": "R08",
+    "theory_status": "specification; numerically checked by a dry run on the Origin160 package with independent recomputation",
+    "verification": "R08_CHECK.json"
   }
 }
