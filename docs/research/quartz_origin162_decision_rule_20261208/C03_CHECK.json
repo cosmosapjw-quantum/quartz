@@ -1,0 +1,453 @@
+{
+  "checks": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "gpu_wall_s": 60.200430154800415,
+    "mlp_cal_top1": {
+      "go13_cn": 0.30000001192092896,
+      "go13_kr": 0.25757575035095215,
+      "go19_cn": 0.1666666716337204,
+      "go19_jp": 0.267857164144516,
+      "go19_kr": 0.18367347121238708,
+      "gomoku15_caro": 0.4545454680919647,
+      "rapfi15": 0.6216216087341309
+    },
+    "nets_cal_top1": {
+      "go13_cn": {
+        "L_w128": 0.2523809523809524,
+        "L_w32": 0.24285714285714285,
+        "L_w64": 0.26666666666666666,
+        "frozen": 0.6571428571428571
+      },
+      "go13_kr": {
+        "L_w128": 0.29292929292929293,
+        "L_w32": 0.22222222222222224,
+        "L_w64": 0.297979797979798,
+        "frozen": 0.6060606060606061
+      },
+      "go19_cn": {
+        "L_w128": 0.1818181818181818,
+        "L_w32": 0.21212121212121213,
+        "L_w64": 0.20202020202020202,
+        "frozen": 1.0
+      },
+      "go19_jp": {
+        "L_w128": 0.18452380952380953,
+        "L_w32": 0.2976190476190476,
+        "L_w64": 0.26190476190476186,
+        "frozen": 1.0
+      },
+      "go19_kr": {
+        "L_w128": 0.1768707482993197,
+        "L_w32": 0.1768707482993197,
+        "L_w64": 0.17006802721088432,
+        "frozen": 1.0
+      },
+      "gomoku15_caro": {
+        "L_w128": 0.51010101010101,
+        "L_w32": 0.4898989898989899,
+        "L_w64": 0.5050505050505051,
+        "frozen": 0.9393939393939394
+      },
+      "rapfi15": {
+        "L_w128": 0.6126126126126127,
+        "L_w32": 0.5900900900900901,
+        "L_w64": 0.6126126126126126,
+        "frozen": 0.972972972972973
+      }
+    },
+    "other_lanes_abs_value_gap_median": 0.11111837904900312,
+    "ridge_cal_top1": {
+      "go13_cn": 0.15714285714285714,
+      "go13_kr": 0.10606060606060606,
+      "go19_cn": 0.09090909090909091,
+      "go19_jp": 0.10714285714285714,
+      "go19_kr": 0.14285714285714285,
+      "gomoku15_caro": 0.5,
+      "rapfi15": 0.5675675675675675
+    },
+    "rule": {
+      "headroom": {
+        "go13_cn": -0.5,
+        "go13_kr": -0.5,
+        "go19_cn": -0.9090909090909091,
+        "go19_jp": -0.8928571428571429,
+        "go19_kr": -0.8571428571428572,
+        "gomoku15_caro": -0.43939393939393945,
+        "rapfi15": -0.4054054054054055
+      },
+      "lanes_with_headroom": [],
+      "retrain": false
+    },
+    "seven_value_gap": [
+      1.4658564329147339,
+      1.5588837265968323,
+      1.51006418466568,
+      1.6969143748283386,
+      1.3393763303756714,
+      0.8221509456634521,
+      1.3735105395317078
+    ],
+    "spearman_raw_value_vs_concentration": 0.3568917668825161,
+    "spearman_raw_value_vs_visited_share": -0.30521122417514646,
+    "t2_go": {
+      "go13_cn": {
+        "other_side_target_is_pass_share": 0.1610376896720509,
+        "pass_action_index": 169,
+        "previous_move_pass_share": 0.050170482221139796,
+        "target_is_pass_share": 0.02289332683877253
+      },
+      "go13_kr": {
+        "other_side_target_is_pass_share": 0.14285714285714285,
+        "pass_action_index": 169,
+        "previous_move_pass_share": 0.04875621890547264,
+        "target_is_pass_share": 0.01691542288557214
+      },
+      "go19_cn": {
+        "other_side_target_is_pass_share": 0.0,
+        "pass_action_index": 361,
+        "previous_move_pass_share": 0.004921259842519685,
+        "target_is_pass_share": 0.0
+      },
+      "go19_jp": {
+        "other_side_target_is_pass_share": 0.0004926108374384236,
+        "pass_action_index": 361,
+        "previous_move_pass_share": 0.002420135527589545,
+        "target_is_pass_share": 0.0
+      },
+      "go19_kr": {
+        "other_side_target_is_pass_share": 0.0,
+        "pass_action_index": 361,
+        "previous_move_pass_share": 0.0019521717911176184,
+        "target_is_pass_share": 0.0
+      }
+    },
+    "value_by_side": {
+      "chess": {
+        "parity0": {
+          "concentration": 1.85546875,
+          "raw_value": -0.14624539017677307,
+          "search_value": -0.03434576839208603,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 1.7138671875,
+          "raw_value": -0.0854649692773819,
+          "search_value": 0.00222573010250926,
+          "visited_share": 1.0
+        }
+      },
+      "chess960": {
+        "parity0": {
+          "concentration": 2.05859375,
+          "raw_value": -0.2020760029554367,
+          "search_value": 0.0061007956974208355,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 1.71875,
+          "raw_value": -0.233208566904068,
+          "search_value": -0.013774585910141468,
+          "visited_share": 1.0
+        }
+      },
+      "go13_cn": {
+        "parity0": {
+          "concentration": 48.140625,
+          "raw_value": 0.6288439035415649,
+          "search_value": 0.66397625207901,
+          "visited_share": 0.21904761904761905
+        },
+        "parity1": {
+          "concentration": 3.341796875,
+          "raw_value": -0.837012529373169,
+          "search_value": -0.6580206155776978,
+          "visited_share": 1.0
+        }
+      },
+      "go13_jp": {
+        "parity0": {
+          "concentration": 10.9609375,
+          "raw_value": -0.681532621383667,
+          "search_value": -0.259367972612381,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 11.4296875,
+          "raw_value": -0.06805340945720673,
+          "search_value": 0.23623740673065186,
+          "visited_share": 0.6496350364963503
+        }
+      },
+      "go13_kr": {
+        "parity0": {
+          "concentration": 54.208984375,
+          "raw_value": 0.6924494504928589,
+          "search_value": 0.7126821279525757,
+          "visited_share": 0.14893617021276595
+        },
+        "parity1": {
+          "concentration": 3.173828125,
+          "raw_value": -0.8664342761039734,
+          "search_value": -0.723356306552887,
+          "visited_share": 1.0
+        }
+      },
+      "go19_cn": {
+        "parity0": {
+          "concentration": 273.5,
+          "raw_value": 0.6357218623161316,
+          "search_value": 0.7308626174926758,
+          "visited_share": 0.003676470588235294
+        },
+        "parity1": {
+          "concentration": 2.6328125,
+          "raw_value": -0.8743423223495483,
+          "search_value": -0.7321195006370544,
+          "visited_share": 1.0
+        }
+      },
+      "go19_jp": {
+        "parity0": {
+          "concentration": 278.0,
+          "raw_value": 0.8655540347099304,
+          "search_value": 0.8676033020019531,
+          "visited_share": 0.0036496350364963502
+        },
+        "parity1": {
+          "concentration": 3.31640625,
+          "raw_value": -0.8313603401184082,
+          "search_value": -0.8709291815757751,
+          "visited_share": 1.0
+        }
+      },
+      "go19_kr": {
+        "parity0": {
+          "concentration": 261.0,
+          "raw_value": 0.504896879196167,
+          "search_value": 0.653343141078949,
+          "visited_share": 0.003968253968253968
+        },
+        "parity1": {
+          "concentration": 2.2890625,
+          "raw_value": -0.8344794511795044,
+          "search_value": -0.6453931331634521,
+          "visited_share": 1.0
+        }
+      },
+      "go5_cn": {
+        "parity0": {
+          "concentration": 1.93359375,
+          "raw_value": -0.04930390045046806,
+          "search_value": -0.019641144201159477,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 1.634765625,
+          "raw_value": -0.00749896140769124,
+          "search_value": 0.04309744015336037,
+          "visited_share": 1.0
+        }
+      },
+      "go9_cn": {
+        "parity0": {
+          "concentration": 2.63671875,
+          "raw_value": -0.08552150428295135,
+          "search_value": 0.18600469827651978,
+          "visited_share": 0.9565217391304348
+        },
+        "parity1": {
+          "concentration": 1.8125,
+          "raw_value": -0.5585610866546631,
+          "search_value": -0.20268455147743225,
+          "visited_share": 1.0
+        }
+      },
+      "go9_jp": {
+        "parity0": {
+          "concentration": 3.099609375,
+          "raw_value": 0.18096095323562622,
+          "search_value": 0.09321240335702896,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 2.8515625,
+          "raw_value": 0.2107304334640503,
+          "search_value": 0.08123265206813812,
+          "visited_share": 1.0
+        }
+      },
+      "go9_kr": {
+        "parity0": {
+          "concentration": 3.072265625,
+          "raw_value": 0.2470230609178543,
+          "search_value": 0.16331985592842102,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 2.623046875,
+          "raw_value": 0.18299229443073273,
+          "search_value": 0.024147840216755867,
+          "visited_share": 1.0
+        }
+      },
+      "gomoku15_caro": {
+        "parity0": {
+          "concentration": 83.4775390625,
+          "raw_value": 0.5086377263069153,
+          "search_value": 0.4820058345794678,
+          "visited_share": 0.06403940886699508
+        },
+        "parity1": {
+          "concentration": 3.515625,
+          "raw_value": -0.31351321935653687,
+          "search_value": -0.4578537046909332,
+          "visited_share": 1.0
+        }
+      },
+      "gomoku15_free": {
+        "parity0": {
+          "concentration": 96.5458984375,
+          "raw_value": 0.3324645757675171,
+          "search_value": 0.11462803184986115,
+          "visited_share": 0.7417057569296375
+        },
+        "parity1": {
+          "concentration": 113.203125,
+          "raw_value": 0.2665407061576843,
+          "search_value": -0.11220154911279678,
+          "visited_share": 1.0
+        }
+      },
+      "gomoku15_omok": {
+        "parity0": {
+          "concentration": 18.09375,
+          "raw_value": -0.9999882578849792,
+          "search_value": -0.4905068576335907,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 174.0,
+          "raw_value": 0.32854634523391724,
+          "search_value": 0.45673683285713196,
+          "visited_share": 0.006172839506172839
+        }
+      },
+      "gomoku15_renju": {
+        "parity0": {
+          "concentration": 12.556640625,
+          "raw_value": -0.9841402769088745,
+          "search_value": -0.4190250039100647,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 158.7109375,
+          "raw_value": -0.05185415595769882,
+          "search_value": 0.3981519043445587,
+          "visited_share": 0.022347066167290888
+        }
+      },
+      "gomoku15_std": {
+        "parity0": {
+          "concentration": 12.4453125,
+          "raw_value": -0.5782897472381592,
+          "search_value": -0.2576711177825928,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 47.21484375,
+          "raw_value": 0.067999929189682,
+          "search_value": 0.21435710787773132,
+          "visited_share": 0.2538550057537399
+        }
+      },
+      "gomoku7": {
+        "parity0": {
+          "concentration": 3.251953125,
+          "raw_value": -0.17377910017967224,
+          "search_value": -0.14160162210464478,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 1.953125,
+          "raw_value": 0.14779120683670044,
+          "search_value": 0.153617262840271,
+          "visited_share": 1.0
+        }
+      },
+      "gomoku9": {
+        "parity0": {
+          "concentration": 1.96875,
+          "raw_value": -0.13172005116939545,
+          "search_value": -0.060622863471508026,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 2.0,
+          "raw_value": 0.024592837318778038,
+          "search_value": 0.05782648175954819,
+          "visited_share": 1.0
+        }
+      },
+      "gravity_connect4": {
+        "parity0": {
+          "concentration": 2.626953125,
+          "raw_value": 0.030721602961421013,
+          "search_value": 0.016581613570451736,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 2.49609375,
+          "raw_value": 0.03060610592365265,
+          "search_value": -7.40149334887974e-06,
+          "visited_share": 1.0
+        }
+      },
+      "hex5": {
+        "parity0": {
+          "concentration": 1.517578125,
+          "raw_value": -0.0048783267848193645,
+          "search_value": 0.013078020885586739,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 1.46875,
+          "raw_value": -0.0037157870829105377,
+          "search_value": 0.00895367655903101,
+          "visited_share": 1.0
+        }
+      },
+      "rapfi15": {
+        "parity0": {
+          "concentration": 62.6962890625,
+          "raw_value": 0.6545748710632324,
+          "search_value": 0.6465276479721069,
+          "visited_share": 0.06467661691542288
+        },
+        "parity1": {
+          "concentration": 6.41796875,
+          "raw_value": -0.7189356684684753,
+          "search_value": -0.6535547971725464,
+          "visited_share": 1.0
+        }
+      },
+      "tictactoe": {
+        "parity0": {
+          "concentration": 2.900390625,
+          "raw_value": 0.4255701005458832,
+          "search_value": 0.8920093178749084,
+          "visited_share": 1.0
+        },
+        "parity1": {
+          "concentration": 3.177734375,
+          "raw_value": 0.02577045187354088,
+          "search_value": -0.043582189828157425,
+          "visited_share": 1.0
+        }
+      }
+    }
+  },
+  "pass": true,
+  "problems": [],
+  "stage": "C03"
+}
