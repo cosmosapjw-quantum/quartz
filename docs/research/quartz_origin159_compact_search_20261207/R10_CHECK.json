@@ -1,0 +1,62 @@
+{
+ "accuracy": 0.9881422924901185,
+ "cells": 506,
+ "confusion": {
+  "fn": 6,
+  "fp": 0,
+  "tn": 330,
+  "tp": 170
+ },
+ "largest_ratio_cells": [
+  {
+   "budget_ns": 1101197.0,
+   "consumer": "head/cpu/uniform4",
+   "horizon": 1,
+   "init_median_ns": 2192130.5,
+   "lane": "tictactoe",
+   "ratio": 1.9906796876489856,
+   "zero_fraction": 0.9166666666666666
+  },
+  {
+   "budget_ns": 1152902.0,
+   "consumer": "head/fixed/uniform4",
+   "horizon": 1,
+   "init_median_ns": 2102027.0,
+   "lane": "chess",
+   "ratio": 1.8232486369179688,
+   "zero_fraction": 0.75
+  },
+  {
+   "budget_ns": 1101197.0,
+   "consumer": "F_model/fresh",
+   "horizon": 1,
+   "init_median_ns": 2006978.5,
+   "lane": "tictactoe",
+   "ratio": 1.8225426513148872,
+   "zero_fraction": 0.75
+  },
+  {
+   "budget_ns": 1101197.0,
+   "consumer": "head/fixed/cv_adaptive1",
+   "horizon": 1,
+   "init_median_ns": 2005385.5,
+   "lane": "tictactoe",
+   "ratio": 1.821096043668844,
+   "zero_fraction": 0.875
+  },
+  {
+   "budget_ns": 1111472.0,
+   "consumer": "head/fixed/uniform4",
+   "horizon": 1,
+   "init_median_ns": 2010580.0,
+   "lane": "gravity_connect4",
+   "ratio": 1.8089344580880131,
+   "zero_fraction": 0.9166666666666666
+  }
+ ],
+ "pass": true,
+ "rule": "predict zero-iteration regime iff median initialization CPU >= CPU budget",
+ "source": "Origin158 ROOT_ITERATIONS158.json (post-run descriptive accounting)",
+ "spearman_init_over_budget_vs_zero_fraction": 0.8446460853957792,
+ "stage": "R10"
+}

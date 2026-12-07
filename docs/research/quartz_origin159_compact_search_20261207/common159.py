@@ -166,6 +166,14 @@ def snapshot_raw():
 
 
 def checkpoint(stage, note):
+    """Serialized: overlapping invocations raced in R07-R09 (see PUBLICATION_REPAIR159.json)."""
+    import fcntl
+    with (ROOT.parent / '.quartz159_checkpoint.lock').open('w') as lock:   # local filesystem lock
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _checkpoint(stage, note)
+
+
+def _checkpoint(stage, note):
     cpu0 = time.process_time(); wall0 = time.perf_counter()
     record = admit(stage, note)
     title = f'research(origin159 {stage}): {note[:85]}'

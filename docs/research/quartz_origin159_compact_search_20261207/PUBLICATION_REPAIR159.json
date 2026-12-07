@@ -1,0 +1,23 @@
+{
+  "correction": "common159.checkpoint now holds an exclusive flock on a local lock file (ROOT.parent/.quartz159_checkpoint.lock)",
+  "failure_class": "implementation (orchestration): checkpoint lacked a mutual-exclusion lock",
+  "ordered_stages": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+  ],
+  "original_ledger_sha256": "30711509a044ec3b29852b5059ed4aa77e2c48dd77ab66d31ad9127189f6ab12",
+  "remote_head": "5f5a5ef7dfbaa57cdb0c8b970ce8c58bd4c50ffa",
+  "repaired_ledger_sha256": "e845fb90794707c952b8e95f90e0c6325641fff4170306d6b367ebd5e46cfd27",
+  "repaired_stages": [
+    "R07",
+    "R08"
+  ],
+  "schema": "origin159_publication_repair/v1"
+}

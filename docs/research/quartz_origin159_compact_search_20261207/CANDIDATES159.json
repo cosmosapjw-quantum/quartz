@@ -177,5 +177,25 @@
     "stage": "R09",
     "theory_status": "derived; checked",
     "verification": "R09_CHECK.json"
+  },
+  "R10": {
+    "consumer": "evaluate159 fixed-N panel and the regime-typed CPU panel",
+    "definition": "Predict the planning regime of a CPU budget from the initialization and per-iteration cost terms before running; schedule budgets per lane so the intended iteration count is reached, and judge planning by fixed logical budgets with measured CPU rather than by nominal scaling.",
+    "empirical_credit": 0,
+    "equation": "regime(C)=init-only iff c0>=C; N(C)~floor((C-c0)/c_it); C_k=c0^q99+N_k*c_it^q99",
+    "historical_components": [],
+    "id": "N159-R10",
+    "implementation_status": "fixed-N panel implemented; CPU panel pending C07",
+    "lineage": [
+      "N158-R07",
+      "N158-R01"
+    ],
+    "mission_link": "Separates initialization-dominated queries from real multi-step planning prospectively, as Origin158 required.",
+    "name": "prospective regime-typed budget schedule",
+    "novelty_scope": "the cost model is R01; predicting the inherited 1,486/4,968 zero-iteration queries from init-versus-budget and designing budgets by it are new in the Quartz record",
+    "proof": "R10.md",
+    "stage": "R10",
+    "theory_status": "derived; retrospectively checked on 506 Origin158 cells (98.8%)",
+    "verification": "R10_CHECK.json"
   }
 }
