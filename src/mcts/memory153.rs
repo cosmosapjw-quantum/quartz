@@ -389,6 +389,7 @@ pub(crate) fn fast160() -> bool {
     *ON.get_or_init(|| {
         std::env::var("QUARTZ160_FAST").as_deref() == Ok("1")
             || std::env::var("QUARTZ160_V").as_deref() == Ok("1")
+            || memory154::v2_161()
     })
 }
 /// Origin160 switch `QUARTZ160_PRIOR_TEMPERATURE=tau`: the priors handed to the search

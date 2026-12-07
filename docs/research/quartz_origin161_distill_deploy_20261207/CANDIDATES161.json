@@ -31,6 +31,40 @@
     "theory_status": "specification",
     "verification": "C01_CHECK.json"
   },
+  "C02": {
+    "consumer": "C05 timing, C06 regime panel, C07 frontier, C08 deployment gate, C09 games",
+    "definition": "mcts_demo161 with QUARTZ161_DEADLINE=robust (short intervals only raise the cost estimate, guard sample of two simulations, wait capped at twice the previous interval), QUARTZ161_RESIDENT=1 (mallopt residency), QUARTZ161_V2=1 (package V + root minimum + robust + resident) and the QZ139MLP width family {2..128}; no switch reproduces Origin160.",
+    "empirical_credit": 0,
+    "equation": "wait_k <= 2 wait_{k-1}, wait_1 = 1; reads(fixed N) = ceil(log2 N) + 2",
+    "historical_components": [
+      "mcts_demo160",
+      "package V",
+      "root minimum",
+      "QZ139MLP"
+    ],
+    "id": "N161-C02",
+    "implementation_status": "release build 988608b7; 65/0 native tests; identity 1,472/1,472 on five arms; wide priors to 1.9e-7",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D1",
+      "novelty": "N1",
+      "rationale": "build, tests, identity and rollback pass; budget and timing are measured at C05/C06",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-C02"
+    ],
+    "mission_link": "Makes the R02/R03 controller and residency measurable at unchanged decisions.",
+    "name": "opt-in native robust deadline, allocator residency, V2 bundle and widths 64/128",
+    "novelty_scope": "implementation of R02/R03/R07",
+    "proof": "C02.md",
+    "reserves": [
+      "robust rule for fixed-N searches could skip clock reads entirely (7-9 reads now)"
+    ],
+    "stage": "C02",
+    "theory_status": "Lemmas R02.1-R02.2 encoded as native tests",
+    "verification": "C02_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",

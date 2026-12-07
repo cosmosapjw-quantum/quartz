@@ -16,7 +16,7 @@ use std::time::Instant;
 use std::{collections::HashMap, path::Path};
 const D: usize = 256;
 #[allow(dead_code)]
-pub(super) const WIDTHS159: [usize; 5] = [2, 4, 8, 16, 32];
+pub(super) const WIDTHS159: [usize; 7] = [2, 4, 8, 16, 32, 64, 128]; // Origin161: upward widths 64, 128 (R07)
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kernel159 {
@@ -89,6 +89,7 @@ fn features_table160() -> bool {
     *ON.get_or_init(|| {
         std::env::var("QUARTZ160_FEATURES").as_deref() == Ok("table")
             || std::env::var("QUARTZ160_V").as_deref() == Ok("1")
+            || crate::mcts::memory152::memory153::memory154::v2_161()
     })
 }
 #[derive(Default)]

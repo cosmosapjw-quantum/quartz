@@ -1,0 +1,105 @@
+{
+  "build": {
+    "changed_sources_sha256": "6f727cd7c9008f7346f2048a07fe371ae9db4553ad9fd7955e723b6fd3fad6e1",
+    "command": "cargo build --release --target-dir RUN/cargo_target161",
+    "exit": 0,
+    "head": "9a8b775b391f8004928a5f4c2c63101681e2ccdf",
+    "note": "build cost is engineering, typed separately from science compute",
+    "path": "/home/cosmosapjw/quantum/research/quartz_origin161_distill_deploy_run_20261207/native161/mcts_demo161",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "schema": "origin161_build/v1",
+    "sha256": "988608b7d9eb54e00151b76ea4692861fdcc42115865df060305c5ce3355eaec",
+    "wall_seconds": 343.5619432926178,
+    "working_tree_changes": " M src/main.rs; M src/mcts/hetero139_nn.rs; M src/mcts/memory152.rs; M src/mcts/memory153.rs; M src/mcts/memory154.rs; M src/mcts/memory155.rs;"
+  },
+  "checks": {
+    "build_recorded": true,
+    "identity_all_arms": true,
+    "native_tests_pass": true,
+    "new_controller_tests": true,
+    "resident_applied": true,
+    "robust_receipt": true,
+    "v2_receipt": true,
+    "wide_identity": true,
+    "wide_prior_matches_forward": true
+  },
+  "identity": {
+    "b161_V": {
+      "equal": 1472,
+      "queries": 1472
+    },
+    "b161_V2": {
+      "equal": 1472,
+      "queries": 1472
+    },
+    "b161_default": {
+      "equal": 1472,
+      "queries": 1472
+    },
+    "b161_resident": {
+      "equal": 1472,
+      "queries": 1472
+    },
+    "b161_robust": {
+      "equal": 1472,
+      "queries": 1472
+    },
+    "wide_b161_V2": {
+      "equal": 1472,
+      "queries": 1472
+    },
+    "wide_b161_resident": {
+      "equal": 1472,
+      "queries": 1472
+    },
+    "wide_b161_robust": {
+      "equal": 1472,
+      "queries": 1472
+    }
+  },
+  "pass": true,
+  "receipts": {
+    "b161_V": [
+      [
+        "deadline160_theta_half",
+        "null"
+      ]
+    ],
+    "b161_V2": [
+      [
+        "robust161_guard_cap_theta_half",
+        "{\"allocator_residency\": true, \"residency_applied\": true, \"robust_deadline\": true, \"v2_bundle\": true}"
+      ]
+    ],
+    "b161_default": [
+      [
+        null,
+        "null"
+      ]
+    ],
+    "b161_resident": [
+      [
+        "deadline160_theta_half",
+        "{\"allocator_residency\": true, \"residency_applied\": true, \"robust_deadline\": false, \"v2_bundle\": false}"
+      ]
+    ],
+    "b161_robust": [
+      [
+        "robust161_guard_cap_theta_half",
+        "{\"allocator_residency\": false, \"residency_applied\": null, \"robust_deadline\": true, \"v2_bundle\": false}"
+      ]
+    ]
+  },
+  "stage": "C02",
+  "tests": {
+    "failed": 0,
+    "new": [
+      "test mcts::memory152::memory153::memory154::tests154::memory161_model_family_accepts_upward_widths ... ok",
+      "test mcts::memory152::memory153::memory154::tests154::memory161_robust_cheap_first_simulation_does_not_set_qbar ... ok",
+      "test mcts::memory152::memory153::memory154::tests154::memory161_robust_constant_cost_stops_like_every_poll_with_logarithmic_reads ... ok",
+      "test mcts::memory152::memory153::memory154::tests154::memory161_robust_fixed_logical_stops_at_the_counter ... ok"
+    ],
+    "passed": 65
+  },
+  "wide_prior_max_abs": 1.9385133109839359e-07
+}

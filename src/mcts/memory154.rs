@@ -51,13 +51,52 @@ impl Request154 {
 pub(crate) fn deadline160() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("QUARTZ160_POLL").as_deref() == Ok("deadline")
-        || std::env::var("QUARTZ160_V").as_deref() == Ok("1"))
+        || std::env::var("QUARTZ160_V").as_deref() == Ok("1") || robust161())
 }
 /// Origin160 switch `QUARTZ160_ROOT_MINIMUM=1`: the CPU condition cannot stop a search
 /// before its first simulation; the first simulation is followed by a clock read.
 pub(crate) fn root_minimum160() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var("QUARTZ160_ROOT_MINIMUM").as_deref() == Ok("1"))
+    *ON.get_or_init(|| std::env::var("QUARTZ160_ROOT_MINIMUM").as_deref() == Ok("1") || v2_161())
+}
+/// Origin161 bundle switch `QUARTZ161_V2=1` (R08): package V, the root minimum, the robust
+/// deadline rule and allocator residency together. Every part keeps its own switch.
+pub(crate) fn v2_161() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ161_V2").as_deref() == Ok("1"))
+}
+/// Origin161 switch `QUARTZ161_DEADLINE=robust` (or `QUARTZ161_V2=1`), R02 rule. Within deadline
+/// polling: (a) an interval of fewer than S_MIN161 simulations may raise qbar but never replaces
+/// the entry prior; while qbar is still the prior, the next interval is lengthened to S_MIN161
+/// simulations when S_MIN161 times the last interval mean is at most theta times the remaining
+/// budget; (b) every wait is capped at RHO161 times the previous interval, starting from one
+/// simulation after the entry read. Counter conditions are still checked after every simulation,
+/// so fixed-N searches are unchanged; CPU-budgeted searches change only where the clock is read.
+pub(crate) fn robust161() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ161_DEADLINE").as_deref() == Ok("robust") || v2_161())
+}
+const S_MIN161: u64 = 2;
+const RHO161: u64 = 2;
+/// Origin161 switch `QUARTZ161_RESIDENT=1` (or `QUARTZ161_V2=1`), R03: glibc malloc keeps the
+/// per-query transposition-table arrays resident across queries (mmap threshold 32 MiB, trim
+/// threshold 1 GiB, top pad 64 MiB), the same setting as the GLIBC_TUNABLES residency profile.
+/// Allocation addresses change, decisions do not (identity panel, C02).
+pub(crate) fn resident161() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ161_RESIDENT").as_deref() == Ok("1") || v2_161())
+}
+pub(crate) static RESIDENCY161: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+/// Applied once at process start, before any search allocates; records whether glibc accepted
+/// all three parameters (mallopt returns 1 on success).
+pub(crate) fn apply_residency161() {
+    if !resident161() { return; }
+    let ok = unsafe {
+        libc::mallopt(libc::M_MMAP_THRESHOLD, 32 << 20) == 1
+            && libc::mallopt(libc::M_TRIM_THRESHOLD, 1 << 30) == 1
+            && libc::mallopt(libc::M_TOP_PAD, 64 << 20) == 1
+    };
+    let _ = RESIDENCY161.set(ok);
 }
 const THETA160: f64 = 0.5;
 #[derive(Clone, Debug, Default)]
@@ -68,15 +107,18 @@ struct Poll154 {
     // Origin160 deadline polling and root-minimum state
     clock_reads: u64, wait: u64, since: u64, qbar: u64, final_interval_iterations: u64,
     first_simulation_cpu: Option<u64>, observed: bool,
+    // Origin161 robust rule state: mean of the last interval and its length in simulations
+    last_mean: u64, prev_interval: u64,
 }
 struct Budget154 {
     start: u64, request: Request154, calls: Arc<AtomicU64>, poll: Mutex<Poll154>,
-    deadline: bool, root_minimum: bool,
+    deadline: bool, root_minimum: bool, robust: bool,
 }
 impl Budget154 {
     fn new(start: u64, request: Request154, calls: Arc<AtomicU64>) -> Self {
+        let deadline = deadline160();
         Self { start, request, calls, poll: Mutex::new(Poll154::default()),
-            deadline: deadline160(), root_minimum: root_minimum160() }
+            deadline, root_minimum: root_minimum160(), robust: robust161() }
     }
     /// Deadline-scheduled poll: exact counters every simulation, clock reads on schedule.
     fn poll_deadline(&self, visits: u32, clock: impl FnOnce() -> u64) -> bool {
@@ -100,15 +142,23 @@ impl Budget154 {
             p.final_interval_iterations = p.since;
             if p.since > 0 {
                 // The entry CPU schedules only the first interval; afterwards qbar is the
-                // largest observed mean simulation cost (R03).
+                // largest observed mean simulation cost (R03). Origin161 robust rule: an interval
+                // shorter than S_MIN161 only raises qbar and never replaces the entry prior.
                 let mean = (interval / p.since).max(1);
-                p.qbar = if p.observed { p.qbar.max(mean) } else { mean };
-                p.observed = true;
+                if self.robust && p.since < S_MIN161 {
+                    p.qbar = p.qbar.max(mean);
+                } else {
+                    p.qbar = if p.observed { p.qbar.max(mean) } else { mean };
+                    p.observed = true;
+                }
+                p.last_mean = mean;
             }
             if p.first_simulation_cpu.is_none() && p.since == 1 && visits == 1 { p.first_simulation_cpu = Some(interval); }
+            p.prev_interval = p.since;
         } else {
             p.initial_cpu = Some(elapsed);
             p.qbar = elapsed.max(1);
+            p.prev_interval = 0;
         }
         p.previous_cpu = Some(now);
         p.since = 0;
@@ -117,7 +167,19 @@ impl Budget154 {
         if cpu_stop || counter_stop { p.stop_cpu = Some(now); return true; }
         let remaining = self.request.cpu_budget_ns.saturating_sub(elapsed) as f64;
         let m = (THETA160 * remaining / p.qbar.max(1) as f64).floor();
-        p.wait = if self.root_minimum && visits == 0 { 1 } else if m.is_finite() && m >= 1.0 { m.min(u32::MAX as f64) as u64 } else { 1 };
+        let mut wait = if self.root_minimum && visits == 0 { 1 } else if m.is_finite() && m >= 1.0 { m.min(u32::MAX as f64) as u64 } else { 1 };
+        if self.robust {
+            if p.prev_interval == 0 {
+                wait = 1; // the first interval after the entry read holds one simulation
+            } else {
+                // guard sample: replace the entry prior by an interval of S_MIN161 simulations
+                if !p.observed && wait < S_MIN161 && (S_MIN161 * p.last_mean) as f64 <= THETA160 * remaining {
+                    wait = S_MIN161;
+                }
+                wait = wait.min(RHO161 * p.prev_interval); // geometric cap
+            }
+        }
+        p.wait = wait;
         false
     }
     fn poll_at(&self, visits: u32, now: u64) -> bool {
@@ -155,7 +217,8 @@ impl Budget154 {
         let stop = p.stop_cpu.expect("missing stopping poll154");
         let mut value = self.receipt154(&p, stop, tail_end, retirement, tree_drop);
         if self.deadline || self.root_minimum {
-            value["cpu_poll_mode"] = json!(if self.deadline { "deadline160_theta_half" } else { "every_simulation154" });
+            value["cpu_poll_mode"] = json!(if self.robust { "robust161_guard_cap_theta_half" }
+                else if self.deadline { "deadline160_theta_half" } else { "every_simulation154" });
             value["quantum_semantics"] = json!(if self.deadline { "cpu_between_consecutive_clock_reads160" } else { "cpu_of_one_simulation154" });
             value["cpu_clock_reads"] = json!(p.clock_reads);
             value["final_interval_iterations"] = json!(p.final_interval_iterations);
@@ -295,6 +358,52 @@ mod tests154 {
             let q=b.receipt(1100,0,0);assert_eq!(q["first_simulation_cpu_ns"],100);
             assert_eq!(q["cpu_exhausted_before_simulation"],false);assert_eq!(q["root_minimum_contract"],true);
             assert_eq!(q["budget_overshoot_ns"],600);
+        }
+    }
+    fn robust_budget(start:u64,r:Request154,calls:Arc<AtomicU64>,root_minimum:bool)->Budget154{
+        let mut b=deadline_budget(start,r,calls,root_minimum);b.robust=true;b
+    }
+    #[test]
+    fn memory161_robust_constant_cost_stops_like_every_poll_with_logarithmic_reads(){
+        // entry 1000, constant simulation cost 100, budget 6000: per-simulation polling stops at 50
+        let calls=Arc::new(AtomicU64::new(1));let mut r=req(false,8192);r.cpu_budget_ns=6000;
+        let b=robust_budget(0,r,calls,false);let mut reads=0u64;let mut t=1000u64;let mut v=0u32;
+        let mut stopped=b.poll_deadline(0,||{reads+=1;t});
+        while !stopped{v+=1;t+=100;stopped=b.poll_deadline(v,||{reads+=1;t});}
+        assert_eq!(v,50);assert_eq!(b.reason(),"cpu_budget_exhausted");
+        let q=b.receipt(t,0,0);assert_eq!(q["cpu_threshold_overrun_ns"],0);
+        assert_eq!(q["cpu_poll_mode"],"robust161_guard_cap_theta_half");
+        assert!(reads<=16,"reads {reads}");
+    }
+    #[test]
+    fn memory161_robust_cheap_first_simulation_does_not_set_qbar(){
+        // entry 1000, first simulation 2, then 100 each, budget 6000, root minimum on:
+        // the Origin160 rule schedules 1,249 simulations from the cheap one; the robust rule does not
+        for robust in [false,true]{
+            let calls=Arc::new(AtomicU64::new(1));let mut r=req(false,8192);r.cpu_budget_ns=6000;
+            let mut b=deadline_budget(0,r,calls,true);b.robust=robust;
+            let mut t=1000u64;let mut v=0u32;let mut stopped=b.poll_deadline(0,||t);
+            while !stopped{v+=1;t+=if v==1{2}else{100};stopped=b.poll_deadline(v,||t);}
+            let over=t-6000;
+            if robust{assert!(over<=200,"robust overshoot {over}");}else{assert!(over>=10_000,"deadline160 overshoot {over}");}
+        }
+    }
+    #[test]
+    fn memory161_robust_fixed_logical_stops_at_the_counter(){
+        let calls=Arc::new(AtomicU64::new(1));let b=robust_budget(0,req(false,64),calls,false);
+        let mut reads=0u64;let mut t=1000u64;
+        assert!(!b.poll_deadline(0,||{reads+=1;t}));
+        for v in 1..64{t+=100;assert!(!b.poll_deadline(v,||{reads+=1;t}));}
+        t+=100;assert!(b.poll_deadline(64,||{reads+=1;t}));
+        assert_eq!(b.reason(),"logical_safety_cap");assert!(reads<=9,"reads {reads}");
+    }
+    #[test]
+    fn memory161_model_family_accepts_upward_widths(){
+        for (h,ok) in [(64usize,true),(128,true),(48,false)]{
+            let a=9usize;let params=256*h+h+a*h+a+h+1;
+            let mut b=b"QZ139MLP".to_vec();b.extend(256u32.to_le_bytes());b.extend((h as u32).to_le_bytes());
+            b.extend((a as u32).to_le_bytes());b.extend(std::iter::repeat(0u8).take(4*params));
+            assert_eq!(crate::mcts::memory152::memory153::memory155::validate_model155(&b,a).is_ok(),ok,"width {h}");
         }
     }
     #[test]
@@ -534,7 +643,7 @@ pub(crate) fn search154<G: GameState>(
         "native_lifecycle_wall_ns": started.elapsed().as_nanos() as u64,
     });
     let features160 = std::env::var("QUARTZ160_FEATURES").as_deref() == Ok("table")
-        || std::env::var("QUARTZ160_V").as_deref() == Ok("1");
+        || std::env::var("QUARTZ160_V").as_deref() == Ok("1") || v2_161();
     if fast160() || crate::mcts::memory152::hash160() || features160 || prior_temperature160().is_some()
         || deadline160() || root_minimum160() {
         mem["origin160"] = json!({
@@ -544,6 +653,10 @@ pub(crate) fn search154<G: GameState>(
             "features": if features160 { "table160_scratch" } else { "inherited" },
             "prior_temperature": prior_temperature160(),
             "deadline_poll": deadline160(), "root_minimum": root_minimum160()});
+    }
+    if robust161() || v2_161() || resident161() {
+        mem["origin161"] = json!({"robust_deadline": robust161(), "v2_bundle": v2_161(),
+            "allocator_residency": resident161(), "residency_applied": RESIDENCY161.get().copied()});
     }
     // Release locks, observer/evaluator and scratch memory before sampling the
     // declared post-stop tail. The returned payload's serialization is outer work.

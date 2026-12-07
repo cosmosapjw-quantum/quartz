@@ -98,9 +98,8 @@ def sparse_rows(npz, lo=0, hi=None, labelled=True):
     sl = slice(lo, hi)
     legal = a["legal"][sl].astype(np.int64)
     ok = legal >= 0
-    for row, flags in zip(legal, ok):
-        if len(set(row[flags].tolist())) != int(flags.sum()):
-            raise ValueError("duplicate legal index in " + str(npz))
+    # Two legal moves may share one action index (chess960: a king move and a castling move). The native network
+    # gives both the same logit and both enter its normaliser, so every probability below is over move slots.
     out = dict(x=a["x"][sl].astype(np.float32), legal=legal)
     if labelled:
         p = np.where(ok, a["policy"][sl], 0).astype(np.float64)
@@ -118,6 +117,26 @@ def sparse_rows(npz, lo=0, hi=None, labelled=True):
         out.update(P=p.astype(np.float32), V=value.astype(np.float32),
                    K=(k / k.sum(1, keepdims=True)).astype(np.float32), KV=a["raw_value"][sl].astype(np.float32),
                    Q=np.where(ok, q, 0).astype(np.float32), stake=np.maximum(stake, 0).astype(np.float32))
+    return out
+
+
+def shared_action_rows(legal):
+    """Rows whose legal move list holds two moves with the same action index."""
+    return int(sum(len(set(r[r >= 0].tolist())) != int((r >= 0).sum()) for r in legal))
+
+
+def slot_log_multiplicity(legal):
+    """ln of the number of legal moves that share each slot's action index (0 on unshared and padding slots).
+
+    The native prior is a softmax over distinct actions whose mass is split evenly between the moves that share
+    an action (verified on the stored chess960 priors), i.e. a softmax over move slots of l[a(m)] - ln n[a(m)]."""
+    out = np.zeros(legal.shape, np.float32)
+    distinct = np.where(legal >= 0, legal, -1 - np.arange(legal.shape[1])[None, :])
+    s = np.sort(distinct, 1)
+    for i in np.where((s[:, 1:] == s[:, :-1]).any(1))[0]:
+        ok = legal[i] >= 0
+        _, inverse, count = np.unique(legal[i][ok], return_inverse=True, return_counts=True)
+        out[i, np.where(ok)[0]] = np.log(count[inverse])
     return out
 
 
@@ -149,7 +168,8 @@ def unlabelled_path(lane):
 
 
 class Split:
-    """Device tensors of a split; legal_s pads with 0 (for gather), legal_d pads with A (for scatter)."""
+    """Device tensors of a split; legal_s pads with 0 (for gather), ok marks the legal move slots, logn is the
+    log multiplicity of each slot's action among the legal moves."""
 
     def __init__(self, rows, actions, device):
         legal = torch.tensor(rows["legal"], device=device)
@@ -158,18 +178,12 @@ class Split:
         self.actions = actions
         self.x = torch.tensor(rows["x"], device=device)
         self.legal_s = torch.where(self.ok, legal, torch.zeros_like(legal))
-        self.legal_d = torch.where(self.ok, legal, torch.full_like(legal, actions))
+        self.logn = torch.tensor(slot_log_multiplicity(rows["legal"]), device=device)
         for key in ("P", "V", "K", "KV", "labelled", "Q", "stake", "W"):
             if key in rows:
                 setattr(self, key, torch.tensor(rows[key], device=device))
         if "P" in rows:
             self.best = self.legal_s.gather(1, self.P.argmax(1, keepdim=True)).squeeze(1)
-
-    def dense_mask(self, index):
-        legal = self.legal_d[index]
-        mask = torch.zeros(legal.shape[:-1] + (self.actions + 1,), dtype=torch.bool, device=legal.device)
-        mask.scatter_(-1, legal, True)
-        return mask[..., :self.actions]
 
 
 def forward(params, hmask, x):
@@ -177,6 +191,13 @@ def forward(params, hmask, x):
     logits = torch.einsum("mbh,mah->mba", z, params["wp"]) + params["bp"][:, None, :]
     value = torch.tanh(torch.einsum("mbh,mh->mb", z, params["wv"]) + params["bv"][:, None])
     return logits, value
+
+
+def slot_logits(logits, legal, ok, logn):
+    """Logits of the legal move slots, l[a(m)] - ln n[a(m)], padding slots at NEG; their softmax is the native
+    prior over moves (equal to the distinct-action softmax wherever no two moves share an action)."""
+    g = logits.gather(-1, legal.expand(logits.shape[:-1] + legal.shape[-1:])) - logn
+    return g.masked_fill(~ok, NEG)
 
 
 def pad_hidden(key, value, h, H):
@@ -228,8 +249,8 @@ def outputs(params, hmask, split, chunk=1024):
     for s in range(0, split.n, chunk):
         idx = torch.arange(s, min(split.n, s + chunk), device=split.x.device)
         logits, value = forward(params, hmask, split.x[idx].expand(m, -1, -1))
-        masked = logits.masked_fill(~split.dense_mask(idx).expand(m, -1, -1), NEG)
-        p = torch.softmax(masked, -1).gather(2, split.legal_s[idx].expand(m, -1, -1)) * split.ok[idx].float()
+        ok = split.ok[idx]
+        p = torch.softmax(slot_logits(logits, split.legal_s[idx], ok, split.logn[idx]), -1) * ok.float()
         probs.append(p)
         values.append(value)
     return torch.cat(probs, 1), torch.cat(values, 1)
@@ -244,15 +265,14 @@ def temper(p, ok, T):
 
 def batch_loss(params, hmask, pool, idx, teacher, lam, invT, T2, tid, wflag):
     logits, value = forward(params, hmask, pool.x[idx])
-    masked = logits.masked_fill(~pool.dense_mask(idx), NEG)
-    lg = pool.legal_s[idx]
-    lp = torch.log_softmax(masked, -1).gather(2, lg)
+    s = slot_logits(logits, pool.legal_s[idx], pool.ok[idx], pool.logn[idx])
+    lp = torch.log_softmax(s, -1)
     weight = 1 + wflag[:, None] * (pool.W[idx] - 1)            # stake weight on the policy term (LW arm)
     search = -weight * (pool.P[idx] * lp).sum(-1) + (value - pool.V[idx]) ** 2
     if teacher is None:
         return search.mean(1)
     lab = pool.labelled[idx]
-    lpT = torch.log_softmax(masked * invT[:, None, None], -1).gather(2, lg)
+    lpT = torch.log_softmax(s * invT[:, None, None], -1)
     sel = tid[:, None].expand_as(idx)
     kd = T2[:, None] * -(teacher["P"][sel, idx] * lpT).sum(-1) + (value - teacher["V"][sel, idx]) ** 2
     row = lab * ((1 - lam[:, None]) * search + lam[:, None] * kd) + (1 - lab) * kd
@@ -271,18 +291,17 @@ def measure(params, hmask, split, chunk=512):
     for s in range(0, split.n, chunk):
         idx = torch.arange(s, min(split.n, s + chunk), device=split.x.device)
         logits, value = forward(params, hmask, split.x[idx].expand(m, -1, -1))
-        masked = logits.masked_fill(~split.dense_mask(idx).expand(m, -1, -1), NEG)
         legal = split.legal_s[idx].expand(m, -1, -1)
-        lp = torch.log_softmax(masked, -1).gather(2, legal)
+        g = slot_logits(logits, legal, split.ok[idx], split.logn[idx])
+        lp = torch.log_softmax(g, -1)
         ce = -(split.P[idx] * lp).sum(-1)
         mse = (value - split.V[idx]) ** 2
-        choice = masked.argmax(-1)
-        top = (choice == split.best[idx]).double()
+        slot = g.argmax(-1, keepdim=True)                 # first slot of the largest prior
+        top = (legal.gather(-1, slot).squeeze(-1) == split.best[idx]).double()
         K = split.K[idx]
         kl = (K * (torch.log(K.clamp_min(1e-30)) - lp)).sum(-1)
-        Q = split.Q[idx]
-        at = (legal == choice[..., None]) & split.ok[idx]
-        q_choice = (Q * at).sum(-1)
+        Q = split.Q[idx].expand(m, -1, -1)
+        q_choice = Q.gather(-1, slot).squeeze(-1)
         q_star = Q.masked_fill(~split.ok[idx], -1e9).max(-1).values
         regret = q_star - q_choice
         acc += torch.stack([(ce + mse).sum(1), ce.sum(1), mse.sum(1), top.sum(1), kl.sum(1), regret.sum(1)]).double()
@@ -376,9 +395,13 @@ def run_lane(lane, tag, configs, label_widths, kd_widths, use_u, device):
     pool_l = Split({k: v[:ROWS] for k, v in pool_rows.items()}, actions, device)
     pool_k = Split(pool_rows, actions, device)
     cal = OUT159 / "data" / lane / "calibration.npz"
-    es = Split(sparse_rows(cal, *ES_ROWS), actions, device)
-    splits = dict(train=pool_l, es=es, sel=Split(sparse_rows(cal, *SEL_ROWS), actions, device),
-                  test=Split(sparse_rows(OUT159 / "data" / lane / "test.npz"), actions, device))
+    held = dict(es=sparse_rows(cal, *ES_ROWS), sel=sparse_rows(cal, *SEL_ROWS),
+                test=sparse_rows(OUT159 / "data" / lane / "test.npz"))
+    shared = dict(labelled=shared_action_rows(pool_rows["legal"][:ROWS]),
+                  unlabelled=shared_action_rows(pool_rows["legal"][ROWS:]),
+                  **{k: shared_action_rows(v["legal"]) for k, v in held.items()})
+    es = Split(held["es"], actions, device)
+    splits = dict(train=pool_l, es=es, sel=Split(held["sel"], actions, device), test=Split(held["test"], actions, device))
     fparams, fmask = stack_files([FROZEN / f"{lane}.bin"], device)
     fp, fv = outputs(fparams, fmask, pool_k)
     identity = dict(max_abs_policy=float((fp[0, :ROWS] - pool_l.K).abs().max()),
@@ -444,6 +467,8 @@ def run_lane(lane, tag, configs, label_widths, kd_widths, use_u, device):
                    unlabelled_rows=u_rows, configs={c: CONFIGS[c] for c in configs}, label_widths=list(label_widths),
                    kd_widths=list(kd_widths), seeds=list(SEEDS), train=TRAIN, early_stop=EARLY_STOP,
                    frozen_identity=identity, teachers=teacher_info, stake=stake_info, models=records, groups=groups,
+                   prior="softmax over legal move slots (native semantics; moves sharing an action share its logit)",
+                   shared_action_rows=shared,
                    optimizer_updates=updates,
                    inputs=dict(train159=sha(OUT159 / "data" / lane / "train.npz"),
                                train2=sha(OUT160 / "data" / lane / "train2.npz"),

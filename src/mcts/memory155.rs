@@ -75,7 +75,7 @@ pub(crate) fn validate_model155(bytes: &[u8], actions: usize) -> Result<(), Stri
     let number = |i| u32::from_le_bytes(bytes[i..i + 4].try_into().unwrap()) as usize;
     // Origin159: the hidden width is declared by the header; 32 remains the inherited value.
     let hidden = number(12);
-    if number(8) != 256 || ![2usize, 4, 8, 16, 32].contains(&hidden) || number(16) != actions || actions == 0 {
+    if number(8) != 256 || ![2usize, 4, 8, 16, 32, 64, 128].contains(&hidden) || number(16) != actions || actions == 0 {
         return Err("model architecture/action dimension mismatch155".into());
     }
     // 256*h + h (hidden) + actions*h + actions (policy) + h + 1 (value); 8257 + 33*actions at h=32.

@@ -59,7 +59,7 @@ impl Limits{
 pub(crate) fn hash160()->bool{
     static ON:std::sync::OnceLock<bool>=std::sync::OnceLock::new();
     *ON.get_or_init(||matches!(std::env::var("QUARTZ160_HASH").as_deref(),Ok("fx"))
-        ||std::env::var("QUARTZ160_V").as_deref()==Ok("1"))
+        ||std::env::var("QUARTZ160_V").as_deref()==Ok("1")||memory153::memory154::v2_161())
 }
 /// Same size as `RandomState`, so `size_of::<HistoryRegistry>()` and the charged bytes do not change.
 #[derive(Clone,Default)]
