@@ -1,0 +1,153 @@
+{
+  "checks": {
+    "cap_is_needed": true,
+    "guard_limits_read_tail": true,
+    "independent_origin160_rule_overshoots": true,
+    "independent_robust_adds_no_1_5_overshoot_with_16_simulations_room": true,
+    "lemma_r02_1_holds": true,
+    "lemma_r02_2_holds": true,
+    "replay_reproduces_c08_defect": true,
+    "replay_robust_zero": true,
+    "robust_matches_every_poll_max": true,
+    "simulator_producer_recorded": true,
+    "synthetic_robust_zero": true
+  },
+  "independent": {
+    "excess_over_every_poll_q50_q99_max": [
+      0.0,
+      1.7213542559381797e-15,
+      1.4235081254681001
+    ],
+    "lemma_queries": 4966,
+    "over_1_5_every_poll": 45,
+    "over_1_5_origin160": 1718,
+    "over_1_5_robust": 58,
+    "over_1_5_robust_not_every": 13,
+    "queries": 5000,
+    "queries_with_16_simulations_room": 3800,
+    "rule_only_room_simulations": [
+      0.81732837721163,
+      0.8474325369460829,
+      0.8809334060628597,
+      0.941460896585506,
+      1.0880578434172457,
+      1.3629105544355151,
+      1.3733861312267523,
+      1.404597104032061,
+      1.5405101629104898,
+      1.5853249575130786,
+      1.7992561018835809,
+      2.61842745231006,
+      5.0637018115386345
+    ],
+    "seed": 161002,
+    "worst_overshoot_to_bound": 1.0000000002913925
+  },
+  "observed_c08_share": 0.004189311594202899,
+  "pass": true,
+  "replay": {
+    "cap": {
+      "overshoot_max": 1.1655328341497786,
+      "overshoot_p99": 1.0671325470761246,
+      "queries": 8832,
+      "reads_median": 19.0,
+      "reads_p99": 452.0,
+      "share_over_1_5": 0.0,
+      "share_over_3": 0.0,
+      "simulations_median": 158.0
+    },
+    "deadline": {
+      "overshoot_max": 15.688237818122156,
+      "overshoot_p99": 1.078439952966853,
+      "queries": 8832,
+      "reads_median": 13.0,
+      "reads_p99": 447.6900000000005,
+      "share_over_1_5": 0.004189311594202899,
+      "share_over_3": 0.002717391304347826,
+      "simulations_median": 160.0
+    },
+    "every": {
+      "overshoot_max": 1.1655328341497786,
+      "overshoot_p99": 1.0671325470761246,
+      "queries": 8832,
+      "reads_median": 159.0,
+      "reads_p99": 14336.330000000029,
+      "share_over_1_5": 0.0,
+      "share_over_3": 0.0,
+      "simulations_median": 158.0
+    },
+    "guard": {
+      "overshoot_max": 1.6574859807041964,
+      "overshoot_p99": 1.0943006373078223,
+      "queries": 8832,
+      "reads_median": 13.0,
+      "reads_p99": 25.0,
+      "share_over_1_5": 0.00022644927536231884,
+      "share_over_3": 0.0,
+      "simulations_median": 158.0
+    },
+    "robust": {
+      "overshoot_max": 1.1655328341497786,
+      "overshoot_p99": 1.0673336154700788,
+      "queries": 8832,
+      "reads_median": 18.0,
+      "reads_p99": 36.0,
+      "share_over_1_5": 0.0,
+      "share_over_3": 0.0,
+      "simulations_median": 158.0
+    }
+  },
+  "stage": "R02",
+  "synthetic": {
+    "cap": {
+      "overshoot_max": 1.2327927999802184,
+      "overshoot_p99": 1.0498375259273807,
+      "queries": 20000,
+      "reads_median": 17.0,
+      "reads_p99": 24.0,
+      "share_over_1_5": 0.0,
+      "share_over_3": 0.0,
+      "simulations_median": 153.0
+    },
+    "deadline": {
+      "overshoot_max": 171.71849435750636,
+      "overshoot_p99": 61.60868313435624,
+      "queries": 20000,
+      "reads_median": 8.0,
+      "reads_p99": 18.0,
+      "share_over_1_5": 0.2319,
+      "share_over_3": 0.13355,
+      "simulations_median": 232.0
+    },
+    "every": {
+      "overshoot_max": 1.2327927999802184,
+      "overshoot_p99": 1.0498375259273807,
+      "queries": 20000,
+      "reads_median": 154.0,
+      "reads_p99": 918.0099999999984,
+      "share_over_1_5": 0.0,
+      "share_over_3": 0.0,
+      "simulations_median": 153.0
+    },
+    "guard": {
+      "overshoot_max": 4.596526239726289,
+      "overshoot_p99": 1.6161924680351896,
+      "queries": 20000,
+      "reads_median": 11.0,
+      "reads_p99": 17.0,
+      "share_over_1_5": 0.016,
+      "share_over_3": 0.0005,
+      "simulations_median": 158.0
+    },
+    "robust": {
+      "overshoot_max": 1.2327927999802184,
+      "overshoot_p99": 1.0498375259273807,
+      "queries": 20000,
+      "reads_median": 17.0,
+      "reads_p99": 23.0,
+      "share_over_1_5": 0.0,
+      "share_over_3": 0.0,
+      "simulations_median": 153.0
+    }
+  }
+}

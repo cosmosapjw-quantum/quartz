@@ -29,13 +29,50 @@
       "name": "residual cost map of the package-V program and the per-stage judgment rubric",
       "novelty_scope": "repeat of N160-R01 on the V-on program; rubric new to Quartz",
       "proof": "R01.md",
-      "proposal_weight": 1.0,
+      "proposal_weight": 0.5000032188438159,
       "reserves": [
         "hardware-counter (cache-miss) decomposition of the TT share"
       ],
       "stage": "R01",
       "theory_status": "numerically checked decomposition; entry model is a proposition checked in R03",
       "verification": "R01_CHECK.json"
+    },
+    "N161-R02": {
+      "consumer": "C02 native switch QUARTZ161_DEADLINE=robust, C06 regime panel, C08 deploy gate, C09 equal-CPU games",
+      "definition": "Deadline polling in which an interval of fewer than s_min = 2 simulations can only raise the per-simulation estimate q-bar, a guard sample of s_min simulations replaces the entry prior, and every wait is capped at rho = 2 times the previous wait starting from one simulation.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "m_J = min{rho m_{J-1}, max(1, s_J)}; e_J - B <= min{rho (cbar_J/cbar_{J-1}) Delta_{J-1}, max[cbar_J, theta R cbar_J / q_J]} - R",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin160 deadline polling theta = 1/2",
+        "Origin160 root minimum"
+      ],
+      "id": "N161-R02",
+      "implementation_status": "simulated only (sim_deadline161.py, check_R161.r02); native implementation at C02",
+      "initial_log_priority": 6.938994930419777e-05,
+      "judgment": {
+        "convergence": "converging",
+        "deploy": "D1",
+        "novelty": "N2",
+        "rationale": "bounded rule with proof and a replay that matches the observed 0.42% defect; deployable only after the native switch passes identity and the regime panel; guarantee requires room for 16 simulations after entry",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N160-R02"
+      ],
+      "log_priority": 6.938994930419777e-05,
+      "mission_link": "Keeps CPU-budgeted searches at their budget without per-simulation clock reads, so equal-CPU comparisons and deployment budgets hold.",
+      "name": "guarded and geometrically capped clock-read schedule for CPU-budgeted search",
+      "novelty_scope": "intra-search clock-read scheduling with an overshoot bound; move-level MCTS time management is prior art",
+      "proof": "R02.md",
+      "proposal_weight": 0.4999967811561842,
+      "reserves": [
+        "adaptive rho from the observed spread of interval means"
+      ],
+      "stage": "R02",
+      "theory_status": "derived (Lemmas R02.1, R02.2); numerically checked on a C08 replay, a synthetic workload and an independent second implementation",
+      "verification": "R02_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited160 empirical evidence enters named compatible priors, not new credit",
