@@ -295,6 +295,40 @@
     "theory_status": "P8 held; zero-simulation answer = prior argmin in 727/736 positions; ties resolved to the lowest prior in 468/469 tied decisions",
     "verification": "C09_CHECK.json"
   },
+  "C10": {
+    "consumer": "Origin162 R01 scheduling, NEXT162 contract",
+    "definition": "Materialization of the Origin161 events (budget tail, bundle CPU, student arms, upward widths, certification counts, GPU cost, gate level, equal-CPU games, the C09 tie-rule diagnosis) over 20 Origin161 candidates and 1,171 retained historical contexts, with every stage judgment validated and carried as metadata that never enters a score; the R10 prediction audit and the R09 convergence rule re-applied per research line.",
+    "empirical_credit": 0,
+    "equation": "q = 0.2/N + 0.8 softmax(prior + clip(mean score per (candidate, namespace, unit, contract), +-0.25)); tail bound g q/(1-q) against theta_S per line",
+    "historical_components": [
+      "harness160 accounting rules",
+      "MUTATIONS160 contexts",
+      "R09 stopping rule"
+    ],
+    "id": "N161-C10",
+    "implementation_status": "harness161.py derived from harness160.py plus hand-registered Origin161 units; 14 unit tests; dry and real summaries equal",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "accounting extension; the R09 rule retires the search-cost line (tail bound 2.1% < 5%) and the budget line, keeps students narrowing and opens the decision-rule line; judgments carried without score effect",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N160-C10"
+    ],
+    "mission_link": "Turns the round's measured evidence into scheduling weights and a per-line stop/continue verdict without double-counting judgments.",
+    "name": "MathHarness161 with the deploy namespace, the decision-rule diagnostic and per-stage judgments as metadata",
+    "novelty_scope": "harness extension: deploy namespace, decision-rule diagnostic unit and judgment metadata",
+    "proof": "C10.md",
+    "reserves": [
+      "superiority units for upward widths once a protocol is frozen",
+      "a scored unit for the tie-rule fix once its gate cycle runs"
+    ],
+    "stage": "C10",
+    "theory_status": "R09 accounting rules applied; KL bound by construction; predictions audited by the R10 rules as written",
+    "verification": "C10_CHECK.json"
+  },
   "R01": {
     "consumer": "R03 entry-segment analysis, C05 timing panel, C08 deploy gate, every stage admission (judgment rubric)",
     "definition": "Sampled self-time decomposition of V-on searches (23 lanes, 64 calibration roots, 512 iterations, Origin160 grouping rule) and an entry-segment cost model for the fresh transposition table; a frozen rubric for novelty, significance, production readiness and convergence judgments.",

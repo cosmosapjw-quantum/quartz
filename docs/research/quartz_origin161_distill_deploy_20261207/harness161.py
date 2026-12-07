@@ -56,6 +56,7 @@ UNITS = {
     ("selection", "certified_lanes_below_32"),                  # new161: R04 Holm step-down (C07), diagnostic
     ("cost", "gpu_seconds_per_student"),                        # new161: R06 padded GPU training (C04), diagnostic
     ("deploy", "gate_level"),                                   # new161: R08 gate (C08), diagnostic metadata
+    ("decision", "tied_decision_lowest_prior_share"),           # new161: C09 diagnosis of the temperature-0 tie rule, diagnostic
 }
 DIRECT_CONSUMERS = {
     "deadline:robust_budget_tail": "N161-R02",
@@ -69,6 +70,7 @@ DIRECT_CONSUMERS = {
     "gate:deploy_level": "N161-R08",
     "games:V2_vs_V_frozen32": "N161-R08",
     "games:best_certified_student_vs_L_w32": "N161-R04",
+    "decision:temperature0_tie_rule": "N161-C09",
 }
 NON_EMPIRICAL = {"derived", "numerically_checked", "implementation_verified", "exact_property", "diagnostic", "blocked"}
 DERIVED_FIELDS = {"namespace_priorities", "empirical_events"}

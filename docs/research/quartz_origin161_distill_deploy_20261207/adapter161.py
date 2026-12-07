@@ -10,7 +10,7 @@ Attribution (a scheduling convention, stated once): LW -> N161-R05 (stake weight
 (distillation on the held-out-disjoint set U with the ensemble teacher); widths 64/128 -> N161-R07; the budget
 tail and clock reads -> N161-R02; bundle CPU -> N161-R03 (residency is the only part of V2 that changes fixed-N
 CPU beyond V); V2-vs-V games and the gate level -> N161-R08 (the gate's subject); certification counts and the
-student games -> N161-R04.
+student games -> N161-R04; the C09 diagnosis of the temperature-0 tie rule -> N161-C09 (diagnostic only).
 """
 import glob
 import gzip
@@ -132,6 +132,13 @@ def build_events():
                          "equal_search_cpu_games", "lanes x 16 openings x 2 colours x 3 seeds",
                          dict(gain=g["score"] - 0.5, lower=g["ci95"][0] - 0.5, upper=g["ci95"][1] - 0.5), gcomp, False,
                          "finite_empirical_panel", "games"))
+    # C09 diagnosis: the temperature-0 tie rule (exact counts on fixed positions; diagnostic, no credit)
+    events.append(ev("decision", "tied_decision_lowest_prior_share", "decision:temperature0_tie_rule", "N161-C09",
+                     "V2 engine at fixed N, frozen L-w32 networks",
+                     "share of positions with a tied top visit count, and of those decided to the lowest-prior edge",
+                     "fixed_logical_diagnostic", "23 lanes x 32 opening positions, N = 32 and 128", None,
+                     comp([RUN / "games161" / "DIAG161_C09.json", RUN / "games161" / "diag_ties.json"],
+                          "decision-rule diagnosis"), True, "diagnostic", "decision_rule"))
     return events
 
 

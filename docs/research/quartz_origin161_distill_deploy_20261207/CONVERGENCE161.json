@@ -1,0 +1,204 @@
+{
+  "lines": {
+    "P2": {
+      "status": "unresolved; not promoted; outside the rule (separate gate)",
+      "verdict": "outside"
+    },
+    "budget": {
+      "acceptance": {
+        "init_only": true,
+        "over_1_5": true,
+        "over_3": true,
+        "reach": true
+      },
+      "defects": {
+        "origin159_init_only": 79,
+        "origin160_over_1_5": 37,
+        "origin161_over_1_5": 1,
+        "origin161_over_3": 0
+      },
+      "prediction": "P2",
+      "prediction_held": true,
+      "verdict": "converged"
+    },
+    "cost": {
+      "gains": {
+        "origin159": 0.21999999999999997,
+        "origin160": 0.31034482758620685,
+        "origin161": 0.07034936326978469
+      },
+      "prediction": "P3",
+      "prediction_held": true,
+      "q": 0.22668128164708404,
+      "tail_bound": 0.020621360185120317,
+      "theta": 0.05,
+      "verdict": "converged"
+    },
+    "decision_rule": {
+      "effect_on_strength": "not measured",
+      "fix": "prior-ordered tie rule and prior-argmax answer without simulations; own gate cycle (Origin162)",
+      "go5_cn_v2_score_by_simultaneous_copies": {
+        "1": 0.41935483870967744,
+        "16": 0.095703125,
+        "8": 0.15625
+      },
+      "lowest_prior_chosen_in_tie": {
+        "N128": [
+          171,
+          171
+        ],
+        "N32": [
+          297,
+          298
+        ]
+      },
+      "opened_by": "C09 diagnostics (DIAG161_C09.json)",
+      "tied_share": {
+        "N128": 0.23233695652173914,
+        "N32": 0.4048913043478261
+      },
+      "verdict": "exploring",
+      "zero_simulation_answer_prior_argmin": [
+        727,
+        736
+      ]
+    },
+    "deployment": {
+      "criteria": {
+        "budget": true,
+        "build": true,
+        "games": true,
+        "identity": true,
+        "rollback": true,
+        "timing": true
+      },
+      "origin160": "D1 (budget criterion failed)",
+      "origin161": "D3",
+      "refuted_predictions": [],
+      "surprise": "C09 diagnostics: a tie rule and a zero-simulation answer shared with the release lie outside the gate's criteria; their fix changes fixed-N decisions, breaks identity with package V and re-opens the gate for the next bundle",
+      "verdict": "converged"
+    },
+    "selection": {
+      "lanes_below_32": {
+        "KS": 16,
+        "KSW": 14,
+        "L": 16,
+        "LW": 14
+      },
+      "method": "Holm step-down, calibration roots disjoint from the stopping rows, test validation",
+      "verdict": "converging"
+    },
+    "students": {
+      "arms_with_resolved_gain": [],
+      "best_narrow_gap_vs_L32": {
+        "cell": "LW_w4_N32",
+        "ci95": [
+          -0.0004130372807779336,
+          0.007757125046695636
+        ],
+        "families": {
+          "chess": 0.0016707906538760014,
+          "connect4": -0.00023801775258315284,
+          "go": -0.0008723683376907334,
+          "gomoku": 0.0010836037003338788,
+          "hex": -0.002542240970038706,
+          "tictactoe": 0.021569551325166646
+        },
+        "lanes_used": 23,
+        "lower95_one_sided": 7.501273658758486e-05,
+        "upper95_one_sided": 0.007069206404844741,
+        "value": 0.0034452197698439887
+      },
+      "contrasts_2_8_N32": {
+        "KS": {
+          "ci95": [
+            -0.0018564544874311373,
+            0.0017732332110683108
+          ],
+          "families": {
+            "chess": 0.0001714408808315022,
+            "connect4": -0.0003537135362725447,
+            "go": -0.00013354485833827058,
+            "gomoku": 1.9451465917653173e-05,
+            "hex": -0.00013527084736429727,
+            "tictactoe": 0.00026280976416006587
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.001556166842542043,
+          "upper95_one_sided": 0.0015091255769004886,
+          "value": -2.813785517764855e-05
+        },
+        "KSW": {
+          "ci95": [
+            -0.0021725958465009833,
+            0.0015132259366184776
+          ],
+          "families": {
+            "chess": 0.000426077433274564,
+            "connect4": -0.0006193969860562743,
+            "go": -0.00034629407941783616,
+            "gomoku": -0.00011859100330426336,
+            "hex": -0.0031355490316419283,
+            "tictactoe": 0.0022008269085007316
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.0018827484178238947,
+          "upper95_one_sided": 0.0012338100103915291,
+          "value": -0.00026548779310750113
+        },
+        "LW": {
+          "ci95": [
+            -0.0028548380750193186,
+            0.0008005174845667407
+          ],
+          "families": {
+            "chess": 0.0009683937482244714,
+            "connect4": 0.0012501077667808338,
+            "go": -0.00021229628273275277,
+            "gomoku": -0.0015520984412603894,
+            "hex": -0.004900803574740157,
+            "tictactoe": -0.0011491499105406753
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.002540578023333839,
+          "upper95_one_sided": 0.0005573135658220845,
+          "value": -0.0009326411157114449
+        }
+      },
+      "deploy_counts": {
+        "KSW_w2": 9,
+        "KSW_w4": 1,
+        "KSW_w8": 1,
+        "KS_w16": 2,
+        "KS_w4": 1,
+        "LW_w2": 2,
+        "L_w16": 1,
+        "L_w2": 1,
+        "L_w32": 3,
+        "L_w4": 1,
+        "L_w8": 1
+      },
+      "lanes_below_32": {
+        "KS": 16,
+        "KSW": 14,
+        "L": 16,
+        "LW": 14
+      },
+      "note": "native decisions measured under the C09 tie rule; re-measure after the fix",
+      "origin160_gap_range": [
+        0.003,
+        0.008
+      ],
+      "refuted_predictions": [
+        "P6",
+        "P7"
+      ],
+      "verdict": "narrowing"
+    }
+  },
+  "producer_sha256": "c0aef7ab347038b76be1844ebf391898dfabf2649959aa64a0cbc6b96b984300",
+  "rule": "R09 Proposition R09.1 with sign-flip and surprise conditions",
+  "schema": "origin161_convergence/v1",
+  "surprise_rate_origin160": 0.35714285714285715,
+  "surprise_rate_origin161": 0.2222222222222222
+}

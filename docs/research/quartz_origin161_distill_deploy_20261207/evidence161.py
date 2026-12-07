@@ -44,6 +44,14 @@ def main():
                                      host_process_cpu_s=sum(g["process_cpu_s"] for g in gpu),
                                      c04_attempt1_superseded_gpu_s=c04.get("gpu_attempt1_superseded_s"),
                                      unit="GPU wall seconds on one RTX 3070; host CPU recorded separately"))
+    diag = read(RUN / "games161/DIAG161_C09.json") or {}
+    science["c09_diagnostics_cpu_s"] = diag.get("science_cpu_seconds", 0.0)
+    science["native_cpu_with_diagnostics_s"] = science["native_cpu_total_s"] + science["c09_diagnostics_cpu_s"]
+    science["gpu_wall_including_superseded_s"] = (science["gpu_training"]["gpu_wall_s"]
+                                                  + (science["gpu_training"]["c04_attempt1_superseded_gpu_s"] or 0.0))
+    science["note"] = ("native_cpu_total_s counts every science command receipt (the unlabelled extraction included; "
+                       "unlabelled_extraction_cpu_s repeats its in-process part); the C09 diagnostics are added from "
+                       "DIAG161_C09.json; gpu_wall_s excludes the superseded first C04 attempt, listed beside it")
     engineering = dict(builds=[read(RUN / "native161/BUILD161.json"), read(RUN / "native161/BUILD161_C08.json")],
                        note="release builds and native test runs; not science compute")
     publication = C.rows(C.BACKUP / "PUBLICATION161.jsonl")
@@ -68,7 +76,10 @@ def main():
                          gate="Gomoku7 >= 30% full-NN evaluation reduction plus the original preregistered noninferiority"))
     C.write(D / "EVIDENCE161.json", value)
     print("EVIDENCE161", json.dumps(dict(stages=list(checks), native_cpu_s=science["native_cpu_total_s"],
-                                         gpu_s=science["gpu_training"]["gpu_wall_s"], backup_cpu_s=backup["backup_cpu_s"])),
+                                         native_cpu_with_diagnostics_s=science["native_cpu_with_diagnostics_s"],
+                                         gpu_s=science["gpu_training"]["gpu_wall_s"],
+                                         gpu_including_superseded_s=science["gpu_wall_including_superseded_s"],
+                                         backup_cpu_s=backup["backup_cpu_s"])),
           flush=True)
 
 

@@ -11,6 +11,8 @@ fig161_1_budget_tail.png   queries whose CPU exceeds x times the budget, V2 vs t
 fig161_2_students.png      (a) typed regret of LW, KS, KSW minus L at the same width, N = 32 and 128;
                            (b) every arm and width minus L-w32, including L at widths 64 and 128 (C07)
 fig161_3_deploy.png        (a) query CPU V / V2 by family at N = 32 and 128 (C05); (b) per-stage judgments
+fig161_4_decision_rule.png (a) go5_cn V2-vs-V score with 1, 8, 16 simultaneous copies; (b) per-lane visit ties at
+                           N = 32 and 128 (C09 diagnosis)
 """
 import json
 import sys
@@ -136,8 +138,50 @@ def figure_deploy(d, helpers=None):
     return fig
 
 
+def figure_diagnosis(d, helpers=None):
+    f = d["figure4"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), gridspec_kw=dict(width_ratios=[1, 2.7], wspace=0.28))
+    ax = axes[0]
+    copies = sorted(f["concurrency"], key=int)
+    rng = np.random.default_rng(161)
+    for i, k in enumerate(copies):
+        c = f["concurrency"][k]
+        s = np.array(c["v2_scores"], dtype=float)
+        ax.plot(i + rng.uniform(-0.13, 0.13, len(s)), s, "o", color="#2b6cb0", ms=3, alpha=0.7, mew=0)
+        ax.plot([i - 0.24, i + 0.24], [c["v2_score_mean"]] * 2, color="0.15", lw=1.4)
+    ax.axhline(0.5, color="0.3", lw=0.6, ls=":")
+    ax.text(len(copies) - 0.45, 0.515, "parity", ha="right", va="bottom", fontsize=7, color="0.3")
+    ax.set_xticks(range(len(copies)),
+                  [f"{k}\n{f['concurrency'][k]['entry_over_budget_median']['V2']:.1f}×" for k in copies])
+    ax.set_xlim(-0.6, len(copies) - 0.4)
+    ax.set_ylim(0, 0.62)
+    ax.set_xlabel("copies at once (32 games each);\nmedian entry CPU / budget")
+    ax.set_ylabel("V2 score against package V (go5_cn)")
+    ax.set_title("Losses grow with contention")
+    ax = axes[1]
+    t = f["ties"]
+    lanes = t["lanes"]
+    x = np.arange(len(lanes))
+    for n, dx, colour in (("32", -0.2, "#c05621"), ("128", 0.2, "#2b6cb0")):
+        ax.bar(x + dx, t["tied"][n], width=0.38, color=colour, alpha=0.4, label=f"N = {n}, tied")
+        ax.bar(x + dx, t["one_visit_full"][n], width=0.38, color=colour, label=f"N = {n}, one visit each")
+    tot = t["totals"]
+    ax.text(0.99, 0.97, "lowest-prior edge chosen:\n"
+            f"{tot['32']['chosen_lowest_prior_in_tie']} of {tot['32']['tied']} ties at N = 32\n"
+            f"{tot['128']['chosen_lowest_prior_in_tie']} of {tot['128']['tied']} at N = 128",
+            transform=ax.transAxes, ha="right", va="top", fontsize=7, color="0.2")
+    ax.set_xticks(x, lanes, rotation=60, ha="right")
+    ax.set_xlim(-0.7, len(lanes) - 0.3)
+    ax.set_ylim(0, 48)
+    ax.set_ylabel(f"positions (of {t['positions_per_lane']} per lane)")
+    ax.set_title("Top visit counts often tie at N = 32 and 128")
+    ax.legend(loc="upper left", ncol=1)
+    letters(axes, helpers)
+    return fig
+
+
 FIGURES = (("fig161_1_budget_tail.png", figure_budget_tail), ("fig161_2_students.png", figure_students),
-           ("fig161_3_deploy.png", figure_deploy))
+           ("fig161_3_deploy.png", figure_deploy), ("fig161_4_decision_rule.png", figure_diagnosis))
 
 
 def main(path, outdir, helpers=None):

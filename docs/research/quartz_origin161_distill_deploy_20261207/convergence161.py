@@ -12,6 +12,8 @@ same class of changes is at most g_r q / (1 - q). Thresholds theta_S: 5% complet
 Historical inputs are the R09_CHECK values (Origin159: kernel 0.780; Origin160: package V 1.450 at N = 128;
 79 initialization-only queries; 37/8,832 queries above 1.5x; width 32 better than narrow students at N = 32 by
 0.003-0.008).
+The decision_rule line is opened by the C09 diagnostics (DIAG161_C09.json); a mechanism found in the last round is
+'exploring' by the rule above. The deployment line keeps its mechanical verdict and records the surprise.
 """
 import json
 
@@ -68,7 +70,23 @@ def main():
     refuted = [p for p in ("P8", "P9") if not pred[p]["held"]]
     verdict = "converged" if level == "D3" and not refuted else "converging" if level in ("D2", "D3") else "narrowing"
     lines["deployment"] = dict(origin160="D1 (budget criterion failed)", origin161=level, criteria=deploy["bundle"]["criteria"],
-                               refuted_predictions=refuted, verdict=verdict)
+                               refuted_predictions=refuted, verdict=verdict,
+                               surprise="C09 diagnostics: a tie rule and a zero-simulation answer shared with the release lie "
+                                        "outside the gate's criteria; their fix changes fixed-N decisions, breaks identity with "
+                                        "package V and re-opens the gate for the next bundle")
+    # decision rule: a line opened by the C09 diagnostics (mechanism found in the last round -> exploring by the rule)
+    diag = C.read(C.RUN / "games161" / "DIAG161_C09.json")
+    ties = diag["ties"]
+    lines["decision_rule"] = dict(
+        opened_by="C09 diagnostics (DIAG161_C09.json)",
+        tied_share={f"N{n}": ties[str(n)]["tied"] / ties[str(n)]["positions"] for n in (32, 128)},
+        lowest_prior_chosen_in_tie={f"N{n}": [ties[str(n)]["chosen_lowest_prior_in_tie"], ties[str(n)]["tied"]] for n in (32, 128)},
+        zero_simulation_answer_prior_argmin=[ties["zero"]["prior_argmin"], ties["zero"]["positions"]],
+        go5_cn_v2_score_by_simultaneous_copies={k: v["v2_score_mean"] for k, v in diag["concurrency"].items()},
+        effect_on_strength="not measured",
+        fix="prior-ordered tie rule and prior-argmax answer without simulations; own gate cycle (Origin162)",
+        verdict="exploring")
+    lines["students"]["note"] = "native decisions measured under the C09 tie rule; re-measure after the fix"
     lines["P2"] = dict(status="unresolved; not promoted; outside the rule (separate gate)", verdict="outside")
     held = sum(v["held"] for v in pred.values())
     value = dict(schema="origin161_convergence/v1", rule="R09 Proposition R09.1 with sign-flip and surprise conditions",
