@@ -52,5 +52,32 @@
     "stage": "R02",
     "theory_status": "derived (Lemma R02.1); source audit machine-checked",
     "verification": "R02_CHECK.json"
+  },
+  "R03": {
+    "consumer": "C02 Budget160 controller; C05 paired timing; C08 regime panel",
+    "definition": "Check logical and physical stopping conditions after every simulation; read the process CPU clock only after m_j = max(1, floor(theta (B - e_j)/qbar_j)) simulations, with qbar the largest mean interval cost seen; report interval fields instead of per-iteration quanta.",
+    "empirical_credit": 0,
+    "equation": "m_j = max(1, floor(theta (B - e_j) / qbar_j)), theta = 1/2; polls <= ln((B-e0) theta/qbar)/(-ln(1-theta)) + 1/theta + 1",
+    "historical_components": [
+      "Budget154 controller",
+      "Origin159 regime budgets"
+    ],
+    "id": "N160-R03",
+    "implementation_status": "simulation implemented (check_R160.py R03); controller built in C02",
+    "lineage": [
+      "N159-R10",
+      "N159-C08"
+    ],
+    "mission_link": "Removes paid clock reads that cannot change a fixed-budget decision and keeps the CPU-budget overshoot bound of per-iteration polling.",
+    "name": "geometric deadline polling of the process CPU clock",
+    "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
+    "proof": "R03.md",
+    "reserves": [
+      "cycle-counter interpolation between clock reads",
+      "per-lane theta from the measured interval dispersion"
+    ],
+    "stage": "R03",
+    "theory_status": "derived (R03.1-R03.3); simulated",
+    "verification": "R03_CHECK.json"
   }
 }

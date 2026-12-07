@@ -23,7 +23,7 @@
       "name": "sampled cost-share ceiling with a regret-transfer prediction",
       "novelty_scope": "new in the Quartz record: whole-iteration sampled decomposition with a regret-transfer prediction; Amdahl ceilings themselves are standard",
       "proof": "R01.md",
-      "proposal_weight": 0.5000128753752594,
+      "proposal_weight": 0.3333390556609399,
       "reserves": [
         "per-phase instrumentation counters in the engine",
         "hardware cache-miss counters per term",
@@ -55,7 +55,7 @@
       "name": "decision-flow audit for value identity",
       "novelty_scope": "new in the Quartz record: identity proven by a reader audit of altered values instead of by output comparison alone",
       "proof": "R02.md",
-      "proposal_weight": 0.4999871246247406,
+      "proposal_weight": 0.3333218886781202,
       "reserves": [
         "a static taint check over receipt fields in CI",
         "identity tests over randomized protocol sequences"
@@ -63,6 +63,38 @@
       "stage": "R02",
       "theory_status": "derived (Lemma R02.1); source audit machine-checked",
       "verification": "R02_CHECK.json"
+    },
+    "N160-R03": {
+      "consumer": "C02 Budget160 controller; C05 paired timing; C08 regime panel",
+      "definition": "Check logical and physical stopping conditions after every simulation; read the process CPU clock only after m_j = max(1, floor(theta (B - e_j)/qbar_j)) simulations, with qbar the largest mean interval cost seen; report interval fields instead of per-iteration quanta.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "m_j = max(1, floor(theta (B - e_j) / qbar_j)), theta = 1/2; polls <= ln((B-e0) theta/qbar)/(-ln(1-theta)) + 1/theta + 1",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Budget154 controller",
+        "Origin159 regime budgets"
+      ],
+      "id": "N160-R03",
+      "implementation_status": "simulation implemented (check_R160.py R03); controller built in C02",
+      "initial_log_priority": 0.0003419366735359931,
+      "lineage": [
+        "N159-R10",
+        "N159-C08"
+      ],
+      "log_priority": 0.0003419366735359931,
+      "mission_link": "Removes paid clock reads that cannot change a fixed-budget decision and keeps the CPU-budget overshoot bound of per-iteration polling.",
+      "name": "geometric deadline polling of the process CPU clock",
+      "novelty_scope": "new in the Quartz record: logarithmic deadline polling with an overshoot bound; deadline scheduling itself is standard",
+      "proof": "R03.md",
+      "proposal_weight": 0.3333390556609399,
+      "reserves": [
+        "cycle-counter interpolation between clock reads",
+        "per-lane theta from the measured interval dispersion"
+      ],
+      "stage": "R03",
+      "theory_status": "derived (R03.1-R03.3); simulated",
+      "verification": "R03_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited159 empirical evidence enters named compatible priors, not new credit",
