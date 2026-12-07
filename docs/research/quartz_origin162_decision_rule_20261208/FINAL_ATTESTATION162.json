@@ -1,0 +1,276 @@
+{
+  "backup_cost": {
+    "close_and_support_commits": "commit and push only (seconds); covered by the FINAL_ATTESTATION bundle",
+    "dedup_C10": {
+      "deleted_objects": 0,
+      "objects_present": 996,
+      "objects_referenced_by_manifests": 996,
+      "removed_stage_bundles": 19,
+      "retained_bundles": [
+        "C10-a85536a1ccb8.bundle"
+      ]
+    },
+    "final_attestation_and_final_restore": "recorded in ATTESTATION162.jsonl and RESTORE162_FINAL_ATTESTATION.json on the backup drive",
+    "restore_check_C10": {
+      "cpu_seconds": 0.608,
+      "scope": "backup verification only; not scientific computation",
+      "wall_seconds": 1.505
+    },
+    "stage_checkpoints_R01_C10_cpu_s": 7.69,
+    "stage_checkpoints_R01_C10_wall_s": 69.82
+  },
+  "c10": {
+    "backup_cpu_seconds": 0.735156606,
+    "backup_wall_seconds": 3.824962877006328,
+    "bundle": "C10-a85536a1ccb8.bundle",
+    "bundle_sha256": "4f9c7891766529d59ec5bf46b33a0c93edb6b9d35c9e1f3184f1fb00c5074b01",
+    "cost_scope": "publication and backup only; not scientific computation",
+    "head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+    "manifest": "MANIFEST-C10.json",
+    "manifest_sha256": "63cbc07de33ee05c6a6b01ff79699e357d72547568416b073768c0b4221514d5",
+    "raw_bytes": 353499802,
+    "raw_files": 1601,
+    "readback": {
+      "all_new_objects_post_sync_readback": true,
+      "deferred_active_files": [],
+      "excluded_top_level": [
+        "cargo_target",
+        "cargo_target_head",
+        "cargo_target162",
+        "cargo_target162_c08",
+        "src162_c08"
+      ],
+      "new_bytes": 1358,
+      "new_objects": 2,
+      "parent_store_reuse": "identical SHA-addressed parent objects; dependent on retained verified161 store"
+    },
+    "remote_verified": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+    "removed_duplicate_cumulative_bundles": [
+      "C09-04afb955aa07.bundle"
+    ],
+    "stage": "C10",
+    "tree": "633c250bfd4732bd64326afb4260cf6547f48368"
+  },
+  "close_commit": {
+    "content": "report, evidence with restore and dedup records, harness materialization, figure data; pushed and remote-verified after C10",
+    "head": "a5dfcffcfe72a2dab61aff8a76bd4c916f38380f",
+    "tree": "7227191de8867d20f54e2445e509923d59c68e88"
+  },
+  "date_kst": "2026-12-08",
+  "decision": {
+    "P2": "unresolved; not promoted",
+    "bundle_V3": "D3 under the frozen R08 gate (G1-G7): clean rebuild bit-identical after the test-only line fix df1e0aec (856/0/89 ignored), identity 1,472/1,472 per switch, budget 0 of 8,832 queries above 1.5x (V2: 11), games 0.582 [0.554, 0.611] under the load protocol; the low-load composite is 0.507 [0.479, 0.535], so default-on is not recommended",
+    "convergence": "more focused work needed: cost and budget converged, students converging, entry, deployment, decision rule, selection and flat-prior exploring; predictions 9 held, 5 refuted, 2 untested",
+    "corrections": "Origin161 'model read' was the per-search transposition-table fill (R01); C06 V2 baseline corrected to the engine move (hybrid 0.0196 to 0.0162, verdicts unchanged; C07); C08 clean build bit-identical after the test-only line fix df1e0aec",
+    "decision_rule": "hybrid rule minus engine move typed regret -0.0162 [-0.0197, -0.0128] at N = 32 and -0.0089 [-0.0097, -0.0082] at N = 128, no family above +0.0002; alone in games 0.494 [0.465, 0.521] under load (D1) and 0.525 [0.499, 0.551] in the low-load composite; go13_cn and go13_kr collapse through the disfavoured side's fixed pass preference; prior rule D1 (G3)",
+    "lazy_buckets": "D3: value-identical; V2/lazy complete query CPU 1.448 [1.411, 1.487] at N = 32 and 1.156 [1.113, 1.200] at N = 128, but 16 of 23 lanes slower at N = 128; entry about 4x shorter and flat under concurrent processes (go5_cn, 16 processes: 2.57 to 0.05 move budgets)",
+    "students": "the hybrid rule changes the narrow-student gap by -0.0005 [-0.0010, -0.0001] (P7 refuted); certified students vs L-w32 0.473 [0.449, 0.498] (margin missed by 0.001); 21 lanes D1, 2 lanes D0"
+  },
+  "engineering_cost": {
+    "c02_release_build_wall_s": 374,
+    "c08_build_attempt1_bit_identical": false,
+    "c08_build_attempt1_wall_s": 332.7,
+    "c08_build_attempt2_bit_identical": true,
+    "c08_build_attempt2_wall_s": 493.1,
+    "c08_test_suite_wall_s": [
+      132.2,
+      142.9
+    ],
+    "c08_tests": "856 passed, 0 failed, 89 ignored in both attempts",
+    "note": "release builds and native test runs; not science compute"
+  },
+  "execution_environment": "Workstation cosmosapjw (AMD Ryzen 9 5900X, 12 cores / 24 threads; NVIDIA GeForce RTX 3070 8 GB) through the Desktop Commander shell, beside other users' jobs that were left running; figures and the portable package were made in the cloud container from the published branch (figures in a recorded claude-science compute cell).",
+  "figure_commit": {
+    "content": "figures162.py as it drew the published PNGs (layout fixes made in the cloud figure cell), verify_offline162.py, test_harness162.py (19 tests), README_PACKAGE162_KO.md; added after the C10 close for the package; unit tests run on the workstation before the commit; pushed and remote-verified",
+    "head": "aba0cc667fd9ffa0200a99c3556a746a1dddc632",
+    "tree": "da398a07c313855a31a23ccce7ee58ac90e26c7b"
+  },
+  "figure_sources": {
+    "FIGDATA162.json": "2991e6bf75b08c692ece94bc1ef9b980980f4fbd4a0f795a061f888d12146ad4",
+    "drawn_in": "recorded claude-science compute cell run_j7kbpee3wpck5g7t0wsyh6cs13 (figure-style helpers loaded; matplotlib 3.11.2; render check: no overlap, cut, small text or legend on data in any of the five figures)",
+    "figures162.py": "3922bc492dee323785b9cab284605f10f1a5c26d5e24b11f55bb2c0c41bbddd6",
+    "note": "FIGDATA162.json read from the published close commit; figures162.py committed as drawn (figure_commit)"
+  },
+  "figures": {
+    "fig162_1_rules.png": "4f2d72f5903b6b5344a48a4a3281e38f43417fef7a69cf42bafe3e8065479c9b",
+    "fig162_2_value_side.png": "aa955080749a9e45aaca21d1a2b83431537c7387e1bae5acc28741a04a51b63e",
+    "fig162_3_entry.png": "4818c95cdc698bc8448b3dca8d9a7851950fda8c3b0deab75e856c55cdc58c1d",
+    "fig162_4_games.png": "0bfe365588a3d5311fea1a26d3bd1dddf1b71ff69d4174400ac4bde8b081da6c",
+    "fig162_5_judgments.png": "ddd683cd144f03dcfd9bbb2644eb359877dcc30589a976fddc9132e90ebcf94e"
+  },
+  "final_package": "Assembled by the same assembler from the commit that adds this file, so it contains this file and its ZIP SHA-256 cannot be recorded here; it is recorded on the backup drive (PACKAGE162.json) and reported with the delivery.",
+  "original_P2_promoted": false,
+  "pre_attestation_package": {
+    "assembler_sha256": "075e6fbbb942f9fdbb02d6882b20ec7924eda35e484553611837c55c17a70b88",
+    "base_package_zip_sha256": "a61d27330794b6f088994852f0b7472771d6507bd0468f4a6e3e5290492a83ae",
+    "files": 666,
+    "harness_unit_tests": 19,
+    "independent_unzip_verification": "pass (fresh directory, same four PASS lines, 19 tests OK, no bytecode written)",
+    "inherited_entries_changed": [
+      "PACKAGE_VERIFICATION.json",
+      "QUARTZ_OVERLAY.md",
+      "README_KO.md",
+      "SHA256SUMS",
+      "verify_offline.py"
+    ],
+    "source_head": "aba0cc667fd9ffa0200a99c3556a746a1dddc632",
+    "verify_offline_exit_code": 0,
+    "verify_offline_pass_lines": 4,
+    "zip_bytes": 14853085,
+    "zip_sha256": "45661f5bb918a691cc98fb28de0e14d302caedce003e7497cf29a929be2d4ce4"
+  },
+  "restore": {
+    "all_prior_heads_covered": true,
+    "bundle": "C10-a85536a1ccb8.bundle",
+    "bundle_sha256": "4f9c7891766529d59ec5bf46b33a0c93edb6b9d35c9e1f3184f1fb00c5074b01",
+    "cost": {
+      "cpu_seconds": 0.607784827,
+      "scope": "backup verification only; not scientific computation",
+      "wall_seconds": 1.5049291130053462
+    },
+    "deferred_in_manifest": [],
+    "head_matches": true,
+    "manifest_head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+    "manifest_tree": "633c250bfd4732bd64326afb4260cf6547f48368",
+    "prior_stage_heads_covered": [
+      {
+        "ancestor_of_restored": true,
+        "head": "c820442d3ffe095dc331da9edd80c121a8f957ca",
+        "stage": "R01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "934111dd670139777aff663ba018c64adc5d790c",
+        "stage": "R02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "b2e079be97bc23e4cf2acf18c17e40d7c8c1f0bc",
+        "stage": "R03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "539e9313e6134c5c9f841f12bee3c7163186482f",
+        "stage": "R04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "9634afe73b2620776bd28143aab3d52f71982cd0",
+        "stage": "R05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "2c457738eae1e1fecf977953dbaba290f89185b7",
+        "stage": "R06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "c7cd0d78245bb16472c0281c99f30565f6d6cf5d",
+        "stage": "R07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "64d6e210575049685c665d2543a1fd3ce0c91d4c",
+        "stage": "R08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "909b26a49bfa220ed3ea0207cf92fc38b265847e",
+        "stage": "R09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "e00e972a854f35528f379ea0ffd7ada7867cd58c",
+        "stage": "R10"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "6ec93685088795530c4e925581d5c387b4416c94",
+        "stage": "C01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "c1fef581710612472e520a583a3c48fa76924a68",
+        "stage": "C02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "e5d9759e02050fdc627860e1e082b9d4d0180476",
+        "stage": "C03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "a49de41f70453270493dd17c394a6dcd217bd185",
+        "stage": "C04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "c6b7cee4f80e48adebc5b50781a03fb4033aa4b8",
+        "stage": "C05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "14e6435d1c461766017c766f5db261e5e47811d7",
+        "stage": "C06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "99393838600c4efd535f308131833aba3baf013b",
+        "stage": "C07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "92bd4f5e4488205afd1082432871b441712ce3e9",
+        "stage": "C08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "04afb955aa07e1fa6e557acbeff4f9654cd0a869",
+        "stage": "C09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+        "stage": "C10"
+      }
+    ],
+    "raw_bytes": 353499802,
+    "raw_failures": [],
+    "raw_files": 1601,
+    "remaining_bundles": [
+      "C10-a85536a1ccb8.bundle"
+    ],
+    "remote_head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+    "restored_head": "a85536a1ccb8c49e33512b324ee2e3798ed214b7",
+    "restored_tree": "633c250bfd4732bd64326afb4260cf6547f48368",
+    "schema": "origin162_restore_check/v1",
+    "stage": "C10"
+  },
+  "schema": "origin162_final_attestation/v1",
+  "science_cost": {
+    "gpu_diagnosis_c03": {
+      "gpu_wall_s": 60.2,
+      "host_process_cpu_s": 3981.2,
+      "wall_s": 258.1
+    },
+    "gpu_training": "none: the frozen C04 rule did not trigger retraining (P9 refuted); NEXT163 puts the GPU repair first",
+    "native_commands_cpu_s": {
+      "frontier": 9368.2,
+      "games": 4490.2,
+      "games_lowload": 279.8,
+      "identity": 135.6,
+      "regime": 277.5,
+      "timing": 426.2
+    },
+    "native_commands_total_cpu_s": 14977.5,
+    "native_total_cpu_s": 15325.0,
+    "not_metered": "analysis, independent recomputation and figure cells (seconds to minutes each)",
+    "origin161_reference": {
+      "backup_cpu_s": 23.4,
+      "gpu_training_wall_s": 3868.6,
+      "native_cpu_s": 14371.0
+    },
+    "probes_cpu_s": 347.5,
+    "superseded_r02_pilot_cpu_s": 38.3
+  }
+}
