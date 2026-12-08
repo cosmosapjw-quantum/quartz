@@ -245,5 +245,41 @@
     "stage": "R07",
     "theory_status": "protocol frozen before any C-stage game runs",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "C08 gate163.py pre-game verdict, C09 gate163.py game update (lower only), C10 EVIDENCE163.json",
+    "definition": "Revised seven-criterion deployment gate (G1-G7) adding per-lane timing non-regression, 13-19-line N=128 non-regression, low-load baseline entry validity, and Wilson-safeguarded per-lane game-loss bounds before any new default is promoted.",
+    "empirical_credit": 0,
+    "equation": "G5: macro lb >= 1.00 AND min_lane >= 0.95 (N=32,128) AND LARGE12_N128 >= 1.00; G6: low-load entry < 0.50, macro >= 0.50 (lb >= 0.45), no lane < 0.40 with max(boot,wilson)_u95 < 0.50",
+    "historical_components": [
+      "Origin162 R08 gate G1-G7",
+      "Origin162 C08 large-board regression finding",
+      "Origin162 C09 go13 collapse and go19 censoring"
+    ],
+    "id": "N163-R08",
+    "implementation_status": "design; gate163.py executed at C08 and C09",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "locks in per-lane timing, large-board N=128, low-load entry and censored-safe per-lane game bounds before any C-stage data is collected",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-R08",
+      "N162-C08",
+      "N162-C09"
+    ],
+    "mission_link": "Prevents a new default from passing on single-lane-family macro averages while slowing large boards or collapsing individual lanes.",
+    "name": "revised Origin163 production gate G1-G7 with per-lane timing and game-loss bounds",
+    "novelty_scope": "production-gate specification closing macro-averaging and censoring loopholes",
+    "proof": "R08.md",
+    "reserves": [
+      "Wilson safeguard prevents 1-game ply-censored go19 lanes from falsely failing G6(b) while remaining sensitive to genuine collapses",
+      "C09 games can only lower a C08 level, never raise it"
+    ],
+    "stage": "R08",
+    "theory_status": "criteria frozen before any C-stage data",
+    "verification": "R08_CHECK.json"
   }
 }

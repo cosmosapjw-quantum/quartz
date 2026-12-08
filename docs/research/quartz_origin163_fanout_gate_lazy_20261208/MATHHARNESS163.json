@@ -31,7 +31,7 @@
       "name": "prior position-dependence and encoder-vs-training diagnosis",
       "novelty_scope": "Quartz-internal attribution separating encoder validity from shared-init under-training and static colour-plane mass",
       "proof": "R01.md",
-      "proposal_weight": 0.14285704612353717,
+      "proposal_weight": 0.12499990235851091,
       "reserves": [
         "go9_jp is diagnosed here (two-sided positive KV = +0.19/+0.21) but stays outside REPAIR8 per NEXT163 section 2 item 1",
         "probe_prior163 uses train and cal0_127 rows only; test roots untouched"
@@ -72,7 +72,7 @@
       "name": "side-balanced GPU network repair with exact colour-flip algebra and target regeneration",
       "novelty_scope": "exact algebraic feature involution on signed-hash Go/Gomoku15 encodings coupled with teacher target regeneration",
       "proof": "R02.md",
-      "proposal_weight": 0.1428570234352166,
+      "proposal_weight": 0.12499988250623303,
       "reserves": [
         "REPAIR8 carries only 0.00910 total remaining V3h N=32 regret in the 6-family macro under Origin159 frozen references; P1b >= 0.005 is kept frozen without adjustment",
         "Origin159 test references were generated with the biased frozen networks; head-to-head equal-CPU games in C09 provide the evaluator-neutral check"
@@ -112,7 +112,7 @@
       "name": "DWARF perf attribution of lazy buckets and prefetch-kept bucket-reuse design",
       "novelty_scope": "cycle-level attribution of the Origin162 large-board lazy regression and value-identical O(occupied) bucket reuse preserving arena-drop ownership",
       "proof": "R03.md",
-      "proposal_weight": 0.14285731057268375,
+      "proposal_weight": 0.1250001337514841,
       "reserves": [
         "perf run occurred under co-tenant workstation load (loadavg 9.8-12.3); paired timing at C05 provides formal bootstrap ratios",
         "if QUARTZ163_TT_REUSE fails V2/candidate >= 1.00 on LARGE12 at N=128 in C05, a per-lane size rule must be evaluated before C08"
@@ -152,7 +152,7 @@
       "name": "per-switch identity criteria I1-I7 for lazy prefetch, bucket reuse and V4",
       "novelty_scope": "verification contract for bucket-reusing transposition tables",
       "proof": "R04.md",
-      "proposal_weight": 0.14285719561386515,
+      "proposal_weight": 0.12500003316253092,
       "reserves": [
         "thread-local pool recycling is tested across sequential queries on the same process and concurrent threads in Rust unit tests; cross-thread drop returns buckets to the dropping thread's pool capped at 256",
         "full cargo test suite runs at C08 from a clean git-archive export"
@@ -193,7 +193,7 @@
       "name": "post-repair evaluation and family-level final-move rule protocol",
       "novelty_scope": "measurement design for post-repair rule attribution",
       "proof": "R05.md",
-      "proposal_weight": 0.1428570667809215,
+      "proposal_weight": 0.12499992043371985,
       "reserves": [
         "Origin159 test references were generated with frozen biased networks; own-evaluator diagnostics are kept strictly separate from P1b",
         "no new student arms are trained or evaluated per NEXT163 section 2 item 6"
@@ -233,7 +233,7 @@
       "name": "20,000-replicate Holm step-down and 32-seed selection stability protocol",
       "novelty_scope": "Monte Carlo replicate-stability verification of Holm step-down selection",
       "proof": "R06.md",
-      "proposal_weight": 0.14285712019421096,
+      "proposal_weight": 0.12499996717034206,
       "reserves": [
         "61 of 736 calibration cells still sit within 3*SE(B=20,000) of a Holm step-down threshold, so residual flips on tight boundary lanes remain possible",
         "student training is stopped per NEXT163 section 2 item 6; C07 reads frozen Origin162 frontier arrays only"
@@ -273,7 +273,7 @@
       "name": "low-load equal-CPU game protocol and five-panel C09 design",
       "novelty_scope": "contention-controlled equal-CPU game protocol with explicit entry-ratio validity check",
       "proof": "R07.md",
-      "proposal_weight": 0.14285723727956484,
+      "proposal_weight": 0.1250000696200134,
       "reserves": [
         "co-tenant processes on the shared workstation remain untouched; loadavg is recorded per lane and any lane breaching entry >= 0.50 is replayed at 1 worker",
         "go19 lanes remain subject to the 160-ply censoring limit carried from Origin160-162"
@@ -281,6 +281,47 @@
       "stage": "R07",
       "theory_status": "protocol frozen before any C-stage game runs",
       "verification": "R07_CHECK.json"
+    },
+    "N163-R08": {
+      "consumer": "C08 gate163.py pre-game verdict, C09 gate163.py game update (lower only), C10 EVIDENCE163.json",
+      "definition": "Revised seven-criterion deployment gate (G1-G7) adding per-lane timing non-regression, 13-19-line N=128 non-regression, low-load baseline entry validity, and Wilson-safeguarded per-lane game-loss bounds before any new default is promoted.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "G5: macro lb >= 1.00 AND min_lane >= 0.95 (N=32,128) AND LARGE12_N128 >= 1.00; G6: low-load entry < 0.50, macro >= 0.50 (lb >= 0.45), no lane < 0.40 with max(boot,wilson)_u95 < 0.50",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin162 R08 gate G1-G7",
+        "Origin162 C08 large-board regression finding",
+        "Origin162 C09 go13 collapse and go19 censoring"
+      ],
+      "id": "N163-R08",
+      "implementation_status": "design; gate163.py executed at C08 and C09",
+      "initial_log_priority": 4.915217820557858e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "locks in per-lane timing, large-board N=128, low-load entry and censored-safe per-lane game bounds before any C-stage data is collected",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N162-R08",
+        "N162-C08",
+        "N162-C09"
+      ],
+      "log_priority": 4.915217820557858e-06,
+      "mission_link": "Prevents a new default from passing on single-lane-family macro averages while slowing large boards or collapsing individual lanes.",
+      "name": "revised Origin163 production gate G1-G7 with per-lane timing and game-loss bounds",
+      "novelty_scope": "production-gate specification closing macro-averaging and censoring loopholes",
+      "proof": "R08.md",
+      "proposal_weight": 0.12500009099716572,
+      "reserves": [
+        "Wilson safeguard prevents 1-game ply-censored go19 lanes from falsely failing G6(b) while remaining sensitive to genuine collapses",
+        "C09 games can only lower a C08 level, never raise it"
+      ],
+      "stage": "R08",
+      "theory_status": "criteria frozen before any C-stage data",
+      "verification": "R08_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited162 empirical evidence enters named compatible priors, not new credit",
