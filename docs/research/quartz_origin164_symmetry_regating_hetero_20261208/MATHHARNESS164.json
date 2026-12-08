@@ -27,7 +27,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.20000000710598215,
+      "proposal_weight": 0.16666667624752995,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -71,7 +71,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.1999999662407998,
+      "proposal_weight": 0.1666666421932104,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -115,7 +115,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.20000006621086308,
+      "proposal_weight": 0.16666672550159875,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -159,7 +159,7 @@
       "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
       "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
       "proof": "R04.md",
-      "proposal_weight": 0.1999999772687234,
+      "proposal_weight": 0.16666665138314699,
       "reserves": [
         {
           "operator": "variance_allocation",
@@ -203,7 +203,7 @@
       "name": "Complementary Learning Systems (CLS) and EVB small-NN training impact design",
       "novelty_scope": "McClelland CLS hippocampal-neocortical consolidation + Mattar-Daw (2018) EVB prioritized replay surprise weighting.",
       "proof": "R05.md",
-      "proposal_weight": 0.19999998317363166,
+      "proposal_weight": 0.166666656303904,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -219,6 +219,50 @@
       "stage": "R05",
       "theory_status": "derived_proposition_R05.1",
       "verification": "R05_CHECK.json"
+    },
+    "N164-R06": {
+      "consumer": "diag:hetero_external_engines",
+      "definition": "SHA-verify and smoke-test Stockfish, Pons, GNU Go, MoHex, Rapfi, Rapfi_NNUE, NN7_X1, OpenSpiel across all 6 families as strictly segregated diagnostics.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "DeltaRegret_ref = DeltaRegret* - E[<pi_rep-pi_froz, eps_ref>]; Cov(eps_ext, eps_froz) ~ 0",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-R06",
+      "implementation_status": "all_8_engines_smoke_verified",
+      "initial_log_priority": 7.572078024819028e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "Verifies live execution of all 8 external runtimes covering all 6 families while keeping them strictly segregated from native G1-G7.",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-R01",
+        "N163-C06"
+      ],
+      "log_priority": 7.572078024819028e-07,
+      "mission_link": "Eliminates correlated frozen-reference evaluator bias (Origin163 P1b) using 8 independent heterogeneous engines across every game family.",
+      "name": "Segregated 8-engine heterogeneous cross-family external evaluation suite",
+      "novelty_scope": "Multi-instrument Thurstone-Bradley-Terry latent-strength identifiability across 8 diverse external search/solver paradigms.",
+      "proof": "R06.md",
+      "proposal_weight": 0.16666664837060988,
+      "reserves": [
+        {
+          "operator": "proof_to_shadow",
+          "revived_element": "segregated diagnostic-only external evaluator checks",
+          "source": "N163-C06"
+        },
+        {
+          "operator": "retain_named_component",
+          "revived_element": "inherited external runtime bindings across 6 families",
+          "source": "N163-R01"
+        }
+      ],
+      "stage": "R06",
+      "theory_status": "derived_proposition_R06.1",
+      "verification": "R06_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited163 empirical evidence enters named compatible priors, not new credit",

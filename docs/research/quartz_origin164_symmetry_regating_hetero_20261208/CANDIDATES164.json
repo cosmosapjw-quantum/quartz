@@ -193,5 +193,44 @@
     "stage": "R05",
     "theory_status": "derived_proposition_R05.1",
     "verification": "R05_CHECK.json"
+  },
+  "R06": {
+    "consumer": "diag:hetero_external_engines",
+    "definition": "SHA-verify and smoke-test Stockfish, Pons, GNU Go, MoHex, Rapfi, Rapfi_NNUE, NN7_X1, OpenSpiel across all 6 families as strictly segregated diagnostics.",
+    "empirical_credit": 0,
+    "equation": "DeltaRegret_ref = DeltaRegret* - E[<pi_rep-pi_froz, eps_ref>]; Cov(eps_ext, eps_froz) ~ 0",
+    "historical_components": [],
+    "id": "N164-R06",
+    "implementation_status": "all_8_engines_smoke_verified",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "Verifies live execution of all 8 external runtimes covering all 6 families while keeping them strictly segregated from native G1-G7.",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-R01",
+      "N163-C06"
+    ],
+    "mission_link": "Eliminates correlated frozen-reference evaluator bias (Origin163 P1b) using 8 independent heterogeneous engines across every game family.",
+    "name": "Segregated 8-engine heterogeneous cross-family external evaluation suite",
+    "novelty_scope": "Multi-instrument Thurstone-Bradley-Terry latent-strength identifiability across 8 diverse external search/solver paradigms.",
+    "proof": "R06.md",
+    "reserves": [
+      {
+        "operator": "proof_to_shadow",
+        "revived_element": "segregated diagnostic-only external evaluator checks",
+        "source": "N163-C06"
+      },
+      {
+        "operator": "retain_named_component",
+        "revived_element": "inherited external runtime bindings across 6 families",
+        "source": "N163-R01"
+      }
+    ],
+    "stage": "R06",
+    "theory_status": "derived_proposition_R06.1",
+    "verification": "R06_CHECK.json"
   }
 }
