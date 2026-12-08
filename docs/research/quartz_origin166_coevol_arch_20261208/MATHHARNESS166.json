@@ -28,7 +28,7 @@
       "mission_link": "Direct mathematical objective for root computation allocation per paid CPU/GPU budget",
       "name": "Correlated Relative-Gap & Quantile Value of Computation",
       "novelty_scope": "Correlated-covariance and quantile-exceedance VOC formulation replacing marginal variance heuristics",
-      "proposal_weight": 0.33333333195500636,
+      "proposal_weight": 0.2499999994778364,
       "reserves": "Gaussian approximation underestimates multimodal tactical spikes; paired with quantile exceedance and empirical counterfactual G(q|H) in R02",
       "stage": "R01",
       "theory_status": "derived_and_numerically_checked"
@@ -60,7 +60,7 @@
       "mission_link": "Ensures every controller allocation targets actual decision quality rather than inflated MCTS value churn",
       "name": "Realized Terminal Gain G(q|H) & Randomized Counterfactual Fork Protocol",
       "novelty_scope": "Explicit falsification of surrogate-gain equivalence and myopic stopping paired with propensity-logged teacher-free counterfactual forks",
-      "proposal_weight": 0.33333333428906625,
+      "proposal_weight": 0.25000000122838134,
       "reserves": "Paired rollout variance on large games (chess, go9_cn) requires sufficient root diversity and exact-solver anchors on smaller games",
       "stage": "R02",
       "theory_status": "derived_and_numerically_checked"
@@ -93,9 +93,43 @@
       "mission_link": "Provides low-latency calibrated root update forecasts without handcrafted game features",
       "name": "Mori-Zwanzig Telemetry Closure & LSTM + Sherman-Morrison Root-Local Plasticity",
       "novelty_scope": "Mori-Zwanzig non-Markovian subtree memory justification paired with zero-alloc Sherman-Morrison Joseph-symmetrized root-local ridge plasticity",
-      "proposal_weight": 0.33333333375592744,
+      "proposal_weight": 0.25000000082852725,
       "reserves": "Linear local residual cannot capture nonlinear multi-neuron phase transitions; tested against Plastic-CTM and CMM-Koopman in R04/C04",
       "stage": "R03",
+      "theory_status": "derived_and_numerically_checked"
+    },
+    "N166-R04": {
+      "consumer": "src/mcts/observer166.rs (CtmObserver, PlasticCtmObserver, CmmKoopmanObserver)",
+      "definition": "D=32 M=4 NLM Plastic-CTM (2,026 params) and 4x16 STM/LTM CMM-Koopman observer (3,242 params) with proven BIBO stability",
+      "empirical_events": [],
+      "equation": "z_d^t = tanh(sum_m U_{d,m} a_d^{t-m} + c_d); s_j^t = (1-g_j) z_{u_j} z_{v_j} + g_j s_j^{t-1}; ||W_fast||_F <= beta_max; (STM, LTM) bidirectional CMM update",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "memory156_paircorr",
+        "ctm_arxiv_2505_05522",
+        "cmm_sakana_2026",
+        "koopman_operator"
+      ],
+      "implementation_status": "specified_for_C02_observer166",
+      "initial_log_priority": 5.3927164922023914e-08,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D1: ready for C02 Rust implementation and C04 ablation",
+        "novelty": "N3: first MCTS-coupled Plastic-CTM and CMM-Koopman matrix-memory observers grounded in primary 2025-2026 literature",
+        "rationale": "Expands temporal observer hypothesis space with two distinct non-LSTM mathematical paradigms",
+        "significance": "S2: 32x sync FLOP reduction, 0 NaN under 1000x shocks, and 20.68x transient/metastable separation"
+      },
+      "lineage": [
+        "N165-R03",
+        "N165-R06"
+      ],
+      "log_priority": 5.3927164922023914e-08,
+      "mission_link": "Detects transient vs metastable MCTS search regimes to time GPU evaluations and stopping accurately",
+      "name": "Plastic Continuous Thought Machine & CMM-Koopman Dual-Store CPU Observer",
+      "novelty_scope": "Event-driven NLM + 32x-reduced multi-decay synchronization + Lyapunov-clamped fast weights and CMM STM/LTM Koopman regime observer",
+      "proposal_weight": 0.24999999846525506,
+      "reserves": "Must empirically beat or add partial predictive power beyond LSTM+LocalResidual in C04 (P5) to earn runtime promotion",
+      "stage": "R04",
       "theory_status": "derived_and_numerically_checked"
     }
   },
