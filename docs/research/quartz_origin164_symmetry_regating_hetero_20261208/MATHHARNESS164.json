@@ -27,7 +27,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 1.0,
+      "proposal_weight": 0.5000000510814823,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -43,6 +43,50 @@
       "stage": "R01",
       "theory_status": "derived_proposition_R01.1",
       "verification": "R01_CHECK.json"
+    },
+    "N164-R02": {
+      "consumer": "repair164:symmetry_fiber_mask",
+      "definition": "Extend exact bucket160 colour-flip involution to gomoku7/9 and mask Black-forbidden squares on colour-flipped White twins in Omok and Renju.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "P_twin(a|Fs) = P(a|s) * 1[a in A_Black(Fs)] / (1 - Delta_forbid(s)); L = CE_twin + MSE + 2*(m0^2 + m1^2)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-R02",
+      "implementation_status": "verified_on_train_cal",
+      "initial_log_priority": 7.108772989776765e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N2",
+        "rationale": "Quantifies 18.4% Omok and 20.6% Renju forbidden-move twin collisions and extends exact colour-flip to gomoku7 (err 1.43e-7).",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-R02",
+        "N163-C03"
+      ],
+      "log_priority": 7.108772989776765e-07,
+      "mission_link": "Makes GPU repair exact across all 8 newly triggered lanes without teaching illegal Black forbidden moves on Omok/Renju twins.",
+      "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
+      "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
+      "proof": "R02.md",
+      "proposal_weight": 0.49999994891851784,
+      "reserves": [
+        {
+          "operator": "teacher_transfer",
+          "revived_element": "two-stage colour-flip + 512-visit target regeneration",
+          "source": "N163-R02"
+        },
+        {
+          "operator": "coreset",
+          "revived_element": "concentration-weighted Stage-1 policy emphasis",
+          "source": "N163-C03"
+        }
+      ],
+      "stage": "R02",
+      "theory_status": "derived_proposition_R02.1",
+      "verification": "R02_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited163 empirical evidence enters named compatible priors, not new credit",
