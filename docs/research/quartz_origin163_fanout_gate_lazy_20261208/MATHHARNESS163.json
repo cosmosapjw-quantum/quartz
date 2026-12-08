@@ -29,7 +29,7 @@
       "name": "CONTRACT163 execution contract and baseline identities",
       "novelty_scope": "contract and provenance verification",
       "proof": "C01.md",
-      "proposal_weight": 0.07142849425266885,
+      "proposal_weight": 0.06666658993964639,
       "reserves": [
         "native executable identity mcts_demo163 is added at C02 after freezing src/",
         "GPU availability is re-verified via nvidia-smi immediately before C03 and C04"
@@ -68,7 +68,7 @@
       "name": "C02 native executable mcts_demo163 with lazy prefetch, O(occupied) bucket reuse and V4",
       "novelty_scope": "value-identical transposition-table bucket recycling and lock-free lazy prefetch implementation",
       "proof": "C02.md",
-      "proposal_weight": 0.0714285894235664,
+      "proposal_weight": 0.06666667876580962,
       "reserves": [
         "full native test suite and git-archive bit-identical rebuild are verified at C08",
         "CPU timing speedup on 13-19-line boards is measured in C05, not inferred from reuse counts"
@@ -107,7 +107,7 @@
       "name": "C03 Stage-1 side-balanced GPU teachers and 512-visit regenerated targets on REPAIR8",
       "novelty_scope": "exact colour-flip side-balanced value repair plus 512-visit policy/value target regeneration eliminating flat-target collapse",
       "proof": "C03.md",
-      "proposal_weight": 0.07142850484293624,
+      "proposal_weight": 0.06666659982389508,
       "reserves": [
         "Stage-2 distilled hidden-32 networks must still be trained and selected on calibration roots in C04",
         "held-out test fan-out (P1a), frozen-reference regret (P1b), and Go13 game pass share (P1c) remain to be tested in C06 and C09"
@@ -146,7 +146,7 @@
       "name": "C04 Stage-2 GPU repaired hidden-32 networks and calibration-only selection on REPAIR8",
       "novelty_scope": "two-stage side-balanced GPU distillation eliminating fan-out under strict calibration-only selection",
       "proof": "C04.md",
-      "proposal_weight": 0.07142850484293624,
+      "proposal_weight": 0.06666659982389508,
       "reserves": [
         "held-out test fan-out (P1a), frozen-reference regret (P1b), and post-repair rule effects (P4a/P4b) are evaluated in C06",
         "calibration regret rises on go19_cn and go19_kr against the biased frozen Origin159 reference; true playing strength is settled by C09 terminal games"
@@ -154,6 +154,45 @@
       "stage": "C04",
       "theory_status": "calibration fan-out drops to 0.0078-0.1953 across REPAIR8 with balanced raw value heads (|v| <= 0.0773)",
       "verification": "C04_CHECK.json"
+    },
+    "N163-C05": {
+      "consumer": "C08 revised G4/G5 production gate and C10 MathHarness163 cost/regime accounting",
+      "definition": "Paired 23-lane x 64-root x 3-repeat complete-query timing across 6 arms (524.05 CPU-s) plus 8,832-query G4 budget contract (279.17 CPU-s) under co-tenant load, attributing large-board recovery to prefetch plus thread-local O(occupied) bucket reuse.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "0/35328 mismatches; LARGE12 N=128: lazy162 0.9296 -> lazypref 0.9986 -> reuse 1.0886 (min lane 1.0183); macro reuse 2.740x/1.924x; V4 G4 0/8832 >1.5x; P3a/P3b/P3c held",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin162 C05 paired timing panel and G4 regime panel",
+        "Origin163 R03 DWARF perf attribution"
+      ],
+      "id": "N163-C05",
+      "implementation_status": "timing163.py, regime163.py, analysis163.py, check_C05.py passed (0 problems; 0/35,328 mismatches)",
+      "initial_log_priority": 5.342760523999892e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D2",
+        "novelty": "N2",
+        "rationale": "separates prefetch (+6.9%) and O(occupied) bucket reuse (+9.0%) on LARGE12 N=128 (0.9296 -> 0.9986 -> 1.0886, min lane 1.0183, 0/35328 mismatches, G4 0/8832 overshoots) with P3a/P3b/P3c all held",
+        "significance": "S3"
+      },
+      "lineage": [
+        "N162-C05",
+        "N162-R03"
+      ],
+      "log_priority": 5.342760523999892e-06,
+      "mission_link": "Proves that prefetch-kept O(occupied) bucket reuse eliminates the large-board CPU regression across all 23 lanes while increasing small-board speedups and zeroing budgeted overshoots.",
+      "name": "C05 paired 6-arm complete-CPU timing and G4 budget contract for lazy prefetch and bucket reuse",
+      "novelty_scope": "mechanistic two-part timing ablation resolving large-board lazy-TT regression with zero search-decision drift",
+      "proof": "C05.md",
+      "proposal_weight": 0.0666667324132457,
+      "reserves": [
+        "formal G1 clean git-archive rebuild and full test suite are gated at C08",
+        "playing strength of V4 (frozen and repaired) at equal CPU is measured under low load in C09"
+      ],
+      "stage": "C05",
+      "theory_status": "P3a, P3b, P3c all held; prefetch recovers +6.9% and bucket reuse adds +9.0% on LARGE12 N=128",
+      "verification": "C05_CHECK.json"
     },
     "N163-R01": {
       "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
@@ -186,7 +225,7 @@
       "name": "prior position-dependence and encoder-vs-training diagnosis",
       "novelty_scope": "Quartz-internal attribution separating encoder validity from shared-init under-training and static colour-plane mass",
       "proof": "R01.md",
-      "proposal_weight": 0.07142851467841337,
+      "proposal_weight": 0.06666660900367292,
       "reserves": [
         "go9_jp is diagnosed here (two-sided positive KV = +0.19/+0.21) but stays outside REPAIR8 per NEXT163 section 2 item 1",
         "probe_prior163 uses train and cal0_127 rows only; test roots untouched"
@@ -227,7 +266,7 @@
       "name": "side-balanced GPU network repair with exact colour-flip algebra and target regeneration",
       "novelty_scope": "exact algebraic feature involution on signed-hash Go/Gomoku15 encodings coupled with teacher target regeneration",
       "proof": "R02.md",
-      "proposal_weight": 0.07142850333425477,
+      "proposal_weight": 0.06666659841579249,
       "reserves": [
         "REPAIR8 carries only 0.00910 total remaining V3h N=32 regret in the 6-family macro under Origin159 frozen references; P1b >= 0.005 is kept frozen without adjustment",
         "Origin159 test references were generated with the biased frozen networks; head-to-head equal-CPU games in C09 provide the evaluator-neutral check"
@@ -267,7 +306,7 @@
       "name": "DWARF perf attribution of lazy buckets and prefetch-kept bucket-reuse design",
       "novelty_scope": "cycle-level attribution of the Origin162 large-board lazy regression and value-identical O(occupied) bucket reuse preserving arena-drop ownership",
       "proof": "R03.md",
-      "proposal_weight": 0.07142864690296727,
+      "proposal_weight": 0.0666667324132457,
       "reserves": [
         "perf run occurred under co-tenant workstation load (loadavg 9.8-12.3); paired timing at C05 provides formal bootstrap ratios",
         "if QUARTZ163_TT_REUSE fails V2/candidate >= 1.00 on LARGE12 at N=128 in C05, a per-lane size rule must be evaluated before C08"
@@ -307,7 +346,7 @@
       "name": "per-switch identity criteria I1-I7 for lazy prefetch, bucket reuse and V4",
       "novelty_scope": "verification contract for bucket-reusing transposition tables",
       "proof": "R04.md",
-      "proposal_weight": 0.0714285894235664,
+      "proposal_weight": 0.06666667876580962,
       "reserves": [
         "thread-local pool recycling is tested across sequential queries on the same process and concurrent threads in Rust unit tests; cross-thread drop returns buckets to the dropping thread's pool capped at 256",
         "full cargo test suite runs at C08 from a clean git-archive export"
@@ -348,7 +387,7 @@
       "name": "post-repair evaluation and family-level final-move rule protocol",
       "novelty_scope": "measurement design for post-repair rule attribution",
       "proof": "R05.md",
-      "proposal_weight": 0.07142852500710402,
+      "proposal_weight": 0.06666661864378336,
       "reserves": [
         "Origin159 test references were generated with frozen biased networks; own-evaluator diagnostics are kept strictly separate from P1b",
         "no new student arms are trained or evaluated per NEXT163 section 2 item 6"
@@ -388,7 +427,7 @@
       "name": "20,000-replicate Holm step-down and 32-seed selection stability protocol",
       "novelty_scope": "Monte Carlo replicate-stability verification of Holm step-down selection",
       "proof": "R06.md",
-      "proposal_weight": 0.07142855171374483,
+      "proposal_weight": 0.06666664356997924,
       "reserves": [
         "61 of 736 calibration cells still sit within 3*SE(B=20,000) of a Holm step-down threshold, so residual flips on tight boundary lanes remain possible",
         "student training is stopped per NEXT163 section 2 item 6; C07 reads frozen Origin162 frontier arrays only"
@@ -428,7 +467,7 @@
       "name": "low-load equal-CPU game protocol and five-panel C09 design",
       "novelty_scope": "contention-controlled equal-CPU game protocol with explicit entry-ratio validity check",
       "proof": "R07.md",
-      "proposal_weight": 0.07142861025641317,
+      "proposal_weight": 0.06666669820979822,
       "reserves": [
         "co-tenant processes on the shared workstation remain untouched; loadavg is recorded per lane and any lane breaching entry >= 0.50 is replayed at 1 worker",
         "go19 lanes remain subject to the 160-ply censoring limit carried from Origin160-162"
@@ -469,7 +508,7 @@
       "name": "revised Origin163 production gate G1-G7 with per-lane timing and game-loss bounds",
       "novelty_scope": "production-gate specification closing macro-averaging and censoring loopholes",
       "proof": "R08.md",
-      "proposal_weight": 0.07142862247192859,
+      "proposal_weight": 0.06666670961094494,
       "reserves": [
         "Wilson safeguard prevents 1-game ply-censored go19 lanes from falsely failing G6(b) while remaining sensitive to genuine collapses",
         "C09 games can only lower a C08 level, never raise it"
@@ -508,7 +547,7 @@
       "name": "per-line convergence rule with one-step cap for Origin163",
       "novelty_scope": "reproducible meta-cognitive verdict rule",
       "proof": "R09.md",
-      "proposal_weight": 0.07142867959867905,
+      "proposal_weight": 0.06666676292924067,
       "reserves": [
         "because five lines start Origin163 at exploring, the one-step cap implies they can reach at most narrowing at C10",
         "open-question counts are explicitly enumerated in CONVERGENCE163.json and NEXT164.md"
@@ -547,7 +586,7 @@
       "name": "Origin163 contract: 15 frozen predictions, stage order and separated compute budgets",
       "novelty_scope": "pre-registration contract",
       "proof": "R10.md",
-      "proposal_weight": 0.07142866325082081,
+      "proposal_weight": 0.06666674767124099,
       "reserves": [
         "P1b retains NEXT163's >= 0.005 macro drop despite R02's disclosed 0.00910 ceiling; if refuted on frozen Origin159 references, the refutation is recorded verbatim alongside C09 equal-CPU games",
         "compute estimates assume workstation co-tenant load stays compatible with low-load 1-2 worker games and free RTX 3070 VRAM"

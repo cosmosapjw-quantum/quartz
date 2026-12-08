@@ -134,6 +134,40 @@
     "theory_status": "calibration fan-out drops to 0.0078-0.1953 across REPAIR8 with balanced raw value heads (|v| <= 0.0773)",
     "verification": "C04_CHECK.json"
   },
+  "C05": {
+    "consumer": "C08 revised G4/G5 production gate and C10 MathHarness163 cost/regime accounting",
+    "definition": "Paired 23-lane x 64-root x 3-repeat complete-query timing across 6 arms (524.05 CPU-s) plus 8,832-query G4 budget contract (279.17 CPU-s) under co-tenant load, attributing large-board recovery to prefetch plus thread-local O(occupied) bucket reuse.",
+    "empirical_credit": 0,
+    "equation": "0/35328 mismatches; LARGE12 N=128: lazy162 0.9296 -> lazypref 0.9986 -> reuse 1.0886 (min lane 1.0183); macro reuse 2.740x/1.924x; V4 G4 0/8832 >1.5x; P3a/P3b/P3c held",
+    "historical_components": [
+      "Origin162 C05 paired timing panel and G4 regime panel",
+      "Origin163 R03 DWARF perf attribution"
+    ],
+    "id": "N163-C05",
+    "implementation_status": "timing163.py, regime163.py, analysis163.py, check_C05.py passed (0 problems; 0/35,328 mismatches)",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2",
+      "novelty": "N2",
+      "rationale": "separates prefetch (+6.9%) and O(occupied) bucket reuse (+9.0%) on LARGE12 N=128 (0.9296 -> 0.9986 -> 1.0886, min lane 1.0183, 0/35328 mismatches, G4 0/8832 overshoots) with P3a/P3b/P3c all held",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N162-C05",
+      "N162-R03"
+    ],
+    "mission_link": "Proves that prefetch-kept O(occupied) bucket reuse eliminates the large-board CPU regression across all 23 lanes while increasing small-board speedups and zeroing budgeted overshoots.",
+    "name": "C05 paired 6-arm complete-CPU timing and G4 budget contract for lazy prefetch and bucket reuse",
+    "novelty_scope": "mechanistic two-part timing ablation resolving large-board lazy-TT regression with zero search-decision drift",
+    "proof": "C05.md",
+    "reserves": [
+      "formal G1 clean git-archive rebuild and full test suite are gated at C08",
+      "playing strength of V4 (frozen and repaired) at equal CPU is measured under low load in C09"
+    ],
+    "stage": "C05",
+    "theory_status": "P3a, P3b, P3c all held; prefetch recovers +6.9% and bucket reuse adds +9.0% on LARGE12 N=128",
+    "verification": "C05_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
     "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",
