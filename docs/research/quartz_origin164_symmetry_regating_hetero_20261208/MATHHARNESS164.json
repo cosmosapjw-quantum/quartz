@@ -27,7 +27,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.3333333232001683,
+      "proposal_weight": 0.25000000362423747,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -71,7 +71,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.33333325509153666,
+      "proposal_weight": 0.24999995254276086,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -115,7 +115,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.33333342170829505,
+      "proposal_weight": 0.2500000775053367,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -131,6 +131,50 @@
       "stage": "R03",
       "theory_status": "derived_proposition_R03.1",
       "verification": "R03_CHECK.json"
+    },
+    "N164-R04": {
+      "consumer": "rule164:precision_eb",
+      "definition": "Lane-universal Empirical-Bayes tie rule QUARTZ162_TIE=eb interpolating prior (n*<=1) to Q (n*->inf) with cal-frozen kappa0=1.0, c_prior=0.02.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "S_i^EB(n*) = ((n*-1)/(n*-1+kappa0))*Q_i + (kappa0/(n*-1+kappa0))*(Q_bar_T + c_prior*ln(max(P_i,1e-6)))",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-R04",
+      "implementation_status": "calibrated_on_cal0_127",
+      "initial_log_priority": 7.798018336776383e-07,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D0",
+        "novelty": "N2",
+        "rationale": "Improves 23-lane calibration macro regret (0.08335 vs hybrid 0.08344, last 0.09071) while smoothly filtering 81.1% low-n* multi-visit ties.",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-R05",
+        "N163-C06"
+      ],
+      "log_priority": 7.798018336776383e-07,
+      "mission_link": "Bridges statistical-mechanics free energy and striatal precision arbitration to native Rust without lane-specific rules.",
+      "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
+      "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
+      "proof": "R04.md",
+      "proposal_weight": 0.24999996632766502,
+      "reserves": [
+        {
+          "operator": "variance_allocation",
+          "revived_element": "precision-weighted value vs prior variance tradeoff",
+          "source": "N163-R05"
+        },
+        {
+          "operator": "typed_guard",
+          "revived_element": "override-conserving root tie selector",
+          "source": "N163-C06"
+        }
+      ],
+      "stage": "R04",
+      "theory_status": "derived_proposition_R04.1",
+      "verification": "R04_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited163 empirical evidence enters named compatible priors, not new credit",
