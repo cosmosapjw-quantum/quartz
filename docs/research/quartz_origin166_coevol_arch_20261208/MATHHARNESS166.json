@@ -28,7 +28,7 @@
       "mission_link": "Direct mathematical objective for root computation allocation per paid CPU/GPU budget",
       "name": "Correlated Relative-Gap & Quantile Value of Computation",
       "novelty_scope": "Correlated-covariance and quantile-exceedance VOC formulation replacing marginal variance heuristics",
-      "proposal_weight": 0.49999999824945507,
+      "proposal_weight": 0.33333333195500636,
       "reserves": "Gaussian approximation underestimates multimodal tactical spikes; paired with quantile exceedance and empirical counterfactual G(q|H) in R02",
       "stage": "R01",
       "theory_status": "derived_and_numerically_checked"
@@ -60,9 +60,42 @@
       "mission_link": "Ensures every controller allocation targets actual decision quality rather than inflated MCTS value churn",
       "name": "Realized Terminal Gain G(q|H) & Randomized Counterfactual Fork Protocol",
       "novelty_scope": "Explicit falsification of surrogate-gain equivalence and myopic stopping paired with propensity-logged teacher-free counterfactual forks",
-      "proposal_weight": 0.500000001750545,
+      "proposal_weight": 0.33333333428906625,
       "reserves": "Paired rollout variance on large games (chess, go9_cn) requires sufficient root diversity and exact-solver anchors on smaller games",
       "stage": "R02",
+      "theory_status": "derived_and_numerically_checked"
+    },
+    "N166-R03": {
+      "consumer": "src/mcts/observer166.rs (LstmResidualObserver)",
+      "definition": "16-dim game-agnostic telemetry + d_h=32 LSTM + d_phi=8 rank-1 ridge residual with empirical-Bayes lambda and strict root reset",
+      "empirical_events": [],
+      "equation": "x_{t+1} = M_0 x_t + sum_s K_{t-s} x_{t-s} + xi_t; A_t = lam*I + sum phi_i phi_i^T; P_{t+1} = sym(P_t - P_t phi phi^T P_t / (1 + phi^T P_t phi))",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "mori_zwanzig_projection",
+        "memory156_trace",
+        "rls_ridge_plasticity"
+      ],
+      "implementation_status": "specified_for_C02_observer166",
+      "initial_log_priority": 6.574352560786146e-08,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D1: ready for C02 Rust AVX2/FMA implementation",
+        "novelty": "N2: Mori-Zwanzig subtree memory closure explaining recurrent observer gain plus Joseph-stabilized Sherman-Morrison root plasticity",
+        "rationale": "Establishes exact numerical contract for the primary recurrent CPU observer baseline",
+        "significance": "S2: 29.92% MSE reduction over Markov-1 and 3.8e-17 parity with Cholesky under ill-conditioned collinear features"
+      },
+      "lineage": [
+        "N165-R03",
+        "N165-R04"
+      ],
+      "log_priority": 6.574352560786146e-08,
+      "mission_link": "Provides low-latency calibrated root update forecasts without handcrafted game features",
+      "name": "Mori-Zwanzig Telemetry Closure & LSTM + Sherman-Morrison Root-Local Plasticity",
+      "novelty_scope": "Mori-Zwanzig non-Markovian subtree memory justification paired with zero-alloc Sherman-Morrison Joseph-symmetrized root-local ridge plasticity",
+      "proposal_weight": 0.33333333375592744,
+      "reserves": "Linear local residual cannot capture nonlinear multi-neuron phase transitions; tested against Plastic-CTM and CMM-Koopman in R04/C04",
+      "stage": "R03",
       "theory_status": "derived_and_numerically_checked"
     }
   },
