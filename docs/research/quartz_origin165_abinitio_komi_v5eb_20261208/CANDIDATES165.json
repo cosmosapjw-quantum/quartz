@@ -206,6 +206,40 @@
     "theory_status": "verified_empirically_in_c06",
     "verification": "C06_CHECK.json"
   },
+  "C07": {
+    "consumer": "mcts_demo165 (eval_abinitio165.py, selection165.py, check_C07.py)",
+    "definition": "Held-out test 0..255 evaluation of 100% teacher-free Ab-Initio w8/w16 Gen 0..3 across ABINITIO8_165 (N=32, N=128, equal-CPU), go9_cn CLS follow-up static audit, and 32-seed B=20,000 Holm selection certification with E4 identity.",
+    "empirical_credit": 0,
+    "equation": "P7(w8:-0.0110/2.86x, w16:-0.0185/2.56x, u95<0), P11(hyb20k=23/23, flip=0.0, E4=0/1165824), go9_cn_cls_w16(perr:0.255->0.0046)",
+    "historical_components": [],
+    "id": "N165-C07",
+    "implementation_status": "measured_and_verified_in_c07",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2: static held-out and Holm selection verified; C08 clean build and C09 equal-CPU games remain before D3",
+      "novelty": "N3: first held-out 6-family empirical demonstration that 100% teacher-free (I9=0) Gen 0->3 ab-initio small networks achieve statistically significant regret reduction and >2.5x fan-out collapse",
+      "rationale": "Both P7 and P11 passed all criteria cleanly with zero problems and zero E4 mismatches.",
+      "significance": "S3: confirms P7 (w8 -0.0110 / 2.86x; w16 -0.0185 / 2.56x, u95 < 0) and P11 (23/23 exact B=20,000 Holm stability with E4=0/1,165,824)"
+    },
+    "lineage": [
+      "N164-C07",
+      "N164-R05"
+    ],
+    "mission_link": "Establishes that compact ab-initio networks learn genuine root-decision quality from scratch while keeping student width certification exact and reproducible.",
+    "name": "abinitio_gen0_3_heldout_eval_and_holm20k_stability",
+    "novelty_scope": "First 6-family held-out statistical proof of teacher-free ab-initio Gen 0->3 small-NN MCTS convergence alongside 23/23 exact B=20,000 Holm certification.",
+    "proof": "C07.md",
+    "reserves": [
+      {
+        "operator": "pair_with_abinitio_gen0_3_heldout_bootstrap",
+        "revived_element": "B=20,000 32-seed Holm certification and E4 identity check",
+        "source": "N164-C07"
+      }
+    ],
+    "stage": "C07",
+    "theory_status": "verified_empirically_in_c07",
+    "verification": "C07_CHECK.json"
+  },
   "R01": {
     "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
     "definition": "Side-asymmetric decomposition of Origin164 go9_cn and go13_cn G6 blockers proving komi=7.5 explicit Z2 symmetry breaking and Chinese area-scoring +1-stone pass penalty drive White collapse (0.261 / 0.275).",

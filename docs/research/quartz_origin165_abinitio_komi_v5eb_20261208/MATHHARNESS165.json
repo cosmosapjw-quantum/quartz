@@ -27,7 +27,7 @@
       "name": "contract_hardware_and_provenance_preflight165",
       "novelty_scope": "Joint cryptographic preflight spanning parent checkpoints, 8 heterogeneous external runtimes, and RTX 3070 CUDA readiness.",
       "proof": "C01.md",
-      "proposal_weight": 0.0625000021648517,
+      "proposal_weight": 0.05882353157467673,
       "reserves": [
         {
           "operator": "extend_preflight_with_gpu_vram_and_rep14_parity",
@@ -67,7 +67,7 @@
       "name": "quartz165_v5_eb_rust_build_and_I1_I6_identity",
       "novelty_scope": "Operator-commuting Rust switch unification with verified 0-byte tri-state rollback and 20,294-eviction cross-TypeId cap enforcement.",
       "proof": "C02.md",
-      "proposal_weight": 0.06250000056661599,
+      "proposal_weight": 0.05882353007045488,
       "reserves": [
         {
           "operator": "unify_reuse164_and_eb_into_v5_eb",
@@ -107,7 +107,7 @@
       "name": "d4_komi_chinese_go_gpu_repair_and_cls_followup",
       "novelty_scope": "First komi-offset de-centered D4 spatial gauge repair combining SAM+SWA with Basal-Ganglia STN pass-stopping barrier on Chinese-rules Go.",
       "proof": "C03.md",
-      "proposal_weight": 0.06249999577119082,
+      "proposal_weight": 0.058823525557113523,
       "reserves": [
         {
           "operator": "decenter_frozen_bias_to_komi_offset_with_d4_sam_swa",
@@ -147,7 +147,7 @@
       "name": "abinitio_teacher_free_small_nn_3gen_training_I9",
       "novelty_scope": "First I9-certified zero-teacher ab-initio compact-network self-play pipeline spanning chess, Go, Gomoku, Hex, Connect4, and Tic-Tac-Toe.",
       "proof": "C04.md",
-      "proposal_weight": 0.06249999708031739,
+      "proposal_weight": 0.058823526789232666,
       "reserves": [
         {
           "operator": "replace_teacher_distillation_with_diverse_td_selfplay",
@@ -186,7 +186,7 @@
       "name": "v5eb_timing_abinitio_velocity_g4_g5d_audit",
       "novelty_scope": "Joint paired timing and 4,600-query server lifecycle certification of QUARTZ165_V5_EB plus empirical Amdahl-Roofline iteration velocity of teacher-free w8/w16 networks.",
       "proof": "C05.md",
-      "proposal_weight": 0.06250000033770968,
+      "proposal_weight": 0.05882352985501364,
       "reserves": [
         {
           "operator": "extend_to_v5eb_and_abinitio_velocity",
@@ -225,7 +225,7 @@
       "name": "post_repair_23lane_5rule_eval_and_hetero8_probe",
       "novelty_scope": "Joint held-out test verification of D4-komi Chinese-Go repair, universal Empirical-Bayes tie-breaking under V5_eb, and 8-engine oracle probing of teacher-free small NNs.",
       "proof": "C06.md",
-      "proposal_weight": 0.062499996491534746,
+      "proposal_weight": 0.058823526235084286,
       "reserves": [
         {
           "operator": "extend_with_cn2_d4_audit_and_abinitio_oracles",
@@ -236,6 +236,45 @@
       "stage": "C06",
       "theory_status": "verified_empirically_in_c06",
       "verification": "C06_CHECK.json"
+    },
+    "N165-C07": {
+      "consumer": "mcts_demo165 (eval_abinitio165.py, selection165.py, check_C07.py)",
+      "definition": "Held-out test 0..255 evaluation of 100% teacher-free Ab-Initio w8/w16 Gen 0..3 across ABINITIO8_165 (N=32, N=128, equal-CPU), go9_cn CLS follow-up static audit, and 32-seed B=20,000 Holm selection certification with E4 identity.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "P7(w8:-0.0110/2.86x, w16:-0.0185/2.56x, u95<0), P11(hyb20k=23/23, flip=0.0, E4=0/1165824), go9_cn_cls_w16(perr:0.255->0.0046)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-C07",
+      "implementation_status": "measured_and_verified_in_c07",
+      "initial_log_priority": 2.1699312510722288e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D2: static held-out and Holm selection verified; C08 clean build and C09 equal-CPU games remain before D3",
+        "novelty": "N3: first held-out 6-family empirical demonstration that 100% teacher-free (I9=0) Gen 0->3 ab-initio small networks achieve statistically significant regret reduction and >2.5x fan-out collapse",
+        "rationale": "Both P7 and P11 passed all criteria cleanly with zero problems and zero E4 mismatches.",
+        "significance": "S3: confirms P7 (w8 -0.0110 / 2.86x; w16 -0.0185 / 2.56x, u95 < 0) and P11 (23/23 exact B=20,000 Holm stability with E4=0/1,165,824)"
+      },
+      "lineage": [
+        "N164-C07",
+        "N164-R05"
+      ],
+      "log_priority": 2.1699312510722288e-07,
+      "mission_link": "Establishes that compact ab-initio networks learn genuine root-decision quality from scratch while keeping student width certification exact and reproducible.",
+      "name": "abinitio_gen0_3_heldout_eval_and_holm20k_stability",
+      "novelty_scope": "First 6-family held-out statistical proof of teacher-free ab-initio Gen 0->3 small-NN MCTS convergence alongside 23/23 exact B=20,000 Holm certification.",
+      "proof": "C07.md",
+      "proposal_weight": 0.05882352740529225,
+      "reserves": [
+        {
+          "operator": "pair_with_abinitio_gen0_3_heldout_bootstrap",
+          "revived_element": "B=20,000 32-seed Holm certification and E4 identity check",
+          "source": "N164-C07"
+        }
+      ],
+      "stage": "C07",
+      "theory_status": "verified_empirically_in_c07",
+      "verification": "C07_CHECK.json"
     },
     "N165-R01": {
       "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
@@ -265,7 +304,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.062499998844965696,
+      "proposal_weight": 0.05882352845007812,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -310,7 +349,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.06249999577119082,
+      "proposal_weight": 0.058823525557113523,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -355,7 +394,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.06249999708031739,
+      "proposal_weight": 0.058823526789232666,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -400,7 +439,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.06250000298754181,
+      "proposal_weight": 0.058823532348973306,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -446,7 +485,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.06250000087494277,
+      "proposal_weight": 0.05882353036064479,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -491,7 +530,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.062499998260997475,
+      "proposal_weight": 0.05882352790046098,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -536,7 +575,7 @@
       "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
       "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
       "proof": "R07.md",
-      "proposal_weight": 0.06250000180222066,
+      "proposal_weight": 0.05882353123337693,
       "reserves": [
         {
           "operator": "extend_I1_I6_with_I7_I8_I9",
@@ -576,7 +615,7 @@
       "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
       "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
       "proof": "R08.md",
-      "proposal_weight": 0.0625000023195063,
+      "proposal_weight": 0.058823531720233996,
       "reserves": [
         {
           "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
@@ -615,7 +654,7 @@
       "name": "mathharness165_1251_contexts_and_mechanical_convergence",
       "novelty_scope": "Mirror-descent PAC-Bayes sequential evidence accumulation with Bayesian brain precision caps over 1,251 retained MCTS research contexts.",
       "proof": "R09.md",
-      "proposal_weight": 0.06250000497205206,
+      "proposal_weight": 0.058823534216747665,
       "reserves": [
         {
           "operator": "extend_1231_to_1251_with_abinitio_units",
@@ -654,7 +693,7 @@
       "name": "preregistered_prediction_contract_origin165",
       "novelty_scope": "Mayo Severe Testing epistemology applied to joint MCTS deployment and teacher-free ab-initio small-NN pre-registration.",
       "proof": "R10.md",
-      "proposal_weight": 0.06250000467404473,
+      "proposal_weight": 0.05882353393627017,
       "reserves": [
         {
           "operator": "calibrate_roofline_and_add_abinitio_falsifiers",
