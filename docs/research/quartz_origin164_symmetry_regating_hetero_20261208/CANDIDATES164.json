@@ -232,5 +232,44 @@
     "stage": "R06",
     "theory_status": "derived_proposition_R06.1",
     "verification": "R06_CHECK.json"
+  },
+  "R07": {
+    "consumer": "identity164:panels_and_lowload",
+    "definition": "Freeze I1-I8 native identity panels (adding tri-state rollback I4 and forced pool eviction I5) plus universal 23-lane automatic 1-worker low-load retry.",
+    "empirical_credit": 0,
+    "equation": "mismatches(I1..I8) = 0; max_lane median_entry_cpu / move_budget < 0.50 via automatic 1-worker retry",
+    "historical_components": [],
+    "id": "N164-R07",
+    "implementation_status": "frozen_for_C02_C09",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "Extends native identity to forced cross-TypeId eviction and tri-state rollback while making low-load retry universal across all 23 lanes.",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-R04",
+      "N163-R07"
+    ],
+    "mission_link": "Guarantees zero silent regression in capped TT_REUSE/rollback/eb and eliminates transient load-spike contamination in C09 games.",
+    "name": "Eight-panel native identity/rollback (I1-I8) and Little's Law low-load retry",
+    "novelty_scope": "Little's Law CFS runqueue contention invariance combined with forced cross-TypeId pool eviction identity verification.",
+    "proof": "R07.md",
+    "reserves": [
+      {
+        "operator": "typed_guard",
+        "revived_element": "exact native identity panel verification",
+        "source": "N163-R04"
+      },
+      {
+        "operator": "lifetime_gate",
+        "revived_element": "low-load baseline entry ratio admission gate",
+        "source": "N163-R07"
+      }
+    ],
+    "stage": "R07",
+    "theory_status": "verified_protocol_spec",
+    "verification": "R07_CHECK.json"
   }
 }
