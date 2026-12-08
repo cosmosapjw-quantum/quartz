@@ -28,7 +28,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.14285714164655777,
+      "proposal_weight": 0.12499999820451063,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -73,7 +73,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.14285713462078656,
+      "proposal_weight": 0.12499999205696086,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -118,7 +118,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.14285713761307595,
+      "proposal_weight": 0.12499999467521405,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -163,7 +163,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.14285715111530334,
+      "proposal_weight": 0.12500000648966295,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -209,7 +209,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.14285714628650545,
+      "proposal_weight": 0.12500000226446484,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -254,7 +254,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.1428571403117733,
+      "proposal_weight": 0.12499999703657422,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -299,7 +299,7 @@
       "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
       "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
       "proof": "R07.md",
-      "proposal_weight": 0.1428571484059978,
+      "proposal_weight": 0.12500000411902062,
       "reserves": [
         {
           "operator": "extend_I1_I6_with_I7_I8_I9",
@@ -310,6 +310,46 @@
       "stage": "R07",
       "theory_status": "invariant_contract_frozen",
       "verification": "R07_CHECK.json"
+    },
+    "N165-R08": {
+      "consumer": "gate165.py (C08 and C09)",
+      "definition": "Verbatim Origin164 G1-G7+G5d production gate contract (zero threshold loosening) gating reuse165, V2eb_rep16_165, primary 23-lane V5eb_rep16_165, and I9-scoped 8-lane AbInitio_w16_V5eb_8.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "D3(s) <=> AND_{k in A(s)} G_k(s) = True (Berger IUT; C09 <= C08 monotonic)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R08",
+      "implementation_status": "ready_for_gate165_py",
+      "initial_log_priority": 3.0868563706070653e-07,
+      "judgment": {
+        "convergence": "converging",
+        "deploy": "D1: frozen gate contract prior to C01",
+        "novelty": "N1: verbatim preservation of G1-G7+G5d under Berger IUT framing for unified V5eb_rep16_165 and I9-guarded AbInitio evaluation",
+        "rationale": "Zero threshold changes across three consecutive rounds confirm gate maturity.",
+        "significance": "S2: prevents threshold inflation while certifying full 23-lane D3 readiness"
+      },
+      "lineage": [
+        "N164-R08",
+        "N164-C08",
+        "N164-C09"
+      ],
+      "log_priority": 3.0868563706070653e-07,
+      "mission_link": "Enforces uncompromised whole-paid-CPU deployment standards with zero threshold loosening across all 23 lanes.",
+      "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
+      "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
+      "proof": "R08.md",
+      "proposal_weight": 0.1250000051535919,
+      "reserves": [
+        {
+          "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
+          "revived_element": "G5d 32 MiB/thread pool cap and G6 low-load per-lane rule",
+          "source": "N164-R08"
+        }
+      ],
+      "stage": "R08",
+      "theory_status": "gate_thresholds_frozen_verbatim",
+      "verification": "R08_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",

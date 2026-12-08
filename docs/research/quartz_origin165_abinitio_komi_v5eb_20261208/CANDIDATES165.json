@@ -274,5 +274,40 @@
     "stage": "R07",
     "theory_status": "invariant_contract_frozen",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "gate165.py (C08 and C09)",
+    "definition": "Verbatim Origin164 G1-G7+G5d production gate contract (zero threshold loosening) gating reuse165, V2eb_rep16_165, primary 23-lane V5eb_rep16_165, and I9-scoped 8-lane AbInitio_w16_V5eb_8.",
+    "empirical_credit": 0,
+    "equation": "D3(s) <=> AND_{k in A(s)} G_k(s) = True (Berger IUT; C09 <= C08 monotonic)",
+    "historical_components": [],
+    "id": "N165-R08",
+    "implementation_status": "ready_for_gate165_py",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D1: frozen gate contract prior to C01",
+      "novelty": "N1: verbatim preservation of G1-G7+G5d under Berger IUT framing for unified V5eb_rep16_165 and I9-guarded AbInitio evaluation",
+      "rationale": "Zero threshold changes across three consecutive rounds confirm gate maturity.",
+      "significance": "S2: prevents threshold inflation while certifying full 23-lane D3 readiness"
+    },
+    "lineage": [
+      "N164-R08",
+      "N164-C08",
+      "N164-C09"
+    ],
+    "mission_link": "Enforces uncompromised whole-paid-CPU deployment standards with zero threshold loosening across all 23 lanes.",
+    "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
+    "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
+    "proof": "R08.md",
+    "reserves": [
+      {
+        "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
+        "revived_element": "G5d 32 MiB/thread pool cap and G6 low-load per-lane rule",
+        "source": "N164-R08"
+      }
+    ],
+    "stage": "R08",
+    "theory_status": "gate_thresholds_frozen_verbatim",
+    "verification": "R08_CHECK.json"
   }
 }
