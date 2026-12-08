@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Origin166 final attestation after C10 (publication/backup cost only)."""
+"""Origin166 final attestation after C10 closeout (publication/backup cost only)."""
 import fcntl
 import json
 import subprocess
