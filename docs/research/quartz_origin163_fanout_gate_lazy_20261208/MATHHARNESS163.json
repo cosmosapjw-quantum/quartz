@@ -1,0 +1,50 @@
+{
+  "candidates": {
+    "N163-R01": {
+      "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
+      "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "x_collisions = 0 (13 lanes); rank(x) = 255-256; static_logit_var_share(p0) = 0.879-0.974; corr(wp_go13_cn, wp_go13_kr) = 0.999945; pass top-1 = 0.24-0.43 (go13_cn/kr)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin156 FROZEN_MODELS156.json",
+        "Origin160 features160 signed-hash encoder",
+        "Origin162 C03 value-side asymmetry diagnosis"
+      ],
+      "id": "N163-R01",
+      "implementation_status": "probe_prior163.py run; RUN/probe163/PRIOR_DIAG163.json verified",
+      "initial_log_priority": 3.0288312099276113e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "clears the feature encoder and explains both pass collapse in go13_cn/kr and two-sided fan-out in gomoku15_free and go9_jp from shared-init under-training and plane-16 static mass",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N162-C03",
+        "N162-C06"
+      ],
+      "log_priority": 3.0288312099276113e-06,
+      "mission_link": "Locates the exact source of fixed-favourite priors before investing GPU compute in repairing the eight fan-out lanes.",
+      "name": "prior position-dependence and encoder-vs-training diagnosis",
+      "novelty_scope": "Quartz-internal attribution separating encoder validity from shared-init under-training and static colour-plane mass",
+      "proof": "R01.md",
+      "proposal_weight": 1.0,
+      "reserves": [
+        "go9_jp is diagnosed here (two-sided positive KV = +0.19/+0.21) but stays outside REPAIR8 per NEXT163 section 2 item 1",
+        "probe_prior163 uses train and cal0_127 rows only; test roots untouched"
+      ],
+      "stage": "R01",
+      "theory_status": "encoder defect refuted (0 collisions, full rank); static-plane plus shared-init under-training mechanism confirmed",
+      "verification": "R01_CHECK.json"
+    }
+  },
+  "namespace_state": "pending current-consumer evidence; inherited162 empirical evidence enters named compatible priors, not new credit",
+  "parent": {
+    "path": "docs/research/quartz_origin162_decision_rule_20261208/MATHHARNESS162.json",
+    "sha256": "33655921e121dcbf06f28688797ddbc2d01b21424c437ff78e7604e0a2eb69f2"
+  },
+  "schema": "origin163_stage_registry/v1"
+}
