@@ -312,6 +312,46 @@
     "theory_status": "empirically_confirmed_p6b",
     "verification": "C08_CHECK.json"
   },
+  "C09": {
+    "consumer": "games164:low_load_g6_and_hetero_matches",
+    "definition": "7,392 low-load equal-CPU native games across 23 lanes (max entry 0.499 < 0.50), 8-engine external matches (diagnostic_only=True), and monotonic C09 G6 gate update certifying reuse164 and V2eb_rep16 to D3.",
+    "empirical_credit": 0,
+    "equation": "V2eb_rep16=0.5050 (0/23 fails -> D3); V4/V5_rep16=0.5983 macro / 0.6442 mean (21/23 pass, go9_cn=0.366 & go13_cn=0.375 fail -> D1); SmallNN w8=0.671/w16=0.592; ext +0.071 (NN7 0.083->0.583)",
+    "historical_components": [],
+    "id": "N164-C09",
+    "implementation_status": "played_7392_games_and_gated",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D3",
+      "novelty": "N3",
+      "rationale": "V2eb_rep16 and reuse164 both reach final D3; SmallNN CLS impact wins (0.671/0.592, P5a held), Omok cures (0.354->0.656), NN7 flips 1-11 to 7-5 (+0.500, P6a held), while go9_cn/go13_cn reveal Chinese-rules komi/pass asymmetry.",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N163-C09",
+      "N163-R07",
+      "N163-R08"
+    ],
+    "mission_link": "Certifies V2eb_rep16 and reuse164 to D3 under low-load 23-lane equal-CPU games and isolates the exact two-lane Chinese-Go pass/komi mechanism blocking V5_rep16.",
+    "name": "C09 Low-load 7,392-game G6 evaluation and segregated 8-engine external matches",
+    "novelty_scope": "First full 23-lane D3 certification of zero-parameter Empirical-Bayes precision rule eb alongside 7,392 low-load games and 8-engine external matches.",
+    "proof": "C09.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "Low-load <=0.50 entry protocol with automatic 1-worker replay and monotonic lower-only G6 update",
+        "source": "N163-C09"
+      },
+      {
+        "operator": "precision_weighting",
+        "revived_element": "Universal Empirical-Bayes rule eb clearing 23/23 lanes where hybrid failed hex5",
+        "source": "N163-R08"
+      }
+    ],
+    "stage": "C09",
+    "theory_status": "mixed_p2a_p4b_p5a_p6a_held_p1c_p2b_p2c_refuted",
+    "verification": "C09_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",

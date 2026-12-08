@@ -1,0 +1,191 @@
+{
+  "external_games_segregated": {
+    "aggregate": {
+      "delta": 0.07142857142857142,
+      "mean_V2_frozen": 0.2306547619047619,
+      "mean_V4_rep16": 0.3020833333333333
+    },
+    "diagnostic_only": true,
+    "engines_used": [
+      "gnugo",
+      "mohex",
+      "nn7",
+      "open_spiel",
+      "pons",
+      "rapfi_nnue",
+      "rapfi_search",
+      "stockfish"
+    ],
+    "families_covered": [
+      "chess",
+      "connect4",
+      "go",
+      "gomoku",
+      "hex",
+      "tictactoe"
+    ]
+  },
+  "levels_c08": {
+    "V2eb_rep16": "D3",
+    "V2hybrid_rep16": "D3",
+    "V4_rep16": "D3",
+    "V5_rep16": "D3",
+    "reuse164": "D3"
+  },
+  "levels_c09": {
+    "V2eb_rep16": [
+      "D3",
+      []
+    ],
+    "V2hybrid_rep16": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "V4_rep16": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "V5_rep16": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "reuse164": [
+      "D3",
+      []
+    ]
+  },
+  "low_load_valid_all": true,
+  "max_baseline_entry_ratio": 0.4992987324683117,
+  "p1c_detail": {
+    "go9_jp_score": 0.5,
+    "gomoku15_omok_score": 0.65625,
+    "repair8_164_g6_failures": [
+      "go9_cn"
+    ],
+    "repair8_164_lane_mean": 0.6092498125008206,
+    "repair8_164_macro": 0.6092498125008206
+  },
+  "p5a_games": {
+    "combined_lane_mean": 0.6314895353976802,
+    "w16_lane_mean": 0.5920072821235612,
+    "w16_per_lane": {
+      "go13_jp": 0.7272727272727273,
+      "go9_cn": 0.23255813953488372,
+      "go9_jp": 0.6444444444444445,
+      "go9_kr": 0.46511627906976744,
+      "gomoku15_omok": 0.7291666666666666,
+      "gomoku15_renju": 0.5833333333333334,
+      "gomoku15_std": 0.6041666666666666,
+      "gomoku7": 0.75
+    },
+    "w8_lane_mean": 0.6709717886717992,
+    "w8_per_lane": {
+      "go13_jp": 0.6896551724137931,
+      "go9_cn": 0.3333333333333333,
+      "go9_jp": 0.6829268292682927,
+      "go9_kr": 0.6410256410256411,
+      "gomoku15_omok": 0.5833333333333334,
+      "gomoku15_renju": 0.8541666666666666,
+      "gomoku15_std": 0.6875,
+      "gomoku7": 0.8958333333333334
+    }
+  },
+  "panel_scores": {
+    "SmallNN_evb_vs_frozen_w16": {
+      "ci95": [
+        0.5506253802069612,
+        0.6379276369383788
+      ],
+      "lane_mean": 0.5920072821235612,
+      "per_lane_failures": [
+        "go9_cn"
+      ],
+      "score": 0.5920072821235611
+    },
+    "SmallNN_evb_vs_frozen_w8": {
+      "ci95": [
+        0.6284053430200818,
+        0.7130775608338641
+      ],
+      "lane_mean": 0.6709717886717992,
+      "per_lane_failures": [
+        "go9_cn"
+      ],
+      "score": 0.6709717886717992
+    },
+    "V2eb_rep16_vs_V2_rep16_23": {
+      "ci95": [
+        0.475236614504789,
+        0.5361621131102948
+      ],
+      "lane_mean": 0.5271637853236932,
+      "per_lane_failures": [],
+      "score": 0.5050476827986263
+    },
+    "V2hybrid_rep16_vs_V2_rep16_23": {
+      "ci95": [
+        0.48279677499073875,
+        0.5361152477544179
+      ],
+      "lane_mean": 0.5548118243793131,
+      "per_lane_failures": [
+        "hex5"
+      ],
+      "score": 0.5094395678518968
+    },
+    "V4_rep16_vs_V2_frozen32_23": {
+      "ci95": [
+        0.5734547601463648,
+        0.6227895802647848
+      ],
+      "lane_mean": 0.6441741191166216,
+      "per_lane_failures": [
+        "go13_cn",
+        "go9_cn"
+      ],
+      "score": 0.5983465177003597
+    },
+    "V4_rep16_vs_V2_frozen32_repair16": {
+      "ci95": [
+        0.6607446455189603,
+        0.7058973999258336
+      ],
+      "lane_mean": 0.6811045464019254,
+      "per_lane_failures": [
+        "go13_cn",
+        "go9_cn"
+      ],
+      "score": 0.6831379036800184
+    },
+    "V4_rep16_vs_V2_frozen32_repair8_164": {
+      "ci95": [
+        0.5769130721278681,
+        0.6396573463551055
+      ],
+      "lane_mean": 0.6092498125008206,
+      "per_lane_failures": [
+        "go9_cn"
+      ],
+      "score": 0.6092498125008206
+    }
+  },
+  "pass": true,
+  "predictions": {
+    "P1c": false,
+    "P2a": true,
+    "P2b": false,
+    "P2c": false,
+    "P4b": true,
+    "P5a": true,
+    "P6a": true
+  },
+  "problems": [],
+  "stage": "C09",
+  "total_native_games": 7392
+}
