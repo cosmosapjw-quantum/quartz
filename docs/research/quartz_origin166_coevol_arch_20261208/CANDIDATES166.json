@@ -160,6 +160,33 @@
     "reserves": "At 8 ms/move, dense-stem QCN-RT IPC (25-73 ms) saturates block 0 on large boards; sparse stem or asynchronous GPU pipelining is required to unlock mid-search control on N>=64",
     "theory_status": "partially_refuted_with_event_driven_discovery"
   },
+  "C07": {
+    "consumer": "MathHarness166 factorial attribution and C09 Experiment F co-evolution design",
+    "definition": "2x2x2 equal-wall-clock factorial co-evolution tournament (864 games across all 9 COEVOL9_166 lanes / 7 families) isolating Controller, CPU Observer, GPU Architecture, 3-way synergy, peak RTX 3070 VRAM, and zero-shot unseen-family LOFGO Plastic-CTM online play",
+    "equation": "111_full=0.4554 (P10 refuted); peak_vram=585 MiB <= 4096 (P11 held); main_ctrl=-0.0818, main_obs=-0.0045, main_gpu=+0.0015, synergy=+0.0565; LOFGO_PlasticCTM=0.5298 (+7.44pp vs MLP)",
+    "historical_components": [
+      "factorial_2x2x2_coevol_r08",
+      "lofgo_zeroshot_plastic_ctm_r04",
+      "static_gpu_cache_166"
+    ],
+    "implementation_status": "executed_and_verified",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1: hardware envelope P11 held (585 MiB VRAM, 0.0076% observer overhead), but pre-registered 111_full (NonMyopic+MLP) refuted P10 at 0.4554",
+      "novelty": "N3: first 2x2x2 equal-wall-clock factorial + zero-shot 7-family LOFGO online MCTS co-evolution tournament showing Plastic-CTM beats MLP by +7.44pp online despite losing offline Gaussian NLL",
+      "rationale": "Honestly reports P10 refuted (0.4554) and P11 held (585 MiB); isolates eager NonMyopic-2Step-PD (-8.18pp) as main drag while uncovering +5.65pp 3-way synergy and zero-shot Plastic-CTM beating baseline at 0.5298",
+      "significance": "S3: cleanly attributes multi-component interaction effects and proves real-time control favors Plastic-CTM (flip BCE/gain MSE) over Gaussian-NLL-selected MLP"
+    },
+    "lineage": [
+      "N165-R08",
+      "N165-C07"
+    ],
+    "mission_link": "Attributes real equal-wall-clock gameplay strength across MCTS controller, CPU search observer, and GPU architecture across all 7 game families",
+    "name": "Experiment E: 2x2x2 Factorial Co-Evolution & Zero-Shot LOFGO Online Tournament",
+    "novelty_scope": "First Yates-contrast 2x2x2 co-evolution decomposition paired with unseen-game-family Plastic-CTM online validation",
+    "reserves": "Combining EventDriven-BlockGate (C06 winner) with Plastic-CTM (C07 LOFGO winner) and local_mod QCN-RT-Direct-SE (C05 rank winner) is tested in C09 Experiment F",
+    "theory_status": "empirically_attributed_p10_refuted_p11_held"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
