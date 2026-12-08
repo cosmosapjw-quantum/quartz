@@ -1,0 +1,583 @@
+{
+  "counts": {
+    "held": 11,
+    "refuted": 3,
+    "surprise_rate": 0.21428571428571427,
+    "total": 14,
+    "untested": 0
+  },
+  "frozen_sha256": "f5d0beff0a4329b240c6798621e794c2537fa95c917beaf39dd5d4b8603b01ea",
+  "predictions": {
+    "P1a": {
+      "id": "P1a",
+      "line": "flat_prior",
+      "measured": {
+        "max_fanout_repair16_N32": 0.16015625,
+        "max_fanout_repair8_164_N32": 0.140625,
+        "per_lane": {
+          "go13_jp": 0.0234375,
+          "go9_cn": 0.140625,
+          "go9_jp": 0.00390625,
+          "go9_kr": 0.0,
+          "gomoku15_omok": 0.0,
+          "gomoku15_renju": 0.0,
+          "gomoku15_std": 0.0234375,
+          "gomoku7": 0.0
+        }
+      },
+      "stage": "C06",
+      "statement": "On test 0..255 at N=32, one-visit fan-out share (n* <= 1) < 0.25 in all 8 REPAIR8_164 lanes after GPU repair (so all 16 REPAIR16 lanes < 0.25)",
+      "threshold": {
+        "max_fanout_repair8_164_N32": 0.25
+      },
+      "verdict": "held"
+    },
+    "P1b": {
+      "id": "P1b",
+      "line": "flat_prior",
+      "measured": {
+        "max_abs_parity_v_repair8_164": 0.05988406389951706,
+        "per_lane": {
+          "go13_jp": {
+            "p0": 0.004701307509094477,
+            "p1": -0.0019094992894679308
+          },
+          "go9_cn": {
+            "p0": -0.03479982167482376,
+            "p1": -0.00149993144441396
+          },
+          "go9_jp": {
+            "p0": 0.0029684321489185095,
+            "p1": -0.002070615068078041
+          },
+          "go9_kr": {
+            "p0": 0.0014156918041408062,
+            "p1": 0.007886350154876709
+          },
+          "gomoku15_omok": {
+            "p0": 0.005998970940709114,
+            "p1": -0.015216355212032795
+          },
+          "gomoku15_renju": {
+            "p0": 0.02336779236793518,
+            "p1": 0.0006928389193490148
+          },
+          "gomoku15_std": {
+            "p0": 0.006241714581847191,
+            "p1": 0.0012960700551047921
+          },
+          "gomoku7": {
+            "p0": -0.05988406389951706,
+            "p1": -0.024349965155124664
+          }
+        }
+      },
+      "stage": "C06",
+      "statement": "On test 0..255, parity value saturation disappears across all 8 REPAIR8_164 lanes: max(|E[v|p=0]|, |E[v|p=1]|) < 0.20 in every lane",
+      "threshold": {
+        "max_abs_parity_v_mean_repair8_164": 0.2
+      },
+      "verdict": "held"
+    },
+    "P1c": {
+      "id": "P1c",
+      "line": "flat_prior",
+      "measured": {
+        "diagnostic_note": "gomoku15_omok surged 0.354->0.656 and repair8_164 mean reached 0.609 (>0.55), but go9_jp landed on 0.5000 (not >0.50) and Chinese-rules go9_cn failed G6 (0.366) with doubled pass share.",
+        "go9_jp_score": 0.5,
+        "gomoku15_omok_score": 0.65625,
+        "repair8_164_g6_failures": [
+          "go9_cn"
+        ],
+        "repair8_164_lane_mean": 0.6092498125008206,
+        "repair8_164_macro": 0.6092498125008206
+      },
+      "stage": "C09",
+      "statement": "In low-load equal-CPU games (V4_rep16 vs V2_frozen32), both gomoku15_omok and go9_jp rise above 0.50, and REPAIR8_164 mean score > 0.55 with 0/8 G6 failures",
+      "threshold": {
+        "go9_jp_min": 0.5,
+        "gomoku15_omok_min": 0.5,
+        "repair8_164_g6_failures": 0,
+        "repair8_164_mean_min": 0.55
+      },
+      "verdict": "refuted"
+    },
+    "P2a": {
+      "id": "P2a",
+      "line": "deployment",
+      "measured": {
+        "low_load_valid_all": true,
+        "max_baseline_entry_ratio": 0.4992987324683117
+      },
+      "stage": "C09",
+      "statement": "Under the R07 low-load game protocol, baseline V2 median per-move entry CPU < 0.50 * move_budget in all 23 lanes across all native C09 panels",
+      "threshold": {
+        "max_baseline_entry_ratio": 0.5
+      },
+      "verdict": "held"
+    },
+    "P2b": {
+      "id": "P2b",
+      "line": "deployment",
+      "measured": {
+        "ci95": [
+          0.5734547601463648,
+          0.6227895802647848
+        ],
+        "diagnostic_note": "6-family macro reached 0.5983 (ci95 [0.573, 0.623], 21/23 lanes passed), refuted strictly by 2 Chinese-rules Go per-lane G6 failures (go9_cn=0.366, go13_cn=0.375).",
+        "lane_mean": 0.6441741191166216,
+        "per_lane_failures": [
+          "go13_cn",
+          "go9_cn"
+        ],
+        "score": 0.5983465177003597
+      },
+      "stage": "C09",
+      "statement": "Under low-load 23-lane G6, V4_rep16 vs V2_frozen32 achieves six-family macro score >= 0.50 (l95 >= 0.45) with 0 per-lane G6 failures across all 23 lanes",
+      "threshold": {
+        "g6_failures": 0,
+        "l95_min": 0.45,
+        "macro_min": 0.5
+      },
+      "verdict": "refuted"
+    },
+    "P2c": {
+      "id": "P2c",
+      "line": "deployment",
+      "measured": {
+        "ci95": [
+          0.48279677499073875,
+          0.5361152477544179
+        ],
+        "diagnostic_note": "Macro reached 0.5094 (22/23 lanes passed), refuted strictly by 1 per-lane G6 failure on hex5 (0.396).",
+        "lane_mean": 0.5548118243793131,
+        "per_lane_failures": [
+          "hex5"
+        ],
+        "score": 0.5094395678518968
+      },
+      "stage": "C09",
+      "statement": "Under low-load 23-lane G6, V2hybrid_rep16 vs V2_rep16 achieves six-family macro score >= 0.50 (l95 >= 0.45) with 0 per-lane G6 failures across all 23 lanes",
+      "threshold": {
+        "g6_failures": 0,
+        "l95_min": 0.45,
+        "macro_min": 0.5
+      },
+      "verdict": "refuted"
+    },
+    "P3a": {
+      "id": "P3a",
+      "line": "entry",
+      "measured": {
+        "g4": {
+          "g4_pass": true,
+          "over_1_5": {
+            "V2": 1,
+            "V5": 0
+          },
+          "over_3": {
+            "V2": 0,
+            "V5": 0
+          },
+          "queries": {
+            "V2": 8832,
+            "V5": 8832
+          }
+        },
+        "reuse_N128": 1.7658442256194333,
+        "reuse_N32": 2.4279644837510763,
+        "reuse_large12_N128": 1.1099776388444849,
+        "reuse_min_N128": [
+          "go19_jp",
+          1.0342193521500387
+        ],
+        "v5_N128": 1.689847182678773,
+        "v5_N32": 2.341522676102684,
+        "v5_large12_N128": 1.1064944835012573,
+        "v5_min_N128": [
+          "go19_cn",
+          1.0215182116008856
+        ]
+      },
+      "stage": "C05",
+      "statement": "Under G5 (timing164.py), b164_reuse and b164_V5 maintain LARGE12 N=128 geomean >= 1.00, min_lane >= 0.95 across all 23 lanes at N=32 and N=128, macro l95 >= 1.00, and G4 (>1.5x <= V2, 0 >3x)",
+      "threshold": {
+        "g4_over_3x": 0,
+        "large12_N128_geomean_min": 1.0,
+        "macro_l95_min": 1.0,
+        "min_lane_min": 0.95
+      },
+      "verdict": "held"
+    },
+    "P3b": {
+      "id": "P3b",
+      "line": "entry",
+      "measured": {
+        "atexit_profile": {
+          "cap_bytes": 33554432,
+          "cap_evicts": 163610,
+          "drops": 0,
+          "hits": 906162,
+          "live_bytes": 0,
+          "puts": 1070162
+        },
+        "cap_evicts": 163610,
+        "g5d_pass": true,
+        "hits": 906162,
+        "max_pool_mib": 31.968,
+        "queries": 4600,
+        "rb0_max_pool_bytes": 0,
+        "rss_drift_mib": 1.02,
+        "rss_final_mib": 64.63,
+        "rss_round20_mib": 63.61
+      },
+      "stage": "C05",
+      "statement": "Under C05 multi-TypeId long-session server audit (4,600 interleaved 23-lane queries), thread-local TT_POOL live bytes <= 32 MiB, RSS drift (round 20->200) <= 16 MiB, clear_tt_pool164 leaves 0 retained bytes, and QUARTZ163_TT_REUSE=0 rollback has I4=0 mismatches",
+      "threshold": {
+        "i4_mismatches": 0,
+        "pool_bytes_max_mib": 32.0,
+        "post_clear_bytes": 0,
+        "rss_drift_max_mib": 16.0
+      },
+      "verdict": "held"
+    },
+    "P4a": {
+      "id": "P4a",
+      "line": "decision_rule",
+      "measured": {
+        "eb_N128": {
+          "ci95": [
+            -0.0009242655570847524,
+            -0.00016271515242778805
+          ],
+          "families": {
+            "chess": -0.0028560498801341754,
+            "connect4": -0.0005813386668438795,
+            "go": -0.0002361562546730814,
+            "gomoku": 0.00016250154035150167,
+            "hex": 0.00024158333223250425,
+            "tictactoe": 0.0
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.000874867746453803,
+          "upper95_one_sided": -0.00023045107470813397,
+          "value": -0.0005449099881778551
+        },
+        "eb_N32": {
+          "ci95": [
+            -0.009782845689309929,
+            -0.0034251875818214184
+          ],
+          "families": {
+            "chess": -0.01113315804422968,
+            "connect4": -0.006643283573281649,
+            "go": -0.002040512749386403,
+            "gomoku": -0.0008405760659880263,
+            "hex": -0.011060659227475114,
+            "tictactoe": -0.007169248773126535
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.009333360363020632,
+          "upper95_one_sided": -0.003827286669074415,
+          "value": -0.006481239738914568
+        },
+        "eb_vs_hybrid_N32": {
+          "ci95": [
+            -0.00037326995847234676,
+            0.00010900674878407858
+          ],
+          "families": {
+            "chess": -0.0013238694122032135,
+            "connect4": 0.0,
+            "go": -0.00011645681903033663,
+            "gomoku": -9.131140666850755e-05,
+            "hex": 0.0006862283908305536,
+            "tictactoe": 0.0
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.0003320365242733438,
+          "upper95_one_sided": 6.61308155762312e-05,
+          "value": -0.00014090154117858404
+        },
+        "hybrid_N128": {
+          "ci95": [
+            -0.0009341901066934914,
+            -0.00016986225464138546
+          ],
+          "families": {
+            "chess": -0.002878961590927461,
+            "connect4": -0.0005813386668438795,
+            "go": -0.00023316606740161075,
+            "gomoku": 0.00014044148630387937,
+            "hex": 0.0002425725380312822,
+            "tictactoe": 0.0
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.0008796033248386657,
+          "upper95_one_sided": -0.00023941171874629862,
+          "value": -0.0005517420501396315
+        },
+        "hybrid_N32": {
+          "ci95": [
+            -0.009628312090152186,
+            -0.0032691989966655605
+          ],
+          "families": {
+            "chess": -0.009809288632026465,
+            "connect4": -0.006643283573281649,
+            "go": -0.0019240559303560667,
+            "gomoku": -0.0007492646593195188,
+            "hex": -0.011746887618305666,
+            "tictactoe": -0.007169248773126535
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.009204022532463793,
+          "upper95_one_sided": -0.0036754601599171864,
+          "value": -0.006340338197735984
+        }
+      },
+      "stage": "C06",
+      "statement": "On repaired16_23, both hybrid - V2 and eb - V2 achieve negative six-family macro typed regret at N=32 (u95 < 0) with no family worse than +0.002 at N=32 or N=128",
+      "threshold": {
+        "N32_u95_lt": 0.0,
+        "max_family_point_le": 0.002
+      },
+      "verdict": "held"
+    },
+    "P4b": {
+      "id": "P4b",
+      "line": "decision_rule",
+      "measured": {
+        "ci95": [
+          0.475236614504789,
+          0.5361621131102948
+        ],
+        "deploy_level": "D3",
+        "lane_mean": 0.5271637853236932,
+        "per_lane_failures": [],
+        "score": 0.5050476827986263
+      },
+      "stage": "C09",
+      "statement": "Universal Empirical-Bayes rule eb (kappa0=1.0, c_prior=0.02) passes low-load 23-lane G6 (V2eb_rep16 vs V2_rep16 macro >= 0.50, l95 >= 0.45, 0 per-lane failures) with zero lane-specific parameters",
+      "threshold": {
+        "g6_failures": 0,
+        "l95_min": 0.45,
+        "macro_min": 0.5
+      },
+      "verdict": "held"
+    },
+    "P5a": {
+      "id": "P5a",
+      "line": "flat_prior",
+      "measured": {
+        "games": {
+          "combined_lane_mean": 0.6314895353976802,
+          "w16_lane_mean": 0.5920072821235612,
+          "w16_per_lane": {
+            "go13_jp": 0.7272727272727273,
+            "go9_cn": 0.23255813953488372,
+            "go9_jp": 0.6444444444444445,
+            "go9_kr": 0.46511627906976744,
+            "gomoku15_omok": 0.7291666666666666,
+            "gomoku15_renju": 0.5833333333333334,
+            "gomoku15_std": 0.6041666666666666,
+            "gomoku7": 0.75
+          },
+          "w8_lane_mean": 0.6709717886717992,
+          "w8_per_lane": {
+            "go13_jp": 0.6896551724137931,
+            "go9_cn": 0.3333333333333333,
+            "go9_jp": 0.6829268292682927,
+            "go9_kr": 0.6410256410256411,
+            "gomoku15_omok": 0.5833333333333334,
+            "gomoku15_renju": 0.8541666666666666,
+            "gomoku15_std": 0.6875,
+            "gomoku7": 0.8958333333333334
+          }
+        },
+        "impact_aggregate": {
+          "frozen_teacher_w16": {
+            "mean_ce_vs_repaired_prior": 3.5463150045332226,
+            "mean_fanout_N32": 0.19970703125,
+            "mean_parity_bias_l1": 0.4815461712896306,
+            "mean_sat95_share": 0.0
+          },
+          "frozen_teacher_w8": {
+            "mean_ce_vs_repaired_prior": 3.5769431051061282,
+            "mean_fanout_N32": 0.22900390625,
+            "mean_parity_bias_l1": 0.4615997641719939,
+            "mean_sat95_share": 0.0
+          },
+          "repaired_evb_w16": {
+            "mean_ce_vs_repaired_prior": 3.403387479257628,
+            "mean_fanout_N32": 0.0224609375,
+            "mean_parity_bias_l1": 0.035161698582138856,
+            "mean_sat95_share": 0.0
+          },
+          "repaired_evb_w8": {
+            "mean_ce_vs_repaired_prior": 3.43146142144351,
+            "mean_fanout_N32": 0.02490234375,
+            "mean_parity_bias_l1": 0.025122311425524724,
+            "mean_sat95_share": 0.0
+          },
+          "repaired_teacher_w16": {
+            "mean_ce_vs_repaired_prior": 3.3808722875387707,
+            "mean_fanout_N32": 0.0234375,
+            "mean_parity_bias_l1": 0.03188685975968578,
+            "mean_sat95_share": 0.0
+          },
+          "repaired_teacher_w8": {
+            "mean_ce_vs_repaired_prior": 3.419929208595919,
+            "mean_fanout_N32": 0.0263671875,
+            "mean_parity_bias_l1": 0.011109436808961141,
+            "mean_sat95_share": 0.0
+          }
+        },
+        "impact_static": {
+          "bias_improved_both_widths": true,
+          "ce_improved_both_widths": true,
+          "fanout_improved_both_widths": true
+        }
+      },
+      "stage": "C07/C09",
+      "statement": "In GPU small-NN CLS training impact study across REPAIR8_164, fresh w8 and w16 networks trained on repaired_evb targets beat identical-seed frozen_teacher networks in held-out policy CE and value parity bias, and score > 0.55 in low-load equal-CPU terminal games",
+      "threshold": {
+        "bias_improved": true,
+        "ce_improved": true,
+        "games_score_gt": 0.55
+      },
+      "verdict": "held"
+    },
+    "P5b": {
+      "id": "P5b",
+      "line": "selection",
+      "measured": {
+        "e4": {
+          "decisions": 1165824,
+          "lanes": 23,
+          "mismatches": 0
+        },
+        "hybrid_20k": {
+          "lanes_100pct_width_stable": 23,
+          "lanes_below_32_canonical": 21,
+          "lanes_ge90pct_width_stable": 23,
+          "lanes_with_any_width_flip": [],
+          "mean_exact_canonical_rate": 1.0,
+          "mean_width_flip_rate": 0.0
+        },
+        "last_20k": {
+          "lanes_100pct_width_stable": 22,
+          "lanes_below_32_canonical": 21,
+          "lanes_ge90pct_width_stable": 23,
+          "lanes_with_any_width_flip": [
+            "gomoku15_free"
+          ],
+          "mean_exact_canonical_rate": 0.9972826086956522,
+          "mean_width_flip_rate": 0.002717391304347826
+        }
+      },
+      "stage": "C07",
+      "statement": "At B=20,000 across 32 seeds (delta=0.010), Holm step-down retains <= 0.01 width flip rate (>= 22/23 lanes >= 90% agreement) and E4 = 0 / 1,165,824 mismatches",
+      "threshold": {
+        "e4_mismatches": 0,
+        "max_flip_rate": 0.01,
+        "min_lanes_ge_90pct": 22
+      },
+      "verdict": "held"
+    },
+    "P6a": {
+      "id": "P6a",
+      "line": "flat_prior",
+      "measured": {
+        "diagnostic_only": true,
+        "games": {
+          "aggregate": {
+            "delta": 0.07142857142857142,
+            "mean_V2_frozen": 0.2306547619047619,
+            "mean_V4_rep16": 0.3020833333333333
+          },
+          "diagnostic_only": true,
+          "engines_used": [
+            "gnugo",
+            "mohex",
+            "nn7",
+            "open_spiel",
+            "pons",
+            "rapfi_nnue",
+            "rapfi_search",
+            "stockfish"
+          ],
+          "families_covered": [
+            "chess",
+            "connect4",
+            "go",
+            "gomoku",
+            "hex",
+            "tictactoe"
+          ]
+        },
+        "probe": {
+          "aggregate": {
+            "all_cells_mean_V2_frozen": 0.12990640352522373,
+            "all_cells_mean_V4_rep16": 0.13555545397053634,
+            "all_gain_V4_minus_V2": 0.005649050445312609,
+            "repaired_cells_count": 10,
+            "repaired_gain_V4_minus_V2": 0.0043509807125001534,
+            "repaired_mean_V2_frozen": 0.03878774564035799,
+            "repaired_mean_V4_rep16": 0.04313872635285814
+          },
+          "diagnostic_only": true,
+          "engines_used": [
+            "gnugo",
+            "mohex",
+            "nn7",
+            "open_spiel",
+            "pons",
+            "rapfi_nnue",
+            "rapfi_search",
+            "stockfish"
+          ],
+          "families_covered": [
+            "chess",
+            "connect4",
+            "go",
+            "gomoku",
+            "hex",
+            "tictactoe"
+          ]
+        }
+      },
+      "stage": "C06/C09",
+      "statement": "Across the segregated heterogeneous external-engine/oracle panel (Stockfish, Pons, GNU Go, MoHex, Rapfi, Rapfi_NNUE, NN7_X1, OpenSpiel), V4_rep16 equals or improves aggregate external alignment / external match score over V2_frozen across repaired families (diagnostic_only=True)",
+      "threshold": {
+        "diagnostic_only": true,
+        "external_non_regression_or_gain": true
+      },
+      "verdict": "held"
+    },
+    "P6b": {
+      "id": "P6b",
+      "line": "deployment",
+      "measured": {
+        "bit_identical_to_c02": true,
+        "sha256": "e7e14d95c2353cd9652617aec6d60dda891eced3a2c2592d927a653cc5a0a6a6",
+        "tests": {
+          "failed": 0,
+          "ignored": 89,
+          "passed": 863,
+          "suites": 1
+        }
+      },
+      "stage": "C02/C08",
+      "statement": "Zero native identity mismatches across I1-I8 (0 mismatches on every panel) and bit-identical clean git archive HEAD C08 release build with 0 cargo test --release failures",
+      "threshold": {
+        "c08_bit_identical": true,
+        "c08_test_failures": 0,
+        "identity_mismatches": 0
+      },
+      "verdict": "held"
+    }
+  },
+  "producer_sha256": "0f2208e73c7d2b63253de256ae9e8ef6111479e703fcdb05de1dd6407c290b8a",
+  "schema": "origin164_predictions_audit/v1"
+}

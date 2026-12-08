@@ -1,0 +1,281 @@
+{
+  "exploring_lines": [
+    "flat_prior",
+    "deployment"
+  ],
+  "games": {
+    "SmallNN_evb_vs_frozen_w16": {
+      "ci95": [
+        0.5506253802069612,
+        0.6379276369383788
+      ],
+      "failures": [
+        "go9_cn"
+      ],
+      "score": 0.5920072821235611
+    },
+    "SmallNN_evb_vs_frozen_w8": {
+      "ci95": [
+        0.6284053430200818,
+        0.7130775608338641
+      ],
+      "failures": [
+        "go9_cn"
+      ],
+      "score": 0.6709717886717992
+    },
+    "V2eb_rep16_vs_V2_rep16_23": {
+      "ci95": [
+        0.475236614504789,
+        0.5361621131102948
+      ],
+      "failures": [],
+      "score": 0.5050476827986263
+    },
+    "V2hybrid_rep16_vs_V2_rep16_23": {
+      "ci95": [
+        0.48279677499073875,
+        0.5361152477544179
+      ],
+      "failures": [
+        "hex5"
+      ],
+      "score": 0.5094395678518968
+    },
+    "V4_rep16_vs_V2_frozen32_23": {
+      "ci95": [
+        0.5734547601463648,
+        0.6227895802647848
+      ],
+      "failures": [
+        "go13_cn",
+        "go9_cn"
+      ],
+      "score": 0.5983465177003597
+    },
+    "V4_rep16_vs_V2_frozen32_repair16": {
+      "ci95": [
+        0.6607446455189603,
+        0.7058973999258336
+      ],
+      "failures": [
+        "go13_cn",
+        "go9_cn"
+      ],
+      "score": 0.6831379036800184
+    },
+    "V4_rep16_vs_V2_frozen32_repair8_164": {
+      "ci95": [
+        0.5769130721278681,
+        0.6396573463551055
+      ],
+      "failures": [
+        "go9_cn"
+      ],
+      "score": 0.6092498125008206
+    }
+  },
+  "lines": {
+    "P2": {
+      "status": "unresolved; not promoted; outside the rule (separate gate)",
+      "verdict": "outside"
+    },
+    "budget": {
+      "effect": {
+        "V2_over_1_5": 1,
+        "V5_over_1_5": 0,
+        "V5_over_3": 0,
+        "queries": 8832
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "cost": {
+      "effect": "not worked on (value-identical micro-optimization remained stopped outside G5d pool lifecycle)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "decision_rule": {
+      "effect": {
+        "V2eb_deploy_level": "D3",
+        "games_V2eb_failures": [],
+        "games_V2eb_rep16_23": 0.5050476827986263,
+        "repaired16_eb_vs_hybrid_N32": -0.00014090154117858404,
+        "repaired16_eb_vs_last_N32": -0.006481239738914568,
+        "repaired16_hybrid_vs_last_N32": -0.006340338197735984
+      },
+      "effect_bound": 0.00014090154117858404,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [
+        "verify combined V5_eb bundle (reuse164 + eb + repaired16 with Chinese-Go fix) in full 23-lane games"
+      ],
+      "open_start": [
+        "why gomoku15_omok loses under hybrid/V4 in low-load games (0.354-0.396)",
+        "whether repairing gomoku15_omok and go9_jp resolves all per-lane rule losses without changing hybrid"
+      ],
+      "previous": "exploring",
+      "r": 0.005,
+      "reason": "effect below 2r or engineering-only remainder; open set did not grow; capped at one step",
+      "refuted": [],
+      "refuted_above_r": false,
+      "verdict": "narrowing"
+    },
+    "deployment": {
+      "effect": {
+        "V2eb_rep16_level": "D3",
+        "V2hybrid_rep16_level": "D1",
+        "V4_rep16_23_failures": [
+          "go13_cn",
+          "go9_cn"
+        ],
+        "V4_rep16_23_score": 0.5983465177003597,
+        "V4_rep16_level": "D1",
+        "V5_rep16_level": "D1",
+        "low_load_max_entry": 0.4992987324683117,
+        "reuse164_level": "D3"
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "reuse164 (G5d) and V2eb_rep16 (0/23 G6 failures) both reached D3, while V5_rep16 (0.5983 macro, 21/23 pass) failed G6 solely on go9_cn (0.366) and go13_cn (0.375) and V2hybrid_rep16 failed solely on hex5 (0.396)",
+      "open_end": [
+        "close Chinese-rules Go pass/komi failures (go9_cn, go13_cn) and ship V5_eb (capped reuse164 + eb) to full 23-lane D3"
+      ],
+      "open_start": [
+        "close unrepaired gomoku15_omok (0.3542) and go9_jp (0.3780) G6 failures so V4_repaired can re-enter full 23-lane D3 gating"
+      ],
+      "previous": "exploring",
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P2b",
+        "P2c"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "entry": {
+      "effect": {
+        "g5d_max_pool_mib": 31.968,
+        "g5d_rb0_pool_bytes": 0,
+        "g5d_rss_drift_mib": 1.02,
+        "reuse164_deploy_level": "D3",
+        "reuse_large12_N128": 1.1099776388444849,
+        "reuse_macro_N128": 1.7658442256194333,
+        "reuse_macro_N32": 2.4279644837510763,
+        "v5_macro_N128": 1.689847182678773,
+        "v5_macro_N32": 2.341522676102684
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "narrowing",
+      "r": 0.05,
+      "reason": "effect below 2r or engineering-only remainder; open set did not grow",
+      "refuted": [],
+      "verdict": "converging"
+    },
+    "flat_prior": {
+      "effect": {
+        "go13_cn_game_score": 0.375,
+        "go9_cn_game_score": 0.3655913978494624,
+        "go9_jp_game_score": 0.5,
+        "gomoku15_omok_game_score": 0.65625,
+        "max_abs_parity_v_164": 0.05988406389951706,
+        "max_test_fanout_164_N32": 0.140625,
+        "smallnn_w16_score": 0.5920072821235611,
+        "smallnn_w8_bias_l1": 0.025122311425524724,
+        "smallnn_w8_score": 0.6709717886717992
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "naive zero-mean parity balancing on Chinese-rules Go (komi=7.5) doubled pass share on go9_cn (0.08 vs 0.04) and go13_cn (0.08 vs 0.05), causing both Chinese-rules lanes to lose in equal-CPU games (0.366, 0.375) even while Omok surged 0.354->0.656 and gomoku7 reached 0.917",
+      "open_end": [
+        "komi-aware / pass-regularized repair specifically for Chinese-rules Go (go9_cn and go13_cn)"
+      ],
+      "open_start": [
+        "diagnosis and side-balanced repair of unrepaired gomoku15_omok and go9_jp",
+        "unbiased reference or direct game evaluation for Go19/Go13 repaired networks"
+      ],
+      "previous": "exploring",
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P1c"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "selection": {
+      "effect": {
+        "E4_mismatches": 0,
+        "hybrid_20k_100pct_lanes": 23,
+        "hybrid_20k_flip_rate": 0.0,
+        "last_20k_flip_rate": 0.002717391304347826
+      },
+      "effect_bound": 0.0,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [
+        "delta = 0.010 remains wide relative to small narrow-student gaps"
+      ],
+      "open_start": [
+        "delta = 0.010 remains wide relative to small narrow-student gaps"
+      ],
+      "previous": "narrowing",
+      "r": 0.01,
+      "reason": "effect below 2r or engineering-only remainder; open set did not grow",
+      "refuted": [],
+      "verdict": "converging"
+    },
+    "students": {
+      "effect": {
+        "E4_mismatches": 0,
+        "frontier_untouched": true,
+        "lanes_below_32_20k_hybrid": 21
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.005,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    }
+  },
+  "measurement_to_move": {
+    "deployment": "combine the two Origin164 D3 components (reuse164 + V2eb_rep16 -> V5_eb) with repaired Chinese-rules Go checkpoints and re-gate all 23 lanes under unchanged low-load G6",
+    "flat_prior": "implement komi-aware and pass-regularized GPU repair for Chinese-rules Go (go9_cn, go13_cn), eliminating pass-share doubling while preserving parity balance"
+  },
+  "predictions": {
+    "held": 11,
+    "surprise_rate": 0.21428571428571427,
+    "tested": 14,
+    "untested": 0
+  },
+  "producer_sha256": "0f0303b0c573fe8c9694dc79d9ab0da944ed8cfe3c690806a13d49c63336fa00",
+  "round_verdict": "more focused work needed",
+  "rule": "R09",
+  "schema": "origin164_convergence/v1"
+}

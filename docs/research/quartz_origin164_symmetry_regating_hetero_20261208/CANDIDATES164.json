@@ -352,6 +352,46 @@
     "theory_status": "mixed_p2a_p4b_p5a_p6a_held_p1c_p2b_p2c_refuted",
     "verification": "C09_CHECK.json"
   },
+  "C10": {
+    "consumer": "closeout164:mathharness_predictions_convergence",
+    "definition": "C10 closeout materializing MathHarness164 (1,231 retained historical contexts, KL <= 0.025, dry == real), verbatim 14-prediction audit (11/14 held, 3/14 refuted), mechanical R09 convergence verdict, 23-lane master table, and NEXT165.md.",
+    "empirical_credit": 0,
+    "equation": "contexts=1211+20=1231; preds=11/14 held (surprise=21.4%); D3={reuse164, V2eb_rep16}; exploring={flat_prior, deployment}; P2=unpromoted",
+    "historical_components": [],
+    "id": "N164-C10",
+    "implementation_status": "materialized_and_audited",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D3",
+      "novelty": "N2",
+      "rationale": "Materializes MathHarness164 cleanly (1,231 contexts, dry == real, judgments excluded from scores, P2 unpromoted), certifies reuse164 and V2eb_rep16 to D3, and hands off a sharp two-lane Chinese-Go contract in NEXT165.md.",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N163-C10",
+      "N163-R09",
+      "N163-R10"
+    ],
+    "mission_link": "Consolidates all 20 stages of Origin164 into reproducible typed weights, honest prediction/convergence verdicts, and a bounded Origin165 contract.",
+    "name": "C10 MathHarness164 materialization, 14-prediction audit, and R09 convergence closeout",
+    "novelty_scope": "First MathHarness closeout carrying 1,231 historical contexts with strictly segregated 8-engine external diagnostics and CLS small-NN training impact events.",
+    "proof": "C10.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "Identity-qualified MathHarness164 with dry == real parity, ±0.25 clip, and 0.025 KL bound",
+        "source": "N163-C10"
+      },
+      {
+        "operator": "lifetime_gate",
+        "revived_element": "Mechanical R09 one-step convergence rule and verbatim frozen R10 prediction audit",
+        "source": "N163-R09"
+      }
+    ],
+    "stage": "C10",
+    "theory_status": "verified_closeout",
+    "verification": "C10_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",
