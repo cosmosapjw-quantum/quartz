@@ -187,6 +187,32 @@
     "reserves": "Combining EventDriven-BlockGate (C06 winner) with Plastic-CTM (C07 LOFGO winner) and local_mod QCN-RT-Direct-SE (C05 rank winner) is tested in C09 Experiment F",
     "theory_status": "empirically_attributed_p10_refuted_p11_held"
   },
+  "C08": {
+    "consumer": "VERIFICATION_MATRIX166.json and C10 attestation/deployment audit",
+    "definition": "Clean-room git archive HEAD release rebuild verifying bit-identical SHA-256 to C02 mcts_demo166, full Rust release test suite (876 passed, 0 failed), disk cleanup, and 17-item epistemically tagged verification matrix",
+    "equation": "sha256_c08 == sha256_c02 (35d29c70493d); cargo_test_release = 876 passed / 0 failed (>= 875); 17/17 matrix items compiled (P12 held)",
+    "historical_components": [
+      "clean_git_archive_rebuild_165",
+      "epistemic_verification_matrix_166"
+    ],
+    "implementation_status": "bit_identical_rebuilt_and_tested",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2: clean-room git archive rebuild bit-identical to C02 and 876/876 Rust tests passed with 0 failures",
+      "novelty": "N1: 17-item epistemically tagged verification matrix spanning theory, numerical probes, native tests, and honest refutations",
+      "rationale": "Bit-identical SHA-256 match (35d29c70493d) from git archive HEAD plus 876 passing Rust tests cleanly satisfy P12",
+      "significance": "S2: guarantees zero build drift or hidden regression across all 7 game families and legacy Origin165 paths"
+    },
+    "lineage": [
+      "N165-C08",
+      "N165-R07"
+    ],
+    "mission_link": "Guarantees full engineering reproducibility and zero regression across legacy and Origin166 search infrastructure",
+    "name": "Clean-Room git archive Rebuild, 876 Rust Tests & 17-Item Verification Matrix",
+    "novelty_scope": "Machine-checkable 17-item epistemic verification matrix coupled to clean-room bit-identical Rust build",
+    "reserves": "Experiment F (C09) teacher-free self-play co-evolution and C10 MathHarness166 closeout follow next",
+    "theory_status": "implementation_verified"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",

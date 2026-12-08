@@ -1,0 +1,144 @@
+{
+  "items": [
+    {
+      "artifact": "native166/C02_VERIFY166.json",
+      "epistemic_status": "implementation_tested",
+      "evidence": "0/60 mismatches vs frozen mcts_demo165 across 5 lanes",
+      "id": "VM01",
+      "passed": true,
+      "topic": "Legacy Origin165 V5_eb non-interference (I1-I6)"
+    },
+    {
+      "artifact": "native166/C02_VERIFY166.json",
+      "epistemic_status": "implementation_tested",
+      "evidence": "0/500 game mismatches across 30246 plies and 253 forced passes",
+      "id": "VM02",
+      "passed": true,
+      "topic": "Native Rust bitboard Othello8 vs OpenSpiel rule parity (7th family)"
+    },
+    {
+      "artifact": "theory_probes166.py (R01)",
+      "epistemic_status": "theoretically_proved",
+      "evidence": "R01 probe: common-shift err=0.0, max MC err=5.86e-4, perfect-corr VOI=5.4e-178, quantile cuts spike err 3.37x",
+      "id": "VM03",
+      "passed": true,
+      "topic": "Correlated Gaussian + 3-Quantile VOC shift-invariance & spike robustness"
+    },
+    {
+      "artifact": "exp_a_counterfactual166/COUNTERFACTUAL166.json",
+      "epistemic_status": "empirically_confirmed",
+      "evidence": "3520 forks across 7 families; macro_std_G=0.1746; P(G<0|surr>0.01)=11/173 (6.36% > 5%)",
+      "id": "VM04",
+      "passed": true,
+      "topic": "Three-tier VOC separation & surrogate-vs-terminal negative-G gap (Exp A, P3)"
+    },
+    {
+      "artifact": "theory_probes166.py (R03) & observer166.rs",
+      "epistemic_status": "numerically_verified",
+      "evidence": "R03 probe: matches Cholesky to 6.94e-17 (well-conditioned) / 3.82e-17 (ill-conditioned); Rust unit tests ok",
+      "id": "VM05",
+      "passed": true,
+      "topic": "Sherman-Morrison + Joseph-symmetrized root-local ridge numerical stability"
+    },
+    {
+      "artifact": "theory_probes166.py (R04) & observer166.rs",
+      "epistemic_status": "numerically_verified",
+      "evidence": "R04 probe: Plastic-CTM max_frob=0.500 under 1000x shocks; CMM-Koopman separates transient/metastable 20.68x; Rust unit tests ok",
+      "id": "VM06",
+      "passed": true,
+      "topic": "Plastic-CTM Frobenius-clamped fast weights & CMM-Koopman stability"
+    },
+    {
+      "artifact": "src/mcts/observer166.rs & src/mcts/controller166.rs",
+      "epistemic_status": "implementation_tested",
+      "evidence": "Rust unit tests verify 0 cross-root/cross-worker leakage and immediate cache clear on weights_digest update",
+      "id": "VM07",
+      "passed": true,
+      "topic": "Observer state isolation (I_obs_iso) & static GPU cache invalidation (I_cache_inv)"
+    },
+    {
+      "artifact": "native166/C02_VERIFY166.json",
+      "epistemic_status": "implementation_tested",
+      "evidence": "All 7 observers 0.024\u20131.962 us/tick (>12.7x faster than 25 us target; Plastic-CTM=0.801 us)",
+      "id": "VM08",
+      "passed": true,
+      "topic": "CPU observer AVX2/FMA batch-1 Rust latency (< 25 us/tick)"
+    },
+    {
+      "artifact": "exp_b_observers166/OBSERVERS166.json",
+      "epistemic_status": "implementation_tested",
+      "evidence": "max_abs_err=9.54e-07 across all 6 learned models x 64 multi-step sequences x 10 output heads",
+      "id": "VM09",
+      "passed": true,
+      "topic": "Rust AVX2/FMA vs PyTorch multi-step observer parity (< 1e-5)"
+    },
+    {
+      "artifact": "exp_b_observers166/OBSERVERS166.json",
+      "epistemic_status": "empirically_confirmed",
+      "evidence": "LOFGO composite: stat=+4.346 vs lstm_res=-1.762, plastic_ctm=-1.554; Plastic-CTM partial beyond LSTM u95=-8.61e-05 < 0",
+      "id": "VM10",
+      "passed": true,
+      "topic": "Dynamic CPU observer 7-fold LOFGO zero-shot transfer & partial info beyond LSTM (P4, P5)"
+    },
+    {
+      "artifact": "exp_c_gpu_arch166/GPU_ARCH166.json",
+      "epistemic_status": "implementation_tested",
+      "evidence": "All 9 lanes (7 families) including L=1: val_err=5.96e-08, logit_err=7.45e-08, illegal_mass=0.0",
+      "id": "VM11",
+      "passed": true,
+      "topic": "GPU QCN-RT exact S_N token invariance, S_L action equivariance, 0.0 illegal mass (P6)"
+    },
+    {
+      "artifact": "exp_c_gpu_arch166/GPU_ARCH166.json",
+      "epistemic_status": "refuted",
+      "evidence": "Refuted at K=16 (p95_red=0.68%, forced_red=1.85% < 15%); narrow K=4 bottleneck confirmed -20.5% forced_err and +54.4% top-1",
+      "id": "VM12",
+      "passed": false,
+      "topic": "Compression-regret tail reduction via Legal-Action Direct Readout at K=16 (P7)"
+    },
+    {
+      "artifact": "exp_c_gpu_arch166/GPU_ARCH166.json",
+      "epistemic_status": "refuted",
+      "evidence": "Refuted: dense O(N^2) stem gave n225 speedup=0.98x (qcn_only=1.29x); channel SE dropped rank 16.6% (>10%), whereas local_mod SE rescued rank 2.6x to 4.11",
+      "id": "VM13",
+      "passed": false,
+      "topic": "QCN-RT large-board latency advantage & channel-SE rank preservation (P8)"
+    },
+    {
+      "artifact": "exp_d_controllers166/CONTROLLERS166.json",
+      "epistemic_status": "refuted",
+      "evidence": "P9 refuted (vs_fixed=0.5268, vs_unc=0.5089, vs_myopic=0.4315); EventDriven-BlockGate dominated at 0.6190 (min_fam=0.500) and transfer beat reset at 0.5417",
+      "id": "VM14",
+      "passed": false,
+      "topic": "Explicit NonMyopic-2Step-PD controller benchmark & EventDriven discovery (Exp D, P9)"
+    },
+    {
+      "artifact": "exp_e_factorial166/FACTORIAL166.json",
+      "epistemic_status": "refuted",
+      "evidence": "P10 refuted for NonMyopic+MLP (111_full=0.4554, main_ctrl=-0.0818, synergy=+0.0565); zero-shot LOFGO Plastic-CTM lifted online play +7.44pp to 0.5298",
+      "id": "VM15",
+      "passed": false,
+      "topic": "2x2x2 equal-wall-clock factorial co-evolution & LOFGO Plastic-CTM online (Exp E, P10)"
+    },
+    {
+      "artifact": "exp_e_factorial166/FACTORIAL166.json",
+      "epistemic_status": "empirically_confirmed",
+      "evidence": "Peak VRAM=585.0 MiB <= 4096 MiB (0 OOMs); observer overhead=0.0076%; static GPU cache hit=25.90%",
+      "id": "VM16",
+      "passed": true,
+      "topic": "RTX 3070 8 GB concurrent VRAM envelope (<= 4.0 GiB) & observer overhead (P11)"
+    },
+    {
+      "artifact": "native166/BUILD_C08_166.json",
+      "epistemic_status": "implementation_tested",
+      "evidence": "bit_identical=True (sha=35d29c70493d5f38...); full cargo test --release: 876 passed, 0 failed",
+      "id": "VM17",
+      "passed": true,
+      "topic": "Clean git archive HEAD release rebuild (== C02 SHA-256) & full Rust test suite (P12)"
+    }
+  ],
+  "passed_count": 13,
+  "refuted_scientific_hypotheses_count": 4,
+  "schema": "origin166_verification_matrix/v1",
+  "total_items": 17
+}
