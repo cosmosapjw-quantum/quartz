@@ -1,0 +1,55 @@
+{
+  "candidates": {
+    "N165-R01": {
+      "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
+      "definition": "Side-asymmetric decomposition of Origin164 go9_cn and go13_cn G6 blockers proving komi=7.5 explicit Z2 symmetry breaking and Chinese area-scoring +1-stone pass penalty drive White collapse (0.261 / 0.275).",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "H_{+7.5}(F_col s) = -DeltaA(s) - 7.5 != -H_{+7.5}(s); pass_cost_cn >= +1 area point/ply",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R01",
+      "implementation_status": "design_probe_completed",
+      "initial_log_priority": 2.391948254452107e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: theory diagnosis prior to C03 GPU repair",
+        "novelty": "N2: komi external-field symmetry-breaking diagnosis separating White pass collapse from Black parity across Chinese-rules Go",
+        "rationale": "Quantifies exact colour-split game collapse and pass doubling from immutable Origin164 game receipts.",
+        "significance": "S2: isolates 100% of Origin164 remaining 23-lane V5 G6 blockers (go9_cn White 0.261, go13_cn White 0.275)"
+      },
+      "lineage": [
+        "N164-R01",
+        "N164-C03",
+        "N164-C09"
+      ],
+      "log_priority": 2.391948254452107e-07,
+      "mission_link": "Preserves Quartz root decision quality per whole paid CPU under ordinary interior PUCT by removing the exact symmetry mismatch causing premature Go passing in the only two failing G6 lanes.",
+      "name": "chinese_komi_z2_breaking_diagnosis",
+      "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
+      "proof": "R01.md",
+      "proposal_weight": 1.0,
+      "reserves": [
+        {
+          "operator": "excise_z2_flip_on_komi_go",
+          "revived_element": "per-parity value diagnostic and 512-visit target regeneration",
+          "source": "N164-R01/N163-C03"
+        },
+        {
+          "operator": "side_conditioned_pass_audit",
+          "revived_element": "game-level pass share decomposition",
+          "source": "N164-C09"
+        }
+      ],
+      "stage": "R01",
+      "theory_status": "proved_deductive_and_empirically_verified_on_origin164_raws",
+      "verification": "R01_CHECK.json"
+    }
+  },
+  "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",
+  "parent": {
+    "path": "docs/research/quartz_origin164_symmetry_regating_hetero_20261208/MATHHARNESS164.json",
+    "sha256": "a2abeab6f750a64c31a0eb2c2e9740c67d14337505e0417f46b4aec1077c7a02"
+  },
+  "schema": "origin165_stage_registry/v1"
+}
