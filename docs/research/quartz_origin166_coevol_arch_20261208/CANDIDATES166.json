@@ -25,5 +25,31 @@
     "novelty_scope": "Correlated-covariance and quantile-exceedance VOC formulation replacing marginal variance heuristics",
     "reserves": "Gaussian approximation underestimates multimodal tactical spikes; paired with quantile exceedance and empirical counterfactual G(q|H) in R02",
     "theory_status": "derived_and_numerically_checked"
+  },
+  "R02": {
+    "consumer": "src/mcts/coevol166.rs (counterfactual mode) & counterfactual166.py",
+    "definition": "Three-way distinction between ideal Bayesian VOI, MCTS relative-update surrogate, and realized terminal gain G(q|H) with two verified counterexamples",
+    "equation": "G(q|H) = E[U_{a_q} - U_{a_0} | H, q]; propensity p(q|H_t) logged; Branch A vs Branch B paired CRN",
+    "historical_components": [
+      "forked_voc_lab",
+      "origin165_abinitio_selfplay"
+    ],
+    "implementation_status": "specified_for_C03_experiment_A",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1: counterfactual data contract awaiting C03 execution",
+      "novelty": "N2: constructive negative-G false-positive and horizon-2 myopic counterexamples plus propensity-logged Branch A/B fork contract",
+      "rationale": "Establishes falsifiable separation between surrogate churn and true terminal utility gain",
+      "significance": "S2: demonstrates G = -0.598 under +0.098 surrogate and V2 = +0.380 under V1 ~ 0, blocking deceptive objective design"
+    },
+    "lineage": [
+      "N165-R01",
+      "N165-C09"
+    ],
+    "mission_link": "Ensures every controller allocation targets actual decision quality rather than inflated MCTS value churn",
+    "name": "Realized Terminal Gain G(q|H) & Randomized Counterfactual Fork Protocol",
+    "novelty_scope": "Explicit falsification of surrogate-gain equivalence and myopic stopping paired with propensity-logged teacher-free counterfactual forks",
+    "reserves": "Paired rollout variance on large games (chess, go9_cn) requires sufficient root diversity and exact-solver anchors on smaller games",
+    "theory_status": "derived_and_numerically_checked"
   }
 }
