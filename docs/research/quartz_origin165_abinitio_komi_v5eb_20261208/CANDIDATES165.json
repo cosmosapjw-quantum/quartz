@@ -309,5 +309,39 @@
     "stage": "R08",
     "theory_status": "gate_thresholds_frozen_verbatim",
     "verification": "R08_CHECK.json"
+  },
+  "R09": {
+    "consumer": "make_harness165.py, convergence165.py (C10)",
+    "definition": "Upgraded MathHarness165 (1,251 retained contexts, +-0.25 clip, <=0.025 KL shift, strict diagnostic_only and judgment segregation) and mechanical R09 convergence rule adding the abinitio_small_nn research line.",
+    "empirical_credit": 0,
+    "equation": "D_KL(w^(t+1) || w^(t)) <= 0.025; w_i >= 0.20/1251; |Delta_ell| <= 0.25; W(diagnostic_only)=0",
+    "historical_components": [],
+    "id": "N165-R09",
+    "implementation_status": "ready_for_c10_execution",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: harness specification ready for C10",
+      "novelty": "N2: 1,251-context MathHarness165 adding zero-teacher abinitio_small_nn and Chinese-Go D4 repair units under mirror-descent KL caps",
+      "rationale": "Preserves all 1,231 historical contexts and freezes mechanical convergence transitions prior to C01.",
+      "significance": "S2: mechanically tracks convergence across core MCTS deployment and the new abinitio_small_nn track"
+    },
+    "lineage": [
+      "N164-R09",
+      "N164-C10"
+    ],
+    "mission_link": "Converts cumulative empirical evidence across 1,251 historical contexts into bounded mutation weights while mechanically distinguishing converged search infrastructure from active research lines.",
+    "name": "mathharness165_1251_contexts_and_mechanical_convergence",
+    "novelty_scope": "Mirror-descent PAC-Bayes sequential evidence accumulation with Bayesian brain precision caps over 1,251 retained MCTS research contexts.",
+    "proof": "R09.md",
+    "reserves": [
+      {
+        "operator": "extend_1231_to_1251_with_abinitio_units",
+        "revived_element": "bounded-KL 1,231-context MathHarness and mechanical convergence rule",
+        "source": "N164-R09/N164-C10"
+      }
+    ],
+    "stage": "R09",
+    "theory_status": "convergence_and_harness_contract_frozen",
+    "verification": "R09_CHECK.json"
   }
 }

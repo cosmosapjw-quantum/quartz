@@ -28,7 +28,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.12499999820451063,
+      "proposal_weight": 0.11111110848216421,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -73,7 +73,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.12499999205696086,
+      "proposal_weight": 0.11111110301767559,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -118,7 +118,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.12499999467521405,
+      "proposal_weight": 0.11111110534501172,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -163,7 +163,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.12500000648966295,
+      "proposal_weight": 0.11111111584674395,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -209,7 +209,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.12500000226446484,
+      "proposal_weight": 0.11111111209101233,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -254,7 +254,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.12499999703657422,
+      "proposal_weight": 0.11111110744399852,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -299,7 +299,7 @@
       "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
       "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
       "proof": "R07.md",
-      "proposal_weight": 0.12500000411902062,
+      "proposal_weight": 0.11111111373950637,
       "reserves": [
         {
           "operator": "extend_I1_I6_with_I7_I8_I9",
@@ -339,7 +339,7 @@
       "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
       "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
       "proof": "R08.md",
-      "proposal_weight": 0.1250000051535919,
+      "proposal_weight": 0.11111111465912527,
       "reserves": [
         {
           "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
@@ -350,6 +350,45 @@
       "stage": "R08",
       "theory_status": "gate_thresholds_frozen_verbatim",
       "verification": "R08_CHECK.json"
+    },
+    "N165-R09": {
+      "consumer": "make_harness165.py, convergence165.py (C10)",
+      "definition": "Upgraded MathHarness165 (1,251 retained contexts, +-0.25 clip, <=0.025 KL shift, strict diagnostic_only and judgment segregation) and mechanical R09 convergence rule adding the abinitio_small_nn research line.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "D_KL(w^(t+1) || w^(t)) <= 0.025; w_i >= 0.20/1251; |Delta_ell| <= 0.25; W(diagnostic_only)=0",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R09",
+      "implementation_status": "ready_for_c10_execution",
+      "initial_log_priority": 3.617365484239115e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: harness specification ready for C10",
+        "novelty": "N2: 1,251-context MathHarness165 adding zero-teacher abinitio_small_nn and Chinese-Go D4 repair units under mirror-descent KL caps",
+        "rationale": "Preserves all 1,231 historical contexts and freezes mechanical convergence transitions prior to C01.",
+        "significance": "S2: mechanically tracks convergence across core MCTS deployment and the new abinitio_small_nn track"
+      },
+      "lineage": [
+        "N164-R09",
+        "N164-C10"
+      ],
+      "log_priority": 3.617365484239115e-07,
+      "mission_link": "Converts cumulative empirical evidence across 1,251 historical contexts into bounded mutation weights while mechanically distinguishing converged search infrastructure from active research lines.",
+      "name": "mathharness165_1251_contexts_and_mechanical_convergence",
+      "novelty_scope": "Mirror-descent PAC-Bayes sequential evidence accumulation with Bayesian brain precision caps over 1,251 retained MCTS research contexts.",
+      "proof": "R09.md",
+      "proposal_weight": 0.11111111937476215,
+      "reserves": [
+        {
+          "operator": "extend_1231_to_1251_with_abinitio_units",
+          "revived_element": "bounded-KL 1,231-context MathHarness and mechanical convergence rule",
+          "source": "N164-R09/N164-C10"
+        }
+      ],
+      "stage": "R09",
+      "theory_status": "convergence_and_harness_contract_frozen",
+      "verification": "R09_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",
