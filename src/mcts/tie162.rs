@@ -22,6 +22,7 @@ pub(crate) enum Tie162 {
     Prior,
     Q,
     Hybrid,
+    Eb,
 }
 
 impl Tie162 {
@@ -31,6 +32,7 @@ impl Tie162 {
             Tie162::Prior => "prior",
             Tie162::Q => "q",
             Tie162::Hybrid => "hybrid",
+            Tie162::Eb => "eb",
         }
     }
 }
@@ -45,36 +47,102 @@ pub(crate) fn v4_163() -> bool {
     *ON.get_or_init(|| std::env::var("QUARTZ163_V4").as_deref() == Ok("1"))
 }
 
+pub(crate) fn v5_164() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ164_V5").as_deref() == Ok("1"))
+}
+
+fn parse_tristate_tt(
+    lazy_env: Option<&str>,
+    v3: bool,
+    pref_env: Option<&str>,
+    reuse_env: Option<&str>,
+    v4: bool,
+    v5: bool,
+) -> (bool, bool, bool) {
+    let reuse = match reuse_env {
+        Some("0") => false,
+        Some("1") => true,
+        _ => v4 || v5,
+    };
+    let pref = match pref_env {
+        Some("0") => false,
+        Some("1") => true,
+        _ => reuse,
+    };
+    let lazy = match lazy_env {
+        Some("0") => false,
+        Some("1") => true,
+        _ => v3 || reuse,
+    };
+    (lazy, pref, reuse)
+}
+
 pub(crate) fn tt_reuse163() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var("QUARTZ163_TT_REUSE").as_deref() == Ok("1") || v4_163())
+    *ON.get_or_init(|| {
+        parse_tristate_tt(
+            std::env::var("QUARTZ162_LAZY_TT").ok().as_deref(),
+            v3_162(),
+            std::env::var("QUARTZ163_LAZY_PREFETCH").ok().as_deref(),
+            std::env::var("QUARTZ163_TT_REUSE").ok().as_deref(),
+            v4_163(),
+            v5_164(),
+        )
+        .2
+    })
 }
 
 pub(crate) fn lazy_prefetch163() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var("QUARTZ163_LAZY_PREFETCH").as_deref() == Ok("1") || tt_reuse163())
+    *ON.get_or_init(|| {
+        parse_tristate_tt(
+            std::env::var("QUARTZ162_LAZY_TT").ok().as_deref(),
+            v3_162(),
+            std::env::var("QUARTZ163_LAZY_PREFETCH").ok().as_deref(),
+            std::env::var("QUARTZ163_TT_REUSE").ok().as_deref(),
+            v4_163(),
+            v5_164(),
+        )
+        .1
+    })
 }
 
 pub(crate) fn lazy_tt162() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var("QUARTZ162_LAZY_TT").as_deref() == Ok("1") || v3_162() || tt_reuse163())
+    *ON.get_or_init(|| {
+        parse_tristate_tt(
+            std::env::var("QUARTZ162_LAZY_TT").ok().as_deref(),
+            v3_162(),
+            std::env::var("QUARTZ163_LAZY_PREFETCH").ok().as_deref(),
+            std::env::var("QUARTZ163_TT_REUSE").ok().as_deref(),
+            v4_163(),
+            v5_164(),
+        )
+        .0
+    })
 }
 
 #[cfg(test)]
 fn parse_tt163(lazy_env: bool, v3: bool, pref_env: bool, reuse_env: bool, v4: bool) -> (bool, bool, bool) {
-    let reuse = reuse_env || v4;
-    let pref = pref_env || reuse;
-    let lazy = lazy_env || v3 || reuse;
-    (lazy, pref, reuse)
+    parse_tristate_tt(
+        lazy_env.then_some("1"),
+        v3,
+        pref_env.then_some("1"),
+        reuse_env.then_some("1"),
+        v4,
+        false,
+    )
 }
 
-fn parse162(value: Option<&str>, v3: bool) -> Result<Option<Tie162>, String> {
+fn parse162(value: Option<&str>, bundle_hybrid: bool) -> Result<Option<Tie162>, String> {
     match value {
-        None => Ok(if v3 { Some(Tie162::Hybrid) } else { None }),
+        None => Ok(if bundle_hybrid { Some(Tie162::Hybrid) } else { None }),
         Some("last") => Ok(Some(Tie162::Last)),
         Some("prior") => Ok(Some(Tie162::Prior)),
         Some("q") => Ok(Some(Tie162::Q)),
         Some("hybrid") => Ok(Some(Tie162::Hybrid)),
+        Some("eb") => Ok(Some(Tie162::Eb)),
         Some(other) => Err(format!("QUARTZ162_TIE: unknown rule {other:?}")),
     }
 }
@@ -82,8 +150,24 @@ fn parse162(value: Option<&str>, v3: bool) -> Result<Option<Tie162>, String> {
 /// The process's rule; an unknown value is a configuration error reported on first use.
 pub(crate) fn tie162() -> Result<Option<Tie162>, String> {
     static MODE: OnceLock<Result<Option<Tie162>, String>> = OnceLock::new();
-    MODE.get_or_init(|| parse162(std::env::var("QUARTZ162_TIE").ok().as_deref(), v3_162() || v4_163())).clone()
+    MODE.get_or_init(|| {
+        parse162(
+            std::env::var("QUARTZ162_TIE").ok().as_deref(),
+            v3_162() || v4_163() || v5_164(),
+        )
+    })
+    .clone()
 }
+
+pub(crate) fn eb_report164() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ164_EB_REPORT").as_deref() == Ok("1"))
+}
+
+/// Origin164 R04 universal precision-weighted Empirical-Bayes constants (frozen on cal 0..127).
+const KAPPA0_164: f64 = 1.0;
+const CPRIOR_164: f64 = 0.02;
+const EPS_P_164: f64 = 1e-6;
 
 /// One root edge as the rules see it: move id, prior, visits, summed value (root player's view).
 #[derive(Clone, Copy, Debug)]
@@ -101,6 +185,7 @@ pub(crate) struct Decision162 {
     pub prior: usize,
     pub q: usize,
     pub hybrid: usize,
+    pub eb: usize,
     pub top: u32,
     pub tied: usize,
     pub overridden: bool,
@@ -114,6 +199,7 @@ impl Decision162 {
             Tie162::Prior => self.prior,
             Tie162::Q => self.q,
             Tie162::Hybrid => self.hybrid,
+            Tie162::Eb => self.eb,
         }
     }
 }
@@ -145,6 +231,38 @@ fn argbest(edges: &[Edge162], tied: &[usize], better: fn(&Edge162, &Edge162) -> 
     best
 }
 
+fn pick_eb164(edges: &[Edge162], tied: &[usize], top: u32, prior: usize) -> usize {
+    if top <= 1 {
+        return prior;
+    }
+    let mut sum_q = 0.0f64;
+    let mut cnt_q = 0usize;
+    for &i in tied {
+        if let Some(q) = q_of(&edges[i]) {
+            sum_q += q;
+            cnt_q += 1;
+        }
+    }
+    let q_bar = if cnt_q > 0 { sum_q / (cnt_q as f64) } else { 0.0 };
+    let nm1 = f64::from(top - 1);
+    let alpha = nm1 / (nm1 + KAPPA0_164);
+    let score_of = |e: &Edge162| -> f64 {
+        let qv = q_of(e).unwrap_or(-1e9);
+        let lp = f64::from(e.p).max(EPS_P_164).ln();
+        alpha * qv + (1.0 - alpha) * (q_bar + CPRIOR_164 * lp)
+    };
+    let mut best = tied[0];
+    let mut best_s = score_of(&edges[best]);
+    for &i in &tied[1..] {
+        let s = score_of(&edges[i]);
+        if s > best_s || (s == best_s && prior_better(&edges[i], &edges[best])) {
+            best = i;
+            best_s = s;
+        }
+    }
+    best
+}
+
 /// Apply every rule to a finished root. `native` is the index of the engine's answer in `edges`
 /// (None when the engine's move is not a materialized edge). None when there is no edge.
 pub(crate) fn decide162(edges: &[Edge162], native: Option<usize>) -> Option<Decision162> {
@@ -159,12 +277,13 @@ pub(crate) fn decide162(edges: &[Edge162], native: Option<usize>) -> Option<Deci
     let native_idx = native.unwrap_or(usize::MAX);
     if overridden {
         return Some(Decision162 { native: native_idx, last, prior: native_idx, q: native_idx, hybrid: native_idx,
-                                  top, tied: tied.len(), overridden });
+                                  eb: native_idx, top, tied: tied.len(), overridden });
     }
     let prior = argbest(edges, &tied, prior_better);
     let q = argbest(edges, &tied, q_better);
     let hybrid = if top >= 2 { q } else { prior };
-    Some(Decision162 { native: native_idx, last, prior, q, hybrid, top, tied: tied.len(), overridden })
+    let eb = pick_eb164(edges, &tied, top, prior);
+    Some(Decision162 { native: native_idx, last, prior, q, hybrid, eb, top, tied: tied.len(), overridden })
 }
 
 #[cfg(test)]
@@ -258,5 +377,42 @@ mod tests162 {
         assert_eq!(parse_tt163(false, false, false, true, false), (true, true, true));
         assert_eq!(parse_tt163(false, false, false, false, true), (true, true, true));
         assert_eq!(parse_tt163(false, true, false, false, false), (true, false, false));
+    }
+
+    #[test]
+    fn tie164_tristate_rollback_overrides_v4_and_v5() {
+        // Explicit QUARTZ163_TT_REUSE="0" must disable reuse, prefetch, and lazy even under V4 or V5.
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), true, false), (false, false, false));
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, true), (false, false, false));
+        assert_eq!(parse_tristate_tt(None, false, None, None, false, true), (true, true, true));
+        assert_eq!(parse_tristate_tt(Some("1"), false, None, Some("0"), true, false), (true, false, false));
+    }
+
+    #[test]
+    fn tie164_eb_precision_arbitration_and_invariants() {
+        // At n* <= 1, eb equals prior identically.
+        let one = [e(4, 0.4, 1, -0.6), e(8, 0.35, 1, 0.9)];
+        let d1 = decide162(&one, Some(1)).unwrap();
+        assert_eq!(d1.eb, d1.prior);
+        assert_eq!(d1.eb, 0);
+
+        // At n* = 2, tiny Q noise (0.005) does not overturn a 10x stronger prior (threshold ~0.046).
+        let noisy = [e(1, 0.50, 2, 0.100), e(2, 0.05, 2, 0.105)];
+        let dn = decide162(&noisy, Some(1)).unwrap();
+        assert_eq!(dn.hybrid, 1);
+        assert_eq!(dn.eb, 0);
+
+        // At n* = 2, clear tactical Q advantage (0.20 > 0.046) wins under eb just like hybrid.
+        let clear = [e(1, 0.50, 2, 0.10), e(2, 0.05, 2, 0.30)];
+        let dc = decide162(&clear, Some(1)).unwrap();
+        assert_eq!(dc.hybrid, 1);
+        assert_eq!(dc.eb, 1);
+
+        // Native overrides are conserved by eb.
+        let ov = [e(4, 0.6, 3, 0.1), e(8, 0.3, 3, 0.2), e(6, 0.1, 1, 1.0)];
+        let dov = decide162(&ov, Some(2)).unwrap();
+        assert!(dov.overridden);
+        assert_eq!(dov.eb, 2);
+        assert_eq!(parse162(Some("eb"), false), Ok(Some(Tie162::Eb)));
     }
 }

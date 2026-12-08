@@ -38,6 +38,46 @@
     "theory_status": "verified_contract",
     "verification": "C01_CHECK.json"
   },
+  "C02": {
+    "consumer": "identity164:panels_and_lowload",
+    "definition": "Native Rust implementation of 32 MiB/thread cross-TypeId homeostatic TT_POOL cap, QUARTZ163_TT_REUSE=0 tri-state rollback, universal Tie162::Eb (kappa0=1.0, c_prior=0.02), and QUARTZ164_V5; verified with 0 mismatches across I1-I8.",
+    "empirical_credit": 0,
+    "equation": "mismatches(I1..I8) = 0; interleaved_cap4_evicts = 20294 > 0 with max_live <= 4 MiB; rollback_disabled = 1472/1472",
+    "historical_components": [],
+    "id": "N164-C02",
+    "implementation_status": "built_tested_and_identity_verified",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1",
+      "novelty": "N2",
+      "rationale": "All 8 native identity/rollback panels pass with 0 mismatches including 20,294 forced cross-TypeId pool evictions and 1,472/1,472 tri-state rollbacks.",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-C02",
+      "N163-R03",
+      "N163-R04"
+    ],
+    "mission_link": "Turns R03 homeostatic pool/rollback theory and R04 striatal precision tie-breaking into verified, zero-mismatch native Rust code.",
+    "name": "C02 native Rust implementation (capped TT pool, tri-state rollback, Tie162::Eb) and I1-I8 verification",
+    "novelty_scope": "First homeostatic cross-TypeId byte-capped TT pool and basal-ganglia Empirical-Bayes tie rule compiled and identity-verified in native Rust.",
+    "proof": "C02.md",
+    "reserves": [
+      {
+        "operator": "lifetime_gate",
+        "revived_element": "per-thread bounded TT bucket lifecycle with clean clear hook",
+        "source": "N163-C02"
+      },
+      {
+        "operator": "variance_allocation",
+        "revived_element": "precision-weighted Q vs prior root arbitration",
+        "source": "N163-R05"
+      }
+    ],
+    "stage": "C02",
+    "theory_status": "implemented_and_verified",
+    "verification": "C02_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",

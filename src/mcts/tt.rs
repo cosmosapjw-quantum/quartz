@@ -126,6 +126,51 @@ const PROBE_WINDOW: usize = 8;
 
 /// Maximum bumpalo arena capacity eligible for thread-local bucket recycling (512 KiB).
 const MAX_RECYCLED_ARENA_BYTES: usize = 512 * 1024;
+/// Default homeostatic per-thread cross-TypeId TT pool byte ceiling (Origin164 R03: 32 MiB).
+const DEFAULT_TT_POOL_CAP_MIB164: usize = 32;
+
+static TT_POOL_HITS164: AtomicU64 = AtomicU64::new(0);
+static TT_POOL_PUTS164: AtomicU64 = AtomicU64::new(0);
+static TT_POOL_DROPS164: AtomicU64 = AtomicU64::new(0);
+static TT_POOL_CAP_EVICTS164: AtomicU64 = AtomicU64::new(0);
+
+pub(crate) fn tt_pool_cap_bytes164() -> usize {
+    static CAP: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *CAP.get_or_init(|| {
+        let mib = std::env::var("QUARTZ164_TT_POOL_CAP_MIB")
+            .ok()
+            .and_then(|s| s.parse::<usize>().ok())
+            .map(|v| v.clamp(1, 1024))
+            .unwrap_or(DEFAULT_TT_POOL_CAP_MIB164);
+        mib * 1024 * 1024
+    })
+}
+
+extern "C" fn tt_profile_dump164() {
+    let (hits, puts, drops, evicts, live) = tt_pool_stats164();
+    eprintln!(
+        "{{\"quartz164_tt_profile\":{{\"cap_bytes\":{},\"live_bytes\":{},\"hits\":{},\"puts\":{},\"drops\":{},\"cap_evicts\":{}}}}}",
+        tt_pool_cap_bytes164(),
+        live,
+        hits,
+        puts,
+        drops,
+        evicts
+    );
+}
+
+pub(crate) fn tt_profile164() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| {
+        let on = std::env::var("QUARTZ164_TT_PROFILE").as_deref() == Ok("1");
+        if on {
+            unsafe {
+                libc::atexit(tt_profile_dump164);
+            }
+        }
+        on
+    })
+}
 
 struct RecycledBucket<M: Copy + Send + Sync + 'static> {
     slots: Box<[TtSlot<M>]>,
@@ -133,9 +178,128 @@ struct RecycledBucket<M: Copy + Send + Sync + 'static> {
     arena: Bump,
 }
 
+struct PoolEntry164 {
+    bytes: usize,
+    seq: u64,
+    payload: Box<dyn Any>,
+}
+
+#[derive(Default)]
+struct TtPool164 {
+    buckets: HashMap<TypeId, Vec<PoolEntry164>>,
+    total_bytes: usize,
+    next_seq: u64,
+}
+
+impl TtPool164 {
+    fn pop<M: Copy + Send + Sync + 'static>(&mut self) -> Option<Box<RecycledBucket<M>>> {
+        let tid = TypeId::of::<M>();
+        let entry = self.buckets.get_mut(&tid)?.pop()?;
+        self.total_bytes = self.total_bytes.saturating_sub(entry.bytes);
+        TT_POOL_HITS164.fetch_add(1, Ordering::Relaxed);
+        entry.payload.downcast::<RecycledBucket<M>>().ok()
+    }
+
+    fn evict_one_oldest(&mut self, prefer_not: TypeId) -> bool {
+        let mut victim: Option<(TypeId, usize, u64)> = None;
+        for (&tid, list) in &self.buckets {
+            if tid == prefer_not || list.is_empty() {
+                continue;
+            }
+            if let Some(first) = list.first() {
+                if victim.map_or(true, |(_, _, s)| first.seq < s) {
+                    victim = Some((tid, 0, first.seq));
+                }
+            }
+        }
+        if victim.is_none() {
+            if let Some(list) = self.buckets.get(&prefer_not) {
+                if let Some(first) = list.first() {
+                    victim = Some((prefer_not, 0, first.seq));
+                }
+            }
+        }
+        if let Some((tid, idx, _)) = victim {
+            if let Some(list) = self.buckets.get_mut(&tid) {
+                let removed = list.remove(idx);
+                self.total_bytes = self.total_bytes.saturating_sub(removed.bytes);
+                TT_POOL_CAP_EVICTS164.fetch_add(1, Ordering::Relaxed);
+                return true;
+            }
+        }
+        false
+    }
+
+    fn push<M: Copy + Send + Sync + 'static>(&mut self, bucket: RecycledBucket<M>, cap: usize) {
+        let entry_bytes = bucket.slots.len() * std::mem::size_of::<TtSlot<M>>() + bucket.arena.allocated_bytes();
+        let tid = TypeId::of::<M>();
+        if entry_bytes > cap {
+            TT_POOL_DROPS164.fetch_add(1, Ordering::Relaxed);
+            return;
+        }
+        let existing_len = self.buckets.get(&tid).map_or(0, Vec::len);
+        if existing_len >= NUM_BUCKETS {
+            TT_POOL_DROPS164.fetch_add(1, Ordering::Relaxed);
+            return;
+        }
+        while self.total_bytes.saturating_add(entry_bytes) > cap && self.total_bytes > 0 {
+            if !self.evict_one_oldest(tid) {
+                break;
+            }
+        }
+        if self.total_bytes.saturating_add(entry_bytes) <= cap {
+            self.next_seq = self.next_seq.wrapping_add(1);
+            let seq = self.next_seq;
+            let list = self.buckets.entry(tid).or_default();
+            if list.len() < NUM_BUCKETS {
+                list.push(PoolEntry164 {
+                    bytes: entry_bytes,
+                    seq,
+                    payload: Box::new(bucket),
+                });
+                self.total_bytes += entry_bytes;
+                TT_POOL_PUTS164.fetch_add(1, Ordering::Relaxed);
+                return;
+            }
+        }
+        TT_POOL_DROPS164.fetch_add(1, Ordering::Relaxed);
+    }
+
+    fn clear(&mut self) -> usize {
+        let freed = self.total_bytes;
+        self.buckets.clear();
+        self.total_bytes = 0;
+        freed
+    }
+}
+
 thread_local! {
-    static TT_POOL163: RefCell<HashMap<TypeId, Vec<Box<dyn Any>>>> =
-        RefCell::new(HashMap::new());
+    static TT_POOL163: RefCell<TtPool164> = RefCell::new(TtPool164::default());
+}
+
+/// Origin164 R03: release all thread-local recycled TT buckets on the calling thread and return freed bytes.
+pub fn clear_thread_local_tt_pool164() -> usize {
+    TT_POOL163
+        .try_with(|cell| cell.try_borrow_mut().map(|mut p| p.clear()).unwrap_or(0))
+        .unwrap_or(0)
+}
+
+/// Origin164 R03: current recycled TT pool bytes retained on the calling thread across all TypeIds.
+pub fn thread_local_tt_pool_bytes164() -> usize {
+    TT_POOL163
+        .try_with(|cell| cell.try_borrow().map(|p| p.total_bytes).unwrap_or(0))
+        .unwrap_or(0)
+}
+
+/// Origin164 R03: process-wide pool hit/put/drop/evict counts plus calling thread's live bytes.
+pub fn tt_pool_stats164() -> (u64, u64, u64, u64, usize) {
+    (
+        TT_POOL_HITS164.load(Ordering::Relaxed),
+        TT_POOL_PUTS164.load(Ordering::Relaxed),
+        TT_POOL_DROPS164.load(Ordering::Relaxed),
+        TT_POOL_CAP_EVICTS164.load(Ordering::Relaxed),
+        thread_local_tt_pool_bytes164(),
+    )
 }
 
 struct TtBucket<M: Copy + Send + Sync + 'static> {
@@ -223,14 +387,9 @@ impl<M: Copy + Send + Sync + 'static> TtBucket<M> {
     fn ensure(&mut self, slot_ptr: &AtomicPtr<TtSlot<M>>) {
         if self.slots.is_empty() {
             if self.reuse_track {
+                let _ = tt_profile164();
                 let recycled = TT_POOL163
-                    .try_with(|cell| {
-                        cell.try_borrow_mut().ok().and_then(|mut map| {
-                            map.get_mut(&TypeId::of::<M>())
-                                .and_then(|list| list.pop())
-                                .and_then(|b| b.downcast::<RecycledBucket<M>>().ok())
-                        })
-                    })
+                    .try_with(|cell| cell.try_borrow_mut().ok().and_then(|mut pool| pool.pop::<M>()))
                     .ok()
                     .flatten();
                 if let Some(r) = recycled {
@@ -275,18 +434,21 @@ impl<M: Copy + Send + Sync + 'static> Drop for TtBucket<M> {
                 let slots = std::mem::replace(&mut self.slots, Vec::new().into_boxed_slice());
                 let occupied = std::mem::take(&mut self.occupied);
                 let arena = std::mem::replace(&mut self.arena, Bump::new());
+                let cap = tt_pool_cap_bytes164();
                 let _ = TT_POOL163.try_with(|cell| {
-                    if let Ok(mut map) = cell.try_borrow_mut() {
-                        let list = map.entry(TypeId::of::<M>()).or_default();
-                        if list.len() < NUM_BUCKETS {
-                            list.push(Box::new(RecycledBucket::<M> {
+                    if let Ok(mut pool) = cell.try_borrow_mut() {
+                        pool.push(
+                            RecycledBucket::<M> {
                                 slots,
                                 occupied,
                                 arena,
-                            }));
-                        }
+                            },
+                            cap,
+                        );
                     }
                 });
+            } else {
+                TT_POOL_DROPS164.fetch_add(1, Ordering::Relaxed);
             }
             return;
         }
@@ -1402,5 +1564,41 @@ mod tests {
             .map(|b| b.read().slots.iter().filter(|s| !s.is_vacant()).count())
             .sum();
         assert_eq!(tt.size(), scan_count);
+    }
+
+    #[test]
+    fn tt_pool164_homeostatic_cross_typeid_cap_and_clear() {
+        #[derive(Clone, Copy)]
+        struct M164A(u16);
+        #[derive(Clone, Copy)]
+        struct M164B(u32);
+        #[derive(Clone, Copy)]
+        struct M164C(u64);
+        let _ = super::clear_thread_local_tt_pool164();
+        assert_eq!(super::thread_local_tt_pool_bytes164(), 0);
+        let cap = super::tt_pool_cap_bytes164();
+        // Materialize all 256 buckets across three distinct TypeIds (3 * ~20 MiB > 32 MiB cap).
+        for round in 0..2u64 {
+            let ta = TranspositionTable::<M164A>::with_layout_163(true, true, true, true);
+            let tb = TranspositionTable::<M164B>::with_layout_163(true, true, true, true);
+            let tc = TranspositionTable::<M164C>::with_layout_163(true, true, true, true);
+            for b in 0..super::NUM_BUCKETS as u64 {
+                let h = b | ((round + 1) << 16) | 1;
+                let _ = ta.get_or_create(h, None);
+                let _ = tb.get_or_create(h, None);
+                let _ = tc.get_or_create(h, None);
+            }
+            drop(ta);
+            assert!(super::thread_local_tt_pool_bytes164() <= cap);
+            drop(tb);
+            assert!(super::thread_local_tt_pool_bytes164() <= cap);
+            drop(tc);
+            assert!(super::thread_local_tt_pool_bytes164() <= cap);
+        }
+        assert!(super::thread_local_tt_pool_bytes164() > 0);
+        assert!(super::thread_local_tt_pool_bytes164() <= cap);
+        let freed = super::clear_thread_local_tt_pool164();
+        assert!(freed > 0);
+        assert_eq!(super::thread_local_tt_pool_bytes164(), 0);
     }
 }

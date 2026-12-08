@@ -65,7 +65,8 @@ pub(crate) fn v2_161() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("QUARTZ161_V2").as_deref() == Ok("1")
         || crate::mcts::tie162::v3_162()
-        || crate::mcts::tie162::v4_163())
+        || crate::mcts::tie162::v4_163()
+        || crate::mcts::tie162::v5_164())
 }
 /// Origin161 switch `QUARTZ161_DEADLINE=robust` (or `QUARTZ161_V2=1`), R02 rule. Within deadline
 /// polling: (a) an interval of fewer than S_MIN161 simulations may raise qbar but never replaces
@@ -572,9 +573,13 @@ pub(crate) fn search154<G: GameState>(
             match crate::mcts::tie162::decide162(&rows, native) {
                 Some(d) => {
                     let id = |i: usize| if i < rows.len() { json!(rows[i].id) } else { serde_json::Value::Null };
-                    report162 = json!({"rule": rule.name(), "native": chosen.map(usize::from), "last": id(d.last),
+                    let mut rep = json!({"rule": rule.name(), "native": chosen.map(usize::from), "last": id(d.last),
                         "prior": id(d.prior), "q": id(d.q), "hybrid": id(d.hybrid), "top": d.top, "tied": d.tied,
                         "overridden": d.overridden});
+                    if rule == crate::mcts::tie162::Tie162::Eb || crate::mcts::tie162::eb_report164() {
+                        rep["eb"] = id(d.eb);
+                    }
+                    report162 = rep;
                     if d.overridden { chosen } else { Some(edges[d.pick(rule)].mv) }
                 }
                 None => chosen,
@@ -695,6 +700,18 @@ pub(crate) fn search154<G: GameState>(
             "tt_reuse": crate::mcts::tie162::tt_reuse163(),
             "tt_lazy_prefetch": crate::mcts::tie162::lazy_prefetch163(),
             "tt_reused_buckets": tt_reused163,
+        });
+    }
+    if crate::mcts::tie162::v5_164() || crate::mcts::tt::tt_profile164() {
+        let (hits, puts, drops, evicts, live_bytes) = crate::mcts::tt::tt_pool_stats164();
+        mem["origin164"] = json!({
+            "v5_bundle": crate::mcts::tie162::v5_164(),
+            "tt_pool_cap_bytes": crate::mcts::tt::tt_pool_cap_bytes164(),
+            "tt_pool_live_bytes": live_bytes,
+            "tt_pool_hits": hits,
+            "tt_pool_puts": puts,
+            "tt_pool_drops": drops,
+            "tt_pool_cap_evicts": evicts,
         });
     }
     // Release locks, observer/evaluator and scratch memory before sampling the

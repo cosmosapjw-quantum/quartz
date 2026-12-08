@@ -27,7 +27,7 @@
       "name": "C01 verified execution contract and parent/external identity pin",
       "novelty_scope": "Unified cryptographic pinning of native MCTS binaries, inherited GPU repairs, and 8 heterogeneous external runtimes.",
       "proof": "C01.md",
-      "proposal_weight": 0.09090908950754321,
+      "proposal_weight": 0.0833333314305687,
       "reserves": [
         {
           "operator": "retain_named_component",
@@ -43,6 +43,51 @@
       "stage": "C01",
       "theory_status": "verified_contract",
       "verification": "C01_CHECK.json"
+    },
+    "N164-C02": {
+      "consumer": "identity164:panels_and_lowload",
+      "definition": "Native Rust implementation of 32 MiB/thread cross-TypeId homeostatic TT_POOL cap, QUARTZ163_TT_REUSE=0 tri-state rollback, universal Tie162::Eb (kappa0=1.0, c_prior=0.02), and QUARTZ164_V5; verified with 0 mismatches across I1-I8.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "mismatches(I1..I8) = 0; interleaved_cap4_evicts = 20294 > 0 with max_live <= 4 MiB; rollback_disabled = 1472/1472",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-C02",
+      "implementation_status": "built_tested_and_identity_verified",
+      "initial_log_priority": 1.1680420155853844e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1",
+        "novelty": "N2",
+        "rationale": "All 8 native identity/rollback panels pass with 0 mismatches including 20,294 forced cross-TypeId pool evictions and 1,472/1,472 tri-state rollbacks.",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-C02",
+        "N163-R03",
+        "N163-R04"
+      ],
+      "log_priority": 1.1680420155853844e-06,
+      "mission_link": "Turns R03 homeostatic pool/rollback theory and R04 striatal precision tie-breaking into verified, zero-mismatch native Rust code.",
+      "name": "C02 native Rust implementation (capped TT pool, tri-state rollback, Tie162::Eb) and I1-I8 verification",
+      "novelty_scope": "First homeostatic cross-TypeId byte-capped TT pool and basal-ganglia Empirical-Bayes tie rule compiled and identity-verified in native Rust.",
+      "proof": "C02.md",
+      "proposal_weight": 0.08333334013147169,
+      "reserves": [
+        {
+          "operator": "lifetime_gate",
+          "revived_element": "per-thread bounded TT bucket lifecycle with clean clear hook",
+          "source": "N163-C02"
+        },
+        {
+          "operator": "variance_allocation",
+          "revived_element": "precision-weighted Q vs prior root arbitration",
+          "source": "N163-R05"
+        }
+      ],
+      "stage": "C02",
+      "theory_status": "implemented_and_verified",
+      "verification": "C02_CHECK.json"
     },
     "N164-R01": {
       "consumer": "diag:unrepaired_magnetization",
@@ -71,7 +116,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.09090908432617872,
+      "proposal_weight": 0.08333332668098463,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -115,7 +160,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.09090906575109836,
+      "proposal_weight": 0.08333330965382778,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -159,7 +204,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.09090911119203006,
+      "proposal_weight": 0.0833333513080148,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -203,7 +248,7 @@
       "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
       "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
       "proof": "R04.md",
-      "proposal_weight": 0.09090907076379022,
+      "proposal_weight": 0.08333331424879528,
       "reserves": [
         {
           "operator": "variance_allocation",
@@ -247,7 +292,7 @@
       "name": "Complementary Learning Systems (CLS) and EVB small-NN training impact design",
       "novelty_scope": "McClelland CLS hippocampal-neocortical consolidation + Mattar-Daw (2018) EVB prioritized replay surprise weighting.",
       "proof": "R05.md",
-      "proposal_weight": 0.09090907344783906,
+      "proposal_weight": 0.08333331670917336,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -291,7 +336,7 @@
       "name": "Segregated 8-engine heterogeneous cross-family external evaluation suite",
       "novelty_scope": "Multi-instrument Thurstone-Bradley-Terry latent-strength identifiability across 8 diverse external search/solver paradigms.",
       "proof": "R06.md",
-      "proposal_weight": 0.09090906912058842,
+      "proposal_weight": 0.08333331274252699,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -335,7 +380,7 @@
       "name": "Eight-panel native identity/rollback (I1-I8) and Little's Law low-load retry",
       "novelty_scope": "Little's Law CFS runqueue contention invariance combined with forced cross-TypeId pool eviction identity verification.",
       "proof": "R07.md",
-      "proposal_weight": 0.090909096217457,
+      "proposal_weight": 0.08333333758132296,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -378,7 +423,7 @@
       "name": "Production gate G1-G7 extended with G5d server lifecycle and rollback contract",
       "novelty_scope": "Anytime-valid family-wise deployment barrier with long-session multi-TypeId memory invariance.",
       "proof": "R08.md",
-      "proposal_weight": 0.09090910341852461,
+      "proposal_weight": 0.08333334418230152,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -422,7 +467,7 @@
       "name": "Mechanical R09 convergence rule and PAC-Bayes MathHarness164 (1,231 contexts)",
       "novelty_scope": "PAC-Bayes mirror-descent neuromodulatory gain control interpretation of KL-bounded research meta-learning.",
       "proof": "R09.md",
-      "proposal_weight": 0.09090911986133658,
+      "proposal_weight": 0.08333335925487903,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -465,7 +510,7 @@
       "name": "Origin164 pre-registration contract (14 frozen predictions and 4 cost buckets)",
       "novelty_scope": "Strict pre-registered falsification contract separating scientific, engineering, GPU, and backup verification costs.",
       "proof": "R10.md",
-      "proposal_weight": 0.09090911639361386,
+      "proposal_weight": 0.08333335607613322,
       "reserves": [
         {
           "operator": "retain_named_component",
