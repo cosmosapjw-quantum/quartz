@@ -59,7 +59,7 @@ assert summary == saved
 assert result["scheduling_drift165"] == h.read(D / "WEIGHT_TRANSITIONS165.json")
 assert len(result["candidates"]) == 20 and len(mutation["entries"]) == 1251
 assert summary["original_P2_promoted"] is False and summary["judgments_enter_scores"] is False
-logged = {"N165-" + r["stage"]: {k: r[k] for k in h.JUDGMENT_CODES} for r in rows(D / "JUDGMENTS165.jsonl")}
+logged = {"N165-" + r["stage"]: {k: str(r[k]).split(":")[0].strip() for k in h.JUDGMENT_CODES} for r in rows(D / "JUDGMENTS165.jsonl")}
 assert logged == result["stage_judgments165"]["per_candidate"], "registry judgments differ from JUDGMENTS165.jsonl"
 print(
     f"PASS: canonical C10 semantic replay, 20 candidates/1251 contexts/{len(result['evidence165'])} events/"
