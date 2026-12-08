@@ -189,5 +189,32 @@
     "novelty_scope": "Explicit non-myopic 2-step horizon primal-dual controller consuming observer forecasts with zero per-game tuning and conformal V5_eb fallback",
     "reserves": "Dual price warmup on very short budgets (< 3 blocks) requires minimum-block guard (min 2 blocks before early stop)",
     "theory_status": "derived_and_numerically_checked"
+  },
+  "R08": {
+    "consumer": "train_observers166.py, train_gpu_arch166.py, exp_f_learning166.py",
+    "definition": "Joint-covariance CPU observer loss eliminating 3.55x fake flip inflation + I9=0 GPU self-play + capsule orthogonality loss",
+    "equation": "L_CPU = sum_k (0.5*exp(-s_k)*L_k + 0.5*s_k) with joint Cov(d_1,d_0); L_GPU = L_val_TD + L_pol_MCTS + L_q_root + L_caps_orth + L_STN_go",
+    "historical_components": [
+      "origin165_abinitio_td95",
+      "origin165_stn_pass_barrier",
+      "proper_scoring_rules"
+    ],
+    "implementation_status": "specified_for_C04_C05_C09",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: ready for C04, C05, and C09 training scripts",
+      "novelty": "N2: joint-covariance proper scoring plus capsule Gram-orthogonality under strict I9=0 teacher-free co-evolution",
+      "rationale": "Directly fulfills contract §2.4-2.7 and §10 with mathematically proper calibration objectives",
+      "significance": "S2: eliminates 3.55x independent-sampling flip inflation (err 8.7e-5) and removes per-game loss weight tuning"
+    },
+    "lineage": [
+      "N165-R03",
+      "N165-C04"
+    ],
+    "mission_link": "Enables independent ab-initio training of both CPU observer and GPU QCN-RT across 7 families without distillation",
+    "name": "Joint-Covariance Proper-Scoring CPU Loss & Teacher-Free QCN-RT Self-Play Objective",
+    "novelty_scope": "Proper-scoring homoscedastic multi-objective teacher-free co-evolution preserving CPU-GPU disagreement as signal",
+    "reserves": "Homoscedastic log-variances s_k clamped to [-4, +4] to prevent degenerate task suppression",
+    "theory_status": "derived_and_numerically_checked"
   }
 }
