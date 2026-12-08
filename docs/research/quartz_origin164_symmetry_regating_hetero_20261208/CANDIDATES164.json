@@ -156,6 +156,45 @@
     "theory_status": "empirically_confirmed_stage2",
     "verification": "C04_CHECK.json"
   },
+  "C05": {
+    "consumer": "entry164:g4_g5_g5d_certification",
+    "definition": "Paired 6-arm complete-query CPU timing across 23 lanes (383.83 CPU-s), G4 budget contract over 8,832 queries (244.23 CPU-s), and 4,600-query multi-TypeId G5d long-session server audit of capped TtPool164 and QUARTZ164_V5.",
+    "empirical_credit": 0,
+    "equation": "reuse=2.428x(N32)/1.766x(N128), LARGE12=1.110x, min_lane=1.034x; V5=2.342x/1.690x, LARGE12=1.106x, min_lane=1.022x; G4=0/8832; G5d max_pool=31.968MiB, rss_drift=+1.02MiB, rb0=0B",
+    "historical_components": [],
+    "id": "N164-C05",
+    "implementation_status": "measured_and_verified_23_lanes",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D2",
+      "novelty": "N2",
+      "rationale": "Clears G4 (0/8,832 overshoots), G5 (all 23 lanes >1.02x, 2.34x/1.69x macro), and G5d (31.968 MiB cap, +1.02 MiB RSS drift, 0 B rollback) with 0 decision mismatches; P3a and P3b both held.",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N163-C05",
+      "N163-R03"
+    ],
+    "mission_link": "Certifies default-on memory-bounded server safety and complete-query CPU speedups across all 23 lanes without changing search decisions.",
+    "name": "C05 Paired timing, G4 budget contract, and 4,600-query G5d server audit",
+    "novelty_scope": "First 4,600-query multi-TypeId server audit verifying bounded 32 MiB/thread pool cap, +1.02 MiB RSS drift, and 0 B tri-state rollback alongside G4/G5.",
+    "proof": "C05.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "Paired 6-arm rotated timing and Origin160 C08 budget-tail verification",
+        "source": "N163-C05"
+      },
+      {
+        "operator": "lifetime_gate",
+        "revived_element": "Multi-TypeId homeostatic 32 MiB/thread pool cap and tri-state rollback audit",
+        "source": "N163-R03"
+      }
+    ],
+    "stage": "C05",
+    "theory_status": "empirically_confirmed_p3a_p3b",
+    "verification": "C05_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",
