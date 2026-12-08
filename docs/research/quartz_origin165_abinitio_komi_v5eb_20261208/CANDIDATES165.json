@@ -138,6 +138,40 @@
     "theory_status": "verified_I9_and_monotonic_gen0_to_gen3_loss_drop",
     "verification": "C04_CHECK.json"
   },
+  "C05": {
+    "consumer": "mcts_demo165 (timing165.py, regime165.py, tt_server_audit165.py, analysis165.py)",
+    "definition": "Paired 23-lane timing of QUARTZ165_V5_EB vs b164_V2, G4 8,832-query budget contract, G5d 4,600-query server lifecycle audit, and equal-CPU ab-initio small-NN iteration velocity.",
+    "empirical_credit": 0,
+    "equation": "speed(V5_eb)=2.397x(N32)/1.707x(N128), LARGE12=1.098x, G4=0/8832, G5d=31.968MiB/1.57MiB, abinitio_vel=(1.491x,1.200x)_action",
+    "historical_components": [],
+    "id": "N165-C05",
+    "implementation_status": "measured_and_verified_in_c05",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2: G4, G5, and G5d all pass on mcts_demo165 with 0 value-identical mismatches; C06-C09 gates remain before D3",
+      "novelty": "N2: first empirical confirmation of unified QUARTZ165_V5_EB speed, zero-overshoot budget compliance, and bounded server lifecycle alongside teacher-free ab-initio Amdahl-Roofline iteration velocity",
+      "rationale": "Both P5 and P8 passed every threshold with zero mismatches and zero G4 budget overshoots across 8,832 queries.",
+      "significance": "S3: confirms P5 (2.40x/1.71x speedup, 0/8,832 overshoots, 31.97 MiB cap, 1.57 MiB RSS drift) and P8 (1.49x/1.20x action-bound and 1.15x/1.07x macro iteration velocity for w8/w16)"
+    },
+    "lineage": [
+      "N164-C05",
+      "N164-R05"
+    ],
+    "mission_link": "Proves that unified V5_eb preserves full capped-pool throughput with zero budget overshoot and that compact ab-initio networks unlock extra MCTS iterations at equal complete CPU.",
+    "name": "v5eb_timing_abinitio_velocity_g4_g5d_audit",
+    "novelty_scope": "Joint paired timing and 4,600-query server lifecycle certification of QUARTZ165_V5_EB plus empirical Amdahl-Roofline iteration velocity of teacher-free w8/w16 networks.",
+    "proof": "C05.md",
+    "reserves": [
+      {
+        "operator": "extend_to_v5eb_and_abinitio_velocity",
+        "revived_element": "paired 6-arm timing, G4 8,832-query budget contract, and 4,600-query G5d server RSS audit",
+        "source": "N164-C05"
+      }
+    ],
+    "stage": "C05",
+    "theory_status": "verified_empirically_in_c05",
+    "verification": "C05_CHECK.json"
+  },
   "R01": {
     "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
     "definition": "Side-asymmetric decomposition of Origin164 go9_cn and go13_cn G6 blockers proving komi=7.5 explicit Z2 symmetry breaking and Chinese area-scoring +1-stone pass penalty drive White collapse (0.261 / 0.275).",
