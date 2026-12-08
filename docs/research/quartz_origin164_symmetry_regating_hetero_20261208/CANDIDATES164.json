@@ -273,6 +273,45 @@
     "theory_status": "empirically_confirmed_p5b_and_p5a_static",
     "verification": "C07_CHECK.json"
   },
+  "C08": {
+    "consumer": "gate164:clean_archive_build_and_pregame_gate",
+    "definition": "Clean git archive HEAD release build bit-identical to C02 mcts_demo164 (e7e14d95c235...), full cargo test --release suite (863 passed, 0 failed), and pre-game R08 G1-G5/G5d/G7 deployment verdict.",
+    "empirical_credit": 0,
+    "equation": "sha256(c08)==sha256(c02)==e7e14d95c235...; tests=863/863 pass; reuse164=D3 final; V2hybrid_rep16/V2eb_rep16/V4_rep16/V5_rep16=D3 (G6 pending)",
+    "historical_components": [],
+    "id": "N164-C08",
+    "implementation_status": "clean_built_tested_and_gated",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D3",
+      "novelty": "N0",
+      "rationale": "Bit-identical clean archive build and 863/863 native tests pass (P6b held); reuse164 achieves final D3 with G5d server audit, and all four bundles clear every pre-game gate with zero blockers.",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N163-C08",
+      "N163-R08"
+    ],
+    "mission_link": "Certifies deterministic clean-source reproducibility and locks pre-game deployment levels monotonically before C09 equal-CPU games.",
+    "name": "C08 Clean git archive build, 863 native tests, and pre-game gate",
+    "novelty_scope": "First clean-archive D3 certification incorporating the G5d multi-TypeId 32 MiB/thread server lifecycle contract.",
+    "proof": "C08.md",
+    "reserves": [
+      {
+        "operator": "lifetime_gate",
+        "revived_element": "Clean git archive HEAD bit-identical rebuild plus full release test suite before game gating",
+        "source": "N163-C08"
+      },
+      {
+        "operator": "retain_named_component",
+        "revived_element": "Monotonic lower-only C08 -> C09 deployment gate contract with zero loosened thresholds",
+        "source": "N163-R08"
+      }
+    ],
+    "stage": "C08",
+    "theory_status": "empirically_confirmed_p6b",
+    "verification": "C08_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",
