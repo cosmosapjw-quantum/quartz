@@ -66,6 +66,40 @@
     "theory_status": "all R04 I1-I7 invariants verified with zero mismatches",
     "verification": "C02_CHECK.json"
   },
+  "C03": {
+    "consumer": "C04 Stage-2 GPU training and calibration-only repaired network selection",
+    "definition": "Side-balanced Stage-1 hidden-32 teachers trained on GPU with exact colour-flip augmentation and per-side zero-mean value penalty across all 8 REPAIR8 lanes, followed by 512-visit MCTS target regeneration on 4,096 train + 128 cal-ES roots per lane.",
+    "empirical_credit": 0,
+    "equation": "140.22 GPU-s (Stage 1) + 3739.94 CPU-s (512-visit regen); max |v_mean| = 0.0826; regen fan-out = 0.000 in all 8 lanes; conc 22.9x-85.4x",
+    "historical_components": [
+      "Origin162 C03 value-side asymmetry diagnosis",
+      "Origin163 R01 prior position-dependence probe and R02 colour-flip verification"
+    ],
+    "id": "N163-C03",
+    "implementation_status": "repair163.py stage1 + regen complete; C03_CHECK.json passed (0 problems)",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "Stage-1 side-balanced teachers keep max |v_mean| <= 0.0826 and 512-visit regeneration hits 0.000 fan-out (22.9x-85.4x concentration) across all 8 REPAIR8 lanes in 140.22 GPU-s",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-C03",
+      "N162-R07"
+    ],
+    "mission_link": "Eliminates value-side asymmetry and generates concentrated, balanced policy/value supervision for all eight fan-out lanes before Stage-2 training.",
+    "name": "C03 Stage-1 side-balanced GPU teachers and 512-visit regenerated targets on REPAIR8",
+    "novelty_scope": "exact colour-flip side-balanced value repair plus 512-visit policy/value target regeneration eliminating flat-target collapse",
+    "proof": "C03.md",
+    "reserves": [
+      "Stage-2 distilled hidden-32 networks must still be trained and selected on calibration roots in C04",
+      "held-out test fan-out (P1a), frozen-reference regret (P1b), and Go13 game pass share (P1c) remain to be tested in C06 and C09"
+    ],
+    "stage": "C03",
+    "theory_status": "R02 exact flip invariance and zero-mean value penalty empirically eliminated 512-visit target fan-out (0/32,768)",
+    "verification": "C03_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
     "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",
