@@ -172,6 +172,40 @@
     "theory_status": "verified_empirically_in_c05",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "mcts_demo165 (evaluate165.py, analysis165.py, external_hetero165.py, check_C06.py)",
+    "definition": "One-pass 23-lane cal+test 5-rule evaluation under QUARTZ165_V5_EB=1 auditing I8=0, P3 Chinese-Go D4-komi held-out calibration, P6 G3 EB regret, and segregated 8-engine/6-family external probing including teacher-free AbInitio_w{8,16}_G3.",
+    "empirical_credit": 0,
+    "equation": "I8=0/10752, P3(fo<=0.1562,midpass<=0.0055,perr<=0.0487), P6(eb32=-0.00646,eb128_u95=-0.00018), ext8_rep=+0.0229, ab16_pons=67.2%/ttt=98.4%",
+    "historical_components": [],
+    "id": "N165-C06",
+    "implementation_status": "measured_and_verified_in_c06",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2: G2 and G3 pass cleanly across all 23 lanes; C07-C09 gates remain before D3",
+      "novelty": "N2: first 23-lane held-out certification combining komi-equivariant D4 Chinese-Go repair, universal Tie162::Eb under QUARTZ165_V5_EB=1, and 8-engine external oracle probing of 100% teacher-free small NNs",
+      "rationale": "P3, P6, and I8=0 all verified cleanly with 0 problems; segregated 8-engine probe confirms improvements across both repaired w32 and teacher-free w8/w16 models.",
+      "significance": "S3: confirms P3 (midgame pass 0.00%/0.55%, max fanout 0.1562) and P6 (eb32=-0.00646, eb128 CI95 strictly negative), while teacher-free AbInitio_w16_G3 beats frozen w32 on exact OpenSpiel and Pons solvers"
+    },
+    "lineage": [
+      "N164-C06",
+      "N164-R06"
+    ],
+    "mission_link": "Confirms real held-out decision-quality gains across all 23 lanes and demonstrates external-oracle strength of teacher-free compact networks without mixing diagnostics into native gates.",
+    "name": "post_repair_23lane_5rule_eval_and_hetero8_probe",
+    "novelty_scope": "Joint held-out test verification of D4-komi Chinese-Go repair, universal Empirical-Bayes tie-breaking under V5_eb, and 8-engine oracle probing of teacher-free small NNs.",
+    "proof": "C06.md",
+    "reserves": [
+      {
+        "operator": "extend_with_cn2_d4_audit_and_abinitio_oracles",
+        "revived_element": "23-lane 5-rule evaluation and segregated 8-engine external probe",
+        "source": "N164-C06"
+      }
+    ],
+    "stage": "C06",
+    "theory_status": "verified_empirically_in_c06",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
     "definition": "Side-asymmetric decomposition of Origin164 go9_cn and go13_cn G6 blockers proving komi=7.5 explicit Z2 symmetry breaking and Chinese area-scoring +1-stone pass penalty drive White collapse (0.261 / 0.275).",

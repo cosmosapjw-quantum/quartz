@@ -27,7 +27,7 @@
       "name": "contract_hardware_and_provenance_preflight165",
       "novelty_scope": "Joint cryptographic preflight spanning parent checkpoints, 8 heterogeneous external runtimes, and RTX 3070 CUDA readiness.",
       "proof": "C01.md",
-      "proposal_weight": 0.06666666872635094,
+      "proposal_weight": 0.0625000021648517,
       "reserves": [
         {
           "operator": "extend_preflight_with_gpu_vram_and_rep14_parity",
@@ -67,7 +67,7 @@
       "name": "quartz165_v5_eb_rust_build_and_I1_I6_identity",
       "novelty_scope": "Operator-commuting Rust switch unification with verified 0-byte tri-state rollback and 20,294-eviction cross-TypeId cap enforcement.",
       "proof": "C02.md",
-      "proposal_weight": 0.06666666702156618,
+      "proposal_weight": 0.06250000056661599,
       "reserves": [
         {
           "operator": "unify_reuse164_and_eb_into_v5_eb",
@@ -107,7 +107,7 @@
       "name": "d4_komi_chinese_go_gpu_repair_and_cls_followup",
       "novelty_scope": "First komi-offset de-centered D4 spatial gauge repair combining SAM+SWA with Basal-Ganglia STN pass-stopping barrier on Chinese-rules Go.",
       "proof": "C03.md",
-      "proposal_weight": 0.06666666190644602,
+      "proposal_weight": 0.06249999577119082,
       "reserves": [
         {
           "operator": "decenter_frozen_bias_to_komi_offset_with_d4_sam_swa",
@@ -147,7 +147,7 @@
       "name": "abinitio_teacher_free_small_nn_3gen_training_I9",
       "novelty_scope": "First I9-certified zero-teacher ab-initio compact-network self-play pipeline spanning chess, Go, Gomoku, Hex, Connect4, and Tic-Tac-Toe.",
       "proof": "C04.md",
-      "proposal_weight": 0.0666666633028477,
+      "proposal_weight": 0.06249999708031739,
       "reserves": [
         {
           "operator": "replace_teacher_distillation_with_diverse_td_selfplay",
@@ -186,7 +186,7 @@
       "name": "v5eb_timing_abinitio_velocity_g4_g5d_audit",
       "novelty_scope": "Joint paired timing and 4,600-query server lifecycle certification of QUARTZ165_V5_EB plus empirical Amdahl-Roofline iteration velocity of teacher-free w8/w16 networks.",
       "proof": "C05.md",
-      "proposal_weight": 0.06666666677739946,
+      "proposal_weight": 0.06250000033770968,
       "reserves": [
         {
           "operator": "extend_to_v5eb_and_abinitio_velocity",
@@ -197,6 +197,45 @@
       "stage": "C05",
       "theory_status": "verified_empirically_in_c05",
       "verification": "C05_CHECK.json"
+    },
+    "N165-C06": {
+      "consumer": "mcts_demo165 (evaluate165.py, analysis165.py, external_hetero165.py, check_C06.py)",
+      "definition": "One-pass 23-lane cal+test 5-rule evaluation under QUARTZ165_V5_EB=1 auditing I8=0, P3 Chinese-Go D4-komi held-out calibration, P6 G3 EB regret, and segregated 8-engine/6-family external probing including teacher-free AbInitio_w{8,16}_G3.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "I8=0/10752, P3(fo<=0.1562,midpass<=0.0055,perr<=0.0487), P6(eb32=-0.00646,eb128_u95=-0.00018), ext8_rep=+0.0229, ab16_pons=67.2%/ttt=98.4%",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-C06",
+      "implementation_status": "measured_and_verified_in_c06",
+      "initial_log_priority": 1.9212620451994266e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D2: G2 and G3 pass cleanly across all 23 lanes; C07-C09 gates remain before D3",
+        "novelty": "N2: first 23-lane held-out certification combining komi-equivariant D4 Chinese-Go repair, universal Tie162::Eb under QUARTZ165_V5_EB=1, and 8-engine external oracle probing of 100% teacher-free small NNs",
+        "rationale": "P3, P6, and I8=0 all verified cleanly with 0 problems; segregated 8-engine probe confirms improvements across both repaired w32 and teacher-free w8/w16 models.",
+        "significance": "S3: confirms P3 (midgame pass 0.00%/0.55%, max fanout 0.1562) and P6 (eb32=-0.00646, eb128 CI95 strictly negative), while teacher-free AbInitio_w16_G3 beats frozen w32 on exact OpenSpiel and Pons solvers"
+      },
+      "lineage": [
+        "N164-C06",
+        "N164-R06"
+      ],
+      "log_priority": 1.9212620451994266e-07,
+      "mission_link": "Confirms real held-out decision-quality gains across all 23 lanes and demonstrates external-oracle strength of teacher-free compact networks without mixing diagnostics into native gates.",
+      "name": "post_repair_23lane_5rule_eval_and_hetero8_probe",
+      "novelty_scope": "Joint held-out test verification of D4-komi Chinese-Go repair, universal Empirical-Bayes tie-breaking under V5_eb, and 8-engine oracle probing of teacher-free small NNs.",
+      "proof": "C06.md",
+      "proposal_weight": 0.062499996491534746,
+      "reserves": [
+        {
+          "operator": "extend_with_cn2_d4_audit_and_abinitio_oracles",
+          "revived_element": "23-lane 5-rule evaluation and segregated 8-engine external probe",
+          "source": "N164-C06"
+        }
+      ],
+      "stage": "C06",
+      "theory_status": "verified_empirically_in_c06",
+      "verification": "C06_CHECK.json"
     },
     "N165-R01": {
       "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
@@ -226,7 +265,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.06666666518513921,
+      "proposal_weight": 0.062499998844965696,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -271,7 +310,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.06666666190644602,
+      "proposal_weight": 0.06249999577119082,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -316,7 +355,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.0666666633028477,
+      "proposal_weight": 0.06249999708031739,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -361,7 +400,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.06666666960388705,
+      "proposal_weight": 0.06250000298754181,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -407,7 +446,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.06666666735044809,
+      "proposal_weight": 0.06250000087494277,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -452,7 +491,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.06666666456223978,
+      "proposal_weight": 0.062499998260997475,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -497,7 +536,7 @@
       "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
       "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
       "proof": "R07.md",
-      "proposal_weight": 0.0666666683395445,
+      "proposal_weight": 0.06250000180222066,
       "reserves": [
         {
           "operator": "extend_I1_I6_with_I7_I8_I9",
@@ -537,7 +576,7 @@
       "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
       "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
       "proof": "R08.md",
-      "proposal_weight": 0.06666666889131584,
+      "proposal_weight": 0.0625000023195063,
       "reserves": [
         {
           "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
@@ -576,7 +615,7 @@
       "name": "mathharness165_1251_contexts_and_mechanical_convergence",
       "novelty_scope": "Mirror-descent PAC-Bayes sequential evidence accumulation with Bayesian brain precision caps over 1,251 retained MCTS research contexts.",
       "proof": "R09.md",
-      "proposal_weight": 0.06666667172069798,
+      "proposal_weight": 0.06250000497205206,
       "reserves": [
         {
           "operator": "extend_1231_to_1251_with_abinitio_units",
@@ -615,7 +654,7 @@
       "name": "preregistered_prediction_contract_origin165",
       "novelty_scope": "Mayo Severe Testing epistemology applied to joint MCTS deployment and teacher-free ab-initio small-NN pre-registration.",
       "proof": "R10.md",
-      "proposal_weight": 0.0666666714028235,
+      "proposal_weight": 0.06250000467404473,
       "reserves": [
         {
           "operator": "calibrate_roofline_and_add_abinitio_falsifiers",

@@ -199,12 +199,219 @@ def regime():
     print("REGIME165_ANALYSIS", json.dumps(dict(queries=q_cnt, over_1_5=o15, over_3=o30, g4_pass=g4_pass)))
 
 
+def repair_and_rules():
+    edir = E.RUN / "learning165" / "eval165"
+    regen_sum = E.read(E.RUN / "regen165" / "REGEN165_SUMMARY.json")
+    cn_mid_cut = {"go9_cn": 55, "go13_cn": 110}
+    cn_seeds = (165101, 165103, 165107, 165109)
+
+    frozen_identity_mismatches = 0
+    frozen_identity_total = 0
+    inherited_rep14_mismatches = 0
+    inherited_rep14_total = 0
+
+    repair_diff_eb = {32: {}, 128: {}}
+    repair_diff_hyb = {32: {}, 128: {}}
+    rules_rep = {}
+    rules_fz = {}
+    per_lane = {}
+    repair_cn2_detail = {}
+    repair16_detail = {}
+
+    for lane in E.lanes():
+        meta = E.read(edir / f"{lane}.json")
+        a = np.load(edir / f"{lane}.npz")
+
+        # Identity check against Origin162 frozen decisions (cal + test)
+        m162 = E.read(E.RUN162 / "learning162" / "frontier162" / f"{lane}.json")
+        a162 = np.load(E.RUN162 / "learning162" / "frontier162" / f"{lane}.npz")
+        kf162 = m162["models"].index("frozen")
+        kf = meta["models"].index("frozen")
+        for sp in ("cal", "test"):
+            ov162 = a162[f"{sp}__overridden"][kf162]
+            c162 = np.where(ov162, a162[f"{sp}__chosen_prior"][kf162], a162[f"{sp}__chosen_last"][kf162])
+            eq = (a[f"{sp}__chosen_last"][kf] == c162) & (a[f"{sp}__chosen_hybrid"][kf] == a162[f"{sp}__chosen_hybrid"][kf162])
+            frozen_identity_total += int(eq.size)
+            frozen_identity_mismatches += int((~eq).sum())
+
+        # I8 identity check against Origin164 repaired decisions for REPAIR14_INHERITED164
+        if lane in E.REPAIR14_INHERITED164:
+            m164 = E.read(E.RUN164 / "learning164" / "eval164" / f"{lane}.json")
+            a164 = np.load(E.RUN164 / "learning164" / "eval164" / f"{lane}.npz")
+            kr164 = m164["models"].index("repaired")
+            kr_cur = meta["models"].index("repaired")
+            for sp in ("cal", "test"):
+                eq = (
+                    (a[f"{sp}__chosen_last"][kr_cur] == a164[f"{sp}__chosen_last"][kr164])
+                    & (a[f"{sp}__chosen_hybrid"][kr_cur] == a164[f"{sp}__chosen_hybrid"][kr164])
+                    & (a[f"{sp}__chosen_eb"][kr_cur] == a164[f"{sp}__chosen_eb"][kr164])
+                )
+                inherited_rep14_total += int(eq.size)
+                inherited_rep14_mismatches += int((~eq).sum())
+
+        kr = meta["models"].index("repaired") if "repaired" in meta["models"] else kf
+        boot = Boot(meta["test_games"], "eval:" + lane)
+        plys = np.asarray(meta["test_plys"])
+        fam = FAM(lane)
+        lane_rec = dict(
+            repaired16_lane=(lane in E.REPAIR16),
+            repaired_cn2_165_lane=(lane in E.REPAIR_CN2_165),
+            inherited_rep14_lane=(lane in E.REPAIR14_INHERITED164),
+        )
+        for j, n in enumerate((32, 128)):
+            fz_hyb = a["test__regret_hybrid"][kf, j]
+            rp_hyb = a["test__regret_hybrid"][kr, j]
+            rp_eb = a["test__regret_eb"][kr, j]
+            rp_last = a["test__regret_last"][kr, j]
+            rp_prior = a["test__regret_prior"][kr, j]
+            rp_q = a["test__regret_q"][kr, j]
+            fz_last = a["test__regret_last"][kf, j]
+            fz_eb = a["test__regret_eb"][kf, j]
+            fz_prior = a["test__regret_prior"][kf, j]
+            fz_q = a["test__regret_q"][kf, j]
+
+            repair_diff_eb[n][lane] = boot(rp_eb - fz_eb)
+            repair_diff_hyb[n][lane] = boot(rp_hyb - fz_hyb)
+            for name, arr_r, arr_f in (
+                ("hybrid_vs_last", rp_hyb - rp_last, fz_hyb - fz_last),
+                ("eb_vs_last", rp_eb - rp_last, fz_eb - fz_last),
+                ("eb_vs_hybrid", rp_eb - rp_hyb, fz_eb - fz_hyb),
+                ("prior_vs_last", rp_prior - rp_last, fz_prior - fz_last),
+                ("q_vs_last", rp_q - rp_last, fz_q - fz_last),
+                ("q_vs_hybrid", rp_q - rp_hyb, fz_q - fz_hyb),
+                ("repaired_hybrid_vs_frozen_last", rp_hyb - fz_last, fz_hyb - fz_last),
+                ("repaired_eb_vs_frozen_last", rp_eb - fz_last, fz_eb - fz_last),
+            ):
+                rules_rep.setdefault((name, n), {})[lane] = boot(arr_r)
+                rules_fz.setdefault((name, n), {})[lane] = boot(arr_f)
+
+            top_rp = a["test__top"][kr, j]
+            mask1 = top_rp <= 1
+            eb_flips = int((a["test__chosen_eb"][kr, j] != a["test__chosen_hybrid"][kr, j]).sum())
+            lane_rec[f"N{n}"] = dict(
+                frozen_last=float(fz_last.mean()), frozen_hybrid=float(fz_hyb.mean()), frozen_eb=float(fz_eb.mean()),
+                repaired_last=float(rp_last.mean()), repaired_hybrid=float(rp_hyb.mean()), repaired_eb=float(rp_eb.mean()),
+                repaired_q=float(rp_q.mean()), repaired_prior=float(rp_prior.mean()),
+                repair_diff_eb=float((rp_eb - fz_eb).mean()),
+                repair_diff_hyb=float((rp_hyb - fz_hyb).mean()),
+                eb_minus_hybrid=float((rp_eb - rp_hyb).mean()),
+                eb_vs_hybrid_flips=eb_flips,
+                frozen_fanout=float((a["test__top"][kf, j] <= 1).mean()),
+                repaired_fanout=float(mask1.mean()),
+                repaired_top1_count=int(mask1.sum()),
+            )
+        per_lane[lane] = lane_rec
+
+        if lane in E.REPAIR16:
+            rv_fz = a["test__raw_value"][kf, 0]
+            rv_rp = a["test__raw_value"][kr, 0]
+            v0_rp = float(rv_rp[plys % 2 == 0].mean())
+            v1_rp = float(rv_rp[plys % 2 == 1].mean())
+            rec16 = dict(
+                origin=("165_cn2" if lane in E.REPAIR_CN2_165 else ("164" if lane in E.REPAIR8_164 else "163")),
+                frozen_fanout_N32=lane_rec["N32"]["frozen_fanout"],
+                repaired_fanout_N32=lane_rec["N32"]["repaired_fanout"],
+                repaired_fanout_p0_N32=float((a["test__top"][kr, 0][plys % 2 == 0] <= 1).mean()),
+                repaired_fanout_p1_N32=float((a["test__top"][kr, 0][plys % 2 == 1] <= 1).mean()),
+                frozen_eb_N32=lane_rec["N32"]["frozen_eb"],
+                repaired_eb_N32=lane_rec["N32"]["repaired_eb"],
+                diff_eb_N32=lane_rec["N32"]["repair_diff_eb"],
+                frozen_raw_v_p0=float(rv_fz[plys % 2 == 0].mean()),
+                frozen_raw_v_p1=float(rv_fz[plys % 2 == 1].mean()),
+                repaired_raw_v_p0=v0_rp,
+                repaired_raw_v_p1=v1_rp,
+                repaired_max_abs_parity_v=max(abs(v0_rp), abs(v1_rp)),
+                frozen_sat95=float((np.abs(rv_fz) > 0.95).mean()),
+                repaired_sat95=float((np.abs(rv_rp) > 0.95).mean()),
+                frozen_pass_top1=float(a["test__pass_top1"][kf, 0].mean()) if fam == "go" else None,
+                repaired_pass_top1=float(a["test__pass_top1"][kr, 0].mean()) if fam == "go" else None,
+            )
+            if lane in E.REPAIR_CN2_165:
+                k164 = meta["models"].index("repaired164")
+                mid_mask = plys < cn_mid_cut[lane]
+                rv_164 = a["test__raw_value"][k164, 0]
+                v0_164 = float(rv_164[plys % 2 == 0].mean())
+                v1_164 = float(rv_164[plys % 2 == 1].mean())
+                eq_p0 = float(regen_sum["lanes"][lane]["train"]["val_mean_p0"])
+                eq_p1 = float(regen_sum["lanes"][lane]["train"]["val_mean_p1"])
+                seed_regs, seed_fans, seed_midpass = [], [], []
+                for sd in cn_seeds:
+                    ks = meta["models"].index(f"R2_swa_w32_s{sd}")
+                    seed_regs.append(float(a["test__regret_eb"][ks, 0].mean()))
+                    seed_fans.append(float((a["test__top"][ks, 0] <= 1).mean()))
+                    seed_midpass.append(float(a["test__pass_top1"][ks, 0][mid_mask].mean()))
+                rec16.update(
+                    midgame_ply_cutoff=cn_mid_cut[lane],
+                    midgame_roots=int(mid_mask.sum()),
+                    frozen_midgame_pass_top1=float(a["test__pass_top1"][kf, 0][mid_mask].mean()),
+                    repaired164_midgame_pass_top1=float(a["test__pass_top1"][k164, 0][mid_mask].mean()),
+                    repaired165_midgame_pass_top1=float(a["test__pass_top1"][kr, 0][mid_mask].mean()),
+                    repaired164_pass_top1=float(a["test__pass_top1"][k164, 0].mean()),
+                    repaired164_fanout_N32=float((a["test__top"][k164, 0] <= 1).mean()),
+                    repaired164_eb_N32=float(a["test__regret_eb"][k164, 0].mean()),
+                    repaired164_raw_v_p0=v0_164,
+                    repaired164_raw_v_p1=v1_164,
+                    regen512_eq_v_p0=eq_p0,
+                    regen512_eq_v_p1=eq_p1,
+                    parity_err_p0_vs_regen=abs(v0_rp - eq_p0),
+                    parity_err_p1_vs_regen=abs(v1_rp - eq_p1),
+                    max_parity_err_vs_regen=max(abs(v0_rp - eq_p0), abs(v1_rp - eq_p1)),
+                    seed_eb_N32_min=min(seed_regs),
+                    seed_eb_N32_max=max(seed_regs),
+                    seed_eb_N32_mean=float(np.mean(seed_regs)),
+                    seed_fanout_N32_max=max(seed_fans),
+                    seed_midgame_pass_max=max(seed_midpass),
+                )
+                repair_cn2_detail[lane] = rec16
+            repair16_detail[lane] = rec16
+
+    diag_path = E.RUN / "learning165" / "own_ref_diag165" / "OWN_REF_DIAG165.json"
+    seg_diag = E.read(diag_path) if diag_path.exists() else None
+    ext_path = E.RUN / "external165" / "HETERO_PROBE165.json"
+    ext_diag = E.read(ext_path) if ext_path.exists() else None
+
+    out = dict(
+        schema="origin165_eval_summary/v1",
+        frozen_identity_vs_origin162=dict(total=frozen_identity_total, mismatches=frozen_identity_mismatches),
+        inherited_repair14_identity_vs_origin164=dict(total=inherited_rep14_total, mismatches=inherited_rep14_mismatches),
+        repair_macro_eb={f"N{n}": macro(repair_diff_eb[n]) for n in (32, 128)},
+        repair_macro_hybrid={f"N{n}": macro(repair_diff_hyb[n]) for n in (32, 128)},
+        rules_repaired16_23={f"{k}_N{n}": macro(v) for (k, n), v in rules_rep.items()},
+        rules_frozen23={f"{k}_N{n}": macro(v) for (k, n), v in rules_fz.items()},
+        repair_cn2_165=repair_cn2_detail,
+        repair16=repair16_detail,
+        max_fanout_cn2_N32=max(v["repaired_fanout_N32"] for v in repair_cn2_detail.values()),
+        max_midgame_pass_cn2=max(v["repaired165_midgame_pass_top1"] for v in repair_cn2_detail.values()),
+        max_parity_err_cn2_vs_regen=max(v["max_parity_err_vs_regen"] for v in repair_cn2_detail.values()),
+        max_fanout_repair16_N32=max(v["repaired_fanout_N32"] for v in repair16_detail.values()),
+        per_lane=per_lane,
+        segregated_own_evaluator_diagnostic=seg_diag,
+        segregated_external_probe_diagnostic=ext_diag,
+        producer_sha256=E.sha(__file__),
+    )
+    E.write(E.RUN / "learning165" / "EVAL165_SUMMARY.json", out)
+    print("EVAL165_ANALYSIS", json.dumps(dict(
+        fz_id_mism=frozen_identity_mismatches,
+        rep14_id_mism=inherited_rep14_mismatches,
+        cn2_max_fo=round(out["max_fanout_cn2_N32"], 4),
+        cn2_max_midpass=round(out["max_midgame_pass_cn2"], 4),
+        cn2_max_perr=round(out["max_parity_err_cn2_vs_regen"], 4),
+        max_fo16=round(out["max_fanout_repair16_N32"], 4),
+        eb_vs_last_N32=round(out["rules_repaired16_23"]["eb_vs_last_N32"]["value"], 5),
+        eb_vs_last_N128=round(out["rules_repaired16_23"]["eb_vs_last_N128"]["value"], 5),
+        rep_eb_vs_fz_last_N32=round(out["rules_repaired16_23"]["repaired_eb_vs_frozen_last_N32"]["value"], 5),
+    )))
+    return out
+
+
 def main():
     cmd = sys.argv[1]
     if cmd == "timing":
         timing()
     elif cmd == "regime":
         regime()
+    elif cmd == "repair_and_rules":
+        repair_and_rules()
     else:
         raise ValueError(cmd)
 
