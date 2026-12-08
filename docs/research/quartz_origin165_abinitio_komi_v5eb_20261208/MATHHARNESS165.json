@@ -27,7 +27,7 @@
       "name": "contract_hardware_and_provenance_preflight165",
       "novelty_scope": "Joint cryptographic preflight spanning parent checkpoints, 8 heterogeneous external runtimes, and RTX 3070 CUDA readiness.",
       "proof": "C01.md",
-      "proposal_weight": 0.0833333350732192,
+      "proposal_weight": 0.07692307901090023,
       "reserves": [
         {
           "operator": "extend_preflight_with_gpu_vram_and_rep14_parity",
@@ -67,7 +67,7 @@
       "name": "quartz165_v5_eb_rust_build_and_I1_I6_identity",
       "novelty_scope": "Operator-commuting Rust switch unification with verified 0-byte tri-state rollback and 20,294-eviction cross-TypeId cap enforcement.",
       "proof": "C02.md",
-      "proposal_weight": 0.08333333294223828,
+      "proposal_weight": 0.07692307704384091,
       "reserves": [
         {
           "operator": "unify_reuse164_and_eb_into_v5_eb",
@@ -78,6 +78,46 @@
       "stage": "C02",
       "theory_status": "verified_commutativity_R05",
       "verification": "C02_CHECK.json"
+    },
+    "N165-C03": {
+      "consumer": "REPAIR16_165 checkpoints (C06 eval, C09 23-lane V5eb G6 gate)",
+      "definition": "Komi-offset de-centered 8-fold D4 spatial dihedral GPU repair (M=8 seeds SAM+SWA, STN midgame pass barrier, 512-visit V5_eb regen) for go9_cn and go13_cn plus go9_cn CLS small-NN follow-up, preserving I7=0 and I8=0.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "Vc = clip(V - m_p + (-1)^(1-p)*0.02); L_CN = CE_D4 + MSE + 2*((v0+0.02)^2+(v1-0.02)^2) + 0.5*I[mid]*relu(l_pass - max_board + 1.5)^2",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-C03",
+      "implementation_status": "trained_regenerated_and_cal_selected",
+      "initial_log_priority": 1.7771932474441913e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D2: calibration and I7/I8 checks passed; awaiting C06/C09 held-out and game verification",
+        "novelty": "N2: komi-offset de-centered D4 spatial gauge repair with M=8 SAM+SWA and STN midgame pass-stopping barrier",
+        "rationale": "Achieves clean calibration pass-rate cure, low fan-out, and komi-consistent parity across both Chinese-Go blockers.",
+        "significance": "S3: cuts go13_cn midgame passing 11.63% -> 0.00%, go9_cn cal fanout -> 0.039, and restores exact White-positive komi parity (-0.008/+0.019 and -0.052/+0.058)"
+      },
+      "lineage": [
+        "N164-C03",
+        "N164-C04",
+        "N164-R02"
+      ],
+      "log_priority": 1.7771932474441913e-07,
+      "mission_link": "Eliminates midgame pass collapse and White komi distortion on the last two G6-failing lanes while keeping interior PUCT and standard QZ139MLP inference unchanged.",
+      "name": "d4_komi_chinese_go_gpu_repair_and_cls_followup",
+      "novelty_scope": "First komi-offset de-centered D4 spatial gauge repair combining SAM+SWA with Basal-Ganglia STN pass-stopping barrier on Chinese-rules Go.",
+      "proof": "C03.md",
+      "proposal_weight": 0.07692307114177921,
+      "reserves": [
+        {
+          "operator": "decenter_frozen_bias_to_komi_offset_with_d4_sam_swa",
+          "revived_element": "two-stage GPU repair + 512-visit regen + cal0..127 selection",
+          "source": "N164-C03"
+        }
+      ],
+      "stage": "C03",
+      "theory_status": "verified_I7_zero_violations_over_67584_d4_transforms",
+      "verification": "C03_CHECK.json"
     },
     "N165-R01": {
       "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
@@ -107,7 +147,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.08333333064670459,
+      "proposal_weight": 0.07692307492488672,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -152,7 +192,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.08333332654833815,
+      "proposal_weight": 0.07692307114177921,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -197,7 +237,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.08333332829384024,
+      "proposal_weight": 0.07692307275301191,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -242,7 +282,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.08333333617013933,
+      "proposal_weight": 0.0769230800234419,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -288,7 +328,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.08333333335334064,
+      "proposal_weight": 0.07692307742332002,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -333,7 +373,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.08333332986808031,
+      "proposal_weight": 0.07692307420615663,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -378,7 +418,7 @@
       "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
       "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
       "proof": "R07.md",
-      "proposal_weight": 0.08333333458971115,
+      "proposal_weight": 0.07692307856458512,
       "reserves": [
         {
           "operator": "extend_I1_I6_with_I7_I8_I9",
@@ -418,7 +458,7 @@
       "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
       "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
       "proof": "R08.md",
-      "proposal_weight": 0.08333333527942532,
+      "proposal_weight": 0.07692307920124436,
       "reserves": [
         {
           "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
@@ -457,7 +497,7 @@
       "name": "mathharness165_1251_contexts_and_mechanical_convergence",
       "novelty_scope": "Mirror-descent PAC-Bayes sequential evidence accumulation with Bayesian brain precision caps over 1,251 retained MCTS research contexts.",
       "proof": "R09.md",
-      "proposal_weight": 0.08333333881615296,
+      "proposal_weight": 0.07692308246591603,
       "reserves": [
         {
           "operator": "extend_1231_to_1251_with_abinitio_units",
@@ -496,7 +536,7 @@
       "name": "preregistered_prediction_contract_origin165",
       "novelty_scope": "Mayo Severe Testing epistemology applied to joint MCTS deployment and teacher-free ab-initio small-NN pre-registration.",
       "proof": "R10.md",
-      "proposal_weight": 0.08333333841880984,
+      "proposal_weight": 0.07692308209913779,
       "reserves": [
         {
           "operator": "calibrate_roofline_and_add_abinitio_falsifiers",
