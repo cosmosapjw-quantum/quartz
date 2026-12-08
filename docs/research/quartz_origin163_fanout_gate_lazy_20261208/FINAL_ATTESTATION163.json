@@ -1,0 +1,329 @@
+{
+  "backup_cost": {
+    "dedup_C10": {
+      "deleted_objects": 0,
+      "objects_present": 1024,
+      "objects_referenced_by_manifests": 1024,
+      "objects_unreferenced": 0,
+      "removed_stage_bundles": 19,
+      "retained_bundles": [
+        "C10-7016fbc9acad.bundle"
+      ]
+    },
+    "final_attestation_and_final_restore": "recorded in ATTESTATION163.jsonl and RESTORE163_FINAL_ATTESTATION.json on the backup drive",
+    "restore_check_C10": {
+      "cpu_seconds": 0.561649815,
+      "scope": "backup verification only; not scientific computation",
+      "wall_seconds": 6.051750956001342
+    },
+    "stage_checkpoints_R01_C10_cpu_s": 7.461730322,
+    "stage_checkpoints_R01_C10_wall_s": 67.45527660801599
+  },
+  "c10": {
+    "backup_cpu_seconds": 0.757871136,
+    "backup_wall_seconds": 4.019066131993895,
+    "bundle": "C10-7016fbc9acad.bundle",
+    "bundle_sha256": "0237070f7caea7a0020c679c45399abdaa1c7cb6da79ec96832c61739ad49204",
+    "cost_scope": "publication and backup only; not scientific computation",
+    "head": "7016fbc9acadee4ce0fe69b955fc3e7c958a9e52",
+    "manifest": "MANIFEST-C10.json",
+    "manifest_sha256": "ec278ad159e19e4d0057d775ccbb41cd7a54c22a49b8909ee2d8a970acee0dee",
+    "raw_bytes": 223435812,
+    "raw_files": 1775,
+    "readback": {
+      "all_new_objects_post_sync_readback": true,
+      "deferred_active_files": [],
+      "excluded_top_level": [
+        "cargo_target",
+        "cargo_target_head",
+        "cargo_target163",
+        "cargo_target163_test",
+        "cargo_target163_c08",
+        "src163_c08"
+      ],
+      "new_bytes": 0,
+      "new_objects": 0,
+      "parent_store_reuse": "identical SHA-addressed parent objects; dependent on retained verified162 store"
+    },
+    "remote_verified": "7016fbc9acadee4ce0fe69b955fc3e7c958a9e52",
+    "removed_duplicate_cumulative_bundles": [
+      "C09-d0f4a0b10cf8.bundle"
+    ],
+    "stage": "C10",
+    "tree": "e5adc085b0fd62280e733800952add22f390fe56"
+  },
+  "close_commit": {
+    "content": "Korean report (REPORT163_KO.md), evidence with C10 restore and dedup records, MathHarness163 materialization (1,211 contexts), figure data (20 judgments), updated make_harness163.py/harness163.py; pushed and remote-verified after C10",
+    "head": "4f3f5d662f2d20848fcd157ff63f99c34e72b633",
+    "tree": "3525d2b4996375b3e2cf07c6b7da94161507e7b2"
+  },
+  "date_kst": "2026-12-08",
+  "decision": {
+    "P2": "unresolved; not promoted",
+    "bundle_V4_repaired": "D1 (G6) under revised low-load per-lane gate: 23-lane low-load macro 0.5481 [0.522, 0.573] (max base entry 0.335 < 0.50, P2a held) and 0/8 REPAIR8 failures, but unrepaired gomoku15_omok (0.3542, wu95 0.454 < 0.50) fails G6 (unrepaired go9_jp borderline 0.3780). V3_frozen D1 (G5, G6; low-load 0.4954, go13 fails).",
+    "convergence": "more focused work needed: cost, budget, students converged; entry, selection narrowing; flat_prior, decision_rule, deployment exploring; P2 outside; predictions 11 held, 4 refuted, 0 untested.",
+    "decision_rule": "hybrid passes G3 on repaired23 (-0.00790 N=32, all 6 families negative; P4a held); conditioned on n* <= 1, Go (-0.0288, favours q) and Gomoku (+0.0181, favours prior) retain opposite signs (P4b refuted, unconditional -0.00037).",
+    "network_repair_REPAIR8": "251.34 GPU-s on RTX 3070 (140.22 Stage 1 + 111.12 Stage 2 <= 600) + 3,739.94 CPU-s 512-visit regen; test fan-out drops to 0.012-0.160 (< 0.25, P1a held); Go13 pass collapse cured (P1c held); P1b refuted on biased frozen Origin159 ref (+0.00097, go +0.00725) while low-load games win 0.7333 [0.702, 0.764] across REPAIR8 (60/60 completed Go19 wins, 0/8 failures).",
+    "reuse_D3": "Unconditional D3 under revised R08 gate (G1, G2, G4, G5, G7): 0 decision mismatches across I1-I7 and 35,328 timing queries; clean git-archive rebuild bit-identical to C02 (860/860 tests); LARGE12 N=128 0.9296 (lazy162) -> 0.9986 (lazypref) -> 1.0886 (reuse, min lane go19_cn 1.0183 >= 0.95); 6-family macro 2.740x (N=32) / 1.924x (N=128); G4 overshoots >1.5x dropped 27 -> 0/8,832.",
+    "selection": "B=20,000 Holm step-down achieves 0.0000 width flip rate under hybrid (23/23 lanes x 32 seeds 100% exact, E4 0/1,165,824; P5a/P5b held); no new student arms trained (NEXT163 item 6)."
+  },
+  "engineering_cost": {
+    "c02_build_cpu_s": 506.96999999999997,
+    "c02_targeted_tests": {
+      "cpu_seconds": 187.97,
+      "failed": 0,
+      "passed": 20,
+      "wall_seconds": 164.7
+    },
+    "c08_build_cpu_s": 361.89,
+    "c08_clean_build_bit_identical": true,
+    "c08_test_cpu_s": 135.65,
+    "c08_tests": {
+      "failed": 0,
+      "ignored": 89,
+      "passed": 860,
+      "suites": 1
+    },
+    "note": "Release builds and native test runs only; strictly separate from science and backup compute.",
+    "total_engineering_cpu_seconds": 1192.48
+  },
+  "execution_environment": "All 20 research and coding stages (R01-R10, C01-C10), Rust release builds and 860 native tests, RTX 3070 8 GB GPU training (C03-C04), DWARF perf profiling (R03), 512-visit regeneration, 6-arm timing, 23-lane evaluation, 20,000-replicate Holm stability, low-load 8,160-game suite (C09), MathHarness163 materialization, matplotlib 3.11.2 figure rendering, and portable ZIP package assembly/offline verification executed directly on local workstation cosmosapjw (AMD Ryzen 9 5900X 12C/24T, NVIDIA GeForce RTX 3070 8 GB, Linux), beside other users' jobs that were left untouched.",
+  "figure_commit": {
+    "content": "figures163.py as drawn on cosmosapjw, verify_offline163.py, test_harness163.py (20 unit tests), README_PACKAGE163_KO.md; unit tests verified before commit; pushed and remote-verified",
+    "head": "2290f15f46dc99b3d6df3aeffcaf54781caebd2e",
+    "tree": "0cb26e64964612cc5086fe2e24c2fa74a8dc6286"
+  },
+  "figure_sources": {
+    "FIGDATA163.json": "e83d927dbde00dfc33824388e3b3c482ac074ca72cd29eb2040240168b148204",
+    "drawn_in": "local workstation cosmosapjw (quartz_origin159_gpu_env_20261207/bin/python, matplotlib 3.11.2, 180 DPI; all five PNGs visually inspected with zero overlap or clipped labels)",
+    "figures163.py": "3a0e9b6e0468004622e99fbbe527248bdadd16a10694d69ca837c21b068f460b"
+  },
+  "figures": {
+    "fig163_1_repair.png": "116dbf77ec555c639a0f4607d8cf7c3d23f129aaa9d83fcf766c5715ab3ddfa7",
+    "fig163_2_timing.png": "0d81d518b30faea12f4797a8659434f00683f1010b4bf5af77c9972a787a38aa",
+    "fig163_3_rules_selection.png": "9a5bf0707a762bc07ab80ec213552135432b6c6d006a615567180d120fc5f4ad",
+    "fig163_4_games_gate.png": "af3c29f9a8e9fd10f5fcdfd41b49c98780ff72ae47abda135d6c2573139a2c8c",
+    "fig163_5_judgments.png": "26cb7a31c6dc59fa7a7cb1624ecf3a2aef6011775aeda0215c6eaec71a37ef3f"
+  },
+  "final_package": "Assembled on cosmosapjw by the same assembler from the commit that adds this file, so it contains FINAL_ATTESTATION163.json and its ZIP SHA-256 is recorded on the backup drive (PACKAGE163.json) and in the delivery.",
+  "original_P2_promoted": false,
+  "pre_attestation_package": {
+    "assembler_sha256": "2fccdae037404a81fb684d4baa5509f409aeef73e5b8b2945bbf31b4743cd3e2",
+    "base_package_zip_sha256": "f32d0d80e82a49e7254d1406b76cacc283f17da3021896796632f8aabbf731fa",
+    "files": 759,
+    "harness_unit_tests": 20,
+    "independent_unzip_verification": "pass (fresh directory, 4 PASS lines, 20 tests OK, no bytecode written)",
+    "inherited_entries_changed": [
+      "PACKAGE_VERIFICATION.json",
+      "QUARTZ_OVERLAY.md",
+      "README_KO.md",
+      "SHA256SUMS",
+      "verify_offline.py"
+    ],
+    "source_head": "2290f15f46dc99b3d6df3aeffcaf54781caebd2e",
+    "verify_offline_exit_code": 0,
+    "verify_offline_pass_lines": 4,
+    "zip_bytes": 14140526,
+    "zip_sha256": "7b6eacbe9c7d697592696cca1317d6fdb4cd347122490ca27fcb137a75a10c0b"
+  },
+  "restore": {
+    "all_prior_heads_covered": true,
+    "bundle": "C10-7016fbc9acad.bundle",
+    "bundle_sha256": "0237070f7caea7a0020c679c45399abdaa1c7cb6da79ec96832c61739ad49204",
+    "cost": {
+      "cpu_seconds": 0.561649815,
+      "scope": "backup verification only; not scientific computation",
+      "wall_seconds": 6.051750956001342
+    },
+    "deferred_in_manifest": [],
+    "head_matches": true,
+    "manifest_head": "7016fbc9acadee4ce0fe69b955fc3e7c958a9e52",
+    "manifest_tree": "e5adc085b0fd62280e733800952add22f390fe56",
+    "prior_stage_heads_covered": [
+      {
+        "ancestor_of_restored": true,
+        "head": "3c1a6a1165d1259500b3857fc322ff615a7ff505",
+        "stage": "R01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "24eeef7eeadf5e15a98a6b027223a066335ada3e",
+        "stage": "R02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "94d36da1bc2c096ec9300be2002293e8aa873e24",
+        "stage": "R03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "f1d3797ef07c3998b272628fb4d7454111da2cf3",
+        "stage": "R04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "65515b1fc8ac4e0e8c0f36074f870532aebc9898",
+        "stage": "R05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "4aa5f36c5edbc4563c28bcca8f1d42c087df2292",
+        "stage": "R06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "62b78c0c17ef29b21a3809be72ee83566aeae9d3",
+        "stage": "R07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "ff275d50b3fa0d402eb843d24edb8870f778a911",
+        "stage": "R08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "18e618ac3fe5aca8efd3083ecfe17020f98f7fa0",
+        "stage": "R09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "44aad60187718275610a7ec995ad0bcf21911dd2",
+        "stage": "R10"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "0572549ac0754ca584d0e8392f75fe7ac731b6bf",
+        "stage": "C01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "7fb7bfe4c3bd52c06e86cfe1a1f4ee36e39e9b17",
+        "stage": "C02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "db357847f0c6f33880a92735e364774d81d5c2cf",
+        "stage": "C03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "5fd964b06abfa16d9ca2cd2ce376952cfa4e79cf",
+        "stage": "C04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "090584e191347a3b17a1cc755e7fb76d00b2fa09",
+        "stage": "C05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "7f8b94f83fb85fccf5cf07a2090e1158827767b4",
+        "stage": "C06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "19149408d0618bb7726a4d3c7e6f32fa4f87d726",
+        "stage": "C07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "0538dbf89b081e90d15536403a63a737a09e3fb8",
+        "stage": "C08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "d0f4a0b10cf81755557bbd8db296e1d44bfca9b3",
+        "stage": "C09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "7016fbc9acadee4ce0fe69b955fc3e7c958a9e52",
+        "stage": "C10"
+      }
+    ],
+    "raw_bytes": 223435812,
+    "raw_failures": [],
+    "raw_files": 1775,
+    "remaining_bundles": [
+      "C10-7016fbc9acad.bundle"
+    ],
+    "remote_head": "7016fbc9acadee4ce0fe69b955fc3e7c958a9e52",
+    "restored_head": "7016fbc9acadee4ce0fe69b955fc3e7c958a9e52",
+    "restored_tree": "e5adc085b0fd62280e733800952add22f390fe56",
+    "schema": "origin163_restore_check/v1",
+    "stage": "C10"
+  },
+  "schema": "origin163_final_attestation/v1",
+  "science_cost": {
+    "gomoku7_lowload_replay": {
+      "cpu_s": 10.093459419,
+      "max_base_entry": 0.24862467503786229,
+      "note": "replayed_1_worker_after_transient_load_spike_7p5_to_9p0",
+      "wall_s": 9.628843469
+    },
+    "gomoku7_superseded_loadspike": {
+      "cpu_s": 16.243976414,
+      "load": [
+        7.48779296875,
+        9.00439453125
+      ],
+      "max_base_entry": 0.7074798984604467,
+      "wall_s": 15.698344191
+    },
+    "gpu_training": {
+      "device": "NVIDIA GeForce RTX 3070 8 GB (local workstation cosmosapjw)",
+      "env": "/home/cosmosapjw/quantum/research/quartz_origin159_gpu_env_20261207/bin/python",
+      "gpu_budget_cap_seconds": 600.0,
+      "host_cpu_seconds": 227.928974145,
+      "stage1_gpu_seconds": 140.2229404296875,
+      "stage2_gpu_seconds": 111.1208291015625,
+      "total_gpu_seconds": 251.34376953125002
+    },
+    "native_commands": {
+      "evaluate": {
+        "cpu_s": 820.2765939999999,
+        "invocations": 1,
+        "wall_s": 153.410310346997
+      },
+      "games": {
+        "cpu_s": 5376.767513,
+        "invocations": 1,
+        "wall_s": 2742.0683817399986
+      },
+      "identity": {
+        "cpu_s": 262.308624,
+        "invocations": 1,
+        "wall_s": 52.16525484599697
+      },
+      "regen": {
+        "cpu_s": 3739.9354470000003,
+        "invocations": 1,
+        "wall_s": 810.9405524670001
+      },
+      "regime": {
+        "cpu_s": 279.17498900000004,
+        "invocations": 1,
+        "wall_s": 82.9355224900064
+      },
+      "select_cal": {
+        "cpu_s": 48.22768,
+        "invocations": 1,
+        "wall_s": 8.376071369988495
+      },
+      "selection": {
+        "cpu_s": 5178.085212506,
+        "invocations": 1,
+        "wall_s": 282.6535081010079
+      },
+      "timing": {
+        "cpu_s": 524.046937,
+        "invocations": 1,
+        "wall_s": 157.3970729129942
+      }
+    },
+    "regen_512_cpu_s": 3739.9354470000003,
+    "select_cal_cpu_s": 48.22768,
+    "total_science_cpu_seconds": 20255.008557070003,
+    "total_science_gpu_seconds": 251.34376953125002
+  }
+}
