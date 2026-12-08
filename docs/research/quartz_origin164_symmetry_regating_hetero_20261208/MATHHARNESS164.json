@@ -27,7 +27,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.25000000362423747,
+      "proposal_weight": 0.20000000710598215,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -71,7 +71,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.24999995254276086,
+      "proposal_weight": 0.1999999662407998,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -115,7 +115,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.2500000775053367,
+      "proposal_weight": 0.20000006621086308,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -159,7 +159,7 @@
       "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
       "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
       "proof": "R04.md",
-      "proposal_weight": 0.24999996632766502,
+      "proposal_weight": 0.1999999772687234,
       "reserves": [
         {
           "operator": "variance_allocation",
@@ -175,6 +175,50 @@
       "stage": "R04",
       "theory_status": "derived_proposition_R04.1",
       "verification": "R04_CHECK.json"
+    },
+    "N164-R05": {
+      "consumer": "learning164:cls_smallnn_impact",
+      "definition": "Formalize irreducible teacher magnetization bias floor in student distillation and design 144-model GPU w8/w16 training impact study with Mattar-Daw EVB weights.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "E[(f-V*)^2] >= ((m_T0-m0*)^2+(m_T1-m1*)^2)/2; w_EVB(s)=clip(1 + 0.5*KL(pi_MCTS||pi_prior), 0.5, 3.0)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-R05",
+      "implementation_status": "designed_for_C04_C07_C09",
+      "initial_log_priority": 8.167075148212034e-07,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D0",
+        "novelty": "N2",
+        "rationale": "Quantifies 0.2291 Omok teacher bias floor and designs 144-model GPU training study linking repair directly to downstream small-NN strength.",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-C04",
+        "N163-R06"
+      ],
+      "log_priority": 8.167075148212034e-07,
+      "mission_link": "Tests causally on RTX 3070 GPU whether repaired teachers transfer real training gains to fresh w8/w16 small networks without reopening converged students gate.",
+      "name": "Complementary Learning Systems (CLS) and EVB small-NN training impact design",
+      "novelty_scope": "McClelland CLS hippocampal-neocortical consolidation + Mattar-Daw (2018) EVB prioritized replay surprise weighting.",
+      "proof": "R05.md",
+      "proposal_weight": 0.19999998317363166,
+      "reserves": [
+        {
+          "operator": "teacher_transfer",
+          "revived_element": "512-visit repaired teacher distillation",
+          "source": "N163-C04"
+        },
+        {
+          "operator": "coreset",
+          "revived_element": "KL-surprise importance weighting over episodic states",
+          "source": "N163-R02"
+        }
+      ],
+      "stage": "R05",
+      "theory_status": "derived_proposition_R05.1",
+      "verification": "R05_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited163 empirical evidence enters named compatible priors, not new credit",
