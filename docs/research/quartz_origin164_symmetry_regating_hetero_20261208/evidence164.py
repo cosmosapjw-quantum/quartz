@@ -61,8 +61,8 @@ def main():
             g = json.load(s)
         games_per_lane[g["lane"]] = g["allin_cpu_ns"] / 1e9
 
-    s1 = read(RUN / "models164/stage1/STAGE1_SUMMARY.json") or {}
-    s2 = read(RUN / "models164/stage2/STAGE2_SUMMARY.json") or {}
+    s1 = read(RUN / "models164/stage1/STAGE1_SUMMARY164.json") or {}
+    s2 = read(RUN / "models164/stage2/STAGE2_SUMMARY164.json") or {}
     imp_tr = read(RUN / "models164/impact_students/IMPACT_TRAIN164.json") or {}
     rg_sum = read(RUN / "regen164/REGEN164_SUMMARY.json") or {}
     sel_cal = read(RUN / "models164/repaired/REPAIR164_SELECT.json") or {}
@@ -81,7 +81,9 @@ def main():
     sel_cal_cpu = float((sel_cal.get("cost") or {}).get("whole_command_cpu_s", 0.0))
     sa_cpu = ((sa.get("v5_stress") or {}).get("cpu_ns", 0) + (sa.get("rollback0_control") or {}).get("cpu_ns", 0)) / 1e9
     ext_cpu = (float(ext_p.get("allin_cpu_ns", 0)) + float(ext_g.get("allin_cpu_ns", 0))) / 1e9
-    cmd_cpu_s = sum(c["cpu_s"] for c in commands.values()) + regen_cpu + sel_cal_cpu + sa_cpu + ext_cpu
+    extra_regen = 0.0 if "regen" in commands else regen_cpu
+    extra_sel_cal = 0.0 if "select_cal" in commands else sel_cal_cpu
+    cmd_cpu_s = sum(c["cpu_s"] for c in commands.values()) + extra_regen + extra_sel_cal + sa_cpu + ext_cpu
 
     science = dict(
         native_commands=commands,
