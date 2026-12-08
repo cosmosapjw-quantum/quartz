@@ -1,0 +1,332 @@
+{
+  "exploring_lines": [
+    "flat_prior",
+    "deployment",
+    "abinitio_small_nn"
+  ],
+  "games": {
+    "AbInitio_w16_G3_V5eb_vs_V2_frozen32": {
+      "ci95": [
+        0.6338272794913421,
+        0.7084978104185812
+      ],
+      "failures": [
+        "go9_cn",
+        "go9_jp"
+      ],
+      "score": 0.6721643518518517
+    },
+    "AbInitio_w16_G3_vs_Gen0_w16": {
+      "ci95": [
+        0.6263857197971782,
+        0.7271566220238096
+      ],
+      "failures": [
+        "go9_cn",
+        "gomoku15_omok"
+      ],
+      "score": 0.6798540965207632
+    },
+    "AbInitio_w8_G3_V5eb_vs_V2_frozen32": {
+      "ci95": [
+        0.5976070713570715,
+        0.6693005466075318
+      ],
+      "failures": [
+        "go9_cn",
+        "go9_jp"
+      ],
+      "score": 0.6346891534391534
+    },
+    "AbInitio_w8_G3_vs_Gen0_w8": {
+      "ci95": [
+        0.6317890993672243,
+        0.7417212301587303
+      ],
+      "failures": [
+        "gomoku15_omok"
+      ],
+      "score": 0.6889143607893607
+    },
+    "SmallNN_evb_vs_frozen_w16": {
+      "ci95": [
+        0.2894736842105263,
+        0.5909090909090909
+      ],
+      "failures": [],
+      "score": 0.43902439024390244
+    },
+    "SmallNN_evb_vs_frozen_w8": {
+      "ci95": [
+        0.7333333333333333,
+        0.9477226720647753
+      ],
+      "failures": [],
+      "score": 0.8484848484848485
+    },
+    "V2eb_rep16_165_vs_V2_rep16_165_23": {
+      "ci95": [
+        0.4617095054992114,
+        0.5172142423515406
+      ],
+      "failures": [],
+      "score": 0.488819626835786
+    },
+    "V5eb_rep16_165_vs_V2_frozen32_23": {
+      "ci95": [
+        0.5657672322800628,
+        0.6202266913839275
+      ],
+      "failures": [
+        "go13_cn",
+        "go13_jp"
+      ],
+      "score": 0.5940588519207765
+    },
+    "V5eb_rep16_165_vs_V2_frozen32_cn2": {
+      "ci95": [
+        0.35814575577066265,
+        0.5188324674483522
+      ],
+      "failures": [
+        "go13_cn"
+      ],
+      "score": 0.4410569105691057
+    },
+    "V5eb_rep16_165_vs_V2_frozen32_repair16": {
+      "ci95": [
+        0.670288932364038,
+        0.7136470000131335
+      ],
+      "failures": [
+        "go13_cn",
+        "go13_jp"
+      ],
+      "score": 0.6922533307243011
+    }
+  },
+  "lines": {
+    "P2": {
+      "status": "unresolved; not promoted; outside the rule (separate gate)",
+      "verdict": "outside"
+    },
+    "abinitio_small_nn": {
+      "effect": {
+        "fanout_cut_w16": 2.5643835616438353,
+        "fanout_cut_w8": 2.8623853211009176,
+        "games_w16_vs_Gen0": 0.6798540965207632,
+        "games_w16_vs_w32": 0.6721643518518517,
+        "games_w8_vs_Gen0": 0.6889143607893607,
+        "games_w8_vs_w32": 0.6346891534391534,
+        "i9_zero_teacher": true,
+        "w16_N32_g3_minus_g0": -0.018445540130653585,
+        "w8_N32_g3_minus_g0": -0.01095767669312992
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "100% teacher-free (I9=0) ab-initio w8/w16 self-play beat width-32 V2_frozen32 across 6 families (0.635/0.672, winning 6/8 lanes incl. gomoku7 1.000, omok 0.979, connect4 0.917, hex5 0.771, chess 0.609) and reached 0.344 vs 8 external engines, while isolating Go unbarriered pass collapse (go9_cn/go9_jp) as the clear Origin166 target",
+      "open_end": [
+        "inject STN midgame pass-stopping barrier into teacher-free ab-initio Go self-play and scale Gen 3 -> Gen 6+ across all 23 lanes"
+      ],
+      "open_start": [],
+      "previous": null,
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [],
+      "refuted_above_r": false,
+      "verdict": "exploring"
+    },
+    "budget": {
+      "effect": {
+        "V2_over_1_5": 1,
+        "V5eb_over_1_5": 0,
+        "V5eb_over_3": 0,
+        "queries": 8832
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "cost": {
+      "effect": "value-identical micro-optimization remained stopped outside V5_eb bundling",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "decision_rule": {
+      "effect": {
+        "games_V2eb_failures": [],
+        "games_V2eb_lane_mean": 0.5171022305923395,
+        "games_V2eb_rep165_23": 0.488819626835786,
+        "repaired165_eb_vs_last_N128": -0.0005577376335585533,
+        "repaired165_eb_vs_last_N32": -0.006462503629340359
+      },
+      "effect_bound": 0.011180373164213997,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [
+        "re-confirm V2eb_rep16 and V5eb_rep165 23-lane games once 13x13 Go checkpoints are repaired under quiet load"
+      ],
+      "open_start": [
+        "verify combined V5_eb bundle (reuse164 + eb + repaired16 with Chinese-Go fix) in full 23-lane games"
+      ],
+      "previous": "narrowing",
+      "r": 0.025,
+      "reason": "effect below 2r or engineering-only remainder; open set did not grow",
+      "refuted": [],
+      "refuted_above_r": false,
+      "verdict": "converging"
+    },
+    "deployment": {
+      "effect": {
+        "V2eb_rep16_165_level": "D1",
+        "V5eb_23_failures": [
+          "go13_cn",
+          "go13_jp"
+        ],
+        "V5eb_23_score": 0.5940588519207765,
+        "V5eb_rep16_165_level": "D1",
+        "low_load_max_entry": 0.44241481037025926,
+        "reuse165_level": "D3"
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "reuse165 holds D3 and V5eb_rep16_165 lifted go9_cn to 0.549 (21/23 pass, 0.5941 macro), leaving 13x13 Go (go13_cn, inherited go13_jp) as the only 2 G6 blockers",
+      "open_end": [
+        "repair 13x13 Go (go13_cn, go13_jp) with STN pass barrier + extended tactical search and close 23/23 D3 for V5_eb"
+      ],
+      "open_start": [
+        "close Chinese-rules Go pass/komi failures (go9_cn, go13_cn) and ship V5_eb (capped reuse164 + eb) to full 23-lane D3"
+      ],
+      "previous": "exploring",
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P13",
+        "P14"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "entry": {
+      "effect": {
+        "g5d_max_pool_mib": 31.968,
+        "g5d_rb0_pool_bytes": 0,
+        "g5d_rss_drift_mib": 1.57,
+        "reuse165_deploy_level": "D3",
+        "reuse_macro_N128": 1.655421919936342,
+        "reuse_macro_N32": 2.3061998187736013,
+        "v5eb_large12_N128": 1.0983774213370856,
+        "v5eb_macro_N128": 1.7073871131732274,
+        "v5eb_macro_N32": 2.3966210918333526
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converging",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "flat_prior": {
+      "effect": {
+        "go13_cn_game_score": 0.3333333333333333,
+        "go13_cn_midgame_pass": 0.005494505494505495,
+        "go13_cn_test_fanout": 0.15625,
+        "go13_jp_game_score": 0.32608695652173914,
+        "go9_cn_game_score": 0.5487804878048781,
+        "go9_cn_midgame_pass": 0.0,
+        "go9_cn_test_fanout": 0.078125
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "D4-komi + STN pass barrier cured go9_cn (0.366->0.549) and cut go13_cn GNU Go midgame pass 14x (0.260->0.0188), but 13x13 Go (go13_cn=0.333, inherited unbarriered go13_jp=0.326 with 44.7% pass share) still failed G6",
+      "open_end": [
+        "apply STN pass-stopping barrier to go13_jp and deepen tactical/value calibration on 13x13 Go (go13_cn, go13_jp)"
+      ],
+      "open_start": [
+        "komi-aware / pass-regularized repair specifically for Chinese-rules Go (go9_cn and go13_cn)"
+      ],
+      "previous": "exploring",
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P4",
+        "P10"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "selection": {
+      "effect": {
+        "E4_mismatches": 0,
+        "hybrid_20k_100pct_lanes": 23,
+        "hybrid_20k_flip_rate": 0.0,
+        "last_20k_flip_rate": 0.006793478260869565
+      },
+      "effect_bound": 0.0,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [
+        "delta = 0.010 remains wide relative to small narrow-student gaps"
+      ],
+      "open_start": [
+        "delta = 0.010 remains wide relative to small narrow-student gaps"
+      ],
+      "previous": "converging",
+      "r": 0.01,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "students": {
+      "effect": {
+        "E4_mismatches": 0,
+        "frontier_untouched": true,
+        "lanes_below_32_20k_hybrid": 21
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.005,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    }
+  },
+  "measurement_to_move": {
+    "abinitio_small_nn": "add STN pass-stopping barrier to teacher-free ab-initio Go self-play and scale Gen 4..6 across all 23 lanes using full RTX 3070 + 24T CPU throughput",
+    "deployment": "re-gate V5eb_rep16 with repaired go13_cn/go13_jp under quiet low-load G6 to achieve 23/23 D3 without loosening any threshold",
+    "flat_prior": "apply STN pass-stopping barrier + D4-komi deeper tactical targets to 13x13 Go (go13_cn, go13_jp) so all 16 repaired lanes pass G6"
+  },
+  "predictions": {
+    "held": 11,
+    "surprise_rate": 0.26666666666666666,
+    "tested": 15,
+    "untested": 0
+  },
+  "producer_sha256": "a065850345973df518a5f3bf4f8e57a51222fc4468a6bda4d2a657326da76dbe",
+  "round_verdict": "more focused work needed",
+  "rule": "R09",
+  "schema": "origin165_convergence/v1"
+}

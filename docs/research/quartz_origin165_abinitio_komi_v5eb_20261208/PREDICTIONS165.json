@@ -1,0 +1,361 @@
+{
+  "counts": {
+    "held": 11,
+    "refuted": 4,
+    "surprise_rate": 0.26666666666666666,
+    "total": 15,
+    "untested": 0
+  },
+  "frozen_sha256": "e2ee841071beae5ee01487bc0c03578ba68e5e1bb5f5545c8ae24ce97b6fd06e",
+  "predictions": {
+    "P1": {
+      "criterion": "All invariants I1-I9 pass with 0 mismatches (QUARTZ165_V5_EB=1 + QUARTZ163_TT_REUSE=0 matches V2+eb 0/1,472 with 0 B pool; abinitio165.py has 0 teacher reads).",
+      "id": "P1",
+      "measured": {
+        "c02_mismatches": {
+          "I1": 0,
+          "I2": 0,
+          "I3": 0,
+          "I4": 0,
+          "I5": 0,
+          "I6": 0,
+          "Replay": 0,
+          "V5eb_eq_V2eb": 0
+        },
+        "i7_i8_c03": true,
+        "i8_c06": {
+          "mismatches": 0,
+          "total": 10752
+        },
+        "i9_c04": true
+      },
+      "stage": "C02/C04",
+      "topic": "Identity, tri-state rollback, and zero-teacher non-interference (I1-I9)",
+      "verdict": "held"
+    },
+    "P10": {
+      "criterion": "Repaired go9_cn CLS SmallNN_evb flips go9_cn vs frozen_teacher from 0.333/0.233 to > 0.50 at both w8 and w16 (restoring 8/8 winning lanes).",
+      "id": "P10",
+      "measured": {
+        "note": "w8 surged 0.333->0.8485; w16 surged 0.233->0.4390 (improved +0.206 but stayed < 0.50)",
+        "w16": 0.43902439024390244,
+        "w8": 0.8484848484848485
+      },
+      "stage": "C03/C09",
+      "topic": "CLS go9_cn small-NN repair propagation (NEXT165 §2.3)",
+      "verdict": "refuted"
+    },
+    "P11": {
+      "criterion": "23/23 lanes exact under B=20,000 Holm-Bonferroni with E4 = 0/1,165,824 mismatches.",
+      "id": "P11",
+      "measured": {
+        "e4": {
+          "decisions": 1165824,
+          "lanes": 23,
+          "mismatches": 0
+        },
+        "hyb_20k": {
+          "lanes_100pct_width_stable": 23,
+          "lanes_below_32_canonical": 21,
+          "lanes_ge90pct_width_stable": 23,
+          "lanes_with_any_width_flip": [],
+          "mean_exact_canonical_rate": 1.0,
+          "mean_width_flip_rate": 0.0
+        }
+      },
+      "stage": "C07",
+      "topic": "Selection stability (B=20,000 Holm, 32 seeds)",
+      "verdict": "held"
+    },
+    "P12": {
+      "criterion": "Clean git archive HEAD release binary is SHA-256 bit-identical to C02 mcts_demo165 with 0 Rust test failures (>= 863 tests).",
+      "id": "P12",
+      "measured": {
+        "bit_identical_to_c02": true,
+        "build_cpu_seconds": 433.21,
+        "sha256": "67fcc2e11b41a2c4a92986a46d68d992c8aa7791a351b2846a368ddeade17ae9",
+        "test_cpu_seconds": 168.24,
+        "tests": {
+          "failed": 0,
+          "ignored": 89,
+          "passed": 864,
+          "suites": 1
+        }
+      },
+      "stage": "C08",
+      "topic": "Clean-room git archive HEAD rebuild and Rust test suite (G1)",
+      "verdict": "held"
+    },
+    "P13": {
+      "criterion": "V5eb_rep16_165 passes ALL gates G1-G7 + G5d (D3) across all 23 lanes with 0/23 per-lane G6 failures and 23-lane macro >= 0.58; V2eb_rep16_165 also holds D3 with 0/23 G6 failures.",
+      "id": "P13",
+      "measured": {
+        "levels": {
+          "V2eb_rep16_165": [
+            "D1",
+            [
+              "G6"
+            ]
+          ],
+          "V5eb_rep16_165": [
+            "D1",
+            [
+              "G6"
+            ]
+          ],
+          "reuse165": [
+            "D3",
+            []
+          ]
+        },
+        "note": "V5eb_rep16_165 hit 0.5941 macro (21/23 pass, go9_cn cured 0.549) but failed G6 on go13_cn (0.333) and inherited go13_jp (0.326); V2eb had 0/23 fails with 0.4888 macro < 0.50",
+        "primary_scores": {
+          "V2eb_rep16_165_vs_V2_rep16_165_23": {
+            "ci95": [
+              0.4617095054992114,
+              0.5172142423515406
+            ],
+            "fails": [],
+            "score": 0.488819626835786
+          },
+          "V5eb_rep16_165_vs_V2_frozen32_23": {
+            "ci95": [
+              0.5657672322800628,
+              0.6202266913839275
+            ],
+            "fails": [
+              "go13_cn",
+              "go13_jp"
+            ],
+            "score": 0.5940588519207765
+          }
+        }
+      },
+      "stage": "C09",
+      "topic": "Primary full 23-lane D3 certification of QUARTZ165_V5_EB (NEXT165 §2.2)",
+      "verdict": "refuted"
+    },
+    "P14": {
+      "criterion": "All 8 external engines complete with 0 crashes; repaired go9_cn/go13_cn cut midgame pass rate vs GNU Go 3.8 and match or exceed Origin164 score; AbInitio_w16_G3 scores nontrivial wins/draws against external oracles across multiple families.",
+      "id": "P14",
+      "measured": {
+        "diagnostic_only": true,
+        "games": {
+          "abinitio_w16_families_with_points": [
+            "connect4",
+            "go",
+            "gomoku",
+            "hex",
+            "tictactoe"
+          ],
+          "abinitio_w16_mean_score": 0.34375,
+          "abinitio_w16_total_draws": 6,
+          "abinitio_w16_total_wins": 23,
+          "delta": 0.06331168831168835,
+          "mean_V2_frozen": 0.1791125541125541,
+          "mean_V5eb_rep165": 0.24242424242424246
+        },
+        "note": "All 8 engines 0 crashes, GNU Go midgame pass cut 14x on go13_cn and to 0.000 on go9_cn, AbInitio_w16_G3 hit 0.344 across 5 families, but go9_cn scored 1/8 vs Origin164 2/8",
+        "probe": {
+          "abinitio_cells_count": 8,
+          "abinitio_mean_w16": 0.27001223990176615,
+          "abinitio_mean_w8": 0.2570897923683435,
+          "all_cells_mean_V2_frozen": 0.124715830768838,
+          "all_cells_mean_V5eb_rep165": 0.14240421980639323,
+          "all_gain_V5eb_minus_V2": 0.01768838903755522,
+          "repaired_cells_count": 11,
+          "repaired_gain_V5eb_minus_V2": 0.022885843664100444,
+          "repaired_mean_V2_frozen": 0.03904946573365878,
+          "repaired_mean_V5eb_rep165": 0.06193530939775922
+        }
+      },
+      "stage": "C06/C09",
+      "topic": "Segregated 8-engine heterogeneous external suite (diagnostic_only=True)",
+      "verdict": "refuted"
+    },
+    "P15": {
+      "criterion": "MathHarness165 dry == real across 1,251 contexts (0 diagnostic_only empirical score events) and fresh /tmp verify_offline.py passes all 4 PASS lines (>= 22 tests, 0 .pyc).",
+      "id": "P15",
+      "measured": {
+        "harness_dry": {
+          "final164_candidates_added": 20,
+          "inherited164": 1231,
+          "retained165_contexts": 1251
+        },
+        "judgments_enter_scores": false,
+        "offline_pkg_verified_at_attestation": true,
+        "original_P2_promoted": false
+      },
+      "stage": "C10",
+      "topic": "MathHarness165 (1,251 contexts) and offline portable package verification",
+      "verdict": "held"
+    },
+    "P2_sep": {
+      "criterion": "Gomoku7 >=30% full-NN evaluation reduction plus original preregistered noninferiority stays explicitly separate and unpromoted.",
+      "id": "P2_sep",
+      "measured": {
+        "original_P2_promoted": false,
+        "status": "explicitly separate and unpromoted"
+      },
+      "stage": "C10",
+      "topic": "P2 segregation",
+      "verdict": "held"
+    },
+    "P3": {
+      "criterion": "On test 0..255, repaired go9_cn and go13_cn achieve max N=32 fanout < 0.20, midgame top-1 pass rate < 0.05, and non-collapsed White/Black parity means within +-0.15 of 512-visit regen equilibrium.",
+      "id": "P3",
+      "measured": {
+        "max_fanout": 0.15625,
+        "max_midgame_pass": 0.005494505494505495,
+        "max_parity_err": 0.04872800875455141
+      },
+      "stage": "C03/C06",
+      "topic": "Chinese-Go D4-komi repair held-out calibration (go9_cn, go13_cn)",
+      "verdict": "held"
+    },
+    "P4": {
+      "criterion": "In low-load equal-CPU games (V5eb_rep16_165 vs V2_frozen32), both go9_cn > 0.50 and go13_cn > 0.50 with candidate pass share within +-0.025 of baseline.",
+      "id": "P4",
+      "measured": {
+        "go13_cn": 0.3333333333333333,
+        "go9_cn": 0.5487804878048781,
+        "note": "go9_cn cured 0.366->0.549, but go13_cn remained 0.333 (pass diff +0.016 <= 0.025) and go9_cn pass diff was +0.100"
+      },
+      "stage": "C09",
+      "topic": "Chinese-Go low-load equal-CPU game cure (NEXT165 §2.1)",
+      "verdict": "refuted"
+    },
+    "P5": {
+      "criterion": "V5_eb achieves N=32 ratio >= 2.20x, N=128 >= 1.65x, LARGE12 N=128 >= 1.05x, min_lane >= 0.95x, 0/8,832 >1.5x budget overshoots, max_pool_mib <= 32.0 MiB, rss_drift <= 16.0 MiB, rb0 == 0 B.",
+      "id": "P5",
+      "measured": {
+        "regime": {
+          "over_1_5": {
+            "V2": 1,
+            "V5_eb": 0
+          },
+          "over_3": {
+            "V2": 0,
+            "V5_eb": 0
+          },
+          "queries": {
+            "V2": 8832,
+            "V5_eb": 8832
+          }
+        },
+        "server_audit": {
+          "hits": 906044,
+          "max_pool_mib": 31.968,
+          "queries": 4600,
+          "rb0_pool_bytes": 0,
+          "rss_drift_mib": 1.57
+        },
+        "v5eb_ratios": {
+          "N128": 1.7073871131732274,
+          "N32": 2.3966210918333526,
+          "large12_N128": 1.0983774213370856,
+          "min_N128": 1.0092982370204595
+        }
+      },
+      "stage": "C05",
+      "topic": "QUARTZ165_V5_EB speed (G5), budget (G4), and server lifecycle (G5d)",
+      "verdict": "held"
+    },
+    "P6": {
+      "criterion": "eb_vs_last on REPAIR16_165 achieves N=32 macro typed regret < -0.0055 (u95 < 0), N=128 u95 <= 0.002, and worst family point <= 0.002.",
+      "id": "P6",
+      "measured": {
+        "eb_N128_ci95": [
+          -0.0009419955382242151,
+          -0.000176022806375257
+        ],
+        "eb_N32_ci95": [
+          -0.009796452198168,
+          -0.00335800699257974
+        ],
+        "eb_vs_last_N128": -0.0005577376335585533,
+        "eb_vs_last_N32": -0.006462503629340359
+      },
+      "stage": "C06",
+      "topic": "23-lane G3 held-out decision quality under Tie162::Eb",
+      "verdict": "held"
+    },
+    "P7": {
+      "criterion": "With I9=0 teacher reads across ABINITIO8_165 (8 lanes, 6 families), both AbInitio_w8 and AbInitio_w16 reduce held-out test N=32 macro typed regret (Gen 3 < Gen 0, u95_diff < 0) and cut N=32 fan-out share by >= 2.0x.",
+      "id": "P7",
+      "measured": {
+        "fanout_cut": {
+          "w16": {
+            "gen0": 0.3046875,
+            "gen3": 0.11881510416666667,
+            "reduction_factor": 2.5643835616438353
+          },
+          "w8": {
+            "gen0": 0.3046875,
+            "gen3": 0.1064453125,
+            "reduction_factor": 2.8623853211009176
+          }
+        },
+        "w16_N32_diff": -0.018445540130653585,
+        "w16_u95": -0.011750448799876446,
+        "w8_N32_diff": -0.01095767669312992,
+        "w8_u95": -0.003867724866448375
+      },
+      "stage": "C04/C07",
+      "topic": "Ab-Initio teacher-free monotonic self-improvement (Gen 0 -> Gen 3)",
+      "verdict": "held"
+    },
+    "P8": {
+      "criterion": "At equal CPU under V5_eb, action-bound lanes (chess, gomoku15_omok) achieve >= 1.15x (w8) and >= 1.05x (w16) mean MCTS iterations vs w32, and ABINITIO8_165 macro iteration ratio exceeds 1.05x (w8) and 1.02x (w16).",
+      "id": "P8",
+      "measured": {
+        "action_bound_w16": 1.2003012768853478,
+        "action_bound_w8": 1.491345888772132,
+        "macro_w16": 1.0657744433238276,
+        "macro_w8": 1.1524364667707732
+      },
+      "stage": "C05/C07",
+      "topic": "Ab-Initio Amdahl-Roofline simulation velocity (R04 Prop R04.1)",
+      "verdict": "held"
+    },
+    "P9": {
+      "criterion": "Across ABINITIO8_165 in low-load equal-CPU games, both AbInitio_w8_G3 and AbInitio_w16_G3 beat Gen 0 uniform-MCTS with macro >= 0.65, AND AbInitio_w16_G3 under V5_eb scores >= 0.45 macro directly against width-32 V2_frozen32.",
+      "id": "P9",
+      "measured": {
+        "w16_vs_Gen0": {
+          "ci95": [
+            0.6263857197971782,
+            0.7271566220238096
+          ],
+          "score": 0.6798540965207632
+        },
+        "w16_vs_frozen32": {
+          "ci95": [
+            0.6338272794913421,
+            0.7084978104185812
+          ],
+          "score": 0.6721643518518517
+        },
+        "w8_vs_Gen0": {
+          "ci95": [
+            0.6317890993672243,
+            0.7417212301587303
+          ],
+          "score": 0.6889143607893607
+        },
+        "w8_vs_frozen32": {
+          "ci95": [
+            0.5976070713570715,
+            0.6693005466075318
+          ],
+          "score": 0.6346891534391534
+        }
+      },
+      "stage": "C09",
+      "topic": "Ab-Initio teacher-free equal-CPU terminal games across 6 families",
+      "verdict": "held"
+    }
+  },
+  "producer_sha256": "285ecf97ed1c790f5bc3c465145bdc76d073d1ad0ff02710f76de98f393b46d7",
+  "schema": "origin165_predictions_audit/v1"
+}
