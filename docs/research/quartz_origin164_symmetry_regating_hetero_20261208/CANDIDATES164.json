@@ -309,5 +309,44 @@
     "stage": "R08",
     "theory_status": "frozen_gate_contract",
     "verification": "R08_CHECK.json"
+  },
+  "R09": {
+    "consumer": "harness164:meta_convergence",
+    "definition": "Carry exact one-step-capped mechanical convergence rule and specify MathHarness164 upgrade (1,211+20=1,231 contexts, KL<=0.025, clip +-0.25).",
+    "empirical_credit": 0,
+    "equation": "Delta log w_i in [-0.25, +0.25], D_KL(w' || w) <= 0.025; step(line) <= +1 toward converged",
+    "historical_components": [],
+    "id": "N164-R09",
+    "implementation_status": "frozen_for_C10",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "Locks exact C10 convergence classifier and 1,231-context MathHarness164 contract before measurements.",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N163-R09",
+      "N163-C10"
+    ],
+    "mission_link": "Prevents double credit, enforces strict segregation of external diagnostics, and gives auditable meta-cognitive convergence verdicts.",
+    "name": "Mechanical R09 convergence rule and PAC-Bayes MathHarness164 (1,231 contexts)",
+    "novelty_scope": "PAC-Bayes mirror-descent neuromodulatory gain control interpretation of KL-bounded research meta-learning.",
+    "proof": "R09.md",
+    "reserves": [
+      {
+        "operator": "proof_to_shadow",
+        "revived_element": "mechanical one-step-capped convergence classifier",
+        "source": "N163-R09"
+      },
+      {
+        "operator": "variance_allocation",
+        "revived_element": "KL-bounded zero-double-credit harness weighting",
+        "source": "N163-C10"
+      }
+    ],
+    "stage": "R09",
+    "theory_status": "frozen_governance_rule",
+    "verification": "R09_CHECK.json"
   }
 }

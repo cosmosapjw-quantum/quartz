@@ -27,7 +27,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.12500000006392434,
+      "proposal_weight": 0.11111110633585687,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -71,7 +71,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.12499997452318648,
+      "proposal_weight": 0.11111108363298003,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -115,7 +115,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.1250000370044733,
+      "proposal_weight": 0.1111111391718986,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -159,7 +159,7 @@
       "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
       "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
       "proof": "R04.md",
-      "proposal_weight": 0.12499998141563845,
+      "proposal_weight": 0.11111108975960364,
       "reserves": [
         {
           "operator": "variance_allocation",
@@ -203,7 +203,7 @@
       "name": "Complementary Learning Systems (CLS) and EVB small-NN training impact design",
       "novelty_scope": "McClelland CLS hippocampal-neocortical consolidation + Mattar-Daw (2018) EVB prioritized replay surprise weighting.",
       "proof": "R05.md",
-      "proposal_weight": 0.12499998510620594,
+      "proposal_weight": 0.1111110930401079,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -247,7 +247,7 @@
       "name": "Segregated 8-engine heterogeneous cross-family external evaluation suite",
       "novelty_scope": "Multi-instrument Thurstone-Bradley-Terry latent-strength identifiability across 8 diverse external search/solver paradigms.",
       "proof": "R06.md",
-      "proposal_weight": 0.12499997915623576,
+      "proposal_weight": 0.11111108775124581,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -291,7 +291,7 @@
       "name": "Eight-panel native identity/rollback (I1-I8) and Little's Law low-load retry",
       "novelty_scope": "Little's Law CFS runqueue contention invariance combined with forced cross-TypeId pool eviction identity verification.",
       "proof": "R07.md",
-      "proposal_weight": 0.12500001641443345,
+      "proposal_weight": 0.11111112086964196,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -334,7 +334,7 @@
       "name": "Production gate G1-G7 extended with G5d server lifecycle and rollback contract",
       "novelty_scope": "Anytime-valid family-wise deployment barrier with long-session multi-TypeId memory invariance.",
       "proof": "R08.md",
-      "proposal_weight": 0.12500002631590232,
+      "proposal_weight": 0.11111112967094713,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -350,6 +350,50 @@
       "stage": "R08",
       "theory_status": "frozen_gate_contract",
       "verification": "R08_CHECK.json"
+    },
+    "N164-R09": {
+      "consumer": "harness164:meta_convergence",
+      "definition": "Carry exact one-step-capped mechanical convergence rule and specify MathHarness164 upgrade (1,211+20=1,231 contexts, KL<=0.025, clip +-0.25).",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "Delta log w_i in [-0.25, +0.25], D_KL(w' || w) <= 0.025; step(line) <= +1 toward converged",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-R09",
+      "implementation_status": "frozen_for_C10",
+      "initial_log_priority": 1.4548930553167655e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "Locks exact C10 convergence classifier and 1,231-context MathHarness164 contract before measurements.",
+        "significance": "S1"
+      },
+      "lineage": [
+        "N163-R09",
+        "N163-C10"
+      ],
+      "log_priority": 1.4548930553167655e-06,
+      "mission_link": "Prevents double credit, enforces strict segregation of external diagnostics, and gives auditable meta-cognitive convergence verdicts.",
+      "name": "Mechanical R09 convergence rule and PAC-Bayes MathHarness164 (1,231 contexts)",
+      "novelty_scope": "PAC-Bayes mirror-descent neuromodulatory gain control interpretation of KL-bounded research meta-learning.",
+      "proof": "R09.md",
+      "proposal_weight": 0.11111114976771808,
+      "reserves": [
+        {
+          "operator": "proof_to_shadow",
+          "revived_element": "mechanical one-step-capped convergence classifier",
+          "source": "N163-R09"
+        },
+        {
+          "operator": "variance_allocation",
+          "revived_element": "KL-bounded zero-double-credit harness weighting",
+          "source": "N163-C10"
+        }
+      ],
+      "stage": "R09",
+      "theory_status": "frozen_governance_rule",
+      "verification": "R09_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited163 empirical evidence enters named compatible priors, not new credit",
