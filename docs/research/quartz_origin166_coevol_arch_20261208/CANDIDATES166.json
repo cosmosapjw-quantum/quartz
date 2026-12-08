@@ -133,6 +133,33 @@
     "reserves": "Dense O(N^2) RelationalStem and capsule rank collapse under Transformer layers require sparse local stems and local_mod SE in next-generation QCN-RT",
     "theory_status": "partially_refuted_with_mechanistic_diagnosis"
   },
+  "C06": {
+    "consumer": "mcts_demo166 --coevol166 controller benchmark and C07 Experiment E factorial analysis",
+    "definition": "Equal-wall-clock 7-family benchmark (648 games + 130 exact-oracle regret positions) comparing Fixed-V5eb, Inst-Uncertainty, RelGap, Myopic-VOC, NonMyopic-2Step-PD, EventDriven-BlockGate, and selective root-transition transfer at fixed GPU/observer weights",
+    "equation": "NonMyopic vs Fixed=0.5268, vs Unc=0.5089, vs Myopic=0.4315 (P9 refuted); EventDriven vs NonMyopic=0.6190 (min_fam=0.500); Transfer vs Reset=0.5417",
+    "historical_components": [
+      "nonmyopic_2step_pd_controller_r07",
+      "event_driven_block_gate_r07",
+      "selective_root_transfer_r07"
+    ],
+    "implementation_status": "executed_and_verified",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1: observer overhead <0.08% wall time and EventDriven-BlockGate dominates (0.6190, min_fam=0.500), but P9 refuted due to GPU IPC budget saturation on large boards",
+      "novelty": "N2: first 7-family equal-wall-clock empirical benchmark contrasting six explicit mathematical MCTS controllers plus root-transition state transfer",
+      "rationale": "P9 honestly refuted (vs_unc=0.5089 < 0.52, vs_myopic=0.4315, exact regret tied 0.29625); telemetry isolated eager GPU IPC triggering as the bottleneck and proved EventDriven-BlockGate (0.6190, min_fam=0.500) and selective transfer (0.5417) win under real GPU latency",
+      "significance": "S3: demonstrates that event-driven gating of expensive GPU calls outperforms eager 2-step GPU triggering by +11.9pp across 7 families while consuming less wall-clock time"
+    },
+    "lineage": [
+      "N165-R05",
+      "N165-C06"
+    ],
+    "mission_link": "Identifies which explicit mathematical MCTS control laws actually improve real-time decision quality under realistic CPU/GPU IPC costs",
+    "name": "Experiment D: Explicit Mathematical Controller & Event-Driven Gating Benchmark",
+    "novelty_scope": "First empirical separation of eager non-myopic GPU triggering vs event-driven block gating and selective root-transition transfer across 7 game families",
+    "reserves": "At 8 ms/move, dense-stem QCN-RT IPC (25-73 ms) saturates block 0 on large boards; sparse stem or asynchronous GPU pipelining is required to unlock mid-search control on N>=64",
+    "theory_status": "partially_refuted_with_event_driven_discovery"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
