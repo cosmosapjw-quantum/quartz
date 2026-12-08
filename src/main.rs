@@ -871,6 +871,7 @@ fn main() {
     mcts::memory152::memory153::memory154::apply_residency161();
     let args:Vec<String>=std::env::args().collect();
     if args.get(1).is_some_and(|a|a=="--hetero139"){mcts::hetero139::cli(&args[2..]);return;}
+    if args.get(1).is_some_and(|a|a=="--coevol166"){mcts::coevol166::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero140"){mcts::hetero140::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero141"){mcts::hetero141::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero142"){mcts::hetero142::cli(&args[2..]);return;}

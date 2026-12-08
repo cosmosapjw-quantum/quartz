@@ -1,0 +1,341 @@
+//! Origin166 Explicit Mathematical Meta-Controller & Static GPU Cache Isolation (§9, §11).
+//!
+//! Strictly obeys Contract §2.1 & §4: every computation choice is traceable to an explicit
+//! mathematical decision law consuming ONLY statistical predictions from `ObserverPrediction166`.
+
+use crate::mcts::observer166::{erf_approx, ObserverPrediction166};
+use serde::Serialize;
+use std::collections::HashMap;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+pub enum ControllerMode166 {
+    FixedV5Eb,
+    InstUncertainty,
+    RelGapAlloc,
+    MyopicVoc,
+    NonMyopic2StepPrimalDual,
+    EventDrivenBlock,
+}
+
+impl ControllerMode166 {
+    pub fn parse(s: &str) -> Result<Self, String> {
+        match s {
+            "fixed_v5eb" | "fixed" => Ok(Self::FixedV5Eb),
+            "inst_uncertainty" | "uncertainty" => Ok(Self::InstUncertainty),
+            "rel_gap" | "relgap" => Ok(Self::RelGapAlloc),
+            "myopic_voc" | "myopic" => Ok(Self::MyopicVoc),
+            "nonmyopic_2step_pd" | "nonmyopic" | "coevol" => Ok(Self::NonMyopic2StepPrimalDual),
+            "event_driven" | "event" => Ok(Self::EventDrivenBlock),
+            _ => Err(format!("unknown controller mode {s}")),
+        }
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::FixedV5Eb => "fixed_v5eb",
+            Self::InstUncertainty => "inst_uncertainty",
+            Self::RelGapAlloc => "rel_gap",
+            Self::MyopicVoc => "myopic_voc",
+            Self::NonMyopic2StepPrimalDual => "nonmyopic_2step_pd",
+            Self::EventDrivenBlock => "event_driven",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+pub enum ComputeAction166 {
+    Stop,
+    CpuFastBlock,
+    FocusTop2Block,
+    GpuEval,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct ControllerState166 {
+    pub mode: ControllerMode166,
+    pub total_budget_ns: u64,
+    pub blocks_done: u32,
+    pub min_blocks: u32,
+    pub gpu_evals_done: u32,
+    pub max_gpu_evals_per_root: u32,
+    pub dv_ema: f32,
+    pub cost_ema_ms: f32,
+    pub conformal_fallback_active: bool,
+    pub conformal_threshold: f32,
+    pub last_rho: f32,
+}
+
+impl ControllerState166 {
+    pub fn new(mode: ControllerMode166, total_budget_ns: u64, max_gpu_evals: u32) -> Self {
+        Self {
+            mode,
+            total_budget_ns: total_budget_ns.max(1),
+            blocks_done: 0,
+            min_blocks: 2,
+            gpu_evals_done: 0,
+            max_gpu_evals_per_root: max_gpu_evals,
+            dv_ema: 0.03,
+            cost_ema_ms: 0.25,
+            conformal_fallback_active: false,
+            conformal_threshold: 0.35,
+            last_rho: 0.01,
+        }
+    }
+
+    pub fn update_dual_shadow_price(&mut self, observed_dv: f32, elapsed_block_ms: f32, remaining_ns: u64) {
+        self.blocks_done += 1;
+        self.dv_ema = 0.75 * self.dv_ema + 0.25 * observed_dv.abs().clamp(1e-4, 1.0);
+        self.cost_ema_ms = 0.75 * self.cost_ema_ms + 0.25 * elapsed_block_ms.clamp(0.01, 50.0);
+        let b_init_ms = (self.total_budget_ns as f32) / 1e6;
+        let b_rem_ms = (remaining_ns as f32) / 1e6;
+        let scarcity = (b_init_ms / (b_rem_ms + self.cost_ema_ms)).clamp(0.5, 8.0);
+        self.last_rho = (0.15 * (self.dv_ema / self.cost_ema_ms) * scarcity).clamp(0.002, 0.50);
+    }
+
+    /// Analytic Gaussian + 3-Quantile blended Value of Computation (R01).
+    pub fn blended_voc(pred: &ObserverPrediction166, gap: f32) -> f32 {
+        let sig = pred.std_rel_gap_delta.max(1e-4);
+        let m = pred.mean_rel_gap_delta;
+        let z = (m - gap) / sig;
+        let cdf = 0.5 * (1.0 + erf_approx(z / std::f32::consts::SQRT_2));
+        let pdf = (-0.5 * z * z).exp() * 0.398_942_28;
+        let v_gauss = (sig * pdf + (m - gap) * cdf).max(0.0);
+        let v_q = 0.25 * (pred.q10 - gap).max(0.0)
+            + 0.45 * (pred.q50 - gap).max(0.0)
+            + 0.30 * (pred.q90 - gap).max(0.0);
+        v_gauss.max(v_q)
+    }
+
+    /// Explicit mathematical decision rule (R07).
+    /// `preds`: `[pred_cpu_fast, pred_focus_top2, pred_gpu_eval]`.
+    pub fn choose_action(
+        &mut self,
+        preds: &[ObserverPrediction166; 3],
+        gap_12: f32,
+        top1_std: f32,
+        observer_resid_ema: f32,
+        remaining_ns: u64,
+        gpu_available: bool,
+    ) -> ComputeAction166 {
+        if remaining_ns == 0 {
+            return ComputeAction166::Stop;
+        }
+        // Conformal safety guard (§9.2): fall back smoothly to V5_eb if observer drifts out-of-distribution
+        self.conformal_fallback_active = observer_resid_ema > self.conformal_threshold;
+        if self.mode == ControllerMode166::FixedV5Eb || self.conformal_fallback_active {
+            return ComputeAction166::CpuFastBlock;
+        }
+
+        let rem_ms = remaining_ns as f32 / 1e6;
+        let cost_ms = [
+            (preds[0].pred_log_cost_us.exp() / 1000.0).clamp(0.02, 10.0),
+            (preds[1].pred_log_cost_us.exp() / 1000.0).clamp(0.02, 10.0),
+            (preds[2].pred_log_cost_us.exp() / 1000.0).clamp(0.20, 25.0),
+        ];
+
+        match self.mode {
+            ControllerMode166::FixedV5Eb => ComputeAction166::CpuFastBlock,
+            ControllerMode166::InstUncertainty => {
+                if self.blocks_done >= self.min_blocks && top1_std < 0.05 {
+                    ComputeAction166::Stop
+                } else if gpu_available && self.gpu_evals_done < self.max_gpu_evals_per_root && top1_std > 0.25 && rem_ms > cost_ms[2] {
+                    ComputeAction166::GpuEval
+                } else {
+                    ComputeAction166::CpuFastBlock
+                }
+            }
+            ControllerMode166::RelGapAlloc => {
+                if self.blocks_done >= self.min_blocks && gap_12 > 0.35 && top1_std < 0.12 {
+                    ComputeAction166::Stop
+                } else if gap_12 < 0.15 {
+                    ComputeAction166::FocusTop2Block
+                } else {
+                    ComputeAction166::CpuFastBlock
+                }
+            }
+            ControllerMode166::MyopicVoc => {
+                let mut best_act = if self.blocks_done >= self.min_blocks {
+                    ComputeAction166::Stop
+                } else {
+                    ComputeAction166::CpuFastBlock
+                };
+                let mut best_net = if self.blocks_done >= self.min_blocks { 0.0f32 } else { f32::NEG_INFINITY };
+                let actions = [
+                    (0, ComputeAction166::CpuFastBlock, true),
+                    (1, ComputeAction166::FocusTop2Block, true),
+                    (2, ComputeAction166::GpuEval, gpu_available && self.gpu_evals_done < self.max_gpu_evals_per_root),
+                ];
+                for (idx, act, ok) in actions {
+                    if !ok || rem_ms < cost_ms[idx] { continue; }
+                    let g1 = 0.5 * Self::blended_voc(&preds[idx], gap_12) + 0.5 * preds[idx].pred_gain.max(0.0);
+                    let net = g1 - self.last_rho * cost_ms[idx];
+                    if net > best_net {
+                        best_net = net;
+                        best_act = act;
+                    }
+                }
+                best_act
+            }
+            ControllerMode166::NonMyopic2StepPrimalDual | ControllerMode166::EventDrivenBlock => {
+                // Conformal LCB shrinkage scales down overconfident early stopping when residual is non-trivial
+                let lcb_factor = (1.0 - (observer_resid_ema / self.conformal_threshold).clamp(0.0, 0.85)).max(0.15);
+                let mut best_act = if self.blocks_done >= self.min_blocks {
+                    ComputeAction166::Stop
+                } else {
+                    ComputeAction166::CpuFastBlock
+                };
+                let mut best_net = if self.blocks_done >= self.min_blocks { 0.0f32 } else { f32::NEG_INFINITY };
+                let actions = [
+                    (0, ComputeAction166::CpuFastBlock, true),
+                    (1, ComputeAction166::FocusTop2Block, true),
+                    (2, ComputeAction166::GpuEval, gpu_available && self.gpu_evals_done < self.max_gpu_evals_per_root),
+                ];
+                for (idx, act, ok) in actions {
+                    if !ok || rem_ms < cost_ms[idx] { continue; }
+                    let v1 = Self::blended_voc(&preds[idx], gap_12);
+                    let g1 = 0.5 * v1 + 0.5 * preds[idx].pred_gain.max(0.0);
+                    let net1 = g1 - self.last_rho * cost_ms[idx];
+                    // Non-myopic 2-step real-option Bellman lookahead (R07 Theorem 4.1):
+                    // accounts for 2-block sqrt(2) variance/tail resolution and conditional step-2 cost.
+                    let net2 = if rem_ms >= 2.0 * cost_ms[idx] {
+                        let sig2 = preds[idx].std_rel_gap_delta * std::f32::consts::SQRT_2;
+                        let mut p2 = preds[idx];
+                        p2.std_rel_gap_delta = sig2;
+                        p2.q90 = (preds[idx].q90 * std::f32::consts::SQRT_2).min(1.5);
+                        let v2 = Self::blended_voc(&p2, gap_12);
+                        let g2 = (1.0 + 0.5 * preds[idx].sync_regime_score) * v2 + 0.5 * preds[idx].pred_gain.max(0.0);
+                        g2 - 1.5 * self.last_rho * cost_ms[idx]
+                    } else {
+                        net1
+                    };
+                    // Conservative conformal LCB bonus against premature stopping when observer uncertainty rises
+                    let net = net1.max(net2) + (1.0 - lcb_factor) * 0.02;
+                    if net > best_net {
+                        best_net = net;
+                        best_act = act;
+                    }
+                }
+                best_act
+            }
+        }
+    }
+}
+
+/// Cryptographically keyed static GPU evaluation cache (§11 I_cache_inv).
+/// Any weight update changes `weights_digest`, immediately invalidating stale entries.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct StaticGpuCacheKey166 {
+    pub lane_id: u16,
+    pub encoder_rev: u32,
+    pub weights_digest: u64,
+    pub player: i8,
+    pub state_hash: u64,
+    pub canonical_board: Vec<u8>,
+}
+
+#[derive(Clone, Debug)]
+pub struct StaticGpuEvalEntry166 {
+    pub policy_probs: Vec<(usize, f32)>,
+    pub value: f32,
+}
+
+#[derive(Default)]
+pub struct StaticGpuCache166 {
+    map: HashMap<StaticGpuCacheKey166, StaticGpuEvalEntry166>,
+    pub hits: u64,
+    pub misses: u64,
+    pub invalidations: u64,
+    pub active_weights_digest: u64,
+    pub max_entries: usize,
+}
+
+impl StaticGpuCache166 {
+    pub fn new(max_entries: usize, weights_digest: u64) -> Self {
+        Self {
+            map: HashMap::with_capacity(max_entries.min(4096)),
+            hits: 0,
+            misses: 0,
+            invalidations: 0,
+            active_weights_digest: weights_digest,
+            max_entries: max_entries.max(64),
+        }
+    }
+
+    pub fn set_weights_digest(&mut self, new_digest: u64) {
+        if new_digest != self.active_weights_digest {
+            self.map.clear();
+            self.active_weights_digest = new_digest;
+            self.invalidations += 1;
+        }
+    }
+
+    pub fn get(&mut self, key: &StaticGpuCacheKey166) -> Option<&StaticGpuEvalEntry166> {
+        if key.weights_digest != self.active_weights_digest {
+            self.misses += 1;
+            return None;
+        }
+        if self.map.contains_key(key) {
+            self.hits += 1;
+            self.map.get(key)
+        } else {
+            self.misses += 1;
+            None
+        }
+    }
+
+    pub fn insert(&mut self, key: StaticGpuCacheKey166, val: StaticGpuEvalEntry166) {
+        if key.weights_digest != self.active_weights_digest {
+            return;
+        }
+        if self.map.len() >= self.max_entries {
+            self.map.clear();
+        }
+        self.map.insert(key, val);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn static_gpu_cache_invalidates_on_weight_update() {
+        let mut cache = StaticGpuCache166::new(256, 1001);
+        let k1 = StaticGpuCacheKey166 {
+            lane_id: 1, encoder_rev: 1, weights_digest: 1001, player: 1,
+            state_hash: 42, canonical_board: vec![1, 2, 0],
+        };
+        cache.insert(k1.clone(), StaticGpuEvalEntry166 { policy_probs: vec![(0, 1.0)], value: 0.5 });
+        assert!(cache.get(&k1).is_some());
+        cache.set_weights_digest(2002);
+        assert!(cache.get(&k1).is_none());
+        assert_eq!(cache.invalidations, 1);
+    }
+
+    #[test]
+    fn conformal_fallback_protects_against_corrupted_observer() {
+        let mut ctrl = ControllerState166::new(ControllerMode166::NonMyopic2StepPrimalDual, 5_000_000, 2);
+        ctrl.blocks_done = 5;
+        let zero_pred = ObserverPrediction166::default();
+        let act = ctrl.choose_action(&[zero_pred, zero_pred, zero_pred], 0.5, 0.01, 0.90, 2_000_000, false);
+        assert!(ctrl.conformal_fallback_active);
+        assert_eq!(act, ComputeAction166::CpuFastBlock);
+    }
+
+    #[test]
+    fn nonmyopic_continues_when_myopic_stops() {
+        let mut myop = ControllerState166::new(ControllerMode166::MyopicVoc, 10_000_000, 2);
+        let mut nonm = ControllerState166::new(ControllerMode166::NonMyopic2StepPrimalDual, 10_000_000, 2);
+        myop.blocks_done = 2; nonm.blocks_done = 2;
+        myop.last_rho = 0.08; nonm.last_rho = 0.08;
+        let p = ObserverPrediction166 {
+            mean_rel_gap_delta: 0.0, std_rel_gap_delta: 0.06, cov_top12: 0.0,
+            q10: -0.05, q50: 0.0, q90: 0.14, p_flip: 0.02, pred_gain: 0.0,
+            pred_log_cost_us: 4.6, sync_regime_score: 0.9,
+        };
+        let a_myop = myop.choose_action(&[p, p, p], 0.15, 0.06, 0.01, 5_000_000, false);
+        let a_nonm = nonm.choose_action(&[p, p, p], 0.15, 0.06, 0.01, 5_000_000, false);
+        assert_eq!(a_myop, ComputeAction166::Stop);
+        assert_ne!(a_nonm, ComputeAction166::Stop);
+    }
+}

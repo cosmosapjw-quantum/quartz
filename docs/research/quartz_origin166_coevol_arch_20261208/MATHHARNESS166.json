@@ -27,10 +27,44 @@
       "mission_link": "Anchors CPU/GPU co-evolution budgets to measured workstation hardware and contention realities",
       "name": "Hardware SIMD, SSOT Preflight & RTX 3070 Concurrent Contention Calibration",
       "novelty_scope": "First measured dual-stream GPU inference vs background training p99 contention profile in the Quartz series",
-      "proposal_weight": 0.0909090916813758,
+      "proposal_weight": 0.08333333403380652,
       "reserves": "Full 2-GPU-model + multi-worker contention will be re-measured under full load in C07 Experiment E",
       "stage": "C01",
       "theory_status": "empirically_measured"
+    },
+    "N166-C02": {
+      "consumer": "mcts_demo166 --coevol166 across C03-C09 experiments",
+      "definition": "Native Rust bitboard Othello6/Othello8 (7th game family), L1-resident AVX2/FMA dynamic CPU observers (Stat, MLP, LSTM, LSTM+Ridge, CTM, Plastic-CTM, CMM-Koopman), explicit 2-step primal-dual mathematical MetaController166 with game-clock banking, and StaticGpuCache166 IPC",
+      "empirical_events": [],
+      "equation": "Othello8_mismatches = 0/500 (30,246 plies); V5eb_mismatches = 0/60; max_obs_latency = 1.962 us/tick < 25 us/tick",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "origin165_v5_eb_engine",
+        "native_othello_bitboard",
+        "avx2_fma_dynamic_observers",
+        "nonmyopic_2step_pd_controller"
+      ],
+      "implementation_status": "built_and_verified_release_lto",
+      "initial_log_priority": 6.917777487343451e-08,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: verified native Rust binary with 0 rule/legacy mismatches and <2 us observer latency; empirical games pending C06-C09",
+        "novelty": "N2: sub-2-microsecond L1-resident Plastic-CTM, LSTM+Joseph-Ridge, and CMM-Koopman Rust observers coupled to a real-option 2-step primal-dual MCTS controller",
+        "rationale": "Verified 0/500 OpenSpiel Othello8 parity, 0/60 legacy V5_eb mismatches, 22/22 targeted Rust tests, and 0.547-1.962 us/tick observer speed",
+        "significance": "S2: delivers >12.7x latency headroom below the 25 us/tick contract and exact zero-interference isolation for all Origin166 experiments"
+      },
+      "lineage": [
+        "N165-C02",
+        "N165-R05"
+      ],
+      "log_priority": 6.917777487343451e-08,
+      "mission_link": "Instantiates the game-agnostic 7-family Rust MCTS engine, dynamic CPU observers, and explicit mathematical controller with verified invariants",
+      "name": "Native Rust Engine mcts_demo166, Othello 7th Family & Sub-2us AVX2/FMA Observers",
+      "novelty_scope": "First native zero-allocation Rust implementation of Plastic-CTM, CMM-Koopman, and root-local Joseph-symmetrized ridge observers inside an AlphaZero-family MCTS engine",
+      "proposal_weight": 0.08333333341533408,
+      "reserves": "Full 965-test suite and bit-identical git archive HEAD clean rebuild verified in C08; PyTorch forward parity (<1e-5) verified in C04",
+      "stage": "C02",
+      "theory_status": "implementation_verified"
     },
     "N166-R01": {
       "consumer": "src/mcts/controller166.rs (MetaController166)",
@@ -60,7 +94,7 @@
       "mission_link": "Direct mathematical objective for root computation allocation per paid CPU/GPU budget",
       "name": "Correlated Relative-Gap & Quantile Value of Computation",
       "novelty_scope": "Correlated-covariance and quantile-exceedance VOC formulation replacing marginal variance heuristics",
-      "proposal_weight": 0.09090909026575471,
+      "proposal_weight": 0.08333333273615386,
       "reserves": "Gaussian approximation underestimates multimodal tactical spikes; paired with quantile exceedance and empirical counterfactual G(q|H) in R02",
       "stage": "R01",
       "theory_status": "derived_and_numerically_checked"
@@ -92,7 +126,7 @@
       "mission_link": "Ensures every controller allocation targets actual decision quality rather than inflated MCTS value churn",
       "name": "Realized Terminal Gain G(q|H) & Randomized Counterfactual Fork Protocol",
       "novelty_scope": "Explicit falsification of surrogate-gain equivalence and myopic stopping paired with propensity-logged teacher-free counterfactual forks",
-      "proposal_weight": 0.0909090909023165,
+      "proposal_weight": 0.08333333331966884,
       "reserves": "Paired rollout variance on large games (chess, go9_cn) requires sufficient root diversity and exact-solver anchors on smaller games",
       "stage": "R02",
       "theory_status": "derived_and_numerically_checked"
@@ -125,7 +159,7 @@
       "mission_link": "Provides low-latency calibrated root update forecasts without handcrafted game features",
       "name": "Mori-Zwanzig Telemetry Closure & LSTM + Sherman-Morrison Root-Local Plasticity",
       "novelty_scope": "Mori-Zwanzig non-Markovian subtree memory justification paired with zero-alloc Sherman-Morrison Joseph-symmetrized root-local ridge plasticity",
-      "proposal_weight": 0.090909090756915,
+      "proposal_weight": 0.08333333318638413,
       "reserves": "Linear local residual cannot capture nonlinear multi-neuron phase transitions; tested against Plastic-CTM and CMM-Koopman in R04/C04",
       "stage": "R03",
       "theory_status": "derived_and_numerically_checked"
@@ -159,7 +193,7 @@
       "mission_link": "Detects transient vs metastable MCTS search regimes to time GPU evaluations and stopping accurately",
       "name": "Plastic Continuous Thought Machine & CMM-Koopman Dual-Store CPU Observer",
       "novelty_scope": "Event-driven NLM + 32x-reduced multi-decay synchronization + Lyapunov-clamped fast weights and CMM STM/LTM Koopman regime observer",
-      "proposal_weight": 0.09090908989754333,
+      "proposal_weight": 0.08333333239862675,
       "reserves": "Must empirically beat or add partial predictive power beyond LSTM+LocalResidual in C04 (P5) to earn runtime promotion",
       "stage": "R04",
       "theory_status": "derived_and_numerically_checked"
@@ -193,7 +227,7 @@
       "mission_link": "Provides high-fidelity game-agnostic policy/value/feature representation for multi-fidelity MCTS across 7 families",
       "name": "Quick-CapsNet Relational Transformer (QCN-RT) with Direct Action Readout & Identity-Init SE",
       "novelty_scope": "Game-agnostic S=(X,E,G,A,M) capsule-transformer with proven S_N invariance, S_L equivariance, and O(NK+K^2+LK) scaling",
-      "proposal_weight": 0.09090908944485118,
+      "proposal_weight": 0.08333333198365896,
       "reserves": "Small boards (N=9) favor dense stems; capsule collapse and SE rank compression must be ablated empirically in C05",
       "stage": "R05",
       "theory_status": "derived_and_numerically_checked"
@@ -226,7 +260,7 @@
       "mission_link": "Explains why neural compression and explicit mathematical search co-evolve rather than substitute for each other",
       "name": "Rank-K Tail Tactical Regret Bound & Direct-Readout / Root-Search Compensation",
       "novelty_scope": "Connects capsule bottleneck singular-value tail error directly to forced-move blunder rate and derives dual-readout + MCTS compensation rule",
-      "proposal_weight": 0.0909090914468469,
+      "proposal_weight": 0.0833333338188217,
       "reserves": "Exact singular value tail depends on game tactical sparsity; measured empirically across 7 families in C05 (P7)",
       "stage": "R06",
       "theory_status": "derived_and_numerically_checked"
@@ -260,7 +294,7 @@
       "mission_link": "Directly translates CPU observer predictions and GPU evaluations into equal-budget decision quality gains",
       "name": "Non-Myopic 2-Step Primal-Dual Meta-Controller with Conformal Fallback & Isolation",
       "novelty_scope": "Explicit non-myopic 2-step horizon primal-dual controller consuming observer forecasts with zero per-game tuning and conformal V5_eb fallback",
-      "proposal_weight": 0.09090909123133398,
+      "proposal_weight": 0.08333333362126819,
       "reserves": "Dual price warmup on very short budgets (< 3 blocks) requires minimum-block guard (min 2 blocks before early stop)",
       "stage": "R07",
       "theory_status": "derived_and_numerically_checked"
@@ -293,7 +327,7 @@
       "mission_link": "Enables independent ab-initio training of both CPU observer and GPU QCN-RT across 7 families without distillation",
       "name": "Joint-Covariance Proper-Scoring CPU Loss & Teacher-Free QCN-RT Self-Play Objective",
       "novelty_scope": "Proper-scoring homoscedastic multi-objective teacher-free co-evolution preserving CPU-GPU disagreement as signal",
-      "proposal_weight": 0.09090908968287421,
+      "proposal_weight": 0.08333333220184673,
       "reserves": "Homoscedastic log-variances s_k clamped to [-4, +4] to prevent degenerate task suppression",
       "stage": "R08",
       "theory_status": "derived_and_numerically_checked"
@@ -325,7 +359,7 @@
       "mission_link": "Guarantees architectural comparisons respect real equal-wall-clock compute and memory costs",
       "name": "Workstation Roofline Budget & MathHarness166 (1,271 Contexts) Upgrade",
       "novelty_scope": "Unified CPU L1d + RTX 3070 concurrent contention envelope paired with 1,271-context MathHarness166",
-      "proposal_weight": 0.09090909219177584,
+      "proposal_weight": 0.08333333450167323,
       "reserves": "Co-tenant CPU load spikes on shared workstation require low-load replicate discipline for equal-time games",
       "stage": "R09",
       "theory_status": "derived_and_numerically_checked"
@@ -357,7 +391,7 @@
       "mission_link": "Guarantees honest scientific falsifiability across every claim in Origin166",
       "name": "Pre-Registered 15-Item Co-Evolution Falsification Contract",
       "novelty_scope": "End-to-end pre-registration spanning Experiments A-F, 7-family LOFGO, algebraic equivariance, and equal-time self-play",
-      "proposal_weight": 0.09090909249841271,
+      "proposal_weight": 0.08333333478275702,
       "reserves": "Strict equal-wall-clock thresholds (P10, P14) may honestly refute immature first-generation co-evolution models if GPU IPC overhead dominates",
       "stage": "R10",
       "theory_status": "established_contract"

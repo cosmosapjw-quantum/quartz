@@ -52,6 +52,9 @@ pub mod root;
 pub mod search;
 pub mod select;
 pub(crate) mod tie162;
+pub mod observer166;
+pub mod controller166;
+pub(crate) mod coevol166;
 pub mod tt;
 
 pub use mod_types::PwConfig;

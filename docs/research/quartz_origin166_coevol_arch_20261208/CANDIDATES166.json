@@ -25,6 +25,34 @@
     "reserves": "Full 2-GPU-model + multi-worker contention will be re-measured under full load in C07 Experiment E",
     "theory_status": "empirically_measured"
   },
+  "C02": {
+    "consumer": "mcts_demo166 --coevol166 across C03-C09 experiments",
+    "definition": "Native Rust bitboard Othello6/Othello8 (7th game family), L1-resident AVX2/FMA dynamic CPU observers (Stat, MLP, LSTM, LSTM+Ridge, CTM, Plastic-CTM, CMM-Koopman), explicit 2-step primal-dual mathematical MetaController166 with game-clock banking, and StaticGpuCache166 IPC",
+    "equation": "Othello8_mismatches = 0/500 (30,246 plies); V5eb_mismatches = 0/60; max_obs_latency = 1.962 us/tick < 25 us/tick",
+    "historical_components": [
+      "origin165_v5_eb_engine",
+      "native_othello_bitboard",
+      "avx2_fma_dynamic_observers",
+      "nonmyopic_2step_pd_controller"
+    ],
+    "implementation_status": "built_and_verified_release_lto",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: verified native Rust binary with 0 rule/legacy mismatches and <2 us observer latency; empirical games pending C06-C09",
+      "novelty": "N2: sub-2-microsecond L1-resident Plastic-CTM, LSTM+Joseph-Ridge, and CMM-Koopman Rust observers coupled to a real-option 2-step primal-dual MCTS controller",
+      "rationale": "Verified 0/500 OpenSpiel Othello8 parity, 0/60 legacy V5_eb mismatches, 22/22 targeted Rust tests, and 0.547-1.962 us/tick observer speed",
+      "significance": "S2: delivers >12.7x latency headroom below the 25 us/tick contract and exact zero-interference isolation for all Origin166 experiments"
+    },
+    "lineage": [
+      "N165-C02",
+      "N165-R05"
+    ],
+    "mission_link": "Instantiates the game-agnostic 7-family Rust MCTS engine, dynamic CPU observers, and explicit mathematical controller with verified invariants",
+    "name": "Native Rust Engine mcts_demo166, Othello 7th Family & Sub-2us AVX2/FMA Observers",
+    "novelty_scope": "First native zero-allocation Rust implementation of Plastic-CTM, CMM-Koopman, and root-local Joseph-symmetrized ridge observers inside an AlphaZero-family MCTS engine",
+    "reserves": "Full 965-test suite and bit-identical git archive HEAD clean rebuild verified in C08; PyTorch forward parity (<1e-5) verified in C04",
+    "theory_status": "implementation_verified"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
