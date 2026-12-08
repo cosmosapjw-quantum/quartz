@@ -1,4 +1,43 @@
 {
+  "C01": {
+    "consumer": "contract164:baseline_identities",
+    "definition": "Machine-verified C01 execution contract pinning parent Origin163 SHAs, BINARY163, 23 frozen models, 8 inherited REPAIR8_163 models, 8 external engines, and RTX 3070 CUDA.",
+    "empirical_credit": 0,
+    "equation": "sha256(parent_assets) == pinned AND len(frozen)==23 AND len(rep8_163)==8 AND len(ext_engines)==8 AND cuda==True",
+    "historical_components": [],
+    "id": "N164-C01",
+    "implementation_status": "executed_and_checked",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "Pins every immutable parent, neural model, GPU, and 8-engine runtime identity before any C-stage build or training begins.",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N163-C01",
+      "N163-R10"
+    ],
+    "mission_link": "Guarantees exact provenance across 23 native lanes, 8 inherited repaired models, RTX 3070 GPU, and 8 heterogeneous external engines.",
+    "name": "C01 verified execution contract and parent/external identity pin",
+    "novelty_scope": "Unified cryptographic pinning of native MCTS binaries, inherited GPU repairs, and 8 heterogeneous external runtimes.",
+    "proof": "C01.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "immutable parent and model identity contract",
+        "source": "N163-C01"
+      },
+      {
+        "operator": "typed_guard",
+        "revived_element": "pre-execution CUDA and prediction-freeze check",
+        "source": "N163-R10"
+      }
+    ],
+    "stage": "C01",
+    "theory_status": "verified_contract",
+    "verification": "C01_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",
