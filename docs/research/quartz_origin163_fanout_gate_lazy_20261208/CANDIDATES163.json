@@ -202,6 +202,40 @@
     "theory_status": "P1a and P4a held; P1b and P4b refuted and recorded without threshold drift",
     "verification": "C06_CHECK.json"
   },
+  "C07": {
+    "consumer": "C08 student certification table, C10 MathHarness163 and R09 selection convergence",
+    "definition": "Re-certification of all 23 lanes across 4 student arms and 4 widths (delta=0.010, alpha=0.05, no new student training) using B=20,000 Holm step-down and 32 independent replicate seeds vs B=2,000.",
+    "empirical_credit": 0,
+    "equation": "E4 0/1165824 mismatches; hybrid B=20000: 0.0000 flip rate, 1.0000 exact match (23/23 lanes, 736/736 seeds); last: 0.0245 -> 0.0027 (22/23 100%, 23/23 >=90%); P5a/P5b held",
+    "historical_components": [
+      "Origin162 C07 Holm certification and frontier162 arrays",
+      "Origin161 frontier161 E4 identity reference"
+    ],
+    "id": "N163-C07",
+    "implementation_status": "selection163.py + check_C07.py passed (0 problems; E4 0/1,165,824 mismatches)",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2",
+      "novelty": "N1",
+      "rationale": "B=20,000 Holm step-down achieves 100% exact canonical match across all 23 lanes x 32 seeds under hybrid (0/736 flips) and 9x lower flips under last with E4 0/1,165,824 mismatches",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-C07",
+      "N162-R05"
+    ],
+    "mission_link": "Eliminates bootstrap-replicate instability in student width certification under hybrid while preserving delta=0.010 and E4 exact identity.",
+    "name": "C07 20,000-replicate Holm step-down certification and 32-seed stability audit",
+    "novelty_scope": "32-seed Monte Carlo stability audit of Holm step-down student certification eliminating seed flips at B=20,000",
+    "proof": "C07.md",
+    "reserves": [
+      "delta = 0.010 remains wide relative to small narrow-student gaps; tightening delta is deferred to a future frozen contract if needed",
+      "no new student arms were trained or played in C09 per NEXT163 item 6"
+    ],
+    "stage": "C07",
+    "theory_status": "P5a and P5b both held; B=20,000 eliminates all 32-seed flips under hybrid (23/23 exact)",
+    "verification": "C07_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
     "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",
