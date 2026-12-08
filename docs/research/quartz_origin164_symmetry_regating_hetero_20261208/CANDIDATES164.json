@@ -117,6 +117,45 @@
     "theory_status": "empirically_confirmed_stage1",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "repair164:stage2_and_cls_impact",
+    "definition": "GPU Stage-2 training (24 width-32 models, 81.86 GPU-s), zero-test-access cal 0..127 selection assembling REPAIR16, and 144-model (w8/w16) CLS EVB small-NN training impact study (404.54 GPU-s; 562.70 total round GPU-s <= 600).",
+    "empirical_credit": 0,
+    "equation": "max(|cal_raw_v|) = 0.0833; repair16 = 16; w8/w16 ES CE improved in 8/8 REPAIR8_164 lanes under repaired_evb vs frozen_teacher",
+    "historical_components": [],
+    "id": "N164-C04",
+    "implementation_status": "trained_selected_and_verified_on_gpu",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1",
+      "novelty": "N2",
+      "rationale": "Completes REPAIR16 assembly with zero test leakage and demonstrates uniform 8/8 lane loss reduction across 144 fresh compact w8/w16 models under CLS EVB replay within 562.70 GPU-s.",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-C04",
+      "N163-R02"
+    ],
+    "mission_link": "Builds symmetry-repaired width-32 models across 16 lanes and validates downstream compact network training impact via GPU CLS replay.",
+    "name": "C04 GPU Stage-2 REPAIR16 selection and 144-model CLS small-NN training",
+    "novelty_scope": "First 144-model GPU CLS EVB small-NN training impact study paired with symmetry-masked Stage-2 REPAIR16 assembly across Go and Gomoku.",
+    "proof": "C04.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "Zero-test-access calibration checkpoint selection over 3 GPU Stage-2 seeds",
+        "source": "N163-C04"
+      },
+      {
+        "operator": "teacher_transfer",
+        "revived_element": "CLS Mattar-Daw EVB prioritized replay distillation into compact w8/w16 networks",
+        "source": "N163-R02"
+      }
+    ],
+    "stage": "C04",
+    "theory_status": "empirically_confirmed_stage2",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",

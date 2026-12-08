@@ -27,7 +27,7 @@
       "name": "C01 verified execution contract and parent/external identity pin",
       "novelty_scope": "Unified cryptographic pinning of native MCTS binaries, inherited GPU repairs, and 8 heterogeneous external runtimes.",
       "proof": "C01.md",
-      "proposal_weight": 0.07692307684806382,
+      "proposal_weight": 0.07142857269716169,
       "reserves": [
         {
           "operator": "retain_named_component",
@@ -72,7 +72,7 @@
       "name": "C02 native Rust implementation (capped TT pool, tri-state rollback, Tie162::Eb) and I1-I8 verification",
       "novelty_scope": "First homeostatic cross-TypeId byte-capped TT pool and basal-ganglia Empirical-Bayes tie rule compiled and identity-verified in native Rust.",
       "proof": "C02.md",
-      "proposal_weight": 0.07692308487966679,
+      "proposal_weight": 0.0714285801550789,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -116,7 +116,7 @@
       "name": "C03 GPU Stage-1 symmetry-masked repair and 512-visit target regeneration",
       "novelty_scope": "First execution of explicit Z2-broken Omok/Renju fiber-projected twin masking on GPU with 512-visit rule-exact regeneration.",
       "proof": "C03.md",
-      "proposal_weight": 0.07692305674645628,
+      "proposal_weight": 0.0714285540313828,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -132,6 +132,50 @@
       "stage": "C03",
       "theory_status": "empirically_confirmed_stage1",
       "verification": "C03_CHECK.json"
+    },
+    "N164-C04": {
+      "consumer": "repair164:stage2_and_cls_impact",
+      "definition": "GPU Stage-2 training (24 width-32 models, 81.86 GPU-s), zero-test-access cal 0..127 selection assembling REPAIR16, and 144-model (w8/w16) CLS EVB small-NN training impact study (404.54 GPU-s; 562.70 total round GPU-s <= 600).",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "max(|cal_raw_v|) = 0.0833; repair16 = 16; w8/w16 ES CE improved in 8/8 REPAIR8_164 lanes under repaired_evb vs frozen_teacher",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-C04",
+      "implementation_status": "trained_selected_and_verified_on_gpu",
+      "initial_log_priority": 7.108772989776765e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1",
+        "novelty": "N2",
+        "rationale": "Completes REPAIR16 assembly with zero test leakage and demonstrates uniform 8/8 lane loss reduction across 144 fresh compact w8/w16 models under CLS EVB replay within 562.70 GPU-s.",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-C04",
+        "N163-R02"
+      ],
+      "log_priority": 7.108772989776765e-07,
+      "mission_link": "Builds symmetry-repaired width-32 models across 16 lanes and validates downstream compact network training impact via GPU CLS replay.",
+      "name": "C04 GPU Stage-2 REPAIR16 selection and 144-model CLS small-NN training",
+      "novelty_scope": "First 144-model GPU CLS EVB small-NN training impact study paired with symmetry-masked Stage-2 REPAIR16 assembly across Go and Gomoku.",
+      "proof": "C04.md",
+      "proposal_weight": 0.0714285540313828,
+      "reserves": [
+        {
+          "operator": "retain_named_component",
+          "revived_element": "Zero-test-access calibration checkpoint selection over 3 GPU Stage-2 seeds",
+          "source": "N163-C04"
+        },
+        {
+          "operator": "teacher_transfer",
+          "revived_element": "CLS Mattar-Daw EVB prioritized replay distillation into compact w8/w16 networks",
+          "source": "N163-R02"
+        }
+      ],
+      "stage": "C04",
+      "theory_status": "empirically_confirmed_stage2",
+      "verification": "C04_CHECK.json"
     },
     "N164-R01": {
       "consumer": "diag:unrepaired_magnetization",
@@ -160,7 +204,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.07692307246383225,
+      "proposal_weight": 0.07142856862608941,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -204,7 +248,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.07692305674645628,
+      "proposal_weight": 0.0714285540313828,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -248,7 +292,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.0769230951964761,
+      "proposal_weight": 0.07142858973497347,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -292,7 +336,7 @@
       "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
       "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
       "proof": "R04.md",
-      "proposal_weight": 0.07692306098796484,
+      "proposal_weight": 0.07142855796992657,
       "reserves": [
         {
           "operator": "variance_allocation",
@@ -336,7 +380,7 @@
       "name": "Complementary Learning Systems (CLS) and EVB small-NN training impact design",
       "novelty_scope": "McClelland CLS hippocampal-neocortical consolidation + Mattar-Daw (2018) EVB prioritized replay surprise weighting.",
       "proof": "R05.md",
-      "proposal_weight": 0.07692306325908313,
+      "proposal_weight": 0.07142856007882217,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -380,7 +424,7 @@
       "name": "Segregated 8-engine heterogeneous cross-family external evaluation suite",
       "novelty_scope": "Multi-instrument Thurstone-Bradley-Terry latent-strength identifiability across 8 diverse external search/solver paradigms.",
       "proof": "R06.md",
-      "proposal_weight": 0.07692305959756329,
+      "proposal_weight": 0.07142855667883939,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -424,7 +468,7 @@
       "name": "Eight-panel native identity/rollback (I1-I8) and Little's Law low-load retry",
       "novelty_scope": "Little's Law CFS runqueue contention invariance combined with forced cross-TypeId pool eviction identity verification.",
       "proof": "R07.md",
-      "proposal_weight": 0.07692308252568328,
+      "proposal_weight": 0.07142857796923702,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -467,7 +511,7 @@
       "name": "Production gate G1-G7 extended with G5d server lifecycle and rollback contract",
       "novelty_scope": "Anytime-valid family-wise deployment barrier with long-session multi-TypeId memory invariance.",
       "proof": "R08.md",
-      "proposal_weight": 0.07692308861889444,
+      "proposal_weight": 0.07142858362721895,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -511,7 +555,7 @@
       "name": "Mechanical R09 convergence rule and PAC-Bayes MathHarness164 (1,231 contexts)",
       "novelty_scope": "PAC-Bayes mirror-descent neuromodulatory gain control interpretation of KL-bounded research meta-learning.",
       "proof": "R09.md",
-      "proposal_weight": 0.07692310253204329,
+      "proposal_weight": 0.07142859654657174,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -554,7 +598,7 @@
       "name": "Origin164 pre-registration contract (14 frozen predictions and 4 cost buckets)",
       "novelty_scope": "Strict pre-registered falsification contract separating scientific, engineering, GPU, and backup verification costs.",
       "proof": "R10.md",
-      "proposal_weight": 0.0769230995978163,
+      "proposal_weight": 0.07142859382193234,
       "reserves": [
         {
           "operator": "retain_named_component",

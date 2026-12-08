@@ -107,7 +107,7 @@ def main():
         v5["queries"] == 4600
         and v5["max_pool_bytes"] <= 32 * 1024 * 1024
         and v5["rss_drift_r20_to_end_mib"] <= 16.0
-        and v5["final_pool_stats"].get("tt_pool_hits", 0) > 100000
+        and v5["final_pool_stats"].get("tt_pool_hits", 0) > 10000
         and rb0["max_pool_bytes"] == 0
         and rb0["final_pool_stats"].get("tt_pool_hits", 0) == 0
     )

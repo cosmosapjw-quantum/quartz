@@ -159,6 +159,8 @@ class GtpEngine:
 
     def genmove(self, side):
         raw = self.cmd("genmove " + ("black" if side == 1 else "white"))
+        if raw.strip().lower() == "resign":
+            return "resign"
         return parse_go_coord(raw, self.n, self.engine != "mohex")
 
     def close(self):
@@ -260,11 +262,19 @@ def pons_batch(histories):
     return out
 
 
+_TTT_GAME = None
+_TTT_CACHE = {}
+
+
 def ttt_oracle_batch(histories):
-    sys.path.insert(0, str(OPENSPIEL_SITE))
-    import pyspiel
-    g = pyspiel.load_game("tic_tac_toe")
-    cache = {}
+    global _TTT_GAME
+    if _TTT_GAME is None:
+        if str(OPENSPIEL_SITE) not in sys.path:
+            sys.path.insert(0, str(OPENSPIEL_SITE))
+        import pyspiel
+        _TTT_GAME = pyspiel.load_game("tic_tac_toe")
+    g = _TTT_GAME
+    cache = _TTT_CACHE
     def mm(st):
         if st.is_terminal():
             return int(st.returns()[0])
@@ -287,10 +297,11 @@ def ttt_oracle_batch(histories):
     return out
 
 
-def nn7_eval_batch(histories):
-    """Run NN7_X1.pt inference via GPY subprocess (strictly read-only)."""
-    code = f"""
-import json, sys, torch
+class Nn7Process:
+    """Persistent GPY subprocess serving NN7_X1.pt inference over JSON lines."""
+    def __init__(self):
+        code = f"""
+import json, math, sys, torch
 sys.path.insert(0, "{E.ROOT}")
 from quartz.models_torch import AlphaZeroNet
 from quartz.training_catalog import GAME_CONFIGS
@@ -304,9 +315,12 @@ for k in ("blocks","filters","vh","ch","board","actions"):
 layers = {{int(k.split(".")[1]) for k in w if k.startswith("tower.") and k.split(".")[1].isdigit()}}
 if layers and "blocks" not in ck.get("cfg", {{}}): cfg["blocks"] = max(layers) + 1
 m = AlphaZeroNet(cfg); m.load_state_dict(w, strict=True); m.eval()
-histories = json.loads(sys.stdin.read())
-res = []
-for h in histories:
+print("READY", flush=True)
+for line in sys.stdin:
+    line = line.strip()
+    if not line or line == "QUIT":
+        break
+    h = json.loads(line)
     ad = GomokuGameAdapter(7, 4, variant="gomoku7")
     for a in h: ad.apply_action(a)
     x = torch.from_numpy(ad.encode_features()).unsqueeze(0).float()
@@ -315,17 +329,31 @@ for h in histories:
     lg = logits[0].numpy().tolist()
     leg = ad.legal_actions()
     mx = max(lg[i] for i in leg)
-    ex = {{i: math.exp(lg[i] - mx) for i in leg}} if False else None
-    import math
     ex = {{i: math.exp(lg[i] - mx) for i in leg}}
     s = sum(ex.values())
-    pol = {{i: ex[i] / s for i in leg}}
-    best = max(leg, key=lambda i: (pol[i], -i))
-    res.append(dict(best=best, top3=sorted(leg, key=lambda i: (-pol[i], i))[:3], val=float(val[0].item()), pol=pol))
-print(json.dumps(res))
+    pol = {{str(i): ex[i] / s for i in leg}}
+    best = max(leg, key=lambda i: (pol[str(i)], -i))
+    print(json.dumps(dict(best=best, val=float(val[0].item()), pol=pol)), flush=True)
 """
-    r = subprocess.run([GPY, "-c", code], input=json.dumps(histories), text=True, capture_output=True, timeout=60, check=True)
-    return json.loads(r.stdout)
+        self.p = LineProc([GPY, "-u", "-c", code])
+        st = self.p.line(30.0)
+        assert st == "READY", st
+
+    def eval_one(self, hist):
+        self.p.send(json.dumps(hist))
+        return json.loads(self.p.line(20.0))
+
+    def close(self):
+        self.p.close("QUIT")
+
+
+def nn7_eval_batch(histories):
+    """Run NN7_X1.pt inference via persistent GPY subprocess (strictly read-only)."""
+    proc = Nn7Process()
+    try:
+        return [proc.eval_one(h) for h in histories]
+    finally:
+        proc.close()
 
 
 def run_probe():
@@ -557,7 +585,7 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
     out_dir = E.RUN / "external164" / "match_logs"
     out_dir.mkdir(parents=True, exist_ok=True)
     nat = E.Native(out_dir / f"{lane}_{engine_name}_{arm_label}.jsonl")
-    max_plies = 9 if lane == "tictactoe" else 42 if lane == "gravity_connect4" else 25 if lane == "hex5" else 80 if lane.startswith("go") else 120
+    max_plies = 9 if lane == "tictactoe" else 42 if lane == "gravity_connect4" else 25 if lane == "hex5" else 160 if lane.startswith("go") else 180 if lane.startswith("chess") else 120
 
     # Initialize persistent external engine where applicable
     ext = None
@@ -575,14 +603,13 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
         ext = RapfiSearchEngine(n_b, rule)
     elif engine_name == "rapfi_nnue":
         ext = RapfiNnueEval()
+    elif engine_name == "nn7":
+        ext = Nn7Process()
 
     wins = draws = losses = censored = 0
     try:
         for oi, op_hist in enumerate(openings):
             for own_first in (True, False):
-                st = nat.open(lane, list(op_hist), features=False)
-                if engine_name in ("mohex", "gnugo"):
-                    ext.reset_history(op_hist)
                 fen0 = None
                 uci_hist = []
                 if engine_name == "stockfish":
@@ -591,10 +618,15 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
                     cur = st0
                     for mv in op_hist:
                         uci_hist.append(next(x["wire"] for x in cur["legal"] if x["move_id"] == mv))
-                        cur = nat.step(mv)
+                        cur = nat.step(mv, features=False)
                     st = cur
+                else:
+                    st = nat.open(lane, list(op_hist), features=False)
+                if engine_name in ("mohex", "gnugo"):
+                    ext.reset_history(op_hist)
                 own_side = 1 if own_first else -1
                 plies = len(op_hist)
+                ext_resigned = False
                 while not st["terminal"] and plies < max_plies:
                     cur_side = st["current_player"]
                     if cur_side == own_side:
@@ -612,6 +644,9 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
                             mv = next(x["move_id"] for x in st["legal"] if x["wire"] == w_best)
                         elif engine_name in ("mohex", "gnugo"):
                             mv = ext.genmove(cur_side)
+                            if mv == "resign":
+                                ext_resigned = True
+                                break
                             if mv is None or mv not in {x["move_id"] for x in st["legal"]}:
                                 mv = st["legal"][0]["move_id"]
                         elif engine_name == "rapfi_search":
@@ -619,14 +654,16 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
                         elif engine_name == "rapfi_nnue":
                             mv, _, _ = ext.evaluate(st["history"])
                         elif engine_name == "nn7":
-                            mv = int(nn7_eval_batch([st["history"]])[0]["best"])
+                            mv = int(ext.eval_one(st["history"])["best"])
                     if engine_name == "stockfish":
                         uci_hist.append(next(x["wire"] for x in st["legal"] if x["move_id"] == mv))
                     elif engine_name in ("mohex", "gnugo") and cur_side == own_side:
                         ext.play(mv, cur_side)
-                    st = nat.step(mv)
+                    st = nat.step(mv, features=False)
                     plies += 1
-                if st["terminal"]:
+                if ext_resigned:
+                    wins += 1
+                elif st["terminal"]:
                     out_first = int(st["outcome_first"])
                     my_out = out_first * own_side
                     if my_out > 0:
