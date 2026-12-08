@@ -78,6 +78,45 @@
     "theory_status": "implemented_and_verified",
     "verification": "C02_CHECK.json"
   },
+  "C03": {
+    "consumer": "repair164:symmetry_fiber_mask",
+    "definition": "GPU Stage-1 side-balanced repair of 8 REPAIR8_164 lanes (24 models, 76.30 GPU-s) with exact Omok/Renju forbidden-move twin masking plus 33,792 512-visit regenerated trees (0.000 fan-out).",
+    "empirical_credit": 0,
+    "equation": "max(|es_v0|, |es_v1|) = 0.0362 < 0.25; max_regen_fanout = 0.000; omok_masked = 384, renju_masked = 415",
+    "historical_components": [],
+    "id": "N164-C03",
+    "implementation_status": "trained_and_regenerated_on_gpu_cpu",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N2",
+      "rationale": "Eliminates 100% Black saturation in Omok (-1.000 -> -0.001) and 96.1% in Renju (-0.981 -> +0.022) in 76.30 GPU-s with 0.000 regenerated fan-out across all 8 lanes.",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N163-C03",
+      "N163-R02"
+    ],
+    "mission_link": "Cures value-head magnetization collapse and produces sharp, rule-exact 512-visit targets for all 8 remaining pathological lanes.",
+    "name": "C03 GPU Stage-1 symmetry-masked repair and 512-visit target regeneration",
+    "novelty_scope": "First execution of explicit Z2-broken Omok/Renju fiber-projected twin masking on GPU with 512-visit rule-exact regeneration.",
+    "proof": "C03.md",
+    "reserves": [
+      {
+        "operator": "teacher_transfer",
+        "revived_element": "Stage-1 teacher -> 512-visit MCTS target regeneration loop",
+        "source": "N163-C03"
+      },
+      {
+        "operator": "coreset",
+        "revived_element": "Stage-1 concentration weighting with parity Lagrange penalty",
+        "source": "N163-R02"
+      }
+    ],
+    "stage": "C03",
+    "theory_status": "empirically_confirmed_stage1",
+    "verification": "C03_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",
