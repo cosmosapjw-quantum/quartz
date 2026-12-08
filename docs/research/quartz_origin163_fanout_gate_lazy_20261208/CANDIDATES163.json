@@ -168,6 +168,40 @@
     "theory_status": "P3a, P3b, P3c all held; prefetch recovers +6.9% and bucket reuse adds +9.0% on LARGE12 N=128",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "C08 G3 gate, C09 terminal-game adjudication, C10 MathHarness163 and R09 convergence",
+    "definition": "One-pass 23-lane evaluation of frozen and repaired hidden-32 networks on cal 0-127 and test 0-255 at N in {32, 128} with native override correction plus segregated 2,048-visit own-evaluator diagnostic on REPAIR8.",
+    "empirical_credit": 0,
+    "equation": "0/17664 frozen mismatches; P1a held (max fan-out 0.1602); P1b refuted (+0.00097, go +0.00725 on frozen ref); P4a held (hyb -0.00790); P4b refuted (cond -0.01426: go -0.0288, gomoku +0.0181; uncond -0.00037)",
+    "historical_components": [
+      "Origin162 C06 frozen 23-lane evaluation and override correction",
+      "Origin163 C04 repaired hidden-32 networks"
+    ],
+    "id": "N163-C06",
+    "implementation_status": "evaluate163.py + analysis163.py repair_and_rules + check_C06.py passed (0 problems; 0/17,664 identity mismatches)",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1",
+      "novelty": "N1",
+      "rationale": "P1a (max fan-out 0.1602) and P4a (hyb -0.00790) hold, while P1b (+0.00097, go +0.00725 on biased frozen ref) and P4b (conditional Go -0.0288 vs Gomoku +0.0181) are honestly refuted",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-C06",
+      "N162-R02"
+    ],
+    "mission_link": "Tests all four pre-registered repair and post-repair rule predictions (P1a, P1b, P4a, P4b) on held-out test roots without moving frozen thresholds.",
+    "name": "C06 post-repair 23-lane evaluation and family-level q vs prior audit at n* <= 1",
+    "novelty_scope": "post-repair test-root audit separating fan-out removal, frozen-reference bias, and persistent Go-vs-Gomoku conditional sign split at n* <= 1",
+    "proof": "C06.md",
+    "reserves": [
+      "P1b is refuted on the frozen Origin159 reference (go +0.00725); segregated own-ref diagnostic favours repaired in 6/8 lanes, so C09 equal-CPU games must adjudicate true playing strength",
+      "P4b is refuted conditionally (go -0.0288 vs gomoku +0.0181 at n* <= 1), though unconditional contribution is -0.00037 (< r/13)"
+    ],
+    "stage": "C06",
+    "theory_status": "P1a and P4a held; P1b and P4b refuted and recorded without threshold drift",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
     "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",

@@ -1,0 +1,136 @@
+{
+  "frozen_identity_vs_origin162": {
+    "mismatches": 0,
+    "total": 17664
+  },
+  "p1a_max_fanout_N32": 0.16015625,
+  "p1b_repair_macro_N32": {
+    "ci95": [
+      0.0006189063235474648,
+      0.0013347464628901476
+    ],
+    "families": {
+      "chess": 0.0,
+      "connect4": 0.0,
+      "go": 0.007248243816164892,
+      "gomoku": -0.0014115128762547647,
+      "hex": 0.0,
+      "tictactoe": 0.0
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": 0.0006580496722883246,
+    "upper95_one_sided": 0.001278090832230261,
+    "value": 0.0009727884899850212
+  },
+  "p4a_repaired23_hybrid_N128": {
+    "ci95": [
+      -0.00199254496266468,
+      -0.0011655982910861314
+    ],
+    "families": {
+      "chess": -0.002878961590927461,
+      "connect4": -0.0005813386668438795,
+      "go": -0.0004160165311052643,
+      "gomoku": -0.005719171294958609,
+      "hex": 0.0002425725380312822,
+      "tictactoe": 0.0
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.0019211714459886266,
+    "upper95_one_sided": -0.0012224076402153662,
+    "value": -0.0015588192576339885
+  },
+  "p4a_repaired23_hybrid_N32": {
+    "ci95": [
+      -0.011232644503400318,
+      -0.004650733996085417
+    ],
+    "families": {
+      "chess": -0.009809288632026465,
+      "connect4": -0.006643283573281649,
+      "go": -0.0014402896931930823,
+      "gomoku": -0.010565883655771066,
+      "hex": -0.011746887618305666,
+      "tictactoe": -0.007169248773126535
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.01070659100977522,
+    "upper95_one_sided": -0.005115394112027116,
+    "value": -0.007895813657617412
+  },
+  "p4b_item4_n_le_1": {
+    "by_family_N32": {
+      "chess": {
+        "q_minus_prior_conditional_N32": -0.032126327396933475,
+        "roots": 512,
+        "top1_roots_N128": 0,
+        "top1_roots_N32": 3,
+        "top1_share_N32": 0.005859375
+      },
+      "connect4": {
+        "q_minus_prior_conditional_N32": null,
+        "roots": 256,
+        "top1_roots_N128": 0,
+        "top1_roots_N32": 0,
+        "top1_share_N32": 0.0
+      },
+      "go": {
+        "q_minus_prior_conditional_N32": -0.02880985530829033,
+        "roots": 2560,
+        "top1_roots_N128": 48,
+        "top1_roots_N32": 430,
+        "top1_share_N32": 0.16796875
+      },
+      "gomoku": {
+        "q_minus_prior_conditional_N32": 0.018148833850480033,
+        "roots": 2048,
+        "top1_roots_N128": 46,
+        "top1_roots_N32": 315,
+        "top1_share_N32": 0.15380859375
+      },
+      "hex": {
+        "q_minus_prior_conditional_N32": null,
+        "roots": 256,
+        "top1_roots_N128": 0,
+        "top1_roots_N32": 0,
+        "top1_share_N32": 0.0
+      },
+      "tictactoe": {
+        "q_minus_prior_conditional_N32": null,
+        "roots": 256,
+        "top1_roots_N128": 0,
+        "top1_roots_N32": 0,
+        "top1_share_N32": 0.0
+      }
+    },
+    "conditional_macro_active_families_N32": -0.014262449618247922,
+    "unconditional_macro_N32": {
+      "ci95": [
+        -0.0007531259249331222,
+        6.5906192526783065e-06
+      ],
+      "families": {
+        "chess": -0.0001882401995914071,
+        "connect4": 0.0,
+        "go": -0.004839155383814391,
+        "gomoku": 0.002791446612744732,
+        "hex": 0.0,
+        "tictactoe": 0.0
+      },
+      "lanes_used": 23,
+      "lower95_one_sided": -0.0006925756112036738,
+      "upper95_one_sided": -5.7985209748792216e-05,
+      "value": -0.00037265816177684436
+    }
+  },
+  "pass": true,
+  "predictions": {
+    "P1a": true,
+    "P1b": false,
+    "P4a": true,
+    "P4b": false
+  },
+  "problems": [],
+  "segregated_own_evaluator_diagnostic_present": true,
+  "stage": "C06"
+}
