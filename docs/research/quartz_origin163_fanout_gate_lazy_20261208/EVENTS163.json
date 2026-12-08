@@ -1,0 +1,2574 @@
+[
+  {
+    "candidate_id": "N163-R01",
+    "comparison": "13-lane prior feature-collision, matrix-rank and static-logit diagnosis",
+    "correlation_group": "prior_diag",
+    "diagnostic": true,
+    "estimand": "0 x_collisions, full rank 255-256, static logit variance share 0.879-0.974",
+    "evidence_status": "diagnostic",
+    "namespace": "learning",
+    "panel": null,
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/probe163/FLIP_CHECK163.json",
+        "role": "R01/R02 diagnostic probes",
+        "sha256": "1000a013c2f1b6751c403f943f385ff3e619b06af9dc02e6a1bbcba8730b329b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/probe163/PRIOR_DIAG163.json",
+        "role": "R01/R02 diagnostic probes",
+        "sha256": "aa2bb0ce0cc97362c336fa21370a4940791682f686ff80f4250cc48a5536002e"
+      }
+    ],
+    "resource_contract": "calibration_rows",
+    "semantic_consumer": "diag:prior_position_dependence",
+    "unit": "prior_position_dependence_diag",
+    "workload_contract": "13 lanes x 256 roots"
+  },
+  {
+    "candidate_id": "N163-R02",
+    "comparison": "repaired23 V3h minus frozen V3h on Origin159 frozen references (N=32)",
+    "correlation_group": "repair_eval",
+    "diagnostic": false,
+    "estimand": "minus typed regret difference (six-family macro, test roots)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "decision",
+    "panel": {
+      "gain": -0.0009727884899850212,
+      "lower": -0.0013347464628901476,
+      "upper": -0.0006189063235474648
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6abcd26a41f96a99deaf900149721672b9de9f0aa7ce5c19f83e9bd3fe99a312"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess960.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ab89c7b64ef9f1c6ed73e8f704de23ac36fce579f79fdd6ea68ba3ee12cc3aa9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1d045501b28961dfacc318ad0c999cf9087eff7e05a28083a8a3ef166fffde7f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ae07b6b543b9464c9b4514ef5564a54b43571f5075f0f17632a149476d9844cb"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "c5b54602314e1a2dd885ac6d96ed40456de5efaa7a99267d9233c3e46857d2b7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e063cac446430f86f42e26d5084a49c0966797619510fafec706eeccfe7f7c50"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6f8e00d4078fab6cb06fc05aceb114cab18d6d06db1a41029d4752e3b20b573a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e88052b31de90467eb908eb896be9ea6a4d6c51acf0a40c5512f340fe4cbcae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go5_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "19f8a1f7ae0b8ccce8843f49ea27ce51a2e1a495820d1787a78652883bfad3e3"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "546f1b23ad46ec419792a5b105458b3b616d2bdde2f3698b10cd612e540f9e26"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6e84585d54bbd293447d86620d0bf04d27353bdcf3e5efbb4c6d9531a2dd3275"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "09a51a7269bffaf411b489ba6b11666d9ea7f44b3d02aeaf9efe4a4d1933160c"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_caro.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "bfb5da478de0425ff5e4f4781da2bdc2646b4012bfc4fdd79058d2d7fee63671"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_free.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "dd2d5e729c9b0c14d63967f3f8eb06b57d3fb58b57a1ad2a2b83bbcb6d1dfcef"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_omok.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "7410f80b354ebc9e681203dc28c1ea93288818352b110ad84bb2fb96b168c675"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_renju.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b760a6dd0713eead861f65bbe9edf9bd672a30a73eaf9c9fe0a0182838109d87"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_std.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "0bbe437ca64a9b7b89b0cbefac8211c4575cc8467a87fb2d068b79fb10d88624"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku7.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "34bc35df89deb422e1b6e61c320c45abe721c0abf74fd8fb4f8a6d07553629af"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku9.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "d50bb866e0bd826414ef3e49c7de85de898ebc804d48ac83c7ab534d58e44cc1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gravity_connect4.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "a6d0b6d9eb921350dee624218ebf550d0b0858bf8d79a9c3b68bf0e6d5e286c0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/hex5.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b5a7f940bd4ef583649e9747d4d0d4a7dc96c2265bd72a30d75a3cee16bf9036"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/rapfi15.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1e5c069b350a5ee50244bd2ba3287441b7880ec83c7d3265ed435cc5585f1987"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/tictactoe.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ec4caf00dbb8ae8a5815d7c4f07c2fdacb59bdcd7a48431cbe0ea015679643db"
+      }
+    ],
+    "resource_contract": "equal_logical_iterations_N32",
+    "semantic_consumer": "repair:regret_vs_frozen",
+    "unit": "typed_regret_difference_repaired_vs_frozen",
+    "workload_contract": "23 lanes x 256 test roots, hidden-32"
+  },
+  {
+    "candidate_id": "N163-R02",
+    "comparison": "repaired23 V3h minus frozen V3h on Origin159 frozen references (N=128)",
+    "correlation_group": "repair_eval",
+    "diagnostic": false,
+    "estimand": "minus typed regret difference (six-family macro, test roots)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "decision",
+    "panel": {
+      "gain": -0.0010583977295186928,
+      "lower": -0.0014359714975917981,
+      "upper": -0.0007082516884703207
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6abcd26a41f96a99deaf900149721672b9de9f0aa7ce5c19f83e9bd3fe99a312"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess960.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ab89c7b64ef9f1c6ed73e8f704de23ac36fce579f79fdd6ea68ba3ee12cc3aa9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1d045501b28961dfacc318ad0c999cf9087eff7e05a28083a8a3ef166fffde7f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ae07b6b543b9464c9b4514ef5564a54b43571f5075f0f17632a149476d9844cb"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "c5b54602314e1a2dd885ac6d96ed40456de5efaa7a99267d9233c3e46857d2b7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e063cac446430f86f42e26d5084a49c0966797619510fafec706eeccfe7f7c50"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6f8e00d4078fab6cb06fc05aceb114cab18d6d06db1a41029d4752e3b20b573a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e88052b31de90467eb908eb896be9ea6a4d6c51acf0a40c5512f340fe4cbcae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go5_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "19f8a1f7ae0b8ccce8843f49ea27ce51a2e1a495820d1787a78652883bfad3e3"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "546f1b23ad46ec419792a5b105458b3b616d2bdde2f3698b10cd612e540f9e26"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6e84585d54bbd293447d86620d0bf04d27353bdcf3e5efbb4c6d9531a2dd3275"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "09a51a7269bffaf411b489ba6b11666d9ea7f44b3d02aeaf9efe4a4d1933160c"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_caro.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "bfb5da478de0425ff5e4f4781da2bdc2646b4012bfc4fdd79058d2d7fee63671"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_free.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "dd2d5e729c9b0c14d63967f3f8eb06b57d3fb58b57a1ad2a2b83bbcb6d1dfcef"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_omok.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "7410f80b354ebc9e681203dc28c1ea93288818352b110ad84bb2fb96b168c675"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_renju.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b760a6dd0713eead861f65bbe9edf9bd672a30a73eaf9c9fe0a0182838109d87"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_std.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "0bbe437ca64a9b7b89b0cbefac8211c4575cc8467a87fb2d068b79fb10d88624"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku7.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "34bc35df89deb422e1b6e61c320c45abe721c0abf74fd8fb4f8a6d07553629af"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku9.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "d50bb866e0bd826414ef3e49c7de85de898ebc804d48ac83c7ab534d58e44cc1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gravity_connect4.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "a6d0b6d9eb921350dee624218ebf550d0b0858bf8d79a9c3b68bf0e6d5e286c0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/hex5.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b5a7f940bd4ef583649e9747d4d0d4a7dc96c2265bd72a30d75a3cee16bf9036"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/rapfi15.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1e5c069b350a5ee50244bd2ba3287441b7880ec83c7d3265ed435cc5585f1987"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/tictactoe.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ec4caf00dbb8ae8a5815d7c4f07c2fdacb59bdcd7a48431cbe0ea015679643db"
+      }
+    ],
+    "resource_contract": "equal_logical_iterations_N128",
+    "semantic_consumer": "repair:regret_vs_frozen",
+    "unit": "typed_regret_difference_repaired_vs_frozen",
+    "workload_contract": "23 lanes x 256 test roots, hidden-32"
+  },
+  {
+    "candidate_id": "N163-R02",
+    "comparison": "held-out test fan-out share on REPAIR8 after GPU repair",
+    "correlation_group": "repair_eval",
+    "diagnostic": true,
+    "estimand": "max_lane fan-out share at N=32 (0.1602 < 0.25 across REPAIR8)",
+    "evidence_status": "diagnostic",
+    "namespace": "learning",
+    "panel": null,
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C04_CHECK.json",
+        "role": "repair fan-out summary",
+        "sha256": "56f86f7f05bd130411d3695f30ebec2a06541b35b44fe2b808a8a2f9a573be71"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/EVAL163_SUMMARY.json",
+        "role": "repair fan-out summary",
+        "sha256": "bba8661bb83c7e96f991182d2d5ee070dd91e39dabfbacfa80e00cb18e979ffc"
+      }
+    ],
+    "resource_contract": "equal_logical_iterations_N32",
+    "semantic_consumer": "repair:fanout_N32",
+    "unit": "fanout_share_repaired_N32",
+    "workload_contract": "8 repaired lanes x 256 test roots"
+  },
+  {
+    "candidate_id": "N163-R03",
+    "comparison": "mcts_demo163 V2 vs V2 + O(occupied) TT bucket reuse (N=32)",
+    "correlation_group": "timing_panel",
+    "diagnostic": false,
+    "estimand": "1 - 1/ratio at N = 32 (six-family macro)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "cost",
+    "panel": {
+      "gain": 0.6349993911899166,
+      "lower": 0.6221581293807568,
+      "upper": 0.6492384598164664
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7b933ae02a82c5ffe49e264e5b070231352159320510b18c8d67b05039ba1753"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess960.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ebe69f3e18518bdb5c024cc58717fa351058bc7c986cd7dc53ba741fb82bf970"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c449ac6b24b394db14fa3034c18de384325e70f180e890536dc5555d278c7f73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "067f618491a1e4c88ab8dae7f8c98d53cdb2d1304277b74fa96805a77bddc8c6"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ea0b01b3c6698ffdbc74b859f7f810e374aa2c10949e3cd57161ef8a38e3db73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "27436d68d86679ad38865ff050dd5a2de984873645229996ccfec48dc358607e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7f53bb669d62f59df19a744436ca7b1c2b80aafda115add20367f928f545495e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "0b06476093121eac0408b6eafe7b0f7791a91589418cab10b02f8934fa02422f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go5_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c0ad86483e39d92eea336d0a4f55f85564ab62a8e11a0777e2cc8fd6d44b927b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "9d8fee477ab9f864fa4c66fede5f41a4cbd9262632a3bfa09f36870d7eacae66"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "dc02808c9fb931c0f753934edacaa56a91d3ede0ce8124282bb176f86edb7129"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7ec21816f308f2b1d971bc68a1d63b9f81a7994e24830c1ed5670446284e7afc"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_caro.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "bbb99792f688c8ead257e5527d66a992dc0f4d93c7f75cb711cd1fa0a075c867"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_free.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "20d5f9a4e8967f6bc22a53462f24fd09d47766dfd24158f8502dde4b84795588"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_omok.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6357cfb77fa5e61cf7a8ba234ef1292033f0a57aec1edf68f03490aa2603fb00"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_renju.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "f72aed8d283b15a6dc022d25081fdde3090c2536a0a187842c8149a5a1f3f1e2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_std.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "4a2e901bfe8946f47c467a532bdd9f1ee003fae25a144ecf5aa1eefdc46def8f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku7.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "74c21167f308f55bdae8df23e3b8e8bf08a323ed6808eb409fca384a09233bb9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku9.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "8484ccd13f333f4db08a0d4559d92392ac2fb875b8672228370fc18a64d65ae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gravity_connect4.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "d0c7c08b1d9e2b1a23306d82893a91f9e41a09cf3ce463d1e39b43387b15619a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/hex5.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6adc9814b44ad4e3d5734c0961edeb106d3be9fb77318405714b7be2fbbf9c4a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/rapfi15.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ee602377e40be37ed9b321c6ad41ee6cee7b82abc25996389876ba46cccabc15"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/tictactoe.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c80f58fdb736cbbf725ed9bccc3ca5a3bd4a8dcc5b1ef3ce8acc45e93303754a"
+      }
+    ],
+    "resource_contract": "same_decisions_fixed_N32",
+    "semantic_consumer": "reuse:complete_cost",
+    "unit": "complete_cpu_saving_reuse_vs_V2",
+    "workload_contract": "23 lanes x 64 test roots x 3 repeats, frozen hidden-32"
+  },
+  {
+    "candidate_id": "N163-R03",
+    "comparison": "mcts_demo163 V2 vs V2 + prefetch-kept lazy TT (N=32, diagnostic ablation)",
+    "correlation_group": "timing_panel",
+    "diagnostic": true,
+    "estimand": "1 - 1/ratio at N = 32 (ablation inside timing panel)",
+    "evidence_status": "diagnostic",
+    "namespace": "cost",
+    "panel": {
+      "gain": 0.3171501904597357,
+      "lower": 0.29736268574294644,
+      "upper": 0.3389181044533044
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7b933ae02a82c5ffe49e264e5b070231352159320510b18c8d67b05039ba1753"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess960.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ebe69f3e18518bdb5c024cc58717fa351058bc7c986cd7dc53ba741fb82bf970"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c449ac6b24b394db14fa3034c18de384325e70f180e890536dc5555d278c7f73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "067f618491a1e4c88ab8dae7f8c98d53cdb2d1304277b74fa96805a77bddc8c6"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ea0b01b3c6698ffdbc74b859f7f810e374aa2c10949e3cd57161ef8a38e3db73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "27436d68d86679ad38865ff050dd5a2de984873645229996ccfec48dc358607e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7f53bb669d62f59df19a744436ca7b1c2b80aafda115add20367f928f545495e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "0b06476093121eac0408b6eafe7b0f7791a91589418cab10b02f8934fa02422f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go5_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c0ad86483e39d92eea336d0a4f55f85564ab62a8e11a0777e2cc8fd6d44b927b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "9d8fee477ab9f864fa4c66fede5f41a4cbd9262632a3bfa09f36870d7eacae66"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "dc02808c9fb931c0f753934edacaa56a91d3ede0ce8124282bb176f86edb7129"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7ec21816f308f2b1d971bc68a1d63b9f81a7994e24830c1ed5670446284e7afc"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_caro.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "bbb99792f688c8ead257e5527d66a992dc0f4d93c7f75cb711cd1fa0a075c867"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_free.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "20d5f9a4e8967f6bc22a53462f24fd09d47766dfd24158f8502dde4b84795588"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_omok.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6357cfb77fa5e61cf7a8ba234ef1292033f0a57aec1edf68f03490aa2603fb00"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_renju.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "f72aed8d283b15a6dc022d25081fdde3090c2536a0a187842c8149a5a1f3f1e2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_std.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "4a2e901bfe8946f47c467a532bdd9f1ee003fae25a144ecf5aa1eefdc46def8f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku7.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "74c21167f308f55bdae8df23e3b8e8bf08a323ed6808eb409fca384a09233bb9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku9.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "8484ccd13f333f4db08a0d4559d92392ac2fb875b8672228370fc18a64d65ae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gravity_connect4.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "d0c7c08b1d9e2b1a23306d82893a91f9e41a09cf3ce463d1e39b43387b15619a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/hex5.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6adc9814b44ad4e3d5734c0961edeb106d3be9fb77318405714b7be2fbbf9c4a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/rapfi15.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ee602377e40be37ed9b321c6ad41ee6cee7b82abc25996389876ba46cccabc15"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/tictactoe.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c80f58fdb736cbbf725ed9bccc3ca5a3bd4a8dcc5b1ef3ce8acc45e93303754a"
+      }
+    ],
+    "resource_contract": "same_decisions_fixed_N32",
+    "semantic_consumer": "lazypref:complete_cost",
+    "unit": "complete_cpu_saving_lazypref_vs_V2",
+    "workload_contract": "23 lanes x 64 test roots x 3 repeats, frozen hidden-32"
+  },
+  {
+    "candidate_id": "N163-R03",
+    "comparison": "entry CPU V2 / V2 + reuse (N=32, part of complete CPU)",
+    "correlation_group": "timing_panel",
+    "diagnostic": true,
+    "estimand": "entry ratio at N = 32 (diagnostic)",
+    "evidence_status": "diagnostic",
+    "namespace": "cost",
+    "panel": null,
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7b933ae02a82c5ffe49e264e5b070231352159320510b18c8d67b05039ba1753"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess960.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ebe69f3e18518bdb5c024cc58717fa351058bc7c986cd7dc53ba741fb82bf970"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c449ac6b24b394db14fa3034c18de384325e70f180e890536dc5555d278c7f73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "067f618491a1e4c88ab8dae7f8c98d53cdb2d1304277b74fa96805a77bddc8c6"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ea0b01b3c6698ffdbc74b859f7f810e374aa2c10949e3cd57161ef8a38e3db73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "27436d68d86679ad38865ff050dd5a2de984873645229996ccfec48dc358607e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7f53bb669d62f59df19a744436ca7b1c2b80aafda115add20367f928f545495e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "0b06476093121eac0408b6eafe7b0f7791a91589418cab10b02f8934fa02422f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go5_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c0ad86483e39d92eea336d0a4f55f85564ab62a8e11a0777e2cc8fd6d44b927b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "9d8fee477ab9f864fa4c66fede5f41a4cbd9262632a3bfa09f36870d7eacae66"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "dc02808c9fb931c0f753934edacaa56a91d3ede0ce8124282bb176f86edb7129"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7ec21816f308f2b1d971bc68a1d63b9f81a7994e24830c1ed5670446284e7afc"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_caro.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "bbb99792f688c8ead257e5527d66a992dc0f4d93c7f75cb711cd1fa0a075c867"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_free.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "20d5f9a4e8967f6bc22a53462f24fd09d47766dfd24158f8502dde4b84795588"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_omok.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6357cfb77fa5e61cf7a8ba234ef1292033f0a57aec1edf68f03490aa2603fb00"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_renju.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "f72aed8d283b15a6dc022d25081fdde3090c2536a0a187842c8149a5a1f3f1e2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_std.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "4a2e901bfe8946f47c467a532bdd9f1ee003fae25a144ecf5aa1eefdc46def8f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku7.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "74c21167f308f55bdae8df23e3b8e8bf08a323ed6808eb409fca384a09233bb9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku9.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "8484ccd13f333f4db08a0d4559d92392ac2fb875b8672228370fc18a64d65ae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gravity_connect4.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "d0c7c08b1d9e2b1a23306d82893a91f9e41a09cf3ce463d1e39b43387b15619a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/hex5.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6adc9814b44ad4e3d5734c0961edeb106d3be9fb77318405714b7be2fbbf9c4a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/rapfi15.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ee602377e40be37ed9b321c6ad41ee6cee7b82abc25996389876ba46cccabc15"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/tictactoe.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c80f58fdb736cbbf725ed9bccc3ca5a3bd4a8dcc5b1ef3ce8acc45e93303754a"
+      }
+    ],
+    "resource_contract": "same_decisions_fixed_N32",
+    "semantic_consumer": "reuse:entry_segment",
+    "unit": "entry_cpu_ratio_reuse_vs_V2",
+    "workload_contract": "timing panel"
+  },
+  {
+    "candidate_id": "N163-R03",
+    "comparison": "mcts_demo163 V2 vs V2 + O(occupied) TT bucket reuse (N=128)",
+    "correlation_group": "timing_panel",
+    "diagnostic": false,
+    "estimand": "1 - 1/ratio at N = 128 (six-family macro)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "cost",
+    "panel": {
+      "gain": 0.4801938209155854,
+      "lower": 0.4596057391027911,
+      "upper": 0.5010276122469473
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7b933ae02a82c5ffe49e264e5b070231352159320510b18c8d67b05039ba1753"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess960.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ebe69f3e18518bdb5c024cc58717fa351058bc7c986cd7dc53ba741fb82bf970"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c449ac6b24b394db14fa3034c18de384325e70f180e890536dc5555d278c7f73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "067f618491a1e4c88ab8dae7f8c98d53cdb2d1304277b74fa96805a77bddc8c6"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ea0b01b3c6698ffdbc74b859f7f810e374aa2c10949e3cd57161ef8a38e3db73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "27436d68d86679ad38865ff050dd5a2de984873645229996ccfec48dc358607e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7f53bb669d62f59df19a744436ca7b1c2b80aafda115add20367f928f545495e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "0b06476093121eac0408b6eafe7b0f7791a91589418cab10b02f8934fa02422f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go5_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c0ad86483e39d92eea336d0a4f55f85564ab62a8e11a0777e2cc8fd6d44b927b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "9d8fee477ab9f864fa4c66fede5f41a4cbd9262632a3bfa09f36870d7eacae66"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "dc02808c9fb931c0f753934edacaa56a91d3ede0ce8124282bb176f86edb7129"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7ec21816f308f2b1d971bc68a1d63b9f81a7994e24830c1ed5670446284e7afc"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_caro.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "bbb99792f688c8ead257e5527d66a992dc0f4d93c7f75cb711cd1fa0a075c867"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_free.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "20d5f9a4e8967f6bc22a53462f24fd09d47766dfd24158f8502dde4b84795588"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_omok.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6357cfb77fa5e61cf7a8ba234ef1292033f0a57aec1edf68f03490aa2603fb00"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_renju.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "f72aed8d283b15a6dc022d25081fdde3090c2536a0a187842c8149a5a1f3f1e2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_std.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "4a2e901bfe8946f47c467a532bdd9f1ee003fae25a144ecf5aa1eefdc46def8f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku7.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "74c21167f308f55bdae8df23e3b8e8bf08a323ed6808eb409fca384a09233bb9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku9.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "8484ccd13f333f4db08a0d4559d92392ac2fb875b8672228370fc18a64d65ae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gravity_connect4.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "d0c7c08b1d9e2b1a23306d82893a91f9e41a09cf3ce463d1e39b43387b15619a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/hex5.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6adc9814b44ad4e3d5734c0961edeb106d3be9fb77318405714b7be2fbbf9c4a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/rapfi15.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ee602377e40be37ed9b321c6ad41ee6cee7b82abc25996389876ba46cccabc15"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/tictactoe.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c80f58fdb736cbbf725ed9bccc3ca5a3bd4a8dcc5b1ef3ce8acc45e93303754a"
+      }
+    ],
+    "resource_contract": "same_decisions_fixed_N128",
+    "semantic_consumer": "reuse:complete_cost",
+    "unit": "complete_cpu_saving_reuse_vs_V2",
+    "workload_contract": "23 lanes x 64 test roots x 3 repeats, frozen hidden-32"
+  },
+  {
+    "candidate_id": "N163-R03",
+    "comparison": "mcts_demo163 V2 vs V2 + prefetch-kept lazy TT (N=128, diagnostic ablation)",
+    "correlation_group": "timing_panel",
+    "diagnostic": true,
+    "estimand": "1 - 1/ratio at N = 128 (ablation inside timing panel)",
+    "evidence_status": "diagnostic",
+    "namespace": "cost",
+    "panel": {
+      "gain": 0.19729298950365093,
+      "lower": 0.1648617038561888,
+      "upper": 0.23048509269663808
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7b933ae02a82c5ffe49e264e5b070231352159320510b18c8d67b05039ba1753"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess960.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ebe69f3e18518bdb5c024cc58717fa351058bc7c986cd7dc53ba741fb82bf970"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c449ac6b24b394db14fa3034c18de384325e70f180e890536dc5555d278c7f73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "067f618491a1e4c88ab8dae7f8c98d53cdb2d1304277b74fa96805a77bddc8c6"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ea0b01b3c6698ffdbc74b859f7f810e374aa2c10949e3cd57161ef8a38e3db73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "27436d68d86679ad38865ff050dd5a2de984873645229996ccfec48dc358607e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7f53bb669d62f59df19a744436ca7b1c2b80aafda115add20367f928f545495e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "0b06476093121eac0408b6eafe7b0f7791a91589418cab10b02f8934fa02422f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go5_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c0ad86483e39d92eea336d0a4f55f85564ab62a8e11a0777e2cc8fd6d44b927b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "9d8fee477ab9f864fa4c66fede5f41a4cbd9262632a3bfa09f36870d7eacae66"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "dc02808c9fb931c0f753934edacaa56a91d3ede0ce8124282bb176f86edb7129"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7ec21816f308f2b1d971bc68a1d63b9f81a7994e24830c1ed5670446284e7afc"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_caro.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "bbb99792f688c8ead257e5527d66a992dc0f4d93c7f75cb711cd1fa0a075c867"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_free.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "20d5f9a4e8967f6bc22a53462f24fd09d47766dfd24158f8502dde4b84795588"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_omok.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6357cfb77fa5e61cf7a8ba234ef1292033f0a57aec1edf68f03490aa2603fb00"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_renju.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "f72aed8d283b15a6dc022d25081fdde3090c2536a0a187842c8149a5a1f3f1e2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_std.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "4a2e901bfe8946f47c467a532bdd9f1ee003fae25a144ecf5aa1eefdc46def8f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku7.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "74c21167f308f55bdae8df23e3b8e8bf08a323ed6808eb409fca384a09233bb9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku9.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "8484ccd13f333f4db08a0d4559d92392ac2fb875b8672228370fc18a64d65ae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gravity_connect4.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "d0c7c08b1d9e2b1a23306d82893a91f9e41a09cf3ce463d1e39b43387b15619a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/hex5.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6adc9814b44ad4e3d5734c0961edeb106d3be9fb77318405714b7be2fbbf9c4a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/rapfi15.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ee602377e40be37ed9b321c6ad41ee6cee7b82abc25996389876ba46cccabc15"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/tictactoe.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c80f58fdb736cbbf725ed9bccc3ca5a3bd4a8dcc5b1ef3ce8acc45e93303754a"
+      }
+    ],
+    "resource_contract": "same_decisions_fixed_N128",
+    "semantic_consumer": "lazypref:complete_cost",
+    "unit": "complete_cpu_saving_lazypref_vs_V2",
+    "workload_contract": "23 lanes x 64 test roots x 3 repeats, frozen hidden-32"
+  },
+  {
+    "candidate_id": "N163-R03",
+    "comparison": "entry CPU V2 / V2 + reuse (N=128, part of complete CPU)",
+    "correlation_group": "timing_panel",
+    "diagnostic": true,
+    "estimand": "entry ratio at N = 128 (diagnostic)",
+    "evidence_status": "diagnostic",
+    "namespace": "cost",
+    "panel": null,
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7b933ae02a82c5ffe49e264e5b070231352159320510b18c8d67b05039ba1753"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/chess960.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ebe69f3e18518bdb5c024cc58717fa351058bc7c986cd7dc53ba741fb82bf970"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c449ac6b24b394db14fa3034c18de384325e70f180e890536dc5555d278c7f73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "067f618491a1e4c88ab8dae7f8c98d53cdb2d1304277b74fa96805a77bddc8c6"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go13_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ea0b01b3c6698ffdbc74b859f7f810e374aa2c10949e3cd57161ef8a38e3db73"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "27436d68d86679ad38865ff050dd5a2de984873645229996ccfec48dc358607e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7f53bb669d62f59df19a744436ca7b1c2b80aafda115add20367f928f545495e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go19_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "0b06476093121eac0408b6eafe7b0f7791a91589418cab10b02f8934fa02422f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go5_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c0ad86483e39d92eea336d0a4f55f85564ab62a8e11a0777e2cc8fd6d44b927b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_cn.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "9d8fee477ab9f864fa4c66fede5f41a4cbd9262632a3bfa09f36870d7eacae66"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_jp.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "dc02808c9fb931c0f753934edacaa56a91d3ede0ce8124282bb176f86edb7129"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/go9_kr.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "7ec21816f308f2b1d971bc68a1d63b9f81a7994e24830c1ed5670446284e7afc"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_caro.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "bbb99792f688c8ead257e5527d66a992dc0f4d93c7f75cb711cd1fa0a075c867"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_free.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "20d5f9a4e8967f6bc22a53462f24fd09d47766dfd24158f8502dde4b84795588"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_omok.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6357cfb77fa5e61cf7a8ba234ef1292033f0a57aec1edf68f03490aa2603fb00"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_renju.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "f72aed8d283b15a6dc022d25081fdde3090c2536a0a187842c8149a5a1f3f1e2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku15_std.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "4a2e901bfe8946f47c467a532bdd9f1ee003fae25a144ecf5aa1eefdc46def8f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku7.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "74c21167f308f55bdae8df23e3b8e8bf08a323ed6808eb409fca384a09233bb9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gomoku9.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "8484ccd13f333f4db08a0d4559d92392ac2fb875b8672228370fc18a64d65ae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/gravity_connect4.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "d0c7c08b1d9e2b1a23306d82893a91f9e41a09cf3ce463d1e39b43387b15619a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/hex5.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "6adc9814b44ad4e3d5734c0961edeb106d3be9fb77318405714b7be2fbbf9c4a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/rapfi15.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "ee602377e40be37ed9b321c6ad41ee6cee7b82abc25996389876ba46cccabc15"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/timing163/tictactoe.npz",
+        "role": "paired 6-arm timing arrays",
+        "sha256": "c80f58fdb736cbbf725ed9bccc3ca5a3bd4a8dcc5b1ef3ce8acc45e93303754a"
+      }
+    ],
+    "resource_contract": "same_decisions_fixed_N128",
+    "semantic_consumer": "reuse:entry_segment",
+    "unit": "entry_cpu_ratio_reuse_vs_V2",
+    "workload_contract": "timing panel"
+  },
+  {
+    "candidate_id": "N163-R03",
+    "comparison": "V2 (mcts_demo161) minus V4 (mcts_demo163) budgeted queries > 1.5x",
+    "correlation_group": "regime_panel",
+    "diagnostic": false,
+    "estimand": "paired share above 1.5x budget, V2 minus V4 (pooled over 8,832 queries)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "regime",
+    "panel": {
+      "gain": 0.0030570652173913045,
+      "lower": 0.0016983695652173913,
+      "upper": 0.004528985507246377
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/chess.json",
+        "role": "G4 regime records",
+        "sha256": "06889c16b914cc5ccb702d325a5874978b343b79fbc755e0643249d26d370f94"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/chess960.json",
+        "role": "G4 regime records",
+        "sha256": "cd7c8d3fdd8590eae0c70db9fc38b416fc53f95ea6ae82542e5edfc36a305467"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go13_cn.json",
+        "role": "G4 regime records",
+        "sha256": "3fab27b756726710235b1233644961ab3a3a1eceac4317015e784b8b8a8e672c"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go13_jp.json",
+        "role": "G4 regime records",
+        "sha256": "f1aa3f1323aae5e604aedd4681868958ed94b5bc8f7f8f75d0648903328c9c49"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go13_kr.json",
+        "role": "G4 regime records",
+        "sha256": "23c4952d321d86f653d4cc81096ed5c15a1349306e9cc2a8205503cbed79ec0c"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go19_cn.json",
+        "role": "G4 regime records",
+        "sha256": "0e68d7f1c8a96b41e3547a557a4913d4ed6ea3812d23ad60f3a1dad55dc7bfdb"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go19_jp.json",
+        "role": "G4 regime records",
+        "sha256": "7e0b752a5b794d9e96ee929e3e12530acc92681201a1a457e20b999be3552be6"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go19_kr.json",
+        "role": "G4 regime records",
+        "sha256": "0e64a55981e11f6d9c943e57d8666e8987c0c58102b196555d990e2d9ed89376"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go5_cn.json",
+        "role": "G4 regime records",
+        "sha256": "1017ab9cc5c2974cd9ed57213d507316505d4353c7a9a81d8ed7678041c4f4f5"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go9_cn.json",
+        "role": "G4 regime records",
+        "sha256": "0005a80d69a09a12d0c14c6f6b5f8691ad3afe86ab5ce2c734f0677a7fde3eef"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go9_jp.json",
+        "role": "G4 regime records",
+        "sha256": "3e27e3bb49bfc57a2f15e98ad949b19b0ab686f7a5abded7bbcd9e9e5f54ce00"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/go9_kr.json",
+        "role": "G4 regime records",
+        "sha256": "f962c45e3485b8ba09f1bae5d49df7fd37f60f479f15aa6742e791e0f5fc559b"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gomoku15_caro.json",
+        "role": "G4 regime records",
+        "sha256": "7a9a226ab21d6d0429f91d8b7ae71ba86bff88fc1b5f3c0d78abbcc8f4d765b9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gomoku15_free.json",
+        "role": "G4 regime records",
+        "sha256": "d8ed543038e25190c5684d8ae49d6dff80a8ce1de173180fe8bc0ebcb5ac577f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gomoku15_omok.json",
+        "role": "G4 regime records",
+        "sha256": "34108dc46f6e68ad67270549d386bd751d258e43729b8e0ecfc58c06b4553214"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gomoku15_renju.json",
+        "role": "G4 regime records",
+        "sha256": "df06aff63cdc840af2d3a0151156eee1843589d7624ea5e736c1156f28d9e1f3"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gomoku15_std.json",
+        "role": "G4 regime records",
+        "sha256": "90155924d267944e2b7ff8d0f94b9e548c8c3b26d92657434a77a726ded78c0a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gomoku7.json",
+        "role": "G4 regime records",
+        "sha256": "d6b8cc79c57abe72e78cdbbba1d5028aafa55d9d8d11ba149740887ec6ba267e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gomoku9.json",
+        "role": "G4 regime records",
+        "sha256": "b28ecb7e97b3746fb1d2a1d891d1377ad50d4304dcb59e4a2fdbd378d7afbcac"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/gravity_connect4.json",
+        "role": "G4 regime records",
+        "sha256": "55562f163ba166384635da36a44c7f1e68e6185b169db4ac62bb5a2fb514a5a3"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/hex5.json",
+        "role": "G4 regime records",
+        "sha256": "03cc0e71338bf4dfc8cc2be76477840a694b9fdb800d08fcf373b183e2724e47"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/rapfi15.json",
+        "role": "G4 regime records",
+        "sha256": "fe5e243af0676e316ab2a73c627eccfb7bf1ab0657849899be9011c2a18c15eb"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/regime163/tictactoe.json",
+        "role": "G4 regime records",
+        "sha256": "609ce0a4e2811611331db7f7aed15f3c41c621bbd83a386df9803a757cefcc23"
+      }
+    ],
+    "resource_contract": "origin160_C08_budgets",
+    "semantic_consumer": "reuse:budget_tail",
+    "unit": "overshoot_share_reduction_over_1_5",
+    "workload_contract": "23 lanes x 2 models x 64 test roots x 3 targets"
+  },
+  {
+    "candidate_id": "N163-R04",
+    "comparison": "C02 I1-I7, C05 timing (35,328), C06 frozen (17,664), C07 E4 (1,165,824), C08 clean build",
+    "correlation_group": "identity",
+    "diagnostic": true,
+    "estimand": "exact zero mismatches and bit-identical rebuild",
+    "evidence_status": "exact_property",
+    "namespace": "decision",
+    "panel": null,
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C02_CHECK.json",
+        "role": "identity and clean-build checks",
+        "sha256": "45150fce53538aaa1bdd0523e350af9091fee922f9fc7886dd0208f8fdc06b8f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C05_CHECK.json",
+        "role": "identity and clean-build checks",
+        "sha256": "aab38100c95eea244865a53590942199fe1568dc15d9797c532847f3c3ea4012"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C06_CHECK.json",
+        "role": "identity and clean-build checks",
+        "sha256": "1ba97b4f4f4a8348cc96bcb2ca66aa73824a93ab12f60435fd29df7bc8b74810"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C07_CHECK.json",
+        "role": "identity and clean-build checks",
+        "sha256": "194ef9dc70f6808db20c64992eb46cf1ca549e262560d6e3e92d6643876bce7f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C08_CHECK.json",
+        "role": "identity and clean-build checks",
+        "sha256": "62a960934d7bb6801b91cdea9a1eaa9947612514cdeec988a38441697a17bddc"
+      }
+    ],
+    "resource_contract": "fixed_logical_diagnostic",
+    "semantic_consumer": "identity:panels_and_E4",
+    "unit": "identity_mismatches",
+    "workload_contract": "all 23 lanes"
+  },
+  {
+    "candidate_id": "N163-R05",
+    "comparison": "repaired23 hybrid minus override-corrected engine move (N=32)",
+    "correlation_group": "repair_eval",
+    "diagnostic": false,
+    "estimand": "minus typed regret difference (six-family macro, test roots)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "decision",
+    "panel": {
+      "gain": 0.007895813657617412,
+      "lower": 0.004650733996085417,
+      "upper": 0.011232644503400318
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6abcd26a41f96a99deaf900149721672b9de9f0aa7ce5c19f83e9bd3fe99a312"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess960.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ab89c7b64ef9f1c6ed73e8f704de23ac36fce579f79fdd6ea68ba3ee12cc3aa9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1d045501b28961dfacc318ad0c999cf9087eff7e05a28083a8a3ef166fffde7f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ae07b6b543b9464c9b4514ef5564a54b43571f5075f0f17632a149476d9844cb"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "c5b54602314e1a2dd885ac6d96ed40456de5efaa7a99267d9233c3e46857d2b7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e063cac446430f86f42e26d5084a49c0966797619510fafec706eeccfe7f7c50"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6f8e00d4078fab6cb06fc05aceb114cab18d6d06db1a41029d4752e3b20b573a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e88052b31de90467eb908eb896be9ea6a4d6c51acf0a40c5512f340fe4cbcae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go5_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "19f8a1f7ae0b8ccce8843f49ea27ce51a2e1a495820d1787a78652883bfad3e3"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "546f1b23ad46ec419792a5b105458b3b616d2bdde2f3698b10cd612e540f9e26"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6e84585d54bbd293447d86620d0bf04d27353bdcf3e5efbb4c6d9531a2dd3275"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "09a51a7269bffaf411b489ba6b11666d9ea7f44b3d02aeaf9efe4a4d1933160c"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_caro.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "bfb5da478de0425ff5e4f4781da2bdc2646b4012bfc4fdd79058d2d7fee63671"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_free.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "dd2d5e729c9b0c14d63967f3f8eb06b57d3fb58b57a1ad2a2b83bbcb6d1dfcef"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_omok.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "7410f80b354ebc9e681203dc28c1ea93288818352b110ad84bb2fb96b168c675"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_renju.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b760a6dd0713eead861f65bbe9edf9bd672a30a73eaf9c9fe0a0182838109d87"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_std.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "0bbe437ca64a9b7b89b0cbefac8211c4575cc8467a87fb2d068b79fb10d88624"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku7.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "34bc35df89deb422e1b6e61c320c45abe721c0abf74fd8fb4f8a6d07553629af"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku9.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "d50bb866e0bd826414ef3e49c7de85de898ebc804d48ac83c7ab534d58e44cc1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gravity_connect4.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "a6d0b6d9eb921350dee624218ebf550d0b0858bf8d79a9c3b68bf0e6d5e286c0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/hex5.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b5a7f940bd4ef583649e9747d4d0d4a7dc96c2265bd72a30d75a3cee16bf9036"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/rapfi15.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1e5c069b350a5ee50244bd2ba3287441b7880ec83c7d3265ed435cc5585f1987"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/tictactoe.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ec4caf00dbb8ae8a5815d7c4f07c2fdacb59bdcd7a48431cbe0ea015679643db"
+      }
+    ],
+    "resource_contract": "equal_logical_iterations_N32",
+    "semantic_consumer": "rule:hybrid_repaired",
+    "unit": "typed_regret_difference_rule_minus_last",
+    "workload_contract": "23 lanes x 256 test roots, repaired23"
+  },
+  {
+    "candidate_id": "N163-R05",
+    "comparison": "repaired23 hybrid minus override-corrected engine move (N=128)",
+    "correlation_group": "repair_eval",
+    "diagnostic": false,
+    "estimand": "minus typed regret difference (six-family macro, test roots)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "decision",
+    "panel": {
+      "gain": 0.0015588192576339885,
+      "lower": 0.0011655982910861314,
+      "upper": 0.00199254496266468
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6abcd26a41f96a99deaf900149721672b9de9f0aa7ce5c19f83e9bd3fe99a312"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess960.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ab89c7b64ef9f1c6ed73e8f704de23ac36fce579f79fdd6ea68ba3ee12cc3aa9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1d045501b28961dfacc318ad0c999cf9087eff7e05a28083a8a3ef166fffde7f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ae07b6b543b9464c9b4514ef5564a54b43571f5075f0f17632a149476d9844cb"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "c5b54602314e1a2dd885ac6d96ed40456de5efaa7a99267d9233c3e46857d2b7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e063cac446430f86f42e26d5084a49c0966797619510fafec706eeccfe7f7c50"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6f8e00d4078fab6cb06fc05aceb114cab18d6d06db1a41029d4752e3b20b573a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e88052b31de90467eb908eb896be9ea6a4d6c51acf0a40c5512f340fe4cbcae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go5_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "19f8a1f7ae0b8ccce8843f49ea27ce51a2e1a495820d1787a78652883bfad3e3"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "546f1b23ad46ec419792a5b105458b3b616d2bdde2f3698b10cd612e540f9e26"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6e84585d54bbd293447d86620d0bf04d27353bdcf3e5efbb4c6d9531a2dd3275"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "09a51a7269bffaf411b489ba6b11666d9ea7f44b3d02aeaf9efe4a4d1933160c"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_caro.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "bfb5da478de0425ff5e4f4781da2bdc2646b4012bfc4fdd79058d2d7fee63671"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_free.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "dd2d5e729c9b0c14d63967f3f8eb06b57d3fb58b57a1ad2a2b83bbcb6d1dfcef"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_omok.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "7410f80b354ebc9e681203dc28c1ea93288818352b110ad84bb2fb96b168c675"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_renju.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b760a6dd0713eead861f65bbe9edf9bd672a30a73eaf9c9fe0a0182838109d87"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_std.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "0bbe437ca64a9b7b89b0cbefac8211c4575cc8467a87fb2d068b79fb10d88624"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku7.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "34bc35df89deb422e1b6e61c320c45abe721c0abf74fd8fb4f8a6d07553629af"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku9.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "d50bb866e0bd826414ef3e49c7de85de898ebc804d48ac83c7ab534d58e44cc1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gravity_connect4.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "a6d0b6d9eb921350dee624218ebf550d0b0858bf8d79a9c3b68bf0e6d5e286c0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/hex5.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b5a7f940bd4ef583649e9747d4d0d4a7dc96c2265bd72a30d75a3cee16bf9036"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/rapfi15.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1e5c069b350a5ee50244bd2ba3287441b7880ec83c7d3265ed435cc5585f1987"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/tictactoe.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ec4caf00dbb8ae8a5815d7c4f07c2fdacb59bdcd7a48431cbe0ea015679643db"
+      }
+    ],
+    "resource_contract": "equal_logical_iterations_N128",
+    "semantic_consumer": "rule:hybrid_repaired",
+    "unit": "typed_regret_difference_rule_minus_last",
+    "workload_contract": "23 lanes x 256 test roots, repaired23"
+  },
+  {
+    "candidate_id": "N163-R05",
+    "comparison": "repaired23 unconditional macro contribution of (q - prior) restricted to n* <= 1 roots (N=32)",
+    "correlation_group": "repair_eval",
+    "diagnostic": false,
+    "estimand": "minus unconditional (q - prior) contribution at n* <= 1 (six-family macro)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "decision",
+    "panel": {
+      "gain": 0.00037265816177684436,
+      "lower": -6.5906192526783065e-06,
+      "upper": 0.0007531259249331222
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6abcd26a41f96a99deaf900149721672b9de9f0aa7ce5c19f83e9bd3fe99a312"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/chess960.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ab89c7b64ef9f1c6ed73e8f704de23ac36fce579f79fdd6ea68ba3ee12cc3aa9"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1d045501b28961dfacc318ad0c999cf9087eff7e05a28083a8a3ef166fffde7f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ae07b6b543b9464c9b4514ef5564a54b43571f5075f0f17632a149476d9844cb"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go13_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "c5b54602314e1a2dd885ac6d96ed40456de5efaa7a99267d9233c3e46857d2b7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e063cac446430f86f42e26d5084a49c0966797619510fafec706eeccfe7f7c50"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6f8e00d4078fab6cb06fc05aceb114cab18d6d06db1a41029d4752e3b20b573a"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go19_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "e88052b31de90467eb908eb896be9ea6a4d6c51acf0a40c5512f340fe4cbcae8"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go5_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "19f8a1f7ae0b8ccce8843f49ea27ce51a2e1a495820d1787a78652883bfad3e3"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_cn.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "546f1b23ad46ec419792a5b105458b3b616d2bdde2f3698b10cd612e540f9e26"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_jp.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "6e84585d54bbd293447d86620d0bf04d27353bdcf3e5efbb4c6d9531a2dd3275"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/go9_kr.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "09a51a7269bffaf411b489ba6b11666d9ea7f44b3d02aeaf9efe4a4d1933160c"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_caro.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "bfb5da478de0425ff5e4f4781da2bdc2646b4012bfc4fdd79058d2d7fee63671"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_free.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "dd2d5e729c9b0c14d63967f3f8eb06b57d3fb58b57a1ad2a2b83bbcb6d1dfcef"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_omok.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "7410f80b354ebc9e681203dc28c1ea93288818352b110ad84bb2fb96b168c675"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_renju.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b760a6dd0713eead861f65bbe9edf9bd672a30a73eaf9c9fe0a0182838109d87"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku15_std.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "0bbe437ca64a9b7b89b0cbefac8211c4575cc8467a87fb2d068b79fb10d88624"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku7.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "34bc35df89deb422e1b6e61c320c45abe721c0abf74fd8fb4f8a6d07553629af"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gomoku9.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "d50bb866e0bd826414ef3e49c7de85de898ebc804d48ac83c7ab534d58e44cc1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/gravity_connect4.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "a6d0b6d9eb921350dee624218ebf550d0b0858bf8d79a9c3b68bf0e6d5e286c0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/hex5.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "b5a7f940bd4ef583649e9747d4d0d4a7dc96c2265bd72a30d75a3cee16bf9036"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/rapfi15.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "1e5c069b350a5ee50244bd2ba3287441b7880ec83c7d3265ed435cc5585f1987"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/eval163/tictactoe.npz",
+        "role": "post-repair 23-lane evaluation arrays",
+        "sha256": "ec4caf00dbb8ae8a5815d7c4f07c2fdacb59bdcd7a48431cbe0ea015679643db"
+      }
+    ],
+    "resource_contract": "equal_logical_iterations_N32",
+    "semantic_consumer": "rule:q_vs_prior_top1_repaired",
+    "unit": "q_minus_prior_at_top1_repaired",
+    "workload_contract": "23 lanes x 256 test roots, repaired23"
+  },
+  {
+    "candidate_id": "N163-R06",
+    "comparison": "32-seed Holm step-down stability at B=20,000 vs B=2,000 (delta=0.010)",
+    "correlation_group": "selection",
+    "diagnostic": true,
+    "estimand": "hybrid flip rate 0.00272 -> 0.00000 (23/23 exact); last 0.02446 -> 0.00272",
+    "evidence_status": "diagnostic",
+    "namespace": "selection",
+    "panel": null,
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C07_CHECK.json",
+        "role": "selection stability",
+        "sha256": "194ef9dc70f6808db20c64992eb46cf1ca549e262560d6e3e92d6643876bce7f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/learning163/SELECTION163.json",
+        "role": "selection stability",
+        "sha256": "8bcc2797227a2a31fee1c4541205a3626a526f08d03ef1c6cd8aa1b11a93ebff"
+      }
+    ],
+    "resource_contract": "holm_calibration_to_test_20k",
+    "semantic_consumer": "selection:holm_20k_stability",
+    "unit": "bootstrap_seed_width_flip_rate",
+    "workload_contract": "23 lanes x 32 replicate seeds"
+  },
+  {
+    "candidate_id": "N163-R08",
+    "comparison": "revised R08 gate (G1-G7 with per-lane G5 and low-load per-lane G6)",
+    "correlation_group": "gate",
+    "diagnostic": true,
+    "estimand": "deploy levels D0-D3 (reuse=D3; V4_repaired/V4_frozen/V2hybrid_*/V3_frozen/lazy162/lazypref=D1)",
+    "evidence_status": "diagnostic",
+    "namespace": "deploy",
+    "panel": null,
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C08_CHECK.json",
+        "role": "revised gate verdicts",
+        "sha256": "62a960934d7bb6801b91cdea9a1eaa9947612514cdeec988a38441697a17bddc"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_20261208/docs/research/quartz_origin163_fanout_gate_lazy_20261208/C09_CHECK.json",
+        "role": "revised gate verdicts",
+        "sha256": "0b2aec9430f15e876dcefbb84e5f657effdce0521e790b9b0695e5e163a4f784"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/deploy163/DEPLOY163.json",
+        "role": "revised gate verdicts",
+        "sha256": "92509c3450efb724066ccc935d558880bc15e374fd8e6dd2cdd9121aa89bc538"
+      }
+    ],
+    "resource_contract": "gate163_thresholds",
+    "semantic_consumer": "gate:deploy_level",
+    "unit": "gate_level",
+    "workload_contract": "C02-C09 evidence"
+  },
+  {
+    "candidate_id": "N163-R07",
+    "comparison": "V3_vs_V2_frozen32",
+    "correlation_group": "games",
+    "diagnostic": false,
+    "estimand": "score rate minus 0.5 (six-family macro, low-load equal-CPU games)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "strength",
+    "panel": {
+      "gain": -0.004558210393011131,
+      "lower": -0.029159635946083118,
+      "upper": 0.02062681778975084
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess.json.gz",
+        "role": "low-load game records",
+        "sha256": "d552382b43cdc099cbbeb6adeed3440af5a9103bb9cb7bd6409815ba0d6969a0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess960.json.gz",
+        "role": "low-load game records",
+        "sha256": "57aee99a121da81d5dbda3943a2af593ba479b9f0658e2944174442360d4a361"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "598d26ab11697705f445d7ca95cee704c8ebd043234e44b90ba22b39d5e0109e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "c4c992708bf2996e0aa55db514eb61ca463d25bd6eca9b5dd126c3873f45427e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "7daa7bafeee5a47f7ba8f7a358e6d1fdb886d96f9eccbe19c3fd3924320a1f45"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "088aaad26f2457204afe6c38b08a86fbecef66b79bea65936053ddf6eaa0c42d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "e0056aa46257785d6494f3677621dc188c1d7b8b5e0293a72ff2a0efd51d4910"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "bd0eea6109ec6a02ee303240be15d9709031f37a90424ef756052824f768f237"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go5_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "0dbefc19a48896fb335425b85c1f45af94dd6413bcce37e1a4205509ff61fa44"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "6d26c0748119b54865dcb5a800f6d5a487c691f49481d2cacc373339cace8a13"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "54027e0724a230cf92aba7c00eb167f19de31638b128a5459425e153a4f6b618"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "829abc8f5c5e8dbc9fe22c1190bdfc2254ee3eee01bccc3e6ae87e88a3c4cad7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_caro.json.gz",
+        "role": "low-load game records",
+        "sha256": "8c8de7818e0fff2349258eda70ee980daa4a0193e73f8541c552c90839993c3f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_free.json.gz",
+        "role": "low-load game records",
+        "sha256": "749c240a327f821903bfd47fff3afae37ded695b206696b7b0b5cfd97e442e51"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_omok.json.gz",
+        "role": "low-load game records",
+        "sha256": "1a89f7c21408d693e8164d8ec286aa42cec86adb65d641896e891627aeea9da0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_renju.json.gz",
+        "role": "low-load game records",
+        "sha256": "f52be907b3c67609b4a31c5206f644885285773ad7684f0bedc0853fcb2ba9a2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_std.json.gz",
+        "role": "low-load game records",
+        "sha256": "1c010806eaa82fc7e1858f74326f66999ac60495af6e38bc222abfad3516f9aa"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku7.json.gz",
+        "role": "low-load game records",
+        "sha256": "bbc2c5c5a1240abd762c39e714e393134fe9b86527169fc07bfbc88e74ee84e1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku9.json.gz",
+        "role": "low-load game records",
+        "sha256": "4831da10e7da292ae32ee530aa60df3e1e3e099df6a5ec11d3dd6d03af8db2d2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gravity_connect4.json.gz",
+        "role": "low-load game records",
+        "sha256": "06c8ebd888a3e155779427898130ccf2660e89ce4d72833a2dfdf4af87f7660d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/hex5.json.gz",
+        "role": "low-load game records",
+        "sha256": "bc7a8c4a5524a8f7d27c49bf876f4dd66d57e8db44c930bd3236d3d450775d0d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/rapfi15.json.gz",
+        "role": "low-load game records",
+        "sha256": "2490ccc2c89d002ddeaab29872ce42567207d7e2c07e77904ebd7f70134c8092"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/tictactoe.json.gz",
+        "role": "low-load game records",
+        "sha256": "675a3e9cf705de45eebeb8de4f531dcfd9ebfeab5b37a5630f535b4181dc60bf"
+      }
+    ],
+    "resource_contract": "low_load_equal_cpu_games_23",
+    "semantic_consumer": "games:V3_vs_V2_frozen32",
+    "unit": "score_rate",
+    "workload_contract": "lanes x 16 openings x 2 colours x 3 seeds"
+  },
+  {
+    "candidate_id": "N163-R07",
+    "comparison": "V2hybrid_vs_V2_frozen32",
+    "correlation_group": "games",
+    "diagnostic": false,
+    "estimand": "score rate minus 0.5 (six-family macro, low-load equal-CPU games)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "strength",
+    "panel": {
+      "gain": -0.009795286217465116,
+      "lower": -0.036159024498670644,
+      "upper": 0.015020655901830993
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess.json.gz",
+        "role": "low-load game records",
+        "sha256": "d552382b43cdc099cbbeb6adeed3440af5a9103bb9cb7bd6409815ba0d6969a0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess960.json.gz",
+        "role": "low-load game records",
+        "sha256": "57aee99a121da81d5dbda3943a2af593ba479b9f0658e2944174442360d4a361"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "598d26ab11697705f445d7ca95cee704c8ebd043234e44b90ba22b39d5e0109e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "c4c992708bf2996e0aa55db514eb61ca463d25bd6eca9b5dd126c3873f45427e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "7daa7bafeee5a47f7ba8f7a358e6d1fdb886d96f9eccbe19c3fd3924320a1f45"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "088aaad26f2457204afe6c38b08a86fbecef66b79bea65936053ddf6eaa0c42d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "e0056aa46257785d6494f3677621dc188c1d7b8b5e0293a72ff2a0efd51d4910"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "bd0eea6109ec6a02ee303240be15d9709031f37a90424ef756052824f768f237"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go5_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "0dbefc19a48896fb335425b85c1f45af94dd6413bcce37e1a4205509ff61fa44"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "6d26c0748119b54865dcb5a800f6d5a487c691f49481d2cacc373339cace8a13"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "54027e0724a230cf92aba7c00eb167f19de31638b128a5459425e153a4f6b618"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "829abc8f5c5e8dbc9fe22c1190bdfc2254ee3eee01bccc3e6ae87e88a3c4cad7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_caro.json.gz",
+        "role": "low-load game records",
+        "sha256": "8c8de7818e0fff2349258eda70ee980daa4a0193e73f8541c552c90839993c3f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_free.json.gz",
+        "role": "low-load game records",
+        "sha256": "749c240a327f821903bfd47fff3afae37ded695b206696b7b0b5cfd97e442e51"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_omok.json.gz",
+        "role": "low-load game records",
+        "sha256": "1a89f7c21408d693e8164d8ec286aa42cec86adb65d641896e891627aeea9da0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_renju.json.gz",
+        "role": "low-load game records",
+        "sha256": "f52be907b3c67609b4a31c5206f644885285773ad7684f0bedc0853fcb2ba9a2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_std.json.gz",
+        "role": "low-load game records",
+        "sha256": "1c010806eaa82fc7e1858f74326f66999ac60495af6e38bc222abfad3516f9aa"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku7.json.gz",
+        "role": "low-load game records",
+        "sha256": "bbc2c5c5a1240abd762c39e714e393134fe9b86527169fc07bfbc88e74ee84e1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku9.json.gz",
+        "role": "low-load game records",
+        "sha256": "4831da10e7da292ae32ee530aa60df3e1e3e099df6a5ec11d3dd6d03af8db2d2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gravity_connect4.json.gz",
+        "role": "low-load game records",
+        "sha256": "06c8ebd888a3e155779427898130ccf2660e89ce4d72833a2dfdf4af87f7660d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/hex5.json.gz",
+        "role": "low-load game records",
+        "sha256": "bc7a8c4a5524a8f7d27c49bf876f4dd66d57e8db44c930bd3236d3d450775d0d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/rapfi15.json.gz",
+        "role": "low-load game records",
+        "sha256": "2490ccc2c89d002ddeaab29872ce42567207d7e2c07e77904ebd7f70134c8092"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/tictactoe.json.gz",
+        "role": "low-load game records",
+        "sha256": "675a3e9cf705de45eebeb8de4f531dcfd9ebfeab5b37a5630f535b4181dc60bf"
+      }
+    ],
+    "resource_contract": "low_load_equal_cpu_games_23",
+    "semantic_consumer": "games:V2hybrid_vs_V2_frozen32",
+    "unit": "score_rate",
+    "workload_contract": "lanes x 16 openings x 2 colours x 3 seeds"
+  },
+  {
+    "candidate_id": "N163-R07",
+    "comparison": "V4_frozen_vs_V2_frozen32",
+    "correlation_group": "games",
+    "diagnostic": false,
+    "estimand": "score rate minus 0.5 (six-family macro, low-load equal-CPU games)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "strength",
+    "panel": {
+      "gain": -0.019450389438868954,
+      "lower": -0.043403945741332606,
+      "upper": 0.0043602369476086755
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess.json.gz",
+        "role": "low-load game records",
+        "sha256": "d552382b43cdc099cbbeb6adeed3440af5a9103bb9cb7bd6409815ba0d6969a0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess960.json.gz",
+        "role": "low-load game records",
+        "sha256": "57aee99a121da81d5dbda3943a2af593ba479b9f0658e2944174442360d4a361"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "598d26ab11697705f445d7ca95cee704c8ebd043234e44b90ba22b39d5e0109e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "c4c992708bf2996e0aa55db514eb61ca463d25bd6eca9b5dd126c3873f45427e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "7daa7bafeee5a47f7ba8f7a358e6d1fdb886d96f9eccbe19c3fd3924320a1f45"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "088aaad26f2457204afe6c38b08a86fbecef66b79bea65936053ddf6eaa0c42d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "e0056aa46257785d6494f3677621dc188c1d7b8b5e0293a72ff2a0efd51d4910"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "bd0eea6109ec6a02ee303240be15d9709031f37a90424ef756052824f768f237"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go5_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "0dbefc19a48896fb335425b85c1f45af94dd6413bcce37e1a4205509ff61fa44"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "6d26c0748119b54865dcb5a800f6d5a487c691f49481d2cacc373339cace8a13"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "54027e0724a230cf92aba7c00eb167f19de31638b128a5459425e153a4f6b618"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "829abc8f5c5e8dbc9fe22c1190bdfc2254ee3eee01bccc3e6ae87e88a3c4cad7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_caro.json.gz",
+        "role": "low-load game records",
+        "sha256": "8c8de7818e0fff2349258eda70ee980daa4a0193e73f8541c552c90839993c3f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_free.json.gz",
+        "role": "low-load game records",
+        "sha256": "749c240a327f821903bfd47fff3afae37ded695b206696b7b0b5cfd97e442e51"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_omok.json.gz",
+        "role": "low-load game records",
+        "sha256": "1a89f7c21408d693e8164d8ec286aa42cec86adb65d641896e891627aeea9da0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_renju.json.gz",
+        "role": "low-load game records",
+        "sha256": "f52be907b3c67609b4a31c5206f644885285773ad7684f0bedc0853fcb2ba9a2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_std.json.gz",
+        "role": "low-load game records",
+        "sha256": "1c010806eaa82fc7e1858f74326f66999ac60495af6e38bc222abfad3516f9aa"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku7.json.gz",
+        "role": "low-load game records",
+        "sha256": "bbc2c5c5a1240abd762c39e714e393134fe9b86527169fc07bfbc88e74ee84e1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku9.json.gz",
+        "role": "low-load game records",
+        "sha256": "4831da10e7da292ae32ee530aa60df3e1e3e099df6a5ec11d3dd6d03af8db2d2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gravity_connect4.json.gz",
+        "role": "low-load game records",
+        "sha256": "06c8ebd888a3e155779427898130ccf2660e89ce4d72833a2dfdf4af87f7660d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/hex5.json.gz",
+        "role": "low-load game records",
+        "sha256": "bc7a8c4a5524a8f7d27c49bf876f4dd66d57e8db44c930bd3236d3d450775d0d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/rapfi15.json.gz",
+        "role": "low-load game records",
+        "sha256": "2490ccc2c89d002ddeaab29872ce42567207d7e2c07e77904ebd7f70134c8092"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/tictactoe.json.gz",
+        "role": "low-load game records",
+        "sha256": "675a3e9cf705de45eebeb8de4f531dcfd9ebfeab5b37a5630f535b4181dc60bf"
+      }
+    ],
+    "resource_contract": "low_load_equal_cpu_games_23",
+    "semantic_consumer": "games:V4_frozen_vs_V2_frozen32",
+    "unit": "score_rate",
+    "workload_contract": "lanes x 16 openings x 2 colours x 3 seeds"
+  },
+  {
+    "candidate_id": "N163-R08",
+    "comparison": "V4_rep_vs_V2_frozen32_23",
+    "correlation_group": "games",
+    "diagnostic": false,
+    "estimand": "score rate minus 0.5 (six-family macro, low-load equal-CPU games)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "strength",
+    "panel": {
+      "gain": 0.048114108982447834,
+      "lower": 0.022443650350703837,
+      "upper": 0.07267210637767552
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess.json.gz",
+        "role": "low-load game records",
+        "sha256": "d552382b43cdc099cbbeb6adeed3440af5a9103bb9cb7bd6409815ba0d6969a0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess960.json.gz",
+        "role": "low-load game records",
+        "sha256": "57aee99a121da81d5dbda3943a2af593ba479b9f0658e2944174442360d4a361"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "598d26ab11697705f445d7ca95cee704c8ebd043234e44b90ba22b39d5e0109e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "c4c992708bf2996e0aa55db514eb61ca463d25bd6eca9b5dd126c3873f45427e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "7daa7bafeee5a47f7ba8f7a358e6d1fdb886d96f9eccbe19c3fd3924320a1f45"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "088aaad26f2457204afe6c38b08a86fbecef66b79bea65936053ddf6eaa0c42d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "e0056aa46257785d6494f3677621dc188c1d7b8b5e0293a72ff2a0efd51d4910"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "bd0eea6109ec6a02ee303240be15d9709031f37a90424ef756052824f768f237"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go5_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "0dbefc19a48896fb335425b85c1f45af94dd6413bcce37e1a4205509ff61fa44"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "6d26c0748119b54865dcb5a800f6d5a487c691f49481d2cacc373339cace8a13"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "54027e0724a230cf92aba7c00eb167f19de31638b128a5459425e153a4f6b618"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "829abc8f5c5e8dbc9fe22c1190bdfc2254ee3eee01bccc3e6ae87e88a3c4cad7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_caro.json.gz",
+        "role": "low-load game records",
+        "sha256": "8c8de7818e0fff2349258eda70ee980daa4a0193e73f8541c552c90839993c3f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_free.json.gz",
+        "role": "low-load game records",
+        "sha256": "749c240a327f821903bfd47fff3afae37ded695b206696b7b0b5cfd97e442e51"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_omok.json.gz",
+        "role": "low-load game records",
+        "sha256": "1a89f7c21408d693e8164d8ec286aa42cec86adb65d641896e891627aeea9da0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_renju.json.gz",
+        "role": "low-load game records",
+        "sha256": "f52be907b3c67609b4a31c5206f644885285773ad7684f0bedc0853fcb2ba9a2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_std.json.gz",
+        "role": "low-load game records",
+        "sha256": "1c010806eaa82fc7e1858f74326f66999ac60495af6e38bc222abfad3516f9aa"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku7.json.gz",
+        "role": "low-load game records",
+        "sha256": "bbc2c5c5a1240abd762c39e714e393134fe9b86527169fc07bfbc88e74ee84e1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku9.json.gz",
+        "role": "low-load game records",
+        "sha256": "4831da10e7da292ae32ee530aa60df3e1e3e099df6a5ec11d3dd6d03af8db2d2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gravity_connect4.json.gz",
+        "role": "low-load game records",
+        "sha256": "06c8ebd888a3e155779427898130ccf2660e89ce4d72833a2dfdf4af87f7660d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/hex5.json.gz",
+        "role": "low-load game records",
+        "sha256": "bc7a8c4a5524a8f7d27c49bf876f4dd66d57e8db44c930bd3236d3d450775d0d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/rapfi15.json.gz",
+        "role": "low-load game records",
+        "sha256": "2490ccc2c89d002ddeaab29872ce42567207d7e2c07e77904ebd7f70134c8092"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/tictactoe.json.gz",
+        "role": "low-load game records",
+        "sha256": "675a3e9cf705de45eebeb8de4f531dcfd9ebfeab5b37a5630f535b4181dc60bf"
+      }
+    ],
+    "resource_contract": "low_load_equal_cpu_games_23",
+    "semantic_consumer": "games:V4_rep_vs_V2_frozen32_23",
+    "unit": "score_rate",
+    "workload_contract": "lanes x 16 openings x 2 colours x 3 seeds"
+  },
+  {
+    "candidate_id": "N163-R02",
+    "comparison": "V4_rep_vs_V2_frozen32_repair8",
+    "correlation_group": "games",
+    "diagnostic": false,
+    "estimand": "score rate minus 0.5 (six-family macro, low-load equal-CPU games)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "strength",
+    "panel": {
+      "gain": 0.23330390772128062,
+      "lower": 0.20155840518415602,
+      "upper": 0.2635514215368221
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess.json.gz",
+        "role": "low-load game records",
+        "sha256": "d552382b43cdc099cbbeb6adeed3440af5a9103bb9cb7bd6409815ba0d6969a0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess960.json.gz",
+        "role": "low-load game records",
+        "sha256": "57aee99a121da81d5dbda3943a2af593ba479b9f0658e2944174442360d4a361"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "598d26ab11697705f445d7ca95cee704c8ebd043234e44b90ba22b39d5e0109e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "c4c992708bf2996e0aa55db514eb61ca463d25bd6eca9b5dd126c3873f45427e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "7daa7bafeee5a47f7ba8f7a358e6d1fdb886d96f9eccbe19c3fd3924320a1f45"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "088aaad26f2457204afe6c38b08a86fbecef66b79bea65936053ddf6eaa0c42d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "e0056aa46257785d6494f3677621dc188c1d7b8b5e0293a72ff2a0efd51d4910"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "bd0eea6109ec6a02ee303240be15d9709031f37a90424ef756052824f768f237"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go5_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "0dbefc19a48896fb335425b85c1f45af94dd6413bcce37e1a4205509ff61fa44"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "6d26c0748119b54865dcb5a800f6d5a487c691f49481d2cacc373339cace8a13"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "54027e0724a230cf92aba7c00eb167f19de31638b128a5459425e153a4f6b618"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "829abc8f5c5e8dbc9fe22c1190bdfc2254ee3eee01bccc3e6ae87e88a3c4cad7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_caro.json.gz",
+        "role": "low-load game records",
+        "sha256": "8c8de7818e0fff2349258eda70ee980daa4a0193e73f8541c552c90839993c3f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_free.json.gz",
+        "role": "low-load game records",
+        "sha256": "749c240a327f821903bfd47fff3afae37ded695b206696b7b0b5cfd97e442e51"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_omok.json.gz",
+        "role": "low-load game records",
+        "sha256": "1a89f7c21408d693e8164d8ec286aa42cec86adb65d641896e891627aeea9da0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_renju.json.gz",
+        "role": "low-load game records",
+        "sha256": "f52be907b3c67609b4a31c5206f644885285773ad7684f0bedc0853fcb2ba9a2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_std.json.gz",
+        "role": "low-load game records",
+        "sha256": "1c010806eaa82fc7e1858f74326f66999ac60495af6e38bc222abfad3516f9aa"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku7.json.gz",
+        "role": "low-load game records",
+        "sha256": "bbc2c5c5a1240abd762c39e714e393134fe9b86527169fc07bfbc88e74ee84e1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku9.json.gz",
+        "role": "low-load game records",
+        "sha256": "4831da10e7da292ae32ee530aa60df3e1e3e099df6a5ec11d3dd6d03af8db2d2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gravity_connect4.json.gz",
+        "role": "low-load game records",
+        "sha256": "06c8ebd888a3e155779427898130ccf2660e89ce4d72833a2dfdf4af87f7660d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/hex5.json.gz",
+        "role": "low-load game records",
+        "sha256": "bc7a8c4a5524a8f7d27c49bf876f4dd66d57e8db44c930bd3236d3d450775d0d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/rapfi15.json.gz",
+        "role": "low-load game records",
+        "sha256": "2490ccc2c89d002ddeaab29872ce42567207d7e2c07e77904ebd7f70134c8092"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/tictactoe.json.gz",
+        "role": "low-load game records",
+        "sha256": "675a3e9cf705de45eebeb8de4f531dcfd9ebfeab5b37a5630f535b4181dc60bf"
+      }
+    ],
+    "resource_contract": "low_load_equal_cpu_games_repair8",
+    "semantic_consumer": "games:V4_rep_vs_V2_frozen32_repair8",
+    "unit": "score_rate",
+    "workload_contract": "lanes x 16 openings x 2 colours x 3 seeds"
+  },
+  {
+    "candidate_id": "N163-R05",
+    "comparison": "V2hybrid_rep_vs_V2_rep_23",
+    "correlation_group": "games",
+    "diagnostic": false,
+    "estimand": "score rate minus 0.5 (six-family macro, low-load equal-CPU games)",
+    "evidence_status": "finite_empirical_panel",
+    "namespace": "strength",
+    "panel": {
+      "gain": 0.025794541011598837,
+      "lower": -0.002367098889422603,
+      "upper": 0.05527442809750305
+    },
+    "raw_components": [
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess.json.gz",
+        "role": "low-load game records",
+        "sha256": "d552382b43cdc099cbbeb6adeed3440af5a9103bb9cb7bd6409815ba0d6969a0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/chess960.json.gz",
+        "role": "low-load game records",
+        "sha256": "57aee99a121da81d5dbda3943a2af593ba479b9f0658e2944174442360d4a361"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "598d26ab11697705f445d7ca95cee704c8ebd043234e44b90ba22b39d5e0109e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "c4c992708bf2996e0aa55db514eb61ca463d25bd6eca9b5dd126c3873f45427e"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go13_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "7daa7bafeee5a47f7ba8f7a358e6d1fdb886d96f9eccbe19c3fd3924320a1f45"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "088aaad26f2457204afe6c38b08a86fbecef66b79bea65936053ddf6eaa0c42d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "e0056aa46257785d6494f3677621dc188c1d7b8b5e0293a72ff2a0efd51d4910"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go19_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "bd0eea6109ec6a02ee303240be15d9709031f37a90424ef756052824f768f237"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go5_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "0dbefc19a48896fb335425b85c1f45af94dd6413bcce37e1a4205509ff61fa44"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_cn.json.gz",
+        "role": "low-load game records",
+        "sha256": "6d26c0748119b54865dcb5a800f6d5a487c691f49481d2cacc373339cace8a13"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_jp.json.gz",
+        "role": "low-load game records",
+        "sha256": "54027e0724a230cf92aba7c00eb167f19de31638b128a5459425e153a4f6b618"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/go9_kr.json.gz",
+        "role": "low-load game records",
+        "sha256": "829abc8f5c5e8dbc9fe22c1190bdfc2254ee3eee01bccc3e6ae87e88a3c4cad7"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_caro.json.gz",
+        "role": "low-load game records",
+        "sha256": "8c8de7818e0fff2349258eda70ee980daa4a0193e73f8541c552c90839993c3f"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_free.json.gz",
+        "role": "low-load game records",
+        "sha256": "749c240a327f821903bfd47fff3afae37ded695b206696b7b0b5cfd97e442e51"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_omok.json.gz",
+        "role": "low-load game records",
+        "sha256": "1a89f7c21408d693e8164d8ec286aa42cec86adb65d641896e891627aeea9da0"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_renju.json.gz",
+        "role": "low-load game records",
+        "sha256": "f52be907b3c67609b4a31c5206f644885285773ad7684f0bedc0853fcb2ba9a2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku15_std.json.gz",
+        "role": "low-load game records",
+        "sha256": "1c010806eaa82fc7e1858f74326f66999ac60495af6e38bc222abfad3516f9aa"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku7.json.gz",
+        "role": "low-load game records",
+        "sha256": "bbc2c5c5a1240abd762c39e714e393134fe9b86527169fc07bfbc88e74ee84e1"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gomoku9.json.gz",
+        "role": "low-load game records",
+        "sha256": "4831da10e7da292ae32ee530aa60df3e1e3e099df6a5ec11d3dd6d03af8db2d2"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/gravity_connect4.json.gz",
+        "role": "low-load game records",
+        "sha256": "06c8ebd888a3e155779427898130ccf2660e89ce4d72833a2dfdf4af87f7660d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/hex5.json.gz",
+        "role": "low-load game records",
+        "sha256": "bc7a8c4a5524a8f7d27c49bf876f4dd66d57e8db44c930bd3236d3d450775d0d"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/rapfi15.json.gz",
+        "role": "low-load game records",
+        "sha256": "2490ccc2c89d002ddeaab29872ce42567207d7e2c07e77904ebd7f70134c8092"
+      },
+      {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin163_fanout_gate_lazy_run_20261208/games163/tictactoe.json.gz",
+        "role": "low-load game records",
+        "sha256": "675a3e9cf705de45eebeb8de4f531dcfd9ebfeab5b37a5630f535b4181dc60bf"
+      }
+    ],
+    "resource_contract": "low_load_equal_cpu_games_23",
+    "semantic_consumer": "games:V2hybrid_rep_vs_V2_rep_23",
+    "unit": "score_rate",
+    "workload_contract": "lanes x 16 openings x 2 colours x 3 seeds"
+  }
+]

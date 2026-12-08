@@ -28,7 +28,7 @@ from collections import Counter
 from pathlib import Path
 
 PARENT_HARNESS_SHA = "33655921e121dcbf06f28688797ddbc2d01b21424c437ff78e7604e0a2eb69f2"
-PARENT_MUTATIONS_SHA = "41837c01377d5f4a53d9645385c9159173e6dc07f2e7f420f340ba580ec4038f"
+PARENT_MUTATIONS_SHA = "41837c0172b787abcfee773b418ae6b2c477054c0a79c7c2c3720b2190f4d655"
 PRIOR_FACTOR, SCORE_LIMIT, EXPLORATION = 0.25, 0.25, 0.2
 KL_BOUND = (1 - EXPLORATION) * SCORE_LIMIT ** 2 / 2          # 0.025 nats for increments in [-b, b]
 ORDER = [f"{p}{i:02d}" for p in ("R", "C") for i in range(1, 11)]
