@@ -1,0 +1,97 @@
+{
+  "date_kst": "2026-12-08",
+  "immutable_contract": "Frozen at R10 before any C01-C10 compute runs. Thresholds must never be loosened or rewritten post-hoc.",
+  "predictions": {
+    "P1": {
+      "criterion": "All invariants pass with 0 violations: legacy Origin165 V5_eb I1-I6 identity (0 mismatches), I9=0 zero-teacher non-interference on all Origin166 training pipelines, I_obs_iso (0 cross-root/cross-worker observer leakage), I_cache_inv (0 stale GPU cache hits after weight version change), and native Rust Othello8 vs OpenSpiel pyspiel rule parity (0/500 trajectory mismatches).",
+      "id": "P1",
+      "stage": "C02/C04/C05",
+      "topic": "Legacy V5_eb identity, Othello 7th-family rule parity, zero-teacher I9=0, and state/cache isolation"
+    },
+    "P10": {
+      "criterion": "In the 2x2x2 equal-wall-clock factorial tournament across all 7 game families (COEVOL9_166), the co-evolved configuration (QCN-RT-Direct-SE + best learned observer + NonMyopic-2Step-PD) achieves macro win-score >= 0.55 vs baseline (ResNet-SE + StatObserver + Fixed-V5eb) with worst_family >= 0.45 and cleanly identified MCTS, Observer, GPU, and interaction effects.",
+      "id": "P10",
+      "stage": "C07",
+      "topic": "Experiment E: 2x2x2 equal-wall-clock factorial co-evolution integration across 7 families"
+    },
+    "P11": {
+      "criterion": "Concurrent GPU self-play inference + training on RTX 3070 8 GB stays <= 4.0 GiB peak VRAM (0 OOMs) with measured p99 latency contention bounded and logged alongside CPU/GPU timing breakdowns.",
+      "id": "P11",
+      "stage": "C01/C07",
+      "topic": "Hardware memory envelope and concurrent GPU inference/training contention"
+    },
+    "P12": {
+      "criterion": "Clean git archive HEAD release build produces a binary SHA-256 bit-identical to C02 mcts_demo166 and passes 100% of Rust unit tests (>= 875 passed, 0 failed) plus all 17 verification matrix entries.",
+      "id": "P12",
+      "stage": "C08",
+      "topic": "Clean-room git archive rebuild, full Rust test suite, and 17-item verification matrix"
+    },
+    "P13": {
+      "criterion": "In Experiment F (teacher-free I9=0 self-play from identical random seeds across 5 families), checkpoints trained on Co-Evolved Quartz search data outperform Baseline MCTS self-play checkpoints at equal self-play position count (macro match score > 0.53 and lower exact-oracle simple regret on Othello6/Connect4).",
+      "id": "P13",
+      "stage": "C09",
+      "topic": "Experiment F: Teacher-free self-play sample efficiency at equal position count"
+    },
+    "P14": {
+      "criterion": "In Experiment F at equal total wall-clock self-play + training time, QCN-RT-Direct-SE + CoEvol MCTS outperforms ResNet-SE + Baseline MCTS (macro match score > 0.53) across tested families.",
+      "id": "P14",
+      "stage": "C09",
+      "topic": "Experiment F: Teacher-free end-to-end learning progression at equal total wall-clock time"
+    },
+    "P15": {
+      "criterion": "MathHarness166 dry == real across 1,271 contexts (1,251 inherited + 20 Origin166, max_kl <= 0.025, 0 diagnostic_only empirical score events) and fresh /tmp verify_offline.py passes all 4 PASS lines (>= 24 unit tests, 0 .pyc).",
+      "id": "P15",
+      "stage": "C10",
+      "topic": "MathHarness166 (1,271 contexts) and offline portable package verification"
+    },
+    "P2_sep": {
+      "criterion": "Gomoku7 >= 30% full-NN evaluation reduction plus original preregistered non-inferiority stays explicitly separate and unpromoted.",
+      "id": "P2_sep",
+      "stage": "C10",
+      "topic": "Original P2 segregation"
+    },
+    "P3": {
+      "criterion": "In Experiment A across COEVOL9_166 (9 lanes, 7 families), paired randomized Branch A vs Branch B counterfactual forks yield non-degenerate realized VOC (std > 0.01) and exhibit > 5% negative-realized-gain cases (G < 0 despite positive empirical MCTS surrogate), confirming the surrogate-vs-terminal gap.",
+      "id": "P3",
+      "stage": "C03",
+      "topic": "Experiment A: Teacher-free paired counterfactual VOC and empirical negative-G incidence"
+    },
+    "P4": {
+      "criterion": "In Experiment B, LSTM+LocalResidual and Plastic-CTM beat StatObserver and MlpObserver on held-out joint relative-gap NLL / pinball loss, AND maintain positive NLL/pinball improvement over StatObserver under 7-fold Leave-One-Game-Family-Out (LOFGO) zero-shot transfer.",
+      "id": "P4",
+      "stage": "C04",
+      "topic": "Experiment B: CPU dynamic search observer calibration and 7-family LOFGO transfer"
+    },
+    "P5": {
+      "criterion": "Plastic-CTM synchronization and/or CMM-Koopman dual memory add statistically significant predictive accuracy (u95 < 0 residual MSE drop) after partialling out LSTM predictions, with Rust AVX2/FMA vs PyTorch forward parity max_abs_err < 1e-5 and batch-1 Rust latency < 25 us/tick.",
+      "id": "P5",
+      "stage": "C04",
+      "topic": "Experiment B: CTM/CMM partial information beyond LSTM, Rust AVX2/FMA parity and latency"
+    },
+    "P6": {
+      "criterion": "GPU QCN-RT satisfies exact token-permutation value invariance and legal-action enumeration equivariance (max_abs_err < 1e-5) with 0.0 illegal-move probability mass across variable-length, single-legal-move, and terminal states across all 7 families.",
+      "id": "P6",
+      "stage": "C05",
+      "topic": "GPU QCN-RT exact algebraic permutation invariance, action equivariance, and legality mask"
+    },
+    "P7": {
+      "criterion": "In Experiment C at matched parameter scale (~0.6-1.0M), QCN-RT-Direct reduces 95th-percentile tactical/tail action-value error (eps_p95) and forced-move top-1 error by >= 15% relative to QCN-RT-Global (global capsules without direct readout).",
+      "id": "P7",
+      "stage": "C05",
+      "topic": "Experiment C: Compression-regret tail error reduction via Legal-Action Direct Readout"
+    },
+    "P8": {
+      "criterion": "In Experiment C, QCN-RT-Direct achieves lower large-board (N >= 225) attention FLOPs and forward latency than dense Token-Transformer, while identity-initialized Capsule SE preserves effective capsule rank (drop <= 10%) and matches or improves policy/value calibration.",
+      "id": "P8",
+      "stage": "C05",
+      "topic": "Experiment C: QCN-RT complexity advantage and generalized identity-init SE ablation"
+    },
+    "P9": {
+      "criterion": "In Experiment D holding networks fixed at equal hard wall-clock budget across all 7 families, NonMyopic-2Step-PrimalDual achieves macro score > 0.52 and lower exact-oracle simple regret than Fixed-V5eb and Inst-Uncertainty, and outperforms Myopic-VOC on tactical horizon positions.",
+      "id": "P9",
+      "stage": "C06",
+      "topic": "Experiment D: Explicit mathematical NonMyopic-2Step-PrimalDual controller benchmark"
+    }
+  },
+  "schema": "origin166_frozen_predictions/v1"
+}

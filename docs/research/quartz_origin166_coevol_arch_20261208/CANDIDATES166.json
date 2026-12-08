@@ -1,0 +1,29 @@
+{
+  "R01": {
+    "consumer": "src/mcts/controller166.rs (MetaController166)",
+    "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
+    "equation": "V(q|H) = E[max_a(delta_a - delta_a0 - g_a) | H, q]; V_N = sigma*phi(z) + (m-g)*Phi(z); V_Q = sum_k w_k max(q_k - g, 0)",
+    "historical_components": [
+      "voc_theory_hay2012",
+      "quartz_gvoc",
+      "tie162_eb"
+    ],
+    "implementation_status": "specified_for_C02_controller166",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1: theory foundation prior to C02 Rust controller build",
+      "novelty": "N2: exact correlated relative-gap VOC coupled with quantile tactical tail exceedance",
+      "rationale": "Establishes exact mathematical baseline and shows why marginal variance alone is invalid under positive move correlation",
+      "significance": "S2: verified all 4 analytic limits (max MC err 5.9e-4) and 3.37x tactical-spike error reduction"
+    },
+    "lineage": [
+      "N165-R05",
+      "N165-C06"
+    ],
+    "mission_link": "Direct mathematical objective for root computation allocation per paid CPU/GPU budget",
+    "name": "Correlated Relative-Gap & Quantile Value of Computation",
+    "novelty_scope": "Correlated-covariance and quantile-exceedance VOC formulation replacing marginal variance heuristics",
+    "reserves": "Gaussian approximation underestimates multimodal tactical spikes; paired with quantile exceedance and empirical counterfactual G(q|H) in R02",
+    "theory_status": "derived_and_numerically_checked"
+  }
+}
