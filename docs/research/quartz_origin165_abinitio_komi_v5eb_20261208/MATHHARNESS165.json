@@ -28,7 +28,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.5000000122951002,
+      "proposal_weight": 0.333333341934975,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -73,7 +73,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.49999998770489984,
+      "proposal_weight": 0.3333333255415081,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -89,6 +89,51 @@
       "stage": "R02",
       "theory_status": "proved_deductive_and_verified_zero_violations_over_512_d4_transforms",
       "verification": "R02_CHECK.json"
+    },
+    "N165-R03": {
+      "consumer": "abinitio165.py (C04 ab-initio small-NN self-training)",
+      "definition": "Teacher-free tabula-rasa small-NN training framework (w8, w16) using Stiefel antipodal orthonormal frames, terminal-grounded multi-generation self-MCTS policy iteration, self-KL EVB weighting, and SAM+SWA flat-minima consolidation.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "W1^(0) = sqrt(2)*[+U; -U], U*U^T = I_{H/2}; v_target^(g) = (1-alpha_g)*v_MCTS^(g-1) + alpha_g*z_term; min_theta max_{||eps||<=rho} L(theta+eps)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R03",
+      "implementation_status": "design_verified_ready_for_c04",
+      "initial_log_priority": 2.0390185831962165e-07,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D1: new exploring track awaiting C04 GPU/CPU training and C09 equal-CPU games",
+        "novelty": "N3: teacher-free ab-initio compact QZ139MLP framework combining Stiefel antipodal frames, terminal-grounded iterative self-MCTS, and SAM+SWA consolidation",
+        "rationale": "First strictly teacher-free ab-initio small-NN pipeline in the Quartz research programme.",
+        "significance": "S2: eliminates Gen-0 dead-ReLU blackout (min active 0->4 at w8, 2->8 at w16) across all 6 game families"
+      },
+      "lineage": [
+        "N164-R05",
+        "N164-C04",
+        "N164-C07"
+      ],
+      "log_priority": 2.0390185831962165e-07,
+      "mission_link": "Tests whether L1/L2-resident w8/w16 networks can bootstrap strong root decision quality from scratch under ordinary interior PUCT without any w32 teacher.",
+      "name": "abinitio_antipodal_sam_selfplay_small_nn",
+      "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
+      "proof": "R03.md",
+      "proposal_weight": 0.3333333325235169,
+      "reserves": [
+        {
+          "operator": "sever_w32_teacher_to_self_surprise",
+          "revived_element": "Mattar-Daw KL-surprise replay weighting",
+          "source": "N164-R05"
+        },
+        {
+          "operator": "antipodal_orthogonal_gen0_revival",
+          "revived_element": "L1-resident w8/w16 QZ139MLP transposed SIMD format",
+          "source": "N164-C04"
+        }
+      ],
+      "stage": "R03",
+      "theory_status": "proved_isometry_and_zero_blackout_on_native_states",
+      "verification": "R03_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",
