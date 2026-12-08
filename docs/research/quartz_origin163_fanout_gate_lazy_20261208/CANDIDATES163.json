@@ -210,5 +210,40 @@
     "stage": "R06",
     "theory_status": "Monte Carlo SE reduced 3.16x; boundary cells quantified on cal 0-127 only",
     "verification": "R06_CHECK.json"
+  },
+  "R07": {
+    "consumer": "C09 games163.py, C09 revised G6 gate update, C10 P1c and P2a-P2d audit",
+    "definition": "Low-load equal-CPU game protocol recording per-move initialization CPU and Go pass shares, defining five C09 panels (V3 vs V2, V2hybrid vs V2, V4_frozen vs V2, V4_rep vs V2_frozen, V2hybrid_rep vs V2_rep) executed strictly after C08.",
+    "empirical_credit": 0,
+    "equation": "workers <= 2 (1 on 8 entry-sensitive lanes); baseline median entry < 0.50 * move_budget in all 23 lanes; 5 matchups x 96 games/lane",
+    "historical_components": [
+      "Origin160 C09 equal-CPU budgets",
+      "Origin162 C09 8-lane low-load replicate",
+      "NEXT163 section 2 item 2 and section 3"
+    ],
+    "id": "N163-R07",
+    "implementation_status": "design; games163.py scheduled for C09 after C08 publication",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "replaces Origin162's 8-worker game protocol with a verified 1-to-2-worker low-load protocol covering all 23 lanes and separating bundle, rule and repair effects",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-C09",
+      "N162-R08"
+    ],
+    "mission_link": "Measures true playing strength at equal complete CPU without baseline entry inflation from worker contention.",
+    "name": "low-load equal-CPU game protocol and five-panel C09 design",
+    "novelty_scope": "contention-controlled equal-CPU game protocol with explicit entry-ratio validity check",
+    "proof": "R07.md",
+    "reserves": [
+      "co-tenant processes on the shared workstation remain untouched; loadavg is recorded per lane and any lane breaching entry >= 0.50 is replayed at 1 worker",
+      "go19 lanes remain subject to the 160-ply censoring limit carried from Origin160-162"
+    ],
+    "stage": "R07",
+    "theory_status": "protocol frozen before any C-stage game runs",
+    "verification": "R07_CHECK.json"
   }
 }
