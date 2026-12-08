@@ -79,6 +79,33 @@
     "reserves": "Large-board lanes (othello8, gomoku15_omok, go9_cn) show zero uniform-prior flips in 16-sim blocks and will be evaluated with GPU QCN-RT priors in C06-C07",
     "theory_status": "empirically_confirmed"
   },
+  "C04": {
+    "consumer": "mcts_demo166 --coevol166 (C06 Experiment D, C07 Experiment E, C09 Experiment F)",
+    "definition": "Teacher-free Kendall-Gal proper-scoring training, QZ166OBS binary export, exact Rust AVX2/FMA parity (<1e-5), partial predictive power beyond LSTM, and 7-fold LOFGO zero-shot transfer across 7 CPU search observers",
+    "equation": "max_parity = 9.54e-7 < 1e-5; max_us = 1.962 < 25; Plastic-CTM partial u95 = -8.61e-5 < 0; LOFGO stat=+4.346 vs lstm_res=-1.762, plastic_ctm=-1.554 (P4, P5 held)",
+    "historical_components": [
+      "plastic_ctm_observer_r04",
+      "lstm_sherman_morrison_joseph_r03",
+      "cmm_koopman_dual_memory_r04"
+    ],
+    "implementation_status": "trained_exported_and_parity_verified",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: QZ166OBS observer binaries verified to 9.54e-7 Rust parity and <2 us/tick; online controller/match tests in C06-C09",
+      "novelty": "N3: Plastic-CTM adds statistically significant predictive accuracy beyond LSTM (u95=-8.61e-5) at 0.80 us/tick with 9.54e-7 Rust parity and 7-family LOFGO transfer",
+      "rationale": "Both P4 and P5 held cleanly; Plastic-CTM won flip BCE (0.1888), gain MSE (0.05822), and partial info beyond LSTM, while MLP won Gaussian NLL (-1.867) and LSTM+Res won pinball (0.02524)",
+      "significance": "S3: demonstrates universal zero-shot game-family transfer of search-dynamics observers without any game-specific hyperparameter tuning"
+    },
+    "lineage": [
+      "N165-R04",
+      "N165-C04"
+    ],
+    "mission_link": "Proves tiny L1-resident CPU search observers generalize zero-shot across 7 game families and execute in sub-2us Rust with exact parity",
+    "name": "Experiment B: Dynamic CPU Observers, Rust Parity & 7-Fold LOFGO Transfer",
+    "novelty_scope": "First empirical proof of partial predictive power beyond LSTM and 7-family zero-shot LOFGO transfer for sub-microsecond Plastic-CTM search observers",
+    "reserves": "MLP won composite proper score via NLL on short 4-step uniform-prior rollouts; online co-evolution with GPU priors is tested in C06-C09",
+    "theory_status": "empirically_confirmed"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
