@@ -38,5 +38,45 @@
     "stage": "R01",
     "theory_status": "proved_deductive_and_empirically_verified_on_origin164_raws",
     "verification": "R01_CHECK.json"
+  },
+  "R02": {
+    "consumer": "repair_cn165.py (C03 Chinese-Go GPU repair)",
+    "definition": "Komi-exact 8-fold D4 spatial dihedral orbit augmentation plus Basal-Ganglia STN pass-stopping logit margin barrier and komi-offset parity equilibrium regularization for Chinese-rules Go.",
+    "empirical_credit": 0,
+    "equation": "L_CN = CE(P_tilde, l) + MSE(V, v) + lambda_side*((v0-mu0)^2 + (v1-mu1)^2) + lambda_pass*I[midgame]*relu(l_pass - max_{a<S^2} l_a + 1.5)^2",
+    "historical_components": [],
+    "id": "N165-R02",
+    "implementation_status": "native_d4_probe_verified",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: verified design awaiting C03 GPU training and C09 G6 game gating",
+      "novelty": "N2: komi-exact D4 spatial lattice gauge augmentation paired with STN-formalized midgame pass-stopping margin barrier",
+      "rationale": "Exact native engine verification confirms zero D4 violations and closes the Chinese Go symmetry/pass design.",
+      "significance": "S2: 0/512 D4 legality and terminal area-score violations across go9_cn and go13_cn, yielding 8x exact data expansion"
+    },
+    "lineage": [
+      "N164-R02",
+      "N164-C03",
+      "N164-C04"
+    ],
+    "mission_link": "Eliminates midgame false-pass collapse and komi distortion in Chinese-rules Go while keeping ordinary interior PUCT and standard QZ139MLP inference unchanged.",
+    "name": "d4_dihedral_komi_pass_barrier",
+    "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
+    "proof": "R02.md",
+    "reserves": [
+      {
+        "operator": "replace_z2_with_d4_gauge_orbit",
+        "revived_element": "exact symmetry data augmentation",
+        "source": "N164-R02"
+      },
+      {
+        "operator": "stage2_midgame_pass_margin_barrier",
+        "revived_element": "early Go pass suppression",
+        "source": "N164-C03"
+      }
+    ],
+    "stage": "R02",
+    "theory_status": "proved_deductive_and_verified_zero_violations_over_512_d4_transforms",
+    "verification": "R02_CHECK.json"
   }
 }
