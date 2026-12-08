@@ -213,6 +213,33 @@
     "reserves": "Experiment F (C09) teacher-free self-play co-evolution and C10 MathHarness166 closeout follow next",
     "theory_status": "implementation_verified"
   },
+  "C09": {
+    "consumer": "MathHarness166 learning/strength accounting and NEXT167 hybrid architecture roadmap",
+    "definition": "100% teacher-free (I9=0) 2x2 self-play co-evolution study across 5 families (othello6, connect4, hex5, gomoku7, go9_cn) evaluated at BOTH equal self-play position count (1,334/arm, P13) and equal total wall-clock time (P14), plus exact Othello6/Pons Connect4 regret and strictly segregated external-engine diagnostics",
+    "equation": "I9=0; Gen2_vs_Gen0=0.6250; P13_eqpos: qcn=0.6167, res=0.3500, macro=0.4833 (refuted); P14_eqwall=0.2333 (refuted); Pons 50%->60%, Oth8 8.3%->25%",
+    "historical_components": [
+      "abinitio_zero_teacher_i9_165",
+      "go_stn_pass_barrier_165",
+      "event_driven_plastic_ctm_coevol_166"
+    ],
+    "implementation_status": "executed_and_verified",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1: I9=0 provenance and external diagnostic segregation verified, but P13/P14 refutations show ResNet-SE still dominates QCN-RT in low-data equal-wall-clock ab-initio play",
+      "novelty": "N3: first dual-regime (equal-position AND equal-wall-clock) teacher-free 5-family co-evolution study with exact Othello6/Pons oracles",
+      "rationale": "Honestly reports P13 refuted (macro 0.4833 despite QCN-RT CoEvol winning 0.6167 + lower Othello6/Connect4 exact regret) and P14 refuted (0.2333 vs ResNet-SE 0.7667), while demonstrating real I9=0 Gen0->Gen2 learning (0.6250, Pons 50%->60%, Othello8 3x)",
+      "significance": "S3: decisively separates co-evolution search gains on QCN-RT (+11.7pp at equal positions) from dense-stem Transformer small-data/latency disadvantage vs 2D ResNet-SE"
+    },
+    "lineage": [
+      "N165-R03",
+      "N165-C09"
+    ],
+    "mission_link": "Directly tests whether co-evolving search + observers + game-agnostic GPU architectures improves real teacher-free self-play strength at equal positions and equal wall-clock time",
+    "name": "Experiment F: Teacher-Free Self-Play Co-Evolution (Equal-Position & Equal-Wall-Clock)",
+    "novelty_scope": "First dual-regime equal-position + equal-wall-clock teacher-free multi-family co-evolution experiment with segregated external diagnostics",
+    "reserves": "Combining ResNet-SE's fast 2D local inductive bias with QCN-Only global capsules and EventDriven-Plastic-CTM is the high-priority Origin167 synthesis",
+    "theory_status": "empirically_tested_p13_p14_refuted"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
