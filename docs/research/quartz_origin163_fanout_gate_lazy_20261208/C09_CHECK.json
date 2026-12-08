@@ -1,0 +1,160 @@
+{
+  "go13_pass_repaired": {
+    "go13_cn": {
+      "base": 0.11457936810049486,
+      "cand": 0.1396584440227704,
+      "score": 0.4791666666666667
+    },
+    "go13_kr": {
+      "base": 0.17098133654425046,
+      "cand": 0.21203953279424978,
+      "score": 0.4946236559139785
+    }
+  },
+  "levels_c08": {
+    "V2hybrid_frozen": "D3",
+    "V2hybrid_repaired": "D3",
+    "V3_frozen": "D1",
+    "V4_frozen": "D3",
+    "V4_repaired": "D3",
+    "lazy162": "D1",
+    "lazypref": "D1",
+    "reuse": "D3"
+  },
+  "levels_c09": {
+    "V2hybrid_frozen": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "V2hybrid_repaired": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "V3_frozen": [
+      "D1",
+      [
+        "G5",
+        "G6"
+      ]
+    ],
+    "V4_frozen": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "V4_repaired": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "lazy162": [
+      "D1",
+      [
+        "G5"
+      ]
+    ],
+    "lazypref": [
+      "D1",
+      [
+        "G5"
+      ]
+    ],
+    "reuse": [
+      "D3",
+      []
+    ]
+  },
+  "low_load_valid_all": true,
+  "max_baseline_entry_ratio": 0.33526357607731533,
+  "panel_scores": {
+    "V2hybrid_rep_vs_V2_rep_23": {
+      "ci95": [
+        0.4976329011105774,
+        0.555274428097503
+      ],
+      "per_lane_failures": [
+        "gomoku15_omok"
+      ],
+      "score": 0.5257945410115988
+    },
+    "V2hybrid_rep_vs_V2_rep_repair8": {
+      "ci95": [
+        0.48740792698658414,
+        0.6417484516656125
+      ],
+      "per_lane_failures": [],
+      "score": 0.5650873655913978
+    },
+    "V2hybrid_vs_V2_frozen32": {
+      "ci95": [
+        0.46384097550132936,
+        0.515020655901831
+      ],
+      "per_lane_failures": [
+        "go13_cn",
+        "go13_kr",
+        "gomoku15_omok"
+      ],
+      "score": 0.4902047137825349
+    },
+    "V3_vs_V2_frozen32": {
+      "ci95": [
+        0.4708403640539169,
+        0.5206268177897508
+      ],
+      "per_lane_failures": [
+        "go13_cn",
+        "go13_kr"
+      ],
+      "score": 0.49544178960698887
+    },
+    "V4_frozen_vs_V2_frozen32": {
+      "ci95": [
+        0.4565960542586674,
+        0.5043602369476087
+      ],
+      "per_lane_failures": [
+        "go13_cn",
+        "go13_kr",
+        "go9_jp",
+        "gomoku15_omok"
+      ],
+      "score": 0.48054961056113105
+    },
+    "V4_rep_vs_V2_frozen32_23": {
+      "ci95": [
+        0.5224436503507038,
+        0.5726721063776755
+      ],
+      "per_lane_failures": [
+        "gomoku15_omok"
+      ],
+      "score": 0.5481141089824478
+    },
+    "V4_rep_vs_V2_frozen32_repair8": {
+      "ci95": [
+        0.701558405184156,
+        0.7635514215368221
+      ],
+      "per_lane_failures": [],
+      "score": 0.7333039077212806
+    }
+  },
+  "pass": true,
+  "predictions": {
+    "P1c": true,
+    "P2a": true,
+    "P2b": true,
+    "P2c": false,
+    "P2d": false
+  },
+  "problems": [],
+  "stage": "C09",
+  "total_games": 8160
+}

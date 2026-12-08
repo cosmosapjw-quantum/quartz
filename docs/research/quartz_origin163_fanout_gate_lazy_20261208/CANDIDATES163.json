@@ -270,6 +270,40 @@
     "theory_status": "P6 held; revised G5 cleanly separates reuse (D3) from lazy162/lazypref/V3_frozen (D1)",
     "verification": "C08_CHECK.json"
   },
+  "C09": {
+    "consumer": "C10 MathHarness163 strength/deploy events, R09 convergence verdict and NEXT164.md",
+    "definition": "Low-load equal-CPU terminal game evaluation across 23 lanes x 5 matchups (5,386.86 science CPU-s, including 1-worker gomoku7 replay after transient co-tenant spike) and monotone R08 G6 gate update.",
+    "empirical_credit": 0,
+    "equation": "8160 games; max_base_entry=0.335 (<0.50, P2a held); V4_rep repair8=0.7333 (60/60 Go19, 0 fails); V4_rep 23=0.5481 (1 fail: unrepaired gomoku15_omok 0.3542); reuse=D3, V4_repaired=D1 (G6); P1c/P2a/P2b held, P2c/P2d refuted",
+    "historical_components": [
+      "Origin162 C09 equal-CPU game protocol and low-load composite diagnostic",
+      "Origin163 R07/R08 revised low-load G6 per-lane gate"
+    ],
+    "id": "N163-C09",
+    "implementation_status": "games163.py + analysis163.py games + gate163.py c09 + check_C09.py passed (0 problems; 8,160 games; 0 levels raised)",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D3",
+      "novelty": "N2",
+      "rationale": "low-load 8,160-game audit (max entry 0.335) confirms 0.7333 REPAIR8 gain (60/60 Go19, Go13 pass cured) and unconditional D3 for reuse, while revised per-lane G6 catches unrepaired gomoku15_omok (0.3542) holding V4_repaired at D1",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N162-C09",
+      "N162-R08"
+    ],
+    "mission_link": "Adjudicates actual playing strength at equal complete CPU under verified low load, separating value-identical reuse (D3) from decision-changing bundles blocked by unrepaired gomoku15_omok (D1).",
+    "name": "C09 low-load 5-panel equal-CPU games (8,160 games) and monotone G6 gate update",
+    "novelty_scope": "low-load per-lane gated equal-CPU verification proving 0.7333 repair gain on REPAIR8 while catching unrepaired gomoku15_omok (0.3542) and go9_jp (0.3780) failures",
+    "proof": "C09.md",
+    "reserves": [
+      "unrepaired gomoku15_omok (0.3542) and borderline go9_jp (0.3780) block V4_repaired from D3 and must be diagnosed and repaired in Origin164",
+      "go19_cn/jp/kr completed 15/13/32 of 96 games against frozen V2 due to ply-limit censoring, winning 60/60 completed games"
+    ],
+    "stage": "C09",
+    "theory_status": "P1c, P2a, P2b held; P2c, P2d refuted honestly without threshold movement",
+    "verification": "C09_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
     "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",
