@@ -1,0 +1,54 @@
+{
+  "candidates": {
+    "N164-R01": {
+      "consumer": "diag:unrepaired_magnetization",
+      "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "m_plus=(m0+m1)/2, m_minus=(m0-m1)/2; trigger := (gV4_163<0.45) OR (max(|m0|,|m1|)>=0.50) OR (flip_ok AND m0*m1>0 AND |m0+m1|>=0.35)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-R01",
+      "implementation_status": "probed_train_cal_only",
+      "initial_log_priority": 9.662847098455567e-07,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D0",
+        "novelty": "N2",
+        "rationale": "Discovers 100% Black value saturation in gomoku15_omok (m0=-1.000) and 96.1% in gomoku15_renju as the root cause of Origin163 G6 failure.",
+        "significance": "S3"
+      },
+      "lineage": [
+        "N163-R01",
+        "N163-C09"
+      ],
+      "log_priority": 9.662847098455567e-07,
+      "mission_link": "Isolates exact 100% Black value saturation in gomoku15_omok and 7 sibling value-drifted lanes blocking full 23-lane G6 D3.",
+      "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
+      "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
+      "proof": "R01.md",
+      "proposal_weight": 1.0,
+      "reserves": [
+        {
+          "operator": "typed_guard",
+          "revived_element": "parity-conditioned value bias guard",
+          "source": "N162-R06"
+        },
+        {
+          "operator": "retain_named_component",
+          "revived_element": "static-logit and parity diagnostic probe",
+          "source": "N163-R01"
+        }
+      ],
+      "stage": "R01",
+      "theory_status": "derived_proposition_R01.1",
+      "verification": "R01_CHECK.json"
+    }
+  },
+  "namespace_state": "pending current-consumer evidence; inherited163 empirical evidence enters named compatible priors, not new credit",
+  "parent": {
+    "path": "docs/research/quartz_origin163_fanout_gate_lazy_20261208/MATHHARNESS163.json",
+    "sha256": "fc4c6763389aa84839bd1bc7ae7f410fe3db80f9fab662a9ebf3142a3bd3ca1b"
+  },
+  "schema": "origin164_stage_registry/v1"
+}

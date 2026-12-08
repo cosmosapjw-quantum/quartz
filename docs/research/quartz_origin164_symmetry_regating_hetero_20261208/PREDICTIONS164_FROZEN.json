@@ -1,0 +1,91 @@
+{
+  "frozen_before_c01": true,
+  "schema": "origin164_predictions_frozen/v1",
+  "seed_namespace": "origin164",
+  "predictions": [
+    {
+      "id": "P1a",
+      "line": "flat_prior",
+      "statement": "On test 0..255 at N=32, one-visit fan-out share (n* <= 1) < 0.25 in all 8 REPAIR8_164 lanes after GPU repair (so all 16 REPAIR16 lanes < 0.25)",
+      "threshold": {"max_fanout_repair8_164_N32": 0.25}
+    },
+    {
+      "id": "P1b",
+      "line": "flat_prior",
+      "statement": "On test 0..255, parity value saturation disappears across all 8 REPAIR8_164 lanes: max(|E[v|p=0]|, |E[v|p=1]|) < 0.20 in every lane",
+      "threshold": {"max_abs_parity_v_mean_repair8_164": 0.20}
+    },
+    {
+      "id": "P1c",
+      "line": "flat_prior",
+      "statement": "In low-load equal-CPU games (V4_rep16 vs V2_frozen32), both gomoku15_omok and go9_jp rise above 0.50, and REPAIR8_164 mean score > 0.55 with 0/8 G6 failures",
+      "threshold": {"gomoku15_omok_min": 0.50, "go9_jp_min": 0.50, "repair8_164_mean_min": 0.55, "repair8_164_g6_failures": 0}
+    },
+    {
+      "id": "P2a",
+      "line": "deployment",
+      "statement": "Under the R07 low-load game protocol, baseline V2 median per-move entry CPU < 0.50 * move_budget in all 23 lanes across all native C09 panels",
+      "threshold": {"max_baseline_entry_ratio": 0.50}
+    },
+    {
+      "id": "P2b",
+      "line": "deployment",
+      "statement": "Under low-load 23-lane G6, V4_rep16 vs V2_frozen32 achieves six-family macro score >= 0.50 (l95 >= 0.45) with 0 per-lane G6 failures across all 23 lanes",
+      "threshold": {"macro_min": 0.50, "l95_min": 0.45, "g6_failures": 0}
+    },
+    {
+      "id": "P2c",
+      "line": "deployment",
+      "statement": "Under low-load 23-lane G6, V2hybrid_rep16 vs V2_rep16 achieves six-family macro score >= 0.50 (l95 >= 0.45) with 0 per-lane G6 failures across all 23 lanes",
+      "threshold": {"macro_min": 0.50, "l95_min": 0.45, "g6_failures": 0}
+    },
+    {
+      "id": "P3a",
+      "line": "entry",
+      "statement": "Under G5 (timing164.py), b164_reuse and b164_V5 maintain LARGE12 N=128 geomean >= 1.00, min_lane >= 0.95 across all 23 lanes at N=32 and N=128, macro l95 >= 1.00, and G4 (>1.5x <= V2, 0 >3x)",
+      "threshold": {"large12_N128_geomean_min": 1.00, "min_lane_min": 0.95, "macro_l95_min": 1.00, "g4_over_3x": 0}
+    },
+    {
+      "id": "P3b",
+      "line": "entry",
+      "statement": "Under C05 multi-TypeId long-session server audit (4,600 interleaved 23-lane queries), thread-local TT_POOL live bytes <= 32 MiB, RSS drift (round 20->200) <= 16 MiB, clear_tt_pool164 leaves 0 retained bytes, and QUARTZ163_TT_REUSE=0 rollback has I4=0 mismatches",
+      "threshold": {"pool_bytes_max_mib": 32.0, "rss_drift_max_mib": 16.0, "post_clear_bytes": 0, "i4_mismatches": 0}
+    },
+    {
+      "id": "P4a",
+      "line": "decision_rule",
+      "statement": "On repaired16_23, both hybrid - V2 and eb - V2 achieve negative six-family macro typed regret at N=32 (u95 < 0) with no family worse than +0.002 at N=32 or N=128",
+      "threshold": {"N32_u95_lt": 0.0, "max_family_point_le": 0.002}
+    },
+    {
+      "id": "P4b",
+      "line": "decision_rule",
+      "statement": "Universal Empirical-Bayes rule eb (kappa0=1.0, c_prior=0.02) passes low-load 23-lane G6 (V2eb_rep16 vs V2_rep16 macro >= 0.50, l95 >= 0.45, 0 per-lane failures) with zero lane-specific parameters",
+      "threshold": {"macro_min": 0.50, "l95_min": 0.45, "g6_failures": 0}
+    },
+    {
+      "id": "P5a",
+      "line": "flat_prior",
+      "statement": "In GPU small-NN CLS training impact study across REPAIR8_164, fresh w8 and w16 networks trained on repaired_evb targets beat identical-seed frozen_teacher networks in held-out policy CE and value parity bias, and score > 0.55 in low-load equal-CPU terminal games",
+      "threshold": {"ce_improved": true, "bias_improved": true, "games_score_gt": 0.55}
+    },
+    {
+      "id": "P5b",
+      "line": "selection",
+      "statement": "At B=20,000 across 32 seeds (delta=0.010), Holm step-down retains <= 0.01 width flip rate (>= 22/23 lanes >= 90% agreement) and E4 = 0 / 1,165,824 mismatches",
+      "threshold": {"max_flip_rate": 0.01, "min_lanes_ge_90pct": 22, "e4_mismatches": 0}
+    },
+    {
+      "id": "P6a",
+      "line": "flat_prior",
+      "statement": "Across the segregated heterogeneous external-engine/oracle panel (Stockfish, Pons, GNU Go, MoHex, Rapfi, Rapfi_NNUE, NN7_X1, OpenSpiel), V4_rep16 equals or improves aggregate external alignment / external match score over V2_frozen across repaired families (diagnostic_only=True)",
+      "threshold": {"external_non_regression_or_gain": true, "diagnostic_only": true}
+    },
+    {
+      "id": "P6b",
+      "line": "deployment",
+      "statement": "Zero native identity mismatches across I1-I8 (0 mismatches on every panel) and bit-identical clean git archive HEAD C08 release build with 0 cargo test --release failures",
+      "threshold": {"identity_mismatches": 0, "c08_bit_identical": true, "c08_test_failures": 0}
+    }
+  ]
+}
