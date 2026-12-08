@@ -348,5 +348,43 @@
     "stage": "R09",
     "theory_status": "frozen_governance_rule",
     "verification": "R09_CHECK.json"
+  },
+  "R10": {
+    "consumer": "contract164:preregistration",
+    "definition": "Freeze PREDICTIONS164_FROZEN.json (14 quantitative falsifiable predictions), strict C01-C10 order, four separated compute buckets, and NEXT164 prohibitions.",
+    "empirical_credit": 0,
+    "equation": "P1a..P6b frozen pre-C01; GPU_science, CPU_science, Engineering, Backup tracked separately",
+    "historical_components": [],
+    "id": "N164-R10",
+    "implementation_status": "committed_with_R10",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "Closes the 10-stage R01-R10 deductive design loop with 14 mechanically checkable predictions locked before C01.",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-R10"
+    ],
+    "mission_link": "Binds all NEXT164 work items, GPU small-NN impact, and 8-engine diagnostics to falsifiable criteria before any C-stage run.",
+    "name": "Origin164 pre-registration contract (14 frozen predictions and 4 cost buckets)",
+    "novelty_scope": "Strict pre-registered falsification contract separating scientific, engineering, GPU, and backup verification costs.",
+    "proof": "R10.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "verbatim pre-registered prediction audit",
+        "source": "N163-R10"
+      },
+      {
+        "operator": "typed_guard",
+        "revived_element": "standing prohibition and P2 separation guard",
+        "source": "N163-R10"
+      }
+    ],
+    "stage": "R10",
+    "theory_status": "frozen_preregistration",
+    "verification": "R10_CHECK.json"
   }
 }
