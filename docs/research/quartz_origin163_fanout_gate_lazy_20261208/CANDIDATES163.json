@@ -69,5 +69,40 @@
     "stage": "R02",
     "theory_status": "Proposition R02.1 exact involution verified on all 8 REPAIR8 lanes; residual V_c-q* corr 0.688-0.981",
     "verification": "R02_CHECK.json"
+  },
+  "R03": {
+    "consumer": "C02 Rust switches in tt.rs/memory154.rs/mod.rs, C05 timing and budget contract, C08 G5 per-lane gate",
+    "definition": "Per-family DWARF perf call-graph profiling of V2 vs Origin162 lazy buckets across all six families plus timing162 N=32/N=128 decomposition, motivating QUARTZ163_LAZY_PREFETCH (lock-free atomic slot_ptrs) and QUARTZ163_TT_REUSE (thread-local bucket pool with O(occupied) reset and O(256) size).",
+    "empirical_credit": 0,
+    "equation": "go19_cn get_or_create_batch: 21.20% (2.57B cyc, V2) -> 25.98% (3.56B cyc, lazy162, +38%); reuse tail O(occupied) + size O(256) vs O(262144)",
+    "historical_components": [
+      "Origin162 R03 lazy buckets",
+      "Origin162 C05 timing panel and 234.5-bucket puzzle",
+      "Origin153 SOURCE_ARENA_STILL_OWNED153 ownership contract"
+    ],
+    "id": "N163-R03",
+    "implementation_status": "probe_familyperf163.py complete (FAMILYPERF163.json); Rust edits pending C02",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "explains the Origin162 large-board regression with DWARF perf evidence (+38% cycles in get_or_create_batch) and designs a clean O(occupied) bucket-reuse mechanism",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-R03",
+      "N162-C05"
+    ],
+    "mission_link": "Eliminates per-search TT allocation, zeroing and full-table scan overhead on both small and 13-19-line boards without altering any search decision.",
+    "name": "DWARF perf attribution of lazy buckets and prefetch-kept bucket-reuse design",
+    "novelty_scope": "cycle-level attribution of the Origin162 large-board lazy regression and value-identical O(occupied) bucket reuse preserving arena-drop ownership",
+    "proof": "R03.md",
+    "reserves": [
+      "perf run occurred under co-tenant workstation load (loadavg 9.8-12.3); paired timing at C05 provides formal bootstrap ratios",
+      "if QUARTZ163_TT_REUSE fails V2/candidate >= 1.00 on LARGE12 at N=128 in C05, a per-lane size rule must be evaluated before C08"
+    ],
+    "stage": "R03",
+    "theory_status": "go5_cn 234.5-bucket puzzle resolved (202 at N=32, 253 at N=128); large-board regression attributed to disabled prefetch and interleaved allocation",
+    "verification": "R03_CHECK.json"
   }
 }

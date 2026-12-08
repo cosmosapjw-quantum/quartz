@@ -31,7 +31,7 @@
       "name": "prior position-dependence and encoder-vs-training diagnosis",
       "novelty_scope": "Quartz-internal attribution separating encoder validity from shared-init under-training and static colour-plane mass",
       "proof": "R01.md",
-      "proposal_weight": 0.5000000397045985,
+      "proposal_weight": 0.3333331452971087,
       "reserves": [
         "go9_jp is diagnosed here (two-sided positive KV = +0.19/+0.21) but stays outside REPAIR8 per NEXT163 section 2 item 1",
         "probe_prior163 uses train and cal0_127 rows only; test roots untouched"
@@ -72,7 +72,7 @@
       "name": "side-balanced GPU network repair with exact colour-flip algebra and target regeneration",
       "novelty_scope": "exact algebraic feature involution on signed-hash Go/Gomoku15 encodings coupled with teacher target regeneration",
       "proof": "R02.md",
-      "proposal_weight": 0.4999999602954015,
+      "proposal_weight": 0.33333309235768666,
       "reserves": [
         "REPAIR8 carries only 0.00910 total remaining V3h N=32 regret in the 6-family macro under Origin159 frozen references; P1b >= 0.005 is kept frozen without adjustment",
         "Origin159 test references were generated with the biased frozen networks; head-to-head equal-CPU games in C09 provide the evaluator-neutral check"
@@ -80,6 +80,46 @@
       "stage": "R02",
       "theory_status": "Proposition R02.1 exact involution verified on all 8 REPAIR8 lanes; residual V_c-q* corr 0.688-0.981",
       "verification": "R02_CHECK.json"
+    },
+    "N163-R03": {
+      "consumer": "C02 Rust switches in tt.rs/memory154.rs/mod.rs, C05 timing and budget contract, C08 G5 per-lane gate",
+      "definition": "Per-family DWARF perf call-graph profiling of V2 vs Origin162 lazy buckets across all six families plus timing162 N=32/N=128 decomposition, motivating QUARTZ163_LAZY_PREFETCH (lock-free atomic slot_ptrs) and QUARTZ163_TT_REUSE (thread-local bucket pool with O(occupied) reset and O(256) size).",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "go19_cn get_or_create_batch: 21.20% (2.57B cyc, V2) -> 25.98% (3.56B cyc, lazy162, +38%); reuse tail O(occupied) + size O(256) vs O(262144)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin162 R03 lazy buckets",
+        "Origin162 C05 timing panel and 234.5-bucket puzzle",
+        "Origin153 SOURCE_ARENA_STILL_OWNED153 ownership contract"
+      ],
+      "id": "N163-R03",
+      "implementation_status": "probe_familyperf163.py complete (FAMILYPERF163.json); Rust edits pending C02",
+      "initial_log_priority": 5.342760523999892e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N1",
+        "rationale": "explains the Origin162 large-board regression with DWARF perf evidence (+38% cycles in get_or_create_batch) and designs a clean O(occupied) bucket-reuse mechanism",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N162-R03",
+        "N162-C05"
+      ],
+      "log_priority": 5.342760523999892e-06,
+      "mission_link": "Eliminates per-search TT allocation, zeroing and full-table scan overhead on both small and 13-19-line boards without altering any search decision.",
+      "name": "DWARF perf attribution of lazy buckets and prefetch-kept bucket-reuse design",
+      "novelty_scope": "cycle-level attribution of the Origin162 large-board lazy regression and value-identical O(occupied) bucket reuse preserving arena-drop ownership",
+      "proof": "R03.md",
+      "proposal_weight": 0.3333337623452046,
+      "reserves": [
+        "perf run occurred under co-tenant workstation load (loadavg 9.8-12.3); paired timing at C05 provides formal bootstrap ratios",
+        "if QUARTZ163_TT_REUSE fails V2/candidate >= 1.00 on LARGE12 at N=128 in C05, a per-lane size rule must be evaluated before C08"
+      ],
+      "stage": "R03",
+      "theory_status": "go5_cn 234.5-bucket puzzle resolved (202 at N=32, 253 at N=128); large-board regression attributed to disabled prefetch and interleaved allocation",
+      "verification": "R03_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited162 empirical evidence enters named compatible priors, not new credit",
