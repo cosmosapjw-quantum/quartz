@@ -343,5 +343,39 @@
     "stage": "R09",
     "theory_status": "convergence_and_harness_contract_frozen",
     "verification": "R09_CHECK.json"
+  },
+  "R10": {
+    "consumer": "predictions165.py (C10 verbatim audit)",
+    "definition": "Immutable pre-registration of 15 severe falsifiable predictions (P1-P15) in PREDICTIONS165_FROZEN.json committed prior to C01, covering Chinese-Go D4 cure, full 23-lane V5_eb D3, zero-teacher ab-initio small NNs, and 8-engine diagnostics.",
+    "empirical_credit": 0,
+    "equation": "Severity(H, x) = P(test_rejects_H | H_false); H_set = {P1..P15} frozen before C01",
+    "historical_components": [],
+    "id": "N165-R10",
+    "implementation_status": "ready_for_c01_preflight",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: theory loop R01-R10 closed; C01 ready",
+      "novelty": "N2: 15-item immutable pre-registration spanning Chinese-Go D4 repair, 23-lane V5_eb D3, and zero-teacher ab-initio small NNs",
+      "rationale": "Closes the 10-stage deductive theory loop with 15 crisp falsifiable commitments.",
+      "significance": "S2: prevents post-hoc adjustment before any C01-C10 compute runs"
+    },
+    "lineage": [
+      "N164-R10",
+      "N164-C10"
+    ],
+    "mission_link": "Enforces zero-HARKing scientific integrity across all C01-C10 measurements and deployment claims.",
+    "name": "preregistered_prediction_contract_origin165",
+    "novelty_scope": "Mayo Severe Testing epistemology applied to joint MCTS deployment and teacher-free ab-initio small-NN pre-registration.",
+    "proof": "R10.md",
+    "reserves": [
+      {
+        "operator": "calibrate_roofline_and_add_abinitio_falsifiers",
+        "revived_element": "verbatim immutable JSON prediction ledger",
+        "source": "N164-R10"
+      }
+    ],
+    "stage": "R10",
+    "theory_status": "15_predictions_frozen_before_c01",
+    "verification": "R10_CHECK.json"
   }
 }

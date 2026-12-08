@@ -28,7 +28,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.11111110848216421,
+      "proposal_weight": 0.0999999969379004,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -73,7 +73,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.11111110301767559,
+      "proposal_weight": 0.09999999201986068,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -118,7 +118,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.11111110534501172,
+      "proposal_weight": 0.09999999411446318,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -163,7 +163,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.11111111584674395,
+      "proposal_weight": 0.10000000356602211,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -209,7 +209,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.11111111209101233,
+      "proposal_weight": 0.10000000018586369,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -254,7 +254,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.11111110744399852,
+      "proposal_weight": 0.09999999600355128,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -299,7 +299,7 @@
       "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
       "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
       "proof": "R07.md",
-      "proposal_weight": 0.11111111373950637,
+      "proposal_weight": 0.1000000016695083,
       "reserves": [
         {
           "operator": "extend_I1_I6_with_I7_I8_I9",
@@ -339,7 +339,7 @@
       "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
       "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
       "proof": "R08.md",
-      "proposal_weight": 0.11111111465912527,
+      "proposal_weight": 0.1000000024971653,
       "reserves": [
         {
           "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
@@ -378,7 +378,7 @@
       "name": "mathharness165_1251_contexts_and_mechanical_convergence",
       "novelty_scope": "Mirror-descent PAC-Bayes sequential evidence accumulation with Bayesian brain precision caps over 1,251 retained MCTS research contexts.",
       "proof": "R09.md",
-      "proposal_weight": 0.11111111937476215,
+      "proposal_weight": 0.10000000674123846,
       "reserves": [
         {
           "operator": "extend_1231_to_1251_with_abinitio_units",
@@ -389,6 +389,45 @@
       "stage": "R09",
       "theory_status": "convergence_and_harness_contract_frozen",
       "verification": "R09_CHECK.json"
+    },
+    "N165-R10": {
+      "consumer": "predictions165.py (C10 verbatim audit)",
+      "definition": "Immutable pre-registration of 15 severe falsifiable predictions (P1-P15) in PREDICTIONS165_FROZEN.json committed prior to C01, covering Chinese-Go D4 cure, full 23-lane V5_eb D3, zero-teacher ab-initio small NNs, and 8-engine diagnostics.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "Severity(H, x) = P(test_rejects_H | H_false); H_set = {P1..P15} frozen before C01",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R10",
+      "implementation_status": "ready_for_c01_preflight",
+      "initial_log_priority": 3.557764022080719e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: theory loop R01-R10 closed; C01 ready",
+        "novelty": "N2: 15-item immutable pre-registration spanning Chinese-Go D4 repair, 23-lane V5_eb D3, and zero-teacher ab-initio small NNs",
+        "rationale": "Closes the 10-stage deductive theory loop with 15 crisp falsifiable commitments.",
+        "significance": "S2: prevents post-hoc adjustment before any C01-C10 compute runs"
+      },
+      "lineage": [
+        "N164-R10",
+        "N164-C10"
+      ],
+      "log_priority": 3.557764022080719e-07,
+      "mission_link": "Enforces zero-HARKing scientific integrity across all C01-C10 measurements and deployment claims.",
+      "name": "preregistered_prediction_contract_origin165",
+      "novelty_scope": "Mayo Severe Testing epistemology applied to joint MCTS deployment and teacher-free ab-initio small-NN pre-registration.",
+      "proof": "R10.md",
+      "proposal_weight": 0.10000000626442673,
+      "reserves": [
+        {
+          "operator": "calibrate_roofline_and_add_abinitio_falsifiers",
+          "revived_element": "verbatim immutable JSON prediction ledger",
+          "source": "N164-R10"
+        }
+      ],
+      "stage": "R10",
+      "theory_status": "15_predictions_frozen_before_c01",
+      "verification": "R10_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",
