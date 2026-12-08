@@ -139,5 +139,41 @@
     "stage": "R04",
     "theory_status": "criteria I1-I7 frozen before C02 implementation",
     "verification": "R04_CHECK.json"
+  },
+  "R05": {
+    "consumer": "C06 evaluate163.py and analysis163.py, C08 G3 gate, C10 predictions P1a/P1b/P4a/P4b",
+    "definition": "One-pass C06 evaluation protocol over all 23 lanes (cal 0-127, test 0-255, N in {32, 128}) with built-in override correction, testing fan-out reduction (E1), frozen-reference macro regret (E2), post-repair q vs prior at n* <= 1 by family without lane-specific rules (E3), and segregated diagnostics (E4).",
+    "empirical_credit": 0,
+    "equation": "repaired23 = repaired (REPAIR8) U frozen (15 lanes); E3 isolates (q - prior) at n* <= 1 by family on repaired networks only",
+    "historical_components": [
+      "Origin162 R05 one-pass evaluation",
+      "Origin162 C07 Frontier override correction",
+      "NEXT163 section 2 items 1 and 4"
+    ],
+    "id": "N163-R05",
+    "implementation_status": "design; evaluate163.py scheduled for C06",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "fixes the post-repair regret and family-level n* <= 1 rule comparison while preventing override misreading and reference conflation",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-R02",
+      "N162-C06",
+      "N162-C07"
+    ],
+    "mission_link": "Tests whether network repair removes fan-out and whether the hybrid tie rule's n* <= 1 branch stays justified once priors and values are balanced.",
+    "name": "post-repair evaluation and family-level final-move rule protocol",
+    "novelty_scope": "measurement design for post-repair rule attribution",
+    "proof": "R05.md",
+    "reserves": [
+      "Origin159 test references were generated with frozen biased networks; own-evaluator diagnostics are kept strictly separate from P1b",
+      "no new student arms are trained or evaluated per NEXT163 section 2 item 6"
+    ],
+    "stage": "R05",
+    "theory_status": "endpoints E1-E4 frozen before C06 measurement",
+    "verification": "R05_CHECK.json"
   }
 }

@@ -31,7 +31,7 @@
       "name": "prior position-dependence and encoder-vs-training diagnosis",
       "novelty_scope": "Quartz-internal attribution separating encoder validity from shared-init under-training and static colour-plane mass",
       "proof": "R01.md",
-      "proposal_weight": 0.24999982882762173,
+      "proposal_weight": 0.1999998846655948,
       "reserves": [
         "go9_jp is diagnosed here (two-sided positive KV = +0.19/+0.21) but stays outside REPAIR8 per NEXT163 section 2 item 1",
         "probe_prior163 uses train and cal0_127 rows only; test roots untouched"
@@ -72,7 +72,7 @@
       "name": "side-balanced GPU network repair with exact colour-flip algebra and target regeneration",
       "novelty_scope": "exact algebraic feature involution on signed-hash Go/Gomoku15 encodings coupled with teacher target regeneration",
       "proof": "R02.md",
-      "proposal_weight": 0.24999978912306114,
+      "proposal_weight": 0.19999985290194205,
       "reserves": [
         "REPAIR8 carries only 0.00910 total remaining V3h N=32 regret in the 6-family macro under Origin159 frozen references; P1b >= 0.005 is kept frozen without adjustment",
         "Origin159 test references were generated with the biased frozen networks; head-to-head equal-CPU games in C09 provide the evaluator-neutral check"
@@ -112,7 +112,7 @@
       "name": "DWARF perf attribution of lazy buckets and prefetch-kept bucket-reuse design",
       "novelty_scope": "cycle-level attribution of the Origin162 large-board lazy regression and value-identical O(occupied) bucket reuse preserving arena-drop ownership",
       "proof": "R03.md",
-      "proposal_weight": 0.2500002916136239,
+      "proposal_weight": 0.20000025489444653,
       "reserves": [
         "perf run occurred under co-tenant workstation load (loadavg 9.8-12.3); paired timing at C05 provides formal bootstrap ratios",
         "if QUARTZ163_TT_REUSE fails V2/candidate >= 1.00 on LARGE12 at N=128 in C05, a per-lane size rule must be evaluated before C08"
@@ -152,7 +152,7 @@
       "name": "per-switch identity criteria I1-I7 for lazy prefetch, bucket reuse and V4",
       "novelty_scope": "verification contract for bucket-reusing transposition tables",
       "proof": "R04.md",
-      "proposal_weight": 0.25000009043569327,
+      "proposal_weight": 0.20000009395208027,
       "reserves": [
         "thread-local pool recycling is tested across sequential queries on the same process and concurrent threads in Rust unit tests; cross-thread drop returns buckets to the dropping thread's pool capped at 256",
         "full cargo test suite runs at C08 from a clean git-archive export"
@@ -160,6 +160,47 @@
       "stage": "R04",
       "theory_status": "criteria I1-I7 frozen before C02 implementation",
       "verification": "R04_CHECK.json"
+    },
+    "N163-R05": {
+      "consumer": "C06 evaluate163.py and analysis163.py, C08 G3 gate, C10 predictions P1a/P1b/P4a/P4b",
+      "definition": "One-pass C06 evaluation protocol over all 23 lanes (cal 0-127, test 0-255, N in {32, 128}) with built-in override correction, testing fan-out reduction (E1), frozen-reference macro regret (E2), post-repair q vs prior at n* <= 1 by family without lane-specific rules (E3), and segregated diagnostics (E4).",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "repaired23 = repaired (REPAIR8) U frozen (15 lanes); E3 isolates (q - prior) at n* <= 1 by family on repaired networks only",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin162 R05 one-pass evaluation",
+        "Origin162 C07 Frontier override correction",
+        "NEXT163 section 2 items 1 and 4"
+      ],
+      "id": "N163-R05",
+      "implementation_status": "design; evaluate163.py scheduled for C06",
+      "initial_log_priority": 3.2095834594934953e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "fixes the post-repair regret and family-level n* <= 1 rule comparison while preventing override misreading and reference conflation",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N162-R02",
+        "N162-C06",
+        "N162-C07"
+      ],
+      "log_priority": 3.2095834594934953e-06,
+      "mission_link": "Tests whether network repair removes fan-out and whether the hybrid tie rule's n* <= 1 branch stays justified once priors and values are balanced.",
+      "name": "post-repair evaluation and family-level final-move rule protocol",
+      "novelty_scope": "measurement design for post-repair rule attribution",
+      "proof": "R05.md",
+      "proposal_weight": 0.1999999135859365,
+      "reserves": [
+        "Origin159 test references were generated with frozen biased networks; own-evaluator diagnostics are kept strictly separate from P1b",
+        "no new student arms are trained or evaluated per NEXT163 section 2 item 6"
+      ],
+      "stage": "R05",
+      "theory_status": "endpoints E1-E4 frozen before C06 measurement",
+      "verification": "R05_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited162 empirical evidence enters named compatible priors, not new credit",
