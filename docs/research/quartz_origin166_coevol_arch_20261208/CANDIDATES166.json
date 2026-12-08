@@ -216,5 +216,31 @@
     "novelty_scope": "Proper-scoring homoscedastic multi-objective teacher-free co-evolution preserving CPU-GPU disagreement as signal",
     "reserves": "Homoscedastic log-variances s_k clamped to [-4, +4] to prevent degenerate task suppression",
     "theory_status": "derived_and_numerically_checked"
+  },
+  "R09": {
+    "consumer": "harness166.py, preflight166.py, exp_e_factorial166.py",
+    "definition": "Parameter/memory/latency ceilings for 5 CPU observers and 7 GPU models plus 1,271-context MathHarness166 specification",
+    "equation": "VRAM_peak <= 3.5 GiB; L1d_obs <= 32 KiB (<25 us/tick); KL(w_166 || w_165) <= 0.025 across 1,271 contexts",
+    "historical_components": [
+      "origin165_amdahl_roofline",
+      "mathharness165_1251"
+    ],
+    "implementation_status": "specified_for_C01_and_C10",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: locks C01-C10 compute and memory budgets",
+      "novelty": "N2: joint CPU-L1d / RTX-3070 contention envelope and 1,271-context co-evolution harness upgrade",
+      "rationale": "Eliminates ad-hoc model sizing by fixing shared hardware envelopes before experiments start",
+      "significance": "S2: verified parent 1,251 contexts and bounded all 5 CPU observers under 7K params"
+    },
+    "lineage": [
+      "N165-R04",
+      "N165-R09"
+    ],
+    "mission_link": "Guarantees architectural comparisons respect real equal-wall-clock compute and memory costs",
+    "name": "Workstation Roofline Budget & MathHarness166 (1,271 Contexts) Upgrade",
+    "novelty_scope": "Unified CPU L1d + RTX 3070 concurrent contention envelope paired with 1,271-context MathHarness166",
+    "reserves": "Co-tenant CPU load spikes on shared workstation require low-load replicate discipline for equal-time games",
+    "theory_status": "derived_and_numerically_checked"
   }
 }
