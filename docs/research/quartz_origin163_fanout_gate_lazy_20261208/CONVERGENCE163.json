@@ -1,0 +1,298 @@
+{
+  "exploring_lines": [
+    "flat_prior",
+    "decision_rule",
+    "deployment"
+  ],
+  "games": {
+    "V2hybrid_rep_vs_V2_rep_23": {
+      "ci95": [
+        0.4976329011105774,
+        0.555274428097503
+      ],
+      "failures": [
+        "gomoku15_omok"
+      ],
+      "score": 0.5257945410115988
+    },
+    "V2hybrid_rep_vs_V2_rep_repair8": {
+      "ci95": [
+        0.48740792698658414,
+        0.6417484516656125
+      ],
+      "failures": [],
+      "score": 0.5650873655913978
+    },
+    "V2hybrid_vs_V2_frozen32": {
+      "ci95": [
+        0.46384097550132936,
+        0.515020655901831
+      ],
+      "failures": [
+        "go13_cn",
+        "go13_kr",
+        "gomoku15_omok"
+      ],
+      "score": 0.4902047137825349
+    },
+    "V3_vs_V2_frozen32": {
+      "ci95": [
+        0.4708403640539169,
+        0.5206268177897508
+      ],
+      "failures": [
+        "go13_cn",
+        "go13_kr"
+      ],
+      "score": 0.49544178960698887
+    },
+    "V4_frozen_vs_V2_frozen32": {
+      "ci95": [
+        0.4565960542586674,
+        0.5043602369476087
+      ],
+      "failures": [
+        "go13_cn",
+        "go13_kr",
+        "go9_jp",
+        "gomoku15_omok"
+      ],
+      "score": 0.48054961056113105
+    },
+    "V4_rep_vs_V2_frozen32_23": {
+      "ci95": [
+        0.5224436503507038,
+        0.5726721063776755
+      ],
+      "failures": [
+        "gomoku15_omok"
+      ],
+      "score": 0.5481141089824478
+    },
+    "V4_rep_vs_V2_frozen32_repair8": {
+      "ci95": [
+        0.701558405184156,
+        0.7635514215368221
+      ],
+      "failures": [],
+      "score": 0.7333039077212806
+    }
+  },
+  "lines": {
+    "P2": {
+      "status": "unresolved; not promoted; outside the rule (separate gate)",
+      "verdict": "outside"
+    },
+    "budget": {
+      "effect": {
+        "V2_over_1_5": 27,
+        "V4_over_1_5": 0,
+        "V4_over_3": 0,
+        "queries": 8832
+      },
+      "effect_bound": 0.0030570652173913045,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "cost": {
+      "effect": "not worked on (NEXT163 item 6: stop value-identical micro-optimization other than item 3)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "decision_rule": {
+      "effect": {
+        "games_V2hybrid_rep_23": 0.5257945410115988,
+        "item4_cond_macro_N32": -0.014262449618247922,
+        "item4_go_cond": -0.02880985530829033,
+        "item4_gomoku_cond": 0.018148833850480033,
+        "item4_uncond_top1_N32": -0.00037265816177684436,
+        "repaired23_hybrid_vs_last_N128": -0.0015588192576339885,
+        "repaired23_hybrid_vs_last_N32": -0.007895813657617412
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "even after repair, Go (-0.0288, favours q) and Gomoku (+0.0181, favours prior) retain opposite conditional signs at n* <= 1, and unrepaired gomoku15_omok loses (0.3958) under hybrid in low-load games",
+      "open_end": [
+        "why gomoku15_omok loses under hybrid/V4 in low-load games (0.354-0.396)",
+        "whether repairing gomoku15_omok and go9_jp resolves all per-lane rule losses without changing hybrid"
+      ],
+      "open_start": [
+        "one-visit fan-outs decide by a degenerate prior in several lanes (network repair)",
+        "q at n* <= 1 vs prior per family (go favours q, gomoku prior)",
+        "games with the rule alone vs with lazy buckets"
+      ],
+      "previous": "exploring",
+      "r": 0.005,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P4b"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "deployment": {
+      "effect": {
+        "V2hybrid_repaired_level": "D1",
+        "V3_frozen_level": "D1",
+        "V4_frozen_level": "D1",
+        "V4_rep_23_failures": [
+          "gomoku15_omok"
+        ],
+        "V4_rep_23_score": 0.5481141089824478,
+        "V4_rep_repair8_score": 0.7333039077212806,
+        "V4_repaired_level": "D1",
+        "low_load_max_entry": 0.33526357607731533,
+        "reuse_level": "D3"
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "revised low-load per-lane G6 passes all 8 repaired lanes (0.7333) while catching an unrepaired-lane loss in gomoku15_omok (0.3542) and borderline go9_jp (0.3780)",
+      "open_end": [
+        "close unrepaired gomoku15_omok (0.3542) and go9_jp (0.3780) G6 failures so V4_repaired can re-enter full 23-lane D3 gating"
+      ],
+      "open_start": [
+        "large-board CPU regression of lazy buckets (engineering)",
+        "game protocol at low load with a lane-level loss bound (gate revision)",
+        "go13_cn and go13_kr collapse under the rule (network repair)"
+      ],
+      "previous": "exploring",
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P2c",
+        "P2d"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "entry": {
+      "effect": {
+        "large12_N128_lazy162": 0.9296178229379979,
+        "large12_N128_lazypref": 0.9985548040732747,
+        "large12_N128_reuse": 1.088576767823852,
+        "reuse_deploy_level": "D3",
+        "reuse_macro_N128": 1.9237939836756033,
+        "reuse_macro_N32": 2.739721457616303,
+        "reuse_min_lane_N128": [
+          "go19_cn",
+          1.0182954992053537
+        ]
+      },
+      "effect_bound": null,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [
+        "per-bucket cost difference (profile both arms)",
+        "large-board regression: prefetch kept in lazy mode",
+        "reuse of the table across searches",
+        "per-lane switch or size rule"
+      ],
+      "previous": "exploring",
+      "r": 0.05,
+      "reason": "effect below 2r or engineering-only remainder; open set did not grow; capped at one step",
+      "refuted": [],
+      "verdict": "narrowing"
+    },
+    "flat_prior": {
+      "effect": {
+        "frozen_ref_go_diff_N32": 0.007248243816164892,
+        "frozen_ref_macro_diff_N32": 0.0009727884899850212,
+        "go13_pass_cured": true,
+        "max_test_fanout_N32": 0.16015625,
+        "repair8_games_V4_rep_vs_V2_frozen": 0.7333039077212806
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "frozen Origin159 reference evaluator bias on go19_cn/go19_kr (+0.035 frozen-ref delta vs 60/60 terminal wins); unrepaired gomoku15_omok (0.3542) and go9_jp (0.3780) fail or border G6 in terminal games",
+      "open_end": [
+        "diagnosis and side-balanced repair of unrepaired gomoku15_omok and go9_jp",
+        "unbiased reference or direct game evaluation for Go19/Go13 repaired networks"
+      ],
+      "open_start": [
+        "value-bias repair of the seven lanes",
+        "gomoku15_free flat on both sides",
+        "position-independent priors in go9_jp and go13_kr"
+      ],
+      "previous": "exploring",
+      "r": 0.005,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P1b"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "selection": {
+      "effect": {
+        "hybrid_20k_100pct_lanes": 23,
+        "hybrid_20k_flip_rate": 0.0,
+        "hybrid_2k_flip_rate": 0.002717391304347826,
+        "last_20k_flip_rate": 0.002717391304347826,
+        "last_2k_flip_rate": 0.024456521739130436
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [
+        "delta = 0.010 remains wide relative to small narrow-student gaps"
+      ],
+      "open_start": [
+        "delta = 0.010 is wide relative to the measured gaps",
+        "certification flips with the bootstrap replicate set in 1 of 23 lanes (C07)"
+      ],
+      "previous": "exploring",
+      "r": null,
+      "reason": "open set shrank",
+      "refuted": [],
+      "verdict": "narrowing"
+    },
+    "students": {
+      "effect": {
+        "E4_mismatches": 0,
+        "lanes_below_32_20k_hybrid": 21,
+        "new_student_arms": "none (NEXT163 item 6)"
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converging",
+      "r": 0.005,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    }
+  },
+  "measurement_to_move": {
+    "decision_rule": "re-test hybrid vs engine move on gomoku15_omok and go9_jp after repair; line moves when no lane loses beyond r in games and conditional family split is bounded",
+    "deployment": "re-gate V4_repaired across all 23 lanes under low-load G6 after repairing gomoku15_omok and go9_jp (value-identical reuse is already D3)",
+    "flat_prior": "diagnose and side-balance repair unrepaired gomoku15_omok and go9_jp (plus audit remaining 13 unrepaired lanes for prior/value asymmetry), judged by low-load terminal games"
+  },
+  "predictions": {
+    "held": 11,
+    "surprise_rate": 0.26666666666666666,
+    "tested": 15,
+    "untested": 0
+  },
+  "producer_sha256": "33a8839839eda04b5a62a7348e8720f11a19fba489be7bff051b2474bd98c0d8",
+  "round_verdict": "more focused work needed",
+  "rule": "R09",
+  "schema": "origin163_convergence/v1"
+}

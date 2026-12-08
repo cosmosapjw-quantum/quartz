@@ -1,0 +1,355 @@
+{
+  "counts": {
+    "held": 11,
+    "refuted": 4,
+    "surprise_rate": 0.26666666666666666,
+    "total": 15,
+    "untested": 0
+  },
+  "frozen_sha256": "921ed5e4d30ee0b0e439977490c7f4f56893329841c6ca60d3077785e7b2472b",
+  "predictions": {
+    "P1a": {
+      "criterion": "max_{l in REPAIR8} fanout_share_N32(l) < 0.25",
+      "id": "P1a",
+      "line": "flat_prior",
+      "measured": {
+        "max_repaired_fanout_N32": 0.16015625,
+        "per_lane": {
+          "go13_cn": 0.10546875,
+          "go13_kr": 0.16015625,
+          "go19_cn": 0.10546875,
+          "go19_jp": 0.140625,
+          "go19_kr": 0.109375,
+          "gomoku15_caro": 0.0625,
+          "gomoku15_free": 0.01171875,
+          "rapfi15": 0.0390625
+        },
+        "threshold": "< 0.25"
+      },
+      "stage": "C06",
+      "statement": "On test 0-255 at N=32, one-visit fan-out share (n* <= 1) < 0.25 in each of the 8 repaired REPAIR8 lanes.",
+      "verdict": "held"
+    },
+    "P1b": {
+      "criterion": "macro(repaired23_V3h - frozen_V3h, N=32) <= -0.005 and max_family <= +0.002",
+      "id": "P1b",
+      "line": "flat_prior",
+      "measured": {
+        "ci95": [
+          0.0006189063235474648,
+          0.0013347464628901476
+        ],
+        "diagnostic_note": "Refuted on Origin159 frozen reference (go +0.00725 from go19_cn/kr); segregated own-ref favours repaired in 6/8 lanes and C09 games win 0.7333 (60/60 Go19).",
+        "families": {
+          "chess": 0.0,
+          "connect4": 0.0,
+          "go": 0.007248243816164892,
+          "gomoku": -0.0014115128762547647,
+          "hex": 0.0,
+          "tictactoe": 0.0
+        },
+        "macro_repaired_minus_frozen_N32": 0.0009727884899850212,
+        "threshold": "macro <= -0.005 and max_family <= +0.002"
+      },
+      "stage": "C06",
+      "statement": "On test 0-255 at N=32 under Origin159 frozen references, six-family macro V3h typed regret drops by >= 0.005 (repaired23 - frozen <= -0.005) with no family worse than +0.002.",
+      "verdict": "refuted"
+    },
+    "P1c": {
+      "criterion": "for l in (go13_cn, go13_kr): abs(pass_share_rule(l) - pass_share_engine(l)) <= 0.05",
+      "id": "P1c",
+      "line": "flat_prior",
+      "measured": {
+        "go13_cn": {
+          "base": 0.11457936810049486,
+          "cand": 0.1396584440227704,
+          "score": 0.4791666666666667
+        },
+        "go13_kr": {
+          "base": 0.17098133654425046,
+          "cand": 0.21203953279424978,
+          "score": 0.4946236559139785
+        },
+        "threshold": "abs(cand - base) <= 0.05 in both go13_cn and go13_kr"
+      },
+      "stage": "C09",
+      "statement": "In low-load equal-CPU games (V2hybrid vs V2 on repaired networks), rule-side pass share in go13_cn and go13_kr is within +-0.05 of engine-side pass share.",
+      "verdict": "held"
+    },
+    "P2a": {
+      "criterion": "max_{panel, lane} (baseline_entry_median_ns / move_budget_ns) < 0.50",
+      "id": "P2a",
+      "line": "deployment",
+      "measured": {
+        "low_load_valid_all": true,
+        "max_baseline_entry_ratio": 0.33526357607731533,
+        "threshold": "< 0.50"
+      },
+      "stage": "C09",
+      "statement": "Under the R07 low-load game protocol, baseline V2 median per-move entry CPU < 0.50 * move_budget in every lane across all C09 panels.",
+      "verdict": "held"
+    },
+    "P2b": {
+      "criterion": "0.48 <= macro(V3_vs_V2_frozen) <= 0.552 and fails_g6_per_lane(go13_cn or go13_kr)",
+      "id": "P2b",
+      "line": "deployment",
+      "measured": {
+        "ci95": [
+          0.4708403640539169,
+          0.5206268177897508
+        ],
+        "per_lane_failures": [
+          "go13_cn",
+          "go13_kr"
+        ],
+        "score": 0.49544178960698887,
+        "threshold": "0.48 <= score <= 0.552 and fails go13_cn or go13_kr"
+      },
+      "stage": "C09",
+      "statement": "Under the low-load 23-lane protocol on frozen networks, V3 vs V2 macro score >= 0.48 and <= 0.552 (at least 0.03 below Origin162's 0.582), while failing revised G6 per-lane bound on >= 1 un-repaired go13 lane.",
+      "verdict": "held"
+    },
+    "P2c": {
+      "criterion": "macro(V2hybrid_vs_V2_frozen) >= 0.50 and lb95 >= 0.45 and fails_g6_per_lane(go13_cn or go13_kr)",
+      "id": "P2c",
+      "line": "deployment",
+      "measured": {
+        "ci95": [
+          0.46384097550132936,
+          0.515020655901831
+        ],
+        "per_lane_failures": [
+          "go13_cn",
+          "go13_kr",
+          "gomoku15_omok"
+        ],
+        "score": 0.4902047137825349,
+        "threshold": "score >= 0.50 and lb95 >= 0.45 and fails go13_cn or go13_kr"
+      },
+      "stage": "C09",
+      "statement": "Under the low-load 23-lane protocol on frozen networks, V2hybrid vs V2 macro score >= 0.50 (lower 95% bound >= 0.45), while failing revised G6 per-lane bound on >= 1 un-repaired go13 lane.",
+      "verdict": "refuted"
+    },
+    "P2d": {
+      "criterion": "macro(V4_rep_vs_V2_frozen) >= 0.50 and lb95 >= 0.45 and g6_per_lane_failures == 0",
+      "id": "P2d",
+      "line": "deployment",
+      "measured": {
+        "ci95": [
+          0.5224436503507038,
+          0.5726721063776755
+        ],
+        "per_lane_failures": [
+          "gomoku15_omok"
+        ],
+        "repair8_failures": [],
+        "repair8_score": 0.7333039077212806,
+        "score": 0.5481141089824478,
+        "threshold": "score >= 0.50 and lb95 >= 0.45 and 0 per-lane failures"
+      },
+      "stage": "C09",
+      "statement": "Under the low-load 23-lane protocol, V4_repaired vs V2_frozen achieves macro score >= 0.50 (lower 95% bound >= 0.45) and 0 lanes failing revised G6 per-lane bound.",
+      "verdict": "refuted"
+    },
+    "P3a": {
+      "criterion": "geomean_LARGE12(V2 / b163_lazypref, N=128) > geomean_LARGE12(V2 / b163_lazy162, N=128)",
+      "id": "P3a",
+      "line": "entry",
+      "measured": {
+        "lazy162_large12_N128": 0.9296178229379979,
+        "lazypref_large12_N128": 0.9985548040732747
+      },
+      "stage": "C05",
+      "statement": "b163_lazypref improves LARGE12 geometric-mean N=128 CPU ratio (V2/candidate) strictly over b163_lazy162.",
+      "verdict": "held"
+    },
+    "P3b": {
+      "criterion": "geomean_LARGE12(N=128) >= 1.00 and min_lane(N=32) >= 0.95 and min_lane(N=128) >= 0.95",
+      "id": "P3b",
+      "line": "entry",
+      "measured": {
+        "reuse_large12_N128": 1.088576767823852,
+        "reuse_min_lane_N128": [
+          "go19_cn",
+          1.0182954992053537
+        ],
+        "reuse_min_lane_N32": [
+          "go19_kr",
+          1.0964615468418184
+        ]
+      },
+      "stage": "C05",
+      "statement": "b163_reuse achieves LARGE12 geometric-mean V2/candidate >= 1.00 at N=128 and min_lane V2/candidate >= 0.95 across all 23 lanes at both N=32 and N=128.",
+      "verdict": "held"
+    },
+    "P3c": {
+      "criterion": "geomean_small(N=32) >= 1.15 and geomean_small(N=128) >= 1.05 and macro_lb95(N=32,128) >= 1.00 and g4_pass",
+      "id": "P3c",
+      "line": "entry",
+      "measured": {
+        "V4_over_1_5": 0,
+        "g4_pass": true,
+        "reuse_macro_N128": 1.9237939836756033,
+        "reuse_macro_N32": 2.739721457616303,
+        "reuse_small11_N128": 1.6949032020965198,
+        "reuse_small11_N32": 2.44059013110956,
+        "v4_macro_N128": 1.8842933152696995,
+        "v4_macro_N32": 2.653205639146221
+      },
+      "stage": "C05",
+      "statement": "b163_reuse (and b163_V4) retains small-board speedup (>= 1.15 at N=32, >= 1.05 at N=128 on non-LARGE12 lanes), passes macro G5 (lower 95% bound >= 1.00 at both budgets), and passes G4 (>1.5x <= V2, 0 >3x).",
+      "verdict": "held"
+    },
+    "P4a": {
+      "criterion": "macro_u95(V3h - V2, N=32) < 0 and max_family(N=32,128) <= +0.002",
+      "id": "P4a",
+      "line": "decision_rule",
+      "measured": {
+        "N128": {
+          "ci95": [
+            -0.00199254496266468,
+            -0.0011655982910861314
+          ],
+          "families": {
+            "chess": -0.002878961590927461,
+            "connect4": -0.0005813386668438795,
+            "go": -0.0004160165311052643,
+            "gomoku": -0.005719171294958609,
+            "hex": 0.0002425725380312822,
+            "tictactoe": 0.0
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.0019211714459886266,
+          "upper95_one_sided": -0.0012224076402153662,
+          "value": -0.0015588192576339885
+        },
+        "N32": {
+          "ci95": [
+            -0.011232644503400318,
+            -0.004650733996085417
+          ],
+          "families": {
+            "chess": -0.009809288632026465,
+            "connect4": -0.006643283573281649,
+            "go": -0.0014402896931930823,
+            "gomoku": -0.010565883655771066,
+            "hex": -0.011746887618305666,
+            "tictactoe": -0.007169248773126535
+          },
+          "lanes_used": 23,
+          "lower95_one_sided": -0.01070659100977522,
+          "upper95_one_sided": -0.005115394112027116,
+          "value": -0.007895813657617412
+        }
+      },
+      "stage": "C06",
+      "statement": "On repaired23, V3h - V2 six-family macro typed regret < 0 at N=32 (upper 95% bound < 0) with no family point estimate worse than +0.002 at N=32 or N=128.",
+      "verdict": "held"
+    },
+    "P4b": {
+      "criterion": "macro(q - prior | n* <= 1, repaired23, N=32) >= -0.002",
+      "id": "P4b",
+      "line": "decision_rule",
+      "measured": {
+        "by_family_N32": {
+          "chess": {
+            "q_minus_prior_conditional_N32": -0.032126327396933475,
+            "roots": 512,
+            "top1_roots_N128": 0,
+            "top1_roots_N32": 3,
+            "top1_share_N32": 0.005859375
+          },
+          "connect4": {
+            "q_minus_prior_conditional_N32": null,
+            "roots": 256,
+            "top1_roots_N128": 0,
+            "top1_roots_N32": 0,
+            "top1_share_N32": 0.0
+          },
+          "go": {
+            "q_minus_prior_conditional_N32": -0.02880985530829033,
+            "roots": 2560,
+            "top1_roots_N128": 48,
+            "top1_roots_N32": 430,
+            "top1_share_N32": 0.16796875
+          },
+          "gomoku": {
+            "q_minus_prior_conditional_N32": 0.018148833850480033,
+            "roots": 2048,
+            "top1_roots_N128": 46,
+            "top1_roots_N32": 315,
+            "top1_share_N32": 0.15380859375
+          },
+          "hex": {
+            "q_minus_prior_conditional_N32": null,
+            "roots": 256,
+            "top1_roots_N128": 0,
+            "top1_roots_N32": 0,
+            "top1_share_N32": 0.0
+          },
+          "tictactoe": {
+            "q_minus_prior_conditional_N32": null,
+            "roots": 256,
+            "top1_roots_N128": 0,
+            "top1_roots_N32": 0,
+            "top1_share_N32": 0.0
+          }
+        },
+        "conditional_macro_active_families_N32": -0.014262449618247922,
+        "threshold": ">= -0.002",
+        "unconditional_macro_N32": -0.00037265816177684436
+      },
+      "stage": "C06",
+      "statement": "On repaired23 at N=32 restricted to n* <= 1 roots, macro (q - prior) >= -0.002 (pure q does not improve over prior at n* <= 1 across families; no lane-specific rule needed).",
+      "verdict": "refuted"
+    },
+    "P5a": {
+      "criterion": "flip_rate_20k(last) < flip_rate_2k(last) and flip_rate_20k(hybrid) < flip_rate_2k(hybrid)",
+      "id": "P5a",
+      "line": "selection",
+      "measured": {
+        "hybrid_20k": 0.0,
+        "hybrid_2k": 0.002717391304347826,
+        "last_20k": 0.002717391304347826,
+        "last_2k": 0.024456521739130436
+      },
+      "stage": "C07",
+      "statement": "Across 32 replicate seeds on RUN162 frontier (delta=0.010), B=20,000 reduces mean per-seed lane flip rate relative to B=2,000 for both last and hybrid rules.",
+      "verdict": "held"
+    },
+    "P5b": {
+      "criterion": "stable90_lanes_20k_hybrid >= 21 and e4_mismatches == 0",
+      "id": "P5b",
+      "line": "selection",
+      "measured": {
+        "e4_decisions": 1165824,
+        "e4_mismatches": 0,
+        "hybrid_20k_100": 23,
+        "hybrid_20k_ge90": 23
+      },
+      "stage": "C07",
+      "statement": "At B=20,000 under hybrid, at least 21/23 lanes have >= 90% seed agreement across 32 seeds, with E4 0/1,165,824 decision mismatches preserved.",
+      "verdict": "held"
+    },
+    "P6": {
+      "criterion": "all_identity_mismatches == 0 and c08_bit_identical and c08_test_failures == 0",
+      "id": "P6",
+      "line": "deployment",
+      "measured": {
+        "bit_identical_to_c02": true,
+        "sha256": "c6e00bb8531e4dc32cd43da97bd1a68fe740cf780c58bfe489f752f49f2ee222",
+        "tests": {
+          "failed": 0,
+          "ignored": 89,
+          "passed": 860,
+          "suites": 1
+        }
+      },
+      "stage": "C08",
+      "statement": "Zero native identity mismatches (I1-I6 0/1,472 each, I7 0/368, C05 timing 0) and bit-identical clean C08 release build with 0 test failures.",
+      "verdict": "held"
+    }
+  },
+  "producer_sha256": "4fb0dd7177c18f99c7be7f8615539927a4ff353614599176a71f81c36f57ec1b",
+  "schema": "origin163_predictions_audit/v1"
+}
