@@ -234,6 +234,45 @@
     "theory_status": "empirically_confirmed_p1a_p1b_p4a",
     "verification": "C06_CHECK.json"
   },
+  "C07": {
+    "consumer": "selection164:cls_impact_and_holm20k",
+    "definition": "Held-out test 0..255 evaluation of 48 deployed w8/w16 CLS compact networks across REPAIR8_164 plus B=20,000 Holm step-down 32-seed stability certification and E4 identity audit across all 23 lanes.",
+    "empirical_credit": 0,
+    "equation": "w8 bias 0.4616->0.0251 (18.4x), fo 0.2290->0.0249 (9.2x); w16 bias 0.4815->0.0352 (13.7x), fo 0.1997->0.0225 (8.9x); Holm20k hybrid flip=0.00000 (23/23 exact), E4=0/1,165,824",
+    "historical_components": [],
+    "id": "N164-C07",
+    "implementation_status": "evaluated_and_verified",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D2",
+      "novelty": "N2",
+      "rationale": "Repaired teachers cut fresh w8/w16 parity bias 13.7x-18.4x and N=32 fan-out 8.9x-9.2x across 8/8 lanes, while B=20,000 Holm stability holds at 23/23 exact agreement with E4=0/1,165,824 (P5b held).",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-C07",
+      "N163-R06"
+    ],
+    "mission_link": "Proves repaired MCTS teachers positively transform downstream compact network training while keeping Holm width certification exact and reproducible.",
+    "name": "C07 Held-out CLS small-NN impact evaluation and B=20,000 Holm stability",
+    "novelty_scope": "First held-out search and calibration audit of CLS EVB small-NN training propagation paired with 23/23 exact B=20,000 Holm stability.",
+    "proof": "C07.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "B=20,000 Holm step-down 32-seed certification and E4=0/1,165,824 verification",
+        "source": "N163-C07"
+      },
+      {
+        "operator": "teacher_transfer",
+        "revived_element": "Held-out policy CE, parity bias, and N=32 search fan-out audit of compact w8/w16 students",
+        "source": "N163-R06"
+      }
+    ],
+    "stage": "C07",
+    "theory_status": "empirically_confirmed_p5b_and_p5a_static",
+    "verification": "C07_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",

@@ -27,7 +27,7 @@
       "name": "C01 verified execution contract and parent/external identity pin",
       "novelty_scope": "Unified cryptographic pinning of native MCTS binaries, inherited GPU repairs, and 8 heterogeneous external runtimes.",
       "proof": "C01.md",
-      "proposal_weight": 0.06250000084490474,
+      "proposal_weight": 0.05882353048764154,
       "reserves": [
         {
           "operator": "retain_named_component",
@@ -72,7 +72,7 @@
       "name": "C02 native Rust implementation (capped TT pool, tri-state rollback, Tie162::Eb) and I1-I8 verification",
       "novelty_scope": "First homeostatic cross-TypeId byte-capped TT pool and basal-ganglia Empirical-Bayes tie rule compiled and identity-verified in native Rust.",
       "proof": "C02.md",
-      "proposal_weight": 0.06250000737058228,
+      "proposal_weight": 0.058823536629455726,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -116,7 +116,7 @@
       "name": "C03 GPU Stage-1 symmetry-masked repair and 512-visit target regeneration",
       "novelty_scope": "First execution of explicit Z2-broken Omok/Renju fiber-projected twin masking on GPU with 512-visit rule-exact regeneration.",
       "proof": "C03.md",
-      "proposal_weight": 0.06249998451234831,
+      "proposal_weight": 0.05882351511582363,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -160,7 +160,7 @@
       "name": "C04 GPU Stage-2 REPAIR16 selection and 144-model CLS small-NN training",
       "novelty_scope": "First 144-model GPU CLS EVB small-NN training impact study paired with symmetry-masked Stage-2 REPAIR16 assembly across Go and Gomoku.",
       "proof": "C04.md",
-      "proposal_weight": 0.06249998451234831,
+      "proposal_weight": 0.05882351511582363,
       "reserves": [
         {
           "operator": "retain_named_component",
@@ -204,7 +204,7 @@
       "name": "C05 Paired timing, G4 budget contract, and 4,600-query G5d server audit",
       "novelty_scope": "First 4,600-query multi-TypeId server audit verifying bounded 32 MiB/thread pool cap, +1.02 MiB RSS drift, and 0 B tri-state rollback alongside G4/G5.",
       "proof": "C05.md",
-      "proposal_weight": 0.06250001575298998,
+      "proposal_weight": 0.05882354451878068,
       "reserves": [
         {
           "operator": "retain_named_component",
@@ -248,7 +248,7 @@
       "name": "C06 23-lane 5-rule post-repair evaluation and segregated 8-engine external probe",
       "novelty_scope": "First held-out 23-lane evaluation of Empirical-Bayes striatal precision rule eb alongside 8-engine cross-family external alignment.",
       "proof": "C06.md",
-      "proposal_weight": 0.06249998795857409,
+      "proposal_weight": 0.058823518359330265,
       "reserves": [
         {
           "operator": "retain_named_component",
@@ -264,6 +264,50 @@
       "stage": "C06",
       "theory_status": "empirically_confirmed_p1a_p1b_p4a",
       "verification": "C06_CHECK.json"
+    },
+    "N164-C07": {
+      "consumer": "selection164:cls_impact_and_holm20k",
+      "definition": "Held-out test 0..255 evaluation of 48 deployed w8/w16 CLS compact networks across REPAIR8_164 plus B=20,000 Holm step-down 32-seed stability certification and E4 identity audit across all 23 lanes.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "w8 bias 0.4616->0.0251 (18.4x), fo 0.2290->0.0249 (9.2x); w16 bias 0.4815->0.0352 (13.7x), fo 0.1997->0.0225 (8.9x); Holm20k hybrid flip=0.00000 (23/23 exact), E4=0/1,165,824",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-C07",
+      "implementation_status": "evaluated_and_verified",
+      "initial_log_priority": 9.192374860365796e-07,
+      "judgment": {
+        "convergence": "converging",
+        "deploy": "D2",
+        "novelty": "N2",
+        "rationale": "Repaired teachers cut fresh w8/w16 parity bias 13.7x-18.4x and N=32 fan-out 8.9x-9.2x across 8/8 lanes, while B=20,000 Holm stability holds at 23/23 exact agreement with E4=0/1,165,824 (P5b held).",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-C07",
+        "N163-R06"
+      ],
+      "log_priority": 9.192374860365796e-07,
+      "mission_link": "Proves repaired MCTS teachers positively transform downstream compact network training while keeping Holm width certification exact and reproducible.",
+      "name": "C07 Held-out CLS small-NN impact evaluation and B=20,000 Holm stability",
+      "novelty_scope": "First held-out search and calibration audit of CLS EVB small-NN training propagation paired with 23/23 exact B=20,000 Holm stability.",
+      "proof": "C07.md",
+      "proposal_weight": 0.05882352492100694,
+      "reserves": [
+        {
+          "operator": "retain_named_component",
+          "revived_element": "B=20,000 Holm step-down 32-seed certification and E4=0/1,165,824 verification",
+          "source": "N163-C07"
+        },
+        {
+          "operator": "teacher_transfer",
+          "revived_element": "Held-out policy CE, parity bias, and N=32 search fan-out audit of compact w8/w16 students",
+          "source": "N163-R06"
+        }
+      ],
+      "stage": "C07",
+      "theory_status": "empirically_confirmed_p5b_and_p5a_static",
+      "verification": "C07_CHECK.json"
     },
     "N164-R01": {
       "consumer": "diag:unrepaired_magnetization",
@@ -292,7 +336,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.06249999728271652,
+      "proposal_weight": 0.05882352713499379,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -336,7 +380,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.06249998451234831,
+      "proposal_weight": 0.05882351511582363,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -380,7 +424,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.06250001575298998,
+      "proposal_weight": 0.05882354451878068,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -424,7 +468,7 @@
       "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
       "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
       "proof": "R04.md",
-      "proposal_weight": 0.06249998795857409,
+      "proposal_weight": 0.058823518359330265,
       "reserves": [
         {
           "operator": "variance_allocation",
@@ -468,7 +512,7 @@
       "name": "Complementary Learning Systems (CLS) and EVB small-NN training impact design",
       "novelty_scope": "McClelland CLS hippocampal-neocortical consolidation + Mattar-Daw (2018) EVB prioritized replay surprise weighting.",
       "proof": "R05.md",
-      "proposal_weight": 0.062499989803857736,
+      "proposal_weight": 0.058823520096067825,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -512,7 +556,7 @@
       "name": "Segregated 8-engine heterogeneous cross-family external evaluation suite",
       "novelty_scope": "Multi-instrument Thurstone-Bradley-Terry latent-strength identifiability across 8 diverse external search/solver paradigms.",
       "proof": "R06.md",
-      "proposal_weight": 0.06249998682887281,
+      "proposal_weight": 0.058823517296082,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -556,7 +600,7 @@
       "name": "Eight-panel native identity/rollback (I1-I8) and Little's Law low-load retry",
       "novelty_scope": "Little's Law CFS runqueue contention invariance combined with forced cross-TypeId pool eviction identity verification.",
       "proof": "R07.md",
-      "proposal_weight": 0.06250000545797063,
+      "proposal_weight": 0.05882353482935064,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -599,7 +643,7 @@
       "name": "Production gate G1-G7 extended with G5d server lifecycle and rollback contract",
       "novelty_scope": "Anytime-valid family-wise deployment barrier with long-session multi-TypeId memory invariance.",
       "proof": "R08.md",
-      "proposal_weight": 0.0625000104087048,
+      "proposal_weight": 0.05882353948886517,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -643,7 +687,7 @@
       "name": "Mechanical R09 convergence rule and PAC-Bayes MathHarness164 (1,231 contexts)",
       "novelty_scope": "PAC-Bayes mirror-descent neuromodulatory gain control interpretation of KL-bounded research meta-learning.",
       "proof": "R09.md",
-      "proposal_weight": 0.06250002171313844,
+      "proposal_weight": 0.058823550128332194,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -686,7 +730,7 @@
       "name": "Origin164 pre-registration contract (14 frozen predictions and 4 cost buckets)",
       "novelty_scope": "Strict pre-registered falsification contract separating scientific, engineering, GPU, and backup verification costs.",
       "proof": "R10.md",
-      "proposal_weight": 0.06250001932907898,
+      "proposal_weight": 0.05882354788451151,
       "reserves": [
         {
           "operator": "retain_named_component",
