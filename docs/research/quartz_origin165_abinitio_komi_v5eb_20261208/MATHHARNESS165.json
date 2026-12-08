@@ -28,7 +28,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.1999999991461568,
+      "proposal_weight": 0.1666666663332614,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -73,7 +73,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.19999998931007704,
+      "proposal_weight": 0.16666665813652826,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -118,7 +118,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.19999999349928219,
+      "proposal_weight": 0.16666666162753255,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -163,7 +163,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.20000001240240062,
+      "proposal_weight": 0.1666666773801313,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -209,7 +209,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.20000000564208356,
+      "proposal_weight": 0.16666667174653374,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -225,6 +225,51 @@
       "stage": "R05",
       "theory_status": "proved_orthogonal_from_origin164_d3_receipts",
       "verification": "R05_CHECK.json"
+    },
+    "N165-R06": {
+      "consumer": "external_hetero165.py (C06), external_games165.py (C09)",
+      "definition": "Segregated 8-engine cross-family diagnostic suite (diagnostic_only=true, 0 MathHarness score events) adding Chinese-Go GNU Go 3.8 pass/score calibration and 6-family external tests of teacher-free AbInitio_w8/w16.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "E_ext = {Stockfish, Pons, GNUGo, MoHex, Rapfi, Rapfi_NNUE, NN7_X1, OpenSpiel}; W_harness(E_ext) = 0",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R06",
+      "implementation_status": "protocol_frozen_for_c06_c09",
+      "initial_log_priority": 2.2751546105656967e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: diagnostic-only protocol awaiting C06/C09 runs",
+        "novelty": "N2: Brunswik ecological-validity protocol extending 8 external runtimes to Chinese-Go GNU Go calibration and ab-initio small NNs",
+        "rationale": "Preserves all 8 verified external engines and adds direct external falsification for Origin165's two new tracks.",
+        "significance": "S2: independent cross-family falsification across all 6 families with zero gate contamination"
+      },
+      "lineage": [
+        "N164-R06",
+        "N164-C06",
+        "N164-C09"
+      ],
+      "log_priority": 2.2751546105656967e-07,
+      "mission_link": "Falsifies self-play blindspots across all 6 game families using non-isomorphic external solvers while keeping Quartz native equal-CPU gating uncontaminated.",
+      "name": "hetero_8engine_ecological_diagnostic_expansion",
+      "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
+      "proof": "R06.md",
+      "proposal_weight": 0.16666666477601283,
+      "reserves": [
+        {
+          "operator": "extend_gnugo_to_cn_go_and_abinitio",
+          "revived_element": "8-engine heterogeneous external runner",
+          "source": "N164-C06"
+        },
+        {
+          "operator": "preserve_mohex_respawn_and_nn7_all8",
+          "revived_element": "MoHex reuse_subtree=0 and NN7_X1 engine_nohistory_all8 encoding",
+          "source": "N164-C09"
+        }
+      ],
+      "stage": "R06",
+      "theory_status": "runtime_paths_and_segregation_verified",
+      "verification": "R06_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",

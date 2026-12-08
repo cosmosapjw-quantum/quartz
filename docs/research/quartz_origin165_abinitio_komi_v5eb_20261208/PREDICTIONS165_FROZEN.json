@@ -1,0 +1,97 @@
+{
+  "schema": "origin165_predictions_frozen/v1",
+  "frozen_at_stage": "R10",
+  "rule": "Never modify thresholds or criteria after R10 publication; evaluated verbatim by predictions165.py in C10.",
+  "predictions": [
+    {
+      "id": "P1",
+      "stage": "C02/C04",
+      "topic": "Identity, tri-state rollback, and zero-teacher non-interference (I1-I9)",
+      "criterion": "All invariants I1-I9 pass with 0 mismatches (QUARTZ165_V5_EB=1 + QUARTZ163_TT_REUSE=0 matches V2+eb 0/1,472 with 0 B pool; abinitio165.py has 0 teacher reads)."
+    },
+    {
+      "id": "P2_sep",
+      "stage": "C10",
+      "topic": "P2 segregation",
+      "criterion": "Gomoku7 >=30% full-NN evaluation reduction plus original preregistered noninferiority stays explicitly separate and unpromoted."
+    },
+    {
+      "id": "P3",
+      "stage": "C03/C06",
+      "topic": "Chinese-Go D4-komi repair held-out calibration (go9_cn, go13_cn)",
+      "criterion": "On test 0..255, repaired go9_cn and go13_cn achieve max N=32 fanout < 0.20, midgame top-1 pass rate < 0.05, and non-collapsed White/Black parity means within +-0.15 of 512-visit regen equilibrium."
+    },
+    {
+      "id": "P4",
+      "stage": "C09",
+      "topic": "Chinese-Go low-load equal-CPU game cure (NEXT165 §2.1)",
+      "criterion": "In low-load equal-CPU games (V5eb_rep16_165 vs V2_frozen32), both go9_cn > 0.50 and go13_cn > 0.50 with candidate pass share within +-0.025 of baseline."
+    },
+    {
+      "id": "P5",
+      "stage": "C05",
+      "topic": "QUARTZ165_V5_EB speed (G5), budget (G4), and server lifecycle (G5d)",
+      "criterion": "V5_eb achieves N=32 ratio >= 2.20x, N=128 >= 1.65x, LARGE12 N=128 >= 1.05x, min_lane >= 0.95x, 0/8,832 >1.5x budget overshoots, max_pool_mib <= 32.0 MiB, rss_drift <= 16.0 MiB, rb0 == 0 B."
+    },
+    {
+      "id": "P6",
+      "stage": "C06",
+      "topic": "23-lane G3 held-out decision quality under Tie162::Eb",
+      "criterion": "eb_vs_last on REPAIR16_165 achieves N=32 macro typed regret < -0.0055 (u95 < 0), N=128 u95 <= 0.002, and worst family point <= 0.002."
+    },
+    {
+      "id": "P7",
+      "stage": "C04/C07",
+      "topic": "Ab-Initio teacher-free monotonic self-improvement (Gen 0 -> Gen 3)",
+      "criterion": "With I9=0 teacher reads across ABINITIO8_165 (8 lanes, 6 families), both AbInitio_w8 and AbInitio_w16 reduce held-out test N=32 macro typed regret (Gen 3 < Gen 0, u95_diff < 0) and cut N=32 fan-out share by >= 2.0x."
+    },
+    {
+      "id": "P8",
+      "stage": "C05/C07",
+      "topic": "Ab-Initio Amdahl-Roofline simulation velocity (R04 Prop R04.1)",
+      "criterion": "At equal CPU under V5_eb, action-bound lanes (chess, gomoku15_omok) achieve >= 1.15x (w8) and >= 1.05x (w16) mean MCTS iterations vs w32, and ABINITIO8_165 macro iteration ratio exceeds 1.05x (w8) and 1.02x (w16)."
+    },
+    {
+      "id": "P9",
+      "stage": "C09",
+      "topic": "Ab-Initio teacher-free equal-CPU terminal games across 6 families",
+      "criterion": "Across ABINITIO8_165 in low-load equal-CPU games, both AbInitio_w8_G3 and AbInitio_w16_G3 beat Gen 0 uniform-MCTS with macro >= 0.65, AND AbInitio_w16_G3 under V5_eb scores >= 0.45 macro directly against width-32 V2_frozen32."
+    },
+    {
+      "id": "P10",
+      "stage": "C03/C09",
+      "topic": "CLS go9_cn small-NN repair propagation (NEXT165 §2.3)",
+      "criterion": "Repaired go9_cn CLS SmallNN_evb flips go9_cn vs frozen_teacher from 0.333/0.233 to > 0.50 at both w8 and w16 (restoring 8/8 winning lanes)."
+    },
+    {
+      "id": "P11",
+      "stage": "C07",
+      "topic": "Selection stability (B=20,000 Holm, 32 seeds)",
+      "criterion": "23/23 lanes exact under B=20,000 Holm-Bonferroni with E4 = 0/1,165,824 mismatches."
+    },
+    {
+      "id": "P12",
+      "stage": "C08",
+      "topic": "Clean-room git archive HEAD rebuild and Rust test suite (G1)",
+      "criterion": "Clean git archive HEAD release binary is SHA-256 bit-identical to C02 mcts_demo165 with 0 Rust test failures (>= 863 tests)."
+    },
+    {
+      "id": "P13",
+      "stage": "C09",
+      "topic": "Primary full 23-lane D3 certification of QUARTZ165_V5_EB (NEXT165 §2.2)",
+      "criterion": "V5eb_rep16_165 passes ALL gates G1-G7 + G5d (D3) across all 23 lanes with 0/23 per-lane G6 failures and 23-lane macro >= 0.58; V2eb_rep16_165 also holds D3 with 0/23 G6 failures."
+    },
+    {
+      "id": "P14",
+      "stage": "C06/C09",
+      "topic": "Segregated 8-engine heterogeneous external suite (diagnostic_only=True)",
+      "criterion": "All 8 external engines complete with 0 crashes; repaired go9_cn/go13_cn cut midgame pass rate vs GNU Go 3.8 and match or exceed Origin164 score; AbInitio_w16_G3 scores nontrivial wins/draws against external oracles across multiple families."
+    },
+    {
+      "id": "P15",
+      "stage": "C10",
+      "topic": "MathHarness165 (1,251 contexts) and offline portable package verification",
+      "criterion": "MathHarness165 dry == real across 1,251 contexts (0 diagnostic_only empirical score events) and fresh /tmp verify_offline.py passes all 4 PASS lines (>= 22 tests, 0 .pyc)."
+    }
+  ]
+}

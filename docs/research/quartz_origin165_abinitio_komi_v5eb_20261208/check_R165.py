@@ -200,8 +200,8 @@ def check_r08():
 def check_r09():
     base = check_common("R09")
     txt = stage_text("R09")
-    parent_mh = C.read(P164 / "MATHHARNESS164.json")
-    n_hist = len(parent_mh["candidates"])
+    parent_mut = C.read(P164 / "MUTATIONS164.json")
+    n_hist = len(parent_mut["entries"])
     ok = all(base.values()) and n_hist == 1231 and "1,251" in txt and "abinitio_small_nn" in txt
     return dict(stage="R09", pass_=ok, inherited_contexts=n_hist, target_contexts=n_hist + 20, **base)
 
