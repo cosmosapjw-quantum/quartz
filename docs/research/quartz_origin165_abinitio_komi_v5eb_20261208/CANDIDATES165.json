@@ -103,6 +103,41 @@
     "theory_status": "verified_I7_zero_violations_over_67584_d4_transforms",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "eval_abinitio165.py (C07), timing165.py (C05), games165.py (C09), external_hetero165.py (C06/C09)",
+    "definition": "64 zero-teacher (I9=0) compact QZ139MLP checkpoints (w8 & w16, Gen 0-3) across 8 lanes spanning all 6 game families, trained via diverse-root TD(0.95) terminal self-play, self-MCTS regeneration, Stiefel antipodal frames, and M=8 RTX 3070 SAM+EMA optimization.",
+    "empirical_credit": 0,
+    "equation": "z_t = (p_t * outcome_black) * 0.95^(L-1-t); I9(Teacher32 U OUT159_NPZ -> theta_H^(g)) = 0; 8/8 Gen1 improved (w8 & w16)",
+    "historical_components": [],
+    "id": "N165-C04",
+    "implementation_status": "64_checkpoints_trained_and_I9_verified",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2: all 64 checkpoints verified under I9=0; awaiting C05/C07/C09 held-out and equal-CPU game evaluation",
+      "novelty": "N3: first I9-certified 100% teacher-free ab-initio small-NN pipeline across 6 game families using Stiefel frames, diverse-root TD(0.95) self-play, and SAM+EMA",
+      "rationale": "Cleanly validates tabula-rasa small-NN bootstrapping across all 6 families without any width-32 teacher.",
+      "significance": "S3: 8/8 Gen-1 improvement at both w8 and w16 and monotonic Gen-1->Gen-3 loss reduction and search concentration gain across 654.07 GPU-s"
+    },
+    "lineage": [
+      "N164-C04",
+      "N164-R05",
+      "N164-C07"
+    ],
+    "mission_link": "Demonstrates tabula-rasa small-NN self-organization under ordinary interior PUCT without teacher-student distillation while actively utilizing RTX 3070 and 16-core Ryzen 9 5900X.",
+    "name": "abinitio_teacher_free_small_nn_3gen_training_I9",
+    "novelty_scope": "First I9-certified zero-teacher ab-initio compact-network self-play pipeline spanning chess, Go, Gomoku, Hex, Connect4, and Tic-Tac-Toe.",
+    "proof": "C04.md",
+    "reserves": [
+      {
+        "operator": "replace_teacher_distillation_with_diverse_td_selfplay",
+        "revived_element": "L1/L2-resident w8/w16 QZ139MLP + Mattar-Daw self-KL weighting",
+        "source": "N164-C04/N164-R05"
+      }
+    ],
+    "stage": "C04",
+    "theory_status": "verified_I9_and_monotonic_gen0_to_gen3_loss_drop",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
     "definition": "Side-asymmetric decomposition of Origin164 go9_cn and go13_cn G6 blockers proving komi=7.5 explicit Z2 symmetry breaking and Chinese area-scoring +1-stone pass penalty drive White collapse (0.261 / 0.275).",
