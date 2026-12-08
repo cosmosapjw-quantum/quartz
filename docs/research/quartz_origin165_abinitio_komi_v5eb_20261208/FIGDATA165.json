@@ -1,0 +1,1311 @@
+{
+  "fig1_chinese_go": {
+    "go13_cn": {
+      "frozen_fanout": 0.3984375,
+      "frozen_midpass": 0.2032967032967033,
+      "frozen_v": [
+        0.552114725112915,
+        -0.8278537392616272
+      ],
+      "game_score_164": 0.375,
+      "game_score_165": 0.3333333333333333,
+      "gnugo_midpass_164": 0.2604501607717042,
+      "gnugo_midpass_165": 0.01875,
+      "regen512_v": [
+        -0.03918066993355751,
+        0.04307372123003006
+      ],
+      "rep164_fanout": 0.10546875,
+      "rep164_midpass": 0.06593406593406594,
+      "rep164_v": [
+        -0.004577132873237133,
+        0.009875011630356312
+      ],
+      "rep165_fanout": 0.15625,
+      "rep165_midpass": 0.005494505494505495,
+      "rep165_v": [
+        -0.022007683292031288,
+        0.024378759786486626
+      ]
+    },
+    "go9_cn": {
+      "frozen_fanout": 0.2109375,
+      "frozen_midpass": 0.0,
+      "frozen_v": [
+        -0.044386737048625946,
+        -0.5544942617416382
+      ],
+      "game_score_164": 0.366,
+      "game_score_165": 0.5487804878048781,
+      "gnugo_midpass_164": 0.07079646017699115,
+      "gnugo_midpass_165": 0.0,
+      "regen512_v": [
+        -0.023743197321891785,
+        0.03339346498250961
+      ],
+      "rep164_fanout": 0.140625,
+      "rep164_midpass": 0.024,
+      "rep164_v": [
+        -0.03479982167482376,
+        -0.00149993144441396
+      ],
+      "rep165_fanout": 0.078125,
+      "rep165_midpass": 0.0,
+      "rep165_v": [
+        -0.024660354480147362,
+        -0.015334543772041798
+      ]
+    }
+  },
+  "fig2_abinitio_convergence": {
+    "external_oracles": {
+      "connect4": {
+        "AbInitio_w16_G3": 0.671875,
+        "AbInitio_w16_wdl_regret": 0.171875,
+        "AbInitio_w8_G3": 0.609375,
+        "V2_frozen": 0.515625,
+        "V2_wdl_regret": 0.390625,
+        "V5_rep165": 0.515625,
+        "V5eb_rep165": 0.515625,
+        "V5eb_wdl_regret": 0.296875,
+        "engine": "pons",
+        "family": "connect4",
+        "lane": "gravity_connect4",
+        "metric": "exact_optimal_move_rate",
+        "roots": 64
+      },
+      "gomoku7": {
+        "AbInitio_w16_G3": 0.09759791921412891,
+        "AbInitio_w8_G3": 0.07026000561341483,
+        "V2_frozen": 0.05844470192669488,
+        "V5_rep165": 0.18218407276753457,
+        "V5eb_rep165": 0.18208521261430466,
+        "engine": "nn7",
+        "family": "gomoku",
+        "lane": "gomoku7",
+        "metric": "nn7_policy_mass_and_top1",
+        "roots": 64,
+        "top1_AbInitio_w16": 0.109375,
+        "top1_AbInitio_w8": 0.0625,
+        "top1_V2": 0.046875,
+        "top1_V5": 0.1875,
+        "top1_V5eb": 0.1875
+      },
+      "hex5": {
+        "AbInitio_w16_G3": 0.16666666666666666,
+        "AbInitio_w8_G3": 0.2,
+        "V2_frozen": 0.13333333333333333,
+        "V5_rep165": 0.13333333333333333,
+        "V5eb_rep165": 0.16666666666666666,
+        "engine": "mohex",
+        "family": "hex",
+        "lane": "hex5",
+        "metric": "top1_agreement",
+        "roots": 32,
+        "valid_non_resign_roots": 30
+      },
+      "tictactoe": {
+        "AbInitio_w16_G3": 0.984375,
+        "AbInitio_w8_G3": 0.96875,
+        "V2_frozen": 0.875,
+        "V5_rep165": 0.890625,
+        "V5eb_rep165": 0.890625,
+        "engine": "open_spiel",
+        "family": "tictactoe",
+        "lane": "tictactoe",
+        "metric": "exact_optimal_move_rate",
+        "roots": 64
+      }
+    },
+    "fanout_reduction": {
+      "w16": {
+        "gen0": 0.3046875,
+        "gen3": 0.11881510416666667,
+        "reduction_factor": 2.5643835616438353
+      },
+      "w8": {
+        "gen0": 0.3046875,
+        "gen3": 0.1064453125,
+        "reduction_factor": 2.8623853211009176
+      }
+    },
+    "frozen_w32_macro": {
+      "reg_N128": 0.060866091283053654,
+      "reg_N32": 0.08364537050212024,
+      "reg_eqcpu": 0.05368413265407953
+    },
+    "macro_diffs": {
+      "w16_N128_g3_minus_g0": {
+        "ci95": [
+          -0.013059622552300297,
+          0.0008538337733210834
+        ],
+        "families": {
+          "chess": -0.00483977911627532,
+          "connect4": -0.009299758394135205,
+          "go": 0.006280861180127379,
+          "gomoku": 0.006579365501836604,
+          "hex": -0.02678992180737138,
+          "tictactoe": -0.008206948985169866
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": -0.012015720033006768,
+        "upper95_one_sided": -0.00030824298101585576,
+        "value": -0.006046030270164631
+      },
+      "w16_N32_g3_minus_g0": {
+        "ci95": [
+          -0.027147927304684176,
+          -0.010326778263037061
+        ],
+        "families": {
+          "chess": -0.004859097923623917,
+          "connect4": -0.027117686030634136,
+          "go": 0.0002072062923632414,
+          "gomoku": 0.00810894869809406,
+          "hex": -0.033797489415701265,
+          "tictactoe": -0.0532151224044195
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": -0.025449815251568638,
+        "upper95_one_sided": -0.011750448799876446,
+        "value": -0.018445540130653585
+      },
+      "w16_eqcpu_g3_minus_g0": {
+        "ci95": [
+          -0.01478210536850735,
+          -0.0015979844450044146
+        ],
+        "families": {
+          "chess": -0.0019340101658061736,
+          "connect4": -9.788094014521152e-06,
+          "go": 0.0002580793351744429,
+          "gomoku": 0.005984225337185293,
+          "hex": -0.04779804565152844,
+          "tictactoe": -0.003924467044320495
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": -0.013626986579971486,
+        "upper95_one_sided": -0.002642444170545389,
+        "value": -0.007904001047218315
+      },
+      "w16_eqcpu_minus_w32": {
+        "ci95": [
+          0.008796552254551455,
+          0.023563297517693607
+        ],
+        "families": {
+          "chess": 0.017037458578982596,
+          "connect4": 0.007662300138836618,
+          "go": -0.004046672072523584,
+          "gomoku": 0.05354956937390853,
+          "hex": 0.005287041137986359,
+          "tictactoe": 0.019463053323872246
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": 0.010187877490183274,
+        "upper95_one_sided": 0.022520530874229155,
+        "value": 0.01649212508017713
+      },
+      "w8_N128_g3_minus_g0": {
+        "ci95": [
+          -0.01240389070659898,
+          0.0011326977563295504
+        ],
+        "families": {
+          "chess": -0.004293850701017621,
+          "connect4": -0.009510343136988805,
+          "go": 0.02193070028640542,
+          "gomoku": 0.0017830752843860254,
+          "hex": -0.03812900225892075,
+          "tictactoe": -0.00633810995561947
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": -0.011477572664253543,
+        "upper95_one_sided": 0.0001084513069504534,
+        "value": -0.005759588413625866
+      },
+      "w8_N32_g3_minus_g0": {
+        "ci95": [
+          -0.01989158456863207,
+          -0.0023525783898128627
+        ],
+        "families": {
+          "chess": -0.0035455824583139777,
+          "connect4": -0.0201752110135407,
+          "go": 0.019926536844791953,
+          "gomoku": 0.005717191073480999,
+          "hex": -0.028129203324417054,
+          "tictactoe": -0.03953979128078074
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": -0.01821733703509548,
+        "upper95_one_sided": -0.003867724866448375,
+        "value": -0.01095767669312992
+      },
+      "w8_eqcpu_g3_minus_g0": {
+        "ci95": [
+          -0.010735469393742774,
+          0.001941324805202274
+        ],
+        "families": {
+          "chess": -0.001931694984119784,
+          "connect4": 0.00525966370551941,
+          "go": 0.01658936327920074,
+          "gomoku": 0.0018786108994057358,
+          "hex": -0.043681892140172374,
+          "tictactoe": -0.004844498442715398
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": -0.009689557912875155,
+        "upper95_one_sided": 0.0010088752745493039,
+        "value": -0.004455074613813612
+      },
+      "w8_eqcpu_minus_w32": {
+        "ci95": [
+          0.01168549951963514,
+          0.025958604336816096
+        ],
+        "families": {
+          "chess": 0.018326702092811332,
+          "connect4": 0.006161996215537018,
+          "go": 0.012180353063074717,
+          "gomoku": 0.04944395493612897,
+          "hex": 0.009565528129374747,
+          "tictactoe": 0.017901018228076066
+        },
+        "lanes_used": 8,
+        "lower95_one_sided": 0.013003379434493575,
+        "upper95_one_sided": 0.024946181604140135,
+        "value": 0.018929925444167144
+      }
+    },
+    "per_lane_reg32": {
+      "chess": {
+        "fo16_g0": 0.43359375,
+        "fo16_g3": 0.40625,
+        "w16_g0": 0.04060645855332075,
+        "w16_g3": 0.03574736062969684,
+        "w32_fz": 0.017509862311080617,
+        "w8_g0": 0.04060645855332075,
+        "w8_g3": 0.03706087609500678
+      },
+      "go9_cn": {
+        "fo16_g0": 0.48046875,
+        "fo16_g3": 0.0703125,
+        "w16_g0": 0.05295092011644256,
+        "w16_g3": 0.054640903949302745,
+        "w32_fz": 0.04365930423061512,
+        "w8_g0": 0.05295092011644256,
+        "w8_g3": 0.055359423580960354
+      },
+      "go9_jp": {
+        "fo16_g0": 0.4609375,
+        "fo16_g3": 0.0703125,
+        "w16_g0": 0.0740767315734499,
+        "w16_g3": 0.07280116032531622,
+        "w32_fz": 0.0981091332442218,
+        "w8_g0": 0.0740767315734499,
+        "w8_g3": 0.11152130179851602
+      },
+      "gomoku15_omok": {
+        "fo16_g0": 0.9921875,
+        "fo16_g3": 0.35546875,
+        "w16_g0": 0.1449967189184544,
+        "w16_g3": 0.16766574769696926,
+        "w32_fz": 0.09356255066396867,
+        "w8_g0": 0.1449967189184544,
+        "w8_g3": 0.16243253085654907
+      },
+      "gomoku7": {
+        "fo16_g0": 0.85546875,
+        "fo16_g3": 0.1171875,
+        "w16_g0": 0.10741330833355867,
+        "w16_g3": 0.10096217695123194,
+        "w32_fz": 0.0982422620124696,
+        "w8_g0": 0.10741330833355867,
+        "w8_g3": 0.10141187854242599
+      },
+      "gravity_connect4": {
+        "fo16_g0": 0.0,
+        "fo16_g3": 0.0,
+        "w16_g0": 0.11682580816384393,
+        "w16_g3": 0.08970812213320978,
+        "w32_fz": 0.09792479790396774,
+        "w8_g0": 0.11682580816384393,
+        "w8_g3": 0.09665059715030322
+      },
+      "hex5": {
+        "fo16_g0": 0.0,
+        "fo16_g3": 0.0,
+        "w16_g0": 0.1699960238401985,
+        "w16_g3": 0.1361985344244972,
+        "w32_fz": 0.13946599294168724,
+        "w8_g0": 0.1699960238401985,
+        "w8_g3": 0.14186682051578142
+      },
+      "tictactoe": {
+        "fo16_g0": 0.0,
+        "fo16_g3": 0.0,
+        "w16_g0": 0.10629610031292931,
+        "w16_g3": 0.05308097790850981,
+        "w32_fz": 0.08018494478034828,
+        "w8_g0": 0.10629610031292931,
+        "w8_g3": 0.06675630903214858
+      }
+    },
+    "trajectories": {
+      "w16": {
+        "gen0": {
+          "fanout_N32": 0.3046875,
+          "reg_N128": 0.08245153524707935,
+          "reg_N32": 0.10390720505687422
+        },
+        "gen1": {
+          "fanout_N32": 0.19921875,
+          "reg_N128": 0.07401802572424475,
+          "reg_N32": 0.08946492592654386
+        },
+        "gen2": {
+          "fanout_N32": 0.20052083333333334,
+          "reg_N128": 0.07686258602368669,
+          "reg_N32": 0.08942745427358684
+        },
+        "gen3": {
+          "fanout_N32": 0.11881510416666667,
+          "reg_N128": 0.07640550497691471,
+          "reg_N32": 0.0854616649262206
+        }
+      },
+      "w8": {
+        "gen0": {
+          "fanout_N32": 0.3046875,
+          "reg_N128": 0.08245153524707935,
+          "reg_N32": 0.10390720505687422
+        },
+        "gen1": {
+          "fanout_N32": 0.23079427083333334,
+          "reg_N128": 0.07580076987450227,
+          "reg_N32": 0.08950283969531116
+        },
+        "gen2": {
+          "fanout_N32": 0.16829427083333334,
+          "reg_N128": 0.07613876984776412,
+          "reg_N32": 0.0935358029721338
+        },
+        "gen3": {
+          "fanout_N32": 0.1064453125,
+          "reg_N128": 0.07669194683345348,
+          "reg_N32": 0.0929495283637443
+        }
+      }
+    }
+  },
+  "fig3_v5eb_roofline": {
+    "abinitio_speed": {
+      "chess": {
+        "budget_ns": 1517751,
+        "family": "chess",
+        "iter_ratio_w16_vs_w32": 1.095997396680768,
+        "iter_ratio_w8_vs_w32": 1.1155222909209241,
+        "mean_iters_w16": 105.25,
+        "mean_iters_w32": 96.03125,
+        "mean_iters_w8": 107.125,
+        "median_ns128_w16": 2070393.0,
+        "median_ns128_w32": 2159254.5,
+        "median_ns128_w8": 2022718.5,
+        "speedup128_w16_vs_w32": 1.0429201122685403,
+        "speedup128_w8_vs_w32": 1.067501236578397
+      },
+      "go9_cn": {
+        "budget_ns": 1375810,
+        "family": "go",
+        "iter_ratio_w16_vs_w32": 0.9921773142112125,
+        "iter_ratio_w8_vs_w32": 1.0286831812255541,
+        "mean_iters_w16": 71.34375,
+        "mean_iters_w32": 71.90625,
+        "mean_iters_w8": 73.96875,
+        "median_ns128_w16": 2776326.5,
+        "median_ns128_w32": 2712011.5,
+        "median_ns128_w8": 2757616.5,
+        "speedup128_w16_vs_w32": 0.9768344969512771,
+        "speedup128_w8_vs_w32": 0.9834621674188561
+      },
+      "go9_jp": {
+        "budget_ns": 1218975,
+        "family": "go",
+        "iter_ratio_w16_vs_w32": 0.9987421383647799,
+        "iter_ratio_w8_vs_w32": 1.0457023060796646,
+        "mean_iters_w16": 74.4375,
+        "mean_iters_w32": 74.53125,
+        "mean_iters_w8": 77.9375,
+        "median_ns128_w16": 2156940.0,
+        "median_ns128_w32": 2150442.5,
+        "median_ns128_w8": 2152271.0,
+        "speedup128_w16_vs_w32": 0.9969876306248667,
+        "speedup128_w8_vs_w32": 0.9991504322643384
+      },
+      "gomoku15_omok": {
+        "budget_ns": 3265078,
+        "family": "gomoku",
+        "iter_ratio_w16_vs_w32": 1.3145315487571703,
+        "iter_ratio_w8_vs_w32": 1.9937858508604207,
+        "mean_iters_w16": 85.9375,
+        "mean_iters_w32": 65.375,
+        "mean_iters_w8": 130.34375,
+        "median_ns128_w16": 7344964.5,
+        "median_ns128_w32": 7681451.5,
+        "median_ns128_w8": 7777456.5,
+        "speedup128_w16_vs_w32": 1.045811930064468,
+        "speedup128_w8_vs_w32": 0.9876559901042198
+      },
+      "gomoku7": {
+        "budget_ns": 1208987,
+        "family": "gomoku",
+        "iter_ratio_w16_vs_w32": 1.0680851063829788,
+        "iter_ratio_w8_vs_w32": 1.2188652482269504,
+        "mean_iters_w16": 235.3125,
+        "mean_iters_w32": 220.3125,
+        "mean_iters_w8": 268.53125,
+        "median_ns128_w16": 1122991.0,
+        "median_ns128_w32": 1143298.5,
+        "median_ns128_w8": 1111725.0,
+        "speedup128_w16_vs_w32": 1.0180834040522142,
+        "speedup128_w8_vs_w32": 1.0284004587465425
+      },
+      "gravity_connect4": {
+        "budget_ns": 694131,
+        "family": "connect4",
+        "iter_ratio_w16_vs_w32": 0.9645720950575886,
+        "iter_ratio_w8_vs_w32": 1.1502648588229576,
+        "mean_iters_w16": 620.25,
+        "mean_iters_w32": 643.03125,
+        "mean_iters_w8": 739.65625,
+        "median_ns128_w16": 409412.5,
+        "median_ns128_w32": 412829.0,
+        "median_ns128_w8": 407539.5,
+        "speedup128_w16_vs_w32": 1.0083448844380667,
+        "speedup128_w8_vs_w32": 1.0129791100003804
+      },
+      "hex5": {
+        "budget_ns": 789089,
+        "family": "hex",
+        "iter_ratio_w16_vs_w32": 0.960860413103539,
+        "iter_ratio_w8_vs_w32": 0.9607288514669122,
+        "mean_iters_w16": 456.46875,
+        "mean_iters_w32": 475.0625,
+        "mean_iters_w8": 456.40625,
+        "median_ns128_w16": 604764.0,
+        "median_ns128_w32": 608135.5,
+        "median_ns128_w8": 585944.5,
+        "speedup128_w16_vs_w32": 1.0055749019452216,
+        "speedup128_w8_vs_w32": 1.0378721875535994
+      },
+      "tictactoe": {
+        "budget_ns": 454347,
+        "family": "tictactoe",
+        "iter_ratio_w16_vs_w32": 1.2231438170098536,
+        "iter_ratio_w8_vs_w32": 1.175338766456093,
+        "mean_iters_w16": 2377.90625,
+        "mean_iters_w32": 1944.09375,
+        "mean_iters_w8": 2284.96875,
+        "median_ns128_w16": 160115.0,
+        "median_ns128_w32": 191609.0,
+        "median_ns128_w8": 165219.5,
+        "speedup128_w16_vs_w32": 1.1966961246604004,
+        "speedup128_w8_vs_w32": 1.1597238824715
+      }
+    },
+    "abinitio_speed_summary": {
+      "action_w16": 1.2003012768853478,
+      "action_w8": 1.491345888772132,
+      "macro_w16": 1.0657744433238276,
+      "macro_w8": 1.1524364667707732
+    },
+    "cap_mib": 32.0,
+    "large12_N128": [
+      {
+        "lane": "go13_cn",
+        "reuse": 1.1229473944985322,
+        "v5eb": 1.1370888055286836
+      },
+      {
+        "lane": "go13_jp",
+        "reuse": 1.0728368754636746,
+        "v5eb": 1.1598882106244415
+      },
+      {
+        "lane": "go13_kr",
+        "reuse": 1.139576774928438,
+        "v5eb": 1.1365022140287044
+      },
+      {
+        "lane": "go19_cn",
+        "reuse": 1.0453253249724666,
+        "v5eb": 1.0092982370204595
+      },
+      {
+        "lane": "go19_jp",
+        "reuse": 1.0396178020372384,
+        "v5eb": 1.0398375372996103
+      },
+      {
+        "lane": "go19_kr",
+        "reuse": 1.0484943717366333,
+        "v5eb": 1.058607895752959
+      },
+      {
+        "lane": "gomoku15_caro",
+        "reuse": 1.1337421122597289,
+        "v5eb": 1.1049819401568708
+      },
+      {
+        "lane": "gomoku15_free",
+        "reuse": 1.118401757253643,
+        "v5eb": 1.103917560982754
+      },
+      {
+        "lane": "gomoku15_omok",
+        "reuse": 1.1343786234279627,
+        "v5eb": 1.0991972560139236
+      },
+      {
+        "lane": "gomoku15_renju",
+        "reuse": 1.1047139332763358,
+        "v5eb": 1.0944184664087562
+      },
+      {
+        "lane": "gomoku15_std",
+        "reuse": 1.1149076039468377,
+        "v5eb": 1.1099586278571112
+      },
+      {
+        "lane": "rapfi15",
+        "reuse": 1.114314151312599,
+        "v5eb": 1.1367384790039812
+      }
+    ],
+    "max_pool_mib": 31.968,
+    "rb0_pool_bytes": 0,
+    "rss_drift_mib": 1.57,
+    "server_trajectory": [
+      {
+        "pool_cap_evicts": 516,
+        "pool_hits": 4604,
+        "pool_live_mib": 31.968,
+        "pool_puts": 5510,
+        "queries": 23,
+        "round": 1,
+        "vm_hwm_mib": 31.08,
+        "vm_rss_mib": 31.08
+      },
+      {
+        "pool_cap_evicts": 3827,
+        "pool_hits": 22688,
+        "pool_live_mib": 31.968,
+        "pool_puts": 26905,
+        "queries": 115,
+        "round": 5,
+        "vm_hwm_mib": 53.99,
+        "vm_rss_mib": 53.99
+      },
+      {
+        "pool_cap_evicts": 7871,
+        "pool_hits": 45331,
+        "pool_live_mib": 31.968,
+        "pool_puts": 53592,
+        "queries": 230,
+        "round": 10,
+        "vm_hwm_mib": 59.72,
+        "vm_rss_mib": 59.72
+      },
+      {
+        "pool_cap_evicts": 16178,
+        "pool_hits": 90588,
+        "pool_live_mib": 31.968,
+        "pool_puts": 107156,
+        "queries": 460,
+        "round": 20,
+        "vm_hwm_mib": 62.5,
+        "vm_rss_mib": 62.5
+      },
+      {
+        "pool_cap_evicts": 32500,
+        "pool_hits": 181474,
+        "pool_live_mib": 31.968,
+        "pool_puts": 214364,
+        "queries": 920,
+        "round": 40,
+        "vm_hwm_mib": 63.55,
+        "vm_rss_mib": 63.55
+      },
+      {
+        "pool_cap_evicts": 65165,
+        "pool_hits": 362285,
+        "pool_live_mib": 31.968,
+        "pool_puts": 427840,
+        "queries": 1840,
+        "round": 80,
+        "vm_hwm_mib": 63.97,
+        "vm_rss_mib": 63.97
+      },
+      {
+        "pool_cap_evicts": 98055,
+        "pool_hits": 543759,
+        "pool_live_mib": 31.968,
+        "pool_puts": 642204,
+        "queries": 2760,
+        "round": 120,
+        "vm_hwm_mib": 63.99,
+        "vm_rss_mib": 63.99
+      },
+      {
+        "pool_cap_evicts": 130720,
+        "pool_hits": 724570,
+        "pool_live_mib": 31.968,
+        "pool_puts": 855680,
+        "queries": 3680,
+        "round": 160,
+        "vm_hwm_mib": 64.0,
+        "vm_rss_mib": 64.0
+      },
+      {
+        "pool_cap_evicts": 163610,
+        "pool_hits": 906044,
+        "pool_live_mib": 31.968,
+        "pool_puts": 1070044,
+        "queries": 4600,
+        "round": 200,
+        "vm_hwm_mib": 64.07,
+        "vm_rss_mib": 64.07
+      }
+    ],
+    "v5eb_N128": 1.7073871131732274,
+    "v5eb_N32": 2.3966210918333526
+  },
+  "fig4_games23_abinitio": {
+    "abinitio_macros": {
+      "w16_g0": 0.6798540965207632,
+      "w16_w32": 0.6721643518518517,
+      "w8_g0": 0.6889143607893607,
+      "w8_w32": 0.6346891534391534
+    },
+    "abinitio_matches": {
+      "chess": {
+        "w16_vs_g0": 0.8939393939393939,
+        "w16_vs_w32": 0.609375,
+        "w8_vs_g0": 0.7837837837837838,
+        "w8_vs_w32": 0.4857142857142857
+      },
+      "go9_cn": {
+        "w16_vs_g0": 0.037037037037037035,
+        "w16_vs_w32": 0.08888888888888889,
+        "w8_vs_g0": 0.42857142857142855,
+        "w8_vs_w32": 0.047619047619047616
+      },
+      "go9_jp": {
+        "w16_vs_g0": 0.6666666666666666,
+        "w16_vs_w32": 0.13333333333333333,
+        "w8_vs_g0": 0.75,
+        "w8_vs_w32": 0.2222222222222222
+      },
+      "gomoku15_omok": {
+        "w16_vs_g0": 0.125,
+        "w16_vs_w32": 0.9791666666666666,
+        "w8_vs_g0": 0.0,
+        "w8_vs_w32": 0.9375
+      },
+      "gomoku7": {
+        "w16_vs_g0": 1.0,
+        "w16_vs_w32": 1.0,
+        "w8_vs_g0": 1.0,
+        "w8_vs_w32": 0.9791666666666666
+      },
+      "gravity_connect4": {
+        "w16_vs_g0": 0.875,
+        "w16_vs_w32": 0.9375,
+        "w8_vs_g0": 0.8645833333333334,
+        "w8_vs_w32": 0.84375
+      },
+      "hex5": {
+        "w16_vs_g0": 0.8958333333333334,
+        "w16_vs_w32": 0.8125,
+        "w8_vs_g0": 0.8958333333333334,
+        "w8_vs_w32": 0.8125
+      },
+      "tictactoe": {
+        "w16_vs_g0": 0.5,
+        "w16_vs_w32": 0.5729166666666666,
+        "w8_vs_g0": 0.5,
+        "w8_vs_w32": 0.5729166666666666
+      }
+    },
+    "deploy_levels": {
+      "V2eb_rep16_165": {
+        "blockers": [
+          "G6"
+        ],
+        "level": "D1"
+      },
+      "V5eb_rep16_165": {
+        "blockers": [
+          "G6"
+        ],
+        "level": "D1"
+      },
+      "reuse165": {
+        "blockers": [],
+        "level": "D3"
+      }
+    },
+    "macro_v2eb_23": 0.488819626835786,
+    "macro_v5eb_23": 0.5940588519207765,
+    "per_lane_23": {
+      "chess": {
+        "v2eb": 0.49122807017543857,
+        "v2eb_fail": false,
+        "v5eb": 0.5396825396825397,
+        "v5eb_fail": false
+      },
+      "chess960": {
+        "v2eb": 0.4295774647887324,
+        "v2eb_fail": false,
+        "v5eb": 0.5616438356164384,
+        "v5eb_fail": false
+      },
+      "go13_cn": {
+        "v2eb": 0.550561797752809,
+        "v2eb_fail": false,
+        "v5eb": 0.3333333333333333,
+        "v5eb_fail": true
+      },
+      "go13_jp": {
+        "v2eb": 0.45263157894736844,
+        "v2eb_fail": false,
+        "v5eb": 0.32608695652173914,
+        "v5eb_fail": true
+      },
+      "go13_kr": {
+        "v2eb": 0.5052631578947369,
+        "v2eb_fail": false,
+        "v5eb": 0.6875,
+        "v5eb_fail": false
+      },
+      "go19_cn": {
+        "v2eb": 0.4,
+        "v2eb_fail": false,
+        "v5eb": 1.0,
+        "v5eb_fail": false
+      },
+      "go19_jp": {
+        "v2eb": 0.75,
+        "v2eb_fail": false,
+        "v5eb": 1.0,
+        "v5eb_fail": false
+      },
+      "go19_kr": {
+        "v2eb": 0.5454545454545454,
+        "v2eb_fail": false,
+        "v5eb": 1.0,
+        "v5eb_fail": false
+      },
+      "go5_cn": {
+        "v2eb": 0.46875,
+        "v2eb_fail": false,
+        "v5eb": 0.5729166666666666,
+        "v5eb_fail": false
+      },
+      "go9_cn": {
+        "v2eb": 0.527027027027027,
+        "v2eb_fail": false,
+        "v5eb": 0.5487804878048781,
+        "v5eb_fail": false
+      },
+      "go9_jp": {
+        "v2eb": 0.5058823529411764,
+        "v2eb_fail": false,
+        "v5eb": 0.5365853658536586,
+        "v5eb_fail": false
+      },
+      "go9_kr": {
+        "v2eb": 0.47530864197530864,
+        "v2eb_fail": false,
+        "v5eb": 0.7202380952380952,
+        "v5eb_fail": false
+      },
+      "gomoku15_caro": {
+        "v2eb": 0.53125,
+        "v2eb_fail": false,
+        "v5eb": 0.6041666666666666,
+        "v5eb_fail": false
+      },
+      "gomoku15_free": {
+        "v2eb": 0.5625,
+        "v2eb_fail": false,
+        "v5eb": 0.7395833333333334,
+        "v5eb_fail": false
+      },
+      "gomoku15_omok": {
+        "v2eb": 0.5208333333333334,
+        "v2eb_fail": false,
+        "v5eb": 0.6354166666666666,
+        "v5eb_fail": false
+      },
+      "gomoku15_renju": {
+        "v2eb": 0.53125,
+        "v2eb_fail": false,
+        "v5eb": 0.7604166666666666,
+        "v5eb_fail": false
+      },
+      "gomoku15_std": {
+        "v2eb": 0.59375,
+        "v2eb_fail": false,
+        "v5eb": 0.5833333333333334,
+        "v5eb_fail": false
+      },
+      "gomoku7": {
+        "v2eb": 0.5625,
+        "v2eb_fail": false,
+        "v5eb": 0.9375,
+        "v5eb_fail": false
+      },
+      "gomoku9": {
+        "v2eb": 0.5416666666666666,
+        "v2eb_fail": false,
+        "v5eb": 0.53125,
+        "v5eb_fail": false
+      },
+      "gravity_connect4": {
+        "v2eb": 0.4791666666666667,
+        "v2eb_fail": false,
+        "v5eb": 0.5572916666666666,
+        "v5eb_fail": false
+      },
+      "hex5": {
+        "v2eb": 0.4895833333333333,
+        "v2eb_fail": false,
+        "v5eb": 0.5729166666666666,
+        "v5eb_fail": false
+      },
+      "rapfi15": {
+        "v2eb": 0.5416666666666666,
+        "v2eb_fail": false,
+        "v5eb": 0.6458333333333334,
+        "v5eb_fail": false
+      },
+      "tictactoe": {
+        "v2eb": 0.4375,
+        "v2eb_fail": false,
+        "v5eb": 0.53125,
+        "v5eb_fail": false
+      }
+    }
+  },
+  "fig5_hetero8_convergence": {
+    "convergence_lines": {
+      "P2": {
+        "previous": null,
+        "verdict": "outside"
+      },
+      "abinitio_small_nn": {
+        "previous": null,
+        "verdict": "exploring"
+      },
+      "budget": {
+        "previous": "converged",
+        "verdict": "converged"
+      },
+      "cost": {
+        "previous": "converged",
+        "verdict": "converged"
+      },
+      "decision_rule": {
+        "previous": "narrowing",
+        "verdict": "converging"
+      },
+      "deployment": {
+        "previous": "exploring",
+        "verdict": "exploring"
+      },
+      "entry": {
+        "previous": "converging",
+        "verdict": "converged"
+      },
+      "flat_prior": {
+        "previous": "exploring",
+        "verdict": "exploring"
+      },
+      "selection": {
+        "previous": "converging",
+        "verdict": "converged"
+      },
+      "students": {
+        "previous": "converged",
+        "verdict": "converged"
+      }
+    },
+    "external_agg": {
+      "abinitio_w16_families_with_points": [
+        "connect4",
+        "go",
+        "gomoku",
+        "hex",
+        "tictactoe"
+      ],
+      "abinitio_w16_mean_score": 0.34375,
+      "abinitio_w16_total_draws": 6,
+      "abinitio_w16_total_wins": 23,
+      "delta": 0.06331168831168835,
+      "mean_V2_frozen": 0.1791125541125541,
+      "mean_V5eb_rep165": 0.24242424242424246
+    },
+    "external_matches": {
+      "gnugo__go13_cn": {
+        "ab16": null,
+        "engine": "gnugo",
+        "lane": "go13_cn",
+        "v2": 0.0,
+        "v5eb": 0.0
+      },
+      "gnugo__go9_cn": {
+        "ab16": 0.5,
+        "engine": "gnugo",
+        "lane": "go9_cn",
+        "v2": 0.125,
+        "v5eb": 0.125
+      },
+      "gnugo__go9_jp": {
+        "ab16": 0.125,
+        "engine": "gnugo",
+        "lane": "go9_jp",
+        "v2": 0.42857142857142855,
+        "v5eb": 0.375
+      },
+      "mohex__hex5": {
+        "ab16": 0.875,
+        "engine": "mohex",
+        "lane": "hex5",
+        "v2": 0.75,
+        "v5eb": 0.75
+      },
+      "nn7__gomoku7": {
+        "ab16": 0.5,
+        "engine": "nn7",
+        "lane": "gomoku7",
+        "v2": 0.08333333333333333,
+        "v5eb": 0.5833333333333334
+      },
+      "open_spiel__tictactoe": {
+        "ab16": 0.5,
+        "engine": "open_spiel",
+        "lane": "tictactoe",
+        "v2": 0.4583333333333333,
+        "v5eb": 0.4583333333333333
+      },
+      "pons__gravity_connect4": {
+        "ab16": 0.25,
+        "engine": "pons",
+        "lane": "gravity_connect4",
+        "v2": 0.125,
+        "v5eb": 0.125
+      },
+      "rapfi_nnue__rapfi15": {
+        "ab16": null,
+        "engine": "rapfi_nnue",
+        "lane": "rapfi15",
+        "v2": 0.0,
+        "v5eb": 0.0
+      },
+      "rapfi_search__gomoku15_omok": {
+        "ab16": 0.0,
+        "engine": "rapfi_search",
+        "lane": "gomoku15_omok",
+        "v2": 0.0,
+        "v5eb": 0.25
+      },
+      "rapfi_search__gomoku15_std": {
+        "ab16": null,
+        "engine": "rapfi_search",
+        "lane": "gomoku15_std",
+        "v2": 0.0,
+        "v5eb": 0.0
+      },
+      "stockfish__chess": {
+        "ab16": 0.0,
+        "engine": "stockfish",
+        "lane": "chess",
+        "v2": 0.0,
+        "v5eb": 0.0
+      }
+    },
+    "judgments": [
+      {
+        "artifact_sha256": "b10d2147e4f97dd95a13281a38b22119c6476388712af6a694aa6aed453df07f",
+        "convergence": "narrowing",
+        "deploy": "D1: theory diagnosis prior to C03 GPU repair",
+        "novelty": "N2: komi external-field symmetry-breaking diagnosis separating White pass collapse from Black parity across Chinese-rules Go",
+        "rationale": "Quantifies exact colour-split game collapse and pass doubling from immutable Origin164 game receipts.",
+        "significance": "S2: isolates 100% of Origin164 remaining 23-lane V5 G6 blockers (go9_cn White 0.261, go13_cn White 0.275)",
+        "stage": "R01"
+      },
+      {
+        "artifact_sha256": "6d40c2c3e93a2b1bf15c6cdeeadd22804262540d02ff408b9e21b70ba077756d",
+        "convergence": "narrowing",
+        "deploy": "D1: verified design awaiting C03 GPU training and C09 G6 game gating",
+        "novelty": "N2: komi-exact D4 spatial lattice gauge augmentation paired with STN-formalized midgame pass-stopping margin barrier",
+        "rationale": "Exact native engine verification confirms zero D4 violations and closes the Chinese Go symmetry/pass design.",
+        "significance": "S2: 0/512 D4 legality and terminal area-score violations across go9_cn and go13_cn, yielding 8x exact data expansion",
+        "stage": "R02"
+      },
+      {
+        "artifact_sha256": "3709c5f062da6be76830f446d4a31ac9025385cd1c8fb0f59c9ce1ace5bc7a87",
+        "convergence": "exploring",
+        "deploy": "D1: new exploring track awaiting C04 GPU/CPU training and C09 equal-CPU games",
+        "novelty": "N3: teacher-free ab-initio compact QZ139MLP framework combining Stiefel antipodal frames, terminal-grounded iterative self-MCTS, and SAM+SWA consolidation",
+        "rationale": "First strictly teacher-free ab-initio small-NN pipeline in the Quartz research programme.",
+        "significance": "S2: eliminates Gen-0 dead-ReLU blackout (min active 0->4 at w8, 2->8 at w16) across all 6 game families",
+        "stage": "R03"
+      },
+      {
+        "artifact_sha256": "02ce7039d17e4648ba3ba660c88fcc75b0c4c5da1c6b4e66400e478a65206ca5",
+        "convergence": "narrowing",
+        "deploy": "D1: hardware scheduling specification governing C03-C09",
+        "novelty": "N2: live Amdahl-Roofline characterization coupling M=8 GPU SAM kernels with transposed-SIMD width scaling",
+        "rationale": "Anchors R10 pre-registration and C03-C09 concurrency directly to measured live workstation speeds.",
+        "significance": "S2: empirically distinguishes rule-bound Go (0.92-0.96x) from action-bound Gomoku15 (1.20x) and proves 612-665 SAM steps/s on RTX 3070",
+        "stage": "R04"
+      },
+      {
+        "artifact_sha256": "c3854183243c785ca501e0a6f41f85218ee357cb7f7474b6ca0db770cb50c0c6",
+        "convergence": "narrowing",
+        "deploy": "D1: Rust switch design awaiting C02 build and C05-C09 gating",
+        "novelty": "N2: operator-commutativity proof uniting capped cross-TypeId TT reuse and zero-parameter Empirical-Bayes root selection",
+        "rationale": "Unifies Origin164's two independently certified D3 components cleanly with exact rollback semantics.",
+        "significance": "S3: eliminates hybrid hex5 vulnerability and creates the unified 23-lane D3 production candidate",
+        "stage": "R05"
+      },
+      {
+        "artifact_sha256": "fd83da1a4fce62b264015d063cbc3abce11e282b96fb751e88c95eb650eef418",
+        "convergence": "narrowing",
+        "deploy": "D1: diagnostic-only protocol awaiting C06/C09 runs",
+        "novelty": "N2: Brunswik ecological-validity protocol extending 8 external runtimes to Chinese-Go GNU Go calibration and ab-initio small NNs",
+        "rationale": "Preserves all 8 verified external engines and adds direct external falsification for Origin165's two new tracks.",
+        "significance": "S2: independent cross-family falsification across all 6 families with zero gate contamination",
+        "stage": "R06"
+      },
+      {
+        "artifact_sha256": "1054123648d17b88d4f26a89872beb80d436ee901f442719398bda660e351295",
+        "convergence": "narrowing",
+        "deploy": "D1: invariant specification ready for C02-C08 enforcement",
+        "novelty": "N2: Goguen-Meseguer non-interference invariant I9 certifying zero-teacher ab-initio small-NN provenance alongside I1-I8",
+        "rationale": "Formalizes machine-auditable zero-teacher non-interference before any training code executes.",
+        "significance": "S2: prevents silent teacher leakage and guarantees exact rollback and bit-identical inherited checkpoints",
+        "stage": "R07"
+      },
+      {
+        "artifact_sha256": "71e4ea2ce64f9d1c9a1f5ee7c3fa32d4fc7e1e09cd14472bd5c264b2d3ef78a1",
+        "convergence": "converging",
+        "deploy": "D1: frozen gate contract prior to C01",
+        "novelty": "N1: verbatim preservation of G1-G7+G5d under Berger IUT framing for unified V5eb_rep16_165 and I9-guarded AbInitio evaluation",
+        "rationale": "Zero threshold changes across three consecutive rounds confirm gate maturity.",
+        "significance": "S2: prevents threshold inflation while certifying full 23-lane D3 readiness",
+        "stage": "R08"
+      },
+      {
+        "artifact_sha256": "b68a2ba2fd3b8defa8833401dc073c2fa7af3f9b876ceb63b5231b963e0918c8",
+        "convergence": "narrowing",
+        "deploy": "D1: harness specification ready for C10",
+        "novelty": "N2: 1,251-context MathHarness165 adding zero-teacher abinitio_small_nn and Chinese-Go D4 repair units under mirror-descent KL caps",
+        "rationale": "Preserves all 1,231 historical contexts and freezes mechanical convergence transitions prior to C01.",
+        "significance": "S2: mechanically tracks convergence across core MCTS deployment and the new abinitio_small_nn track",
+        "stage": "R09"
+      },
+      {
+        "artifact_sha256": "799610704919c3ca4c08fd20f792f64ba8780580ea82cb59eb5001a9359980b8",
+        "convergence": "narrowing",
+        "deploy": "D1: theory loop R01-R10 closed; C01 ready",
+        "novelty": "N2: 15-item immutable pre-registration spanning Chinese-Go D4 repair, 23-lane V5_eb D3, and zero-teacher ab-initio small NNs",
+        "rationale": "Closes the 10-stage deductive theory loop with 15 crisp falsifiable commitments.",
+        "significance": "S2: prevents post-hoc adjustment before any C01-C10 compute runs",
+        "stage": "R10"
+      },
+      {
+        "artifact_sha256": "96f4741eafcda4cb9df39cc8fc283a24f64506dac5a3b7ea66aff4fa160d239a",
+        "convergence": "narrowing",
+        "deploy": "D1: preflight stage prior to binary build",
+        "novelty": "N1: automated cryptographic preflight covering R10 frozen predictions, 14 inherited repaired models, 8 external runtimes, and RTX 3070 headroom",
+        "rationale": "All hardware and cryptographic provenance checks passed cleanly.",
+        "significance": "S1: establishes clean provenance baseline prior to C02-C10 execution",
+        "stage": "C01"
+      },
+      {
+        "artifact_sha256": "d35f8f3135f4c8584eaa4971dd4cd63cb6e4572b0ae4596fac38bd41885b2168",
+        "convergence": "narrowing",
+        "deploy": "D2: C02 identity and rollback verified; awaiting C03-C09",
+        "novelty": "N2: unified QUARTZ165_V5_EB Rust implementation uniting capped TT reuse, universal EB tie-break, and exact tri-state rollback",
+        "rationale": "First-build exact pass on all unit tests, identity panels, and 4 MiB interleaved cap stress.",
+        "significance": "S3: 0 mismatches across 10,304 identity queries, 736 CPU replays, and 20,294 forced 4 MiB evictions",
+        "stage": "C02"
+      },
+      {
+        "artifact_sha256": "653cc43de31bcdd23d74917394ba2c4c7df371e97610b25c27fec8d6ae2a08eb",
+        "convergence": "narrowing",
+        "deploy": "D2: calibration and I7/I8 checks passed; awaiting C06/C09 held-out and game verification",
+        "novelty": "N2: komi-offset de-centered D4 spatial gauge repair with M=8 SAM+SWA and STN midgame pass-stopping barrier",
+        "rationale": "Achieves clean calibration pass-rate cure, low fan-out, and komi-consistent parity across both Chinese-Go blockers.",
+        "significance": "S3: cuts go13_cn midgame passing 11.63% -> 0.00%, go9_cn cal fanout -> 0.039, and restores exact White-positive komi parity (-0.008/+0.019 and -0.052/+0.058)",
+        "stage": "C03"
+      },
+      {
+        "artifact_sha256": "63a3d9006e3792b78e548dea6b12e5096beaa87071f58b8b912b3fab67d09751",
+        "convergence": "narrowing",
+        "deploy": "D2: all 64 checkpoints verified under I9=0; awaiting C05/C07/C09 held-out and equal-CPU game evaluation",
+        "novelty": "N3: first I9-certified 100% teacher-free ab-initio small-NN pipeline across 6 game families using Stiefel frames, diverse-root TD(0.95) self-play, and SAM+EMA",
+        "rationale": "Cleanly validates tabula-rasa small-NN bootstrapping across all 6 families without any width-32 teacher.",
+        "significance": "S3: 8/8 Gen-1 improvement at both w8 and w16 and monotonic Gen-1->Gen-3 loss reduction and search concentration gain across 654.07 GPU-s",
+        "stage": "C04"
+      },
+      {
+        "artifact_sha256": "d954d2b28bc6354760ea023fac306b60837e45beb5c72716727f9387f1967833",
+        "convergence": "narrowing",
+        "deploy": "D2: G4, G5, and G5d all pass on mcts_demo165 with 0 value-identical mismatches; C06-C09 gates remain before D3",
+        "novelty": "N2: first empirical confirmation of unified QUARTZ165_V5_EB speed, zero-overshoot budget compliance, and bounded server lifecycle alongside teacher-free ab-initio Amdahl-Roofline iteration velocity",
+        "rationale": "Both P5 and P8 passed every threshold with zero mismatches and zero G4 budget overshoots across 8,832 queries.",
+        "significance": "S3: confirms P5 (2.40x/1.71x speedup, 0/8,832 overshoots, 31.97 MiB cap, 1.57 MiB RSS drift) and P8 (1.49x/1.20x action-bound and 1.15x/1.07x macro iteration velocity for w8/w16)",
+        "stage": "C05"
+      },
+      {
+        "artifact_sha256": "7d4f1b7c436c3fb2a72b74fc30c27710de65125781b6e262b97e649a56331e48",
+        "convergence": "narrowing",
+        "deploy": "D2: G2 and G3 pass cleanly across all 23 lanes; C07-C09 gates remain before D3",
+        "novelty": "N2: first 23-lane held-out certification combining komi-equivariant D4 Chinese-Go repair, universal Tie162::Eb under QUARTZ165_V5_EB=1, and 8-engine external oracle probing of 100% teacher-free small NNs",
+        "rationale": "P3, P6, and I8=0 all verified cleanly with 0 problems; segregated 8-engine probe confirms improvements across both repaired w32 and teacher-free w8/w16 models.",
+        "significance": "S3: confirms P3 (midgame pass 0.00%/0.55%, max fanout 0.1562) and P6 (eb32=-0.00646, eb128 CI95 strictly negative), while teacher-free AbInitio_w16_G3 beats frozen w32 on exact OpenSpiel and Pons solvers",
+        "stage": "C06"
+      },
+      {
+        "artifact_sha256": "538edcb5ad62da6e5474560bf15a8875b27d127c4d695d46fa949cfb7a96916f",
+        "convergence": "narrowing",
+        "deploy": "D2: static held-out and Holm selection verified; C08 clean build and C09 equal-CPU games remain before D3",
+        "novelty": "N3: first held-out 6-family empirical demonstration that 100% teacher-free (I9=0) Gen 0->3 ab-initio small networks achieve statistically significant regret reduction and >2.5x fan-out collapse",
+        "rationale": "Both P7 and P11 passed all criteria cleanly with zero problems and zero E4 mismatches.",
+        "significance": "S3: confirms P7 (w8 -0.0110 / 2.86x; w16 -0.0185 / 2.56x, u95 < 0) and P11 (23/23 exact B=20,000 Holm stability with E4=0/1,165,824)",
+        "stage": "C07"
+      },
+      {
+        "artifact_sha256": "c0983a381b99cf48ecbd4e44f264befe1881b54e32fd735f3105ca95453cc3cb",
+        "convergence": "narrowing",
+        "deploy": "D3: reuse165 certified; V5eb_rep16_165 and V2eb_rep16_165 cleared for C09 G6 adjudication",
+        "novelty": "N1: clean-room git archive HEAD bit-identical release verification and monotonic pre-game G1-G7+G5d certification of unified QUARTZ165_V5_EB",
+        "rationale": "Bit-identical rebuild and 864/864 Rust tests passed cleanly with zero problems and G6 strictly pending C09.",
+        "significance": "S2: confirms P12 (exact SHA-256 parity, 864/864 Rust tests passing) and clears all non-game gates prior to C09 low-load games",
+        "stage": "C08"
+      },
+      {
+        "artifact_sha256": "f801fb00525f1c818ce373b78ba231caa1782b2d18ab47fb18d4b13fa5fbe4ce",
+        "convergence": "exploring",
+        "deploy": "D3: reuse165 certified; V5eb_rep16_165 and V2eb_rep16_165 honestly held at D1(G6) with zero threshold loosening",
+        "novelty": "N3: first equal-CPU demonstration across 6 game families that 100% teacher-free compact w8/w16 networks beat width-32 frozen models (0.635/0.672) and score 0.344 against 8 external engines",
+        "rationale": "C09 passed all protocol checks (max_entry=0.442<0.50); P9 succeeded massively while P4/P10/P13/P14 were honestly refuted on specific isolated blockers.",
+        "significance": "S3: P9 holds by +0.222, go9_cn is cured (0.366->0.549), reuse165 holds D3, and exact remaining blockers (go13_cn, go13_jp, Go ab-initio pass barrier) are isolated transparently",
+        "stage": "C09"
+      },
+      {
+        "artifact_sha256": "d13da497c7a603890d5c3c07b71f64cee9c841e41f7e931f11838e28db052b6b",
+        "convergence": "exploring",
+        "deploy": "D3: reuse165 certified; V5eb_rep16_165 held at D1(G6: go13_cn,go13_jp); AbInitio w8/w16 at D2 architectural scope",
+        "novelty": "N3: synthesizes first 100% teacher-free 6-family ab-initio small-NN breakthrough (beating w32 0.672) with D4-komi Go repair and unified V5_eb within 1,251-context MathHarness165",
+        "rationale": "Mechanical R09 rule returns more focused work needed with 3 active exploring lines (abinitio_small_nn, flat_prior, deployment) and 5 converged lines (cost, budget, students, entry, selection).",
+        "significance": "S3: 11/15 frozen predictions held (P1,P2_sep,P3,P5,P6,P7,P8,P9,P11,P12,P15), reuse165=D3, go9_cn cured, and exact Go 13x13 & ab-initio Go pass-barrier targets locked for Origin166",
+        "stage": "C10"
+      }
+    ],
+    "predictions_by_id": {
+      "P1": {
+        "stage": "C02/C04",
+        "topic": "Identity, tri-state rollback, and zero-teacher non-interference (I1-I9)",
+        "verdict": "held"
+      },
+      "P10": {
+        "stage": "C03/C09",
+        "topic": "CLS go9_cn small-NN repair propagation (NEXT165 §2.3)",
+        "verdict": "refuted"
+      },
+      "P11": {
+        "stage": "C07",
+        "topic": "Selection stability (B=20,000 Holm, 32 seeds)",
+        "verdict": "held"
+      },
+      "P12": {
+        "stage": "C08",
+        "topic": "Clean-room git archive HEAD rebuild and Rust test suite (G1)",
+        "verdict": "held"
+      },
+      "P13": {
+        "stage": "C09",
+        "topic": "Primary full 23-lane D3 certification of QUARTZ165_V5_EB (NEXT165 §2.2)",
+        "verdict": "refuted"
+      },
+      "P14": {
+        "stage": "C06/C09",
+        "topic": "Segregated 8-engine heterogeneous external suite (diagnostic_only=True)",
+        "verdict": "refuted"
+      },
+      "P15": {
+        "stage": "C10",
+        "topic": "MathHarness165 (1,251 contexts) and offline portable package verification",
+        "verdict": "held"
+      },
+      "P2_sep": {
+        "stage": "C10",
+        "topic": "P2 segregation",
+        "verdict": "held"
+      },
+      "P3": {
+        "stage": "C03/C06",
+        "topic": "Chinese-Go D4-komi repair held-out calibration (go9_cn, go13_cn)",
+        "verdict": "held"
+      },
+      "P4": {
+        "stage": "C09",
+        "topic": "Chinese-Go low-load equal-CPU game cure (NEXT165 §2.1)",
+        "verdict": "refuted"
+      },
+      "P5": {
+        "stage": "C05",
+        "topic": "QUARTZ165_V5_EB speed (G5), budget (G4), and server lifecycle (G5d)",
+        "verdict": "held"
+      },
+      "P6": {
+        "stage": "C06",
+        "topic": "23-lane G3 held-out decision quality under Tie162::Eb",
+        "verdict": "held"
+      },
+      "P7": {
+        "stage": "C04/C07",
+        "topic": "Ab-Initio teacher-free monotonic self-improvement (Gen 0 -> Gen 3)",
+        "verdict": "held"
+      },
+      "P8": {
+        "stage": "C05/C07",
+        "topic": "Ab-Initio Amdahl-Roofline simulation velocity (R04 Prop R04.1)",
+        "verdict": "held"
+      },
+      "P9": {
+        "stage": "C09",
+        "topic": "Ab-Initio teacher-free equal-CPU terminal games across 6 families",
+        "verdict": "held"
+      }
+    },
+    "predictions_counts": {
+      "held": 11,
+      "refuted": 4,
+      "surprise_rate": 0.26666666666666666,
+      "total": 15,
+      "untested": 0
+    },
+    "round_verdict": "more focused work needed"
+  },
+  "producer_sha256": "5f27379fdbc9f8bad9726326cc4350f171f8df19f66ca9f143d9ece47283d369",
+  "schema": "origin165_figdata/v1"
+}
