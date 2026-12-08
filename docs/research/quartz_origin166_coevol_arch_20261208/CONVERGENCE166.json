@@ -1,0 +1,250 @@
+{
+  "exploring_lines": [
+    "gpu_qcn_rt_architecture",
+    "math_mcts_controller",
+    "selfplay_coevolution"
+  ],
+  "lines": {
+    "P2": {
+      "status": "unresolved; not promoted; outside the rule (separate gate)",
+      "verdict": "outside"
+    },
+    "budget": {
+      "effect": "Origin165 legacy V5_eb verified 0/60 mismatches in C02 and 876/876 tests in C08 (untouched)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "cost": {
+      "effect": "Origin165 legacy V5_eb verified 0/60 mismatches in C02 and 876/876 tests in C08 (untouched)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "cpu_dynamic_observers": {
+      "effect": {
+        "exp_a_neg_g_rate": 0.06358381502890173,
+        "lofgo_online_score": 0.5297619047619047,
+        "lofgo_pctm_comp": -1.5542308645589011,
+        "lofgo_stat_comp": 4.346234730311802,
+        "plastic_ctm_partial_u95": -8.606432747910736e-05,
+        "rust_latency_us": 1.9615098,
+        "rust_parity": 9.5367431640625e-07
+      },
+      "effect_bound": 0.02,
+      "engineering_only": false,
+      "new_mechanism": null,
+      "open_end": [
+        "align offline composite selector with closed-loop flip BCE/gain MSE (Plastic-CTM) instead of raw Gaussian NLL (MLP)"
+      ],
+      "open_start": [
+        "verify Rust parity <1e-5, <25us latency, partial info beyond LSTM, and 7-fold LOFGO"
+      ],
+      "previous": null,
+      "r": 0.025,
+      "reason": "effect below 2r or engineering-only remainder; open set did not grow",
+      "refuted": [],
+      "refuted_above_r": false,
+      "verdict": "converging"
+    },
+    "decision_rule": {
+      "effect": "Origin165 legacy V5_eb verified 0/60 mismatches in C02 and 876/876 tests in C08 (untouched)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [
+        "re-confirm V2eb_rep16 and V5eb_rep165 23-lane games once 13x13 Go checkpoints are repaired under quiet load"
+      ],
+      "open_start": [
+        "re-confirm V2eb_rep16 and V5eb_rep165 23-lane games once 13x13 Go checkpoints are repaired under quiet load"
+      ],
+      "previous": "converging",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "engineering_reproducibility": {
+      "effect": {
+        "bit_identical_c08": true,
+        "peak_vram_mib": 585.0,
+        "rust_tests_failed": 0,
+        "rust_tests_passed": 876
+      },
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converging",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "refuted_above_r": false,
+      "verdict": "converged"
+    },
+    "entry": {
+      "effect": "Origin165 legacy V5_eb verified 0/60 mismatches in C02 and 876/876 tests in C08 (untouched)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "gpu_qcn_rt_architecture": {
+      "effect": {
+        "equivariance_err": 7.450580596923828e-08,
+        "eqwall_vs_resnet": 0.23333333333333334,
+        "forced_red_k4": 0.2047,
+        "illegal_mass": 0.0,
+        "n225_speedup": 0.9805391145662531,
+        "p95_red_k16": 0.006772442744686685,
+        "qcn_only_top1": 0.4626865671641791,
+        "se_loc_rank": 4.109651207923889
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "P6 exact equivariance held (<=7.45e-8), but P7/P8/P14 were refuted: dense O(N^2) RelationalStem latency and Transformer capsule rank collapse caused ResNet-SE to dominate low-data equal-wall-clock play (0.767 vs 0.233), while qcn_only (46.3% top-1) and local_mod SE (rank 4.11) identified the hybrid repair",
+      "open_end": [
+        "replace dense O(N^2) RelationalStem with sparse local-conv/graph stem O(N*deg)",
+        "combine fast 2D local inductive bias with QCN-Only global capsules + local_mod SE to prevent rank collapse"
+      ],
+      "open_start": [
+        "test QCN-RT vs ResNet-SE and dense Transformer across 7 families"
+      ],
+      "previous": null,
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P7",
+        "P8",
+        "P14"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "math_mcts_controller": {
+      "effect": {
+        "event_vs_nonmyopic": 0.619047619047619,
+        "factorial_3way_synergy": 0.05654761904761907,
+        "factorial_main_ctrl": -0.08184523809523808,
+        "nonmyopic_vs_fixed": 0.5267857142857143,
+        "observer_overhead_pct": 0.00757676603795887,
+        "transfer_vs_reset": 0.5416666666666667
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "Eager NonMyopic-2Step-PD drained 8 ms game clocks via extra GPU IPC stalls (-8.18pp main effect, refuting P9/P10), whereas EventDriven-BlockGate dominated at 0.6190 (min_fam=0.500) using less wall time and selective root transfer added +4.17pp",
+      "open_end": [
+        "promote EventDriven-BlockGate + selective root transfer + asynchronous GPU prefetch to eliminate large-board block-0 IPC saturation"
+      ],
+      "open_start": [
+        "benchmark 6 explicit mathematical controllers under equal wall-clock time"
+      ],
+      "previous": null,
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P9",
+        "P10"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "selection": {
+      "effect": "Origin165 legacy V5_eb verified 0/60 mismatches in C02 and 876/876 tests in C08 (untouched)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [
+        "delta = 0.010 remains wide relative to small narrow-student gaps"
+      ],
+      "open_start": [
+        "delta = 0.010 remains wide relative to small narrow-student gaps"
+      ],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    },
+    "selfplay_coevolution": {
+      "effect": {
+        "eqpos_combined": 0.48333333333333334,
+        "eqpos_qcn": 0.6166666666666667,
+        "eqpos_resnet": 0.35,
+        "eqwall_qcn_vs_resnet": 0.23333333333333334,
+        "gen2_vs_gen0": 0.625,
+        "i9_zero_teacher": true,
+        "oth6_regret_base": 0.2,
+        "oth6_regret_coevol": 0.175
+      },
+      "effect_bound": null,
+      "engineering_only": false,
+      "new_mechanism": "100% teacher-free QCN-CoEvol gained +12.5pp Gen2>Gen0 (0.625) and +11.7pp over QCN-Base at equal positions (0.617, lowering Othello6/Pons exact regret), but ResNet-CoEvol underperformed ResNet-Base (0.350) and ResNet-Base won equal-wall-clock (0.767 vs 0.233)",
+      "open_end": [
+        "scale teacher-free co-evolution with hybrid sparse-conv + QCN-Only + EventDriven-Plastic-CTM across 5+ generations and strengthen Go STN barrier weight"
+      ],
+      "open_start": [
+        "inject STN midgame pass-stopping barrier into teacher-free ab-initio Go self-play and scale Gen 3 -> Gen 6+ across all 23 lanes"
+      ],
+      "previous": "exploring",
+      "r": 0.025,
+      "reason": "new mechanism, refutation above r, or open set grew",
+      "refuted": [
+        "P13",
+        "P14"
+      ],
+      "refuted_above_r": true,
+      "verdict": "exploring"
+    },
+    "students": {
+      "effect": "Origin165 legacy V5_eb verified 0/60 mismatches in C02 and 876/876 tests in C08 (untouched)",
+      "effect_bound": 0.0,
+      "engineering_only": true,
+      "new_mechanism": null,
+      "open_end": [],
+      "open_start": [],
+      "previous": "converged",
+      "r": 0.05,
+      "reason": "effect bound below r, nothing refuted or new, previous converging or converged",
+      "refuted": [],
+      "verdict": "converged"
+    }
+  },
+  "next_measurements": {
+    "gpu_qcn_rt_architecture": "replace dense O(N^2) RelationalStem with sparse local-conv/graph stem + QCN-Only/local_mod capsules and re-test N>=225 latency and equal-wall-clock strength vs ResNet-SE",
+    "math_mcts_controller": "make EventDriven-BlockGate + selective root transfer + asynchronous GPU batching the primary controller and eliminate large-board block-0 GPU IPC saturation",
+    "selfplay_coevolution": "run 5-generation teacher-free co-evolution with Plastic-CTM online retraining, stronger Go STN barrier, and hybrid sparse-conv+QCN architecture"
+  },
+  "predictions": {
+    "held": 9,
+    "refuted": 6,
+    "surprise_rate": 0.4,
+    "total": 15,
+    "untested": 0
+  },
+  "producer_sha256": "2c709c946d3d578f5695142c9bc305a9b8cac9c3e7af02119bf71f9b105a3f42",
+  "round_verdict": "more focused work needed",
+  "rule": "R09",
+  "schema": "origin166_convergence/v1"
+}
