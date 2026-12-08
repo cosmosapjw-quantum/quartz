@@ -271,5 +271,43 @@
     "stage": "R07",
     "theory_status": "verified_protocol_spec",
     "verification": "R07_CHECK.json"
+  },
+  "R08": {
+    "consumer": "gate164:deploy_level",
+    "definition": "Keep every Origin163 R08 gate bound intact and add G5d (<=32 MiB/thread cross-TypeId pool, <=16 MiB RSS drift, 0 post-clear bytes, exact TT_REUSE=0 rollback).",
+    "empirical_credit": 0,
+    "equation": "D3 := G1 AND G2 AND (G3 if rule) AND (G4,G5,G5d if entry) AND (G6 if rule) AND G7; C09 lowers only",
+    "historical_components": [],
+    "id": "N164-R08",
+    "implementation_status": "frozen_for_C08_C09",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "Freezes strict G1-G7 + G5d production criteria prior to C01 without relaxing any Origin163 bound.",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-R08"
+    ],
+    "mission_link": "Defines exact zero-loosening bar for promoting V4_rep16/V5_rep16 to full 23-lane D3 and certifying TT_REUSE default-on readiness.",
+    "name": "Production gate G1-G7 extended with G5d server lifecycle and rollback contract",
+    "novelty_scope": "Anytime-valid family-wise deployment barrier with long-session multi-TypeId memory invariance.",
+    "proof": "R08.md",
+    "reserves": [
+      {
+        "operator": "lifetime_gate",
+        "revived_element": "censored-safe Wilson+bootstrap G6 per-lane bound",
+        "source": "N163-R08"
+      },
+      {
+        "operator": "retain_named_component",
+        "revived_element": "monotone C08->C09 lower-only deployment verdict",
+        "source": "N163-R08"
+      }
+    ],
+    "stage": "R08",
+    "theory_status": "frozen_gate_contract",
+    "verification": "R08_CHECK.json"
   }
 }

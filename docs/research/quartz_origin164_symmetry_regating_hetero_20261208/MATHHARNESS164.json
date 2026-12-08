@@ -27,7 +27,7 @@
       "name": "Curie-Weiss value-magnetization audit and frozen 8-lane trigger",
       "novelty_scope": "Statistical-mechanics Curie-Weiss order-parameter decomposition applied to MCTS SmallNet parity drift (unused in Origin156-163).",
       "proof": "R01.md",
-      "proposal_weight": 0.14285714722667325,
+      "proposal_weight": 0.12500000006392434,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -71,7 +71,7 @@
       "name": "Gauge involution for Gomoku7/9 and Omok/Renju Z2-broken fiber masking",
       "novelty_scope": "Explicit Z2 action-fiber symmetry breaking (D4 x Z2 -> D4) with fiber-projected cross-entropy (unused in Origin156-163).",
       "proof": "R02.md",
-      "proposal_weight": 0.14285711803725748,
+      "proposal_weight": 0.12499997452318648,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -115,7 +115,7 @@
       "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
       "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
       "proof": "R03.md",
-      "proposal_weight": 0.1428571894444451,
+      "proposal_weight": 0.1250000370044733,
       "reserves": [
         {
           "operator": "lifetime_gate",
@@ -159,7 +159,7 @@
       "name": "Variational free-energy / striatal precision-weighted universal root rule (eb)",
       "novelty_scope": "Daw-Niv-Dayan prefrontal/striatal precision arbitration and Ortega-Braun variational free energy applied to MCTS root tie-breaking.",
       "proof": "R04.md",
-      "proposal_weight": 0.1428571259143457,
+      "proposal_weight": 0.12499998141563845,
       "reserves": [
         {
           "operator": "variance_allocation",
@@ -203,7 +203,7 @@
       "name": "Complementary Learning Systems (CLS) and EVB small-NN training impact design",
       "novelty_scope": "McClelland CLS hippocampal-neocortical consolidation + Mattar-Daw (2018) EVB prioritized replay surprise weighting.",
       "proof": "R05.md",
-      "proposal_weight": 0.1428571301321373,
+      "proposal_weight": 0.12499998510620594,
       "reserves": [
         {
           "operator": "teacher_transfer",
@@ -247,7 +247,7 @@
       "name": "Segregated 8-engine heterogeneous cross-family external evaluation suite",
       "novelty_scope": "Multi-instrument Thurstone-Bradley-Terry latent-strength identifiability across 8 diverse external search/solver paradigms.",
       "proof": "R06.md",
-      "proposal_weight": 0.14285712333217113,
+      "proposal_weight": 0.12499997915623576,
       "reserves": [
         {
           "operator": "proof_to_shadow",
@@ -291,7 +291,7 @@
       "name": "Eight-panel native identity/rollback (I1-I8) and Little's Law low-load retry",
       "novelty_scope": "Little's Law CFS runqueue contention invariance combined with forced cross-TypeId pool eviction identity verification.",
       "proof": "R07.md",
-      "proposal_weight": 0.1428571659129701,
+      "proposal_weight": 0.12500001641443345,
       "reserves": [
         {
           "operator": "typed_guard",
@@ -307,6 +307,49 @@
       "stage": "R07",
       "theory_status": "verified_protocol_spec",
       "verification": "R07_CHECK.json"
+    },
+    "N164-R08": {
+      "consumer": "gate164:deploy_level",
+      "definition": "Keep every Origin163 R08 gate bound intact and add G5d (<=32 MiB/thread cross-TypeId pool, <=16 MiB RSS drift, 0 post-clear bytes, exact TT_REUSE=0 rollback).",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "D3 := G1 AND G2 AND (G3 if rule) AND (G4,G5,G5d if entry) AND (G6 if rule) AND G7; C09 lowers only",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N164-R08",
+      "implementation_status": "frozen_for_C08_C09",
+      "initial_log_priority": 1.2288044551394646e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "Freezes strict G1-G7 + G5d production criteria prior to C01 without relaxing any Origin163 bound.",
+        "significance": "S2"
+      },
+      "lineage": [
+        "N163-R08"
+      ],
+      "log_priority": 1.2288044551394646e-06,
+      "mission_link": "Defines exact zero-loosening bar for promoting V4_rep16/V5_rep16 to full 23-lane D3 and certifying TT_REUSE default-on readiness.",
+      "name": "Production gate G1-G7 extended with G5d server lifecycle and rollback contract",
+      "novelty_scope": "Anytime-valid family-wise deployment barrier with long-session multi-TypeId memory invariance.",
+      "proof": "R08.md",
+      "proposal_weight": 0.12500002631590232,
+      "reserves": [
+        {
+          "operator": "lifetime_gate",
+          "revived_element": "censored-safe Wilson+bootstrap G6 per-lane bound",
+          "source": "N163-R08"
+        },
+        {
+          "operator": "retain_named_component",
+          "revived_element": "monotone C08->C09 lower-only deployment verdict",
+          "source": "N163-R08"
+        }
+      ],
+      "stage": "R08",
+      "theory_status": "frozen_gate_contract",
+      "verification": "R08_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited163 empirical evidence enters named compatible priors, not new credit",
