@@ -118,5 +118,45 @@
     "stage": "R03",
     "theory_status": "proved_isometry_and_zero_blackout_on_native_states",
     "verification": "R03_CHECK.json"
+  },
+  "R04": {
+    "consumer": "repair_cn165.py, abinitio165.py, timing165.py, games165.py",
+    "definition": "Live RTX 3070 M=8 SAM roofline (612-665 steps/s, <30 MiB VRAM) and Ryzen 9 5900X Amdahl-Roofline width scaling distinguishing rule-bound Go (0.92-0.96x) from action-bound Gomoku15 (1.20x).",
+    "empirical_credit": 0,
+    "equation": "S(H, 32) = (t_rules + 32*gamma(A)) / (t_rules + H*gamma(A)); W_gen=16, M_gpu=8, W_game in {1,2}",
+    "historical_components": [],
+    "id": "N165-R04",
+    "implementation_status": "roofline_measured_ready_for_c03_c09",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: hardware scheduling specification governing C03-C09",
+      "novelty": "N2: live Amdahl-Roofline characterization coupling M=8 GPU SAM kernels with transposed-SIMD width scaling",
+      "rationale": "Anchors R10 pre-registration and C03-C09 concurrency directly to measured live workstation speeds.",
+      "significance": "S2: empirically distinguishes rule-bound Go (0.92-0.96x) from action-bound Gomoku15 (1.20x) and proves 612-665 SAM steps/s on RTX 3070"
+    },
+    "lineage": [
+      "N164-R03",
+      "N164-C05",
+      "N164-C09"
+    ],
+    "mission_link": "Maximizes RTX 3070 + 12C/24T hardware utilization for offline generation and GPU training while preserving strict low-load whole-paid-CPU measurement integrity in C05/C09.",
+    "name": "workstation_roofline_amdahl_width_scaling",
+    "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
+    "proof": "R04.md",
+    "reserves": [
+      {
+        "operator": "scale_parallel_gpu_seeds_3_to_8",
+        "revived_element": "batched FP32 einsum GPU training",
+        "source": "N164-C03"
+      },
+      {
+        "operator": "dual_regime_concurrency_split",
+        "revived_element": "low-load 1/2-worker retry protocol",
+        "source": "N164-C09"
+      }
+    ],
+    "stage": "R04",
+    "theory_status": "proved_and_benchmarked_live_on_workstation",
+    "verification": "R04_CHECK.json"
   }
 }
