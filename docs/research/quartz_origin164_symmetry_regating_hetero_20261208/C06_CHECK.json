@@ -1,0 +1,160 @@
+{
+  "eb_vs_hybrid_N32": {
+    "ci95": [
+      -0.00037326995847234676,
+      0.00010900674878407858
+    ],
+    "families": {
+      "chess": -0.0013238694122032135,
+      "connect4": 0.0,
+      "go": -0.00011645681903033663,
+      "gomoku": -9.131140666850755e-05,
+      "hex": 0.0006862283908305536,
+      "tictactoe": 0.0
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.0003320365242733438,
+    "upper95_one_sided": 6.61308155762312e-05,
+    "value": -0.00014090154117858404
+  },
+  "eb_vs_last_N128": {
+    "ci95": [
+      -0.0009242655570847524,
+      -0.00016271515242778805
+    ],
+    "families": {
+      "chess": -0.0028560498801341754,
+      "connect4": -0.0005813386668438795,
+      "go": -0.0002361562546730814,
+      "gomoku": 0.00016250154035150167,
+      "hex": 0.00024158333223250425,
+      "tictactoe": 0.0
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.000874867746453803,
+    "upper95_one_sided": -0.00023045107470813397,
+    "value": -0.0005449099881778551
+  },
+  "eb_vs_last_N32": {
+    "ci95": [
+      -0.009782845689309929,
+      -0.0034251875818214184
+    ],
+    "families": {
+      "chess": -0.01113315804422968,
+      "connect4": -0.006643283573281649,
+      "go": -0.002040512749386403,
+      "gomoku": -0.0008405760659880263,
+      "hex": -0.011060659227475114,
+      "tictactoe": -0.007169248773126535
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.009333360363020632,
+    "upper95_one_sided": -0.003827286669074415,
+    "value": -0.006481239738914568
+  },
+  "external_probe_segregated": {
+    "aggregate": {
+      "all_cells_mean_V2_frozen": 0.12990640352522373,
+      "all_cells_mean_V4_rep16": 0.13555545397053634,
+      "all_gain_V4_minus_V2": 0.005649050445312609,
+      "repaired_cells_count": 10,
+      "repaired_gain_V4_minus_V2": 0.0043509807125001534,
+      "repaired_mean_V2_frozen": 0.03878774564035799,
+      "repaired_mean_V4_rep16": 0.04313872635285814
+    },
+    "diagnostic_only": true,
+    "engines_used": [
+      "gnugo",
+      "mohex",
+      "nn7",
+      "open_spiel",
+      "pons",
+      "rapfi_nnue",
+      "rapfi_search",
+      "stockfish"
+    ],
+    "families_covered": [
+      "chess",
+      "connect4",
+      "go",
+      "gomoku",
+      "hex",
+      "tictactoe"
+    ]
+  },
+  "frozen_identity_vs_origin162": {
+    "mismatches": 0,
+    "total": 17664
+  },
+  "hybrid_vs_last_N128": {
+    "ci95": [
+      -0.0009341901066934914,
+      -0.00016986225464138546
+    ],
+    "families": {
+      "chess": -0.002878961590927461,
+      "connect4": -0.0005813386668438795,
+      "go": -0.00023316606740161075,
+      "gomoku": 0.00014044148630387937,
+      "hex": 0.0002425725380312822,
+      "tictactoe": 0.0
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.0008796033248386657,
+    "upper95_one_sided": -0.00023941171874629862,
+    "value": -0.0005517420501396315
+  },
+  "hybrid_vs_last_N32": {
+    "ci95": [
+      -0.009628312090152186,
+      -0.0032691989966655605
+    ],
+    "families": {
+      "chess": -0.009809288632026465,
+      "connect4": -0.006643283573281649,
+      "go": -0.0019240559303560667,
+      "gomoku": -0.0007492646593195188,
+      "hex": -0.011746887618305666,
+      "tictactoe": -0.007169248773126535
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.009204022532463793,
+    "upper95_one_sided": -0.0036754601599171864,
+    "value": -0.006340338197735984
+  },
+  "inherited_repair8_163_identity_vs_origin163": {
+    "mismatches": 0,
+    "total": 6144
+  },
+  "own_ref_diag_present": true,
+  "p1a_max_fanout_repair16_N32": 0.16015625,
+  "p1a_max_fanout_repair8_164_N32": 0.140625,
+  "p1b_max_abs_parity_v_repair8_164": 0.05988406389951706,
+  "pass": true,
+  "predictions": {
+    "P1a": true,
+    "P1b": true,
+    "P4a": true
+  },
+  "problems": [],
+  "repair_macro_N32": {
+    "ci95": [
+      -0.00041710602663751775,
+      0.0009508190612992225
+    ],
+    "families": {
+      "chess": 0.0,
+      "connect4": 0.0,
+      "go": 0.0041318996510499376,
+      "gomoku": -0.00247336562638882,
+      "hex": 0.0,
+      "tictactoe": 0.0
+    },
+    "lanes_used": 23,
+    "lower95_one_sided": -0.0002879291215955455,
+    "upper95_one_sided": 0.0008460989047717288,
+    "value": 0.0002764223374435196
+  },
+  "stage": "C06"
+}

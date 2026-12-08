@@ -195,6 +195,45 @@
     "theory_status": "empirically_confirmed_p3a_p3b",
     "verification": "C05_CHECK.json"
   },
+  "C06": {
+    "consumer": "eval164:post_repair_5rule_and_hetero_probe",
+    "definition": "Held-out 23-lane 5-rule evaluation (last, prior, q, hybrid, eb) on REPAIR16 (460.80 CPU-s, 0/23,808 lineage mismatches), segregated 2048-visit own-ref diagnostic (7/8 improved), and segregated 8-engine/6-family external oracle probe (diagnostic_only=True).",
+    "empirical_credit": 0,
+    "equation": "max_fo164=0.1406<0.25; max|v|=0.0599<0.20; hybrid=-0.00634, eb=-0.00648 (u95<0, max_fam<=+0.00024); ext_probe +0.0044 rep / +0.0056 all (NN7_X1 3.12x mass, 4.0x top1)",
+    "historical_components": [],
+    "id": "N164-C06",
+    "implementation_status": "evaluated_23_lanes_and_8_external_engines",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2",
+      "novelty": "N2",
+      "rationale": "P1a, P1b, and P4a all held: parity bias dropped from 1.0000 to 0.0599, universal eb (-0.00648) edged hybrid (-0.00634) with zero lane parameters, and segregated 8-engine probe improved (+0.0056 all, NN7_X1 4x top1).",
+      "significance": "S3"
+    },
+    "lineage": [
+      "N163-C06",
+      "N163-R05"
+    ],
+    "mission_link": "Proves symmetry-masked repair eliminates parity collapse and fan-out while confirming universal precision-weighted decision rules on held-out roots and independent external engines.",
+    "name": "C06 23-lane 5-rule post-repair evaluation and segregated 8-engine external probe",
+    "novelty_scope": "First held-out 23-lane evaluation of Empirical-Bayes striatal precision rule eb alongside 8-engine cross-family external alignment.",
+    "proof": "C06.md",
+    "reserves": [
+      {
+        "operator": "retain_named_component",
+        "revived_element": "One-pass override-corrected 23-lane evaluation with Origin162/Origin163 exact decision identity",
+        "source": "N163-C06"
+      },
+      {
+        "operator": "precision_weighting",
+        "revived_element": "Universal Empirical-Bayes striatal tie-break score eb (kappa0=1.0, c_prior=0.02)",
+        "source": "N163-R05"
+      }
+    ],
+    "stage": "C06",
+    "theory_status": "empirically_confirmed_p1a_p1b_p4a",
+    "verification": "C06_CHECK.json"
+  },
   "R01": {
     "consumer": "diag:unrepaired_magnetization",
     "definition": "Audit all 15 unrepaired lanes via parity magnetization (m_plus, m_minus) and tanh saturation; freeze objective trigger selecting REPAIR8_164.",

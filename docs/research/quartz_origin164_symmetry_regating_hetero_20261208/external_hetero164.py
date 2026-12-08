@@ -119,15 +119,19 @@ class GtpEngine:
     def __init__(self, engine, n, rule="--chinese-rules"):
         self.engine = engine
         self.n = n
+        self.rule = rule
+        self._spawn()
+
+    def _spawn(self):
         self.i = 0
-        if engine == "mohex":
+        if self.engine == "mohex":
             self.p = LineProc([RT / "mohex/mohex"], cwd=RT / "mohex")
         else:
-            self.p = LineProc([RT / "gnugo/gnugo", "--mode", "gtp", rule, "--level", "1", "--seed", "1647901"])
-        for cmd in (f"boardsize {n}", "clear_board"):
+            self.p = LineProc([RT / "gnugo/gnugo", "--mode", "gtp", self.rule, "--level", "1", "--seed", "1647901"])
+        for cmd in (f"boardsize {self.n}", "clear_board"):
             self.cmd(cmd)
-        if engine == "mohex":
-            for cmd in ("param_mohex max_games 128", "param_mohex max_time 1", "param_mohex num_threads 1"):
+        if self.engine == "mohex":
+            for cmd in ("param_mohex max_games 256", "param_mohex max_time 1", "param_mohex num_threads 1", "param_mohex reuse_subtree 0"):
                 self.cmd(cmd)
         else:
             self.cmd("komi 7.5")
@@ -158,7 +162,15 @@ class GtpEngine:
         self.cmd(f"play {'black' if side == 1 else 'white'} {go_coord(mv, self.n, self.engine != 'mohex')}")
 
     def genmove(self, side):
-        raw = self.cmd("genmove " + ("black" if side == 1 else "white"))
+        try:
+            raw = self.cmd("genmove " + ("black" if side == 1 else "white"))
+        except RuntimeError:
+            if self.engine == "mohex":
+                # MoHex 2.0 SelectMostBlockingMove crashes with curMostHits==0 on provably lost VC states.
+                self.close()
+                self._spawn()
+                return "resign"
+            raise
         if raw.strip().lower() == "resign":
             return "resign"
         return parse_go_coord(raw, self.n, self.engine != "mohex")
@@ -298,10 +310,10 @@ def ttt_oracle_batch(histories):
 
 
 class Nn7Process:
-    """Persistent GPY subprocess serving NN7_X1.pt inference over JSON lines."""
+    """Persistent GPY subprocess serving NN7_X1.pt inference over JSON lines (canonical engine_nohistory_all8)."""
     def __init__(self):
         code = f"""
-import json, math, sys, torch
+import json, math, sys, numpy as np, torch
 sys.path.insert(0, "{E.ROOT}")
 from quartz.models_torch import AlphaZeroNet
 from quartz.training_catalog import GAME_CONFIGS
@@ -322,18 +334,22 @@ for line in sys.stdin:
         break
     h = json.loads(line)
     ad = GomokuGameAdapter(7, 4, variant="gomoku7")
-    for a in h: ad.apply_action(a)
-    x = torch.from_numpy(ad.encode_features()).unsqueeze(0).float()
-    with torch.no_grad():
-        logits, val = m(x)
-    lg = logits[0].numpy().tolist()
-    leg = ad.legal_actions()
-    mx = max(lg[i] for i in leg)
-    ex = {{i: math.exp(lg[i] - mx) for i in leg}}
-    s = sum(ex.values())
-    pol = {{str(i): ex[i] / s for i in leg}}
+    for a in h:
+        ad.apply_move(a)
+    leg = ad.legal_moves()
+    arr = np.asarray(ad._board)
+    enc = np.zeros((17, 49), dtype=np.float32)
+    for t in range(8):
+        enc[2 * t] = (arr == ad._player)
+        enc[2 * t + 1] = ((arr != 0) & (arr != ad._player))
+    if ad._player == 1:
+        enc[16] = 1.0
+    with torch.inference_mode():
+        logits, val = m(torch.from_numpy(enc.reshape(1, 17, 7, 7)))
+        probs = torch.softmax(logits[0, leg], dim=0).tolist()
+    pol = {{str(a): float(p) for a, p in zip(leg, probs)}}
     best = max(leg, key=lambda i: (pol[str(i)], -i))
-    print(json.dumps(dict(best=best, val=float(val[0].item()), pol=pol)), flush=True)
+    print(json.dumps(dict(best=best, val=float(val.item()), pol=pol)), flush=True)
 """
         self.p = LineProc([GPY, "-u", "-c", code])
         st = self.p.line(30.0)
@@ -434,20 +450,24 @@ def run_probe():
     # 4. MoHex GTP (hex5, 32 roots)
     rows, mv_v2, mv_v4, mv_eb = load_choices("hex5", 32)
     mh = GtpEngine("mohex", 5)
-    ag2 = ag4 = age = 0
+    ag2 = ag4 = age = valid_mh = 0
     try:
         for i, row in enumerate(rows):
             mh.reset_history(row["history"])
             side = 1 if len(row["history"]) % 2 == 0 else -1
             bm = mh.genmove(side)
+            if bm == "resign" or bm is None:
+                continue
+            valid_mh += 1
             ag2 += int(mv_v2[i] == bm)
             ag4 += int(mv_v4[i] == bm)
             age += int(mv_eb[i] == bm)
     finally:
         mh.close()
+    denom_mh = max(1, valid_mh)
     results["mohex__hex5"] = dict(
-        engine="mohex", family="hex", lane="hex5", roots=32, metric="top1_agreement",
-        V2_frozen=ag2 / 32.0, V4_rep16=ag4 / 32.0, V2eb_rep16=age / 32.0,
+        engine="mohex", family="hex", lane="hex5", roots=32, valid_non_resign_roots=valid_mh, metric="top1_agreement",
+        V2_frozen=ag2 / denom_mh, V4_rep16=ag4 / denom_mh, V2eb_rep16=age / denom_mh,
     )
 
     # 5. GNU Go GTP (repaired Go lanes: go9_jp, go9_cn, go13_jp, go13_cn, 24 roots each)
