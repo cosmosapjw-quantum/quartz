@@ -100,6 +100,40 @@
     "theory_status": "R02 exact flip invariance and zero-mean value penalty empirically eliminated 512-visit target fan-out (0/32,768)",
     "verification": "C03_CHECK.json"
   },
+  "C04": {
+    "consumer": "C06 held-out 23-lane evaluation, C08 pre-game gate, C09 low-load terminal games",
+    "definition": "Stage-2 hidden-32 networks trained on GPU across 3 seeds x 8 REPAIR8 lanes on C03 regenerated 512-visit targets, with strict calibration-only (cal 0-127, N=32 V3h) winner selection and SHA-verified deployment copies.",
+    "empirical_credit": 0,
+    "equation": "111.12 GPU-s (combined C03+C04 = 251.34 GPU-s <= 600); max cal fan-out = 0.1953 (gomoku15_free 0.930 -> 0.008); zero test access",
+    "historical_components": [
+      "Origin163 C03 regenerated 512-visit supervision",
+      "Origin161 C04 GPU student training discipline"
+    ],
+    "id": "N163-C04",
+    "implementation_status": "repair163.py stage2 + select_cal complete; 8 deployed binaries SHA-verified; C04_CHECK.json passed (0 problems)",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "Stage-2 repair completes in 111.12 GPU-s (251.34 GPU-s total <= 600), cuts cal fan-out to 0.008-0.195 across REPAIR8 with zero test access, and surfaces frozen-reference divergence in go19_cn/go19_kr",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-C04",
+      "N162-R07"
+    ],
+    "mission_link": "Produces the frozen repaired hidden-32 networks for all eight fan-out lanes with zero test-root contamination before C06 and C09 evaluation.",
+    "name": "C04 Stage-2 GPU repaired hidden-32 networks and calibration-only selection on REPAIR8",
+    "novelty_scope": "two-stage side-balanced GPU distillation eliminating fan-out under strict calibration-only selection",
+    "proof": "C04.md",
+    "reserves": [
+      "held-out test fan-out (P1a), frozen-reference regret (P1b), and post-repair rule effects (P4a/P4b) are evaluated in C06",
+      "calibration regret rises on go19_cn and go19_kr against the biased frozen Origin159 reference; true playing strength is settled by C09 terminal games"
+    ],
+    "stage": "C04",
+    "theory_status": "calibration fan-out drops to 0.0078-0.1953 across REPAIR8 with balanced raw value heads (|v| <= 0.0773)",
+    "verification": "C04_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
     "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",
