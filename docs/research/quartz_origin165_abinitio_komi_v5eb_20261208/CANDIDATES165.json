@@ -33,6 +33,41 @@
     "theory_status": "verified_contract",
     "verification": "C01_CHECK.json"
   },
+  "C02": {
+    "consumer": "mcts_demo165 (all C03-C09 measurements and C08 clean-room bit-identity)",
+    "definition": "Out-of-tree release build mcts_demo165 implementing QUARTZ165_V5_EB=1 (V2 + capped 32 MiB/thread TtPool164 + Tie162::Eb + tri-state QUARTZ163_TT_REUSE=0 rollback) verified with 0 mismatches across I1-I6, CPU replay, and 6-family 4 MiB cap stress.",
+    "empirical_credit": 0,
+    "equation": "mismatches(I1..I6, V5eb==V2eb, Replay, InterleavedCap4) = 0; max_live(cap4) = 4,125,696 <= 4,194,304 B",
+    "historical_components": [],
+    "id": "N165-C02",
+    "implementation_status": "built_unit_tested_and_identity_verified",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2: C02 identity and rollback verified; awaiting C03-C09",
+      "novelty": "N2: unified QUARTZ165_V5_EB Rust implementation uniting capped TT reuse, universal EB tie-break, and exact tri-state rollback",
+      "rationale": "First-build exact pass on all unit tests, identity panels, and 4 MiB interleaved cap stress.",
+      "significance": "S3: 0 mismatches across 10,304 identity queries, 736 CPU replays, and 20,294 forced 4 MiB evictions"
+    },
+    "lineage": [
+      "N164-C02",
+      "N164-R03",
+      "N164-R04"
+    ],
+    "mission_link": "Delivers the unified low-overhead search + precision-weighted root decision executable while keeping default behavior and interior PUCT unchanged.",
+    "name": "quartz165_v5_eb_rust_build_and_I1_I6_identity",
+    "novelty_scope": "Operator-commuting Rust switch unification with verified 0-byte tri-state rollback and 20,294-eviction cross-TypeId cap enforcement.",
+    "proof": "C02.md",
+    "reserves": [
+      {
+        "operator": "unify_reuse164_and_eb_into_v5_eb",
+        "revived_element": "tri-state rollback and 1,472-query identity harness",
+        "source": "N164-C02"
+      }
+    ],
+    "stage": "C02",
+    "theory_status": "verified_commutativity_R05",
+    "verification": "C02_CHECK.json"
+  },
   "R01": {
     "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
     "definition": "Side-asymmetric decomposition of Origin164 go9_cn and go13_cn G6 blockers proving komi=7.5 explicit Z2 symmetry breaking and Chinese area-scoring +1-stone pass penalty drive White collapse (0.261 / 0.275).",

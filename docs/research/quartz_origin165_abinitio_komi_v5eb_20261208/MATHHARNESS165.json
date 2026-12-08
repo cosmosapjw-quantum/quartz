@@ -27,7 +27,7 @@
       "name": "contract_hardware_and_provenance_preflight165",
       "novelty_scope": "Joint cryptographic preflight spanning parent checkpoints, 8 heterogeneous external runtimes, and RTX 3070 CUDA readiness.",
       "proof": "C01.md",
-      "proposal_weight": 0.09090909276836194,
+      "proposal_weight": 0.0833333350732192,
       "reserves": [
         {
           "operator": "extend_preflight_with_gpu_vram_and_rep14_parity",
@@ -38,6 +38,46 @@
       "stage": "C01",
       "theory_status": "verified_contract",
       "verification": "C01_CHECK.json"
+    },
+    "N165-C02": {
+      "consumer": "mcts_demo165 (all C03-C09 measurements and C08 clean-room bit-identity)",
+      "definition": "Out-of-tree release build mcts_demo165 implementing QUARTZ165_V5_EB=1 (V2 + capped 32 MiB/thread TtPool164 + Tie162::Eb + tri-state QUARTZ163_TT_REUSE=0 rollback) verified with 0 mismatches across I1-I6, CPU replay, and 6-family 4 MiB cap stress.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "mismatches(I1..I6, V5eb==V2eb, Replay, InterleavedCap4) = 0; max_live(cap4) = 4,125,696 <= 4,194,304 B",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-C02",
+      "implementation_status": "built_unit_tested_and_identity_verified",
+      "initial_log_priority": 2.7362783168858296e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D2: C02 identity and rollback verified; awaiting C03-C09",
+        "novelty": "N2: unified QUARTZ165_V5_EB Rust implementation uniting capped TT reuse, universal EB tie-break, and exact tri-state rollback",
+        "rationale": "First-build exact pass on all unit tests, identity panels, and 4 MiB interleaved cap stress.",
+        "significance": "S3: 0 mismatches across 10,304 identity queries, 736 CPU replays, and 20,294 forced 4 MiB evictions"
+      },
+      "lineage": [
+        "N164-C02",
+        "N164-R03",
+        "N164-R04"
+      ],
+      "log_priority": 2.7362783168858296e-07,
+      "mission_link": "Delivers the unified low-overhead search + precision-weighted root decision executable while keeping default behavior and interior PUCT unchanged.",
+      "name": "quartz165_v5_eb_rust_build_and_I1_I6_identity",
+      "novelty_scope": "Operator-commuting Rust switch unification with verified 0-byte tri-state rollback and 20,294-eviction cross-TypeId cap enforcement.",
+      "proof": "C02.md",
+      "proposal_weight": 0.08333333294223828,
+      "reserves": [
+        {
+          "operator": "unify_reuse164_and_eb_into_v5_eb",
+          "revived_element": "tri-state rollback and 1,472-query identity harness",
+          "source": "N164-C02"
+        }
+      ],
+      "stage": "C02",
+      "theory_status": "verified_commutativity_R05",
+      "verification": "C02_CHECK.json"
     },
     "N165-R01": {
       "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
@@ -67,7 +107,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.0909090879394369,
+      "proposal_weight": 0.08333333064670459,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -112,7 +152,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.09090908346849172,
+      "proposal_weight": 0.08333332654833815,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -157,7 +197,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.09090908537267581,
+      "proposal_weight": 0.08333332829384024,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -202,7 +242,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.09090909396500207,
+      "proposal_weight": 0.08333333617013933,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -248,7 +288,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.0909090908921308,
+      "proposal_weight": 0.08333333335334064,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -293,7 +333,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.09090908709002862,
+      "proposal_weight": 0.08333332986808031,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -338,7 +378,7 @@
       "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
       "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
       "proof": "R07.md",
-      "proposal_weight": 0.09090909224089862,
+      "proposal_weight": 0.08333333458971115,
       "reserves": [
         {
           "operator": "extend_I1_I6_with_I7_I8_I9",
@@ -378,7 +418,7 @@
       "name": "unchanged_production_gate_G1_G7_G5d_v5eb",
       "novelty_scope": "Berger Intersection-Union composite gating paired with Fleming-Daw metacognitive confidence gating.",
       "proof": "R08.md",
-      "proposal_weight": 0.09090909299331407,
+      "proposal_weight": 0.08333333527942532,
       "reserves": [
         {
           "operator": "preserve_verbatim_g1_g7_g5d_thresholds",
@@ -417,7 +457,7 @@
       "name": "mathharness165_1251_contexts_and_mechanical_convergence",
       "novelty_scope": "Mirror-descent PAC-Bayes sequential evidence accumulation with Bayesian brain precision caps over 1,251 retained MCTS research contexts.",
       "proof": "R09.md",
-      "proposal_weight": 0.09090909685156238,
+      "proposal_weight": 0.08333333881615296,
       "reserves": [
         {
           "operator": "extend_1231_to_1251_with_abinitio_units",
@@ -456,7 +496,7 @@
       "name": "preregistered_prediction_contract_origin165",
       "novelty_scope": "Mayo Severe Testing epistemology applied to joint MCTS deployment and teacher-free ab-initio small-NN pre-registration.",
       "proof": "R10.md",
-      "proposal_weight": 0.09090909641809718,
+      "proposal_weight": 0.08333333841880984,
       "reserves": [
         {
           "operator": "calibrate_roofline_and_add_abinitio_falsifiers",

@@ -66,7 +66,8 @@ pub(crate) fn v2_161() -> bool {
     *ON.get_or_init(|| std::env::var("QUARTZ161_V2").as_deref() == Ok("1")
         || crate::mcts::tie162::v3_162()
         || crate::mcts::tie162::v4_163()
-        || crate::mcts::tie162::v5_164())
+        || crate::mcts::tie162::v5_164()
+        || crate::mcts::tie162::v5_eb_165())
 }
 /// Origin161 switch `QUARTZ161_DEADLINE=robust` (or `QUARTZ161_V2=1`), R02 rule. Within deadline
 /// polling: (a) an interval of fewer than S_MIN161 simulations may raise qbar but never replaces
@@ -702,7 +703,7 @@ pub(crate) fn search154<G: GameState>(
             "tt_reused_buckets": tt_reused163,
         });
     }
-    if crate::mcts::tie162::v5_164() || crate::mcts::tt::tt_profile164() {
+    if crate::mcts::tie162::v5_164() || crate::mcts::tie162::v5_eb_165() || crate::mcts::tt::tt_profile164() {
         let (hits, puts, drops, evicts, live_bytes) = crate::mcts::tt::tt_pool_stats164();
         mem["origin164"] = json!({
             "v5_bundle": crate::mcts::tie162::v5_164(),
@@ -712,6 +713,13 @@ pub(crate) fn search154<G: GameState>(
             "tt_pool_puts": puts,
             "tt_pool_drops": drops,
             "tt_pool_cap_evicts": evicts,
+        });
+    }
+    if crate::mcts::tie162::v5_eb_165() {
+        mem["origin165"] = json!({
+            "v5_eb_bundle": true,
+            "tt_reuse": crate::mcts::tie162::tt_reuse163(),
+            "tie_rule": tie.map(|t| t.name()),
         });
     }
     // Release locks, observer/evaluator and scratch memory before sampling the
