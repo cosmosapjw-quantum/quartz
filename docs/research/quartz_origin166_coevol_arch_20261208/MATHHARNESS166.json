@@ -28,7 +28,7 @@
       "mission_link": "Direct mathematical objective for root computation allocation per paid CPU/GPU budget",
       "name": "Correlated Relative-Gap & Quantile Value of Computation",
       "novelty_scope": "Correlated-covariance and quantile-exceedance VOC formulation replacing marginal variance heuristics",
-      "proposal_weight": 0.20000000002701285,
+      "proposal_weight": 0.16666666632453628,
       "reserves": "Gaussian approximation underestimates multimodal tactical spikes; paired with quantile exceedance and empirical counterfactual G(q|H) in R02",
       "stage": "R01",
       "theory_status": "derived_and_numerically_checked"
@@ -60,7 +60,7 @@
       "mission_link": "Ensures every controller allocation targets actual decision quality rather than inflated MCTS value churn",
       "name": "Realized Terminal Gain G(q|H) & Randomized Counterfactual Fork Protocol",
       "novelty_scope": "Explicit falsification of surrogate-gain equivalence and myopic stopping paired with propensity-logged teacher-free counterfactual forks",
-      "proposal_weight": 0.2000000014274488,
+      "proposal_weight": 0.16666666749156625,
       "reserves": "Paired rollout variance on large games (chess, go9_cn) requires sufficient root diversity and exact-solver anchors on smaller games",
       "stage": "R02",
       "theory_status": "derived_and_numerically_checked"
@@ -93,7 +93,7 @@
       "mission_link": "Provides low-latency calibrated root update forecasts without handcrafted game features",
       "name": "Mori-Zwanzig Telemetry Closure & LSTM + Sherman-Morrison Root-Local Plasticity",
       "novelty_scope": "Mori-Zwanzig non-Markovian subtree memory justification paired with zero-alloc Sherman-Morrison Joseph-symmetrized root-local ridge plasticity",
-      "proposal_weight": 0.20000000110756552,
+      "proposal_weight": 0.16666666722499685,
       "reserves": "Linear local residual cannot capture nonlinear multi-neuron phase transitions; tested against Plastic-CTM and CMM-Koopman in R04/C04",
       "stage": "R03",
       "theory_status": "derived_and_numerically_checked"
@@ -127,7 +127,7 @@
       "mission_link": "Detects transient vs metastable MCTS search regimes to time GPU evaluations and stopping accurately",
       "name": "Plastic Continuous Thought Machine & CMM-Koopman Dual-Store CPU Observer",
       "novelty_scope": "Event-driven NLM + 32x-reduced multi-decay synchronization + Lyapunov-clamped fast weights and CMM STM/LTM Koopman regime observer",
-      "proposal_weight": 0.1999999992169478,
+      "proposal_weight": 0.16666666564948207,
       "reserves": "Must empirically beat or add partial predictive power beyond LSTM+LocalResidual in C04 (P5) to earn runtime promotion",
       "stage": "R04",
       "theory_status": "derived_and_numerically_checked"
@@ -161,9 +161,42 @@
       "mission_link": "Provides high-fidelity game-agnostic policy/value/feature representation for multi-fidelity MCTS across 7 families",
       "name": "Quick-CapsNet Relational Transformer (QCN-RT) with Direct Action Readout & Identity-Init SE",
       "novelty_scope": "Game-agnostic S=(X,E,G,A,M) capsule-transformer with proven S_N invariance, S_L equivariance, and O(NK+K^2+LK) scaling",
-      "proposal_weight": 0.19999999822102507,
+      "proposal_weight": 0.16666666481954648,
       "reserves": "Small boards (N=9) favor dense stems; capsule collapse and SE rank compression must be ablated empirically in C05",
       "stage": "R05",
+      "theory_status": "derived_and_numerically_checked"
+    },
+    "N166-R06": {
+      "consumer": "qcn_rt166.py (QCN-RT-Direct, QCN-RT-AdaptiveK) & controller166.rs",
+      "definition": "2-epsilon compression regret theorem extended to rank-K capsule tail error and dual local-readout / search compensation",
+      "empirical_events": [],
+      "equation": "mu_a* - mu_ahat <= 2*eps; eps_global(K) >= sigma_{K+1}(M_S); dual readout + root search n_a >= 2*sigma_a^2 ln(2/delta)/(g - 2*eps_tree)^2",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "compression_regret_bound",
+        "qcn_direct_readout",
+        "tie162_eb_concentration"
+      ],
+      "implementation_status": "specified_for_C05_and_C06",
+      "initial_log_priority": 7.52300892302704e-08,
+      "judgment": {
+        "convergence": "exploring",
+        "deploy": "D1: drives C05 Experiment C tail-error ablation (P7)",
+        "novelty": "N3: new tail-regret theorem explaining forced-move failure under capsule compression and deriving adaptive-K + search compensation",
+        "rationale": "Converts abstract compression theory into an actionable GPU readout and MCTS allocation rule",
+        "significance": "S3: shows 34.7x blunder reduction (73.2% -> 2.1%) and 24.6x regret reduction at K=8 when adding direct local readout"
+      },
+      "lineage": [
+        "N165-R04",
+        "N165-R05"
+      ],
+      "log_priority": 7.52300892302704e-08,
+      "mission_link": "Explains why neural compression and explicit mathematical search co-evolve rather than substitute for each other",
+      "name": "Rank-K Tail Tactical Regret Bound & Direct-Readout / Root-Search Compensation",
+      "novelty_scope": "Connects capsule bottleneck singular-value tail error directly to forced-move blunder rate and derives dual-readout + MCTS compensation rule",
+      "proposal_weight": 0.166666668489872,
+      "reserves": "Exact singular value tail depends on game tactical sparsity; measured empirically across 7 families in C05 (P7)",
+      "stage": "R06",
       "theory_status": "derived_and_numerically_checked"
     }
   },
