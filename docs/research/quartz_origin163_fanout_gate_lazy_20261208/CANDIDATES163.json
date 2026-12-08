@@ -281,5 +281,39 @@
     "stage": "R08",
     "theory_status": "criteria frozen before any C-stage data",
     "verification": "R08_CHECK.json"
+  },
+  "R09": {
+    "consumer": "C10 convergence163.py, CONVERGENCE163.json, REPORT163_KO.md, NEXT164.md",
+    "definition": "Mechanical per-line convergence rule carried verbatim from Origin162 R09 across all eight research lines, applied in C10 convergence163.py from frozen predictions, measured effects, new mechanisms and open-question counts.",
+    "empirical_credit": 0,
+    "equation": "r = (regret 0.005, CPU 5%, games 0.025); max +1 step/round toward converged; 8 carried lines",
+    "historical_components": [
+      "Origin161 convergence161.py",
+      "Origin162 R09 convergence rule and CONVERGENCE162.json"
+    ],
+    "id": "N163-R09",
+    "implementation_status": "design; convergence163.py executed at C10",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "preserves exact Origin162 resolutions and one-step cap so cross-round progress is auditable without moving goalposts",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N162-R09",
+      "N162-C10"
+    ],
+    "mission_link": "Determines plainly from frozen evidence whether each line is converging or requires further focused work.",
+    "name": "per-line convergence rule with one-step cap for Origin163",
+    "novelty_scope": "reproducible meta-cognitive verdict rule",
+    "proof": "R09.md",
+    "reserves": [
+      "because five lines start Origin163 at exploring, the one-step cap implies they can reach at most narrowing at C10",
+      "open-question counts are explicitly enumerated in CONVERGENCE163.json and NEXT164.md"
+    ],
+    "stage": "R09",
+    "theory_status": "rule frozen identically to Origin162 R09",
+    "verification": "R09_CHECK.json"
   }
 }

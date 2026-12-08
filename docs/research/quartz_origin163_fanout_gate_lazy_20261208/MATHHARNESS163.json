@@ -31,7 +31,7 @@
       "name": "prior position-dependence and encoder-vs-training diagnosis",
       "novelty_scope": "Quartz-internal attribution separating encoder validity from shared-init under-training and static colour-plane mass",
       "proof": "R01.md",
-      "proposal_weight": 0.12499990235851091,
+      "proposal_weight": 0.1111110054575649,
       "reserves": [
         "go9_jp is diagnosed here (two-sided positive KV = +0.19/+0.21) but stays outside REPAIR8 per NEXT163 section 2 item 1",
         "probe_prior163 uses train and cal0_127 rows only; test roots untouched"
@@ -72,7 +72,7 @@
       "name": "side-balanced GPU network repair with exact colour-flip algebra and target regeneration",
       "novelty_scope": "exact algebraic feature involution on signed-hash Go/Gomoku15 encodings coupled with teacher target regeneration",
       "proof": "R02.md",
-      "proposal_weight": 0.12499988250623303,
+      "proposal_weight": 0.11111098781109942,
       "reserves": [
         "REPAIR8 carries only 0.00910 total remaining V3h N=32 regret in the 6-family macro under Origin159 frozen references; P1b >= 0.005 is kept frozen without adjustment",
         "Origin159 test references were generated with the biased frozen networks; head-to-head equal-CPU games in C09 provide the evaluator-neutral check"
@@ -112,7 +112,7 @@
       "name": "DWARF perf attribution of lazy buckets and prefetch-kept bucket-reuse design",
       "novelty_scope": "cycle-level attribution of the Origin162 large-board lazy regression and value-identical O(occupied) bucket reuse preserving arena-drop ownership",
       "proof": "R03.md",
-      "proposal_weight": 0.1250001337514841,
+      "proposal_weight": 0.1111112111401641,
       "reserves": [
         "perf run occurred under co-tenant workstation load (loadavg 9.8-12.3); paired timing at C05 provides formal bootstrap ratios",
         "if QUARTZ163_TT_REUSE fails V2/candidate >= 1.00 on LARGE12 at N=128 in C05, a per-lane size rule must be evaluated before C08"
@@ -152,7 +152,7 @@
       "name": "per-switch identity criteria I1-I7 for lazy prefetch, bucket reuse and V4",
       "novelty_scope": "verification contract for bucket-reusing transposition tables",
       "proof": "R04.md",
-      "proposal_weight": 0.12500003316253092,
+      "proposal_weight": 0.11111112172778023,
       "reserves": [
         "thread-local pool recycling is tested across sequential queries on the same process and concurrent threads in Rust unit tests; cross-thread drop returns buckets to the dropping thread's pool capped at 256",
         "full cargo test suite runs at C08 from a clean git-archive export"
@@ -193,7 +193,7 @@
       "name": "post-repair evaluation and family-level final-move rule protocol",
       "novelty_scope": "measurement design for post-repair rule attribution",
       "proof": "R05.md",
-      "proposal_weight": 0.12499992043371985,
+      "proposal_weight": 0.11111102152441389,
       "reserves": [
         "Origin159 test references were generated with frozen biased networks; own-evaluator diagnostics are kept strictly separate from P1b",
         "no new student arms are trained or evaluated per NEXT163 section 2 item 6"
@@ -233,7 +233,7 @@
       "name": "20,000-replicate Holm step-down and 32-seed selection stability protocol",
       "novelty_scope": "Monte Carlo replicate-stability verification of Holm step-down selection",
       "proof": "R06.md",
-      "proposal_weight": 0.12499996717034206,
+      "proposal_weight": 0.11111106306806925,
       "reserves": [
         "61 of 736 calibration cells still sit within 3*SE(B=20,000) of a Holm step-down threshold, so residual flips on tight boundary lanes remain possible",
         "student training is stopped per NEXT163 section 2 item 6; C07 reads frozen Origin162 frontier arrays only"
@@ -273,7 +273,7 @@
       "name": "low-load equal-CPU game protocol and five-panel C09 design",
       "novelty_scope": "contention-controlled equal-CPU game protocol with explicit entry-ratio validity check",
       "proof": "R07.md",
-      "proposal_weight": 0.1250000696200134,
+      "proposal_weight": 0.11111115413442443,
       "reserves": [
         "co-tenant processes on the shared workstation remain untouched; loadavg is recorded per lane and any lane breaching entry >= 0.50 is replayed at 1 worker",
         "go19 lanes remain subject to the 160-ply censoring limit carried from Origin160-162"
@@ -314,7 +314,7 @@
       "name": "revised Origin163 production gate G1-G7 with per-lane timing and game-loss bounds",
       "novelty_scope": "production-gate specification closing macro-averaging and censoring loopholes",
       "proof": "R08.md",
-      "proposal_weight": 0.12500009099716572,
+      "proposal_weight": 0.11111117313633359,
       "reserves": [
         "Wilson safeguard prevents 1-game ply-censored go19 lanes from falsely failing G6(b) while remaining sensitive to genuine collapses",
         "C09 games can only lower a C08 level, never raise it"
@@ -322,6 +322,45 @@
       "stage": "R08",
       "theory_status": "criteria frozen before any C-stage data",
       "verification": "R08_CHECK.json"
+    },
+    "N163-R09": {
+      "consumer": "C10 convergence163.py, CONVERGENCE163.json, REPORT163_KO.md, NEXT164.md",
+      "definition": "Mechanical per-line convergence rule carried verbatim from Origin162 R09 across all eight research lines, applied in C10 convergence163.py from frozen predictions, measured effects, new mechanisms and open-question counts.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "r = (regret 0.005, CPU 5%, games 0.025); max +1 step/round toward converged; 8 carried lines",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 convergence161.py",
+        "Origin162 R09 convergence rule and CONVERGENCE162.json"
+      ],
+      "id": "N163-R09",
+      "implementation_status": "design; convergence163.py executed at C10",
+      "initial_log_priority": 5.914934560720496e-06,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "preserves exact Origin162 resolutions and one-step cap so cross-round progress is auditable without moving goalposts",
+        "significance": "S1"
+      },
+      "lineage": [
+        "N162-R09",
+        "N162-C10"
+      ],
+      "log_priority": 5.914934560720496e-06,
+      "mission_link": "Determines plainly from frozen evidence whether each line is converging or requires further focused work.",
+      "name": "per-line convergence rule with one-step cap for Origin163",
+      "novelty_scope": "reproducible meta-cognitive verdict rule",
+      "proof": "R09.md",
+      "proposal_weight": 0.11111126200015026,
+      "reserves": [
+        "because five lines start Origin163 at exploring, the one-step cap implies they can reach at most narrowing at C10",
+        "open-question counts are explicitly enumerated in CONVERGENCE163.json and NEXT164.md"
+      ],
+      "stage": "R09",
+      "theory_status": "rule frozen identically to Origin162 R09",
+      "verification": "R09_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited162 empirical evidence enters named compatible priors, not new credit",
