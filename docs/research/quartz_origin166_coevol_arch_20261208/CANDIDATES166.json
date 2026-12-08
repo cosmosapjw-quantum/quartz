@@ -53,6 +53,32 @@
     "reserves": "Full 965-test suite and bit-identical git archive HEAD clean rebuild verified in C08; PyTorch forward parity (<1e-5) verified in C04",
     "theory_status": "implementation_verified"
   },
+  "C03": {
+    "consumer": "train_observers166.py (C04 Experiment B) and MathHarness166 counterfactual VOC audit",
+    "definition": "Teacher-free (I9=0) uniform-propensity paired Branch A vs Branch B counterfactual MCTS dataset across all 9 COEVOL9_166 lanes (7 families), measuring Gaussian VOI, MCTS surrogate gain, and realized terminal decision gain G(q|H_t)",
+    "equation": "total_forks = 3,520; macro_std_G = 0.1746 > 0.01; P(G < 0 | surr > 0.01) = 11/173 = 6.36% > 5.0% (P3 held)",
+    "historical_components": [
+      "counterfactual_branch_fork_r02",
+      "coevol9_7family_harness"
+    ],
+    "implementation_status": "executed_and_verified",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: empirical counterfactual dataset verified for C04 observer training and LOFGO evaluation",
+      "novelty": "N2: first 7-family randomized-propensity paired counterfactual dataset quantifying the three-tier VOC gap in MCTS",
+      "rationale": "3,520 paired forks across 7 game families empirically confirm non-degenerate realized gain (std=0.1746) and 6.36% negative-G false positives under positive MCTS surrogate",
+      "significance": "S2: confirms frozen prediction P3 and exposes large-board uninformed-prior starvation motivating QCN-RT priors"
+    },
+    "lineage": [
+      "N165-R03",
+      "N165-C03"
+    ],
+    "mission_link": "Grounds adaptive compute allocation in teacher-free realized decision gain across heterogeneous games instead of Gaussian surrogates",
+    "name": "Experiment A: 7-Family Teacher-Free Paired Counterfactual VOC Corpus",
+    "novelty_scope": "First multi-family teacher-free counterfactual dataset separating analytic Gaussian VOI, MCTS surrogate, and realized terminal gain",
+    "reserves": "Large-board lanes (othello8, gomoku15_omok, go9_cn) show zero uniform-prior flips in 16-sim blocks and will be evaluated with GPU QCN-RT priors in C06-C07",
+    "theory_status": "empirically_confirmed"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
