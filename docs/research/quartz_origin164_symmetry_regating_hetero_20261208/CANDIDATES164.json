@@ -76,5 +76,44 @@
     "stage": "R02",
     "theory_status": "derived_proposition_R02.1",
     "verification": "R02_CHECK.json"
+  },
+  "R03": {
+    "consumer": "reuse164:server_lifecycle_cap",
+    "definition": "Audit NEXT164 §2.3 default-on readiness: cap TT_POOL163 across all TypeIds at 32 MiB/thread, fix QUARTZ163_TT_REUSE=0 override precedence, add lifecycle hooks.",
+    "empirical_credit": 0,
+    "equation": "sum_{tau,b} (sizeof(slots) + arena.allocated_bytes) <= 32 MiB; TT_REUSE=0 overrides V4/V5 unconditionally",
+    "historical_components": [],
+    "id": "N164-R03",
+    "implementation_status": "source_audited_for_C02",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "Uncovers missing QUARTZ163_TT_REUSE=0 rollback override under V4 and reduces 24-thread multi-game pool ceiling 24.75x (19 GiB -> 768 MiB).",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N163-R03",
+      "N163-C05"
+    ],
+    "mission_link": "Closes multi-TypeId 19 GiB worst-case memory retention and emergency rollback gap blocking default-on promotion of D3 TT_REUSE.",
+    "name": "Homeostatic 32 MiB/thread cross-TypeId TT pool cap and tri-state rollback",
+    "novelty_scope": "Turrigiano (2008) homeostatic synaptic weight conservation formalized as a cross-TypeId per-thread arena working-set ceiling.",
+    "proof": "R03.md",
+    "reserves": [
+      {
+        "operator": "lifetime_gate",
+        "revived_element": "per-bucket 512 KiB arena cap and O(occupied) reset",
+        "source": "N163-R03"
+      },
+      {
+        "operator": "pc_cache",
+        "revived_element": "bounded thread-local bucket cache reuse",
+        "source": "N163-C02"
+      }
+    ],
+    "stage": "R03",
+    "theory_status": "derived_proposition_R03.1",
+    "verification": "R03_CHECK.json"
   }
 }
