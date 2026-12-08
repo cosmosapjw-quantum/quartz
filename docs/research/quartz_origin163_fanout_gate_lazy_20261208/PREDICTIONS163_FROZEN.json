@@ -1,0 +1,124 @@
+{
+  "schema": "origin163_predictions_frozen/v1",
+  "frozen_at_stage": "R10",
+  "date_kst": "2026-12-08",
+  "statistics_convention": {
+    "macro": "six-family equal average (chess, connect4, go, gomoku, hex, tictactoe; lanes averaged within family)",
+    "bootstrap_B": 2000,
+    "selection_bootstrap_B": 20000,
+    "seed_namespace": "origin163:",
+    "bounds": "two-sided 95% bootstrap percentile interval; G6 per-lane upper95 = max(boot_ci95_upper, wilson_95_upper)",
+    "resolution": {
+      "regret": 0.005,
+      "cpu_ratio": 0.05,
+      "game_score": 0.025
+    }
+  },
+  "predictions": [
+    {
+      "id": "P1a",
+      "line": "flat_prior",
+      "stage": "C06",
+      "statement": "On test 0-255 at N=32, one-visit fan-out share (n* <= 1) < 0.25 in each of the 8 repaired REPAIR8 lanes.",
+      "criterion": "max_{l in REPAIR8} fanout_share_N32(l) < 0.25"
+    },
+    {
+      "id": "P1b",
+      "line": "flat_prior",
+      "stage": "C06",
+      "statement": "On test 0-255 at N=32 under Origin159 frozen references, six-family macro V3h typed regret drops by >= 0.005 (repaired23 - frozen <= -0.005) with no family worse than +0.002.",
+      "criterion": "macro(repaired23_V3h - frozen_V3h, N=32) <= -0.005 and max_family <= +0.002"
+    },
+    {
+      "id": "P1c",
+      "line": "flat_prior",
+      "stage": "C09",
+      "statement": "In low-load equal-CPU games (V2hybrid vs V2 on repaired networks), rule-side pass share in go13_cn and go13_kr is within +-0.05 of engine-side pass share.",
+      "criterion": "for l in (go13_cn, go13_kr): abs(pass_share_rule(l) - pass_share_engine(l)) <= 0.05"
+    },
+    {
+      "id": "P2a",
+      "line": "deployment",
+      "stage": "C09",
+      "statement": "Under the R07 low-load game protocol, baseline V2 median per-move entry CPU < 0.50 * move_budget in every lane across all C09 panels.",
+      "criterion": "max_{panel, lane} (baseline_entry_median_ns / move_budget_ns) < 0.50"
+    },
+    {
+      "id": "P2b",
+      "line": "deployment",
+      "stage": "C09",
+      "statement": "Under the low-load 23-lane protocol on frozen networks, V3 vs V2 macro score >= 0.48 and <= 0.552 (at least 0.03 below Origin162's 0.582), while failing revised G6 per-lane bound on >= 1 un-repaired go13 lane.",
+      "criterion": "0.48 <= macro(V3_vs_V2_frozen) <= 0.552 and fails_g6_per_lane(go13_cn or go13_kr)"
+    },
+    {
+      "id": "P2c",
+      "line": "deployment",
+      "stage": "C09",
+      "statement": "Under the low-load 23-lane protocol on frozen networks, V2hybrid vs V2 macro score >= 0.50 (lower 95% bound >= 0.45), while failing revised G6 per-lane bound on >= 1 un-repaired go13 lane.",
+      "criterion": "macro(V2hybrid_vs_V2_frozen) >= 0.50 and lb95 >= 0.45 and fails_g6_per_lane(go13_cn or go13_kr)"
+    },
+    {
+      "id": "P2d",
+      "line": "deployment",
+      "stage": "C09",
+      "statement": "Under the low-load 23-lane protocol, V4_repaired vs V2_frozen achieves macro score >= 0.50 (lower 95% bound >= 0.45) and 0 lanes failing revised G6 per-lane bound.",
+      "criterion": "macro(V4_rep_vs_V2_frozen) >= 0.50 and lb95 >= 0.45 and g6_per_lane_failures == 0"
+    },
+    {
+      "id": "P3a",
+      "line": "entry",
+      "stage": "C05",
+      "statement": "b163_lazypref improves LARGE12 geometric-mean N=128 CPU ratio (V2/candidate) strictly over b163_lazy162.",
+      "criterion": "geomean_LARGE12(V2 / b163_lazypref, N=128) > geomean_LARGE12(V2 / b163_lazy162, N=128)"
+    },
+    {
+      "id": "P3b",
+      "line": "entry",
+      "stage": "C05",
+      "statement": "b163_reuse achieves LARGE12 geometric-mean V2/candidate >= 1.00 at N=128 and min_lane V2/candidate >= 0.95 across all 23 lanes at both N=32 and N=128.",
+      "criterion": "geomean_LARGE12(N=128) >= 1.00 and min_lane(N=32) >= 0.95 and min_lane(N=128) >= 0.95"
+    },
+    {
+      "id": "P3c",
+      "line": "entry",
+      "stage": "C05",
+      "statement": "b163_reuse (and b163_V4) retains small-board speedup (>= 1.15 at N=32, >= 1.05 at N=128 on non-LARGE12 lanes), passes macro G5 (lower 95% bound >= 1.00 at both budgets), and passes G4 (>1.5x <= V2, 0 >3x).",
+      "criterion": "geomean_small(N=32) >= 1.15 and geomean_small(N=128) >= 1.05 and macro_lb95(N=32,128) >= 1.00 and g4_pass"
+    },
+    {
+      "id": "P4a",
+      "line": "decision_rule",
+      "stage": "C06",
+      "statement": "On repaired23, V3h - V2 six-family macro typed regret < 0 at N=32 (upper 95% bound < 0) with no family point estimate worse than +0.002 at N=32 or N=128.",
+      "criterion": "macro_u95(V3h - V2, N=32) < 0 and max_family(N=32,128) <= +0.002"
+    },
+    {
+      "id": "P4b",
+      "line": "decision_rule",
+      "stage": "C06",
+      "statement": "On repaired23 at N=32 restricted to n* <= 1 roots, macro (q - prior) >= -0.002 (pure q does not improve over prior at n* <= 1 across families; no lane-specific rule needed).",
+      "criterion": "macro(q - prior | n* <= 1, repaired23, N=32) >= -0.002"
+    },
+    {
+      "id": "P5a",
+      "line": "selection",
+      "stage": "C07",
+      "statement": "Across 32 replicate seeds on RUN162 frontier (delta=0.010), B=20,000 reduces mean per-seed lane flip rate relative to B=2,000 for both last and hybrid rules.",
+      "criterion": "flip_rate_20k(last) < flip_rate_2k(last) and flip_rate_20k(hybrid) < flip_rate_2k(hybrid)"
+    },
+    {
+      "id": "P5b",
+      "line": "selection",
+      "stage": "C07",
+      "statement": "At B=20,000 under hybrid, at least 21/23 lanes have >= 90% seed agreement across 32 seeds, with E4 0/1,165,824 decision mismatches preserved.",
+      "criterion": "stable90_lanes_20k_hybrid >= 21 and e4_mismatches == 0"
+    },
+    {
+      "id": "P6",
+      "line": "deployment",
+      "stage": "C08",
+      "statement": "Zero native identity mismatches (I1-I6 0/1,472 each, I7 0/368, C05 timing 0) and bit-identical clean C08 release build with 0 test failures.",
+      "criterion": "all_identity_mismatches == 0 and c08_bit_identical and c08_test_failures == 0"
+    }
+  ]
+}
