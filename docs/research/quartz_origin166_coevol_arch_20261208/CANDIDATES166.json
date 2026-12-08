@@ -106,6 +106,33 @@
     "reserves": "MLP won composite proper score via NLL on short 4-step uniform-prior rollouts; online co-evolution with GPU priors is tested in C06-C09",
     "theory_status": "empirically_confirmed"
   },
+  "C05": {
+    "consumer": "gpu_server166.py in C06 Experiment D and C07 Experiment E",
+    "definition": "Teacher-free (I9=0) 7-family GPU neural architecture benchmark (9 matched-scale variants including ResNet-SE, Token-Transformer, QCN-Only, QCN-RT Global/Direct/SE-3modes/AdaptiveK), exact S_N/S_L equivariance test, K in {4,8,16,32} sweep, and 3 single-family comparisons",
+    "equation": "equiv_err <= 7.45e-8, illegal=0.0 (P6 held); K=16 p95_red=0.68%, forced_red=1.85% (P7 refuted; K=4 forced_red=20.5%); n225_speedup=0.98x, se_ch_rank_drop=16.6% (P8 refuted; se_loc rank=4.11)",
+    "historical_components": [
+      "qcn_rt_direct_readout_r05_r06",
+      "generalized_capsule_se_r06",
+      "go_stn_pass_barrier_165"
+    ],
+    "implementation_status": "trained_benchmarked_and_verified",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1: exact equivariance and 0.0 illegal mass verified (<100 MiB VRAM), but P7 and P8 refutations block premature promotion of dense-stem QCN-RT",
+      "novelty": "N2: 9-variant 7-family game-agnostic QCN-RT ablation with exact S_N/S_L equivariance and 3-mode Generalized SE rank diagnostics",
+      "rationale": "P6 held cleanly (<=7.45e-8); P7 and P8 were honestly refuted, uncovering capsule rank collapse in channel/group SE vs 2.6x rank rescue in local_mod SE, O(N^2) dense stem bottleneck, and strong qcn_only shared-7 accuracy (46.3%)",
+      "significance": "S2: produces high-information falsifications of dense-stem QCN-RT and channel SE while verifying single-family QCN-RT wins on go9_cn and gomoku7"
+    },
+    "lineage": [
+      "N165-R02",
+      "N165-C04"
+    ],
+    "mission_link": "Tests whether Quick-CapsNet + Transformer architectures outperform ResNet-SE and dense Transformers across 7 game families without teachers or game-specific HPO",
+    "name": "Experiment C: GPU QCN-RT 9-Variant Suite, Equivariance & Tail/Rank Ablations",
+    "novelty_scope": "First falsifiable 7-game-family ablation separating Quick-CapsNet routing, Transformer capsule collapse, legal-action direct readout, and SE placement",
+    "reserves": "Dense O(N^2) RelationalStem and capsule rank collapse under Transformer layers require sparse local stems and local_mod SE in next-generation QCN-RT",
+    "theory_status": "partially_refuted_with_mechanistic_diagnosis"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
