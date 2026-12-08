@@ -1,0 +1,191 @@
+{
+  "assembler_sha256": "501c7d89f167a244910e45f8c2e47c333d21325e1a549451e40701ac6fd2e90d",
+  "base_package_zip_sha256": "f604656d16e06bc7e48b56c7a543450056b70ba46377f87d44c400f6c7e51ffb",
+  "c10": {
+    "backup_cpu_seconds": 0.18887531999999999,
+    "backup_wall_seconds": 3.436016110004857,
+    "bundle": "C10-f49b19167710.bundle",
+    "bundle_sha256": "757f13bc4e27b9b6b26f5f19d88491cea14ea42528db4d95d9e6beabf93627ce",
+    "cost_scope": "publication and backup only; not scientific computation",
+    "head": "f49b19167710496371f50379b7b5b6e8af0dca53",
+    "manifest": "MANIFEST-C10.json",
+    "manifest_sha256": "0ba87fb0e714ea770a6431953a0522c9453d8697b16fe893c7a6b73b314f1190",
+    "raw_bytes": 108921985,
+    "raw_files": 85,
+    "readback": {
+      "all_new_objects_post_sync_readback": true,
+      "deferred_active_files": [],
+      "excluded_top_level": [
+        "cargo_target",
+        "cargo_target_head",
+        "cargo_target166",
+        "cargo_target166_test",
+        "cargo_target166_c08",
+        "src166_c08",
+        "package_work166"
+      ],
+      "new_bytes": 0,
+      "new_objects": 0,
+      "parent_store_reuse": "identical SHA-addressed parent objects; dependent on retained verified165 store"
+    },
+    "remote_verified": "f49b19167710496371f50379b7b5b6e8af0dca53",
+    "removed_duplicate_cumulative_bundles": [
+      "C09-b38cfeb51122.bundle"
+    ],
+    "stage": "C10",
+    "tree": "d7d751fac9d0f01dfde3ad44e0339a0297780471"
+  },
+  "figures": {
+    "fig166_1_counterfactual_and_observers.png": "c07b6270ac60f27916fdf79627e11f4cd0d6925f2b27c22558d6fb32ed7cf9cc",
+    "fig166_2_gpu_qcn_rt_suite.png": "730aa23fc1dba277051ec40ed1bd09f39356704ff17fe9427a3028cbf7c92198",
+    "fig166_3_controllers_and_factorial.png": "4770638f5a56f08109eaafdbd8ba0b5ef979bc9b13ce28db9b2e914fd4d86504",
+    "fig166_4_selfplay_learning_and_external.png": "e228412e9c6d385abab628f2b51a6d9506252d6e6cdddfd58f530120c9b77156",
+    "fig166_5_compute_predictions_harness.png": "2bbd2ab273f6a879b42d4b59f5beba33195e9067319c4c774b7df34894e8675f"
+  },
+  "files": 1091,
+  "harness_unit_tests": 25,
+  "inherited_entries_changed": [
+    "PACKAGE_VERIFICATION.json",
+    "QUARTZ_OVERLAY.md",
+    "README_KO.md",
+    "SHA256SUMS",
+    "verify_offline.py"
+  ],
+  "pyc_files_created": 0,
+  "restore": {
+    "all_prior_heads_covered": true,
+    "bundle": "C10-f49b19167710.bundle",
+    "bundle_sha256": "757f13bc4e27b9b6b26f5f19d88491cea14ea42528db4d95d9e6beabf93627ce",
+    "cost": {
+      "cpu_seconds": 0.138572308,
+      "scope": "backup verification only; not scientific computation",
+      "wall_seconds": 0.8123789280070923
+    },
+    "deferred_in_manifest": [],
+    "head_matches": true,
+    "manifest_head": "f49b19167710496371f50379b7b5b6e8af0dca53",
+    "manifest_tree": "d7d751fac9d0f01dfde3ad44e0339a0297780471",
+    "prior_stage_heads_covered": [
+      {
+        "ancestor_of_restored": true,
+        "head": "0724c9508ca2a2f484994f68ac78cd94b92fc57d",
+        "stage": "R01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "0e5f198fc5f94f085cd812c61e2dc78c508a464a",
+        "stage": "R02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "d4a33f69e7faa852bcd88b8745d824e9ceb31454",
+        "stage": "R03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "a952b44f53bc9bbc59ab35aa89c23fb77fa717df",
+        "stage": "R04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "690d5e1a9361bbffd6a06810836faea8d7354a33",
+        "stage": "R05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "a1ac4220e29c6abdeab2d5ef484a3fe632c3c4ae",
+        "stage": "R06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "2907481365d72dec5428fae92c0000d88174c033",
+        "stage": "R07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "c447b59cc4241a72cfafea5e3c5bbec9a32be73f",
+        "stage": "R08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "55ff79b7d5c333343f9fe37b816bff58bfbc3e68",
+        "stage": "R09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "a9643908d2477177b5d343bb2b6531f8b806c92a",
+        "stage": "R10"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "8b88ee3a59ff10dc017d6ea86bd3e501bcdeb39f",
+        "stage": "C01"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "74b785063b1444d4043cd4251b10f7ec646dd342",
+        "stage": "C02"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "a360e1c4b240b16d7f2f0358bcd227459349bf63",
+        "stage": "C03"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "81dcfb12fd1b73927db54b3420b8ed4198b9a95b",
+        "stage": "C04"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "436ee818209dfcef776d7625732b5ac5326764e1",
+        "stage": "C05"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "200c36455b9b60ea3b31d1c9ad3d858b25555a97",
+        "stage": "C06"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "177ef654681dc7f953f7233b4b9998e8787ebadf",
+        "stage": "C07"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "e1162016c50adc8dfa01905613fe1ad9b6a0aec5",
+        "stage": "C08"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "b38cfeb5112250e6015fb8f58148f0352ea90c1c",
+        "stage": "C09"
+      },
+      {
+        "ancestor_of_restored": true,
+        "head": "f49b19167710496371f50379b7b5b6e8af0dca53",
+        "stage": "C10"
+      }
+    ],
+    "raw_bytes": 108921985,
+    "raw_failures": [],
+    "raw_files": 85,
+    "remaining_bundles": [
+      "C10-f49b19167710.bundle"
+    ],
+    "remote_head": "f49b19167710496371f50379b7b5b6e8af0dca53",
+    "restored_head": "f49b19167710496371f50379b7b5b6e8af0dca53",
+    "restored_tree": "d7d751fac9d0f01dfde3ad44e0339a0297780471",
+    "schema": "origin166_restore_check/v1",
+    "stage": "C10"
+  },
+  "schema": "origin166_final_attestation/v1",
+  "source_head": "79b860a1cd20d3b1ee7f8aeb55a1354e298d4ccd",
+  "source_tree": "cc43ab521ec7c6a21e24fcde82322a127bcf000c",
+  "verify_offline_exit_code": 0,
+  "verify_offline_pass_lines": 4,
+  "verify_offline_replay_line": "PASS: canonical C10 semantic replay, 20 candidates/1271 contexts/22 events/11 raw components; judgments carried as metadata and equal to the judgment log; 20 drift records with P2 unpromoted",
+  "zip_bytes": 18707389,
+  "zip_path": "/home/cosmosapjw/Dropbox/Quartz_PhysMath_MathHarness_Origin166_20261208.zip",
+  "zip_sha256": "56f2980bfc96ed166065e81fb205c80eba15d66cfa6041eb71d19e0026420f4f"
+}
