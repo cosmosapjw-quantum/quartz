@@ -161,5 +161,33 @@
     "novelty_scope": "Connects capsule bottleneck singular-value tail error directly to forced-move blunder rate and derives dual-readout + MCTS compensation rule",
     "reserves": "Exact singular value tail depends on game tactical sparsity; measured empirically across 7 families in C05 (P7)",
     "theory_status": "derived_and_numerically_checked"
+  },
+  "R07": {
+    "consumer": "src/mcts/controller166.rs (MetaController166)",
+    "definition": "Explicit 4-action mathematical controller (stop, cpu_fast, focus_top2, gpu_eval) with dual shadow price, 2-step lookahead, conformal fallback, and I_cache_inv/I_obs_iso",
+    "equation": "q* = argmax_{q feasible} [G_2step^LCB(q|H_t) - rho_t * c_hat(q|H_t)]; rho_t = (dV_ema/c_ema)*(B_init/(B_t+c_ema))",
+    "historical_components": [
+      "quartz_gvoc",
+      "origin161_robust_deadline",
+      "origin165_v5_eb",
+      "best_arm_sequential_halving"
+    ],
+    "implementation_status": "specified_for_C02_controller166",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: ready for C02 Rust implementation and C06 Experiment D gating",
+      "novelty": "N2: non-myopic 2-step primal-dual VOC controller with conformal fallback and strict static/dynamic cache isolation",
+      "rationale": "Locks exact traceable control law fulfilling contract §2.1 and §4 without neural action hijacking",
+      "significance": "S3: eliminates myopic horizon-2 regret (0.178 -> 0.000) and corrupted-observer collapse (0.178 -> 0.000) in simulation"
+    },
+    "lineage": [
+      "N165-R05",
+      "N165-R07"
+    ],
+    "mission_link": "Directly translates CPU observer predictions and GPU evaluations into equal-budget decision quality gains",
+    "name": "Non-Myopic 2-Step Primal-Dual Meta-Controller with Conformal Fallback & Isolation",
+    "novelty_scope": "Explicit non-myopic 2-step horizon primal-dual controller consuming observer forecasts with zero per-game tuning and conformal V5_eb fallback",
+    "reserves": "Dual price warmup on very short budgets (< 3 blocks) requires minimum-block guard (min 2 blocks before early stop)",
+    "theory_status": "derived_and_numerically_checked"
   }
 }

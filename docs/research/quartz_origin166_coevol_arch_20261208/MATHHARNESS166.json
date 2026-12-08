@@ -28,7 +28,7 @@
       "mission_link": "Direct mathematical objective for root computation allocation per paid CPU/GPU budget",
       "name": "Correlated Relative-Gap & Quantile Value of Computation",
       "novelty_scope": "Correlated-covariance and quantile-exceedance VOC formulation replacing marginal variance heuristics",
-      "proposal_weight": 0.16666666632453628,
+      "proposal_weight": 0.1428571423890191,
       "reserves": "Gaussian approximation underestimates multimodal tactical spikes; paired with quantile exceedance and empirical counterfactual G(q|H) in R02",
       "stage": "R01",
       "theory_status": "derived_and_numerically_checked"
@@ -60,7 +60,7 @@
       "mission_link": "Ensures every controller allocation targets actual decision quality rather than inflated MCTS value churn",
       "name": "Realized Terminal Gain G(q|H) & Randomized Counterfactual Fork Protocol",
       "novelty_scope": "Explicit falsification of surrogate-gain equivalence and myopic stopping paired with propensity-logged teacher-free counterfactual forks",
-      "proposal_weight": 0.16666666749156625,
+      "proposal_weight": 0.14285714338933048,
       "reserves": "Paired rollout variance on large games (chess, go9_cn) requires sufficient root diversity and exact-solver anchors on smaller games",
       "stage": "R02",
       "theory_status": "derived_and_numerically_checked"
@@ -93,7 +93,7 @@
       "mission_link": "Provides low-latency calibrated root update forecasts without handcrafted game features",
       "name": "Mori-Zwanzig Telemetry Closure & LSTM + Sherman-Morrison Root-Local Plasticity",
       "novelty_scope": "Mori-Zwanzig non-Markovian subtree memory justification paired with zero-alloc Sherman-Morrison Joseph-symmetrized root-local ridge plasticity",
-      "proposal_weight": 0.16666666722499685,
+      "proposal_weight": 0.14285714316084244,
       "reserves": "Linear local residual cannot capture nonlinear multi-neuron phase transitions; tested against Plastic-CTM and CMM-Koopman in R04/C04",
       "stage": "R03",
       "theory_status": "derived_and_numerically_checked"
@@ -127,7 +127,7 @@
       "mission_link": "Detects transient vs metastable MCTS search regimes to time GPU evaluations and stopping accurately",
       "name": "Plastic Continuous Thought Machine & CMM-Koopman Dual-Store CPU Observer",
       "novelty_scope": "Event-driven NLM + 32x-reduced multi-decay synchronization + Lyapunov-clamped fast weights and CMM STM/LTM Koopman regime observer",
-      "proposal_weight": 0.16666666564948207,
+      "proposal_weight": 0.14285714181040118,
       "reserves": "Must empirically beat or add partial predictive power beyond LSTM+LocalResidual in C04 (P5) to earn runtime promotion",
       "stage": "R04",
       "theory_status": "derived_and_numerically_checked"
@@ -161,7 +161,7 @@
       "mission_link": "Provides high-fidelity game-agnostic policy/value/feature representation for multi-fidelity MCTS across 7 families",
       "name": "Quick-CapsNet Relational Transformer (QCN-RT) with Direct Action Readout & Identity-Init SE",
       "novelty_scope": "Game-agnostic S=(X,E,G,A,M) capsule-transformer with proven S_N invariance, S_L equivariance, and O(NK+K^2+LK) scaling",
-      "proposal_weight": 0.16666666481954648,
+      "proposal_weight": 0.14285714109902783,
       "reserves": "Small boards (N=9) favor dense stems; capsule collapse and SE rank compression must be ablated empirically in C05",
       "stage": "R05",
       "theory_status": "derived_and_numerically_checked"
@@ -194,9 +194,43 @@
       "mission_link": "Explains why neural compression and explicit mathematical search co-evolve rather than substitute for each other",
       "name": "Rank-K Tail Tactical Regret Bound & Direct-Readout / Root-Search Compensation",
       "novelty_scope": "Connects capsule bottleneck singular-value tail error directly to forced-move blunder rate and derives dual-readout + MCTS compensation rule",
-      "proposal_weight": 0.166666668489872,
+      "proposal_weight": 0.14285714424502113,
       "reserves": "Exact singular value tail depends on game tactical sparsity; measured empirically across 7 families in C05 (P7)",
       "stage": "R06",
+      "theory_status": "derived_and_numerically_checked"
+    },
+    "N166-R07": {
+      "consumer": "src/mcts/controller166.rs (MetaController166)",
+      "definition": "Explicit 4-action mathematical controller (stop, cpu_fast, focus_top2, gpu_eval) with dual shadow price, 2-step lookahead, conformal fallback, and I_cache_inv/I_obs_iso",
+      "empirical_events": [],
+      "equation": "q* = argmax_{q feasible} [G_2step^LCB(q|H_t) - rho_t * c_hat(q|H_t)]; rho_t = (dV_ema/c_ema)*(B_init/(B_t+c_ema))",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "quartz_gvoc",
+        "origin161_robust_deadline",
+        "origin165_v5_eb",
+        "best_arm_sequential_halving"
+      ],
+      "implementation_status": "specified_for_C02_controller166",
+      "initial_log_priority": 7.226678649776533e-08,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: ready for C02 Rust implementation and C06 Experiment D gating",
+        "novelty": "N2: non-myopic 2-step primal-dual VOC controller with conformal fallback and strict static/dynamic cache isolation",
+        "rationale": "Locks exact traceable control law fulfilling contract §2.1 and §4 without neural action hijacking",
+        "significance": "S3: eliminates myopic horizon-2 regret (0.178 -> 0.000) and corrupted-observer collapse (0.178 -> 0.000) in simulation"
+      },
+      "lineage": [
+        "N165-R05",
+        "N165-R07"
+      ],
+      "log_priority": 7.226678649776533e-08,
+      "mission_link": "Directly translates CPU observer predictions and GPU evaluations into equal-budget decision quality gains",
+      "name": "Non-Myopic 2-Step Primal-Dual Meta-Controller with Conformal Fallback & Isolation",
+      "novelty_scope": "Explicit non-myopic 2-step horizon primal-dual controller consuming observer forecasts with zero per-game tuning and conformal V5_eb fallback",
+      "proposal_weight": 0.14285714390635795,
+      "reserves": "Dual price warmup on very short budgets (< 3 blocks) requires minimum-block guard (min 2 blocks before early stop)",
+      "stage": "R07",
       "theory_status": "derived_and_numerically_checked"
     }
   },
