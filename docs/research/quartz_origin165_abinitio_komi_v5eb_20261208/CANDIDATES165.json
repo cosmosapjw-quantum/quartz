@@ -239,5 +239,40 @@
     "stage": "R06",
     "theory_status": "runtime_paths_and_segregation_verified",
     "verification": "R06_CHECK.json"
+  },
+  "R07": {
+    "consumer": "check_C02.py, check_C03.py, check_C04.py, check_C06.py, check_C08.py",
+    "definition": "Nine mechanical invariants I1-I9 covering Origin164 binary identity, V2/reuse value identity, tri-state QUARTZ163_TT_REUSE=0 rollback, D4 invariance, inherited 14-lane parity, and Goguen-Meseguer zero-teacher provenance I9.",
+    "empirical_credit": 0,
+    "equation": "NonInterference(Teacher32 U OUT159_NPZ -> theta_H^(g)) = True; mismatch(I1..I9) = 0",
+    "historical_components": [],
+    "id": "N165-R07",
+    "implementation_status": "ready_for_c02_c04_enforcement",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: invariant specification ready for C02-C08 enforcement",
+      "novelty": "N2: Goguen-Meseguer non-interference invariant I9 certifying zero-teacher ab-initio small-NN provenance alongside I1-I8",
+      "rationale": "Formalizes machine-auditable zero-teacher non-interference before any training code executes.",
+      "significance": "S2: prevents silent teacher leakage and guarantees exact rollback and bit-identical inherited checkpoints"
+    },
+    "lineage": [
+      "N164-R07",
+      "N164-C02",
+      "N164-C08"
+    ],
+    "mission_link": "Guarantees exact rollback safety for QUARTZ165_V5_EB and airtight zero-teacher provenance for ab-initio small neural networks.",
+    "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
+    "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
+    "proof": "R07.md",
+    "reserves": [
+      {
+        "operator": "extend_I1_I6_with_I7_I8_I9",
+        "revived_element": "1,472-decision tri-state rollback identity check",
+        "source": "N164-R07"
+      }
+    ],
+    "stage": "R07",
+    "theory_status": "invariant_contract_frozen",
+    "verification": "R07_CHECK.json"
   }
 }

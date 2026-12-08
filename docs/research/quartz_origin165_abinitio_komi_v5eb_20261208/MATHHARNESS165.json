@@ -28,7 +28,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.1666666663332614,
+      "proposal_weight": 0.14285714164655777,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -73,7 +73,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.16666665813652826,
+      "proposal_weight": 0.14285713462078656,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -118,7 +118,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.16666666162753255,
+      "proposal_weight": 0.14285713761307595,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -163,7 +163,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.1666666773801313,
+      "proposal_weight": 0.14285715111530334,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -209,7 +209,7 @@
       "name": "unified_quartz165_v5_eb_commutativity",
       "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
       "proof": "R05.md",
-      "proposal_weight": 0.16666667174653374,
+      "proposal_weight": 0.14285714628650545,
       "reserves": [
         {
           "operator": "promote_eb_into_default_v5_bundle",
@@ -254,7 +254,7 @@
       "name": "hetero_8engine_ecological_diagnostic_expansion",
       "novelty_scope": "Brunswik representative ecological validity across 8 external game engines extended to ab-initio teacher-free small neural networks and Chinese-rules Go.",
       "proof": "R06.md",
-      "proposal_weight": 0.16666666477601283,
+      "proposal_weight": 0.1428571403117733,
       "reserves": [
         {
           "operator": "extend_gnugo_to_cn_go_and_abinitio",
@@ -270,6 +270,46 @@
       "stage": "R06",
       "theory_status": "runtime_paths_and_segregation_verified",
       "verification": "R06_CHECK.json"
+    },
+    "N165-R07": {
+      "consumer": "check_C02.py, check_C03.py, check_C04.py, check_C06.py, check_C08.py",
+      "definition": "Nine mechanical invariants I1-I9 covering Origin164 binary identity, V2/reuse value identity, tri-state QUARTZ163_TT_REUSE=0 rollback, D4 invariance, inherited 14-lane parity, and Goguen-Meseguer zero-teacher provenance I9.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "NonInterference(Teacher32 U OUT159_NPZ -> theta_H^(g)) = True; mismatch(I1..I9) = 0",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R07",
+      "implementation_status": "ready_for_c02_c04_enforcement",
+      "initial_log_priority": 2.983399246832295e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: invariant specification ready for C02-C08 enforcement",
+        "novelty": "N2: Goguen-Meseguer non-interference invariant I9 certifying zero-teacher ab-initio small-NN provenance alongside I1-I8",
+        "rationale": "Formalizes machine-auditable zero-teacher non-interference before any training code executes.",
+        "significance": "S2: prevents silent teacher leakage and guarantees exact rollback and bit-identical inherited checkpoints"
+      },
+      "lineage": [
+        "N164-R07",
+        "N164-C02",
+        "N164-C08"
+      ],
+      "log_priority": 2.983399246832295e-07,
+      "mission_link": "Guarantees exact rollback safety for QUARTZ165_V5_EB and airtight zero-teacher provenance for ab-initio small neural networks.",
+      "name": "identity_rollback_and_zero_teacher_invariants_I1_I9",
+      "novelty_scope": "Goguen-Meseguer information-flow non-interference lattice applied to tabula-rasa small-NN training provenance.",
+      "proof": "R07.md",
+      "proposal_weight": 0.1428571484059978,
+      "reserves": [
+        {
+          "operator": "extend_I1_I6_with_I7_I8_I9",
+          "revived_element": "1,472-decision tri-state rollback identity check",
+          "source": "N164-R07"
+        }
+      ],
+      "stage": "R07",
+      "theory_status": "invariant_contract_frozen",
+      "verification": "R07_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",
