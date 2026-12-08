@@ -32,6 +32,40 @@
     "theory_status": "contract",
     "verification": "C01_CHECK.json"
   },
+  "C02": {
+    "consumer": "C03 target regeneration, C04 cal selection, C05 timing/regime, C06 evaluation, C08 clean build, C09 games",
+    "definition": "Frozen release executable mcts_demo163 implementing QUARTZ163_LAZY_PREFETCH, QUARTZ163_TT_REUSE (thread-local pool with O(occupied) Drop reset and O(256) size) and QUARTZ163_V4, verified with zero mismatches across all seven R04 identity panels.",
+    "empirical_credit": 0,
+    "equation": "build c6e00bb8531e; 20/20 targeted tests; I1-I6 1472/1472; I7 replay 368/368; 99.9% bucket reuse after q0",
+    "historical_components": [
+      "Origin162 C02 identity panels and mcts_demo162",
+      "Origin153 SOURCE_ARENA_STILL_OWNED153 ownership check"
+    ],
+    "id": "N163-C02",
+    "implementation_status": "build c6e00bb8531e; 20/20 targeted tests; I1-I6 1472/1472; I7 368/368; src/ frozen",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D2",
+      "novelty": "N1",
+      "rationale": "all seven identity panels (1,472 x 6 + 368) pass with zero mismatches and 99.9% steady-state bucket recycling while keeping SOURCE_ARENA_STILL_OWNED153 intact",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-C02",
+      "N162-R04"
+    ],
+    "mission_link": "Provides the verified native engine needed for fast 512-visit target regeneration and large-board timing recovery without altering search decisions.",
+    "name": "C02 native executable mcts_demo163 with lazy prefetch, O(occupied) bucket reuse and V4",
+    "novelty_scope": "value-identical transposition-table bucket recycling and lock-free lazy prefetch implementation",
+    "proof": "C02.md",
+    "reserves": [
+      "full native test suite and git-archive bit-identical rebuild are verified at C08",
+      "CPU timing speedup on 13-19-line boards is measured in C05, not inferred from reuse counts"
+    ],
+    "stage": "C02",
+    "theory_status": "all R04 I1-I7 invariants verified with zero mismatches",
+    "verification": "C02_CHECK.json"
+  },
   "R01": {
     "consumer": "R02 network-repair design, C03-C04 GPU repair, C06-C09 post-repair checks",
     "definition": "Empirical decomposition of frozen feature encodings, static vs position-dependent policy logit variance, top-1 legal prior favourites and shared Origin155 initialization across go9_jp, go13_kr, the eight REPAIR8 fan-out lanes and four controls.",

@@ -63,7 +63,9 @@ pub(crate) fn root_minimum160() -> bool {
 /// deadline rule and allocator residency together. Every part keeps its own switch.
 pub(crate) fn v2_161() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var("QUARTZ161_V2").as_deref() == Ok("1") || crate::mcts::tie162::v3_162())
+    *ON.get_or_init(|| std::env::var("QUARTZ161_V2").as_deref() == Ok("1")
+        || crate::mcts::tie162::v3_162()
+        || crate::mcts::tie162::v4_163())
 }
 /// Origin161 switch `QUARTZ161_DEADLINE=robust` (or `QUARTZ161_V2=1`), R02 rule. Within deadline
 /// polling: (a) an interval of fewer than S_MIN161 simulations may raise qbar but never replaces
@@ -594,6 +596,7 @@ pub(crate) fn search154<G: GameState>(
     };
     let tt_slots = engine.tt.size();
     let tt_buckets162 = engine.tt.materialized_buckets();
+    let tt_reused163 = engine.tt.reused_buckets();
     let registry_bytes = engine.root_state().registry.lock().charged_bytes();
     // All durable records were observed at actual expansion requests. No graph
     // traversal, speculative successor replay, or eager child publication occurs.
@@ -685,6 +688,14 @@ pub(crate) fn search154<G: GameState>(
         mem["origin162"] = json!({"v3_bundle": crate::mcts::tie162::v3_162(),
             "lazy_tt": crate::mcts::tie162::lazy_tt162(), "tt_materialized_buckets": tt_buckets162,
             "tie_rule": tie.map(|t| t.name()), "decision": report162});
+    }
+    if crate::mcts::tie162::v4_163() || crate::mcts::tie162::tt_reuse163() || crate::mcts::tie162::lazy_prefetch163() {
+        mem["origin163"] = json!({
+            "v4_bundle": crate::mcts::tie162::v4_163(),
+            "tt_reuse": crate::mcts::tie162::tt_reuse163(),
+            "tt_lazy_prefetch": crate::mcts::tie162::lazy_prefetch163(),
+            "tt_reused_buckets": tt_reused163,
+        });
     }
     // Release locks, observer/evaluator and scratch memory before sampling the
     // declared post-stop tail. The returned payload's serialization is outer work.

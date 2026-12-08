@@ -1,0 +1,60 @@
+{
+  "buckets": {
+    "128": {
+      "mat_mean": 245.4701086956522,
+      "reused_mean_after_q0": 245.16409537166896
+    },
+    "32": {
+      "mat_mean": 232.3953804347826,
+      "reused_mean_after_q0": 232.16409537166896
+    }
+  },
+  "build": {
+    "build_cpu_seconds": 506.96999999999997,
+    "build_wall_seconds": 511.9,
+    "bytes": 25970288,
+    "sha256": "c6e00bb8531e4dc32cd43da97bd1a68fe740cf780c58bfe489f752f49f2ee222",
+    "test_cpu_seconds": 187.96999999999997
+  },
+  "pass": true,
+  "problems": [],
+  "stage": "C02",
+  "tests": {
+    "exit_ok": true,
+    "failed": 0,
+    "new_tests_163": [
+      "mcts::tie162::tests162::tie162_v4_flags_parse_and_rollback",
+      "mcts::tt::tests::tt_lazy_prefetch_matches_eager",
+      "mcts::tt::tests::tt_reuse_concurrent_read_write_and_prefetch",
+      "mcts::tt::tests::tt_reuse_recycles_cleanly_across_searches"
+    ],
+    "passed": 20,
+    "results": [
+      [
+        11,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        0
+      ]
+    ]
+  },
+  "totals": {
+    "I1": 1472,
+    "I2": 1472,
+    "I3": 1472,
+    "I4": 1472,
+    "I5": 1472,
+    "I6": 1472,
+    "arena_drop_ok": 1472,
+    "queries": 1472,
+    "replay_control": 368,
+    "replay_n": 368,
+    "replay_reuse": 368,
+    "reused_gt0_after_q0": 1449,
+    "rule_recomputed": 1472
+  }
+}

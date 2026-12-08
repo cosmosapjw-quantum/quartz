@@ -27,8 +27,11 @@ use crate::mcts::node::{ArenaRef, MctsEdge, MctsNode};
 use bumpalo::Bump;
 use parking_lot::RwLock;
 use smallvec::SmallVec;
+use std::any::{Any, TypeId};
+use std::cell::RefCell;
+use std::collections::HashMap;
 use std::ptr::NonNull;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicPtr, AtomicU64, Ordering};
 
 // ─────────────────────────────────────────────
 // § 설정
@@ -121,6 +124,20 @@ const SLOT_MASK: usize = MAX_ENTRIES_PER_BUCKET - 1;
 /// under heavy concurrent probing.
 const PROBE_WINDOW: usize = 8;
 
+/// Maximum bumpalo arena capacity eligible for thread-local bucket recycling (512 KiB).
+const MAX_RECYCLED_ARENA_BYTES: usize = 512 * 1024;
+
+struct RecycledBucket<M: Copy + Send + Sync + 'static> {
+    slots: Box<[TtSlot<M>]>,
+    occupied: Vec<u16>,
+    arena: Bump,
+}
+
+thread_local! {
+    static TT_POOL163: RefCell<HashMap<TypeId, Vec<Box<dyn Any>>>> =
+        RefCell::new(HashMap::new());
+}
+
 struct TtBucket<M: Copy + Send + Sync + 'static> {
     /// Phase 7 F: fixed-size open-addressing slot array.
     /// `len() == MAX_ENTRIES_PER_BUCKET`. Each slot is `TtSlot::VACANT`
@@ -128,6 +145,11 @@ struct TtBucket<M: Copy + Send + Sync + 'static> {
     /// eviction overwrites in place (the displaced node body is left
     /// in the Bump until `TtBucket::Drop`).
     slots: Box<[TtSlot<M>]>,
+    /// Origin163 R03 (`QUARTZ163_TT_REUSE=1`): exact list of occupied slot
+    /// indices for O(occupied) Drop reset and O(256) `tt.size()`.
+    occupied: Vec<u16>,
+    reuse_track: bool,
+    reused_from_pool: bool,
     /// Bumpalo arena: all `MctsNode<M>` bodies AND per-node edge slabs
     /// (Phase 7 C, 2026-04-26) for this bucket are allocated here.
     /// Bumpalo guarantees pointer stability for the life of the Bump,
@@ -174,71 +196,104 @@ unsafe impl<M: Copy + Send + Sync + 'static> Sync for TtBucket<M> {}
 
 impl<M: Copy + Send + Sync + 'static> TtBucket<M> {
     fn new() -> Self {
-        // Pre-allocate the slot array filled with `VACANT`. Allocation
-        // pattern: vec! macro → Box<[TtSlot<M>]> via into_boxed_slice.
-        // The vec is stack-built then heap-shrunk; no separate raw
-        // alloc helper needed.
         let slots = vec![TtSlot::<M>::VACANT; MAX_ENTRIES_PER_BUCKET].into_boxed_slice();
         TtBucket {
             slots,
-            // Initial bumpalo chunk sized to amortize first-touch zero-fault
-            // cost across many node bodies + edge slabs. Profiling
-            // (artifacts/profiling_20260428) attributed ~20% of cumulative
-            // CPU to the kernel page-fault path through bumpalo's grow
-            // chunks — pre-sizing the first chunk to 64 KiB collapses the
-            // initial doubling sequence (1 KiB → 2 → 4 → 8 → 16 → 32 → 64)
-            // into a single allocation, cutting first-touch faults ~6×.
+            occupied: Vec::new(),
+            reuse_track: false,
+            reused_from_pool: false,
             arena: Bump::with_capacity(64 * 1024),
         }
     }
 
-    /// Origin162 `QUARTZ162_LAZY_TT=1` (R03): an untouched bucket holds an empty slot slice and an
-    /// empty arena; `ensure` gives it the eager layout at its first insertion. Every reader treats
-    /// an empty slice as a bucket of vacant slots, so the table's answers are unchanged.
-    fn lazy() -> Self {
+    /// Origin162 `QUARTZ162_LAZY_TT=1` / Origin163 `QUARTZ163_TT_REUSE=1` (R03): an untouched
+    /// bucket holds an empty slot slice and an empty arena; `ensure` gives it the eager layout
+    /// (fresh or popped from `TT_POOL163`) at its first insertion and publishes `slot_ptr`.
+    fn lazy(reuse_track: bool) -> Self {
         TtBucket {
             slots: Vec::new().into_boxed_slice(),
+            occupied: Vec::new(),
+            reuse_track,
+            reused_from_pool: false,
             arena: Bump::new(),
         }
     }
 
     #[inline]
-    fn ensure(&mut self) {
+    fn ensure(&mut self, slot_ptr: &AtomicPtr<TtSlot<M>>) {
         if self.slots.is_empty() {
-            *self = TtBucket::new();
+            if self.reuse_track {
+                let recycled = TT_POOL163
+                    .try_with(|cell| {
+                        cell.try_borrow_mut().ok().and_then(|mut map| {
+                            map.get_mut(&TypeId::of::<M>())
+                                .and_then(|list| list.pop())
+                                .and_then(|b| b.downcast::<RecycledBucket<M>>().ok())
+                        })
+                    })
+                    .ok()
+                    .flatten();
+                if let Some(r) = recycled {
+                    self.slots = r.slots;
+                    self.occupied = r.occupied;
+                    self.arena = r.arena;
+                    self.reused_from_pool = true;
+                } else {
+                    self.slots = vec![TtSlot::<M>::VACANT; MAX_ENTRIES_PER_BUCKET].into_boxed_slice();
+                    self.occupied = Vec::with_capacity(64);
+                    self.arena = Bump::with_capacity(64 * 1024);
+                }
+            } else {
+                self.slots = vec![TtSlot::<M>::VACANT; MAX_ENTRIES_PER_BUCKET].into_boxed_slice();
+                self.arena = Bump::with_capacity(64 * 1024);
+            }
+            slot_ptr.store(self.slots.as_ptr() as *mut TtSlot<M>, Ordering::Release);
         }
     }
 }
 
 impl<M: Copy + Send + Sync + 'static> Drop for TtBucket<M> {
     fn drop(&mut self) {
-        // Phase 7 F (2026-04-26): walk the slot array and drop_in_place
-        // every populated MctsNode<M> body before the Bump frees its
-        // chunks. Same discipline as the pre-Phase-7 HashMap drain: the
-        // arena does not run Drop on its allocations, so the explicit
-        // walk is required to release each node's heap-owned sub-allocs
-        // (OnceLock<Box<...>> candidates) and — Phase 7 C — invoke
-        // `MctsNode::Drop` which drains the edge slab.
-        //
-        // Field drop order: `slots` (declaration-order first) drains
-        // surviving bodies, then `arena` (next field) frees the Bump
-        // chunks. Bodies that were *evicted* during the bucket's life
-        // are not reachable from `slots` and thus are NOT
-        // drop_in_place'd (matches the HashMap path's pre-Phase-7
-        // eviction behavior — see the eviction note in §
-        // "Per-bucket bumpalo storage" below).
-        //
-        // Safety
-        //   Each `Some(node)` slot is the master reference to a node
-        //   body in `self.arena`. By the engine's drop-order discipline
-        //   no concurrent reader exists; `&mut self` excludes anyone
-        //   else. `drop_in_place` runs `MctsNode::Drop` exactly once
-        //   per surviving body.
+        if self.reuse_track {
+            if self.slots.is_empty() {
+                return;
+            }
+            for idx in self.occupied.drain(..) {
+                let slot = unsafe { self.slots.get_unchecked_mut(idx as usize) };
+                if let Some(node_ref) = slot.node {
+                    let raw: *mut MctsNode<M> =
+                        crate::mcts::node::ArenaRef::as_ptr(&node_ref) as *mut MctsNode<M>;
+                    unsafe {
+                        std::ptr::drop_in_place(raw);
+                    }
+                }
+                *slot = TtSlot::VACANT;
+            }
+            debug_assert!(self.slots.iter().all(|s| s.is_vacant()));
+            if self.arena.allocated_bytes() <= MAX_RECYCLED_ARENA_BYTES {
+                self.arena.reset();
+                let slots = std::mem::replace(&mut self.slots, Vec::new().into_boxed_slice());
+                let occupied = std::mem::take(&mut self.occupied);
+                let arena = std::mem::replace(&mut self.arena, Bump::new());
+                let _ = TT_POOL163.try_with(|cell| {
+                    if let Ok(mut map) = cell.try_borrow_mut() {
+                        let list = map.entry(TypeId::of::<M>()).or_default();
+                        if list.len() < NUM_BUCKETS {
+                            list.push(Box::new(RecycledBucket::<M> {
+                                slots,
+                                occupied,
+                                arena,
+                            }));
+                        }
+                    }
+                });
+            }
+            return;
+        }
         for slot in self.slots.iter() {
             if let Some(node_ref) = slot.node {
                 let raw: *mut MctsNode<M> =
                     crate::mcts::node::ArenaRef::as_ptr(&node_ref) as *mut MctsNode<M>;
-                // SAFETY: documented above.
                 unsafe {
                     std::ptr::drop_in_place(raw);
                 }
@@ -296,12 +351,18 @@ pub struct TranspositionTable<M: Copy + Send + Sync + 'static> {
     enabled: bool,
     /// Origin162 R03: buckets are materialized at their first insertion (`TtBucket::lazy`).
     lazy: bool,
+    /// Origin163 R03: lock-free prefetch on materialized lazy buckets via `slot_ptrs`.
+    lazy_prefetch: bool,
+    /// Origin163 R03: thread-local bucket reuse with O(occupied) reset and O(256) size.
+    reuse: bool,
     /// Per-bucket `RwLock<TtBucket>` (Phase 6.2, 2026-04-25). The hit path
     /// in `get_or_create` and `get` takes a read lock so multiple threads
     /// can probe the same bucket in parallel; the miss path of
     /// `get_or_create` upgrades to a write lock for the alloc + insert.
     /// See the safety note on `TtBucket`'s `unsafe Sync` impl above.
     buckets: Vec<RwLock<TtBucket<M>>>,
+    /// Origin163 R03: atomic slot-array base pointers published via Release in `ensure()`.
+    slot_ptrs: Box<[AtomicPtr<TtSlot<M>>]>,
     /// Per-bucket counters avoid a single global atomic cache-line hotspot
     /// during parallel search. `hit_rate()` and `contention_snapshot()` fold
     /// these counters after the search, where O(NUM_BUCKETS) reads are cheap.
@@ -473,14 +534,30 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         std::array::from_fn(|i|self.proof111_stats[i].load(Ordering::Relaxed))
     }
     pub fn new_enabled(enabled: bool) -> Self {
-        Self::with_layout(enabled, crate::mcts::tie162::lazy_tt162())
+        Self::with_layout_163(
+            enabled,
+            crate::mcts::tie162::lazy_tt162(),
+            crate::mcts::tie162::lazy_prefetch163(),
+            crate::mcts::tie162::tt_reuse163(),
+        )
     }
 
     /// `lazy = true`: Origin162 R03 lazy buckets (value-identical; see `TtBucket::lazy`).
     pub(crate) fn with_layout(enabled: bool, lazy: bool) -> Self {
+        Self::with_layout_163(enabled, lazy, false, false)
+    }
+
+    /// Origin163 R03 layout constructor supporting lazy prefetch and thread-local bucket reuse.
+    pub(crate) fn with_layout_163(enabled: bool, lazy: bool, lazy_prefetch: bool, reuse: bool) -> Self {
+        let lazy = lazy || reuse;
+        let lazy_prefetch = lazy_prefetch || reuse;
         let buckets = (0..NUM_BUCKETS)
-            .map(|_| RwLock::new(if lazy { TtBucket::lazy() } else { TtBucket::new() }))
+            .map(|_| RwLock::new(if lazy { TtBucket::lazy(reuse) } else { TtBucket::new() }))
             .collect();
+        let slot_ptrs = (0..NUM_BUCKETS)
+            .map(|_| AtomicPtr::new(std::ptr::null_mut()))
+            .collect::<Vec<_>>()
+            .into_boxed_slice();
         let stats = (0..NUM_BUCKETS)
             .map(|_| TtBucketStats::new())
             .collect::<Vec<_>>()
@@ -488,7 +565,10 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         TranspositionTable {
             enabled,
             lazy,
+            lazy_prefetch,
+            reuse,
             buckets,
+            slot_ptrs,
             stats,
             decided_leaf: std::sync::atomic::AtomicBool::new(false),
             proof111_mode: std::sync::atomic::AtomicU32::new(0),
@@ -546,20 +626,12 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
 
     fn insert_missing_locked(
         bucket: &mut TtBucket<M>,
+        slot_ptr: &AtomicPtr<TtSlot<M>>,
         hash: u64,
         terminal_value: Option<f32>,
         slot_start: usize,
     ) -> ArenaRef<MctsNode<M>> {
-        // Find insertion slot: first vacant in window, else evict the
-        // lowest-`n_total` slot. Eviction does NOT drop_in_place the
-        // displaced body — outstanding `ArenaRef`s elsewhere in the
-        // tree may still reference it. The body is reclaimed at
-        // bucket-Drop time only if it remains in a slot; otherwise it
-        // lives unreferenced in the Bump (acceptable per the Phase 3
-        // arena leak contract). This matches the pre-Phase-7 HashMap
-        // eviction policy (which `bucket.map.remove(victim_hash)`
-        // dropped the ArenaRef without touching the body).
-        bucket.ensure(); // lazy bucket (R03): eager layout before the first insertion
+        bucket.ensure(slot_ptr); // lazy/reused bucket (R03): eager layout before the first insertion
         let mut insert_idx = slot_start;
         let mut min_n: u32 = u32::MAX;
         let mut min_idx = slot_start;
@@ -604,6 +676,9 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
                 hash,
                 node: Some(node),
             };
+        }
+        if found_vacant && bucket.reuse_track {
+            bucket.occupied.push(insert_idx as u16);
         }
         node
     }
@@ -661,7 +736,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         }
 
         stats.misses.fetch_add(1, Ordering::Relaxed);
-        Self::insert_missing_locked(&mut bucket, hash, terminal_value, slot_start)
+        Self::insert_missing_locked(&mut bucket, &self.slot_ptrs[bucket_idx], hash, terminal_value, slot_start)
     }
 
     /// Resolve several child hashes while coalescing work by TT bucket.
@@ -748,6 +823,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
                     stats.misses.fetch_add(1, Ordering::Relaxed);
                     Self::insert_missing_locked(
                         &mut bucket,
+                        &self.slot_ptrs[bucket_idx],
                         hash,
                         lookups[j].terminal_value,
                         slot_start,
@@ -809,7 +885,7 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         if let Some(t0) = t0 {
             self.record_write_lock_wait(t0.elapsed().as_nanos() as u64);
         }
-        bucket.ensure(); // no-op: the node was inserted into this bucket
+        bucket.ensure(&self.slot_ptrs[idx]); // no-op: the node was inserted into this bucket
 
         // Double-check after acquiring the write lock.
         let existing = node.edges_ptr.load(Ordering::Relaxed);
@@ -848,32 +924,25 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
     /// non-x86_64 targets this fn is a no-op.
     #[inline(always)]
     pub fn prefetch(&self, hash: u64) {
-        if !self.enabled || self.lazy {
+        if !self.enabled || (self.lazy && !self.lazy_prefetch) {
             return;
         }
         #[cfg(target_arch = "x86_64")]
         {
             let bucket_idx = Self::bucket_idx(hash);
             let slot_start = Self::slot_start(hash);
-            // SAFETY:
-            //   - `RwLock::data_ptr()` is valid for the life of the TT —
-            //     the underlying `TtBucket<M>` is heap-pinned by the
-            //     parking_lot RwLock and never moves.
-            //   - The non-atomic read of `bucket.slots.as_ptr()` is
-            //     race-free in practice: `slots` is a `Box<[TtSlot<M>]>`
-            //     set once in `TtBucket::new` and never reassigned, so
-            //     the pointer field's bit pattern is invariant after
-            //     construction (any thread reading observes the same
-            //     stable pointer).
-            //   - `_mm_prefetch` is a hint that issues no architectural
-            //     load and cannot fault, even if the address is
-            //     pathological. Worst case it is silently dropped by the
-            //     CPU.
             unsafe {
                 use std::arch::x86_64::{_mm_prefetch, _MM_HINT_T0};
-                let bucket_ptr = self.buckets[bucket_idx].data_ptr();
-                let slot_ptr = (*bucket_ptr).slots.as_ptr().add(slot_start);
-                _mm_prefetch::<_MM_HINT_T0>(slot_ptr as *const i8);
+                if self.lazy {
+                    let base = self.slot_ptrs[bucket_idx].load(Ordering::Acquire);
+                    if !base.is_null() {
+                        _mm_prefetch::<_MM_HINT_T0>(base.add(slot_start) as *const i8);
+                    }
+                } else {
+                    let bucket_ptr = self.buckets[bucket_idx].data_ptr();
+                    let slot_ptr = (*bucket_ptr).slots.as_ptr().add(slot_start);
+                    _mm_prefetch::<_MM_HINT_T0>(slot_ptr as *const i8);
+                }
             }
         }
         #[cfg(not(target_arch = "x86_64"))]
@@ -920,6 +989,14 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         self.buckets.iter().filter(|b| !b.read().slots.is_empty()).count()
     }
 
+    /// Origin163 R03 diagnostic: buckets satisfied from the thread-local bucket pool.
+    pub fn reused_buckets(&self) -> usize {
+        if !self.reuse {
+            return 0;
+        }
+        self.buckets.iter().filter(|b| b.read().reused_from_pool).count()
+    }
+
     pub fn is_lazy(&self) -> bool {
         self.lazy
     }
@@ -927,6 +1004,9 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
     pub fn size(&self) -> usize {
         if !self.enabled {
             return 0;
+        }
+        if self.reuse {
+            return self.buckets.iter().map(|b| b.read().occupied.len()).sum();
         }
         // Phase 7 F/G: linear count of occupied slots per bucket. With
         // TOTAL_TT_SLOTS = 256 K, this is only used for diagnostics,
@@ -1223,5 +1303,104 @@ mod tests {
         assert_eq!(eager.size(), lazy.size());
         assert!(lazy.materialized_buckets() <= 7);
         assert_eq!(eager.materialized_buckets(), NUM_BUCKETS);
+    }
+
+    // Origin163 R03/R04: lock-free lazy prefetch and thread-local bucket reuse.
+    #[test]
+    fn tt_lazy_prefetch_matches_eager() {
+        use std::sync::atomic::Ordering;
+        let eager = TranspositionTable::<usize>::with_layout_163(true, false, false, false);
+        let lp = TranspositionTable::<usize>::with_layout_163(true, true, true, false);
+        let h = 0x1122_3344_5566_7705u64;
+        let bidx = TranspositionTable::<usize>::bucket_idx(h);
+        assert!(lp.slot_ptrs[bidx].load(Ordering::Acquire).is_null());
+        lp.prefetch(h); // safe no-op before materialization
+        let a = eager.get_or_create(h, None);
+        let b = lp.get_or_create(h, None);
+        assert_eq!(a.hash, b.hash);
+        assert!(!lp.slot_ptrs[bidx].load(Ordering::Acquire).is_null());
+        lp.prefetch(h); // prefetches materialized bucket
+        assert_eq!(eager.size(), lp.size());
+        assert_eq!(lp.reused_buckets(), 0);
+    }
+
+    #[test]
+    fn tt_reuse_recycles_cleanly_across_searches() {
+        use std::sync::atomic::Ordering;
+        // Distinct move type isolates this test's thread-local pool from parallel tests.
+        #[derive(Clone, Copy)]
+        struct TestMove163(u16);
+        let mut x: u64 = 0x517c_c1b7_2722_0a95;
+        let mut first_hashes = Vec::new();
+        for round in 0..3u64 {
+            let eager = TranspositionTable::<TestMove163>::with_layout_163(true, false, false, false);
+            let reused = TranspositionTable::<TestMove163>::with_layout_163(true, true, true, true);
+            for step in 0..6_000u64 {
+                x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                let bucket = (x >> 33) % 11;
+                let slot = (x >> 41) % 24;
+                let tag = ((x >> 50) % 64) + round * 128;
+                let hash = bucket | (slot << BUCKET_INDEX_BITS) | (tag << 40) | 1;
+                if round == 0 && step < 64 {
+                    first_hashes.push(hash);
+                }
+                let a = eager.get_or_create(hash, None);
+                let b = reused.get_or_create(hash, None);
+                assert_eq!(a.hash, b.hash);
+                let n = ((x >> 20) % 5) as u32;
+                a.n_total.store(n, Ordering::Relaxed);
+                b.n_total.store(n, Ordering::Relaxed);
+                reused.prefetch(hash);
+            }
+            if round > 0 {
+                for &old_h in &first_hashes {
+                    assert!(reused.get(old_h).is_none(), "stale hash survived bucket recycling");
+                }
+                assert!(reused.reused_buckets() > 0, "expected pooled buckets on round {round}");
+            }
+            let scan_count: usize = reused
+                .buckets
+                .iter()
+                .map(|b| b.read().slots.iter().filter(|s| !s.is_vacant()).count())
+                .sum();
+            assert_eq!(reused.size(), scan_count, "O(256) occupied size diverged from full scan");
+            assert_eq!(reused.size(), eager.size());
+        }
+    }
+
+    #[test]
+    fn tt_reuse_concurrent_read_write_and_prefetch() {
+        use std::sync::Arc;
+        #[derive(Clone, Copy)]
+        struct ConcMove163(u8);
+        let tt = Arc::new(TranspositionTable::<ConcMove163>::with_layout_163(true, true, true, true));
+        let mut handles = Vec::new();
+        for tid in 0..4u64 {
+            let tt_c = Arc::clone(&tt);
+            handles.push(std::thread::spawn(move || {
+                let mut batch = Vec::with_capacity(16);
+                for k in 0..500u64 {
+                    let h = ((tid * 1000 + k).wrapping_mul(0x9e37_79b9_7f4a_7c15)) | 1;
+                    tt_c.prefetch(h);
+                    let n = tt_c.get_or_create(h, None);
+                    assert_eq!(n.hash, h);
+                    batch.push(TtLookup::new(h ^ 0x1000, None));
+                    if batch.len() == 16 {
+                        tt_c.get_or_create_batch(&mut batch);
+                        assert!(batch.iter().all(|l| l.node.is_some()));
+                        batch.clear();
+                    }
+                }
+            }));
+        }
+        for h in handles {
+            h.join().unwrap();
+        }
+        let scan_count: usize = tt
+            .buckets
+            .iter()
+            .map(|b| b.read().slots.iter().filter(|s| !s.is_vacant()).count())
+            .sum();
+        assert_eq!(tt.size(), scan_count);
     }
 }

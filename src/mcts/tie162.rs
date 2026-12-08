@@ -40,9 +40,32 @@ pub(crate) fn v3_162() -> bool {
     *ON.get_or_init(|| std::env::var("QUARTZ162_V3").as_deref() == Ok("1"))
 }
 
+pub(crate) fn v4_163() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ163_V4").as_deref() == Ok("1"))
+}
+
+pub(crate) fn tt_reuse163() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ163_TT_REUSE").as_deref() == Ok("1") || v4_163())
+}
+
+pub(crate) fn lazy_prefetch163() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ163_LAZY_PREFETCH").as_deref() == Ok("1") || tt_reuse163())
+}
+
 pub(crate) fn lazy_tt162() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var("QUARTZ162_LAZY_TT").as_deref() == Ok("1") || v3_162())
+    *ON.get_or_init(|| std::env::var("QUARTZ162_LAZY_TT").as_deref() == Ok("1") || v3_162() || tt_reuse163())
+}
+
+#[cfg(test)]
+fn parse_tt163(lazy_env: bool, v3: bool, pref_env: bool, reuse_env: bool, v4: bool) -> (bool, bool, bool) {
+    let reuse = reuse_env || v4;
+    let pref = pref_env || reuse;
+    let lazy = lazy_env || v3 || reuse;
+    (lazy, pref, reuse)
 }
 
 fn parse162(value: Option<&str>, v3: bool) -> Result<Option<Tie162>, String> {
@@ -59,7 +82,7 @@ fn parse162(value: Option<&str>, v3: bool) -> Result<Option<Tie162>, String> {
 /// The process's rule; an unknown value is a configuration error reported on first use.
 pub(crate) fn tie162() -> Result<Option<Tie162>, String> {
     static MODE: OnceLock<Result<Option<Tie162>, String>> = OnceLock::new();
-    MODE.get_or_init(|| parse162(std::env::var("QUARTZ162_TIE").ok().as_deref(), v3_162())).clone()
+    MODE.get_or_init(|| parse162(std::env::var("QUARTZ162_TIE").ok().as_deref(), v3_162() || v4_163())).clone()
 }
 
 /// One root edge as the rules see it: move id, prior, visits, summed value (root player's view).
@@ -225,5 +248,15 @@ mod tests162 {
         assert_eq!(parse162(Some("last"), false), Ok(Some(Tie162::Last)));
         assert!(parse162(Some("Prior"), false).is_err());
         assert!(parse162(Some(""), false).is_err());
+    }
+
+    #[test]
+    fn tie162_v4_flags_parse_and_rollback() {
+        assert_eq!(parse_tt163(false, false, false, false, false), (false, false, false));
+        assert_eq!(parse_tt163(true, false, false, false, false), (true, false, false));
+        assert_eq!(parse_tt163(true, false, true, false, false), (true, true, false));
+        assert_eq!(parse_tt163(false, false, false, true, false), (true, true, true));
+        assert_eq!(parse_tt163(false, false, false, false, true), (true, true, true));
+        assert_eq!(parse_tt163(false, true, false, false, false), (true, false, false));
     }
 }
