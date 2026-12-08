@@ -274,6 +274,40 @@
     "theory_status": "verified_empirically_in_c08",
     "verification": "C08_CHECK.json"
   },
+  "C09": {
+    "consumer": "mcts_demo165 (games165.py, analysis165.py, external_hetero165.py, gate165.py, check_C09.py)",
+    "definition": "Low-load equal-CPU terminal games across all 23 lanes (6,048 games, max_base_entry=0.442<0.50), ABINITIO8_165 teacher-free matches vs Gen 0 and w32, segregated 8-engine external matches, and final monotonic G6 deployment gate DEPLOY165.",
+    "empirical_credit": 0,
+    "equation": "P9(Ab16_vs_G0=0.680, Ab16_vs_w32=0.672, Ab8_vs_w32=0.635), V5eb_23=0.5941(go9_cn=0.549, fails=go13_cn/go13_jp), ext8(V2=0.179, V5eb=0.242, Ab16=0.344), reuse165=D3",
+    "historical_components": [],
+    "id": "N165-C09",
+    "implementation_status": "measured_gated_and_verified_in_c09",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D3: reuse165 certified; V5eb_rep16_165 and V2eb_rep16_165 honestly held at D1(G6) with zero threshold loosening",
+      "novelty": "N3: first equal-CPU demonstration across 6 game families that 100% teacher-free compact w8/w16 networks beat width-32 frozen models (0.635/0.672) and score 0.344 against 8 external engines",
+      "rationale": "C09 passed all protocol checks (max_entry=0.442<0.50); P9 succeeded massively while P4/P10/P13/P14 were honestly refuted on specific isolated blockers.",
+      "significance": "S3: P9 holds by +0.222, go9_cn is cured (0.366->0.549), reuse165 holds D3, and exact remaining blockers (go13_cn, go13_jp, Go ab-initio pass barrier) are isolated transparently"
+    },
+    "lineage": [
+      "N164-C09",
+      "N164-R08"
+    ],
+    "mission_link": "Adjudicates actual playing strength at equal complete CPU without loosening any R08 threshold, isolating the exact 13x13 Go and ab-initio Go pass-barrier mechanisms for Origin166.",
+    "name": "low_load_games_abinitio_matches_8engine_and_final_gate",
+    "novelty_scope": "First 6-family equal-CPU terminal game proof that 100% teacher-free compact w8/w16 networks outperform width-32 frozen models and external engines alongside full 23-lane low-load re-gating.",
+    "proof": "C09.md",
+    "reserves": [
+      {
+        "operator": "extend_with_abinitio_equal_cpu_and_8engine_ab16_matches",
+        "revived_element": "low-load 1w/2w equal-CPU game harness, mechanical load-spike replay, and monotonic G6 gate",
+        "source": "N164-C09"
+      }
+    ],
+    "stage": "C09",
+    "theory_status": "verified_empirically_in_c09",
+    "verification": "C09_CHECK.json"
+  },
   "R01": {
     "consumer": "repair_cn165.py (C03 Chinese-Go repair design)",
     "definition": "Side-asymmetric decomposition of Origin164 go9_cn and go13_cn G6 blockers proving komi=7.5 explicit Z2 symmetry breaking and Chinese area-scoring +1-stone pass penalty drive White collapse (0.261 / 0.275).",

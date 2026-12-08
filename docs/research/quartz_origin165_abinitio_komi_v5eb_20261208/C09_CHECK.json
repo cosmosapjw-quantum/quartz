@@ -1,0 +1,177 @@
+{
+  "abinitio_games": {
+    "w16_vs_Gen0": {
+      "ci95": [
+        0.6263857197971782,
+        0.7271566220238096
+      ],
+      "score": 0.6798540965207632
+    },
+    "w16_vs_frozen32": {
+      "ci95": [
+        0.6338272794913421,
+        0.7084978104185812
+      ],
+      "score": 0.6721643518518517
+    },
+    "w8_vs_Gen0": {
+      "ci95": [
+        0.6317890993672243,
+        0.7417212301587303
+      ],
+      "score": 0.6889143607893607
+    },
+    "w8_vs_frozen32": {
+      "ci95": [
+        0.5976070713570715,
+        0.6693005466075318
+      ],
+      "score": 0.6346891534391534
+    }
+  },
+  "cls_go9_cn": {
+    "w16": {
+      "baseline_entry_ratio": 0.03881349895697807,
+      "candidate_entry_ratio": 0.038857109629963436,
+      "censored": 7,
+      "ci95": [
+        0.2894736842105263,
+        0.5909090909090909
+      ],
+      "completed": 41,
+      "g6_lane_fail": false,
+      "games": 48,
+      "pass_share_baseline": 0.04699181203275187,
+      "pass_share_candidate": 0.09261887863733144,
+      "pass_share_diff": 0.04562706660457957,
+      "points": 18.0,
+      "score": 0.43902439024390244,
+      "upper95_safe": 0.5909090909090909,
+      "wilson_u95": 0.5895947277789392
+    },
+    "w8": {
+      "baseline_entry_ratio": 0.038864378075461004,
+      "candidate_entry_ratio": 0.039890682579716674,
+      "censored": 15,
+      "ci95": [
+        0.7333333333333333,
+        0.9477226720647753
+      ],
+      "completed": 33,
+      "g6_lane_fail": false,
+      "games": 48,
+      "pass_share_baseline": 0.08810020876826723,
+      "pass_share_candidate": 0.15110004151100043,
+      "pass_share_diff": 0.0629998327427332,
+      "points": 28.0,
+      "score": 0.8484848484848485,
+      "upper95_safe": 0.9477226720647753,
+      "wilson_u95": 0.9334954271839243
+    }
+  },
+  "cn2_games": {
+    "go13_cn": {
+      "baseline_entry_ratio": 0.2895818826944906,
+      "candidate_entry_ratio": 0.07477073343689414,
+      "censored": 42,
+      "ci95": [
+        0.21568627450980393,
+        0.44831896551724115
+      ],
+      "completed": 54,
+      "g6_lane_fail": true,
+      "games": 96,
+      "pass_share_baseline": 0.023443223443223443,
+      "pass_share_candidate": 0.039688372776716156,
+      "pass_share_diff": 0.016245149333492713,
+      "points": 18.0,
+      "score": 0.3333333333333333,
+      "upper95_safe": 0.4663903639887064,
+      "wilson_u95": 0.4663903639887064
+    },
+    "go9_cn": {
+      "baseline_entry_ratio": 0.33633132481956085,
+      "candidate_entry_ratio": 0.05434616698526686,
+      "censored": 14,
+      "ci95": [
+        0.42857142857142855,
+        0.6585437589670015
+      ],
+      "completed": 82,
+      "g6_lane_fail": false,
+      "games": 96,
+      "pass_share_baseline": 0.02681645225584345,
+      "pass_share_candidate": 0.1268521864835562,
+      "pass_share_diff": 0.10003573422771275,
+      "points": 45.0,
+      "score": 0.5487804878048781,
+      "upper95_safe": 0.6585437589670015,
+      "wilson_u95": 0.651887299785124
+    }
+  },
+  "external_games_aggregate": {
+    "abinitio_w16_families_with_points": [
+      "connect4",
+      "go",
+      "gomoku",
+      "hex",
+      "tictactoe"
+    ],
+    "abinitio_w16_mean_score": 0.34375,
+    "abinitio_w16_total_draws": 6,
+    "abinitio_w16_total_wins": 23,
+    "delta": 0.06331168831168835,
+    "mean_V2_frozen": 0.1791125541125541,
+    "mean_V5eb_rep165": 0.24242424242424246
+  },
+  "levels": {
+    "V2eb_rep16_165": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "V5eb_rep16_165": [
+      "D1",
+      [
+        "G6"
+      ]
+    ],
+    "reuse165": [
+      "D3",
+      []
+    ]
+  },
+  "max_baseline_entry_ratio_primary": 0.44241481037025926,
+  "pass": true,
+  "predictions": {
+    "P10": false,
+    "P13": false,
+    "P14": false,
+    "P4": false,
+    "P9": true
+  },
+  "primary_scores": {
+    "V2eb_rep16_165_vs_V2_rep16_165_23": {
+      "ci95": [
+        0.4617095054992114,
+        0.5172142423515406
+      ],
+      "fails": [],
+      "score": 0.488819626835786
+    },
+    "V5eb_rep16_165_vs_V2_frozen32_23": {
+      "ci95": [
+        0.5657672322800628,
+        0.6202266913839275
+      ],
+      "fails": [
+        "go13_cn",
+        "go13_jp"
+      ],
+      "score": 0.5940588519207765
+    }
+  },
+  "problems": [],
+  "stage": "C09"
+}

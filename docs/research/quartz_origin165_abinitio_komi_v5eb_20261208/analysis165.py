@@ -404,6 +404,107 @@ def repair_and_rules():
     return out
 
 
+def games():
+    gdir = E.RUN / "games165"
+    raw = {}
+    for lane in E.lanes():
+        with gzip.open(gdir / f"{lane}.json.gz", "rt") as f:
+            raw[lane] = json.load(f)
+
+    def score_lane_matchup(lane, matchup_key, tag_name):
+        d = raw[lane]
+        recs = [r for r in d["records"] if r["matchup"] == matchup_key]
+        comp = [r for r in recs if r["status"] == "completed"]
+        budget = d["cpu_budget_ns"]
+        base_entries = [r["entry_median_ns"]["baseline"] for r in recs]
+        cand_entries = [r["entry_median_ns"]["candidate"] for r in recs]
+        base_med_ratio = (sorted(base_entries)[len(base_entries) // 2] / budget) if base_entries else 0.0
+        cand_med_ratio = (sorted(cand_entries)[len(cand_entries) // 2] / budget) if cand_entries else 0.0
+        pass_c = sum(r["pass_moves"]["candidate"] for r in recs)
+        tot_c = sum(r["total_moves"]["candidate"] for r in recs)
+        pass_b = sum(r["pass_moves"]["baseline"] for r in recs)
+        tot_b = sum(r["total_moves"]["baseline"] for r in recs)
+        info = dict(
+            games=len(recs), completed=len(comp), censored=len(recs) - len(comp),
+            baseline_entry_ratio=base_med_ratio, candidate_entry_ratio=cand_med_ratio,
+            pass_share_candidate=pass_c / max(1, tot_c),
+            pass_share_baseline=pass_b / max(1, tot_b),
+            pass_share_diff=(pass_c / max(1, tot_c)) - (pass_b / max(1, tot_b)),
+        )
+        if not comp:
+            info.update(score=None, ci95=None, wilson_u95=1.0, upper95_safe=1.0, g6_lane_fail=False)
+            return None, info
+        vals = np.array([(1.0 + float(r["candidate_outcome"])) / 2.0 for r in comp], dtype=np.float64)
+        clusters = [f"{r['seed']}:{r['opening']}" for r in comp]
+        pt, bt = Boot(clusters, f"games:{tag_name}:{lane}")(vals)
+        ci = [float(np.percentile(bt, 2.5)), float(np.percentile(bt, 97.5))]
+        wu95 = wilson_95_upper(float(vals.sum()), len(comp))
+        u95_safe = max(ci[1], wu95)
+        lane_fail = bool(pt < 0.40 and u95_safe < 0.50)
+        info.update(score=pt, points=float(vals.sum()), ci95=ci, wilson_u95=wu95,
+                    upper95_safe=u95_safe, g6_lane_fail=lane_fail)
+        return (pt, bt), info
+
+    panels = {}
+    specs = [
+        ("V5eb_rep16_165_vs_V2_frozen32_23", {l: "V5eb_rep16_165_vs_V2_frozen32_23" for l in E.lanes()}),
+        ("V5eb_rep16_165_vs_V2_frozen32_cn2", {l: "V5eb_rep16_165_vs_V2_frozen32_23" for l in E.REPAIR_CN2_165}),
+        ("V5eb_rep16_165_vs_V2_frozen32_repair16", {l: "V5eb_rep16_165_vs_V2_frozen32_23" for l in E.REPAIR16}),
+        ("V2eb_rep16_165_vs_V2_rep16_165_23", {l: "V2eb_rep16_165_vs_V2_rep16_165_23" for l in E.lanes()}),
+        ("AbInitio_w8_G3_vs_Gen0_w8", {l: "AbInitio_w8_G3_vs_Gen0_w8" for l in E.ABINITIO8_165}),
+        ("AbInitio_w16_G3_vs_Gen0_w16", {l: "AbInitio_w16_G3_vs_Gen0_w16" for l in E.ABINITIO8_165}),
+        ("AbInitio_w8_G3_V5eb_vs_V2_frozen32", {l: "AbInitio_w8_G3_V5eb_vs_V2_frozen32" for l in E.ABINITIO8_165}),
+        ("AbInitio_w16_G3_V5eb_vs_V2_frozen32", {l: "AbInitio_w16_G3_V5eb_vs_V2_frozen32" for l in E.ABINITIO8_165}),
+        ("SmallNN_evb_vs_frozen_w8", {"go9_cn": "SmallNN_evb_vs_frozen_w8"}),
+        ("SmallNN_evb_vs_frozen_w16", {"go9_cn": "SmallNN_evb_vs_frozen_w16"}),
+    ]
+    primary_names = ("V5eb_rep16_165_vs_V2_frozen32_23", "V2eb_rep16_165_vs_V2_rep16_165_23")
+    max_entry_primary = 0.0
+    max_entry_all = 0.0
+    for pname, lane_map in specs:
+        items, per_lane = {}, {}
+        for lane, mkey in lane_map.items():
+            boot_out, info = score_lane_matchup(lane, mkey, pname)
+            per_lane[lane] = info
+            max_entry_all = max(max_entry_all, info["baseline_entry_ratio"])
+            if pname in primary_names:
+                max_entry_primary = max(max_entry_primary, info["baseline_entry_ratio"])
+            if boot_out is not None:
+                items[lane] = boot_out
+        m = macro(items) if items else None
+        fails = sorted(l for l, v in per_lane.items() if v["g6_lane_fail"])
+        lane_scores = [v["score"] for v in per_lane.values() if v["score"] is not None]
+        panels[pname] = dict(
+            score=m["value"] if m else None,
+            lane_mean_score=(float(np.mean(lane_scores)) if lane_scores else None),
+            ci95=m["ci95"] if m else None,
+            families=m["families"] if m else {},
+            lanes_used=m["lanes_used"] if m else 0,
+            g6_per_lane_failures=fails,
+            max_baseline_entry_ratio=max(v["baseline_entry_ratio"] for v in per_lane.values()),
+            per_lane=per_lane,
+        )
+
+    out = dict(
+        schema="origin165_games_analysis/v1",
+        low_load_valid_all=bool(max_entry_primary < 0.50),
+        max_baseline_entry_ratio_primary=max_entry_primary,
+        max_baseline_entry_ratio_all=max_entry_all,
+        panels=panels,
+        producer_sha256=E.sha(__file__),
+    )
+    E.write(gdir / "GAMES165.json", out)
+    print("GAMES165_ANALYSIS", json.dumps(dict(
+        low_load_valid=out["low_load_valid_all"],
+        max_entry_primary=round(max_entry_primary, 3),
+        scores={k: (round(v["score"], 4) if v["score"] is not None else None,
+                    round(v["lane_mean_score"], 4) if v["lane_mean_score"] is not None else None,
+                    v["g6_per_lane_failures"])
+                for k, v in panels.items()},
+    )))
+    return out
+
+
 def main():
     cmd = sys.argv[1]
     if cmd == "timing":
@@ -412,6 +513,8 @@ def main():
         regime()
     elif cmd == "repair_and_rules":
         repair_and_rules()
+    elif cmd == "games":
+        games()
     else:
         raise ValueError(cmd)
 
