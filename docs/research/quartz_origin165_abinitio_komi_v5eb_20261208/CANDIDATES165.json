@@ -158,5 +158,46 @@
     "stage": "R04",
     "theory_status": "proved_and_benchmarked_live_on_workstation",
     "verification": "R04_CHECK.json"
+  },
+  "R05": {
+    "consumer": "src/mcts/tie162.rs, src/mcts/memory154.rs (C02 build, C05/C08/C09 gating)",
+    "definition": "Unified production bundle QUARTZ165_V5_EB=1 combining V2, capped 32 MiB/thread cross-TypeId TtPool164 reuse, and zero-parameter Empirical-Bayes root tie-break Tie162::Eb, preserving tri-state QUARTZ163_TT_REUSE=0 rollback and QUARTZ162_TIE overrides.",
+    "empirical_credit": 0,
+    "equation": "M_reuse(mu_tree) = mu_tree => D_eb(M_reuse(T)) = D_eb(T); S_i^EB = alpha(n*)Q_i + (1-alpha(n*))Q_bar + 0.02*P_i/(n*+1)",
+    "historical_components": [],
+    "id": "N165-R05",
+    "implementation_status": "rust_spec_ready_for_c02",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: Rust switch design awaiting C02 build and C05-C09 gating",
+      "novelty": "N2: operator-commutativity proof uniting capped cross-TypeId TT reuse and zero-parameter Empirical-Bayes root selection",
+      "rationale": "Unifies Origin164's two independently certified D3 components cleanly with exact rollback semantics.",
+      "significance": "S3: eliminates hybrid hex5 vulnerability and creates the unified 23-lane D3 production candidate"
+    },
+    "lineage": [
+      "N164-R03",
+      "N164-R04",
+      "N164-C02",
+      "N164-C09"
+    ],
+    "mission_link": "Directly advances Quartz's core mission by combining full-speed capped memory reuse with zero-parameter optimal root arbitration under untouched interior PUCT.",
+    "name": "unified_quartz165_v5_eb_commutativity",
+    "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
+    "proof": "R05.md",
+    "reserves": [
+      {
+        "operator": "promote_eb_into_default_v5_bundle",
+        "revived_element": "universal zero-parameter EB striatal rule",
+        "source": "N164-R04"
+      },
+      {
+        "operator": "preserve_tristate_rollback_in_v5eb",
+        "revived_element": "capped 32 MiB/thread TtPool164 and rollback0",
+        "source": "N164-R03"
+      }
+    ],
+    "stage": "R05",
+    "theory_status": "proved_orthogonal_from_origin164_d3_receipts",
+    "verification": "R05_CHECK.json"
   }
 }

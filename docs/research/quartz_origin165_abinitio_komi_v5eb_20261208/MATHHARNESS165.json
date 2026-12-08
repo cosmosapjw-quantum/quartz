@@ -28,7 +28,7 @@
       "name": "chinese_komi_z2_breaking_diagnosis",
       "novelty_scope": "Ising external-field Z2 symmetry breaking combined with asymmetric Wald / Kahneman-Tversky reference-point stopping utility applied to Chinese area-scoring Go MCTS value/policy heads.",
       "proof": "R01.md",
-      "proposal_weight": 0.25000000069584705,
+      "proposal_weight": 0.1999999991461568,
       "reserves": [
         {
           "operator": "excise_z2_flip_on_komi_go",
@@ -73,7 +73,7 @@
       "name": "d4_dihedral_komi_pass_barrier",
       "novelty_scope": "Discrete D4 lattice gauge equivariance preserving external komi field h=+7.5 paired with Frank STN hyperdirect stopping barrier.",
       "proof": "R02.md",
-      "proposal_weight": 0.24999998840074728,
+      "proposal_weight": 0.19999998931007704,
       "reserves": [
         {
           "operator": "replace_z2_with_d4_gauge_orbit",
@@ -118,7 +118,7 @@
       "name": "abinitio_antipodal_sam_selfplay_small_nn",
       "novelty_scope": "Stiefel antipodal ReLU frames plus SAM PAC-Bayes flat-minima optimization and Tononi-Cirelli SHY developmental self-organization without an external teacher.",
       "proof": "R03.md",
-      "proposal_weight": 0.24999999363725373,
+      "proposal_weight": 0.19999999349928219,
       "reserves": [
         {
           "operator": "sever_w32_teacher_to_self_surprise",
@@ -163,7 +163,7 @@
       "name": "workstation_roofline_amdahl_width_scaling",
       "novelty_scope": "Williams-Waterman-Patterson Roofline bound combined with Laughlin-Sejnowski metabolic efficiency law over rule-bound vs action-bound MCTS lanes.",
       "proof": "R04.md",
-      "proposal_weight": 0.250000017266152,
+      "proposal_weight": 0.20000001240240062,
       "reserves": [
         {
           "operator": "scale_parallel_gpu_seeds_3_to_8",
@@ -179,6 +179,52 @@
       "stage": "R04",
       "theory_status": "proved_and_benchmarked_live_on_workstation",
       "verification": "R04_CHECK.json"
+    },
+    "N165-R05": {
+      "consumer": "src/mcts/tie162.rs, src/mcts/memory154.rs (C02 build, C05/C08/C09 gating)",
+      "definition": "Unified production bundle QUARTZ165_V5_EB=1 combining V2, capped 32 MiB/thread cross-TypeId TtPool164 reuse, and zero-parameter Empirical-Bayes root tie-break Tie162::Eb, preserving tri-state QUARTZ163_TT_REUSE=0 rollback and QUARTZ162_TIE overrides.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "M_reuse(mu_tree) = mu_tree => D_eb(M_reuse(T)) = D_eb(T); S_i^EB = alpha(n*)Q_i + (1-alpha(n*))Q_bar + 0.02*P_i/(n*+1)",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [],
+      "id": "N165-R05",
+      "implementation_status": "rust_spec_ready_for_c02",
+      "initial_log_priority": 2.7979436729889316e-07,
+      "judgment": {
+        "convergence": "narrowing",
+        "deploy": "D1: Rust switch design awaiting C02 build and C05-C09 gating",
+        "novelty": "N2: operator-commutativity proof uniting capped cross-TypeId TT reuse and zero-parameter Empirical-Bayes root selection",
+        "rationale": "Unifies Origin164's two independently certified D3 components cleanly with exact rollback semantics.",
+        "significance": "S3: eliminates hybrid hex5 vulnerability and creates the unified 23-lane D3 production candidate"
+      },
+      "lineage": [
+        "N164-R03",
+        "N164-R04",
+        "N164-C02",
+        "N164-C09"
+      ],
+      "log_priority": 2.7979436729889316e-07,
+      "mission_link": "Directly advances Quartz's core mission by combining full-speed capped memory reuse with zero-parameter optimal root arbitration under untouched interior PUCT.",
+      "name": "unified_quartz165_v5_eb_commutativity",
+      "novelty_scope": "Commuting operator algebra on search-measure x decision functionals paired with Friston Active Inference precision-gated cortico-striatal selection over cached buffers.",
+      "proof": "R05.md",
+      "proposal_weight": 0.20000000564208356,
+      "reserves": [
+        {
+          "operator": "promote_eb_into_default_v5_bundle",
+          "revived_element": "universal zero-parameter EB striatal rule",
+          "source": "N164-R04"
+        },
+        {
+          "operator": "preserve_tristate_rollback_in_v5eb",
+          "revived_element": "capped 32 MiB/thread TtPool164 and rollback0",
+          "source": "N164-R03"
+        }
+      ],
+      "stage": "R05",
+      "theory_status": "proved_orthogonal_from_origin164_d3_receipts",
+      "verification": "R05_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited164 empirical evidence enters named compatible priors, not new credit",
