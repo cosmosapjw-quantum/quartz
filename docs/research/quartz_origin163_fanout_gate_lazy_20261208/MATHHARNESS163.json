@@ -31,7 +31,7 @@
       "name": "prior position-dependence and encoder-vs-training diagnosis",
       "novelty_scope": "Quartz-internal attribution separating encoder validity from shared-init under-training and static colour-plane mass",
       "proof": "R01.md",
-      "proposal_weight": 0.1999998846655948,
+      "proposal_weight": 0.16666657217069572,
       "reserves": [
         "go9_jp is diagnosed here (two-sided positive KV = +0.19/+0.21) but stays outside REPAIR8 per NEXT163 section 2 item 1",
         "probe_prior163 uses train and cal0_127 rows only; test roots untouched"
@@ -72,7 +72,7 @@
       "name": "side-balanced GPU network repair with exact colour-flip algebra and target regeneration",
       "novelty_scope": "exact algebraic feature involution on signed-hash Go/Gomoku15 encodings coupled with teacher target regeneration",
       "proof": "R02.md",
-      "proposal_weight": 0.19999985290194205,
+      "proposal_weight": 0.1666665457009848,
       "reserves": [
         "REPAIR8 carries only 0.00910 total remaining V3h N=32 regret in the 6-family macro under Origin159 frozen references; P1b >= 0.005 is kept frozen without adjustment",
         "Origin159 test references were generated with the biased frozen networks; head-to-head equal-CPU games in C09 provide the evaluator-neutral check"
@@ -112,7 +112,7 @@
       "name": "DWARF perf attribution of lazy buckets and prefetch-kept bucket-reuse design",
       "novelty_scope": "cycle-level attribution of the Origin162 large-board lazy regression and value-identical O(occupied) bucket reuse preserving arena-drop ownership",
       "proof": "R03.md",
-      "proposal_weight": 0.20000025489444653,
+      "proposal_weight": 0.1666668806947426,
       "reserves": [
         "perf run occurred under co-tenant workstation load (loadavg 9.8-12.3); paired timing at C05 provides formal bootstrap ratios",
         "if QUARTZ163_TT_REUSE fails V2/candidate >= 1.00 on LARGE12 at N=128 in C05, a per-lane size rule must be evaluated before C08"
@@ -152,7 +152,7 @@
       "name": "per-switch identity criteria I1-I7 for lazy prefetch, bucket reuse and V4",
       "novelty_scope": "verification contract for bucket-reusing transposition tables",
       "proof": "R04.md",
-      "proposal_weight": 0.20000009395208027,
+      "proposal_weight": 0.1666667465761024,
       "reserves": [
         "thread-local pool recycling is tested across sequential queries on the same process and concurrent threads in Rust unit tests; cross-thread drop returns buckets to the dropping thread's pool capped at 256",
         "full cargo test suite runs at C08 from a clean git-archive export"
@@ -193,7 +193,7 @@
       "name": "post-repair evaluation and family-level final-move rule protocol",
       "novelty_scope": "measurement design for post-repair rule attribution",
       "proof": "R05.md",
-      "proposal_weight": 0.1999999135859365,
+      "proposal_weight": 0.16666659627098077,
       "reserves": [
         "Origin159 test references were generated with frozen biased networks; own-evaluator diagnostics are kept strictly separate from P1b",
         "no new student arms are trained or evaluated per NEXT163 section 2 item 6"
@@ -201,6 +201,46 @@
       "stage": "R05",
       "theory_status": "endpoints E1-E4 frozen before C06 measurement",
       "verification": "R05_CHECK.json"
+    },
+    "N163-R06": {
+      "consumer": "C07 selection163.py, C08 student gate levels, C10 P5 prediction and selection convergence",
+      "definition": "Calibration-only boundary audit and C07 32-seed replicate stability protocol comparing B=20,000 against B=2,000 Holm step-down student certification on RUN162/learning162/frontier162 while preserving delta=0.010 and E4 1,165,824-decision identity.",
+      "empirical_credit": 0,
+      "empirical_events": [],
+      "equation": "SE(p=0.0125): 0.00248 (B=2000) -> 0.000786 (B=20000); cal cells within 3*SE: 104 -> 61 of 736; delta = 0.010 kept",
+      "global_prior_scope": "lineage only; namespace-specific empirical priors are separate",
+      "historical_components": [
+        "Origin161 C07 Holm step-down certification",
+        "Origin162 C07 gomoku15_omok replicate flip",
+        "NEXT163 section 2 item 5"
+      ],
+      "id": "N163-R06",
+      "implementation_status": "r06_selection_pilot163.py complete (R06_SELECTION_PILOT163.json); selection163.py pending C07",
+      "initial_log_priority": 3.6769499441463184e-06,
+      "judgment": {
+        "convergence": "converging",
+        "deploy": "D0",
+        "novelty": "N0",
+        "rationale": "quantifies boundary vulnerability on calibration roots only and defines the 32-seed B=20,000 stability test while keeping delta=0.010 fixed",
+        "significance": "S1"
+      },
+      "lineage": [
+        "N162-R05",
+        "N162-C07"
+      ],
+      "log_priority": 3.6769499441463184e-06,
+      "mission_link": "Determines whether certified compact-network widths are reproducible across bootstrap seeds rather than artifacts of B=2,000 sampling noise.",
+      "name": "20,000-replicate Holm step-down and 32-seed selection stability protocol",
+      "novelty_scope": "Monte Carlo replicate-stability verification of Holm step-down selection",
+      "proof": "R06.md",
+      "proposal_weight": 0.16666665858649374,
+      "reserves": [
+        "61 of 736 calibration cells still sit within 3*SE(B=20,000) of a Holm step-down threshold, so residual flips on tight boundary lanes remain possible",
+        "student training is stopped per NEXT163 section 2 item 6; C07 reads frozen Origin162 frontier arrays only"
+      ],
+      "stage": "R06",
+      "theory_status": "Monte Carlo SE reduced 3.16x; boundary cells quantified on cal 0-127 only",
+      "verification": "R06_CHECK.json"
     }
   },
   "namespace_state": "pending current-consumer evidence; inherited162 empirical evidence enters named compatible priors, not new credit",

@@ -175,5 +175,40 @@
     "stage": "R05",
     "theory_status": "endpoints E1-E4 frozen before C06 measurement",
     "verification": "R05_CHECK.json"
+  },
+  "R06": {
+    "consumer": "C07 selection163.py, C08 student gate levels, C10 P5 prediction and selection convergence",
+    "definition": "Calibration-only boundary audit and C07 32-seed replicate stability protocol comparing B=20,000 against B=2,000 Holm step-down student certification on RUN162/learning162/frontier162 while preserving delta=0.010 and E4 1,165,824-decision identity.",
+    "empirical_credit": 0,
+    "equation": "SE(p=0.0125): 0.00248 (B=2000) -> 0.000786 (B=20000); cal cells within 3*SE: 104 -> 61 of 736; delta = 0.010 kept",
+    "historical_components": [
+      "Origin161 C07 Holm step-down certification",
+      "Origin162 C07 gomoku15_omok replicate flip",
+      "NEXT163 section 2 item 5"
+    ],
+    "id": "N163-R06",
+    "implementation_status": "r06_selection_pilot163.py complete (R06_SELECTION_PILOT163.json); selection163.py pending C07",
+    "judgment": {
+      "convergence": "converging",
+      "deploy": "D0",
+      "novelty": "N0",
+      "rationale": "quantifies boundary vulnerability on calibration roots only and defines the 32-seed B=20,000 stability test while keeping delta=0.010 fixed",
+      "significance": "S1"
+    },
+    "lineage": [
+      "N162-R05",
+      "N162-C07"
+    ],
+    "mission_link": "Determines whether certified compact-network widths are reproducible across bootstrap seeds rather than artifacts of B=2,000 sampling noise.",
+    "name": "20,000-replicate Holm step-down and 32-seed selection stability protocol",
+    "novelty_scope": "Monte Carlo replicate-stability verification of Holm step-down selection",
+    "proof": "R06.md",
+    "reserves": [
+      "61 of 736 calibration cells still sit within 3*SE(B=20,000) of a Holm step-down threshold, so residual flips on tight boundary lanes remain possible",
+      "student training is stopped per NEXT163 section 2 item 6; C07 reads frozen Origin162 frontier arrays only"
+    ],
+    "stage": "R06",
+    "theory_status": "Monte Carlo SE reduced 3.16x; boundary cells quantified on cal 0-127 only",
+    "verification": "R06_CHECK.json"
   }
 }
