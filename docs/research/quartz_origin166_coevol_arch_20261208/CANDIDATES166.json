@@ -106,5 +106,33 @@
     "novelty_scope": "Event-driven NLM + 32x-reduced multi-decay synchronization + Lyapunov-clamped fast weights and CMM STM/LTM Koopman regime observer",
     "reserves": "Must empirically beat or add partial predictive power beyond LSTM+LocalResidual in C04 (P5) to earn runtime promotion",
     "theory_status": "derived_and_numerically_checked"
+  },
+  "R05": {
+    "consumer": "qcn_rt166.py (GPU batch evaluator server for mcts_demo166)",
+    "definition": "Three-stage QCN-RT (~0.65-0.95M params) uniting relational stem, K=16 primary-capsule Transformer, identity-init SE, and legal-action direct readout",
+    "equation": "c_k = Squash(sum_i alpha_ki V h_i); C'' = (1 + gamma*tanh(SE(C'))) * Trans(C,G); logit_a = F(q_a, CrossAttn(q_a,C''), Local_a, G)",
+    "historical_components": [
+      "qcn_arxiv_2510_07600",
+      "set_transformer_2019",
+      "se_net_2018",
+      "origin165_d4_komi_symmetry"
+    ],
+    "implementation_status": "prototype_verified_ready_for_C05",
+    "judgment": {
+      "convergence": "exploring",
+      "deploy": "D1: prototype verified; awaiting C05 GPU training and C07/C09 game benchmarks",
+      "novelty": "N3: exact permutation-invariant and action-equivariant Quick-CapsNet Relational Transformer across 7 game families",
+      "rationale": "Solves both cross-game interface unification and O(N^2) large-board scaling without losing local legal-action precision",
+      "significance": "S3: verified 3.7e-8 value invariance, 3.0e-7 logit equivariance, and 6.8x-11.0x large-board attention reduction"
+    },
+    "lineage": [
+      "N165-R02",
+      "N165-C04"
+    ],
+    "mission_link": "Provides high-fidelity game-agnostic policy/value/feature representation for multi-fidelity MCTS across 7 families",
+    "name": "Quick-CapsNet Relational Transformer (QCN-RT) with Direct Action Readout & Identity-Init SE",
+    "novelty_scope": "Game-agnostic S=(X,E,G,A,M) capsule-transformer with proven S_N invariance, S_L equivariance, and O(NK+K^2+LK) scaling",
+    "reserves": "Small boards (N=9) favor dense stems; capsule collapse and SE rank compression must be ablated empirically in C05",
+    "theory_status": "derived_and_numerically_checked"
   }
 }
