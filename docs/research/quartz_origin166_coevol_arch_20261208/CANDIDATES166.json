@@ -1,4 +1,30 @@
 {
+  "C01": {
+    "consumer": "preflight166.py and C02-C09 hardware schedules",
+    "definition": "Cryptographic SSOT preflight, SIMD/external-runtime verification, Origin165 baseline check, and live RTX 3070 concurrent inference+training contention benchmark",
+    "equation": "VRAM_reserved = 126.0 MiB <= 4096 MiB; bs32_p50_contention = 1.135x; bs32_p99 = 30.38 ms",
+    "historical_components": [
+      "origin165_preflight",
+      "rtx3070_concurrent_contention_bench"
+    ],
+    "implementation_status": "verified_on_workstation_cosmosapjw",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D1: preflight and contention characterization prior to C02 build",
+      "novelty": "N1: live RTX 3070 dual-stream concurrent inference+training tail-latency characterization plus SSOT preflight",
+      "rationale": "Empirically pins AVX2/FMA SIMD, OpenSpiel Othello, 126 MiB VRAM, and 30.38 ms concurrent p99 latency before C02 implementation",
+      "significance": "S2: proves 31.6x batch-32 GPU elasticity and quantifies real contention stalls guiding MetaController166"
+    },
+    "lineage": [
+      "N165-C01",
+      "N165-R04"
+    ],
+    "mission_link": "Anchors CPU/GPU co-evolution budgets to measured workstation hardware and contention realities",
+    "name": "Hardware SIMD, SSOT Preflight & RTX 3070 Concurrent Contention Calibration",
+    "novelty_scope": "First measured dual-stream GPU inference vs background training p99 contention profile in the Quartz series",
+    "reserves": "Full 2-GPU-model + multi-worker contention will be re-measured under full load in C07 Experiment E",
+    "theory_status": "empirically_measured"
+  },
   "R01": {
     "consumer": "src/mcts/controller166.rs (MetaController166)",
     "definition": "Exact relative-update Bayesian VOC with common-shift invariance, correlated variance sigma^2 = Var(d_a)+Var(d_a0)-2Cov, and 3-quantile tail exceedance",
