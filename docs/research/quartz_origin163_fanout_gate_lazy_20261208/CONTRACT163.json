@@ -1,0 +1,156 @@
+{
+  "binaries": {
+    "mcts_demo161": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin161_distill_deploy_run_20261207/native161/mcts_demo161",
+      "sha256": "988608b7d9eb54e00151b76ea4692861fdcc42115865df060305c5ce3355eaec"
+    },
+    "mcts_demo162": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin162_decision_rule_run_20261208/native162/mcts_demo162",
+      "sha256": "f4b04a4a9ef58f66b92256aaddca17885696b25e6cfd1971a015e60e49ef039d"
+    }
+  },
+  "environments": {
+    "cpu_python": "/home/cosmosapjw/quantum/research/quartz_origin159_compact_search_20261207/venv/bin/python",
+    "gpu_device": "NVIDIA GeForce RTX 3070 (8 GB VRAM, torch 2.11.0+cu128, TF32 disabled)",
+    "gpu_python": "/home/cosmosapjw/quantum/research/quartz_origin159_gpu_env_20261207/bin/python"
+  },
+  "frozen": {
+    "P2": "Gomoku7 >=30% NN-evaluation reduction plus original preregistered noninferiority stays separate and unpromoted",
+    "bootstrap": {
+      "macro": "six families",
+      "namespace": "origin163:",
+      "replicates": 2000,
+      "selection_replicates": 20000,
+      "unit": "game cluster within lane"
+    },
+    "evaluation": {
+      "panel": "23 lanes x (cal 0-127, test 0-255) x {32,128}; override-corrected Frontier baseline; post-repair q vs prior at n* <= 1 by family (no lane-specific rule)"
+    },
+    "games": {
+      "g6_per_lane_bound": "no lane < 0.40 with max(boot_ci95_upper, wilson_95_upper) < 0.50",
+      "matchups": [
+        "M1: V3 vs V2 (frozen)",
+        "M2: V2hybrid vs V2 (frozen)",
+        "M3: V4_frozen vs V2 (frozen)",
+        "M4: V4_rep vs V2_frozen (repaired23)",
+        "M5: V2hybrid_rep vs V2_rep (REPAIR8)"
+      ],
+      "protocol": "R07 low-load (1 worker on 8 short-budget lanes, 2 workers on 15 lanes, nothing else running; baseline median entry < 0.50 * budget)"
+    },
+    "gate": "R08 G1-G7 (C08 before C09; C09 can only lower a level, never raise it)",
+    "identity": {
+      "criteria": "R04 I1-I7",
+      "panel": {
+        "budgets": [
+          32,
+          128
+        ],
+        "lanes": 23,
+        "replay_cpu_queries": 368,
+        "roots": 32
+      }
+    },
+    "large12": [
+      "go13_cn",
+      "go13_jp",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "gomoku15_caro",
+      "gomoku15_free",
+      "gomoku15_omok",
+      "gomoku15_renju",
+      "gomoku15_std",
+      "rapfi15"
+    ],
+    "network_repair": {
+      "gpu_cap_s": 600.0,
+      "lanes": [
+        "go13_cn",
+        "go13_kr",
+        "go19_cn",
+        "go19_jp",
+        "go19_kr",
+        "gomoku15_caro",
+        "rapfi15",
+        "gomoku15_free"
+      ],
+      "seeds": [
+        1595101,
+        1595103,
+        1595107
+      ],
+      "stage1": "colour-flip 8192 rows, concentration weights, Go early-pass suppression, lambda_side=2.0, regen 512 visits",
+      "stage2": "colour-flip 8192 regenerated rows, lambda_side=2.0, cal 0-127 selection only (zero test access)",
+      "width": 32
+    },
+    "repair8": [
+      "go13_cn",
+      "go13_kr",
+      "go19_cn",
+      "go19_jp",
+      "go19_kr",
+      "gomoku15_caro",
+      "rapfi15",
+      "gomoku15_free"
+    ],
+    "selection": {
+      "B": 20000,
+      "alpha": 0.05,
+      "compare_B": 2000,
+      "delta": 0.01,
+      "e4_decisions": 1165824,
+      "replicate_seeds": 32
+    },
+    "source_paths": [
+      "src/mcts/tie162.rs",
+      "src/mcts/tt.rs",
+      "src/mcts/memory154.rs",
+      "src/mcts/mod.rs"
+    ],
+    "switches": {
+      "QUARTZ163_LAZY_PREFETCH": "1 = keep lock-free slot_ptrs prefetch in lazy mode (R03)",
+      "QUARTZ163_TT_REUSE": "1 = lazy + lock-free prefetch + thread-local bucket pool with O(occupied) reset and O(256) size (R03)",
+      "QUARTZ163_V4": "1 = QUARTZ161_V2 + QUARTZ163_TT_REUSE + QUARTZ162_TIE=hybrid unless QUARTZ162_TIE is set"
+    },
+    "timing": {
+      "g5_large12_n128_min": 1.0,
+      "g5_per_lane_min": 0.95,
+      "protocol": "23 lanes x 64 test roots x {32,128} x 3 repeats; arms b161_V2, b163_V2, b163_lazy162, b163_lazypref, b163_reuse, b163_V4"
+    }
+  },
+  "frozen_model_sha256": {
+    "chess": "8564ece814ae46b6b7c1cc7a1e33ee032f08ed9190f15b15a0cc57bf1ac7d437",
+    "chess960": "b5c4e7e9349a188032b719323ba91ccd5faba3365fa7dca6bfcd0bc5b026ba45",
+    "go13_cn": "7fdf76ab80fbd46fff801393878d9504d80c30c40fa00df3cc36d47124a84750",
+    "go13_jp": "e7bdb883e3d28903967611a61b516db2f153bb7eb09e8dda9468545199ec3311",
+    "go13_kr": "15e38d1a6e239f074cf1dfa1a21aa25f7e05dad915d8ebe5ac620cab70657728",
+    "go19_cn": "1906ab286de075071d74fde87ecbc0faca2b53e4a2c648601a59ff2bba0fe614",
+    "go19_jp": "c7f8f78c002407dde77397eb14a3790392e3cb8c767b350549e70c0a0e71e1de",
+    "go19_kr": "e28d1b3f6d4e0df5e439916c98dd9257376f8f82184fe4e604b09ca92e289d1c",
+    "go5_cn": "4b11f961b4ce610651043ce3c2566996717f3f115d88edc924892504c4f0d7c3",
+    "go9_cn": "ca8c5cad27b3cf0c0860f8196f184cf383a610c31142827800d7d43feea69f28",
+    "go9_jp": "da0966c8cb3b837e2cedd07c7b45ba9d43183fff89a7458f3a335aae47382fe4",
+    "go9_kr": "22f15ecfd6c593d6cbbd492bd9c7d19a419576fc076a2f65b57207051e07bb58",
+    "gomoku15_caro": "ac86d42046856b9f2abfb74d31f7b6e37ffbf752498999d404c3b3cce012a8a0",
+    "gomoku15_free": "c708dafe31480bc2482d9f8a0a6b2e8d7df613c7e6d461411b6a72cde692ec28",
+    "gomoku15_omok": "19a7f75a283e9f6cd88072435125b9f7a1473202cfa0920e8e4110e0c277958c",
+    "gomoku15_renju": "285e4ccebd31be956797472ae375e053c9c1e68301f5e1fa9e6865c8388b6f91",
+    "gomoku15_std": "7d4ba1b755a7cfe63b551fc045ffb6704f408fbcb5bf92b69d981e4daf877027",
+    "gomoku7": "2da17f961e28856ce9204e9d6b44e6cd3ebbd5e4c7deec8159e7ee6efe1d99d4",
+    "gomoku9": "9d87ac457121f50ceaca4aa77c538d7aa2747107b7b41560c0520aff9fbf53c1",
+    "gravity_connect4": "c6a23a7b0c7218a3c6f166c9977757e3432549d226e5d2674d88449faf44e5cf",
+    "hex5": "f17ff36fab17033b7e796164d4f1c05f107cc609865f510718b45813b4c5b502",
+    "rapfi15": "ba993a5d791846d615edb4fbb486d7083b1bfb11be7ab5c101d45c2ecee3ec73",
+    "tictactoe": "c6b9cbe86c1bfba5d0e519e6c8d6712c925816cb207238ca7d28baa56f02f3c9"
+  },
+  "parent": {
+    "harness162_sha256": "33655921e121dcbf06f28688797ddbc2d01b21424c437ff78e7604e0a2eb69f2",
+    "head": "aa09c0055274b1b2cb782acc2a2fbdca8ba533f3",
+    "tree": "ac2334c096e13b3457e4842f7b057927c73bd686"
+  },
+  "predictions_commit": "44aad60187718275610a7ec995ad0bcf21911dd2",
+  "predictions_sha256": "921ed5e4d30ee0b0e439977490c7f4f56893329841c6ca60d3077785e7b2472b",
+  "schema": "origin163_contract/v1"
+}
