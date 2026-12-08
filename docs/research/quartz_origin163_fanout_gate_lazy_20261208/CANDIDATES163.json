@@ -33,5 +33,41 @@
     "stage": "R01",
     "theory_status": "encoder defect refuted (0 collisions, full rank); static-plane plus shared-init under-training mechanism confirmed",
     "verification": "R01_CHECK.json"
+  },
+  "R02": {
+    "consumer": "C03 stage-1 training and target regeneration, C04 stage-2 training and calibration selection, C06-C09 evaluation",
+    "definition": "Two-stage width-32 GPU repair for REPAIR8: Stage 1 colour-flip augmented training with per-side zero-mean value penalty and concentration-weighted policy loss, followed by 512-visit target regeneration and Stage 2 training with calibration-only checkpoint selection.",
+    "empirical_credit": 0,
+    "equation": "x_white = y_stones / scale(k_stones), x_black = (y_stones + c_vec) / scale(k_stones + n^2); max_int_err <= 9.21e-7; L_side = 2.0 * (mean_p0(v)^2 + mean_p1(v)^2)",
+    "historical_components": [
+      "Origin161 train161.py trainer",
+      "Origin162 C03 value-bias fan-out mechanism",
+      "NEXT163 section 2 item 1"
+    ],
+    "id": "N163-R02",
+    "implementation_status": "probe_flip163.py verified exact involution (<= 9.21e-7); repair163.py pending C03-C04",
+    "judgment": {
+      "convergence": "narrowing",
+      "deploy": "D0",
+      "novelty": "N1",
+      "rationale": "gives an exact zero-collision colour-flip augmentation and two-stage regeneration design with frozen NEXT163 thresholds and a transparent macro ceiling analysis",
+      "significance": "S2"
+    },
+    "lineage": [
+      "N162-C03",
+      "N162-C04",
+      "N162-R07"
+    ],
+    "mission_link": "Eliminates value-bias fan-out and fixed-favourite priors in the eight large-board lanes so the hybrid decision rule acts on real search statistics.",
+    "name": "side-balanced GPU network repair with exact colour-flip algebra and target regeneration",
+    "novelty_scope": "exact algebraic feature involution on signed-hash Go/Gomoku15 encodings coupled with teacher target regeneration",
+    "proof": "R02.md",
+    "reserves": [
+      "REPAIR8 carries only 0.00910 total remaining V3h N=32 regret in the 6-family macro under Origin159 frozen references; P1b >= 0.005 is kept frozen without adjustment",
+      "Origin159 test references were generated with the biased frozen networks; head-to-head equal-CPU games in C09 provide the evaluator-neutral check"
+    ],
+    "stage": "R02",
+    "theory_status": "Proposition R02.1 exact involution verified on all 8 REPAIR8 lanes; residual V_c-q* corr 0.688-0.981",
+    "verification": "R02_CHECK.json"
   }
 }
