@@ -1323,7 +1323,7 @@ pub(crate) fn cli(args: &[String]) {
                     "checksum": acc,
                 }));
             }
-            println!("{}", json!({"schema": "origin166_observer_bench/v1", "iters": iters, "avx2_fma": cfg!(target_arch = "x86_64"), "observers": results}));
+            println!("{}", json!({"schema": "origin166_observer_bench/v1", "iters": iters, "avx2_fma": crate::mcts::observer166::avx2_fma_available(), "observers": results}));
         }
         "verify_parity" => {
             let model_path = Path::new(&args[1]);

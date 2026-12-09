@@ -131,15 +131,21 @@ fn softplus(x: f32) -> f32 {
 /// Explicit AVX2+FMA dot product with automatic scalar fallback.
 #[inline]
 pub fn dot_f32(a: &[f32], b: &[f32]) -> f32 {
-    debug_assert_eq!(a.len(), b.len());
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    {
-        if is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
-            // SAFETY: runtime feature detection verified avx2 + fma.
-            return unsafe { dot_f32_avx2_fma(a, b) };
-        }
+    assert_eq!(a.len(), b.len(), "dot_f32 slice length mismatch: {} != {}", a.len(), b.len());
+    #[cfg(target_arch = "x86_64")]
+    if avx2_fma_available() {
+        // SAFETY: both CPU features are available and both slices contain a.len() elements.
+        return unsafe { dot_f32_avx2_fma(a, b) };
     }
     dot_f32_scalar(a, b)
+}
+
+#[inline]
+pub fn avx2_fma_available() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    { is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") }
+    #[cfg(not(target_arch = "x86_64"))]
+    { false }
 }
 
 #[inline]
@@ -756,6 +762,30 @@ pub fn erf_approx(x: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[should_panic(expected = "dot_f32 slice length mismatch")]
+    fn dot_f32_mismatched_len_panics_in_release() {
+        dot_f32(&[1.0; 16], &[1.0; 4]);
+    }
+
+    #[test]
+    fn dot_f32_avx2_equals_scalar_for_lengths_0_to_129() {
+        let a: Vec<_> = (0..129).map(|i| (i as f32 * 0.13).sin() * 0.1).collect();
+        let b: Vec<_> = (0..129).map(|i| (i as f32 * 0.29).cos()).collect();
+        for len in 0..=129 {
+            let expected = dot_f32_scalar(&a[..len], &b[..len]);
+            assert!((dot_f32(&a[..len], &b[..len]) - expected).abs() < 1e-6, "len={len}");
+        }
+    }
+
+    #[test]
+    fn runtime_avx2_dispatch_matches_scalar_and_no_native_cpu_flag() {
+        assert!(!include_str!("../../.cargo/config.toml").contains("target-cpu=native"));
+        #[cfg(target_arch = "x86_64")]
+        assert_eq!(avx2_fma_available(), is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma"));
+        dot_f32_avx2_equals_scalar_for_lengths_0_to_129();
+    }
 
     #[test]
     fn avx2_fma_dot_matches_scalar() {
