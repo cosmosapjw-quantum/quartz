@@ -1,0 +1,90 @@
+{
+  "assay_rows": {
+    "phase15_rows.jsonl": 192,
+    "stage7_rows.jsonl": 384
+  },
+  "commands": {
+    "phase15": "./venv/bin/python -B scripts/phase15_ablation_study.py --game gomoku7 --checkpoints results/phase15_ablation/gomoku7/bootstrap/seed_41/latest.pt\\,results/phase15_ablation/gomoku7/bootstrap/seed_42/latest.pt\\,results/phase15_ablation/gomoku7/bootstrap/seed_43/latest.pt --suite-size 16 --seed 42 --budgets 8\\,16\\,32\\,64 --oracle-budget 256 --backend torch --device cuda --rust-binary ./target/release/mcts_demo --systems A4 --groups A --output results/phase15_ablation",
+    "stage7": "./venv/bin/python -B scripts/phase15_ablation_study.py --game gomoku7 --checkpoints results/phase15_ablation/gomoku7/bootstrap/seed_41/latest.pt\\,results/phase15_ablation/gomoku7/bootstrap/seed_42/latest.pt\\,results/phase15_ablation/gomoku7/bootstrap/seed_43/latest.pt --suite-size 16 --seed 42 --budgets 8\\,16\\,32\\,64 --oracle-budget 256 --backend torch --device cuda --rust-binary ./target/release/mcts_demo --systems A4\\,B13 --groups A\\,B --systems-config configs/phase15_systems.stage7.json --positions-file results/phase15_ablation/gomoku7/position_suite.json --output results/phase15_stage7/posthoc",
+    "train-41": "./venv/bin/python -B -m quartz.train --game gomoku7 --iterations 2 --games 32 --output results/phase15_ablation/gomoku7/bootstrap/seed_41 --seed 41 --backend torch --device cuda --rust-binary ./target/release/mcts_demo --search-profile quartz --vl-mode adaptive --eval-interval 3 --eval-games 4 --no-autotune",
+    "train-42": "./venv/bin/python -B -m quartz.train --game gomoku7 --iterations 2 --games 32 --output results/phase15_ablation/gomoku7/bootstrap/seed_42 --seed 42 --backend torch --device cuda --rust-binary ./target/release/mcts_demo --search-profile quartz --vl-mode adaptive --eval-interval 3 --eval-games 4 --no-autotune",
+    "train-43": "./venv/bin/python -B -m quartz.train --game gomoku7 --iterations 2 --games 32 --output results/phase15_ablation/gomoku7/bootstrap/seed_43 --seed 43 --backend torch --device cuda --rust-binary ./target/release/mcts_demo --search-profile quartz --vl-mode adaptive --eval-interval 3 --eval-games 4 --no-autotune"
+  },
+  "compute": {
+    "phase15": "wall_seconds=33.49 user_cpu_seconds=21.89 system_cpu_seconds=4.63",
+    "stage7": "wall_seconds=33.68 user_cpu_seconds=21.94 system_cpu_seconds=4.57",
+    "train-41": "wall_seconds=36.41 user_cpu_seconds=44.12 system_cpu_seconds=10.58",
+    "train-42": "wall_seconds=25.83 user_cpu_seconds=30.15 system_cpu_seconds=6.77",
+    "train-43": "wall_seconds=26.16 user_cpu_seconds=30.73 system_cpu_seconds=6.92"
+  },
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "TORCH_FORCE_WEIGHTS_ONLY_LOAD": "1",
+    "assay_PYTHONPATH": "repository root"
+  },
+  "files_sha256": {
+    "a19_replays.json": "13587678db093ded27779035751608a60c7c754199d50654fdf516450c8e3b35",
+    "bootstrap/seed_41/checkpoint_status.json": "9b0a0f725c66cc519f4d58bd03e6bf22644052600891e6a50f2584f296988b46",
+    "bootstrap/seed_41/latest.pt": "4964d439222289356a0a179a6095b86f6a7d7984a8dab0fec522c8046606fc78",
+    "bootstrap/seed_41/replay.npz": "b20c4156a2476155bffd3982d1cbe7f56a8268f8a4dc9b4a24a856eaf9970675",
+    "bootstrap/seed_41/train_log.jsonl": "fe407ee76696b768d6a826c966d7ef5e8a9d2ee3b0e15d2f1a4f98cbd3f694f9",
+    "bootstrap/seed_42/checkpoint_status.json": "53f3d6f5b8513b2e5f2868d4b7b7ed52d37702ed94a5d4f52ecc68db3ca0a6b7",
+    "bootstrap/seed_42/latest.pt": "233104f8736e2780e0a6006fd24d53be2989e75e0fcad9d955eded42c39ab4b8",
+    "bootstrap/seed_42/replay.npz": "d12ce892954d72a84ebf3ba826addfbc26e797c5486631e41c66bbeac076f157",
+    "bootstrap/seed_42/train_log.jsonl": "53137b5e0645679214ff1b52845bb8487b279a3b092abdf809992878edfc07ab",
+    "bootstrap/seed_43/checkpoint_status.json": "ef56566b4f5d1e1fba5b7ff6c3cedfbf9f355725665382c1b4f712a26a539b6e",
+    "bootstrap/seed_43/latest.pt": "fb4393e235e4978666427b041cad14051fb0ed1d393170be1dfcc1e71424e594",
+    "bootstrap/seed_43/replay.npz": "c43dc74e13c5a18c34dc434f330c1a0b96b25766393c221b562d35b13e9925c5",
+    "bootstrap/seed_43/train_log.jsonl": "16049f9b3494d63cadd1d9901385d479fb62659f62e105db97438fd760951c82",
+    "phase15_rows.jsonl": "13ef13a35da76c1e30b2fd860ed74774eeb20208b56ca517f967b15ca4627995",
+    "position_suite.json": "3014c7389576dd6c3a2b4becd6a54c73b1210fe81ef5da1332df098f81ee9f94",
+    "position_suite_artifacts.npz": "a3d43a5f0210147b3e590197bad910ad8758e47a7218c2923705216f41e2dcb3",
+    "stage7_rows.jsonl": "506282227e5db084865a3db2e4cdbcba21b71a3457810c2cd349e5a0d0bb191e"
+  },
+  "historical_replay_manifest_sha256": "aa542c5c7ce11b0a8fcf0a7cf8445863c7caacbd413e7087a00bb6ec4c7ddb19",
+  "kind": "regenerated regression inputs; not the historical Phase15 run",
+  "purpose": "engineering regression only; no Origin167 science or promotion credit",
+  "rust_binary_sha256": "d5c3d2d53d3263e88a0674cc88d57e267e3678fdb01677deaad909085f50a59e",
+  "source_commit": "1a5b0e6457f5a0c53aa4b9935185a5a347b612bb",
+  "training": {
+    "seed_41": {
+      "bootstrap_best_sha256": "d9040994162ac04e1dad471cc1e242b677fa137fe0a32f1f49ed557ea24b61f7",
+      "changed_tensors": 86,
+      "loss_by_iteration": [
+        null,
+        4.263
+      ],
+      "optimizer_steps": 5,
+      "replay_positions": 326,
+      "total_tensors": 86,
+      "train_log_sha256": "fe407ee76696b768d6a826c966d7ef5e8a9d2ee3b0e15d2f1a4f98cbd3f694f9",
+      "unique_states": 299
+    },
+    "seed_42": {
+      "bootstrap_best_sha256": "f61e89b82d7709501140d0e1bacbfb57636d0878c6f4374957c5507a8028ac8c",
+      "changed_tensors": 86,
+      "loss_by_iteration": [
+        null,
+        4.4383
+      ],
+      "optimizer_steps": 4,
+      "replay_positions": 271,
+      "total_tensors": 86,
+      "train_log_sha256": "53137b5e0645679214ff1b52845bb8487b279a3b092abdf809992878edfc07ab",
+      "unique_states": 250
+    },
+    "seed_43": {
+      "bootstrap_best_sha256": "135578864b29e0bd5a00b5f0881de18b0bf42468cc7f64ea4e9ff685e29b30f0",
+      "changed_tensors": 86,
+      "loss_by_iteration": [
+        null,
+        4.6512
+      ],
+      "optimizer_steps": 4,
+      "replay_positions": 274,
+      "total_tensors": 86,
+      "train_log_sha256": "16049f9b3494d63cadd1d9901385d479fb62659f62e105db97438fd760951c82",
+      "unique_states": 251
+    }
+  }
+}

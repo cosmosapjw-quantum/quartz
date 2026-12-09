@@ -21,7 +21,7 @@ from quartz.idea_foundry.a19_ablation import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN_PATH = ROOT / "configs" / "idea_foundry.a19.screen.v1.json"
-REPLAY_MANIFEST_PATH = ROOT / "configs" / "idea_foundry.a19.replays.v1.json"
+REPLAY_MANIFEST_PATH = ROOT / "tests" / "fixtures" / "phase15_origin167" / "a19_replays.json"
 
 
 def load_script():

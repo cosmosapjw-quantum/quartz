@@ -5,6 +5,7 @@ import importlib.util
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from quartz.idea_foundry.a19_ablation import generate_topology, load_screen_plan
 from quartz.idea_foundry.a19_proxy import _split_contract, build_model, operator_trace
@@ -56,7 +57,17 @@ def test_study_registry_covers_26_axes_in_order_with_positive_estimates():
     assert plan["estimated_seconds"]["full"] > plan["estimated_seconds"]["pilot"]
 
 
-def test_representative_trace_synthetic_conditional_and_exact_recipes_are_distinct():
+@pytest.fixture
+def measured_phase15_inputs(monkeypatch):
+    from quartz.idea_foundry import studies
+
+    fixtures = ROOT / "tests" / "fixtures" / "phase15_origin167"
+    monkeypatch.setattr(studies, "PHASE15_ROWS", fixtures / "phase15_rows.jsonl")
+    monkeypatch.setattr(studies, "STAGE7_ROWS", fixtures / "stage7_rows.jsonl")
+    monkeypatch.setattr(studies, "POSITION_SUITE", fixtures / "position_suite.json")
+
+
+def test_representative_trace_synthetic_conditional_and_exact_recipes_are_distinct(measured_phase15_inputs):
     trace = execute_inprocess("A01", "pilot", 20260719)
     synthetic = execute_inprocess("A06", "pilot", 20260719)
     conditional = execute_inprocess("A10", "pilot", 20260719)
@@ -73,7 +84,7 @@ def test_representative_trace_synthetic_conditional_and_exact_recipes_are_distin
     assert max(row["paired_effect"] for row in exact.rows) <= 1e-12
 
 
-def test_published_effect_records_are_meta_schema_valid(tmp_path, monkeypatch):
+def test_published_effect_records_are_meta_schema_valid(tmp_path, monkeypatch, measured_phase15_inputs):
     from quartz.idea_foundry import studies
 
     monkeypatch.setattr(
