@@ -1182,7 +1182,7 @@ fn eval_exact_regret_othello6(
         } else {
             ((nom_ns.saturating_mul(17) / 10).min(pool_ns.max(150_000)) / 1000).max(150)
         };
-        let st = run_coevol_search(&s, s.ply as u16, pos_budget_us, ctrl_mode, obs_model, &mut obs_state, gpu_eval, count as u64 + 1, seed ^ (count as u64), false);
+        let st = run_coevol_search(&s, s.ply() as u16, pos_budget_us, ctrl_mode, obs_model, &mut obs_state, gpu_eval, count as u64 + 1, seed ^ (count as u64), false);
         pool_ns = pool_ns.saturating_sub(st.total_wall_ns);
         total_wall_ns += st.total_wall_ns;
         let chosen_u = mv_vals.iter().find(|x| x.0 == st.chosen_idx).map(|x| x.1).unwrap_or(-1);
@@ -1275,25 +1275,33 @@ macro_rules! dispatch_lane {
     };
 }
 
+fn othello_verify<const N: usize>(n: usize) {
+    let mut rng = Rng64::new(16602);
+    for g in 0..n {
+        let mut s = crate::games::Othello::<N>::initial();
+        let mut moves = Vec::new();
+        let mut legal_trace = Vec::new();
+        while !s.is_terminal() {
+            let leg = s.legal_moves();
+            let mv = leg[rng.next_usize(leg.len())];
+            legal_trace.push(leg);
+            moves.push(mv);
+            s = s.apply_move(mv);
+        }
+        let final_p1 = s.outcome() * (s.current_player() as f32);
+        println!("{}", json!({"game": g, "moves": moves, "legal_trace": legal_trace, "outcome_p1": final_p1}));
+    }
+}
+
 pub(crate) fn cli(args: &[String]) {
     assert!(!args.is_empty(), "--coevol166 <subcommand> ...");
     match args[0].as_str() {
         "othello_verify" => {
             let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(500);
-            let mut rng = Rng64::new(16602);
-            for g in 0..n {
-                let mut s = Othello8::initial();
-                let mut moves = Vec::new();
-                let mut legal_trace = Vec::new();
-                while !s.is_terminal() {
-                    let leg = s.legal_moves();
-                    let mv = leg[rng.next_usize(leg.len())];
-                    legal_trace.push(leg);
-                    moves.push(mv);
-                    s = s.apply_move(mv);
-                }
-                let final_p1 = s.outcome() * (s.current_player() as f32);
-                println!("{}", json!({"game": g, "moves": moves, "legal_trace": legal_trace, "outcome_p1": final_p1}));
+            match args.get(2).map(String::as_str) {
+                None | Some("8") => othello_verify::<8>(n),
+                Some("6") => othello_verify::<6>(n),
+                other => panic!("unsupported Othello board size: {other:?}"),
             }
         }
         "bench_observer" => {

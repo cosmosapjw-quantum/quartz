@@ -1,0 +1,33 @@
+diff --git a/open_spiel/games/othello/othello.cc b/open_spiel/games/othello/othello.cc
+index b3abe19..2d7348e 100644
+--- a/open_spiel/games/othello/othello.cc
++++ b/open_spiel/games/othello/othello.cc
+@@ -250,10 +250,10 @@ std::string OthelloState::ActionToString(Player player,
+ 
+ OthelloState::OthelloState(std::shared_ptr<const Game> game) : State(game) {
+   absl::c_fill(board_, CellState::kEmpty);
++  board_[Move(2, 2).GetAction()] = CellState::kWhite;
++  board_[Move(2, 3).GetAction()] = CellState::kBlack;
++  board_[Move(3, 2).GetAction()] = CellState::kBlack;
+   board_[Move(3, 3).GetAction()] = CellState::kWhite;
+-  board_[Move(3, 4).GetAction()] = CellState::kBlack;
+-  board_[Move(4, 3).GetAction()] = CellState::kBlack;
+-  board_[Move(4, 4).GetAction()] = CellState::kWhite;
+ }
+ 
+ std::string OthelloState::ToString() const {
+diff --git a/open_spiel/games/othello/othello.h b/open_spiel/games/othello/othello.h
+index be26419..2413377 100644
+--- a/open_spiel/games/othello/othello.h
++++ b/open_spiel/games/othello/othello.h
+@@ -34,8 +34,8 @@ namespace othello {
+ 
+ // Constants.
+ inline constexpr int kNumPlayers = 2;
+-inline constexpr int kNumRows = 8;
+-inline constexpr int kNumCols = 8;
++inline constexpr int kNumRows = 6;
++inline constexpr int kNumCols = 6;
+ inline constexpr int kNumCells = kNumRows * kNumCols;
+ inline constexpr int kCellStates = 1 + kNumPlayers;  // empty, 'x', and 'o'.
+ inline constexpr int kPassMove = kNumCells;

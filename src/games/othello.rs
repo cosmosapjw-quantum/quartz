@@ -8,13 +8,7 @@
 //! - If `!is_terminal()` and current player has no disc-flipping placement, legal_moves == `[N*N]` (PASS).
 //! - Terminal negamax outcome: sign(my_discs - opp_discs) in {-1.0, 0.0, +1.0}.
 
-use crate::game::{tt_combine, GameState};
-
-const DIRS: [(i32, i32); 8] = [
-    (-1, -1), (-1, 0), (-1, 1),
-    (0, -1),           (0, 1),
-    (1, -1),  (1, 0),  (1, 1),
-];
+use crate::game::{tt_combine, EvalResult, GameState};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct OthelloUndo {
@@ -26,10 +20,10 @@ pub struct OthelloUndo {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Othello<const N: usize> {
-    pub black: u64,
-    pub white: u64,
-    pub side: i8, // +1 = Black, -1 = White
-    pub ply: u8,
+    black: u64,
+    white: u64,
+    side: i8, // +1 = Black, -1 = White
+    ply: u8,
 }
 
 pub type Othello6 = Othello<6>;
@@ -50,9 +44,62 @@ impl<const N: usize> Othello<N> {
         N * N
     }
 
+    pub fn ply(&self) -> u8 { self.ply }
+
+    /// D4 orbit: rotations, followed by the rotations of a file reflection.
+    pub fn transform_action(action: usize, symmetry: usize) -> usize {
+        assert!(symmetry < 8 && action <= N * N);
+        if action == N * N { return action; }
+        let (mut r, mut c) = (action / N, action % N);
+        if symmetry >= 4 { c = N - 1 - c; }
+        for _ in 0..symmetry % 4 { (r, c) = (c, N - 1 - r); }
+        r * N + c
+    }
+
+    pub fn transformed(&self, symmetry: usize) -> Self {
+        let transform = |mut bits: u64| {
+            let mut result = 0;
+            while bits != 0 {
+                result |= 1 << Self::transform_action(bits.trailing_zeros() as usize, symmetry);
+                bits &= bits - 1;
+            }
+            result
+        };
+        Self { black: transform(self.black), white: transform(self.white), ..*self }
+    }
+
     #[inline]
     fn discs_for(&self, side: i8) -> (u64, u64) {
         if side == 1 { (self.black, self.white) } else { (self.white, self.black) }
+    }
+
+    const BOARD: u64 = u64::MAX >> (64 - N * N);
+    const FILE_A: u64 = Self::BOARD / ((1 << N) - 1);
+    const INNER_FILES: u64 = Self::BOARD & !(Self::FILE_A | (Self::FILE_A << (N - 1)));
+
+    // Every intervening opponent disc on a nonvertical ray is on an inner
+    // file. Masking both edge files therefore prevents every row wrap.
+    #[inline(always)]
+    fn rays<const FLIPS: bool>(source: u64, opponents: u64, targets: u64) -> u64 {
+        let mut result = 0;
+        for stride in [1, N - 1, N, N + 1] {
+            let opp = if stride == N { opponents } else { opponents & Self::INNER_FILES };
+            let mut up = (source << stride) & opp;
+            let mut down = (source >> stride) & opp;
+            for _ in 1..N - 2 {
+                up |= (up << stride) & opp;
+                down |= (down >> stride) & opp;
+            }
+            let up_end = (up << stride) & targets;
+            let down_end = (down >> stride) & targets;
+            if FLIPS {
+                if up_end != 0 { result |= up; }
+                if down_end != 0 { result |= down; }
+            } else {
+                result |= up_end | down_end;
+            }
+        }
+        result
     }
 
     #[inline]
@@ -65,41 +112,12 @@ impl<const N: usize> Othello<N> {
             return 0;
         }
         let (me, opp) = self.discs_for(side);
-        let r0 = (idx / N) as i32;
-        let c0 = (idx % N) as i32;
-        let n_i = N as i32;
-        let mut total = 0u64;
-        for &(dr, dc) in &DIRS {
-            let mut r = r0 + dr;
-            let mut c = c0 + dc;
-            let mut line = 0u64;
-            while r >= 0 && r < n_i && c >= 0 && c < n_i {
-                let b = 1u64 << ((r as usize) * N + (c as usize));
-                if (opp & b) != 0 {
-                    line |= b;
-                } else if (me & b) != 0 {
-                    total |= line;
-                    break;
-                } else {
-                    break;
-                }
-                r += dr;
-                c += dc;
-            }
-        }
-        total
+        Self::rays::<true>(1 << idx, opp, me)
     }
 
     pub fn placement_mask(&self, side: i8) -> u64 {
-        let occ = self.black | self.white;
-        let mut mask = 0u64;
-        let max_sq = N * N;
-        for idx in 0..max_sq {
-            if (occ & (1u64 << idx)) == 0 && self.flips_for(side, idx) != 0 {
-                mask |= 1u64 << idx;
-            }
-        }
-        mask
+        let (me, opp) = self.discs_for(side);
+        Self::rays::<false>(me, opp, Self::BOARD & !(me | opp))
     }
 
     pub fn disc_diff_current(&self) -> i32 {
@@ -159,6 +177,40 @@ impl<const N: usize> GameState for Othello<N> {
         }
     }
 
+    fn random_legal_move(&self, rand_idx: usize) -> Option<usize> {
+        let mut mask = self.placement_mask(self.side);
+        if mask == 0 {
+            return (self.placement_mask(-self.side) != 0).then_some(Self::pass_action());
+        }
+        for _ in 0..rand_idx % mask.count_ones() as usize {
+            mask &= mask - 1;
+        }
+        Some(mask.trailing_zeros() as usize)
+    }
+
+    fn board_state_record(&self) -> Vec<i64> {
+        (0..N * N).map(|i| (((self.black >> i) & 1) + 2 * ((self.white >> i) & 1)) as i64).collect()
+    }
+
+    fn uniform_eval(&self, value: f32) -> EvalResult<usize> {
+        let mut mask = self.placement_mask(self.side);
+        if mask == 0 {
+            return if self.placement_mask(-self.side) != 0 {
+                EvalResult::uniform(&[Self::pass_action()], value)
+            } else {
+                EvalResult::uniform(&[], value)
+            };
+        }
+        let count = mask.count_ones();
+        let prior = 1.0 / count as f32;
+        let mut policy = Vec::with_capacity(count as usize);
+        while mask != 0 {
+            policy.push((mask.trailing_zeros() as usize, prior));
+            mask &= mask - 1;
+        }
+        EvalResult { policy, value }
+    }
+
     fn apply_move(&self, mv: usize) -> Self {
         let mut next = self.clone();
         next.apply_move_in_place_no_undo(mv);
@@ -173,8 +225,8 @@ impl<const N: usize> GameState for Othello<N> {
             ply: self.ply,
         };
         if mv == N * N {
-            debug_assert_eq!(self.placement_mask(self.side), 0, "illegal othello pass");
-            debug_assert_ne!(self.placement_mask(-self.side), 0, "terminal othello pass");
+            assert_eq!(self.placement_mask(self.side), 0, "illegal othello pass");
+            assert_ne!(self.placement_mask(-self.side), 0, "terminal othello pass");
             self.side = -self.side;
             self.ply = self.ply.saturating_add(1);
             return undo;
@@ -312,6 +364,112 @@ pub fn solve_othello_exact<const N: usize>(state: &Othello<N>, max_nodes: &mut u
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[should_panic(expected = "illegal othello pass")]
+    fn othello_illegal_pass_in_release() {
+        Othello6::new().apply_move(36);
+    }
+
+    #[test]
+    #[should_panic(expected = "terminal othello pass")]
+    fn othello_no_terminal_pass() {
+        Othello8 { black: u64::MAX, white: 0, side: 1, ply: 60 }.apply_move(64);
+    }
+
+    #[test]
+    fn othello_forced_pass() {
+        let s = Othello6 { black: 1, white: 2, side: -1, ply: 22 };
+        assert_eq!(s.legal_moves(), [36]);
+        assert_eq!(s.random_legal_move(99), Some(36));
+        assert_eq!(s.apply_move(36).legal_moves(), [2]);
+    }
+
+    #[test]
+    fn othello_terminal_has_no_policy() {
+        let s = Othello6 { black: Othello6::BOARD, white: 0, side: -1, ply: 32 };
+        assert!(s.is_terminal());
+        assert!(s.uniform_eval(-1.0).policy.is_empty());
+        assert_eq!(s.random_legal_move(0), None);
+        assert_eq!(s.outcome(), -1.0);
+    }
+
+    #[test]
+    fn othello_absolute_cells() {
+        let s = Othello8::new().apply_move(19);
+        let cells = s.board_state_record();
+        assert_eq!(cells.len(), 64);
+        assert_eq!(cells[19], 1);
+        assert_eq!(cells[27], 1);
+        assert_eq!(cells[36], 2);
+        assert_eq!(cells.iter().filter(|&&v| v != 0).count(), 5);
+    }
+
+    #[test]
+    fn othello_random_move_matches_vector_order() {
+        let s = Othello6::new().apply_move(8);
+        let legal = s.legal_moves();
+        for i in 0..3 * legal.len() {
+            assert_eq!(s.random_legal_move(i), Some(legal[i % legal.len()]));
+        }
+    }
+
+    #[test]
+    fn othello_uniform_policy_matches_default() {
+        let s = Othello8::new();
+        let ev = s.uniform_eval(-0.25);
+        assert_eq!(ev.value, -0.25);
+        assert_eq!(ev.policy, EvalResult::uniform(&s.legal_moves(), ev.value).policy);
+    }
+
+    #[test]
+    fn othello_no_file_wrap() {
+        let s = Othello6 { black: 1 << 5, white: 1 << 6, side: 1, ply: 0 };
+        assert_eq!(s.placement_mask(1), 0);
+        assert_eq!(s.flips_for(1, 7), 0);
+    }
+
+    #[test]
+    fn othello_multidirectional_flip() {
+        let bit = |r: usize, c: usize| 1u64 << (r * 8 + c);
+        let opp = bit(2, 2) | bit(3, 4) | bit(4, 3);
+        let s = Othello8 { black: bit(1, 1) | bit(3, 5) | bit(5, 3), white: opp, side: 1, ply: 11 };
+        assert_eq!(s.flips_for(1, 27), opp);
+        assert_eq!(s.apply_move(27).white, 0);
+    }
+
+    #[test]
+    fn othello_hash_distinguishes_side_and_openings() {
+        let s = Othello8::new();
+        let mut hashes = std::collections::HashSet::new();
+        assert!(hashes.insert(s.tt_hash()));
+        assert!(hashes.insert(Othello8 { side: -1, ..s }.tt_hash()));
+        for mv in s.legal_moves() { assert!(hashes.insert(s.apply_move(mv).tt_hash())); }
+    }
+
+    fn check_symmetry<const N: usize>() {
+        let mut s = Othello::<N>::new();
+        while !s.is_terminal() {
+            for t in 0..8 {
+                let mapped = s.transformed(t);
+                let mut legal = vec![];
+                for mv in s.legal_moves() {
+                    let action = Othello::<N>::transform_action(mv, t);
+                    assert_eq!(s.apply_move(mv).transformed(t), mapped.apply_move(action));
+                    legal.push(action);
+                }
+                legal.sort_unstable();
+                assert_eq!(mapped.legal_moves(), legal);
+            }
+            s = s.apply_move(s.random_legal_move(s.ply as usize).unwrap());
+        }
+        for t in 0..8 { assert_eq!(s.outcome(), s.transformed(t).outcome()); }
+    }
+
+    #[test]
+    fn othello6_d4_equivariance() { check_symmetry::<6>(); }
+    #[test]
+    fn othello8_d4_equivariance() { check_symmetry::<8>(); }
 
     #[test]
     fn othello8_initial_matches_openspiel() {
