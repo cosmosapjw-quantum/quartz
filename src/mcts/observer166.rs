@@ -94,15 +94,16 @@ pub struct ObserverPrediction166 {
 
 impl ObserverPrediction166 {
     pub fn from_raw(raw: &[f32; OBS_OUT_DIM], sync_override: Option<f32>) -> Self {
+        let raw = raw.map(|v| sanitize_f32(v, 0.0, -1e6, 1e6));
         let std_pos = (raw[1].clamp(-8.0, 4.0)).exp().clamp(1e-4, 2.0);
         let cov_bounded = raw[2].tanh() * std_pos * std_pos * 0.95;
-        let q50 = raw[4];
+        let q50 = raw[4].clamp(-2.0, 2.0);
         let q10 = q50 - softplus(raw[3]);
         let q90 = q50 + softplus(raw[5]);
         let p_flip = sigmoid(raw[6]);
         let pred_gain = raw[7].tanh();
         let pred_log_cost_us = raw[8].clamp(0.0, 14.0);
-        let sync_regime_score = sync_override.unwrap_or_else(|| raw[9].tanh().abs());
+        let sync_regime_score = sanitize_f32(sync_override.unwrap_or_else(|| raw[9].tanh().abs()), 0.0, 0.0, 1.0);
         Self {
             mean_rel_gap_delta: raw[0].clamp(-2.0, 2.0),
             std_rel_gap_delta: std_pos,
@@ -116,6 +117,11 @@ impl ObserverPrediction166 {
             sync_regime_score,
         }
     }
+}
+
+#[inline]
+pub(super) fn sanitize_f32(v: f32, default: f32, lo: f32, hi: f32) -> f32 {
+    if v.is_finite() { v.clamp(lo, hi) } else { default }
 }
 
 #[inline]
@@ -184,11 +190,11 @@ unsafe fn dot_f32_avx2_fma(a: &[f32], b: &[f32]) -> f32 {
     sum
 }
 
-/// Immutable loaded observer weights (`QZ166OBS` binary format).
+/// QZ167OBS weights; legacy QZ166OBS is accepted only with the same shape checks.
 #[derive(Clone, Debug)]
 pub struct ObserverModel166 {
     pub kind: ObserverKind,
-    pub weights_digest: u64,
+    pub weights_digest: [u8; 32],
     pub lambda_ridge: f32,
     pub alpha_fast: f32,
     pub eta_fast: f32,
@@ -200,7 +206,7 @@ impl ObserverModel166 {
     pub fn stat() -> Self {
         Self {
             kind: ObserverKind::Stat,
-            weights_digest: 0,
+            weights_digest: hmac_sha256::Hash::hash(&[]),
             lambda_ridge: 1.5,
             alpha_fast: 0.85,
             eta_fast: 0.10,
@@ -215,37 +221,45 @@ impl ObserverModel166 {
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, String> {
-        if bytes.len() < 36 || &bytes[0..8] != b"QZ166OBS" {
-            return Err("invalid QZ166OBS header".into());
+        if bytes.len() < 36 {
+            return Err("truncated observer header".into());
         }
+        let header = match &bytes[..8] {
+            b"QZ166OBS" => 36,
+            b"QZ167OBS" => 68,
+            _ => return Err("invalid observer magic".into()),
+        };
         let u32_at = |o: usize| u32::from_le_bytes(bytes[o..o + 4].try_into().unwrap());
         let f32_at = |o: usize| f32::from_le_bytes(bytes[o..o + 4].try_into().unwrap());
         let kind = ObserverKind::from_u32(u32_at(8))?;
         let n_params = u32_at(12) as usize;
-        let lambda_ridge = f32_at(16).max(0.1);
-        let alpha_fast = f32_at(20).clamp(0.0, 0.99);
-        let eta_fast = f32_at(24).clamp(0.0, 1.0);
-        let beta_fast_max = f32_at(28).clamp(0.05, 2.0);
-        let _reserved = u32_at(32);
-        if bytes.len() != 36 + 4 * n_params {
-            return Err(format!("QZ166OBS size mismatch: {} != {}", bytes.len(), 36 + 4 * n_params));
+        if n_params != expected_param_count(kind) || bytes.len() != header + 4 * n_params {
+            return Err(format!("invalid observer size for {kind:?}"));
+        }
+        let lambda_ridge = f32_at(16);
+        let alpha_fast = f32_at(20);
+        let eta_fast = f32_at(24);
+        let beta_fast_max = f32_at(28);
+        if u32_at(32) != 0 || !(0.1..=1e4).contains(&lambda_ridge)
+            || !(0.0..=0.99).contains(&alpha_fast) || !(0.0..=1.0).contains(&eta_fast)
+            || !(0.05..=2.0).contains(&beta_fast_max) {
+            return Err("invalid observer hyperparameters or flags".into());
+        }
+        let payload = &bytes[header..];
+        if header == 68 && bytes[36..68] != hmac_sha256::Hash::hash(payload) {
+            return Err("observer payload SHA-256 mismatch".into());
         }
         let mut params = Vec::with_capacity(n_params);
         for i in 0..n_params {
-            let v = f32_at(36 + 4 * i);
+            let v = f32_at(header + 4 * i);
             if !v.is_finite() {
                 return Err(format!("nonfinite parameter at {i}"));
             }
             params.push(v);
         }
-        let mut h = 0xcbf2_9ce4_8422_2325u64;
-        for &b in bytes {
-            h ^= b as u64;
-            h = h.wrapping_mul(0x1000_0000_01b3);
-        }
         Ok(Self {
             kind,
-            weights_digest: h,
+            weights_digest: hmac_sha256::Hash::hash(bytes),
             lambda_ridge,
             alpha_fast,
             eta_fast,
@@ -266,7 +280,7 @@ impl ObserverModel166 {
         }
         Self {
             kind,
-            weights_digest: s,
+            weights_digest: hmac_sha256::Hash::hash(&s.to_le_bytes()),
             lambda_ridge: 1.5,
             alpha_fast: 0.85,
             eta_fast: 0.10,
@@ -305,7 +319,7 @@ pub struct ObserverState166 {
     pub query_id: u64,
     pub root_hash: u64,
     pub event_seq: u64,
-    pub weights_digest: u64,
+    pub weights_digest: [u8; 32],
     // Recurrent state (LSTM)
     pub h: [f32; OBS_H_DIM],
     pub c: [f32; OBS_H_DIM],
@@ -323,7 +337,8 @@ pub struct ObserverState166 {
     pub cmm_ltm: [f32; CMM_SLOTS * CMM_D],
     // Last feature & prediction for online residual plasticity
     pub last_phi: [f32; OBS_PHI_DIM],
-    pub last_pred_gain: f32,
+    pub last_pred_d_mean: f32,
+    last_base_d_mean: f32,
     pub has_last: bool,
     pub residual_ema: f32,
 }
@@ -348,7 +363,8 @@ impl ObserverState166 {
             cmm_stm: [0.0; CMM_SLOTS * CMM_D],
             cmm_ltm: [0.0; CMM_SLOTS * CMM_D],
             last_phi: [0.0; OBS_PHI_DIM],
-            last_pred_gain: 0.0,
+            last_pred_d_mean: 0.0,
+            last_base_d_mean: 0.0,
             has_last: false,
             residual_ema: 0.0,
         };
@@ -357,7 +373,7 @@ impl ObserverState166 {
     }
 
     /// Hard root reset guaranteeing 0 bytes leaked across roots or workers (§11).
-    pub fn reset_for_root(&mut self, query_id: u64, root_hash: u64, weights_digest: u64, lambda_ridge: f32) {
+    pub fn reset_for_root(&mut self, query_id: u64, root_hash: u64, weights_digest: [u8; 32], lambda_ridge: f32) {
         self.query_id = query_id;
         self.root_hash = root_hash;
         self.event_seq = 0;
@@ -378,13 +394,18 @@ impl ObserverState166 {
         self.cmm_stm.fill(0.0);
         self.cmm_ltm.fill(0.0);
         self.last_phi.fill(0.0);
-        self.last_pred_gain = 0.0;
+        self.last_pred_d_mean = 0.0;
+        self.last_base_d_mean = 0.0;
         self.has_last = false;
         self.residual_ema = 0.0;
     }
 
     /// Optional selective root-transition transfer (keeps only decayed LTM/slow sync; resets fast plastic weights).
-    pub fn selective_transfer(&mut self, query_id: u64, root_hash: u64, decay: f32) {
+    pub fn selective_transfer(&mut self, query_id: u64, root_hash: u64, decay: f32, model: &ObserverModel166) {
+        if self.weights_digest != model.weights_digest {
+            self.reset_for_root(query_id, root_hash, model.weights_digest, model.lambda_ridge);
+            return;
+        }
         self.query_id = query_id;
         self.root_hash = root_hash;
         self.event_seq = 0;
@@ -399,6 +420,11 @@ impl ObserverState166 {
         let inv_lam = 1.0 / self.ridge_lambda;
         for i in 0..OBS_PHI_DIM { self.ridge_p[i * OBS_PHI_DIM + i] = inv_lam; }
         self.ridge_b.fill(0.0);
+        self.residual_ema = 0.0;
+        self.ctm_last_z.fill(0.0);
+        self.last_phi.fill(0.0);
+        self.last_pred_d_mean = 0.0;
+        self.last_base_d_mean = 0.0;
         self.has_last = false;
     }
 
@@ -411,7 +437,8 @@ impl ObserverState166 {
         dot_f32(phi, &pb)
     }
 
-    /// Sherman-Morrison rank-1 update with Joseph symmetrization (O(d_phi^2), zero heap allocation).
+    /// Joseph covariance update with measurement variance one. Store in f32,
+    /// accumulating the small congruence products in f64 before rounding.
     pub fn ridge_update(&mut self, phi: &[f32; OBS_PHI_DIM], residual: f32) {
         let r = residual.clamp(-2.0, 2.0);
         let mut p_phi = [0.0f32; OBS_PHI_DIM];
@@ -420,22 +447,22 @@ impl ObserverState166 {
         }
         let denom = 1.0 + dot_f32(phi, &p_phi);
         if denom > 1e-6 {
-            let inv_d = 1.0 / denom;
+            let k = p_phi.map(|v| f64::from(v) / f64::from(denom));
+            let mut a = [[0.0; OBS_PHI_DIM]; OBS_PHI_DIM];
+            let mut ap = [[0.0; OBS_PHI_DIM]; OBS_PHI_DIM];
             for i in 0..OBS_PHI_DIM {
-                let pi = p_phi[i] * inv_d;
                 for j in 0..OBS_PHI_DIM {
-                    self.ridge_p[i * OBS_PHI_DIM + j] -= pi * p_phi[j];
+                    a[i][j] = f64::from(i == j) - k[i] * f64::from(phi[j]);
+                    for l in 0..OBS_PHI_DIM {
+                        ap[i][l] += a[i][j] * f64::from(self.ridge_p[j * OBS_PHI_DIM + l]);
+                    }
                 }
             }
-            // Joseph-style exact symmetrization
             for i in 0..OBS_PHI_DIM {
-                for j in (i + 1)..OBS_PHI_DIM {
-                    let avg = 0.5 * (self.ridge_p[i * OBS_PHI_DIM + j] + self.ridge_p[j * OBS_PHI_DIM + i]);
-                    self.ridge_p[i * OBS_PHI_DIM + j] = avg;
-                    self.ridge_p[j * OBS_PHI_DIM + i] = avg;
-                }
-                if self.ridge_p[i * OBS_PHI_DIM + i] < 1e-6 {
-                    self.ridge_p[i * OBS_PHI_DIM + i] = 1e-6;
+                for j in i..OBS_PHI_DIM {
+                    let v = ap[i].iter().zip(a[j]).fold(k[i] * k[j], |v, (&ap, a)| v + ap * a) as f32;
+                    self.ridge_p[i * OBS_PHI_DIM + j] = v;
+                    self.ridge_p[j * OBS_PHI_DIM + i] = v;
                 }
             }
             for i in 0..OBS_PHI_DIM {
@@ -445,14 +472,19 @@ impl ObserverState166 {
     }
 
     /// Apply observed outcome residual from the previous block tick (updates plasticity & conformal EMA).
-    pub fn observe_feedback(&mut self, realized_delta_gain: f32, model: &ObserverModel166) {
+    pub fn observe_feedback(&mut self, realized_d_rel: f32, model: &ObserverModel166) {
+        if !realized_d_rel.is_finite() || !self.last_pred_d_mean.is_finite() {
+            self.residual_ema = f32::INFINITY;
+            return;
+        }
         if !self.has_last {
             return;
         }
-        let err = (realized_delta_gain - self.last_pred_gain).clamp(-2.0, 2.0);
+        self.has_last = false;
+        let err = (realized_d_rel - self.last_pred_d_mean).clamp(-2.0, 2.0);
         self.residual_ema = 0.80 * self.residual_ema + 0.20 * err.abs();
         if model.kind == ObserverKind::LstmResidual {
-            self.ridge_update(&self.last_phi.clone(), err);
+            self.ridge_update(&self.last_phi.clone(), realized_d_rel - self.last_base_d_mean);
         } else if model.kind == ObserverKind::PlasticCtm {
             let e_clip = err.clamp(-1.0, 1.0);
             let mut sq = 0.0f32;
@@ -466,7 +498,10 @@ impl ObserverState166 {
                 }
             }
             let frob = sq.sqrt();
-            if frob > model.beta_fast_max && frob > 1e-8 {
+            if !frob.is_finite() {
+                self.ctm_fast_w.fill(0.0);
+                self.residual_ema = f32::INFINITY;
+            } else if frob > model.beta_fast_max {
                 let scale = model.beta_fast_max / frob;
                 for w in &mut self.ctm_fast_w {
                     *w *= scale;
@@ -508,9 +543,13 @@ pub fn step_observer(
 ) -> ObserverPrediction166 {
     debug_assert_eq!(state.weights_digest, model.weights_digest, "observer weight epoch mismatch");
     state.event_seq += 1;
+    if x.iter().any(|v| !v.is_finite()) {
+        state.residual_ema = f32::INFINITY;
+    }
+    let x = &x.map(|v| sanitize_f32(v, 0.0, -16.0, 16.0));
     let mut xq = [0.0f32; OBS_X_DIM + 3];
     for i in 0..OBS_X_DIM {
-        xq[i] = x[i].clamp(-16.0, 16.0);
+        xq[i] = x[i];
     }
     if q_idx < 3 {
         xq[OBS_X_DIM + q_idx] = 1.0;
@@ -597,8 +636,9 @@ pub fn step_observer(
                 raw[i] = dot_f32(&w_out[i * OBS_H_DIM..(i + 1) * OBS_H_DIM], &state.h) + b_out[i];
             }
             if model.kind == ObserverKind::LstmResidual {
+                state.last_base_d_mean = sanitize_f32(raw[0], 0.0, -2.0, 2.0);
                 let r_hat = state.ridge_predict(&phi).clamp(-0.5, 0.5);
-                raw[7] += r_hat;
+                raw[0] = state.last_base_d_mean + r_hat;
             }
             ObserverPrediction166::from_raw(&raw, None)
         }
@@ -741,7 +781,7 @@ pub fn step_observer(
     };
 
     state.last_phi = phi;
-    state.last_pred_gain = pred.pred_gain;
+    state.last_pred_d_mean = pred.mean_rel_gap_delta;
     state.has_last = true;
     pred
 }
@@ -762,6 +802,61 @@ pub fn erf_approx(x: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn observer167_rejects_bad_param_count_and_nan_triggers_conformal_fallback() {
+        use crate::mcts::controller166::{ComputeAction166, ControllerMode166, ControllerState166};
+        let mut bytes = b"QZ167OBS".to_vec();
+        bytes.extend_from_slice(&[0; 8]); // Stat, no learned parameters.
+        for value in [1.5f32, 0.85, 0.10, 0.50] {
+            bytes.extend_from_slice(&value.to_le_bytes());
+        }
+        bytes.extend_from_slice(&0u32.to_le_bytes());
+        bytes.extend_from_slice(&hmac_sha256::Hash::hash(&[]));
+        ObserverModel166::from_bytes(&bytes).unwrap();
+        for offset in [8, 12, 32, 36] {
+            let mut invalid = bytes.clone();
+            invalid[offset] = 1;
+            assert!(ObserverModel166::from_bytes(&invalid).is_err(), "offset {offset}");
+        }
+        for offset in [16, 20, 24, 28] {
+            for invalid in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+                let mut bad = bytes.clone();
+                bad[offset..offset+4].copy_from_slice(&invalid.to_le_bytes());
+                assert!(ObserverModel166::from_bytes(&bad).is_err());
+            }
+        }
+        for truncated in 0..68 {
+            assert!(ObserverModel166::from_bytes(&bytes[..truncated]).is_err());
+        }
+        let model = ObserverModel166::synthetic(ObserverKind::PlasticCtm);
+        let mut state = ObserverState166::new(0, 1, 2, &model);
+        let pred = step_observer(&model, &mut state, &[f32::NAN; OBS_X_DIM], 1);
+        assert!(pred.mean_rel_gap_delta.is_finite());
+        let mut ctrl = ControllerState166::new(ControllerMode166::MyopicVoc, 1000000, 1);
+        assert_eq!(ctrl.choose_action(&[pred; 3], 0.0, 0.1, state.residual_ema, 500000, true),
+                   ComputeAction166::CpuFastBlock);
+        assert!(ctrl.conformal_fallback_active);
+        state.observe_feedback(f32::NAN, &model);
+        assert!(state.ctm_fast_w.iter().all(|v| v.is_finite()));
+    }
+
+    #[test]
+    fn selective_transfer_resets_resid_ema_and_checks_digest() {
+        let model = ObserverModel166::synthetic(ObserverKind::Lstm);
+        let mut state = ObserverState166::new(0, 1, 2, &model);
+        state.h.fill(0.8);
+        state.residual_ema = f32::INFINITY;
+        state.last_phi.fill(1.0);
+        state.selective_transfer(2, 3, 0.5, &model);
+        assert_eq!(state.h[0], 0.4);
+        assert_eq!(state.residual_ema, 0.0);
+        assert_eq!(state.last_phi, [0.0; OBS_PHI_DIM]);
+        let other = ObserverModel166::synthetic(ObserverKind::LstmResidual);
+        state.selective_transfer(3, 4, 0.5, &other);
+        assert_eq!(state.weights_digest, other.weights_digest);
+        assert_eq!(state.h, [0.0; OBS_H_DIM]);
+    }
 
     #[test]
     #[should_panic(expected = "dot_f32 slice length mismatch")]

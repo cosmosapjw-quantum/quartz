@@ -15,7 +15,7 @@ use crate::mcts::controller166::{
     StaticGpuCacheKey166, StaticGpuEvalEntry166,
 };
 use crate::mcts::eval::ShortRollout;
-use crate::mcts::node::{atomic_f64_add, atomic_f64_load};
+use crate::mcts::node::atomic_f64_load;
 use crate::mcts::observer166::{
     expected_param_count, step_observer, ObserverKind, ObserverModel166, ObserverPrediction166,
     ObserverState166, OBS_X_DIM,
@@ -172,9 +172,7 @@ impl BatchedGpuEval {
             let k = self.cache_key(st, wdig);
             if pipe.cache.get(&k).is_none() {
                 let leg_idx: Vec<usize> = st.legal_moves().into_iter().map(|m| st.move_to_idx(m)).collect();
-                let planes: Vec<i8> = st.encode_planes().into_iter().map(|v| {
-                    if v > 0.5 { 1 } else if v < -0.5 { -1 } else { 0 }
-                }).collect();
+                let planes = st.encode_planes();
                 req_items.push(json!({
                     "lane": self.lane,
                     "player": st.current_player(),
@@ -439,6 +437,7 @@ fn build_telemetry_vec(
     tt_hit_rate: f32,
     elapsed_frac: f32,
     gpu_disagree_or_resid: f32,
+    mean_leaf_depth: f32,
 ) -> [f32; OBS_X_DIM] {
     let mut tv = 0.0f32;
     if let Some(pr) = prev {
@@ -468,13 +467,27 @@ fn build_telemetry_vec(
         (snap.kl_visit_prior / 4.0).clamp(0.0, 2.0),
         tt_hit_rate.clamp(0.0, 1.0),
         novel_ratio,
-        ((snap.n_total as f32 + 1.0).ln() / 6.0).clamp(0.0, 2.0),
+        (mean_leaf_depth / 12.0).clamp(0.0, 2.0),
         elapsed_frac.clamp(0.0, 1.5),
         gpu_disagree_or_resid.clamp(-2.0, 2.0),
     ]
 }
 
-/// Focused Sequential-Halving Top-2 challenger block (genuine 2-ply tactical subtree search on top1 & top2).
+fn run_block<G: GameState>(
+    engine: &MctsEngine<G>, state: &G, eval: &dyn Evaluator<G>, sims: u32, targets: Option<[usize; 2]>,
+) -> f32 {
+    let mut scratch = super::select::SelectScratch::new(state);
+    let (_, stats) = engine.quartz_snapshot();
+    let qstate = engine.qstate_from_snapshot(&stats);
+    let mut depth = 0;
+    for i in 0..sims {
+        let forced = targets.map(|edges| edges[usize::from(i >= sims / 2)]);
+        depth += engine.iterate_from_edge(&mut scratch, qstate, forced, eval);
+    }
+    depth as f32 / sims.max(1) as f32
+}
+
+/// Spend half the block on each selected root edge, backing up individual leaves.
 fn run_focus_top2_block<G: GameState>(
     engine: &MctsEngine<G>,
     root_state: &G,
@@ -482,48 +495,9 @@ fn run_focus_top2_block<G: GameState>(
     top1_idx: usize,
     top2_idx: usize,
     half_sims: u32,
-) {
-    let edges = engine.root.read_edges();
-    if edges.len() < 2 {
-        for _ in 0..(2 * half_sims) {
-            engine.iterate();
-        }
-        return;
-    }
-    let targets = [top1_idx.min(edges.len() - 1), top2_idx.min(edges.len() - 1)];
-    let ev_dyn: Arc<dyn Evaluator<G>> = eval.clone();
-    for &eidx in &targets {
-        let edge = &edges[eidx];
-        let child_state = root_state.apply_move(edge.mv);
-        if child_state.is_terminal() {
-            let val = -child_state.outcome();
-            for _ in 0..half_sims {
-                let prev_n = edge.n.fetch_add(1, Ordering::AcqRel);
-                let old_mean = if prev_n > 0 { atomic_f64_load(&edge.w) / prev_n as f64 } else { 0.0 };
-                atomic_f64_add(&edge.w, val as f64);
-                let new_mean = atomic_f64_load(&edge.w) / (prev_n + 1) as f64;
-                let dm2 = (val as f64 - old_mean) * (val as f64 - new_mean);
-                atomic_f64_add(&edge.m2, dm2.max(0.0));
-                engine.root.n_total.fetch_add(1, Ordering::AcqRel);
-            }
-            continue;
-        }
-        // Run a genuine multi-ply MCTS sub-search on `child_state` to expose opponent tactical refutations!
-        let sub_eng = MctsEngine::new(child_state.clone(), ev_dyn.clone(), MctsConfig::evaluation(1.25));
-        let sub_iters = half_sims.max(4);
-        for _ in 0..sub_iters {
-            sub_eng.iterate();
-            let sub_snap = snapshot_root(&sub_eng, &child_state);
-            let val = (-sub_snap.top1_q).clamp(-1.0, 1.0);
-            let prev_n = edge.n.fetch_add(1, Ordering::AcqRel);
-            let old_mean = if prev_n > 0 { atomic_f64_load(&edge.w) / prev_n as f64 } else { 0.0 };
-            atomic_f64_add(&edge.w, val as f64);
-            let new_mean = atomic_f64_load(&edge.w) / (prev_n + 1) as f64;
-            let dm2 = (val as f64 - old_mean) * (val as f64 - new_mean);
-            atomic_f64_add(&edge.m2, dm2.max(0.0));
-            engine.root.n_total.fetch_add(1, Ordering::AcqRel);
-        }
-    }
+) -> f32 {
+    let targets = (engine.root.read_edges().len() >= 2).then_some([top1_idx, top2_idx]);
+    run_block(engine, root_state, eval.as_ref(), 2 * half_sims, targets)
 }
 
 /// Exact simple regret helper for exact-solved games (`tictactoe`, `othello6` endgames).
@@ -587,6 +561,25 @@ struct SearchRunStats166 {
     root_value: f32,
 }
 
+fn predict_candidates(
+    model: &ObserverModel166, state: &ObserverState166, x: &[f32; OBS_X_DIM],
+) -> ([ObserverState166; 3], [ObserverPrediction166; 3]) {
+    let mut candidates = std::array::from_fn(|_| state.clone());
+    let preds = std::array::from_fn(|q| step_observer(model, &mut candidates[q], x, q));
+    (candidates, preds)
+}
+
+fn commit_candidate(state: &mut ObserverState166, candidates: &mut [ObserverState166; 3], action: ComputeAction166) -> bool {
+    let index = match action {
+        ComputeAction166::CpuFastBlock => 0,
+        ComputeAction166::FocusTop2Block => 1,
+        ComputeAction166::GpuEval => 2,
+        ComputeAction166::Stop => return false,
+    };
+    std::mem::swap(state, &mut candidates[index]);
+    true
+}
+
 fn run_coevol_search<G: GameState>(
     root_state: &G,
     ply: u16,
@@ -600,9 +593,20 @@ fn run_coevol_search<G: GameState>(
     selective_transfer: bool,
 ) -> SearchRunStats166 {
     let t_start = Instant::now();
+    if root_state.legal_move_count() <= 1 {
+        let chosen = root_state.random_legal_move(0).map(|mv| root_state.move_to_idx(mv));
+        let visit_probs = chosen.into_iter().map(|idx| (idx, 1.0)).collect();
+        return SearchRunStats166 {
+            chosen_idx: chosen.unwrap_or(root_state.num_actions()),
+            total_wall_ns: t_start.elapsed().as_nanos() as u64,
+            observer_ns: 0, blocks: 0, sims_total: 0, focus_blocks: 0, gpu_blocks: 0,
+            early_stopped: true, conformal_fallback: false, visit_probs,
+            action_qs: vec![], root_value: if chosen.is_none() { root_state.outcome() } else { 0.0 },
+        };
+    }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
     if selective_transfer && obs_state.event_seq > 0 {
-        obs_state.selective_transfer(query_id, root_state.tt_hash(), 0.5);
+        obs_state.selective_transfer(query_id, root_state.tt_hash(), 0.5, obs_model);
     } else {
         obs_state.reset_for_root(query_id, root_state.tt_hash(), obs_model.weights_digest, obs_model.lambda_ridge);
     }
@@ -637,6 +641,7 @@ fn run_coevol_search<G: GameState>(
     let mut focus_blocks = 0u32;
     let mut early_stopped = false;
     let mut last_event_blocks = 0u32;
+    let mut mean_depth = 0.0;
 
     loop {
         let elapsed_ns = t_start.elapsed().as_nanos() as u64;
@@ -646,7 +651,8 @@ fn run_coevol_search<G: GameState>(
         let b_t0 = Instant::now();
         // Run initial block or controller-selected action
         let snap_now = snapshot_root(&engine, root_state);
-        let action = if ctrl.blocks_done == 0 {
+        let mut observed = false;
+        let action = if ctrl.blocks_done == 0 || ctrl_mode == ControllerMode166::FixedV5Eb {
             ComputeAction166::CpuFastBlock
         } else {
             let rem_ns = budget_ns.saturating_sub(elapsed_ns);
@@ -655,30 +661,21 @@ fn run_coevol_search<G: GameState>(
             let disagree = if gpu_avail { (snap_now.top1_q - gpu_root_v).abs() } else { obs_state.residual_ema };
             let x = build_telemetry_vec(
                 &snap_now, prev_snap.as_ref(), emp_cov, flips, ctrl.blocks_done,
-                hit_rate, elapsed_ns as f32 / budget_ns as f32, disagree,
+                hit_rate, elapsed_ns as f32 / budget_ns as f32, disagree, mean_depth,
             );
-            // Event-driven mode skips observer invocation when root is unchanged on alternating blocks
-            let skip_obs = ctrl_mode == ControllerMode166::EventDrivenBlock
-                && ctrl.blocks_done > last_event_blocks
-                && (ctrl.blocks_done - last_event_blocks) < 2
-                && x[8] < 0.05;
-            if skip_obs {
+            let before = prev_snap.as_ref().expect("completed block has a pre-block snapshot");
+            if !ctrl.should_invoke_observer(x[8], (snap_now.gap_12 - before.gap_12).abs(),
+                snap_now.best_move_id != before.best_move_id, ctrl.blocks_done - last_event_blocks) {
                 ComputeAction166::CpuFastBlock
             } else {
                 last_event_blocks = ctrl.blocks_done;
                 let o_t0 = Instant::now();
-                let mut preds = [ObserverPrediction166::default(); 3];
-                for q in 0..3 {
-                    // Snapshot/restore dynamic state for counterfactual candidate queries q=1,2 so time advances once per block
-                    if q == 0 {
-                        preds[0] = step_observer(obs_model, obs_state, &x, 0);
-                    } else {
-                        let mut scratch = obs_state.clone();
-                        preds[q] = step_observer(obs_model, &mut scratch, &x, q);
-                    }
-                }
+                let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
+                let action = ctrl.choose_action(&preds, snap_now.gap_12, snap_now.top1_std,
+                    candidates[0].residual_ema, rem_ns, gpu_avail);
+                observed = commit_candidate(obs_state, &mut candidates, action);
                 observer_ns += o_t0.elapsed().as_nanos() as u64;
-                ctrl.choose_action(&preds, snap_now.gap_12, snap_now.top1_std, obs_state.residual_ema, rem_ns, gpu_avail)
+                action
             }
         };
 
@@ -688,13 +685,11 @@ fn run_coevol_search<G: GameState>(
                 break;
             }
             ComputeAction166::CpuFastBlock => {
-                for _ in 0..block_sims {
-                    engine.iterate();
-                }
+                mean_depth = run_block(&engine, root_state, eval_arc.as_ref(), block_sims, None);
             }
             ComputeAction166::FocusTop2Block => {
                 focus_blocks += 1;
-                run_focus_top2_block(&engine, root_state, &eval_arc, snap_now.best_idx, snap_now.second_idx, block_sims / 2);
+                mean_depth = run_focus_top2_block(&engine, root_state, &eval_arc, snap_now.best_idx, snap_now.second_idx, block_sims / 2);
             }
             ComputeAction166::GpuEval => {
                 if let Some((ev, _)) = gpu_eval.prefetch_ranked_frontier(&engine, root_state, ply, 15) {
@@ -702,29 +697,28 @@ fn run_coevol_search<G: GameState>(
                     gpu_blocks += 1;
                     ctrl.gpu_evals_done += 1;
                 }
-                for _ in 0..(block_sims / 2) {
-                    engine.iterate();
-                }
+                mean_depth = run_block(&engine, root_state, eval_arc.as_ref(), block_sims / 2, None);
             }
         }
 
         let snap_after = snapshot_root(&engine, root_state);
-        let dv = if let Some(pr) = &prev_snap {
-            let dq1 = snap_after.top1_q - pr.top1_q;
-            let dq2 = snap_after.top2_q - pr.top2_q;
+        let dv = if ctrl.blocks_done > 0 {
+            let edges = engine.root.read_edges();
+            let dq1 = edges[snap_now.best_idx].q() - snap_now.top1_q;
+            let dq2 = edges[snap_now.second_idx].q() - snap_now.top2_q;
             emp_cov = 0.7 * emp_cov + 0.3 * (dq1 * dq2);
-            if snap_after.best_move_id != pr.best_move_id {
+            if snap_after.best_move_id != snap_now.best_move_id {
                 flips += 1;
             }
-            (snap_after.top1_q - pr.top1_q).abs()
+            if observed { obs_state.observe_feedback(dq2 - dq1, obs_model); }
+            dq1.abs()
         } else {
             0.03
         };
-        obs_state.observe_feedback(dv, obs_model);
         let blk_ms = b_t0.elapsed().as_nanos() as f32 / 1e6;
         let rem_after = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
         ctrl.update_dual_shadow_price(dv, blk_ms, rem_after);
-        prev_snap = Some(snap_after);
+        prev_snap = Some(snap_now);
         if ctrl.blocks_done >= 64 {
             break;
         }
@@ -813,17 +807,18 @@ fn run_counterfactual_lane<G: GameState>(
         let mut seq_steps = Vec::new();
         // Run 4 sequential blocks of 16 sims collecting trajectory x_0..x_3
         let n_blocks = 4u32;
+        let mut mean_depth = 0.0;
         for blk in 0..n_blocks {
             let t0 = Instant::now();
             // Randomly assign computation type q in {0: cpu_fast, 1: focus_top2, 2: deeper_eval} with uniform propensity 1/3
             let q_id = rng.next_usize(3);
             let snap_before = if blk > 0 { snapshot_root(&engine, &s) } else {
-                for _ in 0..16 { engine.iterate(); }
+                mean_depth = run_block(&engine, &s, eval_base.as_ref(), 16, None);
                 snapshot_root(&engine, &s)
             };
             let x_t = build_telemetry_vec(
                 &snap_before, prev_snap.as_ref(), emp_cov, flips, blk + 1,
-                0.0, (blk + 1) as f32 / (n_blocks as f32 + 1.0), 0.0,
+                0.0, (blk + 1) as f32 / (n_blocks as f32 + 1.0), 0.0, mean_depth,
             );
             // Branch A: immediate move decision before additional computation q
             let a0_idx = snap_before.best_move_id;
@@ -831,10 +826,10 @@ fn run_counterfactual_lane<G: GameState>(
             let b_t0 = Instant::now();
             match q_id {
                 0 => {
-                    for _ in 0..16 { engine.iterate(); }
+                    mean_depth = run_block(&engine, &s, eval_base.as_ref(), 16, None);
                 }
                 1 => {
-                    run_focus_top2_block(&engine, &s, &eval_base, snap_before.best_idx, snap_before.second_idx, 8);
+                    mean_depth = run_focus_top2_block(&engine, &s, &eval_base, snap_before.best_idx, snap_before.second_idx, 8);
                 }
                 _ => {
                     // Deeper tactical rollout simulation (high-fidelity proxy for GPU evaluation)
@@ -844,7 +839,7 @@ fn run_counterfactual_lane<G: GameState>(
                         fallback: ShortRollout { max_depth: 20, draw_value: 0.0, seed: Some(seed ^ 0x55aa ^ (blk as u64)) },
                         calls: AtomicU64::new(0),
                     });
-                    run_focus_top2_block(&engine, &s, &deep_eval, snap_before.best_idx, snap_before.second_idx, 12);
+                    mean_depth = run_focus_top2_block(&engine, &s, &deep_eval, snap_before.best_idx, snap_before.second_idx, 12);
                 }
             }
             let cost_us = (b_t0.elapsed().as_nanos() as f64 / 1000.0).max(1.0);
@@ -891,7 +886,7 @@ fn run_counterfactual_lane<G: GameState>(
                 "a0": a0_idx,
                 "a_q": a_q_idx,
             }));
-            prev_snap = Some(snap_after);
+            prev_snap = Some(snap_before);
         }
         println!("{}", json!({
             "lane": lane,
@@ -942,9 +937,7 @@ fn run_selfplay_lane<G: GameState>(
             );
             qid += 1;
             let leg_idx: Vec<usize> = leg.iter().map(|&m| s.move_to_idx(m)).collect();
-            let planes: Vec<i8> = s.encode_planes().into_iter().map(|v| {
-                if v > 0.5 { 1 } else if v < -0.5 { -1 } else { 0 }
-            }).collect();
+            let planes = s.encode_planes();
             // Small opening diversity (plies < 3) for teacher-free exploration
             let chosen_idx = if ply < 2 && leg_idx.len() > 1 && (rng.next_u64() % 4 == 0) {
                 leg_idx[rng.next_usize(leg_idx.len())]
@@ -1296,6 +1289,28 @@ fn othello_verify<const N: usize>(n: usize) {
 pub(crate) fn cli(args: &[String]) {
     assert!(!args.is_empty(), "--coevol166 <subcommand> ...");
     match args[0].as_str() {
+        "chess_codec_verify" => {
+            // Count complete tuples, not just action IDs: encoding collisions
+            // with different underlying native moves remain visible to Python.
+            let mut tuples = std::collections::BTreeMap::new();
+            let mut rng = Rng64::new(167);
+            let mut plies = 0;
+            for _ in 0..500 {
+                let mut state = Chess::initial();
+                while !state.is_terminal() {
+                    let moves = state.legal_moves();
+                    for &mv in &moves {
+                        let under = if mv.is_promotion() && mv.promo_piece() != 4 { mv.promo_piece() } else { 0 };
+                        let row = (state.current_player(), state.move_to_idx(mv), mv.from_sq(), mv.to_sq(), under);
+                        *tuples.entry(row).or_insert(0u64) += 1;
+                    }
+                    state.apply_move_in_place_no_undo(moves[rng.next_usize(moves.len())]);
+                    plies += 1;
+                }
+            }
+            let counts: Vec<_> = tuples.into_iter().collect();
+            println!("{}", json!({"seed":167, "games":500, "plies":plies, "tuples":counts}));
+        }
         "othello_verify" => {
             let n: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(500);
             match args.get(2).map(String::as_str) {
@@ -1404,5 +1419,102 @@ pub(crate) fn cli(args: &[String]) {
             }
         }
         other => panic!("unknown --coevol166 subcommand: {other}"),
+    }
+}
+
+#[cfg(test)]
+mod regression167 {
+    use super::*;
+
+    #[test]
+    fn counterfactual_queries_isolated_and_commit_chosen_action() {
+        let model = ObserverModel166::synthetic(ObserverKind::Lstm);
+        let mut initial = ObserverState166::new(1, 2, 3, &model);
+        let x = [0.1; OBS_X_DIM];
+        step_observer(&model, &mut initial, &x, 2);
+        for (q, action) in [ComputeAction166::CpuFastBlock, ComputeAction166::FocusTop2Block,
+            ComputeAction166::GpuEval].into_iter().enumerate() {
+            let mut expected = initial.clone();
+            let pred = step_observer(&model, &mut expected, &x, q);
+            let mut state = initial.clone();
+            let (mut candidates, preds) = predict_candidates(&model, &state, &x);
+            assert_eq!(preds[q].mean_rel_gap_delta, pred.mean_rel_gap_delta);
+            assert!(commit_candidate(&mut state, &mut candidates, action));
+            assert_eq!(state.event_seq, initial.event_seq + 1);
+            assert_eq!(state.h, expected.h);
+            assert_eq!(state.c, expected.c);
+            state.observe_feedback(pred.mean_rel_gap_delta, &model);
+            assert_eq!(state.residual_ema, 0.0);
+        }
+    }
+
+    #[test]
+    fn event_driven_tv_nonzero_and_no_duplicate_feedback() {
+        let s = TicTacToe::initial();
+        let eval = Arc::new(CacheBackedEval { lane_id: lane_id_of("tictactoe"), pipe: None,
+            fallback: ShortRollout { max_depth: 10, draw_value: 0.0, seed: Some(167) },
+            calls: AtomicU64::new(0) });
+        let engine = MctsEngine::new(s.clone(), eval.clone(), MctsConfig::evaluation(1.4));
+        let mut positive = 0;
+        for k in 1..=20 {
+            let before = snapshot_root(&engine, &s);
+            let depth = run_block(&engine, &s, eval.as_ref(), 16, None);
+            let after = snapshot_root(&engine, &s);
+            let x = build_telemetry_vec(&after, Some(&before), 0.0, 0, k, 0.0, 0.0, 0.0, depth);
+            positive += usize::from(x[8] > 0.0);
+            assert!(x[13] > 0.0);
+        }
+        assert!(positive > 6);
+        let ctrl = ControllerState166::new(ControllerMode166::EventDrivenBlock, 100000, 1);
+        assert!(!ctrl.should_invoke_observer(0.0, 0.0, false, 3));
+        assert!(ctrl.should_invoke_observer(0.0, 0.0, false, 4));
+        let model = ObserverModel166::stat();
+        let mut state = ObserverState166::new(0, 0, s.tt_hash(), &model);
+        step_observer(&model, &mut state, &[0.1; OBS_X_DIM], 1);
+        state.observe_feedback(0.4, &model);
+        let once = state.residual_ema;
+        state.observe_feedback(0.9, &model);
+        assert_eq!(once, state.residual_ema);
+    }
+
+    #[test]
+    fn joseph_rls_psd_f32_ill_conditioned_and_forced_move_short_circuit() {
+        const D: usize = super::super::observer166::OBS_PHI_DIM;
+        let model = ObserverModel166::synthetic(ObserverKind::LstmResidual);
+        let mut state = ObserverState166::new(0, 0, 0, &model);
+        // Diagonal spectrum spans eight decades. Sylvester's criterion via
+        // Cholesky tests strict positive definiteness of the *stored f32* P.
+        for i in 0..D { state.ridge_p[i * D + i] = 10f32.powf(-8.0 * i as f32 / (D - 1) as f32); }
+        let mut rng = Rng64::new(167);
+        for _ in 0..10000 {
+            let phi = std::array::from_fn(|_| (rng.next_usize(2001) as f32 - 1000.) / 1000.);
+            state.ridge_update(&phi, 0.125);
+            let mut l = [[0.0f64; D]; D];
+            for i in 0..D {
+                for j in 0..=i {
+                    let p = state.ridge_p[i * D + j];
+                    assert_eq!(p, state.ridge_p[j * D + i]);
+                    let residual = f64::from(p) - (0..j).map(|k| l[i][k] * l[j][k]).sum::<f64>();
+                    if i == j {
+                        assert!(residual > 0.0);
+                        l[i][j] = residual.sqrt();
+                    } else { l[i][j] = residual / l[j][j]; }
+                }
+            }
+        }
+        let mut s = TicTacToe::initial();
+        for action in [0, 1, 2, 4, 3, 5, 7, 6] { s.apply_move_in_place_no_undo(action); }
+        assert_eq!(s.legal_moves(), [8]);
+        let gpu = BatchedGpuEval::new_cpu_only("tictactoe", 167);
+        let mut times = Vec::new();
+        for _ in 0..100 {
+            let start = Instant::now();
+            let stats = run_coevol_search(&s, 8, 8000, ControllerMode166::EventDrivenBlock,
+                &model, &mut state, &gpu, 1, 2, false);
+            times.push(start.elapsed().as_nanos());
+            assert_eq!((stats.chosen_idx, stats.observer_ns, stats.gpu_blocks, stats.blocks), (8, 0, 0, 0));
+        }
+        times.sort_unstable();
+        assert!(times[50] < 5000, "median {} ns", times[50]);
     }
 }

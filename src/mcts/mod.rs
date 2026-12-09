@@ -924,9 +924,19 @@ impl<G: GameState> MctsEngine<G> {
         scratch: &mut SelectScratch<G>,
         qstate: Option<(&QuartzStats, &QuartzConfig)>,
     ) {
+        self.iterate_from_edge(scratch, qstate, None, self.evaluator.as_ref());
+    }
+
+    fn iterate_from_edge(
+        &self,
+        scratch: &mut SelectScratch<G>,
+        qstate: Option<(&QuartzStats, &QuartzConfig)>,
+        forced: Option<usize>,
+        evaluator: &dyn Evaluator<G>,
+    ) -> usize {
         ITERATE_CALLS.fetch_add(1, Ordering::Relaxed);
         let select_started = profiling::maybe_start_timer();
-        let sel = select_in_place(
+        let sel = select::select_in_place_forced(
             &self.root,
             scratch,
             self.config.c_puct,
@@ -939,6 +949,7 @@ impl<G: GameState> MctsEngine<G> {
             self.config.fpu_reduction,
             self.par_ctrl.should_reserve_virtual_loss(),
             &self.par_ctrl,
+            forced,
         );
         profiling::record_elapsed_nanos(&SELECT_TIME_NANOS, select_started);
         if let Some(trace) = sel.root_selection_trace {
@@ -954,7 +965,7 @@ impl<G: GameState> MctsEngine<G> {
             expand_and_evaluate_in_place(
                 &sel.leaf,
                 scratch.state_mut(),
-                self.evaluator.as_ref(),
+                evaluator,
                 &self.tt,
                 self.config.pw.as_ref(),
             )
@@ -967,6 +978,7 @@ impl<G: GameState> MctsEngine<G> {
         backprop::<G>(&sel.path, leaf_value);
         profiling::record_elapsed_nanos(&BACKPROP_TIME_NANOS, backprop_started);
         scratch.reset_to_root();
+        sel.path.len()
     }
 
     pub fn prepare_iteration_async(&self) -> PreparedIteration<G> {

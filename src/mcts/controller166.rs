@@ -3,7 +3,7 @@
 //! Strictly obeys Contract §2.1 & §4: every computation choice is traceable to an explicit
 //! mathematical decision law consuming ONLY statistical predictions from `ObserverPrediction166`.
 
-use crate::mcts::observer166::{erf_approx, ObserverPrediction166};
+use crate::mcts::observer166::{erf_approx, sanitize_f32, ObserverPrediction166};
 use serde::Serialize;
 use std::collections::HashMap;
 
@@ -66,6 +66,11 @@ pub struct ControllerState166 {
 }
 
 impl ControllerState166 {
+    pub fn should_invoke_observer(&self, tv: f32, gap_change: f32, flipped: bool, since: u32) -> bool {
+        self.mode != ControllerMode166::FixedV5Eb && !(self.mode == ControllerMode166::EventDrivenBlock
+            && tv < 0.05 && gap_change < 0.02 && !flipped && since < 4)
+    }
+
     pub fn new(mode: ControllerMode166, total_budget_ns: u64, max_gpu_evals: u32) -> Self {
         Self {
             mode,
@@ -84,8 +89,10 @@ impl ControllerState166 {
 
     pub fn update_dual_shadow_price(&mut self, observed_dv: f32, elapsed_block_ms: f32, remaining_ns: u64) {
         self.blocks_done += 1;
-        self.dv_ema = 0.75 * self.dv_ema + 0.25 * observed_dv.abs().clamp(1e-4, 1.0);
-        self.cost_ema_ms = 0.75 * self.cost_ema_ms + 0.25 * elapsed_block_ms.clamp(0.01, 50.0);
+        self.dv_ema = 0.75 * sanitize_f32(self.dv_ema, 0.03, 1e-4, 1.0)
+            + 0.25 * sanitize_f32(observed_dv.abs(), 0.03, 1e-4, 1.0);
+        self.cost_ema_ms = 0.75 * sanitize_f32(self.cost_ema_ms, 0.25, 0.01, 50.0)
+            + 0.25 * sanitize_f32(elapsed_block_ms, 50.0, 0.01, 50.0);
         let b_init_ms = (self.total_budget_ns as f32) / 1e6;
         let b_rem_ms = (remaining_ns as f32) / 1e6;
         let scarcity = (b_init_ms / (b_rem_ms + self.cost_ema_ms)).clamp(0.5, 8.0);
@@ -117,11 +124,13 @@ impl ControllerState166 {
         remaining_ns: u64,
         gpu_available: bool,
     ) -> ComputeAction166 {
+        self.conformal_fallback_active = !observer_resid_ema.is_finite()
+            || !self.conformal_threshold.is_finite() || observer_resid_ema > self.conformal_threshold
+            || !gap_12.is_finite() || !top1_std.is_finite() || !self.last_rho.is_finite();
         if remaining_ns == 0 {
             return ComputeAction166::Stop;
         }
         // Conformal safety guard (§9.2): fall back smoothly to V5_eb if observer drifts out-of-distribution
-        self.conformal_fallback_active = observer_resid_ema > self.conformal_threshold;
         if self.mode == ControllerMode166::FixedV5Eb || self.conformal_fallback_active {
             return ComputeAction166::CpuFastBlock;
         }
@@ -169,7 +178,7 @@ impl ControllerState166 {
                     if !ok || rem_ms < cost_ms[idx] { continue; }
                     let g1 = 0.5 * Self::blended_voc(&preds[idx], gap_12) + 0.5 * preds[idx].pred_gain.max(0.0);
                     let net = g1 - self.last_rho * cost_ms[idx];
-                    if net > best_net {
+                    if net.is_finite() && net > best_net {
                         best_net = net;
                         best_act = act;
                     }
@@ -210,7 +219,7 @@ impl ControllerState166 {
                     };
                     // Conservative conformal LCB bonus against premature stopping when observer uncertainty rises
                     let net = net1.max(net2) + (1.0 - lcb_factor) * 0.02;
-                    if net > best_net {
+                    if net.is_finite() && net > best_net {
                         best_net = net;
                         best_act = act;
                     }
