@@ -102,3 +102,9 @@ Mutation — Check decisions before forecasts, distinguish resignation from ille
 44 switches on 864 blocks. H4 capped MSE 0.0597432 vs 0.0601852. Six unidentified chess continuations give terminal difference bounds [−0.000950,0.000179]. New scheduler used historical 3520 and 864 fresh measurements separately. Independent even-to-odd allocation changed 90/90/90 to 96/90/84. Old unit-specific banks preserved. 1291 retained contexts get proposals, not historical upgrades.
 
 Mutation — Fork the schedule before seeing odd roots and replace the partial posterior on final update. Keep capped benefit credits separate.
+
+## C08 Train twelve models and run paired GPU search
+
+RTX 3070, FP32, d64 K16, 128100 parameters incl unused heads. AdamW 0.001, five epochs, 410 optimizer steps per run. H1 worst relative defect 2.655e−6. H2 warmed median 1.482–1.710 ms but 1710/1710 heldout states below six for every reflected checkpoint. H3 event MSE 0.899807 vs fixed 0.765574 across six labelled families, five training-supported 0.864483 vs 0.770283. 944 overlapping evaluation records excluded. Nine GPU lanes, 18 swapped-opening pairs, same first reflected event weights. 11 wins 18 losses 7 capped. 586/601 GPU calls; wall per move 46.25/47.16 ms far above nominal 8 ms. Smoke only.
+
+Mutation — Separate source intervention from routing with matched labels and a crossed design. Null out direct action reads to measure dependence.
