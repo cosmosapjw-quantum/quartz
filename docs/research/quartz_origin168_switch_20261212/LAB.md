@@ -24,3 +24,9 @@ Mutation — Use a two-part forecast and mark continuation censoring explicitly,
 Let C be K×d squashed capsules, P=I−11ᵀ/K. One Transformer T yields a shared context μ=mean(T(C),slots). Compare raw T, C′=PC+1μᵀ, and a context-conditioned reflection C′=(PC)R+1μᵀ, R=I−2uuᵀ/(uᵀu), u=μ. Identity at zero. Replace dense stem by depthwise lattice convolution on canonical grid and site-wise projection. Restore local modulation and direct reads. For two rows (1,0),(0,1), a constant T collapses them. Centered carry retains distance √2.
 
 Mutation — Orthogonal contextual reflection across feature space preserves geometry without an extra trainable matrix.
+
+## R05 Contrast lemma and paid switch estimator
+
+For K≥2, translation drops out under P and RRᵀ=I by idempotence of uuᵀ/(uᵀu). Thus (PC′)(PC′)ᵀ=PC CᵀP. All within-state nonzero singular values, squared-spectrum entropy and pairwise distances are preserved exactly before readout. Evaluating the rank across boards can hide within-board collapse: repeat one independent vector K times per state. This lemma cannot create rank absent at input. For Y=SD, Var(Y)=p Var(D|S=1)+p(1−p)m² by E[Y²]=p E[D²|S=1], |G|≤2p. For strata with population weight w, observed switch fraction p, paired SD s and unit pair cost c, minimizing Σ(wps)²/n subject to Σcn=B gives n=B(wps/√c)/Σwps√c by Cauchy-Schwarz, conditional on fixed census and independent draws.
+
+Mutation — Cost-weighted switched-stratum replay scheduling with positive pilot coverage, excluding training scores from terminal claims.
