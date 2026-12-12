@@ -40,3 +40,9 @@ Mutation — Add an opposite-signed payoff witness and a rotation witness at fix
 proof169.py enumerated 6561 signed decisions and a two-stage randomized toy with exact fractions. IPW delayed yield 1/2, blind continuation 0, purely noisy hindsight bias 1/2. Equal-trace distinct variance vectors (1,0) vs (0,1). Wolfram returned a+b for independent uniform query summation. The sign inequality was checked by cases since symbolic simplification alone did not discharge Boole.
 
 Mutation — Rotate the same rank-one cloud to test if a proposed statistic can actually see a change in orientation.
+
+## R08 Keep testable options, discard hindsight labels
+
+Retain signed observer and EB roots, separate outcome horizon and query units. Reject using observed positive parts as supervision. Keep first query q0, stop or choose one second block based on the previous panel. Ask if this beats stop after q0, not whether it is globally optimal. Full covariance inversion is singular at K=16 and d=192. Use relative diagonal with constant epsilon only for stability.
+
+Mutation — Accumulate an equal-family outcome alongside all-lane estimates and test the omission of the previously dominant family.
