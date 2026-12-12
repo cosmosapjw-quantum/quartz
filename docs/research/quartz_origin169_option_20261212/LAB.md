@@ -100,3 +100,9 @@ Mutation — Use single-field collision witnesses for fractional planes, ordered
 First t0=q0 in 817/2304 roots. 261 matched the frozen second query, 226 of those after an unchanged choice. Increment 0.0075335, 95% root bootstrap [−0.025112,0.040179], extra 553.0 µs. Same payoff as the blind continuation. Executed 1291 archived + 20 stage-linked exploratory feature descendants. 1311 specifications reduced to 276 actual response vectors on the observed q0 panel. Weight update selected 64 for 1152 additional roots. Just one root contributed to the apparent incremental benefit vs q2. No historical promotion.
 
 Mutation — Discount duplicate behavior by grouping identical observed action vectors. Pair descendant mixture and comparator before resampling and bounding missing outcomes.
+
+## C08 Measure GPU readout and profile the remaining gap
+
+16 FP32 fits on RTX 3070. Common five-family mean head MSE fixed 0.73839 signed 0.81216. Relative variance MSE fixed 0.73480 signed 0.75966. 1,320,292 parameters incl frozen or unused paths, peak PyTorch reserve 682 MiB. For the original model, median of nine per-lane B12 medians is 3.323 → 0.520 ms. First live worker rejected quit after the initial arena. Corrected protocol and reran all lanes. Unbuffered classic vs graph wall ms per move for A/B 39.79/38.51 vs 29.00/29.57. The full wire remains a bottleneck. Also exercised the new large checkpoint in all nine lanes.
+
+Mutation — Freeze shared worker state, alternate timings, validate live source head parity, distinguish direct model latency from search cost.

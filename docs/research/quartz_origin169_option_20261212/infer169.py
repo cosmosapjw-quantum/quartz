@@ -16,6 +16,8 @@ def bridge(path):
                 sys.stdout.buffer.flush()
             reply()
             for request in sys.stdin.buffer:
+                if request.strip()==b'{"cmd":"quit"}':
+                    break
                 s.sendall(request)
                 reply()
 
@@ -26,6 +28,9 @@ if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1]=='bridge':
 import gzip, json, math, selectors, subprocess, tempfile, time
 import numpy as np
 from common169 import D, RUN, PREV, OLD, BIN, FAMILY, digest
+import os
+if 'Q169_BIN' in os.environ:
+    BIN = Path(os.environ['Q169_BIN'])
 from model168 import make, batch, torch, Q, decode_chess_action
 
 CKPT = PREV/'model_168_1_event.pt'
@@ -204,6 +209,10 @@ def arena(w,mode,seed,key):
                     start=time.perf_counter()
                     request=json.loads(buf)
                     buf.clear()
+                    if request.get('cmd')=='quit':
+                        mux.unregister(peer)
+                        peer.close()
+                        continue
                     assert request.get('cmd')=='eval_batch'
                     items=request['items']
                     rows=[a for a in items if a['legal']]
@@ -256,7 +265,7 @@ def main():
                 print(lane,mode,row['ms_per_move'],row['wins_a'],row['losses_a'],row['censored_in_draws'],flush=True)
             out['lanes'][lane]=record
             out['peak_reserved_MiB']=torch.cuda.max_memory_reserved()/2**20
-            (D/'infer.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
+            (D/('buffer_infer.json' if 'Q169_BIN' in os.environ else 'infer.json')).write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
             del w
 
 if __name__=='__main__':
