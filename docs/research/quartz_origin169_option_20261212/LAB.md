@@ -52,3 +52,9 @@ Mutation — Accumulate an equal-family outcome alongside all-lane estimates and
 Two-block decision uses first two logs of a root. Learn only on 166 and 168 data, including the 168 audit fork once. Use previous/current pre-query features and previous switch, never continuation labels. Fit alternatives across inherited mutation classes. Evaluate on separate fresh roots. Measure true end-to-end elapsed ms including cache and process transport and separately warmed inference. Train same initialized mean and relative-variance readers on fixed and signed targets. Leave the classic controller untouched.
 
 Mutation — Project a sparse historical stratum toward its parent using sample size rather than a game-specific decay.
+
+## R10 Freeze prospective tests before generating traces
+
+Pilot H1 positive held-out delayed increment over common q0 prefix, report signed no-switch term and bootstrap including zero. H2 signed vs fixed value MSE under the mean head across independent panels, repeated without C4. H3 second moment vs mean, both sources, verify zero-init parity and post-fit sensitivity. H4 reduce same-checkpoint inference time with matched outputs within 1e−4, report observed 8 ms arena compliance separately. Use 2 fresh generation panels × 2 initialization seeds × 2 sources × 2 heads on 9 lanes. One preselected same-checkpoint paired search across all 9 lanes. No promotion based on this pilot.
+
+Mutation — Freeze a two-axis replication table and judge per-panel signs separately from pooled gains.
