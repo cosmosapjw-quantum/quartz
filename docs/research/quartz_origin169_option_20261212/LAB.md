@@ -64,3 +64,9 @@ Mutation — Freeze a two-axis replication table and judge per-panel signs separ
 Origin168 verify168 reproduced four files byte-identically from 98 observations here. Base mcts_demo digest 1477f501a011238e8eb95139b5eb377ffc5d2dc228cf976d0ef5829c036c095d. Captured TTT six roots seed 169. Test-first relative moment contract failed on missing training169. Actual 3070 8 GiB supersedes stale inventory.
 
 Mutation — Treat old raw, old learned weights and new run evidence as independently addressable dependencies.
+
+## C02 Trace actual inputs, feedback, masks and costs
+
+coevol166.rs counterfactual pre-query x[1:3] visits, x[3] clamped gap, x[8] total variation, x[9] prior switches. Uniform assignment after the common search prefix. The inherited cache quantizes planes, missing model ply and legal order. Restore them in both prefetch and lookup. Consume terminal_z only with finished. Model returns the complete capsules for contrast readout.
+
+Mutation — Bind cache equivalence to full float bit patterns, legal order, action space and ply with a state-specific counter.
