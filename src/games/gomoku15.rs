@@ -809,6 +809,10 @@ impl GameState for Gomoku15 {
         self.side
     }
 
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.moves)
+    }
+
     fn legal_moves(&self) -> Vec<u16> {
         if self.is_terminal() {
             return vec![];

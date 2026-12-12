@@ -82,3 +82,9 @@ Mutation — Stress constant clouds, translation, slot permutation, and orientat
 Use the locked parent executable for CPU generation. 2 panels × 9 lanes × (16+16 training and 8+8 evaluation games), independent seeds. 256 fresh roots per lane. GPU d192 K16 two layers FP32, 16 fits with shared starts, one persistent evaluation service, one paired arena experiment, 8 inherited engine families. Keep each network arm synchronized in panel and shuffle order.
 
 Mutation — Train with a 3× wider, deeper capsule network while isolating a zero-initialized spread contribution.
+
+## C05 Land exact model inputs, adaptive continuation and wide GPU learner
+
+Rust cache uses ply, complete little-endian FP32 encoding and ordered legal actions on both paths. 9 lanes, shared arena service, CUDA graph and optimizer implemented. 864 teacher-free games (694 completed), 2304 extra roots and 9216 blocks on parent. Corrected missing CPU-only argument before the completed run. Same 24 baseline comparison steps agree except elapsed cost.
+
+Mutation — Keep one persistent same-weight GPU service for the two players. Pack static rows into pinned memory and capture one graph per lane.

@@ -1357,6 +1357,10 @@ impl GameState for Go {
         }
     }
 
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.move_count)
+    }
+
     fn legal_moves(&self) -> Vec<u16> {
         if self.passes >= 2 || self.cycle_terminal {
             return vec![];

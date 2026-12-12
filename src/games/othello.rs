@@ -148,6 +148,10 @@ impl<const N: usize> GameState for Othello<N> {
         self.side
     }
 
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.ply as u16)
+    }
+
     fn legal_moves(&self) -> Vec<usize> {
         let my_mask = self.placement_mask(self.side);
         if my_mask != 0 {

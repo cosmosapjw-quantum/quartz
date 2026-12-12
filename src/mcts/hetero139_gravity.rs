@@ -44,6 +44,10 @@ impl GameState for Gravity {
     fn current_player(&self) -> i8 {
         self.side
     }
+
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.ply as u16)
+    }
     fn legal_moves(&self) -> Vec<usize> {
         if self.is_terminal() {
             vec![]

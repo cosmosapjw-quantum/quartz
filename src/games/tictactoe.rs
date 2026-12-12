@@ -165,6 +165,10 @@ impl GameState for TicTacToe {
         self.current_player
     }
 
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.board.iter().filter(|&&x| x != 0).count() as u16)
+    }
+
     fn legal_moves(&self) -> Vec<usize> {
         if self.is_terminal() {
             return vec![];

@@ -51,6 +51,10 @@ impl GameState for Hex {
     fn current_player(&self) -> i8 {
         self.side
     }
+
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.board.iter().filter(|&&x| x != 0).count() as u16)
+    }
     fn legal_moves(&self) -> Vec<usize> {
         if self.won != 0 {
             vec![]

@@ -1654,6 +1654,10 @@ impl GameState for Chess {
         }
     }
 
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.full.saturating_sub(1).saturating_mul(2) + u16::from(self.side == BLACK))
+    }
+
     fn legal_moves(&self) -> Vec<ChessMove> {
         if self.is_insufficient_material() || self.is_fivefold() || self.is_seventy_five_move() {
             return vec![];

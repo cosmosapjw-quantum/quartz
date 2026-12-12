@@ -95,6 +95,25 @@ struct BatchedGpuEval {
     inner: Option<Arc<Mutex<GpuPipeInner>>>,
 }
 
+/// Cache on exact model inputs in addition to rule, revision and model identity.
+fn input_bytes169(planes: &[f32], ply: u16, n: usize, legal: &[usize]) -> Vec<u8> {
+    let mut bytes = Vec::with_capacity(18 + 4 * planes.len() + 8 * legal.len());
+    bytes.extend_from_slice(&ply.to_le_bytes());
+    bytes.extend_from_slice(&(n as u64).to_le_bytes());
+    bytes.extend_from_slice(&(planes.len() as u64).to_le_bytes());
+    for x in planes { bytes.extend_from_slice(&x.to_bits().to_le_bytes()); }
+    for &a in legal { bytes.extend_from_slice(&(a as u64).to_le_bytes()); }
+    bytes
+}
+
+fn key169<G: GameState>(s: &G, lane_id: u16, weights_digest: u64, ply: u16) -> StaticGpuCacheKey166 {
+    let moves: Vec<_> = s.legal_moves().iter().map(|&m| s.move_to_idx(m)).collect();
+    StaticGpuCacheKey166 {
+        lane_id, encoder_rev: s.eval_encoder_revision(), weights_digest, player: s.current_player(),
+        state_hash: s.tt_hash(), canonical_board: input_bytes169(&s.encode_planes(), ply, s.num_actions(), &moves),
+    }
+}
+
 impl BatchedGpuEval {
     fn new_cpu_only(lane: &str, _seed: u64) -> Self {
         Self {
@@ -141,22 +160,6 @@ impl BatchedGpuEval {
         })
     }
 
-    fn cache_key<G: GameState>(&self, s: &G, wdig: u64) -> StaticGpuCacheKey166 {
-        let planes = s.encode_planes();
-        let mut bytes = Vec::with_capacity(planes.len());
-        for &v in &planes {
-            bytes.push(if v > 0.5 { 2 } else if v < -0.5 { 1 } else { 0 });
-        }
-        StaticGpuCacheKey166 {
-            lane_id: self.lane_id,
-            encoder_rev: s.eval_encoder_revision(),
-            weights_digest: wdig,
-            player: s.current_player(),
-            state_hash: s.tt_hash(),
-            canonical_board: bytes,
-        }
-    }
-
     /// Batch-evaluate `states` (skipping any cached entries) and return `states[0]`'s eval.
     fn eval_state_batch<G: GameState>(&self, states: &[(G, u16)]) -> Option<(EvalResult<G::Move>, u64)> {
         let pipe_arc = self.inner.as_ref()?;
@@ -169,7 +172,7 @@ impl BatchedGpuEval {
         let mut keys = Vec::new();
         let mut miss_indices = Vec::new();
         for (i, (st, p)) in states.iter().enumerate() {
-            let k = self.cache_key(st, wdig);
+            let k = key169(st, self.lane_id, wdig, *p);
             if pipe.cache.get(&k).is_none() {
                 let leg_idx: Vec<usize> = st.legal_moves().into_iter().map(|m| st.move_to_idx(m)).collect();
                 let planes = st.encode_planes();
@@ -326,20 +329,11 @@ impl<G: GameState> Evaluator<G> for CacheBackedEval {
             return state.uniform_eval(state.outcome());
         }
         if let Some(pipe_arc) = &self.pipe {
-            let planes = state.encode_planes();
-            let mut bytes = Vec::with_capacity(planes.len());
-            for &v in &planes {
-                bytes.push(if v > 0.5 { 2 } else if v < -0.5 { 1 } else { 0 });
-            }
-            let mut pipe = pipe_arc.lock();
-            let k = StaticGpuCacheKey166 {
-                lane_id: self.lane_id,
-                encoder_rev: state.eval_encoder_revision(),
-                weights_digest: pipe.cache.active_weights_digest,
-                player: state.current_player(),
-                state_hash: state.tt_hash(),
-                canonical_board: bytes,
+            let Some(ply) = state.model_ply169() else {
+                return self.fallback.evaluate(state);
             };
+            let mut pipe = pipe_arc.lock();
+            let k = key169(state, self.lane_id, pipe.cache.active_weights_digest, ply);
             if let Some(entry) = pipe.cache.get(&k).cloned() {
                 let mut policy = Vec::with_capacity(entry.policy_probs.len());
                 for (idx, pr) in entry.policy_probs {
@@ -1521,5 +1515,40 @@ mod regression167 {
         }
         times.sort_unstable();
         assert!(times[50] < 5000, "median {} ns", times[50]);
+    }
+}
+
+#[cfg(test)]
+mod cache_tests169 {
+    use super::*;
+    #[test]
+    fn full_identity() {
+        let x = input_bytes169(&[0.1], 1, 2, &[0, 1]);
+        assert_ne!(x, input_bytes169(&[0.2], 1, 2, &[0, 1]));
+        assert_ne!(x, input_bytes169(&[0.1], 2, 2, &[0, 1]));
+        assert_ne!(x, input_bytes169(&[0.1], 1, 3, &[0, 1]));
+        assert_ne!(x, input_bytes169(&[0.1], 1, 2, &[1, 0]));
+    }
+
+    fn check<G: GameState>(lane: &str, mut s: G, n: usize) {
+        for ply in 0..n {
+            assert_eq!(s.model_ply169(), Some(ply as u16), "{}", lane);
+            if s.is_terminal() { break; }
+            let m = s.legal_moves();
+            let before = s.current_player();
+            s = s.apply_move(m[(ply * 17 + 1) % m.len()]);
+            assert_eq!(s.current_player(), -before);
+        }
+    }
+
+    #[test]
+    fn ply_and_perspective() {
+        for lane in ["tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
+                     "chess", "gomoku7", "gomoku15_omok", "go9_cn"] {
+            dispatch_lane!(lane, check, 96);
+        }
+        let g = Go::new_with_rules(9, 7.5, GoRuleset::Chinese);
+        let pass = g.idx_to_move(81).unwrap();
+        assert_eq!(g.apply_move(pass).model_ply169(), Some(1));
     }
 }

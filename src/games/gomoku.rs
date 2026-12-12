@@ -486,6 +486,10 @@ impl GameState for Gomoku {
         self.current_player
     }
 
+    fn model_ply169(&self) -> Option<u16> {
+        Some(self.move_count as u16)
+    }
+
     fn legal_moves(&self) -> Vec<usize> {
         if self.is_terminal() {
             return vec![];

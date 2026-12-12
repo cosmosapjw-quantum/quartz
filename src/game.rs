@@ -33,6 +33,9 @@ pub trait GameState: Clone + Send + Sync + 'static {
     /// 현재 차례 플레이어 (+1 or -1)
     fn current_player(&self) -> i8;
 
+    /// Absolute model ply when available. Unknown means no GPU cache reuse.
+    fn model_ply169(&self) -> Option<u16> { None }
+
     /// 현재 상태에서 합법 착수 목록
     fn legal_moves(&self) -> Vec<Self::Move>;
 
