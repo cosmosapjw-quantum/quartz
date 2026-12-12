@@ -15,6 +15,7 @@ pub enum ControllerMode166 {
     MyopicVoc,
     NonMyopic2StepPrimalDual,
     EventDrivenBlock,
+    SignedSwitch,
 }
 
 impl ControllerMode166 {
@@ -26,6 +27,7 @@ impl ControllerMode166 {
             "myopic_voc" | "myopic" => Ok(Self::MyopicVoc),
             "nonmyopic_2step_pd" | "nonmyopic" | "coevol" => Ok(Self::NonMyopic2StepPrimalDual),
             "event_driven" | "event" => Ok(Self::EventDrivenBlock),
+            "signed_switch" => Ok(Self::SignedSwitch),
             _ => Err(format!("unknown controller mode {s}")),
         }
     }
@@ -38,6 +40,7 @@ impl ControllerMode166 {
             Self::MyopicVoc => "myopic_voc",
             Self::NonMyopic2StepPrimalDual => "nonmyopic_2step_pd",
             Self::EventDrivenBlock => "event_driven",
+            Self::SignedSwitch => "signed_switch",
         }
     }
 }
@@ -67,7 +70,7 @@ pub struct ControllerState166 {
 
 impl ControllerState166 {
     pub fn should_invoke_observer(&self, tv: f32, gap_change: f32, flipped: bool, since: u32) -> bool {
-        self.mode != ControllerMode166::FixedV5Eb && !(self.mode == ControllerMode166::EventDrivenBlock
+        self.mode != ControllerMode166::FixedV5Eb && !(matches!(self.mode, ControllerMode166::EventDrivenBlock | ControllerMode166::SignedSwitch)
             && tv < 0.05 && gap_change < 0.02 && !flipped && since < 4)
     }
 
@@ -161,6 +164,29 @@ impl ControllerState166 {
                 } else {
                     ComputeAction166::CpuFastBlock
                 }
+            }
+            ControllerMode166::SignedSwitch => {
+                let mut best = ComputeAction166::Stop;
+                let mut score = 0.0;
+                for (i, action) in [ComputeAction166::CpuFastBlock, ComputeAction166::FocusTop2Block]
+                    .into_iter().enumerate()
+                {
+                    if cost_ms[i] > rem_ms { continue; }
+                    let gain = feasible_gain(&preds[i]);
+                    let net = gain - self.last_rho * cost_ms[i];
+                    if net > score {
+                        score = net;
+                        best = action;
+                    }
+                }
+                // The third observer channel was trained on deeper CPU rollouts.
+                // No incremental GPU proposal until its own costs and gains are calibrated.
+                if best == ComputeAction166::Stop && self.blocks_done < self.min_blocks
+                    && cost_ms[0] <= rem_ms
+                {
+                    return ComputeAction166::CpuFastBlock;
+                }
+                best
             }
             ControllerMode166::MyopicVoc => {
                 let mut best_act = if self.blocks_done >= self.min_blocks {
@@ -347,4 +373,30 @@ mod tests {
         assert_eq!(a_myop, ComputeAction166::Stop);
         assert_ne!(a_nonm, ComputeAction166::Stop);
     }
+}
+
+
+fn feasible_gain(pred: &ObserverPrediction166) -> f32 {
+    if !pred.p_flip.is_finite() || !pred.pred_gain.is_finite() {
+        return 0.0;
+    }
+    let bound = 2.0 * pred.p_flip.clamp(0.0, 1.0);
+    pred.pred_gain.clamp(-bound, bound)
+}
+
+#[test]
+fn signed_switch_preserves_losses_and_abstains() {
+    let mut pred = ObserverPrediction166::from_raw(&[0.; 10], None);
+    pred.p_flip = 0.125;
+    pred.pred_gain = -0.75;
+    assert_eq!(feasible_gain(&pred), -0.25);
+    let mut ctl = ControllerState166::new(ControllerMode166::SignedSwitch, 5_000_000, 2);
+    ctl.blocks_done = ctl.min_blocks;
+    let mut ps = [pred; 3];
+    ps[2].pred_gain = 1.;
+    assert_eq!(ctl.choose_action(&ps, 0., 1., 0., 2_000_000, true), ComputeAction166::Stop);
+    ps[1].pred_gain = 1.;
+    assert_eq!(ctl.choose_action(&ps, 0., 1., 0., 2_000_000, true), ComputeAction166::FocusTop2Block);
+    ps[1].p_flip = 0.;
+    assert_eq!(feasible_gain(&ps[1]), 0.);
 }

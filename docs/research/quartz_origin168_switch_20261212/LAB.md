@@ -84,3 +84,9 @@ Mutation — Project onto the signed switch constraint before ranking feasible c
 Nine native lanes, 24 fresh roots × 4 blocks each. 8 games per source, separate fixed evaluation games. Nominal 2ms CPU. Shared d64 K16 one layer local SE, 3 seeds. Match positions per lane. Eight external runtimes for diagnostic use only.
 
 Mutation — Interleave capped lane workers and record position-matched paired-source estimates.
+
+## C05 Execute signed switch and censor-aware collection
+
+Opt-in signed_switch in Rust. q0 and q1 only, with the inherited minimum and fallback. Instrument counterfactual pairs, self-play and arena censoring. The 36 fresh trace files live beside the checkout.
+
+Mutation — Stop offering GPU blocks based on q2 labels and expose terminal status through each stream.

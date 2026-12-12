@@ -516,13 +516,13 @@ fn exact_tictactoe_value(s: &TicTacToe) -> i8 {
 }
 
 /// Complete a game from `start` with paired common-random-numbers using fast MCTS(24) playouts.
-fn paired_playout_outcome<G: GameState>(start: &G, seed: u64, max_plies: usize) -> f32 {
+fn paired_playout_outcome<G: GameState>(start: &G, seed: u64, max_plies: usize) -> Option<f32> {
     let root_player = start.current_player();
     let mut s = start.clone();
     let mut rng = Rng64::new(seed);
     for step in 0..max_plies {
         if s.is_terminal() {
-            return s.outcome() * (s.current_player() * root_player) as f32;
+            return Some(s.outcome() * (s.current_player() * root_player) as f32);
         }
         let leg = s.legal_moves();
         if leg.is_empty() { break; }
@@ -540,9 +540,9 @@ fn paired_playout_outcome<G: GameState>(start: &G, seed: u64, max_plies: usize) 
         s = s.apply_move(mv);
     }
     if s.is_terminal() {
-        s.outcome() * (s.current_player() * root_player) as f32
+        Some(s.outcome() * (s.current_player() * root_player) as f32)
     } else {
-        0.0
+        None
     }
 }
 
@@ -859,15 +859,15 @@ fn run_counterfactual_lane<G: GameState>(
             let surrogate_gain = (d_rel - snap_before.gap_12).max(0.0);
 
             // Realized terminal decision gain G = U_{a_q} - U_{a0} (0 if move unchanged; paired CRN or exact solver if flipped!)
-            let realized_gain = if !flipped {
-                0.0f32
+            let (realized_gain, identified) = if !flipped {
+                (0.0f32, true)
             } else {
                 let s_a0 = s.apply_move(s.idx_to_move(a0_idx).unwrap());
                 let s_aq = s.apply_move(s.idx_to_move(a_q_idx).unwrap());
                 let crn_seed = seed ^ ((root_id as u64) << 16) ^ (blk as u64);
-                let u_a0 = -paired_playout_outcome(&s_a0, crn_seed, playout_cap);
-                let u_aq = -paired_playout_outcome(&s_aq, crn_seed, playout_cap);
-                u_aq - u_a0
+                let u_a0 = paired_playout_outcome(&s_a0, crn_seed, playout_cap);
+                let u_aq = paired_playout_outcome(&s_aq, crn_seed, playout_cap);
+                (u_a0.unwrap_or(0.0) - u_aq.unwrap_or(0.0), u_a0.is_some() && u_aq.is_some())
             };
             let _ = t0;
             seq_steps.push(json!({
@@ -882,6 +882,7 @@ fn run_counterfactual_lane<G: GameState>(
                 "flipped": flipped,
                 "surrogate_gain": surrogate_gain,
                 "realized_gain": realized_gain,
+                "terminal_gain": identified.then_some(realized_gain),
                 "cost_us": cost_us,
                 "a0": a0_idx,
                 "a_q": a_q_idx,
@@ -980,6 +981,8 @@ fn run_selfplay_lane<G: GameState>(
                 "action_qs": aqs,
                 "value_target": td_val.clamp(-1.0, 1.0),
                 "terminal_z": z_player,
+                "finished": s.is_terminal(),
+                "plies": total_len,
             }));
         }
     }
@@ -1015,6 +1018,7 @@ fn run_arena_lane<G: GameState>(
     };
     let mut obs_a = ObserverState166::new(0, 0, 0, a_obs);
     let mut obs_b = ObserverState166::new(1, 0, 0, b_obs);
+    let mut censored = 0u32;
     let mut wins_a = 0u32;
     let mut draws = 0u32;
     let mut losses_a = 0u32;
@@ -1101,6 +1105,7 @@ fn run_arena_lane<G: GameState>(
                 let mv = s.idx_to_move(st.chosen_idx).unwrap_or(leg[0]);
                 s = s.apply_move(mv);
             }
+            if !s.is_terminal() { censored += 1; }
             let res_a = if s.is_terminal() {
                 s.outcome() * (s.current_player() * a_player) as f32
             } else {
@@ -1115,7 +1120,7 @@ fn run_arena_lane<G: GameState>(
     let (bg_calls, bg_states, bg_ns, bg_hits, bg_misses) = b_gpu.stats();
     println!("{}", json!({
         "lane": lane,
-        "games": wins_a + draws + losses_a,
+        "games": wins_a + draws + losses_a, "censored_in_draws": censored,
         "wins_a": wins_a, "draws": draws, "losses_a": losses_a,
         "score_a": score_a,
         "a_ctrl": a_ctrl.name(), "a_obs": a_obs.kind.name(),
