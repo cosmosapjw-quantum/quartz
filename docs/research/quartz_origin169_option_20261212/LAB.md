@@ -22,3 +22,9 @@ Mutation — Log the residual contribution of a non-switch prefix, with the seco
 At H′ compare stop, one prespecified query and the best predicted member including stop. If a first query reveals a fair ±1 sign and keeps A worth zero, a second query switching to B worth the sign has unconditional value zero. Continue only on positive sign for expected +1/2. A noisy ±1 rollout with no predictive signal also has E[Y+]=1/2 despite zero achievable gain. For slots C let μ be their mean, X=C−1μᵀ and s=diag(XᵀX/K). Read μ+W s/(mean(s)+ε), W initially zero. For scalar slots (+1,−1) versus (0,0), both means vanish but the relative spreads differ. A second variant uses directionally projected spread. Do not add variance to the classic baseline.
 
 Mutation — Use zero-initialized relative second moments to test whether slot contrast can affect the value while preserving initial output parity.
+
+## R05 Derive regret, demand interaction and estimator
+
+For one continuation g with sign estimate h, optimal minus chosen value is max(g,0)−1[h>0]g. This vanishes on correct decisions and is |g|≤|g−h| otherwise. Taking expectations bounds regret by RMS forecast error. For multiple queries the two errors around the maximizer sum to at most 2||h−g||∞. For demand N and gain G, E[NG]=E[N]E[G]+Cov(N,G), so independence is required for a pooled product. Under sequential uniform assignment Q1,Q2, let W1=3·1[Q1=q], W2=3W1·1[Q2=d(H′)≠stop]. Conditioning on H′ cancels the second propensity and then conditioning on H cancels the first. Hence E[W1Y1+W2Y2] is the value increment of the fixed two-block rule provided the intermediate utility uses compatible continuation laws. E[W2(1−S1)Y2] measures delayed yield. Use root count in both denominators.
+
+Mutation — Use common-prefix cancellation before computing censored bounds or resampling, so uncertainty of identical first calculations disappears.
