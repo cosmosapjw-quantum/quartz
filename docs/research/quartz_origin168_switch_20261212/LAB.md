@@ -36,3 +36,9 @@ Mutation — Cost-weighted switched-stratum replay scheduling with positive pilo
 Independent review reconstructed p m and bound. Visits (6,5), means (.2,.1), two zero B backups give (6,7), (.2,1/14). B wins visits despite an increased Q gap. With terminal utilities (+1,−1) the gain is −2. One +1 B backup instead gives (6,6), (.2,.25), positive crossing yet incumbent wins the tie. For p∈[l,u], m∈[a,b], cost∈[d,e] and price ρ≥0 per second, L=min(la,ua)−ρe and U=max(lb,ub)−ρd. Including stop [0,0], maximizing L bounds one-step regret by max U−max L on simultaneous coverage. No automatic calibration guarantee.
 
 Mutation — Use sign-aware rectangular interval products to avoid optimistic scaling of harmful switches.
+
+## R07 Check geometry and historical switch support
+
+check168.py: 160 random/degenerate FP64 cases, maximum Gram residual 7.11e−14, 4000 interval corners. Wolfram returned 0 variance identity residual, minimum 25/12 at x=y=12/5 for 1/x+4/y, x+4y=12. Raw 166: 178/3520 action switches. Go9 CN, Omok15, Othello8 had zero. Snapshot selects decide162 with EB ties. Pairs at cap return zero regardless of termination, even when exact_oracle field is present.
+
+Mutation — Measure unsupported strata by count and censoring status, not a zero conditional effect.
