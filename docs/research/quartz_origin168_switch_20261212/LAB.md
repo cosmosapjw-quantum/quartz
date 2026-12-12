@@ -66,3 +66,9 @@ Mutation — Use source-by-backbone training contrasts and require direct readou
 Base c9fadfad source at R10; offline release, LTO off, 8 codegen units. --coevol166 counterfactual tictactoe 4 168. RTX 3070, Torch 2.11.0 cu128.
 
 Mutation — Compare keyed move paths, excluding wall jitter.
+
+## C02 Trace state channels and targets
+
+snapshot_root uses decide162 EB ties. Capped paired rollout returned 0. selfplay blended 0.65 discounted return with 0.35 root value. Use terminal_z only on finished games. qcn_rt166 drops chess 12–35 and Go 12–16. Reuse 167 spatial_tokens and decode_chess_action.
+
+Mutation — Channel-preserving 36+4 schema coupled to explicit censor masks.
