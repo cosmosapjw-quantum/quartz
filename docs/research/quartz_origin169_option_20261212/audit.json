@@ -1,0 +1,30 @@
+{
+  "base": "1477f501a011238e8eb95139b5eb377ffc5d2dc228cf976d0ef5829c036c095d",
+  "binary": "1cee20e4eafa5846b456eea0a7502834305e47aa82f814d64ad1e761403203c0",
+  "base_nonclock_paths": 24,
+  "rust": [
+    "test result: ok. 899 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 0.97s"
+  ],
+  "tests": "full_identity, ply_and_perspective, relative, exact IPW cases",
+  "parent_verify": "98 evidence files verified, 4 derived files byte-identical.",
+  "source": "781b838e64a857084b90a829263d09d79b3f152f",
+  "environment": {
+    "python": "3.12.3",
+    "rust": "rustc 1.99.0 (b940084d7 2026-09-28)"
+  },
+  "commands": [
+    "cargo build --locked --offline --release",
+    "cargo test --locked --offline --release",
+    "test169.py",
+    "option169.py --test",
+    "counterfactual tictactoe 6 169"
+  ],
+  "rust_exit": 0,
+  "build_warnings": "154 warnings on binary target",
+  "games": 864,
+  "ended": 694,
+  "switches": 532,
+  "cells": 19,
+  "legal": 75,
+  "resigned": 1
+}

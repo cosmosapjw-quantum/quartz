@@ -88,3 +88,9 @@ Mutation — Train with a 3× wider, deeper capsule network while isolating a ze
 Rust cache uses ply, complete little-endian FP32 encoding and ordered legal actions on both paths. 9 lanes, shared arena service, CUDA graph and optimizer implemented. 864 teacher-free games (694 completed), 2304 extra roots and 9216 blocks on parent. Corrected missing CPU-only argument before the completed run. Same 24 baseline comparison steps agree except elapsed cost.
 
 Mutation — Keep one persistent same-weight GPU service for the two players. Pack static rows into pinned memory and capture one graph per lane.
+
+## C06 Prove cache separation on fixtures and retest original decisions
+
+Rust locked offline release build returned zero (154 warnings). 899 tests passed, 89 ignored, 0 failed. Game ply/perspective across 9 lanes, Go pass and one-input differences passed. Original and patched binaries agree on all nonclock fields of six TTT roots. Python relative moment tests and enumerated propensity checks passed. External engines reran on four roots per cell, 75 valid checks and 1 GNU Go resignation.
+
+Mutation — Use single-field collision witnesses for fractional planes, ordered legal actions, ply and total action count.
