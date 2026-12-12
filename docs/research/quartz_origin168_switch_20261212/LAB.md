@@ -30,3 +30,9 @@ Mutation — Orthogonal contextual reflection across feature space preserves geo
 For K≥2, translation drops out under P and RRᵀ=I by idempotence of uuᵀ/(uᵀu). Thus (PC′)(PC′)ᵀ=PC CᵀP. All within-state nonzero singular values, squared-spectrum entropy and pairwise distances are preserved exactly before readout. Evaluating the rank across boards can hide within-board collapse: repeat one independent vector K times per state. This lemma cannot create rank absent at input. For Y=SD, Var(Y)=p Var(D|S=1)+p(1−p)m² by E[Y²]=p E[D²|S=1], |G|≤2p. For strata with population weight w, observed switch fraction p, paired SD s and unit pair cost c, minimizing Σ(wps)²/n subject to Σcn=B gives n=B(wps/√c)/Σwps√c by Cauchy-Schwarz, conditional on fixed census and independent draws.
 
 Mutation — Cost-weighted switched-stratum replay scheduling with positive pilot coverage, excluding training scores from terminal claims.
+
+## R06 Independent sign and selector counterexamples
+
+Independent review reconstructed p m and bound. Visits (6,5), means (.2,.1), two zero B backups give (6,7), (.2,1/14). B wins visits despite an increased Q gap. With terminal utilities (+1,−1) the gain is −2. One +1 B backup instead gives (6,6), (.2,.25), positive crossing yet incumbent wins the tie. For p∈[l,u], m∈[a,b], cost∈[d,e] and price ρ≥0 per second, L=min(la,ua)−ρe and U=max(lb,ub)−ρd. Including stop [0,0], maximizing L bounds one-step regret by max U−max L on simultaneous coverage. No automatic calibration guarantee.
+
+Mutation — Use sign-aware rectangular interval products to avoid optimistic scaling of harmful switches.
