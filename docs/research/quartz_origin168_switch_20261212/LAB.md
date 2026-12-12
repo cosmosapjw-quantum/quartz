@@ -72,3 +72,9 @@ Mutation — Compare keyed move paths, excluding wall jitter.
 snapshot_root uses decide162 EB ties. Capped paired rollout returned 0. selfplay blended 0.65 discounted return with 0.35 root value. Use terminal_z only on finished games. qcn_rt166 drops chess 12–35 and Go 12–16. Reuse 167 spatial_tokens and decode_chess_action.
 
 Mutation — Channel-preserving 36+4 schema coupled to explicit censor masks.
+
+## C03 Bound signed benefit and stabilize reflection
+
+Normalize μ in FP32, identity at zero; per-board SVD. Bound unconditional observer gain by ±2 p_flip then subtract existing price per ms times cost. Respect minimum blocks and drift fallback. Coverage of learned p is empirical.
+
+Mutation — Project onto the signed switch constraint before ranking feasible calculations.
