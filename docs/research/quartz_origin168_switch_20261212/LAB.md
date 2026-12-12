@@ -96,3 +96,9 @@ Mutation — Stop offering GPU blocks based on q2 labels and expose terminal sta
 897 Rust tests passed, 89 ignored. All 16 decisions on four TTT roots retain the base paths and shared non-clock fields. 37 legal checks and one GNU Go resignation on 19 external cells, eight runtimes. These are frozen-model and rule diagnostics, not new-vs-engine wins. The inherited exact_oracle metadata does not certify labels; generator uses paired capped rollouts.
 
 Mutation — Check decisions before forecasts, distinguish resignation from illegal output and terminal draws from censoring.
+
+## C07 Replay bounded MathHarness proposals on fresh roots
+
+44 switches on 864 blocks. H4 capped MSE 0.0597432 vs 0.0601852. Six unidentified chess continuations give terminal difference bounds [−0.000950,0.000179]. New scheduler used historical 3520 and 864 fresh measurements separately. Independent even-to-odd allocation changed 90/90/90 to 96/90/84. Old unit-specific banks preserved. 1291 retained contexts get proposals, not historical upgrades.
+
+Mutation — Fork the schedule before seeing odd roots and replace the partial posterior on final update. Keep capped benefit credits separate.
