@@ -106,3 +106,9 @@ Mutation — Discount duplicate behavior by grouping identical observed action v
 16 FP32 fits on RTX 3070. Common five-family mean head MSE fixed 0.73839 signed 0.81216. Relative variance MSE fixed 0.73480 signed 0.75966. 1,320,292 parameters incl frozen or unused paths, peak PyTorch reserve 682 MiB. For the original model, median of nine per-lane B12 medians is 3.323 → 0.520 ms. First live worker rejected quit after the initial arena. Corrected protocol and reran all lanes. Unbuffered classic vs graph wall ms per move for A/B 39.79/38.51 vs 29.00/29.57. The full wire remains a bottleneck. Also exercised the new large checkpoint in all nine lanes.
 
 Mutation — Freeze shared worker state, alternate timings, validate live source head parity, distinguish direct model latency from search cost.
+
+## C09 Correct pipe fragmentation and add an equal-capacity control
+
+Independent review identified the 36864-parameter confound, dynamic time allocation and output pipe risk. Added eight normalized mean re-projection fits, per-move timings, file-based collection and a one-buffer Rust writer. All 900 tests passed among executed tests, 89 ignored. Same 285187 bytes at the writer boundary, 97384 → 1 write calls on the counting sink. Real paired Omok15 fixture including formatting and acknowledgement 64.778 → 0.669 ms median. Wide graph arena means 7.035/7.228 ms, 537 of 1083 choices above 8 ms. Pin one BLAS thread for replay, a single bootstrap cost upper limit moved by 3e−13 µs. All other values unchanged.
+
+Mutation — Test per-move overruns under the fixed 8ms reference and under each dynamic bank separately. Compare an identical-capacity normalized mean projection to relative variance.

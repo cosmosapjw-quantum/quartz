@@ -183,7 +183,8 @@ def arena(w,mode,seed,key):
         mux.register(server,selectors.EVENT_READ)
         cmd=f'{sys.executable} -B {Path(__file__).resolve()} bridge {path}'
         args=['arena',lane,2,seed,8000,'signed_switch','plastic_ctm',obs,cmd,'fixed','stat','none',cmd]
-        proc=subprocess.Popen([BIN,'--coevol166',*map(str,args)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        outbuf,errbuf=tempfile.TemporaryFile(),tempfile.TemporaryFile()
+        proc=subprocess.Popen([BIN,'--coevol166',*map(str,args)],stdout=outbuf,stderr=errbuf)
         deadline=time.monotonic()+180
         try:
             while proc.poll() is None:
@@ -226,13 +227,18 @@ def arena(w,mode,seed,key):
                             results.append(dict(value=float(vec[0]),policy=list(zip(a['legal'],vec[1:1+len(a['legal'])].tolist()))))
                     peer.sendall(encode(dict(weights_digest=key,results=results)))
                     lat.append(1000*(time.perf_counter()-start))
-            stdout,stderr=proc.communicate(timeout=5)
+            proc.wait(timeout=5)
+            outbuf.seek(0)
+            errbuf.seek(0)
+            stdout,stderr=outbuf.read(),errbuf.read()
             if proc.returncode or b'Traceback' in stderr:
                 raise RuntimeError(stderr.decode()[-2500:])
         finally:
             if proc.poll() is None:
                 proc.kill()
                 proc.wait()
+            outbuf.close()
+            errbuf.close()
             for entry in list(mux.get_map().values()):
                 if entry.fileobj is not server:
                     entry.fileobj.close()

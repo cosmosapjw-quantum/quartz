@@ -70,6 +70,14 @@ impl Rng64 {
     fn next_usize(&mut self, n: usize) -> usize { (self.next_u64() as usize) % n.max(1) }
 }
 
+/// Serialize once. A ChildStdin formatter otherwise forwards tiny chunks to the pipe.
+fn write_request169(out: &mut impl Write, request: &Value) -> std::io::Result<()> {
+    let mut payload = serde_json::to_vec(request)?;
+    payload.push(b'\n');
+    out.write_all(&payload)?;
+    out.flush()
+}
+
 /// Persistent Batched Frontier GPU IPC Worker + `StaticGpuCache166` (§11 I_cache_inv).
 struct GpuPipeInner {
     child: Child,
@@ -192,7 +200,7 @@ impl BatchedGpuEval {
         if !req_items.is_empty() {
             let t0 = Instant::now();
             let req = json!({"cmd": "eval_batch", "items": req_items});
-            if writeln!(pipe.stdin, "{}", req).is_ok() && pipe.stdin.flush().is_ok() {
+            if write_request169(&mut pipe.stdin, &req).is_ok() {
                 let mut line = String::new();
                 if pipe.stdout.read_line(&mut line).is_ok() {
                     call_ns = t0.elapsed().as_nanos() as u64;
@@ -1026,6 +1034,9 @@ fn run_arena_lane<G: GameState>(
     let mut sims_a = 0u64;
     let mut gpu_blocks_a = 0u32;
     let mut conf_fb_a = 0u32;
+    let trace169 = std::env::var_os("Q169_PROFILE").is_some();
+    let mut timings169: Vec<(usize, bool, usize, bool, u64, u64)> = Vec::new();
+    let mut scores169: Vec<(usize, bool, Option<f32>)> = Vec::new();
     let mut moves_a = 0u32;
     let mut moves_b = 0u32;
     let mut qid = 1u64;
@@ -1068,6 +1079,9 @@ fn run_arena_lane<G: GameState>(
                         &s, ply as u16, move_budget_us, a_ctrl, a_obs, &mut obs_a, a_gpu,
                         qid, seed ^ (pair as u64 * 17) ^ (ply as u64), selective_transfer_a,
                     );
+                    if trace169 {
+                        timings169.push((pair, swap, ply, is_a, move_budget_us, r.total_wall_ns));
+                    }
                     bank_a_ns = bank_a_ns.saturating_sub(r.total_wall_ns);
                     wall_a_ns += r.total_wall_ns;
                     obs_a_ns += r.observer_ns;
@@ -1090,6 +1104,9 @@ fn run_arena_lane<G: GameState>(
                         &s, ply as u16, move_budget_us, b_ctrl, b_obs, &mut obs_b, b_gpu,
                         qid, seed ^ (pair as u64 * 17) ^ (ply as u64), false,
                     );
+                    if trace169 {
+                        timings169.push((pair, swap, ply, is_a, move_budget_us, r.total_wall_ns));
+                    }
                     bank_b_ns = bank_b_ns.saturating_sub(r.total_wall_ns);
                     wall_b_ns += r.total_wall_ns;
                     obs_b_ns += r.observer_ns;
@@ -1105,6 +1122,7 @@ fn run_arena_lane<G: GameState>(
             } else {
                 0.0
             };
+            if trace169 { scores169.push((pair, swap, s.is_terminal().then_some(res_a))); }
             if res_a > 0.5 { wins_a += 1; } else if res_a < -0.5 { losses_a += 1; } else { draws += 1; }
         }
     }
@@ -1112,7 +1130,7 @@ fn run_arena_lane<G: GameState>(
     let score_a = (wins_a as f64 + 0.5 * draws as f64) / total;
     let (ag_calls, ag_states, ag_ns, ag_hits, ag_misses) = a_gpu.stats();
     let (bg_calls, bg_states, bg_ns, bg_hits, bg_misses) = b_gpu.stats();
-    println!("{}", json!({
+    let mut record169 = json!({
         "lane": lane,
         "games": wins_a + draws + losses_a, "censored_in_draws": censored,
         "wins_a": wins_a, "draws": draws, "losses_a": losses_a,
@@ -1126,7 +1144,12 @@ fn run_arena_lane<G: GameState>(
         "blocks_a": blocks_a, "sims_a": sims_a, "gpu_blocks_a": gpu_blocks_a, "conformal_fallbacks_a": conf_fb_a,
         "gpu_a": {"calls": ag_calls, "states": ag_states, "wall_ms": ag_ns as f64 / 1e6, "cache_hits": ag_hits, "cache_misses": ag_misses},
         "gpu_b": {"calls": bg_calls, "states": bg_states, "wall_ms": bg_ns as f64 / 1e6, "cache_hits": bg_hits, "cache_misses": bg_misses},
-    }));
+    });
+    if trace169 {
+        record169["move_times169"] = json!(timings169);
+        record169["paired_scores169"] = json!(scores169);
+    }
+    println!("{}", record169);
 }
 
 fn eval_exact_regret_othello6(
@@ -1550,5 +1573,33 @@ mod cache_tests169 {
         let g = Go::new_with_rules(9, 7.5, GoRuleset::Chinese);
         let pass = g.idx_to_move(81).unwrap();
         assert_eq!(g.apply_move(pass).model_ply169(), Some(1));
+    }
+}
+
+#[cfg(test)]
+mod pipe_tests169 {
+    use super::*;
+
+    #[derive(Default)]
+    struct Sink(Vec<u8>, usize);
+    impl Write for Sink {
+        fn write(&mut self, b: &[u8]) -> std::io::Result<usize> {
+            self.0.extend_from_slice(b);
+            self.1 += 1;
+            Ok(b.len())
+        }
+        fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
+    }
+    #[test]
+    fn same_bytes_one_write() {
+        let item = json!({"planes": vec![0.125; 3825], "legal": (0..225).collect::<Vec<i32>>()});
+        let req = json!({"cmd":"eval_batch", "items": vec![item;12]});
+        let (mut a,mut b) = (Sink::default(),Sink::default());
+        writeln!(a, "{}", req).unwrap();
+        write_request169(&mut b, &req).unwrap();
+        println!("169 writer calls {} -> {}, bytes {}", a.1, b.1, b.0.len());
+        assert_eq!(a.0,b.0);
+        assert_eq!(b.1,1);
+        assert!(a.1>b.1);
     }
 }

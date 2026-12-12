@@ -39,14 +39,17 @@ class Reader(nn.Module):
         self.delta=nn.Linear(WIDTH,WIDTH,bias=False)
         nn.init.zeros_(self.delta.weight)
         self.moment=moment
-        self.delta.requires_grad_(moment)
+        self.delta.requires_grad_(bool(moment))
 
     def forward(self,b):
         r=self.core(b)
         c=r['capsules']
         v=r['value']
         # Both arms execute the same shape of forward. Mean arm gets no gradient on W.
-        mu=c.mean(1)+self.delta(relative(c))
+        mu0=c.mean(1)
+        # Matched capacity control 2 uses a normalized mean instead of slot variance.
+        feature=mu0/(mu0.abs().mean(-1,keepdim=True)+1e-8) if self.moment==2 else relative(c)
+        mu=mu0+self.delta(feature)
         alt=self.core.val_head(torch.cat([mu,b['G']],1)).squeeze(-1)
         return r['logits'],alt if self.moment else v,v,c,alt
 
