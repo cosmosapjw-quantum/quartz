@@ -34,3 +34,9 @@ Mutation — Use common-prefix cancellation before computing censored bounds or 
 Independent derivation found the sign toy and positive-part noise counterexample. Y1 and Y2 are separately evaluated. With different intermediate seeds their sum need not lie in [−2,2]. Interpret as expected increments under exchangeable rollout laws, else only the logged proxy. The first intervention may also change the tree, not just information. Relative to a policy skipping it use a distinct one-block comparator. Logged selection randomness requires overlap and correct pre-query information. With missing terminal Y multiply each net weight w by [−2S,2S]. Never condition on future costs. If g=0 or K=1, stopping at a tie or zero variance are legal limits. Under slot permutations s is invariant, while arbitrary feature rotations can change its diagonal. Rotation-invariant trace cannot replace it.
 
 Mutation — Add an opposite-signed payoff witness and a rotation witness at fixed trace. Distinguish a delayed policy contrast from identification of pure information value.
+
+## R07 Verify regret, noise and directional spread
+
+proof169.py enumerated 6561 signed decisions and a two-stage randomized toy with exact fractions. IPW delayed yield 1/2, blind continuation 0, purely noisy hindsight bias 1/2. Equal-trace distinct variance vectors (1,0) vs (0,1). Wolfram returned a+b for independent uniform query summation. The sign inequality was checked by cases since symbolic simplification alone did not discharge Boole.
+
+Mutation — Rotate the same rank-one cloud to test if a proposed statistic can actually see a change in orientation.
