@@ -90,3 +90,9 @@ Mutation — Interleave capped lane workers and record position-matched paired-s
 Opt-in signed_switch in Rust. q0 and q1 only, with the inherited minimum and fallback. Instrument counterfactual pairs, self-play and arena censoring. The 36 fresh trace files live beside the checkout.
 
 Mutation — Stop offering GPU blocks based on q2 labels and expose terminal status through each stream.
+
+## C06 Compare base traces and enforce endpoint invariants
+
+897 Rust tests passed, 89 ignored. All 16 decisions on four TTT roots retain the base paths and shared non-clock fields. 37 legal checks and one GNU Go resignation on 19 external cells, eight runtimes. These are frozen-model and rule diagnostics, not new-vs-engine wins. The inherited exact_oracle metadata does not certify labels; generator uses paired capped rollouts.
+
+Mutation — Check decisions before forecasts, distinguish resignation from illegal output and terminal draws from censoring.

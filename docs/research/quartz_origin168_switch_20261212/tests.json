@@ -1,0 +1,91 @@
+{
+  "base_path_equal": true,
+  "base_nonclock_equal": true,
+  "base_probe_sha": [
+    "f66641b5038b977600632361b535d4d03322885d40ffff74ccc033165efcdced",
+    "f66b85ca95eb9875835b51d7e32051b16acc8938b6292ceffb59cfbc95ec478a"
+  ],
+  "rust": [
+    "test result: ok. 897 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 1.27s"
+  ],
+  "cf": {
+    "tictactoe": {
+      "steps": 96,
+      "switches": 6,
+      "censored": 0,
+      "positive": 4,
+      "negative": 0
+    },
+    "othello6": {
+      "steps": 96,
+      "switches": 5,
+      "censored": 0,
+      "positive": 0,
+      "negative": 1
+    },
+    "othello8": {
+      "steps": 96,
+      "switches": 0,
+      "censored": 0,
+      "positive": 0,
+      "negative": 0
+    },
+    "gravity_connect4": {
+      "steps": 96,
+      "switches": 10,
+      "censored": 0,
+      "positive": 2,
+      "negative": 3
+    },
+    "hex5": {
+      "steps": 96,
+      "switches": 8,
+      "censored": 0,
+      "positive": 2,
+      "negative": 0
+    },
+    "chess": {
+      "steps": 96,
+      "switches": 8,
+      "censored": 6,
+      "positive": 1,
+      "negative": 0
+    },
+    "gomoku7": {
+      "steps": 96,
+      "switches": 7,
+      "censored": 0,
+      "positive": 3,
+      "negative": 0
+    },
+    "gomoku15_omok": {
+      "steps": 96,
+      "switches": 0,
+      "censored": 0,
+      "positive": 0,
+      "negative": 0
+    },
+    "go9_cn": {
+      "steps": 96,
+      "switches": 0,
+      "censored": 0,
+      "positive": 0,
+      "negative": 0
+    }
+  },
+  "external": {
+    "engines": [
+      "gnugo",
+      "mohex",
+      "nn7",
+      "open_spiel",
+      "pons",
+      "rapfi_nnue",
+      "rapfi_search",
+      "stockfish"
+    ],
+    "cells": 19,
+    "records": 38,
+    "legal": 37
+  }
+}
