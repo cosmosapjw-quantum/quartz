@@ -58,3 +58,9 @@ Mutation — Project a sparse historical stratum toward its parent using sample 
 Pilot H1 positive held-out delayed increment over common q0 prefix, report signed no-switch term and bootstrap including zero. H2 signed vs fixed value MSE under the mean head across independent panels, repeated without C4. H3 second moment vs mean, both sources, verify zero-init parity and post-fit sensitivity. H4 reduce same-checkpoint inference time with matched outputs within 1e−4, report observed 8 ms arena compliance separately. Use 2 fresh generation panels × 2 initialization seeds × 2 sources × 2 heads on 9 lanes. One preselected same-checkpoint paired search across all 9 lanes. No promotion based on this pilot.
 
 Mutation — Freeze a two-axis replication table and judge per-panel signs separately from pooled gains.
+
+## C01 Rebuild the evidence boundary
+
+Origin168 verify168 reproduced four files byte-identically from 98 observations here. Base mcts_demo digest 1477f501a011238e8eb95139b5eb377ffc5d2dc228cf976d0ef5829c036c095d. Captured TTT six roots seed 169. Test-first relative moment contract failed on missing training169. Actual 3070 8 GiB supersedes stale inventory.
+
+Mutation — Treat old raw, old learned weights and new run evidence as independently addressable dependencies.
