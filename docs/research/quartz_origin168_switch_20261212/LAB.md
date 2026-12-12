@@ -6,3 +6,9 @@
 Base c9fadfadb88a080381729d6c2e740eb244c4a164 (167 interim HOLD, PROD 02/04/05/06 unverified). 15f3a198 README defines zero-tunable adaptive root risk. af2f4c19 and 79ed984b document a 600-game Gomoku7 P2 lineage. Neither legacy certification nor 166's old chess/planes evidence transfers across the 1a5b0e64 corrections. Test whether preserving within-board capsule variation and retaining only beneficial search switches improves held-out outcomes per paid time. Fixed shared architecture, no per-game search. Independent research branch. Authority remains with the mathematical controller.
 
 Mutation — Pair a decision switch ledger with within-state contrast diagnostics so board identity cannot inflate rank.
+
+## R02 Map computation value and replay need to existing failures
+
+Sezener & Dayan UAI 2020, abstract and static/dynamic VOC (proceedings.mlr.press/v124/sezener20a.html): evaluate the eventual action. Mattar & Daw 2018 doi:10.1038/s41593-018-0232-z EVB gain × need motivates selective replay. Here use observed probability of changing the move, distinct from future state occupancy. Shiri et al. arXiv:2510.07600 use fewer capsules. Dong et al. arXiv:2103.03404 pure attention rank collapse has different hypotheses from a residual Transformer. REPORT166 P7/8: K4 direct readout and local modulation useful, dense N² stem, pooled rank weak. P9/10: costly IPC and offline NLL selection. P13/14: training gains varied by backbone. Recover direct readout, local SE and plastic CTM.
+
+Mutation — Pay for terminal continuation conditional on an observed switch and log unchanged cases in the denominator.
