@@ -60,3 +60,9 @@ Mutation — Diagnose loss of signal before vs after capsule attention with a wi
 Frozen before new data. H1 reflected centered contrasts FP32 relative Gram defect <1e−4 on nondegenerate batches. H2 effective rank ≥6 and warmed B32 N225 forward median <1.8 ms (exploratory small width). H3 held-out macro value MSE of event-driven plastic training data < fixed-source on identical reflected learner, matched positions, disjoint game records. H4 held-out signed gain MSE < zero. Check actual termination rates. All nine coevol lanes and external diagnostic inventory. One bounded pilot, no production or P2 promotion; no claim of equal time from equal rows.
 
 Mutation — Use source-by-backbone training contrasts and require direct readout failure diagnostics even if H1 holds.
+
+## C01 Bind pilot to locked Rust release
+
+Base c9fadfad source at R10; offline release, LTO off, 8 codegen units. --coevol166 counterfactual tictactoe 4 168. RTX 3070, Torch 2.11.0 cu128.
+
+Mutation — Compare keyed move paths, excluding wall jitter.
