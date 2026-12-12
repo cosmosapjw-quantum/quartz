@@ -48,3 +48,9 @@ Mutation — Measure unsupported strata by count and censoring status, not a zer
 Derived contrast preservation is local to the transform. Adopt as candidate only. Learn on natural terminal labels for value and all observed visits for policy. Screen a wider block on high branching by recording decision exposure. A 16-simulation block can leave the majority untouched. Do not infer increased strength from preserved rank.
 
 Mutation — First exposure at legal count completion for root sweeps as a future comparator to fixed 16.
+
+## R09 Define implementation and replay estimands
+
+At fixed q use ~p=(switches+0.5)/(n+1), ~m=sum(Y)/(switches+1) with neutral pseudocount. Compare to zero and pooled means using grouped forecasts. Q2 is a deeper CPU proxy. p m is signed. Post-decision root utility in [−1,1]; reserved VRAM in MiB, wall seconds; no cross-resource pooling. Use squared spectrum entropy rank per centered board, define zero energy as zero rank. Use a canonical-grid stem and one Transformer layer, residual reflection and legal action modulation.
+
+Mutation — Diagnose loss of signal before vs after capsule attention with a within-board Gram defect and separate rank-zero indicator.
