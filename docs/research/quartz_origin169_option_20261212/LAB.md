@@ -76,3 +76,9 @@ Mutation — Bind cache equivalence to full float bit patterns, legal order, act
 Use FP32 centered population variance across slots, relative to its nonnegative coordinate mean plus 1e-8. Its components lie in [0,d], sum ≤d. Uniform or single-slot cloud gives zero. Soft cap is numerical, not scale invariance near zero. Effective sample counts and censor bounds for IPW, root-level resampling, matched natural labels and policy counts. Finite branch budget and decoder parity checked separately.
 
 Mutation — Stress constant clouds, translation, slot permutation, and orientation with a single small fixture.
+
+## C04 Set explicit panel and device budgets
+
+Use the locked parent executable for CPU generation. 2 panels × 9 lanes × (16+16 training and 8+8 evaluation games), independent seeds. 256 fresh roots per lane. GPU d192 K16 two layers FP32, 16 fits with shared starts, one persistent evaluation service, one paired arena experiment, 8 inherited engine families. Keep each network arm synchronized in panel and shuffle order.
+
+Mutation — Train with a 3× wider, deeper capsule network while isolating a zero-initialized spread contribution.
