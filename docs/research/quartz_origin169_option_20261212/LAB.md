@@ -46,3 +46,9 @@ Mutation — Rotate the same rank-one cloud to test if a proposed statistic can 
 Retain signed observer and EB roots, separate outcome horizon and query units. Reject using observed positive parts as supervision. Keep first query q0, stop or choose one second block based on the previous panel. Ask if this beats stop after q0, not whether it is globally optimal. Full covariance inversion is singular at K=16 and d=192. Use relative diagonal with constant epsilon only for stability.
 
 Mutation — Accumulate an equal-family outcome alongside all-lane estimates and test the omission of the previously dominant family.
+
+## R09 Lock feature and timing contract
+
+Two-block decision uses first two logs of a root. Learn only on 166 and 168 data, including the 168 audit fork once. Use previous/current pre-query features and previous switch, never continuation labels. Fit alternatives across inherited mutation classes. Evaluate on separate fresh roots. Measure true end-to-end elapsed ms including cache and process transport and separately warmed inference. Train same initialized mean and relative-variance readers on fixed and signed targets. Leave the classic controller untouched.
+
+Mutation — Project a sparse historical stratum toward its parent using sample size rather than a game-specific decay.
