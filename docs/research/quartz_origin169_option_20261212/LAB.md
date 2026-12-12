@@ -70,3 +70,9 @@ Mutation — Treat old raw, old learned weights and new run evidence as independ
 coevol166.rs counterfactual pre-query x[1:3] visits, x[3] clamped gap, x[8] total variation, x[9] prior switches. Uniform assignment after the common search prefix. The inherited cache quantizes planes, missing model ply and legal order. Restore them in both prefetch and lookup. Consume terminal_z only with finished. Model returns the complete capsules for contrast readout.
 
 Mutation — Bind cache equivalence to full float bit patterns, legal order, action space and ply with a state-specific counter.
+
+## C03 Bound normalization and counterfactual errors
+
+Use FP32 centered population variance across slots, relative to its nonnegative coordinate mean plus 1e-8. Its components lie in [0,d], sum ≤d. Uniform or single-slot cloud gives zero. Soft cap is numerical, not scale invariance near zero. Effective sample counts and censor bounds for IPW, root-level resampling, matched natural labels and policy counts. Finite branch budget and decoder parity checked separately.
+
+Mutation — Stress constant clouds, translation, slot permutation, and orientation with a single small fixture.
