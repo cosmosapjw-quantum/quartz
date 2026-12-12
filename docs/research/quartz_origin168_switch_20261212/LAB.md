@@ -12,3 +12,9 @@ Mutation — Pair a decision switch ledger with within-state contrast diagnostic
 Sezener & Dayan UAI 2020, abstract and static/dynamic VOC (proceedings.mlr.press/v124/sezener20a.html): evaluate the eventual action. Mattar & Daw 2018 doi:10.1038/s41593-018-0232-z EVB gain × need motivates selective replay. Here use observed probability of changing the move, distinct from future state occupancy. Shiri et al. arXiv:2510.07600 use fewer capsules. Dong et al. arXiv:2103.03404 pure attention rank collapse has different hypotheses from a residual Transformer. REPORT166 P7/8: K4 direct readout and local modulation useful, dense N² stem, pooled rank weak. P9/10: costly IPC and offline NLL selection. P13/14: training gains varied by backbone. Recover direct readout, local SE and plastic CTM.
 
 Mutation — Pay for terminal continuation conditional on an observed switch and log unchanged cases in the denominator.
+
+## R03 Separate action changes from score crossings
+
+For a fixed logged search information set H, intervention q, actual selector incl. ties, define S=1[a_q≠a_0], p=Pr(S=1), D=Zq−Z0, Z in [−1,1] from root viewpoint at common fixed continuation policy and horizon. Reset branch state and match continuation laws on equality. Then E[D|S=0]=0, G=p m where m=E[D|S=1]. Unknown m at p=0, G=0. The cached zero label already exists at coevol166.rs:862. A rollout cap defines a different endpoint from natural termination.
+
+Mutation — Use a two-part forecast and mark continuation censoring explicitly, preserving zeros for the whole root population.
