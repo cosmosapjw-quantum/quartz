@@ -18,3 +18,9 @@ Mutation — Pay for terminal continuation conditional on an observed switch and
 For a fixed logged search information set H, intervention q, actual selector incl. ties, define S=1[a_q≠a_0], p=Pr(S=1), D=Zq−Z0, Z in [−1,1] from root viewpoint at common fixed continuation policy and horizon. Reset branch state and match continuation laws on equality. Then E[D|S=0]=0, G=p m where m=E[D|S=1]. Unknown m at p=0, G=0. The cached zero label already exists at coevol166.rs:862. A rollout cap defines a different endpoint from natural termination.
 
 Mutation — Use a two-part forecast and mark continuation censoring explicitly, preserving zeros for the whole root population.
+
+## R04 Recover QCN routing with a contrast-preserving update
+
+Let C be K×d squashed capsules, P=I−11ᵀ/K. One Transformer T yields a shared context μ=mean(T(C),slots). Compare raw T, C′=PC+1μᵀ, and a context-conditioned reflection C′=(PC)R+1μᵀ, R=I−2uuᵀ/(uᵀu), u=μ. Identity at zero. Replace dense stem by depthwise lattice convolution on canonical grid and site-wise projection. Restore local modulation and direct reads. For two rows (1,0),(0,1), a constant T collapses them. Centered carry retains distance √2.
+
+Mutation — Orthogonal contextual reflection across feature space preserves geometry without an extra trainable matrix.
