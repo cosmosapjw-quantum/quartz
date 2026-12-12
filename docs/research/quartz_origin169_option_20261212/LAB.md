@@ -16,3 +16,9 @@ Mutation — Factor replay into a distribution over future game families times w
 At a fixed legal root let H contain search history and EB action a. U(H) is expected root outcome of a under a fixed post-decision evaluator. A query q consumes one block, not necessarily equal microseconds. g(H,q)=E[U(H′)−U(H)|H,q], g(H,stop)=0. Bellman boundary V0=U. V2=max(U,max_q E[V1(H′)]). Advantage when committing to first q is g(H,q)+E[max_r g(H′,r)|H,q] including stop. For a fixed second rule d, replace max by g(H′,d). If S1=0, the first action is unchanged and the second term can remain positive. This is the gross option payoff. Charge elapsed us separately or subtract ρc with ρ measured per us, never both in the same objective.
 
 Mutation — Log the residual contribution of a non-switch prefix, with the second decision using only information exposed after that prefix.
+
+## R04 Construct competing continuations and an output-sensitive head
+
+At H′ compare stop, one prespecified query and the best predicted member including stop. If a first query reveals a fair ±1 sign and keeps A worth zero, a second query switching to B worth the sign has unconditional value zero. Continue only on positive sign for expected +1/2. A noisy ±1 rollout with no predictive signal also has E[Y+]=1/2 despite zero achievable gain. For slots C let μ be their mean, X=C−1μᵀ and s=diag(XᵀX/K). Read μ+W s/(mean(s)+ε), W initially zero. For scalar slots (+1,−1) versus (0,0), both means vanish but the relative spreads differ. A second variant uses directionally projected spread. Do not add variance to the classic baseline.
+
+Mutation — Use zero-initialized relative second moments to test whether slot contrast can affect the value while preserving initial output parity.
