@@ -42,3 +42,9 @@ Mutation — Use sign-aware rectangular interval products to avoid optimistic sc
 check168.py: 160 random/degenerate FP64 cases, maximum Gram residual 7.11e−14, 4000 interval corners. Wolfram returned 0 variance identity residual, minimum 25/12 at x=y=12/5 for 1/x+4/y, x+4y=12. Raw 166: 178/3520 action switches. Go9 CN, Omok15, Othello8 had zero. Snapshot selects decide162 with EB ties. Pairs at cap return zero regardless of termination, even when exact_oracle field is present.
 
 Mutation — Measure unsupported strata by count and censoring status, not a zero conditional effect.
+
+## R08 Choose a measurable mutation
+
+Derived contrast preservation is local to the transform. Adopt as candidate only. Learn on natural terminal labels for value and all observed visits for policy. Screen a wider block on high branching by recording decision exposure. A 16-simulation block can leave the majority untouched. Do not infer increased strength from preserved rank.
+
+Mutation — First exposure at legal count completion for root sweeps as a future comparator to fixed 16.
