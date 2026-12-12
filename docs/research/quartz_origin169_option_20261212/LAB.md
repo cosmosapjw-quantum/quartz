@@ -94,3 +94,9 @@ Mutation — Keep one persistent same-weight GPU service for the two players. Pa
 Rust locked offline release build returned zero (154 warnings). 899 tests passed, 89 ignored, 0 failed. Game ply/perspective across 9 lanes, Go pass and one-input differences passed. Original and patched binaries agree on all nonclock fields of six TTT roots. Python relative moment tests and enumerated propensity checks passed. External engines reran on four roots per cell, 75 valid checks and 1 GNU Go resignation.
 
 Mutation — Use single-field collision witnesses for fractional planes, ordered legal actions, ply and total action count.
+
+## C07 Evaluate delayed payoff and challenge the selected descendants
+
+First t0=q0 in 817/2304 roots. 261 matched the frozen second query, 226 of those after an unchanged choice. Increment 0.0075335, 95% root bootstrap [−0.025112,0.040179], extra 553.0 µs. Same payoff as the blind continuation. Executed 1291 archived + 20 stage-linked exploratory feature descendants. 1311 specifications reduced to 276 actual response vectors on the observed q0 panel. Weight update selected 64 for 1152 additional roots. Just one root contributed to the apparent incremental benefit vs q2. No historical promotion.
+
+Mutation — Discount duplicate behavior by grouping identical observed action vectors. Pair descendant mixture and comparator before resampling and bounding missing outcomes.

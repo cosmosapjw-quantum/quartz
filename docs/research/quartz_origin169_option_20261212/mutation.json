@@ -1,0 +1,57 @@
+{
+  "namespace": "offline/option_gain_block2_relative_us",
+  "features": [
+    "first switch",
+    "visit tie",
+    "clamped Q gap zero",
+    "TV at least visit lead",
+    "top two have majority",
+    "gap within summed edge SD",
+    "top share >1/2",
+    "prior KL >1 nat",
+    "depth >6",
+    "tv positive",
+    "gap13 exceeds gap12",
+    "edge spread order",
+    "lead exceeds one quarter"
+  ],
+  "parents": 1311,
+  "unique_specs": 1311,
+  "unique_actions_on_panel": 276,
+  "history_q0": 590,
+  "fresh_q0": 817,
+  "gain_range": [
+    -0.020089285714285712,
+    0.017578125
+  ],
+  "challenge_n": 64,
+  "sensitivity": {
+    "paired_delta": 0.006748744419642856,
+    "bounds": [
+      -0.0120849609375,
+      0.025582449776785712
+    ],
+    "contributing_roots": 1,
+    "bootstrap95": [
+      0.0,
+      0.02024623325892857
+    ]
+  },
+  "challenge_signatures": 56,
+  "challenge_gain_mean": 0.006748744419642856,
+  "challenge_blind_q2": 0.0,
+  "cost_center_us": 402.8647252408365,
+  "attribution": "Exploratory rule descendants. Selection uses old and initial fresh panels. No independent original-parent credit.",
+  "sha256": "d2b1dd227e84c77c84a2e4ea14d2412df56d89ddb63c7073756eda19b617626e",
+  "challenge_files": {
+    "tictactoe": "1185f62b9b9e1bea9632ca0bdc8eec445a7c5cf07123b2fdcaac805efdae2ae7",
+    "othello6": "063a4ebbb3427d02daf634a312b76c93bb30c8d9a1d146f33c48789827ddac6c",
+    "othello8": "2e962f784f58322cf8d7338e25cdaaeded611d3afc31a9d883c6c3fc0c734ffe",
+    "gravity_connect4": "ebe0e179aa9e110df714be794c2defa44bec32a590a29182a38a5ff061308ac9",
+    "hex5": "1c9c92e026efaa3960318b24507b32ca8c63a1ca72c578a8415a3533469a68fc",
+    "chess": "3a0701b5cee39cf951bba13f11e9fdc5f79be671ee6ee68b5f4449178331088b",
+    "gomoku7": "285183367b215d4aeb1253ab68477059eeb6da2368d1c91a8846803ee1110fbb",
+    "gomoku15_omok": "8cfa87a650212bd6b503410e8d6bb6587210711fbe32dbd2a8b051b11027c134",
+    "go9_cn": "bcd0b9d069524d849e8f3cef8cf4048dfe9a7854ea19715787f77e5d34825e5b"
+  }
+}

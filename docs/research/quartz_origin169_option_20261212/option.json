@@ -1,0 +1,2989 @@
+{
+  "scope": "At most two blocks. Root-perspective paired rollout proxy, no wall-clock or online claim.",
+  "assumptions": "Conditionally uniform queries, logged continuation consistent across t, no label leakage. Independent evaluation draws telescope only in expectation.",
+  "protocol": "t=0 first, t=1 optional. Stop -1 wins zero tie. HT 3 and 9, all roots in denominator, matched t0=q0 for second rule fit.",
+  "weighting": "Equal lanes within each family, then equal families. Lane-stratified root bootstrap. Terminal bounds are empirical sensitivity, not confidence limits.",
+  "prior": "Per-query t1 parent mean with sqrt(parent n) pseudo-counts, pooled historical 166+168 capped proxy.",
+  "features": [
+    "first switch",
+    "visit tie",
+    "clamped Q gap zero",
+    "TV at least visit lead",
+    "top two have majority",
+    "gap within summed edge SD"
+  ],
+  "specs": {
+    "primary": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "coreset": [
+      0,
+      1
+    ],
+    "lifetime_gate": [
+      0,
+      3
+    ],
+    "pc_cache": [
+      0
+    ],
+    "proof_to_shadow": [
+      2
+    ],
+    "retain_named_component": [],
+    "teacher_transfer": [
+      0,
+      2,
+      4
+    ],
+    "typed_guard": [
+      0,
+      2,
+      5
+    ],
+    "variance_allocation": [
+      0,
+      1,
+      5
+    ]
+  },
+  "history_roots": 1672,
+  "historical_model": {
+    "first_gain": [
+      0.06949152542372881,
+      0.015444015444015444,
+      0.0070921985815602835
+    ],
+    "blind_single": 0,
+    "second_gain": [
+      0.010309278350515464,
+      -0.009345794392523364,
+      0.02197802197802198
+    ],
+    "second_n": [
+      194,
+      214,
+      182
+    ],
+    "fallback": 2,
+    "cells": {
+      "primary": {
+        "0111": {
+          "n": [
+            134,
+            139,
+            120
+          ],
+          "gain": [
+            0.01449073877359459,
+            -0.013908316904518242,
+            0.03218575164909303
+          ],
+          "choice": 2
+        },
+        "0000": {
+          "n": [
+            24,
+            26,
+            21
+          ],
+          "gain": [
+            0.0037858616789663425,
+            -0.0033650364080698024,
+            0.008596502934182432
+          ],
+          "choice": 2
+        },
+        "1101": {
+          "n": [
+            3,
+            0,
+            0
+          ],
+          "gain": [
+            0.00848229786394247,
+            -0.009345794392523364,
+            0.02197802197802198
+          ],
+          "choice": 2
+        },
+        "0010": {
+          "n": [
+            5,
+            7,
+            6
+          ],
+          "gain": [
+            -0.04524465346628318,
+            -0.00632108910403316,
+            0.01521234000009149
+          ],
+          "choice": 2
+        },
+        "1010": {
+          "n": [
+            1,
+            1,
+            3
+          ],
+          "gain": [
+            0.009618696208686281,
+            -0.008747806641291395,
+            0.01797977352605017
+          ],
+          "choice": 2
+        },
+        "1000": {
+          "n": [
+            7,
+            9,
+            8
+          ],
+          "gain": [
+            0.006861093640932183,
+            -0.005786055122974482,
+            0.013796628700715902
+          ],
+          "choice": 2
+        },
+        "0011": {
+          "n": [
+            5,
+            5,
+            4
+          ],
+          "gain": [
+            0.06041674626370639,
+            -0.006965153825266332,
+            0.01695181381531469
+          ],
+          "choice": 0
+        },
+        "1001": {
+          "n": [
+            6,
+            7,
+            10
+          ],
+          "gain": [
+            0.00720538107378933,
+            -0.00632108910403316,
+            0.012621984553117018
+          ],
+          "choice": 2
+        },
+        "1011": {
+          "n": [
+            3,
+            3,
+            2
+          ],
+          "gain": [
+            0.00848229786394247,
+            -0.00775535826236684,
+            0.01914045250938831
+          ],
+          "choice": 2
+        },
+        "1111": {
+          "n": [
+            4,
+            16,
+            7
+          ],
+          "gain": [
+            0.008009176815201175,
+            -0.00446368967806958,
+            0.014469939198112158
+          ],
+          "choice": 2
+        },
+        "0001": {
+          "n": [
+            2,
+            1,
+            1
+          ],
+          "gain": [
+            0.009014824929225814,
+            -0.008747806641291395,
+            0.020461327476992044
+          ],
+          "choice": 2
+        }
+      },
+      "coreset": {
+        "01": {
+          "n": [
+            134,
+            139,
+            120
+          ],
+          "gain": [
+            0.01449073877359459,
+            -0.013908316904518242,
+            0.03218575164909303
+          ],
+          "choice": 2
+        },
+        "00": {
+          "n": [
+            36,
+            39,
+            32
+          ],
+          "gain": [
+            0.00287595167154965,
+            -0.0025493268789536136,
+            0.0065178043387910875
+          ],
+          "choice": 2
+        },
+        "11": {
+          "n": [
+            7,
+            16,
+            7
+          ],
+          "gain": [
+            0.006861093640932183,
+            -0.00446368967806958,
+            0.014469939198112158
+          ],
+          "choice": 2
+        },
+        "10": {
+          "n": [
+            17,
+            20,
+            23
+          ],
+          "gain": [
+            0.004642713045266416,
+            -0.003948084452143295,
+            0.008125342113204988
+          ],
+          "choice": 2
+        }
+      },
+      "lifetime_gate": {
+        "01": {
+          "n": [
+            141,
+            145,
+            125
+          ],
+          "gain": [
+            0.020290610821428752,
+            -0.01338554198294458,
+            0.031023733444287178
+          ],
+          "choice": 2
+        },
+        "00": {
+          "n": [
+            29,
+            33,
+            27
+          ],
+          "gain": [
+            -0.01994969768598609,
+            -0.002870476706700317,
+            0.00732265561232156
+          ],
+          "choice": 2
+        },
+        "11": {
+          "n": [
+            16,
+            26,
+            19
+          ],
+          "gain": [
+            0.004797840444786483,
+            -0.0033650364080698024,
+            0.009125669310750664
+          ],
+          "choice": 2
+        },
+        "10": {
+          "n": [
+            8,
+            10,
+            11
+          ],
+          "gain": [
+            0.006548207278550915,
+            -0.0055511240872866095,
+            0.012106606667068113
+          ],
+          "choice": 2
+        }
+      },
+      "pc_cache": {
+        "0": {
+          "n": [
+            170,
+            178,
+            152
+          ],
+          "gain": [
+            0.011654490379664002,
+            -0.011092411227372813,
+            0.025962176433123933
+          ],
+          "choice": 2
+        },
+        "1": {
+          "n": [
+            24,
+            36,
+            30
+          ],
+          "gain": [
+            0.0037858616789663425,
+            -0.0027003869450809384,
+            0.006817537325812277
+          ],
+          "choice": 2
+        }
+      },
+      "proof_to_shadow": {
+        "1": {
+          "n": [
+            152,
+            171,
+            142
+          ],
+          "gain": [
+            0.012918775707883499,
+            -0.011510702484844728,
+            0.027631869228977198
+          ],
+          "choice": 2
+        },
+        "0": {
+          "n": [
+            42,
+            43,
+            40
+          ],
+          "gain": [
+            0.0025674194473815286,
+            -0.00237237857639884,
+            0.005543010625231043
+          ],
+          "choice": 2
+        }
+      },
+      "retain_named_component": {
+        "": {
+          "n": [
+            194,
+            214,
+            182
+          ],
+          "gain": [
+            0.010309278350515464,
+            -0.009345794392523366,
+            0.021978021978021976
+          ],
+          "choice": 2
+        }
+      },
+      "teacher_transfer": {
+        "011": {
+          "n": [
+            14,
+            14,
+            20
+          ],
+          "gain": [
+            0.005141422064833354,
+            -0.004775522462830161,
+            0.03871218793604021
+          ],
+          "choice": 2
+        },
+        "001": {
+          "n": [
+            20,
+            23,
+            21
+          ],
+          "gain": [
+            0.004232197254713361,
+            -0.0036333182994077807,
+            0.008596502934182432
+          ],
+          "choice": 2
+        },
+        "101": {
+          "n": [
+            4,
+            6,
+            11
+          ],
+          "gain": [
+            0.008009176815201175,
+            -0.006627510604328113,
+            0.012106606667068113
+          ],
+          "choice": 2
+        },
+        "111": {
+          "n": [
+            2,
+            0,
+            4
+          ],
+          "gain": [
+            -0.05376616600332218,
+            -0.009345794392523364,
+            0.01695181381531469
+          ],
+          "choice": 2
+        },
+        "100": {
+          "n": [
+            12,
+            10,
+            7
+          ],
+          "gain": [
+            0.00553800838634857,
+            -0.0055511240872866095,
+            0.014469939198112158
+          ],
+          "choice": 2
+        },
+        "110": {
+          "n": [
+            6,
+            20,
+            8
+          ],
+          "gain": [
+            0.057385053714195146,
+            -0.003948084452143295,
+            0.013796628700715902
+          ],
+          "choice": 0
+        },
+        "010": {
+          "n": [
+            130,
+            137,
+            110
+          ],
+          "gain": [
+            0.014893459569597325,
+            -0.014091769157845335,
+            0.026694307538462185
+          ],
+          "choice": 2
+        },
+        "000": {
+          "n": [
+            6,
+            4,
+            1
+          ],
+          "gain": [
+            0.00720538107378933,
+            -0.00733904675949631,
+            0.020461327476992044
+          ],
+          "choice": 2
+        }
+      },
+      "typed_guard": {
+        "011": {
+          "n": [
+            144,
+            151,
+            130
+          ],
+          "gain": [
+            0.013573187538400477,
+            -0.012900642728980796,
+            0.029942697344984393
+          ],
+          "choice": 2
+        },
+        "001": {
+          "n": [
+            20,
+            23,
+            20
+          ],
+          "gain": [
+            0.004232197254713361,
+            -0.0036333182994077807,
+            0.008853185932517474
+          ],
+          "choice": 2
+        },
+        "101": {
+          "n": [
+            11,
+            12,
+            15
+          ],
+          "gain": [
+            0.005760165082753097,
+            -0.005134196787725831,
+            0.01040688139457226
+          ],
+          "choice": 2
+        },
+        "111": {
+          "n": [
+            8,
+            20,
+            12
+          ],
+          "gain": [
+            0.006548207278550915,
+            -0.003948084452143295,
+            0.011631665263860905
+          ],
+          "choice": 2
+        },
+        "000": {
+          "n": [
+            6,
+            4,
+            2
+          ],
+          "gain": [
+            0.00720538107378933,
+            -0.00733904675949631,
+            0.01914045250938831
+          ],
+          "choice": 2
+        },
+        "100": {
+          "n": [
+            5,
+            4,
+            3
+          ],
+          "gain": [
+            0.007586046398711608,
+            -0.00733904675949631,
+            0.01797977352605017
+          ],
+          "choice": 2
+        }
+      },
+      "variance_allocation": {
+        "011": {
+          "n": [
+            134,
+            139,
+            120
+          ],
+          "gain": [
+            0.01449073877359459,
+            -0.013908316904518242,
+            0.03218575164909303
+          ],
+          "choice": 2
+        },
+        "001": {
+          "n": [
+            30,
+            35,
+            30
+          ],
+          "gain": [
+            0.0032687662205473493,
+            -0.002754798703434859,
+            0.006817537325812277
+          ],
+          "choice": 2
+        },
+        "111": {
+          "n": [
+            7,
+            16,
+            7
+          ],
+          "gain": [
+            0.006861093640932183,
+            -0.00446368967806958,
+            0.014469939198112158
+          ],
+          "choice": 2
+        },
+        "101": {
+          "n": [
+            12,
+            16,
+            20
+          ],
+          "gain": [
+            0.00553800838634857,
+            -0.00446368967806958,
+            0.008853185932517474
+          ],
+          "choice": 2
+        },
+        "000": {
+          "n": [
+            6,
+            4,
+            2
+          ],
+          "gain": [
+            0.00720538107378933,
+            -0.00733904675949631,
+            0.01914045250938831
+          ],
+          "choice": 2
+        },
+        "100": {
+          "n": [
+            5,
+            4,
+            3
+          ],
+          "gain": [
+            0.007586046398711608,
+            -0.00733904675949631,
+            0.01797977352605017
+          ],
+          "choice": 2
+        }
+      }
+    }
+  },
+  "fresh_counts": {
+    "tictactoe": {
+      "roots": 256,
+      "first_q0": 86,
+      "selected_t1_matches": 21,
+      "first_unchanged_matches": 12,
+      "censored": 0
+    },
+    "othello6": {
+      "roots": 256,
+      "first_q0": 94,
+      "selected_t1_matches": 32,
+      "first_unchanged_matches": 32,
+      "censored": 0
+    },
+    "othello8": {
+      "roots": 256,
+      "first_q0": 93,
+      "selected_t1_matches": 29,
+      "first_unchanged_matches": 28,
+      "censored": 0
+    },
+    "gravity_connect4": {
+      "roots": 256,
+      "first_q0": 91,
+      "selected_t1_matches": 26,
+      "first_unchanged_matches": 21,
+      "censored": 0
+    },
+    "hex5": {
+      "roots": 256,
+      "first_q0": 97,
+      "selected_t1_matches": 29,
+      "first_unchanged_matches": 26,
+      "censored": 0
+    },
+    "chess": {
+      "roots": 256,
+      "first_q0": 90,
+      "selected_t1_matches": 24,
+      "first_unchanged_matches": 12,
+      "censored": 53
+    },
+    "gomoku7": {
+      "roots": 256,
+      "first_q0": 88,
+      "selected_t1_matches": 29,
+      "first_unchanged_matches": 24,
+      "censored": 0
+    },
+    "gomoku15_omok": {
+      "roots": 256,
+      "first_q0": 96,
+      "selected_t1_matches": 36,
+      "first_unchanged_matches": 36,
+      "censored": 0
+    },
+    "go9_cn": {
+      "roots": 256,
+      "first_q0": 82,
+      "selected_t1_matches": 35,
+      "first_unchanged_matches": 35,
+      "censored": 0
+    }
+  },
+  "second_decisions_given_q0": {
+    "primary": {
+      "2": 791,
+      "0": 26
+    },
+    "coreset": {
+      "2": 817
+    },
+    "lifetime_gate": {
+      "2": 817
+    },
+    "pc_cache": {
+      "2": 817
+    },
+    "proof_to_shadow": {
+      "2": 817
+    },
+    "retain_named_component": {
+      "2": 817
+    },
+    "teacher_transfer": {
+      "2": 762,
+      "0": 55
+    },
+    "typed_guard": {
+      "2": 817
+    },
+    "variance_allocation": {
+      "2": 817
+    }
+  },
+  "sha256": {
+    "exp_a_counterfactual166/tictactoe_cf.jsonl.gz": "43a615f60bf62f9dce4edfe455b4940a741456df69da7ab19e09ecf345e3a40c",
+    "quartz_origin168_switch_20261212_run/tictactoe_cf.jsonl.gz": "e7074500f5ad98b93105848db115a4d551018bf028a4e0c55e89d6c2cf4d9c59",
+    "quartz_origin168_switch_20261212_run/check_tictactoe.jsonl.gz": "8f3e961e69e4a57bbd584da272d2fc89e1f93da1cb59a0267170a94523709f72",
+    "exp_a_counterfactual166/othello6_cf.jsonl.gz": "5753a917e19d2b00e34cf94d31c7674527500162ec4df7c98609b5cbaaaa631e",
+    "quartz_origin168_switch_20261212_run/othello6_cf.jsonl.gz": "295e58a4d595bebc1e7071cfe43e55eb0e71aca1d6d77ad124dce665f0452d54",
+    "quartz_origin168_switch_20261212_run/check_othello6.jsonl.gz": "f7ae569ce2ed792f133a8c290da4f79aba8dbd564cd9c8a6debe2df27ea256f6",
+    "exp_a_counterfactual166/othello8_cf.jsonl.gz": "2c66ca83ccde8afde9b9baf9af16dd554689214c19cd72d47754ec23d1facf05",
+    "quartz_origin168_switch_20261212_run/othello8_cf.jsonl.gz": "ca305d4714717e34550dab3ef95a64d1795977c2abca7a85b7f9e85efeef4a57",
+    "quartz_origin168_switch_20261212_run/check_othello8.jsonl.gz": "57eb5a62975b44295e17c3e3d4f30efa3b06a49ce8d1d421040339d41e38f720",
+    "exp_a_counterfactual166/gravity_connect4_cf.jsonl.gz": "53418c22c319423b694e81836c07f650d448dedd63c523c310bcc6c02f2f89c8",
+    "quartz_origin168_switch_20261212_run/gravity_connect4_cf.jsonl.gz": "e95a7d597d0855086f7c241c5c15b8da52cec760118331b04efc6a1ff5f4b648",
+    "quartz_origin168_switch_20261212_run/check_gravity_connect4.jsonl.gz": "25eda0d3e7392861d6bc8d4a5da13b8175d15df0617d7ff576dc7db10417578f",
+    "exp_a_counterfactual166/hex5_cf.jsonl.gz": "db5052dc4df1649fb9efbfe9d3b82c4b9ead9cf8b38ccc0ef95c7b30f9321402",
+    "quartz_origin168_switch_20261212_run/hex5_cf.jsonl.gz": "6cba32784fa09212266bc62c9b78a2223cbd501e7ec76d5067fbfad689ab4372",
+    "quartz_origin168_switch_20261212_run/check_hex5.jsonl.gz": "1623f85b753ed4410ddd23365f02c9aa1b6161398118c0f1047200bdeaede9fd",
+    "exp_a_counterfactual166/chess_cf.jsonl.gz": "6a88496544d336ec7d01f70123128b57fcddfeaf3a5e75046e4d0ed5df9c32c7",
+    "quartz_origin168_switch_20261212_run/chess_cf.jsonl.gz": "26126c68c4ae9cf399637750a4fd8125c0e5333efb1ac2c2064bdbd1332ebbcb",
+    "quartz_origin168_switch_20261212_run/check_chess.jsonl.gz": "1ce884b96fd8a1f07e54df6ed7429ebad7e2955879ac0c06a7acd0742dc2c593",
+    "exp_a_counterfactual166/gomoku7_cf.jsonl.gz": "93bad27bea2011193489a230b3af2d22408d49440fec29a04fe6173a91b4a6e2",
+    "quartz_origin168_switch_20261212_run/gomoku7_cf.jsonl.gz": "7d8c6dc8fdab74b71e81afbb04b9bb381761175b81b873e9917984ab4ebebeae",
+    "quartz_origin168_switch_20261212_run/check_gomoku7.jsonl.gz": "0681636a26931d7fce70f4894105ef5b518d1340258cc60a40d0a44c4b2eff2f",
+    "exp_a_counterfactual166/gomoku15_omok_cf.jsonl.gz": "43de692f405b713c21e76978a1ba91c84018a9ac339501f2e69057b25ef04fa3",
+    "quartz_origin168_switch_20261212_run/gomoku15_omok_cf.jsonl.gz": "93f03fcc1aa85fdea2f13d463050717e99d38b8bae5029716ab04633f586746c",
+    "quartz_origin168_switch_20261212_run/check_gomoku15_omok.jsonl.gz": "88dcc876b3c966ff24a65a4489646a343fe34aa54221a99f32dbae0d9709bcdc",
+    "exp_a_counterfactual166/go9_cn_cf.jsonl.gz": "4e71e978b0ac0a01a585330735d28b605708a36dfbbf0fcb3ce97478611de1e4",
+    "quartz_origin168_switch_20261212_run/go9_cn_cf.jsonl.gz": "c31e55b916b878ed4ef5021bf42e4f8599742185ecd2aeed0645cf6ecb2fd7f4",
+    "quartz_origin168_switch_20261212_run/check_go9_cn.jsonl.gz": "cf7ed3e756e818d260c24020b809079b803b3d177612465a08671622ea34aabb",
+    "fresh/options_tictactoe.jsonl.gz": "f45345d80f2a34818fcf43887a98b082c6020bd2f741c44c2b8da250a2909826",
+    "fresh/options_othello6.jsonl.gz": "e06e8ceddeb0d3159196a19efc29edb7ed5b7806afcf1865d13ccc237a70de75",
+    "fresh/options_othello8.jsonl.gz": "d1aeb4408590198e824e43749b898cd39b81c565b6c7a8c1d535627e230dd7d1",
+    "fresh/options_gravity_connect4.jsonl.gz": "77a1446d90f2cc78d15cfa3de881c7de741b0220e90f933f8061ef8f9a3adb12",
+    "fresh/options_hex5.jsonl.gz": "9563105a6d5f66014291fd48b7894be0e6e8a9e2b3d919bdf8150015feaf1dd6",
+    "fresh/options_chess.jsonl.gz": "4bb06491f4ca4a94488a64e608e1d5990922a5f697c14fa8dc5290a38166d603",
+    "fresh/options_gomoku7.jsonl.gz": "2a07e100273bd1e94f493fbf163842ccc10cb4edf13e4bdab2f38d1c104e39d8",
+    "fresh/options_gomoku15_omok.jsonl.gz": "17b7d01d1d74e5254905010e9965deb22f39f767d6fb658488e5eb358df62dd1",
+    "fresh/options_go9_cn.jsonl.gz": "11477973396fc2a5ee6245f87f8df8fd1eb77efe64736f6526e08abc8e72b52f"
+  },
+  "macro": {
+    "q0": {
+      "capped_gain": 0.008370535714285714,
+      "terminal_lo": -0.11216517857142856,
+      "terminal_hi": 0.12890625,
+      "cost_us": 204.01262193080356,
+      "unchanged_delayed_gain": 0.0,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.020089285714285716,
+          0.036830357142857144
+        ],
+        "cost_us": [
+          185.20468011997767,
+          222.98423690708702
+        ],
+        "unchanged_delayed_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "q1": {
+      "capped_gain": 0.0016741071428571428,
+      "terminal_lo": -0.0016741071428571428,
+      "terminal_hi": 0.005022321428571428,
+      "cost_us": 184.51322795758927,
+      "unchanged_delayed_gain": 0.0,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.010044642857142856,
+          0.013392857142857142
+        ],
+        "cost_us": [
+          167.0672316127232,
+          201.79723464006693
+        ],
+        "unchanged_delayed_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "q2": {
+      "capped_gain": -2.168404344971009e-19,
+      "terminal_lo": -0.015066964285714286,
+      "terminal_hi": 0.018415178571428572,
+      "cost_us": 470.8861674107143,
+      "unchanged_delayed_gain": 0.0,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.020089285714285712,
+          0.01925223214285714
+        ],
+        "cost_us": [
+          425.6042675432478,
+          517.6153437011718
+        ],
+        "unchanged_delayed_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "stop": {
+      "capped_gain": 0.0,
+      "terminal_lo": 0.0,
+      "terminal_hi": 0.0,
+      "cost_us": 0.0,
+      "unchanged_delayed_gain": 0.0,
+      "bootstrap95": {
+        "capped_gain": [
+          0.0,
+          0.0
+        ],
+        "cost_us": [
+          0.0,
+          0.0
+        ],
+        "unchanged_delayed_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "blind_single": {
+      "capped_gain": 0.008370535714285714,
+      "terminal_lo": -0.11216517857142856,
+      "terminal_hi": 0.12890625,
+      "cost_us": 204.01262193080356,
+      "unchanged_delayed_gain": 0.0,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.020089285714285716,
+          0.036830357142857144
+        ],
+        "cost_us": [
+          185.20468011997767,
+          222.98423690708702
+        ],
+        "unchanged_delayed_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "fixed_pair_00": {
+      "capped_gain": -0.0016741071428571438,
+      "terminal_lo": -0.20256696428571427,
+      "terminal_hi": 0.19921874999999997,
+      "cost_us": 393.84237723214284,
+      "unchanged_delayed_gain": -0.005022321428571428,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.05859375,
+          0.05524553571428571
+        ],
+        "cost_us": [
+          346.85962250976564,
+          437.88622311662937
+        ],
+        "unchanged_delayed_gain": [
+          -0.05022321428571429,
+          0.04520089285714285
+        ]
+      }
+    },
+    "fixed_pair_01": {
+      "capped_gain": 0.008370535714285714,
+      "terminal_lo": -0.11216517857142856,
+      "terminal_hi": 0.12890625,
+      "cost_us": 436.21205440848223,
+      "unchanged_delayed_gain": 0.0,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.020089285714285716,
+          0.036830357142857144
+        ],
+        "cost_us": [
+          383.05002963867184,
+          488.88082140066956
+        ],
+        "unchanged_delayed_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "fixed_pair_02": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "primary": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 757.0220164620533,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          646.6750195521763,
+          872.8925002859933
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "coreset": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "lifetime_gate": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "pc_cache": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "proof_to_shadow": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "retain_named_component": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "teacher_transfer": {
+      "capped_gain": 0.010881696428571428,
+      "terminal_lo": -0.16489955357142858,
+      "terminal_hi": 0.19670758928571427,
+      "cost_us": 736.740184988839,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.03515624999999999,
+          0.057756696428571425
+        ],
+        "cost_us": [
+          633.5845435546875,
+          850.4304861746649
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "typed_guard": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "variance_allocation": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 760.9245410156248,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          650.7692444614955,
+          875.0187218261718
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "primary_if_unchanged": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.10463169642857141,
+      "terminal_hi": 0.13643973214285712,
+      "cost_us": 700.8690602678569,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.029296875,
+          0.06028878348214274
+        ],
+        "cost_us": [
+          597.613058328683,
+          815.8469668317517
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "primary_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 553.00939453125,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          454.589117766462,
+          658.4193998814172
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "primary_minus_q1": {
+      "capped_gain": 0.014229910714285714,
+      "terminal_lo": -0.10965401785714285,
+      "terminal_hi": 0.13811383928571427,
+      "cost_us": 572.5087885044641,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.030154854910714284,
+          0.06110491071428571
+        ],
+        "cost_us": [
+          454.33629184570316,
+          693.3749909179684
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "primary_minus_q2": {
+      "capped_gain": 0.015904017857142856,
+      "terminal_lo": -0.12304687499999999,
+      "terminal_hi": 0.15150669642857142,
+      "cost_us": 286.1358490513393,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.034319196428571425,
+          0.06612723214285714
+        ],
+        "cost_us": [
+          153.20907087053575,
+          421.6202330775665
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "primary_minus_blind_single": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 553.00939453125,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          454.589117766462,
+          658.4193998814172
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "primary_minus_retain_named_component": {
+      "capped_gain": 0.0,
+      "terminal_lo": 0.0,
+      "terminal_hi": 0.0,
+      "cost_us": -3.9025245535714284,
+      "unchanged_delayed_gain": 0.0,
+      "bootstrap95": {
+        "capped_gain": [
+          0.0,
+          0.0
+        ],
+        "cost_us": [
+          -12.249487667410714,
+          0.9591063825334794
+        ],
+        "unchanged_delayed_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "coreset_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 556.9119190848214,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          458.60318544224333,
+          661.6389661900109
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "lifetime_gate_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 556.9119190848214,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          458.60318544224333,
+          661.6389661900109
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "pc_cache_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 556.9119190848214,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          458.60318544224333,
+          661.6389661900109
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "proof_to_shadow_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 556.9119190848214,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          458.60318544224333,
+          661.6389661900109
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "retain_named_component_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 556.9119190848214,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          458.60318544224333,
+          661.6389661900109
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "teacher_transfer_minus_q0": {
+      "capped_gain": 0.002511160714285714,
+      "terminal_lo": -0.052734375,
+      "terminal_hi": 0.06780133928571429,
+      "cost_us": 532.7275630580357,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.03013392857142857,
+          0.03766741071428571
+        ],
+        "cost_us": [
+          439.3239699776785,
+          636.6625731863838
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "typed_guard_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 556.9119190848214,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          458.60318544224333,
+          661.6389661900109
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    },
+    "variance_allocation_minus_q0": {
+      "capped_gain": 0.007533482142857142,
+      "terminal_lo": 0.007533482142857142,
+      "terminal_hi": 0.007533482142857142,
+      "cost_us": 556.9119190848214,
+      "unchanged_delayed_gain": 0.007533482142857142,
+      "bootstrap95": {
+        "capped_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ],
+        "cost_us": [
+          458.60318544224333,
+          661.6389661900109
+        ],
+        "unchanged_delayed_gain": [
+          -0.02511160714285714,
+          0.040178571428571425
+        ]
+      }
+    }
+  },
+  "by_family": {
+    "tictactoe": {
+      "q0": {
+        "capped_gain": 0.08203125,
+        "terminal_lo": 0.08203125,
+        "terminal_hi": 0.08203125,
+        "cost_us": 14.698910156249998,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q1": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 12.90807421875,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q2": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 17.760468749999994,
+        "unchanged_delayed_gain": 0.0
+      },
+      "stop": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "blind_single": {
+        "capped_gain": 0.08203125,
+        "terminal_lo": 0.08203125,
+        "terminal_hi": 0.08203125,
+        "cost_us": 14.698910156249998,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_00": {
+        "capped_gain": 0.01171875,
+        "terminal_lo": 0.01171875,
+        "terminal_hi": 0.01171875,
+        "cost_us": 31.18476562499999,
+        "unchanged_delayed_gain": -0.0703125
+      },
+      "fixed_pair_01": {
+        "capped_gain": 0.08203125,
+        "terminal_lo": 0.08203125,
+        "terminal_hi": 0.08203125,
+        "cost_us": 35.980183593750006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_02": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "primary": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.702535156250015,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "coreset": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "lifetime_gate": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "pc_cache": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "proof_to_shadow": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "retain_named_component": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "teacher_transfer": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 35.68529296875002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "typed_guard": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "variance_allocation": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 34.90194140625002,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "primary_if_unchanged": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 23.7764296875,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "primary_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.003625000000003,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "primary_minus_q1": {
+        "capped_gain": 0.140625,
+        "terminal_lo": 0.140625,
+        "terminal_hi": 0.140625,
+        "cost_us": 21.794460937500006,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "primary_minus_q2": {
+        "capped_gain": 0.1171875,
+        "terminal_lo": 0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 16.942066406249996,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "primary_minus_blind_single": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.003625000000003,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "primary_minus_retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": -0.1994062499999999,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.203031250000006,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "lifetime_gate_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.203031250000006,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "pc_cache_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.203031250000006,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "proof_to_shadow_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.203031250000006,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "retain_named_component_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.203031250000006,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "teacher_transfer_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.986382812500008,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "typed_guard_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.203031250000006,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "variance_allocation_minus_q0": {
+        "capped_gain": 0.03515625,
+        "terminal_lo": 0.03515625,
+        "terminal_hi": 0.03515625,
+        "cost_us": 20.203031250000006,
+        "unchanged_delayed_gain": 0.03515625
+      }
+    },
+    "othello": {
+      "q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 29.714818359375,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q1": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 27.260039062499995,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q2": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 52.86447656249999,
+        "unchanged_delayed_gain": 0.0
+      },
+      "stop": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 29.714818359375,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_00": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 61.62382617187501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_01": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 59.14325390625001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_02": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "primary": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "coreset": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "lifetime_gate": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "pc_cache": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "proof_to_shadow": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "retain_named_component": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "teacher_transfer": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "typed_guard": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "variance_allocation": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 91.40762109375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "primary_if_unchanged": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 89.031849609375,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "primary_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "primary_minus_q1": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 64.14758203125001,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "primary_minus_q2": {
+        "capped_gain": 0.005859375,
+        "terminal_lo": 0.005859375,
+        "terminal_hi": 0.005859375,
+        "cost_us": 38.54314453125,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "primary_minus_blind_single": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "primary_minus_retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "lifetime_gate_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "pc_cache_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "proof_to_shadow_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "retain_named_component_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "teacher_transfer_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "typed_guard_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      },
+      "variance_allocation_minus_q0": {
+        "capped_gain": -0.017578125,
+        "terminal_lo": -0.017578125,
+        "terminal_hi": -0.017578125,
+        "cost_us": 61.69280273437501,
+        "unchanged_delayed_gain": -0.017578125
+      }
+    },
+    "connect4": {
+      "q0": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 29.707464843749992,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q1": {
+        "capped_gain": 0.0234375,
+        "terminal_lo": 0.0234375,
+        "terminal_hi": 0.0234375,
+        "cost_us": 27.604863281250008,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q2": {
+        "capped_gain": 0.05859375,
+        "terminal_lo": 0.05859375,
+        "terminal_hi": 0.05859375,
+        "cost_us": 53.78171484374999,
+        "unchanged_delayed_gain": 0.0
+      },
+      "stop": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "blind_single": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 29.707464843749992,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_00": {
+        "capped_gain": -0.09375,
+        "terminal_lo": -0.09375,
+        "terminal_hi": -0.09375,
+        "cost_us": 54.641226562499995,
+        "unchanged_delayed_gain": -0.0703125
+      },
+      "fixed_pair_01": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 79.70675390625001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_02": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "primary": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 82.66838671875001,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "coreset": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "lifetime_gate": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "pc_cache": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "proof_to_shadow": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "retain_named_component": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "teacher_transfer": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 81.53108203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "typed_guard": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "variance_allocation": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 87.72533203125002,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "primary_if_unchanged": {
+        "capped_gain": 0.046875,
+        "terminal_lo": 0.046875,
+        "terminal_hi": 0.046875,
+        "cost_us": 66.34871484375,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "primary_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 52.960921874999976,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "primary_minus_q1": {
+        "capped_gain": 0.0234375,
+        "terminal_lo": 0.0234375,
+        "terminal_hi": 0.0234375,
+        "cost_us": 55.0635234375,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "primary_minus_q2": {
+        "capped_gain": -0.01171875,
+        "terminal_lo": -0.01171875,
+        "terminal_hi": -0.01171875,
+        "cost_us": 28.886671874999983,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "primary_minus_blind_single": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 52.960921874999976,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "primary_minus_retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": -5.0569453125,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 58.01786718749998,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "lifetime_gate_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 58.01786718749998,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "pc_cache_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 58.01786718749998,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "proof_to_shadow_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 58.01786718749998,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "retain_named_component_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 58.01786718749998,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "teacher_transfer_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 51.82361718749998,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "typed_guard_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 58.01786718749998,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "variance_allocation_minus_q0": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 58.01786718749998,
+        "unchanged_delayed_gain": 0.0703125
+      }
+    },
+    "hex": {
+      "q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 95.56361718749996,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q1": {
+        "capped_gain": 0.0234375,
+        "terminal_lo": 0.0234375,
+        "terminal_hi": 0.0234375,
+        "cost_us": 86.87046093750001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q2": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 126.89592187500007,
+        "unchanged_delayed_gain": 0.0
+      },
+      "stop": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 95.56361718749996,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_00": {
+        "capped_gain": 0.0703125,
+        "terminal_lo": 0.0703125,
+        "terminal_hi": 0.0703125,
+        "cost_us": 192.10250390625,
+        "unchanged_delayed_gain": 0.0703125
+      },
+      "fixed_pair_01": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 224.49881250000004,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_02": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 256.158,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "lifetime_gate": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "pc_cache": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "proof_to_shadow": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "teacher_transfer": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 266.1777421875001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "typed_guard": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "variance_allocation": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 253.25669531250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_if_unchanged": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 235.25057812500006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 160.59438281250004,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q1": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 169.28753906250006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q2": {
+        "capped_gain": 0.0234375,
+        "terminal_lo": 0.0234375,
+        "terminal_hi": 0.0234375,
+        "cost_us": 129.2620781249999,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 160.59438281250004,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 2.9013046874999997,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 157.69307812500006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "lifetime_gate_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 157.69307812500006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "pc_cache_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 157.69307812500006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "proof_to_shadow_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 157.69307812500006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "retain_named_component_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 157.69307812500006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "teacher_transfer_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 170.61412500000006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "typed_guard_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 157.69307812500006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "variance_allocation_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 157.69307812500006,
+        "unchanged_delayed_gain": 0.0
+      }
+    },
+    "chess": {
+      "q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 263.69919140625,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q1": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": 0.0234375,
+        "cost_us": 257.8854140624999,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q2": {
+        "capped_gain": -0.01171875,
+        "terminal_lo": -0.1171875,
+        "terminal_hi": 0.1171875,
+        "cost_us": 617.0435625,
+        "unchanged_delayed_gain": 0.0
+      },
+      "stop": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 263.69919140625,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_00": {
+        "capped_gain": 0.0,
+        "terminal_lo": -1.40625,
+        "terminal_hi": 1.40625,
+        "cost_us": 593.3174414062497,
+        "unchanged_delayed_gain": 0.03515625
+      },
+      "fixed_pair_01": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 645.7585078125002,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_02": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 911.9277421874999,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "lifetime_gate": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "pc_cache": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "proof_to_shadow": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "teacher_transfer": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -1.265625,
+        "terminal_hi": 1.265625,
+        "cost_us": 762.3841289062498,
+        "unchanged_delayed_gain": 0.0
+      },
+      "typed_guard": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "variance_allocation": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 937.2855585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_if_unchanged": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.84375,
+        "terminal_hi": 0.84375,
+        "cost_us": 582.71213671875,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 648.2285507812501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q1": {
+        "capped_gain": 0.0,
+        "terminal_lo": -0.8671875,
+        "terminal_hi": 0.8671875,
+        "cost_us": 654.0423281249998,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q2": {
+        "capped_gain": 0.01171875,
+        "terminal_lo": -0.9609375,
+        "terminal_hi": 0.9609375,
+        "cost_us": 294.88417968749997,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 648.2285507812501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": -25.35781640625,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 673.5863671875001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "lifetime_gate_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 673.5863671875001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "pc_cache_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 673.5863671875001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "proof_to_shadow_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 673.5863671875001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "retain_named_component_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 673.5863671875001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "teacher_transfer_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.421875,
+        "terminal_hi": 0.421875,
+        "cost_us": 498.6849375,
+        "unchanged_delayed_gain": 0.0
+      },
+      "typed_guard_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 673.5863671875001,
+        "unchanged_delayed_gain": 0.0
+      },
+      "variance_allocation_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 673.5863671875001,
+        "unchanged_delayed_gain": 0.0
+      }
+    },
+    "gomoku": {
+      "q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 607.0538789062501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q1": {
+        "capped_gain": -0.01171875,
+        "terminal_lo": -0.01171875,
+        "terminal_hi": -0.01171875,
+        "cost_us": 478.03629492187497,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q2": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1633.40896875,
+        "unchanged_delayed_gain": 0.0
+      },
+      "stop": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 607.0538789062501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_00": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1125.8555917968752,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_01": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1248.6704355468755,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_02": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "primary": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.720814453124,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "coreset": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "lifetime_gate": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "pc_cache": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "proof_to_shadow": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "retain_named_component": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "teacher_transfer": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2596.4264121093743,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "typed_guard": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "variance_allocation": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2598.325623046874,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "primary_if_unchanged": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 2585.3946972656245,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "primary_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.6669355468753,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "primary_minus_q1": {
+        "capped_gain": -0.0234375,
+        "terminal_lo": -0.0234375,
+        "terminal_hi": -0.0234375,
+        "cost_us": 2120.684519531249,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "primary_minus_q2": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 965.3118457031251,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "primary_minus_blind_single": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.6669355468753,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "primary_minus_retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.39519140625000015,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.2717441406253,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "lifetime_gate_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.2717441406253,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "pc_cache_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.2717441406253,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "proof_to_shadow_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.2717441406253,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "retain_named_component_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.2717441406253,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "teacher_transfer_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1989.3725332031252,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "typed_guard_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.2717441406253,
+        "unchanged_delayed_gain": -0.03515625
+      },
+      "variance_allocation_minus_q0": {
+        "capped_gain": -0.03515625,
+        "terminal_lo": -0.03515625,
+        "terminal_hi": -0.03515625,
+        "cost_us": 1991.2717441406253,
+        "unchanged_delayed_gain": -0.03515625
+      }
+    },
+    "go": {
+      "q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 387.6504726562501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q1": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 401.02744921875006,
+        "unchanged_delayed_gain": 0.0
+      },
+      "q2": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 794.4480585937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "stop": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 387.6504726562501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_00": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 698.1712851562501,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_01": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 759.7264335937499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "fixed_pair_02": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "lifetime_gate": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "pc_cache": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "proof_to_shadow": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "teacher_transfer": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "typed_guard": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "variance_allocation": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_if_unchanged": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 1323.5690156249993,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q1": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 922.5415664062499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_q2": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 529.1209570312502,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_blind_single": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "primary_minus_retain_named_component": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 0.0,
+        "unchanged_delayed_gain": 0.0
+      },
+      "coreset_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "lifetime_gate_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "pc_cache_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "proof_to_shadow_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "retain_named_component_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "teacher_transfer_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "typed_guard_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      },
+      "variance_allocation_minus_q0": {
+        "capped_gain": 0.0,
+        "terminal_lo": 0.0,
+        "terminal_hi": 0.0,
+        "cost_us": 935.9185429687499,
+        "unchanged_delayed_gain": 0.0
+      }
+    }
+  },
+  "draws": 2000,
+  "seed": 169
+}
