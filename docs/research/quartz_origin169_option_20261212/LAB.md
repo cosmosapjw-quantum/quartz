@@ -10,3 +10,9 @@ Mutation — Track signed delayed return specifically after unchanged first acti
 Hay et al., Selecting Computations (UAI 2012, https://www.auai.org/uai2012/papers/123.pdf, Def 6 and Thms 7,9) and Sezener & Dayan (https://proceedings.mlr.press/v124/sezener20a.html) motivate nonmyopic computation. No monotonicity assumption for our EB selector. Mattar & Daw doi 10.1038/s41593-018-0232-z and Sagiv et al. doi 10.1016/j.neuron.2025.09.021 motivate prioritization under uncertain future needs. Russek et al. doi 10.1111/cogs.70119 motivates time allocation conditional on pre-decision information. Jiang & Li https://proceedings.mlr.press/v48/jiang16.html motivate sequential policy evaluation. Okabe et al. https://www.isca-archive.org/interspeech_2018/okabe18_interspeech.html combine mean and spread in another domain. These are design sources, not transfer guarantees.
 
 Mutation — Factor replay into a distribution over future game families times within-family utility. Aggregate products before averaging.
+
+## R03 Define an adaptive two-block option
+
+At a fixed legal root let H contain search history and EB action a. U(H) is expected root outcome of a under a fixed post-decision evaluator. A query q consumes one block, not necessarily equal microseconds. g(H,q)=E[U(H′)−U(H)|H,q], g(H,stop)=0. Bellman boundary V0=U. V2=max(U,max_q E[V1(H′)]). Advantage when committing to first q is g(H,q)+E[max_r g(H′,r)|H,q] including stop. For a fixed second rule d, replace max by g(H′,d). If S1=0, the first action is unchanged and the second term can remain positive. This is the gross option payoff. Charge elapsed us separately or subtract ρc with ρ measured per us, never both in the same objective.
+
+Mutation — Log the residual contribution of a non-switch prefix, with the second decision using only information exposed after that prefix.
