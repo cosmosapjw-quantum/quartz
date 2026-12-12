@@ -11,7 +11,7 @@ import time
 
 D = Path(__file__).resolve().parent
 ROOT = D.parents[2]
-OLD = ROOT.parent/'quartz_origin166_coevol_arch_run_20261208'
+OLD = Path(os.environ.get('Q168_OLD',ROOT.parent/'quartz_origin166_coevol_arch_run_20261208'))
 RUN = Path(os.environ.get('Q168_RUN',str(ROOT)+'_run'))
 BIN = RUN/'target/release/mcts_demo'
 FAMILY = dict(tictactoe='tictactoe',othello6='othello',othello8='othello',

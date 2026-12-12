@@ -1,0 +1,79 @@
+{
+  "checkpoints": {
+    "model_168_1_event.pt": "ab7f74303143d872a39f757c1012c0d58d4c7756fcd9e002e5c4421cb10e8bac",
+    "model_168_1_fixed.pt": "f4a0f63c2584a4fb655ca7ef5958603e3b56000e67c048757606c719bb964d6e",
+    "model_168_0_fixed.pt": "85f27cdf548072b16f1432f3c44624dacdb9017b354466e23dd8a3d463be09c7",
+    "model_168_0_event.pt": "47c0ef3d45fbbaf4e61dcb5a10cccc224f438739ab591bf6abeabaf20ca5028d",
+    "model_169_1_event.pt": "a4c383d7a7795f8fe365a68beb9a7d2c9e3427e1ddc996a2c4f40ab33cb8781a",
+    "model_169_1_fixed.pt": "940d565eabc13735beef91a55f425085304139bc791b18f039f085c5b58e99ae",
+    "model_169_0_fixed.pt": "c0094b591270264fbf0a71fd41fe1cd50e41051b37075c2bf3aef30e24665b62",
+    "model_169_0_event.pt": "eff822eaf5183a63a19b2fc014ba78bd0c33864e73e01167531f482eb3d71477",
+    "model_170_1_event.pt": "264584190a6d5a68e21c1429396c6554f186f048921549544db6f47617577467",
+    "model_170_1_fixed.pt": "67a3c1e2f1ec6e203c45aa1e66e7dce0788192b4a91de673d62890e3feb6dc50",
+    "model_170_0_fixed.pt": "4567f2621886a4476a07ba8506ea945a53b4d0f2208228c346b0ce93043a6b64",
+    "model_170_0_event.pt": "651b1e943b89f0f962acca8c97d3ccb5f4ff4020f4c57a36b79b148fe42ce9ef",
+    "paired_model_168_1_fixed.pt": "093827d43831f466c81d7908a0863ece972836b4cde706a3c6c32c40d52b15dc",
+    "paired_model_168_1_signed.pt": "ae6fc57c0450d5894ab91af917c8c85ac1a23725521beba8b7d296681a6cce85",
+    "paired_model_169_1_fixed.pt": "e5a6fe20f85db83e73c8f434c985f891536f47c0305716db04dcb7fa6fb5595b",
+    "paired_model_169_1_signed.pt": "d7c84e7038145269586fc795a9c3f9a85bf471e8f51d2b1a1283c111cbc1a24a",
+    "paired_model_170_1_fixed.pt": "09e66a9ddfc388fc999ecb537cb9f27f0fb65d8e455178fdbc7863f85354c9c9",
+    "paired_model_170_1_signed.pt": "a1980d339cbded79ba48003b147adbe85353d401173a85e88c29cab35636cf1b",
+    "split_168.pt": "3d6590fccd36c4cd4b870780292749d8f35684350f82a4e96939c9c2ef6bfc84",
+    "split_169.pt": "1ea998c9fe8e4b7e7b438af5787695e25e055d424446e6e893357951ad9c3b88",
+    "split_170.pt": "0bfccc55744d811560269e81c6007ba0734a5d178b1749fc67cb47e4c073f0f8"
+  },
+  "balanced": {
+    "fixed": {
+      "mse": 0.879891163110733,
+      "ce": 2.642261192912147,
+      "matched_mse": 0.879891163110733,
+      "rank": 1.205632440428362,
+      "seconds": 5.1560597866773605,
+      "mse_excluding_c4": 0.6864261304338773
+    },
+    "signed": {
+      "mse": 0.7401290444036325,
+      "ce": 2.7263304789861045,
+      "matched_mse": 0.7401290444036325,
+      "rank": 1.3705465248773467,
+      "seconds": 3.463286173006054,
+      "mse_excluding_c4": 0.664734267629683
+    },
+    "split": {
+      "mse": 0.7655067344506582,
+      "ce": 2.650561752773467,
+      "matched_mse": 0.7655067344506582,
+      "rank": 1.3356889293147178,
+      "seconds": 6.74365534298704,
+      "mse_excluding_c4": 0.6895862196882566
+    }
+  },
+  "C4_fraction_of_signed_mse_drop": 0.8758355239324672,
+  "next_panel_proposal_only": {
+    "mse": {
+      "fixed": 0.3162461579350321,
+      "signed": 0.34474076465705744,
+      "split": 0.3390130774079105
+    },
+    "ce": {
+      "fixed": 0.3352447349190285,
+      "signed": 0.3300358713902211,
+      "split": 0.3347193936907503
+    }
+  },
+  "arena": {
+    "wins": 11,
+    "losses": 18,
+    "censored": 7,
+    "draws": 0,
+    "a": {
+      "ms_per_move": 46.248592692307696,
+      "ipc_fraction": 0.9507896246904279
+    },
+    "b": {
+      "ms_per_move": 47.157546094616634,
+      "ipc_fraction": 0.949328267463038
+    }
+  },
+  "status": "HOLD"
+}

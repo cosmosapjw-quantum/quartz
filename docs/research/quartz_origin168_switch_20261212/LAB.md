@@ -114,3 +114,9 @@ Mutation — Separate source intervention from routing with matched labels and a
 Review flagged fixed-source only evaluation, missing means and the value head's blindness to centered contrast. On identical seed-168 weights, reflection toggled: maximum value shift 1.2e−7, mean policy TV 0.000375. Cubic spectral flattening lifted rank 1.249 to 2.293 with TV 0.000024. H4 raw q mean 0.0597415 edges shrinkage. Root-bootstrap 95% delta [−0.001016,0.000107]. Six new runs on balanced fresh fixed/signed tests: value MSE 0.879891 → 0.740129, CE 2.642261 → 2.726331. Follow-up only. Independent 2304 blocks tested eight derivative rules × three queries. 1291 lineage pointers share these cells, without individual empirical credit.
 
 Mutation — Two matched test sources, frozen-weight intervention, first-block vs later-block gain probes and a parameter-free spectral redistribution test.
+
+## C10 Archive replay evidence and hold promotion
+
+Split supervision MSE 0.765507, CE 2.650562, MSE without Connect Four 0.689586 vs fixed 0.686426. 87.58% of signed-only MSE drop comes from Connect Four. No deployment change. Verified 21 checkpoint hashes, archived 98 inputs, recomputed 4 files byte-identically. See README.md, result.json, OBSERVATIONS.json and verify168.py. Recovery priority is paid inference time, then independent generation seeds and second-moment readout.
+
+Mutation — A single network learns visit policy on fixed boards and value on signed boards using separate forwards. Allocate next-panel learning proposals by endpoint.
