@@ -108,3 +108,9 @@ Mutation — Fork the schedule before seeing odd roots and replace the partial p
 RTX 3070, FP32, d64 K16, 128100 parameters incl unused heads. AdamW 0.001, five epochs, 410 optimizer steps per run. H1 worst relative defect 2.655e−6. H2 warmed median 1.482–1.710 ms but 1710/1710 heldout states below six for every reflected checkpoint. H3 event MSE 0.899807 vs fixed 0.765574 across six labelled families, five training-supported 0.864483 vs 0.770283. 944 overlapping evaluation records excluded. Nine GPU lanes, 18 swapped-opening pairs, same first reflected event weights. 11 wins 18 losses 7 capped. 586/601 GPU calls; wall per move 46.25/47.16 ms far above nominal 8 ms. Smoke only.
 
 Mutation — Separate source intervention from routing with matched labels and a crossed design. Null out direct action reads to measure dependence.
+
+## C09 Independently challenge the learning and switch claims
+
+Review flagged fixed-source only evaluation, missing means and the value head's blindness to centered contrast. On identical seed-168 weights, reflection toggled: maximum value shift 1.2e−7, mean policy TV 0.000375. Cubic spectral flattening lifted rank 1.249 to 2.293 with TV 0.000024. H4 raw q mean 0.0597415 edges shrinkage. Root-bootstrap 95% delta [−0.001016,0.000107]. Six new runs on balanced fresh fixed/signed tests: value MSE 0.879891 → 0.740129, CE 2.642261 → 2.726331. Follow-up only. Independent 2304 blocks tested eight derivative rules × three queries. 1291 lineage pointers share these cells, without individual empirical credit.
+
+Mutation — Two matched test sources, frozen-weight intervention, first-block vs later-block gain probes and a parameter-free spectral redistribution test.
