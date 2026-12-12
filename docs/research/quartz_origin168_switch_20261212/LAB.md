@@ -54,3 +54,9 @@ Mutation — First exposure at legal count completion for root sweeps as a futur
 At fixed q use ~p=(switches+0.5)/(n+1), ~m=sum(Y)/(switches+1) with neutral pseudocount. Compare to zero and pooled means using grouped forecasts. Q2 is a deeper CPU proxy. p m is signed. Post-decision root utility in [−1,1]; reserved VRAM in MiB, wall seconds; no cross-resource pooling. Use squared spectrum entropy rank per centered board, define zero energy as zero rank. Use a canonical-grid stem and one Transformer layer, residual reflection and legal action modulation.
 
 Mutation — Diagnose loss of signal before vs after capsule attention with a within-board Gram defect and separate rank-zero indicator.
+
+## R10 Freeze primary tests and handoff
+
+Frozen before new data. H1 reflected centered contrasts FP32 relative Gram defect <1e−4 on nondegenerate batches. H2 effective rank ≥6 and warmed B32 N225 forward median <1.8 ms (exploratory small width). H3 held-out macro value MSE of event-driven plastic training data < fixed-source on identical reflected learner, matched positions, disjoint game records. H4 held-out signed gain MSE < zero. Check actual termination rates. All nine coevol lanes and external diagnostic inventory. One bounded pilot, no production or P2 promotion; no claim of equal time from equal rows.
+
+Mutation — Use source-by-backbone training contrasts and require direct readout failure diagnostics even if H1 holds.
