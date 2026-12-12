@@ -112,3 +112,9 @@ Mutation — Freeze shared worker state, alternate timings, validate live source
 Independent review identified the 36864-parameter confound, dynamic time allocation and output pipe risk. Added eight normalized mean re-projection fits, per-move timings, file-based collection and a one-buffer Rust writer. All 900 tests passed among executed tests, 89 ignored. Same 285187 bytes at the writer boundary, 97384 → 1 write calls on the counting sink. Real paired Omok15 fixture including formatting and acknowledgement 64.778 → 0.669 ms median. Wide graph arena means 7.035/7.228 ms, 537 of 1083 choices above 8 ms. Pin one BLAS thread for replay, a single bootstrap cost upper limit moved by 3e−13 µs. All other values unchanged.
 
 Mutation — Test per-move overruns under the fixed 8ms reference and under each dynamic bank separately. Compare an identical-capacity normalized mean projection to relative variance.
+
+## C10 Publish the convergence DAG, agent handoff and replay archive
+
+HOLD. Common-five signed mean 0.812158, fixed mean 0.738391. Spread 0.759656 and 0.734800 respectively. Large-board latency unresolved. 24 fits and 216 diagnostic games. DAG.md has 13 nodes and 17 checked edges, HANDOFF_KO.md starts from the latest verified local state. PANEL169 contains 90 traces and one deployed research checkpoint. External RAW169 verifies 24 checkpoints. Separate all claim types and require independent data for confirmation.
+
+Mutation — Choose the next research node by the residual per-lane timing failure after protocol repair and by cross-panel stability, regardless of model size.
