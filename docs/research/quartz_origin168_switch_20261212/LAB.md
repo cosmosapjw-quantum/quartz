@@ -78,3 +78,9 @@ Mutation — Channel-preserving 36+4 schema coupled to explicit censor masks.
 Normalize μ in FP32, identity at zero; per-board SVD. Bound unconditional observer gain by ±2 p_flip then subtract existing price per ms times cost. Respect minimum blocks and drift fallback. Coverage of learned p is empirical.
 
 Mutation — Project onto the signed switch constraint before ranking feasible calculations.
+
+## C04 Bound hardware and source experiment
+
+Nine native lanes, 24 fresh roots × 4 blocks each. 8 games per source, separate fixed evaluation games. Nominal 2ms CPU. Shared d64 K16 one layer local SE, 3 seeds. Match positions per lane. Eight external runtimes for diagnostic use only.
+
+Mutation — Interleave capped lane workers and record position-matched paired-source estimates.
