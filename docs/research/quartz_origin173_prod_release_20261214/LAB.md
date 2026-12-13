@@ -101,3 +101,9 @@ Mutation — Commit C06 multigen_all7_173.py, panel_index173.json, and multigen_
 Executed 2560 paired same-evaluator games under HardBudget(8000 us): s1(wide169 vs fixed)=0.5926, s2(combo171 vs fixed)=0.5910, s3(combo171 vs alloc)=0.5871, s4(gen2 vs fixed)=0.5776, s5(rapfi free)=0.4853, s6(rapfi fair)=0.5110. 4-controller Whole-History BT-MLE on CKPT_COMBO171: QuartzProd vs FixedV5Eb = +72.54 +/- 11.65 Elo (CI95 lo=+49.70), per-lane G6 failures=0.
 
 Mutation — Commit C07 arena173.py, arena_pairs.jsonl, and arena_summary.json.
+
+## C08 full regression suite and automated 8-gate production verifier
+
+Refreshed G_PROD_01..04 on final C05 binary 0a4d282e1db6c65e (G_PROD_03 bit-identical clean archive rebuild verified; G_PROD_04 all-9-lane wire err 0.00e+00, max p95 7.80 ms, 0 block0/gt12 overruns, 1034 MiB peak VRAM), ran full cargo release (930 passed, 0 failed), cargo idea-foundry (971 passed, 0 failed), and full pytest tests/ suite (969 passed, 12 skipped, 0 failed), and executed verify_production_gates173.py against frozen PRODUCTION_GATES_SPEC.json. Result: 7/8 PASS (G_PROD_01, 02, 03, 04, 05, 07, 08 PASS); single remaining blocker is G_PROD_06.rapfi_freestyle_and_fair_score_min (suite5 freestyle 0.4853 < 0.50; suite6 fair 0.5110 >= 0.50) which enters C09 adversarial audit and convergent remediation.
+
+Mutation — Add c08_regression.json, verify_production_gates173.py, gate_report173.json; refresh g_prod_01_02.json, g_prod_03_04.json, latency173.json, lineage173.json on unified binary 0a4d282e1db6c65e.

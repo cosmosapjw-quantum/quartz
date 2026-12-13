@@ -1,0 +1,376 @@
+{
+  "schema": "origin173_gate_report_c08/v1",
+  "spec_path": "docs/production/PRODUCTION_GATES_SPEC.json",
+  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
+  "all_8_gates_pass": false,
+  "gates_passed_count": 7,
+  "gates_total_count": 8,
+  "failed_clauses": [
+    "G_PROD_06.rapfi_freestyle_and_fair_score_min: observed=0.4852941176470588 not >= 0.5"
+  ],
+  "gates": {
+    "G_PROD_01": {
+      "title": "Memory Safety, Bounds, Joseph-RLS PSD & Observer/Cache Isolation",
+      "passed": true,
+      "verdict": "PASS",
+      "clauses": {
+        "rust_release_unit_tests_fail": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "joseph_rls_psd_cholesky_err_max": {
+          "observed": 2.866595849582154e-13,
+          "op": "<=",
+          "threshold": 1e-12,
+          "passed": true
+        },
+        "plastic_ctm_frobenius_clamp_max": {
+          "observed": 0.5000000000000001,
+          "op": "<=",
+          "threshold": 0.5001,
+          "passed": true
+        },
+        "observer_cross_root_isolation_pass": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "gpu_cache_invalidation_on_weights_digest_pass": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        }
+      }
+    },
+    "G_PROD_02": {
+      "title": "CPU PlasticCTM Observer AVX2/FMA Parity, Latency & Controller Exact Regret",
+      "passed": true,
+      "verdict": "PASS",
+      "clauses": {
+        "plastic_ctm_us_per_tick_max": {
+          "observed": 0.9889921,
+          "op": "<=",
+          "threshold": 25.0,
+          "passed": true
+        },
+        "observer_pytorch_vs_rust_max_abs_err": {
+          "observed": 9.5367431640625e-07,
+          "op": "<=",
+          "threshold": 1e-05,
+          "passed": true
+        },
+        "exact_regret_tictactoe_quartz_prod_le_fixed": {
+          "observed": -0.03125,
+          "op": "<=",
+          "threshold": 0.002,
+          "passed": true
+        },
+        "exact_regret_othello6_quartz_prod_le_fixed": {
+          "observed": 0.0,
+          "op": "<=",
+          "threshold": 0.002,
+          "passed": true
+        },
+        "observer_does_not_override_controller_action": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        }
+      }
+    },
+    "G_PROD_03": {
+      "title": "Clean-Archive Bit-Identical Reproducible Build & Portable Runtime AVX2/FMA Dispatch",
+      "passed": true,
+      "verdict": "PASS",
+      "clauses": {
+        "git_archive_clean_rebuild_exit_code": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "bit_identical_sha256_match": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "portable_avx2_fma_dispatch_no_native_flag": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "no_target_cpu_native_in_build_flags": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        }
+      }
+    },
+    "G_PROD_04": {
+      "title": "Full 9-Lane / 7-Family Perspective, Codec, Key169, Tier-(1,12,48) Parity & HardBudget(8ms) Latency",
+      "passed": true,
+      "verdict": "PASS",
+      "clauses": {
+        "chess_codec_500_games_mismatches": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "all_9_lanes_perspective_and_odd_ply_mismatches": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "key169_six_component_perturbation_false_hits": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "tier_1_12_48_cuda_graph_max_abs_err": {
+          "observed": 9.5367431640625e-07,
+          "op": "<=",
+          "threshold": 0.0001,
+          "passed": true
+        },
+        "hard_budget_8ms_all_9_lanes_p95_us_max": {
+          "observed": 7804.5696,
+          "op": "<=",
+          "threshold": 8000.0,
+          "passed": true
+        },
+        "hard_budget_8ms_queries_gt_12ms_count": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "hard_budget_8ms_block0_overruns": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "gpu_peak_vram_mib_max": {
+          "observed": 1034.0,
+          "op": "<=",
+          "threshold": 4096.0,
+          "passed": true
+        }
+      }
+    },
+    "G_PROD_05": {
+      "title": "Production Server Lifecycle, Memory Cap, Rollback & Legacy V5_eb Non-Interference",
+      "passed": true,
+      "verdict": "PASS",
+      "clauses": {
+        "server_1200_query_tt_pool_peak_mib_max": {
+          "observed": 24.591064453125,
+          "op": "<=",
+          "threshold": 32.0,
+          "passed": true
+        },
+        "server_steady_state_rss_drift_mib_max": {
+          "observed": 0.0078125,
+          "op": "<=",
+          "threshold": 16.0,
+          "passed": true
+        },
+        "rollback_tt_reuse_0_peak_bytes": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "legacy_v5_eb_5lane_60rec_mismatches": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "server_quartz_prod_and_baseline_modes_ok": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "server_malformed_and_renju_fair_rejection_panics": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        }
+      }
+    },
+    "G_PROD_06": {
+      "title": "Powered Same-Evaluator Arena Dominance & Teacher-Free Multi-Generation all7 Co-Evolution",
+      "passed": false,
+      "verdict": "FAIL",
+      "clauses": {
+        "same_evaluator_verified_100pct": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "primary_gpu_suites_macro_score_min": {
+          "observed": 0.5775669642857143,
+          "op": ">=",
+          "threshold": 0.5,
+          "passed": true
+        },
+        "primary_gpu_suites_lower95_min": {
+          "observed": 0.5633680555555556,
+          "op": ">=",
+          "threshold": 0.45,
+          "passed": true
+        },
+        "primary_gpu_suites_per_lane_failures": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "bt_mle_quartz_prod_vs_fixed_elo_min": {
+          "observed": 72.53566702451178,
+          "op": ">=",
+          "threshold": 0.0,
+          "passed": true
+        },
+        "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": {
+          "observed": 49.70215991918551,
+          "op": ">=",
+          "threshold": -15.0,
+          "passed": true
+        },
+        "rapfi_freestyle_and_fair_score_min": {
+          "observed": 0.4852941176470588,
+          "op": ">=",
+          "threshold": 0.5,
+          "passed": false
+        },
+        "multigen_all7_teacher_free_I9": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "multigen_gen2_all7_non_degradation_vs_gen0": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "multigen_causal_interventions_verified": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        }
+      }
+    },
+    "G_PROD_07": {
+      "title": "External Rules Oracles & Engine Coverage (OpenSpiel Othello6/8, Chess SB4, Rapfi 305-Board Renju, 8 Engines)",
+      "passed": true,
+      "verdict": "PASS",
+      "clauses": {
+        "openspiel_othello6_500_games_mismatches": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "openspiel_othello8_500_games_mismatches": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "external_8_engines_illegal_moves": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "external_8_engines_available_count": {
+          "observed": 8,
+          "op": "==",
+          "threshold": 8,
+          "passed": true
+        },
+        "rapfi_renju_305_boards_mismatches": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "adversarial_audit_pytest_passed": {
+          "observed": 14,
+          "op": "==",
+          "threshold": 14,
+          "passed": true
+        },
+        "adversarial_audit_pytest_skipped": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        }
+      }
+    },
+    "G_PROD_08": {
+      "title": "Full Rust + Python Regression Suite, Idea-Foundry Feature Gate & Clean Replay",
+      "passed": true,
+      "verdict": "PASS",
+      "clauses": {
+        "cargo_test_release_failures": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "cargo_test_release_passed_min": {
+          "observed": 930,
+          "op": ">=",
+          "threshold": 900,
+          "passed": true
+        },
+        "cargo_test_idea_foundry_failures": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "pytest_full_suite_failures": {
+          "observed": 0,
+          "op": "==",
+          "threshold": 0,
+          "passed": true
+        },
+        "historical_replay_220_inputs_pass": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        },
+        "provenance_skeleton_files_untouched": {
+          "observed": true,
+          "op": "==",
+          "threshold": true,
+          "passed": true
+        }
+      }
+    }
+  }
+}
