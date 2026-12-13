@@ -23,3 +23,9 @@ Mutation — Adaptive opportunity-cost Stage-0 prefetch in ControllerMode166::Qu
 Proved zero false positives for pre-search O(L) 1-ply immediate win detection and post-search bounded (<=300 us, guard >=250 us) top-8 is_safe_move blunder veto using only GameState trait methods, fixing the snapshot_root unvisited-win bug.
 
 Mutation — Activate exact_terminal_value=true + pre-search 1-ply win + bounded top-8 safe-move veto under QuartzProd.
+
+## R05 prove 1,392-rule clone-invariant lineage quotient and 4-component recovery attribution
+
+Extended lineage quotient to 1392 rules (1,372 Origin172 + 20 Origin172 stages) with exact inverse-class-size mass 1/511 invariant to arbitrary clones, unifying 4 recovered mechanisms into QuartzProd.
+
+Mutation — Formulate 1,392-rule quotient protocol for C03.
