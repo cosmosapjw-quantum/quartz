@@ -41,3 +41,9 @@ Mutation — Bind N10 combination selection to pre-registered panel-concordance 
 Constructed two explicit 16x4 centered capsule clouds with identical mean (diff=0.0) and identical isotropic Frobenius trace (diff=0.0) that separate by L2=3.4641 under relative diagonal variance spread while maintaining exact slot-permutation invariance (diff=0.0), explaining why coordinate-aligned second-moment readout captures anisotropic tactical dispersion invisible to mean or isotropic trace.
 
 Mutation — Establish theoretical basis-sensitivity separation of diagonal spread from isotropic norm and mean readouts.
+
+## R08 Prove color-swapped pair bias cancelation and exact censored interval bounds
+
+Proved algebraically that color-swapped pair averaging cancels arbitrary first-player advantage beta0 identically (pair mean = 1/2 + tau = 11/20 exactly) and that worst-case [0,1] censoring interval width equals the exact censoring fraction c (e.g. 49/288).
+
+Mutation — Fix exact color-swap pairing and worst-case [0,1] censoring interval estimator for N10 arenas.
