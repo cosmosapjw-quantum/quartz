@@ -47,3 +47,9 @@ Mutation — Integrate D4-unique gomoku15_free_fair balanced openings into Origi
 Verified quartz/elo.py directly: order invariance diff=0.00e+00, zero-mean residual=8.88e-15, chunk-split diff=0.00e+00, +200 Elo logistic err=0.0247, 3-cycle curl=722.5 Elo, paired SE ratio=0.1980.
 
 Mutation — Pair self-contained anchor-free Whole-History BT-MLE ELO and triad curl diagnostics with pair-bootstrap CIs across all Origin172 arenas.
+
+## R09 Compute Prospective Power Table for 2,560-Game Same-Evaluator Origin172 Arena Suite
+
+Sized Origin172 arenas to 4 NN suites x 576 games + 2 Rapfi NNUE suites (free + fair) x 128 games = 2560 total games (power at delta=0.05: NN=0.8822, Rapfi=0.7916, delta=0.10: 0.9998).
+
+Mutation — Lock 2,560-game same-evaluator HardBudget(8ms) arena schedule including direct BudgetAllocGpu vs BudgetAlloc head-to-head.
