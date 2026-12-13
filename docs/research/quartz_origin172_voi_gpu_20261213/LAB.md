@@ -17,3 +17,9 @@ Mutation — Replace blind strided Stage-0 prefetch with Tier-1 root + Tier-12 p
 Compared 1 batched Tier-12 principal-grandchild GPU evaluation (c_gpu=1600us) against m_eq=40 truncated CPU rollouts: 2-ply minimax MSE drops from 0.137625 to 0.011800 (11.66x reduction). Under guard rem_us > c_gpu + 4*c_sim + 650us, worst-case finish 7350us < 8000us strictly preserves HardBudget(8ms).
 
 Mutation — Add VOI-gated mid-search uncached 2-ply PV GPU batching with immediate targeted tree backup and strict deadline guard.
+
+## R04 Prove Wide-Branching Posterior-Majority FocusTop2 Gate and Starvation Counterexample
+
+Extended Origin171 R03 to wide-branching K=220, N=36 (Rapfi NNUE 15x15 Gomoku regime): when s1+s2=5/18 < 1/2, ungated FocusTop2 starves rank-4 tactical refutation (regret 0.90 vs 0.00). Recovering Origin169 lineage feature 'top two have majority' (s1+s2 >= 1/2) eliminates wide-board starvation while preserving low-K variance ratio 0.6667.
+
+Mutation — Gate FocusTop2Block on recovered Origin169 lineage feature top1_share + top2_share >= 0.50 without per-game tuning.
