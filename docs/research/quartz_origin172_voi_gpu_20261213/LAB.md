@@ -11,3 +11,9 @@ Mutation — Initialize Origin172 post-DAG workspace atop audited commit aa2e133
 Proved exact expected prior mass under M=12 blind strided prefetch is M/K: Gomoku15=3/55 (0.0545, 94.55% OnceLock poison rate), Go9=0.1463 (85.37% poison), Chess=0.3429 (65.71% poison). Tier-1 root + Tier-12 prior-ranked top-12 prefetch captures 0.8038 (14.74x on Gomoku15), 0.8385 (Go9), and 0.8880 (Chess) with 0.00% OnceLock poisoning on top-12 root moves.
 
 Mutation — Replace blind strided Stage-0 prefetch with Tier-1 root + Tier-12 prior-ranked child prefetch for BudgetAllocGpu when K > 11.
+
+## R03 Prove Calibrated Mid-Search 2-Ply GPU VOI Dominance and HardBudget Deadline Invariant
+
+Compared 1 batched Tier-12 principal-grandchild GPU evaluation (c_gpu=1600us) against m_eq=40 truncated CPU rollouts: 2-ply minimax MSE drops from 0.137625 to 0.011800 (11.66x reduction). Under guard rem_us > c_gpu + 4*c_sim + 650us, worst-case finish 7350us < 8000us strictly preserves HardBudget(8ms).
+
+Mutation — Add VOI-gated mid-search uncached 2-ply PV GPU batching with immediate targeted tree backup and strict deadline guard.
