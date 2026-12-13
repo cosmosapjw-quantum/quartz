@@ -118,3 +118,9 @@ Mutation — Run symmetric per-move HardBudget(8ms) paired arenas under identica
 Packed all 27 Origin170 counterfactual fork traces (forks170, challenge170, forks170_gpu across 9 lanes) deterministically into PANEL170.tar.gz + PANEL170.json and verified offline CPU replay via verify170.py across 98 + 91 + 27 = 216 immutable evidence inputs (byte-identical option_support analysis, mutation170.json, frozen_controller.json, descendants170.jsonl; all 8 R01-R10 proof suites passed). Published consolidated result.json (decision=HOLD, production_promotion=HOLD, 18 SHA-256 output_hashes, 4 strictly isolated MathHarness endpoint ledgers), README.md, DAG.md (next execution node N10 -> N12), and HANDOFF_KO.md.
 
 Mutation — Freeze immutable 216-input deterministic CPU replay package and complete Origin170 closeout documentation while preserving production HOLD.
+
+## C10-fix Add Origin170 technical summary README.md
+
+Stage docs/research/quartz_origin170_latency_20261213/README.md explicitly after resolving bare-filename collision with repository root README.md; all 18 result.json output_hashes unchanged.
+
+Mutation — Prefer research doc directory before repo root for bare stage filenames while preserving append-only Git and receipt history.
