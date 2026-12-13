@@ -1,0 +1,144 @@
+{
+  "schema": "origin171_production_evidence_n11/v1",
+  "inherited_from_origin170_sha256": "9836c7a133b89d55417645ec2509fb57a3793c0e4d6c7c6cf918f6acdfce502d",
+  "verified_pass": [
+    "G_PROD_01",
+    "G_PROD_03",
+    "G_PROD_07",
+    "G_PROD_08",
+    "SB4"
+  ],
+  "not_verified": [
+    "G_PROD_02",
+    "G_PROD_04_full",
+    "G_PROD_05",
+    "G_PROD_06"
+  ],
+  "gates_detail": {
+    "G_PROD_01": {
+      "origin167_verdict": "PASS",
+      "reconstructed_scope": "Memory safety / ASan & release bounds/Joseph-RLS PSD safety tests (PB2/PB3)",
+      "origin167_evidence": [
+        "asan-observer-checkpoint2.log",
+        "asan-othello-checkpoint2.log",
+        "PB2-release.log",
+        "phase1-cargo-test.log"
+      ],
+      "origin170_status": "PASS_REVERIFIED_AT_C02_CARGO_TEST",
+      "consumption_path_changed": false
+    },
+    "G_PROD_02": {
+      "origin167_verdict": "NOT_VERIFIED",
+      "reconstructed_scope": "UNRECOVERABLE \u2014 no verbatim acceptance specification, command, accuracy bar, or resource threshold committed in Git history or Origin167 run directory.",
+      "origin170_status": "NOT_VERIFIED"
+    },
+    "G_PROD_03": {
+      "origin167_verdict": "PASS",
+      "reconstructed_scope": "Clean-archive reproducible build & portable runtime x86-64/AVX2 SIMD dispatch without -C target-cpu=native",
+      "origin167_evidence": [
+        "archive-1a5b0e64-release.log",
+        "archive-1a5b0e64-binaries.sha256",
+        "current-portable-dispatch.log",
+        "baseline-x86-64-observers.json"
+      ],
+      "origin170_live_check": {
+        "binary_sha256": "7e43b02284e4e848e06c9029f44792ecf1b06a12ed12f136336777c7431914b0",
+        "avx2_fma": true,
+        "plastic_ctm_us_per_tick": 1.0874534
+      },
+      "origin170_status": "PASS_REVERIFIED_PORTABLE_DISPATCH"
+    },
+    "G_PROD_04": {
+      "origin167_verdict": "NOT_VERIFIED",
+      "reconstructed_scope": "PARTIAL ONLY (SB4 Othello perspective + Chess codec verified; whole_gate_verified=false in GATE_STATUS167.json; remaining G_PROD_04 clauses unrecoverable from repo).",
+      "sb4_live_recheck": {
+        "chess_codec_500_games": {
+          "games": 500,
+          "plies": 173651,
+          "legal_actions": 3801832,
+          "underpromotions": 20319,
+          "seed": 167,
+          "mismatches": 0
+        },
+        "whole_gate_verified": false
+      },
+      "origin170_status": "NOT_VERIFIED"
+    },
+    "G_PROD_05": {
+      "origin167_verdict": "NOT_VERIFIED",
+      "reconstructed_scope": "UNRECOVERABLE \u2014 no verbatim acceptance specification, command, accuracy bar, or resource threshold committed in Git history or Origin167 run directory.",
+      "origin170_status": "NOT_VERIFIED"
+    },
+    "G_PROD_06": {
+      "origin167_verdict": "NOT_VERIFIED",
+      "reconstructed_scope": "UNRECOVERABLE \u2014 no verbatim acceptance specification, command, accuracy bar, or resource threshold committed in Git history or Origin167 run directory.",
+      "origin170_status": "NOT_VERIFIED"
+    },
+    "G_PROD_07": {
+      "origin167_verdict": "PASS",
+      "reconstructed_scope": "Othello 6x6 and 8x8 bitboard movegen and 500-game parity vs pinned OpenSpiel 2615cf5b",
+      "origin167_evidence": [
+        "othello-tests.log",
+        "parity6.json",
+        "parity8.json",
+        "OTHELLO_MOVEGEN167.json"
+      ],
+      "origin170_live_recheck": [
+        {
+          "games": 500,
+          "mismatches": 0,
+          "passes": 268,
+          "plies": 16225,
+          "size": 6,
+          "oracle_sha256": "fe64eeaec49395d176f3c3b3f221b7e55fb8af2e426ece085b0cc6910961ef20"
+        },
+        {
+          "games": 500,
+          "mismatches": 0,
+          "passes": 253,
+          "plies": 30246,
+          "size": 8,
+          "oracle_sha256": "d59fd33e183a527b6e253c84edfccf9af6dc7a3be454feba3aea6a13db7b03e2"
+        }
+      ],
+      "origin170_status": "PASS_REVERIFIED_500x2"
+    },
+    "G_PROD_08": {
+      "origin167_verdict": "DEFAULT_SUITE_PASS_WITH_SKIPS",
+      "reconstructed_scope": "Default Rust + Python regression suite with regenerated Phase15 Gomoku7 fixtures + Legacy V5_eb non-interference",
+      "origin167_evidence": [
+        "phase15-regeneration/pytest-full.log",
+        "phase15-regeneration/clean-fixture-tests.log",
+        "phase15-regeneration/cargo-release.log",
+        "native167/C08_IGNORED_TESTS167.json",
+        "LEGACY_V5EB_PARITY167.json"
+      ],
+      "origin170_live_recheck": {
+        "phase15_pytest": {
+          "cmd": [
+            "/home/cosmosapjw/quantum/research/quartz_origin170_latency_20261213/venv/bin/pytest",
+            "-q",
+            "tests/test_a19_ablation_readiness.py",
+            "tests/test_idea_foundry_studies.py"
+          ],
+          "returncode": 0,
+          "stdout_tail": [
+            ".....................                                                    [100%]",
+            "=============================== warnings summary ===============================",
+            "tests/test_a19_ablation_readiness.py::test_launch_contract_consumes_real_replays_without_fabricating_shortlist",
+            "  /home/cosmosapjw/quantum/research/quartz_origin167_gate_remediation_20261209/venv/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.",
+            "    warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"",
+            "",
+            "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+            "21 passed, 1 warning in 8.04s"
+          ],
+          "stderr_tail": []
+        },
+        "note": "Full Rust release test suite (900+ tests) and legacy V5_eb check also re-verified at C02 after Rust edits."
+      },
+      "origin170_status": "DEFAULT_SUITE_PASS_WITH_SKIPS"
+    }
+  },
+  "production_promotion": "HOLD",
+  "hold_reason": "G_PROD_02, G_PROD_04(full), G_PROD_05, G_PROD_06 lack verbatim committed specifications; Origin171 C02 binary re-verifies G_PROD_07 (500+500 OpenSpiel Othello) and SB4 (500 Chess) independently."
+}

@@ -59,3 +59,9 @@ Mutation — Size N10 sealed paired arenas to 2,144 total games for >=80% statis
 Froze sealed seeds (panels 17100000+, training seeds 1711-1713, arenas 1719000+, regret 1710300), all 9 deterministic proofs in proofs171.json (OPENBLAS_NUM_THREADS=1 for exact bit-identity), independent N10 endpoints (Latency, Learning, Arena), and N12 production HOLD contract pending verified restoration of G_PROD_02/04(full)/05/06.
 
 Mutation — Seal Origin171 R01-R10 theoretical specification and pre-registered confirmation criteria before running C01-C10.
+
+## C01 Verify 216 historical replay inputs, Go9 non-pass cause and N11 gate status
+
+Verified verify168 (98 inputs), verify169 (98+91 inputs), and verify170 (98+91+27=216 inputs) all replay byte-identically on the Origin171 checkout. Measured Go9 CPU-rollout non-pass diagnostic on baseline170 (4 games, 0/4 finished, 0 root pass selections) confirming src/games/go.rs:1602-1631 structural cause with rules untouched. Re-recorded N11 production gate ledger (G_PROD_01/03/07/08+SB4 pass; G_PROD_02/04(full)/05/06 NOT_VERIFIED -> HOLD).
+
+Mutation — Confirm 216-input baseline provenance, Go9 structural non-pass diagnostic, and preserved production HOLD before Rust controller edits.

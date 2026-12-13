@@ -1,0 +1,21 @@
+{
+  "schema": "origin171_baseline_n00/v1",
+  "origin170_head": "9ac6bf2d8b84ca125c47c24f1c205ab42e2a2417",
+  "origin170_tree": "499155b87aaca7e7af7918c4971bcfcbf188c84d",
+  "baseline170_binary_sha256": "7b39b467ec89cb88b7f591d338d1ae9a9546323276709beb41031ea8633d4121",
+  "small_ckpt_sha256": "ab7f74303143d872a39f757c1012c0d58d4c7756fcd9e002e5c4421cb10e8bac",
+  "wide_ckpt_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+  "verify168": "98 evidence files verified, 4 derived files byte-identical.",
+  "verify169": "Verified 98 + 91 evidence inputs. Byte-identical: option.json mutation.json descendants169.jsonl",
+  "verify170": "Verified 98 + 91 + 27 = 216 evidence inputs. Byte-identical: proofs170.json option_support.json(analysis) mutation170.json frozen_controller.json descendants170.jsonl",
+  "origin170_decision": "HOLD",
+  "go9_nonpass_diagnostic": {
+    "lane": "go9_cn",
+    "games_tested": 4,
+    "rows": 288,
+    "finished_games": 0,
+    "root_top_policy_is_pass_count": 0,
+    "source_code_cause": "src/games/go.rs:1602-1631 (random_legal_move never returns pass_action while any empty board cell is legal; ShortRollout(10) truncates at 0.0 before double-pass)",
+    "rules_modified": false
+  }
+}
