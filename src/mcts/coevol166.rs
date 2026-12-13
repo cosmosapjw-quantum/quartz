@@ -1742,6 +1742,7 @@ fn eval_exact_regret_othello6(
     ctrl_mode: ControllerMode166,
     obs_model: &ObserverModel166,
     gpu_eval: &BatchedGpuEval,
+    hard_budget: bool,
 ) {
     let mut rng = Rng64::new(seed);
     let mut obs_state = ObserverState166::new(0, 0, 0, obs_model);
@@ -1750,6 +1751,9 @@ fn eval_exact_regret_othello6(
     let mut attempts = 0usize;
     let mut pool_ns = (n_pos as u64).saturating_mul(budget_us.saturating_mul(1000));
     let mut total_wall_ns = 0u64;
+    let mut early_stopped_positions = 0u32;
+    let mut total_sims = 0u64;
+    let mut total_focus_blocks = 0u64;
     while count < n_pos && attempts < n_pos * 10 {
         attempts += 1;
         let mut s = Othello6::initial();
@@ -1773,24 +1777,35 @@ fn eval_exact_regret_othello6(
             }
         }
         if !ok { continue; }
-        let rem_pos = (n_pos - count).max(1) as u64;
-        let nom_ns = (pool_ns / rem_pos).max(150_000);
-        let pos_budget_us = if ctrl_mode == ControllerMode166::FixedV5Eb {
-            (nom_ns / 1000).max(150)
+        let pos_budget_us = if hard_budget {
+            budget_us
         } else {
-            ((nom_ns.saturating_mul(17) / 10).min(pool_ns.max(150_000)) / 1000).max(150)
+            let rem_pos = (n_pos - count).max(1) as u64;
+            let nom_ns = (pool_ns / rem_pos).max(150_000);
+            if ctrl_mode == ControllerMode166::FixedV5Eb {
+                (nom_ns / 1000).max(150)
+            } else {
+                ((nom_ns.saturating_mul(17) / 10).min(pool_ns.max(150_000)) / 1000).max(150)
+            }
         };
-        let st = run_coevol_search(&s, s.ply() as u16, pos_budget_us, ctrl_mode, obs_model, &mut obs_state, gpu_eval, count as u64 + 1, seed ^ (count as u64), false);
+        let st = run_coevol_search_ex(&s, s.ply() as u16, pos_budget_us, ctrl_mode, obs_model, &mut obs_state, gpu_eval, count as u64 + 1, seed ^ (count as u64), false, hard_budget);
         pool_ns = pool_ns.saturating_sub(st.total_wall_ns);
         total_wall_ns += st.total_wall_ns;
+        if st.early_stopped { early_stopped_positions += 1; }
+        total_sims += st.sims_total as u64;
+        total_focus_blocks += st.focus_blocks as u64;
         let chosen_u = mv_vals.iter().find(|x| x.0 == st.chosen_idx).map(|x| x.1).unwrap_or(-1);
         sum_reg += (best_v - chosen_u) as f64;
         count += 1;
     }
     println!("{}", json!({
         "lane": "othello6", "positions": count, "ctrl": ctrl_mode.name(), "obs": obs_model.kind.name(),
+        "hard_budget": hard_budget,
         "mean_exact_simple_regret": sum_reg / (count.max(1) as f64),
         "total_wall_ms": total_wall_ns as f64 / 1e6,
+        "early_stopped_positions": early_stopped_positions,
+        "total_sims": total_sims,
+        "total_focus_blocks": total_focus_blocks,
     }));
 }
 
@@ -1801,6 +1816,7 @@ fn eval_exact_regret_ttt(
     ctrl_mode: ControllerMode166,
     obs_model: &ObserverModel166,
     gpu_eval: &BatchedGpuEval,
+    hard_budget: bool,
 ) {
     let mut rng = Rng64::new(seed);
     let mut obs_state = ObserverState166::new(0, 0, 0, obs_model);
@@ -1809,6 +1825,9 @@ fn eval_exact_regret_ttt(
     let mut attempts = 0usize;
     let mut pool_ns = (n_pos as u64).saturating_mul(budget_us.saturating_mul(1000));
     let mut total_wall_ns = 0u64;
+    let mut early_stopped_positions = 0u32;
+    let mut total_sims = 0u64;
+    let mut total_focus_blocks = 0u64;
     while count < n_pos && attempts < n_pos * 10 {
         attempts += 1;
         let mut s = TicTacToe::initial();
@@ -1826,24 +1845,35 @@ fn eval_exact_regret_ttt(
             if u > best_v { best_v = u; }
             mv_vals.push((s.move_to_idx(mv), u));
         }
-        let rem_pos = (n_pos - count).max(1) as u64;
-        let nom_ns = (pool_ns / rem_pos).max(150_000);
-        let pos_budget_us = if ctrl_mode == ControllerMode166::FixedV5Eb {
-            (nom_ns / 1000).max(150)
+        let pos_budget_us = if hard_budget {
+            budget_us
         } else {
-            ((nom_ns.saturating_mul(17) / 10).min(pool_ns.max(150_000)) / 1000).max(150)
+            let rem_pos = (n_pos - count).max(1) as u64;
+            let nom_ns = (pool_ns / rem_pos).max(150_000);
+            if ctrl_mode == ControllerMode166::FixedV5Eb {
+                (nom_ns / 1000).max(150)
+            } else {
+                ((nom_ns.saturating_mul(17) / 10).min(pool_ns.max(150_000)) / 1000).max(150)
+            }
         };
-        let st = run_coevol_search(&s, plies as u16, pos_budget_us, ctrl_mode, obs_model, &mut obs_state, gpu_eval, count as u64 + 1, seed ^ (count as u64), false);
+        let st = run_coevol_search_ex(&s, plies as u16, pos_budget_us, ctrl_mode, obs_model, &mut obs_state, gpu_eval, count as u64 + 1, seed ^ (count as u64), false, hard_budget);
         pool_ns = pool_ns.saturating_sub(st.total_wall_ns);
         total_wall_ns += st.total_wall_ns;
+        if st.early_stopped { early_stopped_positions += 1; }
+        total_sims += st.sims_total as u64;
+        total_focus_blocks += st.focus_blocks as u64;
         let chosen_u = mv_vals.iter().find(|x| x.0 == st.chosen_idx).map(|x| x.1).unwrap_or(-1);
         sum_reg += (best_v - chosen_u) as f64;
         count += 1;
     }
     println!("{}", json!({
         "lane": "tictactoe", "positions": count, "ctrl": ctrl_mode.name(), "obs": obs_model.kind.name(),
+        "hard_budget": hard_budget,
         "mean_exact_simple_regret": sum_reg / (count.max(1) as f64),
         "total_wall_ms": total_wall_ns as f64 / 1e6,
+        "early_stopped_positions": early_stopped_positions,
+        "total_sims": total_sims,
+        "total_focus_blocks": total_focus_blocks,
     }));
 }
 
@@ -2745,9 +2775,10 @@ pub(crate) fn cli(args: &[String]) {
             let ctrl = ControllerMode166::parse(&args[5]).unwrap();
             let obs = load_obs(&args[6], &args[7]);
             let gpu = BatchedGpuEval::spawn(lane, &args[8], seed).expect("gpu");
+            let hard_budget = args.get(9).map(String::as_str) == Some("hard");
             match lane {
-                "othello6" => eval_exact_regret_othello6(n_pos, seed, budget_us, ctrl, &obs, &gpu),
-                "tictactoe" => eval_exact_regret_ttt(n_pos, seed, budget_us, ctrl, &obs, &gpu),
+                "othello6" => eval_exact_regret_othello6(n_pos, seed, budget_us, ctrl, &obs, &gpu, hard_budget),
+                "tictactoe" => eval_exact_regret_ttt(n_pos, seed, budget_us, ctrl, &obs, &gpu, hard_budget),
                 other => panic!("exact_regret supports othello6/tictactoe, got {other}"),
             }
         }
@@ -2989,6 +3020,19 @@ mod origin170_tests {
         let r = run_coevol_search_ex(&s, 0, 20_000, ControllerMode166::FixedV5Eb, &model, &mut st, &gpu, 2, 171, false, true);
         assert!(r.blocks >= 1);
         assert!(!r.mandatory_block0_overrun, "block0 took {} ns", r.block0_ns);
+        assert!(!r.deadline_miss, "expected <= 20ms, got {} ns", r.total_wall_ns);
+    }
+
+    #[test]
+    fn budget_alloc_hard_budget_never_early_stops_on_connect4() {
+        let s = Gravity::initial();
+        let model = ObserverModel166::synthetic(ObserverKind::PlasticCtm);
+        let mut st = ObserverState166::new(0, 0, 0, &model);
+        let gpu = BatchedGpuEval::new_cpu_only("gravity_connect4", 171);
+        let r = run_coevol_search_ex(&s, 0, 20_000, ControllerMode166::BudgetAlloc, &model, &mut st, &gpu, 1, 171, false, true);
+        assert!(!r.early_stopped, "BudgetAlloc must never early-stop under HardBudget");
+        assert!(r.blocks >= 4, "expected mature multi-block search, got {}", r.blocks);
+        assert!(r.focus_blocks * 3 <= r.blocks + 1);
         assert!(!r.deadline_miss, "expected <= 20ms, got {} ns", r.total_wall_ns);
     }
 }

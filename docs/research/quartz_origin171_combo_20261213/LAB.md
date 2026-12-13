@@ -65,3 +65,9 @@ Mutation — Seal Origin171 R01-R10 theoretical specification and pre-registered
 Verified verify168 (98 inputs), verify169 (98+91 inputs), and verify170 (98+91+27=216 inputs) all replay byte-identically on the Origin171 checkout. Measured Go9 CPU-rollout non-pass diagnostic on baseline170 (4 games, 0/4 finished, 0 root pass selections) confirming src/games/go.rs:1602-1631 structural cause with rules untouched. Re-recorded N11 production gate ledger (G_PROD_01/03/07/08+SB4 pass; G_PROD_02/04(full)/05/06 NOT_VERIFIED -> HOLD).
 
 Mutation — Confirm 216-input baseline provenance, Go9 structural non-pass diagnostic, and preserved production HOLD before Rust controller edits.
+
+## C02 Implement BudgetAlloc zero-salvage KKT controller and symmetric hard exact_regret in Rust
+
+Added ControllerMode166::BudgetAlloc ('budget_alloc'/'alloc') and focus_done counter to src/mcts/controller166.rs implementing R02-R04 zero-salvage KKT allocation (never returns Stop while remaining_ns > 0; enforces maturity floor blocks_done >= 4, broad exploration floor focus_done*3 <= blocks_done, contested top-2 SNR band 0 < gap_12 < 1.25*max(top1_std, 0.02), marginal bang-per-buck rate r1 > r0 + 0.02, and conformal OOD fallback to CpuFastBlock). Extended src/mcts/coevol166.rs exact_regret with symmetric 'hard' HardBudget flag and telemetry. Release build 3526763a7083f251 (0 errors, 154 warnings = 0 new warnings); cargo test default 907/907 passed, --features idea-foundry 948/948 passed.
+
+Mutation — Replace destructive HardBudget early-stopping with budget-conserving two-operator bang-per-buck allocation backed by explicit unit tests.

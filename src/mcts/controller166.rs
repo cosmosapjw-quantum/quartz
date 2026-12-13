@@ -16,6 +16,7 @@ pub enum ControllerMode166 {
     NonMyopic2StepPrimalDual,
     EventDrivenBlock,
     SignedSwitch,
+    BudgetAlloc,
 }
 
 impl ControllerMode166 {
@@ -28,6 +29,7 @@ impl ControllerMode166 {
             "nonmyopic_2step_pd" | "nonmyopic" | "coevol" => Ok(Self::NonMyopic2StepPrimalDual),
             "event_driven" | "event" => Ok(Self::EventDrivenBlock),
             "signed_switch" => Ok(Self::SignedSwitch),
+            "budget_alloc" | "alloc" => Ok(Self::BudgetAlloc),
             _ => Err(format!("unknown controller mode {s}")),
         }
     }
@@ -41,6 +43,7 @@ impl ControllerMode166 {
             Self::NonMyopic2StepPrimalDual => "nonmyopic_2step_pd",
             Self::EventDrivenBlock => "event_driven",
             Self::SignedSwitch => "signed_switch",
+            Self::BudgetAlloc => "budget_alloc",
         }
     }
 }
@@ -58,6 +61,7 @@ pub struct ControllerState166 {
     pub mode: ControllerMode166,
     pub total_budget_ns: u64,
     pub blocks_done: u32,
+    pub focus_done: u32,
     pub min_blocks: u32,
     pub gpu_evals_done: u32,
     pub max_gpu_evals_per_root: u32,
@@ -70,8 +74,18 @@ pub struct ControllerState166 {
 
 impl ControllerState166 {
     pub fn should_invoke_observer(&self, tv: f32, gap_change: f32, flipped: bool, since: u32) -> bool {
-        self.mode != ControllerMode166::FixedV5Eb && !(matches!(self.mode, ControllerMode166::EventDrivenBlock | ControllerMode166::SignedSwitch)
-            && tv < 0.05 && gap_change < 0.02 && !flipped && since < 4)
+        if self.mode == ControllerMode166::FixedV5Eb {
+            return false;
+        }
+        if self.mode == ControllerMode166::BudgetAlloc
+            && (self.blocks_done < 4 || self.focus_done.saturating_mul(3) > self.blocks_done)
+        {
+            return false;
+        }
+        !(matches!(
+            self.mode,
+            ControllerMode166::EventDrivenBlock | ControllerMode166::SignedSwitch | ControllerMode166::BudgetAlloc
+        ) && tv < 0.05 && gap_change < 0.02 && !flipped && since < 4)
     }
 
     pub fn new(mode: ControllerMode166, total_budget_ns: u64, max_gpu_evals: u32) -> Self {
@@ -79,6 +93,7 @@ impl ControllerState166 {
             mode,
             total_budget_ns: total_budget_ns.max(1),
             blocks_done: 0,
+            focus_done: 0,
             min_blocks: 2,
             gpu_evals_done: 0,
             max_gpu_evals_per_root: max_gpu_evals,
@@ -187,6 +202,30 @@ impl ControllerState166 {
                     return ComputeAction166::CpuFastBlock;
                 }
                 best
+            }
+            ControllerMode166::BudgetAlloc => {
+                // Origin171 R02-R04 Zero-Salvage KKT Budget-Conserving Allocation:
+                // Never forfeit unused per-move HardBudget via Stop while remaining_ns > 0.
+                // Enforce tree maturity (blocks_done >= 4, N06 lifetime_age recovery) and
+                // broad exploration floor (focus_done * 3 <= blocks_done, <= 1/3 FocusTop2).
+                // Switch to FocusTop2Block only on contested top-2 SNR band when observer
+                // marginal bang-per-buck strictly exceeds CpuFastBlock.
+                let mature = self.blocks_done >= 4;
+                let under_focus_cap = self.focus_done.saturating_mul(3) <= self.blocks_done;
+                let contested = gap_12 > 0.0 && gap_12 < 1.25 * top1_std.max(0.02);
+                if mature && under_focus_cap && contested && cost_ms[1] <= rem_ms {
+                    let g0 = 0.5 * Self::blended_voc(&preds[0], gap_12)
+                        + 0.5 * feasible_gain(&preds[0]).max(0.0);
+                    let g1 = 0.5 * Self::blended_voc(&preds[1], gap_12)
+                        + 0.5 * feasible_gain(&preds[1]).max(0.0);
+                    let r0 = g0 / cost_ms[0];
+                    let r1 = g1 / cost_ms[1];
+                    if r0.is_finite() && r1.is_finite() && r1 > r0 + 0.02 {
+                        self.focus_done += 1;
+                        return ComputeAction166::FocusTop2Block;
+                    }
+                }
+                ComputeAction166::CpuFastBlock
             }
             ControllerMode166::MyopicVoc => {
                 let mut best_act = if self.blocks_done >= self.min_blocks {
@@ -497,4 +536,69 @@ fn signed_switch_preserves_losses_and_abstains() {
     assert_eq!(ctl.choose_action(&ps, 0., 1., 0., 2_000_000, true), ComputeAction166::FocusTop2Block);
     ps[1].p_flip = 0.;
     assert_eq!(feasible_gain(&ps[1]), 0.);
+}
+
+#[test]
+fn budget_alloc_never_forfeits_remaining_budget_when_signed_switch_stops() {
+    let mut pred = ObserverPrediction166::from_raw(&[0.; 10], None);
+    pred.p_flip = 0.1;
+    pred.pred_gain = -0.2;
+    pred.pred_log_cost_us = 5.5;
+    let ps = [pred; 3];
+    let mut s_ctl = ControllerState166::new(ControllerMode166::SignedSwitch, 8_000_000, 2);
+    let mut b_ctl = ControllerState166::new(ControllerMode166::BudgetAlloc, 8_000_000, 2);
+    s_ctl.blocks_done = 4;
+    b_ctl.blocks_done = 4;
+    assert_eq!(s_ctl.choose_action(&ps, 0.05, 0.2, 0.01, 6_000_000, false), ComputeAction166::Stop);
+    assert_eq!(b_ctl.choose_action(&ps, 0.05, 0.2, 0.01, 6_000_000, false), ComputeAction166::CpuFastBlock);
+    // Remaining budget == 0 still stops cleanly
+    assert_eq!(b_ctl.choose_action(&ps, 0.05, 0.2, 0.01, 0, false), ComputeAction166::Stop);
+}
+
+#[test]
+fn budget_alloc_enforces_maturity_focus_cap_and_snr_band() {
+    let mut p0 = ObserverPrediction166::from_raw(&[0.; 10], None);
+    p0.p_flip = 0.1;
+    p0.pred_gain = 0.01;
+    p0.pred_log_cost_us = 5.5;
+    let mut p1 = p0;
+    p1.p_flip = 0.5;
+    p1.pred_gain = 0.30;
+    p1.q90 = 0.40;
+    let ps = [p0, p1, p0];
+
+    let mut ctl = ControllerState166::new(ControllerMode166::BudgetAlloc, 8_000_000, 2);
+    // Immature tree (blocks_done < 4) must stay on broad CpuFastBlock
+    ctl.blocks_done = 2;
+    assert!(!ctl.should_invoke_observer(0.5, 0.5, true, 10));
+    assert_eq!(ctl.choose_action(&ps, 0.05, 0.2, 0.01, 5_000_000, false), ComputeAction166::CpuFastBlock);
+
+    // Mature tree + contested SNR band + higher bang-per-buck => FocusTop2Block
+    ctl.blocks_done = 4;
+    assert!(ctl.should_invoke_observer(0.5, 0.5, true, 10));
+    assert_eq!(ctl.choose_action(&ps, 0.05, 0.2, 0.01, 5_000_000, false), ComputeAction166::FocusTop2Block);
+    assert_eq!(ctl.focus_done, 1);
+
+    // Focus cap (focus_done * 3 <= blocks_done): at blocks=4, focus_done=2 exceeds 4/3 => back to CpuFastBlock
+    assert_eq!(ctl.choose_action(&ps, 0.05, 0.2, 0.01, 5_000_000, false), ComputeAction166::FocusTop2Block);
+    assert_eq!(ctl.focus_done, 2);
+    assert_eq!(ctl.choose_action(&ps, 0.05, 0.2, 0.01, 5_000_000, false), ComputeAction166::CpuFastBlock);
+
+    // Uncontested wide gap (gap_12 >= 1.25 * top1_std) => CpuFastBlock
+    ctl.blocks_done = 10;
+    assert_eq!(ctl.choose_action(&ps, 0.80, 0.2, 0.01, 5_000_000, false), ComputeAction166::CpuFastBlock);
+}
+
+#[test]
+fn budget_alloc_falls_back_to_cpu_fast_under_conformal_ood() {
+    let mut p = ObserverPrediction166::from_raw(&[0.; 10], None);
+    p.p_flip = 0.8;
+    p.pred_gain = 0.6;
+    p.pred_log_cost_us = 5.0;
+    let ps = [p; 3];
+    let mut ctl = ControllerState166::new(ControllerMode166::BudgetAlloc, 8_000_000, 2);
+    ctl.blocks_done = 6;
+    assert_eq!(ctl.choose_action(&ps, 0.05, 0.2, 0.90, 5_000_000, false), ComputeAction166::CpuFastBlock);
+    assert!(ctl.conformal_fallback_active);
+    assert_eq!(ctl.focus_done, 0);
 }
