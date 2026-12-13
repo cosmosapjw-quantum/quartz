@@ -1,0 +1,1483 @@
+{
+  "schema": "origin170_option_support_n02/v1",
+  "binary_sha256": "7b39b467ec89cb88b7f591d338d1ae9a9546323276709beb41031ea8633d4121",
+  "gpu_checkpoint_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+  "history_roots_for_frozen_fit": 3976,
+  "history_hashes": {
+    "exp_a_counterfactual166/tictactoe_cf.jsonl.gz": "43a615f60bf62f9dce4edfe455b4940a741456df69da7ab19e09ecf345e3a40c",
+    "quartz_origin168_switch_20261212_run/tictactoe_cf.jsonl.gz": "e7074500f5ad98b93105848db115a4d551018bf028a4e0c55e89d6c2cf4d9c59",
+    "quartz_origin168_switch_20261212_run/check_tictactoe.jsonl.gz": "8f3e961e69e4a57bbd584da272d2fc89e1f93da1cb59a0267170a94523709f72",
+    "quartz_origin169_option_20261212_run/options_tictactoe.jsonl.gz": "f45345d80f2a34818fcf43887a98b082c6020bd2f741c44c2b8da250a2909826",
+    "exp_a_counterfactual166/othello6_cf.jsonl.gz": "5753a917e19d2b00e34cf94d31c7674527500162ec4df7c98609b5cbaaaa631e",
+    "quartz_origin168_switch_20261212_run/othello6_cf.jsonl.gz": "295e58a4d595bebc1e7071cfe43e55eb0e71aca1d6d77ad124dce665f0452d54",
+    "quartz_origin168_switch_20261212_run/check_othello6.jsonl.gz": "f7ae569ce2ed792f133a8c290da4f79aba8dbd564cd9c8a6debe2df27ea256f6",
+    "quartz_origin169_option_20261212_run/options_othello6.jsonl.gz": "e06e8ceddeb0d3159196a19efc29edb7ed5b7806afcf1865d13ccc237a70de75",
+    "exp_a_counterfactual166/othello8_cf.jsonl.gz": "2c66ca83ccde8afde9b9baf9af16dd554689214c19cd72d47754ec23d1facf05",
+    "quartz_origin168_switch_20261212_run/othello8_cf.jsonl.gz": "ca305d4714717e34550dab3ef95a64d1795977c2abca7a85b7f9e85efeef4a57",
+    "quartz_origin168_switch_20261212_run/check_othello8.jsonl.gz": "57eb5a62975b44295e17c3e3d4f30efa3b06a49ce8d1d421040339d41e38f720",
+    "quartz_origin169_option_20261212_run/options_othello8.jsonl.gz": "d1aeb4408590198e824e43749b898cd39b81c565b6c7a8c1d535627e230dd7d1",
+    "exp_a_counterfactual166/gravity_connect4_cf.jsonl.gz": "53418c22c319423b694e81836c07f650d448dedd63c523c310bcc6c02f2f89c8",
+    "quartz_origin168_switch_20261212_run/gravity_connect4_cf.jsonl.gz": "e95a7d597d0855086f7c241c5c15b8da52cec760118331b04efc6a1ff5f4b648",
+    "quartz_origin168_switch_20261212_run/check_gravity_connect4.jsonl.gz": "25eda0d3e7392861d6bc8d4a5da13b8175d15df0617d7ff576dc7db10417578f",
+    "quartz_origin169_option_20261212_run/options_gravity_connect4.jsonl.gz": "77a1446d90f2cc78d15cfa3de881c7de741b0220e90f933f8061ef8f9a3adb12",
+    "exp_a_counterfactual166/hex5_cf.jsonl.gz": "db5052dc4df1649fb9efbfe9d3b82c4b9ead9cf8b38ccc0ef95c7b30f9321402",
+    "quartz_origin168_switch_20261212_run/hex5_cf.jsonl.gz": "6cba32784fa09212266bc62c9b78a2223cbd501e7ec76d5067fbfad689ab4372",
+    "quartz_origin168_switch_20261212_run/check_hex5.jsonl.gz": "1623f85b753ed4410ddd23365f02c9aa1b6161398118c0f1047200bdeaede9fd",
+    "quartz_origin169_option_20261212_run/options_hex5.jsonl.gz": "9563105a6d5f66014291fd48b7894be0e6e8a9e2b3d919bdf8150015feaf1dd6",
+    "exp_a_counterfactual166/chess_cf.jsonl.gz": "6a88496544d336ec7d01f70123128b57fcddfeaf3a5e75046e4d0ed5df9c32c7",
+    "quartz_origin168_switch_20261212_run/chess_cf.jsonl.gz": "26126c68c4ae9cf399637750a4fd8125c0e5333efb1ac2c2064bdbd1332ebbcb",
+    "quartz_origin168_switch_20261212_run/check_chess.jsonl.gz": "1ce884b96fd8a1f07e54df6ed7429ebad7e2955879ac0c06a7acd0742dc2c593",
+    "quartz_origin169_option_20261212_run/options_chess.jsonl.gz": "4bb06491f4ca4a94488a64e608e1d5990922a5f697c14fa8dc5290a38166d603",
+    "exp_a_counterfactual166/gomoku7_cf.jsonl.gz": "93bad27bea2011193489a230b3af2d22408d49440fec29a04fe6173a91b4a6e2",
+    "quartz_origin168_switch_20261212_run/gomoku7_cf.jsonl.gz": "7d8c6dc8fdab74b71e81afbb04b9bb381761175b81b873e9917984ab4ebebeae",
+    "quartz_origin168_switch_20261212_run/check_gomoku7.jsonl.gz": "0681636a26931d7fce70f4894105ef5b518d1340258cc60a40d0a44c4b2eff2f",
+    "quartz_origin169_option_20261212_run/options_gomoku7.jsonl.gz": "2a07e100273bd1e94f493fbf163842ccc10cb4edf13e4bdab2f38d1c104e39d8",
+    "exp_a_counterfactual166/gomoku15_omok_cf.jsonl.gz": "43de692f405b713c21e76978a1ba91c84018a9ac339501f2e69057b25ef04fa3",
+    "quartz_origin168_switch_20261212_run/gomoku15_omok_cf.jsonl.gz": "93f03fcc1aa85fdea2f13d463050717e99d38b8bae5029716ab04633f586746c",
+    "quartz_origin168_switch_20261212_run/check_gomoku15_omok.jsonl.gz": "88dcc876b3c966ff24a65a4489646a343fe34aa54221a99f32dbae0d9709bcdc",
+    "quartz_origin169_option_20261212_run/options_gomoku15_omok.jsonl.gz": "17b7d01d1d74e5254905010e9965deb22f39f767d6fb658488e5eb358df62dd1",
+    "exp_a_counterfactual166/go9_cn_cf.jsonl.gz": "4e71e978b0ac0a01a585330735d28b605708a36dfbbf0fcb3ce97478611de1e4",
+    "quartz_origin168_switch_20261212_run/go9_cn_cf.jsonl.gz": "c31e55b916b878ed4ef5021bf42e4f8599742185ecd2aeed0645cf6ecb2fd7f4",
+    "quartz_origin168_switch_20261212_run/check_go9_cn.jsonl.gz": "cf7ed3e756e818d260c24020b809079b803b3d177612465a08671622ea34aabb",
+    "quartz_origin169_option_20261212_run/options_go9_cn.jsonl.gz": "11477973396fc2a5ee6245f87f8df8fd1eb77efe64736f6526e08abc8e72b52f"
+  },
+  "cpu_fork_files": {
+    "tictactoe": {
+      "file": "forks170_tictactoe.jsonl.gz",
+      "roots": 256,
+      "seconds": 2.765675172995543,
+      "sha256": "202292f2fec25f16b8b8d979bb1cd7e55be88cc5f42862d44e73cde27e2f17d3"
+    },
+    "othello6": {
+      "file": "forks170_othello6.jsonl.gz",
+      "roots": 256,
+      "seconds": 4.578732460999163,
+      "sha256": "8d70e5af6c902b20dad208b9bbb52dc073514099ee7585eebd1e60c748918623"
+    },
+    "othello8": {
+      "file": "forks170_othello8.jsonl.gz",
+      "roots": 256,
+      "seconds": 5.6799942519865,
+      "sha256": "1d486df5a380441d4a96fd5252b59ed2c925336793b2e3eeec860989b74e0de8"
+    },
+    "gravity_connect4": {
+      "file": "forks170_gravity_connect4.jsonl.gz",
+      "roots": 256,
+      "seconds": 3.6005844799801707,
+      "sha256": "9668c1c75c4022c65890ba0807cc95bda061b498a78285277bc006758d130896"
+    },
+    "hex5": {
+      "file": "forks170_hex5.jsonl.gz",
+      "roots": 256,
+      "seconds": 4.162320541014196,
+      "sha256": "f6deb377916b28bdcfd0987d6923e116cf30a6cea46dc208f42b422442fd1258"
+    },
+    "chess": {
+      "file": "forks170_chess.jsonl.gz",
+      "roots": 256,
+      "seconds": 17.895568917010678,
+      "sha256": "661acb9b66d10af756f813feb083447bbfc4d4d61020fcca5a0691456732c78f"
+    },
+    "gomoku7": {
+      "file": "forks170_gomoku7.jsonl.gz",
+      "roots": 256,
+      "seconds": 3.2461188349989243,
+      "sha256": "da66418375d84a83b66c79e7e60540e0de6959c5929873b670a41a52cf9d1212"
+    },
+    "gomoku15_omok": {
+      "file": "forks170_gomoku15_omok.jsonl.gz",
+      "roots": 256,
+      "seconds": 30.231920674996218,
+      "sha256": "dcc3ec633ec6a190bf673628f6aaa549f57187d3559d006808257d9fde6d4b8b"
+    },
+    "go9_cn": {
+      "file": "forks170_go9_cn.jsonl.gz",
+      "roots": 256,
+      "seconds": 13.34678263598471,
+      "sha256": "d8801e75da8cc0f21ffbf5b319ae4d42d2c783eee1792b2433c3f26eea8ba9ad"
+    }
+  },
+  "challenge_fork_files": {
+    "tictactoe": {
+      "file": "challenge170_tictactoe.jsonl.gz",
+      "roots": 128,
+      "seconds": 1.1466324469947722,
+      "sha256": "bc684b527451206a33ccaa3c7e21596b44b9ee4216f00e755b5767bfb8634307"
+    },
+    "othello6": {
+      "file": "challenge170_othello6.jsonl.gz",
+      "roots": 128,
+      "seconds": 2.144796426000539,
+      "sha256": "179c71ee3236bf035a89e04453c7adbd614aeffc21eecd94119f90a23724e3b5"
+    },
+    "othello8": {
+      "file": "challenge170_othello8.jsonl.gz",
+      "roots": 128,
+      "seconds": 2.9426563450251706,
+      "sha256": "f8d38b8da67550818a6d91214891ed3cc31005a75ee84fed083d882b9041b2c6"
+    },
+    "gravity_connect4": {
+      "file": "challenge170_gravity_connect4.jsonl.gz",
+      "roots": 128,
+      "seconds": 1.9293691029888578,
+      "sha256": "06200af38c2487cc5bc07caa23d542f371baf714e91fa338095bdc45aaf6f702"
+    },
+    "hex5": {
+      "file": "challenge170_hex5.jsonl.gz",
+      "roots": 128,
+      "seconds": 2.2488913319830317,
+      "sha256": "0be6cc101736ea3bf65f843e8dd07e289bf552be1443dcd1e67e2be0d34a5329"
+    },
+    "chess": {
+      "file": "challenge170_chess.jsonl.gz",
+      "roots": 128,
+      "seconds": 9.445347850996768,
+      "sha256": "488207f0108610c2532454550b3c4435a787271fd9143b85a2010f53f7d6aedf"
+    },
+    "gomoku7": {
+      "file": "challenge170_gomoku7.jsonl.gz",
+      "roots": 128,
+      "seconds": 1.7976182159909513,
+      "sha256": "2a484618ad368b988b46d8530200d7a70a64b6197a6a05406c823c5ef2dc2c94"
+    },
+    "gomoku15_omok": {
+      "file": "challenge170_gomoku15_omok.jsonl.gz",
+      "roots": 128,
+      "seconds": 17.412588755018078,
+      "sha256": "d389fb0983a3d5ce0555e40b17f2f3dc737420154663178548588c74e3e9235d"
+    },
+    "go9_cn": {
+      "file": "challenge170_go9_cn.jsonl.gz",
+      "roots": 128,
+      "seconds": 7.494653561006999,
+      "sha256": "6da84f1e5c4c7a1ae616896af651d72d4fa0800f3f81c441e719e08165a58319"
+    }
+  },
+  "gpu_fork_files": {
+    "tictactoe": {
+      "file": "forks170_gpu_tictactoe.jsonl.gz",
+      "roots": 64,
+      "seconds": 0.40248977299779654,
+      "sha256": "dc7bdef7a0c1a55b5187874a2c99ac5195aee6d5e8375f81c9e301ef34d593e9"
+    },
+    "othello6": {
+      "file": "forks170_gpu_othello6.jsonl.gz",
+      "roots": 64,
+      "seconds": 0.7195230780052952,
+      "sha256": "75d6c469d5e447ce1c0353a33f2d7c87c146fff34ccf55bf9bb4fa1198da7bb0"
+    },
+    "othello8": {
+      "file": "forks170_gpu_othello8.jsonl.gz",
+      "roots": 64,
+      "seconds": 1.2009476860112045,
+      "sha256": "b41c14195f1c6db53608ad07176e6e6171d83a9b6a308a4bd4a7f9c1d686b464"
+    },
+    "gravity_connect4": {
+      "file": "forks170_gpu_gravity_connect4.jsonl.gz",
+      "roots": 64,
+      "seconds": 0.634537778008962,
+      "sha256": "332d51726ae4b75f84ba77b3a61d00a4198aebbd65cc78606cb9bc3cc99890a5"
+    },
+    "hex5": {
+      "file": "forks170_gpu_hex5.jsonl.gz",
+      "roots": 64,
+      "seconds": 0.765994002984371,
+      "sha256": "73c0c3a29036b4d73a01a84e3269c529c56295db3fd724d0a618c0395dd70432"
+    },
+    "chess": {
+      "file": "forks170_gpu_chess.jsonl.gz",
+      "roots": 64,
+      "seconds": 4.916673030005768,
+      "sha256": "f66d2ff53834d86dc06f1809081a6b27b7f54955894320fa4322246fbb91700a"
+    },
+    "gomoku7": {
+      "file": "forks170_gpu_gomoku7.jsonl.gz",
+      "roots": 64,
+      "seconds": 0.7392754850152414,
+      "sha256": "75b1f4e97eed2bb464bbde312d77c642ac8cd98084f372d39e6725e97df1503f"
+    },
+    "gomoku15_omok": {
+      "file": "forks170_gpu_gomoku15_omok.jsonl.gz",
+      "roots": 64,
+      "seconds": 7.779677578015253,
+      "sha256": "6c2de70eba44e3cd446ff64034217409c9561264f04b286a80c164ec476af1f0"
+    },
+    "go9_cn": {
+      "file": "forks170_gpu_go9_cn.jsonl.gz",
+      "roots": 64,
+      "seconds": 3.4183837239979766,
+      "sha256": "e118435340fe4af4c63ad0c395ce1c48c6e6f76dc6698aece0ac56937c268e78"
+    }
+  },
+  "cpu_2304_roots_same_root_fork": {
+    "counts": {
+      "tictactoe": {
+        "roots": 256,
+        "first_unchanged_s1_0": 186,
+        "roots_with_any_censored_branch": 0
+      },
+      "othello6": {
+        "roots": 256,
+        "first_unchanged_s1_0": 256,
+        "roots_with_any_censored_branch": 0
+      },
+      "othello8": {
+        "roots": 256,
+        "first_unchanged_s1_0": 255,
+        "roots_with_any_censored_branch": 0
+      },
+      "gravity_connect4": {
+        "roots": 256,
+        "first_unchanged_s1_0": 200,
+        "roots_with_any_censored_branch": 0
+      },
+      "hex5": {
+        "roots": 256,
+        "first_unchanged_s1_0": 220,
+        "roots_with_any_censored_branch": 0
+      },
+      "chess": {
+        "roots": 256,
+        "first_unchanged_s1_0": 120,
+        "roots_with_any_censored_branch": 134
+      },
+      "gomoku7": {
+        "roots": 256,
+        "first_unchanged_s1_0": 216,
+        "roots_with_any_censored_branch": 0
+      },
+      "gomoku15_omok": {
+        "roots": 256,
+        "first_unchanged_s1_0": 256,
+        "roots_with_any_censored_branch": 0
+      },
+      "go9_cn": {
+        "roots": 256,
+        "first_unchanged_s1_0": 256,
+        "roots_with_any_censored_branch": 0
+      }
+    },
+    "primary_second_decisions": {
+      "2": 641,
+      "0": 1663
+    },
+    "macro": {
+      "primary_minus_q0_stop": {
+        "capped_gain": 0.01171875,
+        "lo": -0.006138392857142855,
+        "hi": 0.029575892857142856,
+        "cost_delta_us": 301.3081925223214,
+        "unchanged_gain": 0.01339285714285714,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.0005580357142857143,
+            0.023995535714285712
+          ],
+          "cost_delta_us": [
+            296.02395247628345,
+            306.91105256696426
+          ],
+          "unchanged_gain": [
+            0.001674107142857143,
+            0.02511160714285714
+          ]
+        }
+      },
+      "fixed_q0q2_minus_q0_stop": {
+        "capped_gain": 0.005859375000000001,
+        "lo": 0.0013950892857142868,
+        "hi": 0.010323660714285716,
+        "cost_delta_us": 550.5104076450892,
+        "unchanged_gain": 0.007533482142857143,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.004464285714285714,
+            0.016469029017857104
+          ],
+          "cost_delta_us": [
+            543.3998976771765,
+            557.6704195103234
+          ],
+          "unchanged_gain": [
+            -0.002511160714285714,
+            0.017857142857142853
+          ]
+        }
+      },
+      "pure_voi_primary_minus_q0q2": {
+        "capped_gain": 0.005859375,
+        "lo": -0.009765624999999998,
+        "hi": 0.021484375,
+        "cost_delta_us": -249.20221512276788,
+        "unchanged_gain": 0.005859375,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.008935546874999999,
+            0.020647321428571428
+          ],
+          "cost_delta_us": [
+            -256.72920648018965,
+            -241.06283749302457
+          ],
+          "unchanged_gain": [
+            -0.008935546874999999,
+            0.020647321428571428
+          ]
+        }
+      },
+      "prefix_synergy_q0q2_minus_direct_q2": {
+        "capped_gain": 0.03152901785714285,
+        "lo": -0.10128348214285714,
+        "hi": 0.16434151785714288,
+        "cost_delta_us": 213.38987416294634,
+        "unchanged_gain": 0.005859375,
+        "bootstrap95": {
+          "capped_gain": [
+            0.009758649553571428,
+            0.052190290178571346
+          ],
+          "cost_delta_us": [
+            205.27616725725449,
+            221.07308318219862
+          ],
+          "unchanged_gain": [
+            -0.006417410714285712,
+            0.017857142857142856
+          ]
+        }
+      },
+      "skip_q0_direct_q2_minus_primary": {
+        "capped_gain": -0.037388392857142856,
+        "lo": -0.18359374999999997,
+        "hi": 0.10881696428571426,
+        "cost_delta_us": 35.81234095982142,
+        "unchanged_gain": -0.01171875,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.060267857142857144,
+            -0.014501953125000036
+          ],
+          "cost_delta_us": [
+            28.9299900390625,
+            43.42596304408479
+          ],
+          "unchanged_gain": [
+            -0.026792689732142858,
+            0.0033482142857142855
+          ]
+        }
+      },
+      "direct_q2_minus_q0_stop": {
+        "capped_gain": -0.025669642857142853,
+        "lo": -0.15513392857142858,
+        "hi": 0.10379464285714286,
+        "cost_delta_us": 337.12053348214295,
+        "unchanged_gain": 0.0016741071428571428,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.04464983258928571,
+            -0.005294363839285749
+          ],
+          "cost_delta_us": [
+            330.94349398716514,
+            343.6331178501674
+          ],
+          "unchanged_gain": [
+            -0.008091517857142858,
+            0.011997767857142856
+          ]
+        }
+      },
+      "q0_stop_minus_base": {
+        "capped_gain": 0.03850446428571428,
+        "lo": -0.08872767857142859,
+        "hi": 0.16573660714285712,
+        "cost_delta_us": 271.46651925223216,
+        "unchanged_gain": 0.0,
+        "bootstrap95": {
+          "capped_gain": [
+            0.020089285714285712,
+            0.055803571428571425
+          ],
+          "cost_delta_us": [
+            268.29660222516736,
+            274.79527420479906
+          ],
+          "unchanged_gain": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "by_family": {
+      "tictactoe": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.0078125,
+          "lo": 0.0078125,
+          "hi": 0.0078125,
+          "cost_delta_us": 25.30814453125,
+          "unchanged_gain": 0.00390625
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 25.06531640625001,
+          "unchanged_gain": 0.01171875
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": -0.0078125,
+          "lo": -0.0078125,
+          "hi": -0.0078125,
+          "cost_delta_us": 0.24282812499999984,
+          "unchanged_gain": -0.0078125
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.05859375,
+          "lo": 0.05859375,
+          "hi": 0.05859375,
+          "cost_delta_us": 14.24227734375001,
+          "unchanged_gain": 0.015625
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": -0.05078125,
+          "lo": -0.05078125,
+          "hi": -0.05078125,
+          "cost_delta_us": -14.485105468750012,
+          "unchanged_gain": -0.0078125
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": -0.04296875,
+          "lo": -0.04296875,
+          "hi": -0.04296875,
+          "cost_delta_us": 10.823039062500001,
+          "unchanged_gain": -0.00390625
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.05859375,
+          "lo": 0.05859375,
+          "hi": 0.05859375,
+          "cost_delta_us": 27.75167578124999,
+          "unchanged_gain": 0.0
+        }
+      },
+      "othello": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 68.16336328125003,
+          "unchanged_gain": 0.0
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.013671875,
+          "lo": 0.013671875,
+          "hi": 0.013671875,
+          "cost_delta_us": 87.20925390625,
+          "unchanged_gain": 0.013671875
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": -0.013671875,
+          "lo": -0.013671875,
+          "hi": -0.013671875,
+          "cost_delta_us": -19.04589062499999,
+          "unchanged_gain": -0.013671875
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.013671875,
+          "lo": 0.013671875,
+          "hi": 0.013671875,
+          "cost_delta_us": 32.491935546875,
+          "unchanged_gain": 0.013671875
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": -13.446044921874996,
+          "unchanged_gain": 0.0
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 54.717318359374985,
+          "unchanged_gain": 0.0
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 68.84459179687497,
+          "unchanged_gain": 0.0
+        }
+      },
+      "connect4": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.03125,
+          "lo": 0.03125,
+          "hi": 0.03125,
+          "cost_delta_us": 72.10035937500005,
+          "unchanged_gain": 0.0390625
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 82.01415624999998,
+          "unchanged_gain": 0.0234375
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": -9.913796874999992,
+          "unchanged_gain": 0.015625
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.09375,
+          "lo": 0.09375,
+          "hi": 0.09375,
+          "cost_delta_us": 30.972226562500005,
+          "unchanged_gain": 0.03125
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": -0.109375,
+          "lo": -0.109375,
+          "hi": -0.109375,
+          "cost_delta_us": -21.0584296875,
+          "unchanged_gain": -0.046875
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": -0.078125,
+          "lo": -0.078125,
+          "hi": -0.078125,
+          "cost_delta_us": 51.0419296875,
+          "unchanged_gain": -0.0078125
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.08203125,
+          "lo": 0.08203125,
+          "hi": 0.08203125,
+          "cost_delta_us": 55.13967578125003,
+          "unchanged_gain": 0.0
+        }
+      },
+      "hex": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.0234375,
+          "lo": 0.0234375,
+          "hi": 0.0234375,
+          "cost_delta_us": 131.56663671874998,
+          "unchanged_gain": 0.03125
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 198.62024609375,
+          "unchanged_gain": 0.0234375
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.0078125,
+          "lo": 0.0078125,
+          "hi": 0.0078125,
+          "cost_delta_us": -67.053609375,
+          "unchanged_gain": 0.0078125
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.0703125,
+          "lo": 0.0703125,
+          "hi": 0.0703125,
+          "cost_delta_us": 90.24377343750001,
+          "unchanged_gain": 0.015625
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": -0.078125,
+          "lo": -0.078125,
+          "hi": -0.078125,
+          "cost_delta_us": -23.19016406249999,
+          "unchanged_gain": -0.0234375
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": -0.0546875,
+          "lo": -0.0546875,
+          "hi": -0.0546875,
+          "cost_delta_us": 108.37647265624999,
+          "unchanged_gain": 0.0078125
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.1015625,
+          "lo": 0.1015625,
+          "hi": 0.1015625,
+          "cost_delta_us": 134.47689843750004,
+          "unchanged_gain": 0.0
+        }
+      },
+      "chess": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.00390625,
+          "lo": -0.12109375,
+          "hi": 0.12890625,
+          "cost_delta_us": 587.7465820312501,
+          "unchanged_gain": 0.00390625
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": -0.00390625,
+          "lo": -0.03515625,
+          "hi": 0.02734375,
+          "cost_delta_us": 800.3028320312495,
+          "unchanged_gain": -0.00390625
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.0078125,
+          "lo": -0.1015625,
+          "hi": 0.1171875,
+          "cost_delta_us": -212.55625,
+          "unchanged_gain": 0.0078125
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": -0.0078125,
+          "lo": -0.9375,
+          "hi": 0.921875,
+          "cost_delta_us": 308.8830585937497,
+          "unchanged_gain": -0.00390625
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": 0.0,
+          "lo": -1.0234375,
+          "hi": 1.0234375,
+          "cost_delta_us": -96.32680859375,
+          "unchanged_gain": -0.00390625
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": 0.00390625,
+          "lo": -0.90234375,
+          "hi": 0.91015625,
+          "cost_delta_us": 491.41977343750006,
+          "unchanged_gain": 0.0
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": -0.00390625,
+          "lo": -0.89453125,
+          "hi": 0.88671875,
+          "cost_delta_us": 381.8129765625002,
+          "unchanged_gain": 0.0
+        }
+      },
+      "gomoku": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 736.0277226562503,
+          "unchanged_gain": 0.015625
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": -0.015625,
+          "lo": -0.015625,
+          "hi": -0.015625,
+          "cost_delta_us": 1874.450990234375,
+          "unchanged_gain": -0.015625
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.03125,
+          "lo": 0.03125,
+          "hi": 0.03125,
+          "cost_delta_us": -1138.4232675781254,
+          "unchanged_gain": 0.03125
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": -0.0078125,
+          "lo": -0.0078125,
+          "hi": -0.0078125,
+          "cost_delta_us": 597.17965234375,
+          "unchanged_gain": -0.03125
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": -0.0234375,
+          "lo": -0.0234375,
+          "hi": -0.0234375,
+          "cost_delta_us": 541.2436152343749,
+          "unchanged_gain": 0.0
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": -0.0078125,
+          "lo": -0.0078125,
+          "hi": -0.0078125,
+          "cost_delta_us": 1277.271337890625,
+          "unchanged_gain": 0.015625
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.03125,
+          "lo": 0.03125,
+          "hi": 0.03125,
+          "cost_delta_us": 704.06726171875,
+          "unchanged_gain": 0.0
+        }
+      },
+      "go": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 488.2445390624997,
+          "unchanged_gain": 0.0
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 785.91005859375,
+          "unchanged_gain": 0.0
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": -297.66551953125,
+          "unchanged_gain": 0.0
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 419.71619531249974,
+          "unchanged_gain": 0.0
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": -122.05067578125,
+          "unchanged_gain": 0.0
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 366.19386328125023,
+          "unchanged_gain": 0.0
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 528.1725546874998,
+          "unchanged_gain": 0.0
+        }
+      }
+    },
+    "draws": 2000,
+    "seed": 170
+  },
+  "gpu_576_roots_live_q2_calibration": {
+    "counts": {
+      "tictactoe": {
+        "roots": 64,
+        "first_unchanged_s1_0": 52,
+        "roots_with_any_censored_branch": 0
+      },
+      "othello6": {
+        "roots": 64,
+        "first_unchanged_s1_0": 63,
+        "roots_with_any_censored_branch": 0
+      },
+      "othello8": {
+        "roots": 64,
+        "first_unchanged_s1_0": 64,
+        "roots_with_any_censored_branch": 0
+      },
+      "gravity_connect4": {
+        "roots": 64,
+        "first_unchanged_s1_0": 54,
+        "roots_with_any_censored_branch": 0
+      },
+      "hex5": {
+        "roots": 64,
+        "first_unchanged_s1_0": 62,
+        "roots_with_any_censored_branch": 0
+      },
+      "chess": {
+        "roots": 64,
+        "first_unchanged_s1_0": 35,
+        "roots_with_any_censored_branch": 20
+      },
+      "gomoku7": {
+        "roots": 64,
+        "first_unchanged_s1_0": 48,
+        "roots_with_any_censored_branch": 0
+      },
+      "gomoku15_omok": {
+        "roots": 64,
+        "first_unchanged_s1_0": 64,
+        "roots_with_any_censored_branch": 0
+      },
+      "go9_cn": {
+        "roots": 64,
+        "first_unchanged_s1_0": 64,
+        "roots_with_any_censored_branch": 0
+      }
+    },
+    "primary_second_decisions": {
+      "2": 148,
+      "0": 428
+    },
+    "macro": {
+      "primary_minus_q0_stop": {
+        "capped_gain": 0.015624999999999997,
+        "lo": -0.0022321428571428588,
+        "hi": 0.033482142857142856,
+        "cost_delta_us": 256.82720647321435,
+        "unchanged_gain": 0.011160714285714284,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.004464285714285715,
+            0.03794642857142857
+          ],
+          "cost_delta_us": [
+            247.59739419642855,
+            266.7639702287947
+          ],
+          "unchanged_gain": [
+            -0.008928571428571428,
+            0.03348214285714285
+          ]
+        }
+      },
+      "fixed_q0q2_minus_q0_stop": {
+        "capped_gain": -0.002232142857142858,
+        "lo": -0.020089285714285712,
+        "hi": 0.015624999999999998,
+        "cost_delta_us": 492.7668526785713,
+        "unchanged_gain": -0.00669642857142857,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.026785714285714284,
+            0.020089285714285712
+          ],
+          "cost_delta_us": [
+            483.55996545758927,
+            501.4131880859374
+          ],
+          "unchanged_gain": [
+            -0.029017857142857144,
+            0.015624999999999997
+          ]
+        }
+      },
+      "pure_voi_primary_minus_q0q2": {
+        "capped_gain": 0.017857142857142853,
+        "lo": -2.6020852139652106e-18,
+        "hi": 0.035714285714285705,
+        "cost_delta_us": -235.93964620535712,
+        "unchanged_gain": 0.017857142857142853,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.008928571428571428,
+            0.044642857142857144
+          ],
+          "cost_delta_us": [
+            -245.77018362165174,
+            -225.63439726562498
+          ],
+          "unchanged_gain": [
+            -0.008928571428571428,
+            0.044642857142857144
+          ]
+        }
+      },
+      "prefix_synergy_q0q2_minus_direct_q2": {
+        "capped_gain": 0.002232142857142858,
+        "lo": -0.09598214285714286,
+        "hi": 0.10044642857142856,
+        "cost_delta_us": 181.27623772321428,
+        "unchanged_gain": -0.011160714285714284,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.02684151785714286,
+            0.03348214285714285
+          ],
+          "cost_delta_us": [
+            170.84781517857144,
+            191.2632950334821
+          ],
+          "unchanged_gain": [
+            -0.03130580357142857,
+            0.0089843749999997
+          ]
+        }
+      },
+      "skip_q0_direct_q2_minus_primary": {
+        "capped_gain": -0.020089285714285712,
+        "lo": -0.12723214285714285,
+        "hi": 0.08705357142857142,
+        "cost_delta_us": 54.663408482142856,
+        "unchanged_gain": -0.006696428571428571,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.05357142857142857,
+            0.011160714285714284
+          ],
+          "cost_delta_us": [
+            40.582783063616084,
+            68.29079059709824
+          ],
+          "unchanged_gain": [
+            -0.031249999999999997,
+            0.015625
+          ]
+        }
+      },
+      "direct_q2_minus_q0_stop": {
+        "capped_gain": -0.004464285714285714,
+        "lo": -0.10714285714285714,
+        "hi": 0.09821428571428571,
+        "cost_delta_us": 311.4906149553571,
+        "unchanged_gain": 0.004464285714285714,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.026841517857142855,
+            0.017857142857142856
+          ],
+          "cost_delta_us": [
+            300.6734574218749,
+            322.78093459821423
+          ],
+          "unchanged_gain": [
+            -0.006696428571428571,
+            0.017857142857142856
+          ]
+        }
+      },
+      "q0_stop_minus_base": {
+        "capped_gain": 0.008928571428571428,
+        "lo": -0.09374999999999999,
+        "hi": 0.11160714285714286,
+        "cost_delta_us": 240.06926785714285,
+        "unchanged_gain": 0.0,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.011160714285714284,
+            0.031249999999999997
+          ],
+          "cost_delta_us": [
+            235.0161738560268,
+            245.68548786272314
+          ],
+          "unchanged_gain": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "live_gpu_q2_minus_q0_stop": {
+        "capped_gain": 0.03013392857142857,
+        "lo": -0.05022321428571429,
+        "hi": 0.11049107142857144,
+        "cost_delta_us": 2703.258850446429,
+        "unchanged_gain": 0.023437499999999997,
+        "bootstrap95": {
+          "capped_gain": [
+            0.002232142857142856,
+            0.06026785714285714
+          ],
+          "cost_delta_us": [
+            2674.0497125837055,
+            2731.727412276786
+          ],
+          "unchanged_gain": [
+            -0.00337611607142857,
+            0.05133928571428571
+          ]
+        }
+      },
+      "live_gpu_q2_minus_cpu_q2": {
+        "capped_gain": 0.032366071428571425,
+        "lo": -0.052455357142857144,
+        "hi": 0.1171875,
+        "cost_delta_us": 2210.4919977678574,
+        "unchanged_gain": 0.03013392857142856,
+        "bootstrap95": {
+          "capped_gain": [
+            -0.0011160714285714263,
+            0.06473214285714285
+          ],
+          "cost_delta_us": [
+            2181.4444381696426,
+            2238.4258975725443
+          ],
+          "unchanged_gain": [
+            -2.6020852139652106e-18,
+            0.06249999999999999
+          ]
+        }
+      }
+    },
+    "by_family": {
+      "tictactoe": {
+        "primary_minus_q0_stop": {
+          "capped_gain": -0.046875,
+          "lo": -0.046875,
+          "hi": -0.046875,
+          "cost_delta_us": 18.720749999999992,
+          "unchanged_gain": -0.046875
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": -0.03125,
+          "lo": -0.03125,
+          "hi": -0.03125,
+          "cost_delta_us": 19.444484375,
+          "unchanged_gain": -0.03125
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": -0.015625,
+          "lo": -0.015625,
+          "hi": -0.015625,
+          "cost_delta_us": -0.7237343749999999,
+          "unchanged_gain": -0.015625
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": -0.09375,
+          "lo": -0.09375,
+          "hi": -0.09375,
+          "cost_delta_us": 12.127312500000004,
+          "unchanged_gain": -0.046875
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": 0.109375,
+          "lo": 0.109375,
+          "hi": 0.109375,
+          "cost_delta_us": -11.403578125,
+          "unchanged_gain": 0.0625
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": 0.0625,
+          "lo": 0.0625,
+          "hi": 0.0625,
+          "cost_delta_us": 7.317171874999999,
+          "unchanged_gain": 0.015625
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": -0.046875,
+          "lo": -0.046875,
+          "hi": -0.046875,
+          "cost_delta_us": 18.61634375,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 1370.1036406249996,
+          "unchanged_gain": -0.015625
+        },
+        "live_gpu_q2_minus_cpu_q2": {
+          "capped_gain": 0.046875,
+          "lo": 0.046875,
+          "hi": 0.046875,
+          "cost_delta_us": 1350.65915625,
+          "unchanged_gain": 0.015625
+        }
+      },
+      "othello": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 39.242335937499995,
+          "unchanged_gain": 0.0
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": -0.03125,
+          "lo": -0.03125,
+          "hi": -0.03125,
+          "cost_delta_us": 62.47661718750001,
+          "unchanged_gain": -0.03125
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.03125,
+          "lo": 0.03125,
+          "hi": 0.03125,
+          "cost_delta_us": -23.234281250000002,
+          "unchanged_gain": 0.03125
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 23.212,
+          "unchanged_gain": 0.0
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": -0.03125,
+          "lo": -0.03125,
+          "hi": -0.03125,
+          "cost_delta_us": 0.022281249999999364,
+          "unchanged_gain": -0.03125
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": -0.03125,
+          "lo": -0.03125,
+          "hi": -0.03125,
+          "cost_delta_us": 39.26461718750001,
+          "unchanged_gain": -0.03125
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": -0.015625,
+          "lo": -0.015625,
+          "hi": -0.015625,
+          "cost_delta_us": 38.10235937499999,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_q0_stop": {
+          "capped_gain": 0.0390625,
+          "lo": 0.0390625,
+          "hi": 0.0390625,
+          "cost_delta_us": 1891.3676328125002,
+          "unchanged_gain": 0.0390625
+        },
+        "live_gpu_q2_minus_cpu_q2": {
+          "capped_gain": 0.0703125,
+          "lo": 0.0703125,
+          "hi": 0.0703125,
+          "cost_delta_us": 1828.891015625,
+          "unchanged_gain": 0.0703125
+        }
+      },
+      "connect4": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.09375,
+          "lo": 0.09375,
+          "hi": 0.09375,
+          "cost_delta_us": 46.72509374999999,
+          "unchanged_gain": 0.0625
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": -0.046875,
+          "lo": -0.046875,
+          "hi": -0.046875,
+          "cost_delta_us": 52.724296874999986,
+          "unchanged_gain": -0.078125
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.140625,
+          "lo": 0.140625,
+          "hi": 0.140625,
+          "cost_delta_us": -5.999203125,
+          "unchanged_gain": 0.140625
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 18.169843750000002,
+          "unchanged_gain": -0.078125
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": -0.15625,
+          "lo": -0.15625,
+          "hi": -0.15625,
+          "cost_delta_us": -12.170640624999999,
+          "unchanged_gain": -0.0625
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": -0.0625,
+          "lo": -0.0625,
+          "hi": -0.0625,
+          "cost_delta_us": 34.554453125,
+          "unchanged_gain": 0.0
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.0625,
+          "lo": 0.0625,
+          "hi": 0.0625,
+          "cost_delta_us": 36.46501562499999,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_q0_stop": {
+          "capped_gain": 0.15625,
+          "lo": 0.15625,
+          "hi": 0.15625,
+          "cost_delta_us": 1942.7896406249997,
+          "unchanged_gain": 0.125
+        },
+        "live_gpu_q2_minus_cpu_q2": {
+          "capped_gain": 0.203125,
+          "lo": 0.203125,
+          "hi": 0.203125,
+          "cost_delta_us": 1890.06534375,
+          "unchanged_gain": 0.203125
+        }
+      },
+      "hex": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.03125,
+          "lo": 0.03125,
+          "hi": 0.03125,
+          "cost_delta_us": 88.37392187499997,
+          "unchanged_gain": 0.03125
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.09375,
+          "lo": 0.09375,
+          "hi": 0.09375,
+          "cost_delta_us": 144.940953125,
+          "unchanged_gain": 0.09375
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": -0.0625,
+          "lo": -0.0625,
+          "hi": -0.0625,
+          "cost_delta_us": -56.56703124999998,
+          "unchanged_gain": -0.0625
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.0625,
+          "lo": 0.0625,
+          "hi": 0.0625,
+          "cost_delta_us": 51.11999999999998,
+          "unchanged_gain": 0.0625
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 5.447031249999997,
+          "unchanged_gain": 0.0
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": 0.03125,
+          "lo": 0.03125,
+          "hi": 0.03125,
+          "cost_delta_us": 93.82095312500002,
+          "unchanged_gain": 0.03125
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 95.694015625,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 1940.3138749999996,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_cpu_q2": {
+          "capped_gain": -0.09375,
+          "lo": -0.09375,
+          "hi": -0.09375,
+          "cost_delta_us": 1795.3729218750002,
+          "unchanged_gain": -0.09375
+        }
+      },
+      "chess": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": -0.109375,
+          "hi": 0.140625,
+          "cost_delta_us": 512.2370000000001,
+          "unchanged_gain": 0.015625
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": -0.125,
+          "hi": 0.125,
+          "cost_delta_us": 735.8451406249999,
+          "unchanged_gain": 0.0
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.015625,
+          "lo": -0.109375,
+          "hi": 0.140625,
+          "cost_delta_us": -223.60814062500006,
+          "unchanged_gain": 0.015625
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.046875,
+          "lo": -0.640625,
+          "hi": 0.734375,
+          "cost_delta_us": 289.501859375,
+          "unchanged_gain": 0.0
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": -0.0625,
+          "lo": -0.8125,
+          "hi": 0.6875,
+          "cost_delta_us": -65.89371875,
+          "unchanged_gain": -0.015625
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": -0.046875,
+          "lo": -0.765625,
+          "hi": 0.671875,
+          "cost_delta_us": 446.3432812500001,
+          "unchanged_gain": 0.0
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.046875,
+          "lo": -0.671875,
+          "hi": 0.765625,
+          "cost_delta_us": 354.306640625,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_q0_stop": {
+          "capped_gain": -0.015625,
+          "lo": -0.578125,
+          "hi": 0.546875,
+          "cost_delta_us": 4597.7405312500005,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_cpu_q2": {
+          "capped_gain": -0.015625,
+          "lo": -0.609375,
+          "hi": 0.578125,
+          "cost_delta_us": 3861.8953906250003,
+          "unchanged_gain": 0.0
+        }
+      },
+      "gomoku": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 648.7300156250001,
+          "unchanged_gain": 0.015625
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 1709.1872109374997,
+          "unchanged_gain": 0.0
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": -1060.4571953125,
+          "unchanged_gain": 0.015625
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": -0.015625,
+          "lo": -0.015625,
+          "hi": -0.015625,
+          "cost_delta_us": 493.89157031250005,
+          "unchanged_gain": -0.015625
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 566.565625,
+          "unchanged_gain": 0.0
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 1215.2956406249998,
+          "unchanged_gain": 0.015625
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 643.97321875,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_q0_stop": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 4027.6119765625,
+          "unchanged_gain": 0.015625
+        },
+        "live_gpu_q2_minus_cpu_q2": {
+          "capped_gain": 0.015625,
+          "lo": 0.015625,
+          "hi": 0.015625,
+          "cost_delta_us": 2318.424765625,
+          "unchanged_gain": 0.015625
+        }
+      },
+      "go": {
+        "primary_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 443.76132812500003,
+          "unchanged_gain": 0.0
+        },
+        "fixed_q0q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 724.7492656249998,
+          "unchanged_gain": 0.0
+        },
+        "pure_voi_primary_minus_q0q2": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": -280.98793749999993,
+          "unchanged_gain": 0.0
+        },
+        "prefix_synergy_q0q2_minus_direct_q2": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 380.91107812499996,
+          "unchanged_gain": 0.0
+        },
+        "skip_q0_direct_q2_minus_primary": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": -99.92314062499995,
+          "unchanged_gain": 0.0
+        },
+        "direct_q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 343.8381875,
+          "unchanged_gain": 0.0
+        },
+        "q0_stop_minus_base": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 493.32728125,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_q0_stop": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 3152.8846562500003,
+          "unchanged_gain": 0.0
+        },
+        "live_gpu_q2_minus_cpu_q2": {
+          "capped_gain": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "cost_delta_us": 2428.1353906250006,
+          "unchanged_gain": 0.0
+        }
+      }
+    },
+    "draws": 2000,
+    "seed": 170
+  },
+  "activation_check": {
+    "pure_conditional_voi_supported": false,
+    "live_gpu_q2_supported": false,
+    "controller_status": "SHADOW_HOLD"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "origin170_frozen_controller_n06/v1",
+  "rust_consumption_points": [
+    "src/mcts/controller166.rs::ControllerState166::choose_action",
+    "src/mcts/controller166.rs::ControllerState166::should_invoke_observer",
+    "src/mcts/coevol166.rs::run_coevol_search_ex",
+    "src/mcts/tie162.rs::decide162 (Tie162::Eb)"
+  ],
+  "observer_role": "CPU PlasticCTM (src/mcts/observer166.rs) supplies statistical telemetry forecasts only; zero direct move authority.",
+  "cost_unit": "utility_per_microsecond (rho_ms = 1000 * rho_us)",
+  "fallback_rule_for_unobserved_or_ood_states": "conformal_fallback_active (observer_resid_ema > 0.35 or non-finite) -> revert immediately to FixedV5Eb (CpuFastBlock).",
+  "two_block_continuation_activation": "SHADOW_HOLD",
+  "hold_evidence": {
+    "paired_delta": -0.0024508196235525385,
+    "censored_bounds": [
+      -0.035860822704436655,
+      0.030959183457331584
+    ],
+    "cost_delta_us": -303.04335354505645,
+    "bootstrap95": [
+      -0.015966476690383983,
+      0.010920224571272109
+    ],
+    "contributing_roots": 35
+  },
+  "active_n09_arms": {
+    "quartz_arm": "signed_switch + CPU PlasticCTM (LOFGO) + Tie162::Eb under symmetric HardBudget(8000us)",
+    "baseline_arm": "fixed_v5eb (stat observer=none) + Tie162::Eb under symmetric HardBudget(8000us)"
+  },
+  "production_promotion": "HOLD"
+}

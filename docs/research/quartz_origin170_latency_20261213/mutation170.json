@@ -1,0 +1,95 @@
+{
+  "schema": "origin170_mutation_n06/v1",
+  "parents": 1331,
+  "unique_specs": 1331,
+  "unique_behavioral_signatures_on_selection": 500,
+  "duplicate_signatures_quotiented": 831,
+  "selection_roots": 2304,
+  "challenge_roots": 1152,
+  "challenge_distinct_representatives": 64,
+  "challenge_distinct_signatures": 63,
+  "gain_range_selection": [
+    -0.0019531249999999996,
+    0.018136160714285712
+  ],
+  "cost_center_us_selection": 323.6240129155291,
+  "component_deletions": {
+    "drop_prior_switch": {
+      "rules_behavior_changed": 986,
+      "mean_gain_change_on_drop": 0.00010313808092733695,
+      "mean_cost_us_change_on_drop": -21.095829880234046,
+      "rules_improved_when_dropped": 706,
+      "rules_hurt_when_dropped": 229
+    },
+    "drop_visit_gap": {
+      "rules_behavior_changed": 1079,
+      "mean_gain_change_on_drop": 0.0004213567940324139,
+      "mean_cost_us_change_on_drop": -3.448271709308257,
+      "rules_improved_when_dropped": 615,
+      "rules_hurt_when_dropped": 341
+    },
+    "drop_lifetime_age": {
+      "rules_behavior_changed": 1009,
+      "mean_gain_change_on_drop": -0.0008110594209509498,
+      "mean_cost_us_change_on_drop": 101.66441397089157,
+      "rules_improved_when_dropped": 334,
+      "rules_hurt_when_dropped": 360
+    }
+  },
+  "challenge_mixture_minus_fixed_q0q2": {
+    "paired_delta": -0.0024508196235525385,
+    "censored_bounds": [
+      -0.035860822704436655,
+      0.030959183457331584
+    ],
+    "cost_delta_us": -303.04335354505645,
+    "bootstrap95": [
+      -0.015966476690383983,
+      0.010920224571272109
+    ],
+    "contributing_roots": 35
+  },
+  "separate_ledgers": {
+    "cost_option_block2_ledger": {
+      "namespace": "origin170/n06_same_root_option_cost_us",
+      "unit": "utility_and_relative_us",
+      "parents": 1331,
+      "distinct_behavioral_signatures": 500,
+      "duplicate_evidence_collapsed": 831,
+      "top_distinct_signature_mass": 0.08193977766760996
+    },
+    "value_mse_ledger_reference": {
+      "namespace": "origin169_to_170/value_mse_common5_common4",
+      "unit": "value_mse_exp_weight",
+      "weights_from_origin169": {
+        "fixed_mean": 0.1711646180257293,
+        "fixed_spread": 0.17158235200088942,
+        "fixed_matched_mean": 0.16153493287185178,
+        "signed_mean": 0.16321212273019486,
+        "signed_spread": 0.16875205075150074,
+        "signed_matched_mean": 0.16375392361983396
+      },
+      "note": "Updated independently after C08 4-panel training; never merged with cost or arena ledgers."
+    },
+    "policy_ce_ledger_reference": {
+      "namespace": "origin169_to_170/policy_ce_7families",
+      "unit": "policy_ce_exp_weight",
+      "weights_from_origin169": {
+        "fixed_mean": 0.16486271463679222,
+        "fixed_spread": 0.16734486407927684,
+        "fixed_matched_mean": 0.1670369224066766,
+        "signed_mean": 0.16617035435888317,
+        "signed_spread": 0.1671484862791868,
+        "signed_matched_mean": 0.1674366582391844
+      },
+      "note": "Updated independently after C08 4-panel training."
+    },
+    "arena_score_ledger_reference": {
+      "namespace": "origin170/n09_same_evaluator_hard8ms",
+      "unit": "paired_win_score",
+      "status": "pending_C09_hard_budget_8ms_paired_arenas"
+    }
+  },
+  "attribution": "All 1,331 lineage descendants evaluated with clone-invariant signature quotienting; parent_requalified=False throughout.",
+  "descendants_sha256": "0f2b36e85b3bbe43a27b52292d969568dd9e934e4230c405cf6053c310f57a92"
+}
