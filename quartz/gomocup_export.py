@@ -29,6 +29,7 @@ def gomocup_rule_for_game(game_name: str) -> str:
     mapping = {
         "gomoku15": "freestyle",
         "gomoku15_free": "freestyle",
+        "gomoku15_free_fair": "freestyle",
         "gomoku15_std": "standard",
         "gomoku15_renju": "renju",
         "gomoku15_caro": "caro",

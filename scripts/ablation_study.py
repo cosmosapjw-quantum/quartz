@@ -30,7 +30,12 @@ from quartz.contract_summary import (
     summarize_named_contract_map,
     summarize_plain_contracts,
 )
+from quartz.elo import fit_bradley_terry_elo, paired_or_trinomial_score_stats
 from quartz.evaluation import score_rate_ci
+from quartz.fair_openings import (
+    load_or_generate_opening_book,
+    validate_fair_opening_option,
+)
 from quartz.eval_timing_summary import summarize_ablation_eval_timings
 from quartz.eval_runtime_profile import load_eval_runtime_overrides_from_model
 
@@ -466,6 +471,9 @@ def build_runtime_contract(args: argparse.Namespace) -> dict:
         "resident_session": bool(getattr(args, "resident_session", False)),
         "runtime_autotune": bool(getattr(args, "runtime_autotune", False)),
         "no_pipeline": bool(getattr(args, "no_pipeline", False)),
+        "fair_ablation": bool(getattr(args, "fair_ablation", False)),
+        "fair_opening": getattr(args, "fair_opening", None),
+        "fair_opening_style": getattr(args, "fair_opening_style", None),
         "allow_unsafe_benchmark": bool(getattr(args, "allow_unsafe_benchmark", False)),
         "eval_seed": getattr(args, "eval_seed", None),
         "paired_seed_eval": bool(getattr(args, "paired_seed_eval", False)),
@@ -892,10 +900,13 @@ def collect_training_metrics(run_dir: Path) -> dict:
         "v_loss": None,
         "loss_ema": None,
         "games_done": 0,
+        "total_train_steps": 0,
         "eval_verdict": None,
         "score_rate": None,
         "champion_elo": None,
         "elo_gap": None,
+        "fair_ablation": False,
+        "init_checkpoint_sha256": None,
     }
     log_path = run_dir / "train_log.jsonl"
     if not log_path.exists():
@@ -905,6 +916,13 @@ def collect_training_metrics(run_dir: Path) -> dict:
             try:
                 row = json.loads(line)
             except Exception:
+                continue
+            if row.get("_type") == "fair_ablation_manifest":
+                metrics["fair_ablation"] = True
+                if row.get("init_checkpoint_sha256"):
+                    metrics["init_checkpoint_sha256"] = row.get(
+                        "init_checkpoint_sha256"
+                    )
                 continue
             if row.get("published_elo") is not None:
                 metrics["published_elo"] = row.get("published_elo")
@@ -918,6 +936,8 @@ def collect_training_metrics(run_dir: Path) -> dict:
                 metrics["loss_ema"] = row.get("loss_ema")
             if row.get("games_done") is not None:
                 metrics["games_done"] += int(row.get("games_done") or 0)
+            if row.get("train_steps") is not None:
+                metrics["total_train_steps"] += int(row.get("train_steps") or 0)
             if row.get("eval_verdict") is not None:
                 metrics["eval_verdict"] = row.get("eval_verdict")
             if row.get("score_rate") is not None:
@@ -1975,6 +1995,9 @@ def compute_match_statistics(
             sprt_result = "H1_accept"
         elif llr <= lower_bound:
             sprt_result = "H0_accept"
+    pair_stats = paired_or_trinomial_score_stats(
+        int(wins_a), int(draws), int(wins_b), confidence=0.95, threshold=0.50
+    )
     sprt_meta = {
         "model": "wald_binomial_v1",
         "p0": p0,
@@ -1985,8 +2008,43 @@ def compute_match_statistics(
         "llr": round(llr, 6),
         "lower_bound": round(lower_bound, 6),
         "upper_bound": round(upper_bound, 6),
+        "elo_delta": round(float(pair_stats.elo_delta), 2),
+        "elo_se": round(float(pair_stats.elo_se), 2),
+        "elo_ci95": [
+            round(float(pair_stats.elo_ci[0]), 2),
+            round(float(pair_stats.elo_ci[1]), 2),
+        ],
+        "p_value_gt_05": round(float(pair_stats.p_value_gt_threshold), 6),
+        "stats_method": pair_stats.method,
     }
     return float(score_rate), [float(ci[0]), float(ci[1])], sprt_result, sprt_meta
+
+
+def ensure_shared_seed_init_checkpoint(
+    args: argparse.Namespace, base_dir: Path, seed: int
+) -> tuple[Path | None, str | None]:
+    """Create one deterministic initial weights checkpoint per seed for fair matched-init ablations."""
+    if not bool(getattr(args, "fair_ablation", False)):
+        return None, None
+    init_dir = base_dir / "shared_init"
+    init_dir.mkdir(parents=True, exist_ok=True)
+    init_path = init_dir / f"init_seed_{int(seed)}.pt"
+    if not init_path.exists():
+        import torch
+        from quartz.models_torch import AlphaZeroNet
+        from quartz.training_catalog import GAME_CONFIGS
+
+        cfg = dict(GAME_CONFIGS[args.game])
+        cfg["_name"] = args.game
+        torch.manual_seed(int(seed))
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(int(seed))
+        model = AlphaZeroNet(cfg)
+        torch.save(
+            {"model_state_dict": model.state_dict(), "cfg": {k: v for k, v in cfg.items() if not str(k).startswith("_")}},
+            str(init_path),
+        )
+    return init_path, sha256_checkpoint(init_path)
 
 
 def build_training_command(
@@ -1994,7 +2052,9 @@ def build_training_command(
     condition_cfg: dict,
     seed: int,
     output_dir: Path,
+    init_checkpoint: Path | None = None,
 ) -> list[str]:
+    fair_ablation = bool(getattr(args, "fair_ablation", False))
     overrides = condition_runtime_overrides(condition_cfg)
     override_path = None
     if overrides:
@@ -2008,40 +2068,70 @@ def build_training_command(
         args.game,
         "--iterations",
         str(args.iterations),
-        "--retune",
-        "--rust-binary",
-        args.rust_binary,
-        "--search-profile",
-        condition_cfg["search_profile"],
-        "--vl-mode",
-        condition_cfg["vl_mode"],
-        "--output",
-        str(output_dir),
-        "--seed",
-        str(seed),
-        "--eval-interval",
-        str(args.eval_interval),
-        "--eval-games",
-        str(args.eval_games),
-        "--backend",
-        args.backend,
-        "--device",
-        args.device,
     ]
+    if not fair_ablation and not bool(getattr(args, "no_autotune", False)):
+        cmd.append("--retune")
+    cmd.extend(
+        [
+            "--rust-binary",
+            args.rust_binary,
+            "--search-profile",
+            condition_cfg["search_profile"],
+            "--vl-mode",
+            condition_cfg["vl_mode"],
+            "--output",
+            str(output_dir),
+            "--seed",
+            str(seed),
+            "--eval-interval",
+            str(args.eval_interval),
+            "--eval-games",
+            str(args.eval_games),
+            "--backend",
+            args.backend,
+            "--device",
+            args.device,
+        ]
+    )
     if override_path is not None:
         cmd.extend(["--config", str(override_path)])
     if args.games_per_iter is not None:
         cmd.extend(["--games", str(args.games_per_iter)])
     elif args.quick:
         cmd.extend(["--games", "50"])
-    if args.no_autotune:
-        cmd.append("--no-autotune")
-    if args.resident_session:
-        cmd.append("--resident-session")
-    if args.runtime_autotune:
-        cmd.append("--runtime-autotune")
-    if getattr(args, "no_pipeline", False):
-        cmd.append("--no-pipeline")
+    if fair_ablation:
+        cmd.extend(
+            [
+                "--fair-ablation",
+                "--no-autotune",
+                "--no-pipeline",
+                "--patience",
+                "0",
+                "--inner-patience",
+                "0",
+            ]
+        )
+        if init_checkpoint is not None:
+            cmd.extend(["--init-checkpoint", str(init_checkpoint)])
+    else:
+        if args.no_autotune:
+            cmd.append("--no-autotune")
+        if args.resident_session:
+            cmd.append("--resident-session")
+        if args.runtime_autotune:
+            cmd.append("--runtime-autotune")
+        if getattr(args, "no_pipeline", False):
+            cmd.append("--no-pipeline")
+    fair_opening_opt = getattr(args, "fair_opening", None)
+    if fair_opening_opt is True:
+        validate_fair_opening_option(args.game, True)
+        cmd.append("--fair-opening")
+    elif fair_opening_opt is False:
+        cmd.append("--no-fair-opening")
+    if getattr(args, "fair_opening_style", None) is not None:
+        cmd.extend(["--fair-opening-style", str(args.fair_opening_style)])
+    if getattr(args, "fair_opening_book_size", None) is not None:
+        cmd.extend(["--fair-opening-book-size", str(args.fair_opening_book_size)])
     return cmd
 
 
@@ -2078,6 +2168,9 @@ def run_training(
                     "skipped": True,
                 }
 
+    init_ckpt_path, init_ckpt_sha256 = ensure_shared_seed_init_checkpoint(
+        args, base_dir, seed
+    )
     train_contract = build_training_contract(args, condition_name, condition_cfg, seed)
     meta = {
         "condition": condition_name,
@@ -2088,8 +2181,12 @@ def run_training(
         "train_cfg": condition_cfg,
         "train_contract": train_contract,
         "train_contract_hash": stable_json_hash(train_contract),
+        "init_checkpoint_path": str(init_ckpt_path) if init_ckpt_path else None,
+        "init_checkpoint_sha256": init_ckpt_sha256,
         "started_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "cmd": build_training_command(args, condition_cfg, seed, output_dir),
+        "cmd": build_training_command(
+            args, condition_cfg, seed, output_dir, init_checkpoint=init_ckpt_path
+        ),
     }
     json_dump(condition_path, meta)
 
@@ -2260,15 +2357,44 @@ def build_eval_engine(
     return engine, engine_cfg
 
 
-def build_opening_book(game_name: str) -> list[list[int]]:
-    if game_name.startswith("go") or game_name.startswith("chess"):
+def build_opening_book(
+    game_name: str,
+    args: argparse.Namespace | None = None,
+    eval_seed: int = 42,
+) -> list[list[int]]:
+    if (
+        game_name.startswith("go") and not game_name.startswith("gomoku")
+    ) or game_name.startswith("chess"):
         return []
+    fair_opt = getattr(args, "fair_opening", None) if args is not None else None
+    use_fair = (
+        bool(fair_opt)
+        if fair_opt is not None
+        else (game_name == "gomoku15_free_fair")
+    )
+    if use_fair:
+        validate_fair_opening_option(game_name, True)
+        book_cfg = {
+            "fair_opening": True,
+            "fair_opening_style": getattr(args, "fair_opening_style", None)
+            or "local_box_balanced",
+            "fair_opening_book_size": getattr(args, "fair_opening_book_size", None),
+        }
+        eval_games = int(getattr(args, "eval_games", 40) or 40)
+        return load_or_generate_opening_book(
+            game_name,
+            book_cfg,
+            count=max(16, eval_games // 2),
+            seed=int(eval_seed),
+        )
     return [[]]
 
 
 def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
     by_id = {run["id"]: run for run in model_runs}
     totals = {}
+    edges_by_eval: dict[str, list[tuple[str, str, float, float]]] = {}
+    overall_edges: list[tuple[str, str, float, float]] = []
     overall = {
         run["id"]: {
             "id": run["id"],
@@ -2286,6 +2412,7 @@ def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
             continue
         eval_name = match["eval_condition"]
         totals.setdefault(eval_name, {})
+        edges_by_eval.setdefault(eval_name, [])
         for run in model_runs:
             totals[eval_name].setdefault(
                 run["id"],
@@ -2302,6 +2429,11 @@ def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
         points_a = float(match["wins_a"]) + 0.5 * float(match["draws"])
         points_b = float(match["wins_b"]) + 0.5 * float(match["draws"])
         games = int(match["games"])
+        scored = int(match.get("scored_games", int(match["wins_a"]) + int(match["wins_b"]) + int(match["draws"])))
+        if scored > 0:
+            edge = (match["a_id"], match["b_id"], points_a, float(scored))
+            edges_by_eval[eval_name].append(edge)
+            overall_edges.append(edge)
 
         for slot, points, wins, losses in (
             (match["a_id"], points_a, int(match["wins_a"]), int(match["wins_b"])),
@@ -2321,8 +2453,14 @@ def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
             agg["losses"] += losses
             agg["draws"] += int(match["draws"])
 
+    player_ids = [run["id"] for run in model_runs]
     leaderboards = {}
+    elo_diagnostics_by_eval = {}
     for eval_name, rows in totals.items():
+        fit = fit_bradley_terry_elo(
+            player_ids, edges_by_eval.get(eval_name, []), reference_id=None
+        )
+        elo_diagnostics_by_eval[eval_name] = fit["diagnostics"]
         ordered = []
         for row in rows.values():
             games = row["games"] or 1
@@ -2331,12 +2469,27 @@ def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
             entry["win_rate"] = row["wins"] / games
             entry["condition"] = by_id.get(row["id"], {}).get("condition")
             entry["seed"] = by_id.get(row["id"], {}).get("seed")
+            bt_row = fit["players"].get(row["id"])
+            if bt_row is not None:
+                entry["self_contained_elo"] = round(float(bt_row["elo"]), 2)
+                entry["elo_se"] = round(float(bt_row["se"]), 2)
+                entry["elo_ci95"] = [
+                    round(float(bt_row["ci95"][0]), 2),
+                    round(float(bt_row["ci95"][1]), 2),
+                ]
+                entry["component_id"] = int(bt_row["component_id"])
             ordered.append(entry)
         ordered.sort(
-            key=lambda item: (-item["score_rate"], -item["win_rate"], item["id"])
+            key=lambda item: (
+                -item.get("self_contained_elo", 0.0) if edges_by_eval.get(eval_name) else 0.0,
+                -item["score_rate"],
+                -item["win_rate"],
+                item["id"],
+            )
         )
         leaderboards[eval_name] = ordered
 
+    overall_fit = fit_bradley_terry_elo(player_ids, overall_edges, reference_id=None)
     overall_rows = []
     for row in overall.values():
         games = row["games"] or 1
@@ -2345,15 +2498,33 @@ def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
         entry["win_rate"] = row["wins"] / games
         entry["condition"] = by_id.get(row["id"], {}).get("condition")
         entry["seed"] = by_id.get(row["id"], {}).get("seed")
+        bt_row = overall_fit["players"].get(row["id"])
+        if bt_row is not None:
+            entry["self_contained_elo"] = round(float(bt_row["elo"]), 2)
+            entry["elo_se"] = round(float(bt_row["se"]), 2)
+            entry["elo_ci95"] = [
+                round(float(bt_row["ci95"][0]), 2),
+                round(float(bt_row["ci95"][1]), 2),
+            ]
+            entry["component_id"] = int(bt_row["component_id"])
         overall_rows.append(entry)
     overall_rows.sort(
-        key=lambda item: (-item["score_rate"], -item["win_rate"], item["id"])
+        key=lambda item: (
+            -item.get("self_contained_elo", 0.0) if overall_edges else 0.0,
+            -item["score_rate"],
+            -item["win_rate"],
+            item["id"],
+        )
     )
 
     return {
         "matches": matches,
         "leaderboards": leaderboards,
         "overall": overall_rows,
+        "elo_diagnostics": {
+            "overall": overall_fit["diagnostics"],
+            "by_eval_condition": elo_diagnostics_by_eval,
+        },
     }
 
 
@@ -2382,6 +2553,55 @@ def _across_seed_summary(values: list[float]) -> dict:
         "std": float(std),
         "sem": float(sem),
         "ci95": [float(mean - half), float(mean + half)],
+    }
+
+
+def summarize_training_fairness(runs: list[dict]) -> dict:
+    """Audit cross-condition parity of matched-init weights, games, and SGD steps."""
+    by_seed: dict[str, list[dict]] = {}
+    for run in runs or []:
+        seed_key = str(run.get("seed"))
+        metrics = run.get("metrics") or {}
+        by_seed.setdefault(seed_key, []).append(
+            {
+                "id": run.get("id"),
+                "condition": run.get("condition"),
+                "fair_ablation": bool(metrics.get("fair_ablation", False)),
+                "init_checkpoint_sha256": metrics.get("init_checkpoint_sha256"),
+                "games_done": int(metrics.get("games_done") or 0),
+                "total_train_steps": int(metrics.get("total_train_steps") or 0),
+            }
+        )
+    seed_checks = {}
+    all_matched = True
+    for seed_key, rows in sorted(by_seed.items()):
+        init_hashes = {r["init_checkpoint_sha256"] for r in rows if r["init_checkpoint_sha256"]}
+        step_counts = {r["total_train_steps"] for r in rows}
+        game_counts = {r["games_done"] for r in rows}
+        fair_flags = [r["fair_ablation"] for r in rows]
+        init_matched = len(init_hashes) <= 1 and (
+            len(init_hashes) == 1 if all(fair_flags) and len(rows) > 1 else True
+        )
+        steps_matched = len(step_counts) <= 1
+        games_matched = len(game_counts) <= 1
+        seed_ok = bool(init_matched and steps_matched and games_matched)
+        if not seed_ok:
+            all_matched = False
+        seed_checks[seed_key] = {
+            "runs": len(rows),
+            "all_fair_ablation": bool(rows and all(fair_flags)),
+            "init_weights_matched": bool(init_matched),
+            "train_steps_matched": bool(steps_matched),
+            "games_done_matched": bool(games_matched),
+            "distinct_init_hashes": sorted(init_hashes),
+            "distinct_train_steps": sorted(step_counts),
+            "distinct_games_done": sorted(game_counts),
+        }
+    return {
+        "schema_version": 1,
+        "run_count": len(runs or []),
+        "parity_ok": bool(all_matched),
+        "by_seed": seed_checks,
     }
 
 
@@ -2952,7 +3172,7 @@ def run_evaluation_matrix(
             engines[run["id"]] = engine
         engine_load_s = time.perf_counter() - engine_load_t0
 
-        opening_book = build_opening_book(args.game)
+        opening_book = build_opening_book(args.game, args=args, eval_seed=eval_seed)
         board_size = int(cfg.get("board", 0) or 0)
         max_moves = (
             500 if support_mod.is_chess_game(args.game) else max(1, board_size) ** 2
@@ -3869,11 +4089,13 @@ def generate_report(
         f"(unmet={readiness['unmet_count']}, doc={readiness['policy_doc']})"
     )
 
+    training_fairness_audit = summarize_training_fairness(runs)
     payload = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "base_dir": str(base_dir),
         "runs": runs,
         "evaluation": eval_payload,
+        "training_fairness_audit": training_fairness_audit,
         "train_contract_summary": summarize_training_contracts(
             [
                 run.get("train_contract")
@@ -3920,10 +4142,19 @@ def parse_args() -> argparse.Namespace:
             "gomoku7",
             "gomoku15",
             "gomoku15_free",
+            "gomoku15_free_fair",
             "gomoku15_std",
             "gomoku15_omok",
             "gomoku15_renju",
             "gomoku15_caro",
+            "go9",
+            "go9_cn",
+            "go9_jp",
+            "go9_kr",
+            "go13",
+            "go19",
+            "chess",
+            "chess960",
             "tictactoe",
         ],
     )
@@ -3963,6 +4194,30 @@ def parse_args() -> argparse.Namespace:
         "--no-pipeline",
         action="store_true",
         help="Pass --no-pipeline to quartz.train (inline self-play; needed for short smokes).",
+    )
+    parser.add_argument(
+        "--fair-ablation",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Enforce fair ablation parity across conditions (matched per-seed init weights, no --retune, inline self-play, fixed SGD steps, zero early stopping).",
+    )
+    parser.add_argument(
+        "--fair-opening",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Enable/disable balanced fair opening generator for non-Renju Gomoku modes.",
+    )
+    parser.add_argument(
+        "--fair-opening-style",
+        choices=["local_box_balanced", "pro", "long_pro"],
+        default=None,
+        help="Fair opening style for non-Renju Gomoku modes.",
+    )
+    parser.add_argument(
+        "--fair-opening-book-size",
+        type=int,
+        default=None,
+        help="Number of D4-unique balanced openings to generate for evaluation.",
     )
     parser.add_argument(
         "--allow-unsafe-benchmark",

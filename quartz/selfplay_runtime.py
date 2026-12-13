@@ -70,6 +70,13 @@ _SEARCH_MANIFEST_KEYS = (
     "meta_cert",
     "meta_kappa",
     "meta_kappa_min",
+    # Gomoku fair-opening contract keys (synced with runtime_support.SEARCH_MANIFEST_KEYS)
+    "fair_opening",
+    "fair_opening_style",
+    "fair_opening_min_plies",
+    "fair_opening_max_plies",
+    "fair_opening_balance_window",
+    "fair_opening_book_size",
 )
 
 
@@ -335,9 +342,10 @@ def encode_board_with_history(cfg, board_12_sequence, move_idx, player):
 def decode_streamed_selfplay_game(cfg, game_payload):
     n_actions = int(cfg["actions"])
     board_hist = game_payload.get("states", []) or []
+    pre_states = game_payload.get("pre_states", []) or []
     player_hist = game_payload.get("players", []) or []
     policy_hist = game_payload.get("policies", []) or []
-    traces = game_payload.get("trace", []) or []
+    raw_traces = game_payload.get("trace", []) or []
     lengths = {
         "states": len(board_hist),
         "players": len(player_hist),
@@ -345,24 +353,41 @@ def decode_streamed_selfplay_game(cfg, game_payload):
     }
     if len(set(lengths.values())) != 1:
         raise ValueError(f"streamed self-play payload length mismatch: {lengths}")
-    if traces and len(traces) != len(board_hist):
+    if raw_traces and len(raw_traces) != len(board_hist):
         raise ValueError(
             "streamed self-play trace length mismatch: "
-            f"trace={len(traces)} states={len(board_hist)}"
+            f"trace={len(raw_traces)} states={len(board_hist)}"
         )
+    full_board_hist = list(pre_states) + list(board_hist)
+    pre_offset = len(pre_states)
+    opening_moves = list(game_payload.get("opening", []) or [])
     states = []
     policies = []
+    traces = []
     for move_idx, (_board_12, raw_player, sparse_pol) in enumerate(
         zip(board_hist, player_hist, policy_hist)
     ):
         player = 1 if int(raw_player) > 0 else -1
-        states.append(encode_board_with_history(cfg, board_hist, move_idx, player))
+        states.append(
+            encode_board_with_history(cfg, full_board_hist, pre_offset + move_idx, player)
+        )
         policies.append(sparse_policy_from_entries(sparse_pol, n_actions))
+        trace_row = (
+            dict(raw_traces[move_idx])
+            if raw_traces and isinstance(raw_traces[move_idx], dict)
+            else {}
+        )
+        trace_row["player"] = int(player)
+        if opening_moves and move_idx == 0:
+            trace_row["opening_plies"] = len(opening_moves)
+        traces.append(trace_row)
     outcome = float(game_payload.get("outcome", 0.0) or 0.0)
     return states, policies, outcome, traces
 
 
-def choose_selfplay_move(policy, legal, move_count, temp_threshold, fallback_best=-1):
+def choose_selfplay_move(
+    policy, legal, move_count, temp_threshold, fallback_best=-1, rng=None
+):
     if not legal:
         return 0
 
@@ -371,7 +396,11 @@ def choose_selfplay_move(policy, legal, move_count, temp_threshold, fallback_bes
         total = probs.sum()
         if total > 1e-8:
             probs /= total
+            if rng is not None:
+                return int(rng.choice(legal, p=probs))
             return int(np.random.choice(legal, p=probs))
+        if rng is not None:
+            return int(legal[int(rng.integers(0, len(legal)))])
         return int(random.choice(legal))
 
     if fallback_best in legal:
@@ -755,17 +784,19 @@ class NNSearchClient:
     ):
         if not self.proc:
             self.start()
-        req_dict = {
-            "cmd": "selfplay_nn_run",
-            "game": self._rt.rust_game_name(self.cfg["_name"]),
-            "iters": self.cfg["iters"],
-            "n_games": int(n_games),
-            "parallel": int(parallel),
-            "temp_threshold": int(temp_threshold),
-            "seed": int(seed),
-        }
-        req_dict.update(
+        req_dict = dict(
             self._rt.rust_search_options(self.cfg, penalty_mode=penalty_mode)
+        )
+        req_dict.update(
+            {
+                "cmd": "selfplay_nn_run",
+                "game": self._rt.rust_game_name(self.cfg["_name"]),
+                "iters": self.cfg["iters"],
+                "n_games": int(n_games),
+                "parallel": int(parallel),
+                "temp_threshold": int(temp_threshold),
+                "seed": int(seed),
+            }
         )
         ring = getattr(self.proc, "_quartz_ring_buffer", None)
         if ring is not None:
@@ -1754,13 +1785,24 @@ def selfplay_rust_nn_batched(
                     if callable(on_game):
                         on_game(states, policies, outcome, traces)
 
+            call_seq = int(cfg.get("_selfplay_call_seq", 0) or 0)
+            cfg["_selfplay_call_seq"] = call_seq + 1
+            base_sp_seed = cfg.get("seed")
+            if base_sp_seed is not None:
+                run_seed = (
+                    (int(base_sp_seed) * 1_000_003 + call_seq * 97_787 + 17)
+                    & 0x7FFFFFFF
+                )
+            else:
+                run_seed = random.randint(0, 2**31)
+
             try:
                 payload = client.selfplay_run(
                     n_games=n_games,
                     parallel=parallel,
                     temp_threshold=cfg["temp_th"],
                     penalty_mode=penalty_mode,
-                    seed=random.randint(0, 2**31),
+                    seed=run_seed,
                     on_chunk=_handle_stream_chunk,
                 )
             except TypeError:
@@ -1769,7 +1811,7 @@ def selfplay_rust_nn_batched(
                     parallel=parallel,
                     temp_threshold=cfg["temp_th"],
                     penalty_mode=penalty_mode,
-                    seed=random.randint(0, 2**31),
+                    seed=run_seed,
                 )
             if isinstance(payload, dict) and payload.get("error"):
                 raise RuntimeError(str(payload.get("error")))
@@ -3049,6 +3091,47 @@ def rust_search_options(cfg, penalty_mode=None):
         **(
             {"meta_kappa_min": int(cfg["meta_kappa_min"])}
             if cfg.get("meta_kappa_min") is not None
+            else {}
+        ),
+        # Gomoku fair-opening options (forwarded to Rust selfplay_nn_run / selfplay)
+        **(
+            {"fair_opening": bool(cfg["fair_opening"])}
+            if cfg.get("fair_opening") is not None
+            else {}
+        ),
+        **(
+            {"fair_opening_style": str(cfg["fair_opening_style"])}
+            if cfg.get("fair_opening_style") is not None
+            else {}
+        ),
+        **(
+            {"fair_opening_min_plies": int(cfg["fair_opening_min_plies"])}
+            if cfg.get("fair_opening_min_plies") is not None
+            else {}
+        ),
+        **(
+            {"fair_opening_max_plies": int(cfg["fair_opening_max_plies"])}
+            if cfg.get("fair_opening_max_plies") is not None
+            else {}
+        ),
+        **(
+            {"fair_opening_box_min": int(cfg["fair_opening_box_min"])}
+            if cfg.get("fair_opening_box_min") is not None
+            else {}
+        ),
+        **(
+            {"fair_opening_box_max": int(cfg["fair_opening_box_max"])}
+            if cfg.get("fair_opening_box_max") is not None
+            else {}
+        ),
+        **(
+            {"fair_opening_edge_margin": int(cfg["fair_opening_edge_margin"])}
+            if cfg.get("fair_opening_edge_margin") is not None
+            else {}
+        ),
+        **(
+            {"fair_opening_balance_window": float(cfg["fair_opening_balance_window"])}
+            if cfg.get("fair_opening_balance_window") is not None
             else {}
         ),
     }

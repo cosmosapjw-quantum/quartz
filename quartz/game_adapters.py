@@ -161,7 +161,198 @@ class GomokuGameAdapter:
                 return True
         return False
 
+    def _cell_at(self, board, r, c):
+        if 0 <= r < self._bs and 0 <= c < self._bs:
+            return board[r * self._bs + c]
+        return 3  # off-board sentinel
+
+    def _black_run_extents(self, board, r, c, dr, dc):
+        fwd = 0
+        nr, nc = r + dr, c + dc
+        while 0 <= nr < self._bs and 0 <= nc < self._bs and board[nr * self._bs + nc] == 1:
+            fwd += 1
+            nr += dr
+            nc += dc
+        bwd = 0
+        br, bc = r - dr, c - dc
+        while 0 <= br < self._bs and 0 <= bc < self._bs and board[br * self._bs + bc] == 1:
+            bwd += 1
+            br -= dr
+            bc -= dc
+        return bwd, fwd
+
+    def _is_renju_forbidden_on_board(self, board, pos, depth=0):
+        if depth > 8 or pos < 0 or pos >= self._bs * self._bs or board[pos] != 0:
+            return False
+        r, c = divmod(pos, self._bs)
+        dirs = ((0, 1), (1, 0), (1, 1), (1, -1))
+        board[pos] = 1
+        try:
+            run_lens = []
+            for dr, dc in dirs:
+                bwd, fwd = self._black_run_extents(board, r, c, dr, dc)
+                run_lens.append(1 + bwd + fwd)
+            if any(length == self._wl for length in run_lens):
+                return False
+            if any(length > self._wl for length in run_lens):
+                return True
+
+            has_four = [False] * 4
+            total_fours = 0
+            for d_idx, (dr, dc) in enumerate(dirs):
+                five_steps = []
+                for step in range(-4, 5):
+                    if step == 0:
+                        continue
+                    er, ec = r + step * dr, c + step * dc
+                    if not (0 <= er < self._bs and 0 <= ec < self._bs):
+                        continue
+                    ep = er * self._bs + ec
+                    if board[ep] != 0:
+                        continue
+                    board[ep] = 1
+                    bwd, fwd = self._black_run_extents(board, r, c, dr, dc)
+                    forms_exact_five = (1 + bwd + fwd) == self._wl
+                    board[ep] = 0
+                    if forms_exact_five:
+                        five_steps.append(step)
+                if len(five_steps) == 0:
+                    dir_fours = 0
+                elif len(five_steps) == 1:
+                    dir_fours = 1
+                elif len(five_steps) == 2 and abs(five_steps[1] - five_steps[0]) == 5:
+                    dir_fours = 1
+                else:
+                    dir_fours = 2
+                if dir_fours > 0:
+                    has_four[d_idx] = True
+                    total_fours += dir_fours
+                    if total_fours >= 2:
+                        return True
+
+            active_threes = 0
+            for d_idx, (dr, dc) in enumerate(dirs):
+                if has_four[d_idx]:
+                    continue
+                dir_active = False
+                for step in range(-4, 5):
+                    if step == 0:
+                        continue
+                    qr, qc = r + step * dr, c + step * dc
+                    if not (0 <= qr < self._bs and 0 <= qc < self._bs):
+                        continue
+                    qp = qr * self._bs + qc
+                    if board[qp] != 0:
+                        continue
+                    board[qp] = 1
+                    bwd, fwd = self._black_run_extents(board, r, c, dr, dc)
+                    if (1 + bwd + fwd) == 4 and (-bwd <= step <= fwd):
+                        left1 = self._cell_at(board, r - (bwd + 1) * dr, c - (bwd + 1) * dc)
+                        left2 = self._cell_at(board, r - (bwd + 2) * dr, c - (bwd + 2) * dc)
+                        right1 = self._cell_at(board, r + (fwd + 1) * dr, c + (fwd + 1) * dc)
+                        right2 = self._cell_at(board, r + (fwd + 2) * dr, c + (fwd + 2) * dc)
+                        forms_s4 = (left1 == 0 and left2 != 1 and right1 == 0 and right2 != 1)
+                        if forms_s4:
+                            for o_idx, (odr, odc) in enumerate(dirs):
+                                if o_idx == d_idx:
+                                    continue
+                                obwd, ofwd = self._black_run_extents(board, qr, qc, odr, odc)
+                                if (1 + obwd + ofwd) == self._wl:
+                                    forms_s4 = False
+                                    break
+                    else:
+                        forms_s4 = False
+                    board[qp] = 0
+                    if forms_s4 and not self._is_renju_forbidden_on_board(board, qp, depth + 1):
+                        dir_active = True
+                        break
+                if dir_active:
+                    active_threes += 1
+                    if active_threes >= 2:
+                        return True
+            return False
+        finally:
+            board[pos] = 0
+
+    def _is_omok_black_forbidden(self, pos):
+        if pos < 0 or pos >= self._bs * self._bs or self._board[pos] != 0:
+            return False
+        r, c = divmod(pos, self._bs)
+        dirs = ((0, 1), (1, 0), (1, 1), (1, -1))
+        lines = []
+        run_lens = []
+        for dr, dc in dirs:
+            v = [3] * 11
+            for i in range(11):
+                off = i - 5
+                nr, nc = r + off * dr, c + off * dc
+                if 0 <= nr < self._bs and 0 <= nc < self._bs:
+                    p = nr * self._bs + nc
+                    v[i] = 1 if p == pos else (1 if self._board[p] == 1 else (2 if self._board[p] == -1 else 0))
+            fwd = 0
+            for i in range(6, 11):
+                if v[i] == 1:
+                    fwd += 1
+                else:
+                    break
+            bwd = 0
+            for i in range(4, -1, -1):
+                if v[i] == 1:
+                    bwd += 1
+                else:
+                    break
+            run_lens.append(1 + fwd + bwd)
+            lines.append(v)
+
+        if any(length == self._wl for length in run_lens):
+            return False
+        if any(length > self._wl for length in run_lens):
+            return True
+
+        three_count = 0
+        for v in lines:
+            has_three = False
+            for s in range(2, 5):
+                if v[s] == 0 and v[s + 1] == 1 and v[s + 2] == 1 and v[s + 3] == 1 and v[s + 4] == 0:
+                    if v[s - 1] != 1 and v[s + 5] != 1:
+                        has_three = True
+                        break
+            if not has_three:
+                for s in range(1, 5):
+                    if v[s] != 0 or v[s + 5] != 0 or v[s - 1] == 1 or v[s + 6] == 1:
+                        continue
+                    if v[s + 1] == 1 and v[s + 2] == 1 and v[s + 3] == 0 and v[s + 4] == 1:
+                        if 5 in (s + 1, s + 2, s + 4):
+                            has_three = True
+                            break
+                    if v[s + 1] == 1 and v[s + 2] == 0 and v[s + 3] == 1 and v[s + 4] == 1:
+                        if 5 in (s + 1, s + 3, s + 4):
+                            has_three = True
+                            break
+            if has_three:
+                three_count += 1
+                if three_count >= 2:
+                    return True
+        return False
+
+    def is_forbidden(self, action):
+        if self._player != 1 or action < 0 or action >= self._bs * self._bs:
+            return False
+        if self._board[action] != 0:
+            return False
+        if self._variant == "gomoku15_renju":
+            return self._is_renju_forbidden_on_board(self._board[:], action, 0)
+        if self._variant == "gomoku15_omok":
+            return self._is_omok_black_forbidden(action)
+        return False
+
     def apply_move(self, action):
+        if self._terminal:
+            raise ValueError("cannot apply move to terminal Gomoku state")
+        if action < 0 or action >= self._bs * self._bs or self._board[action] != 0:
+            raise ValueError(f"illegal Gomoku move: {action}")
+        if self.is_forbidden(action):
+            raise ValueError(f"forbidden Black move at {action} under {self._variant}")
         self._board[action] = self._player
         if self._is_winning_move(action):
             self._terminal = True
@@ -187,7 +378,10 @@ class GomokuGameAdapter:
     def legal_moves(self):
         if self._terminal:
             return []
-        return [i for i, value in enumerate(self._board) if value == 0]
+        empties = [i for i, value in enumerate(self._board) if value == 0]
+        if self._player == 1 and self._variant in {"gomoku15_omok", "gomoku15_renju"}:
+            return [i for i in empties if not self.is_forbidden(i)]
+        return empties
 
     def _encode(self):
         if self._encoder is not None:
@@ -579,7 +773,7 @@ class GoGameAdapter:
                     self._white_caps += len(captured_points)
             group, liberties = self._group_and_liberties(self._board, action)
             self._ko_point = None
-            if len(captured_points) == 1 and len(liberties) == 1:
+            if len(group) == 1 and len(captured_points) == 1 and len(liberties) == 1:
                 self._ko_point = captured_points[0]
             if not liberties:
                 if self._allow_suicide:

@@ -187,6 +187,33 @@ impl Gomoku {
         self.recent_moves[GOMOKU_HISTORY_MOVES - 1] = mv;
     }
 
+    /// Reconstruct state from a legal opening move sequence, preserving full
+    /// move order, Zobrist hash, and 17-channel recent-move history.
+    pub fn from_opening_moves(
+        size: usize,
+        win_len: usize,
+        moves: &[usize],
+    ) -> Result<Self, String> {
+        let mut state = Self::new_with_win(size, win_len);
+        let n2 = size * size;
+        for (ply, &mv) in moves.iter().enumerate() {
+            if state.is_terminal() {
+                return Err(format!(
+                    "opening move {} at ply {} applied to terminal state",
+                    mv, ply
+                ));
+            }
+            if mv >= n2 || state.board[mv] != 0 {
+                return Err(format!(
+                    "opening move {} illegal or occupied at ply {}",
+                    mv, ply
+                ));
+            }
+            state = state.apply_move(mv);
+        }
+        Ok(state)
+    }
+
     /// JSON board (0/1/2 encoding) + player (1 or 2)로부터 상태 복원
     /// mcts_server용: 외부 프로토콜과 내부 엔진 사이의 변환
     pub fn from_board_12(size: usize, win_len: usize, board_12: &[i64], player_12: u8) -> Self {
@@ -705,6 +732,9 @@ impl GameState for Gomoku {
 
     /// [OPT] O(win_len) win check — no state clone, no hash update.
     fn is_winning_move(&self, mv: usize) -> bool {
+        if mv >= self.size * self.size || self.board[mv] != 0 || self.is_terminal() {
+            return false;
+        }
         self.wins_if(mv, self.current_player)
     }
 

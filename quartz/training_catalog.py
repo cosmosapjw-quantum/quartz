@@ -37,11 +37,26 @@ SEARCH_RUNTIME_KEYS = {
     "foundry_evaluator_id",
     "foundry_risk_limit",
     "foundry_min_visits",
+    # Gomoku fair-opening options (all non-Renju Gomoku modes)
+    "fair_opening",
+    "fair_opening_style",
+    "fair_opening_min_plies",
+    "fair_opening_max_plies",
+    "fair_opening_box_min",
+    "fair_opening_box_max",
+    "fair_opening_edge_margin",
+    "fair_opening_balance_window",
+    "fair_opening_book",
+    "fair_opening_book_size",
+    # Fair-ablation / symmetry controls
+    "fair_ablation",
+    "symmetry_augment",
 }
 
 GOMOKU15_VARIANTS = {
     "gomoku15",
     "gomoku15_free",
+    "gomoku15_free_fair",
     "gomoku15_std",
     "gomoku15_omok",
     "gomoku15_renju",
@@ -205,6 +220,14 @@ GAME_CONFIGS = {
     ),
     "gomoku15": dict(_GOMOKU15_BASE),
     "gomoku15_free": dict(_GOMOKU15_BASE),
+    "gomoku15_free_fair": dict(
+        _GOMOKU15_BASE,
+        fair_opening=True,
+        fair_opening_style="local_box_balanced",
+        fair_opening_min_plies=3,
+        fair_opening_max_plies=5,
+        fair_opening_balance_window=0.15,
+    ),
     "gomoku15_std": dict(_GOMOKU15_BASE),
     "gomoku15_omok": dict(_GOMOKU15_BASE),
     "gomoku15_renju": dict(_GOMOKU15_BASE),
@@ -293,6 +316,10 @@ def apply_config_overrides(cfg, overrides):
     if unknown:
         print(
             f"  [WARN] Ignoring unsupported config keys: {', '.join(sorted(unknown))}"
+        )
+    if merged.get("fair_opening") and merged.get("_name") in {"gomoku15_renju", "renju"}:
+        raise ValueError(
+            "fair_opening cannot be enabled for gomoku15_renju (Renju is excluded)"
         )
     return merged
 

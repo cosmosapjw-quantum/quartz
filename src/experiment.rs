@@ -43,22 +43,65 @@ impl TournamentResult {
         (self.p1_wins as f32 + 0.5 * self.draws as f32) / self.games as f32
     }
 
-    /// Elo 추정 (logistic model)
+    /// Jeffreys-regularized finite logistic MLE Elo difference (self-contained, no hard clamp).
     pub fn elo_diff(&self) -> f32 {
-        let wr = self.win_rate_p1().clamp(0.001, 0.999);
-        -400.0 * (1.0 / wr - 1.0).log10()
+        if self.games == 0 {
+            return 0.0;
+        }
+        let score = self.p1_wins as f64 + 0.5 * self.draws as f64;
+        let total = self.games as f64;
+        let p = (score + 0.5) / (total + 1.0);
+        (400.0 * (p / (1.0 - p)).log10()) as f32
+    }
+
+    /// Exact trinomial score standard error with Jeffreys boundary regularization.
+    pub fn trinomial_score_se(&self) -> f64 {
+        if self.games == 0 {
+            return 0.5;
+        }
+        let w = self.p1_wins as f64;
+        let d = self.draws as f64;
+        let l = self.p2_wins as f64;
+        let total = (w + d + l).max(self.games as f64);
+        let n_eff = total + 1.0;
+        let p_j = (w + 0.5 * d + 0.5) / n_eff;
+        let var = ((w + 0.5) * (1.0 - p_j).powi(2)
+            + d * (0.5 - p_j).powi(2)
+            + (l + 0.5) * (0.0 - p_j).powi(2))
+            / n_eff;
+        (var / total).max(1e-12).sqrt()
+    }
+
+    /// 95% confidence interval on logistic Elo difference.
+    pub fn elo_ci95(&self) -> (f64, f64) {
+        if self.games == 0 {
+            return (-686.0, 686.0);
+        }
+        let score = self.p1_wins as f64 + 0.5 * self.draws as f64;
+        let total = self.games as f64;
+        let p_smooth = (score + 0.5) / (total + 1.0);
+        let se = self.trinomial_score_se();
+        let lo = (p_smooth - 1.96 * se).clamp(1e-6, 1.0 - 1e-6);
+        let hi = (p_smooth + 1.96 * se).clamp(1e-6, 1.0 - 1e-6);
+        (
+            400.0 * (lo / (1.0 - lo)).log10(),
+            400.0 * (hi / (1.0 - hi)).log10(),
+        )
     }
 
     pub fn print(&self) {
+        let (ci_lo, ci_hi) = self.elo_ci95();
         println!("╔══ Tournament: {} vs {} ══", self.p1_label, self.p2_label);
         println!(
             "║  games={}  P1: W={} L={} D={}",
             self.games, self.p1_wins, self.p2_wins, self.draws
         );
         println!(
-            "║  P1 win-rate={:.3}  Elo-diff={:+.1}",
+            "║  P1 win-rate={:.3}  Elo-diff={:+.1}  95%CI=[{:+.1}, {:+.1}]",
             self.win_rate_p1(),
-            self.elo_diff()
+            self.elo_diff(),
+            ci_lo,
+            ci_hi
         );
         println!(
             "║  avg VOCfocus={:.4}  σ_Δ={:.4}  fep_mod={:.3}",
@@ -274,4 +317,54 @@ where
         );
     }
     println!("╚══");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_tournament_result_jeffreys_elo_and_ci() {
+        let zero = TournamentResult::default();
+        assert_eq!(zero.elo_diff(), 0.0);
+
+        let even = TournamentResult {
+            games: 100,
+            p1_wins: 50,
+            p2_wins: 50,
+            draws: 0,
+            ..Default::default()
+        };
+        assert!(even.elo_diff().abs() < 1e-4);
+        let (lo, hi) = even.elo_ci95();
+        assert!(lo < 0.0 && hi > 0.0 && (lo + hi).abs() < 1e-3);
+
+        // 100% sweep must stay finite (Jeffreys smoothing) and antisymmetric
+        let sweep = TournamentResult {
+            games: 40,
+            p1_wins: 40,
+            p2_wins: 0,
+            draws: 0,
+            ..Default::default()
+        };
+        let rev = TournamentResult {
+            games: 40,
+            p1_wins: 0,
+            p2_wins: 40,
+            draws: 0,
+            ..Default::default()
+        };
+        assert!(sweep.elo_diff().is_finite() && sweep.elo_diff() > 500.0);
+        assert!((sweep.elo_diff() + rev.elo_diff()).abs() < 1e-3);
+
+        // Draw variance collapse: 100 draws must have strictly smaller SE than 50W-50L
+        let all_draws = TournamentResult {
+            games: 100,
+            p1_wins: 0,
+            p2_wins: 0,
+            draws: 100,
+            ..Default::default()
+        };
+        assert!(all_draws.trinomial_score_se() < even.trinomial_score_se() * 0.3);
+    }
 }

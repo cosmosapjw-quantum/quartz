@@ -211,6 +211,62 @@ def build_arg_parser(game_names):
         action="store_false",
         help="Allow background self-play to continue during evaluation",
     )
+    parser.add_argument(
+        "--fair-opening",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Enable/disable balanced fair opening generator for non-Renju Gomoku modes (disallowed on gomoku15_renju)",
+    )
+    parser.add_argument(
+        "--fair-opening-style",
+        choices=["local_box_balanced", "pro", "long_pro"],
+        default=None,
+        help="Fair opening generation style for non-Renju Gomoku modes",
+    )
+    parser.add_argument(
+        "--fair-opening-min-plies",
+        type=int,
+        default=None,
+        help="Minimum number of pre-placed opening stones when fair opening is enabled",
+    )
+    parser.add_argument(
+        "--fair-opening-max-plies",
+        type=int,
+        default=None,
+        help="Maximum number of pre-placed opening stones when fair opening is enabled",
+    )
+    parser.add_argument(
+        "--fair-opening-balance-window",
+        type=float,
+        default=None,
+        help="Maximum |V(s)| balance window in [-1, 1] for generated fair openings",
+    )
+    parser.add_argument(
+        "--fair-opening-book",
+        default=None,
+        help="Optional JSON or coordinate-text opening book file path",
+    )
+    parser.add_argument(
+        "--fair-opening-book-size",
+        type=int,
+        default=None,
+        help="Number of D4-unique balanced openings to generate for evaluation",
+    )
+    parser.add_argument(
+        "--init-checkpoint",
+        default=None,
+        help="Initial model weights checkpoint loaded before iter 0 (for matched-init fair ablations)",
+    )
+    parser.add_argument(
+        "--fair-ablation",
+        action="store_true",
+        help="Lock synchronous inline self-play, fixed SGD steps, zero autotune/early-stop drift, and deterministic seeds",
+    )
+    parser.add_argument(
+        "--symmetry-augment",
+        action="store_true",
+        help="Enable D4 dihedral symmetry augmentation during replay sampling for equivariant square boards",
+    )
     parser.set_defaults(eval_selfplay_isolation=True)
     return parser
 
@@ -439,7 +495,21 @@ def prepare_training_context(args, runtime_hooks: CliPrepareHooks):
 
     cfg = dict(runtime_hooks.game_configs[args.game])
     cfg["_name"] = args.game
+    cfg["seed"] = int(args.seed)
     cfg["_resident_session"] = bool(args.resident_session)
+
+    fair_ablation_flag = bool(getattr(args, "fair_ablation", False))
+    if fair_ablation_flag:
+        args.concurrent = False
+        args.autotune = False
+        args.runtime_autotune = False
+        args.patience = 0
+        args.inner_patience = 0
+        cfg["fair_ablation"] = True
+
+    if getattr(args, "symmetry_augment", False):
+        if args.game not in {"chess", "chess960"}:
+            cfg["symmetry_augment"] = True
 
     if runtime_hooks.get_encoder is not None:
         try:
@@ -481,6 +551,26 @@ def prepare_training_context(args, runtime_hooks: CliPrepareHooks):
         cfg["vl_mode"] = args.vl_mode
     if args.games is not None:
         cfg["games"] = max(1, int(args.games))
+
+    fair_opening_arg = getattr(args, "fair_opening", None)
+    if fair_opening_arg is not None:
+        cfg["fair_opening"] = bool(fair_opening_arg)
+    if getattr(args, "fair_opening_style", None) is not None:
+        cfg["fair_opening_style"] = str(args.fair_opening_style)
+    if getattr(args, "fair_opening_min_plies", None) is not None:
+        cfg["fair_opening_min_plies"] = max(1, int(args.fair_opening_min_plies))
+    if getattr(args, "fair_opening_max_plies", None) is not None:
+        cfg["fair_opening_max_plies"] = max(1, int(args.fair_opening_max_plies))
+    if getattr(args, "fair_opening_balance_window", None) is not None:
+        cfg["fair_opening_balance_window"] = float(args.fair_opening_balance_window)
+    if getattr(args, "fair_opening_book", None) is not None:
+        cfg["fair_opening_book"] = str(args.fair_opening_book)
+    if getattr(args, "fair_opening_book_size", None) is not None:
+        cfg["fair_opening_book_size"] = max(1, int(args.fair_opening_book_size))
+    if cfg.get("fair_opening"):
+        from quartz.fair_openings import validate_fair_opening_option
+
+        validate_fair_opening_option(args.game, True)
 
     base_dir = args.output or runtime_hooks.default_output_dir(args.game)
     Path(base_dir).mkdir(parents=True, exist_ok=True)
@@ -576,6 +666,18 @@ def prepare_training_context(args, runtime_hooks: CliPrepareHooks):
             )
             if os.path.exists(model_path):
                 backend.load(model_path)
+            elif (
+                not args.resume
+                and getattr(args, "init_checkpoint", None)
+                and os.path.exists(str(args.init_checkpoint))
+            ):
+                backend.load(str(args.init_checkpoint))
+                cfg["_init_checkpoint_path"] = str(args.init_checkpoint)
+                cfg["_init_checkpoint_sha256"] = _sha256_file(str(args.init_checkpoint))
+                print(
+                    f"  Loaded matched init checkpoint: {args.init_checkpoint} "
+                    f"(sha256={cfg['_init_checkpoint_sha256'][:16]})"
+                )
             model = backend.get_torch_model()
             optimizer = getattr(backend, "optimizer", None)
             n_params = int(getattr(backend, "num_params", 0) or 0)
@@ -606,6 +708,20 @@ def prepare_training_context(args, runtime_hooks: CliPrepareHooks):
                 if explicit_model:
                     raise
                 print(f"  [WARN] Ignoring incompatible checkpoint {model_path} ({exc})")
+        elif (
+            not args.resume
+            and getattr(args, "init_checkpoint", None)
+            and os.path.exists(str(args.init_checkpoint))
+        ):
+            runtime_hooks.load_torch_state_dict_checked(
+                model, str(args.init_checkpoint), torch, map_location=device
+            )
+            cfg["_init_checkpoint_path"] = str(args.init_checkpoint)
+            cfg["_init_checkpoint_sha256"] = _sha256_file(str(args.init_checkpoint))
+            print(
+                f"  Loaded matched init checkpoint: {args.init_checkpoint} "
+                f"(sha256={cfg['_init_checkpoint_sha256'][:16]})"
+            )
         optimizer = torch.optim.SGD(
             model.parameters(), lr=0.02, momentum=0.9, weight_decay=1e-4
         )
@@ -806,11 +922,30 @@ def run_training_main(
             f"Chess960 start: {'randomized' if start_desc is None else f'index={start_desc}'}"
         )
 
-    replay = runtime_hooks.replay_buffer_cls(
-        cfg["buf"],
-        recent_fraction=cfg.get("recent_frac", 0.0),
-        recent_window=cfg.get("recent_window", 0),
-    )
+    import inspect as _inspect
+
+    replay_kwargs = {
+        "recent_fraction": cfg.get("recent_frac", 0.0),
+        "recent_window": cfg.get("recent_window", 0),
+    }
+    try:
+        replay_sig = _inspect.signature(runtime_hooks.replay_buffer_cls)
+        if "seed" in replay_sig.parameters:
+            replay_kwargs["seed"] = int(args.seed)
+        if "symmetry_augment" in replay_sig.parameters:
+            replay_kwargs["symmetry_augment"] = bool(
+                cfg.get("symmetry_augment", False)
+                and args.game not in {"chess", "chess960"}
+            )
+        if "board_size" in replay_sig.parameters:
+            replay_kwargs["board_size"] = int(cfg.get("board", 0) or 0) or None
+        if "pass_action" in replay_sig.parameters:
+            replay_kwargs["pass_action"] = (
+                int(cfg["board"]) ** 2 if runtime_hooks.is_go_game(args.game) else None
+            )
+    except Exception:
+        pass
+    replay = runtime_hooks.replay_buffer_cls(cfg["buf"], **replay_kwargs)
     if args.resume:
         n = replay.load(replay_path)
         if n:
@@ -833,6 +968,33 @@ def run_training_main(
         "ema_alpha": float(max(0.01, min(1.0, args.inner_ema_alpha))),
     }
     log_f = open(log_path, "a")
+    if cfg.get("fair_ablation"):
+        fair_manifest_row = runtime_hooks.make_json_safe(
+            {
+                "_type": "fair_ablation_manifest",
+                "game": args.game,
+                "seed": int(args.seed),
+                "iterations": int(args.iterations),
+                "planned_games_per_iter": int(cfg["games"]),
+                "planned_steps_per_iter": int(cfg["steps"]),
+                "batch": int(cfg["batch"]),
+                "batch_size": int(cfg.get("batch_size", 8) or 8),
+                "n_threads": cfg.get("n_threads"),
+                "concurrent": bool(args.concurrent),
+                "autotune": bool(args.autotune),
+                "patience": int(args.patience),
+                "inner_patience": int(args.inner_patience),
+                "fair_opening": bool(cfg.get("fair_opening", False)),
+                "fair_opening_style": cfg.get("fair_opening_style"),
+                "symmetry_augment": bool(cfg.get("symmetry_augment", False)),
+                "init_checkpoint_path": cfg.get("_init_checkpoint_path"),
+                "init_checkpoint_sha256": cfg.get("_init_checkpoint_sha256"),
+            }
+        )
+        log_f.write(json.dumps(fair_manifest_row) + "\n")
+        log_f.flush()
+        with open(os.path.join(base_dir, "fair_ablation_manifest.json"), "w") as _mf:
+            json.dump(fair_manifest_row, _mf, indent=2)
 
     training_evaluator = None
     eval_autotune_profile_path = os.path.join(base_dir, "eval_autotune.json")
@@ -1511,7 +1673,7 @@ def run_training_main(
                     print(
                         "  [EvalAutoTune] batched Rust evaluation active (worker autotune skipped)"
                     )
-                eval_result = training_evaluator.evaluate_checkpoint(
+                eval_kwargs = dict(
                     candidate=cand_eng,
                     champion=champ_eng,
                     game_factory=game_factory,
@@ -1520,6 +1682,16 @@ def run_training_main(
                     candidate_factory=cand_factory,
                     champion_factory=champ_factory,
                 )
+                if cfg.get("fair_opening"):
+                    from quartz.fair_openings import load_or_generate_opening_book
+
+                    eval_kwargs["opening_book"] = load_or_generate_opening_book(
+                        args.game,
+                        cfg,
+                        count=max(16, int(args.eval_games) // 2),
+                        seed=int(args.seed),
+                    )
+                eval_result = training_evaluator.evaluate_checkpoint(**eval_kwargs)
             finally:
                 if bg_worker and args.eval_selfplay_isolation and bg_pause_requested:
                     bg_worker.resume()

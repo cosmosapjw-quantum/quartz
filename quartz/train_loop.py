@@ -34,7 +34,7 @@ def load_epoch_history(log_path):
                 entry = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if entry.get("_type") == "eval":
+            if entry.get("_type") is not None or entry.get("iter") is None:
                 continue
             history.append(entry)
     return history
@@ -138,7 +138,7 @@ def generate_training_plots(log_path, output_dir):
     if not history:
         return False
 
-    iters = [h.get("iter") for h in history]
+    iters = [h.get("iter") for h in history if h.get("iter") is not None]
     loss = build_metric_plot_series(history, "loss")
     p_loss = build_metric_plot_series(history, "p_loss")
     v_loss = build_metric_plot_series(history, "v_loss")

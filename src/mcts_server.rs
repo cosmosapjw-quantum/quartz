@@ -28,6 +28,10 @@ use crate::mcts::{engine_phase_snapshot, MctsConfig, MctsEngine, PreparedIterati
 use crate::games::chess::{chess_quartz, Chess, ChessMove, CHESS_POLICY_ACTIONS};
 use crate::games::go::{go_quartz, Go, GoRuleset, GoScoring};
 use crate::games::gomoku15::{gomoku15_quartz, Gomoku15, GomokuVariant};
+use crate::games::gomoku_openings::{
+    generate_fair_opening_15, generate_fair_opening_7, validate_gomoku15_fair_opening,
+    FairOpeningConfig, FairOpeningStyle,
+};
 use crate::games::{Gomoku, TicTacToe};
 
 fn rust_server_trace_path() -> Option<&'static str> {
@@ -2122,13 +2126,67 @@ fn override_penalty(mut cfg: MctsConfig, mode: PenaltyMode, cap: f32) -> MctsCon
 
 fn parse_gomoku15_variant(game: &str) -> Option<GomokuVariant> {
     match game {
-        "gomoku15" | "gomoku15_free" | "freestyle" => Some(GomokuVariant::Freestyle),
+        "gomoku15" | "gomoku15_free" | "gomoku15_free_fair" | "freestyle" | "freestyle_fair" => {
+            Some(GomokuVariant::Freestyle)
+        }
         "gomoku15_std" | "standard" => Some(GomokuVariant::Standard),
         "gomoku15_omok" | "omok" => Some(GomokuVariant::Omok),
         "gomoku15_renju" | "renju" => Some(GomokuVariant::Renju),
         "gomoku15_caro" | "caro" => Some(GomokuVariant::Caro),
         _ => None,
     }
+}
+
+fn default_fair_opening_for_game(game: &str) -> bool {
+    matches!(game, "gomoku15_free_fair" | "freestyle_fair")
+}
+
+fn parse_fair_opening_from_json(
+    root: &serde_json::Value,
+    game: &str,
+) -> Result<Option<FairOpeningConfig>, String> {
+    let enabled = root
+        .get("fair_opening")
+        .and_then(|v| v.as_bool())
+        .unwrap_or_else(|| default_fair_opening_for_game(game));
+    if !enabled {
+        return Ok(None);
+    }
+    let mut cfg = if let Some(variant) = parse_gomoku15_variant(game) {
+        validate_gomoku15_fair_opening(variant)?;
+        FairOpeningConfig::default_15()
+    } else if game == "gomoku7" {
+        FairOpeningConfig::default_7()
+    } else {
+        return Err(format!(
+            "fair_opening is only supported for non-Renju Gomoku modes, got {game}"
+        ));
+    };
+    if let Some(style_raw) = root.get("fair_opening_style").and_then(|v| v.as_str()) {
+        cfg.style = FairOpeningStyle::parse(style_raw)?;
+    }
+    if let Some(v) = root.get("fair_opening_min_plies").and_then(|v| v.as_u64()) {
+        cfg.min_plies = v.clamp(1, 12) as usize;
+    }
+    if let Some(v) = root.get("fair_opening_max_plies").and_then(|v| v.as_u64()) {
+        cfg.max_plies = (v.clamp(1, 12) as usize).max(cfg.min_plies);
+    }
+    if cfg.max_plies < cfg.min_plies {
+        cfg.max_plies = cfg.min_plies;
+    }
+    if let Some(v) = root.get("fair_opening_box_min").and_then(|v| v.as_u64()) {
+        cfg.box_min = v.clamp(2, 11) as usize;
+    }
+    if let Some(v) = root.get("fair_opening_box_max").and_then(|v| v.as_u64()) {
+        cfg.box_max = (v.clamp(2, 13) as usize).max(cfg.box_min);
+    }
+    if let Some(v) = root.get("fair_opening_edge_margin").and_then(|v| v.as_u64()) {
+        cfg.edge_margin = v.min(5) as usize;
+    }
+    if let Some(v) = root.get("fair_opening_balance_window").and_then(|v| v.as_f64()) {
+        cfg.balance_window = (v as f32).clamp(0.01, 1.0);
+    }
+    Ok(Some(cfg))
 }
 
 fn parse_go_game(game: &str) -> Option<(usize, GoRuleset)> {
@@ -2260,10 +2318,19 @@ fn handle_selfplay(line: &str) -> String {
     let iters = jint(line, "iters").unwrap_or(200) as u32;
     let n = jint(line, "n_games").unwrap_or(1) as usize;
     let tt = jint(line, "temp_threshold").unwrap_or(15) as usize;
+    let base_seed = jint(line, "seed").unwrap_or(0xC0FFEE) as u64;
     let overrides = parse_search_overrides(line);
+    let parsed_json = serde_json::from_str::<serde_json::Value>(line).unwrap_or_default();
+    let fair_opening_cfg = match parse_fair_opening_from_json(&parsed_json, game) {
+        Ok(cfg) => cfg,
+        Err(err) => return serde_json::json!({"error": err}).to_string(),
+    };
 
     let mut games = Vec::new();
-    for _ in 0..n {
+    for game_idx in 0..n {
+        let game_seed = base_seed
+            .wrapping_add((game_idx as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15))
+            .wrapping_add(1);
         let g = match game {
             "gomoku7" => {
                 let cfg = MctsConfig::evaluation(overrides.c_puct.unwrap_or(2.0)).with_quartz(
@@ -2274,18 +2341,28 @@ fn handle_selfplay(line: &str) -> String {
                     },
                 );
                 let cfg = apply_search_overrides(cfg, &overrides);
-                selfplay_one(
-                    Gomoku::new_with_win(7, 4),
-                    move || cfg.clone(),
-                    iters,
-                    tt,
-                    49,
-                )
+                let init_state = if let Some(ref fo_cfg) = fair_opening_cfg {
+                    match generate_fair_opening_7(fo_cfg, game_seed, None) {
+                        Ok(op) => op.state,
+                        Err(_) => Gomoku::new_with_win(7, 4),
+                    }
+                } else {
+                    Gomoku::new_with_win(7, 4)
+                };
+                selfplay_one(init_state, move || cfg.clone(), iters, tt, 49)
             }
             _ if parse_gomoku15_variant(game).is_some() => {
                 let variant = parse_gomoku15_variant(game).unwrap();
                 let cfg = apply_search_overrides(gomoku15_quartz(variant), &overrides);
-                selfplay_one(Gomoku15::new(variant), move || cfg.clone(), iters, tt, 225)
+                let init_state = if let Some(ref fo_cfg) = fair_opening_cfg {
+                    match generate_fair_opening_15(variant, fo_cfg, game_seed, None) {
+                        Ok(op) => op.state,
+                        Err(_) => Gomoku15::new(variant),
+                    }
+                } else {
+                    Gomoku15::new(variant)
+                };
+                selfplay_one(init_state, move || cfg.clone(), iters, tt, 225)
             }
             _ if parse_go_game(game).is_some() => {
                 let (size, default_ruleset) = parse_go_game(game).unwrap();
@@ -2839,6 +2916,8 @@ struct SelfplaySession<G: GameState> {
     moves: usize,
     finished: bool,
     winner: f64,
+    opening: Vec<usize>,
+    pre_states: Vec<Vec<i64>>,
     board_history: Vec<Vec<i64>>,
     player_history: Vec<i8>,
     policy_history: Vec<Vec<SparsePolicyEntry>>,
@@ -6743,6 +6822,15 @@ fn parse_gomoku7_eval_session(session: &ArenaEvalSessionSpec) -> Gomoku {
     } else {
         vec![0i64; 49]
     };
+    if !session.opening.is_empty() && session.ply == session.opening.len() {
+        if let Ok(replayed) = Gomoku::from_opening_moves(7, 4, &session.opening) {
+            if replayed.board_state_record() == board_12
+                && replayed.current_player() == if *player == 1 { 1 } else { -1 }
+            {
+                return replayed;
+            }
+        }
+    }
     Gomoku::from_board_12(7, 4, &board_12, player_12)
 }
 
@@ -6750,6 +6838,24 @@ fn parse_gomoku15_eval_session(session: &ArenaEvalSessionSpec, variant: GomokuVa
     let ArenaEvalStateSpec::Board { player, board } = &session.state else {
         return Gomoku15::new(variant);
     };
+    if !session.opening.is_empty() && session.ply == session.opening.len() && board.len() == 225 {
+        let moves_u16: Vec<u16> = session.opening.iter().map(|&m| m as u16).collect();
+        if let Ok(replayed) = Gomoku15::from_opening_moves(variant, &moves_u16) {
+            let expected_12: Vec<i64> = board
+                .iter()
+                .map(|&v| match v {
+                    1 => 1,
+                    -1 | 2 => 2,
+                    _ => 0,
+                })
+                .collect();
+            if replayed.board_state_record() == expected_12
+                && replayed.current_player() == if *player == 1 { 1 } else { -1 }
+            {
+                return replayed;
+            }
+        }
+    }
     if board.len() == 225 {
         Gomoku15::from_board(board, *player, variant)
     } else {
@@ -7206,7 +7312,7 @@ fn handle_eval_nn_run_frame(payload: &[u8]) -> EvalCommandReply {
 
 fn handle_selfplay_nn_run_generic<G: GameState>(
     game_name: &str,
-    init_state: G,
+    init_state_fn: impl Fn(u64) -> (G, Vec<usize>, Vec<Vec<i64>>),
     n_actions: usize,
     num_games: usize,
     parallel: usize,
@@ -7238,12 +7344,15 @@ where
         .map(|slot| {
             let seed = base_seed.wrapping_add(slot as u64).wrapping_add(1);
             games_started += 1;
+            let (state, opening, pre_states) = init_state_fn(seed);
             SelfplaySession {
-                state: init_state.clone(),
+                state,
                 rng: StdRng::seed_from_u64(seed),
                 moves: 0,
                 finished: false,
                 winner: 0.0,
+                opening,
+                pre_states,
                 board_history: Vec::new(),
                 player_history: Vec::new(),
                 policy_history: Vec::new(),
@@ -7380,17 +7489,22 @@ where
                     "policies": sess.policy_history,
                     "outcome": outcome,
                     "trace": sess.trace_history,
+                    "opening": sess.opening,
+                    "pre_states": sess.pre_states,
                 }));
                 games_done += 1;
                 wave_finished += 1;
                 if games_started < num_games {
                     let seed = base_seed.wrapping_add(games_started as u64).wrapping_add(1);
+                    let (state, opening, pre_states) = init_state_fn(seed);
                     *sess = SelfplaySession {
-                        state: init_state.clone(),
+                        state,
                         rng: StdRng::seed_from_u64(seed),
                         moves: 0,
                         finished: false,
                         winner: 0.0,
+                        opening,
+                        pre_states,
                         board_history: Vec::new(),
                         player_history: Vec::new(),
                         policy_history: Vec::new(),
@@ -7494,12 +7608,16 @@ fn handle_selfplay_nn_run(line: &str) -> String {
         .and_then(|v| v.as_u64())
         .unwrap_or_else(|| default_batch_timeout_us(n_threads, batch_size, parallel.max(1)));
     let n_actions = game_n_actions(game);
+    let fair_opening_cfg = match parse_fair_opening_from_json(&root, game) {
+        Ok(cfg) => cfg,
+        Err(err) => return serde_json::json!({"error": err}).to_string(),
+    };
 
-    macro_rules! dispatch_selfplay {
-        ($init_state:expr, $game_name:expr, $cfg:expr) => {
+    macro_rules! dispatch_selfplay_fn {
+        ($init_fn:expr, $game_name:expr, $cfg:expr) => {
             handle_selfplay_nn_run_generic(
                 $game_name,
-                $init_state,
+                $init_fn,
                 n_actions,
                 num_games,
                 parallel,
@@ -7516,22 +7634,42 @@ fn handle_selfplay_nn_run(line: &str) -> String {
     }
 
     match game {
-        "gomoku7" => dispatch_selfplay!(
-            Gomoku::new_with_win(7, 4),
-            "gomoku7",
-            apply_search_overrides(
-                MctsConfig::evaluation(2.0).with_quartz(QuartzConfig {
-                    min_visits: 15,
-                    check_interval: 20,
-                    ..Default::default()
-                }),
-                &overrides
+        "gomoku7" => {
+            let fo_cfg = fair_opening_cfg.clone();
+            dispatch_selfplay_fn!(
+                move |gseed: u64| {
+                    if let Some(ref cfg_fo) = fo_cfg {
+                        if let Ok(op) = generate_fair_opening_7(cfg_fo, gseed, None) {
+                            return (op.state, op.moves, op.pre_states);
+                        }
+                    }
+                    (Gomoku::new_with_win(7, 4), Vec::new(), Vec::new())
+                },
+                "gomoku7",
+                apply_search_overrides(
+                    MctsConfig::evaluation(2.0).with_quartz(QuartzConfig {
+                        min_visits: 15,
+                        check_interval: 20,
+                        ..Default::default()
+                    }),
+                    &overrides
+                )
             )
-        ),
+        }
         g if parse_gomoku15_variant(g).is_some() => {
             let variant = parse_gomoku15_variant(g).unwrap();
-            dispatch_selfplay!(
-                Gomoku15::new(variant),
+            let fo_cfg = fair_opening_cfg.clone();
+            dispatch_selfplay_fn!(
+                move |gseed: u64| {
+                    if let Some(ref cfg_fo) = fo_cfg {
+                        if let Ok(op) = generate_fair_opening_15(variant, cfg_fo, gseed, None) {
+                            let moves_usize: Vec<usize> =
+                                op.moves.iter().map(|&m| m as usize).collect();
+                            return (op.state, moves_usize, op.pre_states);
+                        }
+                    }
+                    (Gomoku15::new(variant), Vec::new(), Vec::new())
+                },
                 g,
                 apply_search_overrides(gomoku15_quartz(variant), &overrides)
             )
@@ -7542,25 +7680,32 @@ fn handle_selfplay_nn_run(line: &str) -> String {
             let scoring = parse_go_scoring(line, ruleset.scoring());
             let komi = parse_go_komi(line, 7.5);
             let allow_suicide = parse_go_allow_suicide(line, false);
-            dispatch_selfplay!(
-                Go::new_with_options(size, komi, ruleset, scoring, allow_suicide),
+            let base = Go::new_with_options(size, komi, ruleset, scoring, allow_suicide);
+            dispatch_selfplay_fn!(
+                move |_gseed: u64| (base.clone(), Vec::new(), Vec::new()),
                 g,
                 apply_search_overrides(go_quartz(size), &overrides)
             )
         }
-        "tictactoe" => dispatch_selfplay!(
-            TicTacToe::initial(),
-            "tictactoe",
-            apply_search_overrides(
-                MctsConfig::evaluation(1.4).with_quartz(QuartzConfig::default()),
-                &overrides
+        "tictactoe" => {
+            let base = TicTacToe::initial();
+            dispatch_selfplay_fn!(
+                move |_gseed: u64| (base.clone(), Vec::new(), Vec::new()),
+                "tictactoe",
+                apply_search_overrides(
+                    MctsConfig::evaluation(1.4).with_quartz(QuartzConfig::default()),
+                    &overrides
+                )
             )
-        ),
-        g if is_chess_game_name(g) => dispatch_selfplay!(
-            chess_state_from_request(line, g == "chess960"),
-            g,
-            apply_search_overrides(chess_quartz(), &overrides)
-        ),
+        }
+        g if is_chess_game_name(g) => {
+            let base = chess_state_from_request(line, g == "chess960");
+            dispatch_selfplay_fn!(
+                move |_gseed: u64| (base.clone(), Vec::new(), Vec::new()),
+                g,
+                apply_search_overrides(chess_quartz(), &overrides)
+            )
+        }
         _ => serde_json::json!({
             "error": format!("selfplay_nn_run not supported for {}", game)
         })

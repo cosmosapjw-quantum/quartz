@@ -10,6 +10,7 @@ Architecture: Three-layer separation of concerns.
   Layer 4 — ScaleCalibrator (affine published Elo)
 """
 
+import importlib.util
 import math
 import time
 import logging
@@ -23,6 +24,23 @@ from pathlib import Path
 from enum import Enum
 
 import numpy as np
+
+try:
+    from quartz import elo as _elo_mod
+except Exception:
+    import sys as _sys
+
+    _elo_path = Path(__file__).resolve().with_name("elo.py")
+    _elo_spec = importlib.util.spec_from_file_location("quartz_elo_standalone", _elo_path)
+    _elo_mod = importlib.util.module_from_spec(_elo_spec)
+    assert _elo_spec is not None and _elo_spec.loader is not None
+    _sys.modules[_elo_spec.name] = _elo_mod
+    _elo_spec.loader.exec_module(_elo_mod)
+
+SelfContainedEloLadder = _elo_mod.SelfContainedEloLadder
+fit_bradley_terry_elo = _elo_mod.fit_bradley_terry_elo
+paired_or_trinomial_score_stats = _elo_mod.paired_or_trinomial_score_stats
+extract_color_swapped_pair_scores = _elo_mod.extract_color_swapped_pair_scores
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +68,7 @@ class RatingRecord:
     last_period: int = 0
     published_elo: Optional[float] = None
     history: List[float] = field(default_factory=list)
+    component_id: int = 0
 
     def init_published(self):
         if self.published_elo is None:
@@ -230,13 +249,22 @@ class AnchorManifest:
 
 
 class ScaleCalibrator:
-    def __init__(self, manifest: AnchorManifest):
-        self.manifest = manifest
+    """Pure-translation calibrator (fixed logistic Elo scale a == 1.0).
+
+    Never warps the fundamental 400*log10 logistic Elo scale. When no external
+    anchors are provided (the self-contained default), this is the identity map
+    (a=1.0, b=0.0) relative to the ladder's internal gauge (gen_0 == 0.0 or
+    zero-mean connected component).
+    """
+
+    def __init__(self, manifest: Optional[AnchorManifest] = None):
+        self.manifest = manifest or AnchorManifest()
         self.a = 1.0
         self.b = 0.0
         self._history = []
 
     def calibrate(self, ladder, min_expected=0.05, max_expected=0.95):
+        del min_expected, max_expected
         points = []
         for anchor in self.manifest.anchors:
             if anchor.id not in ladder.players:
@@ -244,31 +272,15 @@ class ScaleCalibrator:
             rec = ladder.get(anchor.id)
             if rec.games_played == 0:
                 continue
-            if rec.rd_elo > ladder.P.rd0_elo * 0.95:
-                continue
             points.append((rec.mu_elo, anchor.target_elo, anchor.weight))
-        if len(points) < 1:
-            self.a, self.b = 1.0, 0.0
-        elif len(points) == 1:
-            r, t, _ = points[0]
-            self.a = 1.0
-            self.b = t - r
+        self.a = 1.0
+        if not points:
+            self.b = 0.0
         else:
             W = sum(w for _, _, w in points)
-            Sr = sum(w * r for r, _, w in points) / W
-            St = sum(w * t for _, t, w in points) / W
-            Srr = sum(w * r * r for r, _, w in points) / W
-            Srt = sum(w * r * t for r, t, w in points) / W
-            denom = Srr - Sr * Sr
-            if abs(denom) > 1e-10:
-                self.a = (Srt - Sr * St) / denom
-                self.b = St - self.a * Sr
-                if self.a <= 0 or self.a > 3.0 or self.a < 0.3:
-                    self.a = 1.0
-                    self.b = St - Sr
-            else:
-                self.a = 1.0
-                self.b = St - Sr
+            Sr = sum(w * r for r, _, w in points) / max(W, 1e-12)
+            St = sum(w * t for _, t, w in points) / max(W, 1e-12)
+            self.b = St - Sr
         self._history.append((self.a, self.b))
         return self.a, self.b
 
@@ -283,165 +295,93 @@ class ScaleCalibrator:
         }
 
 
-# §2 Rating Ladder
+# §2 Rating Ladder (Self-Contained Whole-History BT-MLE)
 
 
 class RatingLadder:
-    def __init__(self, P=None):
+    """Anchor-free, order- and chunk-invariant Whole-History BT-MLE ladder."""
+
+    def __init__(self, P=None, reference_id: Optional[str] = None, edge_prior: float = 0.5):
         self.P = P or RatingParams()
-        self.players = {}
+        self.players: Dict[str, RatingRecord] = {}
         self._period = 0
-        self._bootstrapped = False
-        self._ensure("random")
-        self._ensure("search_only")
-        self._recenter()
         self._bootstrapped = True
+        self._bt = SelfContainedEloLadder(
+            reference_id=reference_id, edge_prior=edge_prior
+        )
 
     def _ensure(self, name):
+        name = str(name)
         if name not in self.players:
-            start = self.P.anchor_target_elo if self._bootstrapped else self.P.mu0_elo
-            rec = RatingRecord(mu_elo=start, rd_elo=self.P.rd0_elo, sigma=self.P.sigma0)
+            rec = RatingRecord(mu_elo=0.0, rd_elo=self.P.rd0_elo, sigma=self.P.sigma0)
             rec.init_published()
             self.players[name] = rec
+            self._bt.ensure_player(name)
         return self.players[name]
 
-    def _recenter(self):
-        rand = self._ensure("random")
-        off = self.P.anchor_target_elo - rand.mu_elo
-        if abs(off) < 1e-12:
-            return
-        for r in self.players.values():
-            r.mu_elo += off
-            if r.published_elo is not None:
-                r.published_elo += off
+    def _sync_from_bt(self, touched: Optional[set] = None):
+        fit = self._bt.solve()
+        rows = fit["players"]
+        for name, row in rows.items():
+            rec = self.players.get(name)
+            if rec is None:
+                rec = RatingRecord(
+                    mu_elo=row["elo"],
+                    rd_elo=row["se"],
+                    sigma=self.P.sigma0,
+                    games_played=row["games"],
+                    last_period=self._period,
+                    component_id=row["component_id"],
+                )
+                rec.init_published()
+                self.players[name] = rec
+            else:
+                rec.mu_elo = float(row["elo"])
+                rec.rd_elo = float(row["se"])
+                rec.games_played = int(row["games"])
+                rec.component_id = int(row["component_id"])
+                rec.published_elo = rec.mu_elo
+            if touched is None or name in touched:
+                rec.last_period = self._period
+                rec.history.append(rec.mu_elo)
+        return fit
 
     def get(self, name):
         return self._ensure(name)
 
-    def _split_match_counts(self, wins, draws, losses):
-        total = wins + draws + losses
-        if total <= 0:
-            return []
-        batch = max(1, int(getattr(self.P, "max_match_batch", 16)))
-        remaining = {"wins": int(wins), "draws": int(draws), "losses": int(losses)}
-        chunks = []
-        while total > 0:
-            chunk_n = min(batch, total)
-            alloc = {"wins": 0, "draws": 0, "losses": 0}
-            remainders = []
-            used = 0
-            for key in ("wins", "draws", "losses"):
-                raw = remaining[key] * chunk_n / total
-                take = min(remaining[key], int(math.floor(raw)))
-                alloc[key] = take
-                used += take
-                remainders.append((raw - take, key))
-            remainders.sort(reverse=True)
-            while used < chunk_n:
-                picked = False
-                for _, key in remainders:
-                    if remaining[key] > alloc[key]:
-                        alloc[key] += 1
-                        used += 1
-                        picked = True
-                        if used >= chunk_n:
-                            break
-                if not picked:
-                    break
-            remaining["wins"] -= alloc["wins"]
-            remaining["draws"] -= alloc["draws"]
-            remaining["losses"] -= alloc["losses"]
-            total -= alloc["wins"] + alloc["draws"] + alloc["losses"]
-            chunks.append((alloc["wins"], alloc["draws"], alloc["losses"]))
-        return [chunk for chunk in chunks if sum(chunk) > 0]
-
     def record_match(self, player, opponent, wins, draws, losses):
-        total = wins + draws + losses
+        total = int(wins) + int(draws) + int(losses)
         if total <= 0:
             return
-        P = self.P
-        A, B = self.get(player), self.get(opponent)
-        for cw, cd, cl in self._split_match_counts(wins, draws, losses):
-            chunk_total = cw + cd + cl
-            muA, phiA = Glicko2.to_g2(A.mu_elo, A.rd_elo, P)
-            muB, phiB = Glicko2.to_g2(B.mu_elo, B.rd_elo, P)
-            gB, EB = Glicko2.g(phiB), Glicko2.E(muA, muB, phiB)
-            gA, EA = Glicko2.g(phiA), Glicko2.E(muB, muA, phiA)
-            termsA = ((gB, EB, 1.0, cw), (gB, EB, 0.5, cd), (gB, EB, 0.0, cl))
-            termsB = ((gA, EA, 1.0, cl), (gA, EA, 0.5, cd), (gA, EA, 0.0, cw))
-            mu2, phi2, sig2 = Glicko2.update_weighted(muA, phiA, A.sigma, termsA, P.tau)
-            nextA_mu, nextA_rd = Glicko2.to_elo(mu2, phi2, P)
-            mu2, phi2, sig2_b = Glicko2.update_weighted(
-                muB, phiB, B.sigma, termsB, P.tau
-            )
-            nextB_mu, nextB_rd = Glicko2.to_elo(mu2, phi2, P)
-            A.mu_elo, A.rd_elo, A.sigma = nextA_mu, nextA_rd, sig2
-            B.mu_elo, B.rd_elo, B.sigma = nextB_mu, nextB_rd, sig2_b
-            A.games_played += chunk_total
-            B.games_played += chunk_total
-            A.last_period = self._period
-            B.last_period = self._period
-        A.history.append(A.mu_elo)
-        B.history.append(B.mu_elo)
-        self._recenter()
+        self._ensure(player)
+        self._ensure(opponent)
+        self._bt.record_match(player, opponent, int(wins), int(draws), int(losses))
+        self._sync_from_bt(touched={str(player), str(opponent)})
 
     def update_from_period(self, matches):
-        P = self.P
-        pre = {}
+        touched = set()
         for p, o, w, d, l in matches:
-            for name in (p, o):
-                if name not in pre:
-                    rec = self.get(name)
-                    mu, phi = Glicko2.to_g2(rec.mu_elo, rec.rd_elo, P)
-                    pre[name] = (mu, phi, rec.sigma)
-        player_terms = {}
-        player_games = {}
-        for p, o, w, d, l in matches:
-            total = w + d + l
+            total = int(w) + int(d) + int(l)
             if total <= 0:
                 continue
-            mu_p, phi_p, _ = pre[p]
-            mu_o, phi_o, _ = pre[o]
-            gO = Glicko2.g(phi_o)
-            EO = Glicko2.E(mu_p, mu_o, phi_o)
-            terms_p = player_terms.setdefault(p, [])
-            if w:
-                terms_p.append((gO, EO, 1.0, w))
-            if d:
-                terms_p.append((gO, EO, 0.5, d))
-            if l:
-                terms_p.append((gO, EO, 0.0, l))
-            gP = Glicko2.g(phi_p)
-            EP = Glicko2.E(mu_o, mu_p, phi_p)
-            terms_o = player_terms.setdefault(o, [])
-            if l:
-                terms_o.append((gP, EP, 1.0, l))
-            if d:
-                terms_o.append((gP, EP, 0.5, d))
-            if w:
-                terms_o.append((gP, EP, 0.0, w))
-            player_games[p] = player_games.get(p, 0) + total
-            player_games[o] = player_games.get(o, 0) + total
-        for name, terms in player_terms.items():
-            if not terms:
-                continue
-            mu, phi, sigma = pre[name]
-            mu2, phi2, sig2 = Glicko2.update_weighted(mu, phi, sigma, terms, P.tau)
-            rec = self.get(name)
-            rec.mu_elo, rec.rd_elo = Glicko2.to_elo(mu2, phi2, P)
-            rec.sigma = sig2
-            rec.games_played += player_games.get(name, 0)
-            rec.last_period = self._period
-            rec.history.append(rec.mu_elo)
-        self._recenter()
+            self._ensure(p)
+            self._ensure(o)
+            self._bt.record_match(p, o, int(w), int(d), int(l))
+            touched.add(str(p))
+            touched.add(str(o))
+        if touched:
+            self._sync_from_bt(touched=touched)
 
     def advance_period(self):
         self._period += 1
-        P = self.P
-        for rec in self.players.values():
-            _, phi = Glicko2.to_g2(rec.mu_elo, rec.rd_elo, P)
-            phi_new = min(math.sqrt(phi**2 + rec.sigma**2), P.rd0_elo / P.scale)
-            rec.rd_elo = phi_new * P.scale
+
+    def diagnostics(self):
+        return dict(self._bt.solve()["diagnostics"])
+
+    def pairwise_se(self, player_a, player_b):
+        fit = self._bt.solve()
+        fn = fit.get("_pairwise_se_fn")
+        return fn(str(player_a), str(player_b)) if callable(fn) else None
 
     @property
     def period(self):
@@ -454,6 +394,7 @@ class RatingLadder:
                 "rd": round(r.rd_elo, 1),
                 "sigma": round(r.sigma, 5),
                 "games": r.games_played,
+                "component_id": r.component_id,
             }
             for name, r in sorted(self.players.items(), key=lambda x: -x[1].mu_elo)
         }
@@ -467,10 +408,15 @@ class RatingLadder:
                 "games_played": r.games_played,
                 "last_period": r.last_period,
                 "history": r.history,
+                "component_id": r.component_id,
             }
             for name, r in self.players.items()
         }
-        data["_meta"] = {"period": self._period}
+        data["_meta"] = {
+            "period": self._period,
+            "model": "bradley_terry_logistic_mle_v1",
+            "bt_state": self._bt.to_state_dict(),
+        }
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w") as f:
             json.dump(data, f, indent=2)
@@ -481,17 +427,30 @@ class RatingLadder:
         meta = data.pop("_meta", {})
         self._period = meta.get("period", 0)
         self._bootstrapped = True
+        self.players = {}
+        bt_state = meta.get("bt_state")
+        if isinstance(bt_state, dict):
+            self._bt = SelfContainedEloLadder.from_state_dict(bt_state)
+            self._sync_from_bt(touched=set())
+            for name, d in data.items():
+                if name in self.players:
+                    self.players[name].history = list(d.get("history", []))
+                    self.players[name].last_period = int(d.get("last_period", 0))
+            return
+        self._bt = SelfContainedEloLadder(reference_id=self._bt.reference_id)
         for name, d in data.items():
             rec = RatingRecord(
                 mu_elo=d["mu_elo"],
                 rd_elo=d["rd_elo"],
-                sigma=d["sigma"],
+                sigma=d.get("sigma", self.P.sigma0),
                 games_played=d.get("games_played", 0),
                 last_period=d.get("last_period", 0),
                 history=d.get("history", []),
+                component_id=d.get("component_id", 0),
             )
             rec.init_published()
             self.players[name] = rec
+            self._bt.ensure_player(name)
 
 
 # §3 Statistical Utilities
@@ -507,26 +466,30 @@ def wilson_ci(wins, total, z=1.96):
     return (max(0.0, (c - w) / d), min(1.0, (c + w) / d))
 
 
-def score_rate_ci(wins, draws, total, z=1.96):
+def score_rate_ci(wins, draws, total, z=1.96, pair_scores=None):
     if total <= 0:
         return 0.0, (0.0, 0.0)
-    sr = (wins + 0.5 * draws) / total
-    losses = total - wins - draws
-    var = (
-        wins * (1 - sr) ** 2 + draws * (0.5 - sr) ** 2 + losses * (0 - sr) ** 2
-    ) / total
-    se = math.sqrt(var / total) if var > 0 else 0.0
-    return sr, (max(0.0, sr - z * se), min(1.0, sr + z * se))
+    losses = max(0, int(total) - int(wins) - int(draws))
+    conf = 2.0 * _elo_mod._normal_cdf(float(z)) - 1.0
+    stats = paired_or_trinomial_score_stats(
+        int(wins),
+        int(draws),
+        losses,
+        confidence=min(max(conf, 0.5), 0.9999),
+        pair_scores=pair_scores,
+    )
+    return stats.score_rate, stats.score_ci
 
 
 def binomial_p_value(wins, total, p0=0.5):
-    if total < 30:
+    """Two-sided normal-approximated p-value valid for all total >= 1 (no <30 cliff)."""
+    if total <= 0:
         return 1.0
-    var = total * p0 * (1 - p0)
-    if var <= 0:
+    var = total * p0 * (1.0 - p0)
+    if var <= 0.0:
         return 1.0 if wins == total * p0 else 0.0
-    z = abs(wins - total * p0) / math.sqrt(var)
-    return min(1.0, 2.0 * (1.0 - 0.5 * (1.0 + math.erf(z / 1.4142135))))
+    z = abs(float(wins) - float(total) * float(p0)) / math.sqrt(var)
+    return min(1.0, max(0.0, 2.0 * (1.0 - _elo_mod._normal_cdf(z))))
 
 
 Z_TABLE = {0.90: 1.645, 0.95: 1.960, 0.99: 2.576}
@@ -766,21 +729,25 @@ class MatchRunner:
         logger=None,
     ):
         engine_name = eng_a.name()
-        tally = MatchTally(engine_name=engine_name, opponent_name=eng_b.name())
+        opp_name = eng_b.name()
+        tally = MatchTally(engine_name=engine_name, opponent_name=opp_name)
         ob_n = len(self.opening_book) if self.opening_book else 0
         for i in range(pair_start, pair_start + pair_count):
             oi = i % ob_n if ob_n else None
             idx = 2 * i
-            rec = self.play_game(eng_a, eng_b, f"g{idx:04d}", oi, collect_moves=False)
-            _accumulate_tally_record(tally, rec, engine_name)
+            rec1 = self.play_game(eng_a, eng_b, f"g{idx:04d}", oi, collect_moves=False)
+            _accumulate_tally_record(tally, rec1, engine_name)
             if logger is not None:
-                logger.log(rec)
-            rec = self.play_game(
+                logger.log(rec1)
+            rec2 = self.play_game(
                 eng_b, eng_a, f"g{idx + 1:04d}", oi, collect_moves=False
             )
-            _accumulate_tally_record(tally, rec, engine_name)
+            _accumulate_tally_record(tally, rec2, engine_name)
             if logger is not None:
-                logger.log(rec)
+                logger.log(rec2)
+            tally.pair_scores.extend(
+                extract_color_swapped_pair_scores([rec1, rec2], engine_name, opp_name)
+            )
         for idx in range(single_start, single_start + single_count):
             oi = idx % ob_n if ob_n else None
             rec = self.play_game(eng_a, eng_b, f"g{idx:04d}", oi, collect_moves=False)
@@ -975,6 +942,7 @@ class MatchRunner:
             if not progressed:
                 break
 
+        batch_records = []
         for sess in sessions:
             game = sess["game"]
             played = sess["ply"]
@@ -989,9 +957,16 @@ class MatchRunner:
                 played,
                 error=sess["error"],
             )
+            batch_records.append(rec)
             _accumulate_tally_record(tally, rec, engine_name)
             if logger is not None:
                 logger.log(rec)
+        if color_swap and batch_records:
+            tally.pair_scores.extend(
+                extract_color_swapped_pair_scores(
+                    batch_records, engine_name, eng_b.name()
+                )
+            )
         return tally
 
 
@@ -1008,6 +983,7 @@ class MatchTally:
     errors: int = 0
     voids: int = 0
     total: int = 0
+    pair_scores: List[float] = field(default_factory=list)
 
     @property
     def scored(self):
@@ -1053,6 +1029,10 @@ def tally_match(records, engine_name):
     t = MatchTally(engine_name=engine_name, opponent_name="")
     for r in records:
         _accumulate_tally_record(t, r, engine_name)
+    if t.opponent_name:
+        t.pair_scores = extract_color_swapped_pair_scores(
+            records, engine_name, t.opponent_name
+        )
     return t
 
 
@@ -1101,13 +1081,20 @@ class PromotionGate:
     def __init__(self, config=None):
         self.cfg = config or PromotionConfig()
 
-    def evaluate(self, tally):
+    def evaluate(self, tally, pair_scores=None):
         n = tally.scored
-        z = Z_TABLE.get(self.cfg.confidence, 1.96)
-        sr, sr_ci = score_rate_ci(tally.wins, tally.draws, n, z)
-        scored = tally.wins + 0.5 * tally.draws
-        wl = wilson_ci(scored, n, z)[0]
-        pv = binomial_p_value(scored, n, 0.5)
+        stats = paired_or_trinomial_score_stats(
+            tally.wins,
+            tally.draws,
+            tally.losses,
+            confidence=self.cfg.confidence,
+            threshold=0.5,
+            pair_scores=pair_scores if pair_scores is not None else getattr(tally, "pair_scores", None),
+        )
+        sr = stats.score_rate
+        sr_ci = stats.score_ci
+        wl = sr_ci[0]
+        pv = stats.p_value_gt_threshold
         sig = n >= self.cfg.min_games and pv < (1 - self.cfg.confidence)
         if n < self.cfg.min_games:
             verdict = PromotionVerdict.NEED_MORE
@@ -1344,10 +1331,11 @@ class TrainingEvaluator:
         self.sanity = SanityCheck(
             min_score_rate=self.cfg.sanity_min_score, num_games=self.cfg.sanity_games
         )
-        self.ladder = RatingLadder()
+        self.ladder = RatingLadder(reference_id="gen_0")
         if self.cfg.ladder_path and Path(self.cfg.ladder_path).exists():
             self.ladder.load(Path(self.cfg.ladder_path))
-        self.manifest = manifest or AnchorManifest.default_gomoku7()
+        # Self-contained default: empty anchor manifest (no external/fake anchors)
+        self.manifest = manifest if manifest is not None else AnchorManifest()
         self.calibrator = ScaleCalibrator(self.manifest)
         if self.cfg.champion_path and Path(self.cfg.champion_path).exists():
             self.champion = ChampionTracker.load(
@@ -1400,6 +1388,8 @@ class TrainingEvaluator:
             merged.errors += tally.errors
             merged.voids += tally.voids
             merged.total += tally.total
+            if getattr(tally, "pair_scores", None):
+                merged.pair_scores.extend(tally.pair_scores)
         return merged
 
     def _run_parallel_chunk(
@@ -1558,7 +1548,7 @@ class TrainingEvaluator:
         if self._eval_count % cfg.sanity_check_interval == 0:
             sr = self.sanity.check(candidate, game_factory, cfg.seed)
             result.sanity = sr.to_dict()
-        # Ladder update
+        # Ladder update (order- & chunk-invariant Whole-History BT-MLE)
         self.ladder.advance_period()
         self.ladder.record_match(
             candidate_key, champion_key, tally.wins, tally.draws, tally.losses
@@ -1568,18 +1558,30 @@ class TrainingEvaluator:
         a, b = self.calibrator.calibrate(self.ladder)
         cand_pub_raw = round(self.calibrator.published_elo(cand_rec.mu_elo), 1)
         champ_pub = round(self.calibrator.published_elo(champ_rec.mu_elo), 1)
-        cand_pub = (
-            max(cand_pub_raw, champ_pub)
-            if promo.verdict == PromotionVerdict.PROMOTE
-            else cand_pub_raw
-        )
+        # No artificial max() clamping: BT-MLE is naturally monotone and conserved.
+        cand_pub = cand_pub_raw
         match_delta = estimate_match_delta_elo(tally.wins, tally.draws, tally.losses)
         ladder_delta = cand_rec.mu_elo - champ_rec.mu_elo
+        pair_se = self.ladder.pairwise_se(candidate_key, champion_key)
+        pair_stats = paired_or_trinomial_score_stats(
+            tally.wins,
+            tally.draws,
+            tally.losses,
+            confidence=cfg.confidence,
+            threshold=0.5,
+            pair_scores=getattr(tally, "pair_scores", None),
+        )
         result.elo = {
             "candidate": round(cand_rec.mu_elo, 1),
             "champion": round(champ_rec.mu_elo, 1),
             "delta": round(match_delta, 1),
             "ladder_delta": round(ladder_delta, 1),
+            "candidate_se": round(cand_rec.rd_elo, 1),
+            "champion_se": round(champ_rec.rd_elo, 1),
+            "delta_se": round(pair_se if pair_se is not None else pair_stats.elo_se, 1),
+            "elo_ci95": [round(pair_stats.elo_ci[0], 1), round(pair_stats.elo_ci[1], 1)],
+            "stats_method": pair_stats.method,
+            "diagnostics": self.ladder.diagnostics(),
         }
         result.published = {
             "candidate_abs": cand_pub,
@@ -1588,6 +1590,7 @@ class TrainingEvaluator:
             "delta": round(cand_pub - champ_pub, 1),
             "scale_a": round(a, 4),
             "offset_b": round(b, 1),
+            "anchor_free": len(self.manifest.anchors) == 0,
         }
         if promo.verdict == PromotionVerdict.PROMOTE:
             self.champion.try_promote(
@@ -1648,36 +1651,31 @@ def _run_all():
     sr, ci = score_rate_ci(40, 20, 100)
     assert abs(sr - 0.50) < 0.001
     print("[PASS] Score rate CI")
-    # RD inflation
-    ladder = RatingLadder()
-    ladder.record_match("m", "random", 10, 0, 0)
-    rd0 = ladder.get("m").rd_elo
-    ladder.advance_period()
-    assert ladder.get("m").rd_elo > rd0
-    print("[PASS] RD inflation")
-    # Batch vs sequential
+    # Self-contained BT-MLE invariance (order + chunk + zero-sum gauge)
     ls = RatingLadder()
     ls.record_match("A", "B", 8, 1, 1)
     ls.record_match("A", "C", 1, 1, 8)
     lb = RatingLadder()
-    lb.update_from_period([("A", "B", 8, 1, 1), ("A", "C", 1, 1, 8)])
-    assert abs(ls.get("A").mu_elo - lb.get("A").mu_elo) > 0.5
-    print("[PASS] Batch vs sequential")
-    # Scale calibrator
+    lb.update_from_period([("A", "C", 1, 1, 8), ("A", "B", 8, 1, 1)])
+    assert abs(ls.get("A").mu_elo - lb.get("A").mu_elo) < 1e-6
+    assert abs(ls.get("B").mu_elo - lb.get("B").mu_elo) < 1e-6
+    assert abs(ls.get("C").mu_elo - lb.get("C").mu_elo) < 1e-6
+    assert abs(sum(r.mu_elo for r in ls.players.values())) < 1e-6
+    print("[PASS] Self-contained BT-MLE order/chunk/zero-sum invariance")
+    # Pure-translation scale calibrator (slope a == 1.0 always)
     mf = AnchorManifest(
         anchors=[
             AnchorEntry(id="A0", engine_hash="r", target_elo=0.0),
-            AnchorEntry(id="A1", engine_hash="u", target_elo=400.0),
         ]
     )
     ld = RatingLadder()
     ld.record_match("A0", "A1", 2, 1, 7)
     cal = ScaleCalibrator(mf)
     a, b = cal.calibrate(ld)
-    assert abs(cal.published_elo(ld.get("A0").mu_elo)) < 50
-    assert abs(cal.published_elo(ld.get("A1").mu_elo) - 400) < 50
-    print(f"[PASS] Scale calibrator (a={a:.3f}, b={b:.1f})")
-    print(f"\n[ALL PASS] 7 tests passed.")
+    assert a == 1.0
+    assert abs(cal.published_elo(ld.get("A0").mu_elo)) < 1e-6
+    print(f"[PASS] Pure-translation ScaleCalibrator (a={a:.3f}, b={b:.1f})")
+    print(f"\n[ALL PASS] Self-contained ELO tests passed.")
 
 
 if __name__ == "__main__":

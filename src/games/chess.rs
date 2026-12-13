@@ -66,6 +66,9 @@ const RANK_1: u64 = 0xFF;
 const RANK_2: u64 = 0xFF00;
 const RANK_7: u64 = 0x00FF_0000_0000_0000;
 const RANK_8: u64 = 0xFF00_0000_0000_0000;
+// Square-color masks (a1=sq 0 is dark, b1=sq 1 is light).
+const DARK_SQUARES: u64 = 0xAA55_AA55_AA55_AA55;
+const LIGHT_SQUARES: u64 = 0x55AA_55AA_55AA_55AA;
 
 pub const CHESS_POLICY_ACTIONS: usize = 64 * 73;
 const CHESS_POLICY_PLANES_PER_SQUARE: usize = 73;
@@ -877,6 +880,37 @@ impl Chess {
             }
         }
 
+        // Sanitize castling rights against actual king/rook placement so malformed
+        // FEN strings cannot corrupt bitboards during castling.
+        if (chess.bb[WK] & RANK_1) == 0 {
+            chess.castling &= !(WKS | WQS);
+        } else {
+            if (chess.castling & WKS) != 0
+                && (chess.bb[WR] & bit(make_sq(0, chess.rook_files[0]))) == 0
+            {
+                chess.castling &= !WKS;
+            }
+            if (chess.castling & WQS) != 0
+                && (chess.bb[WR] & bit(make_sq(0, chess.rook_files[1]))) == 0
+            {
+                chess.castling &= !WQS;
+            }
+        }
+        if (chess.bb[BK] & RANK_8) == 0 {
+            chess.castling &= !(BKS | BQS);
+        } else {
+            if (chess.castling & BKS) != 0
+                && (chess.bb[BR] & bit(make_sq(7, chess.rook_files[2]))) == 0
+            {
+                chess.castling &= !BKS;
+            }
+            if (chess.castling & BQS) != 0
+                && (chess.bb[BR] & bit(make_sq(7, chess.rook_files[3]))) == 0
+            {
+                chess.castling &= !BQS;
+            }
+        }
+
         // En passant
         if parts[3] != "-" {
             let bytes = parts[3].as_bytes();
@@ -1027,6 +1061,46 @@ impl Chess {
         fen
     }
 
+    /// Returns true iff `self.ep_sq` is valid AND the side to move has at least
+    /// one legal en-passant capture (including pin / king-safety check).
+    /// Required by FIDE Article 9.2.2 for exact threefold/fivefold repetition hashing.
+    pub fn has_legal_ep_capture(&self) -> bool {
+        if self.ep_sq >= 64 {
+            return false;
+        }
+        let ep = self.ep_sq;
+        let ep_file = file_of(ep);
+        let ep_rank = rank_of(ep);
+        let (pawn_bb, attacker_rank) = if self.side == WHITE {
+            if ep_rank == 0 {
+                return false;
+            }
+            (self.bb[WP], ep_rank - 1)
+        } else {
+            if ep_rank >= 7 {
+                return false;
+            }
+            (self.bb[BP], ep_rank + 1)
+        };
+        if ep_file > 0 {
+            let from = make_sq(attacker_rank, ep_file - 1);
+            if (pawn_bb & bit(from)) != 0
+                && self.move_preserves_king_safety(ChessMove::new(from, ep, 5))
+            {
+                return true;
+            }
+        }
+        if ep_file < 7 {
+            let from = make_sq(attacker_rank, ep_file + 1);
+            if (pawn_bb & bit(from)) != 0
+                && self.move_preserves_king_safety(ChessMove::new(from, ep, 5))
+            {
+                return true;
+            }
+        }
+        false
+    }
+
     fn compute_hash(&self) -> u64 {
         {
             let z = &*CZOB;
@@ -1040,7 +1114,7 @@ impl Chess {
                 h ^= z.side;
             }
             h ^= z.castle[self.castling as usize];
-            if self.ep_sq < 64 {
+            if self.ep_sq < 64 && self.has_legal_ep_capture() {
                 h ^= z.ep[file_of(self.ep_sq) as usize];
             }
             h
@@ -1377,11 +1451,11 @@ impl Chess {
         let piece_idx = self.piece_at(from, side);
         debug_assert!(piece_idx != usize::MAX, "no piece at from sq {}", from);
 
-        // Clear EP from hash
+        // Clear EP from hash (only if it was actually hashed under FIDE 9.2.2)
         {
             let z = &*CZOB;
-            if next.ep_sq < 64 {
-                next.hash ^= z.ep[file_of(next.ep_sq) as usize];
+            if self.ep_sq < 64 && self.has_legal_ep_capture() {
+                next.hash ^= z.ep[file_of(self.ep_sq) as usize];
             }
             next.hash ^= z.castle[next.castling as usize];
         }
@@ -1519,7 +1593,7 @@ impl Chess {
             let z = &*CZOB;
             next.hash ^= z.side;
             next.hash ^= z.castle[next.castling as usize];
-            if next.ep_sq < 64 {
+            if next.ep_sq < 64 && next.has_legal_ep_capture() {
                 next.hash ^= z.ep[file_of(next.ep_sq) as usize];
             }
         }
@@ -1575,25 +1649,22 @@ impl Chess {
         let wb = self.bb[WB].count_ones();
         let bn = self.bb[BN].count_ones();
         let bb = self.bb[BB].count_ones();
-        let white_minors = wn + wb;
-        let black_minors = bn + bb;
-        let total_minors = white_minors + black_minors;
+        let total_minors = wn + wb + bn + bb;
 
-        if total_minors == 0 {
+        // FIDE Article 5.2.2 dead positions:
+        //   - K vs K
+        //   - K+N vs K or K+B vs K
+        //   - K+B(s) vs K+B(s) where ALL bishops on the board share the same square color.
+        // Help-mate IS legally constructible in KB vs KB (opposite colors),
+        // KB vs KN, KN vs KN, and KNN vs K, so those are NOT dead positions.
+        if total_minors <= 1 {
             return true;
         }
-        if total_minors == 1 {
-            return true;
-        }
-
-        // K+minor vs K+minor are dead positions: neither side can ever mate.
-        if white_minors == 1 && black_minors == 1 {
-            return true;
-        }
-
-        // Two knights cannot force or construct mate against a lone king.
-        if (wn == 2 && wb == 0 && black_minors == 0) || (bn == 2 && bb == 0 && white_minors == 0) {
-            return true;
+        if wn == 0 && bn == 0 {
+            let all_bishops = self.bb[WB] | self.bb[BB];
+            if (all_bishops & LIGHT_SQUARES) == 0 || (all_bishops & DARK_SQUARES) == 0 {
+                return true;
+            }
         }
 
         false
@@ -1759,7 +1830,7 @@ impl GameState for Chess {
     }
 
     fn idx_to_move(&self, idx: usize) -> Option<ChessMove> {
-        if idx >= CHESS_POLICY_ACTIONS {
+        if idx >= CHESS_POLICY_ACTIONS || self.is_terminal() {
             return None;
         }
         self.generate_legal_moves()
@@ -2223,15 +2294,25 @@ mod tests {
     }
 
     #[test]
-    fn test_insufficient_kbk_vs_knk() {
+    fn test_not_insufficient_kbk_vs_knk_and_checkmate_witness() {
+        // FIDE 5.2.2: K+B vs K+N is NOT a dead position because help-mate is legal.
         let c = Chess::from_fen("4k3/8/8/8/8/8/6n1/4KB2 w - - 0 1").unwrap();
-        assert!(c.is_insufficient_material());
+        assert!(!c.is_insufficient_material());
+        let mate = Chess::from_fen("kn6/1B6/1K6/8/8/8/8/8 b - - 0 1").unwrap();
+        assert!(!mate.is_insufficient_material());
+        assert_eq!(mate.terminal_status(), TerminalStatus::Checkmate);
+        assert_eq!(mate.outcome(), -1.0);
     }
 
     #[test]
-    fn test_insufficient_knnk() {
+    fn test_not_insufficient_knnk_and_checkmate_witness() {
+        // FIDE 5.2.2: K+N+N vs K is NOT a dead position because help-mate is legal.
         let c = Chess::from_fen("4k3/8/8/8/8/8/6N1/4K1N1 w - - 0 1").unwrap();
-        assert!(c.is_insufficient_material());
+        assert!(!c.is_insufficient_material());
+        let mate = Chess::from_fen("k7/2N5/1KN5/8/8/8/8/8 b - - 0 1").unwrap();
+        assert!(!mate.is_insufficient_material());
+        assert_eq!(mate.terminal_status(), TerminalStatus::Checkmate);
+        assert_eq!(mate.outcome(), -1.0);
     }
 
     #[test]
@@ -2744,9 +2825,89 @@ mod tests {
 
     #[test]
     fn test_not_insufficient_kbkb_diff_color() {
-        // Even opposite-colored lone bishops are a dead position under FIDE 5.2.2.
+        // FIDE 5.2.2: opposite-colored bishops CAN construct legal checkmate.
         let c = Chess::from_fen("4k3/8/8/8/8/1b6/8/2B1K3 w - - 0 1").unwrap();
-        assert!(c.is_insufficient_material());
+        assert!(!c.is_insufficient_material());
+        let mate = Chess::from_fen("kb6/8/1K6/3B4/8/8/8/8 b - - 0 1").unwrap();
+        assert!(!mate.is_insufficient_material());
+        assert_eq!(mate.terminal_status(), TerminalStatus::Checkmate);
+        assert_eq!(mate.outcome(), -1.0);
+    }
+
+    #[test]
+    fn test_not_insufficient_kn_vs_kn_checkmate_witness() {
+        let mate = Chess::from_fen("kn6/2N5/1K6/8/8/8/8/8 b - - 0 1").unwrap();
+        assert!(!mate.is_insufficient_material());
+        assert_eq!(mate.terminal_status(), TerminalStatus::Checkmate);
+    }
+
+    #[test]
+    fn test_fide_922_ep_hash_and_threefold_repetition() {
+        let find_uci = |state: &Chess, uci: &str| -> ChessMove {
+            state
+                .generate_legal_moves()
+                .into_iter()
+                .find(|m| m.to_uci() == uci)
+                .unwrap_or_else(|| panic!("UCI move {uci} not legal in {}", state.to_fen()))
+        };
+
+        // Case 1: Double pawn push with NO adjacent enemy pawn -> EP is NOT hashed,
+        // so returning twice triggers exact threefold repetition on the 3rd occurrence.
+        let mut c = Chess::standard();
+        c = c.apply_move(find_uci(&c, "e2e4"));
+        let hash_after_e4 = c.hash();
+        assert_eq!(hash_after_e4, c.compute_hash());
+        assert!(!c.has_legal_ep_capture());
+        for uci in ["g8f6", "g1f3", "f6g8", "f3g1"] {
+            let mv = find_uci(&c, uci);
+            c = c.apply_move(mv);
+            assert_eq!(c.hash(), c.compute_hash());
+        }
+        assert_eq!(c.hash(), hash_after_e4);
+        assert_eq!(c.repetition_count(), 2);
+        for uci in ["g8f6", "g1f3", "f6g8", "f3g1"] {
+            let mv = find_uci(&c, uci);
+            c = c.apply_move(mv);
+        }
+        assert_eq!(c.repetition_count(), 3);
+        assert!(c.is_threefold_claimable());
+
+        // Case 2: Double pawn push where adjacent enemy pawn IS pinned to its King ->
+        // EP capture is illegal, so position hashes identically after cycle.
+        let mut pinned2 = Chess::from_fen("8/8/8/8/R2p3k/8/4P3/4K3 w - - 0 1").unwrap();
+        pinned2 = pinned2.apply_move(find_uci(&pinned2, "e2e4"));
+        assert!(!pinned2.has_legal_ep_capture());
+        let h_pin = pinned2.hash();
+        for uci in ["h4h3", "e1f1", "h3h4", "f1e1"] {
+            let mv = find_uci(&pinned2, uci);
+            pinned2 = pinned2.apply_move(mv);
+            assert_eq!(pinned2.hash(), pinned2.compute_hash());
+        }
+        assert_eq!(pinned2.hash(), h_pin);
+        assert_eq!(pinned2.repetition_count(), 2);
+
+        // Case 3: Legal EP capture exists -> 1st occurrence has EP right, so after
+        // cycling back without EP right, hash MUST differ (repetition_count == 1).
+        let mut legal_ep = Chess::from_fen("4k3/8/8/8/3p4/8/4P3/4K3 w - - 0 1").unwrap();
+        legal_ep = legal_ep.apply_move(find_uci(&legal_ep, "e2e4"));
+        assert!(legal_ep.has_legal_ep_capture());
+        let h_with_ep = legal_ep.hash();
+        for uci in ["e8f8", "e1f1", "f8e8", "f1e1"] {
+            let mv = find_uci(&legal_ep, uci);
+            legal_ep = legal_ep.apply_move(mv);
+            assert_eq!(legal_ep.hash(), legal_ep.compute_hash());
+        }
+        assert!(!legal_ep.has_legal_ep_capture());
+        assert_ne!(legal_ep.hash(), h_with_ep);
+        assert_eq!(legal_ep.repetition_count(), 1);
+    }
+
+    #[test]
+    fn test_from_fen_sanitizes_invalid_castling_without_rook_and_idx_to_move_terminal() {
+        let c = Chess::from_fen("4k3/8/8/8/8/8/8/4K3 w KQkq - 0 1").unwrap();
+        assert_eq!(c.castling, 0);
+        assert!(c.is_terminal());
+        assert!(c.idx_to_move(0).is_none());
     }
 
     // ── Threefold repetition ──

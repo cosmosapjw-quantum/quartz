@@ -216,12 +216,76 @@ def normalize_sparse_policy(policy, n_actions=None):
     return sparse_policy_from_entries(policy, n_actions)
 
 
+def _apply_d4_to_example(example: ReplayExample, sym: int, board_size: int, pass_action: int | None) -> ReplayExample:
+    """Apply dihedral D4 symmetry `sym in 0..7` equivariantly to (state, policy)."""
+    sym = int(sym) & 7
+    if sym == 0:
+        return example
+    state = np.asarray(example.state, dtype=np.float32)
+    if state.ndim != 3 or state.shape[1] != board_size or state.shape[2] != board_size:
+        return example
+
+    rot = sym & 3
+    flip = (sym & 4) != 0
+    s_new = np.rot90(state, k=rot, axes=(1, 2))
+    if flip:
+        s_new = np.flip(s_new, axis=2)
+    s_new = np.ascontiguousarray(s_new, dtype=np.float32)
+
+    n2 = board_size * board_size
+    pol = example.policy
+    if pol.idx.size > 0:
+        new_idx = np.empty_like(pol.idx)
+        for k in range(pol.idx.size):
+            a = int(pol.idx[k])
+            if pass_action is not None and a == pass_action:
+                new_idx[k] = a
+            elif 0 <= a < n2:
+                r, c = divmod(a, board_size)
+                # Match np.rot90(axes=(1, 2), k=rot) then optional horizontal flip
+                for _ in range(rot):
+                    r, c = board_size - 1 - c, r
+                if flip:
+                    c = board_size - 1 - c
+                new_idx[k] = r * board_size + c
+            else:
+                new_idx[k] = a
+        pol_new = SparsePolicyTarget(
+            idx=new_idx, val=pol.val.copy(), n_actions=pol.n_actions
+        )
+    else:
+        pol_new = pol
+    return ReplayExample(
+        state=s_new,
+        policy=pol_new,
+        value=example.value,
+        metadata=example.metadata,
+    )
+
+
 class ReplayBuffer:
-    def __init__(self, capacity, recent_fraction=0.0, recent_window=0):
+    def __init__(
+        self,
+        capacity,
+        recent_fraction=0.0,
+        recent_window=0,
+        seed=None,
+        symmetry_augment=False,
+        board_size=None,
+        pass_action=None,
+    ):
         self.buf = _RingBuffer(capacity)
         self._lock = threading.Lock()
         self.recent_fraction = float(max(0.0, min(1.0, recent_fraction)))
         self.recent_window = int(max(0, recent_window))
+        self.seed = seed
+        self._rng = random.Random(int(seed)) if seed is not None else random
+        self._np_rng = (
+            np.random.default_rng(int(seed)) if seed is not None else None
+        )
+        self.symmetry_augment = bool(symmetry_augment)
+        self.board_size = int(board_size) if board_size is not None else None
+        self.pass_action = int(pass_action) if pass_action is not None else None
 
     def _make_example(self, state, policy, value, metadata=None):
         sparse_policy = normalize_sparse_policy(policy)
@@ -277,20 +341,31 @@ class ReplayBuffer:
         traces=None,
         actor_generation=None,
         actor_id=None,
+        players=None,
     ):
-        """Add a full game using side-to-move values at each ply.
+        """Add a full game using exact side-to-move values at each ply.
 
-        `actor_generation` and `actor_id`, when provided, are stamped into
-        every per-sample metadata dict so replay samples remain traceable to
-        the immutable actor snapshot that produced them.
+        Per-ply side-to-move priority:
+          1. Explicit `players[i]` (`+1` or `-1`) when provided.
+          2. `traces[i]["player"]` stamped by self-play (critical for odd-ply
+             fair openings where ply 0 is White `-1`!).
+          3. Fallback alternation from `start_player`.
         """
         with self._lock:
             for i, (state, policy) in enumerate(zip(states, policies)):
-                player_to_move = start_player if (i % 2 == 0) else -start_player
+                trace_row = traces[i] if traces is not None and i < len(traces) else None
+                if players is not None and i < len(players):
+                    player_to_move = 1 if int(players[i]) > 0 else -1
+                elif (
+                    isinstance(trace_row, dict)
+                    and trace_row.get("player") in (1, -1)
+                ):
+                    player_to_move = int(trace_row["player"])
+                else:
+                    player_to_move = start_player if (i % 2 == 0) else -start_player
                 value = outcome * player_to_move
-                metadata = traces[i] if traces is not None and i < len(traces) else None
                 metadata = self._stamp_actor_generation(
-                    metadata, actor_generation, actor_id=actor_id
+                    trace_row, actor_generation, actor_id=actor_id
                 )
                 self.buf.append(
                     self._make_example(state, policy, value, metadata=metadata)
@@ -306,14 +381,23 @@ class ReplayBuffer:
         traces=None,
         actor_generation=None,
         actor_id=None,
+        players=None,
     ):
         with self._lock:
             for i, (state, policy) in enumerate(zip(states, policies)):
-                player_to_move = start_player if (i % 2 == 0) else -start_player
+                trace_row = traces[i] if traces is not None and i < len(traces) else None
+                if players is not None and i < len(players):
+                    player_to_move = 1 if int(players[i]) > 0 else -1
+                elif (
+                    isinstance(trace_row, dict)
+                    and trace_row.get("player") in (1, -1)
+                ):
+                    player_to_move = int(trace_row["player"])
+                else:
+                    player_to_move = start_player if (i % 2 == 0) else -start_player
                 value = outcome * player_to_move
-                metadata = traces[i] if traces is not None and i < len(traces) else None
                 metadata = self._stamp_actor_generation(
-                    metadata, actor_generation, actor_id=actor_id
+                    trace_row, actor_generation, actor_id=actor_id
                 )
                 self.buf.append(
                     self._make_sparse_example(
@@ -326,7 +410,7 @@ class ReplayBuffer:
         if sample_n <= 0:
             return []
         if self.recent_fraction <= 0.0 or self.recent_window <= 0:
-            return random.sample(range(total_size), sample_n)
+            return self._rng.sample(range(total_size), sample_n)
 
         recent_start = max(0, total_size - min(self.recent_window, total_size))
         recent_indices = range(recent_start, total_size)
@@ -338,14 +422,14 @@ class ReplayBuffer:
 
         chosen = []
         if n_recent > 0:
-            chosen.extend(random.sample(recent_indices, n_recent))
+            chosen.extend(self._rng.sample(recent_indices, n_recent))
         if n_older > 0:
-            chosen.extend(random.sample(older_indices, n_older))
+            chosen.extend(self._rng.sample(older_indices, n_older))
 
         if len(chosen) < sample_n:
             chosen_set = set(chosen)
             remaining_pool = [i for i in range(total_size) if i not in chosen_set]
-            chosen.extend(random.sample(remaining_pool, sample_n - len(chosen)))
+            chosen.extend(self._rng.sample(remaining_pool, sample_n - len(chosen)))
         return chosen
 
     def _sample_indices_locked(self, n):
@@ -374,14 +458,26 @@ class ReplayBuffer:
         # [OPT] Vectorized index sampling — single numpy call instead of n_steps Python loops
         snap_len = len(snapshot)
         if self.recent_fraction <= 0.0 or self.recent_window <= 0:
-            all_indices = np.random.randint(0, snap_len, size=total_needed)
-            examples = [snapshot[i] for i in all_indices]
+            if self._np_rng is not None:
+                all_indices = self._np_rng.integers(0, snap_len, size=total_needed)
+            else:
+                all_indices = np.random.randint(0, snap_len, size=total_needed)
+            examples = [snapshot[int(i)] for i in all_indices]
         else:
             examples = []
             for _ in range(n_steps):
                 examples.extend(
                     self._sample_examples_from_snapshot(snapshot, batch_size)
                 )
+        if self.symmetry_augment and self.board_size and examples:
+            if self._np_rng is not None:
+                syms = self._np_rng.integers(0, 8, size=len(examples))
+            else:
+                syms = np.random.randint(0, 8, size=len(examples))
+            examples = [
+                _apply_d4_to_example(ex, int(sym), self.board_size, self.pass_action)
+                for ex, sym in zip(examples, syms)
+            ]
         if not examples:
             return None
         dataset = ReplayDataset(examples)

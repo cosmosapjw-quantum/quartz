@@ -270,13 +270,12 @@ class GomokuEncoder(GameEncoder):
 
 
 class GoEncoder(GameEncoder):
-    """17-plane encoder for Go.
+    """17-plane AlphaGo-Zero-style history encoder for Go (matching Rust Go::encode_planes).
 
-    Planes 0-7:   current player's stones by liberties (1,2,3,4,5,6,7,8+)
-    Planes 8-15:  opponent's stones by liberties (1,2,3,4,5,6,7,8+)
-    Plane 16:     color indicator (1.0 if current player is black)
-
-    This matches the AlphaGo Zero encoding (simplified — no history planes).
+    Planes 0-15:  8 timesteps (t=0..7) of (current player's stones, opponent's stones)
+                  (`encode()` populates t=0 planes 0-1; full history is built by
+                  `encode_board_with_history` / Rust `Go::encode_planes_into`).
+    Plane 16:     color indicator (1.0 if current player is black, else 0.0)
     """
 
     def __init__(self, board_size: int = 9):
@@ -405,6 +404,7 @@ ENCODERS = {
     "gomoku7": lambda: GomokuEncoder(board_size=7, win_len=4),
     "gomoku15": lambda: GomokuEncoder(board_size=15, win_len=5),
     "gomoku15_free": lambda: GomokuEncoder(board_size=15, win_len=5),
+    "gomoku15_free_fair": lambda: GomokuEncoder(board_size=15, win_len=5),
     "gomoku15_std": lambda: GomokuEncoder(board_size=15, win_len=5),
     "gomoku15_omok": lambda: GomokuEncoder(board_size=15, win_len=5),
     "gomoku15_renju": lambda: GomokuEncoder(board_size=15, win_len=5),
@@ -442,23 +442,23 @@ def get_encoder(game_name: str) -> GameEncoder:
 def _run_tests():
     print("Testing encoders...")
 
-    # Gomoku encode/decode roundtrip
+    # Gomoku encode/decode roundtrip (17-channel history format)
     enc = GomokuEncoder(7, 4)
     board = np.zeros(49, dtype=np.int8)
     board[24] = 1
     board[25] = -1
     t = enc.encode(board, 1)
-    assert t.shape == (3, 7, 7), f"Wrong shape: {t.shape}"
+    assert t.shape == (17, 7, 7), f"Wrong shape: {t.shape}"
     assert t[0, 3, 3] == 1.0, "Current player stone missing"
     assert t[1, 3, 4] == 1.0, "Opponent stone missing"
-    assert t[2, 0, 0] == 1.0, "Color plane missing"
+    assert t[16, 0, 0] == 1.0, "Color plane missing"
     b2 = enc.decode(t, 1)
     assert b2[24] == 1 and b2[25] == -1, f"Roundtrip failed: {b2[24]}, {b2[25]}"
     print("  [PASS] GomokuEncoder 7×7 roundtrip")
 
     # Gomoku 15×15
     enc15 = GomokuEncoder(15, 5)
-    assert enc15.n_channels == 3 and enc15.n_actions == 225
+    assert enc15.n_channels == 17 and enc15.n_actions == 225
     board15 = np.zeros(225, dtype=np.int8)
     board15[112] = 1
     t15 = enc15.encode(board15, 1)
@@ -472,7 +472,6 @@ def _run_tests():
     board[23] = 1  # 3-in-a-row
     prior = enc.heuristic_prior(board, 1)
     assert prior.shape == (49,)
-    # Position 24 should be winning (already has a stone, skip to another test)
     board2 = np.zeros(49, dtype=np.int8)
     board2[21] = 1
     board2[22] = 1
@@ -487,7 +486,7 @@ def _run_tests():
     assert lv > 0.5, f"Should detect strong threat, got {lv}"
     print("  [PASS] GomokuEncoder fast_leaf_value")
 
-    # Go encoder
+    # Go encoder (17-channel history format)
     go_enc = GoEncoder(9)
     assert go_enc.n_channels == 17 and go_enc.n_actions == 82
     go_board = np.zeros(81, dtype=np.int8)
@@ -495,17 +494,15 @@ def _run_tests():
     go_board[41] = -1
     gt = go_enc.encode(go_board, 1)
     assert gt.shape == (17, 9, 9)
+    assert gt[0, 4, 4] == 1.0 and gt[1, 4, 5] == 1.0 and gt[16, 0, 0] == 1.0
     gb = go_enc.decode(gt, 1)
-    assert gb[40] == 1 and gb[41] == -1, f"Go roundtrip failed"
+    assert gb[40] == 1 and gb[41] == -1, "Go roundtrip failed"
     print("  [PASS] GoEncoder 9×9 roundtrip")
 
-    # Go liberty counting
-    # Stone at center with 4 liberties
+    # Go liberty helper
     go_b2 = np.zeros(81, dtype=np.int8)
     go_b2[40] = 1  # center of 9×9
-    gt2 = go_enc.encode(go_b2, 1)
-    # Should be on liberty plane 3 (4 liberties → index 3)
-    assert gt2[3, 4, 4] == 1.0, f"Center stone should have 4 libs (plane 3)"
+    assert go_enc._count_liberties(go_b2, 40, 1) == 4, "Center stone should have 4 libs"
     print("  [PASS] GoEncoder liberty counting")
 
     # Chess encoder

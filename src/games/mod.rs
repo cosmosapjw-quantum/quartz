@@ -5,6 +5,7 @@ pub mod chess;
 pub mod go;
 pub mod gomoku;
 pub mod gomoku15;
+pub mod gomoku_openings;
 pub mod othello;
 pub mod tictactoe;
 

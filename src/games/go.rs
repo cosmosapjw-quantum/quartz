@@ -748,13 +748,19 @@ impl Go {
 
         let mut basic_legal = false;
         let mut has_empty_neighbor = false;
-        let mut capture_possible = false;
+        let mut has_adjacent_opp = false;
 
-        // Fast path 1: if ANY neighbor is empty → guaranteed ≥1 liberty
+        // Fast path 1: scan all neighbors once for empty cells AND adjacent opponent groups.
+        // We MUST NOT skip `has_adjacent_opp` when `has_empty_neighbor` is true, because
+        // capturing an adjacent 1-liberty opponent group changes the post-move Zobrist hash
+        // needed for Chinese superko checks.
         for nb in self.neighbors(pos) {
-            if self.board[nb] == 0 {
+            let v = self.board[nb];
+            if v == 0 {
                 has_empty_neighbor = true;
                 basic_legal = true;
+            } else if v == opp {
+                has_adjacent_opp = true;
             }
         }
 
@@ -775,7 +781,6 @@ impl Go {
                         scratch.checked[s] = checked_epoch;
                     }
                     if lib_count == 1 {
-                        capture_possible = true;
                         basic_legal = true;
                         return;
                     }
@@ -807,9 +812,10 @@ impl Go {
             return false;
         }
 
-        // Chinese superko: hash-only check (no full state construction)
+        // Chinese superko: hash-only check (no full state construction).
+        // Only use the non-capturing fast hash when NO adjacent opponent stone can be captured.
         if self.ruleset == GoRuleset::Chinese {
-            let next_hash = if has_empty_neighbor && !capture_possible {
+            let next_hash = if has_empty_neighbor && !has_adjacent_opp {
                 let z = &*GZOB;
                 self.hash ^ z.piece[(color - 1) as usize][pos] ^ z.side
             } else {
@@ -2494,6 +2500,45 @@ mod tests {
         };
         Arc::make_mut(&mut g.hash_history).push(candidate);
         assert!(!g.is_legal(40));
+    }
+
+    #[test]
+    fn test_chinese_superko_rejects_capture_with_empty_neighbor_repeating_hash() {
+        // Adversarial regression test for Bug GO1:
+        // Black plays at (1,0) which has an EMPTY neighbor (2,0) AND captures
+        // a 1-liberty White stone at (0,0) (surrounded by Black at (0,1)).
+        // If `is_legal` skipped opponent-capture hashing because of the empty neighbor,
+        // it would fail to detect that the post-capture hash repeats history!
+        let mut board = vec![0u8; 25];
+        board[0] = 2; // (0,0) White
+        board[1] = 1; // (0,1) Black
+        let mut g = Go::from_board_with_options(
+            5,
+            7.5,
+            &board,
+            1,
+            GoRuleset::Chinese,
+            GoScoring::Area,
+            false,
+            0,
+            None,
+            0,
+            0,
+        );
+        let target = 5usize; // (1,0): neighbors (0,0)=W (1 lib!), (1,1)=empty, (2,0)=empty
+        let post_capture_state = g.apply_move(target as u16);
+        assert_eq!(post_capture_state.board[0], 0, "W at (0,0) must be captured");
+        assert_eq!(post_capture_state.board[target], 1);
+        // Inject post_capture_state.hash into g.hash_history to simulate a superko cycle
+        Arc::make_mut(&mut g.hash_history).push(post_capture_state.hash);
+        assert!(
+            !g.is_legal(target),
+            "Chinese superko must reject capture move with empty neighbor when post-capture hash repeats"
+        );
+        assert!(
+            !g.legal_moves().contains(&(target as u16)),
+            "legal_moves() must also exclude the superko-violating capture"
+        );
     }
 
     #[test]

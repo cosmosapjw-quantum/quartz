@@ -151,7 +151,9 @@ impl LoadedGomocupBundle {
     #[cfg(any(feature = "onnx", test))]
     pub fn supports_variant(&self, variant: GomokuVariant) -> bool {
         match self.manifest.game.as_deref().unwrap_or("gomoku15") {
-            "gomoku15" | "gomoku15_free" => variant == GomokuVariant::Freestyle,
+            "gomoku15" | "gomoku15_free" | "gomoku15_free_fair" => {
+                variant == GomokuVariant::Freestyle
+            }
             "gomoku15_std" => variant == GomokuVariant::Standard,
             "gomoku15_renju" => variant == GomokuVariant::Renju,
             "gomoku15_caro" => variant == GomokuVariant::Caro,

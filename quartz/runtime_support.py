@@ -199,6 +199,13 @@ SEARCH_MANIFEST_KEYS = (
     "meta_cert",
     "meta_kappa",
     "meta_kappa_min",
+    # Gomoku fair-opening contract keys (absent keys leave legacy manifest hashes unchanged)
+    "fair_opening",
+    "fair_opening_style",
+    "fair_opening_min_plies",
+    "fair_opening_max_plies",
+    "fair_opening_balance_window",
+    "fair_opening_book_size",
 )
 
 SEARCH_RUNTIME_KEYS = tuple(

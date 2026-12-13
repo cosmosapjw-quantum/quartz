@@ -282,7 +282,17 @@ class TreeMCTS:
                     .to(self.device)
                 )
                 logits, val = self.model(x)
-                probs = torch_module.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
+                logits_np = logits.squeeze(0).cpu().numpy().astype(np.float64, copy=False)
+                n2 = min(self.board_size**2, self.n_actions)
+                legal_idx = [i for i in range(n2) if board[i] == 0]
+                if legal_idx:
+                    legal_logits = logits_np[legal_idx]
+                    shifted = legal_logits - np.max(legal_logits)
+                    exp_l = np.exp(shifted)
+                    probs = np.zeros(self.n_actions, dtype=np.float32)
+                    probs[legal_idx] = (exp_l / np.sum(exp_l)).astype(np.float32)
+                else:
+                    probs = torch_module.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
                 return probs, val.item()
         probs = np.ones(self.n_actions, dtype=np.float32)
         n2 = self.board_size**2
@@ -718,14 +728,17 @@ def arena_3agent(
     best_fn = lambda b, p: nn_move(mcts_best, b, p)
     rand_fn = lambda b, p: rand_agent.choose_move(b, p, board_size)
 
+    from quartz.elo import fit_bradley_terry_elo, paired_or_trinomial_score_stats
+
     pairs = [
         ("current", "random_rollout", curr_fn, rand_fn),
         ("best", "random_rollout", best_fn, rand_fn),
         ("current", "best", curr_fn, best_fn),
     ]
-    results = {name: [] for name in ["current", "best", "random_rollout"]}
+    edges = []
+    head_to_head = (0, 0, 0)
 
-    print("  3-Agent Round-Robin Arena:")
+    print("  3-Agent Round-Robin Arena (Self-Contained BT-MLE):")
     for name_a, name_b, fn_a, fn_b in pairs:
         wa, wb, d = 0, 0, 0
         for gi in range(games_per_pair):
@@ -737,27 +750,44 @@ def arena_3agent(
                 wb += 1
             else:
                 d += 1
-            results[name_a].append((name_b, sa))
-            results[name_b].append((name_a, sb))
         print(f"    {name_a} vs {name_b}: {wa}-{wb}-{d}")
+        total = wa + wb + d
+        if total > 0:
+            edges.append((name_a, name_b, wa + 0.5 * d, float(total)))
+        if name_a == "current" and name_b == "best":
+            head_to_head = (wa, d, wb)
 
-    for name, opp_results in results.items():
-        glicko.update(name, opp_results)
-
-    glicko.deflation_adjust("random_rollout", 1000.0)
+    fit = fit_bradley_terry_elo(
+        ["current", "best", "random_rollout"], edges, reference_id=None
+    )
+    for name, row in fit["players"].items():
+        glicko.ratings[name] = Glicko2Rating(mu=row["elo"], phi=row["se"], sigma=0.06)
     glicko.save()
 
-    print("  Ratings (Glicko-2, deflation-adjusted):")
+    print("  Ratings (Self-Contained BT-MLE, zero-centered):")
     for name, r in glicko.leaderboard():
-        print(f"    {name:20s}  {r.mu:7.1f} ± {r.phi:.1f}")
+        print(f"    {name:20s}  {r.mu:+7.1f} ± {r.phi:.1f}")
 
-    curr_r = glicko.ratings.get("current", Glicko2Rating())
-    best_r = glicko.ratings.get("best", Glicko2Rating())
-    promoted = curr_r.mu > best_r.mu + 30
+    curr_r = glicko.ratings.get("current", Glicko2Rating(mu=0.0))
+    best_r = glicko.ratings.get("best", Glicko2Rating(mu=0.0))
+    h2h_stats = paired_or_trinomial_score_stats(
+        head_to_head[0], head_to_head[1], head_to_head[2], confidence=0.95, threshold=0.5
+    )
+    promoted = bool(
+        curr_r.mu > best_r.mu
+        and h2h_stats.score_rate >= 0.55
+        and h2h_stats.p_value_gt_threshold < 0.05
+    )
     if promoted:
-        print(f"  → PROMOTED: current ({curr_r.mu:.0f}) > best ({best_r.mu:.0f})")
+        print(
+            f"  → PROMOTED: current ({curr_r.mu:+.1f}) > best ({best_r.mu:+.1f}), "
+            f"sr={h2h_stats.score_rate:.3f}, p={h2h_stats.p_value_gt_threshold:.4f}"
+        )
     else:
-        print(f"  → NOT promoted: current ({curr_r.mu:.0f}) vs best ({best_r.mu:.0f})")
+        print(
+            f"  → NOT promoted: current ({curr_r.mu:+.1f}) vs best ({best_r.mu:+.1f}), "
+            f"sr={h2h_stats.score_rate:.3f}, p={h2h_stats.p_value_gt_threshold:.4f}"
+        )
 
     return {k: v.to_dict() for k, v in glicko.ratings.items()}, promoted
 

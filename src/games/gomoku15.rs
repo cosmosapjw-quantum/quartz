@@ -261,6 +261,38 @@ impl Gomoku15 {
         Self::new(GomokuVariant::Caro)
     }
 
+    /// Reconstruct state from a legal opening move sequence, preserving full
+    /// move order, Zobrist hash, `last_mv`, `near_black`, and 17-channel history.
+    pub fn from_opening_moves(variant: GomokuVariant, moves: &[u16]) -> Result<Self, String> {
+        let mut state = Self::new(variant);
+        for (ply, &mv) in moves.iter().enumerate() {
+            let pos = mv as usize;
+            if state.is_terminal() {
+                return Err(format!(
+                    "opening move {} at ply {} applied to terminal state",
+                    mv, ply
+                ));
+            }
+            if pos >= N2 {
+                return Err(format!("opening move {} out of bounds at ply {}", mv, ply));
+            }
+            if state.board[pos] != 0 {
+                return Err(format!(
+                    "opening move {} targets occupied cell at ply {}",
+                    mv, ply
+                ));
+            }
+            if state.side == 1 && state.is_forbidden(pos) {
+                return Err(format!(
+                    "opening move {} is forbidden for Black under {:?} at ply {}",
+                    mv, variant, ply
+                ));
+            }
+            state = state.apply_move(mv);
+        }
+        Ok(state)
+    }
+
     /// Reconstruct state from board array.
     /// board[i]: +1=black, -1=white, 0=empty. player: +1 or -1.
     pub fn from_board(board: &[i8], player: i8, variant: GomokuVariant) -> Self {
@@ -453,6 +485,9 @@ impl Gomoku15 {
     /// Hypothetical: would placing `val` at `pos` form a winning line?
     /// Does NOT require the stone to be placed on the board.
     fn would_win(&self, pos: usize, val: u8) -> bool {
+        if pos >= N2 || self.board[pos] != 0 || self.is_terminal() {
+            return false;
+        }
         let r = Self::row(pos);
         let c = Self::col(pos);
         let is_black = val == 1;
@@ -527,9 +562,12 @@ impl Gomoku15 {
     }
 
     /// Compute whether placing BLACK at `pos` would be forbidden.
-    /// **Phase 1.5 최적화**: 4방향 × 9-cell 배열을 한 번만 읽고,
-    /// would_win / is_overline / is_double_three / is_double_four 모두에 재사용.
-    /// 셀당 보드 읽기: 100회 → 36회.
+    ///
+    /// - `Renju`: Full-board RIF Rules 9.2 & 9.3 recursive solver (exact-5 win
+    ///   override, overline >=6, single/multi-line double-four, and recursive
+    ///   active open-three requiring a non-forbidden Straight-Four promotion).
+    /// - `Omok`: Full-board (no radius-4 clipping) overline + syntactic open-three
+    ///   double-three check preserving Korean Omok `W _ B B B _ W` rules.
     fn compute_black_forbidden(&self, pos: usize) -> bool {
         match self.rules {
             GomokuVariant::Freestyle | GomokuVariant::Standard | GomokuVariant::Caro => {
@@ -537,37 +575,236 @@ impl Gomoku15 {
             }
             _ => {}
         }
-        if self.board[pos] != 0 {
+        if pos >= N2 || self.board[pos] != 0 {
             return false;
         }
         if !self.nb_get(pos) {
             return false;
         }
 
-        // ── 1. Read 4 × 9-cell arrays ONCE ──
-        // v[dir][0..8], pos at index 4 (hypothetical black), OOB=3
+        match self.rules {
+            GomokuVariant::Renju => {
+                let mut board = self.board;
+                Self::is_renju_forbidden_on_board(&mut board, pos, 0)
+            }
+            GomokuVariant::Omok => self.compute_omok_black_forbidden(pos),
+            _ => false,
+        }
+    }
+
+    #[inline]
+    fn cell_at_board(board: &[u8; N2], r: i32, c: i32) -> u8 {
+        if Self::in_bounds(r, c) {
+            board[Self::to_pos(r, c)]
+        } else {
+            3
+        }
+    }
+
+    /// Measure contiguous Black (`1`) run length through `(r, c)` along `(dr, dc)`.
+    /// Returns `(bwd, fwd)` counts excluding `(r, c)` itself; total length is `1 + bwd + fwd`.
+    #[inline]
+    fn black_run_extents(board: &[u8; N2], r: i32, c: i32, dr: i32, dc: i32) -> (i32, i32) {
+        let mut fwd = 0i32;
+        let mut nr = r + dr;
+        let mut nc = c + dc;
+        while Self::in_bounds(nr, nc) && board[Self::to_pos(nr, nc)] == 1 {
+            fwd += 1;
+            nr += dr;
+            nc += dc;
+        }
+        let mut bwd = 0i32;
+        let mut br = r - dr;
+        let mut bc = c - dc;
+        while Self::in_bounds(br, bc) && board[Self::to_pos(br, bc)] == 1 {
+            bwd += 1;
+            br -= dr;
+            bc -= dc;
+        }
+        (bwd, fwd)
+    }
+
+    /// Full-board RIF Rules 9.2 & 9.3 recursive Renju forbidden-point check.
+    /// Precondition: `board[pos] == 0`. Always restores `board[pos] = 0` on return.
+    fn is_renju_forbidden_on_board(board: &mut [u8; N2], pos: usize, depth: u8) -> bool {
+        if depth > 8 || pos >= N2 || board[pos] != 0 {
+            return false;
+        }
         let r = Self::row(pos);
         let c = Self::col(pos);
 
-        let mut v = [[3u8; 9]; 4];
+        board[pos] = 1;
+
+        let mut run_len = [1i32; 4];
         for dir in 0..4 {
             let (dr, dc) = DIRS[dir];
-            for i in 0..9u8 {
-                let off = i as i32 - 4;
-                let nr = r + off * dr;
-                let nc = c + off * dc;
-                if Self::in_bounds(nr, nc) {
-                    let p = Self::to_pos(nr, nc);
-                    v[dir][i as usize] = if p == pos { 1 } else { self.board[p] };
+            let (bwd, fwd) = Self::black_run_extents(board, r, c, dr, dc);
+            run_len[dir] = 1 + bwd + fwd;
+        }
+
+        // 1. Exact five overrides all forbidden moves (RIF Rule 9.2).
+        for &len in &run_len {
+            if len == 5 {
+                board[pos] = 0;
+                return false;
+            }
+        }
+
+        // 2. Overline (>= 6) is forbidden.
+        for &len in &run_len {
+            if len >= 6 {
+                board[pos] = 0;
+                return true;
+            }
+        }
+
+        // 3. Double-four (including single-line double-four such as `B _ B [B] B _ B`,
+        //    while counting Straight Four `_ B B B B _` as a single four).
+        let mut has_four = [false; 4];
+        let mut total_fours = 0u32;
+        for dir in 0..4 {
+            let (dr, dc) = DIRS[dir];
+            let mut five_steps = [0i32; 4];
+            let mut five_count = 0usize;
+            for step in -4..=4i32 {
+                if step == 0 {
+                    continue;
+                }
+                let er = r + step * dr;
+                let ec = c + step * dc;
+                if !Self::in_bounds(er, ec) {
+                    continue;
+                }
+                let ep = Self::to_pos(er, ec);
+                if board[ep] != 0 {
+                    continue;
+                }
+                board[ep] = 1;
+                let (bwd, fwd) = Self::black_run_extents(board, r, c, dr, dc);
+                let forms_exact_five = 1 + bwd + fwd == 5;
+                board[ep] = 0;
+                if forms_exact_five && five_count < five_steps.len() {
+                    five_steps[five_count] = step;
+                    five_count += 1;
+                }
+            }
+            let dir_fours = if five_count == 0 {
+                0
+            } else if five_count == 1 {
+                1
+            } else if five_count == 2 && (five_steps[1] - five_steps[0]).abs() == 5 {
+                // Both ends complete the same Straight Four (`_BBBB_`).
+                1
+            } else {
+                2
+            };
+            if dir_fours > 0 {
+                has_four[dir] = true;
+                total_fours += dir_fours;
+                if total_fours >= 2 {
+                    board[pos] = 0;
+                    return true;
                 }
             }
         }
 
-        // ── 2. Per-direction consecutive counts (from arrays, no board reads) ──
+        // 4. Recursive double-open-three (RIF Rule 9.3):
+        //    A direction forms an active three iff it does not already contain a four
+        //    and there exists an empty promotion square `q` along the line that:
+        //      (a) creates a true Straight Four containing `pos` (two distinct exact-5
+        //          completions on both ends without overline), AND
+        //      (b) is NOT itself a Renju forbidden point for Black on `board`.
+        let mut active_threes = 0u32;
+        for dir in 0..4 {
+            if has_four[dir] {
+                continue;
+            }
+            let (dr, dc) = DIRS[dir];
+            let mut dir_is_active_three = false;
+            for step in -4..=4i32 {
+                if step == 0 {
+                    continue;
+                }
+                let qr = r + step * dr;
+                let qc = c + step * dc;
+                if !Self::in_bounds(qr, qc) {
+                    continue;
+                }
+                let qp = Self::to_pos(qr, qc);
+                if board[qp] != 0 {
+                    continue;
+                }
+                board[qp] = 1;
+                let (bwd, fwd) = Self::black_run_extents(board, r, c, dr, dc);
+                let forms_straight_four = if 1 + bwd + fwd == 4 && step >= -bwd && step <= fwd {
+                    let left1 = Self::cell_at_board(board, r - (bwd + 1) * dr, c - (bwd + 1) * dc);
+                    let left2 = Self::cell_at_board(board, r - (bwd + 2) * dr, c - (bwd + 2) * dc);
+                    let right1 =
+                        Self::cell_at_board(board, r + (fwd + 1) * dr, c + (fwd + 1) * dc);
+                    let right2 =
+                        Self::cell_at_board(board, r + (fwd + 2) * dr, c + (fwd + 2) * dc);
+                    let is_s4 = left1 == 0 && left2 != 1 && right1 == 0 && right2 != 1;
+                    if is_s4 {
+                        let wins_five_other_dir = (0..4).any(|odir| {
+                            if odir == dir {
+                                return false;
+                            }
+                            let (odr, odc) = DIRS[odir];
+                            let (obwd, ofwd) = Self::black_run_extents(board, qr, qc, odr, odc);
+                            1 + obwd + ofwd == 5
+                        });
+                        !wins_five_other_dir
+                    } else {
+                        false
+                    }
+                } else {
+                    false
+                };
+                board[qp] = 0;
+
+                if forms_straight_four && !Self::is_renju_forbidden_on_board(board, qp, depth + 1) {
+                    dir_is_active_three = true;
+                    break;
+                }
+            }
+            if dir_is_active_three {
+                active_threes += 1;
+                if active_threes >= 2 {
+                    board[pos] = 0;
+                    return true;
+                }
+            }
+        }
+
+        board[pos] = 0;
+        false
+    }
+
+    /// Korean Omok Black forbidden check (exact-5 override, overline >=6,
+    /// double-three with 11-cell window `-5..=+5` so outer overline guards are never clipped).
+    fn compute_omok_black_forbidden(&self, pos: usize) -> bool {
+        let r = Self::row(pos);
+        let c = Self::col(pos);
+
+        // Read 4 x 11-cell arrays: v[dir][0..=10], pos at index 5 (hypothetical black), OOB=3.
+        let mut v = [[3u8; 11]; 4];
+        for dir in 0..4 {
+            let (dr, dc) = DIRS[dir];
+            for i in 0..11usize {
+                let off = i as i32 - 5;
+                let nr = r + off * dr;
+                let nc = c + off * dc;
+                if Self::in_bounds(nr, nc) {
+                    let p = Self::to_pos(nr, nc);
+                    v[dir][i] = if p == pos { 1 } else { self.board[p] };
+                }
+            }
+        }
+
         let mut line_len = [1i32; 4];
         for dir in 0..4 {
             let mut fwd = 0i32;
-            for i in 5..9 {
+            for i in 6..11 {
                 if v[dir][i] == 1 {
                     fwd += 1;
                 } else {
@@ -575,7 +812,7 @@ impl Gomoku15 {
                 }
             }
             let mut bwd = 0i32;
-            for i in (0..4).rev() {
+            for i in (0..5).rev() {
                 if v[dir][i] == 1 {
                     bwd += 1;
                 } else {
@@ -585,182 +822,63 @@ impl Gomoku15 {
             line_len[dir] = 1 + fwd + bwd;
         }
 
-        // ── 3. would_win: exactly 5 → NOT forbidden (winning move overrides) ──
-        for dir in 0..4 {
-            if line_len[dir] == 5 {
+        // Exact 5 overrides forbidden.
+        for &len in &line_len {
+            if len == 5 {
                 return false;
             }
         }
-
-        // ── 4. is_overline: 6+ → forbidden ──
-        for dir in 0..4 {
-            if line_len[dir] >= 6 {
+        // Overline (>= 6) forbidden.
+        for &len in &line_len {
+            if len >= 6 {
                 return true;
             }
         }
 
-        // ── 5. is_double_three (uses pre-read arrays) ──
         let mut three_count = 0u32;
         for dir in 0..4 {
-            let has = match self.rules {
-                GomokuVariant::Omok => Self::check_omok_open_three(&v[dir]),
-                GomokuVariant::Renju => Self::check_renju_active_three(&v[dir]),
-                _ => false,
-            };
-            if has {
+            if Self::check_omok_open_three(&v[dir]) {
                 three_count += 1;
                 if three_count >= 2 {
                     return true;
                 }
             }
         }
-
-        // ── 6. is_double_four (Renju only, uses pre-read arrays) ──
-        if self.rules == GomokuVariant::Renju {
-            let mut four_count = 0u32;
-            for dir in 0..4 {
-                four_count += Self::count_fours_from_array(&v[dir]);
-                if four_count >= 2 {
-                    return true;
-                }
-            }
-        }
-
         false
     }
 
-    // ── Static pattern checks on pre-read 9-cell arrays ──
-
-    /// Omok 활삼 check on 9-cell array (pos at index 4).
-    /// Patterns: _BBB_ (5-cell) or _BB_B_ / _B_BB_ (6-cell).
+    /// Omok 활삼 check on 11-cell array (pos at index 5, covering off = -5..=+5).
+    /// Patterns: _BBB_ (5-cell) or _BB_B_ / _B_BB_ (6-cell), with unclipped outer overline guards.
     #[inline]
-    fn check_omok_open_three(v: &[u8; 9]) -> bool {
-        // Consecutive: _BBB_ → v[s]=0, v[s+1..s+3]=1, v[s+4]=0
-        for s in 1..=3usize {
+    fn check_omok_open_three(v: &[u8; 11]) -> bool {
+        // Consecutive: _BBB_ → v[s]=0, v[s+1..=s+3]=1, v[s+4]=0, containing index 5
+        for s in 2..=4usize {
             if v[s] == 0 && v[s + 1] == 1 && v[s + 2] == 1 && v[s + 3] == 1 && v[s + 4] == 0 {
-                if (s == 0 || v[s - 1] != 1) && (s + 5 >= 9 || v[s + 5] != 1) {
+                if v[s - 1] != 1 && v[s + 5] != 1 {
                     return true;
                 }
             }
         }
-        // Gap: _BB_B_ or _B_BB_
-        for s in 0..=3usize {
-            if s + 5 >= 9 {
-                continue;
-            }
+        // Gap: _BB_B_ or _B_BB_, containing index 5, with unclipped outer guards v[s-1] & v[s+6]
+        for s in 1..=4usize {
             if v[s] != 0 || v[s + 5] != 0 {
                 continue;
             }
+            if v[s - 1] == 1 || v[s + 6] == 1 {
+                continue;
+            }
             if v[s + 1] == 1 && v[s + 2] == 1 && v[s + 3] == 0 && v[s + 4] == 1 {
-                if (4 == s + 1 || 4 == s + 2 || 4 == s + 4)
-                    && (s == 0 || v[s - 1] != 1)
-                    && (s + 6 >= 9 || v[s + 6] != 1)
-                {
+                if 5 == s + 1 || 5 == s + 2 || 5 == s + 4 {
                     return true;
                 }
             }
             if v[s + 1] == 1 && v[s + 2] == 0 && v[s + 3] == 1 && v[s + 4] == 1 {
-                if (4 == s + 1 || 4 == s + 3 || 4 == s + 4)
-                    && (s == 0 || v[s - 1] != 1)
-                    && (s + 6 >= 9 || v[s + 6] != 1)
-                {
+                if 5 == s + 1 || 5 == s + 3 || 5 == s + 4 {
                     return true;
                 }
             }
         }
         false
-    }
-
-    /// Renju 활삼 check on 9-cell array (pos at index 4).
-    /// Broader definition + straight-four filter.
-    #[inline]
-    fn check_renju_active_three(v: &[u8; 9]) -> bool {
-        for s in 0..=4usize {
-            if s + 4 >= 9 {
-                break;
-            }
-            if 4 < s || 4 > s + 4 {
-                continue;
-            }
-            let w = &v[s..s + 5];
-            let mut blacks = 0u8;
-            let mut bad = false;
-            for j in 0..5 {
-                match w[j] {
-                    1 => blacks += 1,
-                    0 => {}
-                    _ => {
-                        bad = true;
-                        break;
-                    }
-                }
-            }
-            if bad || blacks != 3 {
-                continue;
-            }
-            let before = if s > 0 { v[s - 1] } else { 3 };
-            let after = if s + 5 < 9 { v[s + 5] } else { 3 };
-            if before == 1 || after == 1 {
-                continue;
-            }
-            if before == 0 || after == 0 {
-                return true;
-            }
-        }
-        false
-    }
-
-    /// Count distinct fours from 9-cell array (pos at index 4).
-    #[inline]
-    fn count_fours_from_array(v: &[u8; 9]) -> u32 {
-        let mut sigs: [u16; 3] = [0; 3];
-        let mut n = 0u32;
-        for s in 0..=4usize {
-            if s + 4 >= 9 {
-                break;
-            }
-            if 4 < s || 4 > s + 4 {
-                continue;
-            }
-            let w = &v[s..s + 5];
-            let mut blacks = 0u8;
-            let mut empties = 0u8;
-            let mut sig: u16 = 0;
-            let mut ok = true;
-            for j in 0..5 {
-                match w[j] {
-                    1 => {
-                        blacks += 1;
-                        sig |= 1 << (s + j);
-                    }
-                    0 => empties += 1,
-                    _ => {
-                        ok = false;
-                        break;
-                    }
-                }
-            }
-            if !ok || blacks != 4 || empties != 1 {
-                continue;
-            }
-            let before = if s > 0 { v[s - 1] } else { 3 };
-            let after = if s + 5 < 9 { v[s + 5] } else { 3 };
-            if before == 1 || after == 1 {
-                continue;
-            }
-            let mut dup = false;
-            for k in 0..n as usize {
-                if sigs[k] == sig {
-                    dup = true;
-                    break;
-                }
-            }
-            if !dup && (n as usize) < sigs.len() {
-                sigs[n as usize] = sig;
-                n += 1;
-            }
-        }
-        n
     }
 
     /// Board as 0/1/2 encoding (for JSON protocol compatibility)
@@ -2548,6 +2666,230 @@ mod tests {
         }
         let s = Gomoku15::from_board(&board, 1, GomokuVariant::Caro);
         assert!(!s.is_terminal(), "seven-in-a-row should not win in caro");
+    }
+
+    #[test]
+    fn test_caro_edge_and_opponent_blocked_five_is_not_win() {
+        // | B B B B B W (board edge on left, opponent stone on right) -> blocked both ends.
+        let s = make(
+            GomokuVariant::Caro,
+            &[
+                (7, 0),
+                (7, 5),
+                (7, 1),
+                (0, 0),
+                (7, 2),
+                (0, 1),
+                (7, 3),
+                (0, 2),
+                (7, 4),
+            ],
+        );
+        assert!(
+            !s.is_terminal(),
+            "edge+opponent blocked five must not win in Caro"
+        );
+    }
+
+    #[test]
+    fn test_caro_edge_and_open_five_wins() {
+        // | B B B B B _ (board edge on left, open on right) -> wins in Caro.
+        let s = make(
+            GomokuVariant::Caro,
+            &[
+                (7, 0),
+                (0, 0),
+                (7, 1),
+                (0, 1),
+                (7, 2),
+                (0, 2),
+                (7, 3),
+                (0, 3),
+                (7, 4),
+            ],
+        );
+        assert!(s.is_terminal(), "edge+open five must win in Caro");
+        assert_eq!(s.winner, 1);
+    }
+
+    #[test]
+    fn test_renju_dead_three_is_not_forbidden_bug_g1() {
+        // Horizontal: W(7,3) B(7,4) B(7,5) [pos=(7,6)] _ _  -> one-sided blocked/dead three!
+        // Vertical:   _ B(5,6) B(6,6) [pos=(7,6)] _        -> genuine open three.
+        // Only ONE active three exists, so (7,6) MUST be legal in Renju!
+        let s = renju(&[
+            (7, 4),
+            (7, 3), // White blocks horizontal left end!
+            (7, 5),
+            (0, 0),
+            (5, 6),
+            (0, 1),
+            (6, 6),
+            (0, 2),
+        ]);
+        let pos = 7 * N + 6;
+        assert!(
+            !s.is_forbidden(pos),
+            "dead three W B B [B] _ _ must NOT count as active three in Renju"
+        );
+        assert!(s.legal_moves().contains(&(pos as u16)));
+
+        // Edge-blocked three: |(0,0) B(0,1) B(0,2) [pos=(0,3)] _ _ + vertical open three
+        let s_edge = renju(&[
+            (0, 1),
+            (14, 14),
+            (0, 2),
+            (14, 13),
+            (1, 3),
+            (14, 12),
+            (2, 3),
+            (14, 11),
+        ]);
+        // Wait: (0,3) has vertical B(1,3), B(2,3) which is ALSO edge-blocked at top!
+        // Put horizontal edge-blocked at (7,0),(7,1), pos=(7,2) and vertical open at (6,2),(8,2).
+        let s_edge2 = renju(&[
+            (7, 0),
+            (14, 14),
+            (7, 1),
+            (14, 13),
+            (6, 2),
+            (14, 12),
+            (8, 2),
+            (14, 11),
+        ]);
+        assert!(
+            !s_edge2.is_forbidden(7 * N + 2),
+            "edge-blocked three | B B [B] _ _ must NOT count as active three in Renju"
+        );
+        assert!(!s_edge.is_forbidden(3));
+    }
+
+    #[test]
+    fn test_renju_and_omok_overline_off_by_five_not_clipped_bug_g2() {
+        // Horizontal at row 7, pos = (7, 7):
+        // B(7,2) _(7,3) B(7,4) B(7,5) B(7,6) [pos=(7,7)] W(7,8)
+        // Playing (7,3) would make 6-in-a-row (cols 2..=7) -> NOT a valid four!
+        // Combine with a real vertical four at col 7: B(4,7) B(5,7) B(6,7) [pos=(7,7)].
+        // Since horizontal is overline-trapped at off=-5, total fours == 1 -> LEGAL in Renju!
+        let mut board = vec![0i8; N2];
+        for c in [2usize, 4, 5, 6] {
+            board[7 * N + c] = 1;
+        }
+        board[7 * N + 8] = -1;
+        for r in [4usize, 5, 6] {
+            board[r * N + 7] = 1;
+        }
+        let s = Gomoku15::from_board(&board, 1, GomokuVariant::Renju);
+        assert!(
+            !s.is_forbidden(7 * N + 7),
+            "off=-5 Black stone turns (7,3) into an overline, so horizontal is NOT a four"
+        );
+
+        // Omok gap-three off=-5 overline guard:
+        // Horizontal: B(7,2) _(7,3) B(7,4) B(7,5) _(7,6) [pos=(7,7)] _(7,8)
+        // Here `_(7,3) B(7,4) B(7,5) _(7,6) B(7,7) _(7,8)` has B at (7,2) = off=-5!
+        // Combine with vertical open three B(6,7) [pos=(7,7)] B(8,7).
+        let mut board_omok = vec![0i8; N2];
+        for c in [2usize, 4, 5] {
+            board_omok[7 * N + c] = 1;
+        }
+        board_omok[6 * N + 7] = 1;
+        board_omok[8 * N + 7] = 1;
+        let s_omok = Gomoku15::from_board(&board_omok, 1, GomokuVariant::Omok);
+        assert!(
+            !s_omok.is_forbidden(7 * N + 7),
+            "Omok gap-three must check off=-5 Black stone so overline-trapped pattern is not counted"
+        );
+    }
+
+    #[test]
+    fn test_renju_single_line_double_four_is_forbidden() {
+        // B(7,3) _(7,4) B(7,5) B(7,6) [pos=(7,7)] _(7,8) B(7,9)
+        // Completing (7,4) gives exact 5 at cols 3..=7; completing (7,8) gives exact 5 at cols 5..=9.
+        // That is a single-line double-four (forbidden in Renju).
+        let mut board = vec![0i8; N2];
+        for c in [3usize, 5, 6, 9] {
+            board[7 * N + c] = 1;
+        }
+        let s = Gomoku15::from_board(&board, 1, GomokuVariant::Renju);
+        assert!(
+            s.is_forbidden(7 * N + 7),
+            "single-line double-four B _ B B [B] _ B must be forbidden in Renju"
+        );
+    }
+
+    #[test]
+    fn test_renju_recursive_false_three_is_legal_rif_9_3() {
+        // Construct a classic RIF Rule 9.3 false-three (pseudo-three):
+        // pos = (7, 7):
+        //   - Vertical open three: B(6,7), B(8,7) -> genuine active three (promotes at (5,7) or (9,7)).
+        //   - Horizontal gap three: B(7,5), _(7,6), [pos=(7,7)], B(7,8), with W blocking outside (7,4) & (7,9) NO wait:
+        //     For `_ B _ B B _` to promote to a Straight Four, ONLY the inner gap q=(7,6) can make a 4-stone run!
+        //     Now make q=(7,6) ITSELF a forbidden 4-4 point for Black (using a vertical 4 + diagonal 4 through (7,6))!
+        //     Then (7,7) has only ONE active three (vertical), because horizontal's unique Straight-Four promotion q=(7,6)
+        //     is forbidden! Therefore (7,7) MUST be LEGAL in Renju!
+        let mut board = vec![0i8; N2];
+        // Genuine vertical open three through (7,7)
+        board[6 * N + 7] = 1;
+        board[8 * N + 7] = 1;
+        // Horizontal gap-three through (7,7): B(7,5), _(7,6), [7,7], B(7,8)
+        // Unique promotion square to Straight Four is q = (7,6) (creates _(7,4) B(7,5) B(7,6) B(7,7) B(7,8) _(7,9)).
+        board[7 * N + 5] = 1;
+        board[7 * N + 8] = 1;
+        // Make q = (7,6) forbidden via a second four in vertical col 6: B(4,6), B(5,6), _(6,6), q=(7,6), B(8,6)
+        // Wait: if q=(7,6) is played while (7,7) is on board, q creates a horizontal Straight Four (1 four)
+        // AND a vertical Four in col 6 (B(4,6), B(5,6), _(6,6), [q=(7,6)], B(8,6) -> completing (6,6) makes 5!).
+        // That makes q=(7,6) a 4-4 forbidden move!
+        board[4 * N + 6] = 1;
+        board[5 * N + 6] = 1;
+        board[8 * N + 6] = 1;
+        let s = Gomoku15::from_board(&board, 1, GomokuVariant::Renju);
+        assert!(
+            !s.is_forbidden(7 * N + 7),
+            "RIF 9.3: pseudo-three whose unique Straight-Four promotion q=(7,6) is a 4-4 forbidden point must make (7,7) LEGAL"
+        );
+    }
+
+    #[test]
+    fn test_renju_rif93_promotion_square_immediate_five_other_dir_not_active_three() {
+        // RIF 9.3 / Rapfi parity edge case (rand_dense_17):
+        // pos = (9, 7):
+        //   - Row 9 (dir 0): B(9,8), B(9,9) -> genuine open three
+        //   - Col 7 (dir 1): B(6,7), _(7,7), B(8,7), [9,7] -> unique Straight-Four promotion q=(7,7)
+        //   - Main diagonal through q=(7,7): B(5,5), B(6,6), _(7,7), B(8,8), B(9,9)
+        // Playing q=(7,7) immediately wins with exact 5 on the main diagonal (A_FIVE),
+        // rather than creating a Straight Four state, so col 7 is NOT an active three and (9,7) is LEGAL.
+        let mut board = vec![0i8; N2];
+        board[9 * N + 8] = 1;
+        board[9 * N + 9] = 1;
+        board[6 * N + 7] = 1;
+        board[8 * N + 7] = 1;
+        board[5 * N + 5] = 1;
+        board[6 * N + 6] = 1;
+        board[8 * N + 8] = 1;
+        let s = Gomoku15::from_board(&board, 1, GomokuVariant::Renju);
+        assert!(
+            !s.is_forbidden(9 * N + 7),
+            "RIF 9.3: promotion square q=(7,7) that completes an immediate exact 5 in another direction is A_FIVE, not Straight Four"
+        );
+    }
+
+    #[test]
+    fn test_would_win_rejects_occupied_and_from_opening_moves_preserves_history() {
+        let s = Gomoku15::from_opening_moves(
+            GomokuVariant::Freestyle,
+            &[112, 113, 127, 128, 97],
+        )
+        .expect("valid opening moves");
+        assert_eq!(s.moves, 5);
+        assert_eq!(s.side, -1); // White to move after 5 plies
+        assert_eq!(s.last_mv, 97);
+        assert_eq!(s.recent_move_len, 5);
+        assert!(!s.is_winning_move(112), "occupied cell cannot be winning move");
+        assert!(
+            Gomoku15::from_opening_moves(GomokuVariant::Freestyle, &[112, 112]).is_err(),
+            "duplicate opening cell must error"
+        );
     }
 
     #[test]
