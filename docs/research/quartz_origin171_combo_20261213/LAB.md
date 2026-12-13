@@ -53,3 +53,9 @@ Mutation — Fix exact color-swap pairing and worst-case [0,1] censoring interva
 Using Origin170 empirical pair SDs (0.2697 wide NN, 0.2742 small NN, 0.1443 Rapfi), proved that 32 sealed pairs/lane x 9 lanes = 288 pairs (576 games/suite) achieves 88.22% power on wide NN and 87.18% power on small NN at delta=0.05, and 64 sealed pairs (128 games) on Rapfi gomoku15_free achieves 79.14% power at delta=0.05 and 99.98% at delta=0.10.
 
 Mutation — Size N10 sealed paired arenas to 2,144 total games for >=80% statistical power at delta=0.05.
+
+## R10 Freeze pre-registered N10 confirmation protocol and N12 HOLD gate matrix
+
+Froze sealed seeds (panels 17100000+, training seeds 1711-1713, arenas 1719000+, regret 1710300), all 9 deterministic proofs in proofs171.json (OPENBLAS_NUM_THREADS=1 for exact bit-identity), independent N10 endpoints (Latency, Learning, Arena), and N12 production HOLD contract pending verified restoration of G_PROD_02/04(full)/05/06.
+
+Mutation — Seal Origin171 R01-R10 theoretical specification and pre-registered confirmation criteria before running C01-C10.

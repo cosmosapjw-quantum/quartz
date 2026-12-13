@@ -1,0 +1,91 @@
+{
+  "R02_zero_salvage_kkt": {
+    "passed": true,
+    "n_early": 32,
+    "n_full": 256,
+    "mse_early": 0.0078125,
+    "mse_full": 0.0009765625,
+    "p_err_early": 0.24862516465261755,
+    "p_err_full": 0.027428949703836834,
+    "err_reduction_ratio": 9.064334119138335,
+    "signed_switch_premature_stop": true,
+    "zero_salvage_continues": true
+  },
+  "R03_two_operator_alloc_and_starvation": {
+    "passed": true,
+    "top2_variance_ratio_alloc_vs_broad": 0.6666666666666666,
+    "unbounded_focus_arm3_visits": 1,
+    "capped_alloc_arm3_visits": 49,
+    "true_best_arm_index": 2,
+    "maturity_blocks_min": 4,
+    "max_focus_fraction": "1/3"
+  },
+  "R04_lineage_recovery_quotient": {
+    "passed": true,
+    "total_lineage_rules": 1352,
+    "class_mass_k1": "1/501",
+    "class_mass_k832": "1/501",
+    "clone_invariance_exact": true
+  },
+  "R05_factorial_estimator_3x3": {
+    "passed": true,
+    "n_panels": 4,
+    "n_seeds": 3,
+    "n_arms": 9,
+    "total_models": 108,
+    "reconstruction_max_err": 0.0,
+    "sum_constraints_max": 2.220446049250313e-16
+  },
+  "R06_parsimony_selection_rule": {
+    "passed": true,
+    "min_panels_required": 3,
+    "total_panels": 4,
+    "null_prob_ge_3of4": "5/16",
+    "null_prob_4of4": "1/16",
+    "fallback_to_simpler_standalone": true
+  },
+  "R07_diagonal_var_vs_trace": {
+    "passed": true,
+    "mean_diff": 0.0,
+    "trace_diff": 0.0,
+    "relative_spread_l2_separation": 3.464101476573695,
+    "slot_perm_diff": 0.0
+  },
+  "R08_pair_swap_and_censoring": {
+    "passed": true,
+    "first_player_bias_canceled": true,
+    "pair_mean_exact": "11/20",
+    "censoring_width_equals_rate": "49/288"
+  },
+  "R09_n10_prospective_power": {
+    "passed": true,
+    "nn_pairs_per_suite": 288,
+    "nn_games_per_suite": 576,
+    "rapfi_pairs": 64,
+    "rapfi_games": 128,
+    "power_wide_delta_0.05": 0.8822,
+    "power_small_delta_0.05": 0.8718,
+    "power_rapfi_delta_0.05": 0.7914,
+    "power_rapfi_delta_0.10": 0.9998
+  },
+  "R10_preregistered_n10_n12": {
+    "passed": true,
+    "sealed_seeds": {
+      "panels171_base": 17100000,
+      "training171_seeds": [
+        1711,
+        1712,
+        1713
+      ],
+      "arena171_base": 1719000,
+      "regret171_seed": 1710300
+    },
+    "endpoints": {
+      "latency": "all_families_p95_le_8ms AND wire_max_abs_diff <= 1e-4 AND false_cache_hits == 0",
+      "learning": "common5 & common4 MSE (lower better) + policy CE (lower better), >=3/4 sealed panels for combo over standalone",
+      "arena": "identical-evaluator HardBudget(8000us) paired score > 0.50 with bootstrap95_lo > 0.50 AND censored_lo > 0.50",
+      "production_n12": "HOLD unless N10 passes AND G_PROD_02/04(full)/05/06 verbatim specs are restored & verified"
+    },
+    "production_promotion_default": "HOLD"
+  }
+}
