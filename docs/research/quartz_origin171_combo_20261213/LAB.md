@@ -47,3 +47,9 @@ Mutation — Establish theoretical basis-sensitivity separation of diagonal spre
 Proved algebraically that color-swapped pair averaging cancels arbitrary first-player advantage beta0 identically (pair mean = 1/2 + tau = 11/20 exactly) and that worst-case [0,1] censoring interval width equals the exact censoring fraction c (e.g. 49/288).
 
 Mutation — Fix exact color-swap pairing and worst-case [0,1] censoring interval estimator for N10 arenas.
+
+## R09 Compute prospective N10 sealed arena power table from Origin170 pair SDs
+
+Using Origin170 empirical pair SDs (0.2697 wide NN, 0.2742 small NN, 0.1443 Rapfi), proved that 32 sealed pairs/lane x 9 lanes = 288 pairs (576 games/suite) achieves 88.22% power on wide NN and 87.18% power on small NN at delta=0.05, and 64 sealed pairs (128 games) on Rapfi gomoku15_free achieves 79.14% power at delta=0.05 and 99.98% at delta=0.10.
+
+Mutation — Size N10 sealed paired arenas to 2,144 total games for >=80% statistical power at delta=0.05.
