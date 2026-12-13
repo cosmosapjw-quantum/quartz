@@ -71,3 +71,9 @@ Mutation — Commit C01 baseline173.py and baseline.json.
 Implemented ControllerMode166::QuartzProd (separate tier1_ema_ns/tier12_ema_ns, opportunity-cost adaptive Stage-0 prefetch_stage0_prod, 7*est_t12 mid-search GPU gate, exact_terminal_value=true, game-agnostic O(L) 1-ply win + Killer-Refutation bounded blunder veto with aligned HardBudget guards), QUARTZ173_PROD=1 in tie162.rs (preserving QUARTZ163_TT_REUSE=0 rollback), and controller_mode quartz_prod/baseline in mcts_server.rs. Reproducible release binary SHA-256=427da5506d2a9ddaa7b396061c6979f121c44732f57807dead4159f9e083d43c. Release tests: test result: ok. 930 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 0.95s; Idea-Foundry tests: test result: ok. 971 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 1.00s.
 
 Mutation — Commit Rust C02 production controller, server wiring, and unit tests.
+
+## C03 verify 1,392-rule lineage quotient, HardBudget(4ms) exact regret, and G_PROD_01 / G_PROD_02 gates
+
+Quotiented 1392 lineage rules into 509 distinct action signatures (883 duplicates collapsed). Exact regret under HardBudget(4000 us): tictactoe quartz_prod=0.0312 vs fixed=0.0625; othello6 quartz_prod=0.0156 vs fixed=0.0156. G_PROD_01 PASS (Joseph-RLS err=2.87e-13, Frob=0.5000, release tests 0 fail); G_PROD_02 PASS (PlasticCTM=1.027 us/tick AVX2/FMA, PyTorch parity=9.54e-07).
+
+Mutation — Commit C03 lineage173.py, descendants173.jsonl, lineage173.json, frozen_controller.json, g_prod_01_02.json, worker173.py.

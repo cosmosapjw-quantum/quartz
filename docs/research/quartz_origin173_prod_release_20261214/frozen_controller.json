@@ -1,0 +1,17 @@
+{
+  "schema": "origin173_frozen_controller/v1",
+  "controller_mode": "ControllerMode166::QuartzProd (\"quartz_prod\")",
+  "server_env_flag": "QUARTZ173_PROD=1 (preserving QUARTZ163_TT_REUSE=0 rollback and QUARTZ165_V5_EB=1 parity)",
+  "server_json_override": "\"controller_mode\": \"quartz_prod\" | \"baseline\"",
+  "rust_consumption_points": [
+    "src/mcts/controller166.rs::ControllerState166::choose_action_with_context (ControllerMode166::QuartzProd)",
+    "src/mcts/coevol166.rs::BatchedGpuEval::{prefetch_stage0_prod, est_tier12_ns}",
+    "src/mcts/coevol166.rs::{find_immediate_win173, opponent_winning_reply173, tactical_safe_veto173}",
+    "src/mcts/coevol166.rs::{run_coevol_search_ex, run_rapfi_search170}",
+    "src/mcts/tie162.rs::{prod_173, parse_tristate_tt, tie162}",
+    "src/mcts_server.rs::{apply_search_overrides, apply_search_profile}"
+  ],
+  "observer_role": "CPU PlasticCTM (LOFGO) provides statistical forecasts only; zero direct move authority.",
+  "zero_salvage_kkt_invariant": "Under per-move HardBudget, never returns Stop while remaining_ns > 0 (except proved 1-ply immediate win).",
+  "fallback_rule_ood": "conformal_fallback_active (observer_resid_ema > 0.35 or non-finite) -> CpuFastBlock"
+}

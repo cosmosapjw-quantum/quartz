@@ -1,0 +1,141 @@
+{
+  "schema": "origin173_lineage_postdag/v1",
+  "parents": 1392,
+  "unique_specs": 1392,
+  "unique_behavioral_signatures": 509,
+  "duplicate_signatures_quotiented": 883,
+  "selection_roots": 2304,
+  "challenge_roots": 1152,
+  "challenge_mixture_minus_fixed_q0q2": {
+    "paired_delta": -0.0029429849198010886,
+    "censored_bounds": [
+      -0.03610417369729811,
+      0.030218203857695934
+    ],
+    "cost_delta_us": -368.3084388379408
+  },
+  "recovered_components_for_quartz_prod": {
+    "1_lifetime_age_maturity": "blocks_done >= 4 and focus_done * 3 <= blocks_done (Origin171)",
+    "2_top2_majority_gate": "x[1] + x[2] >= 0.50 prevents wide-board FocusTop2 starvation (Origin169)",
+    "3_separate_tier1_tier12_ema_opportunity_cost": "Tier-1 root-only Stage-0 when |legal|>11 and 6*est_t12 > rem_ns; mid-search GPU gated by 7*est_t12 <= rem_ns (Origin173)",
+    "4_game_agnostic_tactical_root_shield": "exact_terminal_value=true + pre-search O(L) 1-ply win + bounded Killer-Refutation safe-move veto with aligned HardBudget guards (QZ-Meta)"
+  },
+  "exact_simple_regret_hard_4000us": {
+    "tictactoe": {
+      "lane": "tictactoe",
+      "positions": 64,
+      "seed": 1730300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 47.198027
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65296,
+          "total_wall_ms": 49.863444
+        },
+        "budget_alloc_gpu": {
+          "ctrl": "budget_alloc_gpu",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 50.623064
+        },
+        "quartz_prod": {
+          "ctrl": "quartz_prod",
+          "early_stopped_positions": 3,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.03125,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 62464,
+          "total_wall_ms": 51.769532
+        }
+      }
+    },
+    "othello6": {
+      "lane": "othello6",
+      "positions": 64,
+      "seed": 1730300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.015625,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65280,
+          "total_wall_ms": 81.744014
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.015625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65216,
+          "total_wall_ms": 88.110286
+        },
+        "budget_alloc_gpu": {
+          "ctrl": "budget_alloc_gpu",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.015625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65376,
+          "total_wall_ms": 87.75592
+        },
+        "quartz_prod": {
+          "ctrl": "quartz_prod",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.015625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65232,
+          "total_wall_ms": 90.691381
+        }
+      }
+    }
+  },
+  "descendants_sha256": "5bafdbd4f9d69ac09eecff6042b79f32b0419b999db610c3160548e438163590",
+  "parent_requalified": false
+}
