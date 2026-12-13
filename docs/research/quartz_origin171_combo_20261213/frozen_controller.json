@@ -1,0 +1,27 @@
+{
+  "schema": "origin171_frozen_controller_n10/v1",
+  "controller_mode": "ControllerMode166::BudgetAlloc (\"budget_alloc\")",
+  "rust_consumption_points": [
+    "src/mcts/controller166.rs::ControllerState166::choose_action (ControllerMode166::BudgetAlloc)",
+    "src/mcts/controller166.rs::ControllerState166::should_invoke_observer",
+    "src/mcts/coevol166.rs::run_coevol_search_ex",
+    "src/mcts/coevol166.rs::run_rapfi_search170",
+    "src/mcts/tie162.rs::decide162 (Tie162::Eb)"
+  ],
+  "observer_role": "CPU PlasticCTM (LOFGO) provides statistical forecasts only; zero direct move authority.",
+  "zero_salvage_kkt_invariant": "Under per-move HardBudget, never returns Stop while remaining_ns > 0.",
+  "maturity_and_focus_cap": {
+    "min_blocks_for_focus": 4,
+    "max_focus_ratio": "focus_done * 3 <= blocks_done"
+  },
+  "contested_snr_band": "0.0 < gap_12 < 1.25 * max(top1_std, 0.02)",
+  "bang_per_buck_margin": 0.02,
+  "fallback_rule_ood": "conformal_fallback_active (observer_resid_ema > 0.35 or non-finite) -> CpuFastBlock",
+  "two_block_continuation_activation": "SHADOW_HOLD",
+  "active_n10_arms": {
+    "quartz_arm": "budget_alloc + CPU PlasticCTM (LOFGO) + Tie162::Eb under symmetric HardBudget(8000us)",
+    "legacy_arm": "signed_switch + CPU PlasticCTM (LOFGO) + Tie162::Eb (diagnostic recovery reference)",
+    "baseline_arm": "fixed_v5eb (stat/none) + Tie162::Eb under symmetric HardBudget(8000us)"
+  },
+  "production_promotion": "HOLD"
+}

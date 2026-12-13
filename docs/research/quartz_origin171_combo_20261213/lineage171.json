@@ -1,0 +1,152 @@
+{
+  "schema": "origin171_lineage_n06_to_n10/v1",
+  "parents": 1352,
+  "unique_specs": 1352,
+  "unique_behavioral_signatures": 505,
+  "duplicate_signatures_quotiented": 847,
+  "selection_roots": 2304,
+  "challenge_roots": 1152,
+  "challenge_mixture_minus_fixed_q0q2": {
+    "paired_delta": -0.0027117645970812644,
+    "censored_bounds": [
+      -0.03593472439797854,
+      0.030511195203816004
+    ],
+    "cost_delta_us": -334.7270427817183
+  },
+  "recovered_components_for_budget_alloc": {
+    "retained_load_bearing": "lifetime_age maturity floor (blocks_done >= 4, focus_done * 3 <= blocks_done)",
+    "removed_destructive_under_hard_budget": "prior_switch early stopping (rho > 0 vs Stop forfeited 50-75% of HardBudget)",
+    "new_zero_salvage_kkt_rule": "BudgetAlloc never returns Stop while remaining_ns > 0; allocates FocusTop2Block only on mature contested SNR band (0 < gap_12 < 1.25 * top1_std) when r_focus > r_cpu + 0.02"
+  },
+  "exact_simple_regret_hard_4000us": {
+    "tictactoe": {
+      "lane": "tictactoe",
+      "positions": 64,
+      "seed": 1710300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 46.697734
+        },
+        "signed_switch": {
+          "ctrl": "signed_switch",
+          "early_stopped_positions": 64,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.3125,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 11,
+          "total_sims": 2080,
+          "total_wall_ms": 12.8619
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 59.77207
+        }
+      }
+    },
+    "othello6": {
+      "lane": "othello6",
+      "positions": 64,
+      "seed": 1710300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.09375,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 83.430293
+        },
+        "signed_switch": {
+          "ctrl": "signed_switch",
+          "early_stopped_positions": 50,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.3125,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 227,
+          "total_sims": 19696,
+          "total_wall_ms": 40.78941
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.09375,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 64544,
+          "total_wall_ms": 92.297478
+        }
+      }
+    }
+  },
+  "separate_ledgers": {
+    "cost_option_block2_ledger": {
+      "namespace": "origin171/lineage_1352_cost_us",
+      "parents": 1352,
+      "distinct_behavioral_signatures": 505,
+      "duplicate_evidence_collapsed": 847
+    },
+    "value_mse_ledger_origin170_ref": {
+      "unit": "exp_weight_common5_mse",
+      "weights": {
+        "signed_signed_matched_mean": 0.11246053464484296,
+        "signed_signed_spread": 0.24515642550762437,
+        "fixed_fixed_matched_mean": 0.1497364369907147,
+        "fixed_fixed_spread": 0.19235893891942096,
+        "signed_signed_mean": 0.1823346386725231,
+        "fixed_fixed_mean": 0.1179530252648738
+      }
+    },
+    "policy_ce_ledger_origin170_ref": {
+      "unit": "exp_weight_policy_ce",
+      "weights": {
+        "signed_signed_matched_mean": 0.16872616920465278,
+        "signed_signed_spread": 0.15565861137797937,
+        "fixed_fixed_matched_mean": 0.18613375090855558,
+        "fixed_fixed_spread": 0.18282637451007117,
+        "signed_signed_mean": 0.14109831366465858,
+        "fixed_fixed_mean": 0.16555678033408255
+      }
+    },
+    "arena_score_ledger_origin170_ref": {
+      "unit": "paired_win_score",
+      "nn_small_128k": 0.2779017857142857,
+      "nn_wide_1p32m": 0.3013392857142857,
+      "rapfi_nnue_gomoku15_free": 0.4375
+    }
+  },
+  "descendants_sha256": "53d4539ffceb46ff36c23d7f6fbc55f8e0391129412aadf02fba7bb4a5ddcf06",
+  "parent_requalified": false
+}

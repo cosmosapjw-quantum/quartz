@@ -71,3 +71,9 @@ Mutation — Confirm 216-input baseline provenance, Go9 structural non-pass diag
 Added ControllerMode166::BudgetAlloc ('budget_alloc'/'alloc') and focus_done counter to src/mcts/controller166.rs implementing R02-R04 zero-salvage KKT allocation (never returns Stop while remaining_ns > 0; enforces maturity floor blocks_done >= 4, broad exploration floor focus_done*3 <= blocks_done, contested top-2 SNR band 0 < gap_12 < 1.25*max(top1_std, 0.02), marginal bang-per-buck rate r1 > r0 + 0.02, and conformal OOD fallback to CpuFastBlock). Extended src/mcts/coevol166.rs exact_regret with symmetric 'hard' HardBudget flag and telemetry. Release build 3526763a7083f251 (0 errors, 154 warnings = 0 new warnings); cargo test default 907/907 passed, --features idea-foundry 948/948 passed.
 
 Mutation — Replace destructive HardBudget early-stopping with budget-conserving two-operator bang-per-buck allocation backed by explicit unit tests.
+
+## C03 Quotient 1,352 lineage rules, verify exact regret recovery and freeze BudgetAlloc contract
+
+Evaluated 1,352 lineage descendants (1,331 Origin170 + 21 Origin170 stages) under clone-invariant action-signature quotienting: collapsed to 505 unique behavioral signatures (847 duplicate behaviors quotiented out, zero duplicate evidence, parent_requalified=False). Symmetric HardBudget(4000 us) exact simple regret over 64 positions/lane: TicTacToe fixed=0.0625 vs signed_switch=0.3125 vs budget_alloc=0.0625 (full recovery); Othello6 fixed=0.0938 vs signed_switch=0.3125 vs budget_alloc=0.0938 (full recovery). Froze BudgetAlloc controller contract with 4 isolated MathHarness endpoint ledgers and two-block continuation held at SHADOW_HOLD.
+
+Mutation — Quotient 1,352-rule lineage, demonstrate full exact-regret recovery of BudgetAlloc over SignedSwitch under symmetric HardBudget, and freeze N10 controller contract.
