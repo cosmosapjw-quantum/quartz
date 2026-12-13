@@ -41,3 +41,9 @@ Mutation — Freeze Gen0 -> Gen1 -> Gen2 teacher-free all7 co-evolution protocol
 Verified exact 2,560-game same-evaluator arena schedule across 6 suites (SE=0.020833 at N=576) and anchor-free BT-MLE order/zero-sum invariance (err=0.0).
 
 Mutation — Freeze 2,560-game 6-suite same-evaluator arena + 4-controller BT-MLE design for C07.
+
+## R08 prove Berger IUT composite production gate validity across all 8 gates (G_PROD_01..08)
+
+Verified all 8 gates (51 explicit clauses) form a zero-tradeoff Berger Intersection-Union Test with FWER <= 0.05.
+
+Mutation — Freeze automated 8-gate verifier contract for C08.
