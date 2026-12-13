@@ -113,3 +113,9 @@ Mutation — Complete powered N10 same-evaluator 2,144-game HardBudget(8ms) pair
 Deterministically synthesized N10 replication.json and N12 decision.md across all three independent sealed endpoints: Latency PASS_ADOPT_RESEARCH_BRANCH (wire max diff 0.00e+00 <= 1e-4, 61/64,858 = 0.094% >8ms, all 5 suites p95 <= 8.0 ms), Learning COMBO_PARETO_ADOPT_RESEARCH_SUBADDITIVE_INTERACTION (alloc_spread strictly dominates baseline fixed_mean in 3/4 panels on common5 -0.10110, common4 -0.11963, CE -0.00247 and 5/5 LOFGO; beats fixed_spread on value in 3/4 panels -0.02790/-0.02357 at +0.00857 CE cost; ties alloc_mean on value +0.00336 with -0.02184 better CE; beats alloc_matched_mean in 3/4 panels -0.04302; SignedSwitch source decisively rejected), Arena PARITY_RECOVERED_VS_FIXED_NOT_SUPERIOR (vs SignedSwitch 0.6875 SUPERIOR_PASSED; vs FixedV5Eb s1=0.4877, s2=0.5006, s3=0.5078, s5=0.4531), and N12 Production Gate HOLD preserved (G_PROD_02/04(full)/05/06 NOT_VERIFIED).
 
 Mutation — Close DAG N10 and N12 with deterministic replication ledger and transparent Korean decision document preserving production HOLD.
+
+## C10 Seal PANEL171 218-input replay, closeout docs and result.json preserving HOLD
+
+Packed PANEL171.tar.gz (2 regret traces, sha256=41ba13b96b83b3fa) + PANEL171.json and verified full offline CPU-only byte-identical replay across 98+91+27+2=218 evidence inputs for proofs171.json, lineage171.json, frozen_controller.json, descendants171.jsonl, replication.json, and decision.md. Wrote README.md, DAG.md (closing all N00-N12 nodes), HANDOFF_KO.md (post-DAG Origin172 contract), and result.json (32 output_hashes, 4 isolated MathHarness endpoint ledgers, production_promotion=HOLD).
+
+Mutation — Complete Origin171 20-stage cycle (R01-R10, C01-C10) with byte-identical 218-input offline verification and clean tree ready for RAW171 archive and RESTORE171 temp-clone verification.
