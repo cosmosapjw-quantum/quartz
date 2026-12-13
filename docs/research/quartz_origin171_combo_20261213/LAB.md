@@ -83,3 +83,9 @@ Mutation — Quotient 1,352-rule lineage, demonstrate full exact-regret recovery
 Verified Origin171 binary (3526763a7083f251) with wide 1.32M checkpoint across all 9 lanes on exclusive RTX 3070 (7,760 MiB free): wire parity json_unix vs bin_io_fast_unix <= 1e-4, graph vs eager <= 1e-4, 0 false cache hits. HardBudget(8000 us) F4 diagnostic comparing BudgetAlloc vs FixedV5Eb across all 9 lanes passed: all_families_p95_le_8ms=True, max_p95=7.81ms, over8=1/1,136 (0.088%), 0 block-0 overruns, and BudgetAlloc recovered full symmetric simulation volume on every lane (Connect4 993 vs 991, Hex5 838 vs 864, Chess 198 vs 200, Omok15 147 vs 150, Go9 217 vs 224 sims).
 
 Mutation — Add arbitrary-checkpoint DeployReader171 loader and verify BudgetAlloc preserves N03 HardBudget(8ms) compliance and 1e-4 wire parity.
+
+## C05 Cross-validate all 8 external engines, OpenSpiel Othello and Chess SB4 on Origin171 binary
+
+Re-verified all 8 external game engines across 19 cells x 8 roots = 152 probes on Origin171 binary (3526763a7083f251): 150 legal moves, 2 GNU Go resignations, 0 illegal moves, 0 errors (diagnostic_only=True, teacher_targets=False). Re-verified G_PROD_07 pinned OpenSpiel Othello6/Othello8 (500+500 games = 0/500, 0/500 mismatches) and SB4 Chess 500-game codec (0 mismatches) on Origin171 binary alongside symmetric HardBudget(4000 us) exact simple-regret recovery of BudgetAlloc over SignedSwitch.
+
+Mutation — Re-verify all 8 external diagnostic engines and G_PROD_07/SB4 rule parity on the BudgetAlloc Origin171 release binary.
