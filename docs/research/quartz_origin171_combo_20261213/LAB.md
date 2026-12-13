@@ -29,3 +29,9 @@ Mutation — Connect 1,352-rule lineage quotienting and N06 component recovery t
 Formalized the 3x3 crossed factorial (Source in {fixed, signed, alloc} x Head in {mean, spread, matched_mean}) nested across P=4 sealed D4/Z2-deduplicated panels x S=3 seeds (108 GPU checkpoints), with exact orthogonal decomposition into grand mean, source main effects, head main effects, and source-head interaction (reconstruction max err = 0.0, sum constraints = 2.22e-16), plus Connect4-excluded common4 and LOFGO jackknife.
 
 Mutation — Specify full 108-model 3x3 crossed factorial isolating controller source, representation head, and their interaction.
+
+## R06 Prove Ockham parsimony selection rule for N10 combination vs standalone
+
+Pre-registered N10 parsimony criterion per DAG.md: a combination (e.g. alloc+spread) is selected over the simpler standalone candidate (fixed+spread) only if it improves both common5 and common4 in >= 3/4 sealed panels (null binomial tail 5/16) with lower macro MSE and non-inferior policy CE; otherwise retain the simpler standalone candidate.
+
+Mutation — Bind N10 combination selection to pre-registered panel-concordance Ockham parsimony rule.
