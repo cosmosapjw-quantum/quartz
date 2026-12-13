@@ -59,3 +59,9 @@ Mutation — Lock 2,560-game same-evaluator HardBudget(8ms) arena schedule inclu
 Froze all Origin172 sealed seeds (panels 17200000+, training seeds 1721-1723, arenas 1729100-1729600, regret 1720300), all 9 deterministic mathematical proofs in proofs172.json (OPENBLAS_NUM_THREADS=1), isolated MathHarness endpoint ledgers (Latency, All-7 Learning + Ockham parsimony, 2,560-Game Same-Evaluator Arena + BT-MLE ELO, Production HOLD), and strict HOLD gate.
 
 Mutation — Seal Origin172 R01-R10 theoretical specification and proofs172.json before executing C01-C10.
+
+## C01 Verify 218 historical replay inputs, audited base aa2e1332, and N11 production HOLD ledger
+
+Verified verify168/169/170/171 byte-identically on the Origin172 worktree (Verified 98 + 91 + 27 + 2 = 218 evidence inputs. Byte-identical: proofs171.json lineage171.json frozen_controller.json descendants171.jsonl replication.json decision.md). Recorded audited base commit aa2e1332ad672907ab765244f3516be2a561b5a1, baseline171 binary sha256=66c6475e69eb1351, checkpoints (small/wide/combo171), GPU=NVIDIA GeForce RTX 3070, 8192 MiB, 7760 MiB, 0 %, RESTORE171 & RESTORE_AUDIT_20261213 bundles, and N11 production_evidence.json preserving HOLD (G_PROD_01/03/07/08 + SB4 + audited Rapfi/Chess/Go gates verified; G_PROD_02/04(full)/05/06 NOT_VERIFIED).
+
+Mutation — Lock 218-input provenance and audited engine baseline before implementing BudgetAllocGpu in Rust.
