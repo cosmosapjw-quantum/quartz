@@ -47,3 +47,9 @@ Mutation — Freeze 2,560-game 6-suite same-evaluator arena + 4-controller BT-ML
 Verified all 8 gates (51 explicit clauses) form a zero-tradeoff Berger Intersection-Union Test with FWER <= 0.05.
 
 Mutation — Freeze automated 8-gate verifier contract for C08.
+
+## R09 prove bounded convergence of max-5 independent adversarial release audit loop
+
+Verified 12-vector deterministic adversarial audit + independent read-only subagent review with strict monotonic remediation loop (Iter 1..5) and honest HOLD fallback on any unresolved P0/P1 or gate failure.
+
+Mutation — Freeze C09 convergent adversarial audit loop protocol.
