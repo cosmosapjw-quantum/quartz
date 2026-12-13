@@ -1,0 +1,6 @@
+
+## R01 Audit root mission, historical anchors and gate scope
+
+Quartz Origin170, 2026-12-13. Verified clean local/remote parent HEAD 4f2432294b7d32d5e6fd49d37c9f84a053f6da8e (tree ffa1399b066c44d41ea0864f0a98ebc9eddf9859) and RESTORE169.json (bundle 6cc80075..., raw d42fc4fc..., fsck=true). Re-verified initial 15f3a198 README (adaptive root risk, P_flip stopping, prior refresh, zero per-game tuning), af2f4c19/79ed984b scoped Gomoku7 P2 evidence, 1a5b0e64 OpenSpiel perspective/observer isolation fix, Origin165 G1-G7+G5d, Origin167 GATE_STATUS167.json (G_PROD_01/03/07/08 passed/with-skips; G_PROD_02/04/05/06 NOT_VERIFIED without committed verbatim thresholds), and actual RTX 3070 8 GiB hardware superseding stale AGENTS.md 5070 Ti inventory. Assumptions: latency compliance, real-time strength, downstream learning, and production HOLD are strictly separated. Counterexample against transfer conflation: historical Gomoku7 P2 (48.4% NN evals, 600 games) does not certify multi-game 8 ms wall-clock budgets. Lineage: 15f3a198 -> af2f4c19 -> 79ed984b -> 1a5b0e64 -> c9fadfad -> abdf8fa0 -> 4f243229.
+
+Mutation — Audit G_PROD_01..08 provenance against live source consumption paths while keeping production HOLD invariant across latency experiments.
