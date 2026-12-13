@@ -1,0 +1,168 @@
+{
+  "schema": "origin172_lineage_postdag/v1",
+  "parents": 1372,
+  "unique_specs": 1372,
+  "unique_behavioral_signatures": 507,
+  "duplicate_signatures_quotiented": 865,
+  "selection_roots": 2304,
+  "challenge_roots": 1152,
+  "challenge_mixture_minus_fixed_q0q2": {
+    "paired_delta": -0.0028380376833115287,
+    "censored_bounds": [
+      -0.03601771375676055,
+      0.030341638390137496
+    ],
+    "cost_delta_us": -351.43307916638366
+  },
+  "recovered_components_for_budget_alloc_gpu": {
+    "retained_load_bearing_1_lifetime_age": "blocks_done >= 4 and focus_done * 3 <= blocks_done maturity floor",
+    "retained_load_bearing_2_top2_majority": "Origin169 option169 feature \"top two have majority\" (x[1]+x[2] >= 0.50) prevents wide-board (K >> N) FocusTop2 starvation on 15x15 Gomoku / Rapfi NNUE without per-game tuning",
+    "removed_destructive_under_hard_budget": "prior_switch early stopping (forfeited 50-75% of HardBudget)",
+    "new_stage0_prior_aligned_prefetch": "Tier-1 [root] + Tier-12 [top-12 prior children] when |legal| > 11 eliminates 66-95% MctsNode.candidates OnceLock ShortRollout poisoning",
+    "new_voi_mid_search_gpu_eval": "Calibrated 2-ply uncached PV GPU re-prefetch (ComputeAction166::GpuEval) with immediate targeted iterate_from_edge backup under HardBudget(8000 us)"
+  },
+  "exact_simple_regret_hard_4000us": {
+    "tictactoe": {
+      "lane": "tictactoe",
+      "positions": 64,
+      "seed": 1720300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 47.666604
+        },
+        "signed_switch": {
+          "ctrl": "signed_switch",
+          "early_stopped_positions": 64,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.40625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 11,
+          "total_sims": 2064,
+          "total_wall_ms": 12.826692
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 50.503601
+        },
+        "budget_alloc_gpu": {
+          "ctrl": "budget_alloc_gpu",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 53.345698
+        }
+      }
+    },
+    "othello6": {
+      "lane": "othello6",
+      "positions": 64,
+      "seed": 1720300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.046875,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65472,
+          "total_wall_ms": 89.198868
+        },
+        "signed_switch": {
+          "ctrl": "signed_switch",
+          "early_stopped_positions": 48,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.109375,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 354,
+          "total_sims": 24176,
+          "total_wall_ms": 43.16492
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.046875,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65232,
+          "total_wall_ms": 92.792687
+        },
+        "budget_alloc_gpu": {
+          "ctrl": "budget_alloc_gpu",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.046875,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 83.011381
+        }
+      }
+    }
+  },
+  "separate_ledgers": {
+    "cost_option_block2_ledger": {
+      "namespace": "origin172/lineage_1372_cost_us",
+      "parents": 1372,
+      "distinct_behavioral_signatures": 507,
+      "duplicate_evidence_collapsed": 865
+    },
+    "origin171_endpoint_1_latency_ref": {
+      "verdict": "PASS_ADOPT_RESEARCH_BRANCH",
+      "wire_max_abs_diff": 0.0,
+      "graph_vs_eager_max_abs_diff": 5.960464477539062e-07,
+      "c04_gate_all_families_p95_le_8ms": true,
+      "c08_all_suites_p95_le_8ms": true,
+      "c08_total_over8": 61,
+      "c08_total_moves": 64858,
+      "c08_over8_rate": 0.0009405162046316569,
+      "c08_total_block0_overruns": 2
+    },
+    "origin171_endpoint_2_learning_ref": {
+      "verdict": "COMBO_PARETO_ADOPT_RESEARCH_SUBADDITIVE_INTERACTION",
+      "selected_arm": "alloc_spread"
+    },
+    "origin171_endpoint_3_arena_ref": {
+      "verdict": "PARITY_RECOVERED_VS_FIXED_NOT_SUPERIOR"
+    }
+  },
+  "descendants_sha256": "a54507c68618f08190124626e41faab934bfb4911a1e9f61c474a770fbb0fc3a",
+  "parent_requalified": false
+}
