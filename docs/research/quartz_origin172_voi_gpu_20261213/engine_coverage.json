@@ -1,0 +1,385 @@
+{
+  "schema": "origin172_engine_coverage_c05/v1",
+  "binary_sha256": "b182e9b7fd82ac8f39451c4d27bf739742f7166e26781f61cf6e06dbdfb37a73",
+  "diagnostic_only": true,
+  "teacher_targets": false,
+  "assets": {
+    "stockfish": {
+      "stockfish/stockfish": {
+        "size_bytes": 40418008,
+        "sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca"
+      }
+    },
+    "pons": {
+      "pons/c4solver": {
+        "size_bytes": 79296,
+        "sha256": "fca2b665b1b3dbd88f2f50a7e0ba86fd8ae253f2861da1ad51cf110c69f741ed"
+      }
+    },
+    "gnugo": {
+      "gnugo/gnugo": {
+        "size_bytes": 8087256,
+        "sha256": "ed73640a51fa6a1fc206eaf91aff8dc7421dfb85c1bb91b343d2f475a92e1e0a"
+      }
+    },
+    "mohex": {
+      "mohex/mohex": {
+        "size_bytes": 4168024,
+        "sha256": "fbd353a300b31bb9da9f05f97099d60e0a201c648a9ad25bd475fc80db1c3f94"
+      }
+    },
+    "rapfi_search": {
+      "rapfi_search/pbrain-rapfi-linux-clang-avx2": {
+        "size_bytes": 1807152,
+        "sha256": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+      }
+    },
+    "rapfi_nnue": {
+      "rapfi_nnue/pbrain-rapfi": {
+        "size_bytes": 1442256,
+        "sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e"
+      },
+      "rapfi_nnue/mix9svqfreestyle_bsmix.bin.lz4": {
+        "size_bytes": 10030398,
+        "sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62"
+      }
+    },
+    "nn7": {
+      "nn7/NN7_X1.pt": {
+        "size_bytes": 1335401,
+        "sha256": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0"
+      }
+    }
+  },
+  "host_engines": {},
+  "total_cells": 19,
+  "total_probes": 152,
+  "total_valid": 150,
+  "total_resign": 0,
+  "total_illegal": 0,
+  "total_errors": 0,
+  "cells": [
+    {
+      "engine": "open_spiel",
+      "rule": "tictactoe",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "open_spiel",
+      "rule": "othello8",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "pons",
+      "rule": "gravity_connect4",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "stockfish",
+      "rule": "chess",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "stockfish",
+      "rule": "chess960",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "gnugo",
+      "rule": "go9_jp",
+      "roots": 8,
+      "valid": 7,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "gnugo",
+      "rule": "go9_cn",
+      "roots": 8,
+      "valid": 7,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "gnugo",
+      "rule": "go13_jp",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "gnugo",
+      "rule": "go13_cn",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "gnugo",
+      "rule": "go19_jp",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "gnugo",
+      "rule": "go19_cn",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "mohex",
+      "rule": "hex5",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "rapfi_search",
+      "rule": "gomoku9",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "rapfi_search",
+      "rule": "gomoku15_std",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "rapfi_search",
+      "rule": "gomoku15_renju",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "rapfi_search",
+      "rule": "gomoku15_free",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "rapfi_nnue",
+      "rule": "rapfi15",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "rapfi_nnue",
+      "rule": "gomoku15_free",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    },
+    {
+      "engine": "nn7",
+      "rule": "gomoku7",
+      "roots": 8,
+      "valid": 8,
+      "resign": 0,
+      "illegal": 0,
+      "error": null
+    }
+  ],
+  "exact_wdl_regret": {},
+  "rule_parity_origin172_binary": {
+    "g_prod_07_openspiel_othello": {
+      "othello6": {
+        "games": 500,
+        "mismatches": 0,
+        "passes": 268,
+        "plies": 16225,
+        "size": 6,
+        "oracle_sha256": "fe64eeaec49395d176f3c3b3f221b7e55fb8af2e426ece085b0cc6910961ef20"
+      },
+      "othello8": {
+        "games": 500,
+        "mismatches": 0,
+        "passes": 253,
+        "plies": 30246,
+        "size": 8,
+        "oracle_sha256": "d59fd33e183a527b6e253c84edfccf9af6dc7a3be454feba3aea6a13db7b03e2"
+      }
+    },
+    "sb4_chess_codec": {
+      "games": 500,
+      "plies": 177214,
+      "legal_actions": 3904334,
+      "underpromotions": 20778,
+      "seed": 167,
+      "mismatches": 0
+    }
+  },
+  "adversarial_audit_pytest": {
+    "test_file": "tests/test_adversarial_audit_20261213.py",
+    "test_file_sha256": "3df9c52233a1fe0f10e3fe7e9f6f1a9d3acb70e9e488693974e40f6f15e44894",
+    "summary": "14 passed, 1 warning in 5.11s",
+    "passed": true
+  },
+  "native_hard_4000us_exact_simple_regret": {
+    "tictactoe": {
+      "lane": "tictactoe",
+      "positions": 64,
+      "seed": 1720300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 47.666604
+        },
+        "signed_switch": {
+          "ctrl": "signed_switch",
+          "early_stopped_positions": 64,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.40625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 11,
+          "total_sims": 2064,
+          "total_wall_ms": 12.826692
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 50.503601
+        },
+        "budget_alloc_gpu": {
+          "ctrl": "budget_alloc_gpu",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "tictactoe",
+          "mean_exact_simple_regret": 0.0625,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 53.345698
+        }
+      }
+    },
+    "othello6": {
+      "lane": "othello6",
+      "positions": 64,
+      "seed": 1720300,
+      "budget_us": 4000,
+      "hard_budget": true,
+      "arms": {
+        "fixed": {
+          "ctrl": "fixed_v5eb",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.046875,
+          "obs": "stat",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65472,
+          "total_wall_ms": 89.198868
+        },
+        "signed_switch": {
+          "ctrl": "signed_switch",
+          "early_stopped_positions": 48,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.109375,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 354,
+          "total_sims": 24176,
+          "total_wall_ms": 43.16492
+        },
+        "budget_alloc": {
+          "ctrl": "budget_alloc",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.046875,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65232,
+          "total_wall_ms": 92.792687
+        },
+        "budget_alloc_gpu": {
+          "ctrl": "budget_alloc_gpu",
+          "early_stopped_positions": 0,
+          "hard_budget": true,
+          "lane": "othello6",
+          "mean_exact_simple_regret": 0.046875,
+          "obs": "plastic_ctm",
+          "positions": 64,
+          "total_focus_blocks": 0,
+          "total_sims": 65536,
+          "total_wall_ms": 83.011381
+        }
+      }
+    }
+  }
+}

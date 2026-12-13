@@ -83,3 +83,9 @@ Mutation — Recorded 1,372-rule behavioral quotient, three-component recovery a
 Implemented `worker172.py` (static CUDA graph tiers `B=(1, 12, 48)`) and ran `latency_gate172.py` on RTX 3070 with `CKPT_COMBO171` (`fit171_p0_s1711_alloc_spread.pt`). Tier-1 `[root]` forward median latency dropped to `0.39–0.55 ms` across all 9 lanes (`gomoku15_omok 0.55 ms` vs `2.20 ms` Tier-12, `chess 0.51 ms` vs `1.74 ms`, `go9_cn 0.45 ms` vs `1.22 ms`). Graph-vs-eager max diff `9.54e-7` (`value`) / `4.17e-7` (`policy`) across `B in {1,12,24,48}`, wire parity `0.00e+00` (`json_unix` vs `bin_io_fast_unix`). HardBudget(8000 us) gate PASSED across all 7 families (`all_families_p95_le_8ms=True`, max family p95 `7.81 ms`, `over8=2/1189 = 0.168%`, `block0_overruns=0`, peak VRAM reserved `1034.0 MiB`) with active mid-search VOI GPU evaluations (`gpu_blocks_a` 33–370 across all 9 lanes).
 
 Mutation — Added Tier-1 CUDA graph support (`worker172.py`) and passed 9-lane wire/graph parity and HardBudget(8000 us) latency gate for `BudgetAllocGpu` without tightening away mid-search VOI GPU firing.
+
+## C05 cross-validate 8 external engines, OpenSpiel Othello, Chess SB4, and 14/14 adversarial audit tests
+
+Executed `engines172.py` on the Origin172 binary (`b182e9b7...`): 8 external engines across 19 cells x 8 roots = 152 probes (`valid=150`, `resign=0`, `illegal=0`, `errors=0`; `diagnostic_only=True`, `teacher_targets=False`), G_PROD_07 OpenSpiel Othello6/8 (`500+500`, `0` mismatches), SB4 Chess codec (`500` games, `0` mismatches, underpromotions verified), and `tests/test_adversarial_audit_20261213.py` (`14 passed, 0 skipped`, including 305-board Rapfi `YXSHOWFORBID` Renju parity, Rust server fair-opening + Renju rejection, $D_4$-unique fair opening generator, and self-contained BT-MLE ELO invariants).
+
+Mutation — Verified zero rule regressions or illegal moves across all 8 external engines, OpenSpiel, Chess SB4, and the full 14-test adversarial audit suite.
