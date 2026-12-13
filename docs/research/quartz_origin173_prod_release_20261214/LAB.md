@@ -95,3 +95,9 @@ Mutation — Commit C05 src/mcts/tt.rs, src/mcts_server.rs, engines_and_server17
 Generated 576 sealed NN-guided self-play games (288 Gen1 + 288 Gen2 across all 9 lanes, QuartzProd) and trained 18 checkpoints (9 Gen1 + 9 Gen2) on RTX 3070 with zero teacher distillation (I9=0) and zero union-dedup train/test leakage. Active value families=7 (tictactoe, othello, connect4, hex, chess, gomoku, go). Sealed test progress (spread head): Gen0 MSE=1.01565/CE=2.34833 -> Gen1 MSE=1.20284/CE=2.27223 -> Gen2 MSE=0.85961/CE=2.22958 (non_degradation=True, causal_interventions=True, slot_perm_max_dv=2.38e-07, VRAM=2660.0MiB).
 
 Mutation — Commit C06 multigen_all7_173.py, panel_index173.json, and multigen_training173.json.
+
+## C07 run 2,560-game 6-suite same-evaluator HardBudget(8ms) arenas and 4-controller BT-MLE ELO
+
+Executed 2560 paired same-evaluator games under HardBudget(8000 us): s1(wide169 vs fixed)=0.5926, s2(combo171 vs fixed)=0.5910, s3(combo171 vs alloc)=0.5871, s4(gen2 vs fixed)=0.5776, s5(rapfi free)=0.4853, s6(rapfi fair)=0.5110. 4-controller Whole-History BT-MLE on CKPT_COMBO171: QuartzProd vs FixedV5Eb = +72.54 +/- 11.65 Elo (CI95 lo=+49.70), per-lane G6 failures=0.
+
+Mutation — Commit C07 arena173.py, arena_pairs.jsonl, and arena_summary.json.

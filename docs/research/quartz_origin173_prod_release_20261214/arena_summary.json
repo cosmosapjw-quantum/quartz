@@ -1,0 +1,4575 @@
+{
+  "schema": "origin173_arena_summary_c07/v1",
+  "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "torch": "2.11.0+cu128",
+  "batch_tiers": [
+    1,
+    12,
+    48
+  ],
+  "budget_us": 8000,
+  "hard_budget_mode": true,
+  "same_evaluator_only": true,
+  "teacher_distillation": false,
+  "total_paired_games": 2560,
+  "arena_pairs_sha256": "6d6da24634c508a5e454d1295c1251d96ed206b27107d895b6a84a6885ece45a",
+  "gpu_peak_allocated_MiB": 416.5,
+  "gpu_peak_reserved_MiB": 1036.0,
+  "g_prod_06a_metrics": {
+    "same_evaluator_verified_100pct": true,
+    "primary_gpu_suites_macro_score_min": 0.5775669642857143,
+    "primary_gpu_suites_lower95_min": 0.5633680555555556,
+    "primary_gpu_suites_per_lane_failures": 0,
+    "vs_fixed_gpu_suites_macro_score_min": 0.5775669642857143,
+    "vs_fixed_gpu_suites_per_lane_failures": 0,
+    "bt_mle_quartz_prod_vs_fixed_elo": 72.53566702451178,
+    "bt_mle_quartz_prod_vs_fixed_elo_se": 11.649748523125648,
+    "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo": 49.70215991918551,
+    "rapfi_freestyle_score": 0.4852941176470588,
+    "rapfi_fair_score": 0.5110294117647058,
+    "rapfi_freestyle_and_fair_score_min": 0.4852941176470588
+  },
+  "self_contained_bt_mle_4ctrl_combo171": {
+    "checkpoint_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+    "total_league_games": 2880,
+    "zero_mean_gauge": {
+      "players": {
+        "budget_alloc": {
+          "elo": -9.106565967907569,
+          "se": 6.318868645427529,
+          "ci95": [
+            -21.491548512945528,
+            3.278416577130388
+          ],
+          "games": 1728,
+          "component_id": 0
+        },
+        "budget_alloc_gpu": {
+          "elo": -44.605826038040846,
+          "se": 8.140987201247226,
+          "ci95": [
+            -60.56216095248541,
+            -28.649491123596285
+          ],
+          "games": 1152,
+          "component_id": 0
+        },
+        "fixed_v5eb": {
+          "elo": -9.411637509281686,
+          "se": 6.319060090028371,
+          "ci95": [
+            -21.796995285737292,
+            2.9737202671739205
+          ],
+          "games": 1728,
+          "component_id": 0
+        },
+        "quartz_prod": {
+          "elo": 63.12402951523009,
+          "se": 8.248367932537777,
+          "ci95": [
+            46.957228367456054,
+            79.29083066300413
+          ],
+          "games": 1152,
+          "component_id": 0
+        }
+      },
+      "components": [
+        [
+          "budget_alloc",
+          "budget_alloc_gpu",
+          "fixed_v5eb",
+          "quartz_prod"
+        ]
+      ],
+      "component_count": 1,
+      "reference_id": null,
+      "diagnostics": {
+        "model": "bradley_terry_logistic_mle_v1",
+        "anchor_free": true,
+        "order_invariant": true,
+        "chunk_invariant": true,
+        "fixed_elo_scale": 400.0,
+        "edge_prior": 0.5,
+        "component_count": 1,
+        "edge_count": 5,
+        "max_edge_prob_residual": 0.005948,
+        "rms_edge_prob_residual": 0.004486,
+        "triad_count": 2,
+        "max_triad_elo_curl": 12.146
+      },
+      "pairwise": {
+        "quartz_prod__vs__budget_alloc": {
+          "delta_elo": 72.23059548313766,
+          "delta_se": 11.648928143499223,
+          "ci95": [
+            49.398696321879186,
+            95.06249464439614
+          ]
+        },
+        "quartz_prod__vs__budget_alloc_gpu": {
+          "delta_elo": 107.72985555327094,
+          "delta_se": 14.659399516983596,
+          "ci95": [
+            78.99743249998309,
+            136.46227860655878
+          ]
+        },
+        "quartz_prod__vs__fixed_v5eb": {
+          "delta_elo": 72.53566702451178,
+          "delta_se": 11.649748523125648,
+          "ci95": [
+            49.70215991918551,
+            95.36917412983806
+          ]
+        },
+        "budget_alloc__vs__budget_alloc_gpu": {
+          "delta_elo": 35.499260070133275,
+          "delta_se": 11.497477977640619,
+          "ci95": [
+            12.964203233957662,
+            58.03431690630889
+          ]
+        },
+        "budget_alloc__vs__fixed_v5eb": {
+          "delta_elo": 0.30507154137411696,
+          "delta_se": 10.295277783278824,
+          "ci95": [
+            -19.873672913852374,
+            20.48381599660061
+          ]
+        },
+        "budget_alloc_gpu__vs__fixed_v5eb": {
+          "delta_elo": -35.194188528759156,
+          "delta_se": 11.497067623509913,
+          "ci95": [
+            -57.728441070838585,
+            -12.659935986679727
+          ]
+        }
+      }
+    },
+    "fixed_v5eb_reference_gauge": {
+      "players": {
+        "budget_alloc": {
+          "elo": 0.30507154137411696,
+          "se": 10.29527778327882,
+          "ci95": [
+            -19.873672913852367,
+            20.483815996600605
+          ],
+          "games": 1728,
+          "component_id": 0
+        },
+        "budget_alloc_gpu": {
+          "elo": -35.194188528759156,
+          "se": 11.497067623509912,
+          "ci95": [
+            -57.728441070838585,
+            -12.65993598667973
+          ],
+          "games": 1152,
+          "component_id": 0
+        },
+        "fixed_v5eb": {
+          "elo": 0.0,
+          "se": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "games": 1728,
+          "component_id": 0
+        },
+        "quartz_prod": {
+          "elo": 72.53566702451178,
+          "se": 11.649748523125645,
+          "ci95": [
+            49.70215991918552,
+            95.36917412983804
+          ],
+          "games": 1152,
+          "component_id": 0
+        }
+      },
+      "components": [
+        [
+          "budget_alloc",
+          "budget_alloc_gpu",
+          "fixed_v5eb",
+          "quartz_prod"
+        ]
+      ],
+      "component_count": 1,
+      "reference_id": "fixed_v5eb",
+      "diagnostics": {
+        "model": "bradley_terry_logistic_mle_v1",
+        "anchor_free": true,
+        "order_invariant": true,
+        "chunk_invariant": true,
+        "fixed_elo_scale": 400.0,
+        "edge_prior": 0.5,
+        "component_count": 1,
+        "edge_count": 5,
+        "max_edge_prob_residual": 0.005948,
+        "rms_edge_prob_residual": 0.004486,
+        "triad_count": 2,
+        "max_triad_elo_curl": 12.146
+      },
+      "pairwise": {
+        "quartz_prod__vs__budget_alloc": {
+          "delta_elo": 72.23059548313766,
+          "delta_se": 11.648928143499223,
+          "ci95": [
+            49.398696321879186,
+            95.06249464439614
+          ]
+        },
+        "quartz_prod__vs__budget_alloc_gpu": {
+          "delta_elo": 107.72985555327094,
+          "delta_se": 14.659399516983596,
+          "ci95": [
+            78.99743249998309,
+            136.46227860655878
+          ]
+        },
+        "quartz_prod__vs__fixed_v5eb": {
+          "delta_elo": 72.53566702451178,
+          "delta_se": 11.649748523125645,
+          "ci95": [
+            49.70215991918552,
+            95.36917412983804
+          ]
+        },
+        "budget_alloc__vs__budget_alloc_gpu": {
+          "delta_elo": 35.499260070133275,
+          "delta_se": 11.49747797764062,
+          "ci95": [
+            12.964203233957658,
+            58.03431690630889
+          ]
+        },
+        "budget_alloc__vs__fixed_v5eb": {
+          "delta_elo": 0.30507154137411696,
+          "delta_se": 10.29527778327882,
+          "ci95": [
+            -19.873672913852367,
+            20.483815996600605
+          ]
+        },
+        "budget_alloc_gpu__vs__fixed_v5eb": {
+          "delta_elo": -35.194188528759156,
+          "delta_se": 11.497067623509912,
+          "ci95": [
+            -57.728441070838585,
+            -12.65993598667973
+          ]
+        }
+      }
+    }
+  },
+  "suites": {
+    "suite1_wide169_prod_vs_fixed": {
+      "evaluator_kind": "shared_nn_f4_tier1_gpu",
+      "same_evaluator_verified": true,
+      "checkpoint_name": "fit_0_1691_fixed_1.pt",
+      "checkpoint_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+      "a_ctrl": "quartz_prod",
+      "b_ctrl": "fixed",
+      "total_games": 288,
+      "total_wins_a": 136,
+      "total_draws": 81,
+      "total_losses_a": 71,
+      "total_censored": 51,
+      "total_gpu_blocks_a": 5763,
+      "macro_7family_score_a": 0.5926339285714286,
+      "macro_7family_censored_bounds": [
+        0.47879464285714285,
+        0.7064732142857143
+      ],
+      "pooled_pair_bootstrap95": [
+        0.5729166666666666,
+        0.6545138888888888
+      ],
+      "pooled_prospective_mde": {
+        "observed_pair_sd": 0.24882567041598475,
+        "n_pairs_for_delta_0.05": 195,
+        "n_pairs_for_delta_0.10": 49
+      },
+      "pooled_elo_stats": {
+        "wins": 136,
+        "draws": 81,
+        "losses": 71,
+        "total": 288,
+        "score_rate": 0.6128472222222222,
+        "score_se": 0.021022202579950827,
+        "score_ci95": [
+          0.5716444622565955,
+          0.6540499821878489
+        ],
+        "elo_delta": 79.21833397749262,
+        "elo_se": 15.380400179349996,
+        "elo_ci95": [
+          49.57664697304512,
+          110.04184135058746
+        ],
+        "p_value_gt_half": 3.980686980042947e-08,
+        "method": "paired_color_swap_v1",
+        "num_pairs": 144
+      },
+      "per_lane_failures": [],
+      "per_lane_failure_count": 0,
+      "total_moves": 9267,
+      "total_over8": 2,
+      "total_gt12": 0,
+      "over8_rate": 0.00021581957483543757,
+      "total_block0_overruns": 0,
+      "total_deadline_misses": 2,
+      "all_families_p95_le_8ms": true,
+      "family_macro": {
+        "tictactoe": {
+          "score_a": 0.53125,
+          "censored_bounds": [
+            0.53125,
+            0.53125
+          ],
+          "max_p95_ms": 2.50291985
+        },
+        "othello": {
+          "score_a": 0.5390625,
+          "censored_bounds": [
+            0.5390625,
+            0.5390625
+          ],
+          "max_p95_ms": 4.491172449999999
+        },
+        "connect4": {
+          "score_a": 0.578125,
+          "censored_bounds": [
+            0.578125,
+            0.578125
+          ],
+          "max_p95_ms": 4.859575599999999
+        },
+        "hex": {
+          "score_a": 0.5625,
+          "censored_bounds": [
+            0.5625,
+            0.5625
+          ],
+          "max_p95_ms": 7.64501885
+        },
+        "chess": {
+          "score_a": 0.609375,
+          "censored_bounds": [
+            0.3125,
+            0.90625
+          ],
+          "max_p95_ms": 7.800894
+        },
+        "gomoku": {
+          "score_a": 0.828125,
+          "censored_bounds": [
+            0.828125,
+            0.828125
+          ],
+          "max_p95_ms": 7.8030652
+        },
+        "go": {
+          "score_a": 0.5,
+          "censored_bounds": [
+            0.0,
+            1.0
+          ],
+          "max_p95_ms": 7.7964424999999995
+        }
+      },
+      "lanes": {
+        "tictactoe": {
+          "lane": "tictactoe",
+          "family": "tictactoe",
+          "seed": 1739100,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 3,
+          "draws": 28,
+          "losses_a": 1,
+          "censored_in_draws": 0,
+          "score_a": 0.53125,
+          "censored_score_bounds": [
+            0.53125,
+            0.53125
+          ],
+          "pair_bootstrap95": [
+            0.46875,
+            0.59375
+          ],
+          "pair_wins_a_gt_half": 3,
+          "pair_ties_half": 12,
+          "pair_losses_a_lt_half": 1,
+          "prospective_mde": {
+            "observed_pair_sd": 0.125,
+            "n_pairs_for_delta_0.05": 50,
+            "n_pairs_for_delta_0.10": 13
+          },
+          "a_move": {
+            "n": 124,
+            "mean_ms": 1.6556705161290326,
+            "p50_ms": 1.8496055,
+            "p95_ms": 2.50291985,
+            "p99_ms": 2.9608822999999997,
+            "max_ms": 3.726544,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 124,
+            "mean_ms": 1.0959381612903223,
+            "p50_ms": 1.0752674999999998,
+            "p95_ms": 1.8269122499999995,
+            "p99_ms": 3.088533389999998,
+            "max_ms": 4.445352,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 0.3803200770053081,
+          "lane_warmup_ms": 755.0556209753267,
+          "gpu_a": {
+            "cache_hits": 3845,
+            "cache_misses": 11608,
+            "calls": 200,
+            "fast_header_rejects": 11608,
+            "states": 1507,
+            "wall_ms": 136.413284
+          },
+          "gpu_b": {
+            "cache_hits": 771,
+            "cache_misses": 12193,
+            "calls": 109,
+            "fast_header_rejects": 12193,
+            "states": 662,
+            "wall_ms": 73.218826
+          },
+          "gpu_blocks_a": 200,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 3,
+            "draws": 28,
+            "losses": 1,
+            "total": 32,
+            "score_rate": 0.53125,
+            "score_se": 0.043539409126202244,
+            "score_ci95": [
+              0.44591432613569065,
+              0.6165856738643094
+            ],
+            "elo_delta": 20.461008978952517,
+            "elo_se": 30.359329790189445,
+            "elo_ci95": [
+              -39.02318451009025,
+              81.18047718870955
+            ],
+            "p_value_gt_half": 0.23645863393128752,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello6": {
+          "lane": "othello6",
+          "family": "othello",
+          "seed": 1739117,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 17,
+          "draws": 0,
+          "losses_a": 15,
+          "censored_in_draws": 0,
+          "score_a": 0.53125,
+          "censored_score_bounds": [
+            0.53125,
+            0.53125
+          ],
+          "pair_bootstrap95": [
+            0.4375,
+            0.625
+          ],
+          "pair_wins_a_gt_half": 2,
+          "pair_ties_half": 13,
+          "pair_losses_a_lt_half": 1,
+          "prospective_mde": {
+            "observed_pair_sd": 0.2212653007891959,
+            "n_pairs_for_delta_0.05": 154,
+            "n_pairs_for_delta_0.10": 39
+          },
+          "a_move": {
+            "n": 477,
+            "mean_ms": 2.5156461278825994,
+            "p50_ms": 2.831823,
+            "p95_ms": 3.7656052,
+            "p99_ms": 4.09144088,
+            "max_ms": 5.901254,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 477,
+            "mean_ms": 1.9077614758909855,
+            "p50_ms": 2.321608,
+            "p95_ms": 2.9584378,
+            "p99_ms": 3.5110313600000027,
+            "max_ms": 4.647745,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 2.301883854030166,
+          "lane_warmup_ms": 351.93288105074316,
+          "gpu_a": {
+            "cache_hits": 15424,
+            "cache_misses": 348417,
+            "calls": 700,
+            "fast_header_rejects": 348417,
+            "states": 5356,
+            "wall_ms": 541.418254
+          },
+          "gpu_b": {
+            "cache_hits": 2947,
+            "cache_misses": 333469,
+            "calls": 412,
+            "fast_header_rejects": 333469,
+            "states": 2535,
+            "wall_ms": 313.577736
+          },
+          "gpu_blocks_a": 700,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 17,
+            "draws": 0,
+            "losses": 15,
+            "total": 32,
+            "score_rate": 0.53125,
+            "score_se": 0.06307942200426504,
+            "score_ci95": [
+              0.40761660460636273,
+              0.6548833953936373
+            ],
+            "elo_delta": 20.461008978952517,
+            "elo_se": 43.984266530836514,
+            "elo_ci95": [
+              -66.26382571691923,
+              109.86810599913596
+            ],
+            "p_value_gt_half": 0.3101563557506264,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello8": {
+          "lane": "othello8",
+          "family": "othello",
+          "seed": 1739134,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 17,
+          "draws": 1,
+          "losses_a": 14,
+          "censored_in_draws": 0,
+          "score_a": 0.546875,
+          "censored_score_bounds": [
+            0.546875,
+            0.546875
+          ],
+          "pair_bootstrap95": [
+            0.4375,
+            0.65625
+          ],
+          "pair_wins_a_gt_half": 3,
+          "pair_ties_half": 12,
+          "pair_losses_a_lt_half": 1,
+          "prospective_mde": {
+            "observed_pair_sd": 0.22764647299412893,
+            "n_pairs_for_delta_0.05": 163,
+            "n_pairs_for_delta_0.10": 41
+          },
+          "a_move": {
+            "n": 900,
+            "mean_ms": 3.260042202222222,
+            "p50_ms": 3.4971595,
+            "p95_ms": 4.491172449999999,
+            "p99_ms": 4.90137112,
+            "max_ms": 6.392853,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 901,
+            "mean_ms": 2.6911330699223086,
+            "p50_ms": 2.95207,
+            "p95_ms": 3.780616,
+            "p99_ms": 4.430815,
+            "max_ms": 5.474016,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 5.795745095994789,
+          "lane_warmup_ms": 352.4229720351286,
+          "gpu_a": {
+            "cache_hits": 26622,
+            "cache_misses": 790950,
+            "calls": 1269,
+            "fast_header_rejects": 790950,
+            "states": 10587,
+            "wall_ms": 1126.483804
+          },
+          "gpu_b": {
+            "cache_hits": 6974,
+            "cache_misses": 777476,
+            "calls": 831,
+            "fast_header_rejects": 777476,
+            "states": 6143,
+            "wall_ms": 740.354098
+          },
+          "gpu_blocks_a": 1284,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 17,
+            "draws": 1,
+            "losses": 14,
+            "total": 32,
+            "score_rate": 0.546875,
+            "score_se": 0.064482943006081,
+            "score_ci95": [
+              0.4204907539890401,
+              0.6732592460109599
+            ],
+            "elo_delta": 30.7360120930889,
+            "elo_se": 45.158921417308214,
+            "elo_ci95": [
+              -57.68907045375931,
+              123.41883383223897
+            ],
+            "p_value_gt_half": 0.2336324513926601,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gravity_connect4": {
+          "lane": "gravity_connect4",
+          "family": "connect4",
+          "seed": 1739151,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 18,
+          "draws": 1,
+          "losses_a": 13,
+          "censored_in_draws": 0,
+          "score_a": 0.578125,
+          "censored_score_bounds": [
+            0.578125,
+            0.578125
+          ],
+          "pair_bootstrap95": [
+            0.46875,
+            0.703125
+          ],
+          "pair_wins_a_gt_half": 4,
+          "pair_ties_half": 11,
+          "pair_losses_a_lt_half": 1,
+          "prospective_mde": {
+            "observed_pair_sd": 0.25361962989222003,
+            "n_pairs_for_delta_0.05": 202,
+            "n_pairs_for_delta_0.10": 51
+          },
+          "a_move": {
+            "n": 457,
+            "mean_ms": 3.5461549234135665,
+            "p50_ms": 4.00515,
+            "p95_ms": 4.859575599999999,
+            "p99_ms": 5.33393532,
+            "max_ms": 7.441504,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 455,
+            "mean_ms": 2.695938178021978,
+            "p50_ms": 3.051367,
+            "p95_ms": 3.7784530999999966,
+            "p99_ms": 4.996228919999989,
+            "max_ms": 6.127261,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 3.0531799780437723,
+          "lane_warmup_ms": 351.56625194940716,
+          "gpu_a": {
+            "cache_hits": 12066,
+            "cache_misses": 321160,
+            "calls": 832,
+            "fast_header_rejects": 321160,
+            "states": 7290,
+            "wall_ms": 735.358395
+          },
+          "gpu_b": {
+            "cache_hits": 3581,
+            "cache_misses": 333760,
+            "calls": 448,
+            "fast_header_rejects": 333760,
+            "states": 3133,
+            "wall_ms": 391.473575
+          },
+          "gpu_blocks_a": 832,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 18,
+            "draws": 1,
+            "losses": 13,
+            "total": 32,
+            "score_rate": 0.578125,
+            "score_se": 0.07028015323493177,
+            "score_ci95": [
+              0.440378430720525,
+              0.715871569279475
+            ],
+            "elo_delta": 51.46664365101722,
+            "elo_se": 49.91513187516348,
+            "elo_ci95": [
+              -44.870464532300744,
+              156.62209159259825
+            ],
+            "p_value_gt_half": 0.13315024602924652,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "hex5": {
+          "lane": "hex5",
+          "family": "hex",
+          "seed": 1739168,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 18,
+          "draws": 0,
+          "losses_a": 14,
+          "censored_in_draws": 0,
+          "score_a": 0.5625,
+          "censored_score_bounds": [
+            0.5625,
+            0.5625
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.65625
+          ],
+          "pair_wins_a_gt_half": 2,
+          "pair_ties_half": 14,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.1707825127659933,
+            "n_pairs_for_delta_0.05": 92,
+            "n_pairs_for_delta_0.10": 23
+          },
+          "a_move": {
+            "n": 174,
+            "mean_ms": 5.022834775862068,
+            "p50_ms": 5.874178000000001,
+            "p95_ms": 7.64501885,
+            "p99_ms": 7.6483581,
+            "max_ms": 7.649939,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 172,
+            "mean_ms": 5.121956174418605,
+            "p50_ms": 5.8576115,
+            "p95_ms": 7.341490699999999,
+            "p99_ms": 7.74166627,
+            "max_ms": 7.806575,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 1.8689237700309604,
+          "lane_warmup_ms": 349.0201329695992,
+          "gpu_a": {
+            "cache_hits": 2350,
+            "cache_misses": 113742,
+            "calls": 301,
+            "fast_header_rejects": 113742,
+            "states": 1941,
+            "wall_ms": 210.432104
+          },
+          "gpu_b": {
+            "cache_hits": 2203,
+            "cache_misses": 138172,
+            "calls": 172,
+            "fast_header_rejects": 138172,
+            "states": 2031,
+            "wall_ms": 148.441438
+          },
+          "gpu_blocks_a": 301,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 18,
+            "draws": 0,
+            "losses": 14,
+            "total": 32,
+            "score_rate": 0.5625,
+            "score_se": 0.05236443749077698,
+            "score_ci95": [
+              0.459867588364635,
+              0.6651324116353651
+            ],
+            "elo_delta": 41.06493675885911,
+            "elo_se": 36.89722625297587,
+            "elo_ci95": [
+              -30.519788663923663,
+              116.35428987866861
+            ],
+            "p_value_gt_half": 0.11632543062416789,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "chess": {
+          "lane": "chess",
+          "family": "chess",
+          "seed": 1739185,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 10,
+          "draws": 19,
+          "losses_a": 3,
+          "censored_in_draws": 19,
+          "score_a": 0.609375,
+          "censored_score_bounds": [
+            0.3125,
+            0.90625
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.71875
+          ],
+          "pair_wins_a_gt_half": 9,
+          "pair_ties_half": 5,
+          "pair_losses_a_lt_half": 2,
+          "prospective_mde": {
+            "observed_pair_sd": 0.24098322901535424,
+            "n_pairs_for_delta_0.05": 183,
+            "n_pairs_for_delta_0.10": 46
+          },
+          "a_move": {
+            "n": 822,
+            "mean_ms": 7.475091869829684,
+            "p50_ms": 7.633297,
+            "p95_ms": 7.6490435,
+            "p99_ms": 7.65470409,
+            "max_ms": 8.272275,
+            "over8": 1,
+            "over8_rate": 0.0012165450121654502
+          },
+          "b_move": {
+            "n": 821,
+            "mean_ms": 7.701467925700366,
+            "p50_ms": 7.783932,
+            "p95_ms": 7.800894,
+            "p99_ms": 7.8073918,
+            "max_ms": 7.911303,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 1,
+          "deadline_misses_b": 0,
+          "observer_sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 13.060330107982736,
+          "lane_warmup_ms": 54.37281704507768,
+          "gpu_a": {
+            "cache_hits": 1763,
+            "cache_misses": 239781,
+            "calls": 807,
+            "fast_header_rejects": 239781,
+            "states": 956,
+            "wall_ms": 604.17334
+          },
+          "gpu_b": {
+            "cache_hits": 10303,
+            "cache_misses": 188747,
+            "calls": 815,
+            "fast_header_rejects": 188747,
+            "states": 9521,
+            "wall_ms": 1360.031447
+          },
+          "gpu_blocks_a": 807,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 10,
+            "draws": 19,
+            "losses": 3,
+            "total": 32,
+            "score_rate": 0.609375,
+            "score_se": 0.06744386509331661,
+            "score_ci95": [
+              0.47718745333235046,
+              0.7415625466676495
+            ],
+            "elo_delta": 72.56803702429926,
+            "elo_se": 48.93921041543991,
+            "elo_ci95": [
+              -20.34568429536287,
+              177.3314107217965
+            ],
+            "p_value_gt_half": 0.05243176030054619,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku7": {
+          "lane": "gomoku7",
+          "family": "gomoku",
+          "seed": 1739202,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 22,
+          "draws": 0,
+          "losses_a": 10,
+          "censored_in_draws": 0,
+          "score_a": 0.6875,
+          "censored_score_bounds": [
+            0.6875,
+            0.6875
+          ],
+          "pair_bootstrap95": [
+            0.53125,
+            0.84375
+          ],
+          "pair_wins_a_gt_half": 8,
+          "pair_ties_half": 6,
+          "pair_losses_a_lt_half": 2,
+          "prospective_mde": {
+            "observed_pair_sd": 0.35939764421413045,
+            "n_pairs_for_delta_0.05": 406,
+            "n_pairs_for_delta_0.10": 102
+          },
+          "a_move": {
+            "n": 231,
+            "mean_ms": 5.199779904761905,
+            "p50_ms": 5.893008,
+            "p95_ms": 7.6455,
+            "p99_ms": 7.649393,
+            "max_ms": 7.65114,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 225,
+            "mean_ms": 6.258372666666667,
+            "p50_ms": 6.590756,
+            "p95_ms": 7.8030652,
+            "p99_ms": 7.8076248,
+            "max_ms": 7.8098,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 2.8400493820081465,
+          "lane_warmup_ms": 378.23092396138236,
+          "gpu_a": {
+            "cache_hits": 418,
+            "cache_misses": 173983,
+            "calls": 209,
+            "fast_header_rejects": 173983,
+            "states": 209,
+            "wall_ms": 131.739627
+          },
+          "gpu_b": {
+            "cache_hits": 2361,
+            "cache_misses": 195914,
+            "calls": 225,
+            "fast_header_rejects": 195914,
+            "states": 2687,
+            "wall_ms": 232.630538
+          },
+          "gpu_blocks_a": 209,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 22,
+            "draws": 0,
+            "losses": 10,
+            "total": 32,
+            "score_rate": 0.6875,
+            "score_se": 0.09482633765850862,
+            "score_ci95": [
+              0.5016437932536499,
+              0.8733562067463501
+            ],
+            "elo_delta": 128.13406034374717,
+            "elo_se": 75.2680376172611,
+            "elo_ci95": [
+              -6.522561892958266,
+              318.728983291646
+            ],
+            "p_value_gt_half": 0.024003934803929594,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku15_omok": {
+          "lane": "gomoku15_omok",
+          "family": "gomoku",
+          "seed": 1739219,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 31,
+          "draws": 0,
+          "losses_a": 1,
+          "censored_in_draws": 0,
+          "score_a": 0.96875,
+          "censored_score_bounds": [
+            0.96875,
+            0.96875
+          ],
+          "pair_bootstrap95": [
+            0.90625,
+            1.0
+          ],
+          "pair_wins_a_gt_half": 15,
+          "pair_ties_half": 1,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.125,
+            "n_pairs_for_delta_0.05": 50,
+            "n_pairs_for_delta_0.10": 13
+          },
+          "a_move": {
+            "n": 469,
+            "mean_ms": 7.057517611940299,
+            "p50_ms": 7.552333,
+            "p95_ms": 7.6063042,
+            "p99_ms": 7.63654104,
+            "max_ms": 8.063179,
+            "over8": 1,
+            "over8_rate": 0.0021321961620469083
+          },
+          "b_move": {
+            "n": 454,
+            "mean_ms": 7.6993288964757705,
+            "p50_ms": 7.701876,
+            "p95_ms": 7.7500435,
+            "p99_ms": 7.7630825,
+            "max_ms": 7.808728,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 1,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 7.338731203984935,
+          "lane_warmup_ms": 378.6021269625053,
+          "gpu_a": {
+            "cache_hits": 876,
+            "cache_misses": 26929,
+            "calls": 438,
+            "fast_header_rejects": 26929,
+            "states": 438,
+            "wall_ms": 297.168099
+          },
+          "gpu_b": {
+            "cache_hits": 1841,
+            "cache_misses": 26343,
+            "calls": 454,
+            "fast_header_rejects": 26343,
+            "states": 5448,
+            "wall_ms": 786.038225
+          },
+          "gpu_blocks_a": 438,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 31,
+            "draws": 0,
+            "losses": 1,
+            "total": 32,
+            "score_rate": 0.96875,
+            "score_se": 0.043539409126202244,
+            "score_ci95": [
+              0.8834143261356906,
+              1.0
+            ],
+            "elo_delta": 481.64799306236984,
+            "elo_se": 136.6169840558525,
+            "elo_ci95": [
+              309.4202445673376,
+              2399.999826277125
+            ],
+            "p_value_gt_half": 0.0,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "go9_cn": {
+          "lane": "go9_cn",
+          "family": "go",
+          "seed": 1739236,
+          "games": 32,
+          "n_pairs": 16,
+          "wins_a": 0,
+          "draws": 32,
+          "losses_a": 0,
+          "censored_in_draws": 32,
+          "score_a": 0.5,
+          "censored_score_bounds": [
+            0.0,
+            1.0
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.5
+          ],
+          "pair_wins_a_gt_half": 0,
+          "pair_ties_half": 16,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.0,
+            "n_pairs_for_delta_0.05": 1,
+            "n_pairs_for_delta_0.10": 1
+          },
+          "a_move": {
+            "n": 992,
+            "mean_ms": 7.640680776209678,
+            "p50_ms": 7.642158,
+            "p95_ms": 7.6569555000000005,
+            "p99_ms": 7.67204949,
+            "max_ms": 7.69323,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 992,
+            "mean_ms": 7.77541234576613,
+            "p50_ms": 7.779858,
+            "p95_ms": 7.7964424999999995,
+            "p99_ms": 7.80058449,
+            "max_ms": 7.828636,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "arm_a_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "arm_b_eval_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+          "run_seconds": 15.942231563967653,
+          "lane_warmup_ms": 355.1112169516273,
+          "gpu_a": {
+            "cache_hits": 1984,
+            "cache_misses": 268738,
+            "calls": 992,
+            "fast_header_rejects": 268738,
+            "states": 992,
+            "wall_ms": 631.110086
+          },
+          "gpu_b": {
+            "cache_hits": 12896,
+            "cache_misses": 233462,
+            "calls": 992,
+            "fast_header_rejects": 233462,
+            "states": 11904,
+            "wall_ms": 1219.613614
+          },
+          "gpu_blocks_a": 992,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 0,
+            "draws": 32,
+            "losses": 0,
+            "total": 32,
+            "score_rate": 0.5,
+            "score_se": 0.03031695312954162,
+            "score_ci95": [
+              0.4405798636972045,
+              0.5594201363027955
+            ],
+            "elo_delta": 0.0,
+            "elo_se": 21.066376723647117,
+            "elo_ci95": [
+              -41.48538019764718,
+              41.48538019764717
+            ],
+            "p_value_gt_half": 0.5,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 16
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        }
+      }
+    },
+    "suite2_combo171_prod_vs_fixed": {
+      "evaluator_kind": "shared_nn_f4_tier1_gpu",
+      "same_evaluator_verified": true,
+      "checkpoint_name": "fit171_p0_s1711_alloc_spread.pt",
+      "checkpoint_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "a_ctrl": "quartz_prod",
+      "b_ctrl": "fixed",
+      "total_games": 576,
+      "total_wins_a": 261,
+      "total_draws": 173,
+      "total_losses_a": 142,
+      "total_censored": 101,
+      "total_gpu_blocks_a": 12191,
+      "macro_7family_score_a": 0.5909598214285714,
+      "macro_7family_censored_bounds": [
+        0.47823660714285715,
+        0.7036830357142857
+      ],
+      "pooled_pair_bootstrap95": [
+        0.5720486111111112,
+        0.6336805555555556
+      ],
+      "pooled_prospective_mde": {
+        "observed_pair_sd": 0.259753074379558,
+        "n_pairs_for_delta_0.05": 212,
+        "n_pairs_for_delta_0.10": 53
+      },
+      "pooled_elo_stats": {
+        "wins": 261,
+        "draws": 173,
+        "losses": 142,
+        "total": 576,
+        "score_rate": 0.6032986111111112,
+        "score_se": 0.015403903675595873,
+        "score_ci95": [
+          0.5731075146612787,
+          0.6334897075609436
+        ],
+        "elo_delta": 72.56803702429926,
+        "elo_se": 11.177516029902893,
+        "elo_ci95": [
+          50.91326739419456,
+          94.793976999606
+        ],
+        "p_value_gt_half": 1.0001444117335723e-11,
+        "method": "paired_color_swap_v1",
+        "num_pairs": 288
+      },
+      "per_lane_failures": [],
+      "per_lane_failure_count": 0,
+      "total_moves": 19535,
+      "total_over8": 3,
+      "total_gt12": 0,
+      "over8_rate": 0.00015357051446122344,
+      "total_block0_overruns": 0,
+      "total_deadline_misses": 3,
+      "all_families_p95_le_8ms": true,
+      "family_macro": {
+        "tictactoe": {
+          "score_a": 0.5078125,
+          "censored_bounds": [
+            0.5078125,
+            0.5078125
+          ],
+          "max_p95_ms": 2.5691762000000002
+        },
+        "othello": {
+          "score_a": 0.46484375,
+          "censored_bounds": [
+            0.46484375,
+            0.46484375
+          ],
+          "max_p95_ms": 4.71612
+        },
+        "connect4": {
+          "score_a": 0.5625,
+          "censored_bounds": [
+            0.5625,
+            0.5625
+          ],
+          "max_p95_ms": 4.7414955
+        },
+        "hex": {
+          "score_a": 0.59375,
+          "censored_bounds": [
+            0.59375,
+            0.59375
+          ],
+          "max_p95_ms": 7.6432245000000005
+        },
+        "chess": {
+          "score_a": 0.6796875,
+          "censored_bounds": [
+            0.390625,
+            0.96875
+          ],
+          "max_p95_ms": 7.80148285
+        },
+        "gomoku": {
+          "score_a": 0.828125,
+          "censored_bounds": [
+            0.828125,
+            0.828125
+          ],
+          "max_p95_ms": 7.7993947
+        },
+        "go": {
+          "score_a": 0.5,
+          "censored_bounds": [
+            0.0,
+            1.0
+          ],
+          "max_p95_ms": 7.7960080000000005
+        }
+      },
+      "lanes": {
+        "tictactoe": {
+          "lane": "tictactoe",
+          "family": "tictactoe",
+          "seed": 1739200,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 2,
+          "draws": 61,
+          "losses_a": 1,
+          "censored_in_draws": 0,
+          "score_a": 0.5078125,
+          "censored_score_bounds": [
+            0.5078125,
+            0.5078125
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.5234375
+          ],
+          "pair_wins_a_gt_half": 1,
+          "pair_ties_half": 31,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.04419417382415922,
+            "n_pairs_for_delta_0.05": 7,
+            "n_pairs_for_delta_0.10": 2
+          },
+          "a_move": {
+            "n": 253,
+            "mean_ms": 1.6898600237154149,
+            "p50_ms": 1.916501,
+            "p95_ms": 2.5691762000000002,
+            "p99_ms": 2.8400431999999993,
+            "max_ms": 3.129554,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 253,
+            "mean_ms": 1.107077422924901,
+            "p50_ms": 1.128993,
+            "p95_ms": 1.7343317999999999,
+            "p99_ms": 2.5649541599999934,
+            "max_ms": 4.684052,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 0.787250610999763,
+          "lane_warmup_ms": 38.98488497361541,
+          "gpu_a": {
+            "cache_hits": 7766,
+            "cache_misses": 23180,
+            "calls": 407,
+            "fast_header_rejects": 23180,
+            "states": 3044,
+            "wall_ms": 277.075712
+          },
+          "gpu_b": {
+            "cache_hits": 1559,
+            "cache_misses": 25032,
+            "calls": 222,
+            "fast_header_rejects": 25032,
+            "states": 1337,
+            "wall_ms": 148.871484
+          },
+          "gpu_blocks_a": 407,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 2,
+            "draws": 61,
+            "losses": 1,
+            "total": 64,
+            "score_rate": 0.5078125,
+            "score_se": 0.017256233091043488,
+            "score_ci95": [
+              0.4739909046054592,
+              0.5416340953945408
+            ],
+            "elo_delta": 5.2645784231883255,
+            "elo_se": 11.99361225031346,
+            "elo_ci95": [
+              -18.25425417497036,
+              28.83182837511272
+            ],
+            "p_value_gt_half": 0.3253698011762588,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello6": {
+          "lane": "othello6",
+          "family": "othello",
+          "seed": 1739217,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 28,
+          "draws": 2,
+          "losses_a": 34,
+          "censored_in_draws": 0,
+          "score_a": 0.453125,
+          "censored_score_bounds": [
+            0.453125,
+            0.453125
+          ],
+          "pair_bootstrap95": [
+            0.390625,
+            0.5
+          ],
+          "pair_wins_a_gt_half": 1,
+          "pair_ties_half": 27,
+          "pair_losses_a_lt_half": 4,
+          "prospective_mde": {
+            "observed_pair_sd": 0.16111381470973427,
+            "n_pairs_for_delta_0.05": 82,
+            "n_pairs_for_delta_0.10": 21
+          },
+          "a_move": {
+            "n": 976,
+            "mean_ms": 2.5546617028688527,
+            "p50_ms": 2.8597,
+            "p95_ms": 3.88817825,
+            "p99_ms": 4.5737505,
+            "max_ms": 6.481209,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 979,
+            "mean_ms": 2.0283637967313584,
+            "p50_ms": 2.404314,
+            "p95_ms": 3.1137478999999995,
+            "p99_ms": 3.7574754000000024,
+            "max_ms": 4.401829,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 4.875007487018593,
+          "lane_warmup_ms": 41.6074120439589,
+          "gpu_a": {
+            "cache_hits": 33985,
+            "cache_misses": 724684,
+            "calls": 1371,
+            "fast_header_rejects": 724684,
+            "states": 10765,
+            "wall_ms": 1091.079551
+          },
+          "gpu_b": {
+            "cache_hits": 6582,
+            "cache_misses": 718098,
+            "calls": 867,
+            "fast_header_rejects": 718098,
+            "states": 5715,
+            "wall_ms": 682.737318
+          },
+          "gpu_blocks_a": 1371,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 28,
+            "draws": 2,
+            "losses": 34,
+            "total": 64,
+            "score_rate": 0.453125,
+            "score_se": 0.032371582283926205,
+            "score_ci95": [
+              0.3896778645497781,
+              0.5165721354502218
+            ],
+            "elo_delta": -31.672498419049926,
+            "elo_se": 22.68152995096976,
+            "elo_ci95": [
+              -76.90448942018664,
+              12.507932925164003
+            ],
+            "p_value_gt_half": 0.9261955733679161,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello8": {
+          "lane": "othello8",
+          "family": "othello",
+          "seed": 1739234,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 29,
+          "draws": 3,
+          "losses_a": 32,
+          "censored_in_draws": 0,
+          "score_a": 0.4765625,
+          "censored_score_bounds": [
+            0.4765625,
+            0.4765625
+          ],
+          "pair_bootstrap95": [
+            0.375,
+            0.578125
+          ],
+          "pair_wins_a_gt_half": 6,
+          "pair_ties_half": 19,
+          "pair_losses_a_lt_half": 7,
+          "prospective_mde": {
+            "observed_pair_sd": 0.29347318803729616,
+            "n_pairs_for_delta_0.05": 271,
+            "n_pairs_for_delta_0.10": 68
+          },
+          "a_move": {
+            "n": 1876,
+            "mean_ms": 3.4387838965884865,
+            "p50_ms": 3.7684664999999997,
+            "p95_ms": 4.71612,
+            "p99_ms": 5.3163825,
+            "max_ms": 6.257836,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1879,
+            "mean_ms": 2.8596880468334223,
+            "p50_ms": 3.116459,
+            "p95_ms": 4.037904999999999,
+            "p99_ms": 4.7117764200000005,
+            "max_ms": 5.885062,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 12.79265902203042,
+          "lane_warmup_ms": 41.06544703245163,
+          "gpu_a": {
+            "cache_hits": 53127,
+            "cache_misses": 1658523,
+            "calls": 2700,
+            "fast_header_rejects": 1658523,
+            "states": 23335,
+            "wall_ms": 2410.462368
+          },
+          "gpu_b": {
+            "cache_hits": 16087,
+            "cache_misses": 1634513,
+            "calls": 1762,
+            "fast_header_rejects": 1634513,
+            "states": 14325,
+            "wall_ms": 1612.111554
+          },
+          "gpu_blocks_a": 2739,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 29,
+            "draws": 3,
+            "losses": 32,
+            "total": 64,
+            "score_rate": 0.4765625,
+            "score_se": 0.0541128074236277,
+            "score_ci95": [
+              0.3705033462618322,
+              0.5826216537381679
+            ],
+            "elo_delta": -15.803416513469434,
+            "elo_se": 37.67927961426888,
+            "elo_ci95": [
+              -91.55172405103279,
+              58.450176261190336
+            ],
+            "p_value_gt_half": 0.667537282796271,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gravity_connect4": {
+          "lane": "gravity_connect4",
+          "family": "connect4",
+          "seed": 1739251,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 33,
+          "draws": 6,
+          "losses_a": 25,
+          "censored_in_draws": 0,
+          "score_a": 0.5625,
+          "censored_score_bounds": [
+            0.5625,
+            0.5625
+          ],
+          "pair_bootstrap95": [
+            0.453125,
+            0.671875
+          ],
+          "pair_wins_a_gt_half": 11,
+          "pair_ties_half": 16,
+          "pair_losses_a_lt_half": 5,
+          "prospective_mde": {
+            "observed_pair_sd": 0.31750031750047625,
+            "n_pairs_for_delta_0.05": 317,
+            "n_pairs_for_delta_0.10": 80
+          },
+          "a_move": {
+            "n": 1023,
+            "mean_ms": 3.5120185464320626,
+            "p50_ms": 3.939374,
+            "p95_ms": 4.7414955,
+            "p99_ms": 5.211514139999999,
+            "max_ms": 7.018574,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1019,
+            "mean_ms": 2.6444455917566243,
+            "p50_ms": 3.023544,
+            "p95_ms": 3.7977940999999986,
+            "p99_ms": 4.2979798,
+            "max_ms": 6.659094,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 6.732990832009818,
+          "lane_warmup_ms": 44.03312300564721,
+          "gpu_a": {
+            "cache_hits": 28904,
+            "cache_misses": 691493,
+            "calls": 1879,
+            "fast_header_rejects": 691493,
+            "states": 16250,
+            "wall_ms": 1665.281477
+          },
+          "gpu_b": {
+            "cache_hits": 7817,
+            "cache_misses": 719789,
+            "calls": 993,
+            "fast_header_rejects": 719789,
+            "states": 6824,
+            "wall_ms": 869.874197
+          },
+          "gpu_blocks_a": 1879,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 33,
+            "draws": 6,
+            "losses": 25,
+            "total": 64,
+            "score_rate": 0.5625,
+            "score_se": 0.058197457308250586,
+            "score_ci95": [
+              0.4484350795920613,
+              0.6765649204079387
+            ],
+            "elo_delta": 42.32149046721552,
+            "elo_se": 41.04275093604194,
+            "elo_ci95": [
+              -37.28954683117229,
+              126.70769082595692
+            ],
+            "p_value_gt_half": 0.14142701015584747,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "hex5": {
+          "lane": "hex5",
+          "family": "hex",
+          "seed": 1739268,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 38,
+          "draws": 0,
+          "losses_a": 26,
+          "censored_in_draws": 0,
+          "score_a": 0.59375,
+          "censored_score_bounds": [
+            0.59375,
+            0.59375
+          ],
+          "pair_bootstrap95": [
+            0.515625,
+            0.671875
+          ],
+          "pair_wins_a_gt_half": 7,
+          "pair_ties_half": 24,
+          "pair_losses_a_lt_half": 1,
+          "prospective_mde": {
+            "observed_pair_sd": 0.23546453742994247,
+            "n_pairs_for_delta_0.05": 175,
+            "n_pairs_for_delta_0.10": 44
+          },
+          "a_move": {
+            "n": 374,
+            "mean_ms": 4.927490925133689,
+            "p50_ms": 5.932095,
+            "p95_ms": 7.6432245000000005,
+            "p99_ms": 7.64858894,
+            "max_ms": 7.657451,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 368,
+            "mean_ms": 4.983514432065218,
+            "p50_ms": 5.6776995,
+            "p95_ms": 7.2415068499999995,
+            "p99_ms": 7.6335814699999975,
+            "max_ms": 7.805731,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 3.9057277500396594,
+          "lane_warmup_ms": 41.627825994510204,
+          "gpu_a": {
+            "cache_hits": 5338,
+            "cache_misses": 246033,
+            "calls": 640,
+            "fast_header_rejects": 246033,
+            "states": 4183,
+            "wall_ms": 453.391209
+          },
+          "gpu_b": {
+            "cache_hits": 4685,
+            "cache_misses": 295847,
+            "calls": 368,
+            "fast_header_rejects": 295847,
+            "states": 4317,
+            "wall_ms": 316.589816
+          },
+          "gpu_blocks_a": 640,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 38,
+            "draws": 0,
+            "losses": 26,
+            "total": 64,
+            "score_rate": 0.59375,
+            "score_se": 0.04437739640108688,
+            "score_ci95": [
+              0.5067719012560897,
+              0.6807280987439103
+            ],
+            "elo_delta": 63.88033714700478,
+            "elo_se": 31.89081523097786,
+            "elo_ci95": [
+              2.731589410689719,
+              129.25977199049308
+            ],
+            "p_value_gt_half": 0.017319138283044766,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "chess": {
+          "lane": "chess",
+          "family": "chess",
+          "seed": 1739285,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 25,
+          "draws": 37,
+          "losses_a": 2,
+          "censored_in_draws": 37,
+          "score_a": 0.6796875,
+          "censored_score_bounds": [
+            0.390625,
+            0.96875
+          ],
+          "pair_bootstrap95": [
+            0.6171875,
+            0.7421875
+          ],
+          "pair_wins_a_gt_half": 18,
+          "pair_ties_half": 14,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.18221724671391565,
+            "n_pairs_for_delta_0.05": 105,
+            "n_pairs_for_delta_0.10": 27
+          },
+          "a_move": {
+            "n": 1611,
+            "mean_ms": 7.473823464307884,
+            "p50_ms": 7.633605,
+            "p95_ms": 7.6476765,
+            "p99_ms": 7.6539599,
+            "max_ms": 7.672729,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1604,
+            "mean_ms": 7.719075655860349,
+            "p50_ms": 7.7853965,
+            "p95_ms": 7.80148285,
+            "p99_ms": 7.80616987,
+            "max_ms": 7.815208,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 25.32805453898618,
+          "lane_warmup_ms": 51.56907101627439,
+          "gpu_a": {
+            "cache_hits": 3386,
+            "cache_misses": 486518,
+            "calls": 1580,
+            "fast_header_rejects": 486518,
+            "states": 1806,
+            "wall_ms": 1070.628358
+          },
+          "gpu_b": {
+            "cache_hits": 19889,
+            "cache_misses": 401665,
+            "calls": 1593,
+            "fast_header_rejects": 401665,
+            "states": 18304,
+            "wall_ms": 2531.594323
+          },
+          "gpu_blocks_a": 1580,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 25,
+            "draws": 37,
+            "losses": 2,
+            "total": 64,
+            "score_rate": 0.6796875,
+            "score_se": 0.03569790022525729,
+            "score_ci95": [
+              0.6097209011783837,
+              0.7496540988216163
+            ],
+            "elo_delta": 126.36862042613049,
+            "elo_se": 28.234257692866585,
+            "elo_ci95": [
+              73.53705534915592,
+              185.52388426077457
+            ],
+            "p_value_gt_half": 2.4072781346085037e-07,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku7": {
+          "lane": "gomoku7",
+          "family": "gomoku",
+          "seed": 1739302,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 48,
+          "draws": 0,
+          "losses_a": 16,
+          "censored_in_draws": 0,
+          "score_a": 0.75,
+          "censored_score_bounds": [
+            0.75,
+            0.75
+          ],
+          "pair_bootstrap95": [
+            0.640625,
+            0.859375
+          ],
+          "pair_wins_a_gt_half": 18,
+          "pair_ties_half": 12,
+          "pair_losses_a_lt_half": 2,
+          "prospective_mde": {
+            "observed_pair_sd": 0.3110855084191276,
+            "n_pairs_for_delta_0.05": 304,
+            "n_pairs_for_delta_0.10": 76
+          },
+          "a_move": {
+            "n": 406,
+            "mean_ms": 4.941081650246306,
+            "p50_ms": 5.7444395,
+            "p95_ms": 7.6456795,
+            "p99_ms": 7.64981245,
+            "max_ms": 7.656828,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 390,
+            "mean_ms": 5.998275433333334,
+            "p50_ms": 6.3498835,
+            "p95_ms": 7.7993947,
+            "p99_ms": 7.8059706,
+            "max_ms": 7.811311,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 4.688032420002855,
+          "lane_warmup_ms": 41.93213500548154,
+          "gpu_a": {
+            "cache_hits": 716,
+            "cache_misses": 300804,
+            "calls": 358,
+            "fast_header_rejects": 300804,
+            "states": 358,
+            "wall_ms": 211.747629
+          },
+          "gpu_b": {
+            "cache_hits": 4311,
+            "cache_misses": 341389,
+            "calls": 390,
+            "fast_header_rejects": 341389,
+            "states": 4666,
+            "wall_ms": 392.426443
+          },
+          "gpu_blocks_a": 358,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 48,
+            "draws": 0,
+            "losses": 16,
+            "total": 64,
+            "score_rate": 0.75,
+            "score_se": 0.05710460552905974,
+            "score_ci95": [
+              0.6380770297214428,
+              0.8619229702785572
+            ],
+            "elo_delta": 183.8988634600959,
+            "elo_se": 51.87502370033703,
+            "elo_ci95": [
+              92.82920786869744,
+              307.32624277286726
+            ],
+            "p_value_gt_half": 5.990574275305249e-06,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku15_omok": {
+          "lane": "gomoku15_omok",
+          "family": "gomoku",
+          "seed": 1739319,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 58,
+          "draws": 0,
+          "losses_a": 6,
+          "censored_in_draws": 0,
+          "score_a": 0.90625,
+          "censored_score_bounds": [
+            0.90625,
+            0.90625
+          ],
+          "pair_bootstrap95": [
+            0.828125,
+            0.96875
+          ],
+          "pair_wins_a_gt_half": 26,
+          "pair_ties_half": 6,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.19827888472813301,
+            "n_pairs_for_delta_0.05": 124,
+            "n_pairs_for_delta_0.10": 31
+          },
+          "a_move": {
+            "n": 1291,
+            "mean_ms": 7.215071987606506,
+            "p50_ms": 7.551028,
+            "p95_ms": 7.6040885,
+            "p99_ms": 7.6348936,
+            "max_ms": 7.812883,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1265,
+            "mean_ms": 7.700749825296444,
+            "p50_ms": 7.70535,
+            "p95_ms": 7.749721200000001,
+            "p99_ms": 7.76460756,
+            "max_ms": 7.83801,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 20.50912544003222,
+          "lane_warmup_ms": 58.350338018499315,
+          "gpu_a": {
+            "cache_hits": 2466,
+            "cache_misses": 77328,
+            "calls": 1233,
+            "fast_header_rejects": 77328,
+            "states": 1233,
+            "wall_ms": 821.657555
+          },
+          "gpu_b": {
+            "cache_hits": 4827,
+            "cache_misses": 75089,
+            "calls": 1265,
+            "fast_header_rejects": 75089,
+            "states": 15180,
+            "wall_ms": 2184.27277
+          },
+          "gpu_blocks_a": 1233,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 58,
+            "draws": 0,
+            "losses": 6,
+            "total": 64,
+            "score_rate": 0.90625,
+            "score_se": 0.03827951218700001,
+            "score_ci95": [
+              0.8312235347072309,
+              0.9812764652927691
+            ],
+            "elo_delta": 370.30158865115493,
+            "elo_se": 70.13721496948466,
+            "elo_ci95": [
+              262.14011300047184,
+              597.7874998280182
+            ],
+            "p_value_gt_half": 0.0,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "go9_cn": {
+          "lane": "go9_cn",
+          "family": "go",
+          "seed": 1739336,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 0,
+          "draws": 64,
+          "losses_a": 0,
+          "censored_in_draws": 64,
+          "score_a": 0.5,
+          "censored_score_bounds": [
+            0.0,
+            1.0
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.5
+          ],
+          "pair_wins_a_gt_half": 0,
+          "pair_ties_half": 32,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.0,
+            "n_pairs_for_delta_0.05": 1,
+            "n_pairs_for_delta_0.10": 1
+          },
+          "a_move": {
+            "n": 1984,
+            "mean_ms": 7.642479107358871,
+            "p50_ms": 7.6422349999999994,
+            "p95_ms": 7.65777315,
+            "p99_ms": 7.67094577,
+            "max_ms": 9.75419,
+            "over8": 2,
+            "over8_rate": 0.0010080645161290322
+          },
+          "b_move": {
+            "n": 1984,
+            "mean_ms": 7.774301550403226,
+            "p50_ms": 7.779133,
+            "p95_ms": 7.7960080000000005,
+            "p99_ms": 7.80284374,
+            "max_ms": 8.254105,
+            "over8": 1,
+            "over8_rate": 0.0005040322580645161
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 2,
+          "deadline_misses_b": 1,
+          "observer_sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 32.040835297026206,
+          "lane_warmup_ms": 45.21892097545788,
+          "gpu_a": {
+            "cache_hits": 3968,
+            "cache_misses": 513421,
+            "calls": 1984,
+            "fast_header_rejects": 513421,
+            "states": 1984,
+            "wall_ms": 1296.755279
+          },
+          "gpu_b": {
+            "cache_hits": 25755,
+            "cache_misses": 448291,
+            "calls": 1984,
+            "fast_header_rejects": 448291,
+            "states": 23808,
+            "wall_ms": 2481.385584
+          },
+          "gpu_blocks_a": 1984,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 0,
+            "draws": 64,
+            "losses": 0,
+            "total": 64,
+            "score_rate": 0.5,
+            "score_se": 0.015386436372416592,
+            "score_ci95": [
+              0.46984313883533363,
+              0.5301568611646664
+            ],
+            "elo_delta": 0.0,
+            "elo_se": 10.691591060313621,
+            "elo_ci95": [
+              -20.980598849036518,
+              20.980598849036554
+            ],
+            "p_value_gt_half": 0.5,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        }
+      }
+    },
+    "suite3_combo171_prod_vs_alloc": {
+      "evaluator_kind": "shared_nn_f4_tier1_gpu",
+      "same_evaluator_verified": true,
+      "checkpoint_name": "fit171_p0_s1711_alloc_spread.pt",
+      "checkpoint_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "a_ctrl": "quartz_prod",
+      "b_ctrl": "budget_alloc",
+      "total_games": 576,
+      "total_wins_a": 265,
+      "total_draws": 164,
+      "total_losses_a": 147,
+      "total_censored": 98,
+      "total_gpu_blocks_a": 12114,
+      "macro_7family_score_a": 0.5870535714285714,
+      "macro_7family_censored_bounds": [
+        0.47767857142857145,
+        0.6964285714285714
+      ],
+      "pooled_pair_bootstrap95": [
+        0.5729166666666666,
+        0.6328342013888888
+      ],
+      "pooled_prospective_mde": {
+        "observed_pair_sd": 0.25967883280306475,
+        "n_pairs_for_delta_0.05": 212,
+        "n_pairs_for_delta_0.10": 53
+      },
+      "pooled_elo_stats": {
+        "wins": 265,
+        "draws": 164,
+        "losses": 147,
+        "total": 576,
+        "score_rate": 0.6024305555555556,
+        "score_se": 0.015399556733911506,
+        "score_ci95": [
+          0.5722479789548743,
+          0.6326131321562368
+        ],
+        "elo_delta": 71.94056317159523,
+        "elo_se": 11.166089888112223,
+        "elo_ci95": [
+          50.3053694958977,
+          94.14096368160345
+        ],
+        "p_value_gt_half": 1.4503509504493195e-11,
+        "method": "paired_color_swap_v1",
+        "num_pairs": 288
+      },
+      "per_lane_failures": [],
+      "per_lane_failure_count": 0,
+      "total_moves": 19281,
+      "total_over8": 1,
+      "total_gt12": 0,
+      "over8_rate": 5.186452984803693e-05,
+      "total_block0_overruns": 0,
+      "total_deadline_misses": 1,
+      "all_families_p95_le_8ms": true,
+      "family_macro": {
+        "tictactoe": {
+          "score_a": 0.515625,
+          "censored_bounds": [
+            0.515625,
+            0.515625
+          ],
+          "max_p95_ms": 2.47169265
+        },
+        "othello": {
+          "score_a": 0.5078125,
+          "censored_bounds": [
+            0.5078125,
+            0.5078125
+          ],
+          "max_p95_ms": 4.6668705
+        },
+        "connect4": {
+          "score_a": 0.515625,
+          "censored_bounds": [
+            0.515625,
+            0.515625
+          ],
+          "max_p95_ms": 4.5967642
+        },
+        "hex": {
+          "score_a": 0.5625,
+          "censored_bounds": [
+            0.5625,
+            0.5625
+          ],
+          "max_p95_ms": 7.6433273999999995
+        },
+        "chess": {
+          "score_a": 0.703125,
+          "censored_bounds": [
+            0.4375,
+            0.96875
+          ],
+          "max_p95_ms": 7.801037
+        },
+        "gomoku": {
+          "score_a": 0.8046875,
+          "censored_bounds": [
+            0.8046875,
+            0.8046875
+          ],
+          "max_p95_ms": 7.8027044000000005
+        },
+        "go": {
+          "score_a": 0.5,
+          "censored_bounds": [
+            0.0,
+            1.0
+          ],
+          "max_p95_ms": 7.79611635
+        }
+      },
+      "lanes": {
+        "tictactoe": {
+          "lane": "tictactoe",
+          "family": "tictactoe",
+          "seed": 1739300,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 3,
+          "draws": 60,
+          "losses_a": 1,
+          "censored_in_draws": 0,
+          "score_a": 0.515625,
+          "censored_score_bounds": [
+            0.515625,
+            0.515625
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.5390625
+          ],
+          "pair_wins_a_gt_half": 2,
+          "pair_ties_half": 30,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.06148367210474559,
+            "n_pairs_for_delta_0.05": 12,
+            "n_pairs_for_delta_0.10": 3
+          },
+          "a_move": {
+            "n": 252,
+            "mean_ms": 1.638786503968254,
+            "p50_ms": 1.841409,
+            "p95_ms": 2.47169265,
+            "p99_ms": 2.6927157500000005,
+            "max_ms": 2.766016,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 252,
+            "mean_ms": 1.1459885515873018,
+            "p50_ms": 1.1517015000000002,
+            "p95_ms": 1.8310641499999998,
+            "p99_ms": 2.889969610000004,
+            "max_ms": 5.346772,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 0.7805528780445457,
+          "lane_warmup_ms": 38.085098029114306,
+          "gpu_a": {
+            "cache_hits": 7800,
+            "cache_misses": 23149,
+            "calls": 408,
+            "fast_header_rejects": 23149,
+            "states": 3082,
+            "wall_ms": 275.106008
+          },
+          "gpu_b": {
+            "cache_hits": 1555,
+            "cache_misses": 25015,
+            "calls": 221,
+            "fast_header_rejects": 25015,
+            "states": 1334,
+            "wall_ms": 144.751713
+          },
+          "gpu_blocks_a": 408,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 3,
+            "draws": 60,
+            "losses": 1,
+            "total": 64,
+            "score_rate": 0.515625,
+            "score_se": 0.018838125828391082,
+            "score_ci95": [
+              0.47870295181035283,
+              0.5525470481896472
+            ],
+            "elo_delta": 10.531575488939659,
+            "elo_se": 13.102101869519037,
+            "elo_ci95": [
+              -15.137286506567339,
+              36.3161022645005
+            ],
+            "p_value_gt_half": 0.20342916511790454,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello6": {
+          "lane": "othello6",
+          "family": "othello",
+          "seed": 1739317,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 32,
+          "draws": 2,
+          "losses_a": 30,
+          "censored_in_draws": 0,
+          "score_a": 0.515625,
+          "censored_score_bounds": [
+            0.515625,
+            0.515625
+          ],
+          "pair_bootstrap95": [
+            0.4609375,
+            0.578125
+          ],
+          "pair_wins_a_gt_half": 3,
+          "pair_ties_half": 27,
+          "pair_losses_a_lt_half": 2,
+          "prospective_mde": {
+            "observed_pair_sd": 0.16725367058029145,
+            "n_pairs_for_delta_0.05": 88,
+            "n_pairs_for_delta_0.10": 22
+          },
+          "a_move": {
+            "n": 972,
+            "mean_ms": 2.539976769547325,
+            "p50_ms": 2.8504804999999998,
+            "p95_ms": 3.79235805,
+            "p99_ms": 4.26387776,
+            "max_ms": 5.569924,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 978,
+            "mean_ms": 2.0275821595092025,
+            "p50_ms": 2.4515615000000004,
+            "p95_ms": 3.1690982499999993,
+            "p99_ms": 3.6902228200000002,
+            "max_ms": 5.669182,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 4.847231698979158,
+          "lane_warmup_ms": 42.566494026686996,
+          "gpu_a": {
+            "cache_hits": 33445,
+            "cache_misses": 717597,
+            "calls": 1407,
+            "fast_header_rejects": 717597,
+            "states": 10981,
+            "wall_ms": 1094.749181
+          },
+          "gpu_b": {
+            "cache_hits": 6335,
+            "cache_misses": 695029,
+            "calls": 848,
+            "fast_header_rejects": 695029,
+            "states": 5487,
+            "wall_ms": 651.051244
+          },
+          "gpu_blocks_a": 1407,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 32,
+            "draws": 2,
+            "losses": 30,
+            "total": 64,
+            "score_rate": 0.515625,
+            "score_se": 0.033330517125047275,
+            "score_ci95": [
+              0.4502983867961449,
+              0.580951613203855
+            ],
+            "elo_delta": 10.531575488939659,
+            "elo_se": 23.18170261279201,
+            "elo_ci95": [
+              -34.9829742247321,
+              56.41250127148131
+            ],
+            "p_value_gt_half": 0.31961001498044417,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello8": {
+          "lane": "othello8",
+          "family": "othello",
+          "seed": 1739334,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 32,
+          "draws": 0,
+          "losses_a": 32,
+          "censored_in_draws": 0,
+          "score_a": 0.5,
+          "censored_score_bounds": [
+            0.5,
+            0.5
+          ],
+          "pair_bootstrap95": [
+            0.40625,
+            0.59375
+          ],
+          "pair_wins_a_gt_half": 5,
+          "pair_ties_half": 22,
+          "pair_losses_a_lt_half": 5,
+          "prospective_mde": {
+            "observed_pair_sd": 0.2839809171235324,
+            "n_pairs_for_delta_0.05": 254,
+            "n_pairs_for_delta_0.10": 64
+          },
+          "a_move": {
+            "n": 1858,
+            "mean_ms": 3.323514764262648,
+            "p50_ms": 3.6940195,
+            "p95_ms": 4.6668705,
+            "p99_ms": 5.18284755,
+            "max_ms": 6.255749,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1860,
+            "mean_ms": 2.8655056188172043,
+            "p50_ms": 3.1317265,
+            "p95_ms": 3.86118305,
+            "p99_ms": 4.394460160000002,
+            "max_ms": 5.657939,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 12.412573375040665,
+          "lane_warmup_ms": 41.890307038556784,
+          "gpu_a": {
+            "cache_hits": 57093,
+            "cache_misses": 1615543,
+            "calls": 2725,
+            "fast_header_rejects": 1615543,
+            "states": 23479,
+            "wall_ms": 2385.052485
+          },
+          "gpu_b": {
+            "cache_hits": 16197,
+            "cache_misses": 1630147,
+            "calls": 1754,
+            "fast_header_rejects": 1630147,
+            "states": 14443,
+            "wall_ms": 1558.001377
+          },
+          "gpu_blocks_a": 2763,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 32,
+            "draws": 0,
+            "losses": 32,
+            "total": 64,
+            "score_rate": 0.5,
+            "score_se": 0.0525062254838891,
+            "score_ci95": [
+              0.39708968900447095,
+              0.602910310995529
+            ],
+            "elo_delta": 0.0,
+            "elo_se": 36.48506238915349,
+            "elo_ci95": [
+              -72.54564044410373,
+              72.54564044410373
+            ],
+            "p_value_gt_half": 0.5,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gravity_connect4": {
+          "lane": "gravity_connect4",
+          "family": "connect4",
+          "seed": 1739351,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 31,
+          "draws": 4,
+          "losses_a": 29,
+          "censored_in_draws": 0,
+          "score_a": 0.515625,
+          "censored_score_bounds": [
+            0.515625,
+            0.515625
+          ],
+          "pair_bootstrap95": [
+            0.3984375,
+            0.625
+          ],
+          "pair_wins_a_gt_half": 8,
+          "pair_ties_half": 17,
+          "pair_losses_a_lt_half": 7,
+          "prospective_mde": {
+            "observed_pair_sd": 0.32957389400998255,
+            "n_pairs_for_delta_0.05": 342,
+            "n_pairs_for_delta_0.10": 86
+          },
+          "a_move": {
+            "n": 953,
+            "mean_ms": 3.4860413725078705,
+            "p50_ms": 3.933231,
+            "p95_ms": 4.5967642,
+            "p99_ms": 5.084990879999999,
+            "max_ms": 6.488649,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 953,
+            "mean_ms": 2.7173108982161596,
+            "p50_ms": 3.098675,
+            "p95_ms": 3.7177282000000003,
+            "p99_ms": 4.26596024,
+            "max_ms": 5.744503,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 6.318711109983269,
+          "lane_warmup_ms": 40.149986976757646,
+          "gpu_a": {
+            "cache_hits": 28060,
+            "cache_misses": 650102,
+            "calls": 1775,
+            "fast_header_rejects": 650102,
+            "states": 15641,
+            "wall_ms": 1548.598622
+          },
+          "gpu_b": {
+            "cache_hits": 7454,
+            "cache_misses": 683828,
+            "calls": 937,
+            "fast_header_rejects": 683828,
+            "states": 6517,
+            "wall_ms": 799.685426
+          },
+          "gpu_blocks_a": 1775,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 31,
+            "draws": 4,
+            "losses": 29,
+            "total": 64,
+            "score_rate": 0.515625,
+            "score_se": 0.0602584820763488,
+            "score_ci95": [
+              0.3975205452720871,
+              0.6337294547279129
+            ],
+            "elo_delta": 10.531575488939659,
+            "elo_se": 41.91036719146595,
+            "elo_ci95": [
+              -72.57657271574396,
+              94.8864958371135
+            ],
+            "p_value_gt_half": 0.3977020459196625,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "hex5": {
+          "lane": "hex5",
+          "family": "hex",
+          "seed": 1739368,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 36,
+          "draws": 0,
+          "losses_a": 28,
+          "censored_in_draws": 0,
+          "score_a": 0.5625,
+          "censored_score_bounds": [
+            0.5625,
+            0.5625
+          ],
+          "pair_bootstrap95": [
+            0.484375,
+            0.640625
+          ],
+          "pair_wins_a_gt_half": 6,
+          "pair_ties_half": 24,
+          "pair_losses_a_lt_half": 2,
+          "prospective_mde": {
+            "observed_pair_sd": 0.24593468841898236,
+            "n_pairs_for_delta_0.05": 190,
+            "n_pairs_for_delta_0.10": 48
+          },
+          "a_move": {
+            "n": 352,
+            "mean_ms": 4.899273221590909,
+            "p50_ms": 5.7674465,
+            "p95_ms": 7.6433273999999995,
+            "p99_ms": 7.64693999,
+            "max_ms": 7.649322,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 348,
+            "mean_ms": 5.001245066091954,
+            "p50_ms": 5.660909999999999,
+            "p95_ms": 7.31309465,
+            "p99_ms": 7.767300539999999,
+            "max_ms": 7.806408,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 3.6590807390166447,
+          "lane_warmup_ms": 41.803038970101625,
+          "gpu_a": {
+            "cache_hits": 5113,
+            "cache_misses": 230911,
+            "calls": 621,
+            "fast_header_rejects": 230911,
+            "states": 4115,
+            "wall_ms": 437.027708
+          },
+          "gpu_b": {
+            "cache_hits": 4438,
+            "cache_misses": 276766,
+            "calls": 348,
+            "fast_header_rejects": 276766,
+            "states": 4090,
+            "wall_ms": 297.852247
+          },
+          "gpu_blocks_a": 621,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 36,
+            "draws": 0,
+            "losses": 28,
+            "total": 64,
+            "score_rate": 0.5625,
+            "score_se": 0.04611792918144048,
+            "score_ci95": [
+              0.47211051968993506,
+              0.652889480310065
+            ],
+            "elo_delta": 42.32149046721552,
+            "elo_se": 32.523872495913004,
+            "elo_ci95": [
+              -20.72016945122166,
+              108.29881520996827
+            ],
+            "p_value_gt_half": 0.08767352996793254,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "chess": {
+          "lane": "chess",
+          "family": "chess",
+          "seed": 1739385,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 28,
+          "draws": 34,
+          "losses_a": 2,
+          "censored_in_draws": 34,
+          "score_a": 0.703125,
+          "censored_score_bounds": [
+            0.4375,
+            0.96875
+          ],
+          "pair_bootstrap95": [
+            0.640625,
+            0.7578125
+          ],
+          "pair_wins_a_gt_half": 21,
+          "pair_ties_half": 11,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.17317597799590656,
+            "n_pairs_for_delta_0.05": 95,
+            "n_pairs_for_delta_0.10": 24
+          },
+          "a_move": {
+            "n": 1624,
+            "mean_ms": 7.462993712438424,
+            "p50_ms": 7.633802,
+            "p95_ms": 7.648117,
+            "p99_ms": 7.653478499999999,
+            "max_ms": 7.670692,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1618,
+            "mean_ms": 7.700537019159457,
+            "p50_ms": 7.7857994999999995,
+            "p95_ms": 7.801037,
+            "p99_ms": 7.8057168,
+            "max_ms": 7.82323,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 25.508732551010326,
+          "lane_warmup_ms": 53.654928982723504,
+          "gpu_a": {
+            "cache_hits": 3481,
+            "cache_misses": 489234,
+            "calls": 1593,
+            "fast_header_rejects": 489234,
+            "states": 1888,
+            "wall_ms": 1052.985842
+          },
+          "gpu_b": {
+            "cache_hits": 20201,
+            "cache_misses": 403971,
+            "calls": 1604,
+            "fast_header_rejects": 403971,
+            "states": 18601,
+            "wall_ms": 2464.806365
+          },
+          "gpu_blocks_a": 1593,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 28,
+            "draws": 34,
+            "losses": 2,
+            "total": 64,
+            "score_rate": 0.703125,
+            "score_se": 0.03426262401044517,
+            "score_ci95": [
+              0.6359714908695504,
+              0.7702785091304496
+            ],
+            "elo_delta": 144.6911344070372,
+            "elo_se": 28.181555901934846,
+            "elo_ci95": [
+              92.31855816202385,
+              204.19126924978
+            ],
+            "p_value_gt_half": 1.5288346144615161e-09,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku7": {
+          "lane": "gomoku7",
+          "family": "gomoku",
+          "seed": 1739402,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 49,
+          "draws": 0,
+          "losses_a": 15,
+          "censored_in_draws": 0,
+          "score_a": 0.765625,
+          "censored_score_bounds": [
+            0.765625,
+            0.765625
+          ],
+          "pair_bootstrap95": [
+            0.65625,
+            0.875
+          ],
+          "pair_wins_a_gt_half": 20,
+          "pair_ties_half": 9,
+          "pair_losses_a_lt_half": 3,
+          "prospective_mde": {
+            "observed_pair_sd": 0.3356355310115712,
+            "n_pairs_for_delta_0.05": 354,
+            "n_pairs_for_delta_0.10": 89
+          },
+          "a_move": {
+            "n": 429,
+            "mean_ms": 4.998265002331002,
+            "p50_ms": 5.762417,
+            "p95_ms": 7.6416303999999995,
+            "p99_ms": 7.65015072,
+            "max_ms": 7.65415,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 412,
+            "mean_ms": 6.22468057038835,
+            "p50_ms": 6.5826665,
+            "p95_ms": 7.8027044000000005,
+            "p99_ms": 7.80758958,
+            "max_ms": 7.811989,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 5.10903381096432,
+          "lane_warmup_ms": 39.982874994166195,
+          "gpu_a": {
+            "cache_hits": 760,
+            "cache_misses": 318137,
+            "calls": 380,
+            "fast_header_rejects": 318137,
+            "states": 380,
+            "wall_ms": 232.540546
+          },
+          "gpu_b": {
+            "cache_hits": 4568,
+            "cache_misses": 357618,
+            "calls": 412,
+            "fast_header_rejects": 357618,
+            "states": 4934,
+            "wall_ms": 417.721899
+          },
+          "gpu_blocks_a": 380,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 49,
+            "draws": 0,
+            "losses": 15,
+            "total": 64,
+            "score_rate": 0.765625,
+            "score_se": 0.061295128082595435,
+            "score_ci95": [
+              0.6454887564334884,
+              0.8857612435665116
+            ],
+            "elo_delta": 197.94000867203764,
+            "elo_se": 57.978655976749195,
+            "elo_ci95": [
+              98.02340438692787,
+              342.38727936539016
+            ],
+            "p_value_gt_half": 7.336470092988989e-06,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku15_omok": {
+          "lane": "gomoku15_omok",
+          "family": "gomoku",
+          "seed": 1739419,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 54,
+          "draws": 0,
+          "losses_a": 10,
+          "censored_in_draws": 0,
+          "score_a": 0.84375,
+          "censored_score_bounds": [
+            0.84375,
+            0.84375
+          ],
+          "pair_bootstrap95": [
+            0.765625,
+            0.921875
+          ],
+          "pair_wins_a_gt_half": 22,
+          "pair_ties_half": 10,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.23546453742994247,
+            "n_pairs_for_delta_0.05": 175,
+            "n_pairs_for_delta_0.10": 44
+          },
+          "a_move": {
+            "n": 1237,
+            "mean_ms": 7.23532328051738,
+            "p50_ms": 7.563769,
+            "p95_ms": 7.610624,
+            "p99_ms": 7.649632240000001,
+            "max_ms": 7.744451,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1215,
+            "mean_ms": 7.695322761316873,
+            "p50_ms": 7.714854,
+            "p95_ms": 7.7563046,
+            "p99_ms": 7.7726448,
+            "max_ms": 7.831836,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 19.135067538009025,
+          "lane_warmup_ms": 58.581050019711256,
+          "gpu_a": {
+            "cache_hits": 2366,
+            "cache_misses": 107689,
+            "calls": 1183,
+            "fast_header_rejects": 107689,
+            "states": 1183,
+            "wall_ms": 760.829496
+          },
+          "gpu_b": {
+            "cache_hits": 4968,
+            "cache_misses": 103614,
+            "calls": 1215,
+            "fast_header_rejects": 103614,
+            "states": 14580,
+            "wall_ms": 2011.566137
+          },
+          "gpu_blocks_a": 1183,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 54,
+            "draws": 0,
+            "losses": 10,
+            "total": 64,
+            "score_rate": 0.84375,
+            "score_se": 0.04437739640108688,
+            "score_ci95": [
+              0.7567719012560897,
+              0.9307280987439103
+            ],
+            "elo_delta": 279.5880017344076,
+            "elo_se": 55.50583212928874,
+            "elo_ci95": [
+              187.48787164144187,
+              425.0155178517266
+            ],
+            "p_value_gt_half": 4.6629367034256575e-15,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "go9_cn": {
+          "lane": "go9_cn",
+          "family": "go",
+          "seed": 1739436,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 0,
+          "draws": 64,
+          "losses_a": 0,
+          "censored_in_draws": 64,
+          "score_a": 0.5,
+          "censored_score_bounds": [
+            0.0,
+            1.0
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.5
+          ],
+          "pair_wins_a_gt_half": 0,
+          "pair_ties_half": 32,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.0,
+            "n_pairs_for_delta_0.05": 1,
+            "n_pairs_for_delta_0.10": 1
+          },
+          "a_move": {
+            "n": 1984,
+            "mean_ms": 7.641369318548388,
+            "p50_ms": 7.6422065,
+            "p95_ms": 7.65697285,
+            "p99_ms": 7.66941573,
+            "max_ms": 8.5124,
+            "over8": 1,
+            "over8_rate": 0.0005040322580645161
+          },
+          "b_move": {
+            "n": 1984,
+            "mean_ms": 7.774662543346774,
+            "p50_ms": 7.7806735,
+            "p95_ms": 7.79611635,
+            "p99_ms": 7.8015348,
+            "max_ms": 7.81377,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 1,
+          "deadline_misses_b": 0,
+          "observer_sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "arm_a_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "arm_b_eval_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "run_seconds": 32.04547342302976,
+          "lane_warmup_ms": 45.09054101072252,
+          "gpu_a": {
+            "cache_hits": 3968,
+            "cache_misses": 529493,
+            "calls": 1984,
+            "fast_header_rejects": 529493,
+            "states": 1984,
+            "wall_ms": 1260.801427
+          },
+          "gpu_b": {
+            "cache_hits": 25790,
+            "cache_misses": 461345,
+            "calls": 1984,
+            "fast_header_rejects": 461345,
+            "states": 23808,
+            "wall_ms": 2410.515154
+          },
+          "gpu_blocks_a": 1984,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 0,
+            "draws": 64,
+            "losses": 0,
+            "total": 64,
+            "score_rate": 0.5,
+            "score_se": 0.015386436372416592,
+            "score_ci95": [
+              0.46984313883533363,
+              0.5301568611646664
+            ],
+            "elo_delta": 0.0,
+            "elo_se": 10.691591060313621,
+            "elo_ci95": [
+              -20.980598849036518,
+              20.980598849036554
+            ],
+            "p_value_gt_half": 0.5,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        }
+      }
+    },
+    "suite4_gen2_173_prod_vs_fixed": {
+      "evaluator_kind": "shared_nn_f4_tier1_gpu",
+      "same_evaluator_verified": true,
+      "checkpoint_name": "fit173_gen2_s1731_spread.pt",
+      "checkpoint_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+      "a_ctrl": "quartz_prod",
+      "b_ctrl": "fixed",
+      "total_games": 576,
+      "total_wins_a": 242,
+      "total_draws": 198,
+      "total_losses_a": 136,
+      "total_censored": 120,
+      "total_gpu_blocks_a": 11841,
+      "macro_7family_score_a": 0.5775669642857143,
+      "macro_7family_censored_bounds": [
+        0.44419642857142855,
+        0.7109375
+      ],
+      "pooled_pair_bootstrap95": [
+        0.5633680555555556,
+        0.6206597222222222
+      ],
+      "pooled_prospective_mde": {
+        "observed_pair_sd": 0.24912132655896066,
+        "n_pairs_for_delta_0.05": 195,
+        "n_pairs_for_delta_0.10": 49
+      },
+      "pooled_elo_stats": {
+        "wins": 242,
+        "draws": 198,
+        "losses": 136,
+        "total": 576,
+        "score_rate": 0.5920138888888888,
+        "score_se": 0.014781567825994676,
+        "score_ci95": [
+          0.5630425482915463,
+          0.6209852294862314
+        ],
+        "elo_delta": 64.44564123441134,
+        "elo_se": 10.628754377426583,
+        "elo_ci95": [
+          43.81603232892542,
+          85.53509544486903
+        ],
+        "p_value_gt_half": 2.409203947451033e-10,
+        "method": "paired_color_swap_v1",
+        "num_pairs": 288
+      },
+      "per_lane_failures": [],
+      "per_lane_failure_count": 0,
+      "total_moves": 19561,
+      "total_over8": 2,
+      "total_gt12": 0,
+      "over8_rate": 0.00010224426154082102,
+      "total_block0_overruns": 0,
+      "total_deadline_misses": 2,
+      "all_families_p95_le_8ms": true,
+      "family_macro": {
+        "tictactoe": {
+          "score_a": 0.515625,
+          "censored_bounds": [
+            0.515625,
+            0.515625
+          ],
+          "max_p95_ms": 2.3962867999999995
+        },
+        "othello": {
+          "score_a": 0.4765625,
+          "censored_bounds": [
+            0.4765625,
+            0.4765625
+          ],
+          "max_p95_ms": 4.37300025
+        },
+        "connect4": {
+          "score_a": 0.640625,
+          "censored_bounds": [
+            0.640625,
+            0.640625
+          ],
+          "max_p95_ms": 4.581367749999999
+        },
+        "hex": {
+          "score_a": 0.53125,
+          "censored_bounds": [
+            0.53125,
+            0.53125
+          ],
+          "max_p95_ms": 7.645892
+        },
+        "chess": {
+          "score_a": 0.5703125,
+          "censored_bounds": [
+            0.140625,
+            1.0
+          ],
+          "max_p95_ms": 7.802117
+        },
+        "gomoku": {
+          "score_a": 0.80859375,
+          "censored_bounds": [
+            0.8046875,
+            0.8125
+          ],
+          "max_p95_ms": 7.8028644499999995
+        },
+        "go": {
+          "score_a": 0.5,
+          "censored_bounds": [
+            0.0,
+            1.0
+          ],
+          "max_p95_ms": 7.796252
+        }
+      },
+      "lanes": {
+        "tictactoe": {
+          "lane": "tictactoe",
+          "family": "tictactoe",
+          "seed": 1739400,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 2,
+          "draws": 62,
+          "losses_a": 0,
+          "censored_in_draws": 0,
+          "score_a": 0.515625,
+          "censored_score_bounds": [
+            0.515625,
+            0.515625
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.5390625
+          ],
+          "pair_wins_a_gt_half": 2,
+          "pair_ties_half": 30,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.06148367210474559,
+            "n_pairs_for_delta_0.05": 12,
+            "n_pairs_for_delta_0.10": 3
+          },
+          "a_move": {
+            "n": 253,
+            "mean_ms": 1.6290356561264823,
+            "p50_ms": 1.867057,
+            "p95_ms": 2.3962867999999995,
+            "p99_ms": 2.54951588,
+            "max_ms": 2.679302,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 253,
+            "mean_ms": 1.051831830039526,
+            "p50_ms": 1.082636,
+            "p95_ms": 1.5836137999999993,
+            "p99_ms": 2.231057959999999,
+            "max_ms": 4.491224,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 0.7568195179919712,
+          "lane_warmup_ms": 39.33860099641606,
+          "gpu_a": {
+            "cache_hits": 7590,
+            "cache_misses": 22805,
+            "calls": 408,
+            "fast_header_rejects": 22805,
+            "states": 3046,
+            "wall_ms": 276.664502
+          },
+          "gpu_b": {
+            "cache_hits": 1554,
+            "cache_misses": 24385,
+            "calls": 221,
+            "fast_header_rejects": 24385,
+            "states": 1333,
+            "wall_ms": 146.955412
+          },
+          "gpu_blocks_a": 408,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 2,
+            "draws": 62,
+            "losses": 0,
+            "total": 64,
+            "score_rate": 0.515625,
+            "score_se": 0.018838125828391082,
+            "score_ci95": [
+              0.47870295181035283,
+              0.5525470481896472
+            ],
+            "elo_delta": 10.531575488939659,
+            "elo_se": 13.102101869519037,
+            "elo_ci95": [
+              -15.137286506567339,
+              36.3161022645005
+            ],
+            "p_value_gt_half": 0.20342916511790454,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello6": {
+          "lane": "othello6",
+          "family": "othello",
+          "seed": 1739417,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 27,
+          "draws": 6,
+          "losses_a": 31,
+          "censored_in_draws": 0,
+          "score_a": 0.46875,
+          "censored_score_bounds": [
+            0.46875,
+            0.46875
+          ],
+          "pair_bootstrap95": [
+            0.421875,
+            0.5078125
+          ],
+          "pair_wins_a_gt_half": 1,
+          "pair_ties_half": 27,
+          "pair_losses_a_lt_half": 4,
+          "prospective_mde": {
+            "observed_pair_sd": 0.12296734420949118,
+            "n_pairs_for_delta_0.05": 48,
+            "n_pairs_for_delta_0.10": 12
+          },
+          "a_move": {
+            "n": 976,
+            "mean_ms": 2.43557881352459,
+            "p50_ms": 2.6492044999999997,
+            "p95_ms": 3.68843225,
+            "p99_ms": 4.0644595,
+            "max_ms": 5.762816,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 978,
+            "mean_ms": 1.9349399580777096,
+            "p50_ms": 2.3486415,
+            "p95_ms": 2.9090558,
+            "p99_ms": 3.290996320000001,
+            "max_ms": 4.511973,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 4.658933173981495,
+          "lane_warmup_ms": 43.15396898891777,
+          "gpu_a": {
+            "cache_hits": 33257,
+            "cache_misses": 718366,
+            "calls": 1308,
+            "fast_header_rejects": 718366,
+            "states": 9051,
+            "wall_ms": 1018.246338
+          },
+          "gpu_b": {
+            "cache_hits": 5778,
+            "cache_misses": 696318,
+            "calls": 857,
+            "fast_header_rejects": 696318,
+            "states": 4921,
+            "wall_ms": 660.533431
+          },
+          "gpu_blocks_a": 1308,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 27,
+            "draws": 6,
+            "losses": 31,
+            "total": 64,
+            "score_rate": 0.46875,
+            "score_se": 0.02663217351584185,
+            "score_ci95": [
+              0.4165518990368459,
+              0.520948100963154
+            ],
+            "elo_delta": -21.08254020640117,
+            "elo_se": 18.574154223679738,
+            "elo_ci95": [
+              -57.85658803603921,
+              15.223989425401719
+            ],
+            "p_value_gt_half": 0.8796808334970296,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "othello8": {
+          "lane": "othello8",
+          "family": "othello",
+          "seed": 1739434,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 30,
+          "draws": 2,
+          "losses_a": 32,
+          "censored_in_draws": 0,
+          "score_a": 0.484375,
+          "censored_score_bounds": [
+            0.484375,
+            0.484375
+          ],
+          "pair_bootstrap95": [
+            0.421484375,
+            0.546875
+          ],
+          "pair_wins_a_gt_half": 2,
+          "pair_ties_half": 27,
+          "pair_losses_a_lt_half": 3,
+          "prospective_mde": {
+            "observed_pair_sd": 0.2001763335565147,
+            "n_pairs_for_delta_0.05": 126,
+            "n_pairs_for_delta_0.10": 32
+          },
+          "a_move": {
+            "n": 1848,
+            "mean_ms": 3.102980840909091,
+            "p50_ms": 3.29283,
+            "p95_ms": 4.37300025,
+            "p99_ms": 4.88522427,
+            "max_ms": 7.241379,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1844,
+            "mean_ms": 2.7073280981561823,
+            "p50_ms": 2.978552,
+            "p95_ms": 3.7725004999999996,
+            "p99_ms": 4.3729638,
+            "max_ms": 5.195164,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 11.612914283003192,
+          "lane_warmup_ms": 41.90442699473351,
+          "gpu_a": {
+            "cache_hits": 55746,
+            "cache_misses": 1599427,
+            "calls": 2321,
+            "fast_header_rejects": 1599427,
+            "states": 18487,
+            "wall_ms": 2055.357641
+          },
+          "gpu_b": {
+            "cache_hits": 14349,
+            "cache_misses": 1588962,
+            "calls": 1724,
+            "fast_header_rejects": 1588962,
+            "states": 12625,
+            "wall_ms": 1538.760698
+          },
+          "gpu_blocks_a": 2341,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 30,
+            "draws": 2,
+            "losses": 32,
+            "total": 64,
+            "score_rate": 0.484375,
+            "score_se": 0.03858688333321903,
+            "score_ci95": [
+              0.4087460983302691,
+              0.5600039016697309
+            ],
+            "elo_delta": -10.531575488939641,
+            "elo_se": 26.83755703007009,
+            "elo_ci95": [
+              -63.78787288751065,
+              42.23074816138078
+            ],
+            "p_value_gt_half": 0.6572356440669058,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gravity_connect4": {
+          "lane": "gravity_connect4",
+          "family": "connect4",
+          "seed": 1739451,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 37,
+          "draws": 8,
+          "losses_a": 19,
+          "censored_in_draws": 0,
+          "score_a": 0.640625,
+          "censored_score_bounds": [
+            0.640625,
+            0.640625
+          ],
+          "pair_bootstrap95": [
+            0.546875,
+            0.7345703124999989
+          ],
+          "pair_wins_a_gt_half": 15,
+          "pair_ties_half": 14,
+          "pair_losses_a_lt_half": 3,
+          "prospective_mde": {
+            "observed_pair_sd": 0.2763347374051518,
+            "n_pairs_for_delta_0.05": 240,
+            "n_pairs_for_delta_0.10": 60
+          },
+          "a_move": {
+            "n": 1038,
+            "mean_ms": 3.40275885549133,
+            "p50_ms": 3.8917564999999996,
+            "p95_ms": 4.581367749999999,
+            "p99_ms": 5.1395684599999925,
+            "max_ms": 6.999521,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1026,
+            "mean_ms": 2.559836030214425,
+            "p50_ms": 2.949296,
+            "p95_ms": 3.58392725,
+            "p99_ms": 4.12449825,
+            "max_ms": 6.015444,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 6.601969423005357,
+          "lane_warmup_ms": 39.5764890126884,
+          "gpu_a": {
+            "cache_hits": 27651,
+            "cache_misses": 695813,
+            "calls": 1909,
+            "fast_header_rejects": 695813,
+            "states": 16481,
+            "wall_ms": 1659.539514
+          },
+          "gpu_b": {
+            "cache_hits": 7802,
+            "cache_misses": 723699,
+            "calls": 993,
+            "fast_header_rejects": 723699,
+            "states": 6809,
+            "wall_ms": 846.377406
+          },
+          "gpu_blocks_a": 1909,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 37,
+            "draws": 8,
+            "losses": 19,
+            "total": 64,
+            "score_rate": 0.640625,
+            "score_se": 0.05121542878876069,
+            "score_ci95": [
+              0.5402446040403256,
+              0.7410053959596744
+            ],
+            "elo_delta": 97.21521947451777,
+            "elo_se": 38.44788502090561,
+            "elo_ci95": [
+              25.047017237207452,
+              178.77536074034498
+            ],
+            "p_value_gt_half": 0.0030185950204890677,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "hex5": {
+          "lane": "hex5",
+          "family": "hex",
+          "seed": 1739468,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 34,
+          "draws": 0,
+          "losses_a": 30,
+          "censored_in_draws": 0,
+          "score_a": 0.53125,
+          "censored_score_bounds": [
+            0.53125,
+            0.53125
+          ],
+          "pair_bootstrap95": [
+            0.421875,
+            0.640625
+          ],
+          "pair_wins_a_gt_half": 7,
+          "pair_ties_half": 20,
+          "pair_losses_a_lt_half": 5,
+          "prospective_mde": {
+            "observed_pair_sd": 0.30946102990886926,
+            "n_pairs_for_delta_0.05": 301,
+            "n_pairs_for_delta_0.10": 76
+          },
+          "a_move": {
+            "n": 372,
+            "mean_ms": 5.043895330645162,
+            "p50_ms": 6.0101325,
+            "p95_ms": 7.645892,
+            "p99_ms": 7.64862078,
+            "max_ms": 7.652405,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 370,
+            "mean_ms": 5.065920324324324,
+            "p50_ms": 5.691431,
+            "p95_ms": 7.342803249999999,
+            "p99_ms": 7.73960849,
+            "max_ms": 7.806286,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 3.999118925014045,
+          "lane_warmup_ms": 42.85648401128128,
+          "gpu_a": {
+            "cache_hits": 5291,
+            "cache_misses": 246536,
+            "calls": 645,
+            "fast_header_rejects": 246536,
+            "states": 4275,
+            "wall_ms": 460.93632
+          },
+          "gpu_b": {
+            "cache_hits": 4698,
+            "cache_misses": 300033,
+            "calls": 370,
+            "fast_header_rejects": 300033,
+            "states": 4328,
+            "wall_ms": 325.436009
+          },
+          "gpu_blocks_a": 645,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 34,
+            "draws": 0,
+            "losses": 30,
+            "total": 64,
+            "score_rate": 0.53125,
+            "score_se": 0.05682810885908916,
+            "score_ci95": [
+              0.41986895323686724,
+              0.6426310467631328
+            ],
+            "elo_delta": 21.082540206401166,
+            "elo_se": 39.63379322235605,
+            "elo_ci95": [
+              -56.840517672259196,
+              101.22206193322842
+            ],
+            "p_value_gt_half": 0.2911926366652664,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "chess": {
+          "lane": "chess",
+          "family": "chess",
+          "seed": 1739485,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 9,
+          "draws": 55,
+          "losses_a": 0,
+          "censored_in_draws": 55,
+          "score_a": 0.5703125,
+          "censored_score_bounds": [
+            0.140625,
+            1.0
+          ],
+          "pair_bootstrap95": [
+            0.53125,
+            0.609375
+          ],
+          "pair_wins_a_gt_half": 9,
+          "pair_ties_half": 23,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.11420085234979359,
+            "n_pairs_for_delta_0.05": 41,
+            "n_pairs_for_delta_0.10": 11
+          },
+          "a_move": {
+            "n": 1787,
+            "mean_ms": 7.5782752730833804,
+            "p50_ms": 7.637226,
+            "p95_ms": 7.649222,
+            "p99_ms": 7.65538614,
+            "max_ms": 8.569136,
+            "over8": 1,
+            "over8_rate": 0.0005595970900951316
+          },
+          "b_move": {
+            "n": 1781,
+            "mean_ms": 7.7549499562043795,
+            "p50_ms": 7.788341,
+            "p95_ms": 7.802117,
+            "p99_ms": 7.805905,
+            "max_ms": 7.850198,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 1,
+          "deadline_misses_b": 0,
+          "observer_sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 28.427063020993955,
+          "lane_warmup_ms": 54.049325990490615,
+          "gpu_a": {
+            "cache_hits": 3643,
+            "cache_misses": 609827,
+            "calls": 1776,
+            "fast_header_rejects": 609827,
+            "states": 1867,
+            "wall_ms": 1183.070223
+          },
+          "gpu_b": {
+            "cache_hits": 21574,
+            "cache_misses": 485931,
+            "calls": 1775,
+            "fast_header_rejects": 485931,
+            "states": 21082,
+            "wall_ms": 2831.811922
+          },
+          "gpu_blocks_a": 1776,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 9,
+            "draws": 55,
+            "losses": 0,
+            "total": 64,
+            "score_rate": 0.5703125,
+            "score_se": 0.02538306045203728,
+            "score_ci95": [
+              0.5205626156564951,
+              0.6200623843435049
+            ],
+            "elo_delta": 47.674563087683495,
+            "elo_se": 17.972149809374457,
+            "elo_ci95": [
+              12.813625892263639,
+              83.51978952247283
+            ],
+            "p_value_gt_half": 0.0028023324072421474,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku7": {
+          "lane": "gomoku7",
+          "family": "gomoku",
+          "seed": 1739502,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 42,
+          "draws": 1,
+          "losses_a": 21,
+          "censored_in_draws": 1,
+          "score_a": 0.6640625,
+          "censored_score_bounds": [
+            0.65625,
+            0.671875
+          ],
+          "pair_bootstrap95": [
+            0.546875,
+            0.78125
+          ],
+          "pair_wins_a_gt_half": 15,
+          "pair_ties_half": 13,
+          "pair_losses_a_lt_half": 4,
+          "prospective_mde": {
+            "observed_pair_sd": 0.345532402429978,
+            "n_pairs_for_delta_0.05": 375,
+            "n_pairs_for_delta_0.10": 94
+          },
+          "a_move": {
+            "n": 422,
+            "mean_ms": 5.063839002369669,
+            "p50_ms": 5.8623075,
+            "p95_ms": 7.64667445,
+            "p99_ms": 7.65022689,
+            "max_ms": 7.652755,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 412,
+            "mean_ms": 5.929715990291261,
+            "p50_ms": 6.435345,
+            "p95_ms": 7.8028644499999995,
+            "p99_ms": 7.807663499999999,
+            "max_ms": 7.81439,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 4.973477714986075,
+          "lane_warmup_ms": 43.12896495684981,
+          "gpu_a": {
+            "cache_hits": 1096,
+            "cache_misses": 311966,
+            "calls": 400,
+            "fast_header_rejects": 311966,
+            "states": 647,
+            "wall_ms": 249.048878
+          },
+          "gpu_b": {
+            "cache_hits": 4446,
+            "cache_misses": 351264,
+            "calls": 412,
+            "fast_header_rejects": 351264,
+            "states": 4908,
+            "wall_ms": 414.96363
+          },
+          "gpu_blocks_a": 400,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 42,
+            "draws": 1,
+            "losses": 21,
+            "total": 64,
+            "score_rate": 0.6640625,
+            "score_se": 0.06299017748446724,
+            "score_ci95": [
+              0.540604020651125,
+              0.787520979348875
+            ],
+            "elo_delta": 114.52269553730991,
+            "elo_se": 48.70047876368006,
+            "elo_ci95": [
+              24.8019923266869,
+              222.46044918445384
+            ],
+            "p_value_gt_half": 0.004599444439414402,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "gomoku15_omok": {
+          "lane": "gomoku15_omok",
+          "family": "gomoku",
+          "seed": 1739519,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 61,
+          "draws": 0,
+          "losses_a": 3,
+          "censored_in_draws": 0,
+          "score_a": 0.953125,
+          "censored_score_bounds": [
+            0.953125,
+            0.953125
+          ],
+          "pair_bootstrap95": [
+            0.890625,
+            1.0
+          ],
+          "pair_wins_a_gt_half": 29,
+          "pair_ties_half": 3,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.14807229054014953,
+            "n_pairs_for_delta_0.05": 69,
+            "n_pairs_for_delta_0.10": 18
+          },
+          "a_move": {
+            "n": 1131,
+            "mean_ms": 7.151719282935455,
+            "p50_ms": 7.555922,
+            "p95_ms": 7.606242,
+            "p99_ms": 7.6476137,
+            "max_ms": 7.876828,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "b_move": {
+            "n": 1102,
+            "mean_ms": 7.703310557168784,
+            "p50_ms": 7.7066215,
+            "p95_ms": 7.748476,
+            "p99_ms": 7.7628711,
+            "max_ms": 7.841762,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 0,
+          "deadline_misses_b": 0,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 17.52970189100597,
+          "lane_warmup_ms": 58.118466986343265,
+          "gpu_a": {
+            "cache_hits": 2140,
+            "cache_misses": 90255,
+            "calls": 1070,
+            "fast_header_rejects": 90255,
+            "states": 1070,
+            "wall_ms": 730.176635
+          },
+          "gpu_b": {
+            "cache_hits": 3879,
+            "cache_misses": 87256,
+            "calls": 1102,
+            "fast_header_rejects": 87256,
+            "states": 13223,
+            "wall_ms": 1922.35667
+          },
+          "gpu_blocks_a": 1070,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 61,
+            "draws": 0,
+            "losses": 3,
+            "total": 64,
+            "score_rate": 0.953125,
+            "score_se": 0.03036299186590274,
+            "score_ci95": [
+              0.8936146294319702,
+              1.0
+            ],
+            "elo_delta": 476.1326792681167,
+            "elo_se": 92.64565500350061,
+            "elo_ci95": [
+              345.92911496855163,
+              1183.9344695598293
+            ],
+            "p_value_gt_half": 0.0,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        },
+        "go9_cn": {
+          "lane": "go9_cn",
+          "family": "go",
+          "seed": 1739536,
+          "games": 64,
+          "n_pairs": 32,
+          "wins_a": 0,
+          "draws": 64,
+          "losses_a": 0,
+          "censored_in_draws": 64,
+          "score_a": 0.5,
+          "censored_score_bounds": [
+            0.0,
+            1.0
+          ],
+          "pair_bootstrap95": [
+            0.5,
+            0.5
+          ],
+          "pair_wins_a_gt_half": 0,
+          "pair_ties_half": 32,
+          "pair_losses_a_lt_half": 0,
+          "prospective_mde": {
+            "observed_pair_sd": 0.0,
+            "n_pairs_for_delta_0.05": 1,
+            "n_pairs_for_delta_0.10": 1
+          },
+          "a_move": {
+            "n": 1984,
+            "mean_ms": 7.640243658266128,
+            "p50_ms": 7.641413,
+            "p95_ms": 7.656221,
+            "p99_ms": 7.66503407,
+            "max_ms": 8.072427,
+            "over8": 1,
+            "over8_rate": 0.0005040322580645161
+          },
+          "b_move": {
+            "n": 1984,
+            "mean_ms": 7.774877047883064,
+            "p50_ms": 7.7805305,
+            "p95_ms": 7.796252,
+            "p99_ms": 7.80128834,
+            "max_ms": 7.834758,
+            "over8": 0,
+            "over8_rate": 0.0
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 1,
+          "deadline_misses_b": 0,
+          "observer_sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "arm_a_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "arm_b_eval_sha256": "f503fae381a4fa216554c96e6aa6bf22ff71e9199ed1e1c8a76106a7ed2298f1",
+          "run_seconds": 31.913169925042894,
+          "lane_warmup_ms": 45.106086996383965,
+          "gpu_a": {
+            "cache_hits": 3968,
+            "cache_misses": 540566,
+            "calls": 1984,
+            "fast_header_rejects": 540566,
+            "states": 1984,
+            "wall_ms": 1221.655764
+          },
+          "gpu_b": {
+            "cache_hits": 20095,
+            "cache_misses": 470819,
+            "calls": 1984,
+            "fast_header_rejects": 470819,
+            "states": 23808,
+            "wall_ms": 2401.975375
+          },
+          "gpu_blocks_a": 1984,
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 0,
+            "draws": 64,
+            "losses": 0,
+            "total": 64,
+            "score_rate": 0.5,
+            "score_se": 0.015386436372416592,
+            "score_ci95": [
+              0.46984313883533363,
+              0.5301568611646664
+            ],
+            "elo_delta": 0.0,
+            "elo_se": 10.691591060313621,
+            "elo_ci95": [
+              -20.980598849036518,
+              20.980598849036554
+            ],
+            "p_value_gt_half": 0.5,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 32
+          },
+          "gt12_count": 0,
+          "g6_lane_failed": false
+        }
+      }
+    },
+    "suite5_rapfi_nnue_free_prod_vs_fixed": {
+      "evaluator_kind": "shared_rapfi_nnue_quartz_eval",
+      "opening_mode": "freestyle",
+      "same_evaluator_verified": true,
+      "a_ctrl": "quartz_prod",
+      "b_ctrl": "fixed_v5eb",
+      "rapfi_exe_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+      "rapfi_weight_sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+      "total_games": 272,
+      "total_wins_a": 121,
+      "total_draws": 22,
+      "total_losses_a": 129,
+      "total_censored": 22,
+      "focus_blocks_a": 0,
+      "score_a": 0.4852941176470588,
+      "censored_score_bounds": [
+        0.44485294117647056,
+        0.5257352941176471
+      ],
+      "pair_bootstrap95": [
+        0.46691176470588236,
+        0.5036764705882353
+      ],
+      "prospective_mde": {
+        "observed_pair_sd": 0.11289418957242967,
+        "n_pairs_for_delta_0.05": 41,
+        "n_pairs_for_delta_0.10": 11
+      },
+      "elo_stats": {
+        "wins": 121,
+        "draws": 22,
+        "losses": 129,
+        "total": 272,
+        "score_rate": 0.4852941176470588,
+        "score_se": 0.010350445982670285,
+        "score_ci95": [
+          0.4650076162807426,
+          0.505580619013375
+        ],
+        "elo_delta": -10.146988675317639,
+        "elo_se": 7.198362905627746,
+        "elo_ci95": [
+          -24.28005826445338,
+          3.9525707827667897
+        ],
+        "p_value_gt_half": 0.9223121049659965,
+        "method": "paired_color_swap_v1",
+        "num_pairs": 136
+      },
+      "total_moves": 7381,
+      "total_over8": 4,
+      "total_gt12": 0,
+      "over8_rate": 0.0005419319875355643,
+      "total_block0_overruns": 0,
+      "total_deadline_misses": 4,
+      "p95_le_8ms": true,
+      "lanes": {
+        "gomoku15_free": {
+          "lane": "gomoku15_free",
+          "family": "gomoku",
+          "seed": 1739500,
+          "games": 272,
+          "n_pairs": 136,
+          "wins_a": 121,
+          "draws": 22,
+          "losses_a": 129,
+          "censored_in_draws": 22,
+          "score_a": 0.4852941176470588,
+          "censored_score_bounds": [
+            0.44485294117647056,
+            0.5257352941176471
+          ],
+          "pair_bootstrap95": [
+            0.46691176470588236,
+            0.5036764705882353
+          ],
+          "pair_wins_a_gt_half": 5,
+          "pair_ties_half": 123,
+          "pair_losses_a_lt_half": 8,
+          "prospective_mde": {
+            "observed_pair_sd": 0.11289418957242967,
+            "n_pairs_for_delta_0.05": 41,
+            "n_pairs_for_delta_0.10": 11
+          },
+          "a_move": {
+            "n": 3689,
+            "mean_ms": 7.277190319056655,
+            "p50_ms": 7.519111,
+            "p95_ms": 7.599803,
+            "p99_ms": 7.6499222399999995,
+            "max_ms": 8.971554,
+            "over8": 2,
+            "over8_rate": 0.0005421523448088912
+          },
+          "b_move": {
+            "n": 3692,
+            "mean_ms": 7.391483718851571,
+            "p50_ms": 7.634855,
+            "p95_ms": 7.709859,
+            "p99_ms": 7.7466553000000005,
+            "max_ms": 8.46636,
+            "over8": 2,
+            "over8_rate": 0.0005417118093174431
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 2,
+          "deadline_misses_b": 2,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e:6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+          "arm_b_eval_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e:6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+          "run_seconds": 56.31462769897189,
+          "boot_a_ms": 148.389767,
+          "boot_b_ms": 141.628637,
+          "first_req_a_ms": 0.164911,
+          "first_req_b_ms": 0.151937,
+          "rapfi_a": {
+            "calls": 184752,
+            "eval_wall_ms": 17466.041101
+          },
+          "rapfi_b": {
+            "calls": 188690,
+            "eval_wall_ms": 17852.325166
+          },
+          "opening_mode": "freestyle",
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 121,
+            "draws": 22,
+            "losses": 129,
+            "total": 272,
+            "score_rate": 0.4852941176470588,
+            "score_se": 0.010350445982670285,
+            "score_ci95": [
+              0.4650076162807426,
+              0.505580619013375
+            ],
+            "elo_delta": -10.146988675317639,
+            "elo_se": 7.198362905627746,
+            "elo_ci95": [
+              -24.28005826445338,
+              3.9525707827667897
+            ],
+            "p_value_gt_half": 0.9223121049659965,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 136
+          }
+        }
+      }
+    },
+    "suite6_rapfi_nnue_fair_prod_vs_fixed": {
+      "evaluator_kind": "shared_rapfi_nnue_quartz_eval",
+      "opening_mode": "freestyle_fair",
+      "same_evaluator_verified": true,
+      "a_ctrl": "quartz_prod",
+      "b_ctrl": "fixed_v5eb",
+      "rapfi_exe_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e",
+      "rapfi_weight_sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+      "total_games": 272,
+      "total_wins_a": 127,
+      "total_draws": 24,
+      "total_losses_a": 121,
+      "total_censored": 24,
+      "focus_blocks_a": 0,
+      "score_a": 0.5110294117647058,
+      "censored_score_bounds": [
+        0.46691176470588236,
+        0.5551470588235294
+      ],
+      "pair_bootstrap95": [
+        0.4944852941176471,
+        0.5294117647058824
+      ],
+      "prospective_mde": {
+        "observed_pair_sd": 0.1003126919466193,
+        "n_pairs_for_delta_0.05": 32,
+        "n_pairs_for_delta_0.10": 8
+      },
+      "elo_stats": {
+        "wins": 127,
+        "draws": 24,
+        "losses": 121,
+        "total": 272,
+        "score_rate": 0.5110294117647058,
+        "score_se": 0.009349211072341218,
+        "score_ci95": [
+          0.4927052947642809,
+          0.5293535287651308
+        ],
+        "elo_delta": 7.60929492537218,
+        "elo_se": 6.499613902647909,
+        "elo_ci95": [
+          -5.125193849616789,
+          20.364267580078558
+        ],
+        "p_value_gt_half": 0.11905663925372056,
+        "method": "paired_color_swap_v1",
+        "num_pairs": 136
+      },
+      "total_moves": 7651,
+      "total_over8": 4,
+      "total_gt12": 0,
+      "over8_rate": 0.0005228074761469089,
+      "total_block0_overruns": 0,
+      "total_deadline_misses": 4,
+      "p95_le_8ms": true,
+      "lanes": {
+        "gomoku15_free_fair": {
+          "lane": "gomoku15_free_fair",
+          "family": "gomoku",
+          "seed": 1739600,
+          "games": 272,
+          "n_pairs": 136,
+          "wins_a": 127,
+          "draws": 24,
+          "losses_a": 121,
+          "censored_in_draws": 24,
+          "score_a": 0.5110294117647058,
+          "censored_score_bounds": [
+            0.46691176470588236,
+            0.5551470588235294
+          ],
+          "pair_bootstrap95": [
+            0.4944852941176471,
+            0.5294117647058824
+          ],
+          "pair_wins_a_gt_half": 6,
+          "pair_ties_half": 126,
+          "pair_losses_a_lt_half": 4,
+          "prospective_mde": {
+            "observed_pair_sd": 0.1003126919466193,
+            "n_pairs_for_delta_0.05": 32,
+            "n_pairs_for_delta_0.10": 8
+          },
+          "a_move": {
+            "n": 3827,
+            "mean_ms": 7.271752613796708,
+            "p50_ms": 7.517578,
+            "p95_ms": 7.6010253,
+            "p99_ms": 7.65465268,
+            "max_ms": 8.47266,
+            "over8": 2,
+            "over8_rate": 0.0005226025607525476
+          },
+          "b_move": {
+            "n": 3824,
+            "mean_ms": 7.414132324267782,
+            "p50_ms": 7.634793999999999,
+            "p95_ms": 7.7118056500000005,
+            "p99_ms": 7.7416747,
+            "max_ms": 8.537273,
+            "over8": 2,
+            "over8_rate": 0.0005230125523012552
+          },
+          "block0_overruns_a": 0,
+          "block0_overruns_b": 0,
+          "deadline_misses_a": 2,
+          "deadline_misses_b": 2,
+          "observer_sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "arm_a_eval_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e:6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+          "arm_b_eval_sha256": "bacbcfc90f6e4bfd0d9d035455afa3d6667ec32e7fd80cbc1d65a4001b30f64e:6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+          "run_seconds": 58.4986899390351,
+          "boot_a_ms": 147.860799,
+          "boot_b_ms": 151.937088,
+          "first_req_a_ms": 0.19586,
+          "first_req_b_ms": 0.235385,
+          "rapfi_a": {
+            "calls": 185341,
+            "eval_wall_ms": 18532.954864
+          },
+          "rapfi_b": {
+            "calls": 190061,
+            "eval_wall_ms": 18967.118736
+          },
+          "opening_mode": "freestyle_fair",
+          "focus_blocks_a": 0,
+          "elo_stats": {
+            "wins": 127,
+            "draws": 24,
+            "losses": 121,
+            "total": 272,
+            "score_rate": 0.5110294117647058,
+            "score_se": 0.009349211072341218,
+            "score_ci95": [
+              0.4927052947642809,
+              0.5293535287651308
+            ],
+            "elo_delta": 7.60929492537218,
+            "elo_se": 6.499613902647909,
+            "elo_ci95": [
+              -5.125193849616789,
+              20.364267580078558
+            ],
+            "p_value_gt_half": 0.11905663925372056,
+            "method": "paired_color_swap_v1",
+            "num_pairs": 136
+          }
+        }
+      }
+    }
+  }
+}
