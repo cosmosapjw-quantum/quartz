@@ -29,3 +29,9 @@ Mutation — Gate FocusTop2Block on recovered Origin169 lineage feature top1_sha
 Extended exact rational clone-invariance proof to 1372 lineage rules (1,352 Origin171 + 20 Origin171 stages): class mass for k=1 (1/505) equals k=850 (1/505). Isolated 3-component law: +lifetime_age (blocks>=4), +top2_majority (s1+s2>=0.50), -prior_switch early-stop.
 
 Mutation — Carry 1,372-rule clone-invariant quotienting into Origin172 lineage ledger with explicit component attribution.
+
+## R06 Prove Go9 Tromp-Taylor Horizon Termination and All-7-Family Orthogonal 3x3 Factorial Estimator
+
+Proved T_max=72 < 81 mathematically precluded board-fill double-pass on 9x9 Go; using NN-guided self-play at standard Tromp-Taylor horizon T_max=162 unlocks double-pass area-scored termination with zero rule changes. Verified exact orthogonal 3x3 decomposition across all 7 families (max recon err=0.00e+00, sum constraint=5.55e-16).
+
+Mutation — Design 3-panel x 3-seed x 3-source x 3-head = 81-checkpoint NN-guided all7 GPU factorial with Tromp-Taylor horizon on Go9.
