@@ -113,3 +113,9 @@ Mutation — Add c08_regression.json, verify_production_gates173.py, gate_report
 Completed 3-iteration independent adversarial release audit and convergent remediation loop (Iter 1: P0=1/P1=3/P2=4 -> Iter 2: P0=0/P1=1/P2=1 -> Iter 3: P0=0/P1=0/P2=0, 8/8 G_PROD gates = 51/51 clauses PASS, 12/12 deterministic audit vectors PASS) with independent read-only subagent sign-off on uniform final release binary c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118. Synthesized deterministic replication.json and decision.md approving PRODUCTION_RELEASE_APPROVED (v1.0.0-quartz-origin173).
 
 Mutation — Remediated all 10 adversarial audit findings (AUD-01..AUD-08, AUD2-01..AUD2-02) across Rust search/server modules (cardinality-scaled FPU, Killer-Witness root threat sieve, tactical_certificate_counted O(L^2) early-exit, symmetric TT pool reuse + GC isolation + Block-0 tail guard, controller_mode/Baseline/TicTacToe leak fixes, Tier-12 2x cold-start calibration, jarr() RFC 8259 whitespace parser fix) and live verification harnesses; refreshed 100% of gate evidence on final binary c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118; emitted replication.json and decision.md.
+
+## C10 Seal PANEL173 (222-input replay), release docs, result.json and v1.0.0-quartz-origin173 closeout
+
+Verified post-commit C09 HEAD (df9e1bc70cbd) clean git-archive rebuild bit-identically matches c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118 (72.4s). Packed PANEL173.tar.gz (b21c41199f5ec2a5) and confirmed 222-input offline CPU-only byte-identical replay via verify173.py. Published README.md, DAG.md, HANDOFF_KO.md, RELEASE_NOTES_KO.md, and result.json hashing all committed DOC outputs.
+
+Mutation — Added verify173.py, PANEL173.tar.gz, PANEL173.json, README.md, DAG.md, HANDOFF_KO.md, RELEASE_NOTES_KO.md, and result.json; cleaned temporary target symlink for zero-dirty worktree closeout ready for annotated tag v1.0.0-quartz-origin173.
