@@ -77,3 +77,9 @@ Mutation — Commit Rust C02 production controller, server wiring, and unit test
 Quotiented 1392 lineage rules into 509 distinct action signatures (883 duplicates collapsed). Exact regret under HardBudget(4000 us): tictactoe quartz_prod=0.0312 vs fixed=0.0625; othello6 quartz_prod=0.0156 vs fixed=0.0156. G_PROD_01 PASS (Joseph-RLS err=2.87e-13, Frob=0.5000, release tests 0 fail); G_PROD_02 PASS (PlasticCTM=1.027 us/tick AVX2/FMA, PyTorch parity=9.54e-07).
 
 Mutation — Commit C03 lineage173.py, descendants173.jsonl, lineage173.json, frozen_controller.json, g_prod_01_02.json, worker173.py.
+
+## C04 verify G_PROD_03 bit-identical clean-archive rebuild, G_PROD_04 full 9-lane parity, and HardBudget(8ms) gate
+
+G_PROD_03 PASS: clean git archive HEAD rebuild bit-identical SHA-256=427da5506d2a9dda (portable AVX2/FMA=True). G_PROD_04 PASS: Chess SB4 500 games=0 mismatches, all-9-lane perspective/odd-ply=0 mismatches, 6-comp key169 false hits=0, Tier-(1,12,48) CUDA graph & wire max err=9.54e-07 <= 1e-4, HardBudget(8000 us) max family p95=7.81ms <= 8.0ms, >12ms=0, block0_overruns=0, VRAM=1034.0MiB; QuartzProd vs Fixed sim ratios on large lanes={'chess': 1.16, 'gomoku15_omok': 1.2, 'go9_cn': 1.13}.
+
+Mutation — Commit C04 g_prod_03_04_latency173.py, g_prod_03_04.json, and latency173.json.
