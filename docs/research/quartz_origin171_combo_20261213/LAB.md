@@ -5,3 +5,9 @@
 Reconciled Origin170 HEAD 9ac6bf2d8b84ca125c47c24f1c205ab42e2a2417 (tree 499155b87aaca7e7af7918c4971bcfcbf188c84d), remote origin, and RESTORE170.json (21 commits, 96 checkpoints, 216-input byte-identical replay). Re-checked original mission (15f3a198..9ac6bf2d): shared multi-game architecture/algorithm, CPU PlasticCTM strictly observer, explicit mathematical controller, zero distillation, production HOLD preserved. Identified exact structural cause of Go9 0/48 CPU-rollout termination in src/games/go.rs:1602-1631 (random_legal_move never returns pass_action while any empty intersection is legal, and ShortRollout(10) truncates at 0.0 before double-pass); Go9 rules remain untouched.
 
 Mutation — Initialize Origin171 N10/N12 workspace paths and record structural diagnosis of Go9 rollout non-termination without altering game rules.
+
+## R02 Prove zero-salvage per-move HardBudget KKT dominance theorem
+
+Proved that under symmetric per-move HardBudget(B) with zero inter-move carryover, unused time has salvage shadow price rho_salvage = 0. Charging rho > 0 against Stop (as SignedSwitch did in N09) causes premature termination at 32 sims (p_err=0.2486, MSE=0.00781) vs full-budget 256 sims (p_err=0.0274, MSE=0.000977; 9.06x error reduction). Under HardBudget, Stop is strictly dominated whenever remaining time fits a guarded compute block.
+
+Mutation — Formalize zero-salvage KKT dominance separating per-move HardBudget allocation from DynamicBank early stopping.
