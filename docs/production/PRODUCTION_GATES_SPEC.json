@@ -1,0 +1,119 @@
+{
+  "schema": "quartz_production_gates_spec/v1",
+  "frozen_at_stage": "R01/C01",
+  "policy": "Berger Intersection-Union Composite Gate (zero threshold loosening post-registration; PRODUCTION_RELEASE_APPROVED iff ALL 8 gates PASS AND adversarial audit converges to P0==0 and P1==0)",
+  "provenance_sources": [
+    "docs/research/quartz_origin165_abinitio_komi_v5eb_20261208/R08.md",
+    "docs/research/quartz_origin166_coevol_arch_20261208/VERIFICATION_MATRIX166.json",
+    "docs/research/quartz_origin169_option_20261212/DAG.md",
+    "docs/research/quartz_origin172_voi_gpu_20261213/production_evidence.json"
+  ],
+  "invariants": {
+    "I9_teacher_free": "zero_teacher_distillation",
+    "cpu_observer_role": "PlasticCTM_observer_only_mathematical_controller_decides",
+    "shared_architecture": "all_7_game_families_zero_per_game_optuna",
+    "same_evaluator_arena": "every_match_pairs_identical_nn_or_rapfi_weights_sha256",
+    "no_src_games_edits": "src/games_frozen_from_audited_commit_aa2e1332"
+  },
+  "gates": {
+    "G_PROD_01": {
+      "title": "Memory Safety, Bounds, Joseph-RLS PSD & Observer/Cache Isolation",
+      "source_refs": ["Origin167 PB2/PB3", "Origin166 VM05/VM06/VM07"],
+      "clauses": {
+        "rust_release_unit_tests_fail": {"op": "==", "value": 0},
+        "joseph_rls_psd_cholesky_err_max": {"op": "<=", "value": 1e-12},
+        "plastic_ctm_frobenius_clamp_max": {"op": "<=", "value": 0.5001},
+        "observer_cross_root_isolation_pass": {"op": "==", "value": true},
+        "gpu_cache_invalidation_on_weights_digest_pass": {"op": "==", "value": true}
+      }
+    },
+    "G_PROD_02": {
+      "title": "CPU PlasticCTM Observer AVX2/FMA Parity, Latency & Controller Exact Regret",
+      "source_refs": ["Origin166 VM08/VM09", "Origin165 R08 G3"],
+      "clauses": {
+        "plastic_ctm_us_per_tick_max": {"op": "<=", "value": 25.0},
+        "observer_pytorch_vs_rust_max_abs_err": {"op": "<=", "value": 1e-5},
+        "exact_regret_tictactoe_quartz_prod_le_fixed": {"op": "<=", "value": 0.002},
+        "exact_regret_othello6_quartz_prod_le_fixed": {"op": "<=", "value": 0.002},
+        "observer_does_not_override_controller_action": {"op": "==", "value": true}
+      }
+    },
+    "G_PROD_03": {
+      "title": "Clean-Archive Bit-Identical Reproducible Build & Portable Runtime AVX2/FMA Dispatch",
+      "source_refs": ["Origin165 R08 G1", "Origin166 VM17", "Origin167 G_PROD_03"],
+      "clauses": {
+        "git_archive_clean_rebuild_exit_code": {"op": "==", "value": 0},
+        "bit_identical_sha256_match": {"op": "==", "value": true},
+        "portable_avx2_fma_dispatch_no_native_flag": {"op": "==", "value": true},
+        "no_target_cpu_native_in_build_flags": {"op": "==", "value": true}
+      }
+    },
+    "G_PROD_04": {
+      "title": "Full 9-Lane / 7-Family Perspective, Codec, Key169, Tier-(1,12,48) Parity & HardBudget(8ms) Latency",
+      "source_refs": ["Origin167 SB4", "Origin165 R08 G4", "Origin166 VM11/VM16", "Origin170-172 N03/N08"],
+      "clauses": {
+        "chess_codec_500_games_mismatches": {"op": "==", "value": 0},
+        "all_9_lanes_perspective_and_odd_ply_mismatches": {"op": "==", "value": 0},
+        "key169_six_component_perturbation_false_hits": {"op": "==", "value": 0},
+        "tier_1_12_48_cuda_graph_max_abs_err": {"op": "<=", "value": 1e-4},
+        "hard_budget_8ms_all_9_lanes_p95_us_max": {"op": "<=", "value": 8000.0},
+        "hard_budget_8ms_queries_gt_12ms_count": {"op": "==", "value": 0},
+        "hard_budget_8ms_block0_overruns": {"op": "==", "value": 0},
+        "gpu_peak_vram_mib_max": {"op": "<=", "value": 4096.0}
+      }
+    },
+    "G_PROD_05": {
+      "title": "Production Server Lifecycle, Memory Cap, Rollback & Legacy V5_eb Non-Interference",
+      "source_refs": ["Origin165 R08 G5d/G7", "Origin166 VM01", "Origin167 LEGACY_V5EB_PARITY167"],
+      "clauses": {
+        "server_1200_query_tt_pool_peak_mib_max": {"op": "<=", "value": 32.0},
+        "server_steady_state_rss_drift_mib_max": {"op": "<=", "value": 16.0},
+        "rollback_tt_reuse_0_peak_bytes": {"op": "==", "value": 0},
+        "legacy_v5_eb_5lane_60rec_mismatches": {"op": "==", "value": 0},
+        "server_quartz_prod_and_baseline_modes_ok": {"op": "==", "value": true},
+        "server_malformed_and_renju_fair_rejection_panics": {"op": "==", "value": 0}
+      }
+    },
+    "G_PROD_06": {
+      "title": "Powered Same-Evaluator Arena Dominance & Teacher-Free Multi-Generation all7 Co-Evolution",
+      "source_refs": ["Origin165 R08 G6/I9", "Origin169-172 N08/N09/N10"],
+      "clauses": {
+        "same_evaluator_verified_100pct": {"op": "==", "value": true},
+        "primary_gpu_suites_macro_score_min": {"op": ">=", "value": 0.50},
+        "primary_gpu_suites_lower95_min": {"op": ">=", "value": 0.45},
+        "primary_gpu_suites_per_lane_failures": {"op": "==", "value": 0, "lane_fail_def": "score < 0.40 OR upper95 < 0.50"},
+        "bt_mle_quartz_prod_vs_fixed_elo_min": {"op": ">=", "value": 0.0},
+        "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": {"op": ">=", "value": -15.0},
+        "rapfi_freestyle_and_fair_score_min": {"op": ">=", "value": 0.50},
+        "multigen_all7_teacher_free_I9": {"op": "==", "value": true},
+        "multigen_gen2_all7_non_degradation_vs_gen0": {"op": "==", "value": true},
+        "multigen_causal_interventions_verified": {"op": "==", "value": true}
+      }
+    },
+    "G_PROD_07": {
+      "title": "External Rules Oracles & Engine Coverage (OpenSpiel Othello6/8, Chess SB4, Rapfi 305-Board Renju, 8 Engines)",
+      "source_refs": ["Origin167 G_PROD_07", "Audit-20261213", "Origin170-172 N05"],
+      "clauses": {
+        "openspiel_othello6_500_games_mismatches": {"op": "==", "value": 0},
+        "openspiel_othello8_500_games_mismatches": {"op": "==", "value": 0},
+        "external_8_engines_illegal_moves": {"op": "==", "value": 0},
+        "external_8_engines_available_count": {"op": "==", "value": 8},
+        "rapfi_renju_305_boards_mismatches": {"op": "==", "value": 0},
+        "adversarial_audit_pytest_passed": {"op": "==", "value": 14},
+        "adversarial_audit_pytest_skipped": {"op": "==", "value": 0}
+      }
+    },
+    "G_PROD_08": {
+      "title": "Full Rust + Python Regression Suite, Idea-Foundry Feature Gate & Clean Replay",
+      "source_refs": ["Origin165 R08 G1/G2", "Origin167 G_PROD_08"],
+      "clauses": {
+        "cargo_test_release_failures": {"op": "==", "value": 0},
+        "cargo_test_release_passed_min": {"op": ">=", "value": 900},
+        "cargo_test_idea_foundry_failures": {"op": "==", "value": 0},
+        "pytest_full_suite_failures": {"op": "==", "value": 0},
+        "historical_replay_220_inputs_pass": {"op": "==", "value": true},
+        "provenance_skeleton_files_untouched": {"op": "==", "value": true}
+      }
+    }
+  }
+}
