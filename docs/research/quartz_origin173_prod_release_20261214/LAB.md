@@ -29,3 +29,9 @@ Mutation — Activate exact_terminal_value=true + pre-search 1-ply win + bounded
 Extended lineage quotient to 1392 rules (1,372 Origin172 + 20 Origin172 stages) with exact inverse-class-size mass 1/511 invariant to arbitrary clones, unifying 4 recovered mechanisms into QuartzProd.
 
 Mutation — Formulate 1,392-rule quotient protocol for C03.
+
+## R06 prove teacher-free (I9=0) multi-generation all7 leakage-free union deduplication
+
+Proved zero cross-generation test leakage by filtering held-out all7 test boards against union(Gen1_train, Gen2_train) under exact + D4/Z2 canonicalization, and fixed Go9 finished-row preservation on balanced eval splits.
+
+Mutation — Freeze Gen0 -> Gen1 -> Gen2 teacher-free all7 co-evolution protocol for C06.
