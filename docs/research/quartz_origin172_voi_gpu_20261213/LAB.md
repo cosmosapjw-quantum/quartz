@@ -41,3 +41,9 @@ Mutation — Design 3-panel x 3-seed x 3-source x 3-head = 81-checkpoint NN-guid
 Formalized |D4|=8 canonical opening deduplication for LocalBoxBalanced openings (strictly rejecting Renju) and proved odd-ply openings (ply 0 side_to_move=-1) cause maximal MSE=4.0 if naive start_player=+1 is assumed.
 
 Mutation — Integrate D4-unique gomoku15_free_fair balanced openings into Origin172 Rapfi arena evaluation alongside gomoku15_free.
+
+## R08 Verify Anchor-Free Whole-History BT-MLE Invariance, Paired SE Reduction and Triad Curl
+
+Verified quartz/elo.py directly: order invariance diff=0.00e+00, zero-mean residual=8.88e-15, chunk-split diff=0.00e+00, +200 Elo logistic err=0.0247, 3-cycle curl=722.5 Elo, paired SE ratio=0.1980.
+
+Mutation — Pair self-contained anchor-free Whole-History BT-MLE ELO and triad curl diagnostics with pair-bootstrap CIs across all Origin172 arenas.
