@@ -23,3 +23,9 @@ Mutation — Design BudgetAlloc mathematical allocation law with maturity floor,
 Extended behavioral action-signature equivalence quotienting to 1,352 lineage rules (1,331 Origin170 descendants + 21 Origin170 stages), proving exact rational clone invariance (class mass = 1/501 for k=1 and k=832 identical clones). Maps N06 component deletion findings directly into BudgetAlloc: preserve load-bearing lifetime_age maturity while removing destructive prior_switch early-stop under HardBudget.
 
 Mutation — Connect 1,352-rule lineage quotienting and N06 component recovery to BudgetAlloc controller design.
+
+## R05 Derive 3x3 crossed Source x Head nested-panel factorial estimator
+
+Formalized the 3x3 crossed factorial (Source in {fixed, signed, alloc} x Head in {mean, spread, matched_mean}) nested across P=4 sealed D4/Z2-deduplicated panels x S=3 seeds (108 GPU checkpoints), with exact orthogonal decomposition into grand mean, source main effects, head main effects, and source-head interaction (reconstruction max err = 0.0, sum constraints = 2.22e-16), plus Connect4-excluded common4 and LOFGO jackknife.
+
+Mutation — Specify full 108-model 3x3 crossed factorial isolating controller source, representation head, and their interaction.
