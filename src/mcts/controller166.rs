@@ -17,6 +17,7 @@ pub enum ControllerMode166 {
     EventDrivenBlock,
     SignedSwitch,
     BudgetAlloc,
+    BudgetAllocGpu,
 }
 
 impl ControllerMode166 {
@@ -30,6 +31,7 @@ impl ControllerMode166 {
             "event_driven" | "event" => Ok(Self::EventDrivenBlock),
             "signed_switch" => Ok(Self::SignedSwitch),
             "budget_alloc" | "alloc" => Ok(Self::BudgetAlloc),
+            "budget_alloc_gpu" | "alloc_gpu" | "voi_gpu" => Ok(Self::BudgetAllocGpu),
             _ => Err(format!("unknown controller mode {s}")),
         }
     }
@@ -44,6 +46,7 @@ impl ControllerMode166 {
             Self::EventDrivenBlock => "event_driven",
             Self::SignedSwitch => "signed_switch",
             Self::BudgetAlloc => "budget_alloc",
+            Self::BudgetAllocGpu => "budget_alloc_gpu",
         }
     }
 }
@@ -82,9 +85,22 @@ impl ControllerState166 {
         {
             return false;
         }
+        if self.mode == ControllerMode166::BudgetAllocGpu {
+            if self.blocks_done < 2 {
+                return false;
+            }
+            if self.gpu_evals_done >= self.max_gpu_evals_per_root
+                && (self.blocks_done < 4 || self.focus_done.saturating_mul(3) > self.blocks_done)
+            {
+                return false;
+            }
+        }
         !(matches!(
             self.mode,
-            ControllerMode166::EventDrivenBlock | ControllerMode166::SignedSwitch | ControllerMode166::BudgetAlloc
+            ControllerMode166::EventDrivenBlock
+                | ControllerMode166::SignedSwitch
+                | ControllerMode166::BudgetAlloc
+                | ControllerMode166::BudgetAllocGpu
         ) && tv < 0.05 && gap_change < 0.02 && !flipped && since < 4)
     }
 
@@ -141,6 +157,34 @@ impl ControllerState166 {
         observer_resid_ema: f32,
         remaining_ns: u64,
         gpu_available: bool,
+    ) -> ComputeAction166 {
+        self.choose_action_with_context(
+            preds,
+            gap_12,
+            top1_std,
+            1.0,
+            observer_resid_ema,
+            remaining_ns,
+            gpu_available,
+            false,
+            1_500_000,
+        )
+    }
+
+    /// Extended explicit mathematical decision rule with posterior mass concentration (`top12_share`)
+    /// and calibrated GPU PV-frontier feasibility (`uncached_pv_ready`, `gpu_call_budget_ns`).
+    #[allow(clippy::too_many_arguments)]
+    pub fn choose_action_with_context(
+        &mut self,
+        preds: &[ObserverPrediction166; 3],
+        gap_12: f32,
+        top1_std: f32,
+        top12_share: f32,
+        observer_resid_ema: f32,
+        remaining_ns: u64,
+        gpu_available: bool,
+        uncached_pv_ready: bool,
+        gpu_call_budget_ns: u64,
     ) -> ComputeAction166 {
         self.conformal_fallback_active = !observer_resid_ema.is_finite()
             || !self.conformal_threshold.is_finite() || observer_resid_ema > self.conformal_threshold
@@ -214,6 +258,52 @@ impl ControllerState166 {
                 let under_focus_cap = self.focus_done.saturating_mul(3) <= self.blocks_done;
                 let contested = gap_12 > 0.0 && gap_12 < 1.25 * top1_std.max(0.02);
                 if mature && under_focus_cap && contested && cost_ms[1] <= rem_ms {
+                    let g0 = 0.5 * Self::blended_voc(&preds[0], gap_12)
+                        + 0.5 * feasible_gain(&preds[0]).max(0.0);
+                    let g1 = 0.5 * Self::blended_voc(&preds[1], gap_12)
+                        + 0.5 * feasible_gain(&preds[1]).max(0.0);
+                    let r0 = g0 / cost_ms[0];
+                    let r1 = g1 / cost_ms[1];
+                    if r0.is_finite() && r1.is_finite() && r1 > r0 + 0.02 {
+                        self.focus_done += 1;
+                        return ComputeAction166::FocusTop2Block;
+                    }
+                }
+                ComputeAction166::CpuFastBlock
+            }
+            ControllerMode166::BudgetAllocGpu => {
+                // Origin172 R02-R05 Calibrated Live-GPU VOI + Lineage-Recovered Majority Gate:
+                // 1. Zero-Salvage KKT dominance: never return Stop while remaining_ns > 0.
+                // 2. Calibrated mid-search 2-ply GPU PV re-prefetch when uncached PV frontier
+                //    exists, deadline guard (remaining_ns > gpu_call_budget_ns) holds, and
+                //    uncertainty or observer GPU VOI justifies 1 batched Tier-12 call.
+                // 3. Recovered Origin169 lineage gate ("top two have majority", top12_share >= 0.50)
+                //    plus maturity (blocks_done >= 4) and broad floor (focus_done*3 <= blocks_done)
+                //    eliminates wide-branching FocusTop2 starvation (e.g., 15x15 Gomoku K>>N).
+                if gpu_available
+                    && uncached_pv_ready
+                    && self.blocks_done >= 2
+                    && self.gpu_evals_done < self.max_gpu_evals_per_root
+                    && remaining_ns > gpu_call_budget_ns
+                {
+                    let g0 = 0.5 * Self::blended_voc(&preds[0], gap_12)
+                        + 0.5 * feasible_gain(&preds[0]).max(0.0);
+                    let g2 = 0.5 * Self::blended_voc(&preds[2], gap_12)
+                        + 0.5 * feasible_gain(&preds[2]).max(0.0);
+                    let high_uncertainty =
+                        gap_12 < 1.75 * top1_std.max(0.04) || top1_std > 0.12;
+                    let voi_beats_cpu = (g2 / cost_ms[2]).is_finite()
+                        && (g0 / cost_ms[0]).is_finite()
+                        && (g2 / cost_ms[2]) > (g0 / cost_ms[0]);
+                    if high_uncertainty || voi_beats_cpu {
+                        return ComputeAction166::GpuEval;
+                    }
+                }
+                let mature = self.blocks_done >= 4;
+                let under_focus_cap = self.focus_done.saturating_mul(3) <= self.blocks_done;
+                let top2_majority = top12_share.is_finite() && top12_share >= 0.50;
+                let contested = gap_12 > 0.0 && gap_12 < 1.25 * top1_std.max(0.02);
+                if mature && under_focus_cap && top2_majority && contested && cost_ms[1] <= rem_ms {
                     let g0 = 0.5 * Self::blended_voc(&preds[0], gap_12)
                         + 0.5 * feasible_gain(&preds[0]).max(0.0);
                     let g1 = 0.5 * Self::blended_voc(&preds[1], gap_12)
@@ -601,4 +691,58 @@ fn budget_alloc_falls_back_to_cpu_fast_under_conformal_ood() {
     assert_eq!(ctl.choose_action(&ps, 0.05, 0.2, 0.90, 5_000_000, false), ComputeAction166::CpuFastBlock);
     assert!(ctl.conformal_fallback_active);
     assert_eq!(ctl.focus_done, 0);
+}
+
+#[test]
+fn budget_alloc_gpu_triggers_voi_gpu_and_respects_majority_gate() {
+    let mut p0 = ObserverPrediction166::from_raw(&[0.; 10], None);
+    p0.p_flip = 0.1;
+    p0.pred_gain = 0.01;
+    p0.pred_log_cost_us = 5.5;
+    let mut p1 = p0;
+    p1.p_flip = 0.5;
+    p1.pred_gain = 0.30;
+    p1.q90 = 0.40;
+    let mut p2 = p0;
+    p2.p_flip = 0.4;
+    p2.pred_gain = 0.25;
+    p2.pred_log_cost_us = 7.2;
+    let ps = [p0, p1, p2];
+
+    let mut ctl = ControllerState166::new(ControllerMode166::BudgetAllocGpu, 8_000_000, 3);
+    ctl.gpu_evals_done = 2;
+    ctl.blocks_done = 2;
+    assert!(ctl.should_invoke_observer(0.5, 0.5, true, 10));
+    // Contested mid-search root with uncached PV frontier and budget margin -> GpuEval
+    assert_eq!(
+        ctl.choose_action_with_context(&ps, 0.05, 0.2, 0.30, 0.01, 4_500_000, true, true, 2_000_000),
+        ComputeAction166::GpuEval
+    );
+    // Tight remaining budget (<= gpu_call_budget_ns) must NOT risk deadline overrun
+    assert_eq!(
+        ctl.choose_action_with_context(&ps, 0.05, 0.2, 0.30, 0.01, 1_800_000, true, true, 2_000_000),
+        ComputeAction166::CpuFastBlock
+    );
+
+    // Wide-branching root (top12_share = 0.28 < 0.50, Rapfi 15x15 Gomoku regime) blocks FocusTop2
+    ctl.gpu_evals_done = 3;
+    ctl.blocks_done = 5;
+    assert_eq!(
+        ctl.choose_action_with_context(&ps, 0.05, 0.2, 0.28, 0.01, 4_500_000, false, false, 2_000_000),
+        ComputeAction166::CpuFastBlock
+    );
+    assert_eq!(ctl.focus_done, 0);
+
+    // Concentrated root (top12_share = 0.62 >= 0.50) allows contested FocusTop2Block
+    assert_eq!(
+        ctl.choose_action_with_context(&ps, 0.05, 0.2, 0.62, 0.01, 4_500_000, false, false, 2_000_000),
+        ComputeAction166::FocusTop2Block
+    );
+    assert_eq!(ctl.focus_done, 1);
+
+    // Remaining == 0 stops cleanly
+    assert_eq!(
+        ctl.choose_action_with_context(&ps, 0.05, 0.2, 0.62, 0.01, 0, true, true, 2_000_000),
+        ComputeAction166::Stop
+    );
 }

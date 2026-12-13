@@ -8,6 +8,7 @@
 use crate::game::{EvalResult, Evaluator, GameState};
 use crate::games::go::GoRuleset;
 use crate::games::gomoku15::GomokuVariant;
+use crate::games::gomoku_openings::{generate_fair_opening_book_15, FairOpeningConfig};
 use crate::games::othello::solve_othello_exact;
 use crate::games::{Chess, Go, Gomoku, Gomoku15, Othello6, Othello8, TicTacToe};
 use crate::mcts::controller166::{
@@ -701,6 +702,195 @@ impl BatchedGpuEval {
         self.eval_state_batch(&states)
     }
 
+    fn is_cached<G: GameState>(&self, state: &G, ply: u16) -> bool {
+        let Some(pipe_arc) = &self.inner else {
+            return false;
+        };
+        let mut pipe = pipe_arc.lock();
+        let wdig = pipe.cache.active_weights_digest;
+        if pipe.fast_cache_precheck
+            && !pipe.cache.may_contain_header(
+                self.lane_id,
+                state.eval_encoder_revision(),
+                wdig,
+                state.current_player(),
+                ply,
+                state.tt_hash(),
+            )
+        {
+            return false;
+        }
+        let k = key169(state, self.lane_id, wdig, ply);
+        pipe.cache.get(&k).is_some()
+    }
+
+    fn cached_top_moves<G: GameState>(&self, state: &G, ply: u16, limit: usize) -> Vec<G::Move> {
+        let Some(pipe_arc) = &self.inner else {
+            return Vec::new();
+        };
+        let mut pipe = pipe_arc.lock();
+        let wdig = pipe.cache.active_weights_digest;
+        let k = key169(state, self.lane_id, wdig, ply);
+        let Some(entry) = pipe.cache.get(&k).cloned() else {
+            return Vec::new();
+        };
+        drop(pipe);
+        let mut probs = entry.policy_probs;
+        probs.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        let mut out = Vec::with_capacity(limit);
+        for (idx, _) in probs.into_iter().take(limit) {
+            if let Some(mv) = state.idx_to_move(idx) {
+                out.push(mv);
+            }
+        }
+        out
+    }
+
+    /// Origin172 Stage-0 Prior-Aligned Frontier Prefetch (R02):
+    /// - If `|legal| <= 11`: 1 single Tier-12 batch covers `[root + ALL nonterminal children]`.
+    /// - If `|legal| > 11`: 1 fast Tier-1 `[root]` call exposes exact NN priors, followed
+    ///   immediately by 1 Tier-12 batch of the top-12 highest-prior uncached children BEFORE
+    ///   Block 0 can poison `MctsNode.candidates` (`OnceLock`) with `ShortRollout` uniform priors.
+    fn prefetch_prior_aligned_stage0<G: GameState>(
+        &self,
+        root: &G,
+        ply: u16,
+        budget_ns: u64,
+        t_start: Instant,
+        hard_budget: bool,
+    ) -> (u32, f32) {
+        if self.inner.is_none() {
+            return (0, 0.0);
+        }
+        let leg = root.legal_moves();
+        if leg.len() <= 11 {
+            if let Some((ev, _)) = self.prefetch_frontier(root, ply, 11) {
+                return (1, ev.value);
+            }
+            return (0, 0.0);
+        }
+        let Some((ev0, _)) = self.eval_state_batch(&[(root.clone(), ply)]) else {
+            return (0, 0.0);
+        };
+        let mut calls = 1u32;
+        let rem_ns = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
+        if !hard_budget || rem_ns > 3_600_000 {
+            let mut ranked = ev0.policy;
+            ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            let mut batch: Vec<(G, u16)> = Vec::with_capacity(12);
+            for (mv, _) in ranked {
+                if batch.len() >= 12 {
+                    break;
+                }
+                let child = root.apply_move(mv);
+                if !child.is_terminal() && !self.is_cached(&child, ply + 1) {
+                    batch.push((child, ply + 1));
+                }
+            }
+            if !batch.is_empty() && self.eval_state_batch(&batch).is_some() {
+                calls += 1;
+            }
+        }
+        (calls, ev0.value)
+    }
+
+    fn collect_uncached_pv_frontier<G: GameState>(
+        &self,
+        engine: &MctsEngine<G>,
+        root: &G,
+        ply: u16,
+        max_states: usize,
+    ) -> (Vec<(G, u16)>, Vec<usize>) {
+        if self.inner.is_none() || max_states == 0 {
+            return (Vec::new(), Vec::new());
+        }
+        let edges = engine.root.read_edges();
+        let mut ranked: Vec<(usize, u32, f32)> = edges
+            .iter()
+            .enumerate()
+            .map(|(i, e)| (i, e.n.load(Ordering::Relaxed), e.p))
+            .collect();
+        ranked.sort_by(|a, b| {
+            b.1.cmp(&a.1)
+                .then_with(|| b.2.partial_cmp(&a.2).unwrap_or(std::cmp::Ordering::Equal))
+        });
+
+        let mut states: Vec<(G, u16)> = Vec::with_capacity(max_states);
+        let mut touched_edges: Vec<usize> = Vec::with_capacity(max_states);
+
+        // 1. Any uncached top-8 root challengers
+        for &(i, _, _) in ranked.iter().take(8) {
+            if states.len() >= max_states {
+                break;
+            }
+            let child = root.apply_move(edges[i].mv);
+            if !child.is_terminal() && !self.is_cached(&child, ply + 1) {
+                states.push((child, ply + 1));
+                if !touched_edges.contains(&i) {
+                    touched_edges.push(i);
+                }
+            }
+        }
+
+        // 2. Uncached top-NN-prior opponent replies (depth-2 PV grandchildren) under top-3 challengers
+        for &(i, _, _) in ranked.iter().take(3) {
+            if states.len() >= max_states {
+                break;
+            }
+            let child = root.apply_move(edges[i].mv);
+            if child.is_terminal() {
+                continue;
+            }
+            let mut replies = self.cached_top_moves(&child, ply + 1, 5);
+            if replies.is_empty() {
+                let cleg = child.legal_moves();
+                let step = (cleg.len() / 4).max(1);
+                replies = cleg.into_iter().step_by(step).take(4).collect();
+            }
+            let mut added_for_child = 0usize;
+            for reply in replies {
+                if states.len() >= max_states || added_for_child >= 4 {
+                    break;
+                }
+                let gc = child.apply_move(reply);
+                if !gc.is_terminal() && !self.is_cached(&gc, ply + 2) {
+                    states.push((gc, ply + 2));
+                    added_for_child += 1;
+                    if !touched_edges.contains(&i) {
+                        touched_edges.push(i);
+                    }
+                }
+            }
+        }
+        (states, touched_edges)
+    }
+
+    fn has_uncached_pv_frontier<G: GameState>(
+        &self,
+        engine: &MctsEngine<G>,
+        root: &G,
+        ply: u16,
+    ) -> bool {
+        let (states, _) = self.collect_uncached_pv_frontier(engine, root, ply, 4);
+        states.len() >= 2
+    }
+
+    fn prefetch_uncached_pv_frontier<G: GameState>(
+        &self,
+        engine: &MctsEngine<G>,
+        root: &G,
+        ply: u16,
+        max_states: usize,
+    ) -> Option<(usize, Vec<usize>)> {
+        let (states, touched) = self.collect_uncached_pv_frontier(engine, root, ply, max_states);
+        if states.is_empty() {
+            return None;
+        }
+        let n = states.len();
+        self.eval_state_batch(&states)?;
+        Some((n, touched))
+    }
+
     fn stats(&self) -> (u64, u64, u64, u64, u64) {
         if let Some(p) = &self.inner {
             let g = p.lock();
@@ -1082,13 +1272,21 @@ fn run_coevol_search_ex<G: GameState>(
     }
 
     let gpu_avail = gpu_eval.inner.is_some();
-    let mut ctrl = ControllerState166::new(ctrl_mode, budget_ns, 2);
-    // Initial GPU seed if GPU server is attached (1 batched frontier call seeds root + up to 11 children!)
+    let max_gpu_evals = if ctrl_mode == ControllerMode166::BudgetAllocGpu { 3 } else { 2 };
+    let mut ctrl = ControllerState166::new(ctrl_mode, budget_ns, max_gpu_evals);
+    // Initial GPU seed if GPU server is attached
     let mut gpu_blocks = 0u32;
     let mut gpu_root_v = 0.0f32;
     let t_pf0 = Instant::now();
     if gpu_avail {
-        if let Some((ev0, _)) = gpu_eval.prefetch_frontier(root_state, ply, 11) {
+        if ctrl_mode == ControllerMode166::BudgetAllocGpu {
+            let (calls, rv) = gpu_eval.prefetch_prior_aligned_stage0(
+                root_state, ply, budget_ns, t_start, hard_budget,
+            );
+            gpu_root_v = rv;
+            gpu_blocks += calls;
+            ctrl.gpu_evals_done += calls;
+        } else if let Some((ev0, _)) = gpu_eval.prefetch_frontier(root_state, ply, 11) {
             gpu_root_v = ev0.value;
             gpu_blocks += 1;
             ctrl.gpu_evals_done += 1;
@@ -1155,8 +1353,29 @@ fn run_coevol_search_ex<G: GameState>(
                 last_event_blocks = ctrl.blocks_done;
                 let o_t0 = Instant::now();
                 let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
-                let action = ctrl.choose_action(&preds, snap_now.gap_12, snap_now.top1_std,
-                    candidates[0].residual_ema, rem_ns, gpu_avail);
+                let top12_share = x[1] + x[2];
+                let gpu_call_budget_ns = gpu_eval
+                    .last_call_ns()
+                    .max(1_100_000)
+                    .saturating_add(per_sim_ns_est.saturating_mul(4))
+                    .saturating_add(650_000);
+                let uncached_pv_ready = ctrl_mode == ControllerMode166::BudgetAllocGpu
+                    && gpu_avail
+                    && ctrl.blocks_done >= 2
+                    && ctrl.gpu_evals_done < ctrl.max_gpu_evals_per_root
+                    && rem_ns > gpu_call_budget_ns
+                    && gpu_eval.has_uncached_pv_frontier(&engine, root_state, ply);
+                let action = ctrl.choose_action_with_context(
+                    &preds,
+                    snap_now.gap_12,
+                    snap_now.top1_std,
+                    top12_share,
+                    candidates[0].residual_ema,
+                    rem_ns,
+                    gpu_avail,
+                    uncached_pv_ready,
+                    gpu_call_budget_ns,
+                );
                 observed = commit_candidate(obs_state, &mut candidates, action);
                 observer_ns += o_t0.elapsed().as_nanos() as u64;
                 action
@@ -1199,17 +1418,58 @@ fn run_coevol_search_ex<G: GameState>(
             }
             ComputeAction166::GpuEval => {
                 let rem_now = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
-                let gpu_est = gpu_eval.last_call_ns().max(1_000_000);
+                let gpu_est = gpu_eval.last_call_ns().max(1_100_000);
                 let allow_gpu = !is_guarded
-                    || rem_now > gpu_est.saturating_add(per_sim_ns_est.saturating_mul((block_sims / 2) as u64)).saturating_add(300_000);
+                    || rem_now
+                        > gpu_est
+                            .saturating_add(per_sim_ns_est.saturating_mul(4))
+                            .saturating_add(550_000);
+                let mut touched_edges: Vec<usize> = Vec::new();
                 if allow_gpu {
-                    if let Some((ev, _)) = gpu_eval.prefetch_ranked_frontier(&engine, root_state, ply, 15) {
+                    if ctrl_mode == ControllerMode166::BudgetAllocGpu {
+                        if let Some((_n, touched)) =
+                            gpu_eval.prefetch_uncached_pv_frontier(&engine, root_state, ply, 12)
+                        {
+                            touched_edges = touched;
+                            gpu_blocks += 1;
+                            ctrl.gpu_evals_done += 1;
+                        }
+                    } else if let Some((ev, _)) =
+                        gpu_eval.prefetch_ranked_frontier(&engine, root_state, ply, 15)
+                    {
                         gpu_root_v = ev.value;
                         gpu_blocks += 1;
                         ctrl.gpu_evals_done += 1;
                     }
                 }
-                if is_guarded {
+                if !touched_edges.is_empty() {
+                    // Immediately materialize & back up newly cached PV children/grandchildren into engine.root
+                    let mut scratch = super::select::SelectScratch::new(root_state);
+                    let (_, stats) = engine.quartz_snapshot();
+                    let qstate = engine.qstate_from_snapshot(&stats);
+                    let mut d_acc = 0u64;
+                    let mut done = 0u32;
+                    let target_sims = (block_sims / 2).max(touched_edges.len() as u32);
+                    for i in 0..target_sims {
+                        if i > 0
+                            && is_guarded
+                            && (t_start.elapsed().as_nanos() as u64)
+                                .saturating_add(sim_guard)
+                                >= budget_ns
+                        {
+                            break;
+                        }
+                        let forced = if (i as usize) < touched_edges.len() {
+                            Some(touched_edges[i as usize])
+                        } else {
+                            None
+                        };
+                        d_acc += engine.iterate_from_edge(&mut scratch, qstate, forced, eval_arc.as_ref()) as u64;
+                        done += 1;
+                    }
+                    mean_depth = d_acc as f32 / done.max(1) as f32;
+                    sims_done_this_blk = done;
+                } else if is_guarded {
                     let (d, n) = run_block_guarded(
                         &engine, root_state, eval_arc.as_ref(), block_sims / 2, None,
                         t_start, budget_ns, sim_guard,
@@ -2407,7 +2667,17 @@ fn run_rapfi_search170(
                 last_event_blocks = ctrl.blocks_done;
                 let o_t0 = Instant::now();
                 let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
-                let act = ctrl.choose_action(&preds, snap_now.gap_12, snap_now.top1_std, candidates[0].residual_ema, rem_ns, false);
+                let act = ctrl.choose_action_with_context(
+                    &preds,
+                    snap_now.gap_12,
+                    snap_now.top1_std,
+                    x[1] + x[2],
+                    candidates[0].residual_ema,
+                    rem_ns,
+                    false,
+                    false,
+                    u64::MAX,
+                );
                 observed = commit_candidate(obs_state, &mut candidates, act);
                 observer_ns += o_t0.elapsed().as_nanos() as u64;
                 act
@@ -2498,14 +2768,47 @@ fn run_arena_rapfi170(
     rapfi_exe: &str,
     rapfi_weight: &str,
 ) {
+    run_arena_rapfi_mode(
+        n_pairs, seed, budget_us, a_ctrl, a_obs, b_ctrl, b_obs, rapfi_exe, rapfi_weight, "freestyle",
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_arena_rapfi_mode(
+    n_pairs: usize,
+    seed: u64,
+    budget_us: u64,
+    a_ctrl: ControllerMode166,
+    a_obs: &ObserverModel166,
+    b_ctrl: ControllerMode166,
+    b_obs: &ObserverModel166,
+    rapfi_exe: &str,
+    rapfi_weight: &str,
+    opening_mode: &str,
+) {
     let (ba, boot_a_ns) = RapfiBridge170::open(rapfi_exe, rapfi_weight).expect("open rapfi A");
     let (bb, boot_b_ns) = RapfiBridge170::open(rapfi_exe, rapfi_weight).expect("open rapfi B");
     let eval_a = Arc::new(SharedRapfiEval170(Mutex::new(ba)));
     let eval_b = Arc::new(SharedRapfiEval170(Mutex::new(bb)));
 
+    let use_fair_opening = opening_mode == "freestyle_fair" || opening_mode == "fair";
+    let fair_book = if use_fair_opening {
+        Some(
+            generate_fair_opening_book_15(
+                GomokuVariant::Freestyle,
+                &FairOpeningConfig::default_15(),
+                n_pairs,
+                seed,
+            )
+            .expect("generate D4-unique fair opening book"),
+        )
+    } else {
+        None
+    };
+
     let mut rng = Rng64::new(seed);
     let max_plies = 60usize;
-    let open_plies = 2usize;
+    let default_open_plies = 2usize;
     let mut obs_a = ObserverState166::new(0, 0, 0, a_obs);
     let mut obs_b = ObserverState166::new(1, 0, 0, b_obs);
     let mut wins_a = 0u32;
@@ -2522,14 +2825,22 @@ fn run_arena_rapfi170(
     let mut deadline_misses_b = 0u32;
     let mut timings170 = Vec::new();
     let mut scores169 = Vec::new();
+    let mut opening_plies_used = Vec::with_capacity(n_pairs);
     let mut qid = 1u64;
 
     for pair in 0..n_pairs {
-        let mut open_s = Gomoku15::freestyle();
-        for _ in 0..open_plies {
-            let leg = open_s.legal_moves();
-            open_s = open_s.apply_move(leg[rng.next_usize(leg.len())]);
-        }
+        let (open_s, open_plies) = if let Some(ref book) = fair_book {
+            let item = &book[pair];
+            (item.state.clone(), item.moves.len())
+        } else {
+            let mut st = Gomoku15::freestyle();
+            for _ in 0..default_open_plies {
+                let leg = st.legal_moves();
+                st = st.apply_move(leg[rng.next_usize(leg.len())]);
+            }
+            (st, default_open_plies)
+        };
+        opening_plies_used.push(open_plies);
         for swap in [false, true] {
             eval_a.0.lock().reset().expect("rapfi A reset");
             eval_b.0.lock().reset().expect("rapfi B reset");
@@ -2575,8 +2886,11 @@ fn run_arena_rapfi170(
     let ga = eval_a.0.lock();
     let gb = eval_b.0.lock();
     let total = (wins_a + draws + losses_a).max(1) as f64;
+    let lane_label = if use_fair_opening { "gomoku15_free_fair" } else { "gomoku15_free" };
     println!("{}", json!({
-        "lane": "gomoku15_free",
+        "lane": lane_label,
+        "opening_mode": opening_mode,
+        "opening_plies": opening_plies_used,
         "evaluator": "rapfi_nnue_quartz_eval",
         "hard_budget": true,
         "budget_us": budget_us,
@@ -2755,7 +3069,7 @@ pub(crate) fn cli(args: &[String]) {
             let gpu_cmd = args.get(4).map(String::as_str).unwrap_or("none");
             dispatch_lane!(lane, run_counterfactual_fork170_lane, n_roots, seed, gpu_cmd);
         }
-        "arena_rapfi170" => {
+        "arena_rapfi170" | "arena_rapfi172" => {
             let n_pairs: usize = args[1].parse().unwrap();
             let seed: u64 = args[2].parse().unwrap();
             let budget_us: u64 = args[3].parse().unwrap();
@@ -2765,7 +3079,10 @@ pub(crate) fn cli(args: &[String]) {
             let b_obs = load_obs(&args[8], &args[9]);
             let rapfi_exe = args[10].as_str();
             let rapfi_weight = args[11].as_str();
-            run_arena_rapfi170(n_pairs, seed, budget_us, a_ctrl, &a_obs, b_ctrl, &b_obs, rapfi_exe, rapfi_weight);
+            let opening_mode = args.get(12).map(String::as_str).unwrap_or("freestyle");
+            run_arena_rapfi_mode(
+                n_pairs, seed, budget_us, a_ctrl, &a_obs, b_ctrl, &b_obs, rapfi_exe, rapfi_weight, opening_mode,
+            );
         }
         "exact_regret" => {
             let lane = args[1].as_str();
@@ -3031,6 +3348,19 @@ mod origin170_tests {
         let gpu = BatchedGpuEval::new_cpu_only("gravity_connect4", 171);
         let r = run_coevol_search_ex(&s, 0, 20_000, ControllerMode166::BudgetAlloc, &model, &mut st, &gpu, 1, 171, false, true);
         assert!(!r.early_stopped, "BudgetAlloc must never early-stop under HardBudget");
+        assert!(r.blocks >= 4, "expected mature multi-block search, got {}", r.blocks);
+        assert!(r.focus_blocks * 3 <= r.blocks + 1);
+        assert!(!r.deadline_miss, "expected <= 20ms, got {} ns", r.total_wall_ns);
+    }
+
+    #[test]
+    fn budget_alloc_gpu_hard_budget_never_early_stops_on_connect4() {
+        let s = Gravity::initial();
+        let model = ObserverModel166::synthetic(ObserverKind::PlasticCtm);
+        let mut st = ObserverState166::new(0, 0, 0, &model);
+        let gpu = BatchedGpuEval::new_cpu_only("gravity_connect4", 172);
+        let r = run_coevol_search_ex(&s, 0, 20_000, ControllerMode166::BudgetAllocGpu, &model, &mut st, &gpu, 1, 172, false, true);
+        assert!(!r.early_stopped, "BudgetAllocGpu must never early-stop under HardBudget");
         assert!(r.blocks >= 4, "expected mature multi-block search, got {}", r.blocks);
         assert!(r.focus_blocks * 3 <= r.blocks + 1);
         assert!(!r.deadline_miss, "expected <= 20ms, got {} ns", r.total_wall_ns);
