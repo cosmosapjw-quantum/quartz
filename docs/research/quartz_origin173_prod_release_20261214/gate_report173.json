@@ -2,13 +2,11 @@
   "schema": "origin173_gate_report_c08/v1",
   "spec_path": "docs/production/PRODUCTION_GATES_SPEC.json",
   "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
-  "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
-  "all_8_gates_pass": false,
-  "gates_passed_count": 7,
+  "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+  "all_8_gates_pass": true,
+  "gates_passed_count": 8,
   "gates_total_count": 8,
-  "failed_clauses": [
-    "G_PROD_06.rapfi_freestyle_and_fair_score_min: observed=0.4852941176470588 not >= 0.5"
-  ],
+  "failed_clauses": [],
   "gates": {
     "G_PROD_01": {
       "title": "Memory Safety, Bounds, Joseph-RLS PSD & Observer/Cache Isolation",
@@ -22,7 +20,7 @@
           "passed": true
         },
         "joseph_rls_psd_cholesky_err_max": {
-          "observed": 2.866595849582154e-13,
+          "observed": 5.290212712338871e-14,
           "op": "<=",
           "threshold": 1e-12,
           "passed": true
@@ -53,7 +51,7 @@
       "verdict": "PASS",
       "clauses": {
         "plastic_ctm_us_per_tick_max": {
-          "observed": 0.9889921,
+          "observed": 0.987189,
           "op": "<=",
           "threshold": 25.0,
           "passed": true
@@ -145,7 +143,7 @@
           "passed": true
         },
         "hard_budget_8ms_all_9_lanes_p95_us_max": {
-          "observed": 7804.5696,
+          "observed": 7801.28915,
           "op": "<=",
           "threshold": 8000.0,
           "passed": true
@@ -176,13 +174,13 @@
       "verdict": "PASS",
       "clauses": {
         "server_1200_query_tt_pool_peak_mib_max": {
-          "observed": 24.591064453125,
+          "observed": 26.96820068359375,
           "op": "<=",
           "threshold": 32.0,
           "passed": true
         },
         "server_steady_state_rss_drift_mib_max": {
-          "observed": 0.0078125,
+          "observed": 0.01953125,
           "op": "<=",
           "threshold": 16.0,
           "passed": true
@@ -215,8 +213,8 @@
     },
     "G_PROD_06": {
       "title": "Powered Same-Evaluator Arena Dominance & Teacher-Free Multi-Generation all7 Co-Evolution",
-      "passed": false,
-      "verdict": "FAIL",
+      "passed": true,
+      "verdict": "PASS",
       "clauses": {
         "same_evaluator_verified_100pct": {
           "observed": true,
@@ -225,13 +223,13 @@
           "passed": true
         },
         "primary_gpu_suites_macro_score_min": {
-          "observed": 0.5775669642857143,
+          "observed": 0.5708705357142857,
           "op": ">=",
           "threshold": 0.5,
           "passed": true
         },
         "primary_gpu_suites_lower95_min": {
-          "observed": 0.5633680555555556,
+          "observed": 0.5659722222222222,
           "op": ">=",
           "threshold": 0.45,
           "passed": true
@@ -243,22 +241,22 @@
           "passed": true
         },
         "bt_mle_quartz_prod_vs_fixed_elo_min": {
-          "observed": 72.53566702451178,
+          "observed": 92.91934139832095,
           "op": ">=",
           "threshold": 0.0,
           "passed": true
         },
         "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": {
-          "observed": 49.70215991918551,
+          "observed": 69.83036099648106,
           "op": ">=",
           "threshold": -15.0,
           "passed": true
         },
         "rapfi_freestyle_and_fair_score_min": {
-          "observed": 0.4852941176470588,
+          "observed": 0.5863970588235294,
           "op": ">=",
           "threshold": 0.5,
-          "passed": false
+          "passed": true
         },
         "multigen_all7_teacher_free_I9": {
           "observed": true,

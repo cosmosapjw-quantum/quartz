@@ -1,0 +1,47 @@
+{
+  "schema": "origin173_adversarial_audit_iter/v1",
+  "iteration": 3,
+  "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+  "all_8_gates_pass": true,
+  "p0_count": 0,
+  "p1_count": 0,
+  "p2_count": 0,
+  "verdict": "APPROVED",
+  "deterministic_12vec": {
+    "file": "audit_iter_3_det.json",
+    "vectors_checked": 12,
+    "p0_count": 0,
+    "p1_count": 0,
+    "p2_count": 0,
+    "failed_vectors": []
+  },
+  "independent_subagent": {
+    "auditor": "independent_research_subagent_iter3",
+    "conversation_id": "99a64f61-557b-4046-8b00-736db86fa8c2",
+    "prior_findings_status": {
+      "AUD2-01": {
+        "status": "RESOLVED",
+        "evidence": "src/mcts_server_parsers.rs:47-61 jarr() now matches '\"key\":' + .trim_start() + .strip_prefix('[') matching jstr/jint/jfloat/jbool; zero raw JSON string-scans exist in src/mcts_server.rs. Unit tests test_q10_jarr_returns_empty_for_missing_or_malformed and test_origin173_controller_mode_quartz_prod_and_baseline_rollback both pass in c02_cargo_release.log (07:40:12). DOC/engines_and_server173.py:93-120 asserts live spaced json.dumps responses (ttt_win->move=2, g15_block->move=114) before emitting g_prod_05_07.json. Independent live probes against BIN --server (c332c7a7...) confirmed exact forced moves under compact, standard json.dumps, and tab-spaced JSON (ttt->2 in 0.02ms, g15->114 iters=0 in 0.56ms), legal moves on non-empty go19_cn/go9_cn (<0.65ms warm on go19_cn) and baseline rollback, with clean error handling and exit code 0."
+      },
+      "AUD2-02": {
+        "status": "RESOLVED",
+        "evidence": "src/mcts/coevol166.rs:1844-1848 (tactical_safe_veto173) doc comment ('1,200 us local cap and 90 us HardBudget deadline guard') matches veto_cap_ns=1_200_000 and scan_guard_ns=90_000 (lines 1862-1863); lines 1899-1903 (sieve_root_1ply_losses173) doc comment ('1,200 us local cap, 220 us HardBudget scan guard') matches sieve_cap_ns=1_200_000 and scan_guard_ns=220_000 (lines 1933-1934)."
+      }
+    },
+    "p0_count": 0,
+    "p1_count": 0,
+    "p2_count": 0,
+    "new_findings": [],
+    "all_8_gates_pass": true,
+    "verdict": "APPROVED",
+    "summary_notes": [
+      "Final release binary SHA-256 c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118 is identical across $RUN/target/release/mcts_demo, target/release/mcts_demo, clean git-archive rebuild (archive_ref=1b59262fc8bcd8ed04b8cc39ce10977531075a37, 0-byte diff vs working/staged src/, Cargo.toml, Cargo.lock, .cargo/), and all 10 regenerated gate/audit artifacts.",
+      "docs/production/PRODUCTION_GATES_SPEC.json SHA-256 is unchanged (88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c); independent re-check of all 51 spec clauses across G_PROD_01..G_PROD_08 confirms 8/8 gates PASS (51/51 clauses) and audit_iter_3_det.json confirms 12/12 deterministic vectors PASS (P0=0, P1=0, P2=0).",
+      "Immutability confirmed: 0-byte diff on src/games/ (vs aa2e1332 and db948944), src/mcts/observer166.rs (vs db948944), and quartz_idea_foundry_skeleton.{zip,patch} (vs aa2e1332); 0-byte unstaged code diff.",
+      "Test logs are all strictly fresher than the 07:38:08 binary build: c02_cargo_release.log (07:40:12, 930 passed/0 failed), c02_cargo_foundry.log (07:42:22, 971 passed/0 failed), c08_pytest_full.log (07:45:56, 969 passed/12 skipped/0 failed).",
+      "arena_summary.json (2,560 games) matches arena_pairs.jsonl (sha256=f799c41a...) to <1e-9 across all 6 suites: s1=0.6328, s2=0.6211, s3=0.6021, s4=0.5709, s5_rapfi_free=0.5864, s6_rapfi_fair=0.6268; 0/36 per-lane failures, 0 block0 overruns, 0 queries >12ms (latency173 max p95=7801.29us), active chess focus_blocks_a (90/94/69/37), and 4-controller BT-MLE +92.92 +/- 11.78 Elo (CI95 [+69.83, +116.01]).",
+      "Multigen & oracle integrity verified on disk: I9=0, 18/18 checkpoints and 36/36 self-play panels match recorded SHA-256s with 0 mismatches, suite4 checkpoint matches fit173_gen2_s1731_spread.pt, Gen2 improves vs Gen0 (delta_mse=-0.2216, delta_ce=-0.4434) with 0 exact/symmetry overlap across all 9 families; G_PROD_05 live 4 MiB TT cap eviction (3,282 evicts, peak 3.935 MiB) and G_PROD_07 8 external engines (19 cells, 152 probes, 0 illegal, valid+resign+illegal==roots, 14/14 audit pytest) all clean.",
+      "Full diff review since C08 (d38bbcef) across all 5 modified Rust files and 4 Python runners found zero new P0/P1/P2 defects, hidden workarounds, or specification drift."
+    ]
+  }
+}

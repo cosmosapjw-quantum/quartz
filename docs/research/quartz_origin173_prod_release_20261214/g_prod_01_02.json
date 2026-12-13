@@ -1,66 +1,73 @@
 {
   "schema": "origin173_g_prod_01_02/v1",
-  "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
+  "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
   "observer166_rs_sha256": "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b",
   "G_PROD_01": {
     "rust_release_unit_tests_passed": 930,
     "rust_release_unit_tests_fail": 0,
-    "joseph_rls_psd_cholesky_err_max": 2.866595849582154e-13,
-    "joseph_rls_min_eig": 0.007166676394759011,
+    "joseph_rls_psd_cholesky_err_max": 5.290212712338871e-14,
+    "joseph_rls_min_eig": 0.0073497672504293015,
     "plastic_ctm_frobenius_clamp_max": 0.5000000000000001,
     "observer_cross_root_isolation_pass": true,
     "gpu_cache_invalidation_on_weights_digest_pass": true,
+    "exact_rust_tests_verified": {
+      "mcts::observer166::tests::root_reset_and_worker_isolation": true,
+      "mcts::observer166::tests::plastic_ctm_frobenius_stability_under_shocks": true,
+      "mcts::observer166::tests::sherman_morrison_initial_zero_and_symmetry": true,
+      "mcts::observer166::tests::observer167_rejects_bad_param_count_and_nan_triggers_conformal_fallback": true,
+      "mcts::controller166::tests::static_gpu_cache_invalidates_on_weight_update": true
+    },
     "passed": true
   },
   "G_PROD_02": {
     "avx2_fma": true,
-    "plastic_ctm_us_per_tick_max": 0.9889921,
-    "all_observers_max_us_per_tick": 2.30522275,
+    "plastic_ctm_us_per_tick_max": 0.987189,
+    "all_observers_max_us_per_tick": 2.3935027,
     "observer_bench": {
       "avx2_fma": true,
       "iters": 20000,
       "observers": {
         "cmm_koopman": {
           "checksum": 16624.00390625,
-          "ns_per_tick": 1835.5613,
+          "ns_per_tick": 1719.15015,
           "params": 1418,
-          "us_per_tick": 1.8355613000000002
+          "us_per_tick": 1.71915015
         },
         "ctm": {
           "checksum": 4062.822998046875,
-          "ns_per_tick": 817.83795,
+          "ns_per_tick": 795.51885,
           "params": 2154,
-          "us_per_tick": 0.8178379499999999
+          "us_per_tick": 0.79551885
         },
         "lstm": {
           "checksum": 19679.9140625,
-          "ns_per_tick": 2272.41725,
+          "ns_per_tick": 2393.5027,
           "params": 6986,
-          "us_per_tick": 2.27241725
+          "us_per_tick": 2.3935027
         },
         "lstm_res": {
           "checksum": 19403.142578125,
-          "ns_per_tick": 2305.22275,
+          "ns_per_tick": 2388.34,
           "params": 6986,
-          "us_per_tick": 2.30522275
+          "us_per_tick": 2.3883400000000004
         },
         "mlp": {
           "checksum": 16558.583984375,
-          "ns_per_tick": 653.4545,
+          "ns_per_tick": 654.07485,
           "params": 970,
-          "us_per_tick": 0.6534545
+          "us_per_tick": 0.65407485
         },
         "plastic_ctm": {
           "checksum": 4550.45068359375,
-          "ns_per_tick": 988.9921,
+          "ns_per_tick": 987.189,
           "params": 2154,
-          "us_per_tick": 0.9889921
+          "us_per_tick": 0.987189
         },
         "stat": {
           "checksum": 0.09887953102588654,
-          "ns_per_tick": 48.90735,
+          "ns_per_tick": 48.289,
           "params": 0,
-          "us_per_tick": 0.04890735
+          "us_per_tick": 0.048289
         }
       },
       "schema": "origin166_observer_bench/v1"

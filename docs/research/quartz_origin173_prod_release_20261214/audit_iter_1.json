@@ -1,0 +1,104 @@
+{
+  "schema": "origin173_adversarial_audit_iter/v1",
+  "iteration": 1,
+  "head_sha": "d38bbcefa1182516755de132fcc1616bbbf6d4cf",
+  "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
+  "all_8_gates_pass": false,
+  "p0_count": 1,
+  "p1_count": 3,
+  "p2_count": 4,
+  "deterministic_12vec": {
+    "file": "audit_iter_1_det.json",
+    "vectors_checked": 12,
+    "p0_count": 1,
+    "p1_count": 0,
+    "p2_count": 0,
+    "failed_vectors": [
+      "GATE_FAILURE: G_PROD_06.rapfi_freestyle_and_fair_score_min: observed=0.4852941176470588 not >= 0.5"
+    ]
+  },
+  "independent_subagent": {
+    "auditor": "independent_research_subagent_iter1",
+    "conversation_id": "99a64f61-557b-4046-8b00-736db86fa8c2",
+    "p0_count": 1,
+    "p1_count": 3,
+    "p2_count": 4,
+    "findings": [
+      {
+        "id": "AUD-01",
+        "severity": "P0",
+        "location": "src/mcts/coevol166.rs:2938",
+        "title": "G_PROD_06 Rapfi Freestyle gate fails (0.4853 < 0.50) due to 120 us larger rapfi_guard_pad handicapping QuartzProd",
+        "evidence": "suite5_rapfi_nnue_free_prod_vs_fixed W/D/L=121/22/129 (0.4853 < 0.50); QuartzProd runs 51.31 vs 52.46 non-zero sims/move and stops 110-120 us earlier (p95=7.600 vs 7.710 ms) due to rapfi_guard_pad=420_000 vs 300_000 ns.",
+        "remediation": "Lower rapfi_guard_pad to 300_000 ns, calibrate FocusTop2Block maturity to n_total >= 64 visits, and add game-agnostic Killer-Witness root 1-ply loss sieve (sieve_root_1ply_losses173 + pick_puct_among_safe173)."
+      },
+      {
+        "id": "AUD-02",
+        "severity": "P1",
+        "location": "src/mcts/policy/tactical.rs:246-271",
+        "title": "Unbounded O(L^2) tactical_certificate_counted under QUARTZ173_PROD / controller_mode=quartz_prod causes 52x-77x latency regression on Go 19x19",
+        "evidence": "Live mcts_demo --server timing probe: go19_cn empty 1.46 -> 76.67 ms (52.5x), midgame 0.93 -> 72.04 ms (77.5x) because tactical_certificate_counted never early-exits when !win3 && safe.len() >= 2.",
+        "remediation": "Return None immediately once !win3 && safe.len() >= 2 (and short-circuit inner opponent reply scan once !win3 && !safe.is_empty() and opp_wins >= 1)."
+      },
+      {
+        "id": "AUD-03",
+        "severity": "P1",
+        "location": "docs/research/quartz_origin173_prod_release_20261214/g_prod_03_04_latency173.py:117-143",
+        "title": "Vacuous Python-only tautologies in G_PROD_04 odd-ply perspective and 6-component key169 perturbation checks",
+        "evidence": "odd_ply_player constant check and local Python tuple comparison never invoke live Rust StaticGpuCache166 or live odd-ply/perspective decoding tests.",
+        "remediation": "Invoke live Rust cargo test two_tier_cache_zero_false_hits_under_collision_and_mutations plus live pytest odd-ply/perspective tests and record executed test names and pass counts."
+      },
+      {
+        "id": "AUD-04",
+        "severity": "P1",
+        "location": "docs/research/quartz_origin173_prod_release_20261214/lineage173.py:150-202",
+        "title": "G_PROD_01 Joseph-RLS, Frobenius clamp, and isolation/cache-invalidation checks decoupled from Rust observer166.rs/controller166.rs",
+        "evidence": "Standalone NumPy loop used d=16/f64/alpha=0.9 instead of Rust observer166.rs d=8/32x8/f32/alpha=0.85/eta=0.10, and release log only checked weak substrings.",
+        "remediation": "Align numerical check to exact Rust observer166 parameters and assert all 5 exact Rust unit test pass lines from release cargo test."
+      },
+      {
+        "id": "AUD-05",
+        "severity": "P2",
+        "location": "docs/research/quartz_origin173_prod_release_20261214/arena173.py:248,326",
+        "title": "focus_blocks_a telemetry silently zeroed by wrong JSON key ('focus_a' vs 'focus_blocks_a') and omitted in run_arena_rapfi_mode",
+        "evidence": "coevol166.rs:2250 emits focus_blocks_a while arena173.py and g_prod_03_04_latency173.py read focus_a; run_arena_rapfi_mode did not accumulate focus_blocks_a.",
+        "remediation": "Accumulate/emit focus_blocks_a in run_arena_rapfi_mode and read focus_blocks_a with fallback in Python scripts."
+      },
+      {
+        "id": "AUD-06",
+        "severity": "P2",
+        "location": "src/mcts_server.rs:1653-1657,1881-1900,2625-2649",
+        "title": "mcts_server controller_mode/search_profile precedence leak and search_tictactoe ignoring controller_mode",
+        "evidence": "SearchProfile::Baseline left cfg.meta set; controller_mode='baseline' left gvoc/vl_mode set; search_tictactoe ignored controller_mode/search_profile.",
+        "remediation": "Clear meta/exact_terminal_value in Baseline, clear gvoc/vl_mode/meta/quartz in controller_mode='baseline', wire overrides/meta_root_certificate in search_tictactoe, and add unit tests."
+      },
+      {
+        "id": "AUD-07",
+        "severity": "P2",
+        "location": "src/mcts/coevol166.rs:849-888",
+        "title": "Cold-start Tier-12 EMA deadlock on wide cheap-GPU lanes (hex5, gomoku7) blocks Tier-12 until |legal| <= 11",
+        "evidence": "Unmeasured tier12_ema_ns defaulted to tier1_ema_ns * 3 (~1.3 ms), causing 6*est > rem_ns on hex5/gomoku7 and contradicting R03.",
+        "remediation": "Lower cold-start fallback multiplier from 3x to 2x (tier1_ema_ns.saturating_mul(2).max(900_000)) so tier12_ema_ns is calibrated on move 0."
+      },
+      {
+        "id": "AUD-08",
+        "severity": "P2",
+        "location": "docs/research/quartz_origin173_prod_release_20261214/engines_and_server173.py:234,270",
+        "title": "Minor audit/telemetry gaps in G_PROD_03/05/07 verification scripts (hardcoded flags, GNU Go resign key, unexercised 4 MiB server TT cap eviction)",
+        "evidence": "renju_305_mismatches hardcoded 0 without -v assertion; GNU Go resignation key mismatch; G_PROD_05 peak 24.59 MiB had cap_evicts=0; no_target_cpu_native_in_build_flags hardcoded True.",
+        "remediation": "Run audit pytest with -v asserting test_rapfi_yxshowforbid_dense_board_parity PASSED; count resignation=True; add live QUARTZ164_TT_POOL_CAP_MIB=4 eviction check; scan .cargo/config.toml & Cargo.toml dynamically."
+      }
+    ],
+    "verified_clean_checks": [
+      "src/games/ completely untouched since audited commit aa2e1332ad672907ab765244f3516be2a561b5a1",
+      "quartz_idea_foundry_skeleton.{zip,patch} untouched",
+      "src/mcts/observer166.rs strictly observer-only outside #[cfg(test)]",
+      "docs/production/PRODUCTION_GATES_SPEC.json immutable (51/51 clauses intact, zero loosening)",
+      "tie162.rs rollback (0 B) and legacy Origin165 V5_eb parity (0/60 mismatches)",
+      "tt.rs atomic TT_POOL_PEAK_BYTES164 overflow-safe and non-vacuous (24.591 MiB)",
+      "arena_pairs.jsonl (2,560 games) 100% same-evaluator verified, 0 >12ms, 0 block0 overruns",
+      "multigen_training173.json 18 checkpoints + 36 panels SHA-256 verified, teacher-free I9=0, 0 overlap, 7/7 families",
+      "verify173.py, decide173.py, backup_raw173.py, restore173.py contracts clean"
+    ]
+  }
+}

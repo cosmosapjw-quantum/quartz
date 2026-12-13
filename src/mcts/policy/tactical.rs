@@ -251,6 +251,9 @@ pub fn tactical_certificate_counted<G: GameState>(
                 * f32::from(next.current_player() * state.current_player());
             if mover_value >= 0.0 {
                 safe.push(mv);
+                if !win3 && safe.len() >= 2 {
+                    return None;
+                }
             } else if least_bad.is_none() {
                 least_bad = Some((usize::MAX, mv));
             }
@@ -261,10 +264,17 @@ pub fn tactical_certificate_counted<G: GameState>(
             probes += 1;
             if next.is_winning_move(opp_mv) {
                 opp_wins += 1;
+                // Once at least one safe move exists and win3 is disabled, least_bad is unused.
+                if !win3 && !safe.is_empty() {
+                    break;
+                }
             }
         }
         if opp_wins == 0 {
             safe.push(mv);
+            if !win3 && safe.len() >= 2 {
+                return None;
+            }
         } else if least_bad.map_or(true, |(k, _)| opp_wins < k) {
             least_bad = Some((opp_wins, mv));
         }

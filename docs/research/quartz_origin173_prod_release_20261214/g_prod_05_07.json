@@ -1,30 +1,30 @@
 {
   "schema": "origin173_g_prod_05_07/v1",
-  "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
+  "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
   "G_PROD_05": {
-    "server_1200_query_tt_pool_peak_mib_max": 24.591064453125,
-    "server_steady_state_rss_drift_mib_max": 0.0078125,
+    "server_1200_query_tt_pool_peak_mib_max": 26.96820068359375,
+    "server_steady_state_rss_drift_mib_max": 0.01953125,
     "server_rss_samples_mib": {
-      "100": 10.90625,
-      "200": 10.90625,
-      "600": 10.9140625,
-      "1200": 10.9140625
+      "100": 10.44140625,
+      "200": 10.44921875,
+      "600": 10.4609375,
+      "1200": 10.46875
     },
     "server_tt_stats_live_prod": {
       "cap_bytes": 33554432,
-      "live_bytes": 25785600,
-      "peak_bytes": 25785600,
-      "hits": 40923,
-      "puts": 41223,
+      "live_bytes": 28278208,
+      "peak_bytes": 28278208,
+      "hits": 41756,
+      "puts": 42085,
       "drops": 0,
       "cap_evicts": 0
     },
     "server_tt_profile_prod": {
       "cap_bytes": 33554432,
       "live_bytes": 0,
-      "peak_bytes": 25785600,
-      "hits": 40923,
-      "puts": 41223,
+      "peak_bytes": 28278208,
+      "hits": 41756,
+      "puts": 42085,
       "drops": 0,
       "cap_evicts": 0
     },
@@ -46,6 +46,21 @@
       "drops": 0,
       "cap_evicts": 0,
       "missing_dump": true
+    },
+    "cap_eviction_4mib_check": {
+      "cap_mib": 4,
+      "peak_mib": 3.9345703125,
+      "cap_evicts": 3282,
+      "tt_stats_live": {
+        "cap_bytes": 4194304,
+        "live_bytes": 4125696,
+        "peak_bytes": 4125696,
+        "hits": 1440,
+        "puts": 4770,
+        "drops": 0,
+        "cap_evicts": 3282
+      },
+      "passed": true
     },
     "legacy_v5_eb_5lane_60rec_checked": 60,
     "legacy_v5_eb_5lane_60rec_mismatches": 0,
@@ -78,7 +93,7 @@
     },
     "server_quartz_prod_and_baseline_modes_ok": true,
     "server_malformed_and_renju_fair_rejection_panics": 0,
-    "stress_seconds": 1.1441914350143634,
+    "stress_seconds": 0.6980625729775056,
     "passed": true
   },
   "G_PROD_07": {
@@ -166,7 +181,7 @@
         "rule": "go9_jp",
         "roots": 8,
         "valid": 7,
-        "resign": 0,
+        "resign": 1,
         "illegal": 0,
         "error": null
       },
@@ -175,7 +190,7 @@
         "rule": "go9_cn",
         "roots": 8,
         "valid": 7,
-        "resign": 0,
+        "resign": 1,
         "illegal": 0,
         "error": null
       },
@@ -341,7 +356,7 @@
     "adversarial_audit_pytest_passed": 14,
     "adversarial_audit_pytest_skipped": 0,
     "adversarial_audit_pytest_failed": 0,
-    "adversarial_audit_summary": "14 passed, 1 warning in 5.38s",
+    "adversarial_audit_summary": "======================== 14 passed, 1 warning in 4.84s =========================",
     "passed": true
   }
 }

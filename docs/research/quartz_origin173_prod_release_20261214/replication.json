@@ -1,0 +1,79 @@
+{
+  "schema": "origin173_replication_c09/v1",
+  "production_promotion": "PRODUCTION_RELEASE_APPROVED",
+  "approved": true,
+  "release_tag": "v1.0.0-quartz-origin173",
+  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+  "gates_passed_count": 8,
+  "gates_total_count": 8,
+  "all_8_gates_pass": true,
+  "failed_clauses": [],
+  "audit_iterations_run": 3,
+  "audit_converged": true,
+  "audit_final_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "lineage_summary": {
+    "total_rules": 1392,
+    "distinct_signatures": 509,
+    "ttt_regret_prod": 0.03125,
+    "ttt_regret_fixed": 0.0625,
+    "oth6_regret_prod": 0.015625,
+    "oth6_regret_fixed": 0.015625
+  },
+  "latency_summary": {
+    "max_family_p95_ms": 7.80128915,
+    "gt12_count": 0,
+    "block0_overruns": 0,
+    "large_lane_sim_ratios": {
+      "chess": 1.2026,
+      "gomoku15_omok": 1.4859,
+      "go9_cn": 1.0378
+    }
+  },
+  "multigen_all7_summary": {
+    "active_value_families": [
+      "tictactoe",
+      "othello",
+      "connect4",
+      "hex",
+      "chess",
+      "gomoku",
+      "go"
+    ],
+    "gen0_mse": 0.8802391929285867,
+    "gen0_ce": 2.288632639816829,
+    "gen1_spread_mse": 0.6853801966423081,
+    "gen1_spread_ce": 1.9183812936147053,
+    "gen2_spread_mse": 0.6586125202122188,
+    "gen2_spread_ce": 1.845206641015552,
+    "non_degradation": true,
+    "causal_interventions_ok": true
+  },
+  "arena_2560_summary": {
+    "total_games": 2560,
+    "same_evaluator_verified_100pct": true,
+    "suites_macro_scores": {
+      "suite1_wide169_prod_vs_fixed": 0.6328125,
+      "suite2_combo171_prod_vs_fixed": 0.62109375,
+      "suite3_combo171_prod_vs_alloc": 0.6021205357142857,
+      "suite4_gen2_173_prod_vs_fixed": 0.5708705357142857,
+      "suite5_rapfi_nnue_free_prod_vs_fixed": 0.5863970588235294,
+      "suite6_rapfi_nnue_fair_prod_vs_fixed": 0.6268382352941176
+    },
+    "per_lane_failures": 0,
+    "bt_mle_4ctrl_zero_mean_elo": {
+      "budget_alloc": -12.19,
+      "budget_alloc_gpu": -49.3,
+      "fixed_v5eb": -15.72,
+      "quartz_prod": 77.2
+    },
+    "bt_mle_prod_vs_fixed_elo": 92.91934139832095,
+    "bt_mle_prod_vs_fixed_se": 11.780092041755049,
+    "bt_mle_prod_vs_fixed_ci95_lo": 69.83036099648106
+  },
+  "theory_r01_r10_all_passed": true
+}

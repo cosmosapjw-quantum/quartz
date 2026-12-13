@@ -10,6 +10,7 @@ Suites (strictly identical evaluator SHA-256 on both sides of every game):
 Total = 2,560 games."""
 from collections import defaultdict
 import argparse
+import gc
 import json
 import os
 import subprocess
@@ -79,9 +80,11 @@ def run_gpu_suites():
                 lane_warm_ms = 1000.0 * (time.perf_counter() - t_w0)
                 with tempfile.TemporaryDirectory(dir='/tmp') as td:
                     sock = str(Path(td) / 'eval.sock')
+                    gc.collect()
+                    gc.disable()
                     srv = SocketGpuServer170(worker, sock, key, bin_in=True, bin_out=True, vectorized=True)
                     cmd_spec = f'bin_io_fast_unix:{sock}'
-                    env = dict(os.environ, Q170_CACHE_FAST='1')
+                    env = dict(os.environ, Q170_CACHE_FAST='1', QUARTZ173_PROD='1')
                     seed = base_seed + idx * 17
                     args = [
                         str(BIN), '--coevol166', 'arena170', lane, str(n_pairs), str(seed), str(BUDGET_US),
@@ -93,6 +96,8 @@ def run_gpu_suites():
                         raw = subprocess.check_output(args, text=True, env=env, timeout=900)
                     finally:
                         srv.close()
+                        gc.enable()
+                        gc.collect()
                     run_s = time.perf_counter() - t0
                 del worker
                 rec = json.loads(raw)
@@ -151,7 +156,8 @@ def run_rapfi_suites():
             str(RAPFI_EXE), str(RAPFI_WEIGHT), opening_mode,
         ]
         t0 = time.perf_counter()
-        raw = subprocess.check_output(args, text=True, timeout=1200)
+        env_rapfi = dict(os.environ, QUARTZ173_PROD='1')
+        raw = subprocess.check_output(args, text=True, env=env_rapfi, timeout=1200)
         run_s = time.perf_counter() - t0
         rec = json.loads(raw)
         rec['seed'] = seed
@@ -167,7 +173,8 @@ def run_rapfi_suites():
         print(
             f'[{sid}] {lane_key:18s} W/D/L={rec["wins_a"]:3d}/{rec["draws"]:3d}/{rec["losses_a"]:3d} '
             f'(cens={rec["censored_in_draws"]:2d}) score={rec["score_a"]:.3f} p95 A/B={a_p95:.2f}/{b_p95:.2f}ms '
-            f'focusA={rec.get("focus_a", 0)} ({run_s:.1f}s)',
+            f'b0={rec["block0_overruns_a"]}/{rec["block0_overruns_b"]} '
+            f'focusA={rec.get("focus_blocks_a", rec.get("focus_a", 0))} ({run_s:.1f}s)',
             flush=True,
         )
         suites[sid] = {'lane_key': lane_key, 'opening_mode': opening_mode, 'record': rec}
@@ -245,7 +252,7 @@ def finalize_outputs():
             fam = FAMILY[lane]
             info, pmeans = summarize_lane_record(sid, sdata['checkpoint_sha256'], lane, fam, rec, pair_rows)
             info['gpu_blocks_a'] = int(rec.get('gpu_blocks_a', 0))
-            info['focus_blocks_a'] = int(rec.get('focus_a', 0))
+            info['focus_blocks_a'] = int(rec.get('focus_blocks_a', rec.get('focus_a', 0)))
             info['elo_stats'] = _elo_stats_dict(info['wins_a'], info['draws'], info['losses_a'], pmeans)
             mt = rec.get('move_times170', [])
             gt12_l = sum(1 for m in mt if m[5] > 12_000_000)
@@ -323,7 +330,7 @@ def finalize_outputs():
             same_eval_all = False
         r_info, r_pmeans = summarize_lane_record(sid, r_sha, lane_key, 'gomoku', r_rec, pair_rows)
         r_info['opening_mode'] = sdata['opening_mode']
-        r_info['focus_blocks_a'] = int(r_rec.get('focus_a', 0))
+        r_info['focus_blocks_a'] = int(r_rec.get('focus_blocks_a', r_rec.get('focus_a', 0)))
         r_info['elo_stats'] = _elo_stats_dict(r_info['wins_a'], r_info['draws'], r_info['losses_a'], r_pmeans)
         r_moves = r_info['a_move']['n'] + r_info['b_move']['n']
         r_over8 = r_info['a_move']['over8'] + r_info['b_move']['over8']

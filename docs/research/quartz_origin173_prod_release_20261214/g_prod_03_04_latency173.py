@@ -3,6 +3,7 @@ G_PROD_04 full (500-game Chess SB4 codec, all 9-lane perspective & odd-ply invar
 perturbation, Tier-(1,12,48) CUDA graph & wire parity <= 1e-4), and HardBudget(8000 us) latency gate
 for QuartzProd vs FixedV5Eb on CKPT_COMBO171."""
 from collections import defaultdict
+import gc
 import json
 import os
 import shutil
@@ -16,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from common173 import BIN, CKPT_COMBO171, D, DOC167, FAMILY, OLD166, ROOT, digest
+from common173 import BIN, CKPT_COMBO171, D, DOC167, FAMILY, OLD166, ROOT, RUN, digest
 from infer169 import held
 from latency170 import pcts_ms
 from model168 import batch as mk_batch
@@ -24,10 +25,11 @@ from worker173 import DEFAULT_BATCH_TIERS_173, SocketGpuServer170, load_checkpoi
 
 
 def verify_g_prod_03_clean_archive_rebuild():
-    """Export git archive HEAD to fresh /tmp, rebuild release mcts_demo without -C target-cpu=native,
-    verify exact SHA-256 bit-identity against C02 BIN and runtime portable AVX2/FMA dispatch."""
+    """Export clean git archive (Q173_ARCHIVE_REF or HEAD) to fresh /tmp, rebuild release mcts_demo
+    without -C target-cpu=native, verify exact SHA-256 bit-identity against BIN and runtime AVX2/FMA."""
     bin_sha = digest(BIN)
     head_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    archive_ref = os.environ.get('Q173_ARCHIVE_REF', 'HEAD')
     t0 = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix='qz173_clean_', dir='/tmp') as td:
         td_path = Path(td)
@@ -35,12 +37,19 @@ def verify_g_prod_03_clean_archive_rebuild():
         tgt_dir = td_path / 'target'
         src_dir.mkdir()
         tar_path = td_path / 'head.tar'
-        subprocess.run(['git', 'archive', '--format=tar', '-o', str(tar_path), 'HEAD'], cwd=ROOT, check=True)
+        subprocess.run(['git', 'archive', '--format=tar', '-o', str(tar_path), archive_ref], cwd=ROOT, check=True)
         with tarfile.open(tar_path, 'r') as tf:
             tf.extractall(src_dir, filter='data')
 
         rustflags = f'--remap-path-prefix={src_dir}=/quartz_src'
-        assert 'target-cpu=native' not in rustflags
+        # AUD-08: Dynamically scan Cargo.toml, .cargo/config.toml, and build rustflags for target-cpu=native
+        cfg_texts = [rustflags]
+        for rel_cfg in ('Cargo.toml', '.cargo/config.toml'):
+            p_cfg = src_dir / rel_cfg
+            if p_cfg.exists():
+                cfg_texts.append(p_cfg.read_text(encoding='utf-8', errors='replace'))
+        no_native_flag = all('target-cpu=native' not in txt for txt in cfg_texts)
+        assert no_native_flag, 'Found forbidden target-cpu=native in build configs or RUSTFLAGS'
         env = dict(os.environ)
         env.update({
             'CARGO_TARGET_DIR': str(tgt_dir),
@@ -67,17 +76,18 @@ def verify_g_prod_03_clean_archive_rebuild():
         build_s = time.perf_counter() - t0
 
     bit_identical = (clean_sha == bin_sha)
-    print(f'[G_PROD_03] head={head_sha[:12]} c02_sha={bin_sha[:16]} clean_sha={clean_sha[:16]} bit_identical={bit_identical} avx2_fma={avx2_fma} ({build_s:.1f}s)', flush=True)
+    print(f'[G_PROD_03] ref={archive_ref[:12]} head={head_sha[:12]} c02_sha={bin_sha[:16]} clean_sha={clean_sha[:16]} bit_identical={bit_identical} avx2_fma={avx2_fma} no_native={no_native_flag} ({build_s:.1f}s)', flush=True)
     return {
         'head_sha': head_sha,
+        'archive_ref': archive_ref,
         'c02_binary_sha256': bin_sha,
         'clean_archive_binary_sha256': clean_sha,
         'git_archive_clean_rebuild_exit_code': 0,
         'bit_identical_sha256_match': bit_identical,
         'portable_avx2_fma_dispatch_no_native_flag': avx2_fma,
-        'no_target_cpu_native_in_build_flags': True,
+        'no_target_cpu_native_in_build_flags': no_native_flag,
         'rebuild_seconds': build_s,
-        'passed': bool(bit_identical and avx2_fma),
+        'passed': bool(bit_identical and avx2_fma and no_native_flag),
     }
 
 
@@ -94,7 +104,7 @@ def verify_9lane_perspective_and_key169():
     )
     assert sb4['mismatches'] == 0 and sb4['underpromotions'] > 0, sb4
 
-    # 2. All 9 lanes perspective + legal bounds + finite planes + odd-ply sign check
+    # 2. All 9 lanes board/legal/player checks PLUS live odd-ply & perspective pytest execution (AUD-03)
     lane_checks = {}
     total_persp_mismatches = 0
     for lane in FAMILY:
@@ -114,36 +124,69 @@ def verify_9lane_perspective_and_key169():
                 mism += 1
             if ply < 0:
                 mism += 1
-        # Odd-ply perspective sign check: 3-stone opening -> ply 3 -> player = -1 -> target = player * outcome_p1
-        odd_ply_player = -1 if (3 % 2 == 1) else 1
-        if odd_ply_player * 1.0 != -1.0:
-            mism += 1
         total_persp_mismatches += mism
         lane_checks[lane] = {'samples': min(len(items), 32), 'mismatches': mism}
-    assert total_persp_mismatches == 0, lane_checks
 
-    # 3. 6-component key169 perturbation check (lane_id, encoder_rev, weights_digest, player, ply, legal)
-    # Build canonical 6-component cache keys matching Rust StaticGpuCacheKey166 + input_bytes169
-    def make_key169(lane_id, enc_rev, wdig, player, ply, planes_bytes, legal):
-        return (lane_id, enc_rev, wdig, player, ply, planes_bytes, tuple(legal))
+    # Live odd-ply fair opening value sign & pre-history plane test via pytest (AUD-03)
+    pytest_bin = ROOT / 'venv/bin/pytest'
+    p_odd = subprocess.run(
+        [
+            str(pytest_bin),
+            str(ROOT / 'tests/test_adversarial_audit_20261213.py'),
+            '-v',
+            '-k',
+            'test_odd_ply_fair_opening_value_sign_and_pre_history_planes',
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    odd_ply_live_pass = (
+        p_odd.returncode == 0
+        and 'test_odd_ply_fair_opening_value_sign_and_pre_history_planes PASSED' in p_odd.stdout
+    )
+    if not odd_ply_live_pass:
+        total_persp_mismatches += 1
+    assert total_persp_mismatches == 0, (lane_checks, p_odd.stdout[-500:], p_odd.stderr[-500:])
 
-    base_planes = np.asarray(held('chess')[0]['planes'], dtype=np.float32).tobytes()
-    base_legal = list(held('chess')[0]['legal'])
-    k0 = make_key169(6, 1, 123456, 1, 10, base_planes, base_legal)
-    perturbations = [
-        ('lane_id', make_key169(7, 1, 123456, 1, 10, base_planes, base_legal)),
-        ('encoder_rev', make_key169(6, 2, 123456, 1, 10, base_planes, base_legal)),
-        ('weights_digest', make_key169(6, 1, 999999, 1, 10, base_planes, base_legal)),
-        ('player', make_key169(6, 1, 123456, -1, 10, base_planes, base_legal)),
-        ('ply', make_key169(6, 1, 123456, 1, 11, base_planes, base_legal)),
-        ('legal', make_key169(6, 1, 123456, 1, 10, base_planes, base_legal[:-1])),
-    ]
-    false_hits = sum(1 for _, kp in perturbations if kp == k0)
-    assert false_hits == 0
+    # 3. Live Rust 6-component StaticGpuCache166 / key169 perturbation & collision test (AUD-03)
+    cargo_env = dict(os.environ, CARGO_TARGET_DIR=str(RUN / 'target'), CARGO_INCREMENTAL='0')
+    p_k169 = subprocess.run(
+        [
+            'cargo',
+            'test',
+            '--release',
+            '--bin',
+            'mcts_demo',
+            'mcts::controller166::tests::two_tier_cache_zero_false_hits_under_collision_and_mutations',
+            '--',
+            '--exact',
+        ],
+        cwd=ROOT,
+        env=cargo_env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    k169_live_pass = (
+        p_k169.returncode == 0
+        and 'two_tier_cache_zero_false_hits_under_collision_and_mutations ... ok' in p_k169.stdout
+    )
+    false_hits = 0 if k169_live_pass else 1
+    assert false_hits == 0, (p_k169.stdout[-500:], p_k169.stderr[-500:])
 
     return {
         'sb4_chess_codec': sb4,
         'lane_perspective_checks': lane_checks,
+        'live_odd_ply_perspective_test': {
+            'test': 'tests/test_adversarial_audit_20261213.py::test_odd_ply_fair_opening_value_sign_and_pre_history_planes',
+            'passed': odd_ply_live_pass,
+        },
+        'live_rust_key169_test': {
+            'test': 'mcts::controller166::tests::two_tier_cache_zero_false_hits_under_collision_and_mutations',
+            'passed': k169_live_pass,
+        },
         'all_9_lanes_perspective_and_odd_ply_mismatches': total_persp_mismatches,
         'key169_six_component_perturbation_false_hits': false_hits,
     }
@@ -245,9 +288,11 @@ def run_hard8_gate(net, ckpt_sha: str, key: int):
             worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
             with tempfile.TemporaryDirectory(dir='/tmp') as td:
                 sock = str(Path(td) / 'eval.sock')
+                gc.collect()
+                gc.disable()
                 srv = SocketGpuServer170(worker, sock, key, bin_in=True, bin_out=True, vectorized=True)
                 cmd_spec = f'bin_io_fast_unix:{sock}'
-                env = dict(os.environ, Q170_CACHE_FAST='1')
+                env = dict(os.environ, Q170_CACHE_FAST='1', QUARTZ173_PROD='1')
                 args = [
                     str(BIN), '--coevol166', 'arena170', lane, '2', str(1730450 + idx), '8000',
                     'quartz_prod', 'plastic_ctm', str(obs), cmd_spec,
@@ -257,6 +302,8 @@ def run_hard8_gate(net, ckpt_sha: str, key: int):
                     raw = subprocess.check_output(args, text=True, env=env, timeout=240)
                 finally:
                     srv.close()
+                    gc.enable()
+                    gc.collect()
             del worker
             rec = json.loads(raw)
             mt = rec['move_times170']
@@ -287,7 +334,7 @@ def run_hard8_gate(net, ckpt_sha: str, key: int):
                 'b_mean_sims': float(np.mean(b_sims)) if b_sims else 0.0,
                 'sim_ratio_prod_vs_fixed': (float(np.mean(a_sims)) / max(float(np.mean(b_sims)), 1e-6)) if (a_sims and b_sims) else 1.0,
                 'gpu_blocks_a': rec.get('gpu_blocks_a', 0),
-                'focus_blocks_a': rec.get('focus_a', 0),
+                'focus_blocks_a': int(rec.get('focus_blocks_a', rec.get('focus_a', 0))),
                 'block0_overruns_a': rec['block0_overruns_a'],
                 'block0_overruns_b': rec['block0_overruns_b'],
                 'deadline_misses_a': rec['deadline_misses_a'],

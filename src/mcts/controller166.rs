@@ -80,6 +80,20 @@ pub struct ControllerState166 {
 
 impl ControllerState166 {
     pub fn should_invoke_observer(&self, tv: f32, gap_change: f32, flipped: bool, since: u32) -> bool {
+        self.should_invoke_observer_with_visits(tv, gap_change, flipped, since, u32::MAX)
+    }
+
+    /// Visit-calibrated observer invocation gate (Origin173 C09 Fix R-2):
+    /// Ensures non-GPU FocusTop2Block maturity requires `n_total >= 64` root simulations
+    /// (matching 4 * 16 = 64 in GPU arenas) regardless of `block_sims` granularity (e.g. 8 vs 16).
+    pub fn should_invoke_observer_with_visits(
+        &self,
+        tv: f32,
+        gap_change: f32,
+        flipped: bool,
+        since: u32,
+        n_total: u32,
+    ) -> bool {
         if self.mode == ControllerMode166::FixedV5Eb {
             return false;
         }
@@ -96,7 +110,9 @@ impl ControllerState166 {
                 return false;
             }
             if self.gpu_evals_done >= self.max_gpu_evals_per_root
-                && (self.blocks_done < 4 || self.focus_done.saturating_mul(3) > self.blocks_done)
+                && (self.blocks_done < 4
+                    || (self.mode == ControllerMode166::QuartzProd && n_total < 64)
+                    || self.focus_done.saturating_mul(3) > self.blocks_done)
             {
                 return false;
             }

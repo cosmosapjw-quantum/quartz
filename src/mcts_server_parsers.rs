@@ -45,14 +45,16 @@ pub(crate) fn jint(s: &str, key: &str) -> Option<i64> {
 /// the key is missing or the array is malformed; this is the historical
 /// behavior the mcts_server callers depend on.
 pub(crate) fn jarr(s: &str, key: &str) -> Vec<i64> {
-    let pat = format!("\"{}\":[", key);
+    let pat = format!("\"{}\":", key);
     if let Some(start) = s.find(&pat) {
-        let rest = &s[start + pat.len()..];
-        if let Some(end) = rest.find(']') {
-            return rest[..end]
-                .split(',')
-                .filter_map(|v| v.trim().parse().ok())
-                .collect();
+        let rest = s[start + pat.len()..].trim_start();
+        if let Some(after_bracket) = rest.strip_prefix('[') {
+            if let Some(end) = after_bracket.find(']') {
+                return after_bracket[..end]
+                    .split(',')
+                    .filter_map(|v| v.trim().parse().ok())
+                    .collect();
+            }
         }
     }
     vec![]
@@ -129,10 +131,13 @@ mod tests {
     #[test]
     fn test_q10_jarr_returns_empty_for_missing_or_malformed() {
         assert_eq!(jarr(r#"{"k":[1,2,3]}"#, "k"), vec![1, 2, 3]);
-        assert_eq!(jarr(r#"{"k":[ 7 ,  -1 ]}"#, "k"), vec![7, -1]);
+        assert_eq!(jarr(r#"{"k": [1, 2, 3]}"#, "k"), vec![1, 2, 3]);
+        assert_eq!(jarr(r#"{"k":   [ 7 ,  -1 ]}"#, "k"), vec![7, -1]);
+        // Non-array value → empty.
+        assert_eq!(jarr(r#"{"k": 42}"#, "k"), Vec::<i64>::new());
         // Missing → empty.
         assert_eq!(jarr(r#"{"a":[1]}"#, "k"), Vec::<i64>::new());
         // Truncated bracket → empty.
-        assert_eq!(jarr(r#"{"k":[1,2"#, "k"), Vec::<i64>::new());
+        assert_eq!(jarr(r#"{"k": [1,2"#, "k"), Vec::<i64>::new());
     }
 }

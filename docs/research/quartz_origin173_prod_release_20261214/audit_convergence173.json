@@ -1,0 +1,54 @@
+{
+  "schema": "origin173_audit_convergence/v1",
+  "max_iterations": 5,
+  "iterations_run": 3,
+  "converged": true,
+  "final_p0": 0,
+  "final_p1": 0,
+  "final_p2": 0,
+  "all_8_gates_pass": true,
+  "verdict": "PRODUCTION_RELEASE_APPROVED",
+  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "final_binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+  "independent_auditor_conversation_id": "99a64f61-557b-4046-8b00-736db86fa8c2",
+  "iterations": [
+    {
+      "iteration": 1,
+      "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
+      "p0": 1,
+      "p1": 3,
+      "p2": 4,
+      "all_8_gates_pass": false,
+      "det_audit_file": "audit_iter_1_det.json",
+      "subagent_audit_file": "audit_iter_1.json",
+      "findings": ["AUD-01(P0)", "AUD-02(P1)", "AUD-03(P1)", "AUD-04(P1)", "AUD-05(P2)", "AUD-06(P2)", "AUD-07(P2)", "AUD-08(P2)"],
+      "action_taken": "Cardinality-scaled FPU (fpu_for_cardinality173), Killer-Witness root 1-ply loss sieve (sieve_root_1ply_losses173 + pick_puct_among_safe173), rapfi_guard_pad=300us, tactical_certificate_counted O(L^2) early-exit (Go19 76.7->0.78ms), symmetric TT pool reuse + GC isolation + Block-0 tail guard, controller_mode/Baseline/TicTacToe leak fixes, Tier-12 2x cold-start calibration, live Rust/pytest checks & 4 MiB live TT eviction"
+    },
+    {
+      "iteration": 2,
+      "binary_sha256": "c0ebd9494e1c0bd9a91130d9b4052a548d80bc13c63ce18f72291010ba9d80bf",
+      "p0": 0,
+      "p1": 1,
+      "p2": 1,
+      "all_8_gates_pass": true,
+      "det_audit_file": "audit_iter_2_det.json",
+      "subagent_audit_file": "audit_iter_2.json",
+      "findings_resolved": ["AUD-01", "AUD-02", "AUD-03", "AUD-04", "AUD-05", "AUD-06", "AUD-07", "AUD-08"],
+      "findings": ["AUD2-01(P1)", "AUD2-02(P2)"],
+      "action_taken": "Fixed mcts_server_parsers.rs jarr() RFC 8259 whitespace after ':' + Rust unit tests + live spaced json.dumps non-empty board server tests (ttt_win->2, g15_block->114); aligned coevol166.rs doc comments to 1,200 us local cap & 90/220 us scan guards; rebuilt final binary c332c7a7... and regenerated 100% of gate artifacts on this single binary"
+    },
+    {
+      "iteration": 3,
+      "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+      "p0": 0,
+      "p1": 0,
+      "p2": 0,
+      "all_8_gates_pass": true,
+      "det_audit_file": "audit_iter_3_det.json",
+      "subagent_audit_file": "audit_iter_3.json",
+      "findings_resolved": ["AUD2-01", "AUD2-02"],
+      "findings": [],
+      "action_taken": "Converged (8/8 G_PROD gates = 51/51 clauses PASS, 12/12 deterministic vectors PASS, independent read-only subagent sign-off P0=0/P1=0/P2=0 APPROVED)"
+    }
+  ]
+}

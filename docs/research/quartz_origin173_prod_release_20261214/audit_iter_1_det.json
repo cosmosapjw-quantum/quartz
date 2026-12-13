@@ -1,0 +1,18 @@
+{
+  "schema": "origin173_adversarial_audit_12vec/v1",
+  "binary_sha256": "0a4d282e1db6c65ea59c78203c698d9bcbd89c384e1b15d0f3a5b5a066113ab9",
+  "vectors_checked": 12,
+  "p0_count": 1,
+  "p1_count": 0,
+  "p2_count": 0,
+  "all_8_gates_pass": false,
+  "deterministic_audit_pass": false,
+  "findings": [
+    {
+      "vector": "GATE_FAILURE",
+      "severity": "P0",
+      "message": "Production gate failed: G_PROD_06.rapfi_freestyle_and_fair_score_min: observed=0.4852941176470588 not >= 0.5",
+      "detail": null
+    }
+  ]
+}

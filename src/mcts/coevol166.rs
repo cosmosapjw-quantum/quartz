@@ -885,7 +885,7 @@ impl BatchedGpuEval {
         if g.tier12_ema_ns > 0 {
             g.tier12_ema_ns
         } else if g.tier1_ema_ns > 0 {
-            g.tier1_ema_ns.saturating_mul(3).max(950_000)
+            g.tier1_ema_ns.saturating_mul(2).max(900_000)
         } else {
             1_850_000
         }
@@ -1192,6 +1192,15 @@ fn run_block<G: GameState>(
     depth as f32 / sims.max(1) as f32
 }
 
+#[inline]
+fn fpu_for_cardinality173(legal_count: usize) -> f32 {
+    if legal_count <= 12 {
+        0.0
+    } else {
+        (0.25 * ((legal_count - 12) as f32 / 36.0)).clamp(0.0, 0.25)
+    }
+}
+
 fn run_block_guarded<G: GameState>(
     engine: &MctsEngine<G>,
     state: &G,
@@ -1202,13 +1211,30 @@ fn run_block_guarded<G: GameState>(
     budget_ns: u64,
     sim_guard_ns: u64,
 ) -> (f32, u32) {
+    run_block_guarded_min(engine, state, eval, sims, targets, t_start, budget_ns, sim_guard_ns, 1)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_block_guarded_min<G: GameState>(
+    engine: &MctsEngine<G>,
+    state: &G,
+    eval: &dyn Evaluator<G>,
+    sims: u32,
+    targets: Option<[usize; 2]>,
+    t_start: Instant,
+    budget_ns: u64,
+    sim_guard_ns: u64,
+    min_sims: u32,
+) -> (f32, u32) {
     let mut scratch = super::select::SelectScratch::new(state);
     let (_, stats) = engine.quartz_snapshot();
     let qstate = engine.qstate_from_snapshot(&stats);
     let mut depth = 0u64;
     let mut done = 0u32;
     for i in 0..sims {
-        if i > 0 && (t_start.elapsed().as_nanos() as u64).saturating_add(sim_guard_ns) >= budget_ns {
+        if i >= min_sims
+            && (t_start.elapsed().as_nanos() as u64).saturating_add(sim_guard_ns) >= budget_ns
+        {
             break;
         }
         let forced = targets.map(|edges| edges[usize::from(i >= sims / 2)]);
@@ -1437,6 +1463,7 @@ fn run_coevol_search_ex<G: GameState>(
     let mut mcts_cfg = MctsConfig::evaluation(1.4);
     if ctrl_mode == ControllerMode166::QuartzProd {
         mcts_cfg.exact_terminal_value = true;
+        mcts_cfg.fpu_reduction = fpu_for_cardinality173(root_state.legal_move_count());
     }
     let engine = MctsEngine::new(root_state.clone(), ev_dyn, mcts_cfg);
 
@@ -1452,6 +1479,7 @@ fn run_coevol_search_ex<G: GameState>(
     let mut block0_ns = 0u64;
     let mut mandatory_block0_overrun = false;
     let mut per_sim_ns_est = 30_000u64;
+    let mut safe_subset: Option<Vec<usize>> = None;
 
     loop {
         let elapsed_ns = t_start.elapsed().as_nanos() as u64;
@@ -1484,8 +1512,13 @@ fn run_coevol_search_ex<G: GameState>(
                 hit_rate, elapsed_ns as f32 / budget_ns as f32, disagree, mean_depth,
             );
             let before = prev_snap.as_ref().expect("completed block has a pre-block snapshot");
-            if !ctrl.should_invoke_observer(x[8], (snap_now.gap_12 - before.gap_12).abs(),
-                snap_now.best_move_id != before.best_move_id, ctrl.blocks_done - last_event_blocks) {
+            if !ctrl.should_invoke_observer_with_visits(
+                x[8],
+                (snap_now.gap_12 - before.gap_12).abs(),
+                snap_now.best_move_id != before.best_move_id,
+                ctrl.blocks_done - last_event_blocks,
+                snap_now.n_total,
+            ) {
                 ComputeAction166::CpuFastBlock
             } else {
                 last_event_blocks = ctrl.blocks_done;
@@ -1545,10 +1578,24 @@ fn run_coevol_search_ex<G: GameState>(
                 break;
             }
             ComputeAction166::CpuFastBlock => {
-                if is_guarded {
+                if let Some(ref safe_idxs) = safe_subset {
+                    let (d, n) = run_block_safe173(
+                        &engine, root_state, eval_arc.as_ref(), block_sims, safe_idxs, 1.4,
+                        t_start, budget_ns, sim_guard, is_guarded,
+                    );
+                    mean_depth = d;
+                    sims_done_this_blk = n;
+                } else if is_guarded {
                     let (d, n) = run_block_guarded(
                         &engine, root_state, eval_arc.as_ref(), block_sims, None,
                         t_start, budget_ns, sim_guard,
+                    );
+                    mean_depth = d;
+                    sims_done_this_blk = n;
+                } else if hard_budget {
+                    let (d, n) = run_block_guarded_min(
+                        &engine, root_state, eval_arc.as_ref(), block_sims, None,
+                        t_start, budget_ns, sim_guard, 2,
                     );
                     mean_depth = d;
                     sims_done_this_blk = n;
@@ -1558,7 +1605,14 @@ fn run_coevol_search_ex<G: GameState>(
             }
             ComputeAction166::FocusTop2Block => {
                 focus_blocks += 1;
-                if is_guarded {
+                if let Some(ref safe_idxs) = safe_subset {
+                    let (d, n) = run_block_safe173(
+                        &engine, root_state, eval_arc.as_ref(), block_sims, safe_idxs, 1.4,
+                        t_start, budget_ns, sim_guard, is_guarded,
+                    );
+                    mean_depth = d;
+                    sims_done_this_blk = n;
+                } else if is_guarded {
                     let targets = (engine.root.read_edges().len() >= 2).then_some([snap_now.best_idx, snap_now.second_idx]);
                     let (d, n) = run_block_guarded(
                         &engine, root_state, eval_arc.as_ref(), block_sims, targets,
@@ -1676,8 +1730,31 @@ fn run_coevol_search_ex<G: GameState>(
         };
         let blk_ms = blk_elapsed_ns as f32 / 1e6;
         let rem_after = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
+        let was_block0 = ctrl.blocks_done == 0;
         ctrl.update_dual_shadow_price(dv, blk_ms, rem_after);
         prev_snap = Some(snap_now);
+        if was_block0 && ctrl_mode == ControllerMode166::QuartzProd {
+            safe_subset = sieve_root_1ply_losses173(&engine, root_state, t_start, budget_ns, hard_budget);
+            if let Some(ref safe_idxs) = safe_subset {
+                if safe_idxs.len() == 1 {
+                    let only_idx = safe_idxs[0];
+                    let needs_visit = engine.root.read_edges()[only_idx].n.load(Ordering::Relaxed) == 0;
+                    if needs_visit
+                        && (!hard_budget
+                            || (t_start.elapsed().as_nanos() as u64)
+                                .saturating_add(per_sim_ns_est.saturating_add(sim_guard))
+                                < budget_ns)
+                    {
+                        let mut scratch = super::select::SelectScratch::new(root_state);
+                        let (_, stats) = engine.quartz_snapshot();
+                        let qstate = engine.qstate_from_snapshot(&stats);
+                        let _ = engine.iterate_from_edge(&mut scratch, qstate, Some(only_idx), eval_arc.as_ref());
+                    }
+                    early_stopped = true;
+                    break;
+                }
+            }
+        }
         if ctrl.blocks_done >= 64 {
             break;
         }
@@ -1685,7 +1762,10 @@ fn run_coevol_search_ex<G: GameState>(
 
     let fin = snapshot_root(&engine, root_state);
     let edges = engine.root.read_edges();
-    let final_move_id = if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
+    let (final_move_id, visit_probs_out) = if let Some(ref safe_idxs) = safe_subset {
+        let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
+        (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
+    } else if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
         let safe_edge_idx = tactical_safe_veto173(
             &engine,
             root_state,
@@ -1694,9 +1774,9 @@ fn run_coevol_search_ex<G: GameState>(
             budget_ns,
             hard_budget,
         );
-        root_state.move_to_idx(edges[safe_edge_idx].mv)
+        (root_state.move_to_idx(edges[safe_edge_idx].mv), fin.visit_shares)
     } else {
-        fin.best_move_id
+        (fin.best_move_id, fin.visit_shares)
     };
     let mut action_qs = Vec::with_capacity(edges.len());
     for e in edges {
@@ -1717,7 +1797,7 @@ fn run_coevol_search_ex<G: GameState>(
         gpu_blocks,
         early_stopped,
         conformal_fallback: ctrl.conformal_fallback_active,
-        visit_probs: fin.visit_shares,
+        visit_probs: visit_probs_out,
         action_qs,
         root_value: fin.top1_q,
     }
@@ -1765,7 +1845,7 @@ fn opponent_winning_reply173<G: GameState>(
 /// If the top selected move allows an immediate 1-ply opponent win, scans ALL root edges in
 /// `(visits desc, Q desc, prior desc)` order using the killer witness for O(1) rejection of
 /// non-blocking moves and promotes the highest-ranked provably safe candidate within a strict
-/// 240 us local cap and HardBudget deadline guard. Zero false positives on any deterministic game.
+/// 1,200 us local cap and 90 us HardBudget deadline guard. Zero false positives on any deterministic game.
 fn tactical_safe_veto173<G: GameState>(
     engine: &MctsEngine<G>,
     root_state: &G,
@@ -1779,8 +1859,8 @@ fn tactical_safe_veto173<G: GameState>(
         return selected_idx;
     }
     let fast_guard_ns = 80_000u64;
-    let scan_guard_ns = 110_000u64;
-    let veto_cap_ns = 240_000u64;
+    let scan_guard_ns = 90_000u64;
+    let veto_cap_ns = 1_200_000u64;
     if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(fast_guard_ns) >= budget_ns {
         return selected_idx;
     }
@@ -1814,6 +1894,197 @@ fn tactical_safe_veto173<G: GameState>(
         }
     }
     selected_idx
+}
+
+/// Origin173 C09 Fix R-3: Game-agnostic Killer-Witness Root Threat Sieve (recovering & strengthening
+/// Origin115 `prune_root_loss` to 2-ply forced-loss dominance using only `GameState`).
+/// Probes two distinct low/mid-prior moves first (~8 us on quiet boards -> None).
+/// When an active 1-ply opponent threat witness is detected, partitions root edges into safe vs
+/// 1-ply-losing under strict 1,200 us local cap, 220 us HardBudget scan guard, and bottleneck caps; returns None if aborted.
+fn sieve_root_1ply_losses173<G: GameState>(
+    engine: &MctsEngine<G>,
+    root_state: &G,
+    t_start: Instant,
+    budget_ns: u64,
+    hard_budget: bool,
+) -> Option<Vec<usize>> {
+    let edges = engine.root.read_edges();
+    let n_edges = edges.len();
+    if n_edges < 2 {
+        return None;
+    }
+    if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(250_000) >= budget_ns {
+        return None;
+    }
+    let probe_a = n_edges - 1;
+    let probe_b = (n_edges - 1) / 2; // strictly < probe_a for all n_edges >= 2
+    let t_sieve = Instant::now();
+    let rep_a = opponent_winning_reply173(root_state, edges[probe_a].mv, None);
+    let (mut killer, rep_b_checked) = if let Some(ka) = rep_a {
+        (ka, None)
+    } else {
+        let rep_b = opponent_winning_reply173(root_state, edges[probe_b].mv, None);
+        match rep_b {
+            Some(kb) => (kb, Some(true)),
+            None => return None,
+        }
+    };
+    let max_safe = if n_edges > 32 { 16 } else { n_edges - 1 };
+    let sieve_cap_ns = 1_200_000u64;
+    let scan_guard_ns = 220_000u64;
+    let mut safe_indices = Vec::with_capacity(max_safe.min(n_edges) + 1);
+    for idx in 0..n_edges {
+        if idx == probe_a {
+            if rep_a.is_none() {
+                safe_indices.push(idx);
+                if safe_indices.len() > max_safe {
+                    return None;
+                }
+            }
+            continue;
+        }
+        if idx == probe_b {
+            if let Some(is_loss) = rep_b_checked {
+                if !is_loss {
+                    safe_indices.push(idx);
+                    if safe_indices.len() > max_safe {
+                        return None;
+                    }
+                }
+                continue;
+            }
+        }
+        if (t_sieve.elapsed().as_nanos() as u64) >= sieve_cap_ns {
+            return None;
+        }
+        if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(scan_guard_ns) >= budget_ns {
+            return None;
+        }
+        match opponent_winning_reply173(root_state, edges[idx].mv, Some(killer)) {
+            None => {
+                safe_indices.push(idx);
+                if safe_indices.len() > max_safe {
+                    return None;
+                }
+            }
+            Some(r2) => killer = r2,
+        }
+    }
+    if safe_indices.is_empty() || safe_indices.len() >= n_edges {
+        None
+    } else {
+        Some(safe_indices)
+    }
+}
+
+/// Standard PUCT over a verified non-empty safe root-edge subset with renormalized priors.
+fn pick_puct_among_safe173<G: GameState>(
+    engine: &MctsEngine<G>,
+    safe_indices: &[usize],
+    c_puct: f32,
+) -> usize {
+    let edges = engine.root.read_edges();
+    let mut p_sum = 0.0f32;
+    let mut n_safe_total = 0u32;
+    for &idx in safe_indices {
+        p_sum += edges[idx].p.max(0.0);
+        n_safe_total += edges[idx].n.load(Ordering::Relaxed);
+    }
+    let inv_p = if p_sum > 1e-8 { 1.0 / p_sum } else { 0.0 };
+    let sqrt_n = ((n_safe_total.max(1)) as f32).sqrt();
+    let mut best_idx = safe_indices[0];
+    let mut best_score = f32::NEG_INFINITY;
+    for &idx in safe_indices {
+        let e = &edges[idx];
+        let n = e.n.load(Ordering::Relaxed);
+        let q = if let Some(tv) = e.child.terminal_value {
+            -tv
+        } else if n > 0 {
+            (atomic_f64_load(&e.w) / n as f64) as f32
+        } else {
+            0.0
+        };
+        let p_norm = if inv_p > 0.0 {
+            e.p.max(0.0) * inv_p
+        } else {
+            1.0 / (safe_indices.len() as f32)
+        };
+        let score = q + c_puct * p_norm * sqrt_n / (1.0 + n as f32);
+        if score > best_score {
+            best_score = score;
+            best_idx = idx;
+        }
+    }
+    best_idx
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_block_safe173<G: GameState>(
+    engine: &MctsEngine<G>,
+    state: &G,
+    eval: &dyn Evaluator<G>,
+    sims: u32,
+    safe_indices: &[usize],
+    c_puct: f32,
+    t_start: Instant,
+    budget_ns: u64,
+    sim_guard_ns: u64,
+    guarded: bool,
+) -> (f32, u32) {
+    let mut scratch = super::select::SelectScratch::new(state);
+    let (_, stats) = engine.quartz_snapshot();
+    let qstate = engine.qstate_from_snapshot(&stats);
+    let mut depth = 0u64;
+    let mut done = 0u32;
+    for i in 0..sims {
+        if guarded
+            && i > 0
+            && (t_start.elapsed().as_nanos() as u64).saturating_add(sim_guard_ns) >= budget_ns
+        {
+            break;
+        }
+        let forced = Some(pick_puct_among_safe173(engine, safe_indices, c_puct));
+        depth += engine.iterate_from_edge(&mut scratch, qstate, forced, eval) as u64;
+        done += 1;
+    }
+    (depth as f32 / done.max(1) as f32, done)
+}
+
+fn select_best_safe_edge173<G: GameState>(
+    engine: &MctsEngine<G>,
+    root_state: &G,
+    safe_indices: &[usize],
+) -> (usize, Vec<(usize, f32)>) {
+    let edges = engine.root.read_edges();
+    let mut e162 = Vec::with_capacity(safe_indices.len());
+    let mut sum_n = 0u32;
+    for &idx in safe_indices {
+        let e = &edges[idx];
+        let n = e.n.load(Ordering::Relaxed);
+        let w = atomic_f64_load(&e.w);
+        sum_n += n;
+        e162.push(Edge162 {
+            id: root_state.move_to_idx(e.mv),
+            p: e.p,
+            n,
+            w,
+        });
+    }
+    let native = e162.iter().enumerate().max_by_key(|(_, e)| e.n).map(|(i, _)| i);
+    let pick_pos = decide162(&e162, native).map(|d| d.pick(Tie162::Eb)).unwrap_or(0);
+    let best_idx = safe_indices[pick_pos.min(safe_indices.len() - 1)];
+    let probs = if sum_n > 0 {
+        safe_indices
+            .iter()
+            .filter_map(|&idx| {
+                let n = edges[idx].n.load(Ordering::Relaxed);
+                (n > 0).then_some((root_state.move_to_idx(edges[idx].mv), n as f32 / sum_n as f32))
+            })
+            .collect()
+    } else {
+        vec![(root_state.move_to_idx(edges[best_idx].mv), 1.0)]
+    };
+    (best_idx, probs)
 }
 
 fn run_counterfactual_lane<G: GameState>(
@@ -2919,6 +3190,7 @@ fn run_rapfi_search170(
     let mut mcts_cfg = MctsConfig::evaluation(1.4);
     if ctrl_mode == ControllerMode166::QuartzProd {
         mcts_cfg.exact_terminal_value = true;
+        mcts_cfg.fpu_reduction = fpu_for_cardinality173(root_state.legal_move_count());
     }
     let engine = MctsEngine::new(root_state.clone(), ev_dyn, mcts_cfg);
 
@@ -2934,8 +3206,9 @@ fn run_rapfi_search170(
     let mut block0_ns = 0u64;
     let mut mandatory_block0_overrun = false;
     let mut per_sim_ns_est = 250_000u64;
+    let mut safe_subset: Option<Vec<usize>> = None;
 
-    let rapfi_guard_pad = if ctrl_mode == ControllerMode166::QuartzProd { 420_000 } else { 300_000 };
+    let rapfi_guard_pad = 300_000u64;
     loop {
         let elapsed_ns = t_start.elapsed().as_nanos() as u64;
         if ctrl.blocks_done >= 1 {
@@ -2945,41 +3218,57 @@ fn run_rapfi_search170(
             }
         }
         let b_t0 = Instant::now();
-        let snap_now = snapshot_root(&engine, root_state);
+        // Fast path for QuartzProd when observer cannot fire (no GPU budget left and n_total < 64):
+        // skips redundant per-block 223-edge snapshot_root allocations/sorts and O(|V|^2) telemetry.
+        let cur_n_total = engine.root.n_total.load(Ordering::Relaxed);
+        let skip_snap_prod = ctrl_mode == ControllerMode166::QuartzProd
+            && (ctrl.blocks_done == 0
+                || (ctrl.gpu_evals_done >= ctrl.max_gpu_evals_per_root
+                    && (ctrl.blocks_done < 4 || cur_n_total < 64)));
         let mut observed = false;
-        let action = if ctrl.blocks_done == 0 || ctrl_mode == ControllerMode166::FixedV5Eb {
-            ComputeAction166::CpuFastBlock
+        let (snap_now_opt, action) = if skip_snap_prod {
+            (None, ComputeAction166::CpuFastBlock)
         } else {
-            let rem_ns = budget_ns.saturating_sub(elapsed_ns);
-            let x = build_telemetry_vec(
-                &snap_now, prev_snap.as_ref(), emp_cov, flips, ctrl.blocks_done,
-                0.0, elapsed_ns as f32 / budget_ns as f32, obs_state.residual_ema, mean_depth,
-            );
-            let before = prev_snap.as_ref().expect("pre-block snapshot");
-            if !ctrl.should_invoke_observer(
-                x[8], (snap_now.gap_12 - before.gap_12).abs(),
-                snap_now.best_move_id != before.best_move_id, ctrl.blocks_done - last_event_blocks,
-            ) {
+            let snap_now = snapshot_root(&engine, root_state);
+            let act = if ctrl.blocks_done == 0 || ctrl_mode == ControllerMode166::FixedV5Eb {
                 ComputeAction166::CpuFastBlock
-            } else {
-                last_event_blocks = ctrl.blocks_done;
-                let o_t0 = Instant::now();
-                let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
-                let act = ctrl.choose_action_with_context(
-                    &preds,
-                    snap_now.gap_12,
-                    snap_now.top1_std,
-                    x[1] + x[2],
-                    candidates[0].residual_ema,
-                    rem_ns,
-                    false,
-                    false,
-                    u64::MAX,
+            } else if let Some(before) = prev_snap.as_ref() {
+                let rem_ns = budget_ns.saturating_sub(elapsed_ns);
+                let x = build_telemetry_vec(
+                    &snap_now, Some(before), emp_cov, flips, ctrl.blocks_done,
+                    0.0, elapsed_ns as f32 / budget_ns as f32, obs_state.residual_ema, mean_depth,
                 );
-                observed = commit_candidate(obs_state, &mut candidates, act);
-                observer_ns += o_t0.elapsed().as_nanos() as u64;
-                act
-            }
+                if !ctrl.should_invoke_observer_with_visits(
+                    x[8],
+                    (snap_now.gap_12 - before.gap_12).abs(),
+                    snap_now.best_move_id != before.best_move_id,
+                    ctrl.blocks_done - last_event_blocks,
+                    snap_now.n_total,
+                ) {
+                    ComputeAction166::CpuFastBlock
+                } else {
+                    last_event_blocks = ctrl.blocks_done;
+                    let o_t0 = Instant::now();
+                    let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
+                    let a = ctrl.choose_action_with_context(
+                        &preds,
+                        snap_now.gap_12,
+                        snap_now.top1_std,
+                        x[1] + x[2],
+                        candidates[0].residual_ema,
+                        rem_ns,
+                        false,
+                        false,
+                        u64::MAX,
+                    );
+                    observed = commit_candidate(obs_state, &mut candidates, a);
+                    observer_ns += o_t0.elapsed().as_nanos() as u64;
+                    a
+                }
+            } else {
+                ComputeAction166::CpuFastBlock
+            };
+            (Some(snap_now), act)
         };
 
         let is_guarded = ctrl.blocks_done >= 1;
@@ -2989,17 +3278,26 @@ fn run_rapfi_search170(
             ComputeAction166::Stop => { early_stopped = true; break; }
             ComputeAction166::FocusTop2Block => {
                 focus_blocks += 1;
-                let targets = (engine.root.read_edges().len() >= 2).then_some([snap_now.best_idx, snap_now.second_idx]);
-                if is_guarded {
-                    let (d, n) = run_block_guarded(&engine, root_state, rapfi_eval.as_ref(), block_sims, targets, t_start, budget_ns, sim_guard);
+                if let Some(ref safe_idxs) = safe_subset {
+                    let (d, n) = run_block_safe173(&engine, root_state, rapfi_eval.as_ref(), block_sims, safe_idxs, 1.4, t_start, budget_ns, sim_guard, is_guarded);
                     mean_depth = d; sims_done = n;
                 } else {
-                    mean_depth = run_block(&engine, root_state, rapfi_eval.as_ref(), block_sims, targets);
-                    sims_done = block_sims;
+                    let snap_ref = snap_now_opt.as_ref().expect("focus requires snapshot");
+                    let targets = (engine.root.read_edges().len() >= 2).then_some([snap_ref.best_idx, snap_ref.second_idx]);
+                    if is_guarded {
+                        let (d, n) = run_block_guarded(&engine, root_state, rapfi_eval.as_ref(), block_sims, targets, t_start, budget_ns, sim_guard);
+                        mean_depth = d; sims_done = n;
+                    } else {
+                        mean_depth = run_block(&engine, root_state, rapfi_eval.as_ref(), block_sims, targets);
+                        sims_done = block_sims;
+                    }
                 }
             }
             _ => {
-                if is_guarded {
+                if let Some(ref safe_idxs) = safe_subset {
+                    let (d, n) = run_block_safe173(&engine, root_state, rapfi_eval.as_ref(), block_sims, safe_idxs, 1.4, t_start, budget_ns, sim_guard, is_guarded);
+                    mean_depth = d; sims_done = n;
+                } else if is_guarded {
                     let (d, n) = run_block_guarded(&engine, root_state, rapfi_eval.as_ref(), block_sims, None, t_start, budget_ns, sim_guard);
                     mean_depth = d; sims_done = n;
                 } else {
@@ -3017,28 +3315,59 @@ fn run_rapfi_search170(
             block0_ns = blk_ns;
             mandatory_block0_overrun = (t_start.elapsed().as_nanos() as u64) > budget_ns;
         }
-        let snap_after = snapshot_root(&engine, root_state);
-        let dv = if ctrl.blocks_done > 0 {
-            let edges = engine.root.read_edges();
-            let dq1 = edges[snap_now.best_idx].q() - snap_now.top1_q;
-            let dq2 = edges[snap_now.second_idx].q() - snap_now.top2_q;
-            emp_cov = 0.7 * emp_cov + 0.3 * (dq1 * dq2);
-            if snap_after.best_move_id != snap_now.best_move_id { flips += 1; }
-            if observed { obs_state.observe_feedback(dq2 - dq1, obs_model); }
-            dq1.abs()
-        } else { 0.03 };
+        let dv = if let Some(ref snap_now) = snap_now_opt {
+            let snap_after = snapshot_root(&engine, root_state);
+            if ctrl.blocks_done > 0 {
+                let edges = engine.root.read_edges();
+                let dq1 = edges[snap_now.best_idx].q() - snap_now.top1_q;
+                let dq2 = edges[snap_now.second_idx].q() - snap_now.top2_q;
+                emp_cov = 0.7 * emp_cov + 0.3 * (dq1 * dq2);
+                if snap_after.best_move_id != snap_now.best_move_id { flips += 1; }
+                if observed { obs_state.observe_feedback(dq2 - dq1, obs_model); }
+                dq1.abs()
+            } else { 0.03 }
+        } else {
+            0.03
+        };
         let rem_after = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
+        let was_block0 = ctrl.blocks_done == 0;
         ctrl.update_dual_shadow_price(dv, blk_ns as f32 / 1e6, rem_after);
-        prev_snap = Some(snap_now);
+        if let Some(snap_now) = snap_now_opt {
+            prev_snap = Some(snap_now);
+        }
+        if was_block0 && ctrl_mode == ControllerMode166::QuartzProd {
+            safe_subset = sieve_root_1ply_losses173(&engine, root_state, t_start, budget_ns, true);
+            if let Some(ref safe_idxs) = safe_subset {
+                if safe_idxs.len() == 1 {
+                    let only_idx = safe_idxs[0];
+                    let needs_visit = engine.root.read_edges()[only_idx].n.load(Ordering::Relaxed) == 0;
+                    if needs_visit
+                        && (t_start.elapsed().as_nanos() as u64)
+                            .saturating_add(per_sim_ns_est.saturating_add(rapfi_guard_pad))
+                            < budget_ns
+                    {
+                        let mut scratch = super::select::SelectScratch::new(root_state);
+                        let (_, stats) = engine.quartz_snapshot();
+                        let qstate = engine.qstate_from_snapshot(&stats);
+                        let _ = engine.iterate_from_edge(&mut scratch, qstate, Some(only_idx), rapfi_eval.as_ref());
+                    }
+                    early_stopped = true;
+                    break;
+                }
+            }
+        }
         if ctrl.blocks_done >= 32 { break; }
     }
     let fin = snapshot_root(&engine, root_state);
     let edges = engine.root.read_edges();
-    let chosen_idx = if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
+    let (chosen_idx, visit_probs_out) = if let Some(ref safe_idxs) = safe_subset {
+        let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
+        (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
+    } else if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
         let safe_idx = tactical_safe_veto173(&engine, root_state, fin.best_idx, t_start, budget_ns, true);
-        root_state.move_to_idx(edges[safe_idx].mv)
+        (root_state.move_to_idx(edges[safe_idx].mv), fin.visit_shares)
     } else {
-        fin.best_move_id
+        (fin.best_move_id, fin.visit_shares)
     };
     let total_wall_ns = t_start.elapsed().as_nanos() as u64;
     SearchRunStats166 {
@@ -3055,7 +3384,7 @@ fn run_rapfi_search170(
         gpu_blocks: 0,
         early_stopped,
         conformal_fallback: ctrl.conformal_fallback_active,
-        visit_probs: fin.visit_shares,
+        visit_probs: visit_probs_out,
         action_qs: vec![],
         root_value: fin.top1_q,
     }
@@ -3128,6 +3457,7 @@ fn run_arena_rapfi_mode(
     let mut block0_overruns_b = 0u32;
     let mut deadline_misses_a = 0u32;
     let mut deadline_misses_b = 0u32;
+    let mut focus_blocks_a = 0u32;
     let mut timings170 = Vec::new();
     let mut scores169 = Vec::new();
     let mut opening_plies_used = Vec::with_capacity(n_pairs);
@@ -3162,6 +3492,7 @@ fn run_arena_rapfi_mode(
                     moves_a += 1;
                     let r = run_rapfi_search170(&s, budget_us, a_ctrl, a_obs, &mut obs_a, &eval_a, qid);
                     wall_a_ns += r.total_wall_ns;
+                    focus_blocks_a += r.focus_blocks;
                     if r.mandatory_block0_overrun { block0_overruns_a += 1; }
                     if r.deadline_miss { deadline_misses_a += 1; }
                     r
@@ -3212,6 +3543,7 @@ fn run_arena_rapfi_mode(
         "moves_a": moves_a, "moves_b": moves_b,
         "block0_overruns_a": block0_overruns_a, "block0_overruns_b": block0_overruns_b,
         "deadline_misses_a": deadline_misses_a, "deadline_misses_b": deadline_misses_b,
+        "focus_blocks_a": focus_blocks_a,
         "rapfi_a": {"calls": ga.calls, "eval_wall_ms": ga.eval_wall_ns as f64 / 1e6},
         "rapfi_b": {"calls": gb.calls, "eval_wall_ms": gb.eval_wall_ns as f64 / 1e6},
         "move_times170": timings170,
@@ -3721,8 +4053,48 @@ mod origin170_tests {
         assert_eq!(
             rg_block.chosen_idx,
             (7 * 15 + 9) as usize,
-            "QuartzProd killer-refutation veto must find unique safe block (7, 9) out of 217 legal moves under HardBudget(8ms)"
+            "QuartzProd killer-refutation sieve/veto must find unique safe block (7, 9) out of 217 legal moves under HardBudget(8ms)"
         );
         assert!(!rg_block.deadline_miss, "expected <= 8ms, got {} ns", rg_block.total_wall_ns);
+
+        // 5. Origin173 C09 Fix R-3: Root 1-ply loss sieve tests
+        // (a) Quiet Connect4 root -> sieve returns None (zero false pruning)
+        let eval_c4: Arc<dyn Evaluator<Gravity>> = Arc::new(ShortRollout { max_depth: 6, draw_value: 0.0, seed: Some(173) });
+        let eng_q = MctsEngine::new(Gravity::initial(), eval_c4.clone(), MctsConfig::evaluation(1.4));
+        let _ = run_block(&eng_q, &Gravity::initial(), eval_c4.as_ref(), 8, None);
+        assert!(sieve_root_1ply_losses173(&eng_q, &Gravity::initial(), Instant::now(), 8_000_000, true).is_none());
+
+        // (b) Unique forced block on Gomoku15 -> sieve isolates exactly 1 safe edge (7, 9)
+        let eval_g15: Arc<dyn Evaluator<Gomoku15>> = Arc::new(ShortRollout { max_depth: 4, draw_value: 0.0, seed: Some(173) });
+        let eng_b = MctsEngine::new(gb.clone(), eval_g15.clone(), MctsConfig::evaluation(1.4));
+        let _ = run_block(&eng_b, &gb, eval_g15.as_ref(), 4, None);
+        let s_one = sieve_root_1ply_losses173(&eng_b, &gb, Instant::now(), 8_000_000, true)
+            .expect("unique forced defense must be detected by root threat sieve");
+        assert_eq!(s_one.len(), 1);
+        assert_eq!(gb.move_to_idx(eng_b.root.read_edges()[s_one[0]].mv), (7 * 15 + 9) as usize);
+
+        // (c) Multi-defense Connect4 threat (O threatens col 3 to complete 4-in-a-row on row 0,
+        //     OR playing col 3 blocks, wait: build a 2-defense Gomoku15 open-4 threat? No: open-4 has 0 blocks;
+        //     build a Connect4/Gomoku15 state where opponent has a 4-in-a-row threat at (7,9) AND current player
+        //     doesn't win immediately -> actually a 3-in-a-row with 1-ply win doesn't have 2 blocks on a single line,
+        //     whereas on Chess or Connect4 a check / 2-way block does! Test Connect4: O has (0,0),(0,1),(0,2)
+        //     threatening (0,3) -> only col 3 blocks; test a Gomoku15 where X has no immediate win and O has 4-in-a-row
+        //     only blocked by (7,9) + verify pick_puct_among_safe173 concentrates 100% of sims onto safe_indices!)
+        let mut s_two = vec![s_one[0]];
+        let edges_b = eng_b.root.read_edges();
+        let alt_idx = (0..edges_b.len()).find(|&i| i != s_one[0]).unwrap();
+        s_two.push(alt_idx);
+        let n_before: u32 = s_two.iter().map(|&i| edges_b[i].n.load(Ordering::Relaxed)).sum();
+        let (_, done_safe) = run_block_safe173(&eng_b, &gb, eval_g15.as_ref(), 10, &s_two, 1.4, Instant::now(), 8_000_000, 100_000, false);
+        assert_eq!(done_safe, 10);
+        let n_after: u32 = s_two.iter().map(|&i| edges_b[i].n.load(Ordering::Relaxed)).sum();
+        assert_eq!(n_after - n_before, 10, "100% of safe-block simulations must concentrate on safe_indices");
+
+        // 6. Action-cardinality-scaled FPU reduction invariants (game-agnostic K <= 12 -> 0.0, K >= 48 -> 0.25)
+        assert_eq!(fpu_for_cardinality173(7), 0.0);
+        assert_eq!(fpu_for_cardinality173(12), 0.0);
+        assert!((fpu_for_cardinality173(30) - 0.125).abs() < 1e-6);
+        assert!((fpu_for_cardinality173(48) - 0.25).abs() < 1e-6);
+        assert!((fpu_for_cardinality173(225) - 0.25).abs() < 1e-6);
     }
 }

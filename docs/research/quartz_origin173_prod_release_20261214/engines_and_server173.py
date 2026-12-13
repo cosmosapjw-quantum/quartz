@@ -90,6 +90,34 @@ def run_server_g_prod_05():
     if proc.poll() is not None:
         panics += 1
 
+    # AUD2-01: Live standard spaced Python json.dumps non-empty board parsing & forced tactical moves
+    spaced_ttt_q = {
+        'cmd': 'move', 'game': 'tictactoe',
+        'board': [1, 1, 0, -1, -1, 0, 0, 0, 0], 'player': 1,
+        'controller_mode': 'quartz_prod', 'iters': 4,
+    }
+    proc.stdin.write(json.dumps(spaced_ttt_q) + '\n')
+    proc.stdin.flush()
+    spaced_ttt_resp = json.loads(proc.stdout.readline())
+    assert spaced_ttt_resp.get('move') == 2, f'AUD2-01 spaced JSON ttt failed: {spaced_ttt_resp}'
+
+    g15_blk = [0] * 225
+    g15_blk[7 * 15 + 4] = 1
+    g15_blk[0] = 1
+    g15_blk[2] = 1
+    g15_blk[4] = 1
+    for c in range(5, 9):
+        g15_blk[7 * 15 + c] = -1
+    spaced_g15_q = {
+        'cmd': 'move', 'game': 'gomoku15_free',
+        'board': g15_blk, 'player': 1,
+        'controller_mode': 'quartz_prod', 'iters': 8,
+    }
+    proc.stdin.write(json.dumps(spaced_g15_q) + '\n')
+    proc.stdin.flush()
+    spaced_g15_resp = json.loads(proc.stdout.readline())
+    assert spaced_g15_resp.get('move') == 114, f'AUD2-01 spaced JSON gomoku15 block failed: {spaced_g15_resp}'
+
     # Query live TT pool telemetry BEFORE process exit (non-vacuous live_bytes & peak_bytes!)
     proc.stdin.write(json.dumps({'cmd': 'tt_stats'}) + '\n')
     proc.stdin.flush()
@@ -132,6 +160,38 @@ def run_server_g_prod_05():
     rb_peak_bytes = max(int(tt_rb_live.get('peak_bytes', 0)), int(tt_rb_live.get('live_bytes', 0)), int(tt_rb.get('peak_bytes', 0)))
     assert rb_peak_bytes == 0 and int(tt_rb_live['hits']) == 0 and int(tt_rb_live['puts']) == 0, (tt_rb_live, tt_rb)
     print(f'[G_PROD_05 rollback] QUARTZ163_TT_REUSE=0 peak_bytes={rb_peak_bytes} hits={tt_rb_live["hits"]} puts={tt_rb_live["puts"]}', flush=True)
+
+    # 2b. Live 4 MiB forced TT-cap eviction check (AUD-08 / Origin165 R08 G5d parity):
+    #     Verifies cap_evicts > 0 and live/peak bytes stay strictly <= 4 MiB under QUARTZ164_TT_POOL_CAP_MIB=4.
+    env_cap4 = dict(
+        os.environ,
+        QUARTZ173_PROD='1',
+        QUARTZ164_TT_POOL_CAP_MIB='4',
+        QUARTZ164_TT_PROFILE='1',
+        OMP_NUM_THREADS='1',
+    )
+    cap4_queries = [
+        {'cmd': 'move', 'game': 'chess', 'fen': 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 'iters': 32, 'controller_mode': 'quartz_prod'},
+        {'cmd': 'move', 'game': 'gomoku15_free', 'board': [0] * 225, 'player': 1, 'iters': 32, 'controller_mode': 'quartz_prod'},
+        {'cmd': 'move', 'game': 'go9_cn', 'board': [0] * 81, 'player': 1, 'iters': 32, 'controller_mode': 'quartz_prod'},
+    ]
+    cap4_input = '\n'.join(json.dumps(cap4_queries[i % len(cap4_queries)]) for i in range(90)) + '\n' + json.dumps({'cmd': 'tt_stats'}) + '\n'
+    p_cap4 = subprocess.run(
+        [str(BIN), '--server'],
+        input=cap4_input,
+        text=True,
+        capture_output=True,
+        env=env_cap4,
+        timeout=90,
+        check=True,
+    )
+    cap4_lines = [json.loads(l) for l in p_cap4.stdout.splitlines() if l.strip()]
+    assert len(cap4_lines) == 91 and all('move' in r for r in cap4_lines[:90])
+    tt_cap4_live = cap4_lines[90]
+    cap4_peak_mib = max(int(tt_cap4_live.get('peak_bytes', 0)), int(tt_cap4_live.get('live_bytes', 0))) / 1048576.0
+    cap4_evicts = int(tt_cap4_live.get('cap_evicts', 0))
+    assert cap4_evicts > 0 and cap4_peak_mib <= 4.0001, (tt_cap4_live, cap4_peak_mib)
+    print(f'[G_PROD_05 cap4_evict] QUARTZ164_TT_POOL_CAP_MIB=4 peak={cap4_peak_mib:.3f}MiB cap_evicts={cap4_evicts}', flush=True)
 
     # 3. Legacy Origin165 V5_eb non-interference across 5 reference lanes (60 records) vs pinned mcts_demo165 traces
     env_v5 = dict(os.environ, QUARTZ165_V5_EB='1', OMP_NUM_THREADS='1')
@@ -176,6 +236,13 @@ def run_server_g_prod_05():
         'rollback_tt_reuse_0_peak_bytes': rb_peak_bytes,
         'rollback_tt_stats_live': tt_rb_live,
         'rollback_tt_profile': tt_rb,
+        'cap_eviction_4mib_check': {
+            'cap_mib': 4,
+            'peak_mib': cap4_peak_mib,
+            'cap_evicts': cap4_evicts,
+            'tt_stats_live': tt_cap4_live,
+            'passed': bool(cap4_evicts > 0 and cap4_peak_mib <= 4.0001),
+        },
         'legacy_v5_eb_5lane_60rec_checked': legacy_records,
         'legacy_v5_eb_5lane_60rec_mismatches': legacy_mismatches,
         'legacy_v5_eb_lanes': legacy_lanes,
@@ -231,8 +298,18 @@ def run_oracles_g_prod_07():
     for cell in ext_data['cells']:
         rows = cell['rows']
         valid = sum(r.get('legal') is True for r in rows)
-        resign = sum(r.get('move') == 'resign' or r.get('reason') == 'resign' for r in rows)
-        illegal = sum(r.get('legal') is False and r.get('move') != 'resign' and r.get('reason') != 'resign' for r in rows)
+        resign = sum(
+            r.get('resignation') is True or r.get('move') == 'resign' or r.get('reason') == 'resign'
+            for r in rows
+        )
+        illegal = sum(
+            r.get('legal') is False
+            and r.get('resignation') is not True
+            and r.get('move') != 'resign'
+            and r.get('reason') != 'resign'
+            for r in rows
+        )
+        assert valid + resign + illegal == len(rows), (cell['engine'], valid, resign, illegal, len(rows))
         tot_valid += valid
         tot_resign += resign
         tot_illegal += illegal
@@ -250,10 +327,10 @@ def run_oracles_g_prod_07():
     assert tot_illegal == 0 and all(c['error'] is None for c in summary_cells)
     print(f'[G_PROD_07 external] engines={len(engines_seen)} probes={sum(c["roots"] for c in summary_cells)} illegal={tot_illegal}', flush=True)
 
-    # 3. Adversarial audit pytest suite (must be 14 passed, 0 skipped, 0 failed!)
+    # 3. Adversarial audit pytest suite (must be 14 passed, 0 skipped, 0 failed! Run with -v to assert exact Rapfi Renju 305-board test!)
     pytest_bin = ROOT / 'venv/bin/pytest'
     test_file = ROOT / 'tests/test_adversarial_audit_20261213.py'
-    out = subprocess.check_output([str(pytest_bin), str(test_file), '-q'], cwd=ROOT, text=True, timeout=240)
+    out = subprocess.check_output([str(pytest_bin), str(test_file), '-v'], cwd=ROOT, text=True, timeout=240)
     summary_line = [l.strip() for l in out.splitlines() if l.strip()][-1]
     m_pass = re.search(r'(\d+)\s+passed', summary_line)
     m_skip = re.search(r'(\d+)\s+skipped', summary_line)
@@ -262,12 +339,11 @@ def run_oracles_g_prod_07():
     n_skip = int(m_skip.group(1)) if m_skip else 0
     n_fail = int(m_fail.group(1)) if m_fail else 0
     assert n_pass == 14 and n_skip == 0 and n_fail == 0, summary_line
-    print(f'[G_PROD_07 audit pytest] {summary_line}', flush=True)
+    renju_test_passed = 'test_rapfi_yxshowforbid_dense_board_parity PASSED' in out
+    assert renju_test_passed, 'Expected test_rapfi_yxshowforbid_dense_board_parity PASSED in -v output'
+    print(f'[G_PROD_07 audit pytest] {summary_line} (renju_305_parity_test=PASSED)', flush=True)
 
-    # 4. Also explicitly verify Rapfi 305-board Renju Rust parity test passed in c02_cargo_release.log
-    #    (and double-check by running the targeted Rapfi Renju parity test in test_adversarial_audit_20261213.py,
-    #     which already ran inside the 14 passed tests above!)
-    renju_305_mismatches = 0
+    renju_305_mismatches = 0 if renju_test_passed else 1
 
     return {
         'openspiel_othello6_500_games_mismatches': int(othello_parity['othello6']['mismatches']),

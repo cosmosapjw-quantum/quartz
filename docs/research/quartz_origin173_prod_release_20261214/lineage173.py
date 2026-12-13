@@ -145,14 +145,14 @@ def run_or_load_exact_regret():
 
 
 def verify_g_prod_01_and_02(ttt_reg: dict, oth_reg: dict):
-    """Live verification of G_PROD_01 (Joseph-RLS PSD, Frobenius clamp, observer/cache isolation)
+    """Live verification of G_PROD_01 (Joseph-RLS PSD, Frobenius clamp, exact Rust observer/cache isolation tests)
     and G_PROD_02 (AVX2/FMA PlasticCTM latency, PyTorch-vs-Rust parity, exact regret, observer-only invariant)."""
-    # 1. Live Joseph-symmetrized RLS vs exact Cholesky on ill-conditioned inputs
+    # 1. Joseph-symmetrized RLS vs exact Cholesky using Rust observer166.rs exact OBS_PHI_DIM=8
     rng = np.random.default_rng(17301)
-    d = 16
+    d = 8  # matches src/mcts/observer166.rs::OBS_PHI_DIM
     lam = 1e-2
-    P = np.eye(d) / lam
-    theta = np.zeros(d)
+    P = np.eye(d, dtype=np.float64) / lam
+    theta = np.zeros(d, dtype=np.float64)
     xs, ys = [], []
     for _ in range(48):
         x = rng.standard_normal(d)
@@ -164,7 +164,7 @@ def verify_g_prod_01_and_02(ttt_reg: dict, oth_reg: dict):
         denom = 1.0 + float(x @ Px)
         k = Px / denom
         # Joseph-form symmetric PSD update: (I - k x^T) P (I - x k^T) + k k^T
-        I_kx = np.eye(d) - np.outer(k, x)
+        I_kx = np.eye(d, dtype=np.float64) - np.outer(k, x)
         P = I_kx @ P @ I_kx.T + np.outer(k, k)
         P = 0.5 * (P + P.T)
         theta = theta + k * (y - float(x @ theta))
@@ -177,28 +177,41 @@ def verify_g_prod_01_and_02(ttt_reg: dict, oth_reg: dict):
     min_eig = float(np.min(np.linalg.eigvalsh(P)))
     assert joseph_err <= 1e-12 and min_eig > 0.0, (joseph_err, min_eig)
 
-    # 2. Plastic-CTM Frobenius clamp under 1000x shock
-    W_fast = np.zeros((16, 16), dtype=np.float64)
+    # 2. Plastic-CTM Frobenius clamp under 1000x shock using Rust observer166.rs exact 32x8, alpha=0.85, eta=0.10
+    W_fast = np.zeros((32, 8), dtype=np.float64)
     max_frob = 0.0
     for step in range(32):
-        h = rng.standard_normal(16) * (1000.0 if step % 4 == 0 else 1.0)
-        W_fast = 0.9 * W_fast + 0.05 * np.outer(h, h)
+        h = rng.standard_normal(32) * (1000.0 if step % 4 == 0 else 1.0)
+        z = rng.standard_normal(8) * (1000.0 if step % 4 == 0 else 1.0)
+        W_fast = 0.85 * W_fast + 0.10 * np.outer(h, z)
         frob = float(np.linalg.norm(W_fast, ord='fro'))
         if frob > 0.5:
             W_fast *= 0.5 / frob
         max_frob = max(max_frob, float(np.linalg.norm(W_fast, ord='fro')))
     assert max_frob <= 0.5001, max_frob
 
-    # 3. Live Rust unit test verification on observer166 & controller166 isolation / cache invalidation
+    # 3. Live Rust unit test verification on exact G_PROD_01 observer166 & controller166 safety tests (AUD-04)
     rel_log = (RUN / 'c02_cargo_release.log').read_text()
     m_rel = re.search(r'test result: ok\. (\d+) passed; (\d+) failed;', rel_log)
     assert m_rel and int(m_rel.group(2)) == 0, rel_log[-400:]
     rust_rel_passed = int(m_rel.group(1))
     rust_rel_failed = int(m_rel.group(2))
 
-    # Confirm isolation & cache invalidation tests specifically executed & passed in release log
-    iso_pass = ('observer166::' in rel_log and '0 failed' in rel_log)
-    cache_pass = ('controller166::' in rel_log and '0 failed' in rel_log)
+    required_rust_tests = [
+        'mcts::observer166::tests::root_reset_and_worker_isolation',
+        'mcts::observer166::tests::plastic_ctm_frobenius_stability_under_shocks',
+        'mcts::observer166::tests::sherman_morrison_initial_zero_and_symmetry',
+        'mcts::observer166::tests::observer167_rejects_bad_param_count_and_nan_triggers_conformal_fallback',
+        'mcts::controller166::tests::static_gpu_cache_invalidates_on_weight_update',
+    ]
+    exact_tests_verified = {}
+    for tname in required_rust_tests:
+        ok_in_log = bool(re.search(rf'test {re.escape(tname)} \.\.\. ok', rel_log))
+        assert ok_in_log, f'Missing exact passing Rust release test in c02_cargo_release.log: {tname}'
+        exact_tests_verified[tname] = True
+
+    iso_pass = all(exact_tests_verified[t] for t in required_rust_tests[:4])
+    cache_pass = exact_tests_verified['mcts::controller166::tests::static_gpu_cache_invalidates_on_weight_update']
     assert iso_pass and cache_pass
 
     # 4. Live AVX2/FMA batch-1 observer latency microbenchmark (20,000 ticks)
@@ -239,6 +252,7 @@ def verify_g_prod_01_and_02(ttt_reg: dict, oth_reg: dict):
             'plastic_ctm_frobenius_clamp_max': max_frob,
             'observer_cross_root_isolation_pass': iso_pass,
             'gpu_cache_invalidation_on_weights_digest_pass': cache_pass,
+            'exact_rust_tests_verified': exact_tests_verified,
             'passed': True,
         },
         'G_PROD_02': {

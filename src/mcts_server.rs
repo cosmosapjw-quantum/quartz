@@ -1641,6 +1641,9 @@ fn apply_search_profile(mut cfg: MctsConfig, profile: SearchProfile) -> MctsConf
             if cfg.quartz.is_some() && crate::mcts::tie162::prod_173() {
                 cfg.exact_terminal_value = true;
                 cfg.root_forced_win = true;
+                if cfg.fpu_reduction <= 0.0 {
+                    cfg.fpu_reduction = 0.25;
+                }
                 if cfg.meta.is_none() {
                     cfg.meta = Some(crate::mcts::meta::MetaConfig::from_flags(
                         crate::mcts::meta::META_FORCED,
@@ -1654,6 +1657,9 @@ fn apply_search_profile(mut cfg: MctsConfig, profile: SearchProfile) -> MctsConf
             cfg.quartz = None;
             cfg.gvoc = None; // GVOC is part of the QUARTZ search controller bundle
             cfg.vl_mode = crate::mcts::parallel::VlMode::Disabled;
+            cfg.meta = None;
+            cfg.exact_terminal_value = false;
+            cfg.fpu_reduction = 0.0;
         }
         SearchProfile::BaselineStrict => {
             cfg.quartz = None;
@@ -1883,6 +1889,9 @@ fn apply_search_overrides(mut cfg: MctsConfig, ov: &SearchOverrides) -> MctsConf
             "quartz_prod" | "prod" | "prod173" => {
                 cfg.exact_terminal_value = true;
                 cfg.root_forced_win = true;
+                if cfg.fpu_reduction <= 0.0 {
+                    cfg.fpu_reduction = 0.25;
+                }
                 if cfg.meta.is_none() {
                     cfg.meta = Some(crate::mcts::meta::MetaConfig::from_flags(
                         crate::mcts::meta::META_FORCED,
@@ -1893,7 +1902,11 @@ fn apply_search_overrides(mut cfg: MctsConfig, ov: &SearchOverrides) -> MctsConf
             }
             "baseline" | "legacy" => {
                 cfg.quartz = None;
+                cfg.gvoc = None;
+                cfg.vl_mode = crate::mcts::parallel::VlMode::Disabled;
                 cfg.meta = None;
+                cfg.exact_terminal_value = false;
+                cfg.fpu_reduction = 0.0;
             }
             _ => {}
         }
@@ -2635,7 +2648,24 @@ fn search_tictactoe(line: &str, iters: u32) -> String {
     } else {
         TicTacToe::initial()
     };
-    let config = MctsConfig::evaluation(1.4);
+    let overrides = parse_search_overrides(line);
+    let profile = parse_search_profile(line);
+    let config = apply_search_profile(
+        apply_search_overrides(MctsConfig::evaluation(1.4), &overrides),
+        profile,
+    );
+    let (meta_cert, _cert_ns) = meta_root_certificate(&state, &config);
+    if let Some(ref cert) = meta_cert {
+        if config.meta.map(|m| m.forced()).unwrap_or(false) {
+            let best = state.move_to_idx(cert.mv);
+            return format!(
+                "{{\"move\":{},\"move_str\":\"({},{})\"}}",
+                best,
+                best / 3,
+                best % 3
+            );
+        }
+    }
     let eval: Arc<ShortRollout> = Arc::new(ShortRollout::new(12));
     let engine = MctsEngine::new(state, eval, config);
     engine.run(&mut FixedIterations::new(iters));
@@ -7993,12 +8023,57 @@ mod tests {
         let cfg_prod = apply_search_profile(apply_search_overrides(base.clone(), &ov_prod), SearchProfile::Quartz);
         assert!(cfg_prod.exact_terminal_value);
         assert!(cfg_prod.root_forced_win);
+        assert!((cfg_prod.fpu_reduction - 0.25).abs() < 1e-6);
         assert!(cfg_prod.meta.map(|m| m.forced()).unwrap_or(false));
 
         let ov_base = parse_search_overrides(r#"{"controller_mode":"baseline"}"#);
-        let cfg_base = apply_search_profile(apply_search_overrides(base, &ov_base), SearchProfile::Quartz);
+        let cfg_base = apply_search_profile(apply_search_overrides(base.clone(), &ov_base), SearchProfile::Quartz);
         assert!(cfg_base.quartz.is_none());
+        assert!(cfg_base.gvoc.is_none());
+        assert_eq!(cfg_base.vl_mode, crate::mcts::parallel::VlMode::Disabled);
         assert!(cfg_base.meta.is_none());
+        assert!(!cfg_base.exact_terminal_value);
+        assert_eq!(cfg_base.fpu_reduction, 0.0);
+
+        // AUD-06: search_profile="baseline" must cleanly override controller_mode="quartz_prod"
+        let ov_mix = parse_search_overrides(r#"{"controller_mode":"quartz_prod","search_profile":"baseline"}"#);
+        let cfg_mix = apply_search_profile(apply_search_overrides(base, &ov_mix), SearchProfile::Baseline);
+        assert!(cfg_mix.quartz.is_none());
+        assert!(cfg_mix.gvoc.is_none());
+        assert!(cfg_mix.meta.is_none());
+        assert!(!cfg_mix.exact_terminal_value);
+        assert_eq!(cfg_mix.fpu_reduction, 0.0);
+
+        // AUD-06 & AUD2-01: search_tictactoe and search_gomoku15 honor both compact and standard spaced JSON ("board": [...])
+        let ttt_win_req = r#"{"cmd": "move", "game": "tictactoe", "board": [1, 1, 0, -1, -1, 0, 0, 0, 0], "player": 1, "controller_mode": "quartz_prod", "iters": 4}"#;
+        let ttt_resp: serde_json::Value = serde_json::from_str(&search_tictactoe(ttt_win_req, 4)).unwrap();
+        assert_eq!(ttt_resp["move"].as_u64(), Some(2), "tictactoe quartz_prod spaced-JSON must take immediate win: {ttt_resp}");
+        let mut g15_block_board = vec![0i8; 225];
+        g15_block_board[7 * 15 + 4] = 1;
+        g15_block_board[0] = 1;
+        g15_block_board[2] = 1;
+        g15_block_board[4] = 1;
+        for c in 5..9 {
+            g15_block_board[7 * 15 + c] = -1;
+        }
+        let g15_board_spaced = format!(
+            "[{}]",
+            g15_block_board.iter().map(|v| v.to_string()).collect::<Vec<_>>().join(", ")
+        );
+        let g15_block_req = format!(
+            r#"{{"cmd": "move", "game": "gomoku15_free", "board": {}, "player": 1, "controller_mode": "quartz_prod", "iters": 8}}"#,
+            g15_board_spaced
+        );
+        let g15_block_resp: serde_json::Value =
+            serde_json::from_str(&search_gomoku15(&g15_block_req, GomokuVariant::Freestyle, 8)).unwrap();
+        assert_eq!(
+            g15_block_resp["move"].as_u64(),
+            Some((7 * 15 + 9) as u64),
+            "gomoku15 spaced-JSON must find unique forced block (7,9)=114: {g15_block_resp}"
+        );
+        let ttt_base_req = r#"{"cmd":"move","game":"tictactoe","board":[0,0,0,0,0,0,0,0,0],"player":1,"controller_mode":"baseline","iters":8}"#;
+        let ttt_base = search_tictactoe(ttt_base_req, 8);
+        assert!(ttt_base.contains(r#""move":"#), "tictactoe baseline failed: {ttt_base}");
 
         // Regression test: search_gomoku15 / search_chess / search_go must never panic under controller_mode="baseline" or "quartz_prod"
         for cm in ["quartz_prod", "baseline"] {

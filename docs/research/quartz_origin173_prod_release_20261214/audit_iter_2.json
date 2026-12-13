@@ -1,0 +1,52 @@
+{
+  "schema": "origin173_adversarial_audit_iter/v1",
+  "iteration": 2,
+  "binary_sha256": "c0ebd9494e1c0bd9a91130d9b4052a548d80bc13c63ce18f72291010ba9d80bf",
+  "all_8_gates_pass": true,
+  "p0_count": 0,
+  "p1_count": 1,
+  "p2_count": 1,
+  "deterministic_12vec": {
+    "file": "audit_iter_2_det.json",
+    "vectors_checked": 12,
+    "p0_count": 0,
+    "p1_count": 0,
+    "p2_count": 0,
+    "failed_vectors": []
+  },
+  "independent_subagent": {
+    "auditor": "independent_research_subagent_iter2",
+    "conversation_id": "99a64f61-557b-4046-8b00-736db86fa8c2",
+    "iter1_resolution": {
+      "AUD-01": "RESOLVED",
+      "AUD-02": "RESOLVED",
+      "AUD-03": "RESOLVED",
+      "AUD-04": "RESOLVED",
+      "AUD-05": "RESOLVED",
+      "AUD-06": "RESOLVED",
+      "AUD-07": "RESOLVED",
+      "AUD-08": "RESOLVED"
+    },
+    "p0_count": 0,
+    "p1_count": 1,
+    "p2_count": 1,
+    "findings": [
+      {
+        "id": "AUD2-01",
+        "severity": "P1",
+        "location": "src/mcts_server_parsers.rs:47-59",
+        "title": "mcts_server jarr() fails on standard JSON whitespace after ':' ('\"board\": [...]'), silently dropping non-empty boards and returning illegal moves",
+        "evidence": "jarr() matched literal '\"key\":[' without calling .trim_start() after ':', causing standard spaced Python json.dumps payloads for non-empty TicTacToe and Gomoku15 boards to fall back to empty boards and emit moves on occupied squares.",
+        "remediation": "Match '\"key\":', call .trim_start(), require '[' prefix, parse until ']', add unit tests in mcts_server_parsers.rs and mcts_server.rs, and add live spaced-JSON non-empty board assertions to engines_and_server173.py."
+      },
+      {
+        "id": "AUD2-02",
+        "severity": "P2",
+        "location": "src/mcts/coevol166.rs:1852,1900",
+        "title": "Stale local-cap doc comments in tactical_safe_veto173 / sieve_root_1ply_losses173 (240/180 us vs 1,200 us actual cap)",
+        "evidence": "Doc comments on lines 1852 and 1900 still cited 240 us and 180 us while the constants are 1,200 us with 90 us / 220 us HardBudget scan guards.",
+        "remediation": "Update both doc comments to match the exact 1,200 us local cap and 90 us / 220 us HardBudget scan guards."
+      }
+    ]
+  }
+}
