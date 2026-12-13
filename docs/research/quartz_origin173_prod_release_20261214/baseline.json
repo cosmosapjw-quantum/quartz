@@ -1,0 +1,46 @@
+{
+  "schema": "origin173_baseline/v1",
+  "origin_readme_commit": "15f3a198",
+  "origin169_commit": "4f2432294b7d32d5e6fd49d37c9f84a053f6da8e",
+  "origin170_commit": "9ac6bf2d8b84ca125c47c24f1c205ab42e2a2417",
+  "origin171_commit": "ad9d5e255e3a32468c7f89394b887ebb2a843f33",
+  "audited_base_commit": "aa2e1332ad672907ab765244f3516be2a561b5a1",
+  "origin172_commit": "db9489446a1c32cfa7453cb148183d522ffba5d8",
+  "baseline172_binary_sha256": "b182e9b7fd82ac8f39451c4d27bf739742f7166e26781f61cf6e06dbdfb37a73",
+  "production_gates_spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "gates_registered": [
+    "G_PROD_01",
+    "G_PROD_02",
+    "G_PROD_03",
+    "G_PROD_04",
+    "G_PROD_05",
+    "G_PROD_06",
+    "G_PROD_07",
+    "G_PROD_08"
+  ],
+  "checkpoints": {
+    "small_128k": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin168_switch_20261212_run/model_168_1_event.pt",
+      "sha256": "ab7f74303143d872a39f757c1012c0d58d4c7756fcd9e002e5c4421cb10e8bac"
+    },
+    "wide_169": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin171_combo_20261213_run/fit_0_1691_fixed_1.pt",
+      "sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413"
+    },
+    "combo_171": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin171_combo_20261213_run/fit171_p0_s1711_alloc_spread.pt",
+      "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 3070, 8192 MiB, 7760 MiB, 0 %",
+  "replays": {
+    "verify168": "98 evidence files verified, 4 derived files byte-identical.",
+    "verify169": "Verified 98 + 91 evidence inputs. Byte-identical: option.json mutation.json descendants169.jsonl",
+    "verify170": "Verified 98 + 91 + 27 = 216 evidence inputs. Byte-identical: proofs170.json option_support.json(analysis) mutation170.json frozen_controller.json descendants170.jsonl",
+    "verify171": "Verified 98 + 91 + 27 + 2 = 218 evidence inputs. Byte-identical: proofs171.json lineage171.json frozen_controller.json descendants171.jsonl replication.json decision.md",
+    "verify172": "Verified 98 + 91 + 27 + 2 + 2 = 220 evidence inputs. Byte-identical: proofs172.json lineage172.json frozen_controller.json descendants172.jsonl replication.json decision.md"
+  },
+  "restore172_bundle_sha256": "d23b3bd8d1a29eee8f36c6b51586c0dabe0e069841cda67800a49438f7c863ec",
+  "restore172_raw_sha256": "335f5ad664aee829aab08229bc00ac84a31e4da4787543ca944df1a9a11941e9",
+  "initial_production_status": "HOLD_UNTIL_ALL_8_GATES_AND_AUDIT_PASS"
+}

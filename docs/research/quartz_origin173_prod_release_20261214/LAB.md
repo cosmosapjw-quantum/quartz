@@ -59,3 +59,9 @@ Mutation — Freeze C09 convergent adversarial audit loop protocol.
 Froze complete C01..C10 execution contract, 222-input (98+91+27+2+2+2) byte-identical CPU replay contract, external backup/restore verification, and release tag v1.0.0-quartz-origin173 gating condition.
 
 Mutation — Complete R01-R10 theoretical foundation; proceed to C01.
+
+## C01 replay 220 historical evidence inputs and register frozen PRODUCTION_GATES_SPEC baseline
+
+Verified all 220 historical inputs byte-identically (verify168, verify169, verify170, verify171, verify172), pinned Origin172 binary b182e9b7fd82 and PRODUCTION_GATES_SPEC.json 88612c878d3d (8 gates), and preserved initial HOLD until all 8 gates and independent audit pass.
+
+Mutation — Commit C01 baseline173.py and baseline.json.
