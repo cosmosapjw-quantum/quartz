@@ -11,3 +11,9 @@ Mutation — Freeze docs/production/PRODUCTION_GATES_SPEC.json + common173.py be
 Proved Origin172's single last_call_ns scalar underestimated Tier-12 batch cost by 4.0x after Tier-1 calls; separate EMAs (tier1_ema_ns for n==1, tier12_ema_ns for n>=2) converge to err < 0.002 ms and block expensive Gomoku15 mid-search GPU batches while allowing cheap Othello8 batches.
 
 Mutation — Separate Tier-1 and Tier-12 EMA cost tracking in GpuPipeInner.
+
+## R03 prove Stage-0 Tier-1-only opportunity-cost dominance on expensive-GPU wide lanes
+
+Proved Tier-1-only Stage-0 when |legal|>11 and 6*est_t12 > rem yields 1.2845x sims vs FixedV5Eb on gomoku15_omok, 1.2163x on chess, and 1.2x on go9_cn while retaining full Stage-0 prior-ranked Tier-12 on cheap-GPU lanes.
+
+Mutation — Adaptive opportunity-cost Stage-0 prefetch in ControllerMode166::QuartzProd.
