@@ -17,3 +17,9 @@ Mutation — Formalize zero-salvage KKT dominance separating per-move HardBudget
 Derived optimal bang-per-buck allocation between CpuFastBlock (broad PUCT) and FocusTop2Block (concentrated top-2 edge variance reduction) under Tie162::Eb: capping FocusTop2 to mature contested roots (blocks_done >= 4, focus_done * 3 <= blocks_done, 0 < gap_12 < 1.25 * top1_std, r_focus > r_cpu + 0.02) cuts top-2 Q-difference variance ratio to 0.6667 while keeping >= 2/3 broad exploration floor. Explicit 3-arm counterexample shows unbounded FocusTop2 starves an optimal 3rd arm (1 visit vs 49 visits under capped BudgetAlloc).
 
 Mutation — Design BudgetAlloc mathematical allocation law with maturity floor, focus cap, SNR band, and conformal OOD fallback.
+
+## R04 Formalize 1,352-lineage clone-invariant quotient and component recovery
+
+Extended behavioral action-signature equivalence quotienting to 1,352 lineage rules (1,331 Origin170 descendants + 21 Origin170 stages), proving exact rational clone invariance (class mass = 1/501 for k=1 and k=832 identical clones). Maps N06 component deletion findings directly into BudgetAlloc: preserve load-bearing lifetime_age maturity while removing destructive prior_switch early-stop under HardBudget.
+
+Mutation — Connect 1,352-rule lineage quotienting and N06 component recovery to BudgetAlloc controller design.
