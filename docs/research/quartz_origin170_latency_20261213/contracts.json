@@ -1,0 +1,279 @@
+{
+  "schema": "origin170_contracts/v1",
+  "binary_sha256": "7e43b02284e4e848e06c9029f44792ecf1b06a12ed12f136336777c7431914b0",
+  "checkpoint_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+  "root_utility_bounds": [
+    -1.0,
+    1.0
+  ],
+  "termination_categories": [
+    "natural_terminal",
+    "natural_draw",
+    "ply_cap_censored",
+    "execution_error"
+  ],
+  "cache_key_required_fields": [
+    "lane_id",
+    "encoder_rev",
+    "weights_digest",
+    "player",
+    "ply_u16",
+    "num_actions",
+    "planes_ieee754_f32_le",
+    "legal_moves_exact_order",
+    "tt_hash"
+  ],
+  "lanes": {
+    "tictactoe": {
+      "family": "tictactoe",
+      "n_actions": 9,
+      "planes_len": 153,
+      "sample_ply": 0,
+      "sample_n_legal": 9,
+      "same_board_plus2_ply_val_diff": 0.009134821593761444,
+      "same_board_plus2_ply_pol_max_diff": 0.0018033534288406372,
+      "legal_reversal_val_diff": 7.450580596923828e-09,
+      "legal_reversal_aligned_pol_max_diff": 1.4901161193847656e-08
+    },
+    "othello6": {
+      "family": "othello",
+      "n_actions": 37,
+      "planes_len": 144,
+      "sample_ply": 0,
+      "sample_n_legal": 4,
+      "same_board_plus2_ply_val_diff": 0.0007459521293640137,
+      "same_board_plus2_ply_pol_max_diff": 0.00012564659118652344,
+      "legal_reversal_val_diff": 5.960464477539063e-08,
+      "legal_reversal_aligned_pol_max_diff": 0.0
+    },
+    "othello8": {
+      "family": "othello",
+      "n_actions": 65,
+      "planes_len": 256,
+      "sample_ply": 0,
+      "sample_n_legal": 4,
+      "same_board_plus2_ply_val_diff": 0.0004057884216308594,
+      "same_board_plus2_ply_pol_max_diff": 4.267692565917969e-05,
+      "legal_reversal_val_diff": 0.0,
+      "legal_reversal_aligned_pol_max_diff": 0.0
+    },
+    "gravity_connect4": {
+      "family": "connect4",
+      "n_actions": 7,
+      "planes_len": 84,
+      "sample_ply": 0,
+      "sample_n_legal": 7,
+      "same_board_plus2_ply_val_diff": 0.001641810405999422,
+      "same_board_plus2_ply_pol_max_diff": 0.00010411441326141357,
+      "legal_reversal_val_diff": 3.3527612686157227e-08,
+      "legal_reversal_aligned_pol_max_diff": 1.4901161193847656e-08
+    },
+    "hex5": {
+      "family": "hex",
+      "n_actions": 25,
+      "planes_len": 50,
+      "sample_ply": 0,
+      "sample_n_legal": 25,
+      "same_board_plus2_ply_val_diff": 0.0028603896498680115,
+      "same_board_plus2_ply_pol_max_diff": 0.00020070374011993408,
+      "legal_reversal_val_diff": 1.4901161193847656e-08,
+      "legal_reversal_aligned_pol_max_diff": 0.0
+    },
+    "chess": {
+      "family": "chess",
+      "n_actions": 4672,
+      "planes_len": 2304,
+      "sample_ply": 0,
+      "sample_n_legal": 20,
+      "same_board_plus2_ply_val_diff": 0.0018520951271057129,
+      "same_board_plus2_ply_pol_max_diff": 2.493336796760559e-05,
+      "legal_reversal_val_diff": 0.0,
+      "legal_reversal_aligned_pol_max_diff": 0.0
+    },
+    "gomoku7": {
+      "family": "gomoku",
+      "n_actions": 49,
+      "planes_len": 833,
+      "sample_ply": 0,
+      "sample_n_legal": 49,
+      "same_board_plus2_ply_val_diff": 0.0005431920289993286,
+      "same_board_plus2_ply_pol_max_diff": 0.0006002485752105713,
+      "legal_reversal_val_diff": 0.0,
+      "legal_reversal_aligned_pol_max_diff": 2.9802322387695312e-08
+    },
+    "gomoku15_omok": {
+      "family": "gomoku",
+      "n_actions": 225,
+      "planes_len": 3825,
+      "sample_ply": 0,
+      "sample_n_legal": 225,
+      "same_board_plus2_ply_val_diff": 0.0004988163709640503,
+      "same_board_plus2_ply_pol_max_diff": 0.00011149421334266663,
+      "legal_reversal_val_diff": 7.450580596923828e-09,
+      "legal_reversal_aligned_pol_max_diff": 0.0
+    },
+    "go9_cn": {
+      "family": "go",
+      "n_actions": 82,
+      "planes_len": 1377,
+      "sample_ply": 0,
+      "sample_n_legal": 82,
+      "same_board_plus2_ply_val_diff": 0.000702984631061554,
+      "same_board_plus2_ply_pol_max_diff": 1.524016261100769e-05,
+      "legal_reversal_val_diff": 2.9802322387695312e-08,
+      "legal_reversal_aligned_pol_max_diff": 0.0
+    }
+  },
+  "counterexamples": {
+    "othello_forced_pass_ply_divergence": {
+      "lane": "othello6",
+      "game": 4,
+      "pass_at_ply": 30,
+      "legal_at_pass": [
+        36
+      ],
+      "moves_prefix": [
+        22,
+        26,
+        7,
+        8,
+        1,
+        23,
+        27,
+        0,
+        32,
+        2,
+        6,
+        19,
+        12,
+        13,
+        18,
+        31,
+        30,
+        9,
+        25,
+        24,
+        3,
+        16,
+        29,
+        33,
+        34,
+        28,
+        10,
+        11,
+        4,
+        35,
+        36,
+        5
+      ],
+      "true_model_ply_after_pass": 31,
+      "naive_disc_count_minus_4_after_pass": 30,
+      "ply_discrepancy": 1,
+      "note": "Rust Othello::model_ply169 increments on forced pass while exp_f_learning167.py:21 sum(obs)-4 stalls."
+    },
+    "chess_special_actions_codec": {
+      "lane": "chess",
+      "games": 500,
+      "plies": 173651,
+      "unique_tuples": 3716,
+      "underpromotion_witnesses": [
+        {
+          "player": -1,
+          "action": 651,
+          "src": 8,
+          "dst": 0,
+          "underpromotion": 1,
+          "kind": 4,
+          "count": 528
+        },
+        {
+          "player": -1,
+          "action": 652,
+          "src": 8,
+          "dst": 0,
+          "underpromotion": 2,
+          "kind": 5,
+          "count": 528
+        },
+        {
+          "player": -1,
+          "action": 653,
+          "src": 8,
+          "dst": 0,
+          "underpromotion": 3,
+          "kind": 6,
+          "count": 528
+        },
+        {
+          "player": -1,
+          "action": 654,
+          "src": 8,
+          "dst": 1,
+          "underpromotion": 1,
+          "kind": 4,
+          "count": 42
+        },
+        {
+          "player": -1,
+          "action": 655,
+          "src": 8,
+          "dst": 1,
+          "underpromotion": 2,
+          "kind": 5,
+          "count": 42
+        },
+        {
+          "player": -1,
+          "action": 656,
+          "src": 8,
+          "dst": 1,
+          "underpromotion": 3,
+          "kind": 6,
+          "count": 42
+        }
+      ],
+      "castling_witnesses": [
+        {
+          "player": -1,
+          "action": 307,
+          "src": 4,
+          "dst": 6,
+          "kind": 2,
+          "count": 481
+        },
+        {
+          "player": -1,
+          "action": 335,
+          "src": 4,
+          "dst": 2,
+          "kind": 2,
+          "count": 506
+        },
+        {
+          "player": -1,
+          "action": 4395,
+          "src": 60,
+          "dst": 62,
+          "kind": 2,
+          "count": 1687
+        },
+        {
+          "player": -1,
+          "action": 4423,
+          "src": 60,
+          "dst": 58,
+          "kind": 2,
+          "count": 1607
+        }
+      ]
+    },
+    "go9_same_board_diff_ply_output_shift": {
+      "lane": "go9_cn",
+      "val_diff_at_ply_plus_2": 0.000702984631061554,
+      "pol_diff_at_ply_plus_2": 1.524016261100769e-05,
+      "implication": "Cache keys omitting ply alias distinct neural network outputs on Go9/Chess/Othello revisits or post-pass transpositions."
+    }
+  },
+  "isolated_failures": [],
+  "omission_rate": 0.0
+}

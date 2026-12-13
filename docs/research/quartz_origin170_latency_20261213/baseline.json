@@ -1,0 +1,105 @@
+{
+  "schema": "origin170_baseline/v1",
+  "branch": "research/quartz-origin170-latency-20261213",
+  "origin169_verified_head": "4f2432294b7d32d5e6fd49d37c9f84a053f6da8e",
+  "origin169_verified_tree": "ffa1399b066c44d41ea0864f0a98ebc9eddf9859",
+  "origin169_remote_head": "4f2432294b7d32d5e6fd49d37c9f84a053f6da8e",
+  "anchors": {
+    "initial_readme": {
+      "sha": "15f3a1986a00d548d3da56dab8233b336e931aee",
+      "subject": "init"
+    },
+    "historical_p2_eval": {
+      "sha": "af2f4c19861204895a13e9cd4c64b6d9d88f9a46",
+      "subject": "evidence(p2): held-out confirmatory test with EXIT1 - primary achieved"
+    },
+    "historical_p2_scope": {
+      "sha": "79ed984b2c9181535dfe9e6d5d6769717505fad5",
+      "subject": "research(origin142 R01): Recover historical P2 and lock new bounded scope"
+    },
+    "origin167_input_fix": {
+      "sha": "1a5b0e6457f5a0c53aa4b9935185a5a347b612bb",
+      "subject": "fix(origin167): preserve planes and isolate search updates"
+    },
+    "origin167_head": {
+      "sha": "c9fadfadb88a080381729d6c2e740eb244c4a164",
+      "subject": "test(foundry): pin regenerated Gomoku7 fixtures"
+    },
+    "origin168_head": {
+      "sha": "abdf8fa0e0d89fdb863a60477f92e8a709f7ebf3",
+      "subject": "origin168 C10 Archive replay evidence and hold promotion"
+    },
+    "origin169_head": {
+      "sha": "4f2432294b7d32d5e6fd49d37c9f84a053f6da8e",
+      "subject": "origin169 C10 Publish the convergence DAG, agent handoff and replay archive"
+    }
+  },
+  "initial_readme_mission": [
+    "# QUARTZ AlphaZero",
+    "",
+    "An AlphaZero-style game-playing AI engine with an adaptive search controller.",
+    "",
+    "**QUARTZ** = Q-value Uncertainty\u2013Adaptive Root-risk Tree search, Zero-tunable",
+    "",
+    "## What Is This?",
+    "",
+    "A research platform combining:",
+    "- **Rust MCTS engine** \u2014 tree-parallel search with transposition table,",
+    "  progressive widening, and adaptive virtual loss",
+    "- **QUARTZ controller** \u2014 uncertainty-aware search policy, adaptive stopping",
+    "  (P_flip), and prior refresh",
+    "- **Python training loop** \u2014 self-play, replay buffer, SGD, checkpoint",
+    "  evaluation via Glicko-2",
+    ""
+  ],
+  "restore169_receipt": {
+    "head": "4f2432294b7d32d5e6fd49d37c9f84a053f6da8e",
+    "tree": "ffa1399b066c44d41ea0864f0a98ebc9eddf9859",
+    "commits": 20,
+    "restored": true,
+    "bundle": "6cc80075d0943bb3d668de94739bdf3dc89f8af265851bd742dfe3a097508020",
+    "raw": "d42fc4fcb6629774063c6019670457669d4ef40c54d10bc648eef2d4fbca0a22",
+    "checkpoints": 24,
+    "replay": "Verified 98 + 91 evidence inputs. Byte-identical: option.json mutation.json descendants169.jsonl",
+    "fsck": true
+  },
+  "verify168": {
+    "cmd": [
+      "/home/cosmosapjw/quantum/research/quartz_origin170_latency_20261213/venv/bin/python",
+      "-B",
+      "/home/cosmosapjw/quantum/research/quartz_origin170_latency_20261213/docs/research/quartz_origin168_switch_20261212/verify168.py"
+    ],
+    "returncode": 0,
+    "stdout_tail": [
+      "{\"h4\": {\"capped\": {\"n\": 864, \"mse\": 0.059743169361898975, \"zero\": 0.06018518518518518, \"delta\": -0.00044201582328620703}, \"terminal_observed\": {\"n\": 858, \"mse\": 0.05904947636572813, \"zero\": 0.05944055944055944, \"delta\": -0.0003910830748313082}, \"n_censored\": 6, \"terminal_delta_bounds\": [-0.0009496268032157356, 0.00017911638718582122], \"capped_lower\": true, \"robust_terminal_lower\": false}, \"prior\": {\"0\": 0.35028792145010706, \"1\": 0.3274990319863569, \"2\": 0.32221304656353605}, \"final\": {\"0\": 0.3556466934779666, \"1\": 0.3325012470283439, \"2\": 0.3118520594936895}, \"replay\": [{\"0\": 90, \"1\": 90, \"2\": 90}, {\"0\": 96, \"1\": 90, \"2\": 84}], \"proposed\": {\"0\": 428, \"2\": 438, \"1\": 425}}",
+      "2304 9 {'retain_named_component': -0.0001822683776526446, 'proof_to_shadow': -0.00018762450844414524, 'coreset': 0.0001377265838345687, 'lifetime_gate': -0.00047361253475873555, 'pc_cache': -0.00022615316216025028, 'teacher_transfer': 6.885742592896427e-05, 'typed_guard': 0.00010017864770925367, 'variance_allocation': -0.00023397967365448857}",
+      "98 evidence files verified, 4 derived files byte-identical."
+    ],
+    "stderr_tail": []
+  },
+  "verify169": {
+    "cmd": [
+      "/home/cosmosapjw/quantum/research/quartz_origin170_latency_20261213/venv/bin/python",
+      "-B",
+      "/home/cosmosapjw/quantum/research/quartz_origin170_latency_20261213/docs/research/quartz_origin169_option_20261212/verify169.py"
+    ],
+    "returncode": 0,
+    "stdout_tail": [
+      "option169 tests ok",
+      "{\"primary_minus_q0\": {\"capped_gain\": 0.007533482142857142, \"terminal_lo\": 0.007533482142857142, \"terminal_hi\": 0.007533482142857142, \"cost_us\": 553.00939453125, \"unchanged_delayed_gain\": 0.007533482142857142, \"bootstrap95\": {\"capped_gain\": [-0.02511160714285714, 0.040178571428571425], \"cost_us\": [454.589117766462, 658.4193998814172], \"unchanged_delayed_gain\": [-0.02511160714285714, 0.040178571428571425]}}, \"primary_minus_blind\": 0.007533482142857142, \"choices\": {\"2\": 791, \"0\": 26}}",
+      "{'namespace': 'offline/option_gain_block2_relative_us', 'parents': 1311, 'unique_specs': 1311, 'unique_actions_on_panel': 276, 'history_q0': 590, 'fresh_q0': 817, 'gain_range': [-0.020089285714285712, 0.017578125], 'challenge_n': 64, 'sensitivity': {'paired_delta': 0.006748744419642856, 'bounds': [np.float64(-0.0120849609375), np.float64(0.025582449776785712)], 'contributing_roots': 1, 'bootstrap95': [0.0, 0.02024623325892857]}, 'challenge_signatures': 56, 'challenge_gain_mean': 0.006748744419642856, 'challenge_blind_q2': 0.0, 'cost_center_us': np.float64(402.8647252408365), 'attribution': 'Exploratory rule descendants. Selection uses old and initial fresh panels. No independent original-parent credit.', 'sha256': 'd2b1dd227e84c77c84a2e4ea14d2412df56d89ddb63c7073756eda19b617626e'}",
+      "Verified 98 + 91 evidence inputs. Byte-identical: option.json mutation.json descendants169.jsonl"
+    ],
+    "stderr_tail": []
+  },
+  "actual_gpu": "NVIDIA GeForce RTX 3070, 8192 MiB, 348 MiB, 98 %",
+  "hardware_inventory_note": "Actual host GPU is RTX 3070 8 GiB; AGENTS.md RTX 5070 Ti 16 GiB entry is stale.",
+  "reference_hashes": {
+    "baseline168_bin": "1477f501a011238e8eb95139b5eb377ffc5d2dc228cf976d0ef5829c036c095d",
+    "baseline169_bin": "7e43b02284e4e848e06c9029f44792ecf1b06a12ed12f136336777c7431914b0",
+    "ckpt_small_128k": "ab7f74303143d872a39f757c1012c0d58d4c7756fcd9e002e5c4421cb10e8bac",
+    "ckpt_wide_1320k": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413"
+  },
+  "p2_scope_rule": "Historical Gomoku7 P2 (af2f4c19/79ed984b) remains strictly scoped and unpromoted; never transferred to new encoders or multi-game pilots.",
+  "production_promotion": "HOLD"
+}
