@@ -53,3 +53,9 @@ Mutation — Pair self-contained anchor-free Whole-History BT-MLE ELO and triad 
 Sized Origin172 arenas to 4 NN suites x 576 games + 2 Rapfi NNUE suites (free + fair) x 128 games = 2560 total games (power at delta=0.05: NN=0.8822, Rapfi=0.7916, delta=0.10: 0.9998).
 
 Mutation — Lock 2,560-game same-evaluator HardBudget(8ms) arena schedule including direct BudgetAllocGpu vs BudgetAlloc head-to-head.
+
+## R10 Freeze Pre-Registered Origin172 Protocol, Isolated Endpoint Ledgers and Production HOLD
+
+Froze all Origin172 sealed seeds (panels 17200000+, training seeds 1721-1723, arenas 1729100-1729600, regret 1720300), all 9 deterministic mathematical proofs in proofs172.json (OPENBLAS_NUM_THREADS=1), isolated MathHarness endpoint ledgers (Latency, All-7 Learning + Ockham parsimony, 2,560-Game Same-Evaluator Arena + BT-MLE ELO, Production HOLD), and strict HOLD gate.
+
+Mutation — Seal Origin172 R01-R10 theoretical specification and proofs172.json before executing C01-C10.

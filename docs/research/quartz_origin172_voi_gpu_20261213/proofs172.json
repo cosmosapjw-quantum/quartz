@@ -1,0 +1,180 @@
+{
+  "R02_prior_ranked_vs_blind_stride_oncelock": {
+    "passed": true,
+    "zipf_exponent": 1.45,
+    "batch_slots_M": 12,
+    "lanes": {
+      "tictactoe": {
+        "K": 9,
+        "M": 12,
+        "blind_expected_mass_exact": "1",
+        "blind_expected_mass": 1.0,
+        "prior_ranked_top12_mass": 1.0,
+        "oncelock_poison_rate_blind": 0.0,
+        "oncelock_poison_rate_ranked_top12": 0.0,
+        "mass_gain_ratio": 1.0
+      },
+      "hex5": {
+        "K": 25,
+        "M": 12,
+        "blind_expected_mass_exact": "12/25",
+        "blind_expected_mass": 0.48,
+        "prior_ranked_top12_mass": 0.915454,
+        "oncelock_poison_rate_blind": 0.52,
+        "oncelock_poison_rate_ranked_top12": 0.0,
+        "mass_gain_ratio": 1.9072
+      },
+      "chess": {
+        "K": 35,
+        "M": 12,
+        "blind_expected_mass_exact": "12/35",
+        "blind_expected_mass": 0.342857,
+        "prior_ranked_top12_mass": 0.88799,
+        "oncelock_poison_rate_blind": 0.657143,
+        "oncelock_poison_rate_ranked_top12": 0.0,
+        "mass_gain_ratio": 2.59
+      },
+      "go9_cn": {
+        "K": 82,
+        "M": 12,
+        "blind_expected_mass_exact": "6/41",
+        "blind_expected_mass": 0.146341,
+        "prior_ranked_top12_mass": 0.838503,
+        "oncelock_poison_rate_blind": 0.853659,
+        "oncelock_poison_rate_ranked_top12": 0.0,
+        "mass_gain_ratio": 5.7298
+      },
+      "gomoku15": {
+        "K": 220,
+        "M": 12,
+        "blind_expected_mass_exact": "3/55",
+        "blind_expected_mass": 0.054545,
+        "prior_ranked_top12_mass": 0.803801,
+        "oncelock_poison_rate_blind": 0.945455,
+        "oncelock_poison_rate_ranked_top12": 0.0,
+        "mass_gain_ratio": 14.7364
+      }
+    }
+  },
+  "R03_calibrated_midsearch_gpu_voi_deadline": {
+    "passed": true,
+    "budget_us": 8000.0,
+    "c_gpu_us": 1600.0,
+    "c_sim_us": 40.0,
+    "m_eq_cpu_rollouts": 40,
+    "mse_cpu_rollout_equiv": 0.137625,
+    "mse_gpu_tier12_pv": 0.0118,
+    "mse_reduction_ratio": 11.6631,
+    "deadline_guard_us": 650.0,
+    "max_fire_elapsed_us": 5590.0,
+    "worst_case_finish_us": 7350.0,
+    "deadline_invariant_holds": true
+  },
+  "R04_wide_branching_top2_majority_gate": {
+    "passed": true,
+    "k_wide": 220,
+    "n_sims_wide": 36,
+    "s12_wide_exact": "5/18",
+    "majority_threshold": "1/2",
+    "gate_blocks_wide_starvation": true,
+    "s12_concentrated_exact": "7/12",
+    "gate_allows_concentrated": true,
+    "low_k_top2_variance_ratio": 0.666667,
+    "wide_starvation_regret_ungated": 0.9,
+    "wide_starvation_regret_gated": 0.0
+  },
+  "R05_lineage_1372_clone_invariant_quotient": {
+    "passed": true,
+    "total_lineage_rules": 1372,
+    "origin171_descendants": 1352,
+    "origin171_stages_added": 20,
+    "class_mass_k1": "1/505",
+    "class_mass_k850": "1/505",
+    "clone_invariance_exact": true,
+    "recovered_components": {
+      "lifetime_age_maturity": "blocks_done >= 4 (retained from Origin171)",
+      "top2_majority_gate": "x[1] + x[2] >= 0.50 (recovered from Origin169 feature #4)",
+      "prior_switch_early_stop": "removed under HardBudget (zero salvage dominance)"
+    }
+  },
+  "R06_nn_guided_go9_and_all7_factorial": {
+    "passed": true,
+    "go9_board_intersections": 81,
+    "old_max_plies": 72,
+    "old_horizon_precludes_board_fill": true,
+    "tromp_taylor_horizon": 162,
+    "game_rules_modified": false,
+    "n_panels": 3,
+    "n_seeds": 3,
+    "n_sources": 3,
+    "n_heads": 3,
+    "total_checkpoints": 81,
+    "n_families_all7": 7,
+    "orthogonal_3x3_max_recon_err": 0.0,
+    "orthogonal_3x3_sum_constraint_max": 5.551115123125783e-16
+  },
+  "R07_d4_fair_opening_and_odd_ply_sign": {
+    "passed": true,
+    "d4_group_order": 8,
+    "odd_ply_opening_len": 3,
+    "ply0_side_to_move": -1,
+    "true_targets_black_win": [
+      -1.0,
+      1.0,
+      -1.0,
+      1.0
+    ],
+    "naive_buggy_targets": [
+      1.0,
+      -1.0,
+      1.0,
+      -1.0
+    ],
+    "sign_inversion_mse": 4.0,
+    "renju_fair_opening_forbidden": true
+  },
+  "R08_anchor_free_bt_mle_invariance_curl": {
+    "passed": true,
+    "max_order_invariance_diff": 0.0,
+    "zero_mean_residual": 8.881784197001252e-15,
+    "chunk_split_invariance_diff": 0.0,
+    "elo_200_logistic_err": 0.024717,
+    "triad_cycle_curl_elo": 722.47,
+    "paired_se": 0.009901,
+    "unpaired_se": 0.05,
+    "paired_se_ratio": 0.198
+  },
+  "R09_prospective_origin172_power_table": {
+    "passed": true,
+    "nn_suites": 4,
+    "nn_pairs_per_suite": 288,
+    "nn_games_per_suite": 576,
+    "rapfi_suites": 2,
+    "rapfi_pairs_per_suite": 64,
+    "rapfi_games_per_suite": 128,
+    "total_arena_games": 2560,
+    "power_nn_delta_0.05": 0.8822,
+    "power_rapfi_delta_0.05": 0.7916,
+    "power_rapfi_delta_0.10": 0.9998
+  },
+  "R10_preregistered_origin172_protocol": {
+    "passed": true,
+    "sealed_seeds": {
+      "panels172_base": 17200000,
+      "training172_seeds": [
+        1721,
+        1722,
+        1723
+      ],
+      "arena172_base": 1729100,
+      "regret172_seed": 1720300
+    },
+    "endpoints": {
+      "latency": "all_families_p95_le_8ms AND wire_and_tier1_12_48_max_abs_diff <= 1e-4 AND false_cache_hits == 0",
+      "learning": "all7 (incl. Go9 & Chess), common5, common4 MSE + policy CE over 3 sealed NN-guided panels x 3 seeds x 3 sources x 3 heads = 81 GPU checkpoints",
+      "arena": "2,560 identical-evaluator HardBudget(8000us) paired games (incl. gomoku15_free_fair) with pair-bootstrap 95% CI, exact [0,1] censored bounds, AND anchor-free Whole-History BT-MLE ELO",
+      "production_n12": "HOLD preserved unless G_PROD_02/04(full)/05/06 verbatim specs are user-approved & verified"
+    },
+    "production_promotion_default": "HOLD"
+  }
+}
