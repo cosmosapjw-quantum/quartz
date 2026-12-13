@@ -89,3 +89,9 @@ Mutation — Add arbitrary-checkpoint DeployReader171 loader and verify BudgetAl
 Re-verified all 8 external game engines across 19 cells x 8 roots = 152 probes on Origin171 binary (3526763a7083f251): 150 legal moves, 2 GNU Go resignations, 0 illegal moves, 0 errors (diagnostic_only=True, teacher_targets=False). Re-verified G_PROD_07 pinned OpenSpiel Othello6/Othello8 (500+500 games = 0/500, 0/500 mismatches) and SB4 Chess 500-game codec (0 mismatches) on Origin171 binary alongside symmetric HardBudget(4000 us) exact simple-regret recovery of BudgetAlloc over SignedSwitch.
 
 Mutation — Re-verify all 8 external diagnostic engines and G_PROD_07/SB4 rule parity on the BudgetAlloc Origin171 release binary.
+
+## C06 Generate N10 sealed 4-panel x 3-source self-play dataset and D4/Z2 symmetry audit
+
+Generated 4 brand-new sealed self-play panels (seeds 17100000+) across 9 lanes x 3 controller sources (fixed, signed, alloc): 2,592 main games (2,078 finished) + 72 extended-ply Chess games (max_plies=180; alloc 24/24=100%, fixed 23/24, signed 15/24 finished). Exact + canonical D4/Z2 board-symmetry orbit deduplication against the union of all 3 training arms removed 11,784 exact overlaps plus 360 extra symmetry-leaked eval states. Generation wall time: fixed=177.65s, alloc=178.15s (symmetric cost), signed=140.88s.
+
+Mutation — Seal 2,664 fresh 3-source self-play games with matched sample/terminal counts and union-train D4/Z2 symmetry-orbit filtering for N10 3x3 factorial training.
