@@ -17,3 +17,9 @@ Mutation — Separate Tier-1 and Tier-12 EMA cost tracking in GpuPipeInner.
 Proved Tier-1-only Stage-0 when |legal|>11 and 6*est_t12 > rem yields 1.2845x sims vs FixedV5Eb on gomoku15_omok, 1.2163x on chess, and 1.2x on go9_cn while retaining full Stage-0 prior-ranked Tier-12 on cheap-GPU lanes.
 
 Mutation — Adaptive opportunity-cost Stage-0 prefetch in ControllerMode166::QuartzProd.
+
+## R04 prove game-agnostic tactical root shield soundness and HardBudget(8ms) invariance
+
+Proved zero false positives for pre-search O(L) 1-ply immediate win detection and post-search bounded (<=300 us, guard >=250 us) top-8 is_safe_move blunder veto using only GameState trait methods, fixing the snapshot_root unvisited-win bug.
+
+Mutation — Activate exact_terminal_value=true + pre-search 1-ply win + bounded top-8 safe-move veto under QuartzProd.
