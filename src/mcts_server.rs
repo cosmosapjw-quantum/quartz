@@ -2455,48 +2455,86 @@ fn search_gomoku15(line: &str, variant: GomokuVariant, iters: u32) -> String {
     } else {
         Gomoku15::new(variant)
     };
-    // Honor search_profile / penalty_mode / vl_mode / etc. overrides so the
-    // regression test can pin per-mode behavior from the JSON request.
+    // Honor search_profile / controller_mode / penalty_mode / vl_mode overrides so the
+    // server supports both QUARTZ production mode and baseline fallback without panicking.
     let overrides = parse_search_overrides(line);
-    let config = apply_search_overrides(gomoku15_quartz(variant), &overrides);
-    let qcfg = config.quartz.clone().unwrap();
+    let profile = parse_search_profile(line);
+    let config = apply_search_profile(
+        apply_search_overrides(gomoku15_quartz(variant), &overrides),
+        profile,
+    );
+    let (cert_opt, _cert_ns) = meta_root_certificate(&state, &config);
+    if let Some(cert) = cert_opt.filter(|c| meta_cert_acts(&config, c)) {
+        let best = cert.mv;
+        return format!(
+            "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":0.0000,\"p_flip\":0.0000,\"iters\":0}}",
+            best,
+            best as usize / 15,
+            best as usize % 15
+        );
+    }
     let eval: Arc<ShortRollout> = Arc::new(ShortRollout::new(12));
-    let engine = MctsEngine::new(state, eval, config);
-    let mut ctrl = QuartzController::new(iters, qcfg);
-    engine.run_quartz(&mut ctrl);
+    let engine = MctsEngine::new(state, eval, config.clone());
+    let (hbar_eff, p_flip) = if let Some(qcfg) = config.quartz.clone() {
+        let mut ctrl = QuartzController::new(iters, qcfg);
+        engine.run_quartz(&mut ctrl);
+        let s = ctrl.last_stats();
+        (f_or(s.hbar_eff, 0.0), f_or(s.p_flip, 0.0))
+    } else {
+        engine.run(&mut FixedIterations::new(iters));
+        (0.0, 0.0)
+    };
     let best = engine.best_move().unwrap_or(0);
-    let s = ctrl.last_stats();
     let it = engine.root.n_total.load(Ordering::Relaxed);
     format!(
         "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
         best,
         best as usize / 15,
         best as usize % 15,
-        f_or(s.hbar_eff, 0.0),
-        f_or(s.p_flip, 0.0),
+        hbar_eff,
+        p_flip,
         it
     )
 }
 
 fn search_chess(line: &str, default_960: bool, iters: u32) -> String {
     let state = chess_state_from_request(line, default_960);
-    let config = chess_quartz();
-    let qcfg = config.quartz.clone().unwrap();
+    let overrides = parse_search_overrides(line);
+    let profile = parse_search_profile(line);
+    let config = apply_search_profile(
+        apply_search_overrides(chess_quartz(), &overrides),
+        profile,
+    );
+    let (cert_opt, _cert_ns) = meta_root_certificate(&state, &config);
+    if let Some(cert) = cert_opt.filter(|c| meta_cert_acts(&config, c)) {
+        let best = cert.mv;
+        return format!(
+            "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":0.0000,\"p_flip\":0.0000,\"iters\":0}}",
+            best.0,
+            best.to_uci()
+        );
+    }
     let eval: Arc<ShortRollout> = Arc::new(ShortRollout::new(12));
-    let engine = MctsEngine::new(state, eval, config);
-    let mut ctrl = QuartzController::new(iters, qcfg);
-    engine.run_quartz(&mut ctrl);
+    let engine = MctsEngine::new(state, eval, config.clone());
+    let (hbar_eff, p_flip) = if let Some(qcfg) = config.quartz.clone() {
+        let mut ctrl = QuartzController::new(iters, qcfg);
+        engine.run_quartz(&mut ctrl);
+        let s = ctrl.last_stats();
+        (f_or(s.hbar_eff, 0.0), f_or(s.p_flip, 0.0))
+    } else {
+        engine.run(&mut FixedIterations::new(iters));
+        (0.0, 0.0)
+    };
     let best = engine
         .best_move()
         .unwrap_or_else(|| crate::games::chess::ChessMove::new(0, 0, 0));
-    let s = ctrl.last_stats();
     let it = engine.root.n_total.load(Ordering::Relaxed);
     format!(
         "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
         best.0,
         best.to_uci(),
-        f_or(s.hbar_eff, 0.0),
-        f_or(s.p_flip, 0.0),
+        hbar_eff,
+        p_flip,
         it
     )
 }
@@ -2535,14 +2573,38 @@ fn search_go(line: &str, size: usize, default_ruleset: GoRuleset, iters: u32) ->
             white_caps,
         )
     };
-    let config = go_quartz(size);
-    let qcfg = config.quartz.clone().unwrap();
+    let overrides = parse_search_overrides(line);
+    let profile = parse_search_profile(line);
+    let config = apply_search_profile(
+        apply_search_overrides(go_quartz(size), &overrides),
+        profile,
+    );
+    let (cert_opt, _cert_ns) = meta_root_certificate(&state, &config);
+    if let Some(cert) = cert_opt.filter(|c| meta_cert_acts(&config, c)) {
+        let best = cert.mv;
+        let n2 = size * size;
+        let ms = if best as usize == n2 {
+            "pass".into()
+        } else {
+            format!("({},{})", best as usize / size, best as usize % size)
+        };
+        return format!(
+            "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":0.0000,\"p_flip\":0.0000,\"iters\":0}}",
+            best, ms
+        );
+    }
     let eval: Arc<ShortRollout> = Arc::new(ShortRollout::new(12));
-    let engine = MctsEngine::new(state.clone(), eval, config);
-    let mut ctrl = QuartzController::new(iters, qcfg);
-    engine.run_quartz(&mut ctrl);
+    let engine = MctsEngine::new(state.clone(), eval, config.clone());
+    let (hbar_eff, p_flip) = if let Some(qcfg) = config.quartz.clone() {
+        let mut ctrl = QuartzController::new(iters, qcfg);
+        engine.run_quartz(&mut ctrl);
+        let s = ctrl.last_stats();
+        (f_or(s.hbar_eff, 0.0), f_or(s.p_flip, 0.0))
+    } else {
+        engine.run(&mut FixedIterations::new(iters));
+        (0.0, 0.0)
+    };
     let best = engine.best_move().unwrap_or(state.pass_action());
-    let s = ctrl.last_stats();
     let it = engine.root.n_total.load(Ordering::Relaxed);
     let n2 = size * size;
     let ms = if best as usize == n2 {
@@ -2554,8 +2616,8 @@ fn search_go(line: &str, size: usize, default_ruleset: GoRuleset, iters: u32) ->
         "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
         best,
         ms,
-        f_or(s.hbar_eff, 0.0),
-        f_or(s.p_flip, 0.0),
+        hbar_eff,
+        p_flip,
         it
     )
 }
@@ -2742,6 +2804,19 @@ pub fn serve() {
         }
 
         let resp = match cmd {
+            "tt_stats" => {
+                let (hits, puts, drops, evicts, live) = crate::mcts::tt::tt_pool_stats164();
+                format!(
+                    "{{\"cap_bytes\":{},\"live_bytes\":{},\"peak_bytes\":{},\"hits\":{},\"puts\":{},\"drops\":{},\"cap_evicts\":{}}}",
+                    crate::mcts::tt::tt_pool_cap_bytes164(),
+                    live,
+                    crate::mcts::tt::tt_pool_peak_bytes164(),
+                    hits,
+                    puts,
+                    drops,
+                    evicts
+                )
+            }
             "selfplay" => handle_selfplay(&line),
             "chess_state" => handle_chess_state(
                 &line,
@@ -7924,6 +7999,49 @@ mod tests {
         let cfg_base = apply_search_profile(apply_search_overrides(base, &ov_base), SearchProfile::Quartz);
         assert!(cfg_base.quartz.is_none());
         assert!(cfg_base.meta.is_none());
+
+        // Regression test: search_gomoku15 / search_chess / search_go must never panic under controller_mode="baseline" or "quartz_prod"
+        for cm in ["quartz_prod", "baseline"] {
+            let r_g = search_gomoku15(
+                &format!(r#"{{"cmd":"move","game":"gomoku15_renju","controller_mode":"{cm}","iters":8}}"#),
+                GomokuVariant::Renju,
+                8,
+            );
+            assert!(r_g.contains(r#""move":"#), "gomoku15 {cm} failed: {r_g}");
+            let r_c = search_chess(
+                &format!(r#"{{"cmd":"move","game":"chess","controller_mode":"{cm}","iters":8}}"#),
+                false,
+                8,
+            );
+            assert!(r_c.contains(r#""move":"#), "chess {cm} failed: {r_c}");
+            let r_go = search_go(
+                &format!(r#"{{"cmd":"move","game":"go9_cn","controller_mode":"{cm}","iters":8}}"#),
+                9,
+                GoRuleset::Chinese,
+                8,
+            );
+            assert!(r_go.contains(r#""move":"#), "go9_cn {cm} failed: {r_go}");
+        }
+
+        // Regression test: search_gomoku15 with controller_mode="quartz_prod" takes immediate 5-in-a-row win via META_FORCED
+        let mut board = vec![0i8; 225];
+        for c in 5..9 {
+            board[7 * 15 + c] = 1;
+            board[c] = -1;
+        }
+        let req_win = serde_json::json!({
+            "cmd": "move",
+            "game": "gomoku15_free",
+            "board": board,
+            "player": 1,
+            "controller_mode": "quartz_prod",
+            "iters": 8
+        })
+        .to_string();
+        let resp_win: serde_json::Value =
+            serde_json::from_str(&search_gomoku15(&req_win, GomokuVariant::Freestyle, 8)).unwrap();
+        let mv = resp_win["move"].as_u64().unwrap() as usize;
+        assert!(mv == 7 * 15 + 4 || mv == 7 * 15 + 9, "expected immediate win, got {resp_win}");
     }
 
     #[test]

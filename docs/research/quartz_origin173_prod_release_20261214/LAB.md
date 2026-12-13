@@ -83,3 +83,9 @@ Mutation — Commit C03 lineage173.py, descendants173.jsonl, lineage173.json, fr
 G_PROD_03 PASS: clean git archive HEAD rebuild bit-identical SHA-256=427da5506d2a9dda (portable AVX2/FMA=True). G_PROD_04 PASS: Chess SB4 500 games=0 mismatches, all-9-lane perspective/odd-ply=0 mismatches, 6-comp key169 false hits=0, Tier-(1,12,48) CUDA graph & wire max err=9.54e-07 <= 1e-4, HardBudget(8000 us) max family p95=7.81ms <= 8.0ms, >12ms=0, block0_overruns=0, VRAM=1034.0MiB; QuartzProd vs Fixed sim ratios on large lanes={'chess': 1.16, 'gomoku15_omok': 1.2, 'go9_cn': 1.13}.
 
 Mutation — Commit C04 g_prod_03_04_latency173.py, g_prod_03_04.json, and latency173.json.
+
+## C05 fix server baseline panic & TT peak_bytes telemetry, verify G_PROD_05 lifecycle/rollback/legacy-V5eb and G_PROD_07 oracles
+
+Fixed P0 baseline Option::unwrap() panic in search_gomoku15/search_chess/search_go and added atomic TT_POOL_PEAK_BYTES164 + cmd=tt_stats (updated binary SHA-256=0a4d282e1db6c65e). G_PROD_05 PASS: 1,200 interleaved multi-game server queries under QUARTZ173_PROD=1 (RSS drift=0.01MiB <= 16MiB, TT peak=24.591MiB > 0 & <= 32MiB, 0 panics on malformed/Renju-fair, quartz_prod & baseline modes ok), QUARTZ163_TT_REUSE=0 rollback=0B, legacy Origin165 V5_eb=0/60 mismatches. G_PROD_07 PASS: OpenSpiel Othello6/8=0/0 mismatches across 1,000 games, 8 external engines (152 probes, 0 illegal), adversarial audit pytest=14 passed, 1 warning in 5.38s (0 skipped).
+
+Mutation — Commit C05 src/mcts/tt.rs, src/mcts_server.rs, engines_and_server173.py, and g_prod_05_07.json.

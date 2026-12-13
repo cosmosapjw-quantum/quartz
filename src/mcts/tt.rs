@@ -31,7 +31,7 @@ use std::any::{Any, TypeId};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::ptr::NonNull;
-use std::sync::atomic::{AtomicPtr, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicPtr, AtomicU64, AtomicUsize, Ordering};
 
 // ─────────────────────────────────────────────
 // § 설정
@@ -133,6 +133,11 @@ static TT_POOL_HITS164: AtomicU64 = AtomicU64::new(0);
 static TT_POOL_PUTS164: AtomicU64 = AtomicU64::new(0);
 static TT_POOL_DROPS164: AtomicU64 = AtomicU64::new(0);
 static TT_POOL_CAP_EVICTS164: AtomicU64 = AtomicU64::new(0);
+static TT_POOL_PEAK_BYTES164: AtomicUsize = AtomicUsize::new(0);
+
+pub(crate) fn tt_pool_peak_bytes164() -> usize {
+    TT_POOL_PEAK_BYTES164.load(Ordering::Relaxed)
+}
 
 pub(crate) fn tt_pool_cap_bytes164() -> usize {
     static CAP: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
@@ -149,9 +154,10 @@ pub(crate) fn tt_pool_cap_bytes164() -> usize {
 extern "C" fn tt_profile_dump164() {
     let (hits, puts, drops, evicts, live) = tt_pool_stats164();
     eprintln!(
-        "{{\"quartz164_tt_profile\":{{\"cap_bytes\":{},\"live_bytes\":{},\"hits\":{},\"puts\":{},\"drops\":{},\"cap_evicts\":{}}}}}",
+        "{{\"quartz164_tt_profile\":{{\"cap_bytes\":{},\"live_bytes\":{},\"peak_bytes\":{},\"hits\":{},\"puts\":{},\"drops\":{},\"cap_evicts\":{}}}}}",
         tt_pool_cap_bytes164(),
         live,
+        tt_pool_peak_bytes164(),
         hits,
         puts,
         drops,
@@ -258,6 +264,7 @@ impl TtPool164 {
                     payload: Box::new(bucket),
                 });
                 self.total_bytes += entry_bytes;
+                TT_POOL_PEAK_BYTES164.fetch_max(self.total_bytes, Ordering::Relaxed);
                 TT_POOL_PUTS164.fetch_add(1, Ordering::Relaxed);
                 return;
             }
