@@ -23,3 +23,9 @@ Mutation — Add VOI-gated mid-search uncached 2-ply PV GPU batching with immedi
 Extended Origin171 R03 to wide-branching K=220, N=36 (Rapfi NNUE 15x15 Gomoku regime): when s1+s2=5/18 < 1/2, ungated FocusTop2 starves rank-4 tactical refutation (regret 0.90 vs 0.00). Recovering Origin169 lineage feature 'top two have majority' (s1+s2 >= 1/2) eliminates wide-board starvation while preserving low-K variance ratio 0.6667.
 
 Mutation — Gate FocusTop2Block on recovered Origin169 lineage feature top1_share + top2_share >= 0.50 without per-game tuning.
+
+## R05 Prove 1,372-Rule Lineage Clone-Invariant Behavioral Quotient and 3-Component Attribution
+
+Extended exact rational clone-invariance proof to 1372 lineage rules (1,352 Origin171 + 20 Origin171 stages): class mass for k=1 (1/505) equals k=850 (1/505). Isolated 3-component law: +lifetime_age (blocks>=4), +top2_majority (s1+s2>=0.50), -prior_switch early-stop.
+
+Mutation — Carry 1,372-rule clone-invariant quotienting into Origin172 lineage ledger with explicit component attribution.
