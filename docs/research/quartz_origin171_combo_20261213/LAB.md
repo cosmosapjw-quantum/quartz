@@ -11,3 +11,9 @@ Mutation — Initialize Origin171 N10/N12 workspace paths and record structural 
 Proved that under symmetric per-move HardBudget(B) with zero inter-move carryover, unused time has salvage shadow price rho_salvage = 0. Charging rho > 0 against Stop (as SignedSwitch did in N09) causes premature termination at 32 sims (p_err=0.2486, MSE=0.00781) vs full-budget 256 sims (p_err=0.0274, MSE=0.000977; 9.06x error reduction). Under HardBudget, Stop is strictly dominated whenever remaining time fits a guarded compute block.
 
 Mutation — Formalize zero-salvage KKT dominance separating per-move HardBudget allocation from DynamicBank early stopping.
+
+## R03 Derive two-operator bang-per-buck allocation and 3-arm starvation counterexample
+
+Derived optimal bang-per-buck allocation between CpuFastBlock (broad PUCT) and FocusTop2Block (concentrated top-2 edge variance reduction) under Tie162::Eb: capping FocusTop2 to mature contested roots (blocks_done >= 4, focus_done * 3 <= blocks_done, 0 < gap_12 < 1.25 * top1_std, r_focus > r_cpu + 0.02) cuts top-2 Q-difference variance ratio to 0.6667 while keeping >= 2/3 broad exploration floor. Explicit 3-arm counterexample shows unbounded FocusTop2 starves an optimal 3rd arm (1 visit vs 49 visits under capped BudgetAlloc).
+
+Mutation — Design BudgetAlloc mathematical allocation law with maturity floor, focus cap, SNR band, and conformal OOD fallback.
