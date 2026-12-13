@@ -53,3 +53,9 @@ Mutation — Freeze automated 8-gate verifier contract for C08.
 Verified 12-vector deterministic adversarial audit + independent read-only subagent review with strict monotonic remediation loop (Iter 1..5) and honest HOLD fallback on any unresolved P0/P1 or gate failure.
 
 Mutation — Freeze C09 convergent adversarial audit loop protocol.
+
+## R10 freeze pre-registered Origin173 production acceptance and 222-input offline replay protocol
+
+Froze complete C01..C10 execution contract, 222-input (98+91+27+2+2+2) byte-identical CPU replay contract, external backup/restore verification, and release tag v1.0.0-quartz-origin173 gating condition.
+
+Mutation — Complete R01-R10 theoretical foundation; proceed to C01.
