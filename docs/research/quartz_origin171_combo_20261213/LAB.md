@@ -77,3 +77,9 @@ Mutation — Replace destructive HardBudget early-stopping with budget-conservin
 Evaluated 1,352 lineage descendants (1,331 Origin170 + 21 Origin170 stages) under clone-invariant action-signature quotienting: collapsed to 505 unique behavioral signatures (847 duplicate behaviors quotiented out, zero duplicate evidence, parent_requalified=False). Symmetric HardBudget(4000 us) exact simple regret over 64 positions/lane: TicTacToe fixed=0.0625 vs signed_switch=0.3125 vs budget_alloc=0.0625 (full recovery); Othello6 fixed=0.0938 vs signed_switch=0.3125 vs budget_alloc=0.0938 (full recovery). Froze BudgetAlloc controller contract with 4 isolated MathHarness endpoint ledgers and two-block continuation held at SHADOW_HOLD.
 
 Mutation — Quotient 1,352-rule lineage, demonstrate full exact-regret recovery of BudgetAlloc over SignedSwitch under symmetric HardBudget, and freeze N10 controller contract.
+
+## C04 Verify 9-lane GPU wire parity and BudgetAlloc HardBudget(8ms) latency gate
+
+Verified Origin171 binary (3526763a7083f251) with wide 1.32M checkpoint across all 9 lanes on exclusive RTX 3070 (7,760 MiB free): wire parity json_unix vs bin_io_fast_unix <= 1e-4, graph vs eager <= 1e-4, 0 false cache hits. HardBudget(8000 us) F4 diagnostic comparing BudgetAlloc vs FixedV5Eb across all 9 lanes passed: all_families_p95_le_8ms=True, max_p95=7.81ms, over8=1/1,136 (0.088%), 0 block-0 overruns, and BudgetAlloc recovered full symmetric simulation volume on every lane (Connect4 993 vs 991, Hex5 838 vs 864, Chess 198 vs 200, Omok15 147 vs 150, Go9 217 vs 224 sims).
+
+Mutation — Add arbitrary-checkpoint DeployReader171 loader and verify BudgetAlloc preserves N03 HardBudget(8ms) compliance and 1e-4 wire parity.

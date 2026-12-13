@@ -1,0 +1,304 @@
+{
+  "schema": "origin171_latency_gate_c04/v1",
+  "binary_sha256": "3526763a7083f2517bf666b32826b96e6c2eb9a7792a52b1c3d6430ee1ea2a5c",
+  "checkpoint_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "torch": "2.11.0+cu128",
+  "total_moves": 1136,
+  "total_over8": 1,
+  "over8_rate": 0.0008802816901408451,
+  "total_block0_overruns": 0,
+  "family_max_p95_ms_hard_budget": {
+    "tictactoe": 3.21130125,
+    "othello": 6.503658999999992,
+    "connect4": 6.1634487,
+    "hex": 7.808856250000001,
+    "chess": 7.80002025,
+    "gomoku": 7.810727099999999,
+    "go": 7.797922
+  },
+  "all_families_p95_le_8ms": true,
+  "peak_vram_allocated_MiB": 425.57080078125,
+  "peak_vram_reserved_MiB": 1028.0,
+  "lanes": {
+    "tictactoe": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 16,
+        "mean_ms": 1.4288,
+        "p50_ms": 1.3092865,
+        "p95_ms": 2.646884,
+        "p99_ms": 3.04988,
+        "max_ms": 3.150629,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 16,
+        "mean_ms": 1.4622406875,
+        "p50_ms": 1.3613,
+        "p95_ms": 3.21130125,
+        "p99_ms": 4.1156938499999995,
+        "max_ms": 4.341792,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 896.0,
+      "b_mean_sims": 896.0,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    },
+    "othello6": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 58,
+        "mean_ms": 2.398282344827586,
+        "p50_ms": 2.6294684999999998,
+        "p95_ms": 4.454246249999999,
+        "p99_ms": 6.3254304,
+        "max_ms": 7.088136,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 58,
+        "mean_ms": 2.243142275862069,
+        "p50_ms": 2.5109945,
+        "p95_ms": 3.8303200499999996,
+        "p99_ms": 4.73706584,
+        "max_ms": 5.62529,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 882.7586206896551,
+      "b_mean_sims": 882.7586206896551,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    },
+    "othello8": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 117,
+        "mean_ms": 3.8442785811965816,
+        "p50_ms": 3.678899,
+        "p95_ms": 6.204654,
+        "p99_ms": 7.75987812,
+        "max_ms": 7.797428,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 117,
+        "mean_ms": 3.846125478632478,
+        "p50_ms": 3.930896,
+        "p95_ms": 6.503658999999992,
+        "p99_ms": 7.704851360000001,
+        "max_ms": 7.801836,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 978.3247863247864,
+      "b_mean_sims": 987.4871794871794,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    },
+    "gravity_connect4": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 67,
+        "mean_ms": 3.5806459999999998,
+        "p50_ms": 3.467809,
+        "p95_ms": 6.1634487,
+        "p99_ms": 7.110967080000001,
+        "max_ms": 7.275612,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 67,
+        "mean_ms": 3.5303806567164173,
+        "p50_ms": 3.578498,
+        "p95_ms": 6.1569210000000005,
+        "p99_ms": 6.926302620000004,
+        "max_ms": 7.73031,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 993.4328358208955,
+      "b_mean_sims": 990.8059701492538,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    },
+    "hex5": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 22,
+        "mean_ms": 6.781633681818182,
+        "p50_ms": 7.743551999999999,
+        "p95_ms": 7.808856250000001,
+        "p99_ms": 7.80935868,
+        "max_ms": 7.809462,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 22,
+        "mean_ms": 6.818327181818183,
+        "p50_ms": 7.73777,
+        "p95_ms": 7.80050935,
+        "p99_ms": 7.80263257,
+        "max_ms": 7.803028,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 838.1363636363636,
+      "b_mean_sims": 863.8636363636364,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    },
+    "chess": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 113,
+        "mean_ms": 7.7470273893805315,
+        "p50_ms": 7.778021,
+        "p95_ms": 7.7979472,
+        "p99_ms": 7.80290328,
+        "max_ms": 7.805322,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 112,
+        "mean_ms": 7.7820392767857145,
+        "p50_ms": 7.781188,
+        "p95_ms": 7.80002025,
+        "p99_ms": 7.81502767,
+        "max_ms": 8.838697,
+        "over8": 1,
+        "over8_rate": 0.008928571428571428
+      },
+      "a_mean_sims": 198.15929203539824,
+      "b_mean_sims": 200.38392857142858,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 1
+    },
+    "gomoku7": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 27,
+        "mean_ms": 6.8034408518518505,
+        "p50_ms": 7.748615,
+        "p95_ms": 7.810727099999999,
+        "p99_ms": 7.81440932,
+        "max_ms": 7.815532,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 28,
+        "mean_ms": 6.335716428571429,
+        "p50_ms": 7.5798865,
+        "p95_ms": 7.80939065,
+        "p99_ms": 7.81232699,
+        "max_ms": 7.812587,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 936.7777777777778,
+      "b_mean_sims": 958.4285714285714,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    },
+    "gomoku15_omok": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 24,
+        "mean_ms": 7.501743458333333,
+        "p50_ms": 7.70364,
+        "p95_ms": 7.74367285,
+        "p99_ms": 7.74564841,
+        "max_ms": 7.746001,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 24,
+        "mean_ms": 7.553947291666667,
+        "p50_ms": 7.7118660000000006,
+        "p95_ms": 7.74122445,
+        "p99_ms": 7.7742356599999995,
+        "max_ms": 7.783702,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 147.29166666666666,
+      "b_mean_sims": 150.20833333333334,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    },
+    "go9_cn": {
+      "games": 4,
+      "a_ctrl": "budget_alloc",
+      "b_ctrl": "fixed_v5eb",
+      "a_move": {
+        "n": 124,
+        "mean_ms": 7.770686306451613,
+        "p50_ms": 7.77762,
+        "p95_ms": 7.797922,
+        "p99_ms": 7.80334777,
+        "max_ms": 7.813218,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "b_move": {
+        "n": 124,
+        "mean_ms": 7.773555137096775,
+        "p50_ms": 7.7797995,
+        "p95_ms": 7.7950042,
+        "p99_ms": 7.80311984,
+        "max_ms": 7.807868,
+        "over8": 0,
+        "over8_rate": 0.0
+      },
+      "a_mean_sims": 217.2016129032258,
+      "b_mean_sims": 223.69354838709677,
+      "block0_overruns_a": 0,
+      "block0_overruns_b": 0,
+      "deadline_misses_a": 0,
+      "deadline_misses_b": 0
+    }
+  }
+}
