@@ -35,3 +35,9 @@ Mutation — Carry 1,372-rule clone-invariant quotienting into Origin172 lineage
 Proved T_max=72 < 81 mathematically precluded board-fill double-pass on 9x9 Go; using NN-guided self-play at standard Tromp-Taylor horizon T_max=162 unlocks double-pass area-scored termination with zero rule changes. Verified exact orthogonal 3x3 decomposition across all 7 families (max recon err=0.00e+00, sum constraint=5.55e-16).
 
 Mutation — Design 3-panel x 3-seed x 3-source x 3-head = 81-checkpoint NN-guided all7 GPU factorial with Tromp-Taylor horizon on Go9.
+
+## R07 Prove D4 Fair-Opening Balance Uniqueness and Odd-Ply Value-Target Sign Theorem
+
+Formalized |D4|=8 canonical opening deduplication for LocalBoxBalanced openings (strictly rejecting Renju) and proved odd-ply openings (ply 0 side_to_move=-1) cause maximal MSE=4.0 if naive start_player=+1 is assumed.
+
+Mutation — Integrate D4-unique gomoku15_free_fair balanced openings into Origin172 Rapfi arena evaluation alongside gomoku15_free.
