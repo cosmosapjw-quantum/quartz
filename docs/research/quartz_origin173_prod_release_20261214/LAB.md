@@ -65,3 +65,9 @@ Mutation — Complete R01-R10 theoretical foundation; proceed to C01.
 Verified all 220 historical inputs byte-identically (verify168, verify169, verify170, verify171, verify172), pinned Origin172 binary b182e9b7fd82 and PRODUCTION_GATES_SPEC.json 88612c878d3d (8 gates), and preserved initial HOLD until all 8 gates and independent audit pass.
 
 Mutation — Commit C01 baseline173.py and baseline.json.
+
+## C02 implement ControllerMode166::QuartzProd, Killer-Refutation tactical shield, and mcts_server/tie162 production wiring
+
+Implemented ControllerMode166::QuartzProd (separate tier1_ema_ns/tier12_ema_ns, opportunity-cost adaptive Stage-0 prefetch_stage0_prod, 7*est_t12 mid-search GPU gate, exact_terminal_value=true, game-agnostic O(L) 1-ply win + Killer-Refutation bounded blunder veto with aligned HardBudget guards), QUARTZ173_PROD=1 in tie162.rs (preserving QUARTZ163_TT_REUSE=0 rollback), and controller_mode quartz_prod/baseline in mcts_server.rs. Reproducible release binary SHA-256=427da5506d2a9ddaa7b396061c6979f121c44732f57807dead4159f9e083d43c. Release tests: test result: ok. 930 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 0.95s; Idea-Foundry tests: test result: ok. 971 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 1.00s.
+
+Mutation — Commit Rust C02 production controller, server wiring, and unit tests.

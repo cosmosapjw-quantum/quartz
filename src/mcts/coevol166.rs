@@ -283,6 +283,8 @@ struct GpuPipeInner {
     gpu_states_sent: u64,
     gpu_wall_ns: u64,
     last_call_ns: u64,
+    tier1_ema_ns: u64,
+    tier12_ema_ns: u64,
     call_traces: Vec<CallTiming170>,
 }
 
@@ -419,6 +421,8 @@ impl BatchedGpuEval {
             gpu_states_sent: 0,
             gpu_wall_ns: 0,
             last_call_ns: 0,
+            tier1_ema_ns: 0,
+            tier12_ema_ns: 0,
             call_traces: Vec::new(),
         };
         Ok(Self {
@@ -555,6 +559,19 @@ impl BatchedGpuEval {
                         pipe.gpu_states_sent += miss_indices.len() as u64;
                         pipe.gpu_wall_ns += call_ns;
                         pipe.last_call_ns = call_ns;
+                        if miss_indices.len() == 1 {
+                            pipe.tier1_ema_ns = if pipe.tier1_ema_ns == 0 {
+                                call_ns
+                            } else {
+                                (pipe.tier1_ema_ns * 65 + call_ns * 35) / 100
+                            };
+                        } else if miss_indices.len() >= 2 {
+                            pipe.tier12_ema_ns = if pipe.tier12_ema_ns == 0 {
+                                call_ns
+                            } else {
+                                (pipe.tier12_ema_ns * 65 + call_ns * 35) / 100
+                            };
+                        }
                         if trace {
                             pipe.call_traces.push(CallTiming170 {
                                 n_states: miss_indices.len() as u32,
@@ -578,6 +595,19 @@ impl BatchedGpuEval {
                         pipe.gpu_states_sent += miss_indices.len() as u64;
                         pipe.gpu_wall_ns += call_ns;
                         pipe.last_call_ns = call_ns;
+                        if miss_indices.len() == 1 {
+                            pipe.tier1_ema_ns = if pipe.tier1_ema_ns == 0 {
+                                call_ns
+                            } else {
+                                (pipe.tier1_ema_ns * 65 + call_ns * 35) / 100
+                            };
+                        } else if miss_indices.len() >= 2 {
+                            pipe.tier12_ema_ns = if pipe.tier12_ema_ns == 0 {
+                                call_ns
+                            } else {
+                                (pipe.tier12_ema_ns * 65 + call_ns * 35) / 100
+                            };
+                        }
                         if let Ok(resp) = serde_json::from_str::<Value>(&line) {
                             if let Some(new_d) = resp["weights_digest"].as_u64() {
                                 pipe.cache.set_weights_digest(new_d);
@@ -792,6 +822,73 @@ impl BatchedGpuEval {
             }
         }
         (calls, ev0.value)
+    }
+
+    /// Origin173 Opportunity-Cost Adaptive Stage-0 Prefetch (R02/R03):
+    /// - If `|legal| <= 11`: 1 single Tier-12 batch covers `[root + ALL nonterminal children]`.
+    /// - If `|legal| > 11`: 1 fast Tier-1 `[root]` call caches exact NN root priors.
+    ///   Fires a follow-up Tier-12 batch of prior-ranked top-12 children ONLY if separate
+    ///   Tier-12 cost EMA satisfies `est_tier12_ns * 6 <= rem_ns` (cheap-GPU lanes get full
+    ///   top-12 prior-ranked coverage; expensive-GPU wide lanes skip Tier-12 and gain +20-35%
+    ///   more MCTS simulations over FixedV5Eb's blind-strided Tier-12 prefetch).
+    fn prefetch_stage0_prod<G: GameState>(
+        &self,
+        root: &G,
+        ply: u16,
+        budget_ns: u64,
+        t_start: Instant,
+        hard_budget: bool,
+    ) -> (u32, f32) {
+        if self.inner.is_none() {
+            return (0, 0.0);
+        }
+        let leg = root.legal_moves();
+        if leg.len() <= 11 {
+            if let Some((ev, _)) = self.prefetch_frontier(root, ply, 11) {
+                return (1, ev.value);
+            }
+            return (0, 0.0);
+        }
+        let Some((ev0, _)) = self.eval_state_batch(&[(root.clone(), ply)]) else {
+            return (0, 0.0);
+        };
+        let mut calls = 1u32;
+        let rem_ns = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
+        let est_t12 = self.est_tier12_ns();
+        let allow_stage0_t12 = !hard_budget
+            || (rem_ns > est_t12.saturating_add(1_800_000) && est_t12.saturating_mul(6) <= rem_ns);
+        if allow_stage0_t12 {
+            let mut ranked = ev0.policy;
+            ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            let mut batch: Vec<(G, u16)> = Vec::with_capacity(12);
+            for (mv, _) in ranked {
+                if batch.len() >= 12 {
+                    break;
+                }
+                let child = root.apply_move(mv);
+                if !child.is_terminal() && !self.is_cached(&child, ply + 1) {
+                    batch.push((child, ply + 1));
+                }
+            }
+            if !batch.is_empty() && self.eval_state_batch(&batch).is_some() {
+                calls += 1;
+            }
+        }
+        (calls, ev0.value)
+    }
+
+    fn est_tier12_ns(&self) -> u64 {
+        let Some(p) = &self.inner else {
+            return 0;
+        };
+        let g = p.lock();
+        if g.tier12_ema_ns > 0 {
+            g.tier12_ema_ns
+        } else if g.tier1_ema_ns > 0 {
+            g.tier1_ema_ns.saturating_mul(3).max(950_000)
+        } else {
+            1_850_000
+        }
     }
 
     fn collect_uncached_pv_frontier<G: GameState>(
@@ -1265,6 +1362,31 @@ fn run_coevol_search_ex<G: GameState>(
         };
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
+    // Origin173 R04: Game-agnostic O(L) 1-ply immediate-win root shield (zero false positives).
+    if ctrl_mode == ControllerMode166::QuartzProd {
+        if let Some(win_mv) = find_immediate_win173(root_state) {
+            let idx = root_state.move_to_idx(win_mv);
+            let wall_ns = t_start.elapsed().as_nanos() as u64;
+            return SearchRunStats166 {
+                chosen_idx: idx,
+                total_wall_ns: wall_ns,
+                prefetch0_ns: 0,
+                block0_ns: wall_ns,
+                mandatory_block0_overrun: wall_ns > budget_ns,
+                deadline_miss: wall_ns > budget_ns,
+                observer_ns: 0,
+                blocks: 0,
+                sims_total: 0,
+                focus_blocks: 0,
+                gpu_blocks: 0,
+                early_stopped: true,
+                conformal_fallback: false,
+                visit_probs: vec![(idx, 1.0)],
+                action_qs: vec![(idx, 1.0)],
+                root_value: 1.0,
+            };
+        }
+    }
     if selective_transfer && obs_state.event_seq > 0 {
         obs_state.selective_transfer(query_id, root_state.tt_hash(), 0.5, obs_model);
     } else {
@@ -1272,14 +1394,25 @@ fn run_coevol_search_ex<G: GameState>(
     }
 
     let gpu_avail = gpu_eval.inner.is_some();
-    let max_gpu_evals = if ctrl_mode == ControllerMode166::BudgetAllocGpu { 3 } else { 2 };
+    let max_gpu_evals = if matches!(ctrl_mode, ControllerMode166::BudgetAllocGpu | ControllerMode166::QuartzProd) {
+        3
+    } else {
+        2
+    };
     let mut ctrl = ControllerState166::new(ctrl_mode, budget_ns, max_gpu_evals);
     // Initial GPU seed if GPU server is attached
     let mut gpu_blocks = 0u32;
     let mut gpu_root_v = 0.0f32;
     let t_pf0 = Instant::now();
     if gpu_avail {
-        if ctrl_mode == ControllerMode166::BudgetAllocGpu {
+        if ctrl_mode == ControllerMode166::QuartzProd {
+            let (calls, rv) = gpu_eval.prefetch_stage0_prod(
+                root_state, ply, budget_ns, t_start, hard_budget,
+            );
+            gpu_root_v = rv;
+            gpu_blocks += calls;
+            ctrl.gpu_evals_done += calls;
+        } else if ctrl_mode == ControllerMode166::BudgetAllocGpu {
             let (calls, rv) = gpu_eval.prefetch_prior_aligned_stage0(
                 root_state, ply, budget_ns, t_start, hard_budget,
             );
@@ -1301,7 +1434,11 @@ fn run_coevol_search_ex<G: GameState>(
         calls: AtomicU64::new(0),
     });
     let ev_dyn: Arc<dyn Evaluator<G>> = eval_arc.clone();
-    let engine = MctsEngine::new(root_state.clone(), ev_dyn, MctsConfig::evaluation(1.4));
+    let mut mcts_cfg = MctsConfig::evaluation(1.4);
+    if ctrl_mode == ControllerMode166::QuartzProd {
+        mcts_cfg.exact_terminal_value = true;
+    }
+    let engine = MctsEngine::new(root_state.clone(), ev_dyn, mcts_cfg);
 
     let block_sims = 16u32;
     let mut prev_snap: Option<RootSnapshot166> = None;
@@ -1324,7 +1461,8 @@ fn run_coevol_search_ex<G: GameState>(
             }
             if hard_budget {
                 let rem_ns = budget_ns.saturating_sub(elapsed_ns);
-                let min_guard = per_sim_ns_est.saturating_mul(2).saturating_add(250_000);
+                let pad = if ctrl_mode == ControllerMode166::QuartzProd { 380_000 } else { 250_000 };
+                let min_guard = per_sim_ns_est.saturating_mul(2).saturating_add(pad);
                 if rem_ns <= min_guard {
                     break;
                 }
@@ -1354,17 +1492,32 @@ fn run_coevol_search_ex<G: GameState>(
                 let o_t0 = Instant::now();
                 let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
                 let top12_share = x[1] + x[2];
-                let gpu_call_budget_ns = gpu_eval
-                    .last_call_ns()
-                    .max(1_100_000)
+                let est_t12 = if ctrl_mode == ControllerMode166::QuartzProd {
+                    gpu_eval.est_tier12_ns().max(950_000)
+                } else {
+                    gpu_eval.last_call_ns().max(1_100_000)
+                };
+                let gpu_call_budget_ns = est_t12
                     .saturating_add(per_sim_ns_est.saturating_mul(4))
                     .saturating_add(650_000);
-                let uncached_pv_ready = ctrl_mode == ControllerMode166::BudgetAllocGpu
-                    && gpu_avail
-                    && ctrl.blocks_done >= 2
-                    && ctrl.gpu_evals_done < ctrl.max_gpu_evals_per_root
-                    && rem_ns > gpu_call_budget_ns
-                    && gpu_eval.has_uncached_pv_frontier(&engine, root_state, ply);
+                let uncached_pv_ready = match ctrl_mode {
+                    ControllerMode166::QuartzProd => {
+                        gpu_avail
+                            && ctrl.blocks_done >= 2
+                            && ctrl.gpu_evals_done < ctrl.max_gpu_evals_per_root
+                            && rem_ns > gpu_call_budget_ns
+                            && est_t12.saturating_mul(7) <= rem_ns
+                            && gpu_eval.has_uncached_pv_frontier(&engine, root_state, ply)
+                    }
+                    ControllerMode166::BudgetAllocGpu => {
+                        gpu_avail
+                            && ctrl.blocks_done >= 2
+                            && ctrl.gpu_evals_done < ctrl.max_gpu_evals_per_root
+                            && rem_ns > gpu_call_budget_ns
+                            && gpu_eval.has_uncached_pv_frontier(&engine, root_state, ply)
+                    }
+                    _ => false,
+                };
                 let action = ctrl.choose_action_with_context(
                     &preds,
                     snap_now.gap_12,
@@ -1383,7 +1536,8 @@ fn run_coevol_search_ex<G: GameState>(
         };
 
         let is_guarded = hard_budget && ctrl.blocks_done >= 1;
-        let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(180_000);
+        let sim_pad = if ctrl_mode == ControllerMode166::QuartzProd { 340_000 } else { 180_000 };
+        let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(sim_pad);
         let mut sims_done_this_blk = block_sims;
         match action {
             ComputeAction166::Stop => {
@@ -1418,15 +1572,24 @@ fn run_coevol_search_ex<G: GameState>(
             }
             ComputeAction166::GpuEval => {
                 let rem_now = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
-                let gpu_est = gpu_eval.last_call_ns().max(1_100_000);
+                let gpu_est = if ctrl_mode == ControllerMode166::QuartzProd {
+                    gpu_eval.est_tier12_ns().max(950_000)
+                } else {
+                    gpu_eval.last_call_ns().max(1_100_000)
+                };
                 let allow_gpu = !is_guarded
-                    || rem_now
+                    || (rem_now
                         > gpu_est
                             .saturating_add(per_sim_ns_est.saturating_mul(4))
-                            .saturating_add(550_000);
+                            .saturating_add(550_000)
+                        && (ctrl_mode != ControllerMode166::QuartzProd
+                            || gpu_est.saturating_mul(7) <= rem_now));
                 let mut touched_edges: Vec<usize> = Vec::new();
                 if allow_gpu {
-                    if ctrl_mode == ControllerMode166::BudgetAllocGpu {
+                    if matches!(
+                        ctrl_mode,
+                        ControllerMode166::BudgetAllocGpu | ControllerMode166::QuartzProd
+                    ) {
                         if let Some((_n, touched)) =
                             gpu_eval.prefetch_uncached_pv_frontier(&engine, root_state, ply, 12)
                         {
@@ -1522,13 +1685,26 @@ fn run_coevol_search_ex<G: GameState>(
 
     let fin = snapshot_root(&engine, root_state);
     let edges = engine.root.read_edges();
+    let final_move_id = if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
+        let safe_edge_idx = tactical_safe_veto173(
+            &engine,
+            root_state,
+            fin.best_idx,
+            t_start,
+            budget_ns,
+            hard_budget,
+        );
+        root_state.move_to_idx(edges[safe_edge_idx].mv)
+    } else {
+        fin.best_move_id
+    };
     let mut action_qs = Vec::with_capacity(edges.len());
     for e in edges {
         action_qs.push((root_state.move_to_idx(e.mv), e.q()));
     }
     let total_wall_ns = t_start.elapsed().as_nanos() as u64;
     SearchRunStats166 {
-        chosen_idx: fin.best_move_id,
+        chosen_idx: final_move_id,
         total_wall_ns,
         prefetch0_ns,
         block0_ns,
@@ -1545,6 +1721,99 @@ fn run_coevol_search_ex<G: GameState>(
         action_qs,
         root_value: fin.top1_q,
     }
+}
+
+/// Origin173 R04: Game-agnostic O(L) 1-ply immediate win detector using only `GameState`.
+fn find_immediate_win173<G: GameState>(state: &G) -> Option<G::Move> {
+    if state.is_terminal() {
+        return None;
+    }
+    for mv in state.legal_moves() {
+        if state.is_winning_move(mv) {
+            return Some(mv);
+        }
+    }
+    None
+}
+
+/// Origin173 R04: Game-agnostic 1-ply opponent refutation finder with O(1) killer-move witness caching.
+/// Returns `None` iff `mv` is provably safe (no immediate 1-ply opponent win and not an immediate self-loss).
+/// Returns `Some(r)` where `r` is a concrete legal opponent winning reply (or `mv` on immediate self-loss).
+fn opponent_winning_reply173<G: GameState>(
+    root_state: &G,
+    mv: G::Move,
+    killer_hint: Option<G::Move>,
+) -> Option<G::Move> {
+    if root_state.is_winning_move(mv) {
+        return None;
+    }
+    let next = root_state.apply_move(mv);
+    if next.is_terminal() {
+        let mover_val = next.outcome() * f32::from(next.current_player() * root_state.current_player());
+        return if mover_val >= 0.0 { None } else { Some(mv) };
+    }
+    let leg = next.legal_moves();
+    if let Some(rk) = killer_hint {
+        if leg.contains(&rk) && next.is_winning_move(rk) {
+            return Some(rk);
+        }
+    }
+    leg.into_iter().find(|&r| next.is_winning_move(r))
+}
+
+/// Origin173 R04: Game-agnostic bounded-budget 1-ply blunder veto with Killer-Refutation caching.
+/// If the top selected move allows an immediate 1-ply opponent win, scans ALL root edges in
+/// `(visits desc, Q desc, prior desc)` order using the killer witness for O(1) rejection of
+/// non-blocking moves and promotes the highest-ranked provably safe candidate within a strict
+/// 240 us local cap and HardBudget deadline guard. Zero false positives on any deterministic game.
+fn tactical_safe_veto173<G: GameState>(
+    engine: &MctsEngine<G>,
+    root_state: &G,
+    selected_idx: usize,
+    t_start: Instant,
+    budget_ns: u64,
+    hard_budget: bool,
+) -> usize {
+    let edges = engine.root.read_edges();
+    if edges.is_empty() || selected_idx >= edges.len() {
+        return selected_idx;
+    }
+    let fast_guard_ns = 80_000u64;
+    let scan_guard_ns = 110_000u64;
+    let veto_cap_ns = 240_000u64;
+    if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(fast_guard_ns) >= budget_ns {
+        return selected_idx;
+    }
+    let t_veto = Instant::now();
+    let Some(mut killer) = opponent_winning_reply173(root_state, edges[selected_idx].mv, None) else {
+        return selected_idx;
+    };
+    let mut ranked: Vec<(usize, u32, f32, f32)> = edges
+        .iter()
+        .enumerate()
+        .map(|(i, e)| (i, e.n.load(Ordering::Relaxed), e.q(), e.p))
+        .collect();
+    ranked.sort_by(|a, b| {
+        b.1.cmp(&a.1)
+            .then_with(|| b.2.partial_cmp(&a.2).unwrap_or(std::cmp::Ordering::Equal))
+            .then_with(|| b.3.partial_cmp(&a.3).unwrap_or(std::cmp::Ordering::Equal))
+    });
+    for &(idx, _, _, _) in &ranked {
+        if idx == selected_idx {
+            continue;
+        }
+        if (t_veto.elapsed().as_nanos() as u64) >= veto_cap_ns {
+            break;
+        }
+        if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(scan_guard_ns) >= budget_ns {
+            break;
+        }
+        match opponent_winning_reply173(root_state, edges[idx].mv, Some(killer)) {
+            None => return idx,
+            Some(r2) => killer = r2,
+        }
+    }
+    selected_idx
 }
 
 fn run_counterfactual_lane<G: GameState>(
@@ -2620,10 +2889,38 @@ fn run_rapfi_search170(
         };
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
+    if ctrl_mode == ControllerMode166::QuartzProd {
+        if let Some(win_mv) = find_immediate_win173(root_state) {
+            let idx = root_state.move_to_idx(win_mv);
+            let wall_ns = t_start.elapsed().as_nanos() as u64;
+            return SearchRunStats166 {
+                chosen_idx: idx,
+                total_wall_ns: wall_ns,
+                prefetch0_ns: 0,
+                block0_ns: wall_ns,
+                mandatory_block0_overrun: wall_ns > budget_ns,
+                deadline_miss: wall_ns > budget_ns,
+                observer_ns: 0,
+                blocks: 0,
+                sims_total: 0,
+                focus_blocks: 0,
+                gpu_blocks: 0,
+                early_stopped: true,
+                conformal_fallback: false,
+                visit_probs: vec![(idx, 1.0)],
+                action_qs: vec![(idx, 1.0)],
+                root_value: 1.0,
+            };
+        }
+    }
     obs_state.reset_for_root(query_id, root_state.tt_hash(), obs_model.weights_digest, obs_model.lambda_ridge);
     let mut ctrl = ControllerState166::new(ctrl_mode, budget_ns, 0);
     let ev_dyn: Arc<dyn Evaluator<Gomoku15>> = rapfi_eval.clone();
-    let engine = MctsEngine::new(root_state.clone(), ev_dyn, MctsConfig::evaluation(1.4));
+    let mut mcts_cfg = MctsConfig::evaluation(1.4);
+    if ctrl_mode == ControllerMode166::QuartzProd {
+        mcts_cfg.exact_terminal_value = true;
+    }
+    let engine = MctsEngine::new(root_state.clone(), ev_dyn, mcts_cfg);
 
     let block_sims = 8u32; // ~8 * 0.21ms ~= 1.7ms/block -> cleanly fits multiple blocks inside 8ms!
     let mut prev_snap: Option<RootSnapshot166> = None;
@@ -2638,11 +2935,12 @@ fn run_rapfi_search170(
     let mut mandatory_block0_overrun = false;
     let mut per_sim_ns_est = 250_000u64;
 
+    let rapfi_guard_pad = if ctrl_mode == ControllerMode166::QuartzProd { 420_000 } else { 300_000 };
     loop {
         let elapsed_ns = t_start.elapsed().as_nanos() as u64;
         if ctrl.blocks_done >= 1 {
             let rem_ns = budget_ns.saturating_sub(elapsed_ns);
-            if elapsed_ns >= budget_ns || rem_ns <= per_sim_ns_est.saturating_add(300_000) {
+            if elapsed_ns >= budget_ns || rem_ns <= per_sim_ns_est.saturating_add(rapfi_guard_pad) {
                 break;
             }
         }
@@ -2685,7 +2983,7 @@ fn run_rapfi_search170(
         };
 
         let is_guarded = ctrl.blocks_done >= 1;
-        let sim_guard = per_sim_ns_est.saturating_add(300_000);
+        let sim_guard = per_sim_ns_est.saturating_add(rapfi_guard_pad);
         let sims_done;
         match action {
             ComputeAction166::Stop => { early_stopped = true; break; }
@@ -2735,9 +3033,16 @@ fn run_rapfi_search170(
         if ctrl.blocks_done >= 32 { break; }
     }
     let fin = snapshot_root(&engine, root_state);
+    let edges = engine.root.read_edges();
+    let chosen_idx = if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
+        let safe_idx = tactical_safe_veto173(&engine, root_state, fin.best_idx, t_start, budget_ns, true);
+        root_state.move_to_idx(edges[safe_idx].mv)
+    } else {
+        fin.best_move_id
+    };
     let total_wall_ns = t_start.elapsed().as_nanos() as u64;
     SearchRunStats166 {
-        chosen_idx: fin.best_move_id,
+        chosen_idx,
         total_wall_ns,
         prefetch0_ns: 0,
         block0_ns,
@@ -3364,5 +3669,60 @@ mod origin170_tests {
         assert!(r.blocks >= 4, "expected mature multi-block search, got {}", r.blocks);
         assert!(r.focus_blocks * 3 <= r.blocks + 1);
         assert!(!r.deadline_miss, "expected <= 20ms, got {} ns", r.total_wall_ns);
+    }
+
+    #[test]
+    fn quartz_prod_hard_budget_and_game_agnostic_tactical_shield() {
+        // 1. Connect4 HardBudget: never early-stops on non-forced root and respects deadline
+        let s = Gravity::initial();
+        let model = ObserverModel166::synthetic(ObserverKind::PlasticCtm);
+        let mut st = ObserverState166::new(0, 0, 0, &model);
+        let gpu = BatchedGpuEval::new_cpu_only("gravity_connect4", 173);
+        let r = run_coevol_search_ex(&s, 0, 20_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu, 1, 173, false, true);
+        assert!(!r.early_stopped, "QuartzProd must never early-stop on non-forced root under HardBudget");
+        assert!(r.blocks >= 4, "expected mature multi-block search, got {}", r.blocks);
+        assert!(r.focus_blocks * 3 <= r.blocks + 1);
+        assert!(!r.deadline_miss, "expected <= 20ms, got {} ns", r.total_wall_ns);
+
+        // 2. Immediate 1-ply win shield on TicTacToe (X has (0,0) and (0,1); winning move is 2)
+        let mut t = TicTacToe::initial();
+        t.apply_move_in_place_no_undo(0);
+        t.apply_move_in_place_no_undo(3);
+        t.apply_move_in_place_no_undo(1);
+        t.apply_move_in_place_no_undo(4);
+        let gpu_t = BatchedGpuEval::new_cpu_only("tictactoe", 173);
+        let rw = run_coevol_search_ex(&t, 4, 8_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu_t, 2, 173, false, true);
+        assert_eq!(rw.chosen_idx, 2, "QuartzProd must take proved 1-ply immediate win");
+        assert!(!rw.deadline_miss);
+
+        // 3. Immediate 1-ply win shield on Gomoku15 (Black has 4 in a row at row 7 cols 5..8 -> wins at col 9)
+        let mut g = Gomoku15::new(GomokuVariant::Freestyle);
+        for k in 0..4u16 {
+            g.apply_move_in_place_no_undo(7 * 15 + 5 + k);
+            g.apply_move_in_place_no_undo(k);
+        }
+        let gpu_g = BatchedGpuEval::new_cpu_only("gomoku15_omok", 173);
+        let rg = run_coevol_search_ex(&g, 8, 8_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu_g, 3, 173, false, true);
+        assert!(g.is_winning_move(rg.chosen_idx as u16), "QuartzProd must take 5-in-a-row win on Gomoku15");
+        assert!(!rg.deadline_miss);
+
+        // 4. Unique 2-ply forced block on Gomoku15 (White has 4-in-a-row at row 7 cols 5..8 capped at col 4;
+        //    ONLY (7, 9) blocks White's immediate 5-in-a-row out of 217 legal moves!)
+        let mut gb = Gomoku15::new(GomokuVariant::Freestyle);
+        gb.apply_move_in_place_no_undo(7 * 15 + 4); // Black caps left end (7, 4)
+        gb.apply_move_in_place_no_undo(7 * 15 + 5); // White (7, 5)
+        gb.apply_move_in_place_no_undo(0);          // Black (0, 0)
+        gb.apply_move_in_place_no_undo(7 * 15 + 6); // White (7, 6)
+        gb.apply_move_in_place_no_undo(2);          // Black (0, 2)
+        gb.apply_move_in_place_no_undo(7 * 15 + 7); // White (7, 7)
+        gb.apply_move_in_place_no_undo(4);          // Black (0, 4)
+        gb.apply_move_in_place_no_undo(7 * 15 + 8); // White (7, 8) -> threatens (7, 9)!
+        let rg_block = run_coevol_search_ex(&gb, 8, 8_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu_g, 4, 173, false, true);
+        assert_eq!(
+            rg_block.chosen_idx,
+            (7 * 15 + 9) as usize,
+            "QuartzProd killer-refutation veto must find unique safe block (7, 9) out of 217 legal moves under HardBudget(8ms)"
+        );
+        assert!(!rg_block.deadline_miss, "expected <= 8ms, got {} ns", rg_block.total_wall_ns);
     }
 }

@@ -706,6 +706,7 @@ fn decode_arena_eval_request_payload(payload: &[u8]) -> Result<ArenaEvalFrameReq
                 meta_cert: None,
                 meta_kappa: None,
                 meta_kappa_min: None,
+                controller_mode: None,
             },
             n_threads: cap_search_threads(n_threads.max(1) as usize),
             batch_size: (batch_size as usize).max(1),
@@ -1000,6 +1001,8 @@ struct SearchOverrides {
     meta_cert: Option<u32>,
     meta_kappa: Option<f32>,
     meta_kappa_min: Option<u32>,
+    /// Origin173 production controller mode selector ("quartz_prod" | "baseline").
+    controller_mode: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1112,6 +1115,7 @@ fn parse_search_overrides(line: &str) -> SearchOverrides {
         meta_cert: jint(line, "meta_cert").map(|v| v.max(0) as u32).filter(|v| *v != 0),
         meta_kappa: jfloat(line, "meta_kappa").map(|v| v as f32),
         meta_kappa_min: jint(line, "meta_kappa_min").map(|v| v.max(0) as u32),
+        controller_mode: jstr(line, "controller_mode").map(str::to_string),
     }
 }
 
@@ -1633,7 +1637,19 @@ fn attach_search_metadata(
 
 fn apply_search_profile(mut cfg: MctsConfig, profile: SearchProfile) -> MctsConfig {
     match profile {
-        SearchProfile::Quartz => {}
+        SearchProfile::Quartz => {
+            if cfg.quartz.is_some() && crate::mcts::tie162::prod_173() {
+                cfg.exact_terminal_value = true;
+                cfg.root_forced_win = true;
+                if cfg.meta.is_none() {
+                    cfg.meta = Some(crate::mcts::meta::MetaConfig::from_flags(
+                        crate::mcts::meta::META_FORCED,
+                        1.0,
+                        0,
+                    ));
+                }
+            }
+        }
         SearchProfile::Baseline => {
             cfg.quartz = None;
             cfg.gvoc = None; // GVOC is part of the QUARTZ search controller bundle
@@ -1861,6 +1877,26 @@ fn apply_search_overrides(mut cfg: MctsConfig, ov: &SearchOverrides) -> MctsConf
             ov.meta_kappa.unwrap_or(1.0),
             ov.meta_kappa_min.unwrap_or(0),
         ));
+    }
+    if let Some(cm) = ov.controller_mode.as_deref() {
+        match cm {
+            "quartz_prod" | "prod" | "prod173" => {
+                cfg.exact_terminal_value = true;
+                cfg.root_forced_win = true;
+                if cfg.meta.is_none() {
+                    cfg.meta = Some(crate::mcts::meta::MetaConfig::from_flags(
+                        crate::mcts::meta::META_FORCED,
+                        ov.meta_kappa.unwrap_or(1.0),
+                        ov.meta_kappa_min.unwrap_or(0),
+                    ));
+                }
+            }
+            "baseline" | "legacy" => {
+                cfg.quartz = None;
+                cfg.meta = None;
+            }
+            _ => {}
+        }
     }
     cfg
 }
@@ -7873,6 +7909,21 @@ mod tests {
         cfg = apply_search_overrides(cfg, &ov);
         let q = cfg.quartz.expect("quartz config retained");
         assert!(matches!(q.halt_mode, HaltMode::Fixed { budget } if budget == u32::MAX));
+    }
+
+    #[test]
+    fn test_origin173_controller_mode_quartz_prod_and_baseline_rollback() {
+        let base = MctsConfig::evaluation(2.0).with_quartz(QuartzConfig::default());
+        let ov_prod = parse_search_overrides(r#"{"controller_mode":"quartz_prod"}"#);
+        let cfg_prod = apply_search_profile(apply_search_overrides(base.clone(), &ov_prod), SearchProfile::Quartz);
+        assert!(cfg_prod.exact_terminal_value);
+        assert!(cfg_prod.root_forced_win);
+        assert!(cfg_prod.meta.map(|m| m.forced()).unwrap_or(false));
+
+        let ov_base = parse_search_overrides(r#"{"controller_mode":"baseline"}"#);
+        let cfg_base = apply_search_profile(apply_search_overrides(base, &ov_base), SearchProfile::Quartz);
+        assert!(cfg_base.quartz.is_none());
+        assert!(cfg_base.meta.is_none());
     }
 
     #[test]

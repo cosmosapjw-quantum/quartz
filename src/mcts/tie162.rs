@@ -57,6 +57,12 @@ pub(crate) fn v5_eb_165() -> bool {
     *ON.get_or_init(|| std::env::var("QUARTZ165_V5_EB").as_deref() == Ok("1"))
 }
 
+pub(crate) fn prod_173() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var("QUARTZ173_PROD").as_deref() == Ok("1"))
+}
+
+#[allow(clippy::too_many_arguments)]
 fn parse_tristate_tt(
     lazy_env: Option<&str>,
     v3: bool,
@@ -65,11 +71,12 @@ fn parse_tristate_tt(
     v4: bool,
     v5: bool,
     v5_eb: bool,
+    prod173: bool,
 ) -> (bool, bool, bool) {
     let reuse = match reuse_env {
         Some("0") => false,
         Some("1") => true,
-        _ => v4 || v5 || v5_eb,
+        _ => v4 || v5 || v5_eb || prod173,
     };
     let pref = match pref_env {
         Some("0") => false,
@@ -95,6 +102,7 @@ pub(crate) fn tt_reuse163() -> bool {
             v4_163(),
             v5_164(),
             v5_eb_165(),
+            prod_173(),
         )
         .2
     })
@@ -111,6 +119,7 @@ pub(crate) fn lazy_prefetch163() -> bool {
             v4_163(),
             v5_164(),
             v5_eb_165(),
+            prod_173(),
         )
         .1
     })
@@ -127,6 +136,7 @@ pub(crate) fn lazy_tt162() -> bool {
             v4_163(),
             v5_164(),
             v5_eb_165(),
+            prod_173(),
         )
         .0
     })
@@ -140,6 +150,7 @@ fn parse_tt163(lazy_env: bool, v3: bool, pref_env: bool, reuse_env: bool, v4: bo
         pref_env.then_some("1"),
         reuse_env.then_some("1"),
         v4,
+        false,
         false,
         false,
     )
@@ -170,7 +181,7 @@ pub(crate) fn tie162() -> Result<Option<Tie162>, String> {
         parse162(
             std::env::var("QUARTZ162_TIE").ok().as_deref(),
             v3_162() || v4_163() || v5_164(),
-            v5_eb_165(),
+            v5_eb_165() || prod_173(),
         )
     })
     .clone()
@@ -400,22 +411,31 @@ mod tests162 {
 
     #[test]
     fn tie164_tristate_rollback_overrides_v4_and_v5() {
-        // Explicit QUARTZ163_TT_REUSE="0" must disable reuse, prefetch, and lazy even under V4, V5, or V5_EB.
-        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), true, false, false), (false, false, false));
-        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, true, false), (false, false, false));
-        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, false, true), (false, false, false));
-        assert_eq!(parse_tristate_tt(None, false, None, None, false, true, false), (true, true, true));
-        assert_eq!(parse_tristate_tt(None, false, None, None, false, false, true), (true, true, true));
-        assert_eq!(parse_tristate_tt(Some("1"), false, None, Some("0"), true, false, false), (true, false, false));
+        // Explicit QUARTZ163_TT_REUSE="0" must disable reuse, prefetch, and lazy even under V4, V5, V5_EB, or PROD173.
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), true, false, false, false), (false, false, false));
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, true, false, false), (false, false, false));
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, false, true, false), (false, false, false));
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, false, false, true), (false, false, false));
+        assert_eq!(parse_tristate_tt(None, false, None, None, false, true, false, false), (true, true, true));
+        assert_eq!(parse_tristate_tt(None, false, None, None, false, false, true, false), (true, true, true));
+        assert_eq!(parse_tristate_tt(None, false, None, None, false, false, false, true), (true, true, true));
+        assert_eq!(parse_tristate_tt(Some("1"), false, None, Some("0"), true, false, false, false), (true, false, false));
     }
 
     #[test]
     fn tie165_v5_eb_defaults_and_overrides() {
-        assert_eq!(parse_tristate_tt(None, false, None, None, false, false, true), (true, true, true));
-        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, false, true), (false, false, false));
+        assert_eq!(parse_tristate_tt(None, false, None, None, false, false, true, false), (true, true, true));
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, false, true, false), (false, false, false));
         assert_eq!(parse162(None, false, true), Ok(Some(Tie162::Eb)));
         assert_eq!(parse162(Some("hybrid"), false, true), Ok(Some(Tie162::Hybrid)));
         assert_eq!(parse162(Some("last"), false, true), Ok(Some(Tie162::Last)));
+    }
+
+    #[test]
+    fn tie173_prod_defaults_and_rollback() {
+        assert_eq!(parse_tristate_tt(None, false, None, None, false, false, false, true), (true, true, true));
+        assert_eq!(parse_tristate_tt(None, false, None, Some("0"), false, false, false, true), (false, false, false));
+        assert_eq!(parse162(None, false, true), Ok(Some(Tie162::Eb)));
     }
 
     #[test]
