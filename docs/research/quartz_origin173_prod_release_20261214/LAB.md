@@ -35,3 +35,9 @@ Mutation — Formulate 1,392-rule quotient protocol for C03.
 Proved zero cross-generation test leakage by filtering held-out all7 test boards against union(Gen1_train, Gen2_train) under exact + D4/Z2 canonicalization, and fixed Go9 finished-row preservation on balanced eval splits.
 
 Mutation — Freeze Gen0 -> Gen1 -> Gen2 teacher-free all7 co-evolution protocol for C06.
+
+## R07 verify 2,560-game same-evaluator arena power and 4-controller anchor-free BT-MLE invariance
+
+Verified exact 2,560-game same-evaluator arena schedule across 6 suites (SE=0.020833 at N=576) and anchor-free BT-MLE order/zero-sum invariance (err=0.0).
+
+Mutation — Freeze 2,560-game 6-suite same-evaluator arena + 4-controller BT-MLE design for C07.
