@@ -277,30 +277,74 @@ pub struct StaticGpuEvalEntry166 {
 #[derive(Default)]
 pub struct StaticGpuCache166 {
     map: HashMap<StaticGpuCacheKey166, StaticGpuEvalEntry166>,
+    header_counts: HashMap<(u16, u32, u64, i8, u16, u64), u32>,
     pub hits: u64,
     pub misses: u64,
+    pub fast_header_rejects: u64,
     pub invalidations: u64,
     pub active_weights_digest: u64,
     pub max_entries: usize,
 }
 
 impl StaticGpuCache166 {
+    #[inline]
+    fn header_of(key: &StaticGpuCacheKey166) -> (u16, u32, u64, i8, u16, u64) {
+        let ply = if key.canonical_board.len() >= 2 {
+            u16::from_le_bytes([key.canonical_board[0], key.canonical_board[1]])
+        } else {
+            0
+        };
+        (key.lane_id, key.encoder_rev, key.weights_digest, key.player, ply, key.state_hash)
+    }
+
     pub fn new(max_entries: usize, weights_digest: u64) -> Self {
         Self {
             map: HashMap::with_capacity(max_entries.min(4096)),
+            header_counts: HashMap::with_capacity(max_entries.min(4096)),
             hits: 0,
             misses: 0,
+            fast_header_rejects: 0,
             invalidations: 0,
             active_weights_digest: weights_digest,
             max_entries: max_entries.max(64),
         }
     }
 
+    pub fn clear(&mut self) {
+        self.map.clear();
+        self.header_counts.clear();
+    }
+
     pub fn set_weights_digest(&mut self, new_digest: u64) {
         if new_digest != self.active_weights_digest {
             self.map.clear();
+            self.header_counts.clear();
             self.active_weights_digest = new_digest;
             self.invalidations += 1;
+        }
+    }
+
+    /// O(1) exact header pre-filter (Origin170 R02): returns `false` iff no entry in `map`
+    /// can possibly equal any key with this header tuple, eliminating `encode_planes()` and
+    /// `legal_moves()` allocations on misses while preserving 100% exact key verification on hits.
+    #[inline]
+    pub fn may_contain_header(
+        &mut self,
+        lane_id: u16,
+        encoder_rev: u32,
+        weights_digest: u64,
+        player: i8,
+        ply: u16,
+        state_hash: u64,
+    ) -> bool {
+        if weights_digest != self.active_weights_digest
+            || !self.header_counts.contains_key(&(lane_id, encoder_rev, weights_digest, player, ply, state_hash))
+        {
+            self.misses += 1;
+            self.fast_header_rejects += 1;
+            false
+        } else {
+            true
         }
     }
 
@@ -324,6 +368,11 @@ impl StaticGpuCache166 {
         }
         if self.map.len() >= self.max_entries {
             self.map.clear();
+            self.header_counts.clear();
+        }
+        if !self.map.contains_key(&key) {
+            let hdr = Self::header_of(&key);
+            *self.header_counts.entry(hdr).or_insert(0) += 1;
         }
         self.map.insert(key, val);
     }
@@ -345,6 +394,55 @@ mod tests {
         cache.set_weights_digest(2002);
         assert!(cache.get(&k1).is_none());
         assert_eq!(cache.invalidations, 1);
+    }
+
+    #[test]
+    fn two_tier_cache_zero_false_hits_under_collision_and_mutations() {
+        let mut cache = StaticGpuCache166::new(256, 777);
+        let mk_board = |ply: u16, n_act: u64, p0: f32, legal: &[u64]| {
+            let mut b = Vec::new();
+            b.extend_from_slice(&ply.to_le_bytes());
+            b.extend_from_slice(&n_act.to_le_bytes());
+            b.extend_from_slice(&1u64.to_le_bytes());
+            b.extend_from_slice(&p0.to_bits().to_le_bytes());
+            for &a in legal { b.extend_from_slice(&a.to_le_bytes()); }
+            b
+        };
+        let base = StaticGpuCacheKey166 {
+            lane_id: 8, encoder_rev: 1, weights_digest: 777, player: 1,
+            state_hash: 0xABCD, canonical_board: mk_board(5, 225, 0.25, &[1, 2]),
+        };
+        cache.insert(base.clone(), StaticGpuEvalEntry166 { policy_probs: vec![(1, 0.6), (2, 0.4)], value: 0.125 });
+
+        // Exact header + exact key hits
+        assert!(cache.may_contain_header(8, 1, 777, 1, 5, 0xABCD));
+        assert!(cache.get(&base).is_some());
+
+        // Forced state_hash collision with 1-ULP plane change, legal permutation, or n_actions change:
+        // header matches, full key check strictly rejects (0 false hits!)
+        let ulp_f = f32::from_bits(0.25f32.to_bits() + 1);
+        for mut_board in [
+            mk_board(5, 225, ulp_f, &[1, 2]),
+            mk_board(5, 225, 0.25, &[2, 1]),
+            mk_board(5, 226, 0.25, &[1, 2]),
+        ] {
+            assert!(cache.may_contain_header(8, 1, 777, 1, 5, 0xABCD));
+            let k = StaticGpuCacheKey166 { canonical_board: mut_board, ..base.clone() };
+            assert!(cache.get(&k).is_none());
+        }
+
+        // Single header field mutations reject immediately in O(1)
+        assert!(!cache.may_contain_header(9, 1, 777, 1, 5, 0xABCD)); // lane
+        assert!(!cache.may_contain_header(8, 2, 777, 1, 5, 0xABCD)); // encoder_rev
+        assert!(!cache.may_contain_header(8, 1, 778, 1, 5, 0xABCD)); // weights_digest
+        assert!(!cache.may_contain_header(8, 1, 777, -1, 5, 0xABCD)); // player
+        assert!(!cache.may_contain_header(8, 1, 777, 1, 7, 0xABCD)); // ply
+        assert!(!cache.may_contain_header(8, 1, 777, 1, 5, 0xABCE)); // state_hash
+        assert_eq!(cache.fast_header_rejects, 6);
+
+        cache.clear();
+        assert!(!cache.may_contain_header(8, 1, 777, 1, 5, 0xABCD));
+        assert!(cache.get(&base).is_none());
     }
 
     #[test]
