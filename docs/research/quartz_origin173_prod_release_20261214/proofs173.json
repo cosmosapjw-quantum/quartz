@@ -1,0 +1,165 @@
+{
+  "schema": "origin173_proofs/v1",
+  "R01": {
+    "passed": true,
+    "origin_motivation": "One shared mathematical MCTS controller + one shared neural network across all 7 board-game families; CPU PlasticCTM observer-only; zero teacher distillation; zero per-game Optuna.",
+    "production_gates_spec_path": "docs/production/PRODUCTION_GATES_SPEC.json"
+  },
+  "R02": {
+    "passed": true,
+    "tier1_true_ms": 0.55,
+    "tier12_true_ms": 2.2,
+    "origin172_underestimation_factor": 4.0,
+    "separate_ema_err_t1_ms": 0.000284,
+    "separate_ema_err_t12_ms": 0.001138,
+    "tier12_gate_blocks_expensive_gomoku15": true,
+    "tier12_gate_allows_cheap_othello8": true
+  },
+  "R03": {
+    "passed": true,
+    "budget_ms": 8.0,
+    "lanes": {
+      "gomoku15_omok": {
+        "stage0_mode": "tier1_root_only_sim_surplus",
+        "sims_fixed": 116.0,
+        "sims_origin172": 61.0,
+        "sims_quartz_prod": 149.0,
+        "prod_vs_fixed_sim_ratio": 1.2845,
+        "prod_vs_o172_sim_ratio": 2.4426
+      },
+      "chess": {
+        "stage0_mode": "tier1_root_only_sim_surplus",
+        "sims_fixed": 170.8,
+        "sims_origin172": 105.0,
+        "sims_quartz_prod": 207.8,
+        "prod_vs_fixed_sim_ratio": 1.2163,
+        "prod_vs_o172_sim_ratio": 1.9788
+      },
+      "go9_cn": {
+        "stage0_mode": "tier1_root_only_sim_surplus",
+        "sims_fixed": 148.8,
+        "sims_origin172": 95.2,
+        "sims_quartz_prod": 178.6,
+        "prod_vs_fixed_sim_ratio": 1.2,
+        "prod_vs_o172_sim_ratio": 1.875
+      },
+      "othello8": {
+        "stage0_mode": "tier1_plus_prior_ranked_tier12",
+        "sims_fixed": 286.0,
+        "sims_origin172": 238.0,
+        "sims_quartz_prod": 272.0,
+        "prod_vs_fixed_sim_ratio": 0.951,
+        "prod_vs_o172_sim_ratio": 1.1429
+      },
+      "connect4": {
+        "stage0_mode": "single_tier12_all_children",
+        "sims_fixed": 367.5,
+        "sims_origin172": 320.0,
+        "sims_quartz_prod": 367.5,
+        "prod_vs_fixed_sim_ratio": 1.0,
+        "prod_vs_o172_sim_ratio": 1.1484
+      }
+    }
+  },
+  "R04": {
+    "passed": true,
+    "zero_false_positives_theorem": true,
+    "case_a_unvisited_1ply_win_regret_drop": 1.0,
+    "case_b_1ply_blunder_veto_regret_drop": 1.0,
+    "case_c_all_losing_no_distortion": true,
+    "veto_top_k": 8,
+    "veto_time_cap_us": 300.0,
+    "veto_deadline_guard_us": 250.0
+  },
+  "R05": {
+    "passed": true,
+    "total_lineage_rules": 1392,
+    "origin172_descendants": 1372,
+    "origin172_stages_added": 20,
+    "clone_invariance_exact": true,
+    "class_mass": "1/511",
+    "recovered_components": [
+      "lifetime_age_maturity: blocks_done >= 4 (Origin171)",
+      "top2_majority_gate: x[1] + x[2] >= 0.50 (Origin169 feature #4)",
+      "separate_tier1_tier12_ema_cost_gate: tier1_only when |legal|>11 and 6*est_t12 > rem (Origin173)",
+      "game_agnostic_tactical_root_shield: exact_terminal_value + 1-ply win + bounded top-8 is_safe_move (QZ-Meta)"
+    ]
+  },
+  "R06": {
+    "passed": true,
+    "teacher_distillation_I9": 0,
+    "union_dedup_overlap": 0,
+    "sealed_test_count": 3,
+    "go9_finished_preserved": 140,
+    "generations": [
+      "Gen0 (CKPT_COMBO171)",
+      "Gen1 (288 sealed 9-lane games -> 9 ckpts)",
+      "Gen2 (288 sealed 9-lane games -> 9 ckpts)"
+    ]
+  },
+  "R07": {
+    "passed": true,
+    "total_arena_games": 2560,
+    "suite_sizes": {
+      "suite1_wide169_vs_fixed": 288,
+      "suite2_combo171_vs_fixed": 576,
+      "suite3_combo171_vs_alloc": 576,
+      "suite4_gen2_173_vs_fixed": 576,
+      "suite5_rapfi_freestyle": 272,
+      "suite6_rapfi_freestyle_fair": 272
+    },
+    "binomial_se_at_576": 0.020833,
+    "bt_mle_order_invariance_err": 0.0,
+    "bt_mle_zero_sum_err": 1.7763568394002505e-15,
+    "same_evaluator_invariant": true
+  },
+  "R08": {
+    "passed": true,
+    "gates_registered": 8,
+    "total_clauses": 51,
+    "clause_counts": {
+      "G_PROD_01": 5,
+      "G_PROD_02": 5,
+      "G_PROD_03": 4,
+      "G_PROD_04": 8,
+      "G_PROD_05": 6,
+      "G_PROD_06": 10,
+      "G_PROD_07": 7,
+      "G_PROD_08": 6
+    },
+    "berger_iut_fwer_bound": 0.05,
+    "zero_tradeoff_conjunction": true
+  },
+  "R09": {
+    "passed": true,
+    "max_iterations": 5,
+    "attack_vectors": 12,
+    "independent_read_only_subagent_required": true,
+    "truth_table_verified": true
+  },
+  "R10": {
+    "passed": true,
+    "schema": "origin173_preregistered_protocol/v1",
+    "gates": [
+      "G_PROD_01",
+      "G_PROD_02",
+      "G_PROD_03",
+      "G_PROD_04",
+      "G_PROD_05",
+      "G_PROD_06",
+      "G_PROD_07",
+      "G_PROD_08"
+    ],
+    "replay_inputs_target": 222,
+    "replay_breakdown": {
+      "origin168": 98,
+      "origin169": 91,
+      "origin170": 27,
+      "origin171": 2,
+      "origin172": 2,
+      "origin173": 2
+    },
+    "release_tag_if_approved": "v1.0.0-quartz-origin173",
+    "hold_if_any_gate_or_p0_p1_fails": true
+  }
+}

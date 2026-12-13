@@ -5,3 +5,9 @@
 Re-confirmed original QUARTZ mission (single shared mathematical MCTS controller + single shared NN across all 7 board-game families, CPU PlasticCTM observer-only, zero teacher distillation, zero per-game Optuna) and froze verbatim machine-verifiable production gates spec G_PROD_01..G_PROD_08 reconciled from Origin165 R08, Origin166 VM01..VM17, Origin167, Audit-20261213, and Origin169-172.
 
 Mutation — Freeze docs/production/PRODUCTION_GATES_SPEC.json + common173.py before any code or experiment mutation.
+
+## R02 prove Tier-1 vs Tier-12 EMA separation theorem eliminating 4.0x GPU cost misestimation
+
+Proved Origin172's single last_call_ns scalar underestimated Tier-12 batch cost by 4.0x after Tier-1 calls; separate EMAs (tier1_ema_ns for n==1, tier12_ema_ns for n>=2) converge to err < 0.002 ms and block expensive Gomoku15 mid-search GPU batches while allowing cheap Othello8 batches.
+
+Mutation — Separate Tier-1 and Tier-12 EMA cost tracking in GpuPipeInner.
