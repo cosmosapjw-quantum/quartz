@@ -35,3 +35,9 @@ Mutation — Specify full 108-model 3x3 crossed factorial isolating controller s
 Pre-registered N10 parsimony criterion per DAG.md: a combination (e.g. alloc+spread) is selected over the simpler standalone candidate (fixed+spread) only if it improves both common5 and common4 in >= 3/4 sealed panels (null binomial tail 5/16) with lower macro MSE and non-inferior policy CE; otherwise retain the simpler standalone candidate.
 
 Mutation — Bind N10 combination selection to pre-registered panel-concordance Ockham parsimony rule.
+
+## R07 Prove coordinate-aligned diagonal variance vs isotropic trace separation
+
+Constructed two explicit 16x4 centered capsule clouds with identical mean (diff=0.0) and identical isotropic Frobenius trace (diff=0.0) that separate by L2=3.4641 under relative diagonal variance spread while maintaining exact slot-permutation invariance (diff=0.0), explaining why coordinate-aligned second-moment readout captures anisotropic tactical dispersion invisible to mean or isotropic trace.
+
+Mutation — Establish theoretical basis-sensitivity separation of diagonal spread from isotropic norm and mean readouts.
