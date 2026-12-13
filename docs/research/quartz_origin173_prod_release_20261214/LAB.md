@@ -89,3 +89,9 @@ Mutation — Commit C04 g_prod_03_04_latency173.py, g_prod_03_04.json, and laten
 Fixed P0 baseline Option::unwrap() panic in search_gomoku15/search_chess/search_go and added atomic TT_POOL_PEAK_BYTES164 + cmd=tt_stats (updated binary SHA-256=0a4d282e1db6c65e). G_PROD_05 PASS: 1,200 interleaved multi-game server queries under QUARTZ173_PROD=1 (RSS drift=0.01MiB <= 16MiB, TT peak=24.591MiB > 0 & <= 32MiB, 0 panics on malformed/Renju-fair, quartz_prod & baseline modes ok), QUARTZ163_TT_REUSE=0 rollback=0B, legacy Origin165 V5_eb=0/60 mismatches. G_PROD_07 PASS: OpenSpiel Othello6/8=0/0 mismatches across 1,000 games, 8 external engines (152 probes, 0 illegal), adversarial audit pytest=14 passed, 1 warning in 5.38s (0 skipped).
 
 Mutation — Commit C05 src/mcts/tt.rs, src/mcts_server.rs, engines_and_server173.py, and g_prod_05_07.json.
+
+## C06 run teacher-free (I9=0) Gen0->Gen1->Gen2 multi-generation all7 GPU training and 5 causal interventions
+
+Generated 576 sealed NN-guided self-play games (288 Gen1 + 288 Gen2 across all 9 lanes, QuartzProd) and trained 18 checkpoints (9 Gen1 + 9 Gen2) on RTX 3070 with zero teacher distillation (I9=0) and zero union-dedup train/test leakage. Active value families=7 (tictactoe, othello, connect4, hex, chess, gomoku, go). Sealed test progress (spread head): Gen0 MSE=1.01565/CE=2.34833 -> Gen1 MSE=1.20284/CE=2.27223 -> Gen2 MSE=0.85961/CE=2.22958 (non_degradation=True, causal_interventions=True, slot_perm_max_dv=2.38e-07, VRAM=2660.0MiB).
+
+Mutation — Commit C06 multigen_all7_173.py, panel_index173.json, and multigen_training173.json.
