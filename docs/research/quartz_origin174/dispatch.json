@@ -1,42 +1,28 @@
 {
-  "schema": "origin174_dispatch_c03/v1",
-  "attempt": 1,
+  "schema": "origin174_dispatch_c03/v2",
+  "attempt": 2,
   "node": "C03",
-  "binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
-  "canonical_build_flags": {
+  "binary_sha256": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
+  "previous_attempt1_binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
+  "remediation_root_cause": "Attempt-1 C08 revealed G_PROD_06 per-lane failure on suite1_wide169_prod_vs_fixed:othello8 (11/0/21 = 0.34375 < 0.40) caused by background host contention pushing Tier-12 latency (~1.30ms) past brittle 6*est_t12<=rem_ns and 7*est_t12<=rem_ns guards, starving medium-frontier fast-cap lanes of Stage-0 and PV Tier-12 GPU evaluations despite ~4.1ms unused budget slack at 64-block cap.",
+  "minimal_fix": {
+    "file": "src/mcts/coevol166.rs",
+    "predicates": [
+      "should_allow_stage0_tier12_174(leg_len, rem_ns, est_t12, hard_budget): allows Stage-0 Tier-12 when 6*est_t12<=rem_ns OR (leg_len<=24 && 3*est_t12<=rem_ns) with >=1.8ms guard.",
+      "has_cpu_ceiling_gpu_slack174(blocks_done, block_sims, raw_per_sim_ns, rem_ns, gpu_call_budget_ns, is_vclock): permits mid-search PV Tier-12 GpuEval when remaining time exceeds measured 64-block CPU cap + gpu_call_budget_ns (disabled in VirtualClock174 mode to preserve exact parity)."
+    ],
+    "game_agnostic": true,
+    "red_test_log": "/home/cosmosapjw/quantum/research/quartz_origin174_production_run/attempt-2/C03/red_test.log",
+    "green_tests": [
+      "cargo test --release --bin mcts_demo origin174 (3 passed, 0 failed)",
+      "probe_server.py 40/40 (rc=0)",
+      "pytest -v tests/test_origin174_server.py tests/test_origin174_dispatch.py (all passed)"
+    ]
+  },
+  "build_flags": {
     "CARGO_INCREMENTAL": "0",
     "CARGO_PROFILE_RELEASE_LTO": "false",
     "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "8",
-    "RUSTFLAGS": "--remap-path-prefix=<src_dir>=/quartz_src",
-    "no_target_cpu_native": true
-  },
-  "shared_search_consumers": {
-    "gpu_and_cpu_9_lanes": "coevol166::run_coevol_search_ex (via run_coevol_search_ex_vclock)",
-    "rapfi_gomoku15": "coevol166::run_rapfi_search170",
-    "baseline_legacy_isolated": "mcts_server::baseline_isolated (ShortRollout/FixedIterations/QuartzController isolated)"
-  },
-  "supported_production_controllers": [
-    "quartz_prod",
-    "quartz_voi_lc174",
-    "fixed",
-    "budget_alloc",
-    "budget_alloc_gpu",
-    "signed_switch"
-  ],
-  "resolved_audit_finding": "[P0-02] Production path equivalence: --server and --coevol166 execute identical shared search across all 9 lanes; silent ShortRollout/FixedIterations bypass prevented and evaluator_not_loaded enforced when require_evaluator=true or evaluator='gpu'|'rapfi' without attached evaluator.",
-  "added_server_commands": [
-    "configure_prod (loads persistent GPU socket / Rapfi / PlasticCTM observer with SHA-256 verification and clear_cache including thread-local TT pool clear)",
-    "sample_openings (deterministic 9-lane + gomoku15_freestyle_fair opening sampler for server-driven arena)"
-  ],
-  "verification": {
-    "rust_origin174_tests_passed": 2,
-    "rust_origin174_tests_failed": 0,
-    "probe_server_40_green": true,
-    "pytest_server_and_dispatch_passed": 6,
-    "pytest_server_and_dispatch_failed": 0,
-    "pytest_c02_c03_c04_passed": 8
-  },
-  "observer166_rs_sha256": "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b",
-  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
-  "c03_refinement_note": "Sealed VirtualClock174 est_t12 against wall-clock EMA leakage (coevol166.rs:1597) and guarded GPU-specific 380us/340us hard-budget padding by gpu_avail (coevol166.rs:1561,1641); zero change to GPU-attached real-time production search."
+    "RUSTFLAGS": "--remap-path-prefix=<src_dir>=/quartz_src"
+  }
 }
