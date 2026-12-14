@@ -4,6 +4,8 @@ causal interventions and zero Gen0/Gen1/Gen2 train-eval overlap."""
 from __future__ import annotations
 
 import gzip
+import hashlib
+import hmac
 import json
 import os
 import random
@@ -19,7 +21,10 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = Path("/home/cosmosapjw/quantum/research/quartz_origin174_production_run")
-EXT_RAW = Path("/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run/c07_training")
+ATTEMPT = int(os.environ.get("QUARTZ174_ATTEMPT", "1"))
+EXT_RAW = Path("/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run") / (
+    "c07_training" if ATTEMPT == 1 else f"c07_training_a{ATTEMPT}"
+)
 BIN = Path(os.environ.get("QUARTZ174_BIN", str(RUN / "target/release/mcts_demo")))
 DOC173 = ROOT / "docs/research/quartz_origin173_prod_release_20261214"
 
@@ -50,7 +55,7 @@ from tools.quartz174.worker174 import (  # noqa: E402
 
 ALL_FAMILIES = ("tictactoe", "othello", "connect4", "hex", "chess", "gomoku", "go")
 HEADS = ((0, "mean"), (1, "spread"), (2, "matched_mean"))
-TRAIN_SEEDS = (1741, 1742, 1743)
+TRAIN_SEEDS = tuple(1740 + 100 * (ATTEMPT - 1) + i for i in (1, 2, 3))
 BUDGET_US = 3000
 EVAL_BATCH = 256
 TRAIN_GAMES = 16
@@ -424,28 +429,45 @@ def train_one_fit(
     return rec
 
 
+def derive_attempt_seed(protocol_sha: str, seeds_cfg: dict[str, Any], key: str, attempt: int) -> int:
+    if attempt == 1:
+        return int(seeds_cfg[key])
+    mac = hmac.new(
+        protocol_sha.encode("utf-8"),
+        f"origin174/attempt-{attempt}/{key}".encode("utf-8"),
+        hashlib.sha256,
+    ).digest()
+    return int.from_bytes(mac[:4], "big") & 0x3FFFFFFF
+
+
 def main():
     t_all = time.perf_counter()
     EXT_RAW.mkdir(parents=True, exist_ok=True)
-    protocol = json.loads((ROOT / "docs/research/quartz_origin174/protocol.json").read_text())
+    protocol_path = ROOT / "docs/research/quartz_origin174/protocol.json"
+    protocol_sha = digest(protocol_path)
+    protocol = json.loads(protocol_path.read_text())
     cand = json.loads((ROOT / "docs/research/quartz_origin174/candidate.json").read_text())
     frozen_ctrl = cand["frozen_deployment_candidate"]["controller_mode"]
     frozen_head = cand["frozen_deployment_candidate"]["primary_shipping_head"]
     seeds_cfg = protocol["seed_commitments"]
 
     torch.cuda.reset_peak_memory_stats()
-    print(f"[C07] Starting 36-fit causal training + leak-free multi-gen all7 (ctrl={frozen_ctrl}, head={frozen_head})", flush=True)
+    print(
+        f"[C07 attempt={ATTEMPT}] Starting 36-fit causal training + leak-free multi-gen all7 "
+        f"(ctrl={frozen_ctrl}, head={frozen_head}, seeds={TRAIN_SEEDS})",
+        flush=True,
+    )
 
     # 1. Load Origin171 Gen0 rows per lane (for zero cross-generation leakage!)
     gen0_by_lane = {lane: load_origin171_gen0_rows(lane) for lane in ALL_LANES}
 
     # 2. Generate 2 independent confirmatory training panels (each: fixed vs frozen_ctrl) + 1 strictly disjoint eval pool
     panel_seeds = {
-        "panel1": int(seeds_cfg["confirmatory_c07_panel1"]),
-        "panel2": int(seeds_cfg["confirmatory_c07_panel2"]),
+        "panel1": derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_panel1", ATTEMPT),
+        "panel2": derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_panel2", ATTEMPT),
     }
-    eval_base_seed = int(seeds_cfg["confirmatory_c07_multigen_g1"])
-    g2_base_seed = int(seeds_cfg["confirmatory_c07_multigen_g2"])
+    eval_base_seed = derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_multigen_g1", ATTEMPT)
+    g2_base_seed = derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_multigen_g2", ATTEMPT)
 
     gen_jobs = []
     panels_raw: dict[str, dict[str, dict[str, list[dict[str, Any]]]]] = {}
@@ -583,7 +605,7 @@ def main():
         }
 
     # 7. Part B: Leak-free teacher-free (I9=0) multi-generation all7 co-evolution (Gen0 -> Gen1 -> Gen2)
-    gen1_guide_ckpt = EXT_RAW / f"fit174_panel1_quartz_s1741_{frozen_head}.pt"
+    gen1_guide_ckpt = EXT_RAW / f"fit174_panel1_quartz_s{TRAIN_SEEDS[0]}_{frozen_head}.pt"
     assert gen1_guide_ckpt.exists(), gen1_guide_ckpt
     _, g2_tr_rows, j_g2_tr = generate_selfplay_arm(
         "multigen_gen2_train", gen1_guide_ckpt, frozen_ctrl, "plastic_ctm", g2_base_seed, TRAIN_GAMES, EXT_RAW / "panels"
@@ -670,9 +692,16 @@ def main():
 
     report = {
         "schema": "origin174_training_c07/v1",
-        "attempt": 1,
+        "attempt": ATTEMPT,
         "node": "C07",
         "binary_sha256": digest(BIN),
+        "used_panel_seeds": {
+            "panel1": panel_seeds["panel1"],
+            "panel2": panel_seeds["panel2"],
+            "multigen_g1": eval_base_seed,
+            "multigen_g2": g2_base_seed,
+            "train_seeds": list(TRAIN_SEEDS),
+        },
         "frozen_controller": frozen_ctrl,
         "frozen_primary_head": frozen_head,
         "initial_checkpoint": {"path": str(CKPT_COMBO171), "sha256": digest(CKPT_COMBO171)},
@@ -720,7 +749,7 @@ def main():
         "selfplay_generation_jobs": gen_jobs,
     }
 
-    out_run = RUN / "attempt-1/C07/training.json"
+    out_run = RUN / f"attempt-{ATTEMPT}/C07/training.json"
     out_doc = ROOT / "docs/research/quartz_origin174/training.json"
     out_run.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
