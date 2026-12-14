@@ -1,0 +1,264 @@
+{
+  "schema": "origin174_split_c05/v1",
+  "attempt": 1,
+  "node": "C05",
+  "status": "DIAGNOSTIC_ONLY_FOR_ORIGIN173_SET_READY_FOR_NEW_C07_CONFIRMATORY_SPLIT",
+  "symmetry_version": "origin174_game_legal_sym_v1",
+  "game_symmetry_groups": {
+    "tictactoe": {
+      "group": "D4",
+      "order": 8
+    },
+    "othello6": {
+      "group": "D4",
+      "order": 8
+    },
+    "othello8": {
+      "group": "D4",
+      "order": 8
+    },
+    "gravity_connect4": {
+      "group": "Z2_horizontal_flip",
+      "order": 2
+    },
+    "hex5": {
+      "group": "Z2_rot180",
+      "order": 2
+    },
+    "chess": {
+      "group": "identity_only",
+      "order": 1
+    },
+    "gomoku7": {
+      "group": "D4",
+      "order": 8
+    },
+    "gomoku15_omok": {
+      "group": "D4",
+      "order": 8
+    },
+    "go9_cn": {
+      "group": "D4",
+      "order": 8
+    }
+  },
+  "origin173_diagnostic_reconciliation": {
+    "total_before_gen0_dedup": 3773,
+    "gen0_overlaps_removed": 7,
+    "total_after_gen0_dedup": 3766,
+    "exact_3773_to_3766_verified": true,
+    "n00_live_gpu_replay_19_models": {},
+    "epistemic_scope": "DIAGNOSTIC_ONLY \u2014 never used as confirmatory test set for Origin174 C07 models"
+  },
+  "per_lane": {
+    "tictactoe": {
+      "family": "tictactoe",
+      "symmetry_group": "D4",
+      "symmetry_order": 8,
+      "gen0_rows": 118,
+      "gen12_train_rows": 416,
+      "gen12_eval_pool_rows": 142,
+      "origin173_test_rows": 14,
+      "origin173_gen0_overlaps_removed": 4,
+      "origin173_dedup_rows": 10,
+      "origin173_dedup_terminal_rows": 10,
+      "v174_state_sym_kept_rows": 10,
+      "v174_state_sym_terminal_rows": 10,
+      "v174_opening_disjoint_rows": 10,
+      "v174_zero_leakage_verified": true
+    },
+    "othello6": {
+      "family": "othello",
+      "symmetry_group": "D4",
+      "symmetry_order": 8,
+      "gen0_rows": 500,
+      "gen12_train_rows": 1572,
+      "gen12_eval_pool_rows": 522,
+      "origin173_test_rows": 423,
+      "origin173_gen0_overlaps_removed": 0,
+      "origin173_dedup_rows": 423,
+      "origin173_dedup_terminal_rows": 423,
+      "v174_state_sym_kept_rows": 423,
+      "v174_state_sym_terminal_rows": 423,
+      "v174_opening_disjoint_rows": 423,
+      "v174_zero_leakage_verified": true
+    },
+    "othello8": {
+      "family": "othello",
+      "symmetry_group": "D4",
+      "symmetry_order": 8,
+      "gen0_rows": 899,
+      "gen12_train_rows": 2909,
+      "gen12_eval_pool_rows": 976,
+      "origin173_test_rows": 600,
+      "origin173_gen0_overlaps_removed": 1,
+      "origin173_dedup_rows": 599,
+      "origin173_dedup_terminal_rows": 599,
+      "v174_state_sym_kept_rows": 600,
+      "v174_state_sym_terminal_rows": 600,
+      "v174_opening_disjoint_rows": 600,
+      "v174_zero_leakage_verified": true
+    },
+    "gravity_connect4": {
+      "family": "connect4",
+      "symmetry_group": "Z2_horizontal_flip",
+      "symmetry_order": 2,
+      "gen0_rows": 349,
+      "gen12_train_rows": 1611,
+      "gen12_eval_pool_rows": 566,
+      "origin173_test_rows": 482,
+      "origin173_gen0_overlaps_removed": 0,
+      "origin173_dedup_rows": 482,
+      "origin173_dedup_terminal_rows": 482,
+      "v174_state_sym_kept_rows": 482,
+      "v174_state_sym_terminal_rows": 482,
+      "v174_opening_disjoint_rows": 482,
+      "v174_zero_leakage_verified": true
+    },
+    "hex5": {
+      "family": "hex",
+      "symmetry_group": "Z2_rot180",
+      "symmetry_order": 2,
+      "gen0_rows": 233,
+      "gen12_train_rows": 591,
+      "gen12_eval_pool_rows": 202,
+      "origin173_test_rows": 162,
+      "origin173_gen0_overlaps_removed": 0,
+      "origin173_dedup_rows": 162,
+      "origin173_dedup_terminal_rows": 162,
+      "v174_state_sym_kept_rows": 162,
+      "v174_state_sym_terminal_rows": 162,
+      "v174_opening_disjoint_rows": 162,
+      "v174_zero_leakage_verified": true
+    },
+    "chess": {
+      "family": "chess",
+      "symmetry_group": "identity_only",
+      "symmetry_order": 1,
+      "gen0_rows": 943,
+      "gen12_train_rows": 5488,
+      "gen12_eval_pool_rows": 1892,
+      "origin173_test_rows": 600,
+      "origin173_gen0_overlaps_removed": 1,
+      "origin173_dedup_rows": 599,
+      "origin173_dedup_terminal_rows": 599,
+      "v174_state_sym_kept_rows": 600,
+      "v174_state_sym_terminal_rows": 600,
+      "v174_opening_disjoint_rows": 600,
+      "v174_zero_leakage_verified": true
+    },
+    "gomoku7": {
+      "family": "gomoku",
+      "symmetry_group": "D4",
+      "symmetry_order": 8,
+      "gen0_rows": 198,
+      "gen12_train_rows": 1106,
+      "gen12_eval_pool_rows": 377,
+      "origin173_test_rows": 292,
+      "origin173_gen0_overlaps_removed": 0,
+      "origin173_dedup_rows": 292,
+      "origin173_dedup_terminal_rows": 249,
+      "v174_state_sym_kept_rows": 292,
+      "v174_state_sym_terminal_rows": 249,
+      "v174_opening_disjoint_rows": 292,
+      "v174_zero_leakage_verified": true
+    },
+    "gomoku15_omok": {
+      "family": "gomoku",
+      "symmetry_group": "D4",
+      "symmetry_order": 8,
+      "gen0_rows": 751,
+      "gen12_train_rows": 2743,
+      "gen12_eval_pool_rows": 1016,
+      "origin173_test_rows": 600,
+      "origin173_gen0_overlaps_removed": 1,
+      "origin173_dedup_rows": 599,
+      "origin173_dedup_terminal_rows": 441,
+      "v174_state_sym_kept_rows": 600,
+      "v174_state_sym_terminal_rows": 441,
+      "v174_opening_disjoint_rows": 600,
+      "v174_zero_leakage_verified": true
+    },
+    "go9_cn": {
+      "family": "go",
+      "symmetry_group": "D4",
+      "symmetry_order": 8,
+      "gen0_rows": 1152,
+      "gen12_train_rows": 7437,
+      "gen12_eval_pool_rows": 2565,
+      "origin173_test_rows": 600,
+      "origin173_gen0_overlaps_removed": 0,
+      "origin173_dedup_rows": 600,
+      "origin173_dedup_terminal_rows": 473,
+      "v174_state_sym_kept_rows": 600,
+      "v174_state_sym_terminal_rows": 473,
+      "v174_opening_disjoint_rows": 600,
+      "v174_zero_leakage_verified": true
+    }
+  },
+  "per_family": {
+    "tictactoe": {
+      "lanes": 1,
+      "origin173_dedup_rows": 10,
+      "origin173_dedup_terminal_rows": 10,
+      "v174_kept_rows": 10,
+      "v174_terminal_rows": 10
+    },
+    "othello": {
+      "lanes": 2,
+      "origin173_dedup_rows": 1022,
+      "origin173_dedup_terminal_rows": 1022,
+      "v174_kept_rows": 1023,
+      "v174_terminal_rows": 1023
+    },
+    "connect4": {
+      "lanes": 1,
+      "origin173_dedup_rows": 482,
+      "origin173_dedup_terminal_rows": 482,
+      "v174_kept_rows": 482,
+      "v174_terminal_rows": 482
+    },
+    "hex": {
+      "lanes": 1,
+      "origin173_dedup_rows": 162,
+      "origin173_dedup_terminal_rows": 162,
+      "v174_kept_rows": 162,
+      "v174_terminal_rows": 162
+    },
+    "chess": {
+      "lanes": 1,
+      "origin173_dedup_rows": 599,
+      "origin173_dedup_terminal_rows": 599,
+      "v174_kept_rows": 600,
+      "v174_terminal_rows": 600
+    },
+    "gomoku": {
+      "lanes": 2,
+      "origin173_dedup_rows": 891,
+      "origin173_dedup_terminal_rows": 690,
+      "v174_kept_rows": 892,
+      "v174_terminal_rows": 690
+    },
+    "go": {
+      "lanes": 1,
+      "origin173_dedup_rows": 600,
+      "origin173_dedup_terminal_rows": 473,
+      "v174_kept_rows": 600,
+      "v174_terminal_rows": 473
+    }
+  },
+  "new_c07_split_contract": {
+    "excludes_gen0_run171": true,
+    "excludes_all_train_arms": true,
+    "channels_checked": [
+      "exact_state",
+      "game_legal_symmetry_orbit",
+      "trajectory_id",
+      "opening_group_when_nondegenerate"
+    ],
+    "chess_rotations_forbidden": true,
+    "connect4_vertical_and_rotations_forbidden": true,
+    "hex5_reflections_and_90deg_forbidden": true,
+    "eval_leakage_tolerance": 0
+  }
+}
