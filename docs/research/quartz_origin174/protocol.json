@@ -1,0 +1,131 @@
+{
+  "schema": "origin174_preregistered_protocol_r10/v1",
+  "attempt": 1,
+  "node": "R10",
+  "drift_watchdog": {
+    "node": "R10",
+    "root_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+    "mission_anchor": "QUARTZ = Q-value Uncertainty-Adaptive Root-risk Tree search, Zero-tunable",
+    "game_agnostic_shared_controller": true,
+    "cpu_observer_only_no_final_control": true,
+    "gpu_qcn_quick_capsnet_plus_transformer_plus_se": true,
+    "teacher_student_distillation_I9": 0,
+    "per_game_optuna_count": 0,
+    "frozen_spec_sha256_intact": true
+  },
+  "immutable_spec": {
+    "path": "docs/production/PRODUCTION_GATES_SPEC.json",
+    "sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+    "clauses": 51,
+    "post_hoc_relaxation_forbidden": true
+  },
+  "target_release": {
+    "proposed_tag": "v1.0.1-quartz-origin174",
+    "semver_rationale": "Patch increment from v1.0.0-quartz-origin173: preserves backward wire compatibility for all valid JSON requests while fixing RFC 8259 whitespace parsing, unifying --server and arena search paths across all 9 lanes, and rejecting malformed inputs cleanly.",
+    "existing_tag_preserved": "v1.0.0-quartz-origin173",
+    "main_merge_prohibited_without_explicit_auth": true,
+    "distributable_assets_allowlist": [
+      "SHA256SUMS",
+      "quartz-release.tar.gz (reproducible mcts_demo binary + QUARTZ-authored checkpoints + LOFGO PlasticCTM observers + verification scripts + docs; zero third-party GPL/proprietary engine binaries bundled)"
+    ]
+  },
+  "seed_commitments": {
+    "exploratory_c06_mutation": 635905494,
+    "exploratory_c06_head_serving": 264184412,
+    "confirmatory_c07_panel1": 682788256,
+    "confirmatory_c07_panel2": 337640993,
+    "confirmatory_c07_multigen_g1": 857094632,
+    "confirmatory_c07_multigen_g2": 765891115,
+    "confirmatory_c07_train_seeds": [
+      1741,
+      1742,
+      1743
+    ],
+    "confirmatory_c08_suite1_wide169": 500590069,
+    "confirmatory_c08_suite2_combo171_fixed": 441130588,
+    "confirmatory_c08_suite3_combo171_alloc": 196870532,
+    "confirmatory_c08_suite4_gen2_fixed": 488877122,
+    "confirmatory_c08_suite5_rapfi_free": 500678183,
+    "confirmatory_c08_suite6_rapfi_fair": 203562822,
+    "confirmatory_c08_shipping_primary": 101831833
+  },
+  "full_termination_ply_caps": {
+    "tictactoe": 9,
+    "othello6": 40,
+    "othello8": 68,
+    "gravity_connect4": 42,
+    "hex5": 26,
+    "chess": 450,
+    "gomoku7": 49,
+    "gomoku15_omok": 225,
+    "gomoku15_free": 225,
+    "gomoku15_free_fair": 225,
+    "go9_cn": 400,
+    "continuation_policy": "If any game hits intermediate cap, continue from exact full state with equal per-side budget; any remaining cap is tallied strictly as C (censored), never D (draw)."
+  },
+  "training_protocol_c07": {
+    "pilot_fits": 36,
+    "design": "2 independent panels x 2 generators (fixed_v5eb, quartz) x 3 heads (mean, spread, matched_mean) x 3 seeds (1741, 1742, 1743)",
+    "multigen_g_prod_06b_verification": "Gen0 -> Gen1 -> Gen2 teacher-free (I9=0) all7 with full Gen0+Gen1+Gen2 deduplication and 5 causal interventions",
+    "eval_leakage_tolerance": 0
+  },
+  "arena_protocol_c08": {
+    "suites": {
+      "suite1_wide169_prod_vs_fixed": {
+        "games": 288,
+        "pairs_per_lane": 16,
+        "lanes": 9
+      },
+      "suite2_combo171_prod_vs_fixed": {
+        "games": 576,
+        "pairs_per_lane": 32,
+        "lanes": 9
+      },
+      "suite3_combo171_prod_vs_alloc": {
+        "games": 576,
+        "pairs_per_lane": 32,
+        "lanes": 9
+      },
+      "suite4_gen2_174_prod_vs_fixed": {
+        "games": 576,
+        "pairs_per_lane": 32,
+        "lanes": 9
+      },
+      "suite5_rapfi_nnue_free_prod_vs_fixed": {
+        "games": 272,
+        "pairs": 136,
+        "lanes": 1
+      },
+      "suite6_rapfi_nnue_fair_prod_vs_fixed": {
+        "games": 272,
+        "pairs": 136,
+        "lanes": 1
+      }
+    },
+    "total_games_min": 2560,
+    "budget_us": 8000,
+    "hard_budget": true,
+    "hoeffding_k_initial": 1,
+    "hoeffding_alpha_1": 0.025,
+    "cluster_bootstrap_resamples": 10000,
+    "zero_terminal_lane_forbids_approval": true
+  },
+  "extended_origin174_release_requirements": [
+    "P0_unresolved == 0 and P1_unresolved == 0",
+    "All 51 frozen G_PROD_01..08 clauses PASS on single final binary_sha256",
+    "probe_server.py 40/40 PASS (rc == 0) + typed RFC 8259 parser across all 9 lanes",
+    "Unified --server and --coevol166 production search path verified under virtual-clock parity",
+    "Real terminal outcomes observed on all 9 lanes (no 224/224 Go9 censoring); W/D/L/C/timeout/error separated",
+    "Real 36-fit GPU matched training + Gen0+all-arm zero-leakage split",
+    "Two independent clean git-archive builds bit-identical",
+    "Independent read-only subagent A01 audit PASS + A02 out-of-RC approval & bundle/raw restore PASS",
+    "P01 annotated tag + non-draft public GitHub Release + P02 fresh-directory clone/download/runtime/rollback PASS"
+  ],
+  "rollback_controls": {
+    "controller_rollback": "QUARTZ173_PROD=0 or JSON controller_mode='baseline'",
+    "tt_rollback": "QUARTZ163_TT_REUSE=0 (0 B pool usage)",
+    "previous_immutable_tag": "v1.0.0-quartz-origin173"
+  },
+  "salvaged_component": "Origin173 R10 immutable pre-registration & 222-input replay discipline.",
+  "novel_construction": "HMAC-derived disjoint exploratory/confirmatory seed seal + out-of-RC evidence-branch receipt architecture."
+}
