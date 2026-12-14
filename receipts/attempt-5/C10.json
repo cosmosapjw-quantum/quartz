@@ -1,0 +1,60 @@
+{
+  "attempt": 5,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "9f25c391703e0dc24b3e089a7b5fa668384b1a9287982a98394c0a26f20e1c1c",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-5_C10.json",
+    "raw_manifest_sha256": "eed3d6869b64fc94028b483c87a68e1c7c5e3a9bfe3212da8a4321fccc53d114"
+  },
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "commands": [
+    "check_c10_docs_and_pkg.py (RED on RC3) -> build_c10_rc_a4.py (fix P1-A01-01..03, commit RC4, rebuild tarball, GREEN including live probe_server + 6 portable pytest suites)"
+  ],
+  "counts": {
+    "forbidden_license_hits": 0,
+    "lanes_verified": 9,
+    "p1_doc_defects_fixed": 1,
+    "tarball_members": 24
+  },
+  "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+  "exit_codes": {
+    "green_doc_audit_and_6_portable_pytest": 0,
+    "red_doc_audit": 1,
+    "sha256sum_c": 0
+  },
+  "findings": [
+    "Remediated [P1-A01-04] programmatically from PRODUCTION_GATES_SPEC.json with zero src/tools/binary edits and sealed immutable RC5 8f7356b5c220caabc19f68ab60e8dafc8284f733 (tree a74ed81677b98cdf160db0fc6144405689767ec0).",
+    "Verified GREEN in fresh /tmp including live execution of documented pkg/src_build probe_server.py (40/40) and all 6 portable test_origin174_*.py pytest suites."
+  ],
+  "inputs_sha256": {
+    "attempt4_a01_audit": "21025b645f929b35b646a2b8108bb52a9461b7dd16ed6088cca8b2083884e1e5",
+    "combo171_ckpt": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+    "gates_json": "d66020a11ad12be919777822c554b19f1e558b48496883734be351ffbea827a6",
+    "gen2_ckpt": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+    "mcts_demo": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+    "spec_json": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+  },
+  "next": [
+    "A01"
+  ],
+  "node": "C10",
+  "output_sha256": {
+    "SHA256SUMS": "c196c4bde38e83b8750d12d281b8dc390c51caf6cb0ef4bb3144c215ba4e4c62",
+    "c10_package_verify_json": "d4b163e0b62142c1839cb375a2ed608306b4a3f19a47950e052a834f413f2197",
+    "manifest_json": "97874e43acdcfd0205489fe71fbfddcdc8e849c7895fc49d9faca2f5673cc10b",
+    "quartz_release_tar_gz": "72ee1363db94bbb773658e2cfe24d4b0f883b6686bddaa0717584668af5924f6"
+  },
+  "parents": [
+    "attempt-3/C09",
+    "attempt-4/A01"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-5_C10.json",
+  "raw_manifest_sha256": "eed3d6869b64fc94028b483c87a68e1c7c5e3a9bfe3212da8a4321fccc53d114",
+  "remote_sha": "8f7356b5c220caabc19f68ab60e8dafc8284f733",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "8f7356b5c220caabc19f68ab60e8dafc8284f733",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T06:58:46Z",
+  "tree": "a74ed81677b98cdf160db0fc6144405689767ec0"
+}
