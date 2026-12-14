@@ -1,0 +1,50 @@
+{
+  "attempt": 5,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "5d771480d5e32c84aafc70e85869661a9952a6fe8660fd3a03d4731cf83c4f86",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-5_A01.json",
+    "raw_manifest_sha256": "963d60bcd6c45571b84668b8c9c6362c1a3c87fed6fd298b5dba3ecd9df66216"
+  },
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "commands": [
+    "author_self_audit_a5.py + independent read-only subagent 956e9537-bc6f-420d-ba63-1dd1885409c1 -> APPROVED (P0=0, P1=0, P2=4)"
+  ],
+  "counts": {
+    "p0_unresolved": 0,
+    "p1_unresolved": 0,
+    "p2_count": 4
+  },
+  "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+  "exit_codes": {
+    "author_self_audit_a5": 0,
+    "independent_audit_approved": 0
+  },
+  "findings": [
+    "Independent read-only adversarial audit APPROVED immutable RC5 8f7356b5c220caabc19f68ab60e8dafc8284f733 (tree a74ed81677b98cdf160db0fc6144405689767ec0) with P0=0, P1=0, P2=4 (convergent P1: 3 -> 1 -> 0)."
+  ],
+  "inputs_sha256": {
+    "c10_manifest": "97874e43acdcfd0205489fe71fbfddcdc8e849c7895fc49d9faca2f5673cc10b",
+    "self_audit": "fcf0b5667ee390809a0855232ee82eff8de6f9c4ba9079512a0e8e36ecd9344a"
+  },
+  "next": [
+    "A02"
+  ],
+  "node": "A01",
+  "output_sha256": {
+    "audit_json": "2447b616de33bc1d9fdab56666bd6cbb8989bc137e6b67fdcec5fb49943c9a96",
+    "self_audit_json": "fcf0b5667ee390809a0855232ee82eff8de6f9c4ba9079512a0e8e36ecd9344a"
+  },
+  "parents": [
+    "C10"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-5_A01.json",
+  "raw_manifest_sha256": "963d60bcd6c45571b84668b8c9c6362c1a3c87fed6fd298b5dba3ecd9df66216",
+  "remote_sha": "8f7356b5c220caabc19f68ab60e8dafc8284f733",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "8f7356b5c220caabc19f68ab60e8dafc8284f733",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T07:01:12Z",
+  "tree": "a74ed81677b98cdf160db0fc6144405689767ec0"
+}
