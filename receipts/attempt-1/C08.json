@@ -1,0 +1,61 @@
+{
+  "attempt": 1,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "728d8e8914693dfdcf2247b5b7928d5e6f72068f3351434483ef11d50816b7f0",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C08.json",
+    "raw_manifest_sha256": "28cde4ff078ff7e17f4149dcbd0f598d11e805edc37064998c2c0db1cbe951c8"
+  },
+  "binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
+  "commands": [
+    "./venv/bin/pytest -v tests/test_origin174_arena.py",
+    "QUARTZ174_ATTEMPT=1 QUARTZ174_ALLOW_RECORD_FAIL=1 ./venv/bin/python -Bu tools/quartz174/arena.py"
+  ],
+  "counts": {
+    "audit_pytest_passed": 14,
+    "bt_mle_elo": 103.75,
+    "external_8_engines_illegal": 0,
+    "primary_lane_failures": 1,
+    "primary_lo95_min": 0.574219,
+    "primary_macro_min": 0.609375,
+    "rapfi_min": 0.599265,
+    "total_games": 2560,
+    "zero_terminal_lanes": 0
+  },
+  "evaluator_sha256": "7cbd952cd9ce07442b67d1ac31ebaac8fb30f32ed80fe79057e2086911b67ddc",
+  "exit_codes": {
+    "arena_py": 0,
+    "pytest_arena": 0
+  },
+  "findings": [
+    "Preserved attempt-1 confirmatory 2,560-game server arena honestly as FAILED_GATE_REMEDIATING and demoted attempt-1 confirmatory panels to DIAGNOSTIC_ONLY per METHODS.md \u00a73.",
+    "2,559/2,560 games terminated genuinely (Go9 223/224, Chess 224/224, Rapfi 544/544) and G_PROD_07 PASSED (0 illegal across 8 engines, 14/14 audit pytest), but suite1_wide169_prod_vs_fixed:othello8 scored 11/0/21 (0.34375 < 0.40) => primary_gpu_suites_per_lane_failures=1.",
+    "Root cause localized to C03 (src/mcts/coevol166.rs): contended Tier-12 latency (~1.30ms) tripped est_t12*6<=rem_ns and est_t12*7<=rem_ns, starving midgame Othello8/Connect4 of depth-1/PV GPU evaluations despite 3.88ms/8.00ms unused CPU-ceiling slack. Advancing to attempt-2 with k=2 (alpha_2=0.05/6) and check_plan.py C03 invalidation closure."
+  ],
+  "inputs_sha256": {
+    "candidate_json": "c2d4ba28aea949570a3060c39eda46793822b55b0e75b4d020fe577f5e4e1f4a",
+    "protocol_json": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+    "training_json": "0e54c4f80e115f4a491c4c2fcbd80c0355376924064b230a8604aee2e0f08a93"
+  },
+  "next": [
+    "attempt-2/C03"
+  ],
+  "node": "C08",
+  "output_sha256": {
+    "arena_json": "349615f6bcb6815d7dec63f70d6d9630b47172deef3421a1769bd53eca71cc0b",
+    "arena_pairs_flat_jsonl": "85fa60c117cf6dafdc5041f9ae19db2cea4ad31c4cf5a8dafac9835ec0992c16"
+  },
+  "parents": [
+    "C06",
+    "C07"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C08.json",
+  "raw_manifest_sha256": "28cde4ff078ff7e17f4149dcbd0f598d11e805edc37064998c2c0db1cbe951c8",
+  "remote_sha": "dbfc2a7724a543080c22aa3f85e29d89b2ffdfdc",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "dbfc2a7724a543080c22aa3f85e29d89b2ffdfdc",
+  "state": "FAILED_GATE_REMEDIATING",
+  "timestamp_utc": "2026-12-14T04:30:20Z",
+  "tree": "da0e2568df2561c2db340b390c24b4fcbc335896"
+}
