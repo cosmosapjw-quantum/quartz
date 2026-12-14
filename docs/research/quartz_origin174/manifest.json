@@ -1,0 +1,214 @@
+{
+  "attempt": 3,
+  "canonical_binary": {
+    "bit_identical_3way": true,
+    "build_flags": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "8",
+      "CARGO_PROFILE_RELEASE_LTO": "false",
+      "RUSTFLAGS": "--remap-path-prefix=<src_dir>=/quartz_src",
+      "no_target_cpu_native": true
+    },
+    "clean_archive_rebuilds_verified": 2,
+    "relpath": "bin/mcts_demo",
+    "sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+    "size_bytes": 31394736
+  },
+  "docs_files": [
+    "docs/research/quartz_origin174/INSTALL_AND_RUNTIME.md",
+    "docs/research/quartz_origin174/KNOWN_LIMITATIONS_AND_ROLLBACK.md",
+    "docs/research/quartz_origin174/DAG_PROVENANCE_173_174.md",
+    "docs/research/quartz_origin174/DECISION_KO.md",
+    "docs/research/quartz_origin174/RELEASE_NOTES_KO.md",
+    "docs/research/quartz_origin174/manifest.json"
+  ],
+  "frozen_controller": {
+    "default_mode": "quartz_prod",
+    "primary_shipping_head": "mean",
+    "require_evaluator_env": "QUARTZ174_REQUIRE_EVALUATOR=1",
+    "rollback_tt_env": "QUARTZ163_TT_REUSE=0",
+    "verified_opt_in_modes": [
+      "quartz_voi_lc174",
+      "fixed",
+      "baseline"
+    ]
+  },
+  "frozen_gates_spec": {
+    "clauses_passed": 51,
+    "clauses_total": 51,
+    "extended_origin174_checks": {
+      "all_9_lanes_real_termination_c08": true,
+      "probe_server_40_green": true,
+      "single_final_binary_sha256_uniform": true,
+      "two_clean_archive_builds_bit_identical": true,
+      "vclock_parity_117_of_117_exact": true,
+      "weight_swap_negative_test_rejected": true,
+      "zero_cross_gen_leakage_c05_c07": true
+    },
+    "relpath": "docs/PRODUCTION_GATES_SPEC.json",
+    "sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+  },
+  "license_compliance": {
+    "distributable_scope": "QUARTZ-authored source, binary, checkpoints, CPU observers, and documentation only",
+    "excluded_external_oracles": [
+      "stockfish",
+      "gnugo",
+      "rapfi",
+      "mohex",
+      "pons",
+      "open_spiel",
+      "nn7"
+    ],
+    "third_party_gpl_or_proprietary_binaries_included": false
+  },
+  "measured_hardware": {
+    "agents_md_reconciled": true,
+    "cpu": "AMD Ryzen 9 5900X (12c/24t)",
+    "cuda_umd": "13.5",
+    "driver": "620.73.04",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "pytorch": "2.11.0+cu128",
+    "ram_gib": 64,
+    "vram_mib": 8192
+  },
+  "models": {
+    "primary_gen2_mean": {
+      "head": "mean",
+      "leak_free_eval_ce": 1.9699720910617284,
+      "leak_free_eval_mse": 0.5915148971336228,
+      "relpath": "models/fit174_gen2_s1941_mean.pt",
+      "seed": 2941,
+      "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "size_bytes": 5306849,
+      "teacher_distillation_count_I9": 0
+    },
+    "reference_gen0_combo171": {
+      "relpath": "models/fit171_p0_s1711_alloc_spread.pt",
+      "role": "Gen0 baseline reference checkpoint",
+      "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "size_bytes": 5307223
+    }
+  },
+  "node": "C10",
+  "observers_cpu_plastic_ctm": {
+    "chess": {
+      "relpath": "observers/obs_lofgo_no_chess_plastic_ctm.bin",
+      "role": "CPU observer/feedback only (never final action arbiter)",
+      "sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+      "size_bytes": 8652
+    },
+    "connect4": {
+      "relpath": "observers/obs_lofgo_no_connect4_plastic_ctm.bin",
+      "role": "CPU observer/feedback only (never final action arbiter)",
+      "sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+      "size_bytes": 8652
+    },
+    "go": {
+      "relpath": "observers/obs_lofgo_no_go_plastic_ctm.bin",
+      "role": "CPU observer/feedback only (never final action arbiter)",
+      "sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+      "size_bytes": 8652
+    },
+    "gomoku": {
+      "relpath": "observers/obs_lofgo_no_gomoku_plastic_ctm.bin",
+      "role": "CPU observer/feedback only (never final action arbiter)",
+      "sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "size_bytes": 8652
+    },
+    "hex": {
+      "relpath": "observers/obs_lofgo_no_hex_plastic_ctm.bin",
+      "role": "CPU observer/feedback only (never final action arbiter)",
+      "sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+      "size_bytes": 8652
+    },
+    "othello": {
+      "relpath": "observers/obs_lofgo_no_othello_plastic_ctm.bin",
+      "role": "CPU observer/feedback only (never final action arbiter)",
+      "sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "size_bytes": 8652
+    },
+    "tictactoe": {
+      "relpath": "observers/obs_lofgo_no_tictactoe_plastic_ctm.bin",
+      "role": "CPU observer/feedback only (never final action arbiter)",
+      "sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+      "size_bytes": 8652
+    }
+  },
+  "origin173_immutable_baseline": {
+    "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+    "commit": "b66c03887ea3c16d7f7034089a3f86016999ec5b",
+    "tag": "v1.0.0-quartz-origin173",
+    "tree": "9f487713f3537008798e5f7fa674fdd0ddff4b24"
+  },
+  "pre_c10_verified_parent_commit": "73ea1faa5a8fb3423b26be5a45729afa04655aa6",
+  "pre_c10_verified_parent_tree": "597026dd9dc0b3ae6df90ddf42feb971d27cde49",
+  "protocol_version": "origin174/v1.0.1",
+  "release_status": "RELEASE_CANDIDATE_PRE_AUDIT",
+  "repository": "https://github.com/cosmosapjw-quantum/quartz",
+  "schema": "origin174_release_candidate_manifest/v1",
+  "target_tag": "v1.0.1-quartz-origin174",
+  "verification_summary": {
+    "arena_censored_games": 3,
+    "arena_genuine_terminations": 2557,
+    "arena_primary_lane_failures": 0,
+    "arena_total_games": 2560,
+    "attempt": 3,
+    "bt_mle_combo171_ci95": [
+      85.73098336129972,
+      132.50056690533194
+    ],
+    "bt_mle_combo171_elo": 109.11577513331582,
+    "bt_mle_direct_attempt_only_elo": 102.20267548641151,
+    "hoeffding_alpha_k": 0.004166666666666667,
+    "hoeffding_k": 3,
+    "regression_suites": {
+      "probe_server_40": {
+        "failed": 0,
+        "passed": 40,
+        "rc": 0
+      },
+      "pytest_audit": {
+        "failed": 0,
+        "passed": 14,
+        "rc": 0,
+        "skipped": 0
+      },
+      "pytest_full": {
+        "failed": 0,
+        "passed": 992,
+        "rc": 0,
+        "skipped": 12
+      },
+      "pytest_origin174": {
+        "failed": 0,
+        "passed": 23,
+        "rc": 0,
+        "skipped": 0
+      },
+      "rust_idea_foundry": {
+        "failed": 0,
+        "passed": 974,
+        "rc": 0
+      },
+      "rust_origin174": {
+        "failed": 0,
+        "passed": 3,
+        "rc": 0
+      },
+      "rust_release": {
+        "failed": 0,
+        "passed": 933,
+        "rc": 0
+      },
+      "verify173_222_inputs": {
+        "failed": 0,
+        "passed": 222,
+        "rc": 0
+      }
+    },
+    "serial_gpu_max_lane_e2e_p95_ms": 8.387969250000001,
+    "serial_gpu_max_lane_search_p95_ms": 7.8071264000000005,
+    "virtual_clock_parity_exact": 117,
+    "virtual_clock_parity_total": 117
+  }
+}
