@@ -1,0 +1,54 @@
+{
+  "attempt": 1,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "894ef513b99c92a0c2d5231e7882eeade196a0e1165e6b942742feaac45d15bd",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C02.json",
+    "raw_manifest_sha256": "479801335863426a4163e7cab3a1adbbddd2d85e2ceb4608e33c154508df7911"
+  },
+  "binary_sha256": "d87ce227508dc67991adbbbc14042d1293e8eb3fea37e0f9bba76966c9ad415b",
+  "commands": [
+    "cargo build --release --bin mcts_demo",
+    "cargo test --release --bin mcts_demo origin174",
+    "./venv/bin/python docs/production/origin174/probe_server.py <bin>",
+    "./venv/bin/pytest -v tests/test_origin174_server.py"
+  ],
+  "counts": {
+    "lanes_covered": 9,
+    "probe_green": 40,
+    "pytest_passed": 3,
+    "rust_origin174_passed": 1
+  },
+  "evaluator_sha256": null,
+  "exit_codes": {
+    "cargo_build": 0,
+    "cargo_test_origin174": 0,
+    "probe_server": 0,
+    "pytest_c02": 0
+  },
+  "findings": [
+    "P0-01 RESOLVED"
+  ],
+  "inputs_sha256": {
+    "red.json": "f3b906ce5185d107f18bdcd5fb3181438483548a1b8591c0d7547b5274fa8c18"
+  },
+  "next": [
+    "C03"
+  ],
+  "node": "C02",
+  "output_sha256": {
+    "parser.json": "9410cc31017ae8ffda3d33cd8dc62b523bd98e890252ea0b6279513cf05973b7"
+  },
+  "parents": [
+    "C01"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C02.json",
+  "raw_manifest_sha256": "479801335863426a4163e7cab3a1adbbddd2d85e2ceb4608e33c154508df7911",
+  "remote_sha": "4a7b71ccee232502757da6dbcd840e0484555aaa",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "4a7b71ccee232502757da6dbcd840e0484555aaa",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T02:34:42Z",
+  "tree": "c6d01ce0d914cfe075efef04cfcb5dba5879a952"
+}
