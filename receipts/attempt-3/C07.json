@@ -1,0 +1,54 @@
+{
+  "attempt": 3,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "5c5ef4684accc4a4a9f3cf07229d8bba610fdb0448c2b6d7539689dacb3a05d3",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-3_C07.json",
+    "raw_manifest_sha256": "31b84e55a3259e735c73a8e76748af4cfcaa451f5e57c932207eeec07764b19b"
+  },
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "commands": [
+    "QUARTZ174_ATTEMPT=3 ./venv/bin/python -Bu tools/quartz174/train.py"
+  ],
+  "counts": {
+    "causal_fits": 36,
+    "causal_iv_verified": 1,
+    "gen2_fits": 9,
+    "gen2_nondeg": 1,
+    "peak_vram_mib": 2226.0,
+    "teacher_distillation_I9": 0
+  },
+  "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+  "exit_codes": {
+    "train_py": 0
+  },
+  "findings": [
+    "Attempt-3 C07 PASS on binary d9879607b1cd4478: 36 causal fits + 9 Gen2 all7 fits with 0 cross-generation leakage and I9=0.",
+    "Selected Gen2 mean checkpoint for attempt-3 C08 suite4: fit174_gen2_s1941_mean.pt (sha=a49e83e230a6ebec, MSE=0.59151, CE=1.96997)."
+  ],
+  "inputs_sha256": {
+    "candidate_a3_json": "d20e8b6df1a10f6afb58def34b789676bf67c4a90a746638c0e3d67abd4ef3af",
+    "protocol_json": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+    "split_a1_json": "31daf919c195b15e4c799ef3bb5483503c13a1d6e02bb71f3d06eb0c42ef7e57"
+  },
+  "next": [
+    "C08"
+  ],
+  "node": "C07",
+  "output_sha256": {
+    "selected_gen2_ckpt": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+    "training_json": "f8d68e8dfa8afaefecbbeb470143f3f6eb2467edcfa7bc9b228cf7fe870279a2"
+  },
+  "parents": [
+    "C06"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-3_C07.json",
+  "raw_manifest_sha256": "31b84e55a3259e735c73a8e76748af4cfcaa451f5e57c932207eeec07764b19b",
+  "remote_sha": "f3828acf3c0fc55752268529f7682b980be4ff4b",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "f3828acf3c0fc55752268529f7682b980be4ff4b",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T05:41:50Z",
+  "tree": "64e76187d94074bbfc1073379d4d6bc5ff42fcc6"
+}
