@@ -1,0 +1,55 @@
+{
+  "attempt": 2,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "9ab623d3ca6d2d68fd532bb08c96673be8b92de51816517d8f89f42c20d145a8",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C03.json",
+    "raw_manifest_sha256": "78b3e01e0407e21065740bc66ea2e559dd524ce387f865f608da0797278d4d04"
+  },
+  "binary_sha256": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
+  "commands": [
+    "cargo build --release --bin mcts_demo",
+    "cargo test --release --bin mcts_demo origin174",
+    "./venv/bin/python docs/production/origin174/probe_server.py $RUN/target/release/mcts_demo",
+    "./venv/bin/pytest -v tests/test_origin174_server.py tests/test_origin174_dispatch.py"
+  ],
+  "counts": {
+    "probe_server_passed": 40,
+    "rust_origin174_passed": 3
+  },
+  "evaluator_sha256": "none_at_c03_verified_in_c04_c08",
+  "exit_codes": {
+    "cargo_build": 0,
+    "cargo_test_origin174": 0,
+    "probe_server": 0,
+    "pytest_c03": 0
+  },
+  "findings": [
+    "Red-to-green regression verified; attempt-2 canonical binary SHA-256=631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f.",
+    "Added game-agnostic should_allow_stage0_tier12_174 and has_cpu_ceiling_gpu_slack174 eliminating contention-induced GPU starvation on Othello8/Connect4/Othello6 while leaving wide-lane guards and VirtualClock174 parity intact."
+  ],
+  "inputs_sha256": {
+    "parser_c02_json": "9410cc31017ae8ffda3d33cd8dc62b523bd98e890252ea0b6279513cf05973b7",
+    "protocol_json": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08"
+  },
+  "next": [
+    "C04"
+  ],
+  "node": "C03",
+  "output_sha256": {
+    "binary": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
+    "dispatch_json": "3bb67d4dbcad7b88a5b1aab5b307751d55a130fb32385905a732aec3fa931945"
+  },
+  "parents": [
+    "C02"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C03.json",
+  "raw_manifest_sha256": "78b3e01e0407e21065740bc66ea2e559dd524ce387f865f608da0797278d4d04",
+  "remote_sha": "b31b58777a4f4e79126b9c036b11bb090527d42a",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "b31b58777a4f4e79126b9c036b11bb090527d42a",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T04:34:00Z",
+  "tree": "f139e5a68e4ebf211cee749cd37ae75823b55d1e"
+}
