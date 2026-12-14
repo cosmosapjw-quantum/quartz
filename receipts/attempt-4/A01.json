@@ -1,0 +1,49 @@
+{
+  "attempt": 4,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "856cafbf33dee80112748ac148ec76f393210d7d81e9d859174eadd6af0d935d",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-4_A01.json",
+    "raw_manifest_sha256": "a56f3a519ab1924cdf3d07eff34c867398921e767db53632ed0624bcc3bc2dd0"
+  },
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "commands": [
+    "author_self_audit_a4.py + independent subagent 956e9537-bc6f-420d-ba63-1dd1885409c1 (3->1 P1: [P1-A01-04])"
+  ],
+  "counts": {
+    "p0_unresolved": 0,
+    "p1_unresolved": 1,
+    "p2_count": 5
+  },
+  "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+  "exit_codes": {
+    "author_self_audit_a4": 0,
+    "independent_audit_approved": 1
+  },
+  "findings": [
+    "All 3 prior P1s ([P1-A01-01..03]) verified RESOLVED; 1 newly introduced spec misquote [P1-A01-04] on KNOWN_LIMITATIONS_AND_ROLLBACK.md:L9 caught and preserved for attempt-5/C10 fix."
+  ],
+  "inputs_sha256": {
+    "c10_manifest": "a55f36d3dcabf13fa24abdaa329fac464c5a4ea3319f4bab7b860c40fb43d8f6",
+    "self_audit": "ae39172102e1d53225678a46ab68bc78f8a229e46fcb4965c27a17598d987c5c"
+  },
+  "next": [
+    "attempt-5/C10"
+  ],
+  "node": "A01",
+  "output_sha256": {
+    "audit_json": "21025b645f929b35b646a2b8108bb52a9461b7dd16ed6088cca8b2083884e1e5"
+  },
+  "parents": [
+    "C10"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-4_A01.json",
+  "raw_manifest_sha256": "a56f3a519ab1924cdf3d07eff34c867398921e767db53632ed0624bcc3bc2dd0",
+  "remote_sha": "961f688428fbe47d557f627369825b3e13ec6e89",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "961f688428fbe47d557f627369825b3e13ec6e89",
+  "state": "FAILED_AUDIT_REMEDIATING",
+  "timestamp_utc": "2026-12-14T06:57:34Z",
+  "tree": "6dab5ab748830f0778d236e3e9baad0aaaefd173"
+}
