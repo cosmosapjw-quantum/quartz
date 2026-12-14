@@ -1,0 +1,55 @@
+{
+  "attempt": 5,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "9c38ff6667917f3b2e08f6abf311d30f6a2cb9f653adb203a3900cc21b8fc82e",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-5_A02.json",
+    "raw_manifest_sha256": "136c1fbbd08af7518cb3a0a5f317bd721b675b98d7dc95964802d435a7415220"
+  },
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "commands": [
+    "tools/quartz174/verify.py verify_manifest_a02.json $RUN (rc=0, 51/51 clauses, 2560 games) + fresh /tmp QUARTZ174.bundle & blobs restore, fsck, re-agg, probe 40/40, TT_REUSE=0 rollback"
+  ],
+  "counts": {
+    "arena_records_reagg": 2560,
+    "clauses_verified": 51,
+    "errors": 0
+  },
+  "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+  "exit_codes": {
+    "git_fsck": 0,
+    "probe_server_40": 0,
+    "sha256sum_c": 0,
+    "verify_py": 0
+  },
+  "findings": [
+    "Zero-trust verify.py passed rc=0 (51/51 clauses, 2,560 raw games, P0=0, P1=0, independent APPROVED).",
+    "Independent /tmp restore of QUARTZ174.bundle + BK/blobs passed git fsck --full --no-dangling, SHA256SUMS, 2,560-game re-aggregation, probe_server 40/40, and TT_REUSE=0 rollback.",
+    "Recorded APPROVED_FOR_RELEASE for RC5 8f7356b5c220caabc19f68ab60e8dafc8284f733 (NOT yet RELEASED until P02)."
+  ],
+  "inputs_sha256": {
+    "a01_audit": "2447b616de33bc1d9fdab56666bd6cbb8989bc137e6b67fdcec5fb49943c9a96",
+    "bundle_before_a02": "5d771480d5e32c84aafc70e85869661a9952a6fe8660fd3a03d4731cf83c4f86",
+    "verify_manifest_a02": "72ab4baff21247a767eb1bbc4f8975931ae9ae9e2c0604cac7fdf0482c1995cb"
+  },
+  "next": [
+    "P01"
+  ],
+  "node": "A02",
+  "output_sha256": {
+    "approval_json": "64dd8e4e34a77e298fb1af901fdab01a159614859c3c3981f919f056f58a2b25",
+    "verify_manifest_a02": "72ab4baff21247a767eb1bbc4f8975931ae9ae9e2c0604cac7fdf0482c1995cb"
+  },
+  "parents": [
+    "A01"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-5_A02.json",
+  "raw_manifest_sha256": "136c1fbbd08af7518cb3a0a5f317bd721b675b98d7dc95964802d435a7415220",
+  "remote_sha": "8f7356b5c220caabc19f68ab60e8dafc8284f733",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "8f7356b5c220caabc19f68ab60e8dafc8284f733",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T07:01:49Z",
+  "tree": "a74ed81677b98cdf160db0fc6144405689767ec0"
+}
