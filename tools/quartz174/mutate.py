@@ -19,6 +19,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = Path("/home/cosmosapjw/quantum/research/quartz_origin174_production_run")
+ATTEMPT = int(os.environ.get("QUARTZ174_ATTEMPT", "1"))
 BIN = Path(os.environ.get("QUARTZ174_BIN", str(RUN / "target/release/mcts_demo")))
 DOC173 = ROOT / "docs/research/quartz_origin173_prod_release_20261214"
 Q173_RUN = Path("/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run")
@@ -416,7 +417,7 @@ def main():
 
     report = {
         "schema": "origin174_candidate_c06/v1",
-        "attempt": 1,
+        "attempt": ATTEMPT,
         "node": "C06",
         "exploratory_seeds_used": {
             "mutation_seed": EXPLORATORY_MUTATION_SEED,
@@ -461,7 +462,7 @@ def main():
         "elapsed_seconds": time.perf_counter() - t0,
     }
 
-    out_run = RUN / "attempt-1/C06/candidate.json"
+    out_run = RUN / f"attempt-{ATTEMPT}/C06/candidate.json"
     out_doc = ROOT / "docs/research/quartz_origin174/candidate.json"
     out_run.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
