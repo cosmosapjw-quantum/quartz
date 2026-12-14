@@ -39,8 +39,8 @@ mod gravity;
 #[path = "hetero139_hex.rs"]
 mod hex;
 
-use gravity::Gravity;
-use hex::Hex;
+pub(crate) use gravity::Gravity;
+pub(crate) use hex::Hex;
 
 fn lane_id_of(lane: &str) -> u16 {
     match lane {

@@ -1,0 +1,39 @@
+{
+  "schema": "origin174_c02_parser/v1",
+  "attempt": 1,
+  "node": "C02",
+  "binary_sha256": "d87ce227508dc67991adbbbc14042d1293e8eb3fea37e0f9bba76966c9ad415b",
+  "p0_01_resolved": true,
+  "probe_server_40_green": true,
+  "standard_moves": {
+    "2": 20
+  },
+  "space_before_colon_moves": {
+    "2": 20
+  },
+  "lanes_validated_9": [
+    "tictactoe",
+    "othello6",
+    "othello8",
+    "gravity_connect4",
+    "hex5",
+    "chess",
+    "gomoku7",
+    "gomoku15_omok",
+    "go9_cn"
+  ],
+  "error_codes_verified": [
+    "invalid_json",
+    "invalid_field_type",
+    "invalid_board_length",
+    "invalid_board_value",
+    "terminal_state",
+    "invalid_board_state",
+    "invalid_fen",
+    "renju_fair_opening_incompatible",
+    "unsupported_raw_board_use_moves"
+  ],
+  "rust_origin174_passed": 1,
+  "pytest_server_passed": 3,
+  "src_games_untouched": true
+}

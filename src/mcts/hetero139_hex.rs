@@ -1,12 +1,38 @@
 //! Hex 5x5 without swap; black connects top-bottom, white left-right.
 use crate::game::{tt_combine, GameState};
 #[derive(Clone)]
-pub(super) struct Hex {
+pub(crate) struct Hex {
     board: [i8; 25],
     side: i8,
     won: i8,
 }
 impl Hex {
+    pub(crate) fn from_board_checked(board: &[i8], player: i8) -> Result<Self, String> {
+        if board.len() != 25 {
+            return Err(format!("hex5 board must have length 25, got {}", board.len()));
+        }
+        if player != 1 && player != -1 {
+            return Err(format!("hex5 player must be 1 or -1, got {}", player));
+        }
+        let mut s = Self {
+            board: [0; 25],
+            side: player,
+            won: 0,
+        };
+        for (i, &v) in board.iter().enumerate() {
+            if !matches!(v, -1 | 0 | 1) {
+                return Err(format!("hex5 invalid cell value {} at index {}", v, i));
+            }
+            s.board[i] = v;
+        }
+        if s.connected(1) {
+            s.won = 1;
+        } else if s.connected(-1) {
+            s.won = -1;
+        }
+        Ok(s)
+    }
+
     fn connected(&self, c: i8) -> bool {
         let mut seen = [false; 25];
         let mut stack = Vec::new();

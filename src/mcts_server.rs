@@ -32,7 +32,8 @@ use crate::games::gomoku_openings::{
     generate_fair_opening_15, generate_fair_opening_7, validate_gomoku15_fair_opening,
     FairOpeningConfig, FairOpeningStyle,
 };
-use crate::games::{Gomoku, TicTacToe};
+use crate::games::{Gomoku, Othello6, Othello8, TicTacToe};
+use crate::mcts::coevol166::{Gravity, Hex};
 
 fn rust_server_trace_path() -> Option<&'static str> {
     static TRACE_PATH: OnceLock<Option<String>> = OnceLock::new();
@@ -573,7 +574,7 @@ fn parse_sparse_policy_value(value: &serde_json::Value) -> Vec<SparsePolicyEntry
 // to `crate::mcts_server_parsers`. They are pure str→Option transforms
 // with no engine-state dependencies; the new home gives them their own
 // unit-test module and shrinks the mcts_server review surface.
-use crate::mcts_server_parsers::{jarr, jbool, jfloat, jint, jstr};
+use crate::mcts_server_parsers::{jarr, jbool, jfloat, jint, jstr, parse_json_object_strict};
 
 fn frame_take<'a>(payload: &'a [u8], offset: &mut usize, n: usize) -> Result<&'a [u8], String> {
     if payload.len().saturating_sub(*offset) < n {
@@ -2678,6 +2679,612 @@ fn search_tictactoe(line: &str, iters: u32) -> String {
     )
 }
 
+fn server_err_json(code: &str, msg: &str) -> String {
+    serde_json::json!({
+        "error": msg,
+        "error_code": code,
+    })
+    .to_string()
+}
+
+fn parse_strict_i64_range(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    key: &str,
+    default_val: i64,
+    min_val: i64,
+    max_val: i64,
+) -> Result<i64, (&'static str, String)> {
+    match obj.get(key) {
+        None => Ok(default_val),
+        Some(v) => {
+            let n = v.as_i64().ok_or((
+                "invalid_field_type",
+                format!("field '{}' must be an integer within i64 range", key),
+            ))?;
+            if n < min_val || n > max_val {
+                return Err((
+                    "field_out_of_range",
+                    format!(
+                        "field '{}' value {} out of range [{}..={}]",
+                        key, n, min_val, max_val
+                    ),
+                ));
+            }
+            Ok(n)
+        }
+    }
+}
+
+fn parse_strict_board_i8(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    expected_len: usize,
+    allowed: &[i8],
+    game_label: &str,
+) -> Result<Option<Vec<i8>>, (&'static str, String)> {
+    let Some(val) = obj.get("board") else {
+        return Ok(None);
+    };
+    let arr = val.as_array().ok_or((
+        "invalid_board_type",
+        format!("{} 'board' must be a JSON array", game_label),
+    ))?;
+    if arr.len() != expected_len {
+        return Err((
+            "invalid_board_length",
+            format!(
+                "{} 'board' length {} != expected {}",
+                game_label,
+                arr.len(),
+                expected_len
+            ),
+        ));
+    }
+    let mut out = Vec::with_capacity(expected_len);
+    for (idx, item) in arr.iter().enumerate() {
+        let n = item.as_i64().ok_or((
+            "invalid_board_value",
+            format!("{} 'board'[{}] must be an integer", game_label, idx),
+        ))?;
+        let Ok(v) = i8::try_from(n) else {
+            return Err((
+                "invalid_board_value",
+                format!("{} 'board'[{}]={} overflows i8", game_label, idx, n),
+            ));
+        };
+        if !allowed.contains(&v) {
+            return Err((
+                "invalid_board_value",
+                format!(
+                    "{} 'board'[{}]={} not in allowed set {:?}",
+                    game_label, idx, v, allowed
+                ),
+            ));
+        }
+        out.push(v);
+    }
+    Ok(Some(out))
+}
+
+fn replay_usize_moves<G: GameState<Move = usize>>(
+    mut state: G,
+    obj: &serde_json::Map<String, serde_json::Value>,
+    game_label: &str,
+) -> Result<G, (&'static str, String)> {
+    let Some(val) = obj.get("moves") else {
+        return Ok(state);
+    };
+    let arr = val.as_array().ok_or((
+        "invalid_moves_type",
+        format!("{} 'moves' must be a JSON array of move indices", game_label),
+    ))?;
+    for (step, item) in arr.iter().enumerate() {
+        if state.is_terminal() {
+            return Err((
+                "illegal_move_history",
+                format!("{} 'moves'[{}] applied after terminal state", game_label, step),
+            ));
+        }
+        let n = item.as_i64().ok_or((
+            "invalid_moves_value",
+            format!("{} 'moves'[{}] must be an integer", game_label, step),
+        ))?;
+        let Ok(mv) = usize::try_from(n) else {
+            return Err((
+                "illegal_move_history",
+                format!("{} 'moves'[{}]={} is negative", game_label, step, n),
+            ));
+        };
+        let legal = state.legal_moves();
+        if !legal.contains(&mv) {
+            return Err((
+                "illegal_move_history",
+                format!("{} 'moves'[{}]={} is illegal in current position", game_label, step, mv),
+            ));
+        }
+        state = state.apply_move(mv);
+    }
+    Ok(state)
+}
+
+fn replay_u16_moves<G: GameState<Move = u16>>(
+    mut state: G,
+    obj: &serde_json::Map<String, serde_json::Value>,
+    game_label: &str,
+) -> Result<G, (&'static str, String)> {
+    let Some(val) = obj.get("moves") else {
+        return Ok(state);
+    };
+    let arr = val.as_array().ok_or((
+        "invalid_moves_type",
+        format!("{} 'moves' must be a JSON array of move indices", game_label),
+    ))?;
+    for (step, item) in arr.iter().enumerate() {
+        if state.is_terminal() {
+            return Err((
+                "illegal_move_history",
+                format!("{} 'moves'[{}] applied after terminal state", game_label, step),
+            ));
+        }
+        let n = item.as_i64().ok_or((
+            "invalid_moves_value",
+            format!("{} 'moves'[{}] must be an integer", game_label, step),
+        ))?;
+        let Ok(mv) = u16::try_from(n) else {
+            return Err((
+                "illegal_move_history",
+                format!("{} 'moves'[{}]={} out of u16 range", game_label, step, n),
+            ));
+        };
+        let legal = state.legal_moves();
+        if !legal.contains(&mv) {
+            return Err((
+                "illegal_move_history",
+                format!("{} 'moves'[{}]={} is illegal in current position", game_label, step, mv),
+            ));
+        }
+        state = state.apply_move(mv);
+    }
+    Ok(state)
+}
+
+fn run_validated_generic_search<G: GameState>(
+    state: G,
+    base_cfg: MctsConfig,
+    raw_line: &str,
+    iters: u32,
+) -> Result<(G::Move, f32, f32, u32), (&'static str, String)> {
+    if state.is_terminal() {
+        return Err(("terminal_state", "position is already terminal; no legal move".to_string()));
+    }
+    let legal = state.legal_moves();
+    if legal.is_empty() {
+        return Err(("terminal_state", "no legal moves available".to_string()));
+    }
+    let overrides = parse_search_overrides(raw_line);
+    let profile = parse_search_profile(raw_line);
+    let config = apply_search_profile(apply_search_overrides(base_cfg, &overrides), profile);
+    let (cert_opt, _cert_ns) = meta_root_certificate(&state, &config);
+    if let Some(cert) = cert_opt.filter(|c| meta_cert_acts(&config, c)) {
+        if !legal.contains(&cert.mv) {
+            return Err(("illegal_move_produced", "meta certificate produced illegal move".to_string()));
+        }
+        return Ok((cert.mv, 0.0, 0.0, 0));
+    }
+    let eval: Arc<ShortRollout> = Arc::new(ShortRollout::new(12));
+    let engine = MctsEngine::new(state.clone(), eval, config.clone());
+    let (hbar_eff, p_flip) = if let Some(qcfg) = config.quartz.clone() {
+        let mut ctrl = QuartzController::new(iters, qcfg);
+        engine.run_quartz(&mut ctrl);
+        let s = ctrl.last_stats();
+        (f_or(s.hbar_eff, 0.0), f_or(s.p_flip, 0.0))
+    } else {
+        engine.run(&mut FixedIterations::new(iters));
+        (0.0, 0.0)
+    };
+    let Some(best) = engine.best_move() else {
+        return Err(("no_move_selected", "search engine returned no move".to_string()));
+    };
+    if !legal.contains(&best) {
+        return Err((
+            "illegal_move_produced",
+            "search engine produced a move outside legal_moves(original_state)".to_string(),
+        ));
+    }
+    let it = engine.root.n_total.load(Ordering::Relaxed);
+    Ok((best, hbar_eff, p_flip, it))
+}
+
+fn handle_move_request_origin174(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    raw_line: &str,
+) -> String {
+    let game = match obj.get("game") {
+        None => "gomoku15",
+        Some(v) => match v.as_str() {
+            Some(s) => s,
+            None => return server_err_json("invalid_game_type", "'game' must be a string"),
+        },
+    };
+    let iters_i64 = match parse_strict_i64_range(obj, "iters", 200, 1, 1_000_000) {
+        Ok(v) => v,
+        Err((c, m)) => return server_err_json(c, &m),
+    };
+    let iters = iters_i64 as u32;
+
+    if let Some(cm_val) = obj.get("controller_mode") {
+        let Some(cm) = cm_val.as_str() else {
+            return server_err_json("invalid_controller_mode", "'controller_mode' must be a string");
+        };
+        if !matches!(
+            cm,
+            "quartz_prod"
+                | "prod"
+                | "prod173"
+                | "quartz_voi_lc174"
+                | "fixed_v5eb"
+                | "fixed"
+                | "budget_alloc"
+                | "alloc"
+                | "baseline"
+                | "legacy"
+        ) {
+            return server_err_json(
+                "invalid_controller_mode",
+                &format!("unknown controller_mode: {}", cm),
+            );
+        }
+    }
+
+    match game {
+        "tictactoe" => {
+            let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
+                Ok(v) if v == 1 || v == -1 => v as i8,
+                Ok(v) => {
+                    return server_err_json(
+                        "invalid_player",
+                        &format!("tictactoe player must be 1 or -1, got {}", v),
+                    )
+                }
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let base = match parse_strict_board_i8(obj, 9, &[-1, 0, 1], "tictactoe") {
+                Ok(Some(b)) => TicTacToe::from_board(&b, player),
+                Ok(None) => TicTacToe::initial(),
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let state = match replay_usize_moves(base, obj, "tictactoe") {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => format!(
+                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                    best, best / 3, best % 3, hbar_eff, p_flip, it
+                ),
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        "othello6" => {
+            if obj.contains_key("board") && !obj.contains_key("moves") {
+                return server_err_json(
+                    "unsupported_raw_board_use_moves",
+                    "othello6 requires 'moves' history (or omitted initial state); raw board without moves is rejected",
+                );
+            }
+            let state = match replay_usize_moves(Othello6::initial(), obj, "othello6") {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => {
+                    let ms = if best == 36 { "pass".to_string() } else { format!("({},{})", best / 6, best % 6) };
+                    format!(
+                        "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                        best, ms, hbar_eff, p_flip, it
+                    )
+                }
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        "othello8" => {
+            if obj.contains_key("board") && !obj.contains_key("moves") {
+                return server_err_json(
+                    "unsupported_raw_board_use_moves",
+                    "othello8 requires 'moves' history (or omitted initial state); raw board without moves is rejected",
+                );
+            }
+            let state = match replay_usize_moves(Othello8::initial(), obj, "othello8") {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => {
+                    let ms = if best == 64 { "pass".to_string() } else { format!("({},{})", best / 8, best % 8) };
+                    format!(
+                        "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                        best, ms, hbar_eff, p_flip, it
+                    )
+                }
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        "gravity_connect4" => {
+            let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
+                Ok(v) if v == 1 || v == -1 => v as i8,
+                Ok(v) => {
+                    return server_err_json(
+                        "invalid_player",
+                        &format!("gravity_connect4 player must be 1 or -1, got {}", v),
+                    )
+                }
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let base = match parse_strict_board_i8(obj, 42, &[-1, 0, 1], "gravity_connect4") {
+                Ok(Some(b)) => match Gravity::from_board_checked(&b, player) {
+                    Ok(s) => s,
+                    Err(e) => return server_err_json("invalid_board_state", &e),
+                },
+                Ok(None) => Gravity::initial(),
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let state = match replay_usize_moves(base, obj, "gravity_connect4") {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => format!(
+                    "{{\"move\":{},\"move_str\":\"col {}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                    best, best, hbar_eff, p_flip, it
+                ),
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        "hex5" => {
+            let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
+                Ok(v) if v == 1 || v == -1 => v as i8,
+                Ok(v) => {
+                    return server_err_json(
+                        "invalid_player",
+                        &format!("hex5 player must be 1 or -1, got {}", v),
+                    )
+                }
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let base = match parse_strict_board_i8(obj, 25, &[-1, 0, 1], "hex5") {
+                Ok(Some(b)) => match Hex::from_board_checked(&b, player) {
+                    Ok(s) => s,
+                    Err(e) => return server_err_json("invalid_board_state", &e),
+                },
+                Ok(None) => Hex::initial(),
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let state = match replay_usize_moves(base, obj, "hex5") {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => format!(
+                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                    best, best / 5, best % 5, hbar_eff, p_flip, it
+                ),
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        "gomoku7" => {
+            let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
+                Ok(v) if v == 1 || v == -1 => v as i8,
+                Ok(v) => {
+                    return server_err_json(
+                        "invalid_player",
+                        &format!("gomoku7 player must be 1 or -1, got {}", v),
+                    )
+                }
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let base = match parse_strict_board_i8(obj, 49, &[-1, 0, 1], "gomoku7") {
+                Ok(Some(b)) => {
+                    let b12: Vec<i64> = b.iter().map(|&v| if v == 1 { 1 } else if v == -1 { 2 } else { 0 }).collect();
+                    let p12 = if player == 1 { 1u8 } else { 2u8 };
+                    Gomoku::from_board_12(7, 4, &b12, p12)
+                }
+                Ok(None) => Gomoku::new_with_win(7, 4),
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let state = match replay_usize_moves(base, obj, "gomoku7") {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => format!(
+                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                    best, best / 7, best % 7, hbar_eff, p_flip, it
+                ),
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        _ if parse_gomoku15_variant(game).is_some() => {
+            let variant = parse_gomoku15_variant(game).unwrap();
+            let fair_flag = obj.get("fair_opening").map(|v| match v {
+                serde_json::Value::Bool(b) => *b,
+                serde_json::Value::String(s) => !matches!(s.as_str(), "" | "off" | "none" | "false" | "0"),
+                serde_json::Value::Object(_) => true,
+                _ => false,
+            }).unwrap_or(false);
+            if fair_flag && variant == GomokuVariant::Renju {
+                return server_err_json(
+                    "renju_fair_opening_incompatible",
+                    "fair_opening is forbidden in gomoku15_renju mode",
+                );
+            }
+            let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
+                Ok(v) if v == 1 || v == -1 => v as i8,
+                Ok(v) => {
+                    return server_err_json(
+                        "invalid_player",
+                        &format!("{} player must be 1 or -1, got {}", game, v),
+                    )
+                }
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let base = match parse_strict_board_i8(obj, 225, &[-1, 0, 1], game) {
+                Ok(Some(b)) => Gomoku15::from_board(&b, player, variant),
+                Ok(None) => Gomoku15::new(variant),
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let state = match replay_u16_moves(base, obj, game) {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, gomoku15_quartz(variant), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => format!(
+                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                    best, best as usize / 15, best as usize % 15, hbar_eff, p_flip, it
+                ),
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        _ if is_chess_game_name(game) => {
+            let default_960 = game == "chess960";
+            let mut state = if let Some(fen_val) = obj.get("fen") {
+                let Some(fen) = fen_val.as_str() else {
+                    return server_err_json("invalid_fen", "'fen' must be a string");
+                };
+                match Chess::from_fen(fen) {
+                    Ok(c) => c,
+                    Err(e) => return server_err_json("invalid_fen", &format!("invalid FEN: {}", e)),
+                }
+            } else if let Some(idx_val) = obj.get("chess960_index") {
+                let Some(n) = idx_val.as_i64() else {
+                    return server_err_json("invalid_chess960_index", "'chess960_index' must be an integer");
+                };
+                if !(0..=959).contains(&n) {
+                    return server_err_json("invalid_chess960_index", "'chess960_index' must be in 0..=959");
+                }
+                Chess::from_960(n as u16)
+            } else if default_960 {
+                Chess::from_960(518)
+            } else {
+                Chess::standard()
+            };
+            if let Some(moves_val) = obj.get("moves") {
+                let Some(arr) = moves_val.as_array() else {
+                    return server_err_json("invalid_moves_type", "chess 'moves' must be an array of UCI strings");
+                };
+                for (step, mv_v) in arr.iter().enumerate() {
+                    if state.is_terminal() {
+                        return server_err_json(
+                            "illegal_move_history",
+                            &format!("chess 'moves'[{}] applied after terminal state", step),
+                        );
+                    }
+                    let Some(uci) = mv_v.as_str() else {
+                        return server_err_json("invalid_moves_value", "chess move must be a UCI string");
+                    };
+                    let Some(cmv) = find_chess_move_by_uci(&state, uci) else {
+                        return server_err_json(
+                            "illegal_move_history",
+                            &format!("illegal chess UCI move '{}' at step {}", uci, step),
+                        );
+                    };
+                    state = state.apply_move(cmv);
+                }
+            }
+            match run_validated_generic_search(state, chess_quartz(), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => format!(
+                    "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                    best.0, best.to_uci(), hbar_eff, p_flip, it
+                ),
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        _ if parse_go_game(game).is_some() => {
+            let (size, default_ruleset) = parse_go_game(game).unwrap();
+            let ruleset = match obj.get("go_ruleset") {
+                None => default_ruleset,
+                Some(v) => match v.as_str() {
+                    Some("chinese") | Some("cn") => GoRuleset::Chinese,
+                    Some("japanese") | Some("jp") => GoRuleset::Japanese,
+                    Some("korean") | Some("kr") => GoRuleset::Korean,
+                    _ => return server_err_json("invalid_go_ruleset", "'go_ruleset' must be chinese/cn, japanese/jp, or korean/kr"),
+                },
+            };
+            let scoring = match obj.get("go_scoring") {
+                None => ruleset.scoring(),
+                Some(v) => match v.as_str() {
+                    Some("area") => GoScoring::Area,
+                    Some("territory") => GoScoring::Territory,
+                    _ => return server_err_json("invalid_go_scoring", "'go_scoring' must be area or territory"),
+                },
+            };
+            let komi = match obj.get("komi") {
+                None => 7.5f32,
+                Some(v) => match v.as_f64().filter(|x| x.is_finite()) {
+                    Some(k) => k as f32,
+                    None => return server_err_json("invalid_komi", "'komi' must be a finite number"),
+                },
+            };
+            let allow_suicide = match obj.get("allow_suicide") {
+                None => false,
+                Some(v) => match v.as_bool() {
+                    Some(b) => b,
+                    None => return server_err_json("invalid_field_type", "'allow_suicide' must be a boolean"),
+                },
+            };
+            let passes = match parse_strict_i64_range(obj, "passes", 0, 0, 2) {
+                Ok(v) => v as u8,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let n2 = (size * size) as i64;
+            let ko_raw = match parse_strict_i64_range(obj, "ko_point", -1, -1, n2 - 1) {
+                Ok(v) => v,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let ko_point = if ko_raw >= 0 { Some(ko_raw as u16) } else { None };
+            let black_caps = match parse_strict_i64_range(obj, "black_caps", 0, 0, 10_000) {
+                Ok(v) => v as u16,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let white_caps = match parse_strict_i64_range(obj, "white_caps", 0, 0, 10_000) {
+                Ok(v) => v as u16,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let player = match parse_strict_i64_range(obj, "player", 1, 1, 2) {
+                Ok(v) => v as u8,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let base = match parse_strict_board_i8(obj, size * size, &[0, 1, 2], game) {
+                Ok(Some(b)) => {
+                    let bu8: Vec<u8> = b.into_iter().map(|v| v as u8).collect();
+                    Go::from_board_with_options(
+                        size, komi, &bu8, player, ruleset, scoring, allow_suicide, passes, ko_point, black_caps, white_caps,
+                    )
+                }
+                Ok(None) => Go::new_with_options(size, komi, ruleset, scoring, allow_suicide),
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            let state = match replay_u16_moves(base, obj, game) {
+                Ok(s) => s,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+            match run_validated_generic_search(state, go_quartz(size), raw_line, iters) {
+                Ok((best, hbar_eff, p_flip, it)) => {
+                    let ms = if best as usize == size * size {
+                        "pass".to_string()
+                    } else {
+                        format!("({},{})", best as usize / size, best as usize % size)
+                    };
+                    format!(
+                        "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
+                        best, ms, hbar_eff, p_flip, it
+                    )
+                }
+                Err((c, m)) => server_err_json(c, &m),
+            }
+        }
+        _ => server_err_json("unknown_game", &format!("unknown game: {}", game)),
+    }
+}
+
 pub fn serve() {
     eprintln!("MCTS server ready (selfplay + move + search_nn protocols)");
     // NOTE: We do NOT hold stdin/stdout locks across the loop.
@@ -2716,7 +3323,36 @@ pub fn serve() {
             ServerCommandInput::Json(line) => line,
         };
 
-        let cmd = jstr(&line, "cmd").unwrap_or("move");
+        let parsed_obj = match parse_json_object_strict(&line) {
+            Ok(m) => m,
+            Err(err) => {
+                emit_stdout_json_value(&serde_json::json!({
+                    "error": err,
+                    "error_code": "invalid_json",
+                }));
+                if let Some(ring) = global_ring_buffer() {
+                    ring.set_cmd_done(true);
+                }
+                continue;
+            }
+        };
+
+        let cmd = match parsed_obj.get("cmd") {
+            None => "move",
+            Some(v) => match v.as_str() {
+                Some(s) => s,
+                None => {
+                    emit_stdout_json_value(&serde_json::json!({
+                        "error": "'cmd' must be a string",
+                        "error_code": "invalid_cmd",
+                    }));
+                    if let Some(ring) = global_ring_buffer() {
+                        ring.set_cmd_done(true);
+                    }
+                    continue;
+                }
+            },
+        };
         if cmd == "quit" {
             break;
         }
@@ -2856,24 +3492,8 @@ pub fn serve() {
                 &line,
                 jstr(&line, "game").unwrap_or("chess960") == "chess960",
             ),
-            _ => {
-                let game = jstr(&line, "game").unwrap_or("gomoku15");
-                let iters = jint(&line, "iters").unwrap_or(200) as u32;
-                match game {
-                    _ if parse_gomoku15_variant(game).is_some() => {
-                        search_gomoku15(&line, parse_gomoku15_variant(game).unwrap(), iters)
-                    }
-                    game if is_chess_game_name(game) => {
-                        search_chess(&line, game == "chess960", iters)
-                    }
-                    _ if parse_go_game(game).is_some() => {
-                        let (size, default_ruleset) = parse_go_game(game).unwrap();
-                        search_go(&line, size, parse_go_ruleset(&line, default_ruleset), iters)
-                    }
-                    "tictactoe" => search_tictactoe(&line, iters),
-                    _ => format!("{{\"error\":\"unknown game: {}\"}}", game),
-                }
-            }
+            "move" | "search" => handle_move_request_origin174(&parsed_obj, &line),
+            other => server_err_json("unknown_cmd", &format!("unknown cmd: {}", other)),
         };
         {
             let mut out = io::stdout().lock();

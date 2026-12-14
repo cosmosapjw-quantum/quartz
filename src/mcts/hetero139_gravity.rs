@@ -1,7 +1,7 @@
 //! Research adapter for standard 7x6 gravity Connect4, not free 7x7.
 use crate::game::{tt_combine, GameState};
 #[derive(Clone)]
-pub(super) struct Gravity {
+pub(crate) struct Gravity {
     board: [i8; 42],
     height: [u8; 7],
     side: i8,
@@ -9,6 +9,50 @@ pub(super) struct Gravity {
     ply: u8,
 }
 impl Gravity {
+    pub(crate) fn from_board_checked(board: &[i8], player: i8) -> Result<Self, String> {
+        if board.len() != 42 {
+            return Err(format!("gravity_connect4 board must have length 42, got {}", board.len()));
+        }
+        if player != 1 && player != -1 {
+            return Err(format!("gravity_connect4 player must be 1 or -1, got {}", player));
+        }
+        let mut s = Self {
+            board: [0; 42],
+            height: [0; 7],
+            side: player,
+            won: 0,
+            ply: 0,
+        };
+        for col in 0..7 {
+            let mut seen_empty = false;
+            for row in 0..6 {
+                let v = board[row * 7 + col];
+                if !matches!(v, -1 | 0 | 1) {
+                    return Err(format!("gravity_connect4 invalid cell value {} at ({},{})", v, row, col));
+                }
+                if v == 0 {
+                    seen_empty = true;
+                } else {
+                    if seen_empty {
+                        return Err(format!("gravity_connect4 floating piece above empty cell in col {}", col));
+                    }
+                    s.board[row * 7 + col] = v;
+                    s.height[col] += 1;
+                    s.ply += 1;
+                }
+            }
+        }
+        for row in 0..6 {
+            for col in 0..7 {
+                let c = s.board[row * 7 + col];
+                if c != 0 && s.four(col, row, c) {
+                    s.won = c;
+                }
+            }
+        }
+        Ok(s)
+    }
+
     fn four(&self, x: usize, y: usize, c: i8) -> bool {
         [(1, 0), (0, 1), (1, 1), (1, -1)].iter().any(|&(dx, dy)| {
             let mut n = 1;
