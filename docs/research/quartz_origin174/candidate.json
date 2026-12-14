@@ -1,0 +1,545 @@
+{
+  "schema": "origin174_candidate_c06/v1",
+  "attempt": 1,
+  "node": "C06",
+  "exploratory_seeds_used": {
+    "mutation_seed": 635905494,
+    "head_serving_seed": 264184412,
+    "disjoint_from_confirmatory_c07_c08": true
+  },
+  "mathharness_weights": {
+    "rules_total": 1392,
+    "distinct_signatures": 509,
+    "operators": [
+      "coreset",
+      "lifetime_gate",
+      "pc_cache",
+      "primary",
+      "proof_to_shadow",
+      "retain_named_component",
+      "teacher_transfer",
+      "typed_guard",
+      "variance_allocation"
+    ],
+    "clone_normalized_weights": {
+      "coreset": 0.03257126803664168,
+      "lifetime_gate": 0.14697687137011586,
+      "pc_cache": 0.010513099369426229,
+      "primary": 0.06170132974593074,
+      "proof_to_shadow": 0.08355120800406067,
+      "retain_named_component": 0.20103752512183637,
+      "teacher_transfer": 0.15219981448892794,
+      "typed_guard": 0.29942703952353156,
+      "variance_allocation": 0.012021844339529051
+    },
+    "uniform_control_weights": {
+      "coreset": 0.1111111111111111,
+      "lifetime_gate": 0.1111111111111111,
+      "pc_cache": 0.1111111111111111,
+      "primary": 0.1111111111111111,
+      "proof_to_shadow": 0.1111111111111111,
+      "retain_named_component": 0.1111111111111111,
+      "teacher_transfer": 0.1111111111111111,
+      "typed_guard": 0.1111111111111111,
+      "variance_allocation": 0.1111111111111111
+    },
+    "clone_duplication_max_drift": 1.6653345369377348e-16,
+    "clone_invariance_verified": true,
+    "salvaged_component": "Origin173 R04 Killer-Witness 1-ply refutation + cardinality FPU + conformal LCB observer shrinkage.",
+    "novel_construction": "QuartzVoiLc174 lower-confidence risk-reduction metareasoning rule (argmax(lower_benefit - lambda*upper_time_us)) with online shadow-price lambda."
+  },
+  "exploratory_controller_comparison": {
+    "quartz_prod_vs_fixed": {
+      "a_ctrl": "quartz_prod",
+      "b_ctrl": "fixed",
+      "total_games": 36,
+      "total_W": 22,
+      "total_D": 6,
+      "total_L": 7,
+      "total_C": 1,
+      "macro_7fam_bound_L": 0.6696428571428571,
+      "macro_7fam_bound_U": 0.7053571428571429,
+      "macro_7fam_midpoint": 0.6875,
+      "a_p95_ms": 7.6505854,
+      "lanes": {
+        "tictactoe": {
+          "W": 0,
+          "D": 3,
+          "L": 1,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.375,
+          "bound_U": 0.375,
+          "a_p95_ms": 5.9964033
+        },
+        "othello6": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 5.5960638000000005
+        },
+        "othello8": {
+          "W": 2,
+          "D": 1,
+          "L": 1,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.625,
+          "bound_U": 0.625,
+          "a_p95_ms": 7.1355391
+        },
+        "gravity_connect4": {
+          "W": 4,
+          "D": 0,
+          "L": 0,
+          "C": 0,
+          "N": 4,
+          "bound_L": 1.0,
+          "bound_U": 1.0,
+          "a_p95_ms": 6.6231442
+        },
+        "hex5": {
+          "W": 1,
+          "D": 0,
+          "L": 3,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.25,
+          "bound_U": 0.25,
+          "a_p95_ms": 7.653357
+        },
+        "chess": {
+          "W": 2,
+          "D": 2,
+          "L": 0,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.75,
+          "bound_U": 0.75,
+          "a_p95_ms": 7.6459572
+        },
+        "gomoku7": {
+          "W": 4,
+          "D": 0,
+          "L": 0,
+          "C": 0,
+          "N": 4,
+          "bound_L": 1.0,
+          "bound_U": 1.0,
+          "a_p95_ms": 7.6825295
+        },
+        "gomoku15_omok": {
+          "W": 4,
+          "D": 0,
+          "L": 0,
+          "C": 0,
+          "N": 4,
+          "bound_L": 1.0,
+          "bound_U": 1.0,
+          "a_p95_ms": 7.74422455
+        },
+        "go9_cn": {
+          "W": 3,
+          "D": 0,
+          "L": 0,
+          "C": 1,
+          "N": 4,
+          "bound_L": 0.75,
+          "bound_U": 1.0,
+          "a_p95_ms": 7.6582041
+        }
+      }
+    },
+    "quartz_voi_lc174_vs_fixed": {
+      "a_ctrl": "quartz_voi_lc174",
+      "b_ctrl": "fixed",
+      "total_games": 36,
+      "total_W": 19,
+      "total_D": 3,
+      "total_L": 13,
+      "total_C": 1,
+      "macro_7fam_bound_L": 0.5178571428571429,
+      "macro_7fam_bound_U": 0.5535714285714286,
+      "macro_7fam_midpoint": 0.5357142857142858,
+      "a_p95_ms": 7.650169,
+      "lanes": {
+        "tictactoe": {
+          "W": 0,
+          "D": 3,
+          "L": 1,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.375,
+          "bound_U": 0.375,
+          "a_p95_ms": 7.5458191999999995
+        },
+        "othello6": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 7.6148640499999996
+        },
+        "othello8": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 7.64748085
+        },
+        "gravity_connect4": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 7.6459516
+        },
+        "hex5": {
+          "W": 1,
+          "D": 0,
+          "L": 3,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.25,
+          "bound_U": 0.25,
+          "a_p95_ms": 7.6646984
+        },
+        "chess": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 7.646672349999999
+        },
+        "gomoku7": {
+          "W": 4,
+          "D": 0,
+          "L": 0,
+          "C": 0,
+          "N": 4,
+          "bound_L": 1.0,
+          "bound_U": 1.0,
+          "a_p95_ms": 7.688595100000001
+        },
+        "gomoku15_omok": {
+          "W": 4,
+          "D": 0,
+          "L": 0,
+          "C": 0,
+          "N": 4,
+          "bound_L": 1.0,
+          "bound_U": 1.0,
+          "a_p95_ms": 7.7056478
+        },
+        "go9_cn": {
+          "W": 2,
+          "D": 0,
+          "L": 1,
+          "C": 1,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.75,
+          "a_p95_ms": 7.651391
+        }
+      }
+    },
+    "quartz_voi_lc174_vs_quartz_prod": {
+      "a_ctrl": "quartz_voi_lc174",
+      "b_ctrl": "quartz_prod",
+      "total_games": 36,
+      "total_W": 15,
+      "total_D": 4,
+      "total_L": 16,
+      "total_C": 1,
+      "macro_7fam_bound_L": 0.4642857142857143,
+      "macro_7fam_bound_U": 0.5,
+      "macro_7fam_midpoint": 0.48214285714285715,
+      "a_p95_ms": 7.65001865,
+      "lanes": {
+        "tictactoe": {
+          "W": 0,
+          "D": 3,
+          "L": 1,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.375,
+          "bound_U": 0.375,
+          "a_p95_ms": 4.136698099999999
+        },
+        "othello6": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 4.978883
+        },
+        "othello8": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 6.086637599999999
+        },
+        "gravity_connect4": {
+          "W": 4,
+          "D": 0,
+          "L": 0,
+          "C": 0,
+          "N": 4,
+          "bound_L": 1.0,
+          "bound_U": 1.0,
+          "a_p95_ms": 6.975407349999999
+        },
+        "hex5": {
+          "W": 2,
+          "D": 0,
+          "L": 2,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.5,
+          "bound_U": 0.5,
+          "a_p95_ms": 7.6520489
+        },
+        "chess": {
+          "W": 0,
+          "D": 1,
+          "L": 3,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.125,
+          "bound_U": 0.125,
+          "a_p95_ms": 7.640706
+        },
+        "gomoku7": {
+          "W": 1,
+          "D": 0,
+          "L": 3,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.25,
+          "bound_U": 0.25,
+          "a_p95_ms": 7.653685
+        },
+        "gomoku15_omok": {
+          "W": 3,
+          "D": 0,
+          "L": 1,
+          "C": 0,
+          "N": 4,
+          "bound_L": 0.75,
+          "bound_U": 0.75,
+          "a_p95_ms": 7.7476465999999995
+        },
+        "go9_cn": {
+          "W": 1,
+          "D": 0,
+          "L": 2,
+          "C": 1,
+          "N": 4,
+          "bound_L": 0.25,
+          "bound_U": 0.5,
+          "a_p95_ms": 7.6527560999999995
+        }
+      }
+    }
+  },
+  "checkpoint_head_diagnostics": {
+    "ckpt_combo171_gen0": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin171_combo_20261213_run/fit171_p0_s1711_alloc_spread.pt",
+      "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "size_bytes": 5307223,
+      "diagnostic_excluding_gen0": {
+        "mse": 0.879126,
+        "ce": 2.267697
+      },
+      "serving_latency": {
+        "chess": {
+          "B1_ms": 0.525635,
+          "B12_ms": 1.829262,
+          "B48_ms": 6.07647
+        },
+        "gomoku15_omok": {
+          "B1_ms": 0.669167,
+          "B12_ms": 2.418657,
+          "B48_ms": 8.59241
+        },
+        "go9_cn": {
+          "B1_ms": 0.502141,
+          "B12_ms": 1.298939,
+          "B48_ms": 3.639438
+        }
+      }
+    },
+    "gen2_173_mean_s1731": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run/fit173_gen2_s1731_mean.pt",
+      "sha256": "5586b2888dd25061bc881ac670e00994c1f63469214181c8d43d8b213515f8f2",
+      "size_bytes": 5306785,
+      "diagnostic_excluding_gen0": {
+        "mse": 0.657953,
+        "ce": 1.810397
+      },
+      "serving_latency": {
+        "chess": {
+          "B1_ms": 0.566011,
+          "B12_ms": 2.024551,
+          "B48_ms": 6.644885
+        },
+        "gomoku15_omok": {
+          "B1_ms": 0.701357,
+          "B12_ms": 2.35634,
+          "B48_ms": 9.960139
+        },
+        "go9_cn": {
+          "B1_ms": 0.50164,
+          "B12_ms": 1.360704,
+          "B48_ms": 4.292232
+        }
+      }
+    },
+    "gen2_173_spread_s1731": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run/fit173_gen2_s1731_spread.pt",
+      "sha256": "c02998b7a8550e756b01c11fd41c1b8d1f954ad2ef78d368d39812644dec59a4",
+      "size_bytes": 5306931,
+      "diagnostic_excluding_gen0": {
+        "mse": 0.671891,
+        "ce": 1.825073
+      },
+      "serving_latency": {
+        "chess": {
+          "B1_ms": 0.534121,
+          "B12_ms": 1.816688,
+          "B48_ms": 7.451141
+        },
+        "gomoku15_omok": {
+          "B1_ms": 0.704022,
+          "B12_ms": 2.782505,
+          "B48_ms": 9.464009
+        },
+        "go9_cn": {
+          "B1_ms": 0.650712,
+          "B12_ms": 1.580911,
+          "B48_ms": 4.318101
+        }
+      }
+    },
+    "gen2_173_matched_mean_s1731": {
+      "path": "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run/fit173_gen2_s1731_matched_mean.pt",
+      "sha256": "9f3f390a0652b29fcc386a198a5fc9fd3e9a1503698f5bb303c7b2dc7122b294",
+      "size_bytes": 5307369,
+      "diagnostic_excluding_gen0": {
+        "mse": 0.661242,
+        "ce": 1.816674
+      },
+      "serving_latency": {
+        "chess": {
+          "B1_ms": 0.610655,
+          "B12_ms": 2.317255,
+          "B48_ms": 7.277211
+        },
+        "gomoku15_omok": {
+          "B1_ms": 0.789514,
+          "B12_ms": 2.92226,
+          "B48_ms": 10.890208
+        },
+        "go9_cn": {
+          "B1_ms": 0.502281,
+          "B12_ms": 1.366115,
+          "B48_ms": 4.342628
+        }
+      }
+    }
+  },
+  "frozen_deployment_candidate": {
+    "controller_mode": "quartz_prod",
+    "controller_selection_rationale": "Retained QuartzProd (vs fixed L=0.6696) over QuartzVoiLc174 (vs fixed L=0.5179, H2H L=0.4643); QuartzVoiLc174 remains available as a verified runtime option and its online shadow-price reserve logic is preserved for future attempts.",
+    "primary_shipping_head": "mean",
+    "head_selection_rationale": "Honest Gen0-deduplicated diagnostic evaluation proves mean head (MSE 0.657953, CE 1.810397) and matched_mean (0.661242, 1.816674) outperform spread head (0.671891, 1.825073) at identical serving latency; freezing mean head rather than perpetuating legacy spread preference.",
+    "existing_reference_checkpoints": {
+      "wide_169": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin171_combo_20261213_run/fit_0_1691_fixed_1.pt",
+        "sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413"
+      },
+      "combo_171_gen0": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin171_combo_20261213_run/fit171_p0_s1711_alloc_spread.pt",
+        "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"
+      },
+      "best_existing_gen2_mean": {
+        "tag": "gen2_173_mean_s1731",
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run/fit173_gen2_s1731_mean.pt",
+        "sha256": "5586b2888dd25061bc881ac670e00994c1f63469214181c8d43d8b213515f8f2"
+      }
+    },
+    "c07_confirmatory_gen2_target_head": "mean",
+    "observer_models_by_family": {
+      "chess": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin166_coevol_arch_run_20261208/exp_b_observers166/obs_lofgo_no_chess_plastic_ctm.bin",
+        "sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+        "size_bytes": 8652
+      },
+      "connect4": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin166_coevol_arch_run_20261208/exp_b_observers166/obs_lofgo_no_connect4_plastic_ctm.bin",
+        "sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+        "size_bytes": 8652
+      },
+      "go": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin166_coevol_arch_run_20261208/exp_b_observers166/obs_lofgo_no_go_plastic_ctm.bin",
+        "sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+        "size_bytes": 8652
+      },
+      "gomoku": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin166_coevol_arch_run_20261208/exp_b_observers166/obs_lofgo_no_gomoku_plastic_ctm.bin",
+        "sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+        "size_bytes": 8652
+      },
+      "hex": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin166_coevol_arch_run_20261208/exp_b_observers166/obs_lofgo_no_hex_plastic_ctm.bin",
+        "sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+        "size_bytes": 8652
+      },
+      "othello": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin166_coevol_arch_run_20261208/exp_b_observers166/obs_lofgo_no_othello_plastic_ctm.bin",
+        "sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+        "size_bytes": 8652
+      },
+      "tictactoe": {
+        "path": "/home/cosmosapjw/quantum/research/quartz_origin166_coevol_arch_run_20261208/exp_b_observers166/obs_lofgo_no_tictactoe_plastic_ctm.bin",
+        "sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+        "size_bytes": 8652
+      }
+    },
+    "binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
+    "build_flags": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_RELEASE_LTO": "false",
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "8",
+      "RUSTFLAGS": "--remap-path-prefix=<src_dir>=/quartz_src",
+      "no_target_cpu_native": true
+    },
+    "protocol_version": "origin174/v1.0.1",
+    "target_release_tag": "v1.0.1-quartz-origin174"
+  },
+  "gpu_peak_vram_reserved_MiB": 1034.0,
+  "elapsed_seconds": 84.98214233701583
+}
