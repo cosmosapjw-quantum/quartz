@@ -1,0 +1,53 @@
+{
+  "attempt": 2,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "7000563a90a73ccbe5b66b78041c423a22fea60ea9c8cf6e54b9498477c7f9b2",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C08.json",
+    "raw_manifest_sha256": "deb696d98625016a205fcc65e15825b1a4119f423381c55ac6e5c42db9541141"
+  },
+  "binary_sha256": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
+  "commands": [
+    "QUARTZ174_ATTEMPT=2 ./venv/bin/python -Bu tools/quartz174/arena.py (stopped after suite1 early lane fail)"
+  ],
+  "counts": {
+    "othello6_score": 0.3125,
+    "othello8_score": 0.625,
+    "suite1_games": 288,
+    "suite1_lane_failures": 1
+  },
+  "evaluator_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+  "exit_codes": {
+    "arena_py_early_stop": 1
+  },
+  "findings": [
+    "Attempt-2 isolated the exact dual mechanism: should_allow_stage0_tier12_174 boosted othello8 from 0.3438 -> 0.6250 (20/0/12), while mid-search depth-2/3 PV Tier-12 on already Stage-0-saturated L<=11 boards degraded othello6 to 0.3125 (9/2/21, reproducing Origin172 BudgetAllocGpu).",
+    "Preserved attempt-2 suite1 evidence honestly as DEMOTED_TO_DIAGNOSTIC_ON_EARLY_GATE_FAILURE and advancing to attempt-3 (k=3, alpha_3=0.05/12) with Full-Frontier Saturation guard (leg_len > 11)."
+  ],
+  "inputs_sha256": {
+    "candidate_a2_json": "1a78ba632c8564cac90945d575ae6846e4db15a2c54bf088232752540aed717a",
+    "protocol_json": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+    "training_a2_json": "a478221bb5e4ed27c5e633f6e46877937a661f780a263e9eb3bd8d9b0749e142"
+  },
+  "next": [
+    "attempt-3/C03"
+  ],
+  "node": "C08",
+  "output_sha256": {
+    "arena_json": "20f52a8e369e2390d2451c5f29ce1c3971cb73ba670d01f1f3cb4f23581a2472",
+    "suite1_raw": "6d5ab8f918e2da271084e314fe048b743d5a54a0702dd3a27caf22499e0e4f12"
+  },
+  "parents": [
+    "C06",
+    "C07"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C08.json",
+  "raw_manifest_sha256": "deb696d98625016a205fcc65e15825b1a4119f423381c55ac6e5c42db9541141",
+  "remote_sha": "0ba54f41989771a13be74eaf6f6d0b412385b2ae",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "0ba54f41989771a13be74eaf6f6d0b412385b2ae",
+  "state": "FAILED_GATE_REMEDIATING",
+  "timestamp_utc": "2026-12-14T05:13:27Z",
+  "tree": "6f9f5e41bf5f0121fd9c6addaac89f30e0a42c23"
+}
