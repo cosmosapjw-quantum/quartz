@@ -1,0 +1,60 @@
+{
+  "attempt": 1,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "5f6ed57ee0447621eb8764d6d3ce934b6014bef25d0bf50c8ac11eabc22aa260",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_N00.json",
+    "raw_manifest_sha256": "53d509f37448b86684af3ffc028ac8810513a697d08d0d1a7b754078846b27da"
+  },
+  "binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+  "commands": [
+    "check_plan.py",
+    "verify173.py",
+    "probe_server.py <173_bin>",
+    "replay_gen0.py (GPU RTX 3070)",
+    "reaggregate arena_pairs.jsonl + 9-lane --server probe"
+  ],
+  "counts": {
+    "censored_games_173": 392,
+    "eval_overlap_removed": 7,
+    "replay_inputs": 222,
+    "reproduced_defects": 6
+  },
+  "evaluator_sha256": null,
+  "exit_codes": {
+    "check_plan": 0,
+    "cpu_repro": 0,
+    "probe_server_173_red": 1,
+    "replay_gen0": 0,
+    "verify173": 0
+  },
+  "findings": [
+    "P0-01",
+    "P0-02",
+    "P1-01",
+    "P1-02",
+    "P1-03",
+    "P1-04"
+  ],
+  "inputs_sha256": {
+    "PRODUCTION_GATES_SPEC.json": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+    "origin173_mcts_demo": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118"
+  },
+  "next": [
+    "R01"
+  ],
+  "node": "N00",
+  "output_sha256": {
+    "baseline.json": "b0f55ddc72c6ba46712f5be8a9c873066b1000306625362472c93d11a274a807"
+  },
+  "parents": [],
+  "protocol_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_N00.json",
+  "raw_manifest_sha256": "53d509f37448b86684af3ffc028ac8810513a697d08d0d1a7b754078846b27da",
+  "remote_sha": "c3ff98757c1fc33fb17b33c0176fc954563a4cdb",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "c3ff98757c1fc33fb17b33c0176fc954563a4cdb",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T02:17:42Z",
+  "tree": "cbdf04d4111aba32e69776ce665fd0a3ffcdb206"
+}
