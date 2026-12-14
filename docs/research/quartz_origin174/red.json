@@ -1,0 +1,24 @@
+{
+  "schema": "origin174_c01_red/v1",
+  "attempt": 1,
+  "node": "C01",
+  "verifier_script": "tools/quartz174/verify.py",
+  "verifier_sha256": "26b96be99b4150428b8f4adaa84d318b035dfcaf2a1bac16fc33858cc9c7c325",
+  "test_file": "tests/test_origin174_evidence.py",
+  "valid_fixture_passed": true,
+  "faults_rejected_nonzero": [
+    "corrupted_sha",
+    "nan_value",
+    "empty_lane",
+    "deleted_gate",
+    "stale_binary",
+    "zero_tests",
+    "broken_pair",
+    "spoofed_eval",
+    "unconverged_audit"
+  ],
+  "origin173_p0_01_red_preserved": true,
+  "pytest_executed": 11,
+  "pytest_passed": 11,
+  "pytest_failed": 0
+}
