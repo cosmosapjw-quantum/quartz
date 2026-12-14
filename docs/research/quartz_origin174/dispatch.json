@@ -2,7 +2,7 @@
   "schema": "origin174_dispatch_c03/v1",
   "attempt": 1,
   "node": "C03",
-  "binary_sha256": "1dd04052e0f2ba0169ade7d1086d45d9d0c19cb4d5b0cbe784f59dc7ee4bda31",
+  "binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
   "canonical_build_flags": {
     "CARGO_INCREMENTAL": "0",
     "CARGO_PROFILE_RELEASE_LTO": "false",
@@ -33,8 +33,10 @@
     "rust_origin174_tests_failed": 0,
     "probe_server_40_green": true,
     "pytest_server_and_dispatch_passed": 6,
-    "pytest_server_and_dispatch_failed": 0
+    "pytest_server_and_dispatch_failed": 0,
+    "pytest_c02_c03_c04_passed": 8
   },
   "observer166_rs_sha256": "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b",
-  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "c03_refinement_note": "Sealed VirtualClock174 est_t12 against wall-clock EMA leakage (coevol166.rs:1597) and guarded GPU-specific 380us/340us hard-budget padding by gpu_avail (coevol166.rs:1561,1641); zero change to GPU-attached real-time production search."
 }

@@ -1558,7 +1558,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
             }
             if hard_budget {
                 let rem_ns = budget_ns.saturating_sub(elapsed_ns);
-                let pad = if is_prod { 380_000 } else { 250_000 };
+                let pad = if is_prod && gpu_avail { 380_000 } else { 250_000 };
                 let min_guard = per_sim_ns_est.saturating_mul(2).saturating_add(pad);
                 if rem_ns <= min_guard {
                     break;
@@ -1594,7 +1594,9 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                 let o_t0 = Instant::now();
                 let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
                 let top12_share = x[1] + x[2];
-                let est_t12 = if is_prod {
+                let est_t12 = if let Some(vc) = vclock {
+                    vc.step_ns.max(950_000)
+                } else if is_prod {
                     gpu_eval.est_tier12_ns().max(950_000)
                 } else {
                     gpu_eval.last_call_ns().max(1_100_000)
@@ -1638,7 +1640,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         };
 
         let is_guarded = vclock.is_none() && hard_budget && ctrl.blocks_done >= 1;
-        let sim_pad = if is_prod { 340_000 } else { 180_000 };
+        let sim_pad = if is_prod && gpu_avail { 340_000 } else { 180_000 };
         let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(sim_pad);
         let mut sims_done_this_blk = block_sims;
         match action {
