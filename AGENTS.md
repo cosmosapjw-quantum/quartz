@@ -10,7 +10,7 @@ QUARTZ is a high-throughput AlphaZero Monte Carlo Tree Search (MCTS) engine and 
 - **Provenance Files**: Never delete, regenerate, or overwrite `quartz_idea_foundry_skeleton.zip` or `quartz_idea_foundry_skeleton.patch`.
 
 ## 3. Hardware & GPU Configuration
-- **Hardware**: NVIDIA GeForce RTX 5070 Ti (16GB VRAM, Driver 595.84, CUDA 13.2 / PyTorch cu128), AMD Ryzen 9 5900X (12c/24t), 64GB RAM.
+- **Hardware (Measured Local Host, authoritative via `nvidia-smi`)**: NVIDIA GeForce RTX 3070 (8GB VRAM, Driver 620.73.04, CUDA 13.5 / PyTorch cu128), AMD Ryzen 9 5900X (12c/24t), 64GB RAM. (Earlier multi-host notes referenced RTX 5070 Ti; always prefer live `nvidia-smi` measurement.)
 - **Software**: PyTorch 2.11.0+cu128, Python 3.12 (venv).
 - **GPU Telemetry**: Use `nvidia-smi` for monitoring VRAM and GPU utilization.
 - **Backend & Acceleration**:

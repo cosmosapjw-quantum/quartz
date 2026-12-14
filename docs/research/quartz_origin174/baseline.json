@@ -1,0 +1,148 @@
+{
+  "schema": "origin174_baseline_n00/v1",
+  "attempt": 1,
+  "node": "N00",
+  "repository": "https://github.com/cosmosapjw-quantum/quartz",
+  "root_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+  "origin173_tag": "v1.0.0-quartz-origin173",
+  "origin173_commit": "b66c03887ea3c16d7f7034089a3f86016999ec5b",
+  "origin173_tree": "9f487713f3537008798e5f7fa674fdd0ddff4b24",
+  "origin174_plan_commit": "3f4a324266dbff111ac93197b9336d793e5aa17e",
+  "origin174_plan_tree": "50459e0e6971d7d519f5446601777137bbaef658",
+  "origin173_binary_sha256": "c332c7a7ff5726ae4187a4f7ca3e234fe8010fa93c0083ce315008c37372e118",
+  "frozen_spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "measured_hardware": {
+    "cpu": "AMD Ryzen 9 5900X (12c/24t)",
+    "ram_gib": 64,
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "vram_mib": 8192,
+    "driver": "620.73.04",
+    "cuda_umd": "13.5",
+    "pytorch": "2.11.0+cu128",
+    "agents_md_reconciled": true
+  },
+  "disk_gib_avail": {
+    "nvme_root": 55,
+    "extdrive": 1433
+  },
+  "check_plan_ok": true,
+  "origin173_222_replay_ok": true,
+  "reproduced_defects": {
+    "P0-01_json_whitespace_before_colon": {
+      "reproduced": true,
+      "probe_exit_code": 1,
+      "standard_moves": {
+        "2": 20
+      },
+      "space_before_colon_moves": {
+        "0": 20
+      },
+      "note": "Occupied square 0 returned 20/20 due to jarr() literal '\"key\":' without pre-colon whitespace handling + silent empty-board fallback."
+    },
+    "P0-02_server_vs_arena_divergence": {
+      "reproduced": true,
+      "unknown_games_on_server": [
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "hex5",
+        "gomoku7"
+      ],
+      "supported_lanes_use_short_rollout_and_fixed_iters": true
+    },
+    "P1-01_arena_censoring": {
+      "reproduced": true,
+      "totals": {
+        "W": 1265,
+        "D": 254,
+        "L": 649,
+        "C": 392,
+        "N": 2560,
+        "pairs": 1280
+      },
+      "go9_cn": {
+        "W": 0,
+        "D": 0,
+        "L": 0,
+        "C": 224,
+        "N": 224
+      },
+      "chess": {
+        "W": 88,
+        "D": 10,
+        "L": 2,
+        "C": 124,
+        "N": 224
+      },
+      "suite4_gen2_bounds": {
+        "L": 0.445871,
+        "U": 0.695871,
+        "capped": 0.570871
+      }
+    },
+    "P1-02_gen0_overlap_and_head_order": {
+      "reproduced": true,
+      "eval_rows_before": 3773,
+      "eval_rows_removed_gen0_overlap": 7,
+      "eval_rows_after": 3766,
+      "overlap_by_lane": {
+        "tictactoe": 4,
+        "othello8": 1,
+        "chess": 1,
+        "gomoku15_omok": 1
+      },
+      "gpu_max_reserved_mib": 960.0,
+      "excluding_gen0": {
+        "gen0": {
+          "mse": 0.879126,
+          "ce": 2.267697
+        },
+        "gen1_mean": {
+          "mse": 0.677324,
+          "ce": 1.916325
+        },
+        "gen1_spread": {
+          "mse": 0.699154,
+          "ce": 1.896696
+        },
+        "gen1_matched_mean": {
+          "mse": 0.666163,
+          "ce": 1.907023
+        },
+        "gen2_mean": {
+          "mse": 0.657953,
+          "ce": 1.810397
+        },
+        "gen2_spread": {
+          "mse": 0.671891,
+          "ce": 1.825073
+        },
+        "gen2_matched_mean": {
+          "mse": 0.661242,
+          "ce": 1.816674
+        }
+      },
+      "spread_inferior_to_both_controls": true
+    },
+    "P1-03_statistical_validity": {
+      "reproduced": true,
+      "issue": "Origin173 theory173.py plugged alpha=0.05 into Berger IUT without proving component validity under censoring/clustering/holdout-reuse; 5-iter cap proves finite termination only, not zero defects."
+    },
+    "P1-04_provenance_dag_mismatch": {
+      "reproduced": true,
+      "mismatched_nodes": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "note": "Origin173 DAG.md labels for R02-R08 diverge from actual commit subjects (30b84c3b..a2642139) and theory173.py functions."
+    }
+  },
+  "external_engines_173_count": 8,
+  "external_runtime_dir_exists": true,
+  "external_runtime_exec_count": 7
+}
