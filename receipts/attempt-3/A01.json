@@ -1,0 +1,51 @@
+{
+  "attempt": 3,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "d4365eb5279bd255f154630c3f41fd12a368ac2f0b333ebc3895067cc44c4d7e",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-3_A01.json",
+    "raw_manifest_sha256": "845b78bc848f10c4d243bc29002f3c32276eee42cf6844e11e8fadea3ecdf47e"
+  },
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "commands": [
+    "author_self_audit.py (9/9 PASS) + independent read-only subagent 956e9537-bc6f-420d-ba63-1dd1885409c1 (P0=0, P1=3 in C10 docs -> REJECTED)"
+  ],
+  "counts": {
+    "p0_unresolved": 0,
+    "p1_unresolved": 3,
+    "p2_count": 5
+  },
+  "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+  "exit_codes": {
+    "author_self_audit": 0,
+    "independent_audit_approved": 1
+  },
+  "findings": [
+    "Independent read-only auditor verified P0=0 and 0 code/binary/arena/training/spec/license P1 defects on canonical binary d9879607b1cd4478...",
+    "Caught 3 genuine P1 documentation defects strictly inside C10 docs ([P1-A01-01..03]); preserving failure honestly and re-spinning C10..P02 in attempt-4 without altering C01-C09 or Hoeffding k=3."
+  ],
+  "inputs_sha256": {
+    "c10_manifest": "a23f98d34d109367962d444a2fc99e935246e4f0db12cc004f20490ed6202873",
+    "self_audit": "e5086a37f829b0e5c080495598ff7aeec92bc231aba08228d26d4552f434b8e7"
+  },
+  "next": [
+    "attempt-4/C10"
+  ],
+  "node": "A01",
+  "output_sha256": {
+    "audit_json": "d4b7b25cf55992b552d4fd1be12e7031a8717e95dd50ea6f5bcc3ad90f591422",
+    "self_audit_json": "e5086a37f829b0e5c080495598ff7aeec92bc231aba08228d26d4552f434b8e7"
+  },
+  "parents": [
+    "C10"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-3_A01.json",
+  "raw_manifest_sha256": "845b78bc848f10c4d243bc29002f3c32276eee42cf6844e11e8fadea3ecdf47e",
+  "remote_sha": "e8aad2049797ae27ba3bbf939d417ed706e15b1c",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "e8aad2049797ae27ba3bbf939d417ed706e15b1c",
+  "state": "FAILED_AUDIT_REMEDIATING",
+  "timestamp_utc": "2026-12-14T06:48:17Z",
+  "tree": "c239433ae9fd04d8d9a2aa7ab2e8c3a90aca616a"
+}
