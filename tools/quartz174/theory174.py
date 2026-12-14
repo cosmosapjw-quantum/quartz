@@ -508,7 +508,7 @@ def run_r06(attempt: int) -> dict:
         for l, c in by_lane.items():
             L = (c["W"] + 0.5 * c["D"]) / c["N"]
             U = (c["W"] + 0.5 * c["D"] + c["C"]) / c["N"]
-            lane_metrics[l] = {**c, "L": round(L, 6), "U": round(U, 6), "capped": round(0.5 * (L + U), 6)}
+            lane_metrics[l] = {**c, "bound_L": round(L, 6), "bound_U": round(U, 6), "capped": round(0.5 * (L + U), 6)}
             if l in FAMILY:
                 fam_L[FAMILY[l]].append(L)
                 fam_U[FAMILY[l]].append(U)
@@ -945,8 +945,8 @@ def main():
 
     if args.write_packet:
         files = [f"docs/research/quartz_origin174/{fname}"]
-        if args.node == "R01":
-            files = ["tools/quartz174/__init__.py", "tools/quartz174/theory174.py"] + files
+        if args.node in ("R01", "R06"):
+            files = (["tools/quartz174/__init__.py", "tools/quartz174/theory174.py"] if args.node == "R01" else ["tools/quartz174/theory174.py"]) + files
         pkt = {
             "attempt": args.attempt,
             "node": args.node,

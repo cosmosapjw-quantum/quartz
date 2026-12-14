@@ -1,0 +1,514 @@
+{
+  "schema": "origin174_estimands_r06/v1",
+  "attempt": 1,
+  "node": "R06",
+  "drift_watchdog": {
+    "node": "R06",
+    "root_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+    "mission_anchor": "QUARTZ = Q-value Uncertainty-Adaptive Root-risk Tree search, Zero-tunable",
+    "game_agnostic_shared_controller": true,
+    "cpu_observer_only_no_final_control": true,
+    "gpu_qcn_quick_capsnet_plus_transformer_plus_se": true,
+    "teacher_student_distillation_I9": 0,
+    "per_game_optuna_count": 0,
+    "frozen_spec_sha256_intact": true
+  },
+  "bounds_formulas": {
+    "L_lane": "(W + D/2) / N",
+    "U_lane": "(W + D/2 + C) / N",
+    "capped_lane": "(L_lane + U_lane) / 2",
+    "aggregation_order": "lane mean -> within-family lane mean -> 7-family uniform mean",
+    "outcome_categories": [
+      "win",
+      "draw",
+      "loss",
+      "cap",
+      "timeout",
+      "error"
+    ],
+    "note": "Bounds [L, U] are non-parametric worst/best-case censoring envelopes, NOT confidence intervals."
+  },
+  "origin173_reaggregation_exact": {
+    "total_games": 2560,
+    "total_pairs": 1280,
+    "W": 1265,
+    "D": 254,
+    "L": 649,
+    "C": 392,
+    "go9_cn": {
+      "W": 0,
+      "D": 0,
+      "L": 0,
+      "C": 224,
+      "N": 224,
+      "bound_L": 0.0,
+      "bound_U": 1.0,
+      "capped": 0.5
+    },
+    "chess": {
+      "W": 88,
+      "D": 10,
+      "L": 2,
+      "C": 124,
+      "N": 224,
+      "bound_L": 0.415179,
+      "bound_U": 0.96875,
+      "capped": 0.691964
+    },
+    "suite4_gen2_bounds": [
+      0.445871,
+      0.695871
+    ],
+    "suites": {
+      "suite1_wide169_prod_vs_fixed": {
+        "games": 288,
+        "pairs": 144,
+        "macro_7family_L": 0.521205,
+        "macro_7family_U": 0.74442,
+        "macro_7family_capped": 0.632812,
+        "lanes": {
+          "tictactoe": {
+            "W": 3,
+            "D": 28,
+            "L": 1,
+            "C": 0,
+            "N": 32,
+            "bound_L": 0.53125,
+            "bound_U": 0.53125,
+            "capped": 0.53125
+          },
+          "othello6": {
+            "W": 17,
+            "D": 0,
+            "L": 15,
+            "C": 0,
+            "N": 32,
+            "bound_L": 0.53125,
+            "bound_U": 0.53125,
+            "capped": 0.53125
+          },
+          "othello8": {
+            "W": 19,
+            "D": 1,
+            "L": 12,
+            "C": 0,
+            "N": 32,
+            "bound_L": 0.609375,
+            "bound_U": 0.609375,
+            "capped": 0.609375
+          },
+          "gravity_connect4": {
+            "W": 18,
+            "D": 1,
+            "L": 13,
+            "C": 0,
+            "N": 32,
+            "bound_L": 0.578125,
+            "bound_U": 0.578125,
+            "capped": 0.578125
+          },
+          "hex5": {
+            "W": 18,
+            "D": 0,
+            "L": 14,
+            "C": 0,
+            "N": 32,
+            "bound_L": 0.5625,
+            "bound_U": 0.5625,
+            "capped": 0.5625
+          },
+          "chess": {
+            "W": 14,
+            "D": 0,
+            "L": 0,
+            "C": 18,
+            "N": 32,
+            "bound_L": 0.4375,
+            "bound_U": 1.0,
+            "capped": 0.71875
+          },
+          "gomoku7": {
+            "W": 30,
+            "D": 0,
+            "L": 2,
+            "C": 0,
+            "N": 32,
+            "bound_L": 0.9375,
+            "bound_U": 0.9375,
+            "capped": 0.9375
+          },
+          "gomoku15_omok": {
+            "W": 32,
+            "D": 0,
+            "L": 0,
+            "C": 0,
+            "N": 32,
+            "bound_L": 1.0,
+            "bound_U": 1.0,
+            "capped": 1.0
+          },
+          "go9_cn": {
+            "W": 0,
+            "D": 0,
+            "L": 0,
+            "C": 32,
+            "N": 32,
+            "bound_L": 0.0,
+            "bound_U": 1.0,
+            "capped": 0.5
+          }
+        }
+      },
+      "suite2_combo171_prod_vs_fixed": {
+        "games": 576,
+        "pairs": 288,
+        "macro_7family_L": 0.519531,
+        "macro_7family_U": 0.722656,
+        "macro_7family_capped": 0.621094,
+        "lanes": {
+          "tictactoe": {
+            "W": 2,
+            "D": 61,
+            "L": 1,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.507812,
+            "bound_U": 0.507812,
+            "capped": 0.507812
+          },
+          "othello6": {
+            "W": 28,
+            "D": 2,
+            "L": 34,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.453125,
+            "bound_U": 0.453125,
+            "capped": 0.453125
+          },
+          "othello8": {
+            "W": 30,
+            "D": 3,
+            "L": 31,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.492188,
+            "bound_U": 0.492188,
+            "capped": 0.492188
+          },
+          "gravity_connect4": {
+            "W": 30,
+            "D": 8,
+            "L": 26,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.53125,
+            "bound_U": 0.53125,
+            "capped": 0.53125
+          },
+          "hex5": {
+            "W": 42,
+            "D": 0,
+            "L": 22,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.65625,
+            "bound_U": 0.65625,
+            "capped": 0.65625
+          },
+          "chess": {
+            "W": 35,
+            "D": 0,
+            "L": 2,
+            "C": 27,
+            "N": 64,
+            "bound_L": 0.546875,
+            "bound_U": 0.96875,
+            "capped": 0.757812
+          },
+          "gomoku7": {
+            "W": 54,
+            "D": 0,
+            "L": 10,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.84375,
+            "bound_U": 0.84375,
+            "capped": 0.84375
+          },
+          "gomoku15_omok": {
+            "W": 64,
+            "D": 0,
+            "L": 0,
+            "C": 0,
+            "N": 64,
+            "bound_L": 1.0,
+            "bound_U": 1.0,
+            "capped": 1.0
+          },
+          "go9_cn": {
+            "W": 0,
+            "D": 0,
+            "L": 0,
+            "C": 64,
+            "N": 64,
+            "bound_L": 0.0,
+            "bound_U": 1.0,
+            "capped": 0.5
+          }
+        }
+      },
+      "suite3_combo171_prod_vs_alloc": {
+        "games": 576,
+        "pairs": 288,
+        "macro_7family_L": 0.496094,
+        "macro_7family_U": 0.708147,
+        "macro_7family_capped": 0.602121,
+        "lanes": {
+          "tictactoe": {
+            "W": 3,
+            "D": 60,
+            "L": 1,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.515625,
+            "bound_U": 0.515625,
+            "capped": 0.515625
+          },
+          "othello6": {
+            "W": 32,
+            "D": 2,
+            "L": 30,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.515625,
+            "bound_U": 0.515625,
+            "capped": 0.515625
+          },
+          "othello8": {
+            "W": 26,
+            "D": 1,
+            "L": 37,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.414062,
+            "bound_U": 0.414062,
+            "capped": 0.414062
+          },
+          "gravity_connect4": {
+            "W": 30,
+            "D": 3,
+            "L": 31,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.492188,
+            "bound_U": 0.492188,
+            "capped": 0.492188
+          },
+          "hex5": {
+            "W": 38,
+            "D": 0,
+            "L": 26,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.59375,
+            "bound_U": 0.59375,
+            "capped": 0.59375
+          },
+          "chess": {
+            "W": 33,
+            "D": 0,
+            "L": 0,
+            "C": 31,
+            "N": 64,
+            "bound_L": 0.515625,
+            "bound_U": 1.0,
+            "capped": 0.757812
+          },
+          "gomoku7": {
+            "W": 52,
+            "D": 0,
+            "L": 12,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.8125,
+            "bound_U": 0.8125,
+            "capped": 0.8125
+          },
+          "gomoku15_omok": {
+            "W": 62,
+            "D": 0,
+            "L": 2,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.96875,
+            "bound_U": 0.96875,
+            "capped": 0.96875
+          },
+          "go9_cn": {
+            "W": 0,
+            "D": 0,
+            "L": 0,
+            "C": 64,
+            "N": 64,
+            "bound_L": 0.0,
+            "bound_U": 1.0,
+            "capped": 0.5
+          }
+        }
+      },
+      "suite4_gen2_173_prod_vs_fixed": {
+        "games": 576,
+        "pairs": 288,
+        "macro_7family_L": 0.445871,
+        "macro_7family_U": 0.695871,
+        "macro_7family_capped": 0.570871,
+        "lanes": {
+          "tictactoe": {
+            "W": 1,
+            "D": 63,
+            "L": 0,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.507812,
+            "bound_U": 0.507812,
+            "capped": 0.507812
+          },
+          "othello6": {
+            "W": 30,
+            "D": 5,
+            "L": 29,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.507812,
+            "bound_U": 0.507812,
+            "capped": 0.507812
+          },
+          "othello8": {
+            "W": 25,
+            "D": 4,
+            "L": 35,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.421875,
+            "bound_U": 0.421875,
+            "capped": 0.421875
+          },
+          "gravity_connect4": {
+            "W": 31,
+            "D": 2,
+            "L": 31,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.5,
+            "bound_U": 0.5,
+            "capped": 0.5
+          },
+          "hex5": {
+            "W": 37,
+            "D": 0,
+            "L": 27,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.578125,
+            "bound_U": 0.578125,
+            "capped": 0.578125
+          },
+          "chess": {
+            "W": 6,
+            "D": 10,
+            "L": 0,
+            "C": 48,
+            "N": 64,
+            "bound_L": 0.171875,
+            "bound_U": 0.921875,
+            "capped": 0.546875
+          },
+          "gomoku7": {
+            "W": 53,
+            "D": 0,
+            "L": 11,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.828125,
+            "bound_U": 0.828125,
+            "capped": 0.828125
+          },
+          "gomoku15_omok": {
+            "W": 62,
+            "D": 0,
+            "L": 2,
+            "C": 0,
+            "N": 64,
+            "bound_L": 0.96875,
+            "bound_U": 0.96875,
+            "capped": 0.96875
+          },
+          "go9_cn": {
+            "W": 0,
+            "D": 0,
+            "L": 0,
+            "C": 64,
+            "N": 64,
+            "bound_L": 0.0,
+            "bound_U": 1.0,
+            "capped": 0.5
+          }
+        }
+      },
+      "suite5_rapfi_nnue_free_prod_vs_fixed": {
+        "games": 272,
+        "pairs": 136,
+        "macro_7family_L": null,
+        "macro_7family_U": null,
+        "macro_7family_capped": null,
+        "lanes": {
+          "gomoku15_free": {
+            "W": 149,
+            "D": 0,
+            "L": 102,
+            "C": 21,
+            "N": 272,
+            "bound_L": 0.547794,
+            "bound_U": 0.625,
+            "capped": 0.586397
+          }
+        }
+      },
+      "suite6_rapfi_nnue_fair_prod_vs_fixed": {
+        "games": 272,
+        "pairs": 136,
+        "macro_7family_L": null,
+        "macro_7family_U": null,
+        "macro_7family_capped": null,
+        "lanes": {
+          "gomoku15_free_fair": {
+            "W": 159,
+            "D": 0,
+            "L": 90,
+            "C": 23,
+            "N": 272,
+            "bound_L": 0.584559,
+            "bound_U": 0.669118,
+            "capped": 0.626838
+          }
+        }
+      }
+    }
+  },
+  "all_censored_counterexample": {
+    "L": 0.0,
+    "U": 1.0,
+    "capped": 0.5,
+    "dominance_permitted": false,
+    "passed": true
+  },
+  "termination_finiteness_design": {
+    "go9_cn": "Chinese positional superko forbids repeating board hashes (src/games/go.rs:1388), guaranteeing finite non-pass moves and eventual double-pass; raise max_plies from 64 -> 400 (+ equal-budget full-state continuation if capped).",
+    "chess": "FIDE 75-move rule & 5-fold repetition are automatic terminals (src/games/chess.rs:2280,2951); raise max_plies from 60 -> 450.",
+    "gomoku15_omok": "Board has 225 squares; raise max_plies from 60 -> 225.",
+    "gomoku15_rapfi": "Board has 225 squares; raise max_plies from 60 -> 225."
+  },
+  "salvaged_component": "Color-swapped paired opening protocol & 7-family macro weighting (Origin169-173).",
+  "novel_construction": "Joint Manski censoring envelope [L, U] + paired-opening cluster bootstrap + finite-ply continuation protocol eliminating artificial Go9/Chess truncation."
+}
