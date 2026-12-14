@@ -1,0 +1,55 @@
+{
+  "attempt": 2,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "c5b2c6215caa78146eb09663fb4cd910d4dc9c9c0a7bb2c041e7154cc72650bb",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C04.json",
+    "raw_manifest_sha256": "8135c14dc16e72766c46e08552e7475006bbb580be8f4456a1fd9f053baa06ca"
+  },
+  "binary_sha256": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
+  "commands": [
+    "QUARTZ174_ATTEMPT=2 ./venv/bin/python -Bu tools/quartz174/parity.py",
+    "./venv/bin/pytest -v tests/test_origin174_parity.py"
+  ],
+  "counts": {
+    "block0": 0,
+    "gt12": 0,
+    "max_p95_us": 7804.37,
+    "rss_drift_mib": 4.07,
+    "vclock_exact": 117,
+    "vclock_total": 117,
+    "vram_mib": 1152.0
+  },
+  "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "exit_codes": {
+    "parity_py": 0,
+    "pytest_parity": 0
+  },
+  "findings": [
+    "Attempt-2 C04 PASS on binary 631c964a5746af5e: VirtualClock174 117/117 exact (max_err=0.00e+00).",
+    "G_PROD_01/02/04/05 ALL PASS: max_p95=7.80ms <= 8.0ms, gt12=0, b0=0, VRAM=1152.0MiB, 1200q RSS drift=4.07MiB."
+  ],
+  "inputs_sha256": {
+    "dispatch_a2_json": "3bb67d4dbcad7b88a5b1aab5b307751d55a130fb32385905a732aec3fa931945",
+    "protocol_json": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08"
+  },
+  "next": [
+    "C06"
+  ],
+  "node": "C04",
+  "output_sha256": {
+    "parity_json": "dfddb0915c6a1384839bcd810f086919a46d9cd0d520962d315e4bd2420a3dd6"
+  },
+  "parents": [
+    "C03"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C04.json",
+  "raw_manifest_sha256": "8135c14dc16e72766c46e08552e7475006bbb580be8f4456a1fd9f053baa06ca",
+  "remote_sha": "cff4fcd44f3182d3a7cd2e50b51d7f20892e1eb9",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "cff4fcd44f3182d3a7cd2e50b51d7f20892e1eb9",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T04:35:28Z",
+  "tree": "45320fe0c6ac3ef00f7a26fa6d6e7b0b05784cb0"
+}
