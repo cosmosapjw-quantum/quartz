@@ -1,0 +1,43 @@
+{
+  "attempt": 1,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "aa22dcea63c506a2b87eb1a869747d7485482fdec4124ea7d06dee2908fff7ce",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_R09.json",
+    "raw_manifest_sha256": "6de9ad286fc6db98b0478c60611a1f9daaa04efb7487b4ab4462313ff3b5dbcf"
+  },
+  "binary_sha256": null,
+  "commands": [
+    "./venv/bin/python tools/quartz174/theory174.py --node R09 --attempt 1"
+  ],
+  "counts": {
+    "drift_watchdog_passed": 1
+  },
+  "evaluator_sha256": null,
+  "exit_codes": {
+    "theory174": 0
+  },
+  "findings": [],
+  "inputs_sha256": {
+    "PRODUCTION_GATES_SPEC.json": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+  },
+  "next": [
+    "R10"
+  ],
+  "node": "R09",
+  "output_sha256": {
+    "faults.json": "b0866975e5eeffa3671b5150737d0ace2c971837d9c3205a013fe5705db797bc"
+  },
+  "parents": [
+    "R08"
+  ],
+  "protocol_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_R09.json",
+  "raw_manifest_sha256": "6de9ad286fc6db98b0478c60611a1f9daaa04efb7487b4ab4462313ff3b5dbcf",
+  "remote_sha": "06f021b9983fa6d3ac42364e9c4b84c1ca58a966",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "06f021b9983fa6d3ac42364e9c4b84c1ca58a966",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T02:22:11Z",
+  "tree": "ce4117cedf1f3bab33b08068451966d4fd24b3d0"
+}
