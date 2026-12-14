@@ -1,0 +1,118 @@
+{
+  "schema": "origin174_fault_model_r09/v1",
+  "attempt": 1,
+  "node": "R09",
+  "drift_watchdog": {
+    "node": "R09",
+    "root_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+    "mission_anchor": "QUARTZ = Q-value Uncertainty-Adaptive Root-risk Tree search, Zero-tunable",
+    "game_agnostic_shared_controller": true,
+    "cpu_observer_only_no_final_control": true,
+    "gpu_qcn_quick_capsnet_plus_transformer_plus_se": true,
+    "teacher_student_distillation_I9": 0,
+    "per_game_optuna_count": 0,
+    "frozen_spec_sha256_intact": true
+  },
+  "formal_counterexamples": [
+    {
+      "id": "FLT-01",
+      "name": "stale_binary_pass_transplant",
+      "attack": "Copy PASS gate JSON from binary SHA A while shipping binary SHA B (only rewriting SHA string).",
+      "detection": "tools/quartz174/verify.py recomputes hashes of live binary + raw JSONL/logs and checks mtime/provenance binding against receipt binary_sha256."
+    },
+    {
+      "id": "FLT-02",
+      "name": "constant_evaluator_digest_spoofing",
+      "attack": "Write identical string 'evaluator_sha256' for both arms while loading different checkpoint files on arm A and arm B.",
+      "detection": "Each arm independently hashes its loaded weight bytes and returns runtime evaluator_sha256 in response/receipt; negative test swaps arm B weights and asserts failure."
+    },
+    {
+      "id": "FLT-03",
+      "name": "zero_test_filter_greenwash",
+      "attack": "Run `cargo test --release nonexistent_filter` or `pytest -k nonexistent` which exits 0 with 0 tests executed.",
+      "detection": "Verifier parses executed test count and rejects count == 0 with nonzero exit code."
+    },
+    {
+      "id": "FLT-04",
+      "name": "finite_audit_cap_fallacy",
+      "attack": "Declare 0 defects solely because K_max=5 audit iterations elapsed.",
+      "detection": "Finite iterations prove termination only; approval requires unresolved P0=0, P1=0, all mandatory raw checks green, AND independent subagent review."
+    },
+    {
+      "id": "FLT-05",
+      "name": "partial_publish_or_backup_loss",
+      "attack": "Tag pushed without GitHub Release assets, or truncated bundle/raw tarball on external drive.",
+      "detection": "Atomic pending->fsync->replace bundles; P01 checks remote peeled tag + non-draft release + assets; P02 re-clones and re-downloads into a fresh directory before recording RELEASED."
+    },
+    {
+      "id": "FLT-06",
+      "name": "illegal_idx_silent_leg0_fallback",
+      "attack": "Search returns out-of-range chosen_idx and arena/server silently substitutes leg[0].",
+      "detection": "Replace unwrap_or(leg[0]) with explicit error classification ('error' outcome in arena, RequestError in server); negative test injects invalid index."
+    }
+  ],
+  "dag_invalidation_closures": {
+    "C02": [
+      "C02",
+      "C03",
+      "C04",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "A01",
+      "A02",
+      "P01",
+      "P02"
+    ],
+    "C03": [
+      "C03",
+      "C04",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "A01",
+      "A02",
+      "P01",
+      "P02"
+    ],
+    "C05": [
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "A01",
+      "A02",
+      "P01",
+      "P02"
+    ],
+    "C06": [
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "A01",
+      "A02",
+      "P01",
+      "P02"
+    ],
+    "C08": [
+      "C08",
+      "C09",
+      "C10",
+      "A01",
+      "A02",
+      "P01",
+      "P02"
+    ]
+  },
+  "permitted_reuse_rule": "Only nodes outside `check_plan.py <changed_node>` closure whose input/binary/protocol SHA-256s are byte-identical may be referenced in attempt k+1; A01 and A02 ALWAYS rerun on every new RC.",
+  "salvaged_component": "Atomic pending->fsync->replace bundle & restore173 fresh-clone fsck discipline.",
+  "novel_construction": "Machine-enforced DAG invalidation closure + raw-byte verifier rejecting summary-flag trust and constant-digest spoofing."
+}
