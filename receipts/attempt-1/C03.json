@@ -2,11 +2,11 @@
   "attempt": 1,
   "backup": {
     "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
-    "bundle_sha256": "83cc446eb03dbb06e8c2d8399476e099a9ed4f6821d3449196042e477f100c30",
+    "bundle_sha256": "2eda9c7c2648da0975bc3cdd2220cfd0a91abd6ba16963ede12bf3683eb32fb6",
     "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C03.json",
-    "raw_manifest_sha256": "8d57e4e44b7a8e974259c2b6300427adfb7899a681deb7c27407423b07598969"
+    "raw_manifest_sha256": "57127cc9988caf8d9daee2055887edc4d175f2da242681aa128199960186255d"
   },
-  "binary_sha256": "1dd04052e0f2ba0169ade7d1086d45d9d0c19cb4d5b0cbe784f59dc7ee4bda31",
+  "binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
   "commands": [
     "RUSTFLAGS='--remap-path-prefix=$W=/quartz_src' cargo build --release --bin mcts_demo",
     "cargo test --release --bin mcts_demo origin174",
@@ -15,7 +15,7 @@
   ],
   "counts": {
     "probe_passed": 40,
-    "pytest_passed": 6,
+    "pytest_passed": 8,
     "rust_origin174_passed": 2
   },
   "evaluator_sha256": null,
@@ -27,7 +27,8 @@
   },
   "findings": [
     "[P0-02] Resolved: all 9 lanes route quartz_prod and quartz_voi_lc174 directly to coevol166::run_coevol_search_ex / run_rapfi_search170.",
-    "Canonical deterministic mcts_demo SHA-256 frozen at 1dd04052e0f2ba0169ade7d1086d45d9d0c19cb4d5b0cbe784f59dc7ee4bda31."
+    "Canonical deterministic mcts_demo SHA-256 frozen at 1dd04052e0f2ba0169ade7d1086d45d9d0c19cb4d5b0cbe784f59dc7ee4bda31.",
+    "Refreshed canonical mcts_demo SHA-256 to 72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c with 100% wall-clock-free VirtualClock174."
   ],
   "inputs_sha256": {
     "parser_json": "9410cc31017ae8ffda3d33cd8dc62b523bd98e890252ea0b6279513cf05973b7",
@@ -38,19 +39,19 @@
   ],
   "node": "C03",
   "output_sha256": {
-    "dispatch_json": "42a6acf2b770c19c616711ba239272967b6ab1e3f01561c63e158369dd16b801",
-    "mcts_demo": "1dd04052e0f2ba0169ade7d1086d45d9d0c19cb4d5b0cbe784f59dc7ee4bda31"
+    "dispatch_json": "ccf256995c8979048e9fd0f9895961254d80ee38703d4031bca3c1063c6df1a9",
+    "mcts_demo": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c"
   },
   "parents": [
     "C02"
   ],
   "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
   "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C03.json",
-  "raw_manifest_sha256": "8d57e4e44b7a8e974259c2b6300427adfb7899a681deb7c27407423b07598969",
-  "remote_sha": "5e614e0c51bbfb48526bd2a687d6e7d13957d67a",
+  "raw_manifest_sha256": "57127cc9988caf8d9daee2055887edc4d175f2da242681aa128199960186255d",
+  "remote_sha": "378f6747fe0665ebd40cb1fc6bccf9ebe1b4bec5",
   "schema": "origin174_node_receipt/v1",
-  "source_commit": "5e614e0c51bbfb48526bd2a687d6e7d13957d67a",
+  "source_commit": "378f6747fe0665ebd40cb1fc6bccf9ebe1b4bec5",
   "state": "VERIFIED",
-  "timestamp_utc": "2026-12-14T02:55:18Z",
-  "tree": "8e65667fd00b9315f0926337f492a0dfb3fda0ec"
+  "timestamp_utc": "2026-12-14T03:33:41Z",
+  "tree": "8634d32083719843f6253dbe8d302fe6f539be5f"
 }
