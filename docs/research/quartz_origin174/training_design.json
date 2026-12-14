@@ -1,0 +1,107 @@
+{
+  "schema": "origin174_training_design_r07/v1",
+  "attempt": 1,
+  "node": "R07",
+  "drift_watchdog": {
+    "node": "R07",
+    "root_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+    "mission_anchor": "QUARTZ = Q-value Uncertainty-Adaptive Root-risk Tree search, Zero-tunable",
+    "game_agnostic_shared_controller": true,
+    "cpu_observer_only_no_final_control": true,
+    "gpu_qcn_quick_capsnet_plus_transformer_plus_se": true,
+    "teacher_student_distillation_I9": 0,
+    "per_game_optuna_count": 0,
+    "frozen_spec_sha256_intact": true
+  },
+  "factorial_design": {
+    "independent_generation_panels": 2,
+    "data_generators": [
+      "fixed_v5eb",
+      "quartz_candidate"
+    ],
+    "value_heads": [
+      {
+        "moment": 0,
+        "name": "mean",
+        "description": "Baseline QCN capsule mean pooling (delta frozen at 0)"
+      },
+      {
+        "moment": 1,
+        "name": "spread",
+        "description": "QCN relative diagonal capsule slot-variance correction"
+      },
+      {
+        "moment": 2,
+        "name": "matched_mean",
+        "description": "Parameter-matched normalized capsule mean control"
+      }
+    ],
+    "matched_seeds_per_arm": 3,
+    "total_real_gpu_fits": 36,
+    "backbone_architecture": "Shared QcnRtNet (QCN = Quick-CapsNet K=16 capsules + Router Transformer n_layers=2 + local_mod SE, width=192)",
+    "teacher_distillation_I9": 0,
+    "matched_controls": [
+      "identical initial checkpoint (CKPT_COMBO171)",
+      "identical opening seeds and color assignments",
+      "identical per-move compute budget during self-play generation",
+      "matched total training states and valid terminal-labeled states per lane (sampled indices persisted)",
+      "identical optimizer (AdamW), LR, batch size, step count, and seed per arm"
+    ]
+  },
+  "causal_estimands": {
+    "delta_train_B": "mean_s [ L_test(Train_s(D_fixed, B)) - L_test(Train_s(D_quartz, B)) ] (positive favors Quartz data)",
+    "policy_estimand": "Cross-entropy CE on common search-policy target over all deduplicated held-out states",
+    "value_estimand": "MSE strictly on genuinely finished terminal states (end_mask == True)",
+    "replication_unit": "Independent self-play generation panel (n_panels=2 pilot -> report effect size & uncertainty honestly; do not inflate N by seed count)"
+  },
+  "leakage_isolation_contract": {
+    "exclude_generations": [
+      "Gen0 (RUN171)",
+      "Panel1_train",
+      "Panel2_train",
+      "Gen1_train",
+      "Gen2_train"
+    ],
+    "keys_checked": [
+      "game_id",
+      "opening_signature",
+      "exact_state_key",
+      "game_valid_symmetry_orbit_key"
+    ],
+    "valid_symmetry_group_orders": {
+      "tictactoe": 8,
+      "othello6": 8,
+      "othello8": 8,
+      "gravity_connect4": 2,
+      "hex5": 2,
+      "chess": 1,
+      "gomoku7": 8,
+      "gomoku15_omok": 8,
+      "go9_cn": 8
+    },
+    "asymmetric_rotation_forbidden_lanes": [
+      "chess",
+      "gravity_connect4",
+      "hex5"
+    ],
+    "origin173_diagnostic_baseline": {
+      "status": "DIAGNOSTIC_ONLY",
+      "eval_rows_clean": 3766,
+      "gen0_removed_overlaps": 7,
+      "gen2_mean": {
+        "mse": 0.657953,
+        "ce": 1.810397
+      },
+      "gen2_matched_mean": {
+        "mse": 0.661242,
+        "ce": 1.816674
+      },
+      "gen2_spread": {
+        "mse": 0.671891,
+        "ce": 1.825073
+      }
+    }
+  },
+  "salvaged_component": "QcnRtNet Quick-CapsNet + Router Transformer + local_mod SE shared multi-game backbone & matched-capacity head ablation (Origin168-171).",
+  "novel_construction": "Game-legal symmetry orbit canonicalizer (D4/Z2/Identity by physical rule symmetry) combined with full-lineage (Gen0+all-arms) opening-cluster isolation."
+}
