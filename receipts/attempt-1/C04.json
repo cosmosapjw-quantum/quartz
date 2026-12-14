@@ -1,0 +1,57 @@
+{
+  "attempt": 1,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "71f73022501a230f6de1a6311f3250993628705b1c5d7577f37d1a4b9489d3a6",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C04.json",
+    "raw_manifest_sha256": "1ef0cd4562f928f72bb85c9fc66e540fe0b623afb01a7c9a3bbeb4b4b713aa69"
+  },
+  "binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
+  "commands": [
+    "./venv/bin/pytest -v tests/test_origin174_parity.py",
+    "./venv/bin/python -Bu tools/quartz174/parity.py"
+  ],
+  "counts": {
+    "g04_max_p95_us": 7815.871450000001,
+    "g05_cap4_evicts": 20952,
+    "g05_legacy_checked": 60,
+    "server_8ms_b0": 0,
+    "server_8ms_gt12": 0,
+    "server_8ms_queries": 205,
+    "vclock_parity_passed": 117,
+    "vclock_parity_total": 117
+  },
+  "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "exit_codes": {
+    "parity_py": 0,
+    "pytest_parity": 0
+  },
+  "findings": [
+    "117/117 live-GPU VirtualClock174 checks bit-identical (max_float_diff=0.00e+00) across 9 lanes x 3 budgets x cold/warm TT x both colors + QuartzVoiLc174.",
+    "Serial GPU 8ms PASS: max_p95=7.82ms (server e2e_p95=9.27ms), gt12=0, block0_overruns=0, VRAM=1152.0MiB.",
+    "G_PROD_01, G_PROD_02 (ttt_delta=-0.03125, oth_delta=-0.015625), G_PROD_04, G_PROD_05 (1200q drift=4.60MiB, TT_peak=31.97MiB, rb0=0B, cap4_evicts=20952, legacy=0/60) all PASS on canonical binary."
+  ],
+  "inputs_sha256": {
+    "dispatch_json": "ccf256995c8979048e9fd0f9895961254d80ee38703d4031bca3c1063c6df1a9",
+    "protocol_json": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08"
+  },
+  "next": [
+    "C06"
+  ],
+  "node": "C04",
+  "output_sha256": {
+    "parity_json": "a20e7db891077db5741b10052916abd0638db21cadaaf5067acbdce0c57bf2e3"
+  },
+  "parents": [
+    "C03"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-1_C04.json",
+  "raw_manifest_sha256": "1ef0cd4562f928f72bb85c9fc66e540fe0b623afb01a7c9a3bbeb4b4b713aa69",
+  "remote_sha": "caf33383697a8dba03b0cb17279afeaab1f5d7ba",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "caf33383697a8dba03b0cb17279afeaab1f5d7ba",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T03:36:46Z",
+  "tree": "ab4c0ee5f54cfc8e1017b7d69568dbb5bc255cdd"
+}
