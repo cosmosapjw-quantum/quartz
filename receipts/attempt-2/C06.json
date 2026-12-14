@@ -1,0 +1,54 @@
+{
+  "attempt": 2,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "9c49b90b6779cc810c07887e88403beec6fefde9afdf34794a93149ae4e3299e",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C06.json",
+    "raw_manifest_sha256": "2bb6d36c242ba4093ce5fb2ce8fc75c8acf9c9c9eff15321fcc5e503aad3e885"
+  },
+  "binary_sha256": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
+  "commands": [
+    "QUARTZ174_ATTEMPT=2 ./venv/bin/python -Bu tools/quartz174/mutate.py"
+  ],
+  "counts": {
+    "exp_qprod_C": 0,
+    "exp_qprod_D": 4,
+    "exp_qprod_L": 10,
+    "exp_qprod_W": 22,
+    "exp_qprod_macro_L": 0.6607
+  },
+  "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "exit_codes": {
+    "mutate_py": 0
+  },
+  "findings": [
+    "Attempt-2 C06 frozen candidate: controller=quartz_prod, primary_head=mean, binary=631c964a5746af5e.",
+    "Exploratory 9-lane server arena on attempt-2 binary: quartz_prod vs fixed W/D/L/C=22/4/10/0 (macro [0.6607, 0.6607], p95=7.65ms)."
+  ],
+  "inputs_sha256": {
+    "parity_a2_json": "dfddb0915c6a1384839bcd810f086919a46d9cd0d520962d315e4bd2420a3dd6",
+    "protocol_json": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+    "split_a1_json": "31daf919c195b15e4c799ef3bb5483503c13a1d6e02bb71f3d06eb0c42ef7e57"
+  },
+  "next": [
+    "C07",
+    "C08"
+  ],
+  "node": "C06",
+  "output_sha256": {
+    "candidate_json": "1a78ba632c8564cac90945d575ae6846e4db15a2c54bf088232752540aed717a"
+  },
+  "parents": [
+    "C04",
+    "C05"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-2_C06.json",
+  "raw_manifest_sha256": "2bb6d36c242ba4093ce5fb2ce8fc75c8acf9c9c9eff15321fcc5e503aad3e885",
+  "remote_sha": "806f8c2a53f09fa33577cb98c23379c893b64dfc",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "806f8c2a53f09fa33577cb98c23379c893b64dfc",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T04:36:35Z",
+  "tree": "5820710b749d1abe404a82d32d3d7464dfc90bba"
+}
