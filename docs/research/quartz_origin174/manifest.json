@@ -1,5 +1,5 @@
 {
-  "attempt": 3,
+  "attempt": 4,
   "canonical_binary": {
     "bit_identical_3way": true,
     "build_flags": {
@@ -140,25 +140,31 @@
     "tag": "v1.0.0-quartz-origin173",
     "tree": "9f487713f3537008798e5f7fa674fdd0ddff4b24"
   },
-  "pre_c10_verified_parent_commit": "73ea1faa5a8fb3423b26be5a45729afa04655aa6",
-  "pre_c10_verified_parent_tree": "597026dd9dc0b3ae6df90ddf42feb971d27cde49",
+  "pre_c10_verified_parent_commit": "e8aad2049797ae27ba3bbf939d417ed706e15b1c",
+  "pre_c10_verified_parent_tree": "c239433ae9fd04d8d9a2aa7ab2e8c3a90aca616a",
   "protocol_version": "origin174/v1.0.1",
   "release_status": "RELEASE_CANDIDATE_PRE_AUDIT",
   "repository": "https://github.com/cosmosapjw-quantum/quartz",
   "schema": "origin174_release_candidate_manifest/v1",
   "target_tag": "v1.0.1-quartz-origin174",
+  "upstream_code_and_data_attempt": 3,
   "verification_summary": {
     "arena_censored_games": 3,
     "arena_genuine_terminations": 2557,
     "arena_primary_lane_failures": 0,
     "arena_total_games": 2560,
-    "attempt": 3,
     "bt_mle_combo171_ci95": [
       85.73098336129972,
       132.50056690533194
     ],
     "bt_mle_combo171_elo": 109.11577513331582,
+    "bt_mle_direct_attempt_only_ci95": [
+      72.61793830788463,
+      131.7874126649384
+    ],
     "bt_mle_direct_attempt_only_elo": 102.20267548641151,
+    "code_and_data_attempt": 3,
+    "doc_remediation_attempt": 4,
     "hoeffding_alpha_k": 0.004166666666666667,
     "hoeffding_k": 3,
     "regression_suites": {
@@ -208,6 +214,7 @@
     },
     "serial_gpu_max_lane_e2e_p95_ms": 8.387969250000001,
     "serial_gpu_max_lane_search_p95_ms": 7.8071264000000005,
+    "serial_gpu_total_queries": 197,
     "virtual_clock_parity_exact": 117,
     "virtual_clock_parity_total": 117
   }
