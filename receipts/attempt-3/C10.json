@@ -1,0 +1,59 @@
+{
+  "attempt": 3,
+  "backup": {
+    "bundle_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/QUARTZ174.bundle",
+    "bundle_sha256": "3d116e94e96a39bae17a0a0dde6d01da59c9e33dee21cad3ecbee7cb24b8c9c3",
+    "raw_manifest": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-3_C10.json",
+    "raw_manifest_sha256": "80012edebcc9222ea358c637c62b8564d84e067531f9ff921a00aa9d035f390a"
+  },
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "commands": [
+    "python build_c10_rc.py (docs + immutable RC commit + quartz-release.tar.gz + SHA256SUMS + fresh /tmp verify)"
+  ],
+  "counts": {
+    "forbidden_license_hits": 0,
+    "lanes_verified": 9,
+    "probe_server_passed": 40,
+    "tarball_members": 24
+  },
+  "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+  "exit_codes": {
+    "build_c10_rc": 0,
+    "probe_server_40": 0,
+    "sha256sum_c": 0
+  },
+  "findings": [
+    "Sealed immutable Release Candidate commit e8aad2049797ae27ba3bbf939d417ed706e15b1c (tree c239433ae9fd04d8d9a2aa7ab2e8c3a90aca616a) with zero self-embedded SHA.",
+    "Built license-clean quartz-release.tar.gz (120339992 bytes, 24 members, 0 third-party GPL/proprietary binaries).",
+    "Verified fresh-/tmp SHA256SUMS, internal CHECKSUMS.txt, binary digest match, probe_server 40/40, 9-lane valid/malformed/Renju+fair/require_evaluator/baseline/TT_REUSE=0 rollback."
+  ],
+  "inputs_sha256": {
+    "combo171_ckpt": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+    "gates_json": "d66020a11ad12be919777822c554b19f1e558b48496883734be351ffbea827a6",
+    "gen2_ckpt": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+    "mcts_demo": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+    "spec_json": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+  },
+  "next": [
+    "A01"
+  ],
+  "node": "C10",
+  "output_sha256": {
+    "SHA256SUMS": "133e88cc7533fb221d8f90e697cab079d7888cb3b19dc46f3f0e9abdfab66690",
+    "c10_package_verify_json": "82022237da3ea51e0afed49b21b963a71ec755be5b7df787681682e74fff5b06",
+    "manifest_json": "a23f98d34d109367962d444a2fc99e935246e4f0db12cc004f20490ed6202873",
+    "quartz_release_tar_gz": "e6182481b1253fd8469c8afe32756ad6061ad67f0a5b1ed96e736cfac111b8ec"
+  },
+  "parents": [
+    "C09"
+  ],
+  "protocol_sha256": "367e88af62b10afd8abf490c4757828f7b6a0fec0d9f8708df9260eab6c94a08",
+  "raw_manifest_path": "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_backups/manifests/attempt-3_C10.json",
+  "raw_manifest_sha256": "80012edebcc9222ea358c637c62b8564d84e067531f9ff921a00aa9d035f390a",
+  "remote_sha": "e8aad2049797ae27ba3bbf939d417ed706e15b1c",
+  "schema": "origin174_node_receipt/v1",
+  "source_commit": "e8aad2049797ae27ba3bbf939d417ed706e15b1c",
+  "state": "VERIFIED",
+  "timestamp_utc": "2026-12-14T06:34:08Z",
+  "tree": "c239433ae9fd04d8d9a2aa7ab2e8c3a90aca616a"
+}
