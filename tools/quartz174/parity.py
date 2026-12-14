@@ -21,6 +21,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = Path("/home/cosmosapjw/quantum/research/quartz_origin174_production_run")
+ATTEMPT = int(os.environ.get("QUARTZ174_ATTEMPT", "1"))
 BIN = Path(os.environ.get("QUARTZ174_BIN", str(RUN / "target/release/mcts_demo")))
 DOC173 = ROOT / "docs/research/quartz_origin173_prod_release_20261214"
 
@@ -920,7 +921,7 @@ def main():
 
     report = {
         "schema": "origin174_parity_c04/v1",
-        "attempt": 1,
+        "attempt": ATTEMPT,
         "node": "C04",
         "binary_sha256": bin_sha,
         "checkpoint_path": str(CKPT_COMBO171),
@@ -947,7 +948,7 @@ def main():
         ),
     }
 
-    out_run = RUN / "attempt-1/C04/parity.json"
+    out_run = RUN / f"attempt-{ATTEMPT}/C04/parity.json"
     out_doc = ROOT / "docs/research/quartz_origin174/parity.json"
     out_run.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
