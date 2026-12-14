@@ -1,18 +1,19 @@
 {
-  "schema": "origin174_dispatch_c03/v2",
-  "attempt": 2,
+  "schema": "origin174_dispatch_c03/v3",
+  "attempt": 3,
   "node": "C03",
-  "binary_sha256": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
-  "previous_attempt1_binary_sha256": "72dd2ba9587f512238c815e00c2e31088c087e5c8ada8c0b996a51947ef5397c",
-  "remediation_root_cause": "Attempt-1 C08 revealed G_PROD_06 per-lane failure on suite1_wide169_prod_vs_fixed:othello8 (11/0/21 = 0.34375 < 0.40) caused by background host contention pushing Tier-12 latency (~1.30ms) past brittle 6*est_t12<=rem_ns and 7*est_t12<=rem_ns guards, starving medium-frontier fast-cap lanes of Stage-0 and PV Tier-12 GPU evaluations despite ~4.1ms unused budget slack at 64-block cap.",
+  "binary_sha256": "d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b",
+  "previous_attempt2_binary_sha256": "631c964a5746af5e4bf5af105ef7c79610d821c45aead1421eed415640a0b81f",
+  "remediation_root_cause": "Attempt-2 C08 proved should_allow_stage0_tier12_174 cured othello8 (0.3438 -> 0.6250), while revealing that firing Block-2+ mid-search PV Tier-12 on already Stage-0-saturated small-frontier roots (L <= 11, e.g. othello6) forces 12 non-PUCT edge visits and preempts exact terminal ShortRollout(max_depth=10) with depth-2/3 untrained CKPT_WIDE estimates (othello6 0.3125, reproducing Origin172 BudgetAllocGpu 0.4297).",
   "minimal_fix": {
     "file": "src/mcts/coevol166.rs",
+    "principle": "Full-Frontier Saturation Principle (matching existing Stage-0 prefetch_frontier(root, ply, 11) threshold)",
     "predicates": [
       "should_allow_stage0_tier12_174(leg_len, rem_ns, est_t12, hard_budget): allows Stage-0 Tier-12 when 6*est_t12<=rem_ns OR (leg_len<=24 && 3*est_t12<=rem_ns) with >=1.8ms guard.",
-      "has_cpu_ceiling_gpu_slack174(blocks_done, block_sims, raw_per_sim_ns, rem_ns, gpu_call_budget_ns, is_vclock): permits mid-search PV Tier-12 GpuEval when remaining time exceeds measured 64-block CPU cap + gpu_call_budget_ns (disabled in VirtualClock174 mode to preserve exact parity)."
+      "has_cpu_ceiling_gpu_slack174(leg_len, blocks_done, block_sims, raw_per_sim_ns, rem_ns, gpu_call_budget_ns, is_vclock) & uncached_pv_ready & allow_gpu: require leg_len > 11 so Stage-0-saturated roots (L <= 11) preserve exact terminal rollouts and pure PUCT while incomplete medium/wide frontiers (L >= 12) retain full Tier-12 GPU evaluation."
     ],
     "game_agnostic": true,
-    "red_test_log": "/home/cosmosapjw/quantum/research/quartz_origin174_production_run/attempt-2/C03/red_test.log",
+    "red_test_log": "/home/cosmosapjw/quantum/research/quartz_origin174_production_run/attempt-3/C03/red_test.log",
     "green_tests": [
       "cargo test --release --bin mcts_demo origin174 (3 passed, 0 failed)",
       "probe_server.py 40/40 (rc=0)",

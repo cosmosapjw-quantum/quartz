@@ -1219,6 +1219,7 @@ pub(crate) fn should_allow_stage0_tier12_174(
 }
 
 pub(crate) fn has_cpu_ceiling_gpu_slack174(
+    leg_len: usize,
     blocks_done: u32,
     block_sims: u32,
     raw_per_sim_ns: u64,
@@ -1226,7 +1227,10 @@ pub(crate) fn has_cpu_ceiling_gpu_slack174(
     gpu_call_budget_ns: u64,
     is_vclock: bool,
 ) -> bool {
-    if is_vclock || blocks_done < 2 || raw_per_sim_ns == 0 {
+    // Full-Frontier Saturation Principle: when leg_len <= 11, Stage-0 prefetch_frontier(root, ply, 11)
+    // already saturated 100% of depth-1 children in 1 Tier-12 call; mid-search depth-2/3 PV GPU calls
+    // preempt exact terminal ShortRollout(max_depth=10) and force non-PUCT edge visits.
+    if is_vclock || leg_len <= 11 || blocks_done < 2 || raw_per_sim_ns == 0 {
         return false;
     }
     let rem_cpu_cap_ns = (64u32.saturating_sub(blocks_done) as u64)
@@ -1463,7 +1467,8 @@ fn run_coevol_search_ex_vclock<G: GameState>(
 ) -> SearchRunStats166 {
     let t_start = Instant::now();
     let is_prod = is_prod_ctrl174(ctrl_mode);
-    if root_state.legal_move_count() <= 1 {
+    let root_leg_len = root_state.legal_move_count();
+    if root_leg_len <= 1 {
         let chosen = root_state.random_legal_move(0).map(|mv| root_state.move_to_idx(mv));
         let visit_probs = chosen.into_iter().map(|idx| (idx, 1.0)).collect();
         return SearchRunStats166 {
@@ -1638,6 +1643,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                     .saturating_add(per_sim_ns_est.saturating_mul(4))
                     .saturating_add(650_000);
                 let cpu_slack = has_cpu_ceiling_gpu_slack174(
+                    root_leg_len,
                     ctrl.blocks_done,
                     block_sims,
                     raw_per_sim_ns_est,
@@ -1648,6 +1654,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                 let uncached_pv_ready = match ctrl_mode {
                     ControllerMode166::QuartzProd | ControllerMode166::QuartzVoiLc174 => {
                         gpu_avail
+                            && root_leg_len > 11
                             && ctrl.blocks_done >= 2
                             && ctrl.gpu_evals_done < ctrl.max_gpu_evals_per_root
                             && rem_ns > gpu_call_budget_ns
@@ -1751,6 +1758,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                     .saturating_add(per_sim_ns_est.saturating_mul(4))
                     .saturating_add(550_000);
                 let cpu_slack_now = has_cpu_ceiling_gpu_slack174(
+                    root_leg_len,
                     ctrl.blocks_done,
                     block_sims,
                     raw_per_sim_ns_est,
@@ -1760,7 +1768,9 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                 );
                 let allow_gpu = !is_guarded
                     || (rem_now > gpu_min_budget
-                        && (!is_prod || gpu_est.saturating_mul(7) <= rem_now || cpu_slack_now));
+                        && (!is_prod
+                            || (root_leg_len > 11
+                                && (gpu_est.saturating_mul(7) <= rem_now || cpu_slack_now))));
                 let mut touched_edges: Vec<usize> = Vec::new();
                 if allow_gpu {
                     if matches!(
@@ -4753,19 +4763,24 @@ mod origin170_tests {
             "tight remaining budget (< 1.8ms + est_t12) must refuse Stage-0 Tier-12"
         );
 
-        // At Block 2+ on fast CPU-cap lanes (raw_per_sim_ns = 3000ns => 62*16*3000 = 2.98ms to hit 64-block cap;
-        // rem_ns = 6.50ms, gpu_call_budget_ns = 2.04ms => 2.98 + 2.04 = 5.02ms < 6.50ms), zero-opportunity-cost
-        // CPU-ceiling slack MUST permit mid-search PV Tier-12 GpuEval; slow lanes (30,000ns/sim) and VirtualClock174 must NOT.
+        // At Block 2+ on fast CPU-cap lanes with incomplete Stage-0 frontier (L > 11, e.g. midgame Othello8 L=16),
+        // zero-opportunity-cost CPU-ceiling slack MUST permit mid-search PV Tier-12 GpuEval;
+        // Stage-0-saturated small-frontier lanes (L <= 11, e.g. Othello6 L=10, Connect4 L=7, TicTacToe L<=9),
+        // slow budget-bound lanes (30,000ns/sim), and VirtualClock174 MUST NOT fire mid-search PV Tier-12.
         assert!(
-            has_cpu_ceiling_gpu_slack174(2, 16, 3_000, 6_500_000, 2_040_000, false),
-            "fast CPU-cap lane with unused slack beyond 64-block cap must enable PV Tier-12 GpuEval"
+            !has_cpu_ceiling_gpu_slack174(10, 2, 16, 3_000, 6_500_000, 2_040_000, false),
+            "Stage-0-saturated small frontier (L=10 <= 11) must block mid-search depth-2/3 PV GPU pollution"
         );
         assert!(
-            !has_cpu_ceiling_gpu_slack174(2, 16, 30_000, 6_500_000, 2_040_000, false),
+            has_cpu_ceiling_gpu_slack174(16, 2, 16, 3_000, 6_500_000, 2_040_000, false),
+            "fast CPU-cap medium frontier (L=16 > 11) with unused slack must enable PV Tier-12 GpuEval"
+        );
+        assert!(
+            !has_cpu_ceiling_gpu_slack174(82, 2, 16, 30_000, 6_500_000, 2_040_000, false),
             "budget-bound wide lane (30us/sim) has no CPU-cap slack and must keep 7*est_t12 guard"
         );
         assert!(
-            !has_cpu_ceiling_gpu_slack174(2, 16, 3_000, 6_500_000, 2_040_000, true),
+            !has_cpu_ceiling_gpu_slack174(16, 2, 16, 3_000, 6_500_000, 2_040_000, true),
             "VirtualClock174 deterministic mode must keep cpu-cap slack disabled for exact parity"
         );
     }
