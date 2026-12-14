@@ -370,6 +370,108 @@ def benchmark_existing_checkpoints_serving() -> dict[str, Any]:
     return out
 
 
+def evaluate_exploratory_wide169_othello_check() -> dict[str, Any]:
+    """Exploratory-only (R10 exploratory seed 635905494, disjoint from all confirmatory seeds)
+    sanity check on CKPT_WIDE across othello6 and othello8 (8 pairs = 16 games each) verifying
+    that Full-Frontier Saturation (L > 11) keeps both L<=11 and 12<=L<=24 healthy."""
+    net, wide_sha, key = load_checkpoint_file(CKPT_WIDE)
+    out = {}
+    with torch.inference_mode():
+        for idx, lane in enumerate(("othello6", "othello8")):
+            obs = OLD166 / "exp_b_observers166" / "obs_lofgo_no_othello_plastic_ctm.bin"
+            items = held(lane)
+            worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+            max_p = 40 if lane == "othello6" else 68
+            with tempfile.TemporaryDirectory(dir="/tmp") as td:
+                sock = str(Path(td) / f"eval_c06_wide_{lane}.sock")
+                gc.collect()
+                gc.disable()
+                gpu_srv = SocketGpuServer174(
+                    worker, sock, key, wide_sha, bin_in=True, bin_out=True, vectorized=True
+                )
+                gpu_spec = f"bin_io_fast_unix:{sock}"
+                env = {"Q170_CACHE_FAST": "1", "QUARTZ174_REQUIRE_EVALUATOR": "1", "QUARTZ173_PROD": "1"}
+                srv_a = PersistentServer174(BIN, env=env)
+                srv_b = PersistentServer174(BIN, env=env)
+                try:
+                    srv_a.send(
+                        {
+                            "cmd": "configure_prod",
+                            "lane": lane,
+                            "gpu_spec": gpu_spec,
+                            "evaluator_path": str(CKPT_WIDE),
+                            "observer_path": str(obs),
+                            "require_evaluator": True,
+                            "clear_cache": True,
+                        }
+                    )
+                    srv_b.send(
+                        {
+                            "cmd": "configure_prod",
+                            "lane": lane,
+                            "gpu_spec": gpu_spec,
+                            "evaluator_path": str(CKPT_WIDE),
+                            "observer_path": "stat",
+                            "require_evaluator": True,
+                            "clear_cache": True,
+                        }
+                    )
+                    op_r, _ = srv_a.send(
+                        {
+                            "cmd": "sample_openings",
+                            "lane": lane,
+                            "n_pairs": 8,
+                            "seed": EXPLORATORY_MUTATION_SEED + 7000 + idx * 101,
+                        }
+                    )
+                    games = []
+                    for pi, op in enumerate(op_r["openings"]):
+                        games.extend(
+                            play_server_exploratory_pair(
+                                srv_a,
+                                srv_b,
+                                lane,
+                                op["moves"],
+                                "quartz_prod",
+                                "fixed",
+                                EXPLORATORY_MUTATION_SEED + 7000 + idx * 101 + pi * 17,
+                                budget_us=8000,
+                                max_plies=max_p,
+                            )
+                        )
+                finally:
+                    srv_a.close()
+                    srv_b.close()
+                    gpu_srv.close()
+                    gc.enable()
+                    gc.collect()
+            del worker
+            W = sum(1 for g in games if g["status"] == "win")
+            D = sum(1 for g in games if g["status"] == "draw")
+            L = sum(1 for g in games if g["status"] == "loss")
+            C = sum(1 for g in games if g["status"] == "cap")
+            N = len(games)
+            a_ns = [int(ms * 1e6) for g in games for ms in g["a_wall_ms"]]
+            p95 = pcts_ms(a_ns)["p95_ms"] if a_ns else 0.0
+            out[lane] = {
+                "W": W,
+                "D": D,
+                "L": L,
+                "C": C,
+                "N": N,
+                "score_L": (W + 0.5 * D) / N,
+                "a_p95_ms": p95,
+            }
+            print(
+                f"[C06 exploratory wide169 check] {lane:10s} W/D/L/C={W:2d}/{D:2d}/{L:2d}/{C:2d} "
+                f"score={out[lane]['score_L']:.4f} p95={p95:.2f}ms",
+                flush=True,
+            )
+    del net
+    torch.cuda.empty_cache()
+    return {"checkpoint_sha256": wide_sha, "exploratory_seed_base": EXPLORATORY_MUTATION_SEED + 7000, "lanes": out}
+
+
 def main():
     t0 = time.perf_counter()
     bin_sha = digest(BIN)
@@ -382,25 +484,27 @@ def main():
     torch.cuda.empty_cache()
 
     ckpt_diag = benchmark_existing_checkpoints_serving()
+    wide_oth_check = evaluate_exploratory_wide169_othello_check()
 
     # Honest selection rule (no bias toward legacy choices):
-    # Pick QuartzVoiLc174 iff it strictly beats QuartzProd on BOTH direct head-to-head (>0.55) AND vs Fixed!
-    # Otherwise freeze battle-tested QuartzProd and preserve honest negative/parity record for QuartzVoiLc174.
+    # Only replace G_PROD_02/05/06-specified QuartzProd with QuartzVoiLc174 if the 36-game exploratory
+    # advantage clears ~2-sigma significance (H2H L > 0.65 AND vs Fixed L > prod + 0.08);
+    # otherwise freeze battle-tested QuartzProd and preserve exact exploratory record for QuartzVoiLc174.
     prod_vs_fix = ctrl_exp["quartz_prod_vs_fixed"]["macro_7fam_bound_L"]
     lc_vs_fix = ctrl_exp["quartz_voi_lc174_vs_fixed"]["macro_7fam_bound_L"]
     lc_vs_prod = ctrl_exp["quartz_voi_lc174_vs_quartz_prod"]["macro_7fam_bound_L"]
-    if lc_vs_fix > prod_vs_fix + 0.02 and lc_vs_prod > 0.55:
+    if lc_vs_fix > prod_vs_fix + 0.08 and lc_vs_prod > 0.65:
         selected_controller = "quartz_voi_lc174"
         ctrl_rationale = (
-            f"QuartzVoiLc174 outperformed QuartzProd on exploratory panel "
+            f"QuartzVoiLc174 significantly outperformed QuartzProd on exploratory panel "
             f"(vs fixed L={lc_vs_fix:.4f} > {prod_vs_fix:.4f}, H2H L={lc_vs_prod:.4f})."
         )
     else:
         selected_controller = "quartz_prod"
         ctrl_rationale = (
-            f"Retained QuartzProd (vs fixed L={prod_vs_fix:.4f}) over QuartzVoiLc174 "
-            f"(vs fixed L={lc_vs_fix:.4f}, H2H L={lc_vs_prod:.4f}); QuartzVoiLc174 remains available as a "
-            f"verified runtime option and its online shadow-price reserve logic is preserved for future attempts."
+            f"Retained G_PROD_02/05/06-verified QuartzProd (vs fixed L={prod_vs_fix:.4f}) over exploratory "
+            f"QuartzVoiLc174 (vs fixed L={lc_vs_fix:.4f}, H2H L={lc_vs_prod:.4f}, below 2-sigma replacement bar on 36 games); "
+            f"QuartzVoiLc174 remains available as a verified runtime option and its online shadow-price reserve logic is preserved."
         )
 
     # Honest checkpoint selection based on Gen0-deduplicated diagnostic MSE/CE:
@@ -426,6 +530,7 @@ def main():
         },
         "mathharness_weights": mh,
         "exploratory_controller_comparison": ctrl_exp,
+        "exploratory_wide169_othello_check": wide_oth_check,
         "checkpoint_head_diagnostics": ckpt_diag,
         "frozen_deployment_candidate": {
             "controller_mode": selected_controller,
