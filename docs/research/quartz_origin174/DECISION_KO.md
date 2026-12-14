@@ -1,10 +1,10 @@
 # QUARTZ Origin174 — 4-영역 독립 판정서 (`DECISION_KO.md`, Pre-Audit RC)
 
-> **주의 (Epistemic Discipline)**: 이 문서는 `attempt-4/C10` 불변 릴리스 후보(RC) 봉인 시점의 증거 요약입니다. 최종 `RELEASED` 판정은 `A01`(독립 반증 감사), `A02`(무신뢰 원시 검증 및 독립 복원), `P01`(공식 태그/릴리스 게시), `P02`(신규 디렉터리 원격 다운로드·실행·롤백 확인)가 모두 통과된 뒤 외부 증거 브랜치(`evidence/quartz-origin174-production`)의 `released.json`에만 기록됩니다.
+> **주의 (Epistemic Discipline)**: 이 문서는 `attempt-5/C10` 불변 릴리스 후보(RC) 봉인 시점의 증거 요약입니다. 최종 `RELEASED` 판정은 `A01`(독립 반증 감사), `A02`(무신뢰 원시 검증 및 독립 복원), `P01`(공식 태그/릴리스 게시), `P02`(신규 디렉터리 원격 다운로드·실행·롤백 확인)가 모두 통과된 뒤 외부 증거 브랜치(`evidence/quartz-origin174-production`)의 `released.json`에만 기록됩니다.
 
 ## 1. Origin173 독립 감사 결함 6건 해결 대조
 
-| ID | 결함 요약 | Origin173 실측 재현 (`N00`) | Origin174 해결 및 검증 증거 (`attempt-3` 코드/데이터 + `attempt-4` 문서 교정) | 상태 |
+| ID | 결함 요약 | Origin173 실측 재현 (`N00`) | Origin174 해결 및 검증 증거 (`attempt-3` 코드/데이터 + `attempt-4/5` 문서 교정) | 상태 |
 |---|---|---|---|---|
 | `[P0-01]` | JSON 콜론 앞 공백 시 초기 보드 조용히 대체 | `probe_server.py` 20/20 불법 칸 `0` 반환 | `C02` 단일 패스 `serde_json` + 9레인 타입/중복/범위/종국/Renju+fair 검증 (`40/40 PASS`) | **RESOLVED** |
 | `[P0-02]` | `--server`와 `--coevol166` 검색 경로 괴리 | 아레나/서버 분기 불일치 | `C03/C04` 공통 `run_coevol_search_ex` 연결, `VirtualClock174` `117/117` bit-identical (`max_err=0.0`), `require_evaluator` silent fallback 차단 | **RESOLVED** |

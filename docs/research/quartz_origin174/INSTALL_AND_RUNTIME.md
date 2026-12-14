@@ -81,7 +81,7 @@ Run the following commands from `pkg/src_build` (after unpacking `quartz-release
 # 1. Portable RFC 8259 JSON semantic probe (stdlib Python 3 only, 40/40, rc=0)
 python3 docs/production/origin174/probe_server.py ../bin/mcts_demo
 
-# 2. Portable Origin174 unit & integration suites (requires Python environment with pytest)
+# 2. Portable Origin174 unit & integration suites (requires Python environment with pytest, numpy, torch)
 QUARTZ174_BIN="$(pwd)/../bin/mcts_demo" pytest -v \
   tests/test_origin174_server.py \
   tests/test_origin174_parity.py \

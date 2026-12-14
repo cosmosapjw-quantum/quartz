@@ -1,7 +1,7 @@
 # QUARTZ `v1.0.1-quartz-origin174` Production Release
 
 QUARTZ(**Q**-value **U**ncertainty-**A**daptive **R**oot-risk **T**ree search, **Z**ero-tunable)의 Origin174 프로덕션 패치 릴리스입니다.
-기존 `v1.0.0-quartz-origin173`(`b66c03887ea3c16d7f7034089a3f86016999ec5b`)의 동결 51개 조항을 보존하면서, 독립 감사에서 지적된 6건의 결함(`[P0-01]`–`[P1-04]`)과 다중 시도(`attempt-1 -> attempt-2 -> attempt-3 -> attempt-4`) 검증 중 발견된 `Othello8`/`Othello6` Tier-12 디스패치 경계 결함 및 `C10` 문서 감사 결함(`[P1-A01-01..03]`)을 모두 해결했습니다.
+기존 `v1.0.0-quartz-origin173`(`b66c03887ea3c16d7f7034089a3f86016999ec5b`)의 동결 51개 조항을 보존하면서, 독립 감사에서 지적된 6건의 결함(`[P0-01]`–`[P1-04]`)과 다중 시도(`attempt-1 -> attempt-2 -> attempt-3 -> attempt-4 -> attempt-5`) 검증 중 발견된 `Othello8`/`Othello6` Tier-12 디스패치 경계 결함 및 `C10` 문서 감사 결함(`[P1-A01-01..04]`)을 모두 해결했습니다.
 
 ## 1. 핵심 변경 및 결함 해결
 - **`[P0-01]` RFC 8259 엄격 JSON 파서 교체 (`src/mcts_server_parsers.rs`)**: 공백(`"board" : [...]`), 키 순서, 중복 키, 범위 이탈, 종국 상태, Renju+fair 조합을 단일 패스 `serde_json`으로 검증하고 초기 보드 조용한 대체를 제거 (`probe_server.py` 40/40 PASS).
@@ -55,7 +55,7 @@ sha256sum target/release/mcts_demo ../bin/mcts_demo
 # 1. RFC 8259 의미론 프로브 (표준 Python 3, 40/40)
 python3 docs/production/origin174/probe_server.py ../bin/mcts_demo
 
-# 2. 이식 가능한 Origin174 pytest 스위트 (pytest 설치 환경)
+# 2. 이식 가능한 Origin174 pytest 스위트 (pytest, numpy, torch 설치 환경)
 QUARTZ174_BIN="$(pwd)/../bin/mcts_demo" pytest -v \
   tests/test_origin174_server.py \
   tests/test_origin174_parity.py \

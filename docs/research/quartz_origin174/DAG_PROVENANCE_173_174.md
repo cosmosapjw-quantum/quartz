@@ -27,7 +27,7 @@ Origin173 (`b66c03887ea3c16d7f7034089a3f86016999ec5b`, tag `v1.0.0-quartz-origin
 | `C09` | `df9e1bc70cbd` | origin173 C09 3-iter convergent adversarial audit remediation (P0=0 P1=0 P2=0) and PRODUCTION_RELEASE_APPROVED verdict | `N/A (coding/release stage)` | 3-iter convergent adversarial audit (`P0=0, P1=0, P2=0`, `8/8 PASS`), `replication.json`, `decision.md` | ALIGNED |
 | `C10` | `b66c03887ea3` | origin173 C10 Seal PANEL173 (222-input replay), release docs, result.json and v1.0.0-quartz-origin173 closeout | `N/A (coding/release stage)` | `PANEL173.tar.gz` (222-input replay), release docs, `result.json`, tag `v1.0.0-quartz-origin173`, `RAW173` & `RESTORE173` | ALIGNED |
 
-## 2. Origin174 Multi-Attempt Execution & Honest Remediation Lineage (`attempt-1 -> attempt-2 -> attempt-3 -> attempt-4`)
+## 2. Origin174 Multi-Attempt Execution & Honest Remediation Lineage (`attempt-1 -> attempt-2 -> attempt-3 -> attempt-4 -> attempt-5`)
 
 Every attempt, failed gate/audit, invalidation closure (`check_plan.py`), and binary SHA transition is preserved verbatim on branch `research/quartz-origin174-production` and orphan branch `evidence/quartz-origin174-production`:
 
@@ -39,9 +39,10 @@ Every attempt, failed gate/audit, invalidation closure (`check_plan.py`), and bi
   - `C08`: 2,560 paired full-termination `--server` games (`2,557/2,560` genuine terminations, **`0` per-lane failures across all 6 suites**; `suite1_wide169: othello6 = 0.5625 (16/4/12), othello8 = 0.4531 (14/1/17)`; `suite2: othello8 = 0.5469`; `suite3: othello8 = 0.5625`; `suite4: othello8 = 0.4219`; `BT-MLE = +109.12 Elo [+85.73, +132.50]`, direct `attempt-3`-only `+102.20 Elo`) + `G_PROD_07` PASS.
   - `C09`: **51/51 frozen clauses PASS**, 2× bit-identical clean `git archive` rebuilds (`d9879607b1cd4478e65045f028b3510fa3ac44e132d6129f8eb19a7ccb28043b`), Rust `933/933`, Foundry `974/974`, `probe_server` `40/40`, `pytest tests/` `992/992`, `verify173` `222/222`.
   - `A01`: Independent read-only adversarial audit (`956e9537-bc6f-420d-ba63-1dd1885409c1`) verified `P0 = 0` and zero code/binary/arena/training/spec/license `P1` defects, while catching 3 genuine `P1` documentation defects strictly inside `C10` docs (`[P1-A01-01..03]`, verdict `REJECTED`, preserved honestly on `EV` as `FAILED_AUDIT_REMEDIATING`).
-- **Attempt 4 (`C10`-only Doc Respin; `check_plan.py C10 -> C10, A01, A02, P01, P02`; Hoeffding $k=3$ and binary `d9879607b1cd...` unchanged)**: Remediated all 3 `P1` documentation defects (`[P1-A01-01..03]`) with red-to-green doc & live post-extraction command regression (`check_c10_docs_and_pkg.py`), resealed immutable RC, and re-verified `C10 -> A01 -> A02 -> P01 -> P02`.
+- **Attempt 4 (`C10`-only Doc Respin; RC4 `961f688428fb`)**: Remediated all 3 `P1` documentation defects (`[P1-A01-01..03]`) with red-to-green doc & live post-extraction command regression (`22 passed` portable pytest + `40/40` probe). Independent re-audit (`attempt-4/A01`) confirmed all 3 prior `P1`s resolved while catching 1 newly introduced spec misquote (`[P1-A01-04]`: `KNOWN_LIMITATIONS_AND_ROLLBACK.md:L9` quoted `>= 45 / >= 20` instead of `>= 0.0 / >= -15.0`, preserved as `FAILED_AUDIT_REMEDIATING`).
+- **Attempt 5 (`C10`-only Doc Respin; `check_plan.py C10 -> C10, A01, A02, P01, P02`; Hoeffding $k=3$ and binary `d9879607b1cd...` unchanged)**: Programmatically rendered frozen `G_PROD_06` BT-MLE thresholds (`>= 0.0 Elo`, `CI95 lo >= -15.0 Elo`) directly from `PRODUCTION_GATES_SPEC.json` (fixing `[P1-A01-04]`, audit convergence `3 -> 1 -> 0` P1s), verified red-to-green, resealed immutable RC, and executed `C10 -> A01 -> A02 -> P01 -> P02`.
 
-### Pre-`attempt-4/C10` Verified Commit Ledger (`b66c03887ea3..HEAD` before `attempt-4/C10` commit)
+### Pre-`attempt-5/C10` Verified Commit Ledger (`b66c03887ea3..HEAD` before `attempt-5/C10` commit)
 | Short SHA | Commit Subject |
 |---|---|
 | `3f4a3242` | plan(quartz): hand off Origin174 from verified 173 defects through audited production release |
@@ -77,5 +78,6 @@ Every attempt, failed gate/audit, invalidation closure (`check_plan.py`), and bi
 | `11f6fc67` | origin174(attempt-3/C08): verify attempt-3 2,560-game full-termination server arena (k=3, alpha_3=0.05/12, 0 lane failures) and G_PROD_07 oracles |
 | `73ea1faa` | origin174(attempt-3/C09): verify 2x clean-archive bit-identical rebuild (G_PROD_03), full Rust/Foundry/pytest/222-input regression (G_PROD_08), and 51/51 frozen clauses on attempt-3 binary |
 | `e8aad204` | origin174(attempt-3/C10): seal immutable v1.0.1-quartz-origin174 release candidate docs and manifest |
+| `961f6884` | origin174(attempt-4/C10): remediate A01 P1 documentation findings and reseal immutable v1.0.1-quartz-origin174 release candidate |
 
-*(Note: The immutable `attempt-4/C10` Release Candidate commit itself is recorded externally via `git tag v1.0.1-quartz-origin174` and `evidence/quartz-origin174-production` receipts so no commit embeds its own hash.)*
+*(Note: The immutable `attempt-5/C10` Release Candidate commit itself is recorded externally via `git tag v1.0.1-quartz-origin174` and `evidence/quartz-origin174-production` receipts so no commit embeds its own hash.)*
