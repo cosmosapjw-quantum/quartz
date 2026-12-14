@@ -1,0 +1,93 @@
+{
+  "schema": "origin174_lineage_r05/v1",
+  "attempt": 1,
+  "node": "R05",
+  "drift_watchdog": {
+    "node": "R05",
+    "root_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+    "mission_anchor": "QUARTZ = Q-value Uncertainty-Adaptive Root-risk Tree search, Zero-tunable",
+    "game_agnostic_shared_controller": true,
+    "cpu_observer_only_no_final_control": true,
+    "gpu_qcn_quick_capsnet_plus_transformer_plus_se": true,
+    "teacher_student_distillation_I9": 0,
+    "per_game_optuna_count": 0,
+    "frozen_spec_sha256_intact": true
+  },
+  "historical_corpus": {
+    "total_rules": 1392,
+    "distinct_behavioral_signatures": 509,
+    "duplicate_rules_quotiented": 883,
+    "largest_clone_class_size": 251,
+    "largest_clone_signature": "b4f5ef56a5a87d35de80",
+    "by_origin_round": {
+      "origin169_inherited": 1311,
+      "origin169_stage": 20,
+      "origin170_stage": 21,
+      "origin171_stage": 20,
+      "origin172_stage": 20
+    },
+    "failure_taxonomy_counts": {
+      "non_positive_gain_on_selection": 45,
+      "high_latency_gt_400us": 524,
+      "early_stopping_salvage_loss_rules": 698
+    },
+    "weight_source": "Pre-Origin174 historical exploratory selection roots only (Origin168-172); zero confirmatory C07/C08 leakage.",
+    "weight_freeze_point": "R05 (before C06 exploratory panel and before C07/C08 confirmatory seals)",
+    "observational_equivalence_note": "Behavioral signature equality on 2,304 roots is observational equivalence, NOT global policy equivalence."
+  },
+  "clone_invariance_proof": {
+    "cloned_top_group_multiplier": 11,
+    "max_group_mass_drift": 2.168404344971009e-19,
+    "exact_uniform_fraction": "1/509",
+    "passed": true
+  },
+  "salvaged_components": {
+    "1_lifetime_age_maturity": "blocks_done >= 4 and focus_done * 3 <= blocks_done (Origin171)",
+    "2_top2_majority_gate": "x[1] + x[2] >= 0.50 prevents wide-board FocusTop2 starvation (Origin169)",
+    "3_separate_tier1_tier12_ema_opportunity_cost": "Tier-1 root-only Stage-0 when |legal|>11 and 6*est_t12 > rem_ns; mid-search GPU gated by 7*est_t12 <= rem_ns (Origin173)",
+    "4_game_agnostic_tactical_root_shield": "exact_terminal_value=true + pre-search O(L) 1-ply win + bounded Killer-Refutation safe-move veto with aligned HardBudget guards (QZ-Meta)"
+  },
+  "novel_candidate_quartz_voi_lc174": {
+    "name": "quartz_voi_lc174",
+    "signature_preview": "efae56ebf7c97ff0268c",
+    "absent_from_509_historical_signatures": true,
+    "formula": {
+      "risk": "r(a) = E[max_b Q_b - Q_a | H]",
+      "monotonicity_condition": "E[min_a r(a | H, X) | H] <= min_a r(a | H) under coherent latent-Q posterior (fails under biased Q / policy shift)",
+      "lower_benefit": "max(0, q10_or_conformal_discounted_voc(action | H))",
+      "upper_time_us": "1.35 * pred_cost_us(action | H) (calibrated upper bound with return_reserve_us)",
+      "lambda_estimator": "online empirical shadow price dv_ema / (cost_ema_ms * 1000) in utility/us (dimensionless-normalized, zero per-game Optuna)",
+      "decision_rule": "argmax_{c in feasible_positive} (lower_benefit(c) - lambda * upper_time_us(c)), else certified legal incumbent / CpuFastBlock"
+    },
+    "six_counterexamples_verified": true,
+    "code_consumer": "src/mcts/controller166.rs (ControllerMode166::QuartzVoiLc174) & src/mcts/coevol166.rs",
+    "evaluation_policy": "Evaluated ONLY on exploratory panel in C06 against QuartzProd & FixedV5Eb; rejected honestly if inferior."
+  },
+  "mathharness_top5_signature_weights": [
+    {
+      "signature": "f4f6f38ad1e637aa63ec",
+      "group_mass": 0.002363,
+      "clones": 1
+    },
+    {
+      "signature": "8ac32b6b2dcf1c07f8a4",
+      "group_mass": 0.002361,
+      "clones": 2
+    },
+    {
+      "signature": "252c05881e9d23576fc1",
+      "group_mass": 0.002361,
+      "clones": 4
+    },
+    {
+      "signature": "e5ae9927630678e7c6e0",
+      "group_mass": 0.002336,
+      "clones": 1
+    },
+    {
+      "signature": "2d67e5ce0dc101c7a238",
+      "group_mass": 0.002336,
+      "clones": 2
+    }
+  ]
+}
