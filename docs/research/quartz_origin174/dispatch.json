@@ -1,0 +1,40 @@
+{
+  "schema": "origin174_dispatch_c03/v1",
+  "attempt": 1,
+  "node": "C03",
+  "binary_sha256": "1dd04052e0f2ba0169ade7d1086d45d9d0c19cb4d5b0cbe784f59dc7ee4bda31",
+  "canonical_build_flags": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_RELEASE_LTO": "false",
+    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "8",
+    "RUSTFLAGS": "--remap-path-prefix=<src_dir>=/quartz_src",
+    "no_target_cpu_native": true
+  },
+  "shared_search_consumers": {
+    "gpu_and_cpu_9_lanes": "coevol166::run_coevol_search_ex (via run_coevol_search_ex_vclock)",
+    "rapfi_gomoku15": "coevol166::run_rapfi_search170",
+    "baseline_legacy_isolated": "mcts_server::baseline_isolated (ShortRollout/FixedIterations/QuartzController isolated)"
+  },
+  "supported_production_controllers": [
+    "quartz_prod",
+    "quartz_voi_lc174",
+    "fixed",
+    "budget_alloc",
+    "budget_alloc_gpu",
+    "signed_switch"
+  ],
+  "resolved_audit_finding": "[P0-02] Production path equivalence: --server and --coevol166 execute identical shared search across all 9 lanes; silent ShortRollout/FixedIterations bypass prevented and evaluator_not_loaded enforced when require_evaluator=true or evaluator='gpu'|'rapfi' without attached evaluator.",
+  "added_server_commands": [
+    "configure_prod (loads persistent GPU socket / Rapfi / PlasticCTM observer with SHA-256 verification and clear_cache including thread-local TT pool clear)",
+    "sample_openings (deterministic 9-lane + gomoku15_freestyle_fair opening sampler for server-driven arena)"
+  ],
+  "verification": {
+    "rust_origin174_tests_passed": 2,
+    "rust_origin174_tests_failed": 0,
+    "probe_server_40_green": true,
+    "pytest_server_and_dispatch_passed": 6,
+    "pytest_server_and_dispatch_failed": 0
+  },
+  "observer166_rs_sha256": "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b",
+  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+}

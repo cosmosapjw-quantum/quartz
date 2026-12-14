@@ -19,6 +19,7 @@ pub enum ControllerMode166 {
     BudgetAlloc,
     BudgetAllocGpu,
     QuartzProd,
+    QuartzVoiLc174,
 }
 
 impl ControllerMode166 {
@@ -34,6 +35,7 @@ impl ControllerMode166 {
             "budget_alloc" | "alloc" => Ok(Self::BudgetAlloc),
             "budget_alloc_gpu" | "alloc_gpu" | "voi_gpu" => Ok(Self::BudgetAllocGpu),
             "quartz_prod" | "prod" | "prod173" => Ok(Self::QuartzProd),
+            "quartz_voi_lc174" | "voi_lc174" => Ok(Self::QuartzVoiLc174),
             _ => Err(format!("unknown controller mode {s}")),
         }
     }
@@ -50,6 +52,7 @@ impl ControllerMode166 {
             Self::BudgetAlloc => "budget_alloc",
             Self::BudgetAllocGpu => "budget_alloc_gpu",
             Self::QuartzProd => "quartz_prod",
+            Self::QuartzVoiLc174 => "quartz_voi_lc174",
         }
     }
 }
@@ -104,14 +107,19 @@ impl ControllerState166 {
         }
         if matches!(
             self.mode,
-            ControllerMode166::BudgetAllocGpu | ControllerMode166::QuartzProd
+            ControllerMode166::BudgetAllocGpu
+                | ControllerMode166::QuartzProd
+                | ControllerMode166::QuartzVoiLc174
         ) {
             if self.blocks_done < 2 {
                 return false;
             }
             if self.gpu_evals_done >= self.max_gpu_evals_per_root
                 && (self.blocks_done < 4
-                    || (self.mode == ControllerMode166::QuartzProd && n_total < 64)
+                    || (matches!(
+                        self.mode,
+                        ControllerMode166::QuartzProd | ControllerMode166::QuartzVoiLc174
+                    ) && n_total < 64)
                     || self.focus_done.saturating_mul(3) > self.blocks_done)
             {
                 return false;
@@ -124,6 +132,7 @@ impl ControllerState166 {
                 | ControllerMode166::BudgetAlloc
                 | ControllerMode166::BudgetAllocGpu
                 | ControllerMode166::QuartzProd
+                | ControllerMode166::QuartzVoiLc174
         ) && tv < 0.05 && gap_change < 0.02 && !flipped && since < 4)
     }
 
@@ -385,6 +394,73 @@ impl ControllerState166 {
                     }
                 }
                 ComputeAction166::CpuFastBlock
+            }
+            ControllerMode166::QuartzVoiLc174 => {
+                // Origin174 R05: Lower-Confidence Risk-Reduction Metareasoning Candidate.
+                // Chooses argmax(lower_benefit - lambda * upper_time_us) among feasible safe
+                // compute actions where upper_time_us + return_reserve_us <= remaining_us,
+                // else retains certified legal incumbent (CpuFastBlock under Zero-Salvage KKT).
+                // lambda (utility/us) is estimated online from empirical shadow price dv_ema/cost_ema.
+                let rem_us = remaining_ns as f32 / 1000.0;
+                let reserve_us = 350.0f32;
+                let conf_scale =
+                    (1.0 - (observer_resid_ema / self.conformal_threshold).clamp(0.0, 0.80))
+                        .max(0.20);
+                let lambda_util_per_us =
+                    (self.dv_ema / (self.cost_ema_ms.max(0.05) * 1000.0)).clamp(1e-6, 5e-4);
+
+                let lower_benefit = |p: &ObserverPrediction166| -> f32 {
+                    let q10_gain = (p.q10 - gap_12).max(0.0);
+                    let voc = Self::blended_voc(p, gap_12);
+                    let fg = feasible_gain(p).max(0.0);
+                    let conservative = (0.5 * q10_gain + 0.5 * voc.min(fg.max(q10_gain))) * conf_scale;
+                    if conservative.is_finite() { conservative.max(0.0) } else { 0.0 }
+                };
+
+                let mut best_act = ComputeAction166::CpuFastBlock;
+                let base_ut_us = (1.35 * cost_ms[0] * 1000.0).max(20.0);
+                let mut best_net = if base_ut_us + reserve_us <= rem_us {
+                    (lower_benefit(&preds[0]) - lambda_util_per_us * base_ut_us).max(0.0)
+                } else {
+                    0.0
+                };
+
+                // Candidate 1: FocusTop2Block (guarded by maturity, top2 majority, 1/3 floor)
+                let mature = self.blocks_done >= 4;
+                let under_focus_cap = self.focus_done.saturating_mul(3) <= self.blocks_done;
+                let top2_majority = top12_share.is_finite() && top12_share >= 0.50;
+                let contested = gap_12 > 0.0 && gap_12 < 1.25 * top1_std.max(0.02);
+                if mature && under_focus_cap && top2_majority && contested {
+                    let ut_us = (1.35 * cost_ms[1] * 1000.0).max(20.0);
+                    if ut_us + reserve_us <= rem_us {
+                        let net = lower_benefit(&preds[1]) - lambda_util_per_us * ut_us;
+                        if net.is_finite() && net > best_net {
+                            best_net = net;
+                            best_act = ComputeAction166::FocusTop2Block;
+                        }
+                    }
+                }
+
+                // Candidate 2: Mid-search PV GpuEval (strict upper-time + reserve feasibility)
+                if gpu_available
+                    && uncached_pv_ready
+                    && self.blocks_done >= 2
+                    && self.gpu_evals_done < self.max_gpu_evals_per_root
+                    && remaining_ns > gpu_call_budget_ns
+                {
+                    let ut_us = (1.35 * (gpu_call_budget_ns as f32 / 1000.0)).max(cost_ms[2] * 1000.0);
+                    if ut_us + reserve_us <= rem_us {
+                        let net = lower_benefit(&preds[2]) - lambda_util_per_us * ut_us;
+                        if net.is_finite() && net > best_net {
+                            best_act = ComputeAction166::GpuEval;
+                        }
+                    }
+                }
+
+                if best_act == ComputeAction166::FocusTop2Block {
+                    self.focus_done += 1;
+                }
+                best_act
             }
             ControllerMode166::MyopicVoc => {
                 let mut best_act = if self.blocks_done >= self.min_blocks {
@@ -864,5 +940,68 @@ fn quartz_prod_parses_respects_majority_and_cost_guards() {
     assert_eq!(
         ctl.choose_action_with_context(&ps, 0.05, 0.2, 0.65, 0.01, 0, true, true, 1_500_000),
         ComputeAction166::Stop
+    );
+}
+
+#[test]
+fn test_origin174_quartz_voi_lc174_counterexamples() {
+    assert_eq!(
+        ControllerMode166::parse("quartz_voi_lc174").unwrap(),
+        ControllerMode166::QuartzVoiLc174
+    );
+    assert_eq!(ControllerMode166::QuartzVoiLc174.name(), "quartz_voi_lc174");
+
+    let mut p0 = ObserverPrediction166::from_raw(&[0.; 10], None);
+    p0.p_flip = 0.05;
+    p0.pred_gain = 0.01;
+    p0.q10 = 0.02;
+    p0.q90 = 0.08;
+    p0.pred_log_cost_us = 5.0; // ~148 us
+
+    let mut p1 = p0;
+    p1.p_flip = 0.55;
+    p1.pred_gain = 0.35;
+    p1.q10 = 0.25;
+    p1.q90 = 0.50;
+    p1.pred_log_cost_us = 5.2; // ~181 us
+
+    let mut p2 = p0;
+    p2.p_flip = 0.70;
+    p2.pred_gain = 0.45;
+    p2.q10 = 0.35;
+    p2.q90 = 0.65;
+    p2.pred_log_cost_us = 7.2; // ~1339 us
+    let ps = [p0, p1, p2];
+
+    let mut ctl = ControllerState166::new(ControllerMode166::QuartzVoiLc174, 8_000_000, 3);
+    ctl.blocks_done = 5;
+    // Counterexample 1: Zero remaining budget stops cleanly (never overshoots)
+    assert_eq!(
+        ctl.choose_action_with_context(&ps, 0.05, 0.2, 0.65, 0.01, 0, true, true, 1_500_000),
+        ComputeAction166::Stop
+    );
+    // Counterexample 2: Tight reserve violation (remaining 1_800 us < 1.35*1500 + 350 = 2375 us)
+    // must NOT fire GpuEval; falls back to feasible FocusTop2Block under mature majority root.
+    let act_tight = ctl.choose_action_with_context(
+        &ps, 0.05, 0.2, 0.65, 0.01, 1_800_000, true, true, 1_500_000,
+    );
+    assert_eq!(act_tight, ComputeAction166::FocusTop2Block);
+    assert_eq!(ctl.focus_done, 1);
+
+    // Counterexample 3: Wide-branching root (top12_share < 0.50) blocks FocusTop2Block even with high q10,
+    // and generous remaining budget (6000 us) permits GpuEval when uncached_pv_ready=true.
+    let act_gpu = ctl.choose_action_with_context(
+        &ps, 0.05, 0.2, 0.25, 0.01, 6_000_000, true, true, 1_500_000,
+    );
+    assert_eq!(act_gpu, ComputeAction166::GpuEval);
+
+    // Counterexample 4: NaN observer fields never panic or choose invalid action; stay on safe CpuFastBlock.
+    let mut p_nan = p1;
+    p_nan.q10 = f32::NAN;
+    p_nan.pred_gain = f32::NAN;
+    let ps_nan = [p0, p_nan, p_nan];
+    assert_eq!(
+        ctl.choose_action_with_context(&ps_nan, 0.05, 0.2, 0.65, 0.01, 6_000_000, true, true, 1_500_000),
+        ComputeAction166::CpuFastBlock
     );
 }

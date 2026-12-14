@@ -33,7 +33,10 @@ use crate::games::gomoku_openings::{
     FairOpeningConfig, FairOpeningStyle,
 };
 use crate::games::{Gomoku, Othello6, Othello8, TicTacToe};
-use crate::mcts::coevol166::{Gravity, Hex};
+use crate::mcts::coevol166::{
+    Gravity, Hex, ServerProdRuntime174, ServerSearchOutcome174, VirtualClock174,
+};
+use crate::mcts::controller166::ControllerMode166;
 
 fn rust_server_trace_path() -> Option<&'static str> {
     static TRACE_PATH: OnceLock<Option<String>> = OnceLock::new();
@@ -2894,7 +2897,257 @@ fn run_validated_generic_search<G: GameState>(
     Ok((best, hbar_eff, p_flip, it))
 }
 
+fn resolve_prod_controller_mode174(
+    obj: &serde_json::Map<String, serde_json::Value>,
+) -> Result<Option<ControllerMode166>, (&'static str, String)> {
+    if let Some(sp) = obj.get("search_profile").and_then(|v| v.as_str()) {
+        if sp == "baseline" || sp == "legacy" {
+            return Ok(None);
+        }
+    }
+    if let Some(cm_val) = obj.get("controller_mode") {
+        let Some(cm) = cm_val.as_str() else {
+            return Err((
+                "invalid_controller_mode",
+                "'controller_mode' must be a string".to_string(),
+            ));
+        };
+        if matches!(cm, "baseline" | "legacy") {
+            return Ok(None);
+        }
+        return ControllerMode166::parse(cm)
+            .map(Some)
+            .map_err(|e| ("invalid_controller_mode", e));
+    }
+    // No explicit controller_mode: default to baseline unless QUARTZ173_PROD=1 or QUARTZ174_PROD=1
+    if std::env::var("QUARTZ174_PROD").ok().as_deref() == Some("1")
+        || std::env::var("QUARTZ173_PROD").ok().as_deref() == Some("1")
+    {
+        return Ok(Some(ControllerMode166::QuartzProd));
+    }
+    Ok(None)
+}
+
+fn format_shared_move_response174(
+    move_val: u64,
+    move_str: &str,
+    out: &ServerSearchOutcome174,
+    include_visit_probs: bool,
+    next_is_terminal: bool,
+    next_outcome_p1: f32,
+    next_player: i8,
+    next_legal_count: usize,
+) -> String {
+    let mut j = serde_json::json!({
+        "move": move_val,
+        "chosen_idx": out.chosen_idx,
+        "move_str": move_str,
+        "next_is_terminal": next_is_terminal,
+        "next_outcome_p1": next_outcome_p1,
+        "next_player": next_player,
+        "next_legal_count": next_legal_count,
+        "hbar_eff": 0.0,
+        "p_flip": 0.0,
+        "iters": out.stats.sims_total,
+        "search_path": out.search_path,
+        "controller_mode": out.controller_mode,
+        "evaluator_loaded": out.evaluator_loaded,
+        "evaluator_kind": out.evaluator_kind,
+        "evaluator_sha256": out.evaluator_sha256,
+        "weights_digest": out.weights_digest,
+        "observer_kind": out.observer_kind,
+        "observer_sha256": out.observer_sha256,
+        "fpu_reduction": out.fpu_reduction,
+        "blocks": out.stats.blocks,
+        "sims_total": out.stats.sims_total,
+        "focus_blocks": out.stats.focus_blocks,
+        "gpu_blocks": out.stats.gpu_blocks,
+        "wall_ms": out.stats.total_wall_ns as f64 / 1e6,
+        "prefetch0_ms": out.stats.prefetch0_ns as f64 / 1e6,
+        "block0_ms": out.stats.block0_ns as f64 / 1e6,
+        "block0_overrun": out.stats.mandatory_block0_overrun,
+        "deadline_miss": out.stats.deadline_miss,
+        "early_stopped": out.stats.early_stopped,
+        "root_value": out.stats.root_value,
+    });
+    if include_visit_probs {
+        j["visit_probs"] = serde_json::json!(out.stats.visit_probs);
+    }
+    j.to_string()
+}
+
+fn parse_shared_timing_params174(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    iters: u32,
+) -> Result<(u64, bool, u64, u16, Option<VirtualClock174>, Option<bool>, Option<String>, bool), (&'static str, String)> {
+    let budget_explicit = obj.contains_key("budget_us");
+    let budget_us = parse_strict_i64_range(obj, "budget_us", 8_000, 50, 60_000_000)? as u64;
+    let hard_budget = match obj.get("hard_budget") {
+        None => true,
+        Some(v) => v.as_bool().ok_or((
+            "invalid_field_type",
+            "'hard_budget' must be a boolean".to_string(),
+        ))?,
+    };
+    let seed = parse_strict_i64_range(obj, "seed", 174, 0, i64::MAX)? as u64;
+    let ply = parse_strict_i64_range(obj, "ply", 0, 0, 10_000)? as u16;
+    let vclock = if obj.contains_key("virtual_clock_blocks") {
+        let mb = parse_strict_i64_range(obj, "virtual_clock_blocks", 1, 1, 64)? as u32;
+        let sn = parse_strict_i64_range(obj, "virtual_clock_step_ns", 1_000_000, 10_000, 60_000_000_000)? as u64;
+        Some(VirtualClock174 { max_blocks: mb, step_ns: sn })
+    } else if !budget_explicit {
+        let mb = iters.div_ceil(16).clamp(1, 64);
+        Some(VirtualClock174 { max_blocks: mb, step_ns: 500_000 })
+    } else {
+        None
+    };
+    let req_eval = match obj.get("require_evaluator") {
+        None => None,
+        Some(v) => Some(v.as_bool().ok_or((
+            "invalid_field_type",
+            "'require_evaluator' must be a boolean".to_string(),
+        ))?),
+    };
+    let eval_kind = match obj.get("evaluator") {
+        None => None,
+        Some(v) => Some(
+            v.as_str()
+                .ok_or(("invalid_field_type", "'evaluator' must be a string".to_string()))?
+                .to_string(),
+        ),
+    };
+    let inc_vp = obj
+        .get("include_visit_probs")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    Ok((budget_us, hard_budget, seed, ply, vclock, req_eval, eval_kind, inc_vp))
+}
+
+fn dispatch_lane_move174<G: GameState>(
+    runtime: &mut ServerProdRuntime174,
+    lane: &str,
+    state: G,
+    base_cfg: MctsConfig,
+    obj: &serde_json::Map<String, serde_json::Value>,
+    raw_line: &str,
+    iters: u32,
+    ctrl_opt: Option<ControllerMode166>,
+    format_mv: impl Fn(G::Move) -> (u64, String),
+) -> String {
+    if state.is_terminal() {
+        return server_err_json("terminal_state", "position is already terminal; no legal move");
+    }
+    let legal = state.legal_moves();
+    if legal.is_empty() {
+        return server_err_json("terminal_state", "no legal moves available");
+    }
+    if let Some(ctrl_mode) = ctrl_opt {
+        let (budget_us, hard_budget, seed, ply_ov, vclock, req_eval, eval_kind, inc_vp) =
+            match parse_shared_timing_params174(obj, iters) {
+                Ok(v) => v,
+                Err((c, m)) => return server_err_json(c, &m),
+            };
+        let ply = if obj.contains_key("ply") {
+            ply_ov
+        } else {
+            state.model_ply169().unwrap_or(0)
+        };
+        let out = match runtime.run_server_move(
+            lane,
+            &state,
+            ply,
+            budget_us,
+            ctrl_mode,
+            hard_budget,
+            seed,
+            vclock,
+            req_eval,
+            eval_kind.as_deref(),
+        ) {
+            Ok(o) => o,
+            Err((c, m)) => return server_err_json(c, &m),
+        };
+        let Some(mv) = state.idx_to_move(out.chosen_idx) else {
+            return server_err_json(
+                "illegal_move_produced",
+                &format!("shared search returned out-of-range index {}", out.chosen_idx),
+            );
+        };
+        if !legal.contains(&mv) {
+            return server_err_json(
+                "illegal_move_produced",
+                &format!("shared search returned illegal move idx {}", out.chosen_idx),
+            );
+        }
+        let (mv_u64, mv_str) = format_mv(mv);
+        let next_st = state.apply_move(mv);
+        let next_term = next_st.is_terminal();
+        let next_out_p1 = if next_term {
+            next_st.outcome() * (next_st.current_player() as f32)
+        } else {
+            0.0
+        };
+        return format_shared_move_response174(
+            mv_u64,
+            &mv_str,
+            &out,
+            inc_vp,
+            next_term,
+            next_out_p1,
+            next_st.current_player(),
+            next_st.legal_move_count(),
+        );
+    }
+
+    match run_validated_generic_search(state, base_cfg, raw_line, iters) {
+        Ok((best, hbar_eff, p_flip, it)) => {
+            let (mv_u64, mv_str) = format_mv(best);
+            serde_json::json!({
+                "move": mv_u64,
+                "move_str": mv_str,
+                "hbar_eff": hbar_eff,
+                "p_flip": p_flip,
+                "iters": it,
+                "search_path": "mcts_server::baseline_isolated",
+                "controller_mode": "baseline",
+                "evaluator_loaded": false,
+                "evaluator_kind": "baseline_short_rollout",
+            })
+            .to_string()
+        }
+        Err((c, m)) => server_err_json(c, &m),
+    }
+}
+
+fn handle_configure_prod_origin174(
+    runtime: &mut ServerProdRuntime174,
+    obj: &serde_json::Map<String, serde_json::Value>,
+) -> String {
+    let lane = obj.get("lane").and_then(|v| v.as_str());
+    let gpu_spec = obj.get("gpu_spec").and_then(|v| v.as_str());
+    let evaluator_path = obj.get("evaluator_path").and_then(|v| v.as_str());
+    let rapfi_exe = obj.get("rapfi_exe").and_then(|v| v.as_str());
+    let rapfi_weight = obj.get("rapfi_weight").and_then(|v| v.as_str());
+    let observer_path = obj.get("observer_path").and_then(|v| v.as_str());
+    let req_eval = obj.get("require_evaluator").and_then(|v| v.as_bool());
+    let clear_cache = obj.get("clear_cache").and_then(|v| v.as_bool()).unwrap_or(false);
+    match runtime.configure(
+        lane,
+        gpu_spec,
+        evaluator_path,
+        rapfi_exe,
+        rapfi_weight,
+        observer_path,
+        req_eval,
+        clear_cache,
+    ) {
+        Ok(val) => val.to_string(),
+        Err(e) => server_err_json("configure_prod_failed", &e),
+    }
+}
+
 fn handle_move_request_origin174(
+    runtime: &mut ServerProdRuntime174,
     obj: &serde_json::Map<String, serde_json::Value>,
     raw_line: &str,
 ) -> String {
@@ -2911,29 +3164,10 @@ fn handle_move_request_origin174(
     };
     let iters = iters_i64 as u32;
 
-    if let Some(cm_val) = obj.get("controller_mode") {
-        let Some(cm) = cm_val.as_str() else {
-            return server_err_json("invalid_controller_mode", "'controller_mode' must be a string");
-        };
-        if !matches!(
-            cm,
-            "quartz_prod"
-                | "prod"
-                | "prod173"
-                | "quartz_voi_lc174"
-                | "fixed_v5eb"
-                | "fixed"
-                | "budget_alloc"
-                | "alloc"
-                | "baseline"
-                | "legacy"
-        ) {
-            return server_err_json(
-                "invalid_controller_mode",
-                &format!("unknown controller_mode: {}", cm),
-            );
-        }
-    }
+    let ctrl_opt = match resolve_prod_controller_mode174(obj) {
+        Ok(c) => c,
+        Err((c, m)) => return server_err_json(c, &m),
+    };
 
     match game {
         "tictactoe" => {
@@ -2956,13 +3190,10 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => format!(
-                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                    best, best / 3, best % 3, hbar_eff, p_flip, it
-                ),
-                Err((c, m)) => server_err_json(c, &m),
-            }
+            dispatch_lane_move174(
+                runtime, "tictactoe", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                |best| (best as u64, format!("({},{})", best / 3, best % 3)),
+            )
         }
         "othello6" => {
             if obj.contains_key("board") && !obj.contains_key("moves") {
@@ -2975,16 +3206,10 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => {
-                    let ms = if best == 36 { "pass".to_string() } else { format!("({},{})", best / 6, best % 6) };
-                    format!(
-                        "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                        best, ms, hbar_eff, p_flip, it
-                    )
-                }
-                Err((c, m)) => server_err_json(c, &m),
-            }
+            dispatch_lane_move174(
+                runtime, "othello6", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                |best| (best as u64, if best == 36 { "pass".to_string() } else { format!("({},{})", best / 6, best % 6) }),
+            )
         }
         "othello8" => {
             if obj.contains_key("board") && !obj.contains_key("moves") {
@@ -2997,16 +3222,10 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => {
-                    let ms = if best == 64 { "pass".to_string() } else { format!("({},{})", best / 8, best % 8) };
-                    format!(
-                        "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                        best, ms, hbar_eff, p_flip, it
-                    )
-                }
-                Err((c, m)) => server_err_json(c, &m),
-            }
+            dispatch_lane_move174(
+                runtime, "othello8", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                |best| (best as u64, if best == 64 { "pass".to_string() } else { format!("({},{})", best / 8, best % 8) }),
+            )
         }
         "gravity_connect4" => {
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
@@ -3031,13 +3250,10 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => format!(
-                    "{{\"move\":{},\"move_str\":\"col {}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                    best, best, hbar_eff, p_flip, it
-                ),
-                Err((c, m)) => server_err_json(c, &m),
-            }
+            dispatch_lane_move174(
+                runtime, "gravity_connect4", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                |best| (best as u64, format!("col {}", best)),
+            )
         }
         "hex5" => {
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
@@ -3062,13 +3278,10 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => format!(
-                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                    best, best / 5, best % 5, hbar_eff, p_flip, it
-                ),
-                Err((c, m)) => server_err_json(c, &m),
-            }
+            dispatch_lane_move174(
+                runtime, "hex5", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                |best| (best as u64, format!("({},{})", best / 5, best % 5)),
+            )
         }
         "gomoku7" => {
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
@@ -3094,13 +3307,10 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, MctsConfig::evaluation(1.4), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => format!(
-                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                    best, best / 7, best % 7, hbar_eff, p_flip, it
-                ),
-                Err((c, m)) => server_err_json(c, &m),
-            }
+            dispatch_lane_move174(
+                runtime, "gomoku7", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                |best| (best as u64, format!("({},{})", best / 7, best % 7)),
+            )
         }
         _ if parse_gomoku15_variant(game).is_some() => {
             let variant = parse_gomoku15_variant(game).unwrap();
@@ -3135,13 +3345,54 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, gomoku15_quartz(variant), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => format!(
-                    "{{\"move\":{},\"move_str\":\"({},{})\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                    best, best as usize / 15, best as usize % 15, hbar_eff, p_flip, it
-                ),
-                Err((c, m)) => server_err_json(c, &m),
+            // Route through shared run_rapfi_search170 when Rapfi evaluator is requested or attached
+            let wants_rapfi = obj.get("evaluator").and_then(|v| v.as_str()) == Some("rapfi")
+                || (runtime.has_rapfi() && obj.get("evaluator").and_then(|v| v.as_str()).is_none());
+            if let (Some(ctrl_mode), true) = (ctrl_opt, wants_rapfi) {
+                if state.is_terminal() {
+                    return server_err_json("terminal_state", "position is already terminal; no legal move");
+                }
+                let legal = state.legal_moves();
+                if legal.is_empty() {
+                    return server_err_json("terminal_state", "no legal moves available");
+                }
+                let (budget_us, _, _, _, _, _, _, inc_vp) = match parse_shared_timing_params174(obj, iters) {
+                    Ok(v) => v,
+                    Err((c, m)) => return server_err_json(c, &m),
+                };
+                return match runtime.run_server_rapfi_move(&state, budget_us, ctrl_mode) {
+                    Ok(out) => {
+                        let Some(mv) = state.idx_to_move(out.chosen_idx) else {
+                            return server_err_json("illegal_move_produced", "rapfi search returned out-of-range index");
+                        };
+                        if !legal.contains(&mv) {
+                            return server_err_json("illegal_move_produced", "rapfi search returned illegal move");
+                        }
+                        let next_st = state.apply_move(mv);
+                        let next_term = next_st.is_terminal();
+                        let next_out_p1 = if next_term {
+                            next_st.outcome() * (next_st.current_player() as f32)
+                        } else {
+                            0.0
+                        };
+                        format_shared_move_response174(
+                            mv as u64,
+                            &format!("({},{})", mv as usize / 15, mv as usize % 15),
+                            &out,
+                            inc_vp,
+                            next_term,
+                            next_out_p1,
+                            next_st.current_player(),
+                            next_st.legal_move_count(),
+                        )
+                    }
+                    Err((c, m)) => server_err_json(c, &m),
+                };
             }
+            dispatch_lane_move174(
+                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt,
+                |best| (best as u64, format!("({},{})", best as usize / 15, best as usize % 15)),
+            )
         }
         _ if is_chess_game_name(game) => {
             let default_960 = game == "chess960";
@@ -3189,13 +3440,10 @@ fn handle_move_request_origin174(
                     state = state.apply_move(cmv);
                 }
             }
-            match run_validated_generic_search(state, chess_quartz(), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => format!(
-                    "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                    best.0, best.to_uci(), hbar_eff, p_flip, it
-                ),
-                Err((c, m)) => server_err_json(c, &m),
-            }
+            dispatch_lane_move174(
+                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt,
+                |best| (best.0 as u64, best.to_uci()),
+            )
         }
         _ if parse_go_game(game).is_some() => {
             let (size, default_ruleset) = parse_go_game(game).unwrap();
@@ -3266,27 +3514,26 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
-            match run_validated_generic_search(state, go_quartz(size), raw_line, iters) {
-                Ok((best, hbar_eff, p_flip, it)) => {
+            let lane_key = if size == 9 { "go9_cn" } else { game };
+            dispatch_lane_move174(
+                runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt,
+                |best| {
                     let ms = if best as usize == size * size {
                         "pass".to_string()
                     } else {
                         format!("({},{})", best as usize / size, best as usize % size)
                     };
-                    format!(
-                        "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
-                        best, ms, hbar_eff, p_flip, it
-                    )
-                }
-                Err((c, m)) => server_err_json(c, &m),
-            }
+                    (best as u64, ms)
+                },
+            )
         }
         _ => server_err_json("unknown_game", &format!("unknown game: {}", game)),
     }
 }
 
 pub fn serve() {
-    eprintln!("MCTS server ready (selfplay + move + search_nn protocols)");
+    eprintln!("MCTS server ready (selfplay + move + search_nn + configure_prod protocols)");
+    let mut prod_runtime174 = ServerProdRuntime174::new();
     // NOTE: We do NOT hold stdin/stdout locks across the loop.
     // search_nn needs direct stdio access for bidirectional eval protocol.
     loop {
@@ -3492,7 +3739,38 @@ pub fn serve() {
                 &line,
                 jstr(&line, "game").unwrap_or("chess960") == "chess960",
             ),
-            "move" | "search" => handle_move_request_origin174(&parsed_obj, &line),
+            "configure_prod" => handle_configure_prod_origin174(&mut prod_runtime174, &parsed_obj),
+            "sample_openings" => {
+                let lane = match parsed_obj.get("lane").and_then(|v| v.as_str()) {
+                    Some(s) => s,
+                    None => {
+                        emit_stdout_json_value(&serde_json::json!({
+                            "error": "'lane' must be a string",
+                            "error_code": "invalid_field_type",
+                        }));
+                        continue;
+                    }
+                };
+                let n_pairs = match parse_strict_i64_range(&parsed_obj, "n_pairs", 16, 1, 2048) {
+                    Ok(v) => v as usize,
+                    Err((c, m)) => {
+                        emit_stdout_json_value(&serde_json::json!({"error": m, "error_code": c}));
+                        continue;
+                    }
+                };
+                let seed = match parse_strict_i64_range(&parsed_obj, "seed", 174, 0, i64::MAX) {
+                    Ok(v) => v as u64,
+                    Err((c, m)) => {
+                        emit_stdout_json_value(&serde_json::json!({"error": m, "error_code": c}));
+                        continue;
+                    }
+                };
+                match crate::mcts::coevol166::sample_openings_json174(lane, n_pairs, seed) {
+                    Ok(v) => v.to_string(),
+                    Err(e) => server_err_json("sample_openings_failed", &e),
+                }
+            }
+            "move" | "search" => handle_move_request_origin174(&mut prod_runtime174, &parsed_obj, &line),
             other => server_err_json("unknown_cmd", &format!("unknown cmd: {}", other)),
         };
         {

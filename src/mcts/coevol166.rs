@@ -305,6 +305,8 @@ impl Drop for GpuPipeInner {
 struct BatchedGpuEval {
     lane: String,
     lane_id: u16,
+    weights_digest: u64,
+    weights_sha256: Option<String>,
     inner: Option<Arc<Mutex<GpuPipeInner>>>,
 }
 
@@ -348,6 +350,8 @@ impl BatchedGpuEval {
         Self {
             lane: lane.to_string(),
             lane_id: lane_id_of(lane),
+            weights_digest: 0,
+            weights_sha256: None,
             inner: None,
         }
     }
@@ -409,6 +413,10 @@ impl BatchedGpuEval {
         transport.read_line_str(&mut hello).map_err(|e| format!("gpu hello read: {e}"))?;
         let hv: Value = serde_json::from_str(&hello).map_err(|e| format!("gpu hello json {hello:?}: {e}"))?;
         let wdig = hv["weights_digest"].as_u64().unwrap_or(1);
+        let wsha = hv
+            .get("weights_sha256")
+            .and_then(|v| v.as_str())
+            .map(str::to_string);
         let fast_cache_precheck = env_fast.unwrap_or(matches!(proto, WireProtocol170::BinIoFastUnix));
         let inner = GpuPipeInner {
             transport,
@@ -428,6 +436,8 @@ impl BatchedGpuEval {
         Ok(Self {
             lane: lane.to_string(),
             lane_id: lane_id_of(lane),
+            weights_digest: wdig,
+            weights_sha256: wsha,
             inner: Some(Arc::new(Mutex::new(inner))),
         })
     }
@@ -1303,23 +1313,23 @@ fn paired_playout_outcome<G: GameState>(start: &G, seed: u64, max_plies: usize) 
     }
 }
 
-struct SearchRunStats166 {
-    chosen_idx: usize,
-    total_wall_ns: u64,
-    prefetch0_ns: u64,
-    block0_ns: u64,
-    mandatory_block0_overrun: bool,
-    deadline_miss: bool,
-    observer_ns: u64,
-    blocks: u32,
-    sims_total: u32,
-    focus_blocks: u32,
-    gpu_blocks: u32,
-    early_stopped: bool,
-    conformal_fallback: bool,
-    visit_probs: Vec<(usize, f32)>,
-    action_qs: Vec<(usize, f32)>,
-    root_value: f32,
+pub(crate) struct SearchRunStats166 {
+    pub(crate) chosen_idx: usize,
+    pub(crate) total_wall_ns: u64,
+    pub(crate) prefetch0_ns: u64,
+    pub(crate) block0_ns: u64,
+    pub(crate) mandatory_block0_overrun: bool,
+    pub(crate) deadline_miss: bool,
+    pub(crate) observer_ns: u64,
+    pub(crate) blocks: u32,
+    pub(crate) sims_total: u32,
+    pub(crate) focus_blocks: u32,
+    pub(crate) gpu_blocks: u32,
+    pub(crate) early_stopped: bool,
+    pub(crate) conformal_fallback: bool,
+    pub(crate) visit_probs: Vec<(usize, f32)>,
+    pub(crate) action_qs: Vec<(usize, f32)>,
+    pub(crate) root_value: f32,
 }
 
 fn predict_candidates(
@@ -1360,6 +1370,20 @@ fn run_coevol_search<G: GameState>(
     )
 }
 
+#[inline]
+fn is_prod_ctrl174(m: ControllerMode166) -> bool {
+    matches!(
+        m,
+        ControllerMode166::QuartzProd | ControllerMode166::QuartzVoiLc174
+    )
+}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct VirtualClock174 {
+    pub(crate) max_blocks: u32,
+    pub(crate) step_ns: u64,
+}
+
 #[allow(clippy::too_many_arguments)]
 fn run_coevol_search_ex<G: GameState>(
     root_state: &G,
@@ -1374,7 +1398,39 @@ fn run_coevol_search_ex<G: GameState>(
     selective_transfer: bool,
     hard_budget: bool,
 ) -> SearchRunStats166 {
+    run_coevol_search_ex_vclock(
+        root_state,
+        ply,
+        budget_us,
+        ctrl_mode,
+        obs_model,
+        obs_state,
+        gpu_eval,
+        query_id,
+        seed,
+        selective_transfer,
+        hard_budget,
+        None,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_coevol_search_ex_vclock<G: GameState>(
+    root_state: &G,
+    ply: u16,
+    budget_us: u64,
+    ctrl_mode: ControllerMode166,
+    obs_model: &ObserverModel166,
+    obs_state: &mut ObserverState166,
+    gpu_eval: &BatchedGpuEval,
+    query_id: u64,
+    seed: u64,
+    selective_transfer: bool,
+    hard_budget: bool,
+    vclock: Option<VirtualClock174>,
+) -> SearchRunStats166 {
     let t_start = Instant::now();
+    let is_prod = is_prod_ctrl174(ctrl_mode);
     if root_state.legal_move_count() <= 1 {
         let chosen = root_state.random_legal_move(0).map(|mv| root_state.move_to_idx(mv));
         let visit_probs = chosen.into_iter().map(|idx| (idx, 1.0)).collect();
@@ -1389,7 +1445,7 @@ fn run_coevol_search_ex<G: GameState>(
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
     // Origin173 R04: Game-agnostic O(L) 1-ply immediate-win root shield (zero false positives).
-    if ctrl_mode == ControllerMode166::QuartzProd {
+    if is_prod {
         if let Some(win_mv) = find_immediate_win173(root_state) {
             let idx = root_state.move_to_idx(win_mv);
             let wall_ns = t_start.elapsed().as_nanos() as u64;
@@ -1420,7 +1476,12 @@ fn run_coevol_search_ex<G: GameState>(
     }
 
     let gpu_avail = gpu_eval.inner.is_some();
-    let max_gpu_evals = if matches!(ctrl_mode, ControllerMode166::BudgetAllocGpu | ControllerMode166::QuartzProd) {
+    let max_gpu_evals = if matches!(
+        ctrl_mode,
+        ControllerMode166::BudgetAllocGpu
+            | ControllerMode166::QuartzProd
+            | ControllerMode166::QuartzVoiLc174
+    ) {
         3
     } else {
         2
@@ -1431,16 +1492,16 @@ fn run_coevol_search_ex<G: GameState>(
     let mut gpu_root_v = 0.0f32;
     let t_pf0 = Instant::now();
     if gpu_avail {
-        if ctrl_mode == ControllerMode166::QuartzProd {
+        if is_prod {
             let (calls, rv) = gpu_eval.prefetch_stage0_prod(
-                root_state, ply, budget_ns, t_start, hard_budget,
+                root_state, ply, budget_ns, t_start, hard_budget && vclock.is_none(),
             );
             gpu_root_v = rv;
             gpu_blocks += calls;
             ctrl.gpu_evals_done += calls;
         } else if ctrl_mode == ControllerMode166::BudgetAllocGpu {
             let (calls, rv) = gpu_eval.prefetch_prior_aligned_stage0(
-                root_state, ply, budget_ns, t_start, hard_budget,
+                root_state, ply, budget_ns, t_start, hard_budget && vclock.is_none(),
             );
             gpu_root_v = rv;
             gpu_blocks += calls;
@@ -1461,7 +1522,7 @@ fn run_coevol_search_ex<G: GameState>(
     });
     let ev_dyn: Arc<dyn Evaluator<G>> = eval_arc.clone();
     let mut mcts_cfg = MctsConfig::evaluation(1.4);
-    if ctrl_mode == ControllerMode166::QuartzProd {
+    if is_prod {
         mcts_cfg.exact_terminal_value = true;
         mcts_cfg.fpu_reduction = fpu_for_cardinality173(root_state.legal_move_count());
     }
@@ -1482,14 +1543,22 @@ fn run_coevol_search_ex<G: GameState>(
     let mut safe_subset: Option<Vec<usize>> = None;
 
     loop {
-        let elapsed_ns = t_start.elapsed().as_nanos() as u64;
-        if ctrl.blocks_done >= 1 {
+        let elapsed_ns = if let Some(vc) = vclock {
+            (ctrl.blocks_done as u64).saturating_mul(vc.step_ns)
+        } else {
+            t_start.elapsed().as_nanos() as u64
+        };
+        if let Some(vc) = vclock {
+            if ctrl.blocks_done >= vc.max_blocks || (ctrl.blocks_done >= 1 && elapsed_ns >= budget_ns) {
+                break;
+            }
+        } else if ctrl.blocks_done >= 1 {
             if elapsed_ns >= budget_ns {
                 break;
             }
             if hard_budget {
                 let rem_ns = budget_ns.saturating_sub(elapsed_ns);
-                let pad = if ctrl_mode == ControllerMode166::QuartzProd { 380_000 } else { 250_000 };
+                let pad = if is_prod { 380_000 } else { 250_000 };
                 let min_guard = per_sim_ns_est.saturating_mul(2).saturating_add(pad);
                 if rem_ns <= min_guard {
                     break;
@@ -1525,7 +1594,7 @@ fn run_coevol_search_ex<G: GameState>(
                 let o_t0 = Instant::now();
                 let (mut candidates, preds) = predict_candidates(obs_model, obs_state, &x);
                 let top12_share = x[1] + x[2];
-                let est_t12 = if ctrl_mode == ControllerMode166::QuartzProd {
+                let est_t12 = if is_prod {
                     gpu_eval.est_tier12_ns().max(950_000)
                 } else {
                     gpu_eval.last_call_ns().max(1_100_000)
@@ -1534,7 +1603,7 @@ fn run_coevol_search_ex<G: GameState>(
                     .saturating_add(per_sim_ns_est.saturating_mul(4))
                     .saturating_add(650_000);
                 let uncached_pv_ready = match ctrl_mode {
-                    ControllerMode166::QuartzProd => {
+                    ControllerMode166::QuartzProd | ControllerMode166::QuartzVoiLc174 => {
                         gpu_avail
                             && ctrl.blocks_done >= 2
                             && ctrl.gpu_evals_done < ctrl.max_gpu_evals_per_root
@@ -1568,8 +1637,8 @@ fn run_coevol_search_ex<G: GameState>(
             }
         };
 
-        let is_guarded = hard_budget && ctrl.blocks_done >= 1;
-        let sim_pad = if ctrl_mode == ControllerMode166::QuartzProd { 340_000 } else { 180_000 };
+        let is_guarded = vclock.is_none() && hard_budget && ctrl.blocks_done >= 1;
+        let sim_pad = if is_prod { 340_000 } else { 180_000 };
         let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(sim_pad);
         let mut sims_done_this_blk = block_sims;
         match action {
@@ -1592,7 +1661,7 @@ fn run_coevol_search_ex<G: GameState>(
                     );
                     mean_depth = d;
                     sims_done_this_blk = n;
-                } else if hard_budget {
+                } else if hard_budget && vclock.is_none() {
                     let (d, n) = run_block_guarded_min(
                         &engine, root_state, eval_arc.as_ref(), block_sims, None,
                         t_start, budget_ns, sim_guard, 2,
@@ -1625,8 +1694,12 @@ fn run_coevol_search_ex<G: GameState>(
                 }
             }
             ComputeAction166::GpuEval => {
-                let rem_now = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
-                let gpu_est = if ctrl_mode == ControllerMode166::QuartzProd {
+                let rem_now = budget_ns.saturating_sub(if let Some(vc) = vclock {
+                    (ctrl.blocks_done as u64).saturating_mul(vc.step_ns)
+                } else {
+                    t_start.elapsed().as_nanos() as u64
+                });
+                let gpu_est = if is_prod {
                     gpu_eval.est_tier12_ns().max(950_000)
                 } else {
                     gpu_eval.last_call_ns().max(1_100_000)
@@ -1636,13 +1709,14 @@ fn run_coevol_search_ex<G: GameState>(
                         > gpu_est
                             .saturating_add(per_sim_ns_est.saturating_mul(4))
                             .saturating_add(550_000)
-                        && (ctrl_mode != ControllerMode166::QuartzProd
-                            || gpu_est.saturating_mul(7) <= rem_now));
+                        && (!is_prod || gpu_est.saturating_mul(7) <= rem_now));
                 let mut touched_edges: Vec<usize> = Vec::new();
                 if allow_gpu {
                     if matches!(
                         ctrl_mode,
-                        ControllerMode166::BudgetAllocGpu | ControllerMode166::QuartzProd
+                        ControllerMode166::BudgetAllocGpu
+                            | ControllerMode166::QuartzProd
+                            | ControllerMode166::QuartzVoiLc174
                     ) {
                         if let Some((_n, touched)) =
                             gpu_eval.prefetch_uncached_pv_frontier(&engine, root_state, ply, 12)
@@ -1660,7 +1734,6 @@ fn run_coevol_search_ex<G: GameState>(
                     }
                 }
                 if !touched_edges.is_empty() {
-                    // Immediately materialize & back up newly cached PV children/grandchildren into engine.root
                     let mut scratch = super::select::SelectScratch::new(root_state);
                     let (_, stats) = engine.quartz_snapshot();
                     let qstate = engine.qstate_from_snapshot(&stats);
@@ -1700,7 +1773,11 @@ fn run_coevol_search_ex<G: GameState>(
             }
         }
 
-        let blk_elapsed_ns = b_t0.elapsed().as_nanos() as u64;
+        let blk_elapsed_ns = if let Some(vc) = vclock {
+            vc.step_ns
+        } else {
+            b_t0.elapsed().as_nanos() as u64
+        };
         if sims_done_this_blk > 0 {
             let obs_per_sim = blk_elapsed_ns / sims_done_this_blk as u64;
             per_sim_ns_est = if ctrl.blocks_done == 0 {
@@ -1711,7 +1788,7 @@ fn run_coevol_search_ex<G: GameState>(
         }
         if ctrl.blocks_done == 0 {
             block0_ns = blk_elapsed_ns;
-            mandatory_block0_overrun = (t_start.elapsed().as_nanos() as u64) > budget_ns;
+            mandatory_block0_overrun = vclock.is_none() && (t_start.elapsed().as_nanos() as u64) > budget_ns;
         }
 
         let snap_after = snapshot_root(&engine, root_state);
@@ -1729,18 +1806,29 @@ fn run_coevol_search_ex<G: GameState>(
             0.03
         };
         let blk_ms = blk_elapsed_ns as f32 / 1e6;
-        let rem_after = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
+        let rem_after = if let Some(vc) = vclock {
+            budget_ns.saturating_sub(((ctrl.blocks_done + 1) as u64).saturating_mul(vc.step_ns))
+        } else {
+            budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64)
+        };
         let was_block0 = ctrl.blocks_done == 0;
         ctrl.update_dual_shadow_price(dv, blk_ms, rem_after);
         prev_snap = Some(snap_now);
-        if was_block0 && ctrl_mode == ControllerMode166::QuartzProd {
-            safe_subset = sieve_root_1ply_losses173(&engine, root_state, t_start, budget_ns, hard_budget);
+        if was_block0 && is_prod {
+            safe_subset = sieve_root_1ply_losses173(
+                &engine,
+                root_state,
+                t_start,
+                if vclock.is_some() { u64::MAX / 2 } else { budget_ns },
+                hard_budget && vclock.is_none(),
+            );
             if let Some(ref safe_idxs) = safe_subset {
                 if safe_idxs.len() == 1 {
                     let only_idx = safe_idxs[0];
                     let needs_visit = engine.root.read_edges()[only_idx].n.load(Ordering::Relaxed) == 0;
                     if needs_visit
-                        && (!hard_budget
+                        && (vclock.is_some()
+                            || !hard_budget
                             || (t_start.elapsed().as_nanos() as u64)
                                 .saturating_add(per_sim_ns_est.saturating_add(sim_guard))
                                 < budget_ns)
@@ -1765,14 +1853,14 @@ fn run_coevol_search_ex<G: GameState>(
     let (final_move_id, visit_probs_out) = if let Some(ref safe_idxs) = safe_subset {
         let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
         (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
-    } else if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
+    } else if is_prod && !edges.is_empty() {
         let safe_edge_idx = tactical_safe_veto173(
             &engine,
             root_state,
             fin.best_idx,
             t_start,
-            budget_ns,
-            hard_budget,
+            if vclock.is_some() { u64::MAX / 2 } else { budget_ns },
+            hard_budget && vclock.is_none(),
         );
         (root_state.move_to_idx(edges[safe_edge_idx].mv), fin.visit_shares)
     } else {
@@ -1789,7 +1877,7 @@ fn run_coevol_search_ex<G: GameState>(
         prefetch0_ns,
         block0_ns,
         mandatory_block0_overrun,
-        deadline_miss: total_wall_ns > budget_ns,
+        deadline_miss: vclock.is_none() && total_wall_ns > budget_ns,
         observer_ns,
         blocks: ctrl.blocks_done,
         sims_total: fin.n_total,
@@ -2348,17 +2436,33 @@ fn run_arena_lane<G: GameState>(
     hard_budget: bool,
 ) {
     let mut rng = Rng64::new(seed);
-    let max_plies: usize = match lane {
-        "tictactoe" => 9,
-        "othello6" => 40,
-        "othello8" => 68,
-        "gravity_connect4" => 42,
-        "hex5" => 26,
-        "chess" => 60,
-        "gomoku7" => 48,
-        "gomoku15_omok" => 60,
-        "go9_cn" => 64,
-        _ => 48,
+    let full_term = std::env::var("Q174_ARENA_FULL_TERM").ok().as_deref() == Some("1");
+    let max_plies: usize = if full_term {
+        match lane {
+            "tictactoe" => 9,
+            "othello6" => 40,
+            "othello8" => 68,
+            "gravity_connect4" => 42,
+            "hex5" => 26,
+            "chess" => 450,
+            "gomoku7" => 49,
+            "gomoku15_omok" => 225,
+            "go9_cn" => 400,
+            _ => 120,
+        }
+    } else {
+        match lane {
+            "tictactoe" => 9,
+            "othello6" => 40,
+            "othello8" => 68,
+            "gravity_connect4" => 42,
+            "hex5" => 26,
+            "chess" => 60,
+            "gomoku7" => 48,
+            "gomoku15_omok" => 60,
+            "go9_cn" => 64,
+            _ => 48,
+        }
     };
     let mut obs_a = ObserverState166::new(0, 0, 0, a_obs);
     let mut obs_b = ObserverState166::new(1, 0, 0, b_obs);
@@ -2487,7 +2591,18 @@ fn run_arena_lane<G: GameState>(
                     r
                 };
                 qid += 1;
-                let mv = s.idx_to_move(st.chosen_idx).unwrap_or(leg[0]);
+                let mv = match s.idx_to_move(st.chosen_idx) {
+                    Some(m) if leg.contains(&m) => m,
+                    _ => {
+                        if std::env::var("Q174_STRICT_LEGAL").ok().as_deref() == Some("1") {
+                            panic!(
+                                "Q174_STRICT_LEGAL violation: illegal chosen_idx={} on lane={}",
+                                st.chosen_idx, lane
+                            );
+                        }
+                        leg[0]
+                    }
+                };
                 s = s.apply_move(mv);
             }
             if !s.is_terminal() { censored += 1; }
@@ -3160,7 +3275,8 @@ fn run_rapfi_search170(
         };
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
-    if ctrl_mode == ControllerMode166::QuartzProd {
+    let is_prod = is_prod_ctrl174(ctrl_mode);
+    if is_prod {
         if let Some(win_mv) = find_immediate_win173(root_state) {
             let idx = root_state.move_to_idx(win_mv);
             let wall_ns = t_start.elapsed().as_nanos() as u64;
@@ -3188,7 +3304,7 @@ fn run_rapfi_search170(
     let mut ctrl = ControllerState166::new(ctrl_mode, budget_ns, 0);
     let ev_dyn: Arc<dyn Evaluator<Gomoku15>> = rapfi_eval.clone();
     let mut mcts_cfg = MctsConfig::evaluation(1.4);
-    if ctrl_mode == ControllerMode166::QuartzProd {
+    if is_prod {
         mcts_cfg.exact_terminal_value = true;
         mcts_cfg.fpu_reduction = fpu_for_cardinality173(root_state.legal_move_count());
     }
@@ -3221,7 +3337,7 @@ fn run_rapfi_search170(
         // Fast path for QuartzProd when observer cannot fire (no GPU budget left and n_total < 64):
         // skips redundant per-block 223-edge snapshot_root allocations/sorts and O(|V|^2) telemetry.
         let cur_n_total = engine.root.n_total.load(Ordering::Relaxed);
-        let skip_snap_prod = ctrl_mode == ControllerMode166::QuartzProd
+        let skip_snap_prod = is_prod
             && (ctrl.blocks_done == 0
                 || (ctrl.gpu_evals_done >= ctrl.max_gpu_evals_per_root
                     && (ctrl.blocks_done < 4 || cur_n_total < 64)));
@@ -3335,7 +3451,7 @@ fn run_rapfi_search170(
         if let Some(snap_now) = snap_now_opt {
             prev_snap = Some(snap_now);
         }
-        if was_block0 && ctrl_mode == ControllerMode166::QuartzProd {
+        if was_block0 && is_prod {
             safe_subset = sieve_root_1ply_losses173(&engine, root_state, t_start, budget_ns, true);
             if let Some(ref safe_idxs) = safe_subset {
                 if safe_idxs.len() == 1 {
@@ -3363,7 +3479,7 @@ fn run_rapfi_search170(
     let (chosen_idx, visit_probs_out) = if let Some(ref safe_idxs) = safe_subset {
         let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
         (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
-    } else if ctrl_mode == ControllerMode166::QuartzProd && !edges.is_empty() {
+    } else if is_prod && !edges.is_empty() {
         let safe_idx = tactical_safe_veto173(&engine, root_state, fin.best_idx, t_start, budget_ns, true);
         (root_state.move_to_idx(edges[safe_idx].mv), fin.visit_shares)
     } else {
@@ -3441,7 +3557,11 @@ fn run_arena_rapfi_mode(
     };
 
     let mut rng = Rng64::new(seed);
-    let max_plies = 60usize;
+    let max_plies = if std::env::var("Q174_ARENA_FULL_TERM").ok().as_deref() == Some("1") {
+        225usize
+    } else {
+        60usize
+    };
     let default_open_plies = 2usize;
     let mut obs_a = ObserverState166::new(0, 0, 0, a_obs);
     let mut obs_b = ObserverState166::new(1, 0, 0, b_obs);
@@ -3736,8 +3856,469 @@ pub(crate) fn cli(args: &[String]) {
                 other => panic!("exact_regret supports othello6/tictactoe, got {other}"),
             }
         }
+        "parity_move" => {
+            // Origin174 C04: single-move deterministic trace parity entrypoint calling the exact
+            // shared `run_coevol_search_ex_vclock` kernel with VirtualClock174.
+            let lane = args[1].as_str();
+            let ctrl = ControllerMode166::parse(&args[2]).unwrap();
+            let seed: u64 = args[3].parse().unwrap();
+            let budget_us: u64 = args[4].parse().unwrap();
+            let max_blocks: u32 = args[5].parse().unwrap();
+            let step_ns: u64 = args[6].parse().unwrap();
+            let ply: u16 = args[7].parse().unwrap();
+            let moves_csv = args.get(8).map(String::as_str).unwrap_or("");
+            let gpu_spec = args.get(9).map(String::as_str).unwrap_or("none");
+            let obs_path = args.get(10).map(String::as_str).unwrap_or("stat");
+            let obs = if obs_path == "stat" || obs_path.is_empty() {
+                ObserverModel166::stat()
+            } else {
+                ObserverModel166::load(Path::new(obs_path)).expect("load observer")
+            };
+            let gpu = BatchedGpuEval::spawn(lane, gpu_spec, seed).expect("spawn gpu");
+            let vc = VirtualClock174 { max_blocks, step_ns };
+            fn run_one_parity<G: GameState>(
+                lane: &str,
+                init_st: G,
+                ctrl: ControllerMode166,
+                obs: &ObserverModel166,
+                gpu: &BatchedGpuEval,
+                seed: u64,
+                budget_us: u64,
+                vc: VirtualClock174,
+                ply: u16,
+                moves_csv: &str,
+            ) {
+                let mut obs_st = ObserverState166::new(0, 0, 0, obs);
+                let run_single = |seg: &str, qid: u64, obs_state: &mut ObserverState166| -> Value {
+                    let mut st = init_st.clone();
+                    let seg_t = seg.trim();
+                    let mut step_count = 0u16;
+                    if !seg_t.is_empty() && seg_t != "-" {
+                        for tok in seg_t.split(',') {
+                            let t = tok.trim();
+                            if t.is_empty() { continue; }
+                            let idx: usize = t.parse().expect("move idx");
+                            let mv = st.idx_to_move(idx).expect("legal move idx");
+                            st = st.apply_move(mv);
+                            step_count = step_count.saturating_add(1);
+                        }
+                    }
+                    let eff_ply = if ply > 0 { ply } else { st.model_ply169().unwrap_or(step_count) };
+                    let r = run_coevol_search_ex_vclock(
+                        &st, eff_ply, budget_us, ctrl, obs, obs_state, gpu, qid, seed, false, true, Some(vc),
+                    );
+                    json!({
+                        "lane": lane,
+                        "controller_mode": ctrl.name(),
+                        "move": r.chosen_idx,
+                        "blocks": r.blocks,
+                        "sims_total": r.sims_total,
+                        "focus_blocks": r.focus_blocks,
+                        "gpu_blocks": r.gpu_blocks,
+                        "early_stopped": r.early_stopped,
+                        "root_value": r.root_value,
+                        "visit_probs": r.visit_probs,
+                        "fpu_reduction": if is_prod_ctrl174(ctrl) { fpu_for_cardinality173(st.legal_move_count()) } else { 0.0 },
+                    })
+                };
+                if moves_csv.contains(';') {
+                    let mut out = Vec::new();
+                    for (qi, seg) in moves_csv.split(';').enumerate() {
+                        out.push(run_single(seg, (qi as u64) + 1, &mut obs_st));
+                    }
+                    println!("{}", Value::Array(out));
+                } else {
+                    println!("{}", run_single(moves_csv, 1, &mut obs_st));
+                }
+            }
+            dispatch_lane!(lane, run_one_parity, ctrl, &obs, &gpu, seed, budget_us, vc, ply, moves_csv);
+        }
         other => panic!("unknown --coevol166 subcommand: {other}"),
     }
+}
+
+pub(crate) fn sha256_file_hex174(path: &Path) -> Result<String, String> {
+    let bytes = std::fs::read(path).map_err(|e| format!("read {}: {}", path.display(), e))?;
+    let dig = hmac_sha256::Hash::hash(&bytes);
+    let mut s = String::with_capacity(64);
+    for b in dig {
+        s.push_str(&format!("{:02x}", b));
+    }
+    Ok(s)
+}
+
+pub(crate) struct ServerSearchOutcome174 {
+    pub(crate) chosen_idx: usize,
+    pub(crate) stats: SearchRunStats166,
+    pub(crate) search_path: &'static str,
+    pub(crate) controller_mode: &'static str,
+    pub(crate) evaluator_loaded: bool,
+    pub(crate) evaluator_kind: String,
+    pub(crate) evaluator_sha256: Option<String>,
+    pub(crate) weights_digest: u64,
+    pub(crate) observer_kind: &'static str,
+    pub(crate) observer_sha256: Option<String>,
+    pub(crate) fpu_reduction: f32,
+}
+
+pub(crate) struct ServerProdRuntime174 {
+    gpu_by_lane: std::collections::HashMap<String, (String, BatchedGpuEval, Option<String>)>,
+    rapfi: Option<(String, String, Arc<SharedRapfiEval170>, String)>,
+    obs_model: ObserverModel166,
+    obs_path: Option<String>,
+    obs_sha256: Option<String>,
+    obs_state: ObserverState166,
+    require_evaluator: bool,
+    query_seq: u64,
+}
+
+impl ServerProdRuntime174 {
+    pub(crate) fn new() -> Self {
+        let obs_model = ObserverModel166::stat();
+        let obs_state = ObserverState166::new(0, 0, 0, &obs_model);
+        let req_ev = std::env::var("QUARTZ174_REQUIRE_EVALUATOR").ok().as_deref() == Some("1");
+        Self {
+            gpu_by_lane: std::collections::HashMap::new(),
+            rapfi: None,
+            obs_model,
+            obs_path: None,
+            obs_sha256: None,
+            obs_state,
+            require_evaluator: req_ev,
+            query_seq: 1,
+        }
+    }
+
+    pub(crate) fn configure(
+        &mut self,
+        lane: Option<&str>,
+        gpu_spec: Option<&str>,
+        evaluator_path: Option<&str>,
+        rapfi_exe: Option<&str>,
+        rapfi_weight: Option<&str>,
+        observer_path: Option<&str>,
+        require_evaluator: Option<bool>,
+        clear_cache: bool,
+    ) -> Result<Value, String> {
+        if let Some(req) = require_evaluator {
+            self.require_evaluator = req;
+        }
+        if let Some(op) = observer_path {
+            if op == "stat" || op.is_empty() {
+                self.obs_model = ObserverModel166::stat();
+                self.obs_path = None;
+                self.obs_sha256 = None;
+            } else {
+                let p = Path::new(op);
+                let sha = sha256_file_hex174(p)?;
+                let m = ObserverModel166::load(p).map_err(|e| format!("load observer {}: {}", op, e))?;
+                self.obs_model = m;
+                self.obs_path = Some(op.to_string());
+                self.obs_sha256 = Some(sha);
+            }
+            self.obs_state = ObserverState166::new(0, 0, 0, &self.obs_model);
+        }
+
+        let mut ev_sha: Option<String> = None;
+        let mut wdig: u64 = 0;
+
+        if let (Some(l), Some(spec)) = (lane, gpu_spec) {
+            if spec == "none" || spec.is_empty() {
+                self.gpu_by_lane.remove(l);
+            } else {
+                let g = BatchedGpuEval::spawn(l, spec, 174)?;
+                let file_sha = match evaluator_path {
+                    Some(ep) if !ep.is_empty() => Some(sha256_file_hex174(Path::new(ep))?),
+                    _ => g.weights_sha256.clone(),
+                };
+                if let (Some(ref fsha), Some(ref hsha)) = (&file_sha, &g.weights_sha256) {
+                    if fsha != hsha {
+                        return Err(format!(
+                            "evaluator weight SHA mismatch: file={} != worker_hello={}",
+                            fsha, hsha
+                        ));
+                    }
+                }
+                ev_sha = file_sha.clone();
+                wdig = g.weights_digest;
+                self.gpu_by_lane.insert(l.to_string(), (spec.to_string(), g, file_sha));
+            }
+        }
+
+        if let (Some(exe), Some(wt)) = (rapfi_exe, rapfi_weight) {
+            let wsha = sha256_file_hex174(Path::new(wt))?;
+            let (br, _boot_ns) = RapfiBridge170::open(exe, wt)?;
+            let shared = Arc::new(SharedRapfiEval170(Mutex::new(br)));
+            ev_sha = Some(wsha.clone());
+            self.rapfi = Some((exe.to_string(), wt.to_string(), shared, wsha));
+        }
+
+        if clear_cache {
+            for (_, g, _) in self.gpu_by_lane.values() {
+                g.clear_cache();
+            }
+            if let Some((_, _, ref r, _)) = self.rapfi {
+                let _ = r.0.lock().reset();
+            }
+            let _ = crate::mcts::tt::clear_thread_local_tt_pool164();
+            self.obs_state = ObserverState166::new(0, 0, 0, &self.obs_model);
+            self.query_seq = 1;
+        }
+
+        Ok(json!({
+            "configured": true,
+            "lane": lane,
+            "evaluator_sha256": ev_sha,
+            "weights_digest": wdig,
+            "observer_kind": self.obs_model.kind.name(),
+            "observer_sha256": self.obs_sha256,
+            "require_evaluator": self.require_evaluator,
+            "tt_reuse_enabled": std::env::var("QUARTZ163_TT_REUSE").ok().as_deref() != Some("0"),
+        }))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn run_server_move<G: GameState>(
+        &mut self,
+        lane: &str,
+        state: &G,
+        ply: u16,
+        budget_us: u64,
+        ctrl_mode: ControllerMode166,
+        hard_budget: bool,
+        seed: u64,
+        vclock: Option<VirtualClock174>,
+        req_require_eval: Option<bool>,
+        requested_eval_kind: Option<&str>,
+    ) -> Result<ServerSearchOutcome174, (&'static str, String)> {
+        let need_eval = req_require_eval.unwrap_or(self.require_evaluator)
+            || matches!(requested_eval_kind, Some("gpu" | "nn" | "rapfi"));
+
+        let qid = self.query_seq;
+        self.query_seq = self.query_seq.wrapping_add(1);
+
+        let fpu = if is_prod_ctrl174(ctrl_mode) {
+            fpu_for_cardinality173(state.legal_move_count())
+        } else {
+            0.0
+        };
+
+        if let Some((_, gpu, sha_opt)) = self.gpu_by_lane.get(lane) {
+            let stats = run_coevol_search_ex_vclock(
+                state,
+                ply,
+                budget_us,
+                ctrl_mode,
+                &self.obs_model,
+                &mut self.obs_state,
+                gpu,
+                qid,
+                seed,
+                false,
+                hard_budget,
+                vclock,
+            );
+            return Ok(ServerSearchOutcome174 {
+                chosen_idx: stats.chosen_idx,
+                stats,
+                search_path: "coevol166::run_coevol_search_ex",
+                controller_mode: ctrl_mode.name(),
+                evaluator_loaded: true,
+                evaluator_kind: "gpu_socket_batched".to_string(),
+                evaluator_sha256: sha_opt.clone(),
+                weights_digest: gpu.weights_digest,
+                observer_kind: self.obs_model.kind.name(),
+                observer_sha256: self.obs_sha256.clone(),
+                fpu_reduction: fpu,
+            });
+        }
+
+        if need_eval {
+            return Err((
+                "evaluator_not_loaded",
+                format!(
+                    "production evaluator required for lane='{}' controller_mode='{}', but none loaded (configure via cmd='configure_prod')",
+                    lane,
+                    ctrl_mode.name()
+                ),
+            ));
+        }
+
+        let cpu_only = BatchedGpuEval::new_cpu_only(lane, seed);
+        let stats = run_coevol_search_ex_vclock(
+            state,
+            ply,
+            budget_us,
+            ctrl_mode,
+            &self.obs_model,
+            &mut self.obs_state,
+            &cpu_only,
+            qid,
+            seed,
+            false,
+            hard_budget,
+            vclock,
+        );
+        Ok(ServerSearchOutcome174 {
+            chosen_idx: stats.chosen_idx,
+            stats,
+            search_path: "coevol166::run_coevol_search_ex",
+            controller_mode: ctrl_mode.name(),
+            evaluator_loaded: false,
+            evaluator_kind: "none_seeded_rollout".to_string(),
+            evaluator_sha256: None,
+            weights_digest: 0,
+            observer_kind: self.obs_model.kind.name(),
+            observer_sha256: self.obs_sha256.clone(),
+            fpu_reduction: fpu,
+        })
+    }
+
+    pub(crate) fn run_server_rapfi_move(
+        &mut self,
+        state: &Gomoku15,
+        budget_us: u64,
+        ctrl_mode: ControllerMode166,
+    ) -> Result<ServerSearchOutcome174, (&'static str, String)> {
+        let Some((_, _, ref eval_arc, ref wsha)) = self.rapfi else {
+            return Err((
+                "evaluator_not_loaded",
+                "rapfi evaluator requested but not loaded (configure via cmd='configure_prod')".to_string(),
+            ));
+        };
+        let qid = self.query_seq;
+        self.query_seq = self.query_seq.wrapping_add(1);
+        let fpu = if is_prod_ctrl174(ctrl_mode) {
+            fpu_for_cardinality173(state.legal_move_count())
+        } else {
+            0.0
+        };
+        let stats = run_rapfi_search170(
+            state,
+            budget_us,
+            ctrl_mode,
+            &self.obs_model,
+            &mut self.obs_state,
+            eval_arc,
+            qid,
+        );
+        Ok(ServerSearchOutcome174 {
+            chosen_idx: stats.chosen_idx,
+            stats,
+            search_path: "coevol166::run_rapfi_search170",
+            controller_mode: ctrl_mode.name(),
+            evaluator_loaded: true,
+            evaluator_kind: "rapfi_nnue_quartz_eval".to_string(),
+            evaluator_sha256: Some(wsha.clone()),
+            weights_digest: 0,
+            observer_kind: self.obs_model.kind.name(),
+            observer_sha256: self.obs_sha256.clone(),
+            fpu_reduction: fpu,
+        })
+    }
+
+    pub(crate) fn has_rapfi(&self) -> bool {
+        self.rapfi.is_some()
+    }
+}
+
+pub(crate) fn sample_openings_json174(lane: &str, n_pairs: usize, seed: u64) -> Result<Value, String> {
+    if n_pairs == 0 || n_pairs > 2048 {
+        return Err(format!("n_pairs={} out of range 1..=2048", n_pairs));
+    }
+    if lane == "gomoku15_freestyle_fair" {
+        let book = generate_fair_opening_book_15(
+            GomokuVariant::Freestyle,
+            &FairOpeningConfig::default_15(),
+            n_pairs,
+            seed,
+        )
+        .map_err(|e| format!("fair opening book failed: {}", e))?;
+        let openings: Vec<Value> = book
+            .iter()
+            .enumerate()
+            .map(|(i, item)| {
+                let mvs: Vec<u64> = item.moves.iter().map(|&m| m as u64).collect();
+                json!({
+                    "pair_id": i,
+                    "moves": mvs,
+                    "open_plies": item.moves.len(),
+                    "next_player": item.state.current_player(),
+                    "opening_hash": format!("{:016x}", item.state.tt_hash()),
+                })
+            })
+            .collect();
+        return Ok(json!({"lane": lane, "seed": seed, "n_pairs": n_pairs, "openings": openings}));
+    }
+    if lane == "chess" {
+        let mut rng = Rng64::new(seed);
+        let mut openings = Vec::with_capacity(n_pairs);
+        for pair in 0..n_pairs {
+            let mut st = Chess::standard();
+            let mut ucis = Vec::with_capacity(2);
+            for _ in 0..2 {
+                if st.is_terminal() { break; }
+                let leg = st.legal_moves();
+                if leg.is_empty() { break; }
+                let mv = leg[rng.next_usize(leg.len())];
+                ucis.push(mv.to_uci());
+                st = st.apply_move(mv);
+            }
+            openings.push(json!({
+                "pair_id": pair,
+                "moves": ucis,
+                "open_plies": ucis.len(),
+                "next_player": st.current_player(),
+                "opening_hash": format!("{:016x}", st.tt_hash()),
+            }));
+        }
+        return Ok(json!({"lane": lane, "seed": seed, "n_pairs": n_pairs, "openings": openings}));
+    }
+
+    fn sample_idx_openings<G: GameState>(
+        lane: &str,
+        initial: G,
+        open_plies: usize,
+        n_pairs: usize,
+        seed: u64,
+    ) -> Value {
+        let mut rng = Rng64::new(seed);
+        let mut openings = Vec::with_capacity(n_pairs);
+        for pair in 0..n_pairs {
+            let mut st = initial.clone();
+            let mut mvs = Vec::with_capacity(open_plies);
+            for _ in 0..open_plies {
+                if st.is_terminal() { break; }
+                let leg = st.legal_moves();
+                if leg.is_empty() { break; }
+                let mv = leg[rng.next_usize(leg.len())];
+                mvs.push(st.move_to_idx(mv) as u64);
+                st = st.apply_move(mv);
+            }
+            openings.push(json!({
+                "pair_id": pair,
+                "moves": mvs,
+                "open_plies": mvs.len(),
+                "next_player": st.current_player(),
+                "opening_hash": format!("{:016x}", st.tt_hash()),
+            }));
+        }
+        json!({"lane": lane, "seed": seed, "n_pairs": n_pairs, "openings": openings})
+    }
+
+    let val = match lane {
+        "tictactoe" => sample_idx_openings(lane, TicTacToe::initial(), 1, n_pairs, seed),
+        "othello6" => sample_idx_openings(lane, Othello6::initial(), 2, n_pairs, seed),
+        "othello8" => sample_idx_openings(lane, Othello8::initial(), 2, n_pairs, seed),
+        "gravity_connect4" => sample_idx_openings(lane, Gravity::initial(), 2, n_pairs, seed),
+        "hex5" => sample_idx_openings(lane, Hex::initial(), 2, n_pairs, seed),
+        "gomoku7" => sample_idx_openings(lane, Gomoku::new_with_win(7, 4), 2, n_pairs, seed),
+        "gomoku15_omok" => sample_idx_openings(lane, Gomoku15::new(GomokuVariant::Omok), 2, n_pairs, seed),
+        "gomoku15_freestyle" => sample_idx_openings(lane, Gomoku15::freestyle(), 2, n_pairs, seed),
+        "go9_cn" => sample_idx_openings(lane, Go::new_with_options(9, 7.5, GoRuleset::Chinese, GoRuleset::Chinese.scoring(), false), 2, n_pairs, seed),
+        _ => return Err(format!("unknown lane for sample_openings: {}", lane)),
+    };
+    Ok(val)
 }
 
 #[cfg(test)]
