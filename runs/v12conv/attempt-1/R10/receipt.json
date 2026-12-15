@@ -1,0 +1,46 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R10",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T07:11:02Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "20.20",
+   "20.99",
+   "23.02"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 516 MiB, 0 %"
+ },
+ "parents": [
+  "R09"
+ ],
+ "status": "DONE",
+ "verdict": "Theory lock written. Fresh clone of the remote evidence branch (head 6590927e): manifests of R01-R09 all match; r03_numbers, r04_candidates, r06_sim, r07_pilot re-run byte-identical; r09_check passes. Frozen: risk budgets derived from the C04 sample sizes (P_compat alpha 0.01 with first-stage 1e-4; P8 alpha 0.02), selection and ablation arms (R08), statistical plan O1-O7 with the R03 O5 amendment, one look per target, independent seed sets.",
+ "commands": [
+  "python3 scripts/r10_lock.py attempt-1/R10/theory.lock.json venv/bin/python"
+ ],
+ "exit_codes": {
+  "r10_lock": 0
+ },
+ "checks": {
+  "manifests_match": 9,
+  "reruns_identical": 5
+ },
+ "new_candidates": [
+  "K-R10"
+ ],
+ "new_candidate_K-R10": "gate-derived risk constants: the ledger's per-request budget is computed from the gate's sample size and pass rule (here two exceedances in 24 serial queries), so the constant changes only if the gate changes; parent R10 gate_feasibility; falsification: C08 shows the realized exceedance at alpha 0.01 is far below the bound (constant needlessly conservative) or above it",
+ "next": [
+  "C01"
+ ],
+ "outputs_sha256": {
+  "drift.md": "ebb913b888f26cd3d385077b199eb4582e26e4a3e2a7a8a33d4517fb77198dfa",
+  "theory.lock.json": "a080bffe7a24e7e6868b6df8e0588f2e07397d0729aff307ec017a1018284ebe"
+ }
+}
