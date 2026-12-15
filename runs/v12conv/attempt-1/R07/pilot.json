@@ -1,0 +1,759 @@
+{
+ "C05_collection_fields": [
+  "pair_id, lane, opening, ply, colour, seed, controller_mode, ab_order, scope, reserve",
+  "binary, checkpoint, observer and input digests",
+  "server offsets ns: line read, parse end, position built, search start, stage-0 GPU sent/received per call, block 0 end, each block start/end with wall and thread CPU time, simulations, block type, predicted cost or survival and the decision taken, search end, response built, write end",
+  "client: write start, response line received, parse end (client_rtt and client_e2e separately)",
+  "GPU worker timings per call (Q170_TRACE_LATENCY), batch tier, cache hits and misses",
+  "load 1/5/15 at request start and end, run block id, warm or cold server",
+  "errors, timeouts and deadline flags as rows, never dropped",
+  "instrumentation on/off flag and its measured cost"
+ ],
+ "P8_cross_run_static": {
+  "c5cd_run1": {
+   "c5cd_run2": {
+    "client_rtt_worst_lane_exceedance": 0.05,
+    "extra_reserve_ms": 0.0
+   },
+   "c5cd_run3": {
+    "client_rtt_worst_lane_exceedance": 0.041666666666666664,
+    "extra_reserve_ms": 0.0
+   },
+   "e02c_final": {
+    "client_rtt_worst_lane_exceedance": 0.2708333333333333,
+    "extra_reserve_ms": 0.0
+   },
+   "e02c_quiet1": {
+    "client_rtt_worst_lane_exceedance": 0.7272727272727273,
+    "extra_reserve_ms": 0.0
+   }
+  },
+  "c5cd_run2": {
+   "c5cd_run1": {
+    "client_rtt_worst_lane_exceedance": 0.041666666666666664,
+    "extra_reserve_ms": 0.0
+   },
+   "c5cd_run3": {
+    "client_rtt_worst_lane_exceedance": 0.041666666666666664,
+    "extra_reserve_ms": 0.0
+   },
+   "e02c_final": {
+    "client_rtt_worst_lane_exceedance": 0.2708333333333333,
+    "extra_reserve_ms": 0.0
+   },
+   "e02c_quiet1": {
+    "client_rtt_worst_lane_exceedance": 0.7272727272727273,
+    "extra_reserve_ms": 0.0
+   }
+  },
+  "c5cd_run3": {
+   "c5cd_run1": {
+    "client_rtt_worst_lane_exceedance": 0.041666666666666664,
+    "extra_reserve_ms": 0.0
+   },
+   "c5cd_run2": {
+    "client_rtt_worst_lane_exceedance": 0.05,
+    "extra_reserve_ms": 0.0
+   },
+   "e02c_final": {
+    "client_rtt_worst_lane_exceedance": 0.2708333333333333,
+    "extra_reserve_ms": 0.0
+   },
+   "e02c_quiet1": {
+    "client_rtt_worst_lane_exceedance": 0.7272727272727273,
+    "extra_reserve_ms": 0.0
+   }
+  },
+  "e02c_final": {
+   "c5cd_run1": {
+    "client_rtt_worst_lane_exceedance": 0.020833333333333332,
+    "extra_reserve_ms": 2.95
+   },
+   "c5cd_run2": {
+    "client_rtt_worst_lane_exceedance": 0.025,
+    "extra_reserve_ms": 2.95
+   },
+   "c5cd_run3": {
+    "client_rtt_worst_lane_exceedance": 0.020833333333333332,
+    "extra_reserve_ms": 2.95
+   },
+   "e02c_quiet1": {
+    "client_rtt_worst_lane_exceedance": 0.0,
+    "extra_reserve_ms": 2.95
+   }
+  },
+  "e02c_quiet1": {
+   "c5cd_run1": {
+    "client_rtt_worst_lane_exceedance": 0.020833333333333332,
+    "extra_reserve_ms": 0.46
+   },
+   "c5cd_run2": {
+    "client_rtt_worst_lane_exceedance": 0.025,
+    "extra_reserve_ms": 0.46
+   },
+   "c5cd_run3": {
+    "client_rtt_worst_lane_exceedance": 0.041666666666666664,
+    "extra_reserve_ms": 0.46
+   },
+   "e02c_final": {
+    "client_rtt_worst_lane_exceedance": 0.25,
+    "extra_reserve_ms": 0.46
+   }
+  }
+ },
+ "P8_request_scope": {
+  "c5cd_run1": {
+   "in_sample_static_extra_ms_for_worst_lane_0.05": {
+    "client_rtt": 0.0,
+    "request_wall": 0.0
+   },
+   "online_lane_q97": {
+    "mean_search_lost_ms": 0.10507410539215681,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.020833333333333332,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.020833333333333332,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.020833333333333332,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.020833333333333332
+   },
+   "online_lane_q97_on_client_rtt": {
+    "mean_search_lost_ms": 0.12689312254901955,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.020833333333333332,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.023809523809523808,
+     "gravity_connect4": 0.020833333333333332,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.020833333333333332,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.023809523809523808
+   },
+   "oracle_control": {
+    "mean_search_lost_ms": 0.05279395343137251,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.0,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.0
+   },
+   "v110_static_0.6": {
+    "client_rtt": 0.041666666666666664,
+    "request_wall": 0.041666666666666664
+   }
+  },
+  "c5cd_run2": {
+   "in_sample_static_extra_ms_for_worst_lane_0.05": {
+    "client_rtt": 0.0,
+    "request_wall": 0.0
+   },
+   "online_lane_q97": {
+    "mean_search_lost_ms": 0.06336350864197522,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.020833333333333332,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.020833333333333332
+   },
+   "online_lane_q97_on_client_rtt": {
+    "mean_search_lost_ms": 0.207264898765432,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.025,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.020833333333333332,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.025
+   },
+   "oracle_control": {
+    "mean_search_lost_ms": 0.011289654320987634,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.0,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.0
+   },
+   "v110_static_0.6": {
+    "client_rtt": 0.05,
+    "request_wall": 0.020833333333333332
+   }
+  },
+  "c5cd_run3": {
+   "in_sample_static_extra_ms_for_worst_lane_0.05": {
+    "client_rtt": 0.0,
+    "request_wall": 0.0
+   },
+   "online_lane_q97": {
+    "mean_search_lost_ms": 0.23036394320987638,
+    "per_lane": {
+     "chess": 0.041666666666666664,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.041666666666666664,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.041666666666666664
+   },
+   "online_lane_q97_on_client_rtt": {
+    "mean_search_lost_ms": 0.2732957827160494,
+    "per_lane": {
+     "chess": 0.041666666666666664,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.041666666666666664,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.041666666666666664
+   },
+   "oracle_control": {
+    "mean_search_lost_ms": 0.02912396543209873,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.0,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.0
+   },
+   "v110_static_0.6": {
+    "client_rtt": 0.041666666666666664,
+    "request_wall": 0.041666666666666664
+   }
+  },
+  "e02c_final": {
+   "in_sample_static_extra_ms_for_worst_lane_0.05": {
+    "client_rtt": 2.95,
+    "request_wall": 1.35
+   },
+   "online_lane_q97": {
+    "mean_search_lost_ms": 0.8408983702770779,
+    "per_lane": {
+     "chess": 0.07317073170731707,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.10416666666666667,
+     "gomoku7": 0.05,
+     "gravity_connect4": 0.041666666666666664,
+     "hex5": 0.11363636363636363,
+     "othello6": 0.0,
+     "othello8": 0.14583333333333334,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.14583333333333334
+   },
+   "online_lane_q97_on_client_rtt": {
+    "mean_search_lost_ms": 1.2411349748110827,
+    "per_lane": {
+     "chess": 0.07317073170731707,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.125,
+     "gomoku7": 0.05,
+     "gravity_connect4": 0.041666666666666664,
+     "hex5": 0.13636363636363635,
+     "othello6": 0.020833333333333332,
+     "othello8": 0.2708333333333333,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.2708333333333333
+   },
+   "oracle_control": {
+    "mean_search_lost_ms": 0.13941523173803522,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.0,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.0
+   },
+   "v110_static_0.6": {
+    "client_rtt": 0.2708333333333333,
+    "request_wall": 0.1590909090909091
+   }
+  },
+  "e02c_quiet1": {
+   "in_sample_static_extra_ms_for_worst_lane_0.05": {
+    "client_rtt": 0.46,
+    "request_wall": 0.33
+   },
+   "online_lane_q97": {
+    "mean_search_lost_ms": 0.27386125121951216,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.020833333333333332,
+     "gomoku15_omok": 0.020833333333333332,
+     "gomoku7": 0.22727272727272727,
+     "gravity_connect4": 0.020833333333333332,
+     "hex5": 0.021739130434782608,
+     "othello6": 0.0,
+     "othello8": 0.0,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.22727272727272727
+   },
+   "online_lane_q97_on_client_rtt": {
+    "mean_search_lost_ms": 0.32167573414634126,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.020833333333333332,
+     "gomoku15_omok": 0.020833333333333332,
+     "gomoku7": 0.36363636363636365,
+     "gravity_connect4": 0.041666666666666664,
+     "hex5": 0.021739130434782608,
+     "othello6": 0.0,
+     "othello8": 0.0,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.36363636363636365
+   },
+   "oracle_control": {
+    "mean_search_lost_ms": 0.13467268292682913,
+    "per_lane": {
+     "chess": 0.0,
+     "go9_cn": 0.0,
+     "gomoku15_omok": 0.0,
+     "gomoku7": 0.0,
+     "gravity_connect4": 0.0,
+     "hex5": 0.0,
+     "othello6": 0.0,
+     "othello8": 0.0,
+     "tictactoe": 0.0
+    },
+    "worst_lane_exceedance": 0.0
+   },
+   "v110_static_0.6": {
+    "client_rtt": 0.7272727272727273,
+    "request_wall": 0.5454545454545454
+   }
+  }
+ },
+ "P_compat_search_scope": {
+  "c5cd_run1": {
+   "in_sample_extra_pad_ms_for_worst_lane_0.05": 0.13,
+   "request_minus_search_p95_ms": 0.31402099999999944,
+   "search_exceedance_per_lane": {
+    "chess": 0.0,
+    "go9_cn": 0.0,
+    "gomoku15_omok": 0.0,
+    "gomoku7": 0.1,
+    "gravity_connect4": 0.0,
+    "hex5": 0.022727272727272728,
+    "othello6": 0.020833333333333332,
+    "othello8": 0.0,
+    "tictactoe": 0.0
+   },
+   "search_exceedance_worst_lane": 0.1
+  },
+  "c5cd_run2": {
+   "in_sample_extra_pad_ms_for_worst_lane_0.05": 0.0,
+   "request_minus_search_p95_ms": 0.33229500000000023,
+   "search_exceedance_per_lane": {
+    "chess": 0.020833333333333332,
+    "go9_cn": 0.020833333333333332,
+    "gomoku15_omok": 0.020833333333333332,
+    "gomoku7": 0.02631578947368421,
+    "gravity_connect4": 0.0,
+    "hex5": 0.044444444444444446,
+    "othello6": 0.0,
+    "othello8": 0.0,
+    "tictactoe": 0.0
+   },
+   "search_exceedance_worst_lane": 0.044444444444444446
+  },
+  "c5cd_run3": {
+   "in_sample_extra_pad_ms_for_worst_lane_0.05": 0.0,
+   "request_minus_search_p95_ms": 0.2577650000000009,
+   "search_exceedance_per_lane": {
+    "chess": 0.0,
+    "go9_cn": 0.020833333333333332,
+    "gomoku15_omok": 0.0,
+    "gomoku7": 0.0,
+    "gravity_connect4": 0.0,
+    "hex5": 0.0,
+    "othello6": 0.0,
+    "othello8": 0.0,
+    "tictactoe": 0.0
+   },
+   "search_exceedance_worst_lane": 0.020833333333333332
+  },
+  "e02c_final": {
+   "in_sample_extra_pad_ms_for_worst_lane_0.05": 0.75,
+   "request_minus_search_p95_ms": 0.483587,
+   "search_exceedance_per_lane": {
+    "chess": 0.041666666666666664,
+    "go9_cn": 0.16666666666666666,
+    "gomoku15_omok": 0.020833333333333332,
+    "gomoku7": 0.0,
+    "gravity_connect4": 0.041666666666666664,
+    "hex5": 0.022727272727272728,
+    "othello6": 0.0,
+    "othello8": 0.08333333333333333,
+    "tictactoe": 0.0
+   },
+   "search_exceedance_worst_lane": 0.16666666666666666
+  },
+  "e02c_quiet1": {
+   "in_sample_extra_pad_ms_for_worst_lane_0.05": 0.0,
+   "request_minus_search_p95_ms": 1.0947209999999998,
+   "search_exceedance_per_lane": {
+    "chess": 0.020833333333333332,
+    "go9_cn": 0.020833333333333332,
+    "gomoku15_omok": 0.0,
+    "gomoku7": 0.0,
+    "gravity_connect4": 0.0,
+    "hex5": 0.021739130434782608,
+    "othello6": 0.0,
+    "othello8": 0.0,
+    "tictactoe": 0.0
+   },
+   "search_exceedance_worst_lane": 0.021739130434782608
+  }
+ },
+ "controller_mix_note": "latency110.py alternates quartz_prod (even plies) and fixed (odd plies); the raw arrays do not record which, so every rate below mixes both controllers",
+ "counterfactual": "(stated, not tested here): changing the request-scope reserve from\n0.6 ms to r shifts the request wall by -(r - 0.6) ms, i.e. only search time changes.",
+ "generated_counterexamples_R06_pad_vs_ledger": {
+  "result": {
+   "heavy": {
+    "ledger": {
+     "exceed_rate": 0.03825,
+     "mean_sims": 129.1036,
+     "mean_true_risk_spent": 0.03866699265668239,
+     "p95_us": 7612.920930717533
+    },
+    "pad": {
+     "exceed_rate": 0.02825,
+     "mean_sims": 118.95025,
+     "mean_true_risk_spent": 0.0289929825164189,
+     "p95_us": 6985.101859216381
+    },
+    "sims_ratio_ledger_over_pad": 1.085357954270798
+   },
+   "low": {
+    "ledger": {
+     "exceed_rate": 0.0041,
+     "mean_sims": 239.07715,
+     "mean_true_risk_spent": 0.009916196309162717,
+     "p95_us": 7951.983251117338
+    },
+    "pad": {
+     "exceed_rate": 0.0,
+     "mean_sims": 142.18615,
+     "mean_true_risk_spent": 5.513569585099083e-05,
+     "p95_us": 4938.562617440885
+    },
+    "sims_ratio_ledger_over_pad": 1.6814376787049934
+   },
+   "shared": {
+    "ledger": {
+     "exceed_rate": 0.0365,
+     "mean_sims": 219.3012,
+     "mean_true_risk_spent": 0.038286864131606535,
+     "p95_us": 7923.279328318647
+    },
+    "pad": {
+     "exceed_rate": 0.0028,
+     "mean_sims": 136.5529,
+     "mean_true_risk_spent": 0.0031212607600799606,
+     "p95_us": 4979.83463993504
+    },
+    "sims_ratio_ledger_over_pad": 1.6059798070930753
+   }
+  },
+  "setup": "pad chosen as the smallest grid value with heavy-regime exceedance <= 0.04: 3000 us"
+ },
+ "identifiability": {
+  "first_stage": "not identifiable from latency110 (block0 counts only); C04 parity has per-lane counts only",
+  "per_block_survival": "not identifiable: the records hold one number per request (search, request and client times); block costs, stalls, GPU waits and the controller of each request are absent",
+  "pre_vs_post_search": "not identifiable: request - search mixes parse/position time and post-search time"
+ },
+ "leak_detector": {
+  "online_lane_q97": "causal",
+  "oracle_control": "leaks future"
+ },
+ "non_search_overhead_by_run": {
+  "c5cd_run1": {
+   "chess": {
+    "median_request_minus_search_ms_request_scope": 0.1370180000000003,
+    "median_request_minus_search_ms_search_scope": 0.1365660000000002
+   },
+   "go9_cn": {
+    "median_request_minus_search_ms_request_scope": 0.1995849999999999,
+    "median_request_minus_search_ms_search_scope": 0.2255849999999997
+   },
+   "gomoku15_omok": {
+    "median_request_minus_search_ms_request_scope": 0.1803890000000008,
+    "median_request_minus_search_ms_search_scope": 0.1661929999999998
+   },
+   "gomoku7": {
+    "median_request_minus_search_ms_request_scope": 0.3007150000000003,
+    "median_request_minus_search_ms_search_scope": 0.28615800000000036
+   },
+   "gravity_connect4": {
+    "median_request_minus_search_ms_request_scope": 0.1652420000000001,
+    "median_request_minus_search_ms_search_scope": 0.1483990000000004
+   },
+   "hex5": {
+    "median_request_minus_search_ms_request_scope": 0.2242519999999999,
+    "median_request_minus_search_ms_search_scope": 0.16284700000000019
+   },
+   "othello6": {
+    "median_request_minus_search_ms_request_scope": 0.22663600000000006,
+    "median_request_minus_search_ms_search_scope": 0.20895200000000003
+   },
+   "othello8": {
+    "median_request_minus_search_ms_request_scope": 0.20786000000000016,
+    "median_request_minus_search_ms_search_scope": 0.24780599999999975
+   },
+   "tictactoe": {
+    "median_request_minus_search_ms_request_scope": 0.025256999999999974,
+    "median_request_minus_search_ms_search_scope": 0.024526000000000048
+   }
+  },
+  "c5cd_run2": {
+   "chess": {
+    "median_request_minus_search_ms_request_scope": 0.1284510000000001,
+    "median_request_minus_search_ms_search_scope": 0.12731799999999982
+   },
+   "go9_cn": {
+    "median_request_minus_search_ms_request_scope": 0.1681859999999995,
+    "median_request_minus_search_ms_search_scope": 0.16241600000000034
+   },
+   "gomoku15_omok": {
+    "median_request_minus_search_ms_request_scope": 0.128571,
+    "median_request_minus_search_ms_search_scope": 0.13467300000000026
+   },
+   "gomoku7": {
+    "median_request_minus_search_ms_request_scope": 0.28948399999999985,
+    "median_request_minus_search_ms_search_scope": 0.3014070000000002
+   },
+   "gravity_connect4": {
+    "median_request_minus_search_ms_request_scope": 0.12395400000000034,
+    "median_request_minus_search_ms_search_scope": 0.12141700000000011
+   },
+   "hex5": {
+    "median_request_minus_search_ms_request_scope": 0.17239399999999971,
+    "median_request_minus_search_ms_search_scope": 0.1792170000000004
+   },
+   "othello6": {
+    "median_request_minus_search_ms_request_scope": 0.16855799999999999,
+    "median_request_minus_search_ms_search_scope": 0.14547299999999996
+   },
+   "othello8": {
+    "median_request_minus_search_ms_request_scope": 0.2253229999999995,
+    "median_request_minus_search_ms_search_scope": 0.25112300000000065
+   },
+   "tictactoe": {
+    "median_request_minus_search_ms_request_scope": 0.022473000000000076,
+    "median_request_minus_search_ms_search_scope": 0.024877000000000038
+   }
+  },
+  "c5cd_run3": {
+   "chess": {
+    "median_request_minus_search_ms_request_scope": 0.11915399999999998,
+    "median_request_minus_search_ms_search_scope": 0.12114799999999981
+   },
+   "go9_cn": {
+    "median_request_minus_search_ms_request_scope": 0.1995849999999999,
+    "median_request_minus_search_ms_search_scope": 0.2056659999999999
+   },
+   "gomoku15_omok": {
+    "median_request_minus_search_ms_request_scope": 0.148339,
+    "median_request_minus_search_ms_search_scope": 0.13566599999999962
+   },
+   "gomoku7": {
+    "median_request_minus_search_ms_request_scope": 0.22955099999999984,
+    "median_request_minus_search_ms_search_scope": 0.2375469999999993
+   },
+   "gravity_connect4": {
+    "median_request_minus_search_ms_request_scope": 0.11182999999999943,
+    "median_request_minus_search_ms_search_scope": 0.11847299999999983
+   },
+   "hex5": {
+    "median_request_minus_search_ms_request_scope": 0.13720800000000022,
+    "median_request_minus_search_ms_search_scope": 0.13600600000000007
+   },
+   "othello6": {
+    "median_request_minus_search_ms_request_scope": 0.1322190000000001,
+    "median_request_minus_search_ms_search_scope": 0.1319379999999999
+   },
+   "othello8": {
+    "median_request_minus_search_ms_request_scope": 0.14855899999999966,
+    "median_request_minus_search_ms_search_scope": 0.18185200000000012
+   },
+   "tictactoe": {
+    "median_request_minus_search_ms_request_scope": 0.02635900000000002,
+    "median_request_minus_search_ms_search_scope": 0.024164999999999992
+   }
+  },
+  "e02c_final": {
+   "chess": {
+    "median_request_minus_search_ms_request_scope": 0.20005999999999968,
+    "median_request_minus_search_ms_search_scope": 0.2025939999999995
+   },
+   "go9_cn": {
+    "median_request_minus_search_ms_request_scope": 0.24018500000000031,
+    "median_request_minus_search_ms_search_scope": 0.2511960000000002
+   },
+   "gomoku15_omok": {
+    "median_request_minus_search_ms_request_scope": 0.21421599999999952,
+    "median_request_minus_search_ms_search_scope": 0.27221600000000024
+   },
+   "gomoku7": {
+    "median_request_minus_search_ms_request_scope": 0.4073719999999996,
+    "median_request_minus_search_ms_search_scope": 0.47339599999999926
+   },
+   "gravity_connect4": {
+    "median_request_minus_search_ms_request_scope": 0.1713129999999996,
+    "median_request_minus_search_ms_search_scope": 0.22033699999999978
+   },
+   "hex5": {
+    "median_request_minus_search_ms_request_scope": 0.19294499999999992,
+    "median_request_minus_search_ms_search_scope": 0.21933500000000006
+   },
+   "othello6": {
+    "median_request_minus_search_ms_request_scope": 0.16298000000000012,
+    "median_request_minus_search_ms_search_scope": 0.1880069999999998
+   },
+   "othello8": {
+    "median_request_minus_search_ms_request_scope": 0.20791500000000074,
+    "median_request_minus_search_ms_search_scope": 0.21811399999999992
+   },
+   "tictactoe": {
+    "median_request_minus_search_ms_request_scope": 0.021981999999999946,
+    "median_request_minus_search_ms_search_scope": 0.023573999999999984
+   }
+  },
+  "e02c_quiet1": {
+   "chess": {
+    "median_request_minus_search_ms_request_scope": 0.3872030000000004,
+    "median_request_minus_search_ms_search_scope": 0.36530100000000054
+   },
+   "go9_cn": {
+    "median_request_minus_search_ms_request_scope": 0.5367560000000005,
+    "median_request_minus_search_ms_search_scope": 0.5211650000000008
+   },
+   "gomoku15_omok": {
+    "median_request_minus_search_ms_request_scope": 0.46797500000000003,
+    "median_request_minus_search_ms_search_scope": 0.4756400000000012
+   },
+   "gomoku7": {
+    "median_request_minus_search_ms_request_scope": 0.9735210000000007,
+    "median_request_minus_search_ms_search_scope": 1.076155
+   },
+   "gravity_connect4": {
+    "median_request_minus_search_ms_request_scope": 0.5326770000000005,
+    "median_request_minus_search_ms_search_scope": 0.4548209999999999
+   },
+   "hex5": {
+    "median_request_minus_search_ms_request_scope": 0.4781240000000002,
+    "median_request_minus_search_ms_search_scope": 0.6040119999999991
+   },
+   "othello6": {
+    "median_request_minus_search_ms_request_scope": 0.4918389999999997,
+    "median_request_minus_search_ms_search_scope": 0.4860199999999999
+   },
+   "othello8": {
+    "median_request_minus_search_ms_request_scope": 0.5696180000000002,
+    "median_request_minus_search_ms_search_scope": 0.6472439999999997
+   },
+   "tictactoe": {
+    "median_request_minus_search_ms_request_scope": 0.03407399999999994,
+    "median_request_minus_search_ms_search_scope": 0.02535799999999999
+   }
+  }
+ },
+ "runs": {
+  "c5cd_run1": {
+   "binary": "5cd79994",
+   "load_note": "load ~17 (c04_parity_5cd79994_load17)",
+   "requests": {
+    "request": 408,
+    "search": 404
+   }
+  },
+  "c5cd_run2": {
+   "binary": "5cd79994",
+   "load_note": "load ~17",
+   "requests": {
+    "request": 405,
+    "search": 403
+   }
+  },
+  "c5cd_run3": {
+   "binary": "5cd79994",
+   "load_note": "load ~17",
+   "requests": {
+    "request": 405,
+    "search": 407
+   }
+  },
+  "e02c_final": {
+   "binary": "e02c7736",
+   "load_note": "load ~30 (latency110_e02c7736_load30)",
+   "requests": {
+    "request": 397,
+    "search": 405
+   }
+  },
+  "e02c_quiet1": {
+   "binary": "e02c7736",
+   "load_note": "load 13.2-21.6 (load_trace)",
+   "requests": {
+    "request": 410,
+    "search": 408
+   }
+  }
+ },
+ "schema": "quartz_v12conv_pilot/1"
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R07",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T07:06:31Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "24.54",
+   "25.36",
+   "24.89"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "R06"
+ ],
+ "status": "DONE",
+ "verdict": "On 4,052 recorded v1.1.0 requests the static 600 us request-scope reserve gives worst-lane client-RTT exceedance 0.042-0.050 in three runs and 0.271/0.727 in two others; in-sample extra reserve needed up to 2.95 ms; cross-run calibration fails (0.25-0.73). Non-search overhead varies 2-3x across windows with the same binary, not explained by load average. A causal online lane quantile helps but is too slow (worst lane 0.146/0.227). Leak detector corrected and asserted (oracle flagged). Per-block survival, first stage, pre/post split and per-request controller not identifiable; C05 collection fields listed.",
+ "commands": [
+  "python3 scripts/r07_pilot.py attempt-1/R07/pilot.json attempt-1/R06/counterexamples.json"
+ ],
+ "exit_codes": {
+  "r07_pilot": 0
+ },
+ "checks": {
+  "requests": 4052,
+  "leak_detector_oracle": "leaks future",
+  "leak_detector_online": "causal"
+ },
+ "self_audit_fix": "leak detector v1 perturbed only requests after k and passed the oracle; v2 perturbs request k itself and the script asserts the oracle is flagged",
+ "new_candidates": [
+  "K-R07"
+ ],
+ "next": [
+  "R08"
+ ],
+ "outputs_sha256": {
+  "drift.md": "4def8df96a90eb4e22dbfd8d77622db46b5f57da54c8cfd54a72fa45fdf57635",
+  "pilot.json": "a0eb568272419faaa614854635dd3e636f313691b82cfd61c42c47c90968ea5a",
+  "pilot.md": "63b63efb0ce94e2053493d274f0c53bcafd39fb62af54e10d7a9aa35be430257"
+ }
+}

@@ -69,15 +69,16 @@ def online_quantile_policy(xs, level=0.97, min_n=20, base=R0):
     return res
 
 
-def leak_detector(policy, xs, trials=20, seed=2026121540):
-    """A policy is causal if its reserve for request k does not change when requests after k are permuted."""
+def leak_detector(policy, xs, trials=40, seed=2026121540):
+    """A policy is causal if its reserve for request k is fixed before request k runs: replacing the
+    outcomes of requests k, k+1, ... (request k's own latency included) must not change any decision
+    up to and including k."""
     rng = random.Random(seed)
     base = policy(xs)
     for _ in range(trials):
         k = rng.randrange(1, len(xs) - 1)
-        tail = xs[k + 1:]
-        rng.shuffle(tail)
-        alt = policy(xs[: k + 1] + tail)
+        alt_tail = [x + rng.uniform(-2.0, 2.0) for x in xs[k:]]
+        alt = policy(xs[:k] + alt_tail)
         if any(abs(a - b) > 1e-12 for a, b in zip(base[: k + 1], alt[: k + 1])):
             return "leaks future"
     return "causal"
@@ -135,6 +136,19 @@ def main():
                      "request_minus_search_p95_ms": sorted(w - s for ln in LANES for s, w in zip(run["lanes"][ln]["search"]["search_ms"], run["lanes"][ln]["search"]["request_ms"]))[int(0.95 * sum(len(run["lanes"][ln]["search"]["search_ms"]) for ln in LANES)) - 1]}
     leaks = {"online_lane_q97": leak_detector(online_quantile_policy, data["e02c_quiet1"]["lanes"]["go9_cn"]["request"]["request_ms"]),
              "oracle_control": leak_detector(oracle_policy, data["e02c_quiet1"]["lanes"]["go9_cn"]["request"]["request_ms"])}
+    assert leaks["oracle_control"] == "leaks future", "the leak detector must flag the oracle control"
+    overhead = {}
+    for label, run in data.items():
+        overhead[label] = {}
+        for ln in LANES:
+            vals = []
+            for sc in ("search", "request"):
+                r = run["lanes"][ln][sc]
+                diffs = sorted(w - s for s, w in zip(r["search_ms"], r["request_ms"]))
+                vals.append(diffs[len(diffs) // 2])
+            overhead[label][ln] = {"median_request_minus_search_ms_search_scope": vals[0],
+                                   "median_request_minus_search_ms_request_scope": vals[1]}
+    out["non_search_overhead_by_run"] = overhead
     r06 = json.loads(Path(sys.argv[2]).read_text())["checks"]["R06-02_pad_vs_ledger"]
     out.update({
         "P8_request_scope": p8,
