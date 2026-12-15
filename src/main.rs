@@ -870,6 +870,10 @@ fn benchmark() {
 fn main() {
     mcts::memory152::memory153::memory154::apply_residency161();
     let args:Vec<String>=std::env::args().collect();
+    if args.get(1).is_some_and(|a|a=="--version"||a=="-V"){
+        println!("mcts_demo {} (quartz server api {})",env!("CARGO_PKG_VERSION"),mcts_server::SERVER_API_VERSION110);
+        return;
+    }
     if args.get(1).is_some_and(|a|a=="--hetero139"){mcts::hetero139::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--coevol166"){mcts::coevol166::cli(&args[2..]);return;}
     if args.get(1).is_some_and(|a|a=="--hetero140"){mcts::hetero140::cli(&args[2..]);return;}
@@ -895,7 +899,7 @@ fn main() {
         mcts_server::serve();
         return;
     }
-    println!("QUARTZ MCTS v0.4\n");
+    println!("QUARTZ MCTS {}\n", env!("CARGO_PKG_VERSION"));
     println!("이번 추가:");
     println!("  UniformEval  — NNStub 교체 (균등 prior, 명시적)");
     println!("  PythonIpcEval — eval_server.py JSON-line 통신");

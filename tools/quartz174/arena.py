@@ -24,11 +24,12 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-RUN = Path("/home/cosmosapjw/quantum/research/quartz_origin174_production_run")
+# v1.1.0: run and raw-evidence roots can be redirected (the defaults are the Origin174 paths).
+RUN = Path(os.environ.get("QUARTZ174_RUN", "/home/cosmosapjw/quantum/research/quartz_origin174_production_run"))
 ATTEMPT = int(os.environ.get("QUARTZ174_ATTEMPT", "1"))
 HOEFFDING_K = ATTEMPT
 ALPHA_K = 0.05 / (HOEFFDING_K * (HOEFFDING_K + 1))
-EXT_RAW = Path("/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run") / (
+EXT_RAW = Path(os.environ.get("QUARTZ174_EXT_RUN", "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run")) / (
     "c08_arena" if ATTEMPT == 1 else f"c08_arena_a{ATTEMPT}"
 )
 BIN = Path(os.environ.get("QUARTZ174_BIN", str(RUN / "target/release/mcts_demo")))
@@ -89,6 +90,28 @@ def derive_attempt_seed(protocol_sha: str, seeds: dict[str, Any], key: str, atte
     return int.from_bytes(mac[:4], "big") & 0x3FFFFFFF
 
 
+def stable_lane_offset(lane: str) -> int:
+    """Process-independent per-lane seed offset (v1.1.0, audit F6).
+
+    Origin174 used ``abs(hash(lane)) % 100000``; Python salts ``str`` hashes per process, so the
+    per-lane bootstrap intervals could not be reproduced from the recorded seed.
+    """
+    return int.from_bytes(hashlib.sha256(lane.encode("utf-8")).digest()[:8], "big") % 100000
+
+
+def opening_clusters(pair_records: list[dict[str, Any]]) -> list[str]:
+    """Cluster key of each pair: its ``opening_hash`` (v1.1.0, audit F2).
+
+    Pairs that replay the same opening are not independent, so the opening is the resampling
+    and Hoeffding unit. A record without ``opening_hash`` forms a cluster of its own.
+    """
+    keys: list[str] = []
+    for i, pr in enumerate(pair_records):
+        oh = pr.get("opening_hash")
+        keys.append(f"opening:{oh}" if oh is not None else f"pair:{pr.get('pair_id', i)}:{i}")
+    return keys
+
+
 def compute_manski_and_hoeffding(
     pair_records: list[dict[str, Any]],
     *,
@@ -98,7 +121,11 @@ def compute_manski_and_hoeffding(
     boot_seed: int = 17408,
 ) -> dict[str, Any]:
     """Compute per-lane -> per-family -> 7-family uniform Manski [L, U] bounds,
-    10,000-resample paired opening-cluster bootstrap CIs, and weighted Hoeffding lower bound.
+    10,000-resample opening-cluster bootstrap CIs, and weighted Hoeffding lower bound.
+
+    v1.1.0: pairs sharing an ``opening_hash`` are pooled into one cluster for both the
+    bootstrap and the Hoeffding weights (Origin174 resampled pairs as if every pair had a
+    distinct opening). With one pair per opening the results equal the Origin174 ones.
     Raises ValueError on evaluator mismatch, broken pairs, or zero-terminal lane."""
     if not pair_records:
         raise ValueError("empty_pair_records")
@@ -125,6 +152,9 @@ def compute_manski_and_hoeffding(
     lane_metrics: dict[str, Any] = {}
     pair_x_lo: dict[str, np.ndarray] = {}
     pair_x_mid: dict[str, np.ndarray] = {}
+    clu_n: dict[str, np.ndarray] = {}
+    clu_lo: dict[str, np.ndarray] = {}
+    clu_mid: dict[str, np.ndarray] = {}
     hoeff_weights: list[float] = []
     hoeff_scores_lo: list[float] = []
     hoeff_scores_mid: list[float] = []
@@ -170,9 +200,23 @@ def compute_manski_and_hoeffding(
             xm = float(np.mean(g_mid))
             xs_lo.append(xl)
             xs_mid.append(xm)
-            hoeff_weights.append(w_pair)
-            hoeff_scores_lo.append(xl)
-            hoeff_scores_mid.append(xm)
+
+        keys = opening_clusters(precs)
+        uniq = list(dict.fromkeys(keys))
+        where = {k: j for j, k in enumerate(uniq)}
+        n_c = np.zeros(len(uniq), dtype=np.float64)
+        s_lo = np.zeros(len(uniq), dtype=np.float64)
+        s_mid = np.zeros(len(uniq), dtype=np.float64)
+        for key, xl, xm in zip(keys, xs_lo, xs_mid):
+            j = where[key]
+            n_c[j] += 1.0
+            s_lo[j] += xl
+            s_mid[j] += xm
+        clu_n[lane], clu_lo[lane], clu_mid[lane] = n_c, s_lo, s_mid
+        for j in range(len(uniq)):
+            hoeff_weights.append(w_pair * n_c[j])
+            hoeff_scores_lo.append(s_lo[j] / n_c[j])
+            hoeff_scores_mid.append(s_mid[j] / n_c[j])
 
         N = W_c + D_c + L_c + C_c + T_c + E_c
         cens = C_c + T_c + E_c
@@ -185,11 +229,12 @@ def compute_manski_and_hoeffding(
         pair_x_lo[lane] = np.asarray(xs_lo, dtype=np.float64)
         pair_x_mid[lane] = np.asarray(xs_mid, dtype=np.float64)
 
-        # Per-lane cluster bootstrap 95% CI on capped midpoint & lower bound
-        rng_l = np.random.default_rng(boot_seed + abs(hash(lane)) % 100000)
-        idx_l = rng_l.integers(0, len(xs_mid), size=(n_boot, len(xs_mid)))
-        b_mid_l = pair_x_mid[lane][idx_l].mean(axis=1)
-        b_lo_l = pair_x_lo[lane][idx_l].mean(axis=1)
+        # Per-lane opening-cluster bootstrap 95% CI on capped midpoint & lower bound
+        rng_l = np.random.default_rng(boot_seed + stable_lane_offset(lane))
+        idx_l = rng_l.integers(0, len(n_c), size=(n_boot, len(n_c)))
+        den_l = n_c[idx_l].sum(axis=1)
+        b_mid_l = s_mid[idx_l].sum(axis=1) / den_l
+        b_lo_l = s_lo[idx_l].sum(axis=1) / den_l
         ci95_mid = [float(np.quantile(b_mid_l, 0.025)), float(np.quantile(b_mid_l, 0.975))]
         ci95_lo = [float(np.quantile(b_lo_l, 0.025)), float(np.quantile(b_lo_l, 0.975))]
 
@@ -200,6 +245,8 @@ def compute_manski_and_hoeffding(
         lane_metrics[lane] = {
             "family": fam,
             "pairs": len(precs),
+            "opening_clusters": len(uniq),
+            "max_pairs_per_opening": int(n_c.max()),
             "games": N,
             "W": W_c,
             "D": D_c,
@@ -243,11 +290,11 @@ def compute_manski_and_hoeffding(
         fam_bL = np.zeros(n_boot, dtype=np.float64)
         fam_bM = np.zeros(n_boot, dtype=np.float64)
         for l in ls:
-            arr_L = pair_x_lo[l]
-            arr_M = pair_x_mid[l]
-            idx = rng.integers(0, len(arr_L), size=(n_boot, len(arr_L)))
-            fam_bL += arr_L[idx].mean(axis=1) / len(ls)
-            fam_bM += arr_M[idx].mean(axis=1) / len(ls)
+            n_arr, lo_arr, mid_arr = clu_n[l], clu_lo[l], clu_mid[l]
+            idx = rng.integers(0, len(n_arr), size=(n_boot, len(n_arr)))
+            den = n_arr[idx].sum(axis=1)
+            fam_bL += (lo_arr[idx].sum(axis=1) / den) / len(ls)
+            fam_bM += (mid_arr[idx].sum(axis=1) / den) / len(ls)
         boot_macro_L += fam_bL / len(fams_present)
         boot_macro_mid += fam_bM / len(fams_present)
 
@@ -279,12 +326,14 @@ def compute_manski_and_hoeffding(
         "macro_bound_L": macro_L,
         "macro_bound_U": macro_U,
         "macro_capped_midpoint": macro_mid,
+        "cluster_unit": "opening_hash",
         "cluster_bootstrap_10k": {
             "resamples": n_boot,
             "bound_L_ci95": [float(np.quantile(boot_macro_L, 0.025)), float(np.quantile(boot_macro_L, 0.975))],
             "capped_midpoint_ci95": [float(np.quantile(boot_macro_mid, 0.025)), float(np.quantile(boot_macro_mid, 0.975))],
         },
         "weighted_hoeffding_sequential": {
+            "units": int(len(w_arr)),
             "k": k,
             "alpha_k": alpha_k,
             "n_eff": n_eff,

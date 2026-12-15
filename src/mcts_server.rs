@@ -2690,6 +2690,177 @@ fn server_err_json(code: &str, msg: &str) -> String {
     .to_string()
 }
 
+/// Version of the newline-delimited JSON protocol served by `mcts_demo --server`
+/// (documented in docs/production/v1.1.0/API_CONTRACT.md).
+pub(crate) const SERVER_API_VERSION110: &str = "1.1";
+/// Default head-room, in microseconds, that `budget_scope = "request"` keeps free after the
+/// search for applying the chosen move and writing the response.
+const REQUEST_SCOPE_DEFAULT_RESERVE_US110: u64 = 600;
+/// The search loop never runs with less than 50 us (see `run_coevol_search_ex_vclock`).
+const REQUEST_SCOPE_MIN_SEARCH_US110: u64 = 50;
+
+fn server_version_json110() -> String {
+    serde_json::json!({
+        "name": "quartz-mcts",
+        "binary": "mcts_demo",
+        "version": env!("CARGO_PKG_VERSION"),
+        "api_version": SERVER_API_VERSION110,
+    })
+    .to_string()
+}
+
+/// v1.1.0 request contract (audit F3): a raw `board` never implies a side to move, so
+/// `player` must accompany it. Positions built from `moves` alone may omit `player`.
+fn require_player_with_board110(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    game: &str,
+) -> Result<(), (&'static str, String)> {
+    if obj.contains_key("board") && !obj.contains_key("player") {
+        return Err((
+            "missing_player",
+            format!(
+                "{}: 'player' (the side to move in 'board') is required whenever 'board' is supplied",
+                game
+            ),
+        ));
+    }
+    Ok(())
+}
+
+/// Side to move implied by the stone counts of a game in which every ply adds exactly one
+/// stone, no stone is ever removed, there is no pass or swap, and player 1 moves first:
+/// tictactoe, gravity_connect4, hex5 (no swap rule), gomoku7 and the gomoku15 variants.
+fn alternating_side_to_move110(board: &[i8], game: &str) -> Result<i8, (&'static str, String)> {
+    let c1 = board.iter().filter(|&&v| v == 1).count();
+    let c2 = board.iter().filter(|&&v| v == -1).count();
+    if c1 == c2 {
+        Ok(1)
+    } else if c1 == c2 + 1 {
+        Ok(-1)
+    } else {
+        Err((
+            "invalid_board_state",
+            format!(
+                "{}: stone counts (player 1: {}, player -1: {}) cannot arise from alternating play with player 1 first",
+                game, c1, c2
+            ),
+        ))
+    }
+}
+
+fn check_board_parity110(board: &[i8], player: i8, game: &str) -> Result<(), (&'static str, String)> {
+    let side = alternating_side_to_move110(board, game)?;
+    if side != player {
+        return Err((
+            "player_parity_mismatch",
+            format!(
+                "{}: 'player'={} contradicts the stone counts in 'board', which put player {} to move",
+                game, player, side
+            ),
+        ));
+    }
+    Ok(())
+}
+
+/// Without a raw board the position, and so the side to move, is fixed by the move history.
+/// An explicit `player` must agree with it; v1.0.1 ignored it silently.
+fn check_player_matches_state110(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    game: &str,
+    side_to_move: i64,
+) -> Result<(), (&'static str, String)> {
+    if obj.contains_key("board") {
+        return Ok(());
+    }
+    let Some(v) = obj.get("player") else {
+        return Ok(());
+    };
+    let Some(p) = v.as_i64() else {
+        return Err(("invalid_field_type", "'player' must be an integer".to_string()));
+    };
+    if p != side_to_move {
+        return Err((
+            "player_mismatch",
+            format!(
+                "{}: 'player'={} but the position given by 'moves' has player {} to move",
+                game, p, side_to_move
+            ),
+        ));
+    }
+    Ok(())
+}
+
+/// Timing context of one move request (v1.1.0, audit F4).
+///
+/// `budget_scope = "search"` (the default, identical to v1.0.1) hands `budget_us` to the
+/// search loop unchanged, so it bounds search time only. `budget_scope = "request"` anchors
+/// the budget at the moment the request line was read: the time already spent on parsing and
+/// position construction, plus `budget_reserve_us`, is subtracted before the search starts.
+/// Client-side transport and JSON handling lie outside the server and neither scope covers them.
+#[derive(Clone, Copy, Debug)]
+struct RequestTiming110 {
+    t_recv: Instant,
+    scope_request: bool,
+    virtual_clock: bool,
+    reserve_us: u64,
+    budget_us: u64,
+    search_budget_us: u64,
+}
+
+impl RequestTiming110 {
+    fn resolve(
+        obj: &serde_json::Map<String, serde_json::Value>,
+        t_recv: Instant,
+        budget_us: u64,
+        virtual_clock: bool,
+    ) -> Result<Self, (&'static str, String)> {
+        let scope_request = match obj.get("budget_scope") {
+            None => false,
+            Some(v) => match v.as_str() {
+                Some("search") => false,
+                Some("request") => true,
+                Some(other) => {
+                    return Err((
+                        "invalid_budget_scope",
+                        format!("'budget_scope' must be \"search\" or \"request\", got \"{}\"", other),
+                    ))
+                }
+                None => return Err(("invalid_field_type", "'budget_scope' must be a string".to_string())),
+            },
+        };
+        if !scope_request && obj.contains_key("budget_reserve_us") {
+            return Err((
+                "invalid_budget_scope",
+                "'budget_reserve_us' requires budget_scope=\"request\"".to_string(),
+            ));
+        }
+        if scope_request && virtual_clock {
+            return Err((
+                "invalid_budget_scope",
+                "budget_scope=\"request\" needs a wall-clock search: send an explicit 'budget_us' and no 'virtual_clock_blocks'"
+                    .to_string(),
+            ));
+        }
+        let reserve_us = parse_strict_i64_range(
+            obj,
+            "budget_reserve_us",
+            REQUEST_SCOPE_DEFAULT_RESERVE_US110 as i64,
+            0,
+            60_000_000,
+        )? as u64;
+        let search_budget_us = if scope_request {
+            let spent_us = t_recv.elapsed().as_micros() as u64;
+            budget_us
+                .saturating_sub(spent_us)
+                .saturating_sub(reserve_us)
+                .max(REQUEST_SCOPE_MIN_SEARCH_US110)
+        } else {
+            budget_us
+        };
+        Ok(Self { t_recv, scope_request, virtual_clock, reserve_us, budget_us, search_budget_us })
+    }
+}
+
 fn parse_strict_i64_range(
     obj: &serde_json::Map<String, serde_json::Value>,
     key: &str,
@@ -2937,6 +3108,7 @@ fn format_shared_move_response174(
     next_outcome_p1: f32,
     next_player: i8,
     next_legal_count: usize,
+    timing: &RequestTiming110,
 ) -> String {
     let mut j = serde_json::json!({
         "move": move_val,
@@ -2970,6 +3142,18 @@ fn format_shared_move_response174(
         "early_stopped": out.stats.early_stopped,
         "root_value": out.stats.root_value,
     });
+    let request_wall_ns = timing.t_recv.elapsed().as_nanos() as u64;
+    j["api_version"] = serde_json::json!(SERVER_API_VERSION110);
+    j["clock"] = serde_json::json!(if timing.virtual_clock { "virtual" } else { "wall" });
+    j["budget_scope"] = serde_json::json!(if timing.scope_request { "request" } else { "search" });
+    j["budget_us"] = serde_json::json!(timing.budget_us);
+    j["search_budget_us"] = serde_json::json!(timing.search_budget_us);
+    j["request_wall_ms"] = serde_json::json!(request_wall_ns as f64 / 1e6);
+    if timing.scope_request {
+        j["budget_reserve_us"] = serde_json::json!(timing.reserve_us);
+        j["request_deadline_miss"] =
+            serde_json::json!(request_wall_ns > timing.budget_us.saturating_mul(1000));
+    }
     if include_visit_probs {
         j["visit_probs"] = serde_json::json!(out.stats.visit_probs);
     }
@@ -3016,10 +3200,13 @@ fn parse_shared_timing_params174(
                 .to_string(),
         ),
     };
-    let inc_vp = obj
-        .get("include_visit_probs")
-        .and_then(|v| v.as_bool())
-        .unwrap_or(false);
+    let inc_vp = match obj.get("include_visit_probs") {
+        None => false,
+        Some(v) => v.as_bool().ok_or((
+            "invalid_field_type",
+            "'include_visit_probs' must be a boolean".to_string(),
+        ))?,
+    };
     Ok((budget_us, hard_budget, seed, ply, vclock, req_eval, eval_kind, inc_vp))
 }
 
@@ -3032,6 +3219,7 @@ fn dispatch_lane_move174<G: GameState>(
     raw_line: &str,
     iters: u32,
     ctrl_opt: Option<ControllerMode166>,
+    t_recv: Instant,
     format_mv: impl Fn(G::Move) -> (u64, String),
 ) -> String {
     if state.is_terminal() {
@@ -3052,11 +3240,15 @@ fn dispatch_lane_move174<G: GameState>(
         } else {
             state.model_ply169().unwrap_or(0)
         };
+        let timing = match RequestTiming110::resolve(obj, t_recv, budget_us, vclock.is_some()) {
+            Ok(t) => t,
+            Err((c, m)) => return server_err_json(c, &m),
+        };
         let out = match runtime.run_server_move(
             lane,
             &state,
             ply,
-            budget_us,
+            timing.search_budget_us,
             ctrl_mode,
             hard_budget,
             seed,
@@ -3096,9 +3288,16 @@ fn dispatch_lane_move174<G: GameState>(
             next_out_p1,
             next_st.current_player(),
             next_st.legal_move_count(),
+            &timing,
         );
     }
 
+    if obj.contains_key("budget_scope") || obj.contains_key("budget_reserve_us") {
+        return server_err_json(
+            "invalid_budget_scope",
+            "budget_scope/budget_reserve_us apply only to production controller modes; the baseline search is iteration-bounded",
+        );
+    }
     match run_validated_generic_search(state, base_cfg, raw_line, iters) {
         Ok((best, hbar_eff, p_flip, it)) => {
             let (mv_u64, mv_str) = format_mv(best);
@@ -3123,6 +3322,17 @@ fn handle_configure_prod_origin174(
     runtime: &mut ServerProdRuntime174,
     obj: &serde_json::Map<String, serde_json::Value>,
 ) -> String {
+    // v1.1.0: a present field of the wrong type is an error, not an omitted field.
+    for k in ["lane", "gpu_spec", "evaluator_path", "rapfi_exe", "rapfi_weight", "observer_path"] {
+        if obj.get(k).is_some_and(|v| !(v.is_string() || v.is_null())) {
+            return server_err_json("invalid_field_type", &format!("'{}' must be a string", k));
+        }
+    }
+    for k in ["require_evaluator", "clear_cache"] {
+        if obj.get(k).is_some_and(|v| !(v.is_boolean() || v.is_null())) {
+            return server_err_json("invalid_field_type", &format!("'{}' must be a boolean", k));
+        }
+    }
     let lane = obj.get("lane").and_then(|v| v.as_str());
     let gpu_spec = obj.get("gpu_spec").and_then(|v| v.as_str());
     let evaluator_path = obj.get("evaluator_path").and_then(|v| v.as_str());
@@ -3150,9 +3360,15 @@ fn handle_move_request_origin174(
     runtime: &mut ServerProdRuntime174,
     obj: &serde_json::Map<String, serde_json::Value>,
     raw_line: &str,
+    t_recv: Instant,
 ) -> String {
     let game = match obj.get("game") {
-        None => "gomoku15",
+        None => {
+            return server_err_json(
+                "missing_game",
+                "'game' is required (v1.1.0 request contract; v1.0.1 silently assumed gomoku15)",
+            )
+        }
         Some(v) => match v.as_str() {
             Some(s) => s,
             None => return server_err_json("invalid_game_type", "'game' must be a string"),
@@ -3171,6 +3387,9 @@ fn handle_move_request_origin174(
 
     match game {
         "tictactoe" => {
+            if let Err((c, m)) = require_player_with_board110(obj, game) {
+                return server_err_json(c, &m);
+            }
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
                 Ok(v) if v == 1 || v == -1 => v as i8,
                 Ok(v) => {
@@ -3182,7 +3401,12 @@ fn handle_move_request_origin174(
                 Err((c, m)) => return server_err_json(c, &m),
             };
             let base = match parse_strict_board_i8(obj, 9, &[-1, 0, 1], "tictactoe") {
-                Ok(Some(b)) => TicTacToe::from_board(&b, player),
+                Ok(Some(b)) => {
+                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                        return server_err_json(c, &m);
+                    }
+                    TicTacToe::from_board(&b, player)
+                }
                 Ok(None) => TicTacToe::initial(),
                 Err((c, m)) => return server_err_json(c, &m),
             };
@@ -3190,8 +3414,11 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             dispatch_lane_move174(
-                runtime, "tictactoe", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                runtime, "tictactoe", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best as u64, format!("({},{})", best / 3, best % 3)),
             )
         }
@@ -3206,8 +3433,11 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             dispatch_lane_move174(
-                runtime, "othello6", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                runtime, "othello6", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best as u64, if best == 36 { "pass".to_string() } else { format!("({},{})", best / 6, best % 6) }),
             )
         }
@@ -3222,12 +3452,18 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             dispatch_lane_move174(
-                runtime, "othello8", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                runtime, "othello8", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best as u64, if best == 64 { "pass".to_string() } else { format!("({},{})", best / 8, best % 8) }),
             )
         }
         "gravity_connect4" => {
+            if let Err((c, m)) = require_player_with_board110(obj, game) {
+                return server_err_json(c, &m);
+            }
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
                 Ok(v) if v == 1 || v == -1 => v as i8,
                 Ok(v) => {
@@ -3239,10 +3475,15 @@ fn handle_move_request_origin174(
                 Err((c, m)) => return server_err_json(c, &m),
             };
             let base = match parse_strict_board_i8(obj, 42, &[-1, 0, 1], "gravity_connect4") {
-                Ok(Some(b)) => match Gravity::from_board_checked(&b, player) {
-                    Ok(s) => s,
-                    Err(e) => return server_err_json("invalid_board_state", &e),
-                },
+                Ok(Some(b)) => {
+                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                        return server_err_json(c, &m);
+                    }
+                    match Gravity::from_board_checked(&b, player) {
+                        Ok(s) => s,
+                        Err(e) => return server_err_json("invalid_board_state", &e),
+                    }
+                }
                 Ok(None) => Gravity::initial(),
                 Err((c, m)) => return server_err_json(c, &m),
             };
@@ -3250,12 +3491,18 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             dispatch_lane_move174(
-                runtime, "gravity_connect4", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                runtime, "gravity_connect4", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best as u64, format!("col {}", best)),
             )
         }
         "hex5" => {
+            if let Err((c, m)) = require_player_with_board110(obj, game) {
+                return server_err_json(c, &m);
+            }
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
                 Ok(v) if v == 1 || v == -1 => v as i8,
                 Ok(v) => {
@@ -3267,10 +3514,15 @@ fn handle_move_request_origin174(
                 Err((c, m)) => return server_err_json(c, &m),
             };
             let base = match parse_strict_board_i8(obj, 25, &[-1, 0, 1], "hex5") {
-                Ok(Some(b)) => match Hex::from_board_checked(&b, player) {
-                    Ok(s) => s,
-                    Err(e) => return server_err_json("invalid_board_state", &e),
-                },
+                Ok(Some(b)) => {
+                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                        return server_err_json(c, &m);
+                    }
+                    match Hex::from_board_checked(&b, player) {
+                        Ok(s) => s,
+                        Err(e) => return server_err_json("invalid_board_state", &e),
+                    }
+                }
                 Ok(None) => Hex::initial(),
                 Err((c, m)) => return server_err_json(c, &m),
             };
@@ -3278,12 +3530,18 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             dispatch_lane_move174(
-                runtime, "hex5", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                runtime, "hex5", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best as u64, format!("({},{})", best / 5, best % 5)),
             )
         }
         "gomoku7" => {
+            if let Err((c, m)) = require_player_with_board110(obj, game) {
+                return server_err_json(c, &m);
+            }
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
                 Ok(v) if v == 1 || v == -1 => v as i8,
                 Ok(v) => {
@@ -3296,6 +3554,9 @@ fn handle_move_request_origin174(
             };
             let base = match parse_strict_board_i8(obj, 49, &[-1, 0, 1], "gomoku7") {
                 Ok(Some(b)) => {
+                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                        return server_err_json(c, &m);
+                    }
                     let b12: Vec<i64> = b.iter().map(|&v| if v == 1 { 1 } else if v == -1 { 2 } else { 0 }).collect();
                     let p12 = if player == 1 { 1u8 } else { 2u8 };
                     Gomoku::from_board_12(7, 4, &b12, p12)
@@ -3307,8 +3568,11 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             dispatch_lane_move174(
-                runtime, "gomoku7", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt,
+                runtime, "gomoku7", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best as u64, format!("({},{})", best / 7, best % 7)),
             )
         }
@@ -3326,6 +3590,9 @@ fn handle_move_request_origin174(
                     "fair_opening is forbidden in gomoku15_renju mode",
                 );
             }
+            if let Err((c, m)) = require_player_with_board110(obj, game) {
+                return server_err_json(c, &m);
+            }
             let player = match parse_strict_i64_range(obj, "player", 1, -1, 1) {
                 Ok(v) if v == 1 || v == -1 => v as i8,
                 Ok(v) => {
@@ -3337,7 +3604,12 @@ fn handle_move_request_origin174(
                 Err((c, m)) => return server_err_json(c, &m),
             };
             let base = match parse_strict_board_i8(obj, 225, &[-1, 0, 1], game) {
-                Ok(Some(b)) => Gomoku15::from_board(&b, player, variant),
+                Ok(Some(b)) => {
+                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                        return server_err_json(c, &m);
+                    }
+                    Gomoku15::from_board(&b, player, variant)
+                }
                 Ok(None) => Gomoku15::new(variant),
                 Err((c, m)) => return server_err_json(c, &m),
             };
@@ -3345,6 +3617,9 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             // Route through shared run_rapfi_search170 when Rapfi evaluator is requested or attached
             let wants_rapfi = obj.get("evaluator").and_then(|v| v.as_str()) == Some("rapfi")
                 || (runtime.has_rapfi() && obj.get("evaluator").and_then(|v| v.as_str()).is_none());
@@ -3360,7 +3635,11 @@ fn handle_move_request_origin174(
                     Ok(v) => v,
                     Err((c, m)) => return server_err_json(c, &m),
                 };
-                return match runtime.run_server_rapfi_move(&state, budget_us, ctrl_mode) {
+                let timing = match RequestTiming110::resolve(obj, t_recv, budget_us, false) {
+                    Ok(t) => t,
+                    Err((c, m)) => return server_err_json(c, &m),
+                };
+                return match runtime.run_server_rapfi_move(&state, timing.search_budget_us, ctrl_mode) {
                     Ok(out) => {
                         let Some(mv) = state.idx_to_move(out.chosen_idx) else {
                             return server_err_json("illegal_move_produced", "rapfi search returned out-of-range index");
@@ -3384,18 +3663,25 @@ fn handle_move_request_origin174(
                             next_out_p1,
                             next_st.current_player(),
                             next_st.legal_move_count(),
+                            &timing,
                         )
                     }
                     Err((c, m)) => server_err_json(c, &m),
                 };
             }
             dispatch_lane_move174(
-                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt,
+                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best as u64, format!("({},{})", best as usize / 15, best as usize % 15)),
             )
         }
         _ if is_chess_game_name(game) => {
             let default_960 = game == "chess960";
+            if obj.contains_key("fen") && obj.contains_key("chess960_index") {
+                return server_err_json(
+                    "conflicting_fields",
+                    "chess: send either 'fen' or 'chess960_index', not both",
+                );
+            }
             let mut state = if let Some(fen_val) = obj.get("fen") {
                 let Some(fen) = fen_val.as_str() else {
                     return server_err_json("invalid_fen", "'fen' must be a string");
@@ -3440,8 +3726,11 @@ fn handle_move_request_origin174(
                     state = state.apply_move(cmv);
                 }
             }
+            if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
+                return server_err_json(c, &m);
+            }
             dispatch_lane_move174(
-                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt,
+                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| (best.0 as u64, best.to_uci()),
             )
         }
@@ -3496,6 +3785,9 @@ fn handle_move_request_origin174(
                 Ok(v) => v as u16,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            if let Err((c, m)) = require_player_with_board110(obj, game) {
+                return server_err_json(c, &m);
+            }
             let player = match parse_strict_i64_range(obj, "player", 1, 1, 2) {
                 Ok(v) => v as u8,
                 Err((c, m)) => return server_err_json(c, &m),
@@ -3514,9 +3806,13 @@ fn handle_move_request_origin174(
                 Ok(s) => s,
                 Err((c, m)) => return server_err_json(c, &m),
             };
+            let go_side_to_move: i64 = if state.current_player() == 1 { 1 } else { 2 };
+            if let Err((c, m)) = check_player_matches_state110(obj, game, go_side_to_move) {
+                return server_err_json(c, &m);
+            }
             let lane_key = if size == 9 { "go9_cn" } else { game };
             dispatch_lane_move174(
-                runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt,
+                runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt, t_recv,
                 |best| {
                     let ms = if best as usize == size * size {
                         "pass".to_string()
@@ -3540,6 +3836,7 @@ pub fn serve() {
         let Some(input) = read_stdin_command() else {
             break;
         };
+        let t_recv110 = Instant::now();
 
         // Bump ring buffer epoch at command start so Python ignores stale slots
         if let Some(ring) = global_ring_buffer() {
@@ -3770,7 +4067,10 @@ pub fn serve() {
                     Err(e) => server_err_json("sample_openings_failed", &e),
                 }
             }
-            "move" | "search" => handle_move_request_origin174(&mut prod_runtime174, &parsed_obj, &line),
+            "version" => server_version_json110(),
+            "move" | "search" => {
+                handle_move_request_origin174(&mut prod_runtime174, &parsed_obj, &line, t_recv110)
+            }
             other => server_err_json("unknown_cmd", &format!("unknown cmd: {}", other)),
         };
         {
@@ -9826,5 +10126,79 @@ mod tests {
             100,
             "credits leaked: remaining != capacity"
         );
+    }
+}
+
+#[cfg(test)]
+mod contract110_tests {
+    use super::*;
+
+    fn obj(v: serde_json::Value) -> serde_json::Map<String, serde_json::Value> {
+        v.as_object().expect("test object").clone()
+    }
+
+    #[test]
+    fn alternating_parity_gives_side_to_move() {
+        assert_eq!(alternating_side_to_move110(&[0; 9], "t").unwrap(), 1);
+        assert_eq!(alternating_side_to_move110(&[1, 0, 0, 0, 0, 0, 0, 0, 0], "t").unwrap(), -1);
+        assert_eq!(alternating_side_to_move110(&[1, 1, 0, -1, -1, 0, 0, 1, 0], "t").unwrap(), -1);
+        assert_eq!(alternating_side_to_move110(&[1, 1, 0, -1, -1, 0, 0, 0, 0], "t").unwrap(), 1);
+        for bad in [[-1, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0]] {
+            assert_eq!(alternating_side_to_move110(&bad, "t").unwrap_err().0, "invalid_board_state");
+        }
+    }
+
+    #[test]
+    fn board_requires_consistent_player() {
+        let b = [1, 1, 0, -1, -1, 0, 0, 1, 0];
+        assert_eq!(check_board_parity110(&b, 1, "t").unwrap_err().0, "player_parity_mismatch");
+        assert!(check_board_parity110(&b, -1, "t").is_ok());
+        let with_board = obj(serde_json::json!({"game": "tictactoe", "board": b}));
+        assert_eq!(require_player_with_board110(&with_board, "tictactoe").unwrap_err().0, "missing_player");
+        let history_only = obj(serde_json::json!({"game": "tictactoe", "moves": [4]}));
+        assert!(require_player_with_board110(&history_only, "tictactoe").is_ok());
+    }
+
+    #[test]
+    fn explicit_player_must_match_history() {
+        let o = obj(serde_json::json!({"moves": [4], "player": 1}));
+        assert_eq!(check_player_matches_state110(&o, "tictactoe", -1).unwrap_err().0, "player_mismatch");
+        assert!(check_player_matches_state110(&o, "tictactoe", 1).is_ok());
+        assert!(check_player_matches_state110(&obj(serde_json::json!({"moves": [4]})), "tictactoe", -1).is_ok());
+        let typed = obj(serde_json::json!({"moves": [4], "player": "x"}));
+        assert_eq!(check_player_matches_state110(&typed, "tictactoe", -1).unwrap_err().0, "invalid_field_type");
+    }
+
+    #[test]
+    fn request_timing_scopes() {
+        let t0 = Instant::now();
+        let s = RequestTiming110::resolve(&obj(serde_json::json!({})), t0, 8000, false).unwrap();
+        assert!(!s.scope_request && s.search_budget_us == 8000);
+        let r = RequestTiming110::resolve(
+            &obj(serde_json::json!({"budget_scope": "request", "budget_reserve_us": 1000})),
+            t0,
+            8000,
+            false,
+        )
+        .unwrap();
+        assert!(r.scope_request && r.search_budget_us <= 7000);
+        assert!(r.search_budget_us >= REQUEST_SCOPE_MIN_SEARCH_US110);
+        let floor = RequestTiming110::resolve(
+            &obj(serde_json::json!({"budget_scope": "request", "budget_reserve_us": 9000})),
+            t0,
+            8000,
+            false,
+        )
+        .unwrap();
+        assert_eq!(floor.search_budget_us, REQUEST_SCOPE_MIN_SEARCH_US110);
+        let cases = [
+            (serde_json::json!({"budget_scope": "request"}), true, "invalid_budget_scope"),
+            (serde_json::json!({"budget_reserve_us": 10}), false, "invalid_budget_scope"),
+            (serde_json::json!({"budget_scope": "wall"}), false, "invalid_budget_scope"),
+            (serde_json::json!({"budget_scope": 1}), false, "invalid_field_type"),
+        ];
+        for (o, vclock, code) in cases {
+            assert_eq!(RequestTiming110::resolve(&obj(o), t0, 8000, vclock).unwrap_err().0, code);
+        }
     }
 }

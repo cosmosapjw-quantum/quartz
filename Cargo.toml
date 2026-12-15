@@ -1,6 +1,6 @@
 [package]
 name = "mcts_demo"
-version = "0.3.0"
+version = "1.1.0"
 edition = "2021"
 
 [features]
@@ -37,8 +37,11 @@ tempfile = "3"
 
 [profile.release]
 opt-level = 3
-lto = "fat"
-codegen-units = 1
+# v1.1.0: the published binaries have been built without LTO and with 8 codegen units since
+# v1.0.1 (that release passed both as CARGO_PROFILE_RELEASE_* overrides). Recording them here
+# makes a plain `cargo build --release` produce the configuration that ships and is measured.
+lto = false
+codegen-units = 8
 # panic = "abort" intentionally NOT set: tests use catch_unwind / should_panic
 # in places, and some Python FFI consumers expect unwinding panics. If a future
 # audit confirms no live consumer relies on unwind, switching to abort would
