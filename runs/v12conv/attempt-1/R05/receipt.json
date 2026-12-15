@@ -1,0 +1,42 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R05",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T06:59:01Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "16.14",
+   "23.39",
+   "23.98"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 5524 MiB, 10 %"
+ },
+ "parents": [
+  "R04"
+ ],
+ "status": "DONE",
+ "verdict": "Proposition 1 (per-request risk ledger: union bound plus tower property, no independence between steps needed) and Proposition 2 (per-lane risk account with carry-over, expected exceedance share <= alpha* + A0/k) derived. Excess risk equals the summed under-estimation of the conditional survival at the slacks used. Step-cost survival bound with a compute part and a stall part; first-stage bounded wait and fallback; locked-decision stop exact for decide162/Eb given an upper bound on remaining simulations; ACI deterministic bound not claimed because its Lemma 4.1 premise fails under OS stalls.",
+ "commands": [],
+ "exit_codes": {},
+ "checks": {
+  "units": "ns, saturating u64",
+  "zero_budget": "fallback move, counted as exceedance when L > B",
+  "terminal_cost_subtracted_once": true
+ },
+ "new_candidates": [
+  "K-R05"
+ ],
+ "next": [
+  "R06"
+ ],
+ "outputs_sha256": {
+  "derivation.md": "c46423f1b9b4fb57d1641b00a6240ebe2ad207002cf48b5ad456f0453d9685bd",
+  "drift.md": "6af74dda024fa15d6e2bee88de9fdb675d13abd306e3581c22e5c25fadc2b69a"
+ }
+}
