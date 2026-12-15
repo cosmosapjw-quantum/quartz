@@ -1,0 +1,66 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R02",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T06:44:57Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "23.80",
+   "23.08",
+   "21.47"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 5526 MiB, 15 %"
+ },
+ "parents": [
+  "R01"
+ ],
+ "status": "DONE",
+ "verdict": "Lineage of 1,517 rows built from committed sources: Origin165 and Origin166 candidates (20 each), Origin167-170 round records, the 1,392-rule MathHarness corpus (counts per round match the Origin174 corpus exactly), Origin171-174 components and the QuartzVoiLc174 candidate, 30 v1.1.0 changes, 7 corrections and the open G_PROD_04 status, 13 opt commits, 12 history records and 6 GPU A/B results, plus the original concepts mapped to code and K-R02. One ID gap: opt C6 has no commit, record or report entry. Four findings, verified: MathHarness latency term always zero (as-coded weights equal the published ones to 0.0; the rows carry 'us', not 'cost'), teacher_transfer holds 15.2% of the operator mass, the GPU A/B never requested visit_probs, and the C6 gap. Withdrawal design keeps the C14 approval lines and adds hash-chained WITHDRAWN events that every consumer folds before use.",
+ "commands": [
+  "python3 scripts/r02_lineage.py attempt-1/R02/lineage.jsonl > lineage_summary.json",
+  "python3 scripts/r02_mathharness_check.py > mathharness_check.json",
+  "python3 scripts/r02_add_original.py attempt-1/R02/lineage.jsonl"
+ ],
+ "exit_codes": {
+  "r02_lineage": 0,
+  "r02_mathharness_check": 0,
+  "r02_add_original": 0
+ },
+ "checks": {
+  "rule_corpus_rows": 1392,
+  "rule_rounds_match_origin174": true,
+  "origin165_ids_contiguous": true,
+  "origin166_ids_contiguous": true,
+  "opt_id_gaps": [
+   "C6"
+  ],
+  "mathharness_as_coded_equals_published": true,
+  "latency_term_always_zero": true
+ },
+ "new_candidates": [
+  "K-R02"
+ ],
+ "findings": [
+  "F-R02-1 (P1): MathHarness latency term never active (field mismatch 'us' vs 'cost')",
+  "F-R02-2 (P1): teacher_transfer operator carries 15.2% of the MathHarness mass",
+  "F-R02-3 (P1): GPU-path A/B compared visit_probs as missing on both sides",
+  "F-R02-4 (P2): opt C6 missing from all records",
+  "v1.1.0 quiet-window run 1: G_PROD_04 fail at load 13-22 (8117.6 us, 4 block-0 overruns); appended to the v1.1.0 GATE_REPORT as a post-release record (release branch ccf58977)"
+ ],
+ "next": [
+  "R03"
+ ],
+ "outputs_sha256": {
+  "drift.md": "5343bb1e9180ec2af1be7821aaf5e58825060790f58180ee616a09ceb9490ab3",
+  "lineage.jsonl": "0f7e2ab836cc7eb1549a4e458f03b11aabdfe6c2e0c514335a0261fb3957d67b",
+  "lineage_summary.json": "61649ce009e5a2def15b129e8e8d47e3eca5fe68cae908ac78d40836d733d28a",
+  "mathharness_check.json": "e54051116b5dea1c47b2742fd8f0945bab7d446f2ba63fdd7693adda73806f1a",
+  "withdrawal_design.md": "fe699e5e67eef92a48e6c14aa4aea94de227ed3c9a7fe37b5e0a7e67bc867fa0"
+ }
+}

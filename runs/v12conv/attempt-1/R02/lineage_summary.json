@@ -1,0 +1,94 @@
+{
+ "rows": 1510,
+ "by_scope": {
+  "origin165": 20,
+  "origin166": 20,
+  "origin167": 1,
+  "origin168": 1,
+  "origin169": 1,
+  "origin170": 1,
+  "origin169_inherited": 1311,
+  "origin169_stage": 20,
+  "origin170_stage": 21,
+  "origin171_stage": 20,
+  "origin172_stage": 20,
+  "origin171": 3,
+  "origin172": 5,
+  "origin173": 4,
+  "origin174": 6,
+  "v110": 25,
+  "opt_v12": 31
+ },
+ "by_kind": {
+  "candidate": 41,
+  "round": 4,
+  "rule": 1392,
+  "component": 16,
+  "weights": 1,
+  "change": 30,
+  "correction": 7,
+  "gate_status": 1,
+  "evaluation": 18
+ },
+ "rule_operators": {
+  "retain_named_component": 180,
+  "variance_allocation": 16,
+  "teacher_transfer": 309,
+  "lifetime_gate": 141,
+  "proof_to_shadow": 79,
+  "pc_cache": 13,
+  "coreset": 34,
+  "typed_guard": 519,
+  "primary": 101
+ },
+ "rule_rounds": {
+  "origin169_inherited": 1311,
+  "origin169_stage": 20,
+  "origin170_stage": 21,
+  "origin171_stage": 20,
+  "origin172_stage": 20
+ },
+ "rule_rounds_expected": {
+  "origin169_inherited": 1311,
+  "origin169_stage": 20,
+  "origin170_stage": 21,
+  "origin171_stage": 20,
+  "origin172_stage": 20
+ },
+ "gaps": [
+  {
+   "scope": "opt_v12",
+   "missing_ids": [
+    "C6"
+   ],
+   "note": "no commit, history record or report entry carries this ID"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F-R02-1",
+   "severity": "P1",
+   "what": "mutate.py weights read r.get('sel_cost', r.get('cost', 1.0)) but the 1,392 rows carry latency as 'us'; the latency term 0.15*max(0, cost-1) is therefore always 0 and the documented latency cost never enters the MathHarness weights",
+   "consumer": "tools/quartz174/mutate.py:compute_clone_normalized_mathharness_weights",
+   "fix_node": "C05"
+  },
+  {
+   "id": "F-R02-2",
+   "severity": "P1",
+   "what": "309 of the 1,392 rules use the operator 'teacher_transfer'; the weights give it mass although teacher-student transfer is excluded by spec invariant I9_teacher_free and by this plan",
+   "fix_node": "C05 (exclude the operator from candidate generation, keep the rows as history)"
+  },
+  {
+   "id": "F-R02-3",
+   "severity": "P1",
+   "what": "the GPU-path A/B never requested visit_probs (include_visit_probs absent), so the field compared as missing==missing on both sides; the 0-mismatch results above do not cover visit distributions",
+   "fix_node": "C03/C05"
+  },
+  {
+   "id": "F-R02-4",
+   "severity": "P2",
+   "what": "the opt history has no C6 (commits jump from C5 to C7); recorded as a gap, not reconstructed",
+   "fix_node": "R02 (recorded)"
+  }
+ ]
+}
