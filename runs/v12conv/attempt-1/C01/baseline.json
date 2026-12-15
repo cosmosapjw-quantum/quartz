@@ -1,0 +1,409 @@
+{
+ "S_minus_v110_files": [
+  "docs/superpowers/plans/quartz-v1.2-20261215/DAG.json",
+  "docs/superpowers/plans/quartz-v1.2-20261215/HANDOFF_KO.md",
+  "docs/superpowers/plans/quartz-v1.2-20261215/PLAN_KO.md",
+  "docs/superpowers/plans/quartz-v1.2-20261215/check_plan.py"
+ ],
+ "S_source_equals_v110_outside_docs": true,
+ "decision": "S (source identical to v1.1.0 outside docs, src/games equal to the frozen commit) is the release path; C14R keeps its three src/games changes and stays a research comparator outside S",
+ "decision_parity_reproduction": {
+  "binaries": {
+   "S_rebuild": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+   "c14r_574ea560": "c03737a43f5eedb11627f3f67da228f47ae1c22d80e14334ba08c25e5be98385",
+   "v110_published": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819"
+  },
+  "mismatches_per_lane": {
+   "chess": 0,
+   "go9_cn": 0,
+   "gomoku15_omok": 0,
+   "gomoku7": 0,
+   "gravity_connect4": 0,
+   "hex5": 0,
+   "othello6": 0,
+   "othello8": 0,
+   "tictactoe": 0
+  },
+  "mismatches_total": 0,
+  "recorded_earlier": "decision_parity_cpu_rc2.json (v1.1.0 release evidence): 0 mismatches; opt history c14r_vs_v110 accepted on the CPU path",
+  "requests_per_lane": {
+   "chess": 128,
+   "go9_cn": 100,
+   "gomoku15_omok": 192,
+   "gomoku7": 180,
+   "gravity_connect4": 192,
+   "hex5": 135,
+   "othello6": 128,
+   "othello8": 128,
+   "tictactoe": 96
+  },
+  "requests_total": 1279
+ },
+ "identity_rule": "the version string is the same (crate 1.1.0) for v1.1.0, S and C14R; binaries are identified by SHA-256 only",
+ "models_and_observers": {
+  "models": {
+   "fit171_p0_s1711_alloc_spread.pt": {
+    "bytes": 5307223,
+    "expected": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+    "match": true,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/models/fit171_p0_s1711_alloc_spread.pt",
+    "present": true,
+    "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"
+   },
+   "fit174_gen2_s1941_mean.pt": {
+    "bytes": 5306849,
+    "expected": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+    "match": true,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/models/fit174_gen2_s1941_mean.pt",
+    "present": true,
+    "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca"
+   }
+  },
+  "observers": {
+   "obs_lofgo_no_chess_plastic_ctm.bin": {
+    "bytes": 8652,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_chess_plastic_ctm.bin",
+    "present": true,
+    "sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff"
+   },
+   "obs_lofgo_no_connect4_plastic_ctm.bin": {
+    "bytes": 8652,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_connect4_plastic_ctm.bin",
+    "present": true,
+    "sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901"
+   },
+   "obs_lofgo_no_go_plastic_ctm.bin": {
+    "bytes": 8652,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_go_plastic_ctm.bin",
+    "present": true,
+    "sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77"
+   },
+   "obs_lofgo_no_gomoku_plastic_ctm.bin": {
+    "bytes": 8652,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_gomoku_plastic_ctm.bin",
+    "present": true,
+    "sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf"
+   },
+   "obs_lofgo_no_hex_plastic_ctm.bin": {
+    "bytes": 8652,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_hex_plastic_ctm.bin",
+    "present": true,
+    "sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855"
+   },
+   "obs_lofgo_no_othello_plastic_ctm.bin": {
+    "bytes": 8652,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_othello_plastic_ctm.bin",
+    "present": true,
+    "sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76"
+   },
+   "obs_lofgo_no_tictactoe_plastic_ctm.bin": {
+    "bytes": 8652,
+    "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_tictactoe_plastic_ctm.bin",
+    "present": true,
+    "sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+   }
+  }
+ },
+ "node": "C01",
+ "paths": {
+  "F_C14R": {
+   "binary_path": "~/quantum/research/quartz_v110_release_20261215_run/v12/bins/mcts_demo_574ea560_c14r",
+   "binary_sha256": "c03737a43f5eedb11627f3f67da228f47ae1c22d80e14334ba08c25e5be98385",
+   "commit": "574ea5609386ee738832580b3cb0be3c6c4102de",
+   "eligible_for_S": false,
+   "src_games_diff_vs_frozen": [
+    "src/games/chess.rs",
+    "src/games/go.rs",
+    "src/games/gomoku15.rs"
+   ],
+   "tree": "f0e11976c8977957d87a55857d4076f2cf6614b7",
+   "version_string": "mcts_demo 1.1.0 (quartz server api 1.1)"
+  },
+  "S": {
+   "binary_path": "~/quantum/research/quartz_v12_convergence_20261215_run/bins/mcts_demo_S_bfefd9b1",
+   "binary_sha256": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+   "commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+   "eligible_for_S": true,
+   "src_games_diff_vs_frozen": [],
+   "tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+   "version_string": "mcts_demo 1.1.0 (quartz server api 1.1)"
+  },
+  "v1.1.0": {
+   "binary_path": "~/quantum/research/quartz_v110_release_20261215_run/bins/mcts_demo_v110_e02c7736",
+   "binary_sha256": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+   "commit": "d62739947d4f12ec414b863e4608133bcf973ce9",
+   "eligible_for_S": true,
+   "src_games_diff_vs_frozen": [],
+   "tree": "6e4484f11efea5340f6d79d1b80dfad608e34b0c",
+   "version_string": "mcts_demo 1.1.0 (quartz server api 1.1)"
+  }
+ },
+ "rebuild_reproduction": {
+  "S_rebuild_sha256": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+  "bit_identical": true,
+  "build": "tools/release/build_release.sh with the shared research target, rustc 1.100.1",
+  "v110_published_sha256": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819"
+ },
+ "schema": "quartz_v12conv_baseline/1",
+ "spec": {
+  "gates": {
+   "G_PROD_01": {
+    "clauses": {
+     "gpu_cache_invalidation_on_weights_digest_pass": {
+      "op": "==",
+      "value": true
+     },
+     "joseph_rls_psd_cholesky_err_max": {
+      "op": "<=",
+      "value": 1e-12
+     },
+     "observer_cross_root_isolation_pass": {
+      "op": "==",
+      "value": true
+     },
+     "plastic_ctm_frobenius_clamp_max": {
+      "op": "<=",
+      "value": 0.5001
+     },
+     "rust_release_unit_tests_fail": {
+      "op": "==",
+      "value": 0
+     }
+    },
+    "title": "Memory Safety, Bounds, Joseph-RLS PSD & Observer/Cache Isolation"
+   },
+   "G_PROD_02": {
+    "clauses": {
+     "exact_regret_othello6_quartz_prod_le_fixed": {
+      "op": "<=",
+      "value": 0.002
+     },
+     "exact_regret_tictactoe_quartz_prod_le_fixed": {
+      "op": "<=",
+      "value": 0.002
+     },
+     "observer_does_not_override_controller_action": {
+      "op": "==",
+      "value": true
+     },
+     "observer_pytorch_vs_rust_max_abs_err": {
+      "op": "<=",
+      "value": 1e-05
+     },
+     "plastic_ctm_us_per_tick_max": {
+      "op": "<=",
+      "value": 25.0
+     }
+    },
+    "title": "CPU PlasticCTM Observer AVX2/FMA Parity, Latency & Controller Exact Regret"
+   },
+   "G_PROD_03": {
+    "clauses": {
+     "bit_identical_sha256_match": {
+      "op": "==",
+      "value": true
+     },
+     "git_archive_clean_rebuild_exit_code": {
+      "op": "==",
+      "value": 0
+     },
+     "no_target_cpu_native_in_build_flags": {
+      "op": "==",
+      "value": true
+     },
+     "portable_avx2_fma_dispatch_no_native_flag": {
+      "op": "==",
+      "value": true
+     }
+    },
+    "title": "Clean-Archive Bit-Identical Reproducible Build & Portable Runtime AVX2/FMA Dispatch"
+   },
+   "G_PROD_04": {
+    "clauses": {
+     "all_9_lanes_perspective_and_odd_ply_mismatches": {
+      "op": "==",
+      "value": 0
+     },
+     "chess_codec_500_games_mismatches": {
+      "op": "==",
+      "value": 0
+     },
+     "gpu_peak_vram_mib_max": {
+      "op": "<=",
+      "value": 4096.0
+     },
+     "hard_budget_8ms_all_9_lanes_p95_us_max": {
+      "op": "<=",
+      "value": 8000.0
+     },
+     "hard_budget_8ms_block0_overruns": {
+      "op": "==",
+      "value": 0
+     },
+     "hard_budget_8ms_queries_gt_12ms_count": {
+      "op": "==",
+      "value": 0
+     },
+     "key169_six_component_perturbation_false_hits": {
+      "op": "==",
+      "value": 0
+     },
+     "tier_1_12_48_cuda_graph_max_abs_err": {
+      "op": "<=",
+      "value": 0.0001
+     }
+    },
+    "title": "Full 9-Lane / 7-Family Perspective, Codec, Key169, Tier-(1,12,48) Parity & HardBudget(8ms) Latency"
+   },
+   "G_PROD_05": {
+    "clauses": {
+     "legacy_v5_eb_5lane_60rec_mismatches": {
+      "op": "==",
+      "value": 0
+     },
+     "rollback_tt_reuse_0_peak_bytes": {
+      "op": "==",
+      "value": 0
+     },
+     "server_1200_query_tt_pool_peak_mib_max": {
+      "op": "<=",
+      "value": 32.0
+     },
+     "server_malformed_and_renju_fair_rejection_panics": {
+      "op": "==",
+      "value": 0
+     },
+     "server_quartz_prod_and_baseline_modes_ok": {
+      "op": "==",
+      "value": true
+     },
+     "server_steady_state_rss_drift_mib_max": {
+      "op": "<=",
+      "value": 16.0
+     }
+    },
+    "title": "Production Server Lifecycle, Memory Cap, Rollback & Legacy V5_eb Non-Interference"
+   },
+   "G_PROD_06": {
+    "clauses": {
+     "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": {
+      "op": ">=",
+      "value": -15.0
+     },
+     "bt_mle_quartz_prod_vs_fixed_elo_min": {
+      "op": ">=",
+      "value": 0.0
+     },
+     "multigen_all7_teacher_free_I9": {
+      "op": "==",
+      "value": true
+     },
+     "multigen_causal_interventions_verified": {
+      "op": "==",
+      "value": true
+     },
+     "multigen_gen2_all7_non_degradation_vs_gen0": {
+      "op": "==",
+      "value": true
+     },
+     "primary_gpu_suites_lower95_min": {
+      "op": ">=",
+      "value": 0.45
+     },
+     "primary_gpu_suites_macro_score_min": {
+      "op": ">=",
+      "value": 0.5
+     },
+     "primary_gpu_suites_per_lane_failures": {
+      "lane_fail_def": "score < 0.40 OR upper95 < 0.50",
+      "op": "==",
+      "value": 0
+     },
+     "rapfi_freestyle_and_fair_score_min": {
+      "op": ">=",
+      "value": 0.5
+     },
+     "same_evaluator_verified_100pct": {
+      "op": "==",
+      "value": true
+     }
+    },
+    "title": "Powered Same-Evaluator Arena Dominance & Teacher-Free Multi-Generation all7 Co-Evolution"
+   },
+   "G_PROD_07": {
+    "clauses": {
+     "adversarial_audit_pytest_passed": {
+      "op": "==",
+      "value": 14
+     },
+     "adversarial_audit_pytest_skipped": {
+      "op": "==",
+      "value": 0
+     },
+     "external_8_engines_available_count": {
+      "op": "==",
+      "value": 8
+     },
+     "external_8_engines_illegal_moves": {
+      "op": "==",
+      "value": 0
+     },
+     "openspiel_othello6_500_games_mismatches": {
+      "op": "==",
+      "value": 0
+     },
+     "openspiel_othello8_500_games_mismatches": {
+      "op": "==",
+      "value": 0
+     },
+     "rapfi_renju_305_boards_mismatches": {
+      "op": "==",
+      "value": 0
+     }
+    },
+    "title": "External Rules Oracles & Engine Coverage (OpenSpiel Othello6/8, Chess SB4, Rapfi 305-Board Renju, 8 Engines)"
+   },
+   "G_PROD_08": {
+    "clauses": {
+     "cargo_test_idea_foundry_failures": {
+      "op": "==",
+      "value": 0
+     },
+     "cargo_test_release_failures": {
+      "op": "==",
+      "value": 0
+     },
+     "cargo_test_release_passed_min": {
+      "op": ">=",
+      "value": 900
+     },
+     "historical_replay_220_inputs_pass": {
+      "op": "==",
+      "value": true
+     },
+     "provenance_skeleton_files_untouched": {
+      "op": "==",
+      "value": true
+     },
+     "pytest_full_suite_failures": {
+      "op": "==",
+      "value": 0
+     }
+    },
+    "title": "Full Rust + Python Regression Suite, Idea-Foundry Feature Gate & Clean Replay"
+   }
+  },
+  "invariants": {
+   "I9_teacher_free": "zero_teacher_distillation",
+   "cpu_observer_role": "PlasticCTM_observer_only_mathematical_controller_decides",
+   "no_src_games_edits": "src/games_frozen_from_audited_commit_aa2e1332",
+   "same_evaluator_arena": "every_match_pairs_identical_nn_or_rapfi_weights_sha256",
+   "shared_architecture": "all_7_game_families_zero_per_game_optuna"
+  },
+  "n_clauses": 51,
+  "n_gates": 8,
+  "path": "docs/production/PRODUCTION_GATES_SPEC.json",
+  "policy": "Berger Intersection-Union Composite Gate (zero threshold loosening post-registration; PRODUCTION_RELEASE_APPROVED iff ALL 8 gates PASS AND adversarial audit converges to P0==0 and P1==0)",
+  "sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+ }
+}

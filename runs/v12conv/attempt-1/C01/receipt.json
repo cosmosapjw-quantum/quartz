@@ -1,0 +1,58 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C01",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T07:15:25Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "8.82",
+   "15.01",
+   "20.07"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "R10"
+ ],
+ "status": "DONE",
+ "verdict": "Three paths separated. S (bfefd9b1) differs from v1.1.0 only in the plan docs; its clean path-independent rebuild with the pinned rustc 1.100.1 is bit-identical to the published v1.1.0 binary e02c7736 (82 s with the shared research target). The recorded CPU decision parity was reproduced: 1,279 requests per binary over 9 lanes, 0 mismatches among v1.1.0, the S rebuild and C14R (c03737a4). C14R has three src/games changes against the frozen aa2e1332 and stays outside S. All three binaries report the same version string, so identity is by SHA-256 only. Spec parsed: 5 invariants, 8 gates, 51 clauses.",
+ "commands": [
+  "tools/release/build_release.sh (CARGO_TARGET_DIR = shared research target)",
+  "venv/bin/python -B tools/release/decision_parity.py C01/decision_parity_reproduction.json v110_published=... S_rebuild=... c14r_574ea560=...",
+  "python3 scripts/c01_baseline.py attempt-1/C01"
+ ],
+ "exit_codes": {
+  "build_release": 0,
+  "decision_parity": 0,
+  "c01_baseline": 0
+ },
+ "checks": {
+  "S_rebuild_equals_e02c7736": true,
+  "cpu_parity_requests": 1279,
+  "cpu_parity_mismatches": 0,
+  "gates": 8,
+  "clauses": 51,
+  "invariants": 5,
+  "F_eligible_for_S": false
+ },
+ "digests": {
+  "S_binary": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+  "F_binary": "c03737a43f5eedb1"
+ },
+ "next": [
+  "C02"
+ ],
+ "outputs_sha256": {
+  "baseline.json": "d97238d7ff4590f0fd4999d2a2961d9464a0d1c09379c312fc3cd32d75d5f290",
+  "decision_parity_reproduction.json": "eeec1d604f71d3255e1c290f99047efa8a4575a3ffccf97461850f50e6a68ead",
+  "drift.md": "c9d22c227ecf2ebda861528408adba2017cefd44e2732da9531faa49af258a6c",
+  "storage_after.json": "de73b07250edcbe2c936b6ac775c47f41c17208f4e94910e541693788e4d933c",
+  "storage_before.json": "8b270c76cee00ad1dbf3cf081f1d0f8d89796c9dfbae6f4efdaae16e6dc8a87d"
+ }
+}
