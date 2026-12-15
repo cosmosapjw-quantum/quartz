@@ -1,0 +1,291 @@
+{
+ "schema": "quartz_v12conv_inventory/1",
+ "node": "N00",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T06:29:37Z",
+ "plan": {
+  "ref": "refs/heads/plan/quartz-v1.2-production-20261215",
+  "pinned_sha": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+  "remote_sha": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+  "parent": "d62739947d4f12ec414b863e4608133bcf973ce9",
+  "diff_vs_parent": [
+   "A\tdocs/superpowers/plans/quartz-v1.2-20261215/DAG.json",
+   "A\tdocs/superpowers/plans/quartz-v1.2-20261215/HANDOFF_KO.md",
+   "A\tdocs/superpowers/plans/quartz-v1.2-20261215/PLAN_KO.md",
+   "A\tdocs/superpowers/plans/quartz-v1.2-20261215/check_plan.py"
+  ],
+  "files_sha256": {
+   "DAG.json": "af96d7bf301d69a2ca1619a208f71de6c8d7f71339d60a12a5578492138546cb",
+   "HANDOFF_KO.md": "2c63551ef8c00d77d475b1a83912e7d8ed814f866074c92a24d4cba4ede49778",
+   "PLAN_KO.md": "69288fd3abd0a56575056c6431cb4491b5090df55cc4280d3cb2fb32551e5f6a",
+   "check_plan.py": "a80b4e97e32ef526fb05ead0f73a50b6a816de15e197b6ae915bf034201ea616"
+  }
+ },
+ "git": {
+  "origin": "https://github.com/cosmosapjw-quantum/quartz.git",
+  "research_head": "a1fdf4e1ae14b0d5ca2b98494e234b5e427907a4",
+  "research_head_expected": "a1fdf4e1ae14b0d5ca2b98494e234b5e427907a4",
+  "c14r": "574ea5609386ee738832580b3cb0be3c6c4102de",
+  "c14r_subject": "v1.2 C14 fix: restore the seven-slot board-history ring",
+  "s_branch": "research/quartz-v1.2-convergence-20261215",
+  "s_head": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+  "s_sparse_paths": 91,
+  "worktrees": [
+   "~/quantum/research/quartz_origin167_gate_remediation_run_20261209/quartz.git  eae00fb0 [research/quartz-origin166-coevol-arch-20261208]",
+   "~/quantum/research/quartz_origin173_prod_release_20261214                     b66c0388 [release/quartz-origin173-production-20261214]",
+   "~/quantum/research/quartz_v110_release_20261215                               d6273994 [release/quartz-v1.1.0-production-20261215]",
+   "~/quantum/research/quartz_v120_opt_20261215                                   a1fdf4e1 [research/quartz-v1.2-opt-20261215]",
+   "~/quantum/research/quartz_v12_convergence_20261215                            bfefd9b1 [research/quartz-v1.2-convergence-20261215]",
+   "~/quantum/research/quartz_v12_convergence_evidence_20261215                   00000000 [evidence/quartz-v1.2-convergence-20261215]"
+  ],
+  "remote_tags": {
+   "v1.0.0-quartz-origin173": {
+    "tag_object": "2c7446600d9b1c44336357fb34c073a6463dc9ff",
+    "peeled": "b66c03887ea3c16d7f7034089a3f86016999ec5b"
+   },
+   "v1.0.1-quartz-origin174": {
+    "tag_object": "29af32fc3e078ec5a18a964e8778331dab95f6cd",
+    "peeled": "8f7356b5c220caabc19f68ab60e8dafc8284f733"
+   },
+   "v1.1.0": {
+    "tag_object": "df48bc857ac94f188d6bfed9f8516546d1391d1a",
+    "peeled": "d62739947d4f12ec414b863e4608133bcf973ce9"
+   }
+  },
+  "remote_branches": {
+   "release/quartz-v1.1.0-production-20261215": "d62739947d4f12ec414b863e4608133bcf973ce9",
+   "plan/quartz-v1.2-production-20261215": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+   "evidence/quartz-origin174-production": "cd689f5f08643d9433e3ad5cf7deb1662967146c",
+   "main": "3e303aef0a0a534d1ccc8b72289a72b7fd0dc901",
+   "research/quartz-v1.2-convergence-20261215": null,
+   "evidence/quartz-v1.2-convergence-20261215": null,
+   "research/quartz-v1.2-opt-20261215": null
+  }
+ },
+ "games_diff": {
+  "frozen_base": "aa2e1332ad672907ab765244f3516be2a561b5a1",
+  "frozen_vs_v1.1.0": [],
+  "frozen_vs_research_a1fdf4e1": [
+   "src/games/chess.rs",
+   "src/games/go.rs",
+   "src/games/gomoku15.rs"
+  ],
+  "v1.1.0_vs_research_a1fdf4e1": [
+   "src/games/chess.rs",
+   "src/games/go.rs",
+   "src/games/gomoku15.rs"
+  ],
+  "frozen_vs_S_head": [],
+  "S_untracked_or_modified_games": [],
+  "research_commits_touching_games": [
+   "574ea560 v1.2 C14 fix: restore the seven-slot board-history ring",
+   "f5a90132 v1.2 C14: Go in-place transitions without history copies or board saves",
+   "375a4297 v1.2 C12, C13: capped Gomoku15 win scan; bit-parallel Omok qualifying lines",
+   "13cea171 v1.2 C11: per-line Omok forbidden check",
+   "14f6acd5 v1.2 C10: Go transitions without throw-away allocations",
+   "133d6f18 v1.2 C7, C8: compile-time chess attack tables; u8 move list in Gomoku15",
+   "8a02bb66 v1.2 C1 hybrid, exhaustive Omok lemma test, GPU-path A/B tool, optimization report",
+   "63504b09 v1.2 C1-C3: one-pass TT batch grouping; Omok/Renju forbidden pre-filter; NB mask table"
+  ]
+ },
+ "binaries": {
+  "v1.1.0_release": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/bins/mcts_demo_v110_rc_final",
+   "present": true,
+   "bytes": 31512816,
+   "sha256": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+   "expected": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+   "match": true
+  },
+  "c14r_research": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/v12/bins/mcts_demo_574ea560_c14r",
+   "present": true,
+   "bytes": 31637440,
+   "sha256": "c03737a43f5eedb11627f3f67da228f47ae1c22d80e14334ba08c25e5be98385",
+   "expected": "c03737a43f5eedb11627f3f67da228f47ae1c22d80e14334ba08c25e5be98385",
+   "match": true
+  },
+  "v1.1.0_published_tarball": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/release/quartz-release.tar.gz",
+   "present": true,
+   "bytes": 117773041,
+   "sha256": "bbbc8d3c23bef178aec38dd8262fcf4f50d92cb1f6d4ec6f53caafc012397166",
+   "expected": "bbbc8d3c23bef178aec38dd8262fcf4f50d92cb1f6d4ec6f53caafc012397166",
+   "match": true
+  }
+ },
+ "models": {
+  "fit171_p0_s1711_alloc_spread.pt": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/models/fit171_p0_s1711_alloc_spread.pt",
+   "present": true,
+   "bytes": 5307223,
+   "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+   "expected": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+   "match": true
+  },
+  "fit174_gen2_s1941_mean.pt": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/models/fit174_gen2_s1941_mean.pt",
+   "present": true,
+   "bytes": 5306849,
+   "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+   "expected": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+   "match": true
+  }
+ },
+ "observers": {
+  "obs_lofgo_no_chess_plastic_ctm.bin": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_chess_plastic_ctm.bin",
+   "present": true,
+   "bytes": 8652,
+   "sha256": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff"
+  },
+  "obs_lofgo_no_connect4_plastic_ctm.bin": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_connect4_plastic_ctm.bin",
+   "present": true,
+   "bytes": 8652,
+   "sha256": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901"
+  },
+  "obs_lofgo_no_go_plastic_ctm.bin": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_go_plastic_ctm.bin",
+   "present": true,
+   "bytes": 8652,
+   "sha256": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77"
+  },
+  "obs_lofgo_no_gomoku_plastic_ctm.bin": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_gomoku_plastic_ctm.bin",
+   "present": true,
+   "bytes": 8652,
+   "sha256": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf"
+  },
+  "obs_lofgo_no_hex_plastic_ctm.bin": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_hex_plastic_ctm.bin",
+   "present": true,
+   "bytes": 8652,
+   "sha256": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855"
+  },
+  "obs_lofgo_no_othello_plastic_ctm.bin": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_othello_plastic_ctm.bin",
+   "present": true,
+   "bytes": 8652,
+   "sha256": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76"
+  },
+  "obs_lofgo_no_tictactoe_plastic_ctm.bin": {
+   "path": "~/quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_tictactoe_plastic_ctm.bin",
+   "present": true,
+   "bytes": 8652,
+   "sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+  }
+ },
+ "spec": {
+  "sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "expected": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "gates": [
+   "G_PROD_01",
+   "G_PROD_02",
+   "G_PROD_03",
+   "G_PROD_04",
+   "G_PROD_05",
+   "G_PROD_06",
+   "G_PROD_07",
+   "G_PROD_08"
+  ],
+  "invariants": {
+   "I9_teacher_free": "zero_teacher_distillation",
+   "cpu_observer_role": "PlasticCTM_observer_only_mathematical_controller_decides",
+   "shared_architecture": "all_7_game_families_zero_per_game_optuna",
+   "same_evaluator_arena": "every_match_pairs_identical_nn_or_rapfi_weights_sha256",
+   "no_src_games_edits": "src/games_frozen_from_audited_commit_aa2e1332"
+  },
+  "clauses": 51
+ },
+ "v12_history": {
+  "entries": 12,
+  "tags": [
+   "c123",
+   "c1234",
+   "c1234h",
+   "c5",
+   "c5_vs_c1234h",
+   "c789",
+   "c10",
+   "c11",
+   "c14",
+   "c14_vs_v110",
+   "c14r",
+   "c14r_vs_v110"
+  ],
+  "c14_records_with_accepted_equivalence": [
+   {
+    "tag": "c14",
+    "sha256": "13580c7620cdd908fdbf1bbb5f709d5fb05430b8f1b79843d1969941a8943dc6",
+    "accepted_equivalence": true
+   },
+   {
+    "tag": "c14_vs_v110",
+    "sha256": "13580c7620cdd908fdbf1bbb5f709d5fb05430b8f1b79843d1969941a8943dc6",
+    "accepted_equivalence": true
+   }
+  ]
+ },
+ "tools": {
+  "rust_toolchain_file": "# Pins the compiler used for the published mcts_demo binary (v1.1.0 onward).\n# A clean rebuild is bit-identical only with this exact toolchain; see\n# docs/production/v1.1.0/INSTALL.md and tools/release/build_release.sh.\n[toolchain]\nchannel = \"1.100.1\"",
+  "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo_V": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "python_venv": "~/quantum/research/quartz_v110_release_20261215/venv/bin/python Python 3.12.13",
+  "pytest": "pytest 9.1.1",
+  "torch": "2.11.0+cu128 12.8 True",
+  "node": "v22.22.0",
+  "autosim_cli": "~/.local/opt/cosmo-autosim/0.1.2/node_modules/@sakana-ai/autosim/dist/cli/main.js",
+  "autosim_present": true,
+  "autosim_help_head": "Usage: autosim [options] [command]\n\nAutoSim: a coding agent writes simulation code from data; AutoSim evaluates,\ngates and keeps it in a knowledge base\n\nOptions:\n  -V, --version       output the version number\n  -h, --help          display help for command\n\nCommands:\n  problem             set up a problem from a data source\n  setup [options]     create the Python environment of the data plane\n                      (numerical requirements of py/requirements*.txt) and\n                      record its interpreter for later commands\n  doctor [options]    check Node, the Python environment and its imports, the\n                      sandbox, application directories and the agent; print a\n                      pass or fail list (exit 1 on a failure)\n  example             the example application o",
+  "etg": "usage: etg [-h]",
+  "ctxc": "usage: ctxc [-h]\n            {mcp,compile,brief,search,expand,status,checkpoint,consult,compiler,fleet,visual,run,work,stats,gc,evidence,cost,register,unregister,cycle,delegate,hub} ...",
+  "ldr_mcp": "~/.local/bin/ctxc-ldr-mcp",
+  "valgrind": "valgrind-3.22.0",
+  "perf": "perf version 7.0.14",
+  "gh": "gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)",
+  "git": "git version 2.43.0"
+ },
+ "hardware": {
+  "cpu": "AMD Ryzen 9 5900X 12-Core Processor",
+  "nproc": 24,
+  "mem_total": "MemTotal:       65743580 kB",
+  "kernel": "7.0.0-44-generic",
+  "gpu": "NVIDIA GeForce RTX 3070, 620.73.04, 8192 MiB, 6114 MiB, 97 %, 68.28"
+ },
+ "external": {
+  "mount": "/dev/sda2 fuseblk",
+  "df_size_used_avail": "4000650883072 2497510453248 1503140429824",
+  "v110_release_backups_manifest": "a9e7952d054eb39235cb2d613bf51e0545b90517e30f853cd541418c09b66e68  quartz_v110_release.bundle\nbbbc8d3c23bef178aec38dd8262fcf4f50d92cb1f6d4ec6f53caafc012397166  quartz-release.tar.gz\nd04e7ba1605fc60ec5269eed90a2a78a523f4b2c4c9d0195c383e1bf92c371ce  latest.zip",
+  "v12_opt_backups_manifest": "03d71e31263623cd5ca0428ea10dd1cbdbcfc7317ed9072f0f9c32d1aedf6f27  quartz_v12_opt.bundle\na4cb9f811552b5f7472b823286696aca92eb175be14a2bd5443fe101df25fe53  latest.zip",
+  "v12_plan_backup_listing": "plan.bundle\nplan.zip\nSHA256SUMS"
+ },
+ "active": {
+  "loadavg": [
+   "11.11",
+   "16.83",
+   "18.66"
+  ],
+  "top_cpu": [
+   "USER         PID %CPU     ELAPSED COMMAND",
+   "cosmosa+  184814  880    04:02:03 fbc_perf2_campa",
+   "cosmosa+  807246  100       00:00 ps",
+   "cosmosa+  722537 97.9       33:28 survey",
+   "cosmosa+  787761 61.6       06:51 llama-server",
+   "cosmosa+  340137 33.5    03:15:55 python3",
+   "cosmosa+    6882 16.5  4-17:00:18 code",
+   "cosmosa+    2404 13.1  4-17:02:11 chrome-remote-d",
+   "cosmosa+    2291  7.9  4-17:02:12 Xorg",
+   "cosmosa+ 2470518  6.6  3-00:05:29 llama-server",
+   "cosmosa+  806943  5.8       00:02 sha256sum",
+   "cosmosa+    5528  4.5  4-17:01:08 chrome"
+  ],
+  "gpu_apps": "787761, ~/.local/opt/llama.cpp/sensenova-pr32588-cuda/llama-server, 6012 MiB",
+  "quiet_watcher": "282598    03:32:12 bash ~/quantum/research/quartz_v110_release_20261215_run/quiet_rerun.sh 16 12 2",
+  "quiet_watcher_log_tail": [
+   "2026-12-15T15:13:47+09:00 run 1 start load 13.20 15.85",
+   "2026-12-15T15:15:16+09:00 run 1 end load1_max_during 21.63 c04: all_c04_checks_passed\": false lat: {\"search\": {\"queries\": 408, \"search_wall_p95_ms_max\": 7.8086006999999995, \"request_wall_p95_ms_max\": 9.039132799999999, \"client_e2e_p95_ms_max\": 9.1935283, \"client_e2e_max_ms\": 10.361068, \"gt12ms_any\": 0, \"block0_overruns\": 0}, \"request\": {\"queries\": 410, \"search_wall_p95_ms_max\": 7.19342425, \"request_wall_p95_ms_max\": 8.3245006, \"client_e2e_p95_ms_max\": 8.4481705, \"client_e2e_max_ms\": 9.220311, \""
+  ],
+  "storage": "{\"available_bytes\": 173594570752, \"planned_bytes\": 0, \"projected_bytes\": 173594570752, \"level\": \"low\", \"shortfall_bytes\": 76405429248}"
+ }
+}

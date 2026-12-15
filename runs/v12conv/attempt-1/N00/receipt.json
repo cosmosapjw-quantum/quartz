@@ -1,0 +1,87 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "N00",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T06:33:19Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "19.42",
+   "18.36",
+   "18.87"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 3368 MiB, 23 %"
+ },
+ "parents": [],
+ "status": "DONE",
+ "verdict": "Baseline locked. Plan bfefd9b1 equals the remote branch and its parent is v1.1.0 d6273994; check_plan.py validates 30 nodes, 31 edges and the spec (8 gates, 51 clauses, 5 invariants, sha256 88612c87). All five artifact digests match (v1.1.0 binary e02c7736, C14R binary c03737a4, published tarball bbbc8d3c, Origin171 724cf08d, Gen2 a49e83e2). The games diff is reproduced: chess.rs, go.rs and gomoku15.rs differ between v1.1.0 and research a1fdf4e1 (8 commits, C1-C14 fix), while v1.1.0 and S are identical to the frozen aa2e1332 tree. The first README is traced to the current controller in drift.md, including two drifts: production quartz_prod does not stop early under HardBudget, and the decision laws carry fixed design constants.",
+ "inputs": {
+  "plan_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+  "v1.1.0": "d62739947d4f12ec414b863e4608133bcf973ce9",
+  "research_f": "a1fdf4e1ae14b0d5ca2b98494e234b5e427907a4",
+  "c14r": "574ea5609386ee738832580b3cb0be3c6c4102de",
+  "frozen_games_base": "aa2e1332ad672907ab765244f3516be2a561b5a1",
+  "first_commit": "15f3a1986a00d548d3da56dab8233b336e931aee"
+ },
+ "commands": [
+  "git status --short --branch; git worktree list; git remote get-url origin (== https://github.com/cosmosapjw-quantum/quartz.git)",
+  "git fetch --no-tags origin refs/heads/plan/quartz-v1.2-production-20261215; PLAN == ls-remote == bfefd9b1; PLAN^ == d6273994",
+  "git diff --name-status PLAN^ PLAN (4 plan files added)",
+  "git diff --name-only aa2e1332 HEAD -- src/games (research a1fdf4e1: 3 files)",
+  "git show 15f3a198:README.md | head -n 25",
+  "git research admit 1000000000 -> 75 (free 173.6 GB < 250 GB): a full worktree was replaced by a research-checkout sparse worktree (34 MB; docs/research limited to the three paths the tools read)",
+  "~/.local/bin/research-checkout <opt worktree> ~/quantum/research/quartz_v12_convergence_20261215 bfefd9b1 <91 paths>; git switch -c research/quartz-v1.2-convergence-20261215",
+  "git worktree add --orphan -b evidence/quartz-v1.2-convergence-20261215 ~/quantum/research/quartz_v12_convergence_evidence_20261215",
+  "venv/bin/python -B docs/superpowers/plans/quartz-v1.2-20261215/check_plan.py --spec docs/production/PRODUCTION_GATES_SPEC.json",
+  "venv/bin/python -B scripts/n00_inventory.py > inventory.json"
+ ],
+ "exit_codes": {
+  "plan_checks": 0,
+  "admit_full_worktree": 75,
+  "research_checkout": 0,
+  "orphan_worktree": 0,
+  "check_plan": 0,
+  "inventory": 0
+ },
+ "checks": {
+  "plan_sha_equals_remote": true,
+  "plan_parent_is_v1.1.0": true,
+  "spec_sha256_matches": true,
+  "binaries_match": "3/3",
+  "models_match": "2/2",
+  "observers": 7,
+  "games_diff_reproduced": [
+   "src/games/chess.rs",
+   "src/games/go.rs",
+   "src/games/gomoku15.rs"
+  ],
+  "v1.1.0_and_S_games_equal_frozen": true,
+  "readme_traced_to_code": true
+ },
+ "classification": {
+  "games_diff": "research path F only (C2, C3, C7, C8, C10-C14 and the C14 fix); S baseline = v1.1.0 source (d6273994) plus the plan documents; nothing from src/games enters S"
+ },
+ "environment_notes": {
+  "gpu_shared": "another job's llama-server holds about 6 GB of the 8 GB and the GPU is busy; GPU work goes through ctxc cycle gpu-on with a unique owner",
+  "quiet_watcher": "v1.1.0 G_PROD_04 quiet-window watcher (pid 282598) still waiting; not touched",
+  "load": "1-minute load 11-19 at N00"
+ },
+ "findings": [
+  "history.jsonl records accepted_equivalence=true for c14 and c14_vs_v110 (the withdrawn first form of C14): C05 must add WITHDRAWN events without rewriting history",
+  "storage below the 250 GB policy level: S is a sparse checkout; large raw data must stream to the external drive"
+ ],
+ "next": [
+  "R01"
+ ],
+ "outputs_sha256": {
+  "check_plan.json": "23b3b0cc556b5a3db9cb52dc88d654a0d2eee2f91223e1077fef454290393d22",
+  "drift.md": "b868f02a4d2001f563b785da3d9cbc6c02be8f1588b3450a70ae8d0c89e77cc8",
+  "inventory.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "inventory.json": "1311a302a7479fbd22e4039e9f5ed49f037c6a06739806f04717a4bd242df443"
+ }
+}
