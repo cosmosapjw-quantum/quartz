@@ -1,0 +1,38 @@
+{
+ "schema": "quartz_v12conv_fixtures_r06/1",
+ "consumers": {"python": "tests/test_v12_evidence.py (C03)", "rust": "src/mcts/deadline.rs unit tests (M03)"},
+ "risk_composition": [
+  {"id": "two_block", "per_step_alpha": [0.05, 0.05], "independent_request_risk": 0.0975, "union_bound": 0.1,
+   "rule": "a tool that reports max(per-step alpha) = 0.05 as the request risk is wrong"}
+ ],
+ "denominators": [
+  {"id": "dropped_timeouts", "p_true": 0.08, "p_timeout": 0.04, "observed_if_dropped": 0.041666666666666664,
+   "rule": "timeouts and errors are rows; an analyzer given a run with missing rows must fail, not pass"}
+ ],
+ "testing": [
+  {"id": "repeated_looks", "p_true": 0.06, "batch": 100, "looks": 10, "false_pass_rate_observed": 0.60125,
+   "rule": "a confirmatory latency test runs once on a frozen sample id; a second look on grown data is refused unless an alpha-spending plan is registered"},
+  {"id": "dependent_zero_failure", "requests_per_lane": 102, "rule": "the 9 x 0.95^n zero-failure rule needs independent units; rows without a block id or from one block are refused"}
+ ],
+ "ledger": [
+  {"id": "ledger_stop_index", "A": 0.04, "beta": [0.001, 0.001, 0.001, 0.001, 0.001, 0.005, 0.01, 0.01, 0.02, 0.03],
+   "expected_steps_run": 8, "rule": "run step t only while rho + beta_t <= A; rho sums run steps only"},
+  {"id": "ledger_zero_slack", "A": 0.04, "slack_ns": 0, "expected_beta": 1.0, "expected_run": false},
+  {"id": "ledger_nan_prediction", "A": 0.04, "prediction": "NaN", "expected_beta": 1.0, "expected_run": false}
+ ],
+ "stall_state": [
+  {"id": "stall_raises_survival", "rule": "after a block whose wall time exceeds 3 x its thread CPU time, the stall probability used for the next step is not lower than before"}
+ ],
+ "locked_decision": [
+  {"id": "lock_strict", "visits": [50, 30, 10], "n_rem_upper": 19, "expected_locked": true},
+  {"id": "lock_tie_possible", "visits": [50, 30, 10], "n_rem_upper": 20, "expected_locked": false},
+  {"id": "lock_two_leaders", "visits": [40, 40, 5], "n_rem_upper": 0, "expected_locked": false,
+   "rule": "equal leaders are never locked: the tie-break can still change with zero simulations left only through the EB score, which this rule does not model"},
+  {"id": "lock_underestimated_bound", "observed_pick_changes_with_half_bound": 3242, "locked_cases": 6701,
+   "rule": "N_rem must be an upper bound; a minimum-cost estimate halved is the default"}
+ ],
+ "calibration": [
+  {"id": "aci_floor", "target": 0.05, "irreducible": 0.08, "long_run_error_observed": 0.080115,
+   "rule": "the level never goes below its floor, and a run whose irreducible miss rate exceeds the target is reported as such, not as a calibration failure"}
+ ]
+}

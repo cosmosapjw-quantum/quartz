@@ -1,0 +1,227 @@
+{
+ "budget_us": 8000.0,
+ "checks": {
+  "R06-01_prop1_oracle": {
+   "claim": "Proposition 1 with a valid (oracle) step survival keeps Pr(L > B) <= alpha = 0.05",
+   "result": {
+    "heavy": {
+     "exceed_rate": 0.038525,
+     "mean_sims": 128.625325,
+     "mean_true_risk_spent": 0.03864277553702274,
+     "p95_us": 7652.015339332211
+    },
+    "low": {
+     "exceed_rate": 0.0039,
+     "mean_sims": 239.090475,
+     "mean_true_risk_spent": 0.00997678304536089,
+     "p95_us": 7951.789187469762
+    },
+    "shared": {
+     "exceed_rate": 0.036025,
+     "mean_sims": 219.120925,
+     "mean_true_risk_spent": 0.03827351037799799,
+     "p95_us": 7921.997538861056
+    }
+   },
+   "seed": [
+    2026121500,
+    2026121502
+   ],
+   "setup": "ledger A = 0.04, alpha_0 + alpha_R budgeted 0.01; lognormal compute, lognormal stalls; bounded first stage",
+   "verdict": "holds"
+  },
+  "R06-02_pad_vs_ledger": {
+   "claim": "a pad sized for the loaded tail loses simulations at low load; the ledger does not",
+   "pad_scan_heavy": {
+    "200": 0.1857,
+    "400": 0.1587,
+    "700": 0.1326,
+    "1000": 0.10385,
+    "1500": 0.071,
+    "2000": 0.05375,
+    "2500": 0.0412,
+    "3000": 0.0292,
+    "3500": 0.0222,
+    "4000": 0.01615,
+    "5000": 0.00805,
+    "6000": 0.00485,
+    "7000": 0.0011
+   },
+   "result": {
+    "heavy": {
+     "ledger": {
+      "exceed_rate": 0.03825,
+      "mean_sims": 129.1036,
+      "mean_true_risk_spent": 0.03866699265668239,
+      "p95_us": 7612.920930717533
+     },
+     "pad": {
+      "exceed_rate": 0.02825,
+      "mean_sims": 118.95025,
+      "mean_true_risk_spent": 0.0289929825164189,
+      "p95_us": 6985.101859216381
+     },
+     "sims_ratio_ledger_over_pad": 1.085357954270798
+    },
+    "low": {
+     "ledger": {
+      "exceed_rate": 0.0041,
+      "mean_sims": 239.07715,
+      "mean_true_risk_spent": 0.009916196309162717,
+      "p95_us": 7951.983251117338
+     },
+     "pad": {
+      "exceed_rate": 0.0,
+      "mean_sims": 142.18615,
+      "mean_true_risk_spent": 5.513569585099083e-05,
+      "p95_us": 4938.562617440885
+     },
+     "sims_ratio_ledger_over_pad": 1.6814376787049934
+    },
+    "shared": {
+     "ledger": {
+      "exceed_rate": 0.0365,
+      "mean_sims": 219.3012,
+      "mean_true_risk_spent": 0.038286864131606535,
+      "p95_us": 7923.279328318647
+     },
+     "pad": {
+      "exceed_rate": 0.0028,
+      "mean_sims": 136.5529,
+      "mean_true_risk_spent": 0.0031212607600799606,
+      "p95_us": 4979.83463993504
+     },
+     "sims_ratio_ledger_over_pad": 1.6059798070930753
+    }
+   },
+   "seed": [
+    2026121510,
+    2026121532
+   ],
+   "setup": "pad chosen as the smallest grid value with heavy-regime exceedance <= 0.04: 3000 us",
+   "verdict": "holds"
+  },
+  "R06-03_underestimation": {
+   "claim": "under-estimated survival adds the summed under-estimation to the risk (R05 section 2)",
+   "note": "exceedance should track the true survival actually spent, not the nominal 0.04",
+   "result": {
+    "exceed_rate": 0.22075,
+    "mean_sims": 194.66305,
+    "mean_true_risk_spent": 0.22729112419452785,
+    "p95_us": 10158.989456968933
+   },
+   "seed": 2026121540,
+   "setup": "heavy regime, beta computed with the low-regime stall probability",
+   "true_risk_spent_mean": 0.22729112419452785,
+   "verdict": "holds"
+  },
+  "R06-04_regime_switch": {
+   "claim": "a load switch inside a request breaks a ledger whose survival does not see the switch",
+   "result": {
+    "exceed_rate": 0.1989,
+    "mean_sims": 221.4576,
+    "mean_true_risk_spent": 0.21677645764007317,
+    "p95_us": 9955.057892446806
+   },
+   "seed": 2026121550,
+   "setup": "low regime for 120 steps, then heavy; beta from the low regime throughout",
+   "verdict": "counterexample"
+  },
+  "R06-05_per_step_q95": {
+   "claim": "a per-step 95% quantile rule does not bound the request exceedance",
+   "result": {
+    "exceed_rate": 0.0534,
+    "mean_sims": 228.59295,
+    "mean_true_risk_spent": 0.06450456444240654,
+    "p95_us": 8056.630149407219
+   },
+   "seed": 2026121560,
+   "setup": "shared regime; continue while the slack exceeds the step's own 95% compute quantile",
+   "two_block_exact": 0.09750000000000003,
+   "verdict": "counterexample"
+  },
+  "R06-06_cs_dependence": {
+   "claim": "K-R01: an anytime-valid CS on raw request exceedances keeps its level under dependence",
+   "false_rejection_raw": 0.23,
+   "false_rejection_separated_blocks": 0.035,
+   "reps": 400,
+   "seed": 2026121570,
+   "setup": "two-state chain (mean run 500), true marginal 0.05; test H0 m <= 0.05 with a betting capital process; raw requests vs every third 100-request block mean",
+   "verdict": "fails on raw requests"
+  },
+  "R06-07_aci_irreducible": {
+   "claim": "ACI long-run frequency bound holds when the most conservative action can still miss",
+   "redefined_scope": "the bound holds only while the irreducible exceedance rate is below the target; the long-run error is then near the target, otherwise it is at least eps",
+   "result": {
+    "0.0": {
+     "errors_at_or_below_zero_level_share": 0.0,
+     "long_run_error": 0.05001
+    },
+    "0.01": {
+     "errors_at_or_below_zero_level_share": 0.0,
+     "long_run_error": 0.050005
+    },
+    "0.03": {
+     "errors_at_or_below_zero_level_share": 0.00079,
+     "long_run_error": 0.05003
+    },
+    "0.08": {
+     "errors_at_or_below_zero_level_share": 0.079985,
+     "long_run_error": 0.080115
+    }
+   },
+   "seed": 2026121580,
+   "setup": "level a in [floor, 1]; exceedance probability a + eps(1 - a); target 0.05; gamma 0.005",
+   "verdict": "holds while eps < target, fails at eps = 0.08"
+  },
+  "R06-08_repeated_looks": {
+   "claim": "re-testing a growing sample until the observed exceedance is <= 0.05 controls false passes",
+   "false_pass_rate": 0.60125,
+   "seed": 2026121590,
+   "setup": "true exceedance 0.06, batches of 100, up to 10 looks",
+   "verdict": "counterexample"
+  },
+  "R06-09_locked_decision": {
+   "claim": "the locked-decision stop never changes the max-visit pick when N_rem is an upper bound",
+   "locked_underestimated": 6701,
+   "locked_valid": 3284,
+   "pick_changes_underestimated": 3242,
+   "pick_changes_valid": 0,
+   "redefined_scope": "requires an upper bound on remaining simulations; with an under-estimate the pick can change",
+   "seed": 2026121600,
+   "setup": "6 root edges, 120 visits, remaining simulations all sent to the runner-up (worst case)",
+   "verdict": "holds"
+  },
+  "R06-10_risk_account": {
+   "claim": "Proposition 2: a per-lane account keeps the expected exceedance share <= alpha*",
+   "exceed_share": 0.05,
+   "mean_budget": 0.05,
+   "seed": 2026121610,
+   "setup": "decided requests spend 0.002; undecided draw up to 0.12 from the account; exact ledger",
+   "verdict": "holds"
+  }
+ },
+ "compute_model": {
+  "median_us": 30.0,
+  "sigma": 0.25
+ },
+ "regimes": {
+  "heavy": {
+   "pi": 0.006,
+   "stall_med": 1000.0,
+   "stall_sig": 0.9
+  },
+  "low": {
+   "pi": 0.0003,
+   "stall_med": 300.0,
+   "stall_sig": 0.9
+  },
+  "shared": {
+   "pi": 0.002,
+   "stall_med": 600.0,
+   "stall_sig": 0.9
+  }
+ },
+ "schema": "quartz_v12conv_counterexamples/1",
+ "units": "microseconds"
+}

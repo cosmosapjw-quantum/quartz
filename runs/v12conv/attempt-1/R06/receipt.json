@@ -1,0 +1,57 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R06",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T07:04:27Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "25.29",
+   "26.03",
+   "25.02"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "R05"
+ ],
+ "status": "DONE",
+ "verdict": "Ten independent simulation checks. Proposition 1 and Proposition 2 hold; the ledger runs 1.68x/1.61x/1.09x the simulations of a pad sized for the heavy tail at exceedance <= 0.0382. Counterexamples: load switch within a request without state update (0.199), per-step 95% rule (0.0534), repeated looks (false pass 0.601). Withdrawn/narrowed: K-R01 on raw requests (false rejection 0.23; 0.035 on separated blocks), ACI calibration only while irreducible misses < target, locked stop only with an upper bound on remaining simulations. Fixtures for C03/M03 tests written.",
+ "commands": [
+  "venv/bin/python -I scripts/r06_sim.py attempt-1/R06/counterexamples.json"
+ ],
+ "exit_codes": {
+  "r06_sim": 0
+ },
+ "checks": {
+  "prop1_worst_exceedance": 0.0385,
+  "pad_vs_ledger_sims_ratio_low": 1.68,
+  "cs_raw_false_rejection": 0.23,
+  "locked_changes_valid_bound": 0
+ },
+ "withdrawn": [
+  "K-R01 on raw requests"
+ ],
+ "narrowed": [
+  "K-R04-01 requires K-R04-02",
+  "K-R04-07 valid only while irreducible miss rate < target",
+  "K-R04-06 requires an upper bound on remaining simulations"
+ ],
+ "new_candidates": [
+  "K-R06"
+ ],
+ "next": [
+  "R07"
+ ],
+ "outputs_sha256": {
+  "counterexamples.json": "7dfeb6526193b471f9ab16fbea934ce4b6a2474c5ed924592c39275e7b9c2d00",
+  "drift.md": "00e61d40d3335de05d37325d87b7b32abeb022815b62b085c0eba9eb2610df84",
+  "fixtures_r06.json": "39315edfa0b8855edab6bfdf883c8f38fae5884f594e2e320fd02f79e3bc8c7b",
+  "verification.md": "a2a602fa37a8805a439d4a41765311e8cf771e891b5ba386e645eeea9dbd0ba3"
+ }
+}
