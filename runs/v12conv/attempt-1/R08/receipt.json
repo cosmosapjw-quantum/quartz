@@ -1,0 +1,44 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R08",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T07:08:01Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "14.61",
+   "22.25",
+   "23.85"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 6516 MiB, 0 %"
+ },
+ "parents": [
+  "R07"
+ ],
+ "status": "DONE",
+ "verdict": "Selected: K-R04-08 (class A port, M02), K-R04-03 first stage, K-R04-01 ledger with K-R04-02 stall state, K-R04-04/K-R07 P8 reserve (M03), K-R04-09 AutoSim survival model (M01, must beat the analytic parent), K-R02 and K-R06 tooling (C05). Deferred: K-R04-05, K-R05, K-R04-07 (optional arm); shadow only: K-R04-06; withdrawn: K-R01 on raw requests. Each claim lists math, simulation, records and consumer evidence separately, with evidence against; controls kept: v1.1.0 baseline, S with policy B off, A + static reserve.",
+ "commands": [],
+ "exit_codes": {},
+ "checks": {
+  "selected": 8,
+  "deferred": 3,
+  "withdrawn": 1,
+  "controls_kept": 3
+ },
+ "new_candidates": [
+  "K-R08"
+ ],
+ "new_candidate_K-R08": "decision-point telemetry contract: every optional decision point logs (d_t, s_t, beta_t, rho_t, action, realized cost) so that the survival can be calibrated at the slacks actually used, including the censored decisions not taken; parent R03 section 4 (censoring) and R05 estimation-error identity; falsification: C05 shows the logging cost changes decisions or exceeds 1% of search time",
+ "next": [
+  "R09"
+ ],
+ "outputs_sha256": {
+  "claims.json": "4d12b34194dc9792cc02253e6cae2452d8f115466c032f2046c0080d2e5a3443",
+  "drift.md": "3914ddbdf08dbfdeca05a87deeccf7de7053d8526c4f9e6e0c1633204be74789"
+ }
+}
