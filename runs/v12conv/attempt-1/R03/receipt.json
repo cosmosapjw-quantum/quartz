@@ -1,0 +1,52 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R03",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T06:53:09Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "32.12",
+   "28.96",
+   "24.70"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 5526 MiB, 0 %"
+ },
+ "parents": [
+  "R02"
+ ],
+ "status": "DONE",
+ "verdict": "Quantities and clocks defined against the code; R01's server_request wording corrected (request_wall stops before serialization and the write). Counterexamples: two blocks (0.0975), dropped slow requests (observed rate 0.0417 at true 0.08), the mandatory first stage (both go9_cn serial exceedances in quiet run 1 were block-0 overruns, uncovered by in-loop pads), dependent requests (zero-failure window probability 0.760 vs 0.0053 under independence), repeated looks. O5 resized before any game: 96 pairs per lane gave power 0.69 (0.65) at true equality; 192 pairs give 0.91 (0.89).",
+ "commands": [
+  "python3 scripts/r03_numbers.py attempt-1/R03/r03_numbers.json"
+ ],
+ "exit_codes": {
+  "r03_numbers": 0
+ },
+ "checks": {
+  "two_block_k2": 0.0975,
+  "zero_failure_n_min": 102,
+  "omission_observed": 0.04166666666666666,
+  "markov_zero_window": 0.75965
+ },
+ "amendments_to_R01": [
+  "time_axes.server_request excludes serialization and write",
+  "O5 denominator 9 lanes x 192 openings x 2 colours = 3,456 games"
+ ],
+ "new_candidates": [
+  "K-R03"
+ ],
+ "next": [
+  "R04"
+ ],
+ "outputs_sha256": {
+  "assumptions.md": "48fa42c556b1eaed5b9c5fce6e19cec49cdb1281b6d49f4bacbe1679ca492e61",
+  "drift.md": "c2c465adc4c9a363e12275a9ab0fd623a9445066fcae7065e5367ce444372dfb",
+  "r03_numbers.json": "92dfae76055e2fd9053fae14e629565353a53b4149e7eee4f855a63cdea3d836"
+ }
+}
