@@ -1,0 +1,48 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R09",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T07:09:17Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "15.21",
+   "20.68",
+   "23.18"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 6933 MiB, 100 %"
+ },
+ "parents": [
+  "R08"
+ ],
+ "status": "DONE",
+ "verdict": "17 formula-to-code rows (budget, elapsed, reserve, slack, step survival, ledger, risk budget, compute quantile, stall state, stall tail, bounded GPU wait, owed replies, fallback move, N_rem and lock test (shadow), speed factor, timing offsets) with unit, Rust type, input time, accumulated error, fallback, instrumentation, function, test, consumer and removal experiment. r09_check.py passes (0 problems) after fixing two broken test references.",
+ "commands": [
+  "python3 scripts/r09_check.py attempt-1"
+ ],
+ "exit_codes": {
+  "r09_check_first": 1,
+  "r09_check_final": 0
+ },
+ "checks": {
+  "rows": 17,
+  "problems": 0
+ },
+ "new_candidates": [
+  "K-R09"
+ ],
+ "new_candidate_K-R09": "fail-stop numerics: every estimator feeding the ledger returns a typed value whose invalid states (NaN, negative, stale beyond one request) map to beta = 1 at the type level, so a bad estimate can only stop search, never extend it; parent R05 section 4 and the v1.1.0 strict request validation (v110:change:06); falsification: a fuzz test in C03 that finds an input extending search after an invalid estimate",
+ "next": [
+  "R10"
+ ],
+ "outputs_sha256": {
+  "drift.md": "836183036a130f634e4f8fee18d15ced5fd9520740685e8dc8594a2770fc5193",
+  "mapping.tsv": "af402f1a55b88da75718948ab4da19d3237801c2668032fc8c9e5fb5abb98d97",
+  "mapping_check.json": "7e71e2546e2624023bbefffc8a87b330e61de068dc887799f363b6100a174637"
+ }
+}
