@@ -124,3 +124,30 @@ python tools/release/reanalyze_arena174.py <c08_arena_a3 dir> out.json
 cargo test --release --locked -- --test-threads=4 ; cargo test --release --locked --features idea-foundry -- --test-threads=4
 pytest tests/test_adversarial_audit_20261213.py ; pytest tests/
 ```
+
+## Post-release record: quiet-window re-run 1 (2026-12-15)
+
+Appended after publication (tag `v1.1.0` → `d6273994`). The tag, the release assets and every row above
+are unchanged.
+
+The watcher `quiet_rerun.sh` (start condition: 1- and 5-minute load averages below 16) started run 1 at
+15:13:47 KST at load 13.20 / 15.85 on the release binary `e02c7736`. During the 89 s run the 1-minute load
+ranged from 13.2 to 21.6 (`evidence/quiet_rerun_1_load_trace.txt`). Raw results:
+`evidence/quiet_rerun_1_c04_parity.json` and `evidence/quiet_rerun_1_latency110.json`.
+
+| Clause or measurement | Result | Spec |
+|---|---|---|
+| hard_budget_8ms_all_9_lanes_p95_us_max (C04 harness) | 8117.6 µs, gomoku family (othello 7625, hex 7812, chess 7794, connect4 7107, tictactoe 4185) | ≤ 8000: fail |
+| hard_budget_8ms_queries_gt_12ms_count | 0 | == 0: pass |
+| hard_budget_8ms_block0_overruns | 4 (serial server go9_cn 2; arena harness gomoku15_omok 2) | == 0: fail |
+| gpu_peak_vram_mib_max | 1152.0 MiB | ≤ 4096: pass |
+| tier_1_12_48_cuda_graph_max_abs_err | 9.5e-7 | ≤ 1e-4: pass |
+| VirtualClock parity | 117/117, max float difference 0 | |
+| latency110, `search` scope (408 queries) | search p95 max 7.81 ms; request p95 max 9.04 ms; client end-to-end p95 max 9.19 ms (max 10.36 ms); no query over 12 ms; no block-0 overrun | descriptive |
+| latency110, `request` scope (410 queries) | search p95 max 7.19 ms; request p95 max 8.32 ms; client end-to-end p95 max 8.45 ms (max 9.22 ms) | descriptive |
+
+G_PROD_04 stays failed for v1.1.0: in a window that started below load 16 and rose to 21.6, the C04
+serial 8 ms p95 missed the limit by 118 µs and four block-0 overruns occurred, against a limit of zero. The
+separate two-scope latency harness kept the search p95 under 8 ms in both scopes, but its client end-to-end
+p95 exceeded 8 ms in both. The watcher waits for a second quiet window; that result will be appended in the
+same way.
