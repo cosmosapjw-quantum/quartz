@@ -1,0 +1,309 @@
+{
+  "schema": "quartz.release.plan/1",
+  "base": "d62739947d4f12ec414b863e4608133bcf973ce9",
+  "research": "a1fdf4e1ae14b0d5ca2b98494e234b5e427907a4",
+  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "terminal": "P02",
+  "nodes": [
+    {
+      "id": "N00",
+      "needs": [],
+      "title": "기준선 복원과 동기 점검",
+      "work": "HEAD, 부모, tag, 도구·외장 장치와 활성 작업을 확인한다. 최초 README와 현재 controller의 연결을 코드까지 추적한다.",
+      "artifact": "inventory.json",
+      "check": "소스·바이너리·모델별 SHA 대조, v1.1.0과 연구본 간 games diff 3개를 재현한다. 다르면 차이를 분류하고 별도 기준선을 잠근다."
+    },
+    {
+      "id": "R01",
+      "needs": [
+        "N00"
+      ],
+      "title": "질문과 측정 계약",
+      "work": "구현 A와 정책 B, 서비스 부하 범위, 시간축, 주효과, 비교군, 예산, 중단·검정 규칙을 등록한다.",
+      "artifact": "contract.json",
+      "check": "9 lane, 7 family, 두 모델, 직접 대국과 Fixed 비교의 분모를 고정하고 훈련·탐색·확증 데이터 ID 교집합을 제거한다."
+    },
+    {
+      "id": "R02",
+      "needs": [
+        "R01"
+      ],
+      "title": "원전과 과거 실패 복원",
+      "work": "원 논문 및 Origin165–174, v1.1, opt C1–C14R의 가정·소비 함수·수치·철회 근거를 대응시킨다.",
+      "artifact": "lineage.jsonl",
+      "check": "이력 전수 목록과 누락 ID를 대조한다. C14의 잘못된 승인을 유지한 채 철회 이벤트를 추가할 설계를 만든다."
+    },
+    {
+      "id": "R03",
+      "needs": [
+        "R02"
+      ],
+      "title": "전제와 반례",
+      "work": "블록별 p95, 요청별 p95, risk budget, 동일 시간과 동일 작업량을 구분한다. 의존 표본·캐시·GPU 대기와 선택 편향을 모델링한다.",
+      "artifact": "assumptions.md",
+      "check": "두 블록 반례와 느린 요청을 누락한 반례에서 기존 주장이 깨지는 이유를 식으로 보인다."
+    },
+    {
+      "id": "R04",
+      "needs": [
+        "R03"
+      ],
+      "title": "후보 발산과 재조합",
+      "work": "과거 성공·실패에서 구성요소를 추출한다. 잔여 비용 분위수, 온라인 위험률, 정보가치, 공통 탐색 경로의 할당 비용을 각각 변형한다.",
+      "artifact": "candidates.jsonl",
+      "check": "각 계보에 부모와 실패 모드, 새 요소, 예상 효과, 반증 실험을 기재한다. controller를 신경망이 대신하는 후보는 제외한다."
+    },
+    {
+      "id": "R05",
+      "needs": [
+        "R04"
+      ],
+      "title": "구성적 유도",
+      "work": "정보 집합에 조건부인 비용 상계와 순차 위험 합산을 유도한다. 남은 시간 안에서 예상 root regret 감소량을 비교한다.",
+      "artifact": "derivation.md",
+      "check": "단위·부호·종료 비용·첫 블록·0예산·관측 오차를 다룬다. 추정치와 증명에 필요한 가정을 분리한다."
+    },
+    {
+      "id": "R06",
+      "needs": [
+        "R05"
+      ],
+      "title": "독립 수학 검증",
+      "work": "유도와 분리된 검산으로 긴 꼬리, 상태 전환, 부하 상관, 분포 이동, 적응적 중단의 반례를 찾는다.",
+      "artifact": "counterexamples.json",
+      "check": "반례를 회귀 fixture로 변환한다. 반증된 보장은 철회하고 유효 범위를 재정의한다."
+    },
+    {
+      "id": "R07",
+      "needs": [
+        "R06"
+      ],
+      "title": "판별 계산",
+      "work": "이전 latency110 raw와 생성한 반례에서 정적 reserve, 경험 분위수, 비용 상계의 달성률과 보존한 탐색량을 비교한다.",
+      "artifact": "pilot.json",
+      "check": "블록별 원자료가 없으면 식별 불가를 표시하고 C05 수집 항목을 정한다. 미래 특징을 섞은 대조군을 검출한다."
+    },
+    {
+      "id": "R08",
+      "needs": [
+        "R07"
+      ],
+      "title": "과학적 판정",
+      "work": "수학적 성립, 모의실험, 과거 기록, 실제 소비자 검증을 분리해 후보를 선택한다.",
+      "artifact": "claims.json",
+      "check": "객관적 선택 근거와 반대 증거를 함께 기록한다. 효과가 불명확하면 가장 단순한 실험 대조군도 유지한다."
+    },
+    {
+      "id": "R09",
+      "needs": [
+        "R08"
+      ],
+      "title": "수식과 구현 대응",
+      "work": "변수별 단위, Rust 자료형, 입력 시점, 누적 오차, fallback과 계측 지점을 연결한다.",
+      "artifact": "mapping.tsv",
+      "check": "각 수식에 함수·입력·검사·실제 소비자·제거 실험이 모두 연결된다."
+    },
+    {
+      "id": "R10",
+      "needs": [
+        "R09"
+      ],
+      "title": "이론 동결",
+      "work": "전제, 유도, 반례, 선택 정책, 독립 평가셋과 통계 계획을 버전으로 고정한다.",
+      "artifact": "theory.lock.json",
+      "check": "R01–R09 산출물과 검증 기록의 해시를 새 환경에서 확인한다. 이후 변경은 새 attempt로 분리한다."
+    },
+    {
+      "id": "C01",
+      "needs": [
+        "R10"
+      ],
+      "title": "구현 기준선",
+      "work": "v1.1.0, C14R, 동결 규격 준수 후보 S를 서로 분리한다. 버전·소스·checkpoint와 이전 실행 결과를 재현한다.",
+      "artifact": "baseline.json",
+      "check": "규격의 5개 불변조건 및 8개 gate를 파싱한다. 승인되지 않은 games 변경이 있는 후보는 S에 들어가지 않는다."
+    },
+    {
+      "id": "C02",
+      "needs": [
+        "C01"
+      ],
+      "title": "실제 호출 추적",
+      "work": "서버 수신부터 evaluator, TT, 응답 송신까지 추적한다. 임시로 수정했던 GPU 검사 경로, history 소비자와 외부 엔진을 찾는다.",
+      "artifact": "callgraph.tsv",
+      "check": "기존 GPU 양쪽 방문확률 누락을 재현하고 UI용 버전과 바이너리 해시를 분리한다."
+    },
+    {
+      "id": "C03",
+      "needs": [
+        "C02"
+      ],
+      "title": "알고리즘과 스키마",
+      "work": "필수 필드 검증, 일대일 요청 결합, 동일 규칙·버전 검증, 수치 오차 계약, 이벤트 기반 철회 처리를 설계한다.",
+      "artifact": "schema.json",
+      "check": "누락·중복·NaN·잘못된 모델·타임아웃·변조 후 구 승인 재사용을 각각 거부하는 실패 테스트를 먼저 만든다."
+    },
+    {
+      "id": "C04",
+      "needs": [
+        "C03"
+      ],
+      "title": "실행 환경과 병렬화",
+      "work": "고정 toolchain, venv, GPU 직렬 큐, CPU 스레드, 저장 위치, 예산·잠금·재개와 UTC 로그를 구성한다.",
+      "artifact": "run.lock.json",
+      "check": "정상·강제 중단 후 중복 실행 없이 재개한다. 타 작업의 GPU 소유권과 watcher를 침범하지 않는다."
+    },
+    {
+      "id": "C05",
+      "needs": [
+        "C04"
+      ],
+      "title": "검증기와 원자료 구현",
+      "work": "GPU 비교와 latency 측정을 수정하고 독립 원자료를 기록한다. 철회 이벤트를 MathHarness에 반영하고 재생 가능한 AutoSim 입력을 만든다.",
+      "artifact": "instrumentation.json",
+      "check": "C03 음성 대조군 전부 거부, 정상 fixture 통과, 실제 9 lane 기초 trace를 수집하고 계측 on/off 비용까지 측정한다."
+    },
+    {
+      "id": "M01",
+      "needs": [
+        "C05"
+      ],
+      "title": "AutoSim 비용 모델과 mutation",
+      "work": "QUARTZ 전용 문제에 실제 block trace를 넣고 예측 오차에서 자식 후보를 만든다. 비용과 정보가치 각각 단순 대조군과 비교한다.",
+      "artifact": "autosim.jsonl",
+      "check": "실제 부모→자식 1회 이상과 독립 검증을 남긴다. 부적격 모델은 탈락시키고 분석적 fallback으로 진행한다."
+    },
+    {
+      "id": "M02",
+      "needs": [
+        "C05"
+      ],
+      "title": "동결 규격 준수 구현 A",
+      "work": "S에 TT grouping, 잠금, 메모리 재사용 등 허용되는 변경을 최소 단위로 이식한다. C14R 전체는 별도 연구 비교군으로 둔다.",
+      "artifact": "implementation.json",
+      "check": "기본·warm·cold 조건에서 v1.1.0과 동등하고 release tree의 games diff가 비어 있다. 이점이 없는 변경은 제외한다."
+    },
+    {
+      "id": "M03",
+      "needs": [
+        "M01",
+        "M02"
+      ],
+      "title": "공통 controller 정책 B",
+      "work": "S 위에서 predictor를 읽고 수학적 controller가 계속·중단을 정한다. 강제 입력, 제거, 잘못된 입력 fallback과 비용을 실측한다.",
+      "artifact": "consumer.json",
+      "check": "출력의 실제 소비와 명시적 off 경로가 확인된다. B가 실패하면 S와 대체 정책을 계속 평가한다."
+    },
+    {
+      "id": "C06",
+      "needs": [
+        "M03"
+      ],
+      "title": "소프트웨어 회귀",
+      "work": "Rust 전체, Foundry, pytest, protocol, observer, TT 메모리, clean rebuild, 버전 및 캐시 검사를 실행한다.",
+      "artifact": "regression.json",
+      "check": "원 실패를 보존하고 수정 후 전체 재실행한다. 필터 테스트만으로 통과시키지 않는다."
+    },
+    {
+      "id": "C07",
+      "needs": [
+        "C06"
+      ],
+      "title": "과학적 동등성과 규칙",
+      "work": "VirtualClock CPU/GPU 두 모델, 외부 엔진, 관점·키·Go 복구·Renju·observer 독립성을 비교한다.",
+      "artifact": "semantic.json",
+      "check": "A와 B-off는 고정 예산 결과가 정확히 같다. B-on은 별도 정책 계약과 합법성·실제 evaluator 검사를 통과한다."
+    },
+    {
+      "id": "C08",
+      "needs": [
+        "C07"
+      ],
+      "title": "성능과 지연시간",
+      "work": "부하별 블록 교차 실험, CPU 명령어·task-clock, GPU p95, 최대값, tail·시뮬레이션·오차를 계산한다.",
+      "artifact": "performance.json",
+      "check": "검색 gate와 별도 E2E 목표를 평가한다. 미달하면 원인을 수정하고 새 표본으로 재검증한다."
+    },
+    {
+      "id": "G01",
+      "needs": [
+        "C08"
+      ],
+      "title": "직접 대국과 상대 강도",
+      "work": "v1.1.0 직접 비교 및 기존 Fixed·Rapfi suite를 모두 수행한다. 탐색량·동일 시간 비교를 분리한다.",
+      "artifact": "arena.json",
+      "check": "G_PROD_06의 대국 조항과 사전 등록한 직접 비열등성 기준을 만족한다. 미종결과 모델 불일치 대조군을 검사한다."
+    },
+    {
+      "id": "G02",
+      "needs": [
+        "C08"
+      ],
+      "title": "실제 신경망 훈련",
+      "work": "동일 초기화에서 생성기별 self-play, 훈련, 검증과 다세대 개입을 실행한다. 모델·패널·학습곡선을 남긴다.",
+      "artifact": "training.json",
+      "check": "G_PROD_06 다세대 조항과 독립 학습 실험을 완료한다. 효과 불확실성을 그대로 보고하고 검증 안 된 새 가중치는 채택하지 않는다."
+    },
+    {
+      "id": "C09",
+      "needs": [
+        "G01",
+        "G02"
+      ],
+      "title": "독립 코드 심사",
+      "work": "원자료에서 점수를 다시 계산하고 데이터 누수, 관점·TT, 오류 요청 누락, 모델 동일성, 실제 C14 철회 처리를 공격적으로 점검한다.",
+      "artifact": "review.json",
+      "check": "P0/P1 잔여 0, 수정 시 영향받는 노드를 다시 실행한다. 성공한 지표만 선택한 흔적이 없다."
+    },
+    {
+      "id": "C10",
+      "needs": [
+        "C09"
+      ],
+      "title": "RC 고정과 패키지",
+      "work": "버전, binary, 모델, API, 문서, SBOM·라이선스, 재현 명령, 제한사항과 rollback을 한 RC로 묶는다.",
+      "artifact": "rc.json",
+      "check": "실제 배포할 파일들의 manifest를 동결한다. 문서 전용 차이 외 런타임 변경 시 재검증한다."
+    },
+    {
+      "id": "A01",
+      "needs": [
+        "C10"
+      ],
+      "title": "독립 최종 감사",
+      "work": "깨끗한 복원 환경에서 실제 RC를 두 번 빌드하고 8개 gate, 모든 조항, 불변조건과 추가 E2E·직접 대국 조건을 원자료로 다시 판정한다.",
+      "artifact": "approval.json",
+      "check": "누락·미결·기존 후보 대체·P0/P1이 모두 0이다. 대상 digest 불일치와 위조된 PASS를 거부한다."
+    },
+    {
+      "id": "A02",
+      "needs": [
+        "A01"
+      ],
+      "title": "복구·배포 예행",
+      "work": "외장 복원, 별도 디렉터리 설치, GPU 경로와 API smoke, 이전 release 전환 및 RC 복귀를 재현한다.",
+      "artifact": "restore.json",
+      "check": "동일 바이너리와 동일 모델을 복구하고 서빙·rollback 양쪽이 동작한다. RC_VERIFIED를 기록한다."
+    },
+    {
+      "id": "P01",
+      "needs": [
+        "A02"
+      ],
+      "title": "정식 게시",
+      "work": "권한과 원격 tag 부재를 재확인하고 검증한 RC의 release branch, annotated tag, GitHub release, 자산을 순서대로 게시한다.",
+      "artifact": "publish.json",
+      "check": "remote peeled SHA와 승인 SHA가 같고 필수 자산이 모두 있다. 부분 성공 시 조회 후 누락 단계만 재개한다."
+    },
+    {
+      "id": "P02",
+      "needs": [
+        "P01"
+      ],
+      "title": "게시 후 검증",
+      "work": "원격 자산을 빈 공간에 다시 내려받아 내외부 해시, 소스, API, GPU smoke, rollback 명령을 검증한다.",
+      "artifact": "postrelease.json",
+      "check": "다운로드본 검증과 최종 증거 게시·백업 복원이 모두 성공할 때만 RELEASE_VERIFIED로 종료한다."
+    }
+  ]
+}
