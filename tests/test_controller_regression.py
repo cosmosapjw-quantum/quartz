@@ -142,6 +142,9 @@ def test_protocol_search_returns_legal_move(positions, penalty_mode):
                 "game": "gomoku15_std",
                 "board": pos["board"],
                 "player": pos["player"],
+                # The fixture boards are set-up positions that alternating play cannot reach; since
+                # API 1.1 such boards must say so, or the stone-parity check rejects them.
+                "setup_position": True,
                 "iters": int(pos["budget"]),
                 "penalty_mode": penalty_mode,
             }

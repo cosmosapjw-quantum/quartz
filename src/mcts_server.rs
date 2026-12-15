@@ -2762,6 +2762,28 @@ fn check_board_parity110(board: &[i8], player: i8, game: &str) -> Result<(), (&'
     Ok(())
 }
 
+/// `setup_position: true` marks a raw board as a set-up position (a puzzle or study diagram) that
+/// need not be reachable by alternating play: the stone-parity check is skipped, while `player`
+/// stays required. Without the flag the parity check applies.
+fn check_board_parity_unless_setup110(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    board: &[i8],
+    player: i8,
+    game: &str,
+) -> Result<(), (&'static str, String)> {
+    let setup = match obj.get("setup_position") {
+        None => false,
+        Some(v) => v.as_bool().ok_or((
+            "invalid_field_type",
+            "'setup_position' must be a boolean".to_string(),
+        ))?,
+    };
+    if setup {
+        return Ok(());
+    }
+    check_board_parity110(board, player, game)
+}
+
 /// Without a raw board the position, and so the side to move, is fixed by the move history.
 /// An explicit `player` must agree with it; v1.0.1 ignored it silently.
 fn check_player_matches_state110(
@@ -3402,7 +3424,7 @@ fn handle_move_request_origin174(
             };
             let base = match parse_strict_board_i8(obj, 9, &[-1, 0, 1], "tictactoe") {
                 Ok(Some(b)) => {
-                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                    if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
                         return server_err_json(c, &m);
                     }
                     TicTacToe::from_board(&b, player)
@@ -3476,7 +3498,7 @@ fn handle_move_request_origin174(
             };
             let base = match parse_strict_board_i8(obj, 42, &[-1, 0, 1], "gravity_connect4") {
                 Ok(Some(b)) => {
-                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                    if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
                         return server_err_json(c, &m);
                     }
                     match Gravity::from_board_checked(&b, player) {
@@ -3515,7 +3537,7 @@ fn handle_move_request_origin174(
             };
             let base = match parse_strict_board_i8(obj, 25, &[-1, 0, 1], "hex5") {
                 Ok(Some(b)) => {
-                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                    if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
                         return server_err_json(c, &m);
                     }
                     match Hex::from_board_checked(&b, player) {
@@ -3554,7 +3576,7 @@ fn handle_move_request_origin174(
             };
             let base = match parse_strict_board_i8(obj, 49, &[-1, 0, 1], "gomoku7") {
                 Ok(Some(b)) => {
-                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                    if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
                         return server_err_json(c, &m);
                     }
                     let b12: Vec<i64> = b.iter().map(|&v| if v == 1 { 1 } else if v == -1 { 2 } else { 0 }).collect();
@@ -3605,7 +3627,7 @@ fn handle_move_request_origin174(
             };
             let base = match parse_strict_board_i8(obj, 225, &[-1, 0, 1], game) {
                 Ok(Some(b)) => {
-                    if let Err((c, m)) = check_board_parity110(&b, player, game) {
+                    if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
                         return server_err_json(c, &m);
                     }
                     Gomoku15::from_board(&b, player, variant)
@@ -10157,6 +10179,25 @@ mod contract110_tests {
         assert_eq!(require_player_with_board110(&with_board, "tictactoe").unwrap_err().0, "missing_player");
         let history_only = obj(serde_json::json!({"game": "tictactoe", "moves": [4]}));
         assert!(require_player_with_board110(&history_only, "tictactoe").is_ok());
+    }
+
+    #[test]
+    fn setup_position_skips_only_the_parity_check() {
+        let unreachable = [1, 1, 1, 0, 0, 0, 0, 0, 0];
+        let plain = obj(serde_json::json!({"board": unreachable, "player": -1}));
+        assert_eq!(
+            check_board_parity_unless_setup110(&plain, &unreachable, -1, "t").unwrap_err().0,
+            "invalid_board_state"
+        );
+        let setup = obj(serde_json::json!({"board": unreachable, "player": -1, "setup_position": true}));
+        assert!(check_board_parity_unless_setup110(&setup, &unreachable, -1, "t").is_ok());
+        let typed = obj(serde_json::json!({"board": unreachable, "player": -1, "setup_position": 1}));
+        assert_eq!(
+            check_board_parity_unless_setup110(&typed, &unreachable, -1, "t").unwrap_err().0,
+            "invalid_field_type"
+        );
+        let no_player = obj(serde_json::json!({"board": unreachable, "setup_position": true}));
+        assert_eq!(require_player_with_board110(&no_player, "t").unwrap_err().0, "missing_player");
     }
 
     #[test]

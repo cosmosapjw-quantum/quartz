@@ -1,0 +1,254 @@
+{
+ "control_standard": {
+  "expect": "move2",
+  "rc": 0,
+  "response": {
+   "api_version": "1.1",
+   "block0_ms": 0.000962,
+   "block0_overrun": false,
+   "blocks": 0,
+   "budget_scope": "search",
+   "budget_us": 8000,
+   "chosen_idx": 2,
+   "clock": "virtual",
+   "controller_mode": "quartz_prod",
+   "deadline_miss": false,
+   "early_stopped": true,
+   "evaluator_kind": "none_seeded_rollout",
+   "evaluator_loaded": false,
+   "evaluator_sha256": null,
+   "focus_blocks": 0,
+   "fpu_reduction": 0.0,
+   "gpu_blocks": 0,
+   "hbar_eff": 0.0,
+   "iters": 0,
+   "move": 2,
+   "move_str": "(0,2)",
+   "next_is_terminal": true,
+   "next_legal_count": 0,
+   "next_outcome_p1": 1.0,
+   "next_player": -1,
+   "observer_kind": "stat",
+   "observer_sha256": null,
+   "p_flip": 0.0,
+   "prefetch0_ms": 0.0,
+   "request_wall_ms": 0.126655,
+   "root_value": 1.0,
+   "search_budget_us": 8000,
+   "search_path": "coevol166::run_coevol_search_ex",
+   "sims_total": 0,
+   "wall_ms": 0.000962,
+   "weights_digest": 0
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "control_tab_before_colon": {
+  "expect": "move2",
+  "rc": 0,
+  "response": {
+   "api_version": "1.1",
+   "block0_ms": 0.006432,
+   "block0_overrun": false,
+   "blocks": 0,
+   "budget_scope": "search",
+   "budget_us": 8000,
+   "chosen_idx": 2,
+   "clock": "virtual",
+   "controller_mode": "quartz_prod",
+   "deadline_miss": false,
+   "early_stopped": true,
+   "evaluator_kind": "none_seeded_rollout",
+   "evaluator_loaded": false,
+   "evaluator_sha256": null,
+   "focus_blocks": 0,
+   "fpu_reduction": 0.0,
+   "gpu_blocks": 0,
+   "hbar_eff": 0.0,
+   "iters": 0,
+   "move": 2,
+   "move_str": "(0,2)",
+   "next_is_terminal": true,
+   "next_legal_count": 0,
+   "next_outcome_p1": 1.0,
+   "next_player": -1,
+   "observer_kind": "stat",
+   "observer_sha256": null,
+   "p_flip": 0.0,
+   "prefetch0_ms": 0.0,
+   "request_wall_ms": 0.129941,
+   "root_value": 1.0,
+   "search_budget_us": 8000,
+   "search_path": "coevol166::run_coevol_search_ex",
+   "sims_total": 0,
+   "wall_ms": 0.006432,
+   "weights_digest": 0
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "control_newline_spaces": {
+  "expect": "move2",
+  "rc": 0,
+  "response": {
+   "api_version": "1.1",
+   "block0_ms": 0.000621,
+   "block0_overrun": false,
+   "blocks": 0,
+   "budget_scope": "search",
+   "budget_us": 8000,
+   "chosen_idx": 2,
+   "clock": "virtual",
+   "controller_mode": "quartz_prod",
+   "deadline_miss": false,
+   "early_stopped": true,
+   "evaluator_kind": "none_seeded_rollout",
+   "evaluator_loaded": false,
+   "evaluator_sha256": null,
+   "focus_blocks": 0,
+   "fpu_reduction": 0.0,
+   "gpu_blocks": 0,
+   "hbar_eff": 0.0,
+   "iters": 0,
+   "move": 2,
+   "move_str": "(0,2)",
+   "next_is_terminal": true,
+   "next_legal_count": 0,
+   "next_outcome_p1": 1.0,
+   "next_player": -1,
+   "observer_kind": "stat",
+   "observer_sha256": null,
+   "p_flip": 0.0,
+   "prefetch0_ms": 0.0,
+   "request_wall_ms": 0.106588,
+   "root_value": 1.0,
+   "search_budget_us": 8000,
+   "search_path": "coevol166::run_coevol_search_ex",
+   "sims_total": 0,
+   "wall_ms": 0.000621,
+   "weights_digest": 0
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "board_as_string": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "tictactoe 'board' must be a JSON array",
+   "error_code": "invalid_board_type"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "board_too_short": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "tictactoe 'board' length 8 != expected 9",
+   "error_code": "invalid_board_length"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "board_value_2": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "tictactoe 'board'[8]=2 not in allowed set [-1, 0, 1]",
+   "error_code": "invalid_board_value"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "board_float": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "tictactoe 'board'[0] must be an integer",
+   "error_code": "invalid_board_value"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "duplicate_board_key": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "invalid JSON: duplicate JSON key: board at line 1 column 165",
+   "error_code": "invalid_json"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "player_zero": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "tictactoe player must be 1 or -1, got 0",
+   "error_code": "invalid_player"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "missing_player": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "tictactoe: 'player' (the side to move in 'board') is required whenever 'board' is supplied",
+   "error_code": "missing_player"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "unknown_game": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "unknown game: tictactoe9",
+   "error_code": "unknown_game"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "terminal_board": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "position is already terminal; no legal move",
+   "error_code": "terminal_state"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "wrong_side_to_move": {
+  "expect": "any",
+  "rc": 0,
+  "response": {
+   "error": "tictactoe: 'player'=-1 contradicts the stone counts in 'board', which put player 1 to move",
+   "error_code": "player_parity_mismatch"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "trailing_garbage": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "invalid JSON: trailing characters at line 1 column 137",
+   "error_code": "invalid_json"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ },
+ "negative_iters": {
+  "expect": "error",
+  "rc": 0,
+  "response": {
+   "error": "field 'iters' value -5 out of range [1..=1000000]",
+   "error_code": "field_out_of_range"
+  },
+  "stderr_tail": "MCTS server ready (selfplay + move + search_nn + configure_prod protocols)\n",
+  "ok": true
+ }
+}

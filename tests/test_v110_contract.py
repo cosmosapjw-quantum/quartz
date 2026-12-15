@@ -141,3 +141,19 @@ def test_search_scope_default_matches_explicit_search_scope():
     (a,) = ask(mv("othello6", moves=[]))
     (b,) = ask(mv("othello6", moves=[], budget_scope="search"))
     assert a["move"] == b["move"] and a["sims_total"] == b["sims_total"]
+
+
+def test_setup_position_allows_unreachable_boards_with_explicit_player():
+    b = [0] * 225
+    for k in range(4):
+        b[7 * 15 + 5 + k] = 1  # four player-1 stones, none for player -1: unreachable by alternation
+    plain, setup, no_player, typed = ask(
+        mv("gomoku15_std", board=b, player=-1),
+        mv("gomoku15_std", board=b, player=-1, setup_position=True),
+        mv("gomoku15_std", board=b, setup_position=True),
+        mv("gomoku15_std", board=b, player=-1, setup_position="yes"),
+    )
+    assert code(plain) == "invalid_board_state"
+    assert "error" not in setup and b[setup["move"]] == 0 and setup["next_player"] == 1, setup
+    assert code(no_player) == "missing_player"
+    assert code(typed) == "invalid_field_type"

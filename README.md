@@ -371,3 +371,10 @@ claim-bearing research artifacts. See
 - Gomocup ONNX deployment requires building the Rust binary with `--features onnx`
 - Prior refresh is implemented, but current short-budget Gomoku7 controller
   sweeps do not support enabling it by default
+
+## Production release
+
+The production server is `mcts_demo --server`. The current release is v1.1.0 (server API 1.1):
+request contract, installation and bit-identical rebuild, gate results, corrections and
+limitations are in [`docs/production/v1.1.0/`](docs/production/v1.1.0/); the release history is in
+[`CHANGELOG.md`](CHANGELOG.md).
