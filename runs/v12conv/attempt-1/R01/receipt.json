@@ -1,0 +1,56 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R01",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T06:38:49Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "17.26",
+   "21.40",
+   "20.50"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 256 MiB, 0 %"
+ },
+ "parents": [
+  "N00"
+ ],
+ "status": "DONE",
+ "verdict": "Measurement contract registered before any measurement: paths S and F, change classes A and B with acceptance rules, 9 lanes in 7 families, two checkpoints never compared with each other, deployment profiles P_compat (spec search-time gate) and P8 (client RTT target) fixed in advance, load bands, time axes, seven outcomes with denominators (direct arena 1,728 games; training 72 fits), budgets, testing rules, and new seed ranges disjoint from each other and from all prior ranges (checked). New candidate K-R01: anytime-valid monitoring of the RTT exceedance rate.",
+ "commands": [
+  "python3 scripts/r01_check_contract.py > contract_check.json",
+  "scripts/drift_append.sh R01 1 tmp/drift_R01.md"
+ ],
+ "exit_codes": {
+  "r01_check_contract": 0
+ },
+ "checks": {
+  "nine_lanes": true,
+  "seven_families_partition_lanes": true,
+  "models_match_inventory": true,
+  "two_profiles_fixed": true,
+  "outcomes_have_decisions": true,
+  "direct_arena_denominator": true,
+  "seed_ranges_disjoint": true,
+  "new_candidate_present": true
+ },
+ "new_candidates": [
+  "K-R01"
+ ],
+ "findings": [
+  "the RTT target on the default search-scope profile is unattainable by construction (search alone uses the 8 ms), so the target is registered on the request-scope profile P8 before any data; the default profile keeps the spec search-time gate"
+ ],
+ "next": [
+  "R02"
+ ],
+ "outputs_sha256": {
+  "contract.json": "7adc218ea4a5a30a4c8186406ef0b6300c8abacc91661e5f19231611e068702f",
+  "contract_check.json": "53acb6c5976cefb1a7695c4625b10233bc5af4437fbaac4227d04baa0adc2e0c",
+  "drift.md": "389bd665e1d68bb318f6a833a2488e8b18fb70719ba3daf4f2f830965d3f9271"
+ }
+}

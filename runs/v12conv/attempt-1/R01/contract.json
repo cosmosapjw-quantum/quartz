@@ -1,0 +1,92 @@
+{
+ "schema": "quartz_v12conv_contract/1",
+ "node": "R01",
+ "attempt": 1,
+ "frozen_before_any_measurement": true,
+ "question": "Can QUARTZ v1.2 lower the cost of search on all nine lanes without changing any decision at a fixed amount of work (class A), and does any policy change (class B) improve the request deadline outcome, the playing strength or self-play training, while the mathematical controller stays the decision maker and the CPU network only supplies observations and feedback?",
+ "paths": {
+  "S": {"role": "release path", "branch": "research/quartz-v1.2-convergence-20261215", "base": "d62739947d4f12ec414b863e4608133bcf973ce9", "rule": "src/games identical to aa2e1332 (spec invariant no_src_games_edits), checked on the committed tree and on untracked files"},
+  "F": {"role": "research comparator only", "branch": "research/quartz-v1.2-opt-20261215", "head": "a1fdf4e1ae14b0d5ca2b98494e234b5e427907a4", "implementation": "574ea5609386ee738832580b3cb0be3c6c4102de", "binary_sha256": "c03737a43f5eedb11627f3f67da228f47ae1c22d80e14334ba08c25e5be98385", "rule": "never a release candidate under the current spec; its 53% instruction reduction is not credited to S"}
+ },
+ "change_classes": {
+  "A": {"definition": "implementation change with the same computational meaning: same probes, inserts, evaluations, floating-point order and decisions for the same input and the same amount of work",
+        "acceptance": "bit-identical move, chosen_idx, move_str, visit_probs, sims_total, blocks, root_value and error status under the virtual clock on the CPU path and on the production GPU path with both checkpoints, in the default, warm and cold server states; visit_probs must be present and valid on both sides"},
+  "B": {"definition": "change that can alter the amount or allocation of search: reserve, budget anchoring, stop or continue rules, block allocation, model inputs or weights",
+        "acceptance": "B-off must equal A exactly; B-on is judged by its own contract (legality, real evaluator, deadline outcome) and by direct games; a B change without a measured gain is removed"}
+ },
+ "lanes": ["tictactoe", "othello6", "othello8", "gravity_connect4", "hex5", "chess", "gomoku7", "gomoku15_omok", "go9_cn"],
+ "families": {"tictactoe": ["tictactoe"], "othello": ["othello6", "othello8"], "connect4": ["gravity_connect4"], "hex": ["hex5"], "chess": ["chess"], "gomoku": ["gomoku7", "gomoku15_omok"], "go": ["go9_cn"]},
+ "aggregation": "report the equal-weight macro over the 7 families and the worst of the 9 lanes, side by side",
+ "models": {
+  "origin171": {"file": "fit171_p0_s1711_alloc_spread.pt", "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"},
+  "gen2": {"file": "fit174_gen2_s1941_mean.pt", "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca", "role": "production evaluator"},
+  "rule": "every comparison pairs identical weights on both sides (spec invariant same_evaluator_arena); the two checkpoints are never compared with each other"
+ },
+ "observers": "the seven obs_lofgo_no_<family>_plastic_ctm.bin files of v1.1.0, unchanged",
+ "deployment_profiles": {
+  "P_compat": {"budget_scope": "search", "budget_us": 8000, "role": "v1.1.0-compatible default; judged by the spec clause hard_budget_8ms_all_9_lanes_p95_us_max (search time) and the other G_PROD_04 clauses; not offered as an 8 ms end-to-end profile"},
+  "P8": {"budget_scope": "request", "budget_us": 8000, "reserve": "v1.1.0 static budget_reserve_us=600 unless a class-B reserve policy wins its own test", "role": "8 ms service profile; judged by the additional target: worst-lane client RTT p95 <= 8.000 ms"},
+  "rule": "the profile for each target is fixed here; a failure on P8 is not replaced by results from another scope or profile"
+ },
+ "load_bands": {
+  "low": "1-minute load <= 16 for the whole block (the v1.1.0 quiet-window rule), GPU held through ctxc cycle gpu-on so that local inference is disabled",
+  "shared": "16 < 1-minute load <= 40, GPU held the same way",
+  "outside": "load > 40: measured and reported, never used for a gate or target decision",
+  "recorded_per_block": ["load 1/5/15 trace every 5 s", "CPU affinity", "other GPU processes and memory", "GPU temperature", "warm or cold server state"]
+ },
+ "time_axes": {
+  "server_search": "search_budget_us and wall_ms reported by the server (monotonic clock), the quantity of the spec clause",
+  "server_request": "request_wall_ms, from reading the request line to writing the response",
+  "client_rtt": "client monotonic clock from just before writing the request line to receiving the complete response line",
+  "client_e2e": "client_rtt plus request construction, serialization and response parsing; reported separately",
+  "virtual_clock": "virtual_clock_blocks and virtual_clock_step_ns; used only for decision identity"
+ },
+ "outcomes": {
+  "O1_cost": {"what": "instructions and task-clock, candidate / v1.1.0, on the fixed CPU workload (144 move requests: 9 lanes x 8 sampled openings x {quartz_prod, fixed}, virtual clock 32 blocks x 500 us, clear_cache before each) and per lane", "class": "A", "decision": "descriptive; a class-A change with no cost gain is dropped"},
+  "O2_identity": {"what": "decision mismatches", "denominators": {"cpu_parity": "1,279 requests x 2 environments", "workload": "144 move requests x {default, warm, cold}", "gpu_vclock": "per checkpoint, 9 lanes x 8 openings x up to 8 plies x 16 virtual blocks"}, "decision": "0 mismatches with visit_probs present on both sides; any missing field is a failure"},
+  "O3_search_gate": {"what": "spec G_PROD_04 clauses on P_compat", "band": "low", "decision": "spec operators unchanged"},
+  "O4_rtt_target": {"what": "worst-lane client_rtt p95 on P8", "band": "low (decision), shared (reported)", "threshold_ms": 8.0, "decision": "upper end of the paired-block bootstrap 95% interval of the worst-lane p95 <= 8.000 ms; timeouts count as exceedances"},
+  "O5_direct_strength": {"what": "candidate vs v1.1.0, same evaluator (gen2), same P_compat HardBudget, colours swapped", "denominator": "9 lanes x 96 openings x 2 colours = 1,728 games (confirmatory, independent of any diagnostic games)", "decision": "one-sided 95% lower bound of the family-macro score >= 0.48 (non-inferiority margin 0.02, justified in R03); unfinished games reported separately and never scored as wins or draws"},
+  "O6_controller_effect": {"what": "existing G_PROD_06 suites (quartz_prod vs fixed, Rapfi freestyle and fair) on the candidate build", "decision": "spec clauses as written"},
+  "O7_training": {"what": "paired self-play training: 4 panels x 2 generators (fixed, candidate quartz_prod) x 3 heads (mean, matched, spread) x 3 seeds = 72 fits; optional third arm v1.1.0 quartz_prod (+36 fits)", "effect": "delta = MSE_fixed - MSE_quartz on a common unused evaluation set; positive favours QUARTZ", "decision": "report with panel-level uncertainty; no training-improvement claim if the 4-panel precision is insufficient; G_PROD_06 multigen clauses verified separately"}
+ },
+ "comparators": {"baseline": "v1.1.0 binary e02c7736", "research": "C14R binary c03737a4 (path F)", "controller_null": "fixed controller on the same build"},
+ "budgets": {
+  "latency_diagnostic": "2 models x 2 profiles x 2 load bands x >= 5 blocks x 9 lanes x 2 versions x 100 requests (<= 72,000 requests)",
+  "latency_confirmatory": "block count fixed after the diagnostic by the precision rule below, then frozen before collection",
+  "direct_arena": "1,728 confirmatory games; at most 288 diagnostic games on separate openings",
+  "suites": "the v1.0.1 suite sizes (2,560 games)",
+  "training": "<= 108 fits",
+  "autosim": "<= 20 parent-child generations per problem",
+  "wall_time_note": "GPU use and timing are serialized; other users' jobs are never stopped"
+ },
+ "testing": {
+  "alpha": 0.05,
+  "rules": [
+   "each target has one pre-registered primary test; diagnostic data never enter a confirmatory test",
+   "a failed confirmatory test starts a new attempt with new seeds and openings; the failed sample is kept and reported",
+   "no fixed-sample analysis is repeated on growing data; repeated looks use a confidence sequence or a pre-set alpha spending",
+   "requests that share a block, a game or a GPU-load episode are not treated as independent; the block is the resampling unit",
+   "timeouts and errors stay in every denominator"
+  ],
+  "precision_rule_latency": "confirmatory blocks n such that the paired-block bootstrap half-width of the worst-lane p95 is <= 0.25 ms at the diagnostic variance",
+  "precision_rule_training": "if the 4-panel interval of delta includes 0 and is wider than 0.02 MSE, the training effect is reported as unresolved"
+ },
+ "data_ids": {
+  "excluded_prior_seed_ranges": ["1730000-1749999 (Origin173/174 parity, latency110, split, train)", "110000 and 1101500-1101599 (v1.1 parity)", "1201000-1209999 (v1.2 GPU A/B)", "635905494, 264184412 (mutate)"],
+  "new_seed_ranges": {"diagnostic": "2026121500-2026121549", "latency_confirmatory": "2026121550-2026121599", "arena_direct": "2026121600-2026121649", "arena_suites": "2026121650-2026121699", "training_generation": "2026121700-2026121799", "autosim_traces": "2026121800-2026121849", "fixtures": "2026121850-2026121899"},
+  "opening_identity": "SHA-256 of (lane, opening move list); an opening present in more than one of {training, exploration, confirmation} is removed from the later split and the removal list is published",
+  "symmetry": "states equivalent under the lane's board symmetries count as the same state for the training/evaluation boundary"
+ },
+ "excluded_methods": ["teacher-student distillation (spec invariant I9_teacher_free)", "per-game Optuna or per-lane threshold tables (shared_architecture)", "a network replacing the controller's decision (cpu_observer_role)"],
+ "new_candidate": {
+  "id": "K-R01",
+  "name": "anytime-valid monitoring of the RTT exceedance rate",
+  "parent": "v1.1.0 G_PROD_04 fixed-sample p95 and its OPEN result",
+  "new_element": "a confidence sequence on block-level exceedance rates (Waudby-Smith and Ramdas) so that repeated looks during collection keep the 5% error rate",
+  "kept_components": ["block as the unit", "timeouts as exceedances"],
+  "removed_failure": "re-reading a fixed-sample p95 while data accumulate",
+  "expected_effect": "a valid decision with fewer blocks when the margin is large; no change to the search",
+  "falsification": "simulated dependent blocks with a known 6% exceedance rate must be accepted at most 5% of the time over repeated looks (tested in R06)"
+ }
+}
