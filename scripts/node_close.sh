@@ -43,7 +43,7 @@ test "$(git -C $T/ev.git rev-parse $EB)" = "$EV"
 rm -rf $T
 mv -f $B/research.bundle.new $B/research.bundle
 mv -f $B/evidence.bundle.new $B/evidence.bundle
-mv -f $B/staging/latest.zip $B/latest.zip && rmdir $B/staging
+mv -f $B/staging/latest.zip $B/latest.zip && rm -rf $B/staging
 cp $DST/raw_manifest.sha256 $B/manifests/attempt-${K}_${NODE}.sha256
 ( cd $B && sha256sum research.bundle evidence.bundle latest.zip > MANIFEST.sha256 )
 RBS=$(sed -n 1p $B/MANIFEST.sha256 | cut -c1-64); EBS=$(sed -n 2p $B/MANIFEST.sha256 | cut -c1-64); ZS=$(sed -n 3p $B/MANIFEST.sha256 | cut -c1-64)
