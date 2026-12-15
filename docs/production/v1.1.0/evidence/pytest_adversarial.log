@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /home/cosmosapjw/quantum/research/quartz_v110_release_20261215/venv/bin/python
+rootdir: /home/cosmosapjw/quantum/research/quartz_v110_release_20261215
+configfile: pyproject.toml
+plugins: timeout-2.4.0
+collecting ... collected 14 items
+
+tests/test_adversarial_audit_20261213.py::test_python_renju_rif_92_93_parity PASSED [  7%]
+tests/test_adversarial_audit_20261213.py::test_python_omok_and_caro_edge_rules PASSED [ 14%]
+tests/test_adversarial_audit_20261213.py::test_go_adapter_snapback_does_not_set_ko_point PASSED [ 21%]
+tests/test_adversarial_audit_20261213.py::test_gomoku15_free_fair_mode_and_non_renju_options PASSED [ 28%]
+tests/test_adversarial_audit_20261213.py::test_rust_server_fair_opening_and_renju_rejection PASSED [ 35%]
+tests/test_adversarial_audit_20261213.py::test_elo_anchor_free_order_and_chunk_invariance PASSED [ 42%]
+tests/test_adversarial_audit_20261213.py::test_elo_logistic_scale_components_intransitivity_and_paired_variance PASSED [ 50%]
+tests/test_adversarial_audit_20261213.py::test_odd_ply_fair_opening_value_sign_and_pre_history_planes PASSED [ 57%]
+tests/test_adversarial_audit_20261213.py::test_replay_isolated_rng_and_d4_symmetry_equivariance PASSED [ 64%]
+tests/test_adversarial_audit_20261213.py::test_ablation_study_fair_contract_and_joint_elo PASSED [ 71%]
+tests/test_adversarial_audit_20261213.py::test_rust_search_options_forwards_fair_opening PASSED [ 78%]
+tests/test_adversarial_audit_20261213.py::test_renju_promotion_immediate_five_other_dir_parity PASSED [ 85%]
+tests/test_adversarial_audit_20261213.py::test_rapfi_yxshowforbid_dense_board_parity PASSED [ 92%]
+tests/test_adversarial_audit_20261213.py::test_load_epoch_history_and_plots_ignore_fair_ablation_manifest PASSED [100%]
+
+============================= 14 passed in 11.18s ==============================

@@ -9,7 +9,7 @@ mkdir -p pkg && tar -xzf quartz-release.tar.gz -C pkg
 pkg/bin/mcts_demo --version     # mcts_demo 1.1.0 (quartz server api 1.1)
 ```
 
-`pkg/bin/mcts_demo` has SHA-256 `5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7`.
+`pkg/bin/mcts_demo` has SHA-256 `e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819`.
 The models and observers are the v1.0.1 files, byte for byte:
 `models/fit174_gen2_s1941_mean.pt` (`a49e83e2…`), `models/fit171_p0_s1711_alloc_spread.pt`
 (`724cf08d…`) and the seven `observers/obs_lofgo_no_<family>_plastic_ctm.bin`.
@@ -23,7 +23,7 @@ the build sets no `target-cpu=native`.
 rustup toolchain install 1.100.1          # pinned in rust-toolchain.toml
 mkdir -p pkg/src && tar -xf pkg/source/quartz-source.tar -C pkg/src
 cd pkg/src && tools/release/build_release.sh
-# prints target/release/mcts_demo and its SHA-256: 5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7
+# prints target/release/mcts_demo and its SHA-256: e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819
 ```
 
 `build_release.sh` checks that the pinned compiler is active, builds with `--locked`, and

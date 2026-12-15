@@ -13,10 +13,10 @@ published v1.0.1-era claims and makes the binary rebuildable bit for bit with a 
   for the wrong side (CORRECTIONS.md, C6). Puzzle-style boards that alternating play cannot reach
   are accepted when the request says `"setup_position": true`.
 - `budget_scope="request"` (opt-in) makes `budget_us` run from the moment the server read the
-  request, with `budget_reserve_us` (default 600 µs) kept free for the response. In three runs on a
-  shared host it kept the client 95th percentile under 8 ms in every lane; the default `"search"`
-  scope keeps the v1.0.1 behaviour and exceeded 8 ms end to end at the 95th percentile
-  (GATE_REPORT.md, note 2).
+  request, with `budget_reserve_us` (default 600 µs) kept free for the response. In three runs at
+  load ≈17–30 it kept the client 95th percentile under 8 ms in every lane; the default `"search"`
+  scope keeps the v1.0.1 behaviour and exceeded 8 ms end to end at the 95th percentile. At load
+  ≈30–33 neither scope held 8 ms (GATE_REPORT.md, note 2).
 - Responses carry `api_version`, `clock`, `budget_scope`, `budget_us`, `search_budget_us` and
   `request_wall_ms`; `{"cmd":"version"}` and `mcts_demo --version` report the release.
 - Wrong field types are errors rather than silently ignored fields.
@@ -30,12 +30,15 @@ every raw board; nothing else is required.
   published v1.0.1 binary and a rebuild of its source (0 mismatches); Origin174 VirtualClock matrix
   117/117.
 - Gates: G_PROD_01–05, 07 and 08 re-run on the candidate binary, G_PROD_06 and the external-oracle
-  part of G_PROD_07 carried over by decision parity. Details and caveats: GATE_REPORT.md.
+  part of G_PROD_07 carried over by decision parity. Open: the G_PROD_04 HardBudget 8 ms p95 clause
+  passed on the first candidate at load ≈17 (7816 µs) but failed on the release candidate at load
+  ≈30–33 (10040 µs, chess) with the same search code; it is re-run in a quiet window and the result
+  is recorded in GATE_REPORT.md. Details and caveats: GATE_REPORT.md.
 - Strength: no new arena games; the v1.0.1 arena re-analysed with opening clusters still meets
   every G_PROD_06 clause. The anytime-valid Hoeffding certificate holds for suites 1 and 3, not
   suite 2 (CORRECTIONS.md, C2).
 - Build: `rust-toolchain.toml` pins rustc 1.100.1; two clean builds in different directories give
-  the same binary, `5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7`, with no
+  the same binary, `e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819`, with no
   absolute host path inside (INSTALL.md).
 
 ## Corrections to earlier claims

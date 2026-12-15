@@ -41,7 +41,9 @@
     the originals.
 12. **Tail latency on a shared host.** In three extended latency runs the default scope exceeded
     8 ms at the 95th percentile in one run and had one block-0 overrun; request scope stayed under
-    8 ms at the 95th percentile but showed one 21.8 ms stall. Measure on the production host.
+    8 ms at the 95th percentile but showed one 21.8 ms stall. At load ≈30–33 on 24 threads neither
+    scope held 8 ms (C04 harness: 10.04 ms on chess). Measure on the production host, and keep
+    spare cores for the server: the 8 ms budget assumes the search thread is not preempted.
 
 ## Rollback
 

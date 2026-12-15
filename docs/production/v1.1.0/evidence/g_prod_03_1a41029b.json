@@ -1,0 +1,66 @@
+{
+ "absolute_host_paths_in_binary": 0,
+ "bench_observer": {
+  "avx2_fma": true,
+  "iters": 2000,
+  "observers": {
+   "cmm_koopman": {
+    "checksum": 1660.4578857421875,
+    "ns_per_tick": 3580.7655,
+    "params": 1418,
+    "us_per_tick": 3.5807655
+   },
+   "ctm": {
+    "checksum": 405.0972595214844,
+    "ns_per_tick": 1591.284,
+    "params": 2154,
+    "us_per_tick": 1.5912840000000001
+   },
+   "lstm": {
+    "checksum": 1966.962646484375,
+    "ns_per_tick": 4308.1275,
+    "params": 6986,
+    "us_per_tick": 4.308127499999999
+   },
+   "lstm_res": {
+    "checksum": 1939.3116455078125,
+    "ns_per_tick": 4468.8085,
+    "params": 6986,
+    "us_per_tick": 4.4688085
+   },
+   "mlp": {
+    "checksum": 1656.0159912109375,
+    "ns_per_tick": 1292.603,
+    "params": 970,
+    "us_per_tick": 1.2926030000000002
+   },
+   "plastic_ctm": {
+    "checksum": 454.56158447265625,
+    "ns_per_tick": 1832.9025,
+    "params": 2154,
+    "us_per_tick": 1.8329024999999999
+   },
+   "stat": {
+    "checksum": 0.009877940639853477,
+    "ns_per_tick": 78.352,
+    "params": 0,
+    "us_per_tick": 0.078352
+   }
+  },
+  "schema": "origin166_observer_bench/v1"
+ },
+ "bit_identical": true,
+ "build_wall_s": {
+  "a": 85.867580231,
+  "b": 117.348503515
+ },
+ "commit": "1a41029b3214e3458250d325c8df1e555d95e1e1",
+ "expected_sha256": "5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7",
+ "free_bytes_after_builds": 182625742848,
+ "free_bytes_before": 184910934016,
+ "matches_expected": true,
+ "no_target_cpu_native": true,
+ "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25);binary: rustc;commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf;commit-date: 2026-11-25;host: x86_64-unknown-linux-gnu;release: 1.100.1;LLVM version: 23.1.5;",
+ "sha256_a": "5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7",
+ "sha256_b": "5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7"
+}

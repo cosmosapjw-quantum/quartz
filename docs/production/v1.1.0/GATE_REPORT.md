@@ -1,10 +1,16 @@
 # v1.1.0 production gate report
 
-Candidate binary `mcts_demo` SHA-256 `5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7`,
+Release candidate binary `mcts_demo` SHA-256 `e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819` (commit `024b3995`),
 rustc 1.100.1, host RTX 3070 8 GiB, Ryzen 9 5900X. The gate specification is unchanged
 (`docs/production/PRODUCTION_GATES_SPEC.json`, SHA-256 `88612c87…`, 51 clauses). The host was shared
 with other jobs throughout (1-minute load average 17–34 on 24 threads); timing results carry that
 load. Raw evidence: `evidence/` in the release bundle (paths below are relative to it).
+
+The first candidate, `5cd79994…` (commit `1a41029b`), differs from the release candidate only in the
+request layer: v1.1.0 accepts `setup_position: true` to skip the side-to-move parity check for
+unreachable boards (API_CONTRACT.md). The search code is identical, and the three-way decision parity
+below (published v1.0.1, `5cd79994`, `e02c7736`) gave 0 mismatches. Results marked (1st candidate) were
+measured on `5cd79994` and carry over by that parity; unmarked results were measured on `e02c7736`.
 
 ## Method
 
@@ -29,21 +35,21 @@ survive, regenerated and pinned traces agree on every compared field, `legacy_pr
 
 | Gate | Clause | Spec | v1.1.0 | Status |
 |---|---|---|---|---|
-| G_PROD_01 | Rust release unit-test failures | 0 | 937 tests; 0 failures in 10 consecutive runs at load ≈17; one wall-clock test failed in each of two runs at load ≈30–34 | re-run, see note 1 |
+| G_PROD_01 | Rust release unit-test failures | 0 | 938 tests, 0 failures; (1st candidate, 937 tests) 0 failures in 10 consecutive runs at load ≈17, one wall-clock test failed in each of two runs at load ≈30–34 | re-run, see note 1 |
 | | Joseph-RLS PSD Cholesky error | ≤ 1e-12 | 3.33e-13 | re-run, pass |
 | | PlasticCTM Frobenius clamp | ≤ 0.5001 | 0.5000 | re-run, pass |
 | | observer cross-root isolation; GPU cache invalidation on weights digest | true | true; true | re-run, pass |
-| G_PROD_02 | PlasticCTM µs/tick | ≤ 25 | 1.95 (gate run), 1.83 (clean build bench) | re-run, pass |
+| G_PROD_02 | PlasticCTM µs/tick | ≤ 25 | 1.75 (gate run); 1st candidate 1.95, clean-build bench 2.61 at load ≈33 | re-run, pass |
 | | observer PyTorch vs Rust max abs error | ≤ 1e-5 | 9.5e-7 | re-run, pass |
-| | exact regret, tictactoe and othello6, prod − fixed | ≤ 0.002 | −0.0156; 0.0 | re-run, pass |
+| | exact regret, tictactoe and othello6, prod − fixed | ≤ 0.002 | −0.0313; −0.0156 (1st candidate −0.0156; 0.0) | re-run, pass |
 | | observer does not override controller | true | true | re-run, pass |
-| G_PROD_03 | clean archive rebuild exit code; bit-identical | 0; true | 0; two clean builds in different directories both `5cd79994…`, equal to the development build | re-run, pass |
+| G_PROD_03 | clean archive rebuild exit code; bit-identical | 0; true | 0; two clean builds of commit `024b3995` in different directories both `e02c7736…`, equal to the development build (commit `1a41029b` gave `5cd79994…` the same way); the release commit adds documentation only and changes no build input (`git diff --stat 024b3995 <release commit> -- src Cargo.toml Cargo.lock rust-toolchain.toml` is empty; the crate has no build script and embeds no build-time variable other than `CARGO_PKG_VERSION`) | re-run, pass |
 | | portable AVX2/FMA dispatch; no target-cpu=native | true; true | true; true; 0 absolute host paths in the binary | re-run, pass |
 | G_PROD_04 | chess codec 500 games; 9-lane perspective/odd-ply; key169 false hits | 0; 0; 0 | 0; 0; 0 | re-run, pass |
 | | Tier-(1,12,48) CUDA graph max abs error | ≤ 1e-4 | 9.5e-7 | re-run, pass |
-| | HardBudget 8 ms p95, max over 9 lanes (Origin174 C04 harness) | ≤ 8000 µs | 7816 µs search; client end-to-end 8565 µs | re-run, pass (search time, see note 2) |
-| | queries > 12 ms; block-0 overruns (C04 harness) | 0; 0 | 0; 0 | re-run, pass |
-| | GPU peak VRAM | ≤ 4096 MiB | 1152 MiB reserved | re-run, pass |
+| | HardBudget 8 ms p95, max over 9 lanes (Origin174 C04 harness) | ≤ 8000 µs | at load ≈30–33: 10040 µs (chess); quiet-window re-run pending (watcher waits for 1- and 5-minute load < 16); 1st candidate at load ≈17: 7816 µs | OPEN: fails under load ≈30; quiet re-run pending (search time, see note 2) |
+| | queries > 12 ms; block-0 overruns (C04 harness) | 0; 0 | at load ≈30–33: 3; 5; 1st candidate at load ≈17: 0; 0 | see the row above |
+| | GPU peak VRAM | ≤ 4096 MiB | 1152 MiB reserved (1474 MiB device total in the 500 ms trace) | re-run, pass |
 | G_PROD_05 | TT pool peak after 1,200 queries | ≤ 32 MiB | 31.97 MiB | re-run, pass |
 | | steady-state RSS drift | ≤ 16 MiB | 4.63 MiB | re-run, pass |
 | | rollback TT reuse-0 peak | 0 B | 0 B | re-run, pass |
@@ -54,9 +60,9 @@ survive, regenerated and pinned traces agree on every compared field, `legacy_pr
 | | multigen I9, Gen2 non-degradation, causal interventions | true | as published | carried over (training artefacts unchanged) |
 | G_PROD_07 | OpenSpiel Othello6/8, 8 external engines, Rapfi Renju 305 boards | 0 / 8 available / 0 | as published | carried over (rules and engine code unchanged) |
 | | adversarial audit pytest | 14 passed, 0 skipped | 14 passed, 0 skipped | re-run, pass |
-| G_PROD_08 | cargo test --release failures; passed | 0; ≥ 900 | as G_PROD_01 (937 tests) | re-run, see note 1 |
+| G_PROD_08 | cargo test --release failures; passed | 0; ≥ 900 | as G_PROD_01 (938 tests) | re-run, see note 1 |
 | | cargo test --features idea-foundry failures | 0 | 978 passed, 0 failed | re-run, pass |
-| | pytest full suite failures | 0 | PYTEST_FULL_RESULT | re-run, see note 3 |
+| | pytest full suite failures | 0 | 1021 passed, 9 skipped, 0 failed | re-run, pass (see note 3) |
 | | historical replay of 220 inputs | pass | as published | carried over (Python inference code unchanged) |
 | | provenance skeleton files untouched | true | `git diff b66c0388 HEAD -- quartz_idea_foundry_skeleton.zip quartz_idea_foundry_skeleton.patch` is empty and both files exist (the Origin174 definition); v1.1.0 also leaves `docs/research/` and the gate specification unchanged | re-run, pass |
 
@@ -80,11 +86,27 @@ and show one block-0 overrun. `budget_scope="request"` kept the server and clien
 under 8 ms in all three runs; one run had a single 21.8 ms stall inside the search (othello8). The
 tail is not bounded on this shared host; repeat on an idle host before relying on the 12 ms ceiling.
 
-**Note 3 — pytest.** PYTEST_NOTE
+The table above was measured on the first candidate at load ≈17–30. On the release candidate one run
+at load ≈30–33 (`latency110_e02c7736_load30.json`) gave, for the `search` scope, search p95 max 8.72 ms,
+request p95 max 8.96 ms, client end-to-end p95 max 9.67 ms, end-to-end max 12.5 ms, one query over
+12 ms and no block-0 overrun; for the `request` scope 9.02 / 9.26 / 10.92 ms, end-to-end max 13.2 ms, two
+queries over 12 ms and four block-0 overruns. The C04 harness in the same window measured 10.04 ms
+on chess. The search code is the first candidate's, so the difference is the host: at load ≈30 on
+24 hardware threads the 8 ms budget does not hold. The gate therefore stays open until a re-run in a
+quiet window (`quiet_rerun.sh`: 1- and 5-minute load averages below 16, load trace recorded beside
+the results); its outcome is recorded in the G_PROD_04 row whichever way it goes.
+
+**Note 3 — pytest.** The first full run (on the first candidate) failed 3 tests in
+`tests/test_controller_regression.py`: their fixtures place four Black stones against none, a board no
+game reaches, which v1.1.0 rejects as `invalid_board_state`. v1.1.0 adds the explicit opt-in
+`setup_position: true` (parity check skipped, every other check kept) and the fixtures set it. On the
+release candidate: 1021 passed, 9 skipped (absent JAX, an absent Origin173 binary, strict
+controller-regression mode off), 0 failed, 260 s.
 
 ## Additional v1.1.0 checks
 
-- API 1.1 contract tests (`tests/test_v110_contract.py`): 23 passed.
+- API 1.1 contract tests (`tests/test_v110_contract.py`): 24 passed (23 on the first candidate; the
+  24th covers `setup_position`).
 - v1.0.1 JSON probe (`docs/production/origin174/probe_server.py`): rc 0, standard and
   space-before-colon variants answer the expected move.
 - Audit probes (`audit_20261215/probe_inputs174.py`): 15/15 pass on v1.1.0 (the missing-player
@@ -93,7 +115,7 @@ tail is not bounded on this shared host; repeat on an idle host before relying o
 ## Commands
 
 ```bash
-tools/release/clean_rebuild_check.sh <commit> <workdir> 5cd79994a99779560b41df6036f85490225ec52a34c1462589449a8723e69bf7
+tools/release/clean_rebuild_check.sh <commit> <workdir> e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819
 python tools/release/decision_parity.py out.json v101_published=<v1.0.1 bin> v101_src_rustc1100=<rebuild> v110=<bin>
 QUARTZ174_BIN=<bin> QUARTZ174_RUN=<out> QUARTZ174_DOC_OUT=<out>/parity_doc.json Q173_RUN171=<models dir> \
   Q169_PREV=<prev168> Q173_PREV168=<prev168> Q173_RUN167=<run167> python tools/quartz174/parity.py
