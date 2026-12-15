@@ -18,7 +18,7 @@ find $SRC -maxdepth 1 -type f -size -2049k -exec cp {} $DST/ \;
 mkdir -p $E/scripts && cp $RUN/scripts/*.py $RUN/scripts/*.sh $E/scripts/ 2>/dev/null || true
 if grep -rIl -- "$HOME" $DST $E/scripts; then echo "home path found in evidence, not committed"; exit 4; fi
 git -C $E add runs/v12conv/attempt-$K/$NODE scripts
-git -C $E commit -q -m "evidence(v12conv attempt-$K/$NODE): $MSG"
+git -C $E diff --cached --quiet || git -C $E commit -q -m "evidence(v12conv attempt-$K/$NODE): $MSG"
 git -C $E push -q origin $EB
 EV=$(git -C $E rev-parse HEAD)
 test "$EV" = "$(git -C $E ls-remote origin refs/heads/$EB | cut -f1)"
@@ -32,17 +32,18 @@ git -C $S bundle verify -q $B/research.bundle.new
 git -C $E bundle verify -q $B/evidence.bundle.new
 cd $RUN
 FILES=$(find scripts attempt-* -type f ! -name "*.tmp" | sort)
-~/.local/bin/research-storage zip $B/latest.zip.new $FILES > /dev/null
+rm -rf $B/staging && mkdir -p $B/staging
+~/.local/bin/research-storage zip $B/staging/latest.zip $FILES > /dev/null
 T=$(mktemp -d $RUN/tmp/restore.XXXX)
 echo "$FILES" | xargs sha256sum > $T/src.sha256
-( cd $T && unzip -q $B/latest.zip.new -d tree && cd tree && sha256sum -c --quiet ../src.sha256 )
+( cd $T && unzip -q $B/staging/latest.zip -d tree && cd tree && sha256sum -c --quiet ../src.sha256 )
 NF=$(echo "$FILES" | wc -l)
 git clone -q --bare $B/evidence.bundle.new $T/ev.git
 test "$(git -C $T/ev.git rev-parse $EB)" = "$EV"
 rm -rf $T
 mv -f $B/research.bundle.new $B/research.bundle
 mv -f $B/evidence.bundle.new $B/evidence.bundle
-mv -f $B/latest.zip.new $B/latest.zip
+mv -f $B/staging/latest.zip $B/latest.zip && rmdir $B/staging
 cp $DST/raw_manifest.sha256 $B/manifests/attempt-${K}_${NODE}.sha256
 ( cd $B && sha256sum research.bundle evidence.bundle latest.zip > MANIFEST.sha256 )
 RBS=$(sed -n 1p $B/MANIFEST.sha256 | cut -c1-64); EBS=$(sed -n 2p $B/MANIFEST.sha256 | cut -c1-64); ZS=$(sed -n 3p $B/MANIFEST.sha256 | cut -c1-64)
