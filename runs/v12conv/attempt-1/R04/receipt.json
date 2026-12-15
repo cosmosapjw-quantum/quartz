@@ -1,0 +1,56 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "R04",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-15T06:56:11Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "28.97",
+   "29.53",
+   "25.73"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 284 MiB, 0 %"
+ },
+ "parents": [
+  "R03"
+ ],
+ "status": "DONE",
+ "verdict": "Nine candidates (K-R04-01..09) with parents from the R02 lineage, kept components, removed failure, new element, expected effect, falsification experiment, consumer and budget. MathHarness priors from the corrected operator weights; novelty checked by term search over the 1,517 lineage rows (all parents resolve). Excluded: neural decision makers, teacher_transfer.",
+ "commands": [
+  "python3 scripts/r04_candidates.py attempt-1/R04"
+ ],
+ "exit_codes": {
+  "r04_candidates": 0
+ },
+ "checks": {
+  "candidates": 9,
+  "missing_parent_ids": 0,
+  "teacher_transfer_used": false
+ },
+ "new_candidates": [
+  "K-R04-01",
+  "K-R04-02",
+  "K-R04-03",
+  "K-R04-04",
+  "K-R04-05",
+  "K-R04-06",
+  "K-R04-07",
+  "K-R04-08",
+  "K-R04-09"
+ ],
+ "next": [
+  "R05"
+ ],
+ "outputs_sha256": {
+  "candidate_spec.json": "3bada5139d65d4e9f40fbef3cc6ac81edca536ffa5e58366ec253e5e015d94f2",
+  "candidates.jsonl": "8e41f935f0c00fb64a141468f41df5f1be60d29d29ec4876cb4e36118d5cb637",
+  "drift.md": "4aed9179e52440123afe8028af20629e34aa600a4d268c1a4438e537da96e29d",
+  "r04_summary.json": "e056a13b85563aeb53b662bd3199319cfd8f0ee3df865e171c7762a4ab764240"
+ }
+}
