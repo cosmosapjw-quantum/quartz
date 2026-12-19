@@ -1,0 +1,41 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C06",
+ "attempt": 4,
+ "timestamp_utc": "2026-12-19T05:51:52Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "4.89",
+   "12.85",
+   "15.62"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "M03 attempt 4"
+ ],
+ "status": "DONE",
+ "verdict": "Rehashed both prior C06 attempts, source, tools, checkpoints, observers and clean binary. Prior full regression inherited for unchanged executable. Fresh protocol tests run.",
+ "commands": [
+  "inherit4.py C06",
+  "pytest tests/test_v12_evidence.py tests/test_v110_contract.py"
+ ],
+ "exit_codes": {
+  "revalidate": 0,
+  "contract": 0
+ },
+ "next": [
+  "C07"
+ ],
+ "outputs_sha256": {
+  "contract.log": "e4c1ce9a210dbb248856157715580f1c8fe510704cbb79534eff4a4b2462263a",
+  "drift.md": "907f4be92cff7f54186630c6684a79d67ccf8428ae2f5512151fb0cb516e0ef4",
+  "regression.json": "4a507e9a22cb6098fc5aec81ddef8ded45e5995bce32988f7a216fc31db9a5ed"
+ }
+}
