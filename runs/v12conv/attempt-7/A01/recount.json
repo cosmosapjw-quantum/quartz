@@ -1,0 +1,636 @@
+{
+  "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+  "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+  "spec": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "invariants": {
+    "I9_teacher_free": {
+      "condition": "zero_teacher_distillation",
+      "verified": true
+    },
+    "cpu_observer_role": {
+      "condition": "PlasticCTM_observer_only_mathematical_controller_decides",
+      "verified": true
+    },
+    "shared_architecture": {
+      "condition": "all_7_game_families_zero_per_game_optuna",
+      "verified": true
+    },
+    "same_evaluator_arena": {
+      "condition": "every_match_pairs_identical_nn_or_rapfi_weights_sha256",
+      "verified": true
+    },
+    "no_src_games_edits": {
+      "condition": "src/games_frozen_from_audited_commit_aa2e1332",
+      "verified": true
+    }
+  },
+  "clauses": {
+    "G_PROD_01.rust_release_unit_tests_fail": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69"
+      }
+    },
+    "G_PROD_01.joseph_rls_psd_cholesky_err_max": {
+      "op": "<=",
+      "value": 1e-12,
+      "measured": 3.3306690738754696e-13,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_01.plastic_ctm_frobenius_clamp_max": {
+      "op": "<=",
+      "value": 0.5001,
+      "measured": 0.5000000000000001,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_01.observer_cross_root_isolation_pass": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_01.gpu_cache_invalidation_on_weights_digest_pass": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_02.plastic_ctm_us_per_tick_max": {
+      "op": "<=",
+      "value": 25.0,
+      "measured": 1.0660133,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_02.observer_pytorch_vs_rust_max_abs_err": {
+      "op": "<=",
+      "value": 1e-05,
+      "measured": 9.5367431640625e-07,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_02.exact_regret_tictactoe_quartz_prod_le_fixed": {
+      "op": "<=",
+      "value": 0.002,
+      "measured": -0.03125,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_02.exact_regret_othello6_quartz_prod_le_fixed": {
+      "op": "<=",
+      "value": 0.002,
+      "measured": 0.0,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_02.observer_does_not_override_controller_action": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462"
+      }
+    },
+    "G_PROD_04.chess_codec_500_games_mismatches": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_9lane_perspective_and_key169_v174.json": "c4184dbffb2009f70a6e63b2ff8597cbd01486944cb367321f8c881db8c3e196",
+        "C07/raw/chess.log": "eef3d9b7e8065b8b322d3b823dfb5d23127615164cab8c743621bbe4c08fa71f",
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69"
+      }
+    },
+    "G_PROD_04.all_9_lanes_perspective_and_odd_ply_mismatches": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_9lane_perspective_and_key169_v174.json": "c4184dbffb2009f70a6e63b2ff8597cbd01486944cb367321f8c881db8c3e196",
+        "C07/raw/chess.log": "eef3d9b7e8065b8b322d3b823dfb5d23127615164cab8c743621bbe4c08fa71f",
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69"
+      }
+    },
+    "G_PROD_04.key169_six_component_perturbation_false_hits": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C07/raw/live/trial.YnkCdYtv/verify_9lane_perspective_and_key169_v174.json": "c4184dbffb2009f70a6e63b2ff8597cbd01486944cb367321f8c881db8c3e196",
+        "C07/raw/chess.log": "eef3d9b7e8065b8b322d3b823dfb5d23127615164cab8c743621bbe4c08fa71f",
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69"
+      }
+    },
+    "G_PROD_04.tier_1_12_48_cuda_graph_max_abs_err": {
+      "op": "<=",
+      "value": 0.0001,
+      "measured": 2.9206275939941406e-06,
+      "sources": {
+        "C07/raw/wire171/trial.JaR2P7dU/tier.json": "30d7eb802027a5d04e81edf47ad14df0a9c24189ba9859522eeeba838f0950e0",
+        "C07/raw/wire174/trial.DkNDqrVn/tier.json": "914649cbd0f37a1d58b007730295ed7f69f63b19b02a65e48f04f99567d3153b"
+      }
+    },
+    "G_PROD_05.server_1200_query_tt_pool_peak_mib_max": {
+      "op": "<=",
+      "value": 32.0,
+      "measured": 31.9683837890625,
+      "sources": {
+        "C06/raw/server.json": "a9904605f0bc623d03bec0b6481e36e737ee46e0db2bd74c0446f41d799cf282",
+        "C06/raw/legacy.json": "8deac0520373335b1e812fe6cd54db6ced990bb639bbdec6f03e9e2454015fc0"
+      }
+    },
+    "G_PROD_05.server_steady_state_rss_drift_mib_max": {
+      "op": "<=",
+      "value": 16.0,
+      "measured": 4.14453125,
+      "sources": {
+        "C06/raw/server.json": "a9904605f0bc623d03bec0b6481e36e737ee46e0db2bd74c0446f41d799cf282",
+        "C06/raw/legacy.json": "8deac0520373335b1e812fe6cd54db6ced990bb639bbdec6f03e9e2454015fc0"
+      }
+    },
+    "G_PROD_05.rollback_tt_reuse_0_peak_bytes": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C06/raw/server.json": "a9904605f0bc623d03bec0b6481e36e737ee46e0db2bd74c0446f41d799cf282",
+        "C06/raw/legacy.json": "8deac0520373335b1e812fe6cd54db6ced990bb639bbdec6f03e9e2454015fc0"
+      }
+    },
+    "G_PROD_05.legacy_v5_eb_5lane_60rec_mismatches": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C06/raw/server.json": "a9904605f0bc623d03bec0b6481e36e737ee46e0db2bd74c0446f41d799cf282",
+        "C06/raw/legacy.json": "8deac0520373335b1e812fe6cd54db6ced990bb639bbdec6f03e9e2454015fc0"
+      }
+    },
+    "G_PROD_05.server_quartz_prod_and_baseline_modes_ok": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C06/raw/server.json": "a9904605f0bc623d03bec0b6481e36e737ee46e0db2bd74c0446f41d799cf282",
+        "C06/raw/legacy.json": "8deac0520373335b1e812fe6cd54db6ced990bb639bbdec6f03e9e2454015fc0"
+      }
+    },
+    "G_PROD_05.server_malformed_and_renju_fair_rejection_panics": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C06/raw/server.json": "a9904605f0bc623d03bec0b6481e36e737ee46e0db2bd74c0446f41d799cf282",
+        "C06/raw/legacy.json": "8deac0520373335b1e812fe6cd54db6ced990bb639bbdec6f03e9e2454015fc0"
+      }
+    },
+    "G_PROD_07.openspiel_othello6_500_games_mismatches": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C07/raw/o6.json": "e9643ffba2671bf780eb5dfdf0f9ae897170e3d979b9e6ab58a1a1244203ee08"
+      }
+    },
+    "G_PROD_07.openspiel_othello8_500_games_mismatches": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C07/raw/o8.json": "edf720c91905c29e753d753a6e342e4ec4e301a075eebe9833b77e91c87f4c83"
+      }
+    },
+    "G_PROD_07.external_8_engines_available_count": {
+      "op": "==",
+      "value": 8,
+      "measured": 8,
+      "sources": {
+        "C07/raw/external.json": "811143c4d05a531aa4bf8a8fb3b16dcc1fab9d817120bc1bc262cfc6d0111197"
+      }
+    },
+    "G_PROD_07.external_8_engines_illegal_moves": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C07/raw/external.json": "811143c4d05a531aa4bf8a8fb3b16dcc1fab9d817120bc1bc262cfc6d0111197"
+      }
+    },
+    "G_PROD_08.cargo_test_release_failures": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69",
+        "C06/raw/foundry.log": "5e8e5e402231c7aee4e98a313cfdb34181d4d7207a7eade86f3d29f149daf8d8",
+        "C06/raw/full.log": "2ef7d3b9178edde89aac8d6dd0d428d12a16392914addd823bb95ca0bc7687c6",
+        "C06/raw/replay.log": "d057edd4f81a6bed8484a70dbe5f3cf9634f2e6c1b99daac3f9eef9fdbf66acc"
+      }
+    },
+    "G_PROD_08.cargo_test_release_passed_min": {
+      "op": ">=",
+      "value": 900,
+      "measured": 939,
+      "sources": {
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69",
+        "C06/raw/foundry.log": "5e8e5e402231c7aee4e98a313cfdb34181d4d7207a7eade86f3d29f149daf8d8",
+        "C06/raw/full.log": "2ef7d3b9178edde89aac8d6dd0d428d12a16392914addd823bb95ca0bc7687c6",
+        "C06/raw/replay.log": "d057edd4f81a6bed8484a70dbe5f3cf9634f2e6c1b99daac3f9eef9fdbf66acc"
+      }
+    },
+    "G_PROD_08.cargo_test_idea_foundry_failures": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69",
+        "C06/raw/foundry.log": "5e8e5e402231c7aee4e98a313cfdb34181d4d7207a7eade86f3d29f149daf8d8",
+        "C06/raw/full.log": "2ef7d3b9178edde89aac8d6dd0d428d12a16392914addd823bb95ca0bc7687c6",
+        "C06/raw/replay.log": "d057edd4f81a6bed8484a70dbe5f3cf9634f2e6c1b99daac3f9eef9fdbf66acc"
+      }
+    },
+    "G_PROD_08.pytest_full_suite_failures": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69",
+        "C06/raw/foundry.log": "5e8e5e402231c7aee4e98a313cfdb34181d4d7207a7eade86f3d29f149daf8d8",
+        "C06/raw/full.log": "2ef7d3b9178edde89aac8d6dd0d428d12a16392914addd823bb95ca0bc7687c6",
+        "C06/raw/replay.log": "d057edd4f81a6bed8484a70dbe5f3cf9634f2e6c1b99daac3f9eef9fdbf66acc"
+      }
+    },
+    "G_PROD_08.historical_replay_220_inputs_pass": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69",
+        "C06/raw/foundry.log": "5e8e5e402231c7aee4e98a313cfdb34181d4d7207a7eade86f3d29f149daf8d8",
+        "C06/raw/full.log": "2ef7d3b9178edde89aac8d6dd0d428d12a16392914addd823bb95ca0bc7687c6",
+        "C06/raw/replay.log": "d057edd4f81a6bed8484a70dbe5f3cf9634f2e6c1b99daac3f9eef9fdbf66acc"
+      }
+    },
+    "G_PROD_08.provenance_skeleton_files_untouched": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C06/raw/release.log": "7d847ddd8c4c24a224c5bf8b03a6753c6427912de8ed35f3746dee272250dd69",
+        "C06/raw/foundry.log": "5e8e5e402231c7aee4e98a313cfdb34181d4d7207a7eade86f3d29f149daf8d8",
+        "C06/raw/full.log": "2ef7d3b9178edde89aac8d6dd0d428d12a16392914addd823bb95ca0bc7687c6",
+        "C06/raw/replay.log": "d057edd4f81a6bed8484a70dbe5f3cf9634f2e6c1b99daac3f9eef9fdbf66acc"
+      }
+    },
+    "G_PROD_04.hard_budget_8ms_all_9_lanes_p95_us_max": {
+      "op": "<=",
+      "value": 8000.0,
+      "measured": 7814.53525,
+      "sources": {
+        "C08/gates/compat/trial.W6GDwjaN/requests.jsonl.gz": "2d1753794ed0b2d8bae3b055abecccf2c929124cfd93a67fb447cb8b3cfa1158",
+        "C08/gates/compat/trial.W6GDwjaN/games.jsonl.gz": "212e8a230f0b663696eb89d7e6c44109d9fde297edc118e827a8ed11f2781db5",
+        "C08/gates/compat/trial.W6GDwjaN/server.json": "7d13c1573eb1fb15c7f5f2e9899291a181297b24c450c25e4f4b84a37b847f4f",
+        "C08/gates/compat/trial.W6GDwjaN/arena.json": "34ae4300e91683b1e14bad98355df748855f438e0fb200ec15e1f2da1e31633a"
+      }
+    },
+    "G_PROD_04.hard_budget_8ms_queries_gt_12ms_count": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C08/gates/compat/trial.W6GDwjaN/requests.jsonl.gz": "2d1753794ed0b2d8bae3b055abecccf2c929124cfd93a67fb447cb8b3cfa1158",
+        "C08/gates/compat/trial.W6GDwjaN/games.jsonl.gz": "212e8a230f0b663696eb89d7e6c44109d9fde297edc118e827a8ed11f2781db5",
+        "C08/gates/compat/trial.W6GDwjaN/server.json": "7d13c1573eb1fb15c7f5f2e9899291a181297b24c450c25e4f4b84a37b847f4f",
+        "C08/gates/compat/trial.W6GDwjaN/arena.json": "34ae4300e91683b1e14bad98355df748855f438e0fb200ec15e1f2da1e31633a"
+      }
+    },
+    "G_PROD_04.hard_budget_8ms_block0_overruns": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C08/gates/compat/trial.W6GDwjaN/requests.jsonl.gz": "2d1753794ed0b2d8bae3b055abecccf2c929124cfd93a67fb447cb8b3cfa1158",
+        "C08/gates/compat/trial.W6GDwjaN/games.jsonl.gz": "212e8a230f0b663696eb89d7e6c44109d9fde297edc118e827a8ed11f2781db5",
+        "C08/gates/compat/trial.W6GDwjaN/server.json": "7d13c1573eb1fb15c7f5f2e9899291a181297b24c450c25e4f4b84a37b847f4f",
+        "C08/gates/compat/trial.W6GDwjaN/arena.json": "34ae4300e91683b1e14bad98355df748855f438e0fb200ec15e1f2da1e31633a"
+      }
+    },
+    "G_PROD_04.gpu_peak_vram_mib_max": {
+      "op": "<=",
+      "value": 4096.0,
+      "measured": 1034.0,
+      "sources": {
+        "C08/gates/compat/trial.W6GDwjaN/requests.jsonl.gz": "2d1753794ed0b2d8bae3b055abecccf2c929124cfd93a67fb447cb8b3cfa1158",
+        "C08/gates/compat/trial.W6GDwjaN/games.jsonl.gz": "212e8a230f0b663696eb89d7e6c44109d9fde297edc118e827a8ed11f2781db5",
+        "C08/gates/compat/trial.W6GDwjaN/server.json": "7d13c1573eb1fb15c7f5f2e9899291a181297b24c450c25e4f4b84a37b847f4f",
+        "C08/gates/compat/trial.W6GDwjaN/arena.json": "34ae4300e91683b1e14bad98355df748855f438e0fb200ec15e1f2da1e31633a"
+      }
+    },
+    "G_PROD_07.rapfi_renju_305_boards_mismatches": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C09/raw/audit.log": "72f681151f57e1494d5d2bbdba3419de15ea82e2b24b3478a32585e1605fab05",
+        "C09/raw/renju.json": "93358c79c72681a61134964fdb9809a820c0a75284a90756fa59220b9e1407fd",
+        "C09/raw/renju-boards.jsonl": "21a36f9afb7ae55abbab62fc459867b75a34a7959f6aa478e09e6060b1145022"
+      }
+    },
+    "G_PROD_07.adversarial_audit_pytest_passed": {
+      "op": "==",
+      "value": 14,
+      "measured": 14,
+      "sources": {
+        "C09/raw/audit.log": "72f681151f57e1494d5d2bbdba3419de15ea82e2b24b3478a32585e1605fab05",
+        "C09/raw/renju.json": "93358c79c72681a61134964fdb9809a820c0a75284a90756fa59220b9e1407fd",
+        "C09/raw/renju-boards.jsonl": "21a36f9afb7ae55abbab62fc459867b75a34a7959f6aa478e09e6060b1145022"
+      }
+    },
+    "G_PROD_07.adversarial_audit_pytest_skipped": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "C09/raw/audit.log": "72f681151f57e1494d5d2bbdba3419de15ea82e2b24b3478a32585e1605fab05",
+        "C09/raw/renju.json": "93358c79c72681a61134964fdb9809a820c0a75284a90756fa59220b9e1407fd",
+        "C09/raw/renju-boards.jsonl": "21a36f9afb7ae55abbab62fc459867b75a34a7959f6aa478e09e6060b1145022"
+      }
+    },
+    "G_PROD_03.git_archive_clean_rebuild_exit_code": {
+      "op": "==",
+      "value": 0,
+      "measured": 0,
+      "sources": {
+        "A01/raw/report.json": "8505e0be9c53099c1ce81550aab4ad4d83d1ab5656106d66afcad3e1df7c00fb",
+        "A01/raw/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "G_PROD_03.bit_identical_sha256_match": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "A01/raw/report.json": "8505e0be9c53099c1ce81550aab4ad4d83d1ab5656106d66afcad3e1df7c00fb",
+        "A01/raw/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "G_PROD_03.portable_avx2_fma_dispatch_no_native_flag": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "A01/raw/report.json": "8505e0be9c53099c1ce81550aab4ad4d83d1ab5656106d66afcad3e1df7c00fb",
+        "A01/raw/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "G_PROD_03.no_target_cpu_native_in_build_flags": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "A01/raw/report.json": "8505e0be9c53099c1ce81550aab4ad4d83d1ab5656106d66afcad3e1df7c00fb",
+        "A01/raw/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "G_PROD_06.same_evaluator_verified_100pct": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.primary_gpu_suites_macro_score_min": {
+      "op": ">=",
+      "value": 0.5,
+      "measured": 0.5948660714285714,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.primary_gpu_suites_lower95_min": {
+      "op": ">=",
+      "value": 0.45,
+      "measured": 0.5591517857142857,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.primary_gpu_suites_per_lane_failures": {
+      "op": "==",
+      "value": 0,
+      "lane_fail_def": "score < 0.40 OR upper95 < 0.50",
+      "measured": 0,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.rapfi_freestyle_and_fair_score_min": {
+      "op": ">=",
+      "value": 0.5,
+      "measured": 0.5845588235294118,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_min": {
+      "op": ">=",
+      "value": 0.0,
+      "measured": 101.91637141375541,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": {
+      "op": ">=",
+      "value": -15.0,
+      "measured": 78.69093297176758,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.multigen_gen2_all7_non_degradation_vs_gen0": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.multigen_causal_interventions_verified": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    },
+    "G_PROD_06.multigen_all7_teacher_free_I9": {
+      "op": "==",
+      "value": true,
+      "measured": true,
+      "sources": {
+        "C09/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+        "G01/arena.json": "4e67bbae7fab4b8c40965711a8ae69fe17c63dbb29d3fd93c188f6cbf387bcf4",
+        "G02/training.json": "9018f3afe39e81d3a5d7c98cf92d1141c12e21a030593d960ffbc749ad83194a",
+        "G02/models.sha256": "ced0b359526346dc3b18f3345e9f34ba85a857e3f43a827d7fe3dbfcd70602a3",
+        "A01/raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+        "G02/raw/multi/trial.n1N9L0SF/fits.jsonl": "481e113ec6ad0ea95a22bb9e398e8c5c3a92fb521bc7b72b290af0ccdc845145",
+        "G01/raw/suites/control1/trial.HTM2F3jn/suite1_wide169_prod_vs_fixed.json": "9669ea2ea23954fc9c46c8b3d6f9935ec04f01ac6a233034d328a96e23ecd7ce",
+        "G01/raw/suites/control2/trial.pRHmLek3/suite2_combo171_prod_vs_fixed.json": "10dd73791ba061713bf8ea14f612180765ac9c65d9b4d39fd642b13c074702eb",
+        "G01/raw/suites/control3/trial.jBpgyo4B/suite3_combo171_prod_vs_alloc.json": "fcdb458e943c7b7aac515674f8026670472a1ec5692d17ce95d5cb62c3e21bd8",
+        "G01/raw/suites/control4/trial.2qxoDPpB/suite4_gen2_174_prod_vs_fixed.json": "b01bb94b21b93a88e25ee8b312083a98c18d456966284a30be1ca559d17aa7ce",
+        "G01/raw/suites/control5/trial.2goDKXXp/suite5_rapfi_nnue_free_prod_vs_fixed.json": "43c29c08a8e4e22c1b2bebdff34b1ca2d40d1c5f7e8461f027cdd16f303061c3",
+        "G01/raw/suites/control6/trial.gIMX3od9/suite6_rapfi_nnue_fair_prod_vs_fixed.json": "031f52de3fba94a7126f770ddf6e4bbf159d5384b44db2e8d3cd3e515a7a077e"
+      }
+    }
+  },
+  "extra": {
+    "P8": {
+      "171": {
+        "point": 7.745662849999999,
+        "upper": 7.914966649999998
+      },
+      "174": {
+        "point": 7.527629449999999,
+        "upper": 7.581824999999999
+      }
+    },
+    "O5_lower95": 0.49345738757695357,
+    "O5_games": 3456
+  },
+  "P0": [],
+  "P1": [],
+  "artifacts": {
+    "quartz-release.tar.gz": "c78d3bc97fa0d3d388f15c37014c62583925879aae5b139bfd542adc6f141e31",
+    "SBOM.json": "76921a6ca8cb65949fee79679c0d7f0f40bccb5c1e4828e3c9dfa3b8920d6c88",
+    "SHA256SUMS": "b744a261676f9a48acb1b2a4a1ddc3e1f45ae5e2e9ebb0c1eb887bb8a31b2699"
+  },
+  "models": {
+    "fit171_p0_s1711_alloc_spread.pt": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+    "fit174_gen2_s1941_mean.pt": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca"
+  },
+  "observers": {
+    "obs_lofgo_no_hex_plastic_ctm.bin": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+    "obs_lofgo_no_gomoku_plastic_ctm.bin": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+    "obs_lofgo_no_tictactoe_plastic_ctm.bin": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+    "obs_lofgo_no_connect4_plastic_ctm.bin": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+    "obs_lofgo_no_othello_plastic_ctm.bin": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+    "obs_lofgo_no_chess_plastic_ctm.bin": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+    "obs_lofgo_no_go_plastic_ctm.bin": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77"
+  },
+  "method": "Independent raw replay and separate calculations by the original orchestrator. No historical PASS flags used as substitutes. League includes the frozen three non-candidate reference edges. No independent human sign-off."
+}

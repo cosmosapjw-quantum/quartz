@@ -32,7 +32,8 @@ def check(request):
     assert set(request['clauses'])==set(clauses) and len(clauses)==51
     for key,v in request['clauses'].items():
         rule=clauses[key]
-        assert rule=={k:v[k] for k in ('op','value')}
+        assert rule=={k:x for k,x in v.items() if k not in ('measured','sources')}
+        if 'lane_fail_def' in rule:assert rule['lane_fail_def']=='score < 0.40 OR upper95 < 0.50'
         value=v['measured']
         assert isinstance(value,bool)==isinstance(rule['value'],bool)
         assert type(value) in (bool,int,float) and math.isfinite(value)
@@ -196,6 +197,17 @@ for attack in ('old_binary','missing','invented_success','wrong_source','change_
     try:check(fake)
     except AssertionError:refused.append(attack)
     else:raise RuntimeError(attack)
-result.update(rejected=refused,verdict='PRODUCTION_RELEASE_APPROVED')
+if sys.argv[1:]==['finalize']:
+    assert read(y/'A01/recount.json')==result
+else:
+    (y/'A01/recount.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    print('recounted',len(gates),len(table),len(invariants),refused,'pending independent approval')
+    sys.exit()
+independent=read(y/'A01/independent.json')
+assert independent['recount']==sha(y/'A01/recount.json')
+assert independent['commit']==commit and independent['binary']==binary
+assert independent['reviewer'] and independent['P0']==independent['P1']==[] and independent['verdict']=='APPROVED'
+assert not git('status','--porcelain','--untracked-files=no')
+result.update(rejected=refused,verdict='PRODUCTION_RELEASE_APPROVED',independent=independent,tree=git('rev-parse','HEAD^{tree}'),artifact_manifest=sha(y/'C10/rc.json'),review=sha(y/'C09/review.json'),harness={p.name:sha(p) for p in [Path(__file__),t/'scripts/league12.py',t/'scripts/review_games.py',t/'scripts/rc_recheck_wire.py',t/'scripts/renju12.py']})
 (y/'A01/approval.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
 print('verified',len(gates),len(table),len(invariants),refused)

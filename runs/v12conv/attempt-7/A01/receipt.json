@@ -1,0 +1,58 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "A01",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T10:15:50Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "6.26",
+   "8.17",
+   "6.84"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C10"
+ ],
+ "status": "DONE",
+ "verdict": "Two restored builds match all shipping bytes. Independent reviewer approves 51 clauses and five invariants. Six tamper controls rejected.",
+ "commands": [
+  "rc_bind.py A01",
+  "rebuild12.sh, weights12.py, audit12.py, independent review, audit12.py finalize"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "A02"
+ ],
+ "outputs_sha256": {
+  "approval.json": "149f247bb7fcbde53eaa47dd5433368069de8372f8a050facdac0a14600664e7",
+  "audit-history.md": "b90df9b25a30614be4d477aa94728bd802eb855c5a4346108a14852911ce317a",
+  "bindings.json": "50617b0d6988019865f1e848b39875cfed74bc40bf388b42218070a5d34130e2",
+  "drift.md": "cc484e019d34f0892a9ae3df73f78e05d407e9d6292057c37d336a4d0da36b3f",
+  "independent.json": "9151dd080805bb0715324b07ad05ad9c89f256584b26ed4f91d424de94399b22",
+  "lanes.md": "0e5a909b0e30cf3ba7fe10f1e9bddac45f12e5a695c08d6ee268d1f6f6c10c45",
+  "legacy-audit.md": "ff7d96ac221db3415f0110f382624a6fd23135c6dde49b38b541e7152e83fa60",
+  "raw/a.build.log": "8a0bd2783e9639e590a32c2173aa55097b0210f1891bc9744dc070882176dc74",
+  "raw/bb.build.log": "11d37da248d2d5b0029a55a8fd307257210cbccc1f96af79fef88fe9259bd6ad",
+  "raw/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "raw/build.out": "6b4196498b1a483af20cb00bf72e5a169ceb0d8009cdaf1b2fc8420ea12d08d7",
+  "raw/free-after-build": "41b35f80f787558e58f9eb957cf8efe8b9b07c0184b1b0f20d01a18841f586a2",
+  "raw/free-before": "0e31006e40de55e7a66ef43f69e34c1b9498722c6aaa53bfca313fd63fb41da0",
+  "raw/preflight1.log": "f99b66231ee4c0477780563bf8abd6eec137e317940c2da0dc8cda69fc920d29",
+  "raw/report.json": "8505e0be9c53099c1ce81550aab4ad4d83d1ab5656106d66afcad3e1df7c00fb",
+  "raw/source.sha256": "1c0b2b585ccb318e7d90e94ee3469500cde3d9f0c3f70ff61a7f24010208b2da",
+  "raw/weights.json": "0c0fd0c5274e949da5357aea9a9c58b3f5a316c3a5fc7f16053e25b5a0d08cc8",
+  "recount.json": "c24098c5f821436ed188a95e913e3d689a492e41ed95c14daa1c2fa9b80388e9",
+  "restore-c10.json": "b8c5f2d357023a51faa07e44076b9f20c6205eceea8858aff124869890a391e8",
+  "state/HYPOTHESIS_GRAPH.md": "3a738e3a4a0ba955af47e00ed8bb33db917e7ceecdfc84c8691e7febe772fd56",
+  "state/NEGATIVE_RESULTS.md": "b6db0b379a539f47ee2b7b3aa8ca15b047db61c1a37b07e83c2595cbf2bafaf3"
+ }
+}

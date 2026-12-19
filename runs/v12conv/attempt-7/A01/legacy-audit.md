@@ -1,0 +1,5 @@
+# Scope of the gate replay
+
+The Origin174 aggregator gates174.py at lines 255, 432 and 441 embeds an input count and success flags. Its lines 361–389 use an earlier generation selection. verify.py at lines 139–168 compares stated observations to the frozen specification and parses named suites. Lines 237–242 read a separate reviewer receipt. A signed-off flag alone does not identify a measurement.
+
+The release replay pins the specification, source, portable binary, model weights, observer files and protocol. It reconstructs the clause table from the current run and checks the input file digests and comparison operators. It derives the 222-input result from the live replay log, checks the C09 raw-file recount and all external board records, and compares two new builds against the packaged binary. Only the unchanged bundled models are serving inputs. The 81 new fits are research evidence. Neither a suite completion flag nor a placeholder release flag is an approval. The 9 optional full-suite skips are recorded in C06. No mandatory 14-test audit case was skipped. No new threshold was set from the RC sample.
