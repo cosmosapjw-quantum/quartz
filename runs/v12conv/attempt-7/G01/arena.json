@@ -1,0 +1,1882 @@
+{
+ "negative": true,
+ "suites": {
+  "1": {
+   "name": "suite1_wide169_prod_vs_fixed",
+   "evaluator": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+   "moves": 16113,
+   "stats": {
+    "families_count": 7,
+    "lanes_count": 9,
+    "zero_terminal_lanes": [],
+    "all_lanes_have_terminal": true,
+    "total_games": 288,
+    "total_W": 163,
+    "total_D": 31,
+    "total_L": 94,
+    "total_C_cap": 0,
+    "total_timeout": 0,
+    "total_error": 0,
+    "macro_bound_L": 0.6004464285714286,
+    "macro_bound_U": 0.6004464285714286,
+    "macro_capped_midpoint": 0.6004464285714286,
+    "cluster_unit": "opening_hash",
+    "cluster_bootstrap_10k": {
+     "resamples": 10000,
+     "bound_L_ci95": [
+      0.5591517857142857,
+      0.640625
+     ],
+     "capped_midpoint_ci95": [
+      0.5591517857142857,
+      0.640625
+     ]
+    },
+    "weighted_hoeffding_sequential": {
+     "units": 144,
+     "k": 1,
+     "alpha_k": 0.025,
+     "n_eff": 130.66666666666666,
+     "half_width": 0.11880913330231908,
+     "weighted_mean_L": 0.6004464285714285,
+     "lower_bound_L": 0.4816372952691094,
+     "superiority_certified_L_gt_half": false,
+     "weighted_mean_mid": 0.6004464285714285,
+     "lower_bound_mid": 0.4816372952691094,
+     "superiority_certified_mid_gt_half": false
+    },
+    "per_lane_failures": [],
+    "per_family": {
+     "chess": {
+      "lanes": [
+       "chess"
+      ],
+      "bound_L": 0.71875,
+      "bound_U": 0.71875,
+      "capped_midpoint": 0.71875
+     },
+     "connect4": {
+      "lanes": [
+       "gravity_connect4"
+      ],
+      "bound_L": 0.546875,
+      "bound_U": 0.546875,
+      "capped_midpoint": 0.546875
+     },
+     "go": {
+      "lanes": [
+       "go9_cn"
+      ],
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5
+     },
+     "gomoku": {
+      "lanes": [
+       "gomoku15_omok",
+       "gomoku7"
+      ],
+      "bound_L": 0.90625,
+      "bound_U": 0.90625,
+      "capped_midpoint": 0.90625
+     },
+     "hex": {
+      "lanes": [
+       "hex5"
+      ],
+      "bound_L": 0.5625,
+      "bound_U": 0.5625,
+      "capped_midpoint": 0.5625
+     },
+     "othello": {
+      "lanes": [
+       "othello6",
+       "othello8"
+      ],
+      "bound_L": 0.46875,
+      "bound_U": 0.46875,
+      "capped_midpoint": 0.46875
+     },
+     "tictactoe": {
+      "lanes": [
+       "tictactoe"
+      ],
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5
+     }
+    },
+    "per_lane": {
+     "chess": {
+      "family": "chess",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 22,
+      "D": 2,
+      "L": 8,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.71875,
+      "bound_U": 0.71875,
+      "capped_midpoint": 0.71875,
+      "pair_bootstrap95_mid": [
+       0.5625,
+       0.859375
+      ],
+      "pair_bootstrap95_L": [
+       0.5625,
+       0.859375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 152.08449668464243,
+      "elo_ci95": [
+       32.65550449798613,
+       322.5354542921844
+      ]
+     },
+     "go9_cn": {
+      "family": "go",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 16,
+      "D": 0,
+      "L": 16,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5,
+      "pair_bootstrap95_mid": [
+       0.34375,
+       0.65625
+      ],
+      "pair_bootstrap95_L": [
+       0.34375,
+       0.65625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 0.0,
+      "elo_ci95": [
+       -119.85315942064689,
+       119.85315942064688
+      ]
+     },
+     "gomoku15_omok": {
+      "family": "gomoku",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 32,
+      "D": 0,
+      "L": 0,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 1.0,
+      "bound_U": 1.0,
+      "capped_midpoint": 1.0,
+      "pair_bootstrap95_mid": [
+       1.0,
+       1.0
+      ],
+      "pair_bootstrap95_L": [
+       1.0,
+       1.0
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 607.4055759511549,
+      "elo_ci95": [
+       404.41182002587163,
+       2399.999826277125
+      ]
+     },
+     "gomoku7": {
+      "family": "gomoku",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 26,
+      "D": 0,
+      "L": 6,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.8125,
+      "bound_U": 0.8125,
+      "capped_midpoint": 0.8125,
+      "pair_bootstrap95_mid": [
+       0.6875,
+       0.9375
+      ],
+      "pair_bootstrap95_L": [
+       0.6875,
+       0.9375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 234.50628965789213,
+      "elo_ci95": [
+       113.65599329886471,
+       450.0657869308935
+      ]
+     },
+     "gravity_connect4": {
+      "family": "connect4",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 16,
+      "D": 3,
+      "L": 13,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.546875,
+      "bound_U": 0.546875,
+      "capped_midpoint": 0.546875,
+      "pair_bootstrap95_mid": [
+       0.40625,
+       0.6875
+      ],
+      "pair_bootstrap95_L": [
+       0.40625,
+       0.6875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 30.7360120930889,
+      "elo_ci95": [
+       -78.23513480880504,
+       146.33088065310548
+      ]
+     },
+     "hex5": {
+      "family": "hex",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 18,
+      "D": 0,
+      "L": 14,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5625,
+      "bound_U": 0.5625,
+      "capped_midpoint": 0.5625,
+      "pair_bootstrap95_mid": [
+       0.4375,
+       0.6875
+      ],
+      "pair_bootstrap95_L": [
+       0.4375,
+       0.6875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 41.06493675885911,
+      "elo_ci95": [
+       -54.16559718724281,
+       143.05117584314536
+      ]
+     },
+     "othello6": {
+      "family": "othello",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 13,
+      "D": 1,
+      "L": 18,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.421875,
+      "bound_U": 0.421875,
+      "capped_midpoint": 0.421875,
+      "pair_bootstrap95_mid": [
+       0.296875,
+       0.53125
+      ],
+      "pair_bootstrap95_L": [
+       0.296875,
+       0.53125
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": -51.46664365101724,
+      "elo_ci95": [
+       -156.62209159259825,
+       44.87046453230067
+      ]
+     },
+     "othello8": {
+      "family": "othello",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 16,
+      "D": 1,
+      "L": 15,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.515625,
+      "bound_U": 0.515625,
+      "capped_midpoint": 0.515625,
+      "pair_bootstrap95_mid": [
+       0.421875,
+       0.609375
+      ],
+      "pair_bootstrap95_L": [
+       0.421875,
+       0.609375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 10.22164178895522,
+      "elo_ci95": [
+       -68.24652252104616,
+       89.7648993069531
+      ]
+     },
+     "tictactoe": {
+      "family": "tictactoe",
+      "pairs": 16,
+      "opening_clusters": 16,
+      "max_pairs_per_opening": 1,
+      "games": 32,
+      "W": 4,
+      "D": 24,
+      "L": 4,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 32,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5,
+      "pair_bootstrap95_mid": [
+       0.5,
+       0.5
+      ],
+      "pair_bootstrap95_L": [
+       0.5,
+       0.5
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 0.0,
+      "elo_ci95": [
+       -41.48538019764718,
+       41.48538019764717
+      ]
+     }
+    }
+   }
+  },
+  "2": {
+   "name": "suite2_combo171_prod_vs_fixed",
+   "evaluator": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+   "moves": 26704,
+   "stats": {
+    "families_count": 7,
+    "lanes_count": 9,
+    "zero_terminal_lanes": [],
+    "all_lanes_have_terminal": true,
+    "total_games": 576,
+    "total_W": 350,
+    "total_D": 50,
+    "total_L": 176,
+    "total_C_cap": 0,
+    "total_timeout": 0,
+    "total_error": 0,
+    "macro_bound_L": 0.6350446428571429,
+    "macro_bound_U": 0.6350446428571429,
+    "macro_capped_midpoint": 0.6350446428571429,
+    "cluster_unit": "opening_hash",
+    "cluster_bootstrap_10k": {
+     "resamples": 10000,
+     "bound_L_ci95": [
+      0.6015625,
+      0.6685267857142857
+     ],
+     "capped_midpoint_ci95": [
+      0.6015625,
+      0.6685267857142857
+     ]
+    },
+    "weighted_hoeffding_sequential": {
+     "units": 288,
+     "k": 1,
+     "alpha_k": 0.025,
+     "n_eff": 261.3333333333333,
+     "half_width": 0.0840107438249663,
+     "weighted_mean_L": 0.6350446428571428,
+     "lower_bound_L": 0.5510338990321765,
+     "superiority_certified_L_gt_half": true,
+     "weighted_mean_mid": 0.6350446428571428,
+     "lower_bound_mid": 0.5510338990321765,
+     "superiority_certified_mid_gt_half": true
+    },
+    "per_lane_failures": [],
+    "per_family": {
+     "chess": {
+      "lanes": [
+       "chess"
+      ],
+      "bound_L": 0.8515625,
+      "bound_U": 0.8515625,
+      "capped_midpoint": 0.8515625
+     },
+     "connect4": {
+      "lanes": [
+       "gravity_connect4"
+      ],
+      "bound_L": 0.5078125,
+      "bound_U": 0.5078125,
+      "capped_midpoint": 0.5078125
+     },
+     "go": {
+      "lanes": [
+       "go9_cn"
+      ],
+      "bound_L": 0.640625,
+      "bound_U": 0.640625,
+      "capped_midpoint": 0.640625
+     },
+     "gomoku": {
+      "lanes": [
+       "gomoku15_omok",
+       "gomoku7"
+      ],
+      "bound_L": 0.84375,
+      "bound_U": 0.84375,
+      "capped_midpoint": 0.84375
+     },
+     "hex": {
+      "lanes": [
+       "hex5"
+      ],
+      "bound_L": 0.53125,
+      "bound_U": 0.53125,
+      "capped_midpoint": 0.53125
+     },
+     "othello": {
+      "lanes": [
+       "othello6",
+       "othello8"
+      ],
+      "bound_L": 0.5703125,
+      "bound_U": 0.5703125,
+      "capped_midpoint": 0.5703125
+     },
+     "tictactoe": {
+      "lanes": [
+       "tictactoe"
+      ],
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5
+     }
+    },
+    "per_lane": {
+     "chess": {
+      "family": "chess",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 53,
+      "D": 3,
+      "L": 8,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.8515625,
+      "bound_U": 0.8515625,
+      "capped_midpoint": 0.8515625,
+      "pair_bootstrap95_mid": [
+       0.765625,
+       0.9296875
+      ],
+      "pair_bootstrap95_L": [
+       0.765625,
+       0.9296875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 289.24147362109534,
+      "elo_ci95": [
+       189.22823319254286,
+       459.1160567548826
+      ]
+     },
+     "go9_cn": {
+      "family": "go",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 41,
+      "D": 0,
+      "L": 23,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.640625,
+      "bound_U": 0.640625,
+      "capped_midpoint": 0.640625,
+      "pair_bootstrap95_mid": [
+       0.515625,
+       0.765625
+      ],
+      "pair_bootstrap95_L": [
+       0.515625,
+       0.765625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 97.21521947451777,
+      "elo_ci95": [
+       4.547890118018754,
+       206.1822864916495
+      ]
+     },
+     "gomoku15_omok": {
+      "family": "gomoku",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 54,
+      "D": 0,
+      "L": 10,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.84375,
+      "bound_U": 0.84375,
+      "capped_midpoint": 0.84375,
+      "pair_bootstrap95_mid": [
+       0.765625,
+       0.921875
+      ],
+      "pair_bootstrap95_L": [
+       0.765625,
+       0.921875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 279.5880017344076,
+      "elo_ci95": [
+       187.48787164144187,
+       425.0155178517266
+      ]
+     },
+     "gomoku7": {
+      "family": "gomoku",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 54,
+      "D": 0,
+      "L": 10,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.84375,
+      "bound_U": 0.84375,
+      "capped_midpoint": 0.84375,
+      "pair_bootstrap95_mid": [
+       0.765625,
+       0.921875
+      ],
+      "pair_bootstrap95_L": [
+       0.765625,
+       0.921875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 279.5880017344076,
+      "elo_ci95": [
+       187.48787164144187,
+       425.0155178517266
+      ]
+     },
+     "gravity_connect4": {
+      "family": "connect4",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 30,
+      "D": 5,
+      "L": 29,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5078125,
+      "bound_U": 0.5078125,
+      "capped_midpoint": 0.5078125,
+      "pair_bootstrap95_mid": [
+       0.390625,
+       0.6171875
+      ],
+      "pair_bootstrap95_L": [
+       0.390625,
+       0.6171875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 5.2645784231883255,
+      "elo_ci95": [
+       -77.41146429797173,
+       88.55271353263414
+      ]
+     },
+     "hex5": {
+      "family": "hex",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 34,
+      "D": 0,
+      "L": 30,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.53125,
+      "bound_U": 0.53125,
+      "capped_midpoint": 0.53125,
+      "pair_bootstrap95_mid": [
+       0.421875,
+       0.640625
+      ],
+      "pair_bootstrap95_L": [
+       0.421875,
+       0.640625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 21.082540206401166,
+      "elo_ci95": [
+       -56.840517672259196,
+       101.22206193322842
+      ]
+     },
+     "othello6": {
+      "family": "othello",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 33,
+      "D": 3,
+      "L": 28,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5390625,
+      "bound_U": 0.5390625,
+      "capped_midpoint": 0.5390625,
+      "pair_bootstrap95_mid": [
+       0.4765625,
+       0.609375
+      ],
+      "pair_bootstrap95_L": [
+       0.4765625,
+       0.609375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 26.371405483323258,
+      "elo_ci95": [
+       -24.396514231662817,
+       78.29734138478317
+      ]
+     },
+     "othello8": {
+      "family": "othello",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 37,
+      "D": 3,
+      "L": 24,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.6015625,
+      "bound_U": 0.6015625,
+      "capped_midpoint": 0.6015625,
+      "pair_bootstrap95_mid": [
+       0.5,
+       0.703125
+      ],
+      "pair_bootstrap95_L": [
+       0.5,
+       0.703125
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 69.34048867586097,
+      "elo_ci95": [
+       -7.605736841297306,
+       153.78747049358574
+      ]
+     },
+     "tictactoe": {
+      "family": "tictactoe",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 14,
+      "D": 36,
+      "L": 14,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5,
+      "pair_bootstrap95_mid": [
+       0.5,
+       0.5
+      ],
+      "pair_bootstrap95_L": [
+       0.5,
+       0.5
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 0.0,
+      "elo_ci95": [
+       -20.980598849036518,
+       20.980598849036554
+      ]
+     }
+    }
+   }
+  },
+  "3": {
+   "name": "suite3_combo171_prod_vs_alloc",
+   "evaluator": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+   "moves": 28125,
+   "stats": {
+    "families_count": 7,
+    "lanes_count": 9,
+    "zero_terminal_lanes": [],
+    "all_lanes_have_terminal": true,
+    "total_games": 576,
+    "total_W": 340,
+    "total_D": 45,
+    "total_L": 191,
+    "total_C_cap": 0,
+    "total_timeout": 0,
+    "total_error": 0,
+    "macro_bound_L": 0.6227678571428571,
+    "macro_bound_U": 0.6227678571428571,
+    "macro_capped_midpoint": 0.6227678571428571,
+    "cluster_unit": "opening_hash",
+    "cluster_bootstrap_10k": {
+     "resamples": 10000,
+     "bound_L_ci95": [
+      0.5904017857142857,
+      0.6545758928571428
+     ],
+     "capped_midpoint_ci95": [
+      0.5904017857142857,
+      0.6545758928571428
+     ]
+    },
+    "weighted_hoeffding_sequential": {
+     "units": 288,
+     "k": 1,
+     "alpha_k": 0.025,
+     "n_eff": 261.3333333333333,
+     "half_width": 0.0840107438249663,
+     "weighted_mean_L": 0.6227678571428571,
+     "lower_bound_L": 0.5387571133178908,
+     "superiority_certified_L_gt_half": true,
+     "weighted_mean_mid": 0.6227678571428571,
+     "lower_bound_mid": 0.5387571133178908,
+     "superiority_certified_mid_gt_half": true
+    },
+    "per_lane_failures": [],
+    "per_family": {
+     "chess": {
+      "lanes": [
+       "chess"
+      ],
+      "bound_L": 0.765625,
+      "bound_U": 0.765625,
+      "capped_midpoint": 0.765625
+     },
+     "connect4": {
+      "lanes": [
+       "gravity_connect4"
+      ],
+      "bound_L": 0.5703125,
+      "bound_U": 0.5703125,
+      "capped_midpoint": 0.5703125
+     },
+     "go": {
+      "lanes": [
+       "go9_cn"
+      ],
+      "bound_L": 0.640625,
+      "bound_U": 0.640625,
+      "capped_midpoint": 0.640625
+     },
+     "gomoku": {
+      "lanes": [
+       "gomoku15_omok",
+       "gomoku7"
+      ],
+      "bound_L": 0.859375,
+      "bound_U": 0.859375,
+      "capped_midpoint": 0.859375
+     },
+     "hex": {
+      "lanes": [
+       "hex5"
+      ],
+      "bound_L": 0.578125,
+      "bound_U": 0.578125,
+      "capped_midpoint": 0.578125
+     },
+     "othello": {
+      "lanes": [
+       "othello6",
+       "othello8"
+      ],
+      "bound_L": 0.4453125,
+      "bound_U": 0.4453125,
+      "capped_midpoint": 0.4453125
+     },
+     "tictactoe": {
+      "lanes": [
+       "tictactoe"
+      ],
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5
+     }
+    },
+    "per_lane": {
+     "chess": {
+      "family": "chess",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 47,
+      "D": 4,
+      "L": 13,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.765625,
+      "bound_U": 0.765625,
+      "capped_midpoint": 0.765625,
+      "pair_bootstrap95_mid": [
+       0.671875,
+       0.859375
+      ],
+      "pair_bootstrap95_L": [
+       0.671875,
+       0.859375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 197.94000867203764,
+      "elo_ci95": [
+       114.94439893613257,
+       308.9624766873533
+      ]
+     },
+     "go9_cn": {
+      "family": "go",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 41,
+      "D": 0,
+      "L": 23,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.640625,
+      "bound_U": 0.640625,
+      "capped_midpoint": 0.640625,
+      "pair_bootstrap95_mid": [
+       0.515625,
+       0.765625
+      ],
+      "pair_bootstrap95_L": [
+       0.515625,
+       0.765625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 97.21521947451777,
+      "elo_ci95": [
+       4.547890118018754,
+       206.1822864916495
+      ]
+     },
+     "gomoku15_omok": {
+      "family": "gomoku",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 57,
+      "D": 0,
+      "L": 7,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.890625,
+      "bound_U": 0.890625,
+      "capped_midpoint": 0.890625,
+      "pair_bootstrap95_mid": [
+       0.8125,
+       0.953125
+      ],
+      "pair_bootstrap95_L": [
+       0.8125,
+       0.953125
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 344.13520262839745,
+      "elo_ci95": [
+       240.84980062464712,
+       541.3220206326943
+      ]
+     },
+     "gomoku7": {
+      "family": "gomoku",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 53,
+      "D": 0,
+      "L": 11,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.828125,
+      "bound_U": 0.828125,
+      "capped_midpoint": 0.828125,
+      "pair_bootstrap95_mid": [
+       0.75,
+       0.90625
+      ],
+      "pair_bootstrap95_L": [
+       0.75,
+       0.90625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 261.2850055101375,
+      "elo_ci95": [
+       172.17708526312157,
+       395.7576440039319
+      ]
+     },
+     "gravity_connect4": {
+      "family": "connect4",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 35,
+      "D": 3,
+      "L": 26,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5703125,
+      "bound_U": 0.5703125,
+      "capped_midpoint": 0.5703125,
+      "pair_bootstrap95_mid": [
+       0.5,
+       0.6484375
+      ],
+      "pair_bootstrap95_L": [
+       0.5,
+       0.6484375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 47.674563087683495,
+      "elo_ci95": [
+       -10.058524353483115,
+       108.17605832438046
+      ]
+     },
+     "hex5": {
+      "family": "hex",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 37,
+      "D": 0,
+      "L": 27,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.578125,
+      "bound_U": 0.578125,
+      "capped_midpoint": 0.578125,
+      "pair_bootstrap95_mid": [
+       0.46875,
+       0.6875
+      ],
+      "pair_bootstrap95_L": [
+       0.46875,
+       0.6875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 53.050226109836416,
+      "elo_ci95": [
+       -31.62151773196281,
+       144.63129077588385
+      ]
+     },
+     "othello6": {
+      "family": "othello",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 27,
+      "D": 1,
+      "L": 36,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.4296875,
+      "bound_U": 0.4296875,
+      "capped_midpoint": 0.4296875,
+      "pair_bootstrap95_mid": [
+       0.3515625,
+       0.5078125
+      ],
+      "pair_bootstrap95_L": [
+       0.3515625,
+       0.5078125
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": -47.67456308768343,
+      "elo_ci95": [
+       -110.3804445460691,
+       12.06047888013877
+      ]
+     },
+     "othello8": {
+      "family": "othello",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 29,
+      "D": 1,
+      "L": 34,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.4609375,
+      "bound_U": 0.4609375,
+      "capped_midpoint": 0.4609375,
+      "pair_bootstrap95_mid": [
+       0.359375,
+       0.5625
+      ],
+      "pair_bootstrap95_L": [
+       0.359375,
+       0.5625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": -26.371405483323308,
+      "elo_ci95": [
+       -100.74016606403407,
+       45.627561560817036
+      ]
+     },
+     "tictactoe": {
+      "family": "tictactoe",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 14,
+      "D": 36,
+      "L": 14,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5,
+      "pair_bootstrap95_mid": [
+       0.5,
+       0.5
+      ],
+      "pair_bootstrap95_L": [
+       0.5,
+       0.5
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 0.0,
+      "elo_ci95": [
+       -20.980598849036518,
+       20.980598849036554
+      ]
+     }
+    }
+   }
+  },
+  "4": {
+   "name": "suite4_gen2_174_prod_vs_fixed",
+   "evaluator": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+   "moves": 28227,
+   "stats": {
+    "families_count": 7,
+    "lanes_count": 9,
+    "zero_terminal_lanes": [],
+    "all_lanes_have_terminal": true,
+    "total_games": 576,
+    "total_W": 304,
+    "total_D": 99,
+    "total_L": 173,
+    "total_C_cap": 0,
+    "total_timeout": 0,
+    "total_error": 0,
+    "macro_bound_L": 0.5948660714285714,
+    "macro_bound_U": 0.5948660714285714,
+    "macro_capped_midpoint": 0.5948660714285714,
+    "cluster_unit": "opening_hash",
+    "cluster_bootstrap_10k": {
+     "resamples": 10000,
+     "bound_L_ci95": [
+      0.5625000000000001,
+      0.6255580357142857
+     ],
+     "capped_midpoint_ci95": [
+      0.5625000000000001,
+      0.6255580357142857
+     ]
+    },
+    "weighted_hoeffding_sequential": {
+     "units": 288,
+     "k": 1,
+     "alpha_k": 0.025,
+     "n_eff": 261.3333333333333,
+     "half_width": 0.0840107438249663,
+     "weighted_mean_L": 0.5948660714285714,
+     "lower_bound_L": 0.5108553276036051,
+     "superiority_certified_L_gt_half": true,
+     "weighted_mean_mid": 0.5948660714285714,
+     "lower_bound_mid": 0.5108553276036051,
+     "superiority_certified_mid_gt_half": true
+    },
+    "per_lane_failures": [],
+    "per_family": {
+     "chess": {
+      "lanes": [
+       "chess"
+      ],
+      "bound_L": 0.5859375,
+      "bound_U": 0.5859375,
+      "capped_midpoint": 0.5859375
+     },
+     "connect4": {
+      "lanes": [
+       "gravity_connect4"
+      ],
+      "bound_L": 0.4765625,
+      "bound_U": 0.4765625,
+      "capped_midpoint": 0.4765625
+     },
+     "go": {
+      "lanes": [
+       "go9_cn"
+      ],
+      "bound_L": 0.71875,
+      "bound_U": 0.71875,
+      "capped_midpoint": 0.71875
+     },
+     "gomoku": {
+      "lanes": [
+       "gomoku15_omok",
+       "gomoku7"
+      ],
+      "bound_L": 0.859375,
+      "bound_U": 0.859375,
+      "capped_midpoint": 0.859375
+     },
+     "hex": {
+      "lanes": [
+       "hex5"
+      ],
+      "bound_L": 0.515625,
+      "bound_U": 0.515625,
+      "capped_midpoint": 0.515625
+     },
+     "othello": {
+      "lanes": [
+       "othello6",
+       "othello8"
+      ],
+      "bound_L": 0.5,
+      "bound_U": 0.5,
+      "capped_midpoint": 0.5
+     },
+     "tictactoe": {
+      "lanes": [
+       "tictactoe"
+      ],
+      "bound_L": 0.5078125,
+      "bound_U": 0.5078125,
+      "capped_midpoint": 0.5078125
+     }
+    },
+    "per_lane": {
+     "chess": {
+      "family": "chess",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 11,
+      "D": 53,
+      "L": 0,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5859375,
+      "bound_U": 0.5859375,
+      "capped_midpoint": 0.5859375,
+      "pair_bootstrap95_mid": [
+       0.5390625,
+       0.6328125
+      ],
+      "pair_bootstrap95_L": [
+       0.5390625,
+       0.6328125
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 58.45121427129523,
+      "elo_ci95": [
+       18.98332131899329,
+       99.47964541804618
+      ]
+     },
+     "go9_cn": {
+      "family": "go",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 46,
+      "D": 0,
+      "L": 18,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.71875,
+      "bound_U": 0.71875,
+      "capped_midpoint": 0.71875,
+      "pair_bootstrap95_mid": [
+       0.609375,
+       0.828125
+      ],
+      "pair_bootstrap95_L": [
+       0.609375,
+       0.828125
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 157.33770279315544,
+      "elo_ci95": [
+       70.97241887581364,
+       267.5702573163499
+      ]
+     },
+     "gomoku15_omok": {
+      "family": "gomoku",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 62,
+      "D": 0,
+      "L": 2,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.96875,
+      "bound_U": 0.96875,
+      "capped_midpoint": 0.96875,
+      "pair_bootstrap95_mid": [
+       0.921875,
+       1.0
+      ],
+      "pair_bootstrap95_L": [
+       0.921875,
+       1.0
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 528.8877178935679,
+      "elo_ci95": [
+       386.2758926660624,
+       2399.999826277125
+      ]
+     },
+     "gomoku7": {
+      "family": "gomoku",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 48,
+      "D": 0,
+      "L": 16,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.75,
+      "bound_U": 0.75,
+      "capped_midpoint": 0.75,
+      "pair_bootstrap95_mid": [
+       0.65625,
+       0.84375
+      ],
+      "pair_bootstrap95_L": [
+       0.65625,
+       0.84375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 183.8988634600959,
+      "elo_ci95": [
+       99.58460969180936,
+       295.0541285685544
+      ]
+     },
+     "gravity_connect4": {
+      "family": "connect4",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 29,
+      "D": 3,
+      "L": 32,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.4765625,
+      "bound_U": 0.4765625,
+      "capped_midpoint": 0.4765625,
+      "pair_bootstrap95_mid": [
+       0.3515625,
+       0.6015625
+      ],
+      "pair_bootstrap95_L": [
+       0.3515625,
+       0.6015625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": -15.803416513469434,
+      "elo_ci95": [
+       -110.08691559213418,
+       76.15659216048819
+      ]
+     },
+     "hex5": {
+      "family": "hex",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 33,
+      "D": 0,
+      "L": 31,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.515625,
+      "bound_U": 0.515625,
+      "capped_midpoint": 0.515625,
+      "pair_bootstrap95_mid": [
+       0.40625,
+       0.625
+      ],
+      "pair_bootstrap95_L": [
+       0.40625,
+       0.625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 10.531575488939659,
+      "elo_ci95": [
+       -71.07774509075827,
+       93.341931528395
+      ]
+     },
+     "othello6": {
+      "family": "othello",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 29,
+      "D": 2,
+      "L": 33,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.46875,
+      "bound_U": 0.46875,
+      "capped_midpoint": 0.46875,
+      "pair_bootstrap95_mid": [
+       0.390625,
+       0.546875
+      ],
+      "pair_bootstrap95_L": [
+       0.390625,
+       0.546875
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": -21.08254020640117,
+      "elo_ci95": [
+       -80.96417672730544,
+       37.56200865794938
+      ]
+     },
+     "othello8": {
+      "family": "othello",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 34,
+      "D": 0,
+      "L": 30,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.53125,
+      "bound_U": 0.53125,
+      "capped_midpoint": 0.53125,
+      "pair_bootstrap95_mid": [
+       0.4375,
+       0.625
+      ],
+      "pair_bootstrap95_L": [
+       0.4375,
+       0.625
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 21.082540206401166,
+      "elo_ci95": [
+       -50.39341703629378,
+       94.41372501241068
+      ]
+     },
+     "tictactoe": {
+      "family": "tictactoe",
+      "pairs": 32,
+      "opening_clusters": 32,
+      "max_pairs_per_opening": 1,
+      "games": 64,
+      "W": 12,
+      "D": 41,
+      "L": 11,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 64,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5078125,
+      "bound_U": 0.5078125,
+      "capped_midpoint": 0.5078125,
+      "pair_bootstrap95_mid": [
+       0.5,
+       0.5234375
+      ],
+      "pair_bootstrap95_L": [
+       0.5,
+       0.5234375
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 5.2645784231883255,
+      "elo_ci95": [
+       -18.25425417497036,
+       28.83182837511272
+      ]
+     }
+    }
+   }
+  },
+  "5": {
+   "name": "suite5_rapfi_nnue_free_prod_vs_fixed",
+   "evaluator": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+   "moves": 9259,
+   "stats": {
+    "families_count": 1,
+    "lanes_count": 1,
+    "zero_terminal_lanes": [],
+    "all_lanes_have_terminal": true,
+    "total_games": 272,
+    "total_W": 155,
+    "total_D": 8,
+    "total_L": 109,
+    "total_C_cap": 0,
+    "total_timeout": 0,
+    "total_error": 0,
+    "macro_bound_L": 0.5845588235294118,
+    "macro_bound_U": 0.5845588235294118,
+    "macro_capped_midpoint": 0.5845588235294118,
+    "cluster_unit": "opening_hash",
+    "cluster_bootstrap_10k": {
+     "resamples": 10000,
+     "bound_L_ci95": [
+      0.5514705882352942,
+      0.6194852941176471
+     ],
+     "capped_midpoint_ci95": [
+      0.5514705882352942,
+      0.6194852941176471
+     ]
+    },
+    "weighted_hoeffding_sequential": {
+     "units": 136,
+     "k": 1,
+     "alpha_k": 0.025,
+     "n_eff": 135.99999999999997,
+     "half_width": 0.11645624421470648,
+     "weighted_mean_L": 0.5845588235294117,
+     "lower_bound_L": 0.4681025793147052,
+     "superiority_certified_L_gt_half": false,
+     "weighted_mean_mid": 0.5845588235294117,
+     "lower_bound_mid": 0.4681025793147052,
+     "superiority_certified_mid_gt_half": false
+    },
+    "per_lane_failures": [],
+    "per_family": {
+     "gomoku": {
+      "lanes": [
+       "gomoku15_free"
+      ],
+      "bound_L": 0.5845588235294118,
+      "bound_U": 0.5845588235294118,
+      "capped_midpoint": 0.5845588235294118
+     }
+    },
+    "per_lane": {
+     "gomoku15_free": {
+      "family": "gomoku",
+      "pairs": 136,
+      "opening_clusters": 136,
+      "max_pairs_per_opening": 1,
+      "games": 272,
+      "W": 155,
+      "D": 8,
+      "L": 109,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 272,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5845588235294118,
+      "bound_U": 0.5845588235294118,
+      "capped_midpoint": 0.5845588235294118,
+      "pair_bootstrap95_mid": [
+       0.5514705882352942,
+       0.6194852941176471
+      ],
+      "pair_bootstrap95_L": [
+       0.5514705882352942,
+       0.6194852941176471
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 58.88605252778084,
+      "elo_ci95": [
+       34.28756637893227,
+       84.0845921438554
+      ]
+     }
+    }
+   }
+  },
+  "6": {
+   "name": "suite6_rapfi_nnue_fair_prod_vs_fixed",
+   "evaluator": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+   "moves": 8739,
+   "stats": {
+    "families_count": 1,
+    "lanes_count": 1,
+    "zero_terminal_lanes": [],
+    "all_lanes_have_terminal": true,
+    "total_games": 272,
+    "total_W": 161,
+    "total_D": 4,
+    "total_L": 107,
+    "total_C_cap": 0,
+    "total_timeout": 0,
+    "total_error": 0,
+    "macro_bound_L": 0.5992647058823529,
+    "macro_bound_U": 0.5992647058823529,
+    "macro_capped_midpoint": 0.5992647058823529,
+    "cluster_unit": "opening_hash",
+    "cluster_bootstrap_10k": {
+     "resamples": 10000,
+     "bound_L_ci95": [
+      0.5588235294117647,
+      0.6397058823529411
+     ],
+     "capped_midpoint_ci95": [
+      0.5588235294117647,
+      0.6397058823529411
+     ]
+    },
+    "weighted_hoeffding_sequential": {
+     "units": 136,
+     "k": 1,
+     "alpha_k": 0.025,
+     "n_eff": 135.99999999999997,
+     "half_width": 0.11645624421470648,
+     "weighted_mean_L": 0.599264705882353,
+     "lower_bound_L": 0.48280846166764657,
+     "superiority_certified_L_gt_half": false,
+     "weighted_mean_mid": 0.599264705882353,
+     "lower_bound_mid": 0.48280846166764657,
+     "superiority_certified_mid_gt_half": false
+    },
+    "per_lane_failures": [],
+    "per_family": {
+     "gomoku": {
+      "lanes": [
+       "gomoku15_free_fair"
+      ],
+      "bound_L": 0.5992647058823529,
+      "bound_U": 0.5992647058823529,
+      "capped_midpoint": 0.5992647058823529
+     }
+    },
+    "per_lane": {
+     "gomoku15_free_fair": {
+      "family": "gomoku",
+      "pairs": 136,
+      "opening_clusters": 136,
+      "max_pairs_per_opening": 1,
+      "games": 272,
+      "W": 161,
+      "D": 4,
+      "L": 107,
+      "C_cap": 0,
+      "timeout": 0,
+      "error": 0,
+      "censored_total": 0,
+      "terminal_games": 272,
+      "terminal_rate": 1.0,
+      "bound_L": 0.5992647058823529,
+      "bound_U": 0.5992647058823529,
+      "capped_midpoint": 0.5992647058823529,
+      "pair_bootstrap95_mid": [
+       0.5606158088235295,
+       0.6397058823529411
+      ],
+      "pair_bootstrap95_L": [
+       0.5606158088235295,
+       0.6397058823529411
+      ],
+      "g6_lane_failed": false,
+      "elo_delta": 69.38046515578917,
+      "elo_ci95": [
+       39.94245381964126,
+       99.83819403168971
+      ]
+     }
+    }
+   }
+  }
+ },
+ "spec": {
+  "same_evaluator_verified_100pct": true,
+  "primary_gpu_suites_macro_score_min": 0.5948660714285714,
+  "primary_gpu_suites_lower95_min": 0.5591517857142857,
+  "primary_gpu_suites_per_lane_failures": 0,
+  "rapfi_freestyle_and_fair_score_min": 0.5845588235294118,
+  "bt_mle_quartz_prod_vs_fixed_elo_min": 101.91637141375536,
+  "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": 78.69093297176754
+ },
+ "tests": {
+  "same_evaluator_verified_100pct": true,
+  "primary_gpu_suites_macro_score_min": true,
+  "primary_gpu_suites_lower95_min": true,
+  "primary_gpu_suites_per_lane_failures": true,
+  "rapfi_freestyle_and_fair_score_min": true,
+  "bt_mle_quartz_prod_vs_fixed_elo_min": true,
+  "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": true,
+  "terminals": true,
+  "o5": true
+ },
+ "bt": {
+  "elo": 108.13395602882323,
+  "cluster_bootstrap95": [
+   82.18634966831057,
+   135.3079428850914
+  ],
+  "resamples": 2000,
+  "opening_clusters": [
+   288,
+   288
+  ]
+ },
+ "league_edges": [
+  [
+   "quartz_prod",
+   "fixed_v5eb",
+   375.0,
+   576
+  ],
+  [
+   "quartz_prod",
+   "budget_alloc",
+   362.5,
+   576
+  ],
+  [
+   "budget_alloc",
+   "fixed_v5eb",
+   291.5,
+   576
+  ],
+  [
+   "budget_alloc_gpu",
+   "fixed_v5eb",
+   255.5,
+   576
+  ],
+  [
+   "budget_alloc_gpu",
+   "budget_alloc",
+   262.0,
+   576
+  ]
+ ],
+ "league_se": 11.849713490810114,
+ "legacy_censoring": "midpoint for G_PROD_06 only, caps unresolved in O5",
+ "direct_sensitivity": true,
+ "bounds_sensitivity": true,
+ "release": false
+}
