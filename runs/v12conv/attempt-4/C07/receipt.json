@@ -1,0 +1,41 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C07",
+ "attempt": 4,
+ "timestamp_utc": "2026-12-19T05:52:00Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "5.30",
+   "12.80",
+   "15.59"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C06 attempt 4"
+ ],
+ "status": "DONE",
+ "verdict": "Hash revalidation of prior semantic streams, independent protocol and budget recount on all pilot pairs. Rerun P8 diagnostic.",
+ "commands": [
+  "inherit4.py C07",
+  "m03_score.py"
+ ],
+ "exit_codes": {
+  "inherit": 0,
+  "recount": 0
+ },
+ "next": [
+  "C08"
+ ],
+ "outputs_sha256": {
+  "drift.md": "a385d46aebcd3947959c83bb899669eaed89e52cf19381e3db2ed77c19fc9775",
+  "replay.log": "f67bd9a3e144b87ad9eb66ecbbd0663d0cc15736ea9e735f64f8cd78c4e9717b",
+  "semantic.json": "4d56f6b70a2849dfbf69db73d1604c15a1cd9c7fd2b6bd0d4cf98f8f45d69ca7"
+ }
+}
