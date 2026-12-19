@@ -1,0 +1,32 @@
+{
+ "n": 5,
+ "seeds": [
+  2026121550,
+  2026121551,
+  2026121552,
+  2026121553,
+  2026121554
+ ],
+ "reserve_us": 1250,
+ "models": [
+  171,
+  174
+ ],
+ "target": "P8 low, worst lane client RTT p95 paired block bootstrap upper 95% endpoint <=8ms separately for both checkpoints",
+ "projection": {
+  "171.request.low": {
+   "alternative_ms": 7.20477525,
+   "sd_est": 0.11750833843023678,
+   "projected_power": 1.0
+  },
+  "174.request.low": {
+   "alternative_ms": 7.1999193,
+   "sd_est": 0.0722802699046234,
+   "projected_power": 1.0
+  }
+ },
+ "assumptions": "Diagnostic block half-width, normal approximation with local sqrt-n scaling, 90% design target. Consecutive load episodes may be dependent. Not a population guarantee.",
+ "decision": "one look after execution; errors and timeouts count as exceedances; preserve mixed blocks, never substitute high for low",
+ "source": "ff3aefb765ed64172a5fc75a6f76d54fa6a418f8b8dff60faa04f135c791ba33",
+ "baseline": "G_PROD_04 Origin174 serial server + arena170 p95 worst, gt12=0, b0=0 on 171 as specified"
+}
