@@ -1,0 +1,92 @@
+{
+  "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+  "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+  "assets": {
+    "approval.json": "149f247bb7fcbde53eaa47dd5433368069de8372f8a050facdac0a14600664e7",
+    "quartz-release.tar.gz": "c78d3bc97fa0d3d388f15c37014c62583925879aae5b139bfd542adc6f141e31",
+    "release-assets.sha256": "f86701d9c038e9ed9c3044bc3f97eab26618e8b9a3700face61efabaf767692c",
+    "SBOM.json": "76921a6ca8cb65949fee79679c0d7f0f40bccb5c1e4828e3c9dfa3b8920d6c88",
+    "SHA256SUMS": "b744a261676f9a48acb1b2a4a1ddc3e1f45ae5e2e9ebb0c1eb887bb8a31b2699"
+  },
+  "source": "0b69a8cbcdd51b288ca39e0068f51ab3d34b570fe729fd9999b1a3b4bb3941c1",
+  "sequence": [
+    {
+      "version": {
+        "api_version": "1.1",
+        "binary": "mcts_demo",
+        "name": "quartz-mcts",
+        "version": "1.2.0"
+      },
+      "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "cpu": 1,
+      "gpu": [
+        {
+          "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "chosen_idx": 5,
+          "sims_total": 1024
+        },
+        {
+          "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "chosen_idx": 4,
+          "sims_total": 1024
+        }
+      ]
+    },
+    {
+      "version": {
+        "api_version": "1.1",
+        "binary": "mcts_demo",
+        "name": "quartz-mcts",
+        "version": "1.1.0"
+      },
+      "binary": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+      "cpu": 1,
+      "gpu": [
+        {
+          "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "chosen_idx": 5,
+          "sims_total": 1024
+        },
+        {
+          "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "chosen_idx": 4,
+          "sims_total": 1024
+        }
+      ]
+    },
+    {
+      "version": {
+        "api_version": "1.1",
+        "binary": "mcts_demo",
+        "name": "quartz-mcts",
+        "version": "1.2.0"
+      },
+      "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "cpu": 1,
+      "gpu": [
+        {
+          "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "chosen_idx": 5,
+          "sims_total": 1024
+        },
+        {
+          "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+          "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+          "chosen_idx": 4,
+          "sims_total": 1024
+        }
+      ]
+    }
+  ],
+  "inner_checksums": true,
+  "outer_checksums": true,
+  "cpu": true,
+  "gpu": true,
+  "rollback": true,
+  "status": "RC_VERIFIED"
+}

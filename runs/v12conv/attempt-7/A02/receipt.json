@@ -1,0 +1,46 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "A02",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T10:16:27Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "5.22",
+   "7.73",
+   "6.75"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "A01"
+ ],
+ "status": "DONE",
+ "verdict": "RC_VERIFIED after external restore, isolated CPU and dual-checkpoint GPU serving, 1.1.0 rollback and 1.2.0 return.",
+ "commands": [
+  "rc_bind.py A02",
+  "restore12.sh A02"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "P01"
+ ],
+ "outputs_sha256": {
+  "backup.json": "1d3ce190535a32b4556d096a97ba2a1698c8ce763c5548f09218c35010a6a66d",
+  "bindings.json": "50617b0d6988019865f1e848b39875cfed74bc40bf388b42218070a5d34130e2",
+  "drift.md": "16dd2566dda6336f84d38f4b4ec2e58cc5c06fc1e7d21c5bb8d996e5a7f569bf",
+  "raw/1.json": "b7754fe53fd1b6e47df2dc8cee32662ed7504c737a6cd9bd944f6f1ff5e5a6a6",
+  "raw/2.json": "2033dc56cb6558345638d018f4cc3badae2e46d9b636af4869670e9428c64102",
+  "raw/3.json": "b7754fe53fd1b6e47df2dc8cee32662ed7504c737a6cd9bd944f6f1ff5e5a6a6",
+  "raw/install.log": "6b09e35525228528cfd54cc9e3efe92491e967df53ea7d27404fd353db80e392",
+  "raw/switch.json": "bfb965f7d40f4b7cafaa003d6a91009fa5aea6fc4950aef3eca5d0cb4d13d924",
+  "restore.json": "ddeb6c3486b90b6414e9c49516fb39e90f31f699b5e89e11ca06521fe765167f"
+ }
+}
