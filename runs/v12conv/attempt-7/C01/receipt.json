@@ -1,0 +1,48 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C01",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T07:56:39Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "7.67",
+   "7.43",
+   "6.26"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "R10, C09 attempt 6 version transition"
+ ],
+ "status": "DONE",
+ "verdict": "Two clean v1.2.0 releases agree and reject stale versions. Frozen S and F boundaries retained.",
+ "commands": [
+  "rc_bind.py C01",
+  "rc_build.sh"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "C02"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "dc1a3b2770133e0161307b79e4d91cf1308ffa09a668379c7b7fcd3303bb053d",
+  "drift.md": "1809afe2224568b48afd92f837d4cf4caaf131729d20ce003a19aa48b619ec1c",
+  "raw/a.build.log": "3532d2c254741269c3d8487939d3f9a3d6563aaf40d8a8dca54047447656f995",
+  "raw/bb.build.log": "bf9247100b56924a3b592ac83f68d857aa1803f0f26e12c14bec6c2422993c27",
+  "raw/bench_observer.json": "60953b0dd629b9e3940f3d04b6cb057bfeca859cf12206d8a8e2a7837b128466",
+  "raw/free.after": "0db6b072e07d7bb0de8164cd80fe301c5b2810aa9c4570115a73f83ff208b6e4",
+  "raw/free.before": "8b758dd5ed7342b20207f69f069058b0a1cac50af2cf9b60a3602fb145d65c4e",
+  "raw/old-version.log": "f7ffb91a97c7023ab5633ebb51f9231c5d8d5ade556cd5c057143100f98f60ce",
+  "raw/rebuild.log": "0996c8760cf8505feb7d9a8ee8ec4f46dce31825abdf9b2f8c8210b5594d54a9",
+  "raw/report.json": "e0479ad2ab889a8b6adbd95c2247d60af596a0a4228d3d1a9cfa8a9fd582351e",
+  "raw/retest.log": "bfbc2564790979ef89dd6d1c0c0b0a567ef844dd21b83f807731742fcb824f66"
+ }
+}
