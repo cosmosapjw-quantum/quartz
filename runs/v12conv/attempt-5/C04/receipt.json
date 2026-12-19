@@ -1,0 +1,49 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C04",
+ "attempt": 5,
+ "timestamp_utc": "2026-12-19T06:07:56Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "2.76",
+   "6.98",
+   "11.52"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C03"
+ ],
+ "status": "DONE",
+ "verdict": "Confirm unchanged runner and one execution across two calls with split self-check",
+ "commands": [
+  "c04_revalidate.py C04",
+  "run_v12.sh partition cpu c05_schedule.py twice"
+ ],
+ "exit_codes": {
+  "binding": 0,
+  "check": 0
+ },
+ "next": [
+  "C05"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "bf6916b8aefebc736d61d7c8442ed2ff65e5a905219ca0515c6642d2893cfc0e",
+  "drift.md": "ddf83ee978a92a5090564434bd6cdfc28b8de68b4e6310a746486e7ba0bab108",
+  "raw/partition/done": "af6f15111e56f50908db8b92f72a4b2bb0eb9ac78f80f746cbf08cda1bc8adb9",
+  "raw/partition/trial.RGQFVTCy/end": "6fb72be1b5682ef48dedad137326c8e8e0af3975af4ac1162d6806a7b119ce15",
+  "raw/partition/trial.RGQFVTCy/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "raw/partition/trial.RGQFVTCy/pid": "bd6a5811c93a449460dff07a369b1c576d27c5392eb0baed64066ab4b0c93573",
+  "raw/partition/trial.RGQFVTCy/start": "6fb72be1b5682ef48dedad137326c8e8e0af3975af4ac1162d6806a7b119ce15",
+  "raw/partition/trial.RGQFVTCy/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/partition/trial.RGQFVTCy/stdout": "53f91f3d093d6e329d8c6bdf25ecb707961e710eeca098b639d0a9c1aef73598",
+  "raw/runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run.lock.json": "bd0c51411067f445602782df2ed90a0b39bab29abe6280a57c8482322cd86dc3"
+ }
+}
