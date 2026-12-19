@@ -1,0 +1,44 @@
+{
+ "distinct": 3527,
+ "prior_excluded": 9274,
+ "bank_sha256": "af595042a14bc0f782f78394e34d186fee7177e6b790f34e0901ecf10289ce7a",
+ "lanes": {
+  "tictactoe": {
+   "exploration": 220,
+   "confirmation": 220
+  },
+  "othello6": {
+   "exploration": 104,
+   "confirmation": 120
+  },
+  "othello8": {
+   "exploration": 118,
+   "confirmation": 105
+  },
+  "gravity_connect4": {
+   "exploration": 220,
+   "confirmation": 220
+  },
+  "hex5": {
+   "exploration": 220,
+   "confirmation": 220
+  },
+  "chess": {
+   "exploration": 220,
+   "confirmation": 220
+  },
+  "gomoku7": {
+   "exploration": 220,
+   "confirmation": 220
+  },
+  "gomoku15_omok": {
+   "exploration": 220,
+   "confirmation": 220
+  },
+  "go9_cn": {
+   "exploration": 220,
+   "confirmation": 220
+  }
+ },
+ "method": "Legal continuations to ply 3 tictactoe and ply 4 otherwise. Same side to move as old opening depth. Disjoint SHA parity partitions with independent generation seeds. No clock or outcome data. Repeated openings cluster within roles. Exclude all future training games overlapping evaluation states modulo symmetry. Original compatibility fixtures remain conformance tests only."
+}

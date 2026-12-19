@@ -1,0 +1,52 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C03",
+ "attempt": 5,
+ "timestamp_utc": "2026-12-19T06:07:18Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "3.48",
+   "7.62",
+   "11.90"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C02"
+ ],
+ "status": "DONE",
+ "verdict": "Withdrawn attempt 4 C08 joint pass. Remove 9274 prior identifiers. Two disjoint, outcome-free pools, role checks, exact legal action probe. Earlier fixture and attempts kept. Issued new protocol without changing the games or threshold.",
+ "commands": [
+  "c08_opening_audit.py",
+  "pytest test_openings.py --confcutdir=scripts",
+  "c03_bank.py"
+ ],
+ "exit_codes": {
+  "missing_module": 2,
+  "parent_package_error": 1,
+  "isolated": 0,
+  "bank": 0
+ },
+ "next": [
+  "C04"
+ ],
+ "outputs_sha256": {
+  "README.md": "c84778c7cae3a29e2b46c4af107391c5e564ba1d40a437d7367c63635aba5dd6",
+  "drift.md": "a1b8542e3c4b50fe5412e654d8cbcc3e2e413b147a4342dd79046d3f5b65fab9",
+  "overlap.json": "3e41acd9f2ad2f701b2596c87bc26fc2f9edaad8894887bb05c8dfab9a3edfe7",
+  "raw/bank.json": "af595042a14bc0f782f78394e34d186fee7177e6b790f34e0901ecf10289ce7a",
+  "raw/bank.log": "aa87f65ea6d42d08128578077a7e44c66cf47e9766f38b735ef76fcce8d6c108",
+  "raw/green.log": "ac0764b10b283c685d3eaed3b13d98d3e5f63da36f131c2360a87759225e23b0",
+  "raw/isolated.log": "4250d1f2029068ddc50a143f438d48c0e151e05c734fe713ffea94436ecf9381",
+  "raw/red.exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+  "raw/red.log": "287c75a697694f93e19a13dce1c0bb336e6425c487bc349990ce8b135d1c7558",
+  "schema.json": "fa028e005221dfd9f6a359902c71f6db60d8304ef3da7644fb17d5e11e314dba",
+  "withdrawal.json": "5b50254a15d9ffdb35c7b0de2bbab956138366cf6757a41e513991fd0cfac520"
+ }
+}
