@@ -1,0 +1,40 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C05",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T07:57:37Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "6.28",
+   "7.07",
+   "6.20"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C04"
+ ],
+ "status": "DONE",
+ "verdict": "Recheck missing visits, failed histories and logging on the shipping binary. Original discovery traces stay immutable.",
+ "commands": [
+  "rc_bind.py C05",
+  "pytest with RC probe"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "M01"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "b37ecb6ff89e57fc14d25ff77df201f04804ffd384a31453750053a4d0619118",
+  "drift.md": "c370a52a5945979fe644abac1500852afd6a53a51ee8e8a6363c2cacc31d9069",
+  "test.log": "f23171014d78567b65e5e1289d457ed108e2a3bfadf93fbf1661bae7211b3f25"
+ }
+}
