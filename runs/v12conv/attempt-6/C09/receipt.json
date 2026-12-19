@@ -1,0 +1,47 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C09",
+ "attempt": 6,
+ "timestamp_utc": "2026-12-19T07:51:25Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "10.19",
+   "6.24",
+   "5.51"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "G01 attempt 5",
+  "G02 attempt 6"
+ ],
+ "status": "DONE",
+ "verdict": "Research path verified. Packaging must align versions and recheck final bytes. Not release approval.",
+ "commands": [
+  "recheck_wire.py",
+  "review_games.py",
+  "cargo test batch_grouping_matches_v11_sequence",
+  "pytest with QUARTZ_PROBE"
+ ],
+ "exit_codes": {
+  "all": 0
+ },
+ "next": [
+  "C10"
+ ],
+ "outputs_sha256": {
+  "drift.md": "13305faa309789a6ff4889d6f7499e17fe52b09ba2517d83e1dd97dbdf860b62",
+  "games.json": "9c7dfd99d2aea3e10052dd4b08e0db596553692ca1439b245a01e4967afa34eb",
+  "raw/all.log": "0215d2a7f6e2f8f894297307e4e83ac6e840a34a8af2e8dbdbceae2ff09d5baf",
+  "raw/group.log": "47354a7816c4258b7b10678b422ba58e6a9c14926bf1c1cbb27621431538b72a",
+  "raw/negative.log": "48bd17c73256e2a8abfa52df0be682ff2d4a2995632c6f590a0d0fd12dab4dac",
+  "review.json": "589e52fed9fed2bfdf4e6ba150f955d0b77557148e5e7695a08c08f78caedf88",
+  "wire.json": "32e8fd2e433ee789b69738ed9271822e84054a26b79c3fc3a04091f3428b8bf8"
+ }
+}
