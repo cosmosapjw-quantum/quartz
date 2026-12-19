@@ -1,0 +1,42 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "P01",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T10:17:43Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "3.59",
+   "6.62",
+   "6.43"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "A02"
+ ],
+ "status": "DONE",
+ "verdict": "Publish the verified commit on a new release branch and annotated tag. Verify remote peeled identity and all five assets.",
+ "commands": [
+  "rc_bind.py P01",
+  "publish12.sh"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "P02"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "50617b0d6988019865f1e848b39875cfed74bc40bf388b42218070a5d34130e2",
+  "drift.md": "2c14564a0e03990e9e0e8f2185c5c8c5bf8f152781dfd48fe8bd338fe0a1224f",
+  "github.json": "0cb606621e343f401228b1066d05d2a3308371d2dc6eb97fd4e09a39d4f73f3e",
+  "notes.md": "f4701e20d27d53e402366bac6a3e5856a4d0d765e7422614bcb2eb8220855f27",
+  "publish.json": "6444385b69312952f01882fa7666aa1a2ad34f8d0e5a67ef652d75f5c16a1bf4"
+ }
+}
