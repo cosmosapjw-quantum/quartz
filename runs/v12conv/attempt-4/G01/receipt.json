@@ -1,0 +1,48 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "G01",
+ "attempt": 4,
+ "timestamp_utc": "2026-12-19T06:07:11Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "3.75",
+   "7.82",
+   "12.00"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C08 attempt 4 (withdrawn)"
+ ],
+ "status": "FAILED",
+ "verdict": "A cache reset does not declare a new evaluator. No game outcome. Opening audit also invalidated the upstream P8 sample.",
+ "commands": [
+  "g01_direct.sh 2"
+ ],
+ "exit_codes": {
+  "pilot": 1
+ },
+ "next": [
+  "C03 attempt 5"
+ ],
+ "outputs_sha256": {
+  "design.md": "c8cc7ca1a8b66d3238e51aded53c193df17681f5f6049f66cc11b3e8212e5be4",
+  "drift.md": "a492f2936bf56bb9d4a81eb9af63b40c89f70295d2ca4c1783749b6f87d63f86",
+  "raw/direct2/runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/direct2/tictactoe/trial.KGAELQKC/exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "raw/direct2/tictactoe/trial.KGAELQKC/manifest.json": "64fb3598b4e48db6c0369cb1b41380466c4ad0cd23d94a1edec030df9ad52d4a",
+  "raw/direct2/tictactoe/trial.KGAELQKC/moves.jsonl.gz": "cdc1f8d362b7722ce1aef18c60650c0a2fc07b6a0a778964888d35e81d05623d",
+  "raw/direct2/tictactoe/trial.KGAELQKC/pairs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/direct2/tictactoe/trial.KGAELQKC/pid": "71d374a2c315d1d3a0d040fbefefcd791128a8d2b9364d6f800adafe9032c1d9",
+  "raw/direct2/tictactoe/trial.KGAELQKC/start": "53d68928884b884bc305a6652d6ea161a4172773690809743ffd0917af21ecd1",
+  "raw/direct2/tictactoe/trial.KGAELQKC/stderr": "cd1bdaead09fe86f166b270543f34efc71fa20624a781ef8796c47352e54a55b",
+  "raw/direct2/tictactoe/trial.KGAELQKC/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "wide169.log": "b2206a53158be0cdde0328a7ecd6f82c1180b2639e1705187ccc201bc9d0ce94"
+ }
+}
