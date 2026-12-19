@@ -24,3 +24,14 @@ repository (the bundle's prerequisite is v1.1.0), `unzip latest.zip` and check `
 
 A node counts as done only when its receipt, push, remote check and backup restore check are all recorded.
 `check_plan.py --done` receives only such nodes.
+
+From M02, restore NPZ inputs after extracting latest.zip. Within the restored
+tree use the backup directory as B and run the following commands.
+
+```bash
+while read -r hash path; do
+    mkdir -p "$(dirname "$path")"
+    cp "$B/arrays/$hash.npz" "$path"
+done < arrays.sha256
+sha256sum -c arrays.sha256
+```

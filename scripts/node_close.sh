@@ -31,12 +31,29 @@ git -C $E bundle create -q $B/evidence.bundle.new $EB
 git -C $S bundle verify -q $B/research.bundle.new
 git -C $E bundle verify -q $B/evidence.bundle.new
 cd $RUN
-FILES=$(find scripts attempt-* -type f ! -name "*.tmp" | sort)
+# NPZ is itself a ZIP. Store immutable arrays separately and restore by digest.
+mkdir -p "$B/arrays"
+find attempt-* -type f -name '*.npz' -print0 | sort -z | xargs -0 -r sha256sum > arrays.sha256
+while read -r hash path; do
+    if ! test -f "$B/arrays/$hash.npz"; then
+        cp "$path" "$B/arrays/$hash.tmp"
+        cmp "$path" "$B/arrays/$hash.tmp"
+        mv "$B/arrays/$hash.tmp" "$B/arrays/$hash.npz"
+    fi
+    cmp "$path" "$B/arrays/$hash.npz"
+done < arrays.sha256
+FILES=$(find scripts attempt-* arrays.sha256 -type f ! -name "*.tmp" ! -name '*.npz' | sort)
 rm -rf $B/staging && mkdir -p $B/staging
 ~/.local/bin/research-storage zip $B/staging/latest.zip $FILES > /dev/null
 T=$(mktemp -d $RUN/tmp/restore.XXXX)
 echo "$FILES" | xargs sha256sum > $T/src.sha256
 ( cd $T && unzip -q $B/staging/latest.zip -d tree && cd tree && sha256sum -c --quiet ../src.sha256 )
+( cd "$T/tree"
+  while read -r hash path; do
+      mkdir -p "$(dirname "$path")"
+      cp "$B/arrays/$hash.npz" "$path"
+  done < arrays.sha256
+  if test -s arrays.sha256; then sha256sum --quiet -c arrays.sha256; fi )
 NF=$(echo "$FILES" | wc -l)
 git clone -q --bare $B/evidence.bundle.new $T/ev.git
 test "$(git -C $T/ev.git rev-parse $EB)" = "$EV"
