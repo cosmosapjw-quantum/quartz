@@ -150,7 +150,13 @@ assert re.search(r'\b14 passed in ',log) and not re.search(r'\b(SKIPPED|FAILED|E
 assert 'test_rapfi_yxshowforbid_dense_board_parity PASSED' in log
 boards=read(h/"raw/renju.json")
 assert boards["boards"]==305 and boards["empty"]>=40000 and boards["forbidden"]>=200
-add(7,dict(rapfi_renju_305_boards_mismatches=len(boards['mismatches']),adversarial_audit_pytest_passed=len(re.findall(' PASSED',log)),adversarial_audit_pytest_skipped=len(re.findall(' SKIPPED',log))),audit,h/'raw/renju.json')
+boardfile=h/'raw/renju-boards.jsonl'
+matches=list(map(json.loads,boardfile.open()))
+assert len(matches)==len({tuple(x[1]) for x in matches})==305
+assert sum(b.count(0) for _,b,_,_ in matches)==boards['empty']
+assert sum(len(x) for _,_,x,_ in matches)==boards['forbidden']
+assert all(x==z for _,_,x,z in matches)
+add(7,dict(rapfi_renju_305_boards_mismatches=len(boards['mismatches']),adversarial_audit_pytest_passed=len(re.findall(' PASSED',log)),adversarial_audit_pytest_skipped=len(re.findall(' SKIPPED',log))),audit,h/'raw/renju.json',boardfile)
 r=y/'A01/raw'
 rep=read(r/'report.json')
 assert rep['commit']==commit and rep['absolute_host_paths_in_binary']==0 and rep['matches_expected']

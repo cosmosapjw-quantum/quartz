@@ -1,0 +1,53 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C09",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T10:08:23Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "12.90",
+   "8.30",
+   "5.68"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "G01 and G02 attempt 7"
+ ],
+ "status": "DONE",
+ "verdict": "Replay request-level evidence, controls, evaluation labels, panel ancestry and BT. Review all raw manifests and repeat the CPU and contract tests.",
+ "commands": [
+  "rc_bind.py C09",
+  "review12.sh and league12.py"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "C10"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "17afa8770de59f37828e840396142cb69d6861ecc6171f590bcb3f2f9dea6eab",
+  "drift.md": "f8c62bf440953d14ee6e38c256e7ccab3c7ba404de61b80b5470a47e5bb24bdf",
+  "games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+  "league.json": "c6922ba410ee77e2d09b9e422cfe81853f1acb15d2c86385fa076c1999e3a971",
+  "raw/attempt-1/audit.log": "476dcc6c806835ee2d92235fc79a8da8bee49213fe025986e58e4a58233930e0",
+  "raw/attempt-1/games.json": "29be0f881bed0beffdf7e17708b8235727be1d02265905fc8cf638e87d4c4996",
+  "raw/attempt-1/renju-first.log": "6394e0c7748bedf62b78bebfdba185cde6713ef70a4844e7a4d6db17d690db4d",
+  "raw/attempt-1/wire.json": "44bd73733a3797c869c7c3043cb8295b4cca4e7ec2f0774fbe785809b493e3d5",
+  "raw/audit.log": "72f681151f57e1494d5d2bbdba3419de15ea82e2b24b3478a32585e1605fab05",
+  "raw/contract.log": "45e74f877d74dd5dae1463bec7b7647c3a2e9e7e3145db6f23e81bcc3c059fe8",
+  "raw/renju-boards.jsonl": "21a36f9afb7ae55abbab62fc459867b75a34a7959f6aa478e09e6060b1145022",
+  "raw/renju.json": "93358c79c72681a61134964fdb9809a820c0a75284a90756fa59220b9e1407fd",
+  "raw/tt.log": "1c9697460f10faa40ff7f22808e24c7f32e9817a157f103c0f088a853ff01c66",
+  "renju.md": "baa78d7cf4bec5cdb9867cc6b5586c8470db16f68fc4d066e6a1ed77f3dc085a",
+  "review.json": "704e10a0c756d08f7d41af54f84027c0eca1a17d5d0fdd55faba103b6b646c6a",
+  "wire.json": "44bd73733a3797c869c7c3043cb8295b4cca4e7ec2f0774fbe785809b493e3d5"
+ }
+}
