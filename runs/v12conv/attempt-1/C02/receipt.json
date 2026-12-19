@@ -1,0 +1,49 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C02",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-19T05:01:53Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "bfefd9b18ab38f29e7b63efd72fa74670fe7dd95",
+ "research_tree": "37f21cb836def5582290f7c4c1441577cf5ee68c",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "4.78",
+   "7.50",
+   "5.93"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C01"
+ ],
+ "status": "DONE",
+ "verdict": "30 call sites re-resolved and matched. Rechecked 40 existing GPU pairs across five lanes. Both legacy responses lacked visits in every pair and all passed legacy equality. Explicit visits present in all 40 paired probes. This is defect reproduction only.",
+ "commands": [
+  "c02_callgraph.py tmp/recheck && cmp",
+  "recompute raw pair equality and field presence for gpu_repro.json",
+  "sha256sum -c prior raw manifests and recompute R10 lock"
+ ],
+ "exit_codes": {
+  "callgraph": 0,
+  "raw_check": 0,
+  "prior": 0
+ },
+ "checks": {
+  "legacy_false_pass": 40,
+  "unresolved": 0
+ },
+ "next": [
+  "C03"
+ ],
+ "outputs_sha256": {
+  "callgraph.tsv": "15dcf78fe448fb611366205e144c9fc72f2c0d83f677a65eca03bc1fbfcf5fba",
+  "callgraph_spec.tsv": "d07977b2c7feaf016d8e6d15deab4f7ba0b96e88623c52628893d1d260c9d61d",
+  "drift.md": "7b477a999d4f3a978579fade20d3cbb019be63e11ce696f8b7eb9f2fd11c82ac",
+  "raw/gpu_repro.json": "d17e1f6138bd2509fdeb7f76621709059344132046b8bdb5c51926a364f75c75",
+  "reproduction.json": "df212029f6da0d317427f09280e0d08c5b92a7cbad3a8d7a48fa24a6f2acf157"
+ }
+}
