@@ -1,0 +1,43 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "M01",
+ "attempt": 5,
+ "timestamp_utc": "2026-12-19T06:08:25Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "3.00",
+   "6.63",
+   "11.26"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 7516 MiB, 98 %"
+ },
+ "parents": [
+  "C05"
+ ],
+ "status": "DONE",
+ "verdict": "Recover both native AutoSim attempts and replicate residual scores exactly, child still rejected",
+ "commands": [
+  "c04_revalidate.py M01",
+  "m01_fit.py and m01_score.py on immutable original arrays"
+ ],
+ "exit_codes": {
+  "binding": 0,
+  "check": 0
+ },
+ "next": [
+  "M02"
+ ],
+ "outputs_sha256": {
+  "autosim.jsonl": "72340dc0e077b59626b9171f7eea3182d9701a923844a18b691375c14faf7bd2",
+  "bindings.json": "2a86638bce483e499794d222cfe09d09b613282bba3d56506ca4aff3737982ff",
+  "drift.md": "cefc40fbe4a83879d68faaed51cbaec2db41e0d67fc5aacf3076b2f730e0bc4f",
+  "fit.json": "9d723c2e2824c510b4ced60097f2efced035fed2b935ec43ebca688fc7ad021c",
+  "information.json": "a8d525f94363f0620ce3135a91ac42632ba39267dbf08f24ba4330de9e98b7ca"
+ }
+}
