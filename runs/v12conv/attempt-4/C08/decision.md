@@ -1,0 +1,5 @@
+# Scope and decision
+
+The P8 wall profile is an explicit request with budget_reserve_us 1250. No change to the API default. Only low load is eligible. Both fresh worst-lane p95 upper endpoints were below 8 ms. One first-block overrun occurred in the separate Origin171 P8 confirmation and three in its low diagnostic. None occurred in the registered G_PROD_04 server or arena170 gate. Shared load fails and is excluded from the supported latency claim. Diagnostic scores in performance.json precede confirmation.json and are never pooled with it.
+
+The earlier branch supervisor ended between models on the GPU occupancy check. Its first model was already committed by the runner's completion marker. The second model was launched only after the occupancy check cleared. Two omitted probe tests from the C06 parameter-only replay were repeated with the explicit clean binary here (50/50). Source, interpreter, workloads, weights, cold/warm parity and original cost evidence remain unchanged. No RC claim.
