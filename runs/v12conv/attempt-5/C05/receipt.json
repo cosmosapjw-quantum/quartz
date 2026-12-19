@@ -1,0 +1,42 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C05",
+ "attempt": 5,
+ "timestamp_utc": "2026-12-19T06:08:16Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "2.81",
+   "6.72",
+   "11.34"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 5698 MiB, 0 %"
+ },
+ "parents": [
+  "C04"
+ ],
+ "status": "DONE",
+ "verdict": "Check all diagnostic controls and disjoint schedule generation, inherit original block-cost traces only",
+ "commands": [
+  "c04_revalidate.py C05",
+  "pytest v12_evidence and v110_contract with clean probe and c05_schedule.py"
+ ],
+ "exit_codes": {
+  "binding": 0,
+  "check": 0
+ },
+ "next": [
+  "M01"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "dcecda41342734676ea3cfc90e88b12a5cab73d98d85f855565da759aeff677c",
+  "drift.md": "7f4aa5a32bdf9057ee9778c10a8681b53bb4faf462ed7579da14fdc40b147406",
+  "instrumentation.json": "7333b65b89018d39c7c236442813760968e1181670ed7307bbee52c2a18f51ac",
+  "validation.log": "1c72e60bf9f7c30d70d7b50af883195072f6cf98879edda3ac6f7c14813c9d20"
+ }
+}
