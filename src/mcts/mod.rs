@@ -55,7 +55,6 @@ pub(crate) mod tie162;
 pub mod observer166;
 pub mod controller166;
 pub(crate) mod coevol166;
-mod deadline;
 pub mod tt;
 
 pub use mod_types::PwConfig;

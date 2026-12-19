@@ -1615,11 +1615,6 @@ fn run_coevol_search_ex_vclock<G: GameState>(
     let mut mandatory_block0_overrun = false;
     let mut per_sim_ns_est = 30_000u64;
     let mut raw_per_sim_ns_est = 30_000u64;
-    let mut ledger = if hard_budget && vclock.is_none() && ctrl_mode == ControllerMode166::QuartzProd {
-        super::deadline::Ledger::from_environment()
-    } else {
-        None
-    };
     let tracing = BLOCK_SAMPLES.with(|slot| slot.borrow().is_some());
     let mut safe_subset: Option<Vec<usize>> = None;
 
@@ -1643,12 +1638,6 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                 let min_guard = per_sim_ns_est.saturating_mul(2).saturating_add(pad);
                 if rem_ns <= min_guard {
                     break;
-                }
-                if let Some(limits) = &mut ledger {
-                    if !limits.allow(elapsed_ns, budget_ns, block0_ns, pad) {
-                        early_stopped = true;
-                        break;
-                    }
                 }
             }
         }
