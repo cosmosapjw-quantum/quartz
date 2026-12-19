@@ -3,6 +3,10 @@
 Release history of the QUARTZ production server (`mcts_demo --server`). Research rounds before
 v1.0.0 are documented under `docs/research/`.
 
+## v1.2.0 (2026-12-19)
+
+Server API 1.1 remains supported. The transposition table groups probes by bucket and keeps cleared storage for reuse. Use `clear_tt_pool` to release that storage. The optional 8 ms request profile uses a 1,250 microsecond reserve. Default search and request budgets are unchanged. See [deployment and limitations](docs/production/v1.2.0/README.md).
+
 ## v1.1.0 (2026-12-15, release candidate)
 
 Server API 1.1. Details: `docs/production/v1.1.0/`.
