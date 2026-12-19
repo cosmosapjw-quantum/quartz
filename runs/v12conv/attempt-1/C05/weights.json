@@ -1,0 +1,417 @@
+{
+  "seed": 2026121889,
+  "before": {
+    "coreset": 0.03257126803664168,
+    "lifetime_gate": 0.14697687137011586,
+    "pc_cache": 0.010513099369426229,
+    "primary": 0.06170132974593074,
+    "proof_to_shadow": 0.08355120800406067,
+    "retain_named_component": 0.20103752512183637,
+    "teacher_transfer": 0.15219981448892794,
+    "typed_guard": 0.29942703952353156,
+    "variance_allocation": 0.012021844339529051
+  },
+  "after": {
+    "coreset": 0.03899285538608876,
+    "lifetime_gate": 0.16021584145230838,
+    "pc_cache": 0.013425183897676484,
+    "primary": 0.07504537102889317,
+    "proof_to_shadow": 0.09310780208687175,
+    "retain_named_component": 0.21961927827133937,
+    "typed_guard": 0.3827347071477189,
+    "variance_allocation": 0.016858960729103183
+  },
+  "cpu_only": {
+    "c123": true,
+    "c1234": true,
+    "c1234h": true,
+    "c5": true,
+    "c5_vs_c1234h": true,
+    "c789": true,
+    "c10": true,
+    "c11": true,
+    "c14": false,
+    "c14_vs_v110": false,
+    "c14r": true,
+    "c14r_vs_v110": true
+  },
+  "gpu_rewards": {},
+  "eligibility": "exploratory only; legacy runs lack visits",
+  "proposals": [
+    {
+      "operator": "typed_guard",
+      "signature": "fc5b529c818ad521fe98",
+      "mask": 1461,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0772",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "0bd8108dc9b0f792c1cf",
+      "mask": 1535,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0895",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "variance_allocation",
+      "signature": "3423d719485bd08e6433",
+      "mask": 1707,
+      "queries": [
+        2,
+        1
+      ],
+      "parent": "M168-0179",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "04e066f3009ac205a1df",
+      "mask": 1845,
+      "queries": [
+        0,
+        1
+      ],
+      "parent": "M168-0707",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "d532d3e165405ef646a3",
+      "mask": 7144,
+      "queries": [
+        2,
+        0
+      ],
+      "parent": "M168-0088",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "lifetime_gate",
+      "signature": "d61f344fa45b92a8bd87",
+      "mask": 1899,
+      "queries": [
+        2,
+        0
+      ],
+      "parent": "M168-0339",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "adbb930ab5e98b45ecb4",
+      "mask": 5338,
+      "queries": [
+        0,
+        1
+      ],
+      "parent": "M168-0118",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "5915a3c5a58a56879b11",
+      "mask": 5357,
+      "queries": [
+        1,
+        0
+      ],
+      "parent": "M168-0806",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "proof_to_shadow",
+      "signature": "6ff1cdf2361b9aed233a",
+      "mask": 3364,
+      "queries": [
+        1,
+        0
+      ],
+      "parent": "M168-0264",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "d6c1007c224942740f86",
+      "mask": 7463,
+      "queries": [
+        2,
+        0
+      ],
+      "parent": "M168-0443",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "56276668709350b1e83c",
+      "mask": 4975,
+      "queries": [
+        1,
+        0
+      ],
+      "parent": "M168-0522",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "678202a99aa74a6d0dbb",
+      "mask": 7454,
+      "queries": [
+        1,
+        0
+      ],
+      "parent": "M168-0057",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "proof_to_shadow",
+      "signature": "6e1c0920e43d06553b2d",
+      "mask": 5020,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0273",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "lifetime_gate",
+      "signature": "b4f5ef56a5a87d35de80",
+      "mask": 1165,
+      "queries": [
+        1,
+        2
+      ],
+      "parent": "M168-0176",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "041bada634398cacc435",
+      "mask": 4411,
+      "queries": [
+        1,
+        0
+      ],
+      "parent": "M168-1277",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "02879d67be0460e86688",
+      "mask": 1343,
+      "queries": [
+        0,
+        1
+      ],
+      "parent": "M168-0587",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "7688f808ca1457734b5d",
+      "mask": 7341,
+      "queries": [
+        1,
+        0
+      ],
+      "parent": "M168-0453",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "b85dd45d162a428ac4b8",
+      "mask": 2827,
+      "queries": [
+        0,
+        1
+      ],
+      "parent": "M168-0159",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "e6677be7aeb065c14376",
+      "mask": 541,
+      "queries": [
+        1,
+        2
+      ],
+      "parent": "M168-0011",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "6a65b1149d7db033d863",
+      "mask": 2213,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0567",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "coreset",
+      "signature": "fb1e82a7124db31c55dd",
+      "mask": 1591,
+      "queries": [
+        0,
+        1
+      ],
+      "parent": "M168-0933",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "6b91ffefe0c3a8cbd8d7",
+      "mask": 1381,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0771",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "caedf8e4402b05f37604",
+      "mask": 109,
+      "queries": [
+        2,
+        0
+      ],
+      "parent": "M168-0673",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "4a54020198255c3420bd",
+      "mask": 6527,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0513",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "proof_to_shadow",
+      "signature": "3204fdc09be86aab9a80",
+      "mask": 5582,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0188",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "e10daeba2586375e1ae2",
+      "mask": 3703,
+      "queries": [
+        1,
+        0
+      ],
+      "parent": "M168-0481",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "4854ecf35af4b43c6700",
+      "mask": 7122,
+      "queries": [
+        0,
+        1
+      ],
+      "parent": "M168-0077",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "a2604d61251e2c2c101f",
+      "mask": 3746,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0143",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "retain_named_component",
+      "signature": "c5f2828543fa53490970",
+      "mask": 4080,
+      "queries": [
+        2,
+        1
+      ],
+      "parent": "M168-0121",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "primary",
+      "signature": "c1a522d4a68548856531",
+      "mask": 2303,
+      "queries": [
+        2,
+        0
+      ],
+      "parent": "171-C05",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "typed_guard",
+      "signature": "fd82cec452d04b2114d1",
+      "mask": 3839,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "M168-0805",
+      "cpu_comparator": "c14r_vs_v110"
+    },
+    {
+      "operator": "primary",
+      "signature": "66a1d0a17abfd48bfdca",
+      "mask": 4399,
+      "queries": [
+        0,
+        2
+      ],
+      "parent": "168-C09",
+      "cpu_comparator": "c14r_vs_v110"
+    }
+  ],
+  "ranks": {
+    "old": [
+      "typed_guard",
+      "retain_named_component",
+      "teacher_transfer",
+      "lifetime_gate",
+      "proof_to_shadow",
+      "primary",
+      "coreset",
+      "variance_allocation",
+      "pc_cache"
+    ],
+    "corrected": [
+      "typed_guard",
+      "retain_named_component",
+      "lifetime_gate",
+      "proof_to_shadow",
+      "primary",
+      "coreset",
+      "variance_allocation",
+      "pc_cache"
+    ]
+  }
+}
