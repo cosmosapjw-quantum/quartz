@@ -1,0 +1,41 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C03",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-19T05:03:04Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "21d5516b0fd88321188eca85f448df168a3a71b6",
+ "research_tree": "167cf639821b8b9d4d75e86059643a66a5c8e3d3",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "5.83",
+   "7.14",
+   "5.91"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 264 MiB, 17 %"
+ },
+ "parents": [
+  "C02"
+ ],
+ "status": "DONE",
+ "verdict": "Schema and red tests only. Existing 26/64 Go mismatches contradict both original CPU approvals. No new equivalence claim.",
+ "commands": [
+  "pytest -q tests/test_v12_evidence.py",
+  "reconcile history.jsonl against gpu_ab_c14_vs_v110.json by binary digest"
+ ],
+ "exit_codes": {
+  "pytest_expected_red": 1,
+  "history": 0
+ },
+ "next": [
+  "C04"
+ ],
+ "outputs_sha256": {
+  "drift.md": "12f596a0fecd36db99d104205a3529d797d52fff734667888bb228d2167c8ef2",
+  "raw/red.log": "e6e9f326ea47b41967e64f90c51493a038b5f6f5ae77bfe8b50de0cf3dcc2f86",
+  "schema.json": "3350c9393fa7c9ce72716e79a528510105e0877d21907a1509db8c5ec7d1afd4"
+ }
+}
