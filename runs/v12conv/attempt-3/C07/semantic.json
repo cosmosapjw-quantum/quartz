@@ -1,0 +1,149 @@
+{
+  "source": "7aa1b611e1bc5712513133ffbabad318a9c843a09c0935d2497df3c9ba1a6d12",
+  "gpu": {
+    "171": {
+      "pairs": 1716,
+      "missing": 0,
+      "differences": 0,
+      "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "tier_error": 9.5367431640625e-07,
+      "by_mode": {
+        "default": 572,
+        "warm": 572,
+        "cold": 572
+      }
+    },
+    "174": {
+      "pairs": 1706,
+      "missing": 0,
+      "differences": 0,
+      "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "tier_error": 2.9206275939941406e-06,
+      "by_mode": {
+        "default": 569,
+        "warm": 568,
+        "cold": 569
+      }
+    }
+  },
+  "cpu": {
+    "default": {
+      "valid": 1250,
+      "terminal": 29
+    },
+    "prod": {
+      "valid": 1250,
+      "terminal": 29
+    }
+  },
+  "external": {
+    "engines": 8,
+    "probes": 152,
+    "resigns": 2,
+    "illegal": 0
+  },
+  "chess.log": {
+    "games": 500,
+    "plies": 177214,
+    "legal_actions": 3904334,
+    "underpromotions": 20778,
+    "seed": 167,
+    "mismatches": 0
+  },
+  "o6.json": {
+    "games": 500,
+    "mismatches": 0,
+    "passes": 268,
+    "plies": 16225,
+    "size": 6
+  },
+  "o8.json": {
+    "games": 500,
+    "mismatches": 0,
+    "passes": 253,
+    "plies": 30246,
+    "size": 8
+  },
+  "frames": 288,
+  "fixed": {
+    "default": {
+      "paired_ratios": [
+        {
+          "instructions": 0.8959297743274132,
+          "task-clock": 0.8188068423197301
+        },
+        {
+          "instructions": 0.8962438942148233,
+          "task-clock": 0.8681448632668145
+        },
+        {
+          "instructions": 0.8962814312456392,
+          "task-clock": 0.9527849711507882
+        },
+        {
+          "instructions": 0.8962980216364039,
+          "task-clock": 1.1325408696108532
+        }
+      ],
+      "medians": {
+        "instructions": 0.8962626627302313,
+        "task-clock": 0.9104649172088013
+      }
+    },
+    "warm": {
+      "paired_ratios": [
+        {
+          "instructions": 0.8936962253760604,
+          "task-clock": 0.9184762377466186
+        },
+        {
+          "instructions": 0.8936607145416348,
+          "task-clock": 0.9537091988130565
+        },
+        {
+          "instructions": 0.8934207693166205,
+          "task-clock": 0.7715964246876907
+        },
+        {
+          "instructions": 0.8938102182783593,
+          "task-clock": 0.9232397606994939
+        }
+      ],
+      "medians": {
+        "instructions": 0.8936784699588476,
+        "task-clock": 0.9208579992230562
+      }
+    },
+    "cold": {
+      "paired_ratios": [
+        {
+          "instructions": 0.8950511105202756,
+          "task-clock": 1.1089440561468635
+        },
+        {
+          "instructions": 0.8915272818397044,
+          "task-clock": 0.8865328350858899
+        },
+        {
+          "instructions": 0.8948053912266468,
+          "task-clock": 0.8678971079784915
+        },
+        {
+          "instructions": 0.8947757308878899,
+          "task-clock": 0.8527773811223762
+        }
+      ],
+      "medians": {
+        "instructions": 0.8947905610572684,
+        "task-clock": 0.8772149715321906
+      }
+    },
+    "binaries": [
+      "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+      "7aa1b611e1bc5712513133ffbabad318a9c843a09c0935d2497df3c9ba1a6d12"
+    ]
+  },
+  "inherited": "Attempt 2 CPU/GPU, chess and Othello independently checked. Only engine dependencies changed in sparse checkout. Two terminal GNU Go resignations separately counted.",
+  "B": "removed",
+  "rc": false
+}
