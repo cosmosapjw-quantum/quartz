@@ -1,0 +1,42 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C07",
+ "attempt": 5,
+ "timestamp_utc": "2026-12-19T06:10:46Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "4.86",
+   "6.21",
+   "10.46"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 7514 MiB, 0 %"
+ },
+ "parents": [
+  "C06"
+ ],
+ "status": "DONE",
+ "verdict": "Legacy parity fixtures unchanged, new exploratory openings checked for legality on the real evaluator",
+ "commands": [
+  "c04_revalidate.py C07",
+  "c05_schedule.py and m03_partition_score.py"
+ ],
+ "exit_codes": {
+  "binding": 0,
+  "check": 0
+ },
+ "next": [
+  "C08"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "9c974cb4feb77a8ffa2269e1d9978bb0954be9706ff1d6736389d0c78362291f",
+  "drift.md": "eddf7f0c136642633b1d0eff0ae5b0164b01a1be59a4c13eb14c41baadcdfdce",
+  "inherited-semantic.json": "6264e069099ee1ce41f573ac1ccea6e71e297dafecb978d044dcff05790f2020",
+  "schedule.log": "53f91f3d093d6e329d8c6bdf25ecb707961e710eeca098b639d0a9c1aef73598"
+ }
+}
