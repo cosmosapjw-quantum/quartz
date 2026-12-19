@@ -1,0 +1,71 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "M03",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-19T05:23:30Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "17.43",
+   "18.84",
+   "16.99"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "M01",
+  "M02"
+ ],
+ "status": "DONE",
+ "verdict": "Experimental guard rejected and removed. Candidate S equals M02 tree. Bounded first-stage GPU wait and conditional stall survival not established. Continue regression on A only.",
+ "commands": [
+  "rustc --test ledger_tests.rs",
+  "git research cargo build --release --locked --offline -j 4 --bin mcts_demo",
+  "m03_run.sh arms171 171",
+  "m03_run.sh arms174 174",
+  "m03_audit.py M03",
+  "git diff --exit-code adefd1d4 HEAD"
+ ],
+ "exit_codes": {
+  "unit": 0,
+  "build": 0,
+  "arms171": 0,
+  "arms174": 0,
+  "consumer": 0,
+  "rollback": 0
+ },
+ "experimental_commit": "29e139cb7abfcf57d8189466267f8db6bb9a5933",
+ "next": [
+  "C06"
+ ],
+ "outputs_sha256": {
+  "consumer.json": "969f88e5bf155b6c6924b0e053fcb72e38c9985e7853b7f995e00690a24c42fc",
+  "decision.md": "6ed7f1d57dc33561bfb858f74e0893f3a2c9466ea87116e420bae018f6dd477e",
+  "drift.md": "081d041ad9e819759318beb826d69f55868c43b1364b27fb4a1fcf29eaad2b9e",
+  "raw/arms171/done": "c55ea8422e4f153bf0f08ce0bfaad04b635e9e0060000f3bdccb26d9f2c9d35a",
+  "raw/arms171/trial.xmMktsbZ/end": "575387f3f48e57cf6808e8208d6b18093dcf3a2fa8202464730e11880b5100f3",
+  "raw/arms171/trial.xmMktsbZ/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "raw/arms171/trial.xmMktsbZ/pid": "7cce412d3e7ee8a384b5e54221d13c0c506bb59b5585b706ceac4b9111c9733c",
+  "raw/arms171/trial.xmMktsbZ/requests.jsonl": "115eda88deab3b091f7d4e162d13bda52eb8c8f894a5e1f2c0b7f9db38a7f2c8",
+  "raw/arms171/trial.xmMktsbZ/start": "fe5c9109b2826b5deb79e08b6ae884920d368e18f594b10a1a79dfdfc4ed0fb7",
+  "raw/arms171/trial.xmMktsbZ/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/arms171/trial.xmMktsbZ/stdout": "ec3f1cdcc1e7e4d5929efab855d3e8e320a355ab47be63b3db2e86218a023404",
+  "raw/arms174/done": "21f52ff0b290966adfa0755e0e98a334051905348f0ed6bae569c42b38932e46",
+  "raw/arms174/trial.ULrC7UEk/end": "4b595588831956f5ab13490dd096ce25b506b6a742a315b7e3b86fd5fa2c45f7",
+  "raw/arms174/trial.ULrC7UEk/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "raw/arms174/trial.ULrC7UEk/pid": "d523cc9b43f288cd8a066131faf5f0b37d373a950c149d824dc1f149becbc1d4",
+  "raw/arms174/trial.ULrC7UEk/requests.jsonl": "ca788a193ee355a0bed3561e6c249e73984bbc6484f50d9e306a5d52f22dfbe7",
+  "raw/arms174/trial.ULrC7UEk/start": "575387f3f48e57cf6808e8208d6b18093dcf3a2fa8202464730e11880b5100f3",
+  "raw/arms174/trial.ULrC7UEk/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/arms174/trial.ULrC7UEk/stdout": "ec3f1cdcc1e7e4d5929efab855d3e8e320a355ab47be63b3db2e86218a023404",
+  "raw/build.log": "0b83c63f21790695bc14e36ba1ec8a8f8bd65d92207f9cae7562807d7aac640c",
+  "raw/check.log": "c0fad0c6864d8f2f1e2487db6f5383204ebb90d3ba2108a82839fca1f928ca3d",
+  "raw/runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/unit.log": "3a59d92166bff0dbc1d6edee60f460033af2c62d60442742d4183b381ed229a6"
+ }
+}
