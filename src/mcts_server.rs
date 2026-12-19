@@ -3359,7 +3359,7 @@ fn handle_configure_prod_origin174(
             return server_err_json("invalid_field_type", &format!("'{}' must be a string", k));
         }
     }
-    for k in ["require_evaluator", "clear_cache"] {
+    for k in ["require_evaluator", "clear_cache", "clear_tt_pool"] {
         if obj.get(k).is_some_and(|v| !(v.is_boolean() || v.is_null())) {
             return server_err_json("invalid_field_type", &format!("'{}' must be a boolean", k));
         }
@@ -3372,6 +3372,11 @@ fn handle_configure_prod_origin174(
     let observer_path = obj.get("observer_path").and_then(|v| v.as_str());
     let req_eval = obj.get("require_evaluator").and_then(|v| v.as_bool());
     let clear_cache = obj.get("clear_cache").and_then(|v| v.as_bool()).unwrap_or(false);
+    // v1.2 C9: `clear_cache` no longer drops the recycled TT buckets (they hold no search state);
+    // `clear_tt_pool: true` releases them, e.g. to return memory between workloads.
+    if obj.get("clear_tt_pool").and_then(|v| v.as_bool()).unwrap_or(false) {
+        let _ = crate::mcts::tt::clear_thread_local_tt_pool164();
+    }
     match runtime.configure(
         lane,
         gpu_spec,

@@ -512,6 +512,35 @@ pub fn leak_node<M: Copy + Send + Sync + 'static>(
     unsafe { ArenaRef::from_raw(NonNull::new_unchecked(raw)) }
 }
 
+/// v1.2 C1: batches up to this size use the v1.1 rescan; larger ones the one-pass grouping.
+const SCAN_BATCH_MAX: usize = 16;
+
+/// v1.2 C1: per-thread bucket-grouping scratch for `TranspositionTable::get_or_create_batch`. An entry
+/// of `last` is meaningful only while its `stamp` equals the current call's epoch, so no call clears it.
+struct BatchGroupScratch {
+    epoch: u32,
+    stamp: [u32; NUM_BUCKETS],
+    last: [u32; NUM_BUCKETS],
+}
+
+impl BatchGroupScratch {
+    #[inline]
+    fn next_epoch(&mut self) -> u32 {
+        self.epoch = self.epoch.wrapping_add(1);
+        if self.epoch == 0 {
+            self.stamp = [0; NUM_BUCKETS];
+            self.epoch = 1;
+        }
+        self.epoch
+    }
+}
+
+thread_local! {
+    static BATCH_GROUP_SCRATCH: RefCell<BatchGroupScratch> = const {
+        RefCell::new(BatchGroupScratch { epoch: 0, stamp: [0; NUM_BUCKETS], last: [0; NUM_BUCKETS] })
+    };
+}
+
 // ─────────────────────────────────────────────
 // § TranspositionTable
 // ─────────────────────────────────────────────
@@ -877,28 +906,14 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
         stats.get_or_create_calls.fetch_add(1, Ordering::Relaxed);
         let slot_start = Self::slot_start(hash);
 
-        // Fast path: read lock + linear probe. Multiple threads can be
-        // in this branch simultaneously on the same bucket.
-        {
-            let t0 = crate::mcts::profiling::maybe_start_timer();
-            let bucket = self.buckets[bucket_idx].read();
-            if let Some(t0) = t0 {
-                self.record_read_lock_wait(t0.elapsed().as_nanos() as u64);
-            }
-            if let Some(node) = Self::probe_locked(&bucket, hash, slot_start) {
-                stats.hits.fetch_add(1, Ordering::Relaxed);
-                return node;
-            }
-        }
-
-        // Slow path: write lock + re-probe + alloc + insert.
+        // v1.2 C5: one write lock. v1.1 probed under a read lock and, on a miss, re-probed under a write
+        // lock; in a single-threaded search both give the same answer, and the read lock cost two
+        // atomic operations per call. In a multi-threaded search readers of this bucket now wait.
         let t1 = crate::mcts::profiling::maybe_start_timer();
         let mut bucket = self.buckets[bucket_idx].write();
         if let Some(t1) = t1 {
             self.record_write_lock_wait(t1.elapsed().as_nanos() as u64);
         }
-
-        // Re-probe under write lock to catch racing inserts.
         if let Some(node) = Self::probe_locked(&bucket, hash, slot_start) {
             stats.hits.fetch_add(1, Ordering::Relaxed);
             return node;
@@ -916,6 +931,164 @@ impl<M: Copy + Send + Sync + 'static> TranspositionTable<M> {
     /// accounting while reducing repeated read/write lock acquisitions on the
     /// same bucket.
     pub fn get_or_create_batch(&self, lookups: &mut [TtLookup<M>]) {
+        if lookups.is_empty() {
+            return;
+        }
+        if !self.enabled {
+            for lookup in lookups.iter_mut() {
+                if lookup.node.is_none() {
+                    lookup.node = Some(leak_node(lookup.hash, lookup.terminal_value));
+                }
+            }
+            return;
+        }
+        if lookups.len() < 4 {
+            for lookup in lookups.iter_mut() {
+                if lookup.node.is_none() {
+                    lookup.node = Some(self.get_or_create(lookup.hash, lookup.terminal_value));
+                }
+            }
+            return;
+        }
+
+        if lookups.len() <= SCAN_BATCH_MAX {
+            // v1.2 C1: small batches find each bucket's lookups by rescanning the tail, which costs less
+            // than the grouping pass at this size; buckets and lookups come in the v1.1 order.
+            let mut group: SmallVec<[u32; SCAN_BATCH_MAX]> = SmallVec::new();
+            for i in 0..lookups.len() {
+                if lookups[i].node.is_some() {
+                    continue;
+                }
+                let bucket_idx = Self::bucket_idx(lookups[i].hash);
+                group.clear();
+                for j in i..lookups.len() {
+                    if lookups[j].node.is_none() && Self::bucket_idx(lookups[j].hash) == bucket_idx {
+                        group.push(j as u32);
+                    }
+                }
+                self.resolve_group(bucket_idx, &group, lookups);
+            }
+            return;
+        }
+
+        // v1.2 C1: group the pending lookups by bucket in one pass. The v1.1 form rescanned the tail of
+        // `lookups` once per distinct bucket, which is quadratic for wide expansions (gomoku15 expands
+        // ~200 children into ~200 of the 256 buckets). Buckets are still visited in the order of their
+        // first pending lookup and each bucket's lookups in index order, so probes, inserts, Bump
+        // allocations and TT-pool pops happen in exactly the v1.1 sequence. The per-bucket list tails
+        // live in an epoch-stamped thread-local scratch, so a call costs O(lookups) and clears no
+        // 256-entry array (most calls carry fewer than ten lookups).
+        const NO_LOOKUP: u32 = u32::MAX;
+        let mut next: SmallVec<[u32; 256]> = SmallVec::from_elem(NO_LOOKUP, lookups.len());
+        let mut groups: SmallVec<[(u16, u32); 256]> = SmallVec::new();
+        let grouped = BATCH_GROUP_SCRATCH
+            .try_with(|cell| {
+                let mut scratch = cell.borrow_mut();
+                let epoch = scratch.next_epoch();
+                for (j, lookup) in lookups.iter().enumerate() {
+                    if lookup.node.is_some() {
+                        continue;
+                    }
+                    let b = Self::bucket_idx(lookup.hash);
+                    if scratch.stamp[b] != epoch {
+                        scratch.stamp[b] = epoch;
+                        groups.push((b as u16, j as u32));
+                    } else {
+                        next[scratch.last[b] as usize] = j as u32;
+                    }
+                    scratch.last[b] = j as u32;
+                }
+            })
+            .is_ok();
+        if !grouped {
+            // Thread-local storage is being torn down: group with local arrays instead.
+            let mut first = [NO_LOOKUP; NUM_BUCKETS];
+            let mut last = [NO_LOOKUP; NUM_BUCKETS];
+            for (j, lookup) in lookups.iter().enumerate() {
+                if lookup.node.is_some() {
+                    continue;
+                }
+                let b = Self::bucket_idx(lookup.hash);
+                if first[b] == NO_LOOKUP {
+                    first[b] = j as u32;
+                    groups.push((b as u16, j as u32));
+                } else {
+                    next[last[b] as usize] = j as u32;
+                }
+                last[b] = j as u32;
+            }
+        }
+
+        let mut group: SmallVec<[u32; 16]> = SmallVec::new();
+        for &(b, head) in groups.iter() {
+            group.clear();
+            let mut cursor = head;
+            while cursor != NO_LOOKUP {
+                group.push(cursor);
+                cursor = next[cursor as usize];
+            }
+            self.resolve_group(b as usize, &group, lookups);
+        }
+    }
+
+    /// Resolve one bucket's pending lookups (indices into `lookups`, ascending) under a single write lock.
+    ///
+    /// v1.2 C5: v1.1 took a read lock to probe every lookup of the group and then, if any missed, a write
+    /// lock to re-probe and insert the misses. The two phases are kept, in the same order, under one
+    /// write lock, so a single-threaded search makes the same probes and inserts and gets the same
+    /// nodes; a missing group costs one lock instead of two. In a multi-threaded search other readers of
+    /// the bucket wait during the probes. v1.2 C4: the counters are summed per group and added once.
+    fn resolve_group(&self, bucket_idx: usize, group: &[u32], lookups: &mut [TtLookup<M>]) {
+        let stats = &self.stats[bucket_idx];
+        let (mut hits, mut inserted) = (0u64, 0u64);
+        {
+            let t0 = crate::mcts::profiling::maybe_start_timer();
+            let mut bucket = self.buckets[bucket_idx].write();
+            if let Some(t0) = t0 {
+                self.record_write_lock_wait(t0.elapsed().as_nanos() as u64);
+            }
+            let mut misses: SmallVec<[u32; 16]> = SmallVec::new();
+            for &j in group {
+                let lookup = &mut lookups[j as usize];
+                if let Some(node) = Self::probe_locked(&bucket, lookup.hash, Self::slot_start(lookup.hash)) {
+                    hits += 1;
+                    lookup.node = Some(node);
+                } else {
+                    misses.push(j);
+                }
+            }
+            for &j in misses.iter() {
+                let lookup = &mut lookups[j as usize];
+                let slot_start = Self::slot_start(lookup.hash);
+                let node = if let Some(node) = Self::probe_locked(&bucket, lookup.hash, slot_start) {
+                    hits += 1;
+                    node
+                } else {
+                    inserted += 1;
+                    Self::insert_missing_locked(
+                        &mut bucket,
+                        &self.slot_ptrs[bucket_idx],
+                        lookup.hash,
+                        lookup.terminal_value,
+                        slot_start,
+                    )
+                };
+                lookup.node = Some(node);
+            }
+        }
+        stats.get_or_create_calls.fetch_add(group.len() as u64, Ordering::Relaxed);
+        if hits > 0 {
+            stats.hits.fetch_add(hits, Ordering::Relaxed);
+        }
+        if inserted > 0 {
+            stats.misses.fetch_add(inserted, Ordering::Relaxed);
+        }
+    }
+
+    /// The v1.1 `get_or_create_batch`, verbatim: rescans the tail of `lookups` once per distinct bucket.
+    /// Kept as the reference for `batch_grouping_matches_v11_sequence`.
+    #[cfg(test)]
+    pub(crate) fn get_or_create_batch_scan(&self, lookups: &mut [TtLookup<M>]) {
         if lookups.is_empty() {
             return;
         }
@@ -1282,6 +1455,86 @@ mod tests {
     use crate::mcts::node::ArenaRef;
     use std::sync::{Arc, Barrier};
     use std::thread;
+
+    /// v1.2 C1: the one-pass bucket grouping performs the v1.1 probe/insert sequence exactly. Two
+    /// tables fed the same random batches (hits, in-batch duplicates, crowded buckets that force
+    /// eviction, pre-resolved lookups) must end with the same slot layout, the same per-bucket
+    /// counters and the same lookup-to-node identity pattern, in every layout mode.
+    #[test]
+    fn batch_grouping_matches_v11_sequence() {
+        use rand::rngs::StdRng;
+        use rand::{Rng, SeedableRng};
+        use std::collections::HashMap;
+        use std::sync::atomic::Ordering;
+        fn identity_ids(batch: &[TtLookup<u16>]) -> Vec<usize> {
+            let mut ids: HashMap<usize, usize> = HashMap::new();
+            batch
+                .iter()
+                .map(|l| {
+                    let k = ArenaRef::as_ptr(l.node.as_ref().unwrap()) as usize;
+                    let next = ids.len();
+                    *ids.entry(k).or_insert(next)
+                })
+                .collect()
+        }
+        for (mode, &(lazy, prefetch, reuse)) in
+            [(false, false, false), (true, false, false), (true, true, false), (true, true, true)].iter().enumerate()
+        {
+            let a = TranspositionTable::<u16>::with_layout_163(true, lazy, prefetch, reuse);
+            let b = TranspositionTable::<u16>::with_layout_163(true, lazy, prefetch, reuse);
+            let mut rng = StdRng::seed_from_u64(0x5eed_1204 + mode as u64);
+            let mut seen: Vec<u64> = Vec::new();
+            for round in 0..2500 {
+                let n = rng.gen_range(0..320);
+                let hot = rng.gen_range(0..256u64);
+                let mut batch_a: Vec<TtLookup<u16>> = Vec::with_capacity(n);
+                let mut batch_b: Vec<TtLookup<u16>> = Vec::with_capacity(n);
+                for _ in 0..n {
+                    let r = rng.gen_range(0..100u32);
+                    let h = if r < 25 && !seen.is_empty() {
+                        seen[rng.gen_range(0..seen.len())]
+                    } else if r < 50 {
+                        (rng.gen::<u64>() & !0xff) | hot
+                    } else {
+                        rng.gen::<u64>()
+                    };
+                    let tv = if rng.gen_range(0..10u32) == 0 { Some(rng.gen::<f32>()) } else { None };
+                    let mut la = TtLookup::new(h, tv);
+                    let mut lb = TtLookup::new(h, tv);
+                    if rng.gen_range(0..20u32) == 0 {
+                        la.node = Some(a.get_or_create(h, tv));
+                        lb.node = Some(b.get_or_create(h, tv));
+                    }
+                    batch_a.push(la);
+                    batch_b.push(lb);
+                }
+                a.get_or_create_batch(&mut batch_a);
+                b.get_or_create_batch_scan(&mut batch_b);
+                for (la, lb) in batch_a.iter().zip(batch_b.iter()) {
+                    let (na, nb) = (la.node.unwrap(), lb.node.unwrap());
+                    assert_eq!(na.hash, nb.hash, "mode {mode} round {round}");
+                    assert_eq!(na.terminal_value.map(f32::to_bits), nb.terminal_value.map(f32::to_bits));
+                }
+                assert_eq!(identity_ids(&batch_a), identity_ids(&batch_b), "mode {mode} round {round}");
+                seen.extend(batch_a.iter().map(|l| l.hash));
+            }
+            for i in 0..super::NUM_BUCKETS {
+                let (ba, bb) = (a.buckets[i].read(), b.buckets[i].read());
+                assert_eq!(ba.slots.len(), bb.slots.len(), "mode {mode} bucket {i}");
+                for (sa, sb) in ba.slots.iter().zip(bb.slots.iter()) {
+                    assert_eq!(sa.hash, sb.hash, "mode {mode} bucket {i}");
+                    assert_eq!(sa.node.map(|n| n.hash), sb.node.map(|n| n.hash), "mode {mode} bucket {i}");
+                }
+                let (xa, xb) = (&a.stats[i], &b.stats[i]);
+                assert_eq!(xa.hits.load(Ordering::Relaxed), xb.hits.load(Ordering::Relaxed));
+                assert_eq!(xa.misses.load(Ordering::Relaxed), xb.misses.load(Ordering::Relaxed));
+                assert_eq!(
+                    xa.get_or_create_calls.load(Ordering::Relaxed),
+                    xb.get_or_create_calls.load(Ordering::Relaxed)
+                );
+            }
+        }
+    }
 
     #[test]
     fn disabled_table_does_not_merge_or_store_nodes() {

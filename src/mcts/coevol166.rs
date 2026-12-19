@@ -4180,7 +4180,9 @@ impl ServerProdRuntime174 {
             if let Some((_, _, ref r, _)) = self.rapfi {
                 let _ = r.0.lock().reset();
             }
-            let _ = crate::mcts::tt::clear_thread_local_tt_pool164();
+            // v1.2 C9: the thread-local pool of recycled TT buckets is kept. Pooled buckets carry no search
+            // state (TtBucket::drop resets every occupied slot and the arena), so clearing it only made the
+            // next search re-allocate and re-fill every bucket; `clear_tt_pool: true` releases it.
             self.obs_state = ObserverState166::new(0, 0, 0, &self.obs_model);
             self.query_seq = 1;
         }
