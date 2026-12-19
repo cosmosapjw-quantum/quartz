@@ -1,0 +1,41 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C10",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T10:08:56Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "12.24",
+   "8.61",
+   "5.88"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C09"
+ ],
+ "status": "DONE",
+ "verdict": "Freeze the exact server, model digests, observers, Cargo SBOM, license files and installation guide.",
+ "commands": [
+  "rc_bind.py C10",
+  "package12.sh"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "A01"
+ ],
+ "outputs_sha256": {
+  "CHECKSUMS.txt": "c6205fd2233657de01ec5d53c691bfb3aac0750b37285cc455ab3aac151cf6c5",
+  "bindings.json": "50617b0d6988019865f1e848b39875cfed74bc40bf388b42218070a5d34130e2",
+  "drift.md": "272da8140c8e7004a38522ae3a78095ff36b5de3e1934980e3c4e38f016cc317",
+  "rc.json": "57c6c0e0fc022a439a56eb9c11e8ac6e0ce21a2a9f038284faf8c5bf2f981308"
+ }
+}
