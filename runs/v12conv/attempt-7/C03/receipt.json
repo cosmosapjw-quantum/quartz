@@ -1,0 +1,41 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C03",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T07:57:09Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "6.30",
+   "7.11",
+   "6.19"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C02"
+ ],
+ "status": "DONE",
+ "verdict": "Verify schedules and exclusions. Retain all red fixtures and preregister exact version-only replications.",
+ "commands": [
+  "rc_bind.py C03",
+  "c05_schedule.py and g02_exclusion.py"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "C04"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "386489941ce4352eaaef61848b465a79ccb5fc00577381e53452ffb1914e0e5a",
+  "design.md": "01039c98329f0f3884342717f4a8eaf0a14627c7a9121e0893969d00b5774c19",
+  "drift.md": "d67c56d059514bcd0e38fc3da5e8f4b4d28dffdb442f54cab7c898889bfd08fb",
+  "schedule.log": "f733ecdc9413a80c3752941beea95fc9fe0e8c7550477aae27e5e7532fc63937"
+ }
+}
