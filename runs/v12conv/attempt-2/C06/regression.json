@@ -1,0 +1,189 @@
+{
+  "attempt": 2,
+  "release": false,
+  "clean_build_inherited_from_attempt_1": {
+    "absolute_host_paths_in_binary": 0,
+    "bench_observer": {
+      "avx2_fma": true,
+      "iters": 2000,
+      "observers": {
+        "cmm_koopman": {
+          "checksum": 1660.4578857421875,
+          "ns_per_tick": 3117.518,
+          "params": 1418,
+          "us_per_tick": 3.117518
+        },
+        "ctm": {
+          "checksum": 405.0972595214844,
+          "ns_per_tick": 1367.654,
+          "params": 2154,
+          "us_per_tick": 1.367654
+        },
+        "lstm": {
+          "checksum": 1966.962646484375,
+          "ns_per_tick": 3768.7615,
+          "params": 6986,
+          "us_per_tick": 3.7687615
+        },
+        "lstm_res": {
+          "checksum": 1939.3116455078125,
+          "ns_per_tick": 3810.4355,
+          "params": 6986,
+          "us_per_tick": 3.8104355
+        },
+        "mlp": {
+          "checksum": 1656.0159912109375,
+          "ns_per_tick": 1645.157,
+          "params": 970,
+          "us_per_tick": 1.645157
+        },
+        "plastic_ctm": {
+          "checksum": 454.56158447265625,
+          "ns_per_tick": 1563.2725,
+          "params": 2154,
+          "us_per_tick": 1.5632725
+        },
+        "stat": {
+          "checksum": 0.009877940639853477,
+          "ns_per_tick": 70.052,
+          "params": 0,
+          "us_per_tick": 0.070052
+        }
+      },
+      "schema": "origin166_observer_bench/v1"
+    },
+    "bit_identical": true,
+    "build_wall_s": {
+      "a": 242.248467228,
+      "b": 211.831833379
+    },
+    "commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+    "expected_sha256": null,
+    "free_bytes_after_builds": 31734599680,
+    "free_bytes_before": 33402847232,
+    "matches_expected": null,
+    "no_target_cpu_native": true,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25);binary: rustc;commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf;commit-date: 2026-11-25;host: x86_64-unknown-linux-gnu;release: 1.100.1;LLVM version: 23.1.5;",
+    "sha256_a": "7aa1b611e1bc5712513133ffbabad318a9c843a09c0935d2497df3c9ba1a6d12",
+    "sha256_b": "7aa1b611e1bc5712513133ffbabad318a9c843a09c0935d2497df3c9ba1a6d12"
+  },
+  "server": {
+    "server_1200_query_tt_pool_peak_mib_max": 31.9683837890625,
+    "server_steady_state_rss_drift_mib_max": 4.19140625,
+    "server_rss_samples_mib": {
+      "100": 42.4453125,
+      "200": 47.09375,
+      "600": 50.3125,
+      "1200": 51.28515625
+    },
+    "server_tt_stats_live_prod": {
+      "cap_bytes": 33554432,
+      "live_bytes": 33521280,
+      "peak_bytes": 33521280,
+      "hits": 99682,
+      "puts": 146056,
+      "drops": 0,
+      "cap_evicts": 45984
+    },
+    "server_tt_profile_prod": {
+      "cap_bytes": 33554432,
+      "live_bytes": 0,
+      "peak_bytes": 33521280,
+      "hits": 99682,
+      "puts": 146056,
+      "drops": 0,
+      "cap_evicts": 45984
+    },
+    "rollback_tt_reuse_0_peak_bytes": 0,
+    "rollback_tt_stats_live": {
+      "cap_bytes": 33554432,
+      "live_bytes": 0,
+      "peak_bytes": 0,
+      "hits": 0,
+      "puts": 0,
+      "drops": 0,
+      "cap_evicts": 0
+    },
+    "rollback_tt_profile": {
+      "cap_bytes": 0,
+      "live_bytes": 0,
+      "hits": 0,
+      "puts": 0,
+      "drops": 0,
+      "cap_evicts": 0,
+      "missing_dump": true
+    },
+    "cap_eviction_4mib_check": {
+      "cap_mib": 4,
+      "peak_mib": 3.9345703125,
+      "cap_evicts": 20952,
+      "tt_stats_live": {
+        "cap_bytes": 4194304,
+        "live_bytes": 4125696,
+        "peak_bytes": 4125696,
+        "hits": 1440,
+        "puts": 22440,
+        "drops": 0,
+        "cap_evicts": 20952
+      },
+      "passed": true
+    },
+    "legacy_v5_eb_5lane_60rec_checked": 60,
+    "legacy_v5_eb_5lane_60rec_mismatches": 0,
+    "legacy_v5_eb_lanes": {
+      "tictactoe": {
+        "records": 12,
+        "mismatches": 0,
+        "ref_sha256": "c396b45de639495dded1db6d1d60991ee9890644d5b392548e8e8229185457fd"
+      },
+      "gravity_connect4": {
+        "records": 12,
+        "mismatches": 0,
+        "ref_sha256": "6185d846cc1cde4054e6196c221f02f6f9a32cfa4302169c421367ecc8fea854"
+      },
+      "hex5": {
+        "records": 12,
+        "mismatches": 0,
+        "ref_sha256": "c9ea922654c5da3c69071737296c728b548fd43d78a904a4ca49fb5b7f575550"
+      },
+      "gomoku7": {
+        "records": 12,
+        "mismatches": 0,
+        "ref_sha256": "0cbefc6cdcf2b78b5f460f28ee82dc12bc2f074a2baa41e4eae50b6bc983e9fa"
+      },
+      "go9_cn": {
+        "records": 12,
+        "mismatches": 0,
+        "ref_sha256": "11ec7914eed8fbc1e26628251f932b88134dcd34497061af0bfcceeec33c3b31"
+      }
+    },
+    "server_quartz_prod_and_baseline_modes_ok": true,
+    "server_malformed_and_renju_fair_rejection_panics": 0,
+    "stress_seconds": 1.5628176869940944,
+    "passed": true
+  },
+  "prior_receipt_sha256": "fc0d3729fd322ed4280e69159f9771b28391ec6558bf17243f89982cf5ead880",
+  "tests": {
+    "rust": [
+      939,
+      0,
+      89
+    ],
+    "foundry": [
+      980,
+      0,
+      89
+    ],
+    "python": [
+      1047,
+      0,
+      9
+    ],
+    "audit": 14,
+    "contract": 50
+  },
+  "skip_reasons": "Optuna 1, JAX 1, strict NN fixture 6, historical binary 1 (historical red separately reproduced in attempt 1)",
+  "version": "mcts_demo 1.1.0 (quartz server api 1.1)",
+  "classes": "Clean archives agree. Developer build has different flags and is not substituted for the clean release build. Legacy timing only, class 3.",
+  "developer_binary": "7723d05a524fb27b3d4a5efae94ca98de19444e8db488f43b886f930eb2a3e30"
+}
