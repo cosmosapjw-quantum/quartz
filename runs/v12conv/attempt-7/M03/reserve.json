@@ -1,0 +1,99 @@
+{
+ "control_us": 600,
+ "proposed_us": 1250,
+ "by_stratum": {
+  "171.request.low.gravity_connect4": {
+   "pre_post_corr": 0.37277366009760093,
+   "p99_us": 500.34384,
+   "p95_us": 413.7139000000002
+  },
+  "171.request.low.gomoku7": {
+   "pre_post_corr": 0.04739951581514515,
+   "p99_us": 1214.3937299999996,
+   "p95_us": 991.2926999999992
+  },
+  "171.request.low.go9_cn": {
+   "pre_post_corr": 0.03900908872844621,
+   "p99_us": 688.8456300000004,
+   "p95_us": 514.0316000000004
+  },
+  "171.request.low.othello6": {
+   "pre_post_corr": 0.44656583156194485,
+   "p99_us": 540.5126799999997,
+   "p95_us": 438.6515499999998
+  },
+  "171.request.low.othello8": {
+   "pre_post_corr": 0.4165858912598946,
+   "p99_us": 659.48001,
+   "p95_us": 461.7718499999995
+  },
+  "171.request.low.tictactoe": {
+   "pre_post_corr": 0.48042271520383817,
+   "p99_us": 196.11936999999975,
+   "p95_us": 155.70544999999973
+  },
+  "171.request.low.gomoku15_omok": {
+   "pre_post_corr": 0.1391754129677205,
+   "p99_us": 818.4322900000002,
+   "p95_us": 613.7396999999995
+  },
+  "171.request.low.chess": {
+   "pre_post_corr": 0.028851672890185757,
+   "p99_us": 464.2295900000001,
+   "p95_us": 313.56954999999994
+  },
+  "171.request.low.hex5": {
+   "pre_post_corr": 0.17504788529847917,
+   "p99_us": 752.9706599999996,
+   "p95_us": 573.7549999999993
+  },
+  "174.request.low.gravity_connect4": {
+   "pre_post_corr": 0.42341066008326683,
+   "p99_us": 467.21045999999967,
+   "p95_us": 380.1926000000001
+  },
+  "174.request.low.gomoku7": {
+   "pre_post_corr": 0.010656347245521385,
+   "p99_us": 1103.2324999999994,
+   "p95_us": 880.4036000000006
+  },
+  "174.request.low.go9_cn": {
+   "pre_post_corr": 0.14707412174327605,
+   "p99_us": 755.0087300000004,
+   "p95_us": 519.5510999999991
+  },
+  "174.request.low.othello6": {
+   "pre_post_corr": 0.5593929891820444,
+   "p99_us": 586.8329200000001,
+   "p95_us": 437.7894000000002
+  },
+  "174.request.low.othello8": {
+   "pre_post_corr": 0.4390729057906372,
+   "p99_us": 578.7731600000008,
+   "p95_us": 405.6204000000001
+  },
+  "174.request.low.tictactoe": {
+   "pre_post_corr": 0.5484030384374089,
+   "p99_us": 176.0836400000002,
+   "p95_us": 132.62244999999984
+  },
+  "174.request.low.gomoku15_omok": {
+   "pre_post_corr": 0.051887672262668466,
+   "p99_us": 652.4123000000002,
+   "p95_us": 502.62859999999966
+  },
+  "174.request.low.chess": {
+   "pre_post_corr": 0.255903574404727,
+   "p99_us": 519.2905699999989,
+   "p95_us": 380.52384999999975
+  },
+  "174.request.low.hex5": {
+   "pre_post_corr": 0.23120206041517702,
+   "p99_us": 805.1999099999998,
+   "p95_us": 607.1118499999992
+  }
+ },
+ "selection": "Round up worst stratum empirical p99 of RTT minus actual search and inferred pre-search to 50 us. Single value across all lanes and checkpoints. Not a bound. No extra terminal margin in the server.",
+ "source": "a93d54bbbd7341b3a5513bd9fa89f99432ab03db64728d0331480552d19ce52f",
+ "purpose": "P8 class B only. Compare on fresh diagnostic input. Never credit lost simulations as implementation improvement."
+}
