@@ -45,12 +45,19 @@ EXPLORATORY_MUTATION_SEED = 635905494
 EXPLORATORY_HEAD_SEED = 264184412
 
 
-def compute_clone_normalized_mathharness_weights() -> dict[str, Any]:
+def compute_clone_normalized_mathharness_weights(*, convergence=False) -> dict[str, Any]:
     """Recompute clone-normalized MathHarness operator weights from all 1,392 historical rules
     (509 distinct behavior signatures) incorporating empirical gain, latency cost, and downside loss,
     and verify exact clone-duplication invariance (< 1e-12) against uniform-weight control."""
     rows = [json.loads(l) for l in (DOC173 / "descendants173.jsonl").read_text().splitlines() if l.strip()]
     assert len(rows) == 1392, len(rows)
+
+    if convergence:
+        # R02: historical rows report microseconds. Keep Origin174 replay intact.
+        rows = [dict(r, sel_cost=float(r["us"]) / 400.0) for r in rows
+                if r["operator"] != "teacher_transfer"]
+        if any(not math.isfinite(r["sel_cost"]) or r["sel_cost"] < 0 for r in rows):
+            raise ValueError("invalid historical cost")
 
     def score_weights(records: list[dict[str, Any]]) -> dict[str, float]:
         sig_counts = Counter(r["signature"] for r in records)

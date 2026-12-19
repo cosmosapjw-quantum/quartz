@@ -3251,6 +3251,15 @@ fn dispatch_lane_move174<G: GameState>(
     if legal.is_empty() {
         return server_err_json("terminal_state", "no legal moves available");
     }
+    // Isolated rules probe for paired diagnostics. Never enlarge timed responses.
+    if obj.get("diagnostic_legal_only").and_then(|v| v.as_bool()) == Some(true)
+        && std::env::var_os("QUARTZ_V12_RULES_PROBE").as_deref() == Some(std::ffi::OsStr::new("1"))
+    {
+        let actions: Vec<_> = legal.iter().map(|&mv| {
+            (state.move_to_idx(mv), format_mv(mv))
+        }).collect();
+        return serde_json::json!({"lane": lane, "actions": actions}).to_string();
+    }
     if let Some(ctrl_mode) = ctrl_opt {
         let (budget_us, hard_budget, seed, ply_ov, vclock, req_eval, eval_kind, inc_vp) =
             match parse_shared_timing_params174(obj, iters) {
@@ -3850,6 +3859,12 @@ fn handle_move_request_origin174(
 }
 
 pub fn serve() {
+    let mut block_log = std::env::var_os("QUARTZ_V12_BLOCK_LOG").map(|path| {
+        crate::mcts::coevol166::enable_block_samples();
+        std::fs::OpenOptions::new().create_new(true).write(true).open(path)
+            .expect("create fresh diagnostic block log")
+    });
+
     eprintln!("MCTS server ready (selfplay + move + search_nn + configure_prod protocols)");
     let mut prod_runtime174 = ServerProdRuntime174::new();
     // NOTE: We do NOT hold stdin/stdout locks across the loop.
@@ -4099,6 +4114,11 @@ pub fn serve() {
             let mut out = io::stdout().lock();
             let _ = writeln!(out, "{}", resp);
             let _ = out.flush();
+        }
+        if let Some(file) = block_log.as_mut() {
+            if matches!(parsed_obj.get("cmd").and_then(|v| v.as_str()), Some("move" | "search")) {
+                crate::mcts::coevol166::flush_block_samples(file).expect("write block log");
+            }
         }
         if let Some(ring) = global_ring_buffer() {
             ring.set_cmd_done(true);

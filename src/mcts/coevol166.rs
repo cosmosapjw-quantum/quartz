@@ -1349,6 +1349,43 @@ fn paired_playout_outcome<G: GameState>(start: &G, seed: u64, max_plies: usize) 
     }
 }
 
+// A diagnostic server writes this side channel after flushing the ordinary
+// response. The real clock remains distinct from VirtualClock174.
+#[derive(serde::Serialize)]
+struct BlockSample {
+    start_ns: u64,
+    cost_ns: u64,
+    predicted_per_sim_ns: u64,
+    sims: u32,
+    action: ComputeAction166,
+    observed: bool,
+    top_before: usize,
+    top_after: usize,
+    value_before: f32,
+    value_after: f32,
+}
+
+thread_local! {
+    static BLOCK_SAMPLES: std::cell::RefCell<Option<Vec<BlockSample>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+pub(crate) fn enable_block_samples() {
+    BLOCK_SAMPLES.with(|slot| slot.replace(Some(Vec::with_capacity(64))));
+}
+
+pub(crate) fn flush_block_samples(file: &mut std::fs::File) -> std::io::Result<()> {
+    use std::io::Write;
+    BLOCK_SAMPLES.with(|slot| {
+        let mut buffer = slot.borrow_mut();
+        let rows = buffer.as_mut().expect("enabled block samples");
+        serde_json::to_writer(&mut *file, &rows)?;
+        writeln!(file)?;
+        rows.clear();
+        Ok(())
+    })
+}
+
 pub(crate) struct SearchRunStats166 {
     pub(crate) chosen_idx: usize,
     pub(crate) total_wall_ns: u64,
@@ -1578,6 +1615,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
     let mut mandatory_block0_overrun = false;
     let mut per_sim_ns_est = 30_000u64;
     let mut raw_per_sim_ns_est = 30_000u64;
+    let tracing = BLOCK_SAMPLES.with(|slot| slot.borrow().is_some());
     let mut safe_subset: Option<Vec<usize>> = None;
 
     loop {
@@ -1839,6 +1877,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         } else {
             b_t0.elapsed().as_nanos() as u64
         };
+        let prediction = per_sim_ns_est;
         if sims_done_this_blk > 0 {
             let obs_per_sim = blk_elapsed_ns / sims_done_this_blk as u64;
             per_sim_ns_est = if ctrl.blocks_done == 0 {
@@ -1858,6 +1897,21 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         }
 
         let snap_after = snapshot_root(&engine, root_state);
+        if tracing {
+            let sample = BlockSample {
+                start_ns: b_t0.duration_since(t_start).as_nanos() as u64,
+                cost_ns: b_t0.elapsed().as_nanos() as u64,
+                predicted_per_sim_ns: prediction,
+                sims: sims_done_this_blk,
+                action,
+                observed,
+                top_before: snap_now.best_move_id,
+                top_after: snap_after.best_move_id,
+                value_before: snap_now.top1_q,
+                value_after: snap_after.top1_q,
+            };
+            BLOCK_SAMPLES.with(|slot| slot.borrow_mut().as_mut().unwrap().push(sample));
+        }
         let dv = if ctrl.blocks_done > 0 {
             let edges = engine.root.read_edges();
             let dq1 = edges[snap_now.best_idx].q() - snap_now.top1_q;
