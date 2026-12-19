@@ -1,0 +1,72 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "M03",
+ "attempt": 5,
+ "timestamp_utc": "2026-12-19T06:10:23Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "a704a52a713e84d087c5ce83d6df2b6898f04f8f",
+ "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "4.91",
+   "6.31",
+   "10.59"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "M02"
+ ],
+ "status": "DONE",
+ "verdict": "Consume 1250 us wall reserve on separate exploratory openings and measure simulation cost",
+ "commands": [
+  "c04_revalidate.py M03",
+  "m03_partition.sh 5 models 171 174 then m03_partition_score.py"
+ ],
+ "exit_codes": {
+  "binding": 0,
+  "check": 0
+ },
+ "next": [
+  "C06"
+ ],
+ "outputs_sha256": {
+  "ablation.json": "4d9484602ea805add9fb2fd0026b941e33ff3965a5f14a37e11ef804f1bae63f",
+  "bindings.json": "2a572b633a3f18caf1872b4df070c3f02c537c191c9bf2ddae813eb35a8af997",
+  "design.md": "46e7836a5c5270550457f047aef110090db49119355f37446ac06f931cbddd13",
+  "drift.md": "b99986aa1eb8c9356326f4333f6c7f792e6d6814bb036dbb01dcb2deabb87cc0",
+  "raw/policy171/done": "8ac91644a9d31ba1296af42e76ad8c58329bf76701b21ec106935f8af8055ac0",
+  "raw/policy171/trial.lp3i5iON/2026121541-request.json": "dc130d41a2995f642f5877188e2a1fe93df5153a86880c7c6b5fe0819a24f348",
+  "raw/policy171/trial.lp3i5iON/2026121541-request.jsonl.gz": "be8816ffaff2f2396b677f17b5c5920e7fab67ab14aba42f813b7c4cb123506e",
+  "raw/policy171/trial.lp3i5iON/2026121542-request.json": "ecef430c1ae92f569f5a543595b701e5a74063dccbf532e7f57e936b263ec411",
+  "raw/policy171/trial.lp3i5iON/2026121542-request.jsonl.gz": "46d11f7c0f2f7b3a862a75296a811e2d0984ab9a98a09ec80fcc6acc3eaee281",
+  "raw/policy171/trial.lp3i5iON/2026121543-request.json": "778c16398c73eb4b8ef4114a0360d09214742667b512d77bd2b09180b1a18aeb",
+  "raw/policy171/trial.lp3i5iON/2026121543-request.jsonl.gz": "48c42d0f34e4c2d8168ed7660d0a85a61f57bff441f5e076410d22843b2622e3",
+  "raw/policy171/trial.lp3i5iON/end": "07bb7bf4986b278462d980fd4352769f0faa43ec25cac77fa54c29b60e222f7b",
+  "raw/policy171/trial.lp3i5iON/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "raw/policy171/trial.lp3i5iON/host.jsonl": "efa7dbc980a8f7da69ead819671e58f6aeb725a6d618612bf21fdbc2a71920b0",
+  "raw/policy171/trial.lp3i5iON/pid": "422dd63283df5ec87e8bd32acd034a3b0d80a01df7911eb4bd7513d27916c41f",
+  "raw/policy171/trial.lp3i5iON/start": "655c77d45234acb1d5cb8c076d7046cb053577385edc79433babf5c6fa4f1e59",
+  "raw/policy171/trial.lp3i5iON/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/policy171/trial.lp3i5iON/stdout": "cc0a92e7b94fc4f119f61697f7c70013ffe076ec66607b93c86f2fa4b30d9145",
+  "raw/policy174/done": "233197802e4d6f2e215c8bae6bc05adf98960c8edf8927cb8201a25e581bdc38",
+  "raw/policy174/trial.abTE470E/2026121541-request.json": "ae2ca75bf3643aca6fa94d175244b7a4c8194d88899b4305920a5b974240fd30",
+  "raw/policy174/trial.abTE470E/2026121541-request.jsonl.gz": "3fa029f7cdec91ad7e9d634f7dc0fd1ee3bfdc4f800da1c45298d78852e6f969",
+  "raw/policy174/trial.abTE470E/2026121542-request.json": "93ed6bcded602fb9974aa288d2694368da10b95f4abf29e452fc6d8264cbd729",
+  "raw/policy174/trial.abTE470E/2026121542-request.jsonl.gz": "9db180a63f3d0f9ce432cb2c832bafdd1167a93f39453a5d6fe87ecb72e81c76",
+  "raw/policy174/trial.abTE470E/2026121543-request.json": "4048ff6ae074659c98acc31416e99938c10473595ce7ca87763618cf34ad8929",
+  "raw/policy174/trial.abTE470E/2026121543-request.jsonl.gz": "cbe54e4899d05616cfd2365620e3db4311f82d1365da8db91645bf235c4e71cd",
+  "raw/policy174/trial.abTE470E/end": "ceb5cc30b8de0cf8b935b44ee671bcfb9f5e0df94aaa6db0763b1d6b6f155882",
+  "raw/policy174/trial.abTE470E/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "raw/policy174/trial.abTE470E/host.jsonl": "7cb5d3542343d5ea9c4b62eb02eb5ceef070e51df5730a5ce179b36e8942c03f",
+  "raw/policy174/trial.abTE470E/pid": "142f793be90ba6dcbc3027dd1bf5b6917818594573f7d547b1a18f6a848a3f5b",
+  "raw/policy174/trial.abTE470E/start": "e0d4d917bceadd7ec328a10556bded97c98bc4cadf1cf9f3ae694b4729a7af7c",
+  "raw/policy174/trial.abTE470E/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw/policy174/trial.abTE470E/stdout": "611a1475e2603e21d135476a522141592a0b72e14e72da55de21737cd7643cfb",
+  "raw/runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "reserve.json": "3783364ca40efb6ac1d99303ce2896d24e9da412b6cded791ea1ba3a04589a25"
+ }
+}
