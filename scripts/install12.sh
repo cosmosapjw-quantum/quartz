@@ -31,12 +31,14 @@ for version in 1.2.0 1.1.0;do
 done
 cmp "$w/1.2.0/CHECKSUMS.txt" "$y/C10/CHECKSUMS.txt"
 cmp "$w/1.2.0/SBOM.json" "$dest/SBOM.json"
+cmp "$w/1.2.0/gpu_smoke.py" "$t/scripts/smoke12.py"
+(cd "$dest"; sha256sum --quiet -c release-assets.sha256)
 for n in 1 2 3;do
     ver=1.2.0
     if test "$n" = 2;then ver=1.1.0;fi
     ln -s "$w/$ver" "$w/next"
     mv -T "$w/next" "$w/current"
-    (cd "$w/current"; timeout 120 "$py" -I -B "$t/scripts/smoke12.py" "$ver") >"$out/$n.json"
+    (cd "$w/current"; timeout 120 "$py" -I -B "$w/1.2.0/gpu_smoke.py" "$ver") >"$out/$n.json"
 done
 "$py" -B - "$out" "$y/C10/rc.json" <<'PY'
 import sys,json

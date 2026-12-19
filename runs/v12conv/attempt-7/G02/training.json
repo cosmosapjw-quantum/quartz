@@ -1,0 +1,79 @@
+{
+ "peak_reserved_mib": 1370.0,
+ "games": 1512,
+ "finished": 1512,
+ "states": 83039,
+ "gen1_guide": "bb7324f058072090fa4dab8e7cc64618d3aaa4e16a0043c22b8ef9fc3d8fcc15",
+ "gen0": {
+  "all_active_mse": 1.0141046047210693,
+  "ce": 2.344079417841775
+ },
+ "panels": 4,
+ "paired_fits": 72,
+ "multigen_fits": 9,
+ "paired_delta_unit": "panel mean over three shared initializations, Student t interval df=3",
+ "effects": {
+  "mean": {
+   "panels": [
+    0.11871066902365002,
+    -0.015417655309041304,
+    0.10131834731215521,
+    0.09604435378596898
+   ],
+   "delta": 0.07516392870318322,
+   "interval95": [
+    -0.022154199234271282,
+    0.17248205664063773
+   ],
+   "unresolved": true,
+   "gen2": {
+    "all_active_mse": 0.9887915821302505,
+    "ce": 2.102078772726513
+   },
+   "non_degradation": true
+  },
+  "spread": {
+   "panels": [
+    0.05555642218816851,
+    0.018806864817937252,
+    0.06504761817909421,
+    0.10362540824072704
+   ],
+   "delta": 0.060759078356481755,
+   "interval95": [
+    0.005309501129346368,
+    0.11620865558361715
+   ],
+   "unresolved": false,
+   "gen2": {
+    "all_active_mse": 0.9841682251010623,
+    "ce": 2.098794102668762
+   },
+   "non_degradation": true
+  },
+  "matched_mean": {
+   "panels": [
+    0.15847583824679964,
+    -0.004182794264384652,
+    0.03610635868140629,
+    0.03639052737326846
+   ],
+   "delta": 0.05669748250927244,
+   "interval95": [
+    -0.05544935677092876,
+    0.16884432178947362
+   ],
+   "unresolved": true,
+   "gen2": {
+    "all_active_mse": 0.9334066020590919,
+    "ce": 2.100995781875792
+   },
+   "non_degradation": true
+  }
+ },
+ "causal_interventions": true,
+ "nondegradation": true,
+ "total_train_seconds": 464.286936088989,
+ "models_adopted": false,
+ "release": false
+}

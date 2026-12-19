@@ -46,6 +46,24 @@ for row in json.loads(m.read_text())['packages']:
 sbom=dict(scope='Linux x86_64 Cargo dependency resolution including build and test crates. GPU worker uses a separately provisioned Python environment.',version='1.2.0',commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),binary=info['candidate'],source=sha(p/'source/quartz-source.tar'),models=info['models'],observers=info['observers'],components=components)
 (p/'SBOM.json').write_text(json.dumps(sbom,indent=2,sort_keys=True)+'\n')
 PY
+cp "$t/scripts/smoke12.py" "$p/gpu_smoke.py"
+cat > "$p/ROLLBACK.md" <<'EOF'
+# Install, verify and roll back
+
+Verify the release files from one empty directory with `sha256sum --check release-assets.sha256` and `sha256sum --check SHA256SUMS`. Unpack each version in its own new directory. Check its `CHECKSUMS.txt` before use. Read docs/production/v1.2.0/README.md for the opt-in 8 ms profile and its limitations.
+
+With an existing QUARTZ Python environment and CUDA available, run the following from the extracted 1.2.0 directory. The smoke test exercises the baseline move and both GPU checkpoint families. It imports the worker from the packaged source tree.
+
+```sh
+sha256sum --check --quiet CHECKSUMS.txt
+mkdir tree work
+tar -xf source/quartz-source.tar -C tree
+./bin/mcts_demo --version
+"$QUARTZ_PYTHON" -I -B gpu_smoke.py 1.2.0
+```
+
+Keep the verified GitHub v1.1.0 archive (SHA-256 bbbc8d3c23bef178aec38dd8262fcf4f50d92cb1f6d4ec6f53caafc012397166) beside this installation. Its client latency target remains unresolved. Do not promise an 8 ms service deadline on rollback. Drain requests and stop the server and worker together. In the extracted 1.1.0 directory repeat the inner checks and tree extraction and run the 1.2.0 smoke script by absolute path with argument 1.1.0. Confirm the binary digest e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819 and both model digests before routing requests there. To return to 1.2.0, drain the old server and repeat the 1.2.0 smoke command from its own directory before switching traffic. The two installations share no persistent TT.
+EOF
 export LC_ALL=C
 (cd "$p"; find . -type f ! -path ./CHECKSUMS.txt -print0|sort -z|xargs -0 sha256sum >CHECKSUMS.txt; sha256sum --quiet -c CHECKSUMS.txt)
 cp "$p/SBOM.json" "$w/out"
