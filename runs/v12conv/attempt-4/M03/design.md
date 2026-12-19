@@ -1,0 +1,3 @@
+# M03 attempt 4
+
+Class B hypothesis. Fixed terminal slack, shared across games and models, learned from attempt 3 low-band diagnostic terminal p99. Test 600 vs 1250 us with the same clean binary, calibrated from pre-decision records only. No source, model, observer, game or default changes. Use the real request protocol and RequestTiming110::resolve. Three new diagnostic blocks with seeds 2026121524 through 2026121526 per checkpoint, 100 pairs per lane, controller alternation. Drop if either model fails to improve worst-lane RTT p95, the observed worst p95 exceeds 8 ms or search budgets do not reflect the reserve change. Report lost work separately. No strength or population guarantee. Existing release thresholds and one-look confirmation remain in force.
