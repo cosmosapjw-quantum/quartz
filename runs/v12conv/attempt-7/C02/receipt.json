@@ -1,0 +1,41 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C02",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T07:56:54Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "6.87",
+   "7.26",
+   "6.22"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C01"
+ ],
+ "status": "DONE",
+ "verdict": "Re-resolve callsites on the release tree. Retain reproductions of unchanged legacy tools.",
+ "commands": [
+  "rc_bind.py C02",
+  "c02_callgraph.py"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "C03"
+ ],
+ "outputs_sha256": {
+  "bindings.json": "c03a728bcee33224863a0539b220f33950018caaae4377ab45561da91a2a0b26",
+  "callgraph.tsv": "3015b607a71617666b4c8dab1b558c610c8f24afd28c1e15559767b3c7e9485a",
+  "callgraph_spec.tsv": "d07977b2c7feaf016d8e6d15deab4f7ba0b96e88623c52628893d1d260c9d61d",
+  "drift.md": "6f1dfd04295f8ebe8d9e890a82f56b7f27dbb2261cac8593eddd5c00033a4043"
+ }
+}

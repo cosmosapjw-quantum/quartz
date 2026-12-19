@@ -1,0 +1,31 @@
+step	stage	ref	file	pattern	role	consumer_or_defect
+1	receive	S	src/mcts_server.rs	pub fn serve()	server loop; t_recv110 = Instant::now() right after the command is read	request clock origin (request scope)
+2	receive	S	src/mcts_server.rs	fn read_stdin_command	reads one stdin line (or a binary frame)	-
+3	dispatch	S	src/mcts_server.rs	fn handle_move_request_origin174	move request: game, iters, budget, clock and scope fields parsed and validated	-
+4	timing	S	src/mcts_server.rs	impl RequestTiming110	budget_scope resolution; request scope subtracts the time already spent and budget_reserve_us (default 600)	reserve (R09 M03)
+5	configure	S	src/mcts_server.rs	fn handle_configure_prod_origin174	configure_prod: lane, GPU spec, evaluator, observer, clear_cache	GPU transport spawn
+6	search_entry	S	src/mcts/coevol166.rs	pub(crate) fn run_server_move	per-request search entry of the production runtime	-
+7	search	S	src/mcts/coevol166.rs	fn run_coevol_search_ex_vclock	search loop: immediate-win shield, stage-0 prefetch, block loop with pads, controller, observer, final pick	deadline guard (R09 M02-M06)
+8	gpu	S	src/mcts/coevol166.rs	fn prefetch_stage0_prod	stage 0: Tier-1 root call (unbounded wait), Tier-12 child batch if est_tier12 allows	first stage (R03 counterexample C)
+9	gpu	S	src/mcts/coevol166.rs	fn eval_state_batch	batched GPU call: cache precheck, encode, write, blocking read_line or binary read, cache insert, tier EMA update	bounded wait (R09 M11)
+10	gpu	S	src/mcts/coevol166.rs	enum GpuTransport170	pipe or Unix socket to the GPU worker process (Python)	-
+11	eval	S	src/mcts/coevol166.rs	impl<G: GameState> Evaluator<G> for CacheBackedEval	simulations read GPU priors only from the cache; a miss falls back to ShortRollout (no GPU call inside a simulation)	-
+12	tt	S	src/mcts/tt.rs	pub fn get_or_create_batch	transposition table batch lookup and node creation	class A port (K-R04-08)
+13	engine	S	src/mcts/mod.rs	fn iterate_from_edge	one simulation from a root edge	-
+14	blocks	S	src/mcts/coevol166.rs	fn run_block_guarded	block of simulations with the per-simulation guard (2*per_sim_ema + 180/340 us)	pad rule replaced by the ledger
+15	blocks	S	src/mcts/coevol166.rs	fn run_block_guarded_min	mandatory block 0 with a two-simulation minimum	first stage
+16	controller	S	src/mcts/controller166.rs	pub fn should_invoke_observer_with_visits	event gate for the observer (not a stop rule)	-
+17	controller	S	src/mcts/controller166.rs	pub fn choose_action_with_context	mathematical controller: CPU block, focus block or GPU eval (QuartzProd never stops while budget remains)	unchanged by policy B
+18	observer	S	src/mcts/coevol166.rs	fn predict_candidates	PlasticCTM observer predictions (cost, p_flip, gain)	inputs to the controller
+19	safety	S	src/mcts/coevol166.rs	fn tactical_safe_veto173	post-block-0 tactical safety scan with HardBudget guards	-
+20	final	S	src/mcts/coevol166.rs	fn select_best_safe_edge173	final pick via decide162 (max visits, EB tie-break), visit_probs	locked-decision shadow (R09 M14-M15)
+21	respond	S	src/mcts_server.rs	"request_wall_ms"	response object built; request_wall_ns read before serialization and write	R03 correction (W excludes serialization and write)
+22	respond	S	src/mcts_server.rs	fn emit_stdout_json_value	serialization and write to stdout	part of Z
+23	client	S	tools/quartz174/parity.py	def send(self, obj	client: perf_counter_ns from just before the write to readline return (client RTT); stderr is a PIPE never read while running	client_rtt; defect: an undrained stderr pipe can block the server once full
+24	client	S	tools/release/latency110.py	def run_lane	latency harness: alternates quartz_prod/fixed by ply and keeps only summary + 3 raw arrays	defect: controller of each raw row not recorded
+25	ab_tool	opt	tools/release/gpu_ab_v12.py	diff = [f for f in FIELDS if vresp	GPU-path A/B comparison with dict.get on both sides	defect: visit_probs never requested, so None == None passes; equal error codes pass as agreement
+26	ab_tool	opt	tools/release/gpu_ab_v12.py	"error" not in r	wall-time stats skip error responses	defect: errors leave the denominator
+27	history	opt	tools/v12/evaluate_candidate.sh	accepted_equivalence	writes history.jsonl lines; acceptance from the CPU path only	defect: c14 accepted while the GPU path failed (K-R02)
+28	history	S	tools/quartz174/mutate.py	def compute_clone_normalized_mathharness_weights	MathHarness operator weights from descendants173.jsonl	defect: latency term never read (F-R02-1); teacher_transfer mass (F-R02-2)
+29	engine_ext	S	src/mcts/coevol166.rs	struct RapfiBridge170	external Rapfi engine bridge (gomoku15 evaluator and arena opponent)	same-evaluator arena invariant
+30	tools_path	S	docs/research/quartz_origin173_prod_release_20261214/common173.py	DOC172 =	runtime tools import modules from docs/research/quartz_origin165-172 via sys.path	release path dependency on docs/research directories
