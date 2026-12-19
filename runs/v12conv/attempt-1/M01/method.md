@@ -1,0 +1,9 @@
+# Cost and information screens
+
+Source 43c9e580, executable 868eaceb. Use the C05 side channel for CPU fixed-work blocks. m01_data.py draws four-ply openings, removes equivalent move sequences within each lane and records the actual moves. Each lane contributes two train, one validation and one exploratory test trajectory. This is a small cost screen. It does not establish state disjointness after transpositions or license reuse of these openings for confirmation.
+
+Run m01_fit.py on cost.npz. Substitute the training-only scale for QUARTZ_SCALE in m01_adapter.py. Run AutoSim 0.1.2 problem new with draft.json and cost.npz, then run with --datasets quartz_block_cost --iterations 2 --no-analysis-content --agent pointing to the rendered adapter. The CPU forecast at step j is the first measured cost multiplied by one plus a least-squares fit to seven training residuals. The parent has unit multiplier. This scripted two-member search uses no model service.
+
+Native1 selected persistence twice because of a bad ID parser. Native2 linked the child in proposal.json but omitted its source header. Native3 restored the header without changing either numerical program. These are protocol reruns of the same diagnostic data. Independent evaluate calls and m01_score.py verify both scores. AutoSim averages single-channel frame RMSE, equivalent to MAE here. Pooled RMSE is reported separately after the initial replay caught this discrepancy.
+
+The child worsened validation error, 0.99 pinball loss and underprediction rate. Reject it. The observed empirical upper quantile is a diagnostic comparator without a conditional guarantee. No fitted deadline rule is admitted. The root-leader change proxy improved validation Brier loss but regressed on the exploratory test. Keep the existing mathematical controller as the control. The probe is not a regret label and supplies no evidence of stronger play.
