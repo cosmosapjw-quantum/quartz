@@ -1,0 +1,63 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "C04",
+ "attempt": 1,
+ "timestamp_utc": "2026-12-19T05:04:04Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "e4d302504dc98d0da893c087d647322d4d981096",
+ "research_tree": "a3b52348b6eb2995055a0ec00902c28ba39b9bf4",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "6.95",
+   "7.38",
+   "6.08"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "C03"
+ ],
+ "status": "DONE",
+ "verdict": "CPU wrapper interruption, contention and rerun tested. CUDA tensor probe succeeded. Entire process group death requires inspecting trial and GPU lease.",
+ "commands": [
+  "run_v12.sh contention, kill -KILL runner, resume twice, change command",
+  "torch.ones(1,device='cuda')"
+ ],
+ "exit_codes": {
+  "contention": 75,
+  "kill": 137,
+  "resume": 0,
+  "changed": 3,
+  "cuda_probe": 0
+ },
+ "next": [
+  "C05"
+ ],
+ "outputs_sha256": {
+  "drift.md": "9f35acc9597ec7aac08ba757d175cdf31fcbba60c9d706e74280a0e339dbf2bb",
+  "probe/runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probe/smoke/done": "90305e0d6a2e8e1d0d440588ce85d162b56486b119a179d8ab49ef1e397ac505",
+  "probe/smoke/trial.aI1FZmEP/pid": "6361d76a77f4b02bd41401c4800a81bcd943879e26436e910fb98898f129b8a3",
+  "probe/smoke/trial.aI1FZmEP/start": "4628d8f29e997a24859bf4a3098ff64ca174cf93f4c4e656b8959563d93e2cc2",
+  "probe/smoke/trial.aI1FZmEP/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probe/smoke/trial.aI1FZmEP/stdout": "ad06e72726f6d8ff00228160453949c1ceb89571c99332e4815f9edce2acad07",
+  "probe/smoke/trial.ge4WQ890/end": "7c9b5f365721fc7a75d4b8638089c29d4bc07b87046fa3b88d0d1558d6eb437e",
+  "probe/smoke/trial.ge4WQ890/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "probe/smoke/trial.ge4WQ890/pid": "81ea1a1995cb0638e0be8efa12c084a6679aed95b584139967926f792f8d8183",
+  "probe/smoke/trial.ge4WQ890/start": "7c9b5f365721fc7a75d4b8638089c29d4bc07b87046fa3b88d0d1558d6eb437e",
+  "probe/smoke/trial.ge4WQ890/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probe/smoke/trial.ge4WQ890/stdout": "ad06e72726f6d8ff00228160453949c1ceb89571c99332e4815f9edce2acad07",
+  "retest/runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "retest/smoke/done": "a403fd441860ae8334e6c93580429bdb47cfb2252b47e06308cebc49857dc620",
+  "retest/smoke/trial.B6gQkI0C/end": "5e7ee1228f89eec6a57b0435a24d1419631a85c1f515a7851d1a4b69c60608f4",
+  "retest/smoke/trial.B6gQkI0C/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "retest/smoke/trial.B6gQkI0C/pid": "1ffd72a890f71c952d642cb372dda4abeec40dd9abb8636e5b28b461df13e53e",
+  "retest/smoke/trial.B6gQkI0C/start": "e89d53a24c92e2c30e8722bcabaa1779211708ec2d686a581b6a17f99ecd8a7e",
+  "retest/smoke/trial.B6gQkI0C/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "retest/smoke/trial.B6gQkI0C/stdout": "ad06e72726f6d8ff00228160453949c1ceb89571c99332e4815f9edce2acad07",
+  "run.lock.json": "bd0c51411067f445602782df2ed90a0b39bab29abe6280a57c8482322cd86dc3"
+ }
+}
