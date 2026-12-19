@@ -1,0 +1,7 @@
+# Restore the release and its research evidence
+
+The external scope is QuartzResearch/quartz_v12_convergence_backups. Verify MANIFEST.sha256 from that directory and release/release-assets.sha256 from its release subdirectory. In a separate empty destination extract release/quartz-release.tar.gz. Verify CHECKSUMS.txt and use ROLLBACK.md for CPU and GPU smoke and switching versions. The prior v1.1.0 release remains available from GitHub. Its 8 ms client latency is unresolved.
+
+The research.bundle is incremental. Use a repository with the verified v1.1.0 commit d62739947d4f12ec414b863e4608133bcf973ce9. Verify the bundle with git bundle verify before fetching its research branch. The evidence.bundle is independently restorable. Its latest commit predates its own journal entry. The remote evidence branch holds the subsequent journal record. The annotated tag and production branch are on the origin remote.
+
+Extract latest.zip into a fresh directory. Restore each arrays.sha256 entry from arrays/<digest>.npz using the relative name recorded in that file and verify the checksum list. The research checkpoints live under models/ and can be checked from the external scope with sha256sum -c against the extracted attempt-7/G02/models.sha256. Use the per-node raw_manifest.sha256 files in the evidence branch to verify the respective attempt directories. Read-only third-party engines and the pinned compiler and Python environments are separate prerequisites for rerunning the experiments. No local model cache or virtual environment is part of the release.

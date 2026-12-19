@@ -1,0 +1,48 @@
+{
+ "schema": "quartz_v12conv_node_receipt/1",
+ "run": "v12conv",
+ "node": "P02",
+ "attempt": 7,
+ "timestamp_utc": "2026-12-19T10:19:25Z",
+ "research_branch": "research/quartz-v1.2-convergence-20261215",
+ "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+ "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+ "research_dirty": false,
+ "environment": {
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "load": [
+   "4.36",
+   "6.29",
+   "6.35"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %"
+ },
+ "parents": [
+  "P01"
+ ],
+ "status": "DONE",
+ "verdict": "Download five GitHub assets into an empty directory, verify all bytes and source, run CPU and both GPU checkpoints, roll back to v1.1.0 and return.",
+ "commands": [
+  "rc_bind.py P02",
+  "restore12.sh P02 and restore_check.py"
+ ],
+ "exit_codes": {
+  "verification": 0
+ },
+ "next": [
+  "RELEASE_VERIFIED after final ledger verification"
+ ],
+ "outputs_sha256": {
+  "RECOVERY.md": "423c121820f5ba0ee97db45d97ed87cbd23a1da8f8059a9682611635edf4c777",
+  "backup.json": "583a5455345350ae87a025dc4e04e6f56d2e5dcb1e3eb28538374e1bc5d55a4c",
+  "bindings.json": "50617b0d6988019865f1e848b39875cfed74bc40bf388b42218070a5d34130e2",
+  "drift.md": "ac840b5dfce6e57ec668abd40ce2f12888d0583bcf0f1467ae9c33de7814e774",
+  "lanes.md": "0e5a909b0e30cf3ba7fe10f1e9bddac45f12e5a695c08d6ee268d1f6f6c10c45",
+  "postrelease.json": "0d16870f82650a95ce30edc4a5b41f07f83a92cea7ed9739a80ab3db70cdf542",
+  "raw/1.json": "b7754fe53fd1b6e47df2dc8cee32662ed7504c737a6cd9bd944f6f1ff5e5a6a6",
+  "raw/2.json": "2033dc56cb6558345638d018f4cc3badae2e46d9b636af4869670e9428c64102",
+  "raw/3.json": "b7754fe53fd1b6e47df2dc8cee32662ed7504c737a6cd9bd944f6f1ff5e5a6a6",
+  "raw/install.log": "174a3dc4c3815de2e6068ea96d5d31c8a2e679fa22a872a57591b7db28e4799a",
+  "raw/switch.json": "bfb965f7d40f4b7cafaa003d6a91009fa5aea6fc4950aef3eca5d0cb4d13d924"
+ }
+}
