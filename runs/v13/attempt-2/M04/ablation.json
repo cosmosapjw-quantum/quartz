@@ -1,0 +1,69 @@
+{
+  "arms": [
+    {
+      "clock": "wall_p8",
+      "games": 36,
+      "label": "transport_v13_vs_v12_prod",
+      "macro_score": 0.4464,
+      "rc_gt12ms_count": 0,
+      "rc_gt8ms_rate": 0.0,
+      "rc_max_ms": 7.1402,
+      "rc_mean_sims": 396.2,
+      "rc_p95_ms": 6.6881,
+      "ref_mean_sims": 385.4
+    },
+    {
+      "clock": "wall_p8",
+      "games": 36,
+      "label": "controller_prod_vs_fixed_v13",
+      "macro_score": 0.6786,
+      "rc_gt12ms_count": 0,
+      "rc_gt8ms_rate": 0.0,
+      "rc_max_ms": 6.9625,
+      "rc_mean_sims": 403.2,
+      "rc_p95_ms": 6.6661,
+      "ref_mean_sims": 432.2
+    },
+    {
+      "clock": "wall_p8",
+      "games": 36,
+      "label": "observer_ctm_vs_stat_v13_prod",
+      "macro_score": 0.5,
+      "rc_gt12ms_count": 0,
+      "rc_gt8ms_rate": 0.0,
+      "rc_max_ms": 6.9788,
+      "rc_mean_sims": 406.9,
+      "rc_p95_ms": 6.6354,
+      "ref_mean_sims": 396.4
+    },
+    {
+      "clock": "virtual",
+      "games": 36,
+      "label": "virtual_clock_prod_vs_fixed_v13",
+      "macro_score": 0.5,
+      "rc_gt12ms_count": 1,
+      "rc_gt8ms_rate": 0.0624,
+      "rc_max_ms": 14.1377,
+      "rc_mean_sims": 91.0,
+      "rc_p95_ms": 8.2437,
+      "ref_mean_sims": 94.5
+    }
+  ],
+  "attempt": 2,
+  "elapsed_s": 61.36,
+  "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "node": "M04",
+  "pruned_from_default": [
+    "M02_predictor_gate (unproven net gain over D02 deadline)",
+    "H1_covdir_weight_swap (held for separate approval)"
+  ],
+  "retained_default_path": [
+    "D02_QZ173_deadline_transport",
+    "quartz_prod_mathematical_controller",
+    "frozen_Combo171_Gen2_174",
+    "frozen_LOFGO_plastic_ctm_observers"
+  ],
+  "schema": "quartz_v13_m04_ablation/1",
+  "v12_binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+  "v13_binary_sha256": "74c6882644d14d675276d51bcfad08e5b6b5219ea131218ee19edfc49f745a8a"
+}
