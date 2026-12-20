@@ -1,0 +1,163 @@
+{
+  "attempt": 1,
+  "binary_under_test": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+  "conditions": {
+    "injected_15ms_worker_delay": {
+      "b0_max_ms": 0.202563,
+      "b0_p50_ms": 0.177014,
+      "gt12ms": 10,
+      "gt8ms": 10,
+      "n": 10,
+      "pf0_max_ms": 15.145657,
+      "pf0_p50_ms": 15.13626,
+      "pf0_p95_ms": 15.14347495,
+      "residual_ipc_parse_flush_max_ms": 0.038121999999999545,
+      "residual_ipc_parse_flush_p50_ms": 0.03195050000000066,
+      "rtt_max_ms": 15.537317,
+      "rtt_p50_ms": 15.505355999999999,
+      "rtt_p95_ms": 15.5329304
+    },
+    "live_cuda_2peer_burst": {
+      "gt8ms": 0,
+      "n": 24,
+      "rtt_max_ms": 6.704918,
+      "rtt_p50_ms": 6.5364854999999995,
+      "rtt_p95_ms": 6.58037035
+    },
+    "live_cuda_cpu_only": {
+      "b0_max_ms": 1.572871,
+      "b0_p50_ms": 1.064902,
+      "gt12ms": 0,
+      "gt8ms": 0,
+      "n": 30,
+      "pf0_max_ms": 0.851619,
+      "pf0_p50_ms": 0.6806764999999999,
+      "pf0_p95_ms": 0.8315443499999999,
+      "residual_ipc_parse_flush_max_ms": 0.05774900000000027,
+      "residual_ipc_parse_flush_p50_ms": 0.03822750000000008,
+      "rtt_max_ms": 6.700541,
+      "rtt_p50_ms": 6.5028515,
+      "rtt_p95_ms": 6.59692185
+    },
+    "live_cuda_cpu_plus_gpu": {
+      "b0_max_ms": 1.296329,
+      "b0_p50_ms": 1.0349054999999998,
+      "gt12ms": 0,
+      "gt8ms": 0,
+      "n": 30,
+      "pf0_max_ms": 1.192944,
+      "pf0_p50_ms": 0.6630125,
+      "pf0_p95_ms": 0.9244483499999999,
+      "residual_ipc_parse_flush_max_ms": 0.038282999999999845,
+      "residual_ipc_parse_flush_p50_ms": 0.03099849999999993,
+      "rtt_max_ms": 6.52094,
+      "rtt_p50_ms": 6.4525965,
+      "rtt_p95_ms": 6.51084365
+    },
+    "live_cuda_gpu_only": {
+      "b0_max_ms": 1.251815,
+      "b0_p50_ms": 0.958521,
+      "gt12ms": 0,
+      "gt8ms": 0,
+      "n": 30,
+      "pf0_max_ms": 0.978599,
+      "pf0_p50_ms": 0.6462304999999999,
+      "pf0_p95_ms": 0.8887661499999996,
+      "residual_ipc_parse_flush_max_ms": 0.041188,
+      "residual_ipc_parse_flush_p50_ms": 0.03174549999999998,
+      "rtt_max_ms": 6.532301,
+      "rtt_p50_ms": 6.491901,
+      "rtt_p95_ms": 6.5237294
+    },
+    "live_cuda_low": {
+      "b0_max_ms": 1.310025,
+      "b0_p50_ms": 0.959799,
+      "gt12ms": 0,
+      "gt8ms": 0,
+      "n": 30,
+      "pf0_max_ms": 0.677751,
+      "pf0_p50_ms": 0.5998429999999999,
+      "pf0_p95_ms": 0.6452613999999999,
+      "residual_ipc_parse_flush_max_ms": 0.03911299999999951,
+      "residual_ipc_parse_flush_p50_ms": 0.03019200000000044,
+      "rtt_max_ms": 6.555106,
+      "rtt_p50_ms": 6.489797,
+      "rtt_p95_ms": 6.542748349999999
+    },
+    "recorded_reply_low": {
+      "b0_max_ms": 1.002784,
+      "b0_p50_ms": 0.8553759999999999,
+      "gt12ms": 0,
+      "gt8ms": 0,
+      "n": 30,
+      "pf0_max_ms": 0.456342,
+      "pf0_p50_ms": 0.39034800000000003,
+      "pf0_p95_ms": 0.44505269999999997,
+      "residual_ipc_parse_flush_max_ms": 0.04395400000000027,
+      "residual_ipc_parse_flush_p50_ms": 0.029569999999999652,
+      "rtt_max_ms": 6.595853,
+      "rtt_p50_ms": 6.4975315,
+      "rtt_p95_ms": 6.5749758499999995
+    }
+  },
+  "elapsed_s": 14.294,
+  "injection_attributed_to_pf0": true,
+  "node": "D01",
+  "replayed_input": {
+    "lane": "gomoku15_omok",
+    "model": "Gen2-174",
+    "moves": [
+      203,
+      223,
+      168,
+      158
+    ],
+    "v12_pf0_ref_ms": 1619.628,
+    "v12_spike_ref_ms": 1620.66
+  },
+  "root_cause_summary": {
+    "reproducible_factors": [
+      "Unguarded blocking Unix read_exact in v1.2 BatchedGpuEval causes ANY worker/host/CUDA delay (e.g. 15ms or 1620ms) to stall P8 request verbatim inside prefetch0.",
+      "GPU contention (shared FP32 matmul) and concurrent peer batching elevate prefetch0 & RTT tails directly.",
+      "Historical v1.2 C08 shared-load ran under uncontrolled host load average 32.65 (non-test processes), explaining the 1620.660ms spike; exact original background process state is unrecoverable."
+    ],
+    "unidentified_residual": "Exact host scheduler preemption at 2026-12-19 UTC 1797667784981088403 (load=32.65) cannot be bit-replayed without kernel schedtrace, so attribution isolates mechanism + reproduces injection accurately."
+  },
+  "schema": "quartz_v13_d01_attribution/1",
+  "slow_peer_comparison": {
+    "v12_worker174": {
+      "b0_max_ms": 1.2545,
+      "b0_p50_ms": 1.034795,
+      "gt12ms": 0,
+      "gt8ms": 0,
+      "n": 8,
+      "pf0_max_ms": 0.736542,
+      "pf0_p50_ms": 0.606846,
+      "pf0_p95_ms": 0.7083943,
+      "residual_ipc_parse_flush_max_ms": 0.03664899999999971,
+      "residual_ipc_parse_flush_p50_ms": 0.02933550000000018,
+      "rtt_max_ms": 6.690992,
+      "rtt_p50_ms": 6.504925,
+      "rtt_p95_ms": 6.6309131,
+      "slow_peer_drops": null,
+      "worker": "v12_worker174"
+    },
+    "v13_worker_v13": {
+      "b0_max_ms": 1.377533,
+      "b0_p50_ms": 1.0168405,
+      "gt12ms": 0,
+      "gt8ms": 0,
+      "n": 8,
+      "pf0_max_ms": 0.802647,
+      "pf0_p50_ms": 0.6533340000000001,
+      "pf0_p95_ms": 0.78549245,
+      "residual_ipc_parse_flush_max_ms": 0.05418199999999995,
+      "residual_ipc_parse_flush_p50_ms": 0.03840149999999998,
+      "rtt_max_ms": 6.573219,
+      "rtt_p50_ms": 6.478224,
+      "rtt_p95_ms": 6.56294475,
+      "slow_peer_drops": 0,
+      "worker": "v13_worker_v13"
+    }
+  }
+}
