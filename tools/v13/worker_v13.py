@@ -36,10 +36,17 @@ import numpy as np
 import torch
 
 SRC = Path(__file__).resolve().parents[2]
-DOC173 = SRC / "docs/research/quartz_origin173_prod_release_20261214"
-if str(DOC173) not in sys.path:
-    sys.path.insert(0, str(DOC173))
+for _sub in (
+    "docs/research/quartz_origin173_prod_release_20261214",
+    "docs/research/quartz_origin170_latency_20261213",
+    "docs/research/quartz_origin169_option_20261212",
+    "docs/research/quartz_origin168_switch_20261212",
+):
+    _p = SRC / _sub
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+import common173  # noqa: E402,F401
 from worker170 import (  # noqa: E402
     BIN_REQ_MAGIC,
     BIN_RESP_MAGIC,
@@ -484,6 +491,21 @@ class SocketGpuServerV13:
             self._trace_fp.close()
 
 
+def load_sample_item(lane: str) -> dict[str, Any]:
+    """Load one canonical probe state for CUDA graph warmup across all 9 lanes."""
+    import gzip
+
+    restore_dir = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run/restore168"
+    p = restore_dir / f"{lane}_fixed.jsonl.gz"
+    if not p.is_file():
+        p = Path.home() / "quantum/research/quartz_origin168_switch_20261212_run" / f"{lane}_fixed.jsonl.gz"
+    with gzip.open(p, "rt", encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                return json.loads(line)
+    raise ValueError(f"empty sample file for lane={lane}: {p}")
+
+
 __all__ = [
     "DEFAULT_BATCH_TIERS_173",
     "SocketGpuServerV13",
@@ -491,6 +513,7 @@ __all__ = [
     "V13_RESP_MAGIC",
     "compute_input_order_hash",
     "load_checkpoint_file",
+    "load_sample_item",
     "make_worker173",
     "sha256_file",
 ]

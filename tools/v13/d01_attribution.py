@@ -35,13 +35,13 @@ for p in (SRC, DOC173):
         sys.path.insert(0, str(p))
 
 import torch  # noqa: E402
-from infer169 import held  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
 from tools.v13.shared_load import _cpu_worker, _gpu_worker  # noqa: E402
 from tools.v13.worker_v13 import (  # noqa: E402
     DEFAULT_BATCH_TIERS_173,
     SocketGpuServerV13,
     load_checkpoint_file,
+    load_sample_item,
     make_worker173,
     sha256_file,
 )
@@ -165,7 +165,7 @@ def _measure_n(bin_path: Path, sock_path: str, ckpt_path: Path, obs_path: Path, 
 def _test_slow_peer_isolation(worker_kind: str, net, lane: str, ck_sha: str, key: int) -> dict:
     """Connect a stalled reader peer that never reads, send frames to trigger TX backpressure,
     then measure latency of a healthy peer."""
-    sample = held(lane)[0]
+    sample = load_sample_item(lane)
     w = make_worker173(net, lane, sample, batch_tiers=DEFAULT_BATCH_TIERS_173)
     with tempfile.TemporaryDirectory(prefix="d01_slowpeer_") as td:
         sock = str(Path(td) / "sp.sock")
@@ -233,7 +233,7 @@ def main() -> int:
             st2.set(); th2.join(timeout=2)
 
         # 3. Live CUDA worker_v13 under: low load, CPU-only load, GPU-only load, CPU+GPU combined
-        w = make_worker173(net, lane, held(lane)[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+        w = make_worker173(net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173)
         lsock = str(Path(td) / "live.sock")
         gs = SocketGpuServerV13(w, lsock, key, ck_sha, protocol_mode="legacy170")
         try:

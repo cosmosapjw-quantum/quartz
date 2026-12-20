@@ -32,6 +32,7 @@ from tools.v13.worker_v13 import (  # noqa: E402
     DEFAULT_BATCH_TIERS_173,
     SocketGpuServerV13,
     load_checkpoint_file,
+    load_sample_item,
     make_worker173,
     sha256_file,
 )
@@ -81,9 +82,7 @@ class PairedArenaSession:
         self.obs_sha = sha256_file(self.obs_path)
         self.net, self.ckpt_sha, self.key = load_checkpoint_file(self.ckpt_path)
 
-        from infer169 import held
-
-        sample_item = held(lane)[0]
+        sample_item = load_sample_item(lane)
         self.rc_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
         self.ref_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
         self._td = tempfile.TemporaryDirectory(prefix=f"q13_arena_{lane}_")

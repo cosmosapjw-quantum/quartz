@@ -28,12 +28,12 @@ for p in (SRC, DOC173):
         sys.path.insert(0, str(p))
 
 import torch  # noqa: E402
-from infer169 import held  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
 from tools.v13.worker_v13 import (  # noqa: E402
     DEFAULT_BATCH_TIERS_173,
     SocketGpuServerV13,
     load_checkpoint_file,
+    load_sample_item,
     make_worker173,
     sha256_file,
 )
@@ -67,7 +67,7 @@ def main() -> int:
             net, ck_sha, key = load_checkpoint_file(mp)
             for lane in LANES:
                 op = REL11_RUN / "assets/observers" / f"obs_lofgo_no_{FAM_FOR_LANE[lane]}_plastic_ctm.bin"
-                worker = make_worker173(net, lane, held(lane)[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+                worker = make_worker173(net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173)
                 with tempfile.TemporaryDirectory(prefix="c04_tr_") as td:
                     trace_p = Path(td) / "worker.jsonl"
                     sock = str(Path(td) / "w.sock")

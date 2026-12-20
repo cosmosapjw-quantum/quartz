@@ -31,7 +31,7 @@ if str(DOC173) not in sys.path:
 
 from tools.quartz174.split import GAME_SYMMETRY_GROUP, LANE_ACTIONS, symmetry_orbit_key_v174  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
-from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, load_checkpoint_file, make_worker173  # noqa: E402
+from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, load_checkpoint_file, load_sample_item, make_worker173  # noqa: E402
 
 SCHEMA_VERSION = "quartz_v13_selfplay_panel/1"
 
@@ -154,11 +154,9 @@ def run_tiny_server_request_p8_roundtrip(
     protocol_mode: str = "v13",
 ) -> dict[str, Any]:
     """Verify server-layer P8 request self-play round-trip returns real request/reserve/evaluator fields."""
-    from infer169 import held
-
     net, ckpt_sha, key = load_checkpoint_file(ckpt_path)
     obs_sha = sha256_file(obs_path)
-    worker = make_worker173(net, lane, held(lane)[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+    worker = make_worker173(net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173)
     with tempfile.TemporaryDirectory(dir="/tmp") as td:
         sock = str(Path(td) / "rt.sock")
         gs = SocketGpuServerV13(worker, sock, key, ckpt_sha, protocol_mode=protocol_mode)
