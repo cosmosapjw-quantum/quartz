@@ -1,0 +1,60 @@
+{
+  "claims": {
+    "direct_search_compat": {
+      "margin": "G_PROD_06 clauses: macro >= 0.50, lower95 >= 0.45, lane failures == 0",
+      "multiplicity_family": "LEGACY_PRODUCTION_GATES_SPEC",
+      "note": "Never substituted for P8 joint confirmation",
+      "population": "Standard budget_scope=search (default reserve N/A), >=192 color-pairs/lane vs v1.2.0"
+    },
+    "fixed_and_rapfi_league": {
+      "margin": "BT elo >= 0, ci95_lo >= -15; Rapfi freestyle & fair >= 0.50",
+      "multiplicity_family": "LEGACY_PRODUCTION_GATES_SPEC",
+      "population": "Original 6 GPU suites + RC vs fixed BT MLE + Rapfi freestyle & fair same-evaluator"
+    },
+    "gomoku7_p2_original_thesis": {
+      "margin": "UCB(ratio) <= 0.70 AND non-inferior play quality",
+      "metric": "nn_evals_per_move ratio (AND separately report batch_calls_per_move) and opening-cluster score difference",
+      "multiplicity_family": "EXPLORATORY_OR_SEPARATE_PREREG",
+      "note": "CPU instruction savings (-10.37%) NEVER count as P2",
+      "population": "Gomoku 7x7 short-budget self-play vs A1_legacy_base using identical pretrained evaluator weights digest"
+    },
+    "implementation_efficiency": {
+      "margin": "Exact parity on Class A / B-off; no hidden compute shift",
+      "multiplicity_family": "LEGACY_PRODUCTION_GATES_SPEC",
+      "population": "Class A & B-off paired v1.3 vs v1.2 CPU instructions, task-clock, batch-1 observer latency, TT pool, RSS"
+    },
+    "learning_data_and_architecture": {
+      "alpha_allocation": "0.05 / (k * (k + 1)), halved per claim (k=1 -> 0.0125 each)",
+      "claims": [
+        "data_effect_H0_B_minus_G",
+        "arch_effect_G_H0_minus_H1"
+      ],
+      "denominator": "Primary: matched lane x terminal min counts & shared batch order; secondary separate tables: equal generation wall-time, equal GPU train time",
+      "margin": "One-sided exact binomial sign test (wins > ties/losses excluded) AND positive arithmetic mean difference across 7-family avg + every family MSE & CE (16-metric intersection)",
+      "multiplicity_family": "LEARNING_FAMILY",
+      "population": "Independent self-play panels evaluated on frozen 1:1 Fixed + v1.2 leak-free eval sets"
+    },
+    "p8_joint_confirmation": {
+      "alpha_allocation": "0.05 / (k * (k + 1)), k permanently incremented starting at k=1",
+      "arms": "v1.3.0 RC vs v1.2.0 (2cf67f9b / d39ed07be...), identical Combo171 or Gen2-174 checkpoint & matching LOFGO observer",
+      "denominator": "Equal-weight 7 game families (Othello6/8 avg, Gomoku7/15 avg) for score; per-lane request-weighted total requests n_b with pre-locked cap M_l for tail",
+      "direction": "One-sided intersection across all 4 strata and all 9 lanes",
+      "margin": "L > 0.48 (strictly > 0.48, 2%p NI margin); empirical ceil(0.95*N) <= 8000us AND U <= 0.05; RC >100ms == 0; errors/incomplete/unauthorized fallback == 0",
+      "multiplicity_family": "P8_JOINT",
+      "population": "Paired swapped-color games on 9 lanes / 7 families under bin_io_fast_unix, budget_scope=request, budget_us=8000, reserve_us=1250, hard_budget=true, require_evaluator=true, wall clock",
+      "retry_cost": "k increments on any opened confirmation failure, abort, or RC change; zero reuse of confirmation pools",
+      "strata": [
+        "Combo171_low",
+        "Combo171_shared",
+        "Gen2-174_low",
+        "Gen2-174_shared"
+      ],
+      "unit": "Block b = R_blk pre-registered rounds with full TT/cache/observer reset between blocks (R_blk determined in C08 pilot autocorrelation check, default 1)"
+    }
+  },
+  "global_error_note": "No unified 95% confidence claim is made across P8_JOINT, LEARNING_FAMILY, and LEGACY_PRODUCTION_GATES_SPEC simultaneously.",
+  "new_hypothesis": "Explicit two-family error budgeting (P8 joint alpha_k = 0.05/[k(k+1)] vs Learning alpha_k split 1/2+1/2) eliminates cross-scope conflation present in v1.2 where search-scope wins masked 55.70% >8ms RTT.",
+  "new_hypothesis_id": "H-R01-SEP-FAM",
+  "node": "R01",
+  "schema": "quartz_v13_estimands/1"
+}
