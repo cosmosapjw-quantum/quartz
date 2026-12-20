@@ -387,32 +387,34 @@ class SocketGpuServerV13:
                 if cmd == 2 or cmd == "quit":
                     self._drop_peer(peer)
                     continue
-                if kind == "v13" and deadline_ns > 0 and time.monotonic_ns() > deadline_ns:
-                    self.expired_skips += 1
-                    order_hash = compute_input_order_hash(items)
-                    t_enc0 = time.monotonic_ns()
-                    payload = encode_v13_response(
-                        self.weights_key,
-                        epoch,
-                        call_seq,
-                        order_hash,
-                        items,
-                        iter(()),
-                        [t_recv_ns - t0_ns, t_p1 - t_p0, 0, 0, t_dispatch - t_recv_ns],
-                        skipped_expired=True,
-                    )
-                    self._queue_send(peer, payload)
-                    self._trace({
-                        "phase": "worker_expired_skip",
-                        "conn_epoch": epoch,
-                        "call_seq": call_seq,
-                        "t_first_recv_ns": t0_ns,
-                        "t_frame_done_ns": t_recv_ns,
-                        "t_dispatch_ns": t_dispatch,
-                        "deadline_ns": deadline_ns,
-                        "encode_ns": time.monotonic_ns() - t_enc0,
-                    })
-                    continue
+                if kind == "v13" and deadline_ns > 0:
+                    min_exec_ns = 1_800_000 if len(items) > 1 else 600_000
+                    if time.monotonic_ns() + min_exec_ns > deadline_ns:
+                        self.expired_skips += 1
+                        order_hash = compute_input_order_hash(items)
+                        t_enc0 = time.monotonic_ns()
+                        payload = encode_v13_response(
+                            self.weights_key,
+                            epoch,
+                            call_seq,
+                            order_hash,
+                            items,
+                            iter(()),
+                            [t_recv_ns - t0_ns, t_p1 - t_p0, 0, 0, t_dispatch - t_recv_ns],
+                            skipped_expired=True,
+                        )
+                        self._queue_send(peer, payload)
+                        self._trace({
+                            "phase": "worker_expired_skip",
+                            "conn_epoch": epoch,
+                            "call_seq": call_seq,
+                            "t_first_recv_ns": t0_ns,
+                            "t_frame_done_ns": t_recv_ns,
+                            "t_dispatch_ns": t_dispatch,
+                            "deadline_ns": deadline_ns,
+                            "encode_ns": time.monotonic_ns() - t_enc0,
+                        })
+                        continue
                 rows = [it for it in items if len(it["legal"]) > 0]
                 batch_reqs.append((
                     peer, kind, items, len(rows), epoch, call_seq, deadline_ns,
@@ -751,15 +753,17 @@ def run_multilane_server_main(ckpt_path: Path, sock_dir: Path, protocol_mode: st
                     if cmd == 2 or cmd == "quit":
                         drop_peer(peer)
                         continue
-                    if kind == "v13" and deadline_ns > 0 and time.monotonic_ns() > deadline_ns:
-                        order_hash = compute_input_order_hash(items)
-                        payload = encode_v13_response(
-                            int(weights_key), ep, call_seq, order_hash, items, iter(()),
-                            [t_recv_ns - t0_ns, t_p1 - t_p0, 0, 0, t_dispatch - t_recv_ns],
-                            skipped_expired=True,
-                        )
-                        queue_send(peer, payload)
-                        continue
+                    if kind == "v13" and deadline_ns > 0:
+                        min_exec_ns = 1_800_000 if len(items) > 1 else 600_000
+                        if time.monotonic_ns() + min_exec_ns > deadline_ns:
+                            order_hash = compute_input_order_hash(items)
+                            payload = encode_v13_response(
+                                int(weights_key), ep, call_seq, order_hash, items, iter(()),
+                                [t_recv_ns - t0_ns, t_p1 - t_p0, 0, 0, t_dispatch - t_recv_ns],
+                                skipped_expired=True,
+                            )
+                            queue_send(peer, payload)
+                            continue
                     rows = [it for it in items if len(it["legal"]) > 0]
                     batch_reqs.append((peer, kind, items, len(rows), ep, call_seq, t0_ns, t_recv_ns, t_p1 - t_p0))
                     all_rows.extend(rows)

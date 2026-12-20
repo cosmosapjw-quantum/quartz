@@ -62,6 +62,8 @@ def main() -> int:
         "observers": observers,
         "opening_bank_sha256": c08["opening_bank_sha256"],
         "shared_load_k_burst": c08["k_burst_frozen"],
+        "arena_cpu_cores": c08.get("arena_cpu_cores", list(range(0, 9))),
+        "shared_load_gpu_core": c08.get("shared_load_gpu_core", 9),
         "shared_load_cpu_cores": [10, 11],
         "R_blk": c08["R_blk_selected"],
         "B_per_stratum": B_per_stratum,

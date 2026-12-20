@@ -41,6 +41,10 @@ def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
 
 
 def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: float = 4.0, burst_target_ms: float = 1.0, calibrate_s: float = 30.0, fixed_burst_k: int | None = None) -> None:
+    try:
+        os.sched_setaffinity(0, {9})
+    except OSError:
+        pass
     import torch
 
     torch.set_num_threads(1)
@@ -166,15 +170,21 @@ def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path,
     ready_flag.write_text("READY\n")
     while not stop_ev.is_set():
         time.sleep(0.2)
-    for p in (p_c0, p_c1, p_g):
-        p.join(timeout=15.0)
     stats = []
-    while not q.empty():
-        stats.append(q.get())
+    for _ in range(3):
+        try:
+            stats.append(q.get(timeout=15.0))
+        except Exception:
+            break
     gpu_s = next((s for s in stats if s["kind"] == "gpu"), None)
     cpu_s = [s for s in stats if s["kind"] == "cpu"]
     ok = bool(gpu_s and gpu_s["issue_rate"] >= 0.95 and len(cpu_s) == 2 and all(c["duty"] >= 0.90 for c in cpu_s))
-    out_json.write_text(json.dumps({"contract_ok": ok, "gpu": gpu_s, "cpus": cpu_s}, indent=2) + "\n")
+    out_json.write_text(json.dumps({"contract_ok": ok, "gpu": gpu_s, "cpu": cpu_s, "cpus": cpu_s}, indent=2) + "\n")
+    for p in (p_c0, p_c1, p_g):
+        p.join(timeout=10.0)
+        if p.is_alive():
+            p.kill()
+            p.join(timeout=5.0)
     return 0 if ok else 2
 
 

@@ -142,6 +142,10 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
         if not load_check["ok"]:
             print(f"[G01 WARN] low-load idle check exceeded 5%: {load_check}", flush=True)
     else:
+        try:
+            os.sched_setaffinity(0, set(range(0, 12)))
+        except OSError:
+            pass
         cores = freeze["shared_load_cpu_cores"]
         k_burst = int(freeze["shared_load_k_burst"])
         load_proc = sp.Popen([
@@ -154,10 +158,14 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                 break
             time.sleep(0.2)
         assert ready_f.is_file(), "shared_load failed to start"
-
-    rng = random.Random(f"quartz-v1.3/g01-order/{stratum}")
+    try:
+        os.sched_setaffinity(0, set(freeze.get("arena_cpu_cores", list(range(0, 9)))))
+    except OSError:
+        pass
     rc_w = SubprocessMultiLaneWorkerV13(ckpt_p, "v13")
     ref_w = SubprocessMultiLaneWorkerV13(ckpt_p, "legacy170")
+
+    rng = random.Random(f"quartz-v1.3/g01-order/{stratum}")
     sessions = {}
     round_scores = []
     lane_n = defaultdict(list)
@@ -241,7 +249,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
         ref_w.close()
         if load_proc is not None:
             load_proc.terminate()
-            load_proc.wait(timeout=20)
+            load_proc.wait(timeout=60)
 
     if load_mode == "shared" and load_p.is_file():
         load_check = json.loads(load_p.read_text())

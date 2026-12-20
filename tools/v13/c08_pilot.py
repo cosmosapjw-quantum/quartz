@@ -154,6 +154,10 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
     if ready_f.exists():
         ready_f.unlink()
     if load_mode == "shared":
+        try:
+            os.sched_setaffinity(0, set(range(0, 12)))
+        except OSError:
+            pass
         load_proc = sp.Popen([
             str(SRC / "venv/bin/python"), "-B", str(SRC / "tools/v13/shared_load.py"),
             "run", "--cores", "10", "11", "--k-burst", str(k_burst),
@@ -164,6 +168,10 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
                 break
             time.sleep(0.2)
         assert ready_f.is_file(), "shared_load failed to report READY"
+    try:
+        os.sched_setaffinity(0, set(range(0, 9)))
+    except OSError:
+        pass
 
     t0 = time.monotonic()
     round_scores = []
@@ -221,7 +229,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
             sess.close()
         if load_proc is not None:
             load_proc.terminate()
-            load_proc.wait(timeout=20)
+            load_proc.wait(timeout=60)
     dt = time.monotonic() - t0
     load_rep = json.loads(load_json.read_text()) if (load_json.is_file()) else None
     arr = np.asarray(round_scores, dtype=np.float64)
@@ -266,10 +274,14 @@ def main() -> int:
 
     # 2. Build disjoint sealed opening bank (used later by F01/V01/G01/G03)
     bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13.json")
-    bank_meta = build_bank(rc_bin, bank_p, g01_count_per_lane=800)
+    bank_meta = build_bank(rc_bin, bank_p, g01_count_per_lane=1200)
     dev_ops = json.loads(bank_p.read_text())["bank"]["dev_pilot"]
 
-    # 3. Pilot all 4 P8 strata (16 dev rounds/stratum)
+    # 3. Pilot all 4 P8 strata (16 dev rounds/stratum) with symmetric cores 0..8 for arena workers/servers
+    try:
+        os.sched_setaffinity(0, set(range(0, 9)))
+    except OSError:
+        pass
     pilot_strata = {}
     for m_name, ckpt_p in (
         ("Combo171", ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"),
@@ -309,6 +321,9 @@ def main() -> int:
         "v12_binary_sha256": sha256_file(v12_bin),
         "shared_load_calibration": cal,
         "k_burst_frozen": k_burst,
+        "arena_cpu_cores": list(range(0, 9)),
+        "shared_load_gpu_core": 9,
+        "shared_load_cpu_cores": [10, 11],
         "opening_bank_sha256": bank_meta["sha256"],
         "opening_bank_v01_g01_intersection": bank_meta["v01_vs_g01_intersection"],
         "pilot_rounds_per_stratum": 16,
