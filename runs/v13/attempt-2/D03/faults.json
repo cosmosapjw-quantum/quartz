@@ -1,0 +1,156 @@
+{
+  "all_ok": true,
+  "attempt": 2,
+  "binary_sha256": "74c6882644d14d675276d51bcfad08e5b6b5219ea131218ee19edfc49f745a8a",
+  "cases": {
+    "opt_t12_bad_digest": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 6.330829
+    },
+    "opt_t12_delay_100ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 9.386978
+    },
+    "opt_t12_delay_12ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 9.473341
+    },
+    "opt_t12_delay_1620ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 9.402367
+    },
+    "opt_t12_expired_skip": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 6.350016
+    },
+    "recovery_vs_fresh_exact_parity": {
+      "ok": true
+    },
+    "root_bad_digest": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.133852
+    },
+    "root_bad_epoch": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.12753
+    },
+    "root_bad_order_hash": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.130917
+    },
+    "root_bad_seq": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.143421
+    },
+    "root_bad_sum": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.120647
+    },
+    "root_delay_100ms": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 65.209084
+    },
+    "root_delay_12ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 15.136673
+    },
+    "root_delay_1620ms": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 65.184138
+    },
+    "root_eof": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.13781
+    },
+    "root_expired_skip": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.105078
+    },
+    "root_nan_value": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.142298
+    },
+    "root_neg_prob": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.126218
+    },
+    "root_short_policy": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.177855
+    },
+    "root_trickle_100ms": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 65.24361
+    },
+    "soak_80_cycles": {
+      "fd0": 4,
+      "fd1": 4,
+      "fd_drift": 0,
+      "ok": true,
+      "rss_drift_mib": 8.40625
+    }
+  },
+  "n_cases": 21,
+  "node": "D03",
+  "schema": "quartz_v13_d03_faults/1",
+  "stale_commit": 0,
+  "unreclaimed_resources": 0,
+  "wrong_success": 0
+}
