@@ -1,0 +1,165 @@
+{
+  "dag_sha256": "9ef71c49fa60a5f6fe4228e443a30c36602521d3c88af816c883824e0f9a8f4b",
+  "forbidden_post_hoc_adjustments": [
+    "relaxing L > 0.48, U <= 0.05, ceil_p95 <= 8000us, or RC >100ms == 0",
+    "changing M_l downward after observing confirmation requests",
+    "reusing confirmation pools for candidate selection or retrying with same k",
+    "introducing per-game constants, Optuna, teacher distillation, or neural controllers",
+    "mixing search-scope or Fixed Elo results into P8 certification",
+    "replacing Combo171 or Gen2-174 shipping checkpoints without separate full release approval"
+  ],
+  "mathharness_proofs": [
+    {
+      "claim_id": "C7a9430a31a",
+      "hyps": [
+        "p >= 0",
+        "p <= 1"
+      ],
+      "ledger_status": "PROVED_FORMAL_KERNEL",
+      "role": "R03 Jensen / convexity of max proving g_t(c) = E[max_a mu_{t+c,a}|F_t,c] - max_a mu_{ta} >= 0 for consistent Bayesian posterior updates",
+      "statement": "p * max(a, b) + (1 - p) * max(c, d) >= max(p * a + (1 - p) * c, p * b + (1 - p) * d)",
+      "theorem": "mh_7a9430a31a5ffb02"
+    },
+    {
+      "claim_id": "C9a5f1214dc",
+      "hyps": [
+        "x1^2 + x2^2 > 0"
+      ],
+      "ledger_status": "PROVED_EXACT_CERTIFICATE",
+      "proof": "sos",
+      "role": "R06 spectral norm bound ||X^T(X*mu)/||X||_F^2||_2 <= ||mu||_2 for H1 capsule covariance-direction head (2D prototype; general (K,d) proved by lambda_max(X^T X) <= tr(X^T X) = ||X||_F^2)",
+      "statement": "(x1*m1 + x2*m2)^2 * (x1^2 + x2^2) <= (x1^2 + x2^2)^2 * (m1^2 + m2^2)",
+      "theorem": null
+    },
+    {
+      "claim_id": "C1e19019341",
+      "hyps": [
+        "a in [0,1]",
+        "b in [0,1]"
+      ],
+      "ledger_status": "PROVED_EXACT_CERTIFICATE",
+      "proof": "sos",
+      "role": "R04 union bound tightness for two-event deadline exceedance P(E1 U E2) <= P(E1) + P(E2); counterexample 0.05+0.05-0.0025 = 0.0975 > 0.05",
+      "statement": "a + b - a*b <= a + b",
+      "theorem": null
+    },
+    {
+      "claim_id": "C33b442fab2",
+      "hyps": [
+        "x > 0",
+        "s >= 0",
+        "s <= 1"
+      ],
+      "ledger_status": "PROVED_FORMAL_KERNEL",
+      "role": "R08 E_score(x) factor non-negativity",
+      "statement": "0.25 + 0.75 * s / x >= 0",
+      "theorem": "mh_33b442fab2e87e8f"
+    },
+    {
+      "claim_id": "Cf35ef97aa2",
+      "hyps": [
+        "x > 0",
+        "s >= 0",
+        "s <= 1",
+        "s <= x"
+      ],
+      "ledger_status": "PROVED_FORMAL_KERNEL",
+      "role": "R08 E_score(x) supermartingale null bound E[factor | H_0] <= 1",
+      "statement": "0.25 + 0.75 * s / x <= 1",
+      "theorem": "mh_f35ef97aa29395eb"
+    },
+    {
+      "claim_id": "C1fad1aa226",
+      "hyps": [
+        "M > 0",
+        "q >= 0",
+        "q <= 1",
+        "n >= 0",
+        "d >= 0",
+        "d <= n",
+        "n <= M"
+      ],
+      "ledger_status": "PROVED_FORMAL_KERNEL",
+      "role": "R08 E_tail(q) factor non-negativity",
+      "statement": "1 + (19/20) * (q * n - d) / M >= 0",
+      "theorem": "mh_1fad1aa2262b963b"
+    },
+    {
+      "claim_id": "Cbf7df49f19",
+      "hyps": [
+        "M > 0",
+        "q >= 0",
+        "q <= 1",
+        "n >= 0",
+        "d >= 0",
+        "d <= n",
+        "n <= M",
+        "d >= q * n"
+      ],
+      "ledger_status": "PROVED_FORMAL_KERNEL",
+      "role": "R08 E_tail(q) supermartingale null bound E[factor | H_0] <= 1",
+      "statement": "1 + (19/20) * (q * n - d) / M <= 1",
+      "theorem": "mh_bf7df49f193818df"
+    }
+  ],
+  "node": "R10",
+  "pilot_adjustable_only": [
+    "R_blk (rounds per reset block, default 1 unless C08 detects autocorrelation)",
+    "B_per_stratum (fixed strictly before F01 using C08 pilot >=10,000 MC simulations)",
+    "optional_cost_upper_quantile_table (fit strictly on dev data in M02/D02)",
+    "learning_confirmatory_panel_count (fixed strictly before F01 from C08 GPU-s/panel)"
+  ],
+  "r01_to_r09_sha256": {
+    "R01": {
+      "file": "estimands.json",
+      "sha256": "70582058fb6170f1d34b4f08d74ef477520ad198fa64e9377e2caa2a2b450606"
+    },
+    "R02": {
+      "file": "lineage.jsonl",
+      "sha256": "04f3ae380c04b645e2b55774d55d2066cdbec8b1ffc28871ebe62cda52b12d68"
+    },
+    "R03": {
+      "file": "risk.md",
+      "sha256": "b72fe8d1ab5169d42e2fd48a48533adf8b64a971a91142b63ccb933a4504f818"
+    },
+    "R04": {
+      "file": "latency.md",
+      "sha256": "64cd55c871a6fc3bf8a37673c9c913ceb51747c790dc932e4fc3d65116502b8a"
+    },
+    "R05": {
+      "file": "cognition.md",
+      "sha256": "f2844c70658c80510916441969fd70af4e13579e393fc64f32c21ddb0a67c9b1"
+    },
+    "R06": {
+      "file": "mutations.jsonl",
+      "sha256": "856be56ccf96e8bb07cda9af9ed2f36f585fa59ad0252823d677d0b527783cec"
+    },
+    "R07": {
+      "file": "falsifiers.json",
+      "sha256": "1cc85072d817ac005f3ba2540618ffd36f5eff2d32ab65854eba67ef11e97da6"
+    },
+    "R08": {
+      "file": "design.json",
+      "sha256": "d35cd7966e3f77e90f5f2e40c8126fc86ad8093728608c649e8cb37b8f5992f1"
+    },
+    "R09": {
+      "file": "traceability.tsv",
+      "sha256": "8dfef7b5440996352f3cea57e042af51f0da77c1ca56d58aefffc43511441a28"
+    }
+  },
+  "schema": "quartz_v13_theory_lock/1",
+  "seed_namespaces_disjoint": {
+    "confirm_g01_p8_k1": "quartz-v1.3/confirm/g01-p8-joint-k1",
+    "confirm_g02_league": "quartz-v1.3/confirm/g02-league-k1",
+    "confirm_g03_thesis": "quartz-v1.3/confirm/g03-thesis-k1",
+    "confirm_l03_l04_k1": "quartz-v1.3/confirm/learning-k1",
+    "confirm_v01_search": "quartz-v1.3/confirm/v01-search-scope",
+    "dev_c08_pilot": "quartz-v1.3/dev/pilot-c08",
+    "dev_d01_d03": "quartz-v1.3/dev/deadline-faults",
+    "dev_l02_explore": "quartz-v1.3/dev/learning-1440-explore",
+    "dev_m02_autosim": "quartz-v1.3/dev/autosim-traces",
+    "eval_pool_frozen_1to1": "quartz-v1.3/frozen-eval/fixed-plus-v12"
+  },
+  "spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "status": "LOCKED_PRE_IMPLEMENTATION"
+}
