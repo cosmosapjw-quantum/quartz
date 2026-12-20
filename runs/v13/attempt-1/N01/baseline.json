@@ -1,0 +1,1492 @@
+{
+  "attempt": 1,
+  "elapsed_s": 2.937,
+  "lineage": {
+    "current_quartz_theory_bytes": 29069,
+    "current_quartz_theory_sha256": "3c99e433f7c706c487cfe4445fd245aa994c710419825218314d9c38b0a26697",
+    "frozen_thesis_bytes": 9428,
+    "frozen_thesis_commit": "7241ad0cfe1e92f28bd8cded5ad5f9fe7d4b4eab",
+    "frozen_thesis_sha256": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f",
+    "initial_readme_bytes": 4325,
+    "initial_readme_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+    "initial_readme_sha256": "7af0bcccb36b9fd4b97caad582a6260d0a558a28ba46c86d6b462cbe68a81dc3",
+    "milestones": [
+      {
+        "commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+        "id": "initial_readme",
+        "role": "uncertainty, root risk, adaptive stopping, prior refresh, Rust+self-play"
+      },
+      {
+        "commit": "7241ad0cfe1e92f28bd8cded5ad5f9fe7d4b4eab",
+        "id": "frozen_thesis_P1_P4",
+        "role": "single objective E[dR]/cost, Gomoku7 >=30% nn_evals reduction, O1-O6+VOC tightness, P4 CPU efficiency"
+      },
+      {
+        "commit": "aa2e1332ad672907ab765244f3516be2a561b5a1",
+        "id": "games_frozen",
+        "role": "immutable src/games tree 36d090d84773438951f7cb7b832c2a0d17d426d8"
+      },
+      {
+        "commit": "d62739947d4f12ec414b863e4608133bcf973ce9",
+        "id": "origin165_174",
+        "role": "v1.1.0 API 1.1 production baseline (e02c7736...)"
+      },
+      {
+        "commit": "574ea5609386ee738832580b3cb0be3c6c4102de",
+        "id": "v12_opt_c14_c14r",
+        "role": "retracted C14 Go mismatch repaired in C14R (CPU-only history)"
+      },
+      {
+        "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+        "id": "v12_prod_rc",
+        "role": "v1.2.0 shipped (d39ed07b...); P8 latency tails & learning regression unresolved"
+      },
+      {
+        "commit": "bc709b47814abe5ee5653310827f9cd37aff75ea",
+        "id": "v13_plan",
+        "role": "42-node 50-edge research & production plan"
+      }
+    ]
+  },
+  "node": "N01",
+  "schema": "quartz_v13_baseline/1",
+  "scope_separation_notes": {
+    "c14_withdrawal_preserved": "Retracted C14 Go 26/64 mismatch preserved; C14R repaired 7-slot ring; legacy GPU comparisons lacked visit_probs.",
+    "cpu_insn_vs_p2_nn_evals": "v1.2 -10.37% CPU basic instructions is an implementation (Class A) efficiency gain, NOT the P2 Gomoku7 >=30% nn_evals_per_move reduction vs A1_legacy_base.",
+    "search_scope_vs_request_p8": "v1.2 direct192 (3,456 games, 50.36%, LCB 49.35%) ran under budget_scope='search' with 55.70% of RC moves exceeding 8ms client RTT. Must NOT be reused as P8 certification."
+  },
+  "ts_utc": "2026-12-20T03:18:37Z",
+  "v12_a01_p02_c07": {
+    "c07_files": [
+      "bindings.json",
+      "drift.md",
+      "raw_manifest.sha256",
+      "receipt.json",
+      "semantic.json"
+    ],
+    "c07_receipt.json": {
+      "attempt": 7,
+      "commands": [
+        "rc_bind.py C07",
+        "rc_mid.sh rules"
+      ],
+      "environment": {
+        "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %",
+        "load": [
+          "4.34",
+          "5.89",
+          "5.93"
+        ],
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      },
+      "exit_codes": {
+        "verification": 0
+      },
+      "next": [
+        "C08"
+      ],
+      "node": "C07",
+      "outputs_sha256": {
+        "bindings.json": "462700e6f58ba7d949bf1808e45d33ba8d727ddfd469ee485c887776d1a1bc6a",
+        "drift.md": "96b818ccc18ed3a1abd396d6683f44f4751590d877fb413c73e874df1213801a",
+        "raw/chess.log": "eef3d9b7e8065b8b322d3b823dfb5d23127615164cab8c743621bbe4c08fa71f",
+        "raw/cost/cold.0.cand.perf": "be1bb92df86cf698a20fffd0348542e450bdd9c575b559a39b0310d4a8c16d41",
+        "raw/cost/cold.0.cand.responses": "abb0509ce97bac3430924a16343d64b84c2ea0c369225c6b4d989a210b737f8d",
+        "raw/cost/cold.0.ref.perf": "21634899f90d5f0456d21c6c8bd5bc8edff1deb7a04393c3d9f1f559ddf45d86",
+        "raw/cost/cold.0.ref.responses": "adb2cf9eefe633d3acb48ea0eaf4899500a72e430c67440842329069385d998b",
+        "raw/cost/cold.1.cand.perf": "528385ea6a2cf3cd4952f32244b2ed66483559c637c8f80ff463d49b9b82acd7",
+        "raw/cost/cold.1.cand.responses": "def720141623010023d0012778d671fe9965dde54109ddae88971112f35c84b8",
+        "raw/cost/cold.1.ref.perf": "7ab28b361c75df7e1aecc2dc602f4d145b793adc021cb77348d2d84020a81fb7",
+        "raw/cost/cold.1.ref.responses": "76c072b496c04627ea58e8baaac25d609045a0f700f50f77c4d1d182e0ec8e17",
+        "raw/cost/cold.2.cand.perf": "939e86a32b9fb532e311bf77bf3304e919e1371a9af8e146ec15e698877fa4bc",
+        "raw/cost/cold.2.cand.responses": "e5c51ba88074461b5fb3385d6a3c8c85ffd40d654af05da554172dbe59171e12",
+        "raw/cost/cold.2.ref.perf": "e3ee8d19a71ae77bdca8991a857a61250a01f1875c1f26cf00f91afb1a09263b",
+        "raw/cost/cold.2.ref.responses": "bc70deaf901eb10a20dc72d7e8ca89397a452bf88e1d7993cf8d8136dd9ccf57",
+        "raw/cost/cold.3.cand.perf": "23f5a53088f9d67a44cdc2a5c6a4b42da2b553d7573f5a39056d44721f9856dd",
+        "raw/cost/cold.3.cand.responses": "2b68798af49b2fe982ef01fde988a4217420125a8f649b3c4adb6f2b20492ef1",
+        "raw/cost/cold.3.ref.perf": "406b0186133d68b578b9dc88fd2def1aa161ed3ba3fc3bfe0fd8beae1fa5bbf0",
+        "raw/cost/cold.3.ref.responses": "ff17b76dfcabb42d762635f66220187b2cec56011ad4875318f899a73d34fcba",
+        "raw/cost/cold.input": "185cb466a37c5d1b96d756dba4d829a0852c2bcde1895933f9d914ea9e3600ee",
+        "raw/cost/default.0.cand.perf": "17ddd28dbd27555320a62e871e885ee4381d2d14c667df33902370701222168c",
+        "raw/cost/default.0.cand.responses": "73a8ded734c8e6936284cc38b8229bc3e5cfff0c793e500bb621dc1118225292",
+        "raw/cost/default.0.ref.perf": "a56152ec987228124727d74c58ee692caeae6412b14d6f4fb0293d7c25e5a7db",
+        "raw/cost/default.0.ref.responses": "9c9aeecce8efdd22aab2225876672d47428fc7d257c23f6228870780d4160be0",
+        "raw/cost/default.1.cand.perf": "927c53dd6789d835013390bef7beea07d8aaa0d369df17cdf18ffcef395df0ed",
+        "raw/cost/default.1.cand.responses": "6900ff75ea72bace71faca29482b81eb8543397240da41e52056e987ae26a461",
+        "raw/cost/default.1.ref.perf": "beb435920f57c90440f627aabfe7ddaa8c33c6a8d2fd198825822977aef04391",
+        "raw/cost/default.1.ref.responses": "5b2a68581a67e582c027830c91297b4ef87b9eb70c544eb57cc26938f567f6e6",
+        "raw/cost/default.2.cand.perf": "2170ab08cfe52520509070dc2825d9e23e14548d6eaa47a31730ecb7bcd8816c",
+        "raw/cost/default.2.cand.responses": "0f9f37406dc8205919150b00b3ada0c4578117f184c7bb375d953598a8edef51",
+        "raw/cost/default.2.ref.perf": "a38f22254021b1415876e3911e8a7ca1bd2241f2706a36ef5c380b6b2a704590",
+        "raw/cost/default.2.ref.responses": "b96042b8591c57dab3d9443b159c9c1d1b8b34ee1c6438ab6e4d0ebe7c5a9514",
+        "raw/cost/default.3.cand.perf": "d5391e04d8ee8db6788ffe967a438db4ab47c1031fc44b221eea55697dbd10a8",
+        "raw/cost/default.3.cand.responses": "4ff143c108ce91b8cf52757f83cbe6e45f006fcd129981e92a6ad68cb3a2b37f",
+        "raw/cost/default.3.ref.perf": "b2066f7f981bc8d561121e4d765f64ee7e2cce7426bef9ae63a6657b3e9669a9",
+        "raw/cost/default.3.ref.responses": "879a16aab773b94e4cb10b6a95eb40921184b7c93bedf6acb5dba8a752ab8743",
+        "raw/cost/default.input": "99627f933d241feac078129689a2072659ec31c2d441c66000868d8c8fcf63ba",
+        "raw/cost/warm.0.cand.perf": "b75b906be9a2142a370b8eb1999c9947bae33ee576ad7b259f1d6db23e3a4ea2",
+        "raw/cost/warm.0.cand.responses": "e3bfe71bfe38ed04084d35fbeecd974780563b854805ae7b564dee28f27b4574",
+        "raw/cost/warm.0.ref.perf": "986841d9631c4785571423c174e5c61ff37e9112e5a4309567472d50ecff291f",
+        "raw/cost/warm.0.ref.responses": "2a113942b275f943849345b239484408cdd9676da0fea84912adcbb1ae5bb1b0",
+        "raw/cost/warm.1.cand.perf": "30fb06198765e8782b84ec46539de8772283321dc402283fd15f60db80cb860f",
+        "raw/cost/warm.1.cand.responses": "62c53ecc50fb03a753a64ee98a8ddeded547476ce245f9c520c450c38de844ad",
+        "raw/cost/warm.1.ref.perf": "8676ab485a7c0ab11d53179f3781d535a06aabb85b48c4624fe19ee7eb77b1cd",
+        "raw/cost/warm.1.ref.responses": "3955f0f8d7698c7a821d7d54ef8725d0eb8bb6becf684cf764324e2ec7e1d34b",
+        "raw/cost/warm.2.cand.perf": "ddcf4f206c37dd2bfb5aecc4de0fa7612afaa3eccbe68acc98aa343c33c6065c",
+        "raw/cost/warm.2.cand.responses": "9511dbee0ab0ea749a3b8c5d0c58df0c8cb722e0716126ce403df9c2fe4792f4",
+        "raw/cost/warm.2.ref.perf": "fd0154b9fbc40e081797d32616f4b24934a409966a9d447294244d7795bb22ba",
+        "raw/cost/warm.2.ref.responses": "8423b542586b863231a00b871921a920071f46a63dc9c808aa2c7f23aafce26c",
+        "raw/cost/warm.3.cand.perf": "003090817fd4d4160d39e253352f4209b6cb5892687c6b1af3a7f9bb0ae88f15",
+        "raw/cost/warm.3.cand.responses": "c951c55632d6dc778846faa340000bf2c3d1ed57de9771eccbfb565707a482cb",
+        "raw/cost/warm.3.ref.perf": "e322f952b573dfa10e2f5ea342bf603210b1b30b0c226c922086016f13fb6445",
+        "raw/cost/warm.3.ref.responses": "de4c4c440fd5d9978c245e647c4c66995535dbb85326643278ebc2c65b931569",
+        "raw/cost/warm.input": "4429cbaa471f0dab82e52a4f225bc00cf26b3e5cc1ab7c776d4fd2013806faff",
+        "raw/default.json": "61fd4df9e2f780da8b74aa9c17946e3f5a45c6c5f360601e878224c007cf830c",
+        "raw/default.jsonl.gz": "1cc1573c6d0f37542bf7bd7c3c61f542c2b31233d5042be97f2f9fd153b150cd",
+        "raw/default.log": "0d424d89e700cb520221b87ce8dbd34d858678e17abf7388cae0b9e03fea2dc9",
+        "raw/ext.log": "1269318f26e8c0745996e48eea28b408756ab88dc681c9005c7d61ce61a0af4f",
+        "raw/external.json": "811143c4d05a531aa4bf8a8fb3b16dcc1fab9d817120bc1bc262cfc6d0111197",
+        "raw/frames.jsonl.gz": "fcaf43aa0951367b960403899a1725df4a81b82ab871c6cc929897e21caaf75e",
+        "raw/gpu171/done": "a60535ed7ed385f31311a086f7c611e8dc465fcb4f272b6214bd6e29c44ceec1",
+        "raw/gpu171/trial.26PPg1XN/counts.json": "56d7172e8f3c81baf50ac522c8c0f71ced465feeaccad5d72beb04295e737f6c",
+        "raw/gpu171/trial.26PPg1XN/end": "95e8eae3c634409701c8916eacd3ccb890270f67c2f7789b81a14b515d29f333",
+        "raw/gpu171/trial.26PPg1XN/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "raw/gpu171/trial.26PPg1XN/pairs.jsonl.gz": "853cf9444071413a70a63f864a6ad27c6f7f9ebc711dd39545907bd13e805837",
+        "raw/gpu171/trial.26PPg1XN/pid": "ebe81315521b364dfcc6d769cd1fe26ecf00b7994b39c784f53a84c07dd81bb5",
+        "raw/gpu171/trial.26PPg1XN/start": "714ce91c7dad4c6a0896ea232e083348f7b8ab11dd51de5ab6da12c61ac3e934",
+        "raw/gpu171/trial.26PPg1XN/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw/gpu171/trial.26PPg1XN/stdout": "04b633c49c90729b453a0df5762fec2c24c5f523c09653e2133abae5d31d9d9d",
+        "raw/gpu174/done": "1113c769c498a048b9b9f20190b8138a9444af2936516c7af7f3579d017c5aeb",
+        "raw/gpu174/trial.81Kli7Qm/counts.json": "897c3391c140da20fc7b713a8a112cbc0d6d77af0b59335411ba5f530114dac9",
+        "raw/gpu174/trial.81Kli7Qm/end": "63974cc38465c5c1ada016d4e7da067e07ad89d1fb8d8641747b18087ef2a69b",
+        "raw/gpu174/trial.81Kli7Qm/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "raw/gpu174/trial.81Kli7Qm/pairs.jsonl.gz": "2812a21973ca3f8215e6b1ac5e39eb83537ca3bc200710acf5790d961cd61939",
+        "raw/gpu174/trial.81Kli7Qm/pid": "db38f86bccdbaf581e117ff2f67f1cbeb47c856a53503794fe4d92f315d9bf71",
+        "raw/gpu174/trial.81Kli7Qm/start": "95e8eae3c634409701c8916eacd3ccb890270f67c2f7789b81a14b515d29f333",
+        "raw/gpu174/trial.81Kli7Qm/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw/gpu174/trial.81Kli7Qm/stdout": "04b633c49c90729b453a0df5762fec2c24c5f523c09653e2133abae5d31d9d9d",
+        "raw/implementation.json": "87f23da48f4e9f1ea8101271c2fd682a41a592e1d731355b175329525e469532",
+        "raw/live/done": "99d19f382e27d46376de84b3c716b903f84d9f9f5c2537b4c67eca094121d6b2",
+        "raw/live/trial.YnkCdYtv/end": "877c173b765027cc5488a1c52fdc50c5f525cbbdfc0f44b214623df2d686fae5",
+        "raw/live/trial.YnkCdYtv/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "raw/live/trial.YnkCdYtv/pid": "e1198483c088881b35c0631d6cabd2b1a54dd8cd1fc17673f12a70be7bc1dd3c",
+        "raw/live/trial.YnkCdYtv/start": "f53a4c0cba44369225028922f7281bcb26c0615f7251181e916f62aa46782fac",
+        "raw/live/trial.YnkCdYtv/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw/live/trial.YnkCdYtv/stdout": "c489968751f27d176127324d2409ae5e69c7f270fc5ebdb6a4f8c21a9c6410c1",
+        "raw/live/trial.YnkCdYtv/verify_9lane_perspective_and_key169_v174.json": "c4184dbffb2009f70a6e63b2ff8597cbd01486944cb367321f8c881db8c3e196",
+        "raw/live/trial.YnkCdYtv/verify_9lane_perspective_and_key169_v174.py": "5677f05442210d25c2d667899000daaf0e6b9df60eed74429248b2f8776cdc13",
+        "raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.json": "d6f5500be4f995c1c61ef5e06eedfb7606a2d62f7ac1d00f593c7b69149ca462",
+        "raw/live/trial.YnkCdYtv/verify_g_prod_01_and_02_live.py": "4fb256be719ac654b669496a85f533e050ef14ac43d2d0fb53b76fe25b85057d",
+        "raw/o6.json": "e9643ffba2671bf780eb5dfdf0f9ae897170e3d979b9e6ab58a1a1244203ee08",
+        "raw/o6.jsonl.gz": "dbec7fa144ec6426df18428fc42a8bed8e3326708b046dc70bc17107d731f4d2",
+        "raw/o6.sha256": "6c43f68b97ba2fe153ce1538efb5720c31816c9a7c4aeae14143f5d088abc6bb",
+        "raw/o8.json": "edf720c91905c29e753d753a6e342e4ec4e301a075eebe9833b77e91c87f4c83",
+        "raw/o8.jsonl.gz": "155535109d7559e8b6f05f2d3e3d6994c2815b09d6578db487b2b1e0d3a0bbbe",
+        "raw/o8.sha256": "49622f118153f9151ed88fe571448d69d06aa4f4bae36741cae819b49151c140",
+        "raw/prod.json": "026556cbd0c751467e5e28e651110f8948d6f4f44e250f2c65052f52b93ba020",
+        "raw/prod.jsonl.gz": "2fef749d961dda0b94ffc8b9bacdfeef7dd025bcc6dfedea78c671c36ca6e52b",
+        "raw/prod.log": "970f096dae6e9e07dc71eb0fba56052e29a43eb26ff5674e40cd1119b4075c4f",
+        "raw/runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw/wire171/done": "28c4408be02c933181fc3faddc93635facedaca97087549fa6cba8c6bb75e3d7",
+        "raw/wire171/trial.JaR2P7dU/end": "4c8a3e6838d5fc83f7e00ef405ccf7bacd1cbde2e89f39c83eb93cee7ef51cbb",
+        "raw/wire171/trial.JaR2P7dU/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "raw/wire171/trial.JaR2P7dU/pid": "2622c11b447f683aae0b0973335be49dbcf03429ab625a6b6070c0953a03600d",
+        "raw/wire171/trial.JaR2P7dU/start": "d10dc7c8aa7399962316139c4e5be95fa0b16a1124e079f0b65c2a4b547108e5",
+        "raw/wire171/trial.JaR2P7dU/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw/wire171/trial.JaR2P7dU/stdout": "bf8a53ab7f574fbef078d90128bd18e4050b568db4ad7703fc99c368949c49c4",
+        "raw/wire171/trial.JaR2P7dU/tier.json": "30d7eb802027a5d04e81edf47ad14df0a9c24189ba9859522eeeba838f0950e0",
+        "raw/wire174/done": "839cea53ed25e828c4918945834cee4e919ba1689ab2ff93a2e808652f57ee16",
+        "raw/wire174/trial.DkNDqrVn/end": "33abd09c818eeab6b6144f6034bd5d1fffe6db075e3425412b47f6084412e7dc",
+        "raw/wire174/trial.DkNDqrVn/exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "raw/wire174/trial.DkNDqrVn/pid": "3676d79d8e32ee8afc711c29bb351c4929161fbe7e242a04d7d7fbc34bc29c29",
+        "raw/wire174/trial.DkNDqrVn/start": "4c8a3e6838d5fc83f7e00ef405ccf7bacd1cbde2e89f39c83eb93cee7ef51cbb",
+        "raw/wire174/trial.DkNDqrVn/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw/wire174/trial.DkNDqrVn/stdout": "3f56263840a8bf7d1aa8d0dab4eb5fc0809581847e64830e5e1874d034751a44",
+        "raw/wire174/trial.DkNDqrVn/tier.json": "914649cbd0f37a1d58b007730295ed7f69f63b19b02a65e48f04f99567d3153b",
+        "semantic.json": "46f3ff595dffd5720a0c3941e54ea6fc95d2792076ea96939fdba505c2ea7cb6"
+      },
+      "parents": [
+        "C06"
+      ],
+      "research_branch": "research/quartz-v1.2-convergence-20261215",
+      "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+      "research_dirty": false,
+      "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+      "run": "v12conv",
+      "schema": "quartz_v12conv_node_receipt/1",
+      "status": "DONE",
+      "timestamp_utc": "2026-12-19T08:05:10Z",
+      "verdict": "Recount virtual parity, CPU and GPU, live tier and controller checks, fixed work and game rules on 1.2.0."
+    },
+    "m03_ablation": {
+      "171": {
+        "control": {
+          "block0": 0,
+          "gt8": 5,
+          "lanes": {
+            "chess": {
+              "block0": 0,
+              "gt8": 1,
+              "p95_ms": 7.387507049999999,
+              "sims": 88142
+            },
+            "go9_cn": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.535735299999999,
+              "sims": 71957
+            },
+            "gomoku15_omok": {
+              "block0": 0,
+              "gt8": 1,
+              "p95_ms": 7.441871699999999,
+              "sims": 26195
+            },
+            "gomoku7": {
+              "block0": 0,
+              "gt8": 3,
+              "p95_ms": 7.7567766,
+              "sims": 269891
+            },
+            "gravity_connect4": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.6022957,
+              "sims": 307200
+            },
+            "hex5": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.36691185,
+              "sims": 300442
+            },
+            "othello6": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 3.6159219,
+              "sims": 307200
+            },
+            "othello8": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.14929925,
+              "sims": 307200
+            },
+            "tictactoe": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 1.44911135,
+              "sims": 223536
+            }
+          },
+          "sims": 1901763,
+          "worst_p95_ms": 7.7567766
+        },
+        "load": [
+          3.6826171875,
+          4.66748046875
+        ],
+        "median_search_budget_reduction_us": 650.0,
+        "pairs": 2700,
+        "policy": {
+          "block0": 0,
+          "gt8": 0,
+          "lanes": {
+            "chess": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.702900049999999,
+              "sims": 76872
+            },
+            "go9_cn": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.8193995,
+              "sims": 65045
+            },
+            "gomoku15_omok": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.74730095,
+              "sims": 22905
+            },
+            "gomoku7": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.10086135,
+              "sims": 254878
+            },
+            "gravity_connect4": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.57788685,
+              "sims": 307200
+            },
+            "hex5": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.8212456999999995,
+              "sims": 283062
+            },
+            "othello6": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 3.75923835,
+              "sims": 307200
+            },
+            "othello8": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.15164875,
+              "sims": 307200
+            },
+            "tictactoe": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 1.4624793,
+              "sims": 223536
+            }
+          },
+          "sims": 1847898,
+          "worst_p95_ms": 7.10086135
+        },
+        "selected_for_diagnostic": true,
+        "work_retained": 0.9716762814293894
+      },
+      "174": {
+        "control": {
+          "block0": 0,
+          "gt8": 7,
+          "lanes": {
+            "chess": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.4074456,
+              "sims": 83418
+            },
+            "go9_cn": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.48718105,
+              "sims": 66335
+            },
+            "gomoku15_omok": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.471921549999999,
+              "sims": 23442
+            },
+            "gomoku7": {
+              "block0": 0,
+              "gt8": 7,
+              "p95_ms": 7.80061985,
+              "sims": 256494
+            },
+            "gravity_connect4": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.26090865,
+              "sims": 307200
+            },
+            "hex5": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.4675167,
+              "sims": 295860
+            },
+            "othello6": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 3.7421382999999997,
+              "sims": 307200
+            },
+            "othello8": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.8072493000000005,
+              "sims": 307200
+            },
+            "tictactoe": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 1.4075301999999998,
+              "sims": 223536
+            }
+          },
+          "sims": 1870685,
+          "worst_p95_ms": 7.80061985
+        },
+        "load": [
+          3.306640625,
+          3.73193359375
+        ],
+        "median_search_budget_reduction_us": 650.0,
+        "pairs": 2700,
+        "policy": {
+          "block0": 0,
+          "gt8": 0,
+          "lanes": {
+            "chess": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.74174305,
+              "sims": 71450
+            },
+            "go9_cn": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.849629749999999,
+              "sims": 58544
+            },
+            "gomoku15_omok": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.778851500000001,
+              "sims": 20567
+            },
+            "gomoku7": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 7.19892745,
+              "sims": 250858
+            },
+            "gravity_connect4": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.3760565,
+              "sims": 307200
+            },
+            "hex5": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 6.84816905,
+              "sims": 273941
+            },
+            "othello6": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 3.6950176999999997,
+              "sims": 307200
+            },
+            "othello8": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 4.72388125,
+              "sims": 307200
+            },
+            "tictactoe": {
+              "block0": 0,
+              "gt8": 0,
+              "p95_ms": 1.4436533,
+              "sims": 223536
+            }
+          },
+          "sims": 1820496,
+          "worst_p95_ms": 7.19892745
+        },
+        "selected_for_diagnostic": true,
+        "work_retained": 0.9731707903789254
+      },
+      "selected": true
+    },
+    "v12_a01": {
+      "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+      "invariants": {
+        "I9_teacher_free": {
+          "condition": "zero_teacher_distillation",
+          "verified": true
+        },
+        "cpu_observer_role": {
+          "condition": "PlasticCTM_observer_only_mathematical_controller_decides",
+          "verified": true
+        },
+        "no_src_games_edits": {
+          "condition": "src/games_frozen_from_audited_commit_aa2e1332",
+          "verified": true
+        },
+        "same_evaluator_arena": {
+          "condition": "every_match_pairs_identical_nn_or_rapfi_weights_sha256",
+          "verified": true
+        },
+        "shared_architecture": {
+          "condition": "all_7_game_families_zero_per_game_optuna",
+          "verified": true
+        }
+      },
+      "n_clauses": 51,
+      "p0": [],
+      "p1": [],
+      "verdict": "PRODUCTION_RELEASE_APPROVED"
+    },
+    "v12_opt_history": {
+      "count": 12,
+      "tags": [
+        "c123",
+        "c1234",
+        "c1234h",
+        "c5",
+        "c5_vs_c1234h",
+        "c789",
+        "c10",
+        "c11",
+        "c14",
+        "c14_vs_v110",
+        "c14r",
+        "c14r_vs_v110"
+      ]
+    },
+    "v12_p02": {
+      "assets": {
+        "SBOM.json": "76921a6ca8cb65949fee79679c0d7f0f40bccb5c1e4828e3c9dfa3b8920d6c88",
+        "SHA256SUMS": "b744a261676f9a48acb1b2a4a1ddc3e1f45ae5e2e9ebb0c1eb887bb8a31b2699",
+        "approval.json": "149f247bb7fcbde53eaa47dd5433368069de8372f8a050facdac0a14600664e7",
+        "quartz-release.tar.gz": "c78d3bc97fa0d3d388f15c37014c62583925879aae5b139bfd542adc6f141e31",
+        "release-assets.sha256": "f86701d9c038e9ed9c3044bc3f97eab26618e8b9a3700face61efabaf767692c"
+      },
+      "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+      "cpu": true,
+      "download_verified": true,
+      "final_backup": "see subsequent P02 ledger record",
+      "gpu": true,
+      "inner_checksums": true,
+      "outer_checksums": true,
+      "rollback": true,
+      "sequence": [
+        {
+          "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+          "cpu": 1,
+          "gpu": [
+            {
+              "chosen_idx": 5,
+              "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+              "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+              "sims_total": 1024
+            },
+            {
+              "chosen_idx": 4,
+              "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+              "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+              "sims_total": 1024
+            }
+          ],
+          "version": {
+            "api_version": "1.1",
+            "binary": "mcts_demo",
+            "name": "quartz-mcts",
+            "version": "1.2.0"
+          }
+        },
+        {
+          "binary": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+          "cpu": 1,
+          "gpu": [
+            {
+              "chosen_idx": 5,
+              "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+              "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+              "sims_total": 1024
+            },
+            {
+              "chosen_idx": 4,
+              "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+              "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+              "sims_total": 1024
+            }
+          ],
+          "version": {
+            "api_version": "1.1",
+            "binary": "mcts_demo",
+            "name": "quartz-mcts",
+            "version": "1.1.0"
+          }
+        },
+        {
+          "binary": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+          "cpu": 1,
+          "gpu": [
+            {
+              "chosen_idx": 5,
+              "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+              "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+              "sims_total": 1024
+            },
+            {
+              "chosen_idx": 4,
+              "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+              "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+              "sims_total": 1024
+            }
+          ],
+          "version": {
+            "api_version": "1.1",
+            "binary": "mcts_demo",
+            "name": "quartz-mcts",
+            "version": "1.2.0"
+          }
+        }
+      ],
+      "source": "0b69a8cbcdd51b288ca39e0068f51ab3d34b570fe729fd9999b1a3b4bb3941c1",
+      "url": "https://github.com/cosmosapjw-quantum/quartz/releases/tag/v1.2.0"
+    }
+  },
+  "v12_c08_p8_latency_recomputed": {
+    "c08_evidence_files": [
+      "bindings.json",
+      "confirmation.json",
+      "inputs.json",
+      "performance.json",
+      "receipt.json",
+      "sample_lock.json",
+      "split_post.json",
+      "split_pre.json"
+    ],
+    "c08_p8_keys": [],
+    "raw_strata": {
+      "d171a": {
+        "cand_gt12ms": 0,
+        "cand_gt12ms_pf0_ge_half": 0,
+        "cand_gt8ms": 7,
+        "cand_max_detail": {
+          "block0_ms": 0.101191,
+          "blocks": 50,
+          "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "e2e_ms": 9.287754,
+          "file": "attempt-7/C08/raw/d171a/trial.lGq35Yar/2026121548-request.jsonl.gz",
+          "gpu_blocks": 1,
+          "i": 25,
+          "lane": "gravity_connect4",
+          "load": [
+            4.71240234375,
+            5.57763671875,
+            5.81005859375
+          ],
+          "moves": [
+            1,
+            2,
+            1,
+            3
+          ],
+          "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "order": [
+            "cand",
+            "ref"
+          ],
+          "prefetch0_ms": 3.426453,
+          "request_wall_ms": 6.671496,
+          "rtt_ms": 9.207844,
+          "side": "cand",
+          "sims_total": 800,
+          "wall_ms": 6.521805
+        },
+        "cand_max_ms": 9.207844,
+        "cand_n": 4590,
+        "cand_p50_ms": 6.519325,
+        "cand_p95_ceil_ms": 7.006557,
+        "cand_p99_ms": 7.335517259999997,
+        "files": 5,
+        "ref_max_ms": 8.204734,
+        "ref_n": 4590,
+        "ref_p95_ms": 6.8909921
+      },
+      "d171b": {
+        "cand_gt12ms": 6,
+        "cand_gt12ms_pf0_ge_half": 1,
+        "cand_gt8ms": 166,
+        "cand_max_detail": {
+          "block0_ms": 0.129834,
+          "blocks": 37,
+          "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+          "e2e_ms": 15.862551,
+          "file": "attempt-7/C08/raw/d171b/trial.kIGKQipi/2026121507-request.jsonl.gz",
+          "gpu_blocks": 1,
+          "i": 17,
+          "lane": "othello6",
+          "load": [
+            25.01416015625,
+            17.708984375,
+            10.87890625
+          ],
+          "moves": [
+            8,
+            19,
+            27,
+            34
+          ],
+          "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "order": [
+            "ref",
+            "cand"
+          ],
+          "prefetch0_ms": 2.891186,
+          "request_wall_ms": 15.15094,
+          "rtt_ms": 15.704813,
+          "side": "cand",
+          "sims_total": 578,
+          "wall_ms": 10.975014
+        },
+        "cand_max_ms": 15.704813,
+        "cand_n": 4590,
+        "cand_p50_ms": 6.965781,
+        "cand_p95_ceil_ms": 7.770928,
+        "cand_p99_ms": 9.349739879999994,
+        "files": 5,
+        "ref_max_ms": 13.277931,
+        "ref_n": 4590,
+        "ref_p95_ms": 7.597875750000002
+      },
+      "d174a": {
+        "cand_gt12ms": 2,
+        "cand_gt12ms_pf0_ge_half": 1,
+        "cand_gt8ms": 36,
+        "cand_max_detail": {
+          "block0_ms": 0.298893,
+          "blocks": 1,
+          "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+          "e2e_ms": 13.090888,
+          "file": "attempt-7/C08/raw/d174a/trial.6gM7faxd/2026121548-request.jsonl.gz",
+          "gpu_blocks": 1,
+          "i": 60,
+          "lane": "gomoku15_omok",
+          "load": [
+            12.57373046875,
+            7.9111328125,
+            6.6142578125
+          ],
+          "moves": [
+            179,
+            76,
+            3,
+            105
+          ],
+          "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "order": [
+            "ref",
+            "cand"
+          ],
+          "prefetch0_ms": 12.281083,
+          "request_wall_ms": 12.918664,
+          "rtt_ms": 12.995499,
+          "side": "cand",
+          "sims_total": 2,
+          "wall_ms": 12.78946
+        },
+        "cand_max_ms": 12.995499,
+        "cand_n": 4590,
+        "cand_p50_ms": 6.666156,
+        "cand_p95_ceil_ms": 7.18814,
+        "cand_p99_ms": 7.78602991,
+        "files": 5,
+        "ref_max_ms": 12.415405,
+        "ref_n": 4590,
+        "ref_p95_ms": 7.08680805
+      },
+      "d174b": {
+        "cand_gt12ms": 36,
+        "cand_gt12ms_pf0_ge_half": 26,
+        "cand_gt8ms": 240,
+        "cand_max_detail": {
+          "block0_ms": 0.47795,
+          "blocks": 1,
+          "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+          "e2e_ms": 1620.770443,
+          "file": "attempt-7/C08/raw/d174b/trial.a5LZ1tqE/2026121508-request.jsonl.gz",
+          "gpu_blocks": 1,
+          "i": 6,
+          "lane": "gomoku15_omok",
+          "load": [
+            32.654296875,
+            15.48046875,
+            9.45751953125
+          ],
+          "moves": [
+            203,
+            223,
+            168,
+            158
+          ],
+          "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "order": [
+            "ref",
+            "cand"
+          ],
+          "prefetch0_ms": 1619.62803,
+          "request_wall_ms": 1620.590814,
+          "rtt_ms": 1620.659714,
+          "side": "cand",
+          "sims_total": 2,
+          "wall_ms": 1620.42966
+        },
+        "cand_max_ms": 1620.659714,
+        "cand_n": 4590,
+        "cand_p50_ms": 6.93079,
+        "cand_p95_ceil_ms": 8.051616,
+        "cand_p99_ms": 11.102152079999968,
+        "files": 5,
+        "ref_max_ms": 1219.68041,
+        "ref_n": 4590,
+        "ref_p95_ms": 8.029803650000002
+      }
+    },
+    "worst_spike": {
+      "block0_ms": 0.47795,
+      "blocks": 1,
+      "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "e2e_ms": 1620.770443,
+      "file": "attempt-7/C08/raw/d174b/trial.a5LZ1tqE/2026121508-request.jsonl.gz",
+      "gpu_blocks": 1,
+      "i": 6,
+      "lane": "gomoku15_omok",
+      "load": [
+        32.654296875,
+        15.48046875,
+        9.45751953125
+      ],
+      "moves": [
+        203,
+        223,
+        168,
+        158
+      ],
+      "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "order": [
+        "ref",
+        "cand"
+      ],
+      "prefetch0_ms": 1619.62803,
+      "request_wall_ms": 1620.590814,
+      "rtt_ms": 1620.659714,
+      "side": "cand",
+      "sims_total": 2,
+      "wall_ms": 1620.42966
+    }
+  },
+  "v12_g01_search_recomputed": {
+    "direct14.json": {
+      "family_macro_bounds": [
+        0.49489795918367346,
+        0.49489795918367346
+      ],
+      "games": 252,
+      "lanes": {
+        "chess": {
+          "bounds": [
+            0.48214285714285715,
+            0.48214285714285715
+          ],
+          "clusters": 14,
+          "status": {
+            "draw": 27,
+            "loss": 1
+          },
+          "terminal_only": 0.48214285714285715
+        },
+        "go9_cn": {
+          "bounds": [
+            0.6071428571428571,
+            0.6071428571428571
+          ],
+          "clusters": 14,
+          "status": {
+            "loss": 11,
+            "win": 17
+          },
+          "terminal_only": 0.6071428571428571
+        },
+        "gomoku15_omok": {
+          "bounds": [
+            0.5,
+            0.5
+          ],
+          "clusters": 14,
+          "status": {
+            "loss": 14,
+            "win": 14
+          },
+          "terminal_only": 0.5
+        },
+        "gomoku7": {
+          "bounds": [
+            0.42857142857142855,
+            0.42857142857142855
+          ],
+          "clusters": 14,
+          "status": {
+            "loss": 16,
+            "win": 12
+          },
+          "terminal_only": 0.42857142857142855
+        },
+        "gravity_connect4": {
+          "bounds": [
+            0.44642857142857145,
+            0.44642857142857145
+          ],
+          "clusters": 14,
+          "status": {
+            "draw": 3,
+            "loss": 14,
+            "win": 11
+          },
+          "terminal_only": 0.44642857142857145
+        },
+        "hex5": {
+          "bounds": [
+            0.5357142857142857,
+            0.5357142857142857
+          ],
+          "clusters": 14,
+          "status": {
+            "loss": 13,
+            "win": 15
+          },
+          "terminal_only": 0.5357142857142857
+        },
+        "othello6": {
+          "bounds": [
+            0.4642857142857143,
+            0.4642857142857143
+          ],
+          "clusters": 14,
+          "status": {
+            "loss": 15,
+            "win": 13
+          },
+          "terminal_only": 0.4642857142857143
+        },
+        "othello8": {
+          "bounds": [
+            0.39285714285714285,
+            0.39285714285714285
+          ],
+          "clusters": 14,
+          "status": {
+            "loss": 17,
+            "win": 11
+          },
+          "terminal_only": 0.39285714285714285
+        },
+        "tictactoe": {
+          "bounds": [
+            0.5,
+            0.5
+          ],
+          "clusters": 14,
+          "status": {
+            "draw": 14,
+            "loss": 7,
+            "win": 7
+          },
+          "terminal_only": 0.5
+        }
+      },
+      "lower95": 0.4540816326530613,
+      "passed": false
+    },
+    "raw_direct192_scan": {
+      "cand_gt8ms": 0,
+      "cand_gt8ms_frac": null,
+      "cand_moves": 0,
+      "files": 9,
+      "game_rows": 0
+    }
+  },
+  "v12_g02_training_recomputed": {
+    "raw_multi_gz_count": 0,
+    "raw_multi_present": true
+  },
+  "v12_m01_autosim_recomputed": {
+    "attempt-1": {
+      "autosim.jsonl": [
+        {
+          "adopted": false,
+          "id": "quartz_block_cost-v1",
+          "parents": [],
+          "scale": 1.0,
+          "scores": {
+            "test": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 353.0068794774272,
+                "pinball99_us": 3.5300687947742735,
+                "pooled_rmse_us": 581.196472370092,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 74.92117460317462,
+                "pinball99_us": 63.89250952380954,
+                "pooled_rmse_us": 193.8234237543879,
+                "under": 0.49206349206349204
+              },
+              "residual": {
+                "mean_frame_rmse_us": 111.8731204825321,
+                "pinball99_us": 108.31366831600292,
+                "pooled_rmse_us": 269.88493755806456,
+                "under": 0.7619047619047619
+              }
+            },
+            "val": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 473.2106803888765,
+                "pinball99_us": 4.732106803888764,
+                "pooled_rmse_us": 819.9246572453894,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 84.36,
+                "pinball99_us": 55.725217777777786,
+                "pooled_rmse_us": 186.78447213146114,
+                "under": 0.42857142857142855
+              },
+              "residual": {
+                "mean_frame_rmse_us": 105.02690562173385,
+                "pinball99_us": 97.990758378775,
+                "pooled_rmse_us": 262.3515562962629,
+                "under": 0.6825396825396826
+              }
+            }
+          },
+          "sha256": "fea3c3143c911d8f4543c27db5c8bd3bf7007ac41f3c9960c04838c9f0d22a79"
+        },
+        {
+          "adopted": false,
+          "id": "quartz_block_cost-v2",
+          "parents": [
+            "quartz_block_cost-v1"
+          ],
+          "scale": 0.8508006456009385,
+          "scores": {
+            "test": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 353.0068794774272,
+                "pinball99_us": 3.5300687947742735,
+                "pooled_rmse_us": 581.196472370092,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 74.92117460317462,
+                "pinball99_us": 63.89250952380954,
+                "pooled_rmse_us": 193.8234237543879,
+                "under": 0.49206349206349204
+              },
+              "residual": {
+                "mean_frame_rmse_us": 111.8731204825321,
+                "pinball99_us": 108.31366831600292,
+                "pooled_rmse_us": 269.88493755806456,
+                "under": 0.7619047619047619
+              }
+            },
+            "val": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 473.2106803888765,
+                "pinball99_us": 4.732106803888764,
+                "pooled_rmse_us": 819.9246572453894,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 84.36,
+                "pinball99_us": 55.725217777777786,
+                "pooled_rmse_us": 186.78447213146114,
+                "under": 0.42857142857142855
+              },
+              "residual": {
+                "mean_frame_rmse_us": 105.02690562173385,
+                "pinball99_us": 97.990758378775,
+                "pooled_rmse_us": 262.3515562962629,
+                "under": 0.6825396825396826
+              }
+            }
+          },
+          "sha256": "8443a18a8be790296ad5fb0cfc7b09dc20281a8dcedadedb57b69480721e8910"
+        }
+      ],
+      "files": [
+        "autosim.jsonl",
+        "drift.md",
+        "fit.json",
+        "information.json",
+        "method.md",
+        "raw_manifest.sha256",
+        "receipt.json"
+      ],
+      "receipt.json": {
+        "attempt": 1,
+        "commands": [
+          "m01_data.py blocks-v12 raw",
+          "m01_fit.py raw/cost.npz",
+          "autosim problem new --data cost.npz --draft draft.json --out app/autosim",
+          "autosim run --datasets quartz_block_cost --iterations 2 --agent adapter.py --no-analysis-content --app app/autosim --kb native3/kb.sqlite",
+          "autosim evaluate for both numerical programs",
+          "m01_score.py M01"
+        ],
+        "environment": {
+          "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %",
+          "load": [
+            "18.22",
+            "20.72",
+            "16.79"
+          ],
+          "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        },
+        "exit_codes": {
+          "evaluations": 0,
+          "independent": 0,
+          "native3": 0,
+          "new": 0
+        },
+        "next": [
+          "M03"
+        ],
+        "node": "M01",
+        "outputs_sha256": {
+          "autosim.jsonl": "72340dc0e077b59626b9171f7eea3182d9701a923844a18b691375c14faf7bd2",
+          "drift.md": "d413eee2c1cfc6a519f45a57287cfa6a2fbad1761facdc3776f9a69e6453520d",
+          "fit.json": "9d723c2e2824c510b4ced60097f2efced035fed2b935ec43ebca688fc7ad021c",
+          "information.json": "a8d525f94363f0620ce3135a91ac42632ba39267dbf08f24ba4330de9e98b7ca",
+          "method.md": "6d1cb7774ba50ffc95623c15906d7484d9cda16ae8f117cab903858f427e91e7",
+          "raw/adapter.py": "0769156e237a5e3edd2027eca31bb5847a56017ae8393e44d18874546c213251",
+          "raw/app/autosim/.gitignore": "ffce1b8e47f51d36a138c3d671889b7095e83daf8276a89729965a2ae9b65757",
+          "raw/app/autosim/__init__.py": "be4c411e4523a8676b239c1bf3abf1b77016f24f99996fc44e3cccf38c9480db",
+          "raw/app/autosim/access/quartz_block_cost.py": "4417016ee6971e81b951da41285e59334af41eda11704a1832584e4988df1b7c",
+          "raw/app/autosim/data/quartz_block_cost/split_manifest.json": "f609862e76eea8fc421f13d4fa1551bb1615eb49700cd10901d5395b3af5dd4f",
+          "raw/app/autosim/data/quartz_block_cost/trajectories.npz": "c38690666894651f036bb917c1797e06ef3f4093dff72a6f2002090a3846e27c",
+          "raw/app/autosim/descriptions/quartz_block_cost.md": "853654127b682443606d2f3a177a5089fd7685e37cc3252b7339c41c4ff67512",
+          "raw/app/autosim/goals/quartz_block_cost.json": "e1c17851a9af90576c06967c798c496b042074a4e3a213f05c36a9c2bab20462",
+          "raw/app/autosim/metrics/quartz_block_cost.json": "fe2c075c20488b1b4f4046e271c3471fa28b529fe3b1b58f5e8c479b07871242",
+          "raw/app/autosim/metrics/quartz_block_cost.py": "62108189ee430c1aad48ef467e335fa8e0d6bcfb2b119eba290cd068f67f231d",
+          "raw/app/autosim/problem.json": "fe22a1c3b32b215eaaf654fdbad44bbdc5223b02308cb3f161edf4a4c6ddcda0",
+          "raw/cost.npz": "660034ecadfb944d8a1180995edd0fb45aa8963984d928d881151ec3bdefbc60",
+          "raw/cpu.blocks": "f97ab2dd0694994e99e39ecb98d913374f3289f95ec73fe4e04914912bc1bd63",
+          "raw/data.log": "810d56717f59dc0f0ae4dad044de8f7fd5cc5fb421218628a2a6d8525e729dad",
+          "raw/draft.json": "13ff6081b9b6aa72a00698d0940e52c9d71a4b99dce09240f0b49d728f82ce4b",
+          "raw/eval-13dbbf7f-b439-4f52-b42d-4ba3ab52e754.json": "127ea0f16ae5d3b0781b7ac05123a89020fb953f6272328f2d8a26b3ae67f44c",
+          "raw/eval-13dbbf7f-b439-4f52-b42d-4ba3ab52e754.log": "b19491b48a3582150b702fb62fbe52f6d055f9d1a77f4ebf9499d7d5e5202a1a",
+          "raw/eval-15bedf1d-1a81-4f63-ab0b-827a36305666.json": "45144ddaf68e2356dab8aa3d506c0d922c629c1192e025e71b82b23ae7f7c53c",
+          "raw/eval-15bedf1d-1a81-4f63-ab0b-827a36305666.log": "92e1df76add743202db1d10f96abd99d62699249cc436ca600d83ea2ef8f5b87",
+          "raw/initial-score-empty.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw/native1.log": "d2e08dc76afecc07a0619c0e6b472d41f46b3e45b2ca24037af93d2885958735",
+          "raw/native1/application-seed.json": "899dd4239a71f7ada9aa2b5609d1afd69438c826362ecc70f5c50e9bf0e765be",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/candidate.py": "fea3c3143c911d8f4543c27db5c8bd3bf7007ac41f3c9960c04838c9f0d22a79",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/event.json": "1bb41a579b18eb5406b58606b9fd19e5c033ec48f371dbb0269916cb7638e735",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/manifest.json": "bb5f4071a928f7638b46c55236dcbe81b3010ddfac6662dde6a6fead9febceeb",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/observations/dataset_observation.png": "bdce34a7d5e8cbb841cb85a4935123448443146d30a72a0081934629c251e841",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/prompt.md": "65593be7285f9379169884e970308f982f6f8e575dcff3d623285ca98d3b3d6e",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/prompt_summary.md": "d34881eb42336c039c749c707804a55d757b49ed289900ef48473c65d6d7cdec",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/reply_summary.md": "905e100f87d78694361d2cf8edcd410b283d0922dd3e5f5ca6bd62f66aeca575",
+          "raw/native1/attempts/1bb843e9-152e-4ce7-ac59-b3aab32cac32/transcript.log": "c226d04e40263640198992755a1ff588217f2fa7c4e34c3fc725e77ccbd12a2a",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/candidate.py": "fea3c3143c911d8f4543c27db5c8bd3bf7007ac41f3c9960c04838c9f0d22a79",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/event.json": "a4825e3c1e6e37706c212e14a5d3821e66e79b6b2ad2543c1d414dfd140465c8",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/manifest.json": "6b03b856a389bdddef4e91065e9aa0a4e7011bd278aff20969f0270c4431ff6e",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/observations/candidate_residual.png": "662724b9e6dd1b490b8b30c6fb34c025bf1417581f80e3c9dfd5989424521878",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/observations/dataset_observation.png": "bdce34a7d5e8cbb841cb85a4935123448443146d30a72a0081934629c251e841",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/prompt.md": "f65968a658454a33a6c21756598bb3ea7c1ea850cc06d87ab30a747cece5371b",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/prompt_selection.md": "e0467d7d0de1a997b5f4fa4e00c318ec753f64fcee7890ae6bc4e64199acd2c7",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/prompt_summary.md": "8cc552979eb530b2948d5af9c59dedcf8bd43743df8d6c1fb9571e536c91b654",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/reply_selection.md": "2a98d203a667c810b418f9984a6648c3412d2af4aeaf1924a5fa7810034cc14a",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/reply_summary.md": "905e100f87d78694361d2cf8edcd410b283d0922dd3e5f5ca6bd62f66aeca575",
+          "raw/native1/attempts/56cd292b-516a-4a07-96ad-472167e07dcf/transcript.log": "c226d04e40263640198992755a1ff588217f2fa7c4e34c3fc725e77ccbd12a2a",
+          "raw/native1/call_usage.jsonl": "ce72c2f658d456ce2c1072a782ebd93acc4480db98752a6128810f99f35b21fe",
+          "raw/native1/kb.sqlite": "b152bd065fadbbd0d80eb346963f014a3faffd36a7238f7e33695506bdbc654a",
+          "raw/native1/metrics.json": "0a1b060bdd1357aa71535cb7d82a03148b5abdd8aeff7034b3d634aabbcc1490",
+          "raw/native1/problem/quartz_block_cost/goal.json": "6395b03bbe6c679da2d0838e4e27c7a9b281a0613aebff4bad33ab856d18f452",
+          "raw/native1/rollouts/quartz_block_cost-v1@1bb843e9.npz": "e7dbf53574847f6bba5b7e9919639b04a5e1b3c07f46a867f5688e3733917637",
+          "raw/native1/rollouts/quartz_block_cost-v2@56cd292b.npz": "9deb112b2743065e2d9c707b5ad636cde635eb73600d3db03fea51175aaa8977",
+          "raw/native1/run.json": "ae0999249a054525a2d95d74f13df89108775a9abf01c357a4a866f3b79f3eee",
+          "raw/native1/skill/AGENTS.md": "9c421eb37410b6921491592c67ee11798ea59c7383f803c6d00eaec2181eaa3f",
+          "raw/native1/skill/autosim/SKILL.md": "4c2035e067ba15bca5404a9b73e0391ab20760daf7744558cce15a92ea54e1b6",
+          "raw/native1/skill/autosim/references/capabilities.md": "d36ecb4dc7eb8c1e271d547af8a728ce6862ea306f7c403c74014f2356f722c0",
+          "raw/native1/skill/autosim/references/contract.md": "3cbf91caafe987f17d90e74b55a25af391c876966f05b87db58fe079188bfcdb",
+          "raw/native1/skill/autosim/references/environment.md": "50385bf3ff580176a2d96e3fbf2d66c8a7fccbd28b218baa0a498defe857b51a",
+          "raw/native1/skill/autosim/references/evaluation.md": "aeb2a9497965edc3cd01e291fb728a56854a49b7934d5c5e0c477906959bcc70",
+          "raw/native1/skill/autosim/references/kb.md": "39413fd0e6678e4058c60f7f75a3dd840785331c4e178c78e38de544e22bb626",
+          "raw/native1/skill/autosim/references/observation.md": "0242b75357218fca9d64f2e353f07bb6d0b05327068a09262ff76de75a111a5c",
+          "raw/native1/status.json": "04725e9797a6920f16cc48235514a7246a7efd49af2b3bba3f96acbe230f5281",
+          "raw/native1/summary.md": "e9d663bd684c834e6d14fed9de28a81a57363c376a026fd9ae3aef0e3d88b662",
+          "raw/native1/tool_calls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw/native1/trace.jsonl": "df1ab7e62ab325d7e9b14bb325c0465b1d923734aa1449ba1563e748561b269e",
+          "raw/native1_adapter.py": "b0c586615bc50324794e15dd146065315c766a81703a4d4895fe6fd0cb0e20a5",
+          "raw/native2.log": "ef708e42a2ffb605c863b4b54c04b3cef100b9952d379d781446937edfc42496",
+          "raw/native2/application-seed.json": "899dd4239a71f7ada9aa2b5609d1afd69438c826362ecc70f5c50e9bf0e765be",
+          "raw/native2/attempts/13dbbf7f-b439-4f52-b42d-4ba3ab52e754/candidate.py": "fea3c3143c911d8f4543c27db5c8bd3bf7007ac41f3c9960c04838c9f0d22a79",
+          "raw/native2/attempts/13dbbf7f-b439-4f52-b42d-4ba3ab52e754/event.json": "ff07d0bb962da1ff6b678652251d583f13e86b4a7de382a7e79a7642a380fa5b",
+          "raw/native2/attempts/13dbbf7f-b439-4f52-b42d-4ba3ab52e754/manifest.json": "9ee4ea8ee487aa7f6a4446fdcf1dbc1ef432ac251281a1b31df01d8bb5e99fb2",
+          "raw/native2/attempts/13dbbf7f-b439-4f52-b42d-4ba3ab52e754/observations/dataset_observation.png": "bdce34a7d5e8cbb841cb85a4935123448443146d30a72a0081934629c251e841",
+          "raw/native2/attempts/13dbbf7f-b439-4f52-b42d-4ba3ab52e754/prompt.md": "2c4c28d9651916df4188cac8aed61b437ece09f7ea2ad501c7ab4a3a4e505e9b",
+          "raw/native2/attempts/13dbbf7f-b439-4f52-b42d-4ba3ab52e754/prompt_summary.md": "d34881eb42336c039c749c707804a55d757b49ed289900ef48473c65d6d7cdec",
+          "raw/native2/attempts/13dbbf7f-b439-4f52-b42d-4ba3ab52e754/reply_summary.md": "905e100f87d78694361d2cf8edcd410b283d0922dd3e5f5ca6bd62f66aeca575",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/candidate.py": "22c6b00552df2fbc26fc5484ab2fd3a85b0e1f293748169c3df7ab0b19b27015",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/event.json": "39b1af844ad9c8c60b2e516ccc73ac984c978b740579301f9b201f3e10a5e4bf",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/manifest.json": "85180ef68c0ee95f3385875f0906d88e02a09174db858e2420fcbc47758c1009",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/observations/candidate_residual.png": "662724b9e6dd1b490b8b30c6fb34c025bf1417581f80e3c9dfd5989424521878",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/observations/dataset_observation.png": "bdce34a7d5e8cbb841cb85a4935123448443146d30a72a0081934629c251e841",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/prompt.md": "9bf7eadff0c8feddcb28139795baff7f15d8b6179e152c0153c7a57d0b027493",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/prompt_selection.md": "e0467d7d0de1a997b5f4fa4e00c318ec753f64fcee7890ae6bc4e64199acd2c7",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/prompt_summary.md": "2d8bc07eb282acbe5b85623d4d9211a284d7ac4f6abdacd45459e189580623ed",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/reply_selection.md": "920f1d9c006c97cd866f111a71a748a52c5f93236e13b4f1a60107053fe7c9cd",
+          "raw/native2/attempts/15bedf1d-1a81-4f63-ab0b-827a36305666/reply_summary.md": "905e100f87d78694361d2cf8edcd410b283d0922dd3e5f5ca6bd62f66aeca575",
+          "raw/native2/call_usage.jsonl": "4bccea3e8029219cd5aa7f352ed9e42736de949a011a82a15ef5d3f47f5291d5",
+          "raw/native2/kb.sqlite": "5f04c1f3733fae53835a14a6fbcba3e13956ea91417f4d060d1f728069de9da8",
+          "raw/native2/metrics.json": "6018cee95cd25cf2ef9f82baff0d5303d7b190e006cdd9bdd9a9c1dbacb2c022",
+          "raw/native2/problem/quartz_block_cost/goal.json": "6395b03bbe6c679da2d0838e4e27c7a9b281a0613aebff4bad33ab856d18f452",
+          "raw/native2/rollouts/quartz_block_cost-v1@13dbbf7f.npz": "e7dbf53574847f6bba5b7e9919639b04a5e1b3c07f46a867f5688e3733917637",
+          "raw/native2/rollouts/quartz_block_cost-v2@15bedf1d.npz": "c9ba1d4c5be948cdefb346d9c2e3e0942bbfdb2d4402aab92ccf030b2381ed21",
+          "raw/native2/run.json": "56b488ec43278bc81515579c06b82a681e78d30d62e0f0d3b55c318d0e05dc53",
+          "raw/native2/skill/AGENTS.md": "9c421eb37410b6921491592c67ee11798ea59c7383f803c6d00eaec2181eaa3f",
+          "raw/native2/skill/autosim/SKILL.md": "4c2035e067ba15bca5404a9b73e0391ab20760daf7744558cce15a92ea54e1b6",
+          "raw/native2/skill/autosim/references/capabilities.md": "d36ecb4dc7eb8c1e271d547af8a728ce6862ea306f7c403c74014f2356f722c0",
+          "raw/native2/skill/autosim/references/contract.md": "3cbf91caafe987f17d90e74b55a25af391c876966f05b87db58fe079188bfcdb",
+          "raw/native2/skill/autosim/references/environment.md": "50385bf3ff580176a2d96e3fbf2d66c8a7fccbd28b218baa0a498defe857b51a",
+          "raw/native2/skill/autosim/references/evaluation.md": "aeb2a9497965edc3cd01e291fb728a56854a49b7934d5c5e0c477906959bcc70",
+          "raw/native2/skill/autosim/references/kb.md": "39413fd0e6678e4058c60f7f75a3dd840785331c4e178c78e38de544e22bb626",
+          "raw/native2/skill/autosim/references/observation.md": "0242b75357218fca9d64f2e353f07bb6d0b05327068a09262ff76de75a111a5c",
+          "raw/native2/status.json": "132ec0dd655ca85aa99d903666b210145d6d05e0a6187a6de7dd511ed73074d7",
+          "raw/native2/summary.md": "0fe2533754a57909d32aa8922e98ae47f70b09a6cb222bf538f4489973f371ce",
+          "raw/native2/tool_calls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw/native2/trace.jsonl": "9e7432f5220c9224108a4dfdfa7bf3240cad1215e3f83c70ce8c0f8a1b0b9a83",
+          "raw/native2_adapter.py": "92ce8e58fef68a912478f6228804ecf7ef18e762ae42a51f2eabaa27a1bac73e",
+          "raw/native3.log": "46cd013363504a2c59d3da96fbb7928f020ffb14312ef793760680222d5028dc",
+          "raw/native3/application-seed.json": "899dd4239a71f7ada9aa2b5609d1afd69438c826362ecc70f5c50e9bf0e765be",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/candidate.py": "8443a18a8be790296ad5fb0cfc7b09dc20281a8dcedadedb57b69480721e8910",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/event.json": "d23308f8aab4ddf059e140b952a7e07bf6ade88c8a8229496b4d2e5ce028ba81",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/manifest.json": "db921a9d9eddf37a727579f3e834669def0e6ca980dd3e34abecde956f3a218a",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/observations/candidate_residual.png": "662724b9e6dd1b490b8b30c6fb34c025bf1417581f80e3c9dfd5989424521878",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/observations/dataset_observation.png": "bdce34a7d5e8cbb841cb85a4935123448443146d30a72a0081934629c251e841",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/prompt.md": "3e0abea8405043037f24af84e8774b11b529b2b96bb7e109e73cb4be93b521d7",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/prompt_selection.md": "e0467d7d0de1a997b5f4fa4e00c318ec753f64fcee7890ae6bc4e64199acd2c7",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/prompt_summary.md": "8e8b79c5396019047e30d16db96d21fb0b6a5715d681d1ea79427dcde137ccc9",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/reply_selection.md": "920f1d9c006c97cd866f111a71a748a52c5f93236e13b4f1a60107053fe7c9cd",
+          "raw/native3/attempts/b3bca372-09d1-47ab-b3d9-03c9369688b2/reply_summary.md": "905e100f87d78694361d2cf8edcd410b283d0922dd3e5f5ca6bd62f66aeca575",
+          "raw/native3/attempts/e1acd64f-1ace-445f-a133-e8b017f36aa8/candidate.py": "fea3c3143c911d8f4543c27db5c8bd3bf7007ac41f3c9960c04838c9f0d22a79",
+          "raw/native3/attempts/e1acd64f-1ace-445f-a133-e8b017f36aa8/event.json": "5c61a62461ca96f21d5a5ae89621cce598d9920d28e90c2b7248167fb8ae2431",
+          "raw/native3/attempts/e1acd64f-1ace-445f-a133-e8b017f36aa8/manifest.json": "af15ddb015f7aa8549f7214e8b7518605a8fc121b141f87a2aa0a32129d188aa",
+          "raw/native3/attempts/e1acd64f-1ace-445f-a133-e8b017f36aa8/observations/dataset_observation.png": "bdce34a7d5e8cbb841cb85a4935123448443146d30a72a0081934629c251e841",
+          "raw/native3/attempts/e1acd64f-1ace-445f-a133-e8b017f36aa8/prompt.md": "2c4c28d9651916df4188cac8aed61b437ece09f7ea2ad501c7ab4a3a4e505e9b",
+          "raw/native3/attempts/e1acd64f-1ace-445f-a133-e8b017f36aa8/prompt_summary.md": "d34881eb42336c039c749c707804a55d757b49ed289900ef48473c65d6d7cdec",
+          "raw/native3/attempts/e1acd64f-1ace-445f-a133-e8b017f36aa8/reply_summary.md": "905e100f87d78694361d2cf8edcd410b283d0922dd3e5f5ca6bd62f66aeca575",
+          "raw/native3/call_usage.jsonl": "6d40dc279fd2eab25edffce6c0f213a8d8939552cab53c34074fbb96c61b75a2",
+          "raw/native3/kb.sqlite": "4fe1db66befc9bc559ef5f311eeedb81d005851c4e876b907be136acdb3eda05",
+          "raw/native3/metrics.json": "1025482173560bcb040488564b8015d755336054526a9689abcdab5a9149dca1",
+          "raw/native3/problem/quartz_block_cost/goal.json": "6395b03bbe6c679da2d0838e4e27c7a9b281a0613aebff4bad33ab856d18f452",
+          "raw/native3/rollouts/quartz_block_cost-v1@e1acd64f.npz": "e7dbf53574847f6bba5b7e9919639b04a5e1b3c07f46a867f5688e3733917637",
+          "raw/native3/rollouts/quartz_block_cost-v2@b3bca372.npz": "de91be54eb413deaba99c45721207f623aae505d32440f67ed421becbbb56513",
+          "raw/native3/run.json": "b3ba2b54d35ccc433ea072b7b1ecae24b6995acac0e101ab7dd3000f825dd1d3",
+          "raw/native3/skill/AGENTS.md": "9c421eb37410b6921491592c67ee11798ea59c7383f803c6d00eaec2181eaa3f",
+          "raw/native3/skill/autosim/SKILL.md": "4c2035e067ba15bca5404a9b73e0391ab20760daf7744558cce15a92ea54e1b6",
+          "raw/native3/skill/autosim/references/capabilities.md": "d36ecb4dc7eb8c1e271d547af8a728ce6862ea306f7c403c74014f2356f722c0",
+          "raw/native3/skill/autosim/references/contract.md": "3cbf91caafe987f17d90e74b55a25af391c876966f05b87db58fe079188bfcdb",
+          "raw/native3/skill/autosim/references/environment.md": "50385bf3ff580176a2d96e3fbf2d66c8a7fccbd28b218baa0a498defe857b51a",
+          "raw/native3/skill/autosim/references/evaluation.md": "aeb2a9497965edc3cd01e291fb728a56854a49b7934d5c5e0c477906959bcc70",
+          "raw/native3/skill/autosim/references/kb.md": "39413fd0e6678e4058c60f7f75a3dd840785331c4e178c78e38de544e22bb626",
+          "raw/native3/skill/autosim/references/observation.md": "0242b75357218fca9d64f2e353f07bb6d0b05327068a09262ff76de75a111a5c",
+          "raw/native3/status.json": "20decb9334d52a72ceb0fe4605477fa821859d74fa6074258828869a6ddf6e17",
+          "raw/native3/summary.md": "89974da07d34cce6330fe08ae4aadafb654e40e91e21d808335c17bfa43b070f",
+          "raw/native3/tool_calls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw/native3/trace.jsonl": "9eea333b856a784b3f9d58a023f17735668bde7fe9d13c832e91b2e7a3e829df",
+          "raw/new.log": "20bda930cd6c7d9a5af38db565d76e1668e83f41e0b104162af9527274658ee9",
+          "raw/queries.json": "c60a4572e1aea520a468dbf6cb2134c17cb3e9dc13e090a19c56f293a96b153e"
+        },
+        "parents": [
+          "C05"
+        ],
+        "research_branch": "research/quartz-v1.2-convergence-20261215",
+        "research_commit": "adefd1d495c882aca0f697302d69d44445e9af47",
+        "research_dirty": false,
+        "research_input": "43c9e5803e99907ba09710048ba9093ab8499b95",
+        "research_tree": "f38d08635b71a3e4ee1c636726c05db166ba2cb5",
+        "run": "v12conv",
+        "schema": "quartz_v12conv_node_receipt/1",
+        "status": "DONE",
+        "timestamp_utc": "2026-12-19T05:19:00Z",
+        "verdict": "AutoSim 0.1.2 scripted native search and independent evaluate, 36 grouped trajectories x 8 frames. Reject child. Versions 1 and 2 on the same exploratory splits. No risk guarantee."
+      }
+    },
+    "attempt-7": {
+      "autosim.jsonl": [
+        {
+          "adopted": false,
+          "id": "quartz_block_cost-v1",
+          "parents": [],
+          "scale": 1.0,
+          "scores": {
+            "test": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 353.0068794774272,
+                "pinball99_us": 3.5300687947742735,
+                "pooled_rmse_us": 581.196472370092,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 74.92117460317462,
+                "pinball99_us": 63.89250952380954,
+                "pooled_rmse_us": 193.8234237543879,
+                "under": 0.49206349206349204
+              },
+              "residual": {
+                "mean_frame_rmse_us": 111.8731204825321,
+                "pinball99_us": 108.31366831600292,
+                "pooled_rmse_us": 269.88493755806456,
+                "under": 0.7619047619047619
+              }
+            },
+            "val": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 473.2106803888765,
+                "pinball99_us": 4.732106803888764,
+                "pooled_rmse_us": 819.9246572453894,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 84.36,
+                "pinball99_us": 55.725217777777786,
+                "pooled_rmse_us": 186.78447213146114,
+                "under": 0.42857142857142855
+              },
+              "residual": {
+                "mean_frame_rmse_us": 105.02690562173385,
+                "pinball99_us": 97.990758378775,
+                "pooled_rmse_us": 262.3515562962629,
+                "under": 0.6825396825396826
+              }
+            }
+          },
+          "sha256": "fea3c3143c911d8f4543c27db5c8bd3bf7007ac41f3c9960c04838c9f0d22a79"
+        },
+        {
+          "adopted": false,
+          "id": "quartz_block_cost-v2",
+          "parents": [
+            "quartz_block_cost-v1"
+          ],
+          "scale": 0.8508006456009385,
+          "scores": {
+            "test": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 353.0068794774272,
+                "pinball99_us": 3.5300687947742735,
+                "pooled_rmse_us": 581.196472370092,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 74.92117460317462,
+                "pinball99_us": 63.89250952380954,
+                "pooled_rmse_us": 193.8234237543879,
+                "under": 0.49206349206349204
+              },
+              "residual": {
+                "mean_frame_rmse_us": 111.8731204825321,
+                "pinball99_us": 108.31366831600292,
+                "pooled_rmse_us": 269.88493755806456,
+                "under": 0.7619047619047619
+              }
+            },
+            "val": {
+              "empirical_tail": {
+                "mean_frame_rmse_us": 473.2106803888765,
+                "pinball99_us": 4.732106803888764,
+                "pooled_rmse_us": 819.9246572453894,
+                "under": 0.0
+              },
+              "persistence": {
+                "mean_frame_rmse_us": 84.36,
+                "pinball99_us": 55.725217777777786,
+                "pooled_rmse_us": 186.78447213146114,
+                "under": 0.42857142857142855
+              },
+              "residual": {
+                "mean_frame_rmse_us": 105.02690562173385,
+                "pinball99_us": 97.990758378775,
+                "pooled_rmse_us": 262.3515562962629,
+                "under": 0.6825396825396826
+              }
+            }
+          },
+          "sha256": "8443a18a8be790296ad5fb0cfc7b09dc20281a8dcedadedb57b69480721e8910"
+        }
+      ],
+      "files": [
+        "autosim.jsonl",
+        "bindings.json",
+        "drift.md",
+        "fit.json",
+        "information.json",
+        "raw_manifest.sha256",
+        "receipt.json"
+      ],
+      "receipt.json": {
+        "attempt": 7,
+        "commands": [
+          "rc_bind.py M01",
+          "m01_fit.py and m01_score.py on immutable original arrays"
+        ],
+        "environment": {
+          "gpu": "NVIDIA GeForce RTX 3070, 96 MiB, 0 %",
+          "load": [
+            "5.40",
+            "6.83",
+            "6.14"
+          ],
+          "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        },
+        "exit_codes": {
+          "verification": 0
+        },
+        "next": [
+          "M02"
+        ],
+        "node": "M01",
+        "outputs_sha256": {
+          "autosim.jsonl": "72340dc0e077b59626b9171f7eea3182d9701a923844a18b691375c14faf7bd2",
+          "bindings.json": "e54ff9f76a0b8ce8492a5768e8f111d43d5622454e6bc2b2bf1cc93055c0f865",
+          "drift.md": "734368cdff1a2804223fe954a29a8b77c0118ecdffaa1264337efdc3819844e2",
+          "fit.json": "9d723c2e2824c510b4ced60097f2efced035fed2b935ec43ebca688fc7ad021c",
+          "information.json": "a8d525f94363f0620ce3135a91ac42632ba39267dbf08f24ba4330de9e98b7ca"
+        },
+        "parents": [
+          "C05"
+        ],
+        "research_branch": "research/quartz-v1.2-convergence-20261215",
+        "research_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+        "research_dirty": false,
+        "research_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+        "run": "v12conv",
+        "schema": "quartz_v12conv_node_receipt/1",
+        "status": "DONE",
+        "timestamp_utc": "2026-12-19T07:57:51Z",
+        "verdict": "Recover both native AutoSim attempts and replicate residual scores exactly, child still rejected"
+      }
+    },
+    "recomputed_36x8_cpu": {
+      "cost_npz": "attempt-1/M01/raw/cost.npz",
+      "n_test": 9,
+      "n_total": 36,
+      "n_train": 18,
+      "n_val": 9,
+      "scale": 0.8508006456009385,
+      "val_mae_child_us": 105.02690562173385,
+      "val_mae_parent_us": 84.36,
+      "val_rmse_child_us": 262.3515562962629,
+      "val_rmse_parent_us": 186.78447213146114,
+      "val_underpred_child_pct": 68.25396825396825,
+      "val_underpred_parent_pct": 42.857142857142854
+    }
+  },
+  "v12_receipts_and_hashes": {
+    "all_attempts_raw_manifest_hashes": 3116,
+    "attempt7_raw_manifest_hashes": 1184,
+    "attempt_counts": {
+      "attempt-1": 20,
+      "attempt-2": 2,
+      "attempt-3": 2,
+      "attempt-4": 5,
+      "attempt-5": 11,
+      "attempt-6": 2,
+      "attempt-7": 19
+    },
+    "statuses": {
+      "DONE": 56,
+      "FAILED": 4,
+      "HOLD": 1
+    },
+    "total_receipts": 61
+  }
+}
