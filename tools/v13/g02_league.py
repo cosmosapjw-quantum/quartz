@@ -134,7 +134,7 @@ def main() -> int:
     out_dir = RUN / "attempt-1/G02"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G02.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-4/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-5/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
 

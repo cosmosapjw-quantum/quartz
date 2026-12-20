@@ -37,6 +37,7 @@ def build_bank(
     g01_count_per_lane: int = 800,
     confirm_k: int = 1,
     prev_bank_paths: list[Path] | None = None,
+    prev_exposed_schedules: list[Path] | None = None,
 ) -> dict:
     # Load historical v1.2 opening hashes (and prior k<confirm_k g01_p8 hashes) to avoid reuse on large lanes
     v12_bank_p = RUN12 / "attempt-5/C03/raw/bank.json"
@@ -54,6 +55,13 @@ def build_bank(
                 for op_rec in pobj.get("bank", {}).get("g01_p8", {}).get(l, []):
                     h_prev = op_rec.get("opening_hash") or opening_canonical_hash(l, op_rec["moves"])
                     v12_hashes[l].add(h_prev)
+    for sp_p in (prev_exposed_schedules or []):
+        if sp_p.is_file():
+            for line in sp_p.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    if row.get("lane") in v12_hashes and row.get("opening_hash"):
+                        v12_hashes[row["lane"]].add(row["opening_hash"])
 
     roles = {
         "dev_pilot": (f"quartz-v1.3/dev/pilot-c08-k{confirm_k}" if confirm_k > 1 else "quartz-v1.3/dev/pilot-c08", 64),
@@ -69,7 +77,7 @@ def build_bank(
         lane_aud = {"finite_small_pool": finite_note, "v12_excluded": len(seen_large), "roles": {}}
         for role, (ns, need) in roles.items():
             # Oversample to allow filtering duplicates on large lanes
-            raw_ops = sample_openings_from_server(bin_path, lane, min(2048, need if finite_note else max(need * 2, 512)), _seed_u64(ns, lane))
+            raw_ops = sample_openings_from_server(bin_path, lane, min(8192, need if finite_note else max(need * 2, 512)), _seed_u64(ns, lane))
             chosen = []
             local_seen = set()
             for op in raw_ops:
@@ -87,7 +95,12 @@ def build_bank(
             # If a medium lane (e.g. othello6) couldn't supply enough strictly unique 2-ply openings, cycle deterministically & document
             if len(chosen) < need:
                 lane_aud["roles"][role] = {"unique_available": len(chosen), "requested": need, "cycled": True}
-                base = list(chosen) if chosen else raw_ops
+                if role == "g01_p8" and "v01_search" in bank:
+                    v01_h = {o["opening_hash"] for o in bank["v01_search"].get(lane, [])}
+                    non_v01 = [op for op in raw_ops if op["opening_hash"] not in v01_h]
+                    base = list(chosen) if chosen else (non_v01 if non_v01 else raw_ops)
+                else:
+                    base = list(chosen) if chosen else raw_ops
                 idx = 0
                 while len(chosen) < need:
                     cp = dict(base[idx % len(base)])

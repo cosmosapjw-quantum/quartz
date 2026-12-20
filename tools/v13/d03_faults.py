@@ -206,13 +206,13 @@ def _find_v13_bin() -> Path:
 
 def main() -> int:
     bin_path = _find_v13_bin()
-    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-1/D03")))
+    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-2/D03")))
     out_dir.mkdir(parents=True, exist_ok=True)
     results = {}
     wrong_success = 0
     stale_commit = 0
 
-    def run_case(name: str, lane: str, obs: Path, fault_fn, expect_root_err: bool, check_recovery: bool = True, max_rtt_ms: float = 100.0):
+    def run_case(name: str, lane: str, obs: Path, fault_fn, expect_root_err: bool, check_recovery: bool = True, max_rtt_ms: float = 100.0, extra_check=None):
         nonlocal wrong_success, stale_commit
         with tempfile.TemporaryDirectory(prefix=f"d03_{name}_") as td:
             sock = str(Path(td) / "f.sock")
@@ -224,6 +224,10 @@ def main() -> int:
                 r1 = srv.send({"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "include_visit_probs": True, "seed": 174}, timeout_ms=4000.0)
                 resp1 = r1["response"]
                 ok1 = ("error" in resp1) if expect_root_err else ("error" not in resp1 and r1["rtt_ms"] <= max_rtt_ms)
+                if expect_root_err and r1["rtt_ms"] > max_rtt_ms:
+                    ok1 = False
+                if ok1 and extra_check is not None:
+                    ok1 = bool(extra_check(resp1, r1["rtt_ms"]))
                 if expect_root_err and "error" not in resp1:
                     wrong_success += 1
                 if not ok1:
@@ -242,10 +246,25 @@ def main() -> int:
                 srv.close()
                 w.close()
 
-    # 1. Mandatory root faults (must return explicit error, never silent fallback, and stay bounded!)
-    for dms in (12, 100, 1620):
-        run_case(f"root_delay_{dms}ms", "tictactoe", OBS_TTT, lambda idx, ep, seq, items, d=dms: ("delay_ms", d) if idx == 1 else "ok", expect_root_err=True)
-    run_case("root_trickle_100ms", "tictactoe", OBS_TTT, lambda idx, ep, seq, items: ("trickle_ms", 100) if idx == 1 else "ok", expect_root_err=True)
+    # 1. Mandatory root jitter vs hang faults:
+    # - 12ms transient OS jitter completes valid mandatory GPU root (<50ms), skips optional Tier-12, marks request_deadline_miss=True.
+    # - 100ms / 1620ms hangs & trickle abort at ~65ms (<100ms) with explicit evaluator_call_failed (zero silent CPU fallback).
+    run_case(
+        "root_delay_12ms",
+        "gomoku15_omok",
+        OBS_GOMOKU,
+        lambda idx, ep, seq, items: ("delay_ms", 12) if idx == 1 else "ok",
+        expect_root_err=False,
+        max_rtt_ms=50.0,
+        extra_check=lambda r, _ms: (
+            r.get("evaluator_loaded") is True
+            and r.get("request_deadline_miss") is True
+            and int(r.get("optional_skipped", 0)) >= 1
+        ),
+    )
+    for dms in (100, 1620):
+        run_case(f"root_delay_{dms}ms", "tictactoe", OBS_TTT, lambda idx, ep, seq, items, d=dms: ("delay_ms", d) if idx == 1 else "ok", expect_root_err=True, max_rtt_ms=100.0)
+    run_case("root_trickle_100ms", "tictactoe", OBS_TTT, lambda idx, ep, seq, items: ("trickle_ms", 100) if idx == 1 else "ok", expect_root_err=True, max_rtt_ms=100.0)
     run_case("root_eof", "tictactoe", OBS_TTT, lambda idx, ep, seq, items: "eof" if idx == 1 else "ok", expect_root_err=True)
     for bad in ("bad_digest", "bad_epoch", "bad_seq", "bad_order_hash", "short_policy", "nan_value", "neg_prob", "bad_sum", "expired_skip"):
         run_case(f"root_{bad}", "tictactoe", OBS_TTT, lambda idx, ep, seq, items, b=bad: b if idx == 1 else "ok", expect_root_err=True)
@@ -306,7 +325,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_d03_faults/1",
         "node": "D03",
-        "attempt": 1,
+        "attempt": 2,
         "binary_sha256": sha256_file(bin_path),
         "n_cases": len(results),
         "wrong_success": wrong_success,
@@ -323,7 +342,7 @@ def main() -> int:
         f"- `wrong_success=0`, `stale_commit=0`, `fd_drift={results['soak_80_cycles']['fd_drift']}`, `rss_drift_mib={results['soak_80_cycles']['rss_drift_mib']:.2f}`.\n"
         f"- Mandatory root faults explicitly rejected (zero silent CPU fallback); optional delays bounded + cleanly recovered.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "cases": len(results), "fd_drift": results["soak_80_cycles"]["fd_drift"]}))
     return 0
 

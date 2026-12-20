@@ -32,7 +32,7 @@ def _sha(p: Path) -> str:
 
 
 def main() -> int:
-    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-1/C07")))
+    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-2/C07")))
     raw = attempt_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
@@ -141,7 +141,7 @@ Path({str(raw / f'tier_{tag}.json')!r}).write_text(json.dumps(data, indent=2) + 
     out = {
         "schema": "quartz_v13_c07_parity/1",
         "node": attempt_dir.name,
-        "attempt": 1,
+        "attempt": 2,
         "binary_sha256": _sha(bin_path),
         "decision_parity_9lane_mismatches": dp["summary"]["mismatches"],
         "decision_parity_requests_per_binary": dp["summary"]["requests_per_binary"],
@@ -169,10 +169,17 @@ Path({str(raw / f'tier_{tag}.json')!r}).write_text(json.dumps(data, indent=2) + 
         f"- External oracles: Othello6/8 500x2 `{oth_mism}`, Chess 500 `{chess_d['mismatches']}`, 8 engines illegal `{len(illegal)}`, Renju 305 `{renju_mism}`.\n"
         f"- Extra engines detected on PATH: `{extra_engines}`.\n- Verdict: PASS.\n"
     )
-    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"dp_mismatches": 0, "engines": len(engines_seen), "illegal": 0}}, indent=2) + "\n")
+    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"dp_mismatches": 0, "engines": len(engines_seen), "illegal": 0}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "dp_mismatches": 0, "engines": len(engines_seen), "renju_mism": renju_mism, "tiers": tier_results}))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    rc = main()
+    if "torch" in sys.modules:
+        import torch as _t
+        if _t.cuda.is_initialized():
+            _t.cuda.synchronize()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(rc)

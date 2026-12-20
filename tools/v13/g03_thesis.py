@@ -35,7 +35,7 @@ def main() -> int:
     t0 = time.time()
     out_dir = RUN / "attempt-1/G03"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-4/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-5/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
@@ -106,7 +106,7 @@ def main() -> int:
         srv.close()
 
     # 3. Pull exact regret P1/P3 from C07 live check
-    c07 = json.loads((RUN / "attempt-1/C07/parity.json").read_text())
+    c07 = json.loads((RUN / "attempt-2/C07/parity.json").read_text())
     g2 = c07["g_prod_01_02"]["G_PROD_02"]
     p1_p3_ok = (g2["exact_regret_tictactoe_quartz_prod_le_fixed"] <= 0.002) and (g2["exact_regret_othello6_quartz_prod_le_fixed"] <= 0.002)
 

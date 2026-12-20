@@ -1514,6 +1514,12 @@ impl BatchedGpuEval {
     /// - If `|legal| > 11`: 1 fast Tier-1 `[root]` call exposes exact NN priors, followed
     ///   immediately by 1 Tier-12 batch of the top-12 highest-prior uncached children BEFORE
     ///   Block 0 can poison `MctsNode.candidates` (`OnceLock`) with `ShortRollout` uniform priors.
+    ///
+    /// Hang-safety poll grace for mandatory Stage-0 root evaluations (`6.75ms + 58.25ms = 65.0ms`
+    /// in P8, strictly `< 80ms` hang-abort test and `< 100ms` ARENA extreme-stall cap).
+    /// Optional follow-up Tier-12 / PV calls remain strictly bounded by `work_dl - H_rem` (`5.65ms`).
+    const MANDATORY_ROOT_POLL_GRACE_NS173: u64 = 58_250_000;
+
     fn prefetch_prior_aligned_stage0<G: GameState>(
         &self,
         root: &G,
@@ -1528,7 +1534,7 @@ impl BatchedGpuEval {
             return Ok((0, 0.0, 0, 0));
         }
         let leg = root.legal_moves();
-        let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(3_750_000));
+        let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(Self::MANDATORY_ROOT_POLL_GRACE_NS173));
         if leg.len() <= 11 {
             return match self.prefetch_frontier_deadline(root, ply, 11, root_poll_dl, 0) {
                 Ok((ev, _)) => Ok((1, ev.value, 0, 0)),
@@ -1603,7 +1609,7 @@ impl BatchedGpuEval {
             return Ok((0, 0.0, 0, 0));
         }
         let leg = root.legal_moves();
-        let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(3_750_000));
+        let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(Self::MANDATORY_ROOT_POLL_GRACE_NS173));
         if leg.len() <= 11 {
             return match self.prefetch_frontier_deadline(root, ply, 11, root_poll_dl, 0) {
                 Ok((ev, _)) => Ok((1, ev.value, 0, 0)),
@@ -2458,7 +2464,7 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
             late_dropped += late_dr;
             ctrl.gpu_evals_done += calls;
         } else {
-            let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(3_750_000));
+            let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(BatchedGpuEval::MANDATORY_ROOT_POLL_GRACE_NS173));
             match gpu_eval.prefetch_frontier_deadline(root_state, ply, 11, root_poll_dl, 0) {
                 Ok((ev0, _)) => {
                     gpu_root_v = ev0.value;

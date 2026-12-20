@@ -42,7 +42,7 @@ def run_step(name: str, cmd: list[str], log_path: Path, env: dict | None = None,
 
 
 def main() -> int:
-    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-1/C06")))
+    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-2/C06")))
     raw = attempt_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     EXT_TMP.mkdir(parents=True, exist_ok=True)
@@ -109,12 +109,19 @@ def main() -> int:
     replay_note = "fresh_verify173_222_inputs_byte_identical"
     cmds.append({"label": "historical_replay", "rc": rc_rp, "ok": replay_ok, "note": replay_note})
 
-    # 6. Check C06 clean rebuild report (already produced or run fresh in EXT_TMP/c06_rebuild)
+    # 6. Check C06 clean rebuild report (run fresh on NVMe RUN/tmp/c06_rebuild whenever missing or stale binary SHA)
     rb_dir = EXT_TMP / "c06_rebuild"
     rb_rep_p = rb_dir / "report.json"
-    if not rb_rep_p.is_file():
-        rc_b, txt_b = run_step("clean_rebuild", ["bash", "tools/release/clean_rebuild_check.sh", "HEAD", str(rb_dir), bin_sha], raw / "rebuild.log")
+    nvme_rb = RUN / "tmp/c06_rebuild"
+    need_rb = (not rb_rep_p.is_file()) or (json.loads(rb_rep_p.read_text()).get("sha256_a") != bin_sha)
+    if need_rb:
+        if nvme_rb.exists():
+            shutil.rmtree(nvme_rb)
+        rc_b, txt_b = run_step("clean_rebuild", ["bash", "tools/release/clean_rebuild_check.sh", "HEAD", str(nvme_rb), bin_sha], raw / "rebuild.log")
         assert rc_b == 0, txt_b[-1000:]
+        rb_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(nvme_rb / "report.json", rb_rep_p)
+        shutil.rmtree(nvme_rb, ignore_errors=True)
     rb_rep = json.loads(rb_rep_p.read_text())
     assert rb_rep["bit_identical"] is True and rb_rep["absolute_host_paths_in_binary"] == 0 and rb_rep["matches_expected"] is True
     shutil.copyfile(rb_rep_p, raw / "rebuild_report.json")
@@ -122,7 +129,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_c06_regression/1",
         "node": attempt_dir.name,
-        "attempt": 1,
+        "attempt": 2,
         "binary_sha256": bin_sha,
         "cargo_release_passed": ok_r,
         "cargo_release_failed": fail_r,
@@ -149,7 +156,7 @@ def main() -> int:
         f"- G_PROD_05 server lifecycle: PASS; Clean rebuild bit-identical: PASS (`host_paths=0`).\n"
         f"- `src/games` frozen diff clean & skeleton files untouched.\n- Verdict: PASS.\n"
     )
-    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2) + "\n")
+    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2) + "\n")
     print(json.dumps({"ok": True, "cargo_passed": ok_r, "adv14": adv_passed, "pytest_tail": txt_p.splitlines()[-1]}))
     return 0
 
