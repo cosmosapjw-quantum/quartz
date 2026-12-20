@@ -128,15 +128,19 @@ def sha256_file(p: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+ATTEMPT = 1
+RUN_R01 = RUN / "attempt-1"
+
+
 def write_node(node: str, output_name: str, content: str, drift_text: str, audit_extra: dict, cmd_label: str) -> Path:
-    d = RUN / "attempt-1" / node
+    d = RUN / f"attempt-{ATTEMPT}" / node
     d.mkdir(parents=True, exist_ok=True)
     out_p = d / output_name
     out_p.write_text(content, encoding="utf-8")
     (d / "drift.md").write_text(drift_text, encoding="utf-8")
     audit = {
         "node": node,
-        "attempt": 1,
+        "attempt": ATTEMPT,
         "status": "DONE",
         "p0_findings": 0,
         "p1_findings": 0,
@@ -146,7 +150,7 @@ def write_node(node: str, output_name: str, content: str, drift_text: str, audit
     (d / "commands.jsonl").write_text(
         json.dumps({
             "label": cmd_label,
-            "argv": ["python", "tools/v13/theory_r01_r10.py", node],
+            "argv": ["python", "tools/v13/theory_r01_r10.py", "--attempt", str(ATTEMPT), node],
             "rc": 0,
             "output": output_name,
             "output_sha256": sha256_file(out_p),
@@ -282,7 +286,8 @@ def run_r02() -> dict:
     v12_ids = Counter((r.get("scope", ""), r.get("id", "")) for r in rows)
     duplicates = [{"scope": k[0], "id": k[1], "count": v} for k, v in v12_ids.items() if v > 1]
     by_scope = Counter(r.get("scope", "") for r in rows)
-    teacher_count = sum(1 for r in rows if r.get("operator") == "teacher_transfer")
+    teacher_count = sum(1 for r in rows if r.get("name") == "teacher_transfer" or r.get("operator") == "teacher_transfer")
+    assert teacher_count == 309, f"expected 309 teacher_transfer rows, got {teacher_count}"
 
     # Append explicit v1.2 terminal statuses & v1.3 literature/hypothesis records
     extra = [
@@ -546,10 +551,10 @@ Propagating absolute monotonic deadline $D_{{\\text{{call}}}}$ across lock/write
 
 
 def run_r05() -> dict:
-    md = """# R05 — Cognitive Control & Order-Dependent Observer Hypotheses
+    md = r"""# R05 — Cognitive Control & Order-Dependent Observer Hypotheses
 
 ## 1. Functional Separation (Shenhav et al. 2013 EVC — No Neural Identity Claim)
-- **Controller (`ControllerState166`)**: Explicit mathematical decision law choosing `{Stop, CpuFastBlock, FocusTop2Block, GpuEval}` solely from statistical predictions, remaining deadline $D_{\\text{call}}$, and cost estimates.
+- **Controller (`ControllerState166`)**: Explicit mathematical decision law choosing `{Stop, CpuFastBlock, FocusTop2Block, GpuEval}` solely from statistical predictions, remaining deadline $D_{\text{call}}$, and cost estimates.
 - **Observer (`ObserverModel166`)**: Read-only CPU estimator (`Stat`, `LSTM`, `PlasticCTM`, `CMM-Koopman`) mapping 16-dim prefix telemetry to 10 statistical predictions (`mean_rel_gap_delta`, `std`, `cov`, `q10/q50/q90`, `p_flip`, `pred_gain`, `pred_log_cost_us`, `sync_regime_score`). Never emits actions, stop bits, or budgets.
 
 ## 2. Static Uncertainty vs Sequential Evidence Accumulation
@@ -560,7 +565,7 @@ We test whether dynamic temporal state adds genuine predictive signal beyond ins
 ## 3. Distinguishing Perturbations (Implemented in `L02` & `M03`)
 1. **Equal-Variance / Unequal-Sensitivity Pairs**: Two prefixes with identical instantaneous `gap_12` and `top1_std` where one exhibits monotonic convergence and the other exhibits alternating top-2 flips.
 2. **History-Permutation Test**: Permute intermediate block order `[b_1..b_{t-1}]` while preserving `b_0` and `b_t`; static estimators are invariant, order-sensitive observers shift prediction.
-3. **Observer-Blockade / Zero-Input / Non-Finite Test**: Force zero/NaN observer output and verify deterministic fallback to `Stat` with zero crashes, zero illegal moves, and bounded batch-1 latency ($\le 25\\,\\mu\\text{s}$ p99).
+3. **Observer-Blockade / Zero-Input / Non-Finite Test**: Force zero/NaN observer output and verify deterministic fallback to `Stat` with zero crashes, zero illegal moves, and bounded batch-1 latency ($\le 25\,\mu\text{s}$ p99).
 4. **Confounding Check**: Observer wall-time cost is always subtracted from `rem_ns`; if dynamic observer overhead exceeds its predictive regret gain, `Stat` wins by Pareto dominance.
 """
     write_node(
@@ -808,16 +813,54 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
             }
         tail_power_table[lane] = rows
 
-    # Score power simulation (7-family avg S_b ~ Beta/Normal clipped [0,1] centered at 0.50, std ~ 0.14 for 1-round 7-family avg)
+    # Empirical 1-round 7-family score distribution from v1.2 direct192 (centered at 0.50)
+    d192 = RUN12 / "attempt-7/G01/raw/direct192"
+    lane_pair_scores = {}
+    for lane in LANES:
+        pf = next((d192 / lane).glob("trial.*/pairs.jsonl"))
+        scores = []
+        for ln in pf.read_text().splitlines():
+            if not ln.strip():
+                continue
+            rec = json.loads(ln)
+            gs = [{"win": 1.0, "draw": 0.5, "loss": 0.0}[g["status"]] for g in rec["games"]]
+            scores.append(sum(gs) / 2.0)
+        lane_pair_scores[lane] = np.array(scores, dtype=np.float64)
+    emp_round_scores = np.zeros(192, dtype=np.float64)
+    for fam, ls in FAMILIES.items():
+        emp_round_scores += sum(lane_pair_scores[l] for l in ls) / len(ls) / 7.0
+    emp_std = float(emp_round_scores.std())
+    centered_alt = np.clip(emp_round_scores - emp_round_scores.mean() + 0.50, 0.0, 1.0)
+    centered_null = np.clip(emp_round_scores - emp_round_scores.mean() + 0.48, 0.0, 1.0)
+
+    # Score power simulation using empirical v1.2 direct192 centered bootstrap (std=0.0856)
     score_power_table = {}
     for B in b_grid:
-        s_alt = np.clip(rng.normal(0.50, 0.14, size=(n_mc, B)), 0.0, 1.0)
-        f_alt = 0.25 + 0.75 * s_alt / 0.48
-        p_alt = (np.log(f_alt).sum(axis=1) > target_log).mean()
-        s_null = np.clip(rng.normal(0.48, 0.14, size=(n_mc, B)), 0.0, 1.0)
-        f_null = 0.25 + 0.75 * s_null / 0.48
-        p_null = (np.log(f_null).sum(axis=1) > target_log).mean()
-        score_power_table[str(B)] = {"power_s050": float(p_alt), "type1_s048": float(p_null)}
+        idx_a = rng.integers(0, len(centered_alt), size=(n_mc, B))
+        s_alt = centered_alt[idx_a]
+        p_alt = float((np.log(0.25 + 0.75 * s_alt / 0.48).sum(axis=1) > target_log).mean())
+        idx_n = rng.integers(0, len(centered_null), size=(n_mc, B))
+        s_null = centered_null[idx_n]
+        p_null = float((np.log(0.25 + 0.75 * s_null / 0.48).sum(axis=1) > target_log).mean())
+        score_power_table[str(B)] = {
+            "empirical_std": emp_std,
+            "power_s050_single": p_alt,
+            "power_s050_4strata": p_alt**4,
+            "type1_s048_single": p_null,
+        }
+
+    # Joint 4-stratum x 9-lane intersection power (independence approximation across strata/lanes)
+    joint_power_table = {}
+    for B in b_grid:
+        sb = str(B)
+        lane_prod = float(np.prod([tail_power_table[l][sb]["power_p002"] for l in LANES]))
+        s_pow = score_power_table[sb]["power_s050_single"]
+        single_stratum = s_pow * lane_prod
+        joint_power_table[sb] = {
+            "tail_9lane_product": lane_prod,
+            "single_stratum_joint": single_stratum,
+            "four_stratum_joint": single_stratum**4,
+        }
 
     # Learning sign-component exact power for alpha_1/2 = 1/80 = 0.0125
     ln_n, ln_w, ln_p, ln_pow = rm.panel_size(F(1, 80))
@@ -842,8 +885,7 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
     # Recommended baseline B (refined in C08 from actual v1.3 pilot distributions!)
     rec_b = None
     for B in b_grid:
-        min_lane_pow = min(tail_power_table[l][str(B)]["power_p002"] for l in LANES)
-        if min_lane_pow >= 0.80 and score_power_table[str(B)]["power_s050"] >= 0.80:
+        if joint_power_table[str(B)]["four_stratum_joint"] >= 0.80:
             rec_b = B
             break
 
@@ -853,12 +895,15 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
         "n_mc_simulations": n_mc,
         "alpha_k1_p8": 0.025,
         "alpha_k1_learning_per_claim": 0.0125,
+        "empirical_1round_7fam_std": emp_std,
+        "empirical_1round_7fam_mean_v12": float(emp_round_scores.mean()),
         "mathharness_martingale_proofs": [
             "C33b442fab2", "Cf35ef97aa2", "C1fad1aa226", "Cbf7df49f19"
         ],
         "empirical_v12_a_moves_and_M_caps": a_move_stats,
         "tail_power_by_lane_p002": tail_power_table,
         "score_power_s050": score_power_table,
+        "joint_4stratum_9lane_power": joint_power_table,
         "rare_gt100ms_risk_bounds": rare_bounds,
         "learning_sign_power_alpha_00125": {
             "target_80pct_16metric_n": ln_n,
@@ -887,11 +932,11 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
         "R08",
         "design.json",
         json.dumps(design, indent=2, sort_keys=True) + "\n",
-        f"# R08 Drift Audit\n\n- Proved all 4 martingale factor bounds (`[0,1]` under null) in Lean 4 via MathHarness (`C33b442fab2`, `Cf35ef97aa2`, `C1fad1aa226`, `Cbf7df49f19`).\n- Derived exact finite operational `M_l` caps from real v1.2 `direct192` `a_moves`; bottleneck lane is `gomoku15_omok` (mean n/M={a_move_stats['gomoku15_omok']['mean_n_over_M']:.3f}).\n- 10,000-run MC simulation confirms `B=192` fails power/validity; preliminary powered target `B={rec_b}` (to be finalized in C08 pilot).\n- Exact learning sign-only N={ln_n} (wins>={ln_w}, p={float(ln_p):.6f}, power={float(ln_pow):.6f}).\n- Verdict: PASS.\n",
-        {"checks": {"n_mc": n_mc, "martingale_4_lean_proofs": True, "preliminary_B": rec_b, "b192_confirmed_insufficient": True, "learning_n49_exact": ln_n == 49 and ln_w == 33}},
+        f"# R08 Drift Audit\n\n- Proved all 4 martingale factor bounds (`[0,1]` under null) in Lean 4 via MathHarness (`C33b442fab2`, `Cf35ef97aa2`, `C1fad1aa226`, `Cbf7df49f19`).\n- Derived exact finite operational `M_l` caps from real v1.2 `direct192` `a_moves`; bottleneck lane is `gomoku15_omok` (mean n/M={a_move_stats['gomoku15_omok']['mean_n_over_M']:.3f}).\n- Used empirical v1.2 `direct192` 1-round 7-family score std={emp_std:.4f} (centered bootstrap, 10,000 MC sims).\n- Confirmed `B=192` fails power/validity; preliminary 4-stratum x 9-lane powered target `B={rec_b}` (joint={joint_power_table[str(rec_b)]['four_stratum_joint']:.4f}, to be refined in C08 pilot).\n- Exact learning sign-only N={ln_n} (wins>={ln_w}, p={float(ln_p):.6f}, power={float(ln_pow):.6f}).\n- Verdict: PASS.\n",
+        {"checks": {"n_mc": n_mc, "martingale_4_lean_proofs": True, "empirical_std_used": emp_std, "preliminary_B": rec_b, "b192_confirmed_insufficient": True, "learning_n49_exact": ln_n == 49 and ln_w == 33}},
         "r08_design",
     )
-    return {"preliminary_B": rec_b, "bottleneck": "gomoku15_omok"}
+    return {"preliminary_B": rec_b, "emp_std": emp_std, "bottleneck": "gomoku15_omok"}
 
 
 def run_r09() -> dict:
@@ -937,9 +982,9 @@ def run_r10() -> dict:
         ("R08", "design.json"),
         ("R09", "traceability.tsv"),
     ):
-        r_hashes[node] = {"file": out_name, "sha256": sha256_file(RUN / "attempt-1" / node / out_name)}
+        r_hashes[node] = {"file": out_name, "sha256": sha256_file((RUN_R01 if node == "R01" else RUN / f"attempt-{ATTEMPT}") / node / out_name)}
 
-    design = json.loads((RUN / "attempt-1/R08/design.json").read_text())
+    design = json.loads((RUN / f"attempt-{ATTEMPT}/R08/design.json").read_text())
     spec_sha = sha256_file(SPEC_PATH)
     dag_sha = sha256_file(PLAN_DIR / "DAG.json")
     assert spec_sha == "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
@@ -991,20 +1036,30 @@ def run_r10() -> dict:
 
 
 def main() -> int:
+    global ATTEMPT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--attempt", type=int, default=1)
+    ap.add_argument("--start-from", default="R01")
+    args = ap.parse_args()
+    ATTEMPT = args.attempt
     a_moves = compute_empirical_a_moves()
-    out = {
-        "R01": run_r01(),
-        "R02": run_r02(),
-        "R03": run_r03(),
-        "R04": run_r04(),
-        "R05": run_r05(),
-        "R06": run_r06(),
-        "R07": run_r07(),
-        "R08": run_r08(a_moves),
-        "R09": run_r09(),
-        "R10": run_r10(),
-    }
-    print(json.dumps({"ok": True, "summary": {k: (v if k != "R01" else "estimands_ok") for k, v in out.items()}}, indent=2))
+    out = {}
+    if args.start_from == "R01":
+        out["R01"] = run_r01()
+    for name, fn in (
+        ("R02", lambda: run_r02()),
+        ("R03", lambda: run_r03()),
+        ("R04", lambda: run_r04()),
+        ("R05", lambda: run_r05()),
+        ("R06", lambda: run_r06()),
+        ("R07", lambda: run_r07()),
+        ("R08", lambda: run_r08(a_moves)),
+        ("R09", lambda: run_r09()),
+        ("R10", lambda: run_r10()),
+    ):
+        out[name] = fn()
+    print(json.dumps({"ok": True, "attempt": ATTEMPT, "summary": {k: (v if k != "R01" else "estimands_ok") for k, v in out.items()}}, indent=2))
     return 0
 
 

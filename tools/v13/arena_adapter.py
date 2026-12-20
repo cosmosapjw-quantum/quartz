@@ -41,14 +41,14 @@ def opening_canonical_hash(lane: str, moves: list[Any]) -> str:
     return hashlib.sha256(f"{lane}:{json.dumps(moves, separators=(',', ':'))}".encode("utf-8")).hexdigest()
 
 
-def sample_openings_from_server(bin_path: Path, lane: str, n_pairs: int, seed: int) -> list[list[Any]]:
+def sample_openings_from_server(bin_path: Path, lane: str, n_pairs: int, seed: int) -> list[dict[str, Any]]:
     srv = PersistentServerV13(bin_path)
     try:
         r = srv.send({"cmd": "sample_openings", "lane": lane, "n_pairs": int(n_pairs), "seed": int(seed)})
         resp = r["response"]
         if "error" in resp:
             raise RuntimeError(f"sample_openings failed for {lane}: {resp}")
-        return [o["moves"] for o in resp["openings"]]
+        return list(resp["openings"])
     finally:
         srv.close()
 
@@ -143,8 +143,8 @@ class PairedArenaSession:
     def play_game(
         self,
         *,
-        opening_moves: list[Any],
-        rc_is_first: bool,
+        opening: dict[str, Any],
+        rc_player: int,  # +1 (first player / Black in Go) or -1 (second player / White in Go)
         seed: int,
         budget_scope: str = "request",
         budget_us: int = 8000,
@@ -159,22 +159,26 @@ class PairedArenaSession:
         stratum: str = "default",
         trial_id: str = "t0",
     ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        assert rc_player in (-1, 1), f"invalid rc_player: {rc_player}"
         self._reset_game(self.rc_srv)
         self._reset_game(self.ref_srv)
+        opening_moves = list(opening["moves"])
         moves = list(opening_moves)
+        cur_player = int(opening["next_player"])
+        open_plies = int(opening.get("open_plies", len(opening_moves)))
+        opening_hash = opening.get("opening_hash") or opening_canonical_hash(self.lane, opening_moves)
         move_logs: list[dict[str, Any]] = []
         rc_moves = 0
         ref_moves = 0
         cap_hit = False
         terminal = False
         outcome_p1 = 0.0
-        first_player = 1  # side to move at ply 0; at len(moves) side parity determines turn
-        open_plies = len(opening_moves)
 
-        # Play alternating moves starting from after opening_moves
         for step in range(max_plies_cap):
-            ply_from_open = step
-            is_rc_turn = (ply_from_open % 2 == 0) if rc_is_first else (ply_from_open % 2 == 1)
+            # Handles Othello passes where `next_player` does NOT flip after a move!
+            # For Go, server returns next_player in {1, -1} (or {1, 2}); normalize 2 -> -1.
+            norm_cur = -1 if cur_player == 2 else cur_player
+            is_rc_turn = (norm_cur == rc_player)
             side = "rc" if is_rc_turn else "ref"
             srv = self.rc_srv if is_rc_turn else self.ref_srv
             ctrl = rc_ctrl if is_rc_turn else ref_ctrl
@@ -229,7 +233,7 @@ class PairedArenaSession:
                         "block0_overrun", "deadline_miss", "request_deadline_miss", "early_stopped",
                         "evaluator_loaded", "evaluator_sha256", "observer_sha256", "clock",
                         "budget_scope", "budget_us", "budget_reserve_us", "search_budget_us",
-                        "optional_skipped", "root_value", "visit_probs",
+                        "optional_skipped", "root_value", "visit_probs", "next_player",
                     )
                     if k in resp
                 },
@@ -244,21 +248,18 @@ class PairedArenaSession:
                 terminal = True
                 outcome_p1 = float(resp.get("next_outcome_p1", 0.0))
                 break
+            cur_player = int(resp["next_player"])
         else:
             cap_hit = True
 
-        # Determine RC score from outcome_p1 (player 1 perspective)
-        # Turn at start of play after opening_moves: even open_plies -> player 1 to move.
-        first_to_move_is_p1 = (open_plies % 2 == 0)
-        rc_is_p1 = first_to_move_is_p1 if rc_is_first else (not first_to_move_is_p1)
-        rc_val = outcome_p1 if rc_is_p1 else -outcome_p1
+        rc_val = outcome_p1 * float(rc_player)
         if not terminal:
             status = "incomplete"
             score = 0.0
-        elif rc_val > 0.1:
+        elif rc_val > 0.5:
             status = "win"
             score = 1.0
-        elif rc_val < -0.1:
+        elif rc_val < -0.5:
             status = "loss"
             score = 0.0
         else:
@@ -270,10 +271,10 @@ class PairedArenaSession:
             "round": round_idx,
             "pair": pair_idx,
             "swap": swap_idx,
-            "opening_hash": opening_canonical_hash(self.lane, opening_moves),
+            "opening_hash": opening_hash,
             "open_plies": open_plies,
-            "rc_is_first": rc_is_first,
-            "rc_is_p1": rc_is_p1,
+            "rc_player": rc_player,
+            "rc_is_p1": rc_player == 1,
             "terminal": terminal,
             "cap_hit": cap_hit,
             "status": status,
