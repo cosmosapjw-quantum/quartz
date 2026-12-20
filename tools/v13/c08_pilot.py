@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import gc
 import json
 import math
 import os
@@ -44,8 +45,8 @@ FAM_MAP = {
     "gomoku7": "gomoku", "gomoku15_omok": "gomoku", "go9_cn": "go",
 }
 M_PER_ROUND = {
-    "tictactoe": 8, "othello6": 60, "othello8": 120, "gravity_connect4": 40,
-    "hex5": 24, "gomoku7": 48, "gomoku15_omok": 224, "chess": 300, "go9_cn": 520,
+    "tictactoe": 9, "othello6": 64, "othello8": 120, "gravity_connect4": 42,
+    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 225, "chess": 450, "go9_cn": 600,
 }
 
 
@@ -179,6 +180,8 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, shared_model, lo
                 lane=lane, rc_bin=rc_bin, ref_bin=ref_bin, ckpt_path=ckpt, obs_path=obs,
                 rc_protocol="v13", ref_protocol="legacy170", warmup_requests=8, shared_model=shared_model,
             )
+        gc.collect()
+        gc.disable()
         for r_idx in range(n_rounds):
             by_fam = defaultdict(list)
             for li, lane in enumerate(ALL_LANES):
@@ -210,6 +213,8 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, shared_model, lo
                 by_fam[FAM_MAP[lane]].append(sum(sc_pair) / 2.0)
             round_scores.append(float(np.mean([np.mean(vs) for vs in by_fam.values()])))
     finally:
+        gc.enable()
+        gc.collect()
         for sess in sessions.values():
             sess.close()
         if load_proc is not None:
@@ -278,12 +283,14 @@ def main() -> int:
             del shared
 
     # 4. 10,000-run MC joint power calculation
-    mc = mc_joint_power(pilot_strata, B_candidates=(450, 550, 600, 650, 700, 750, 800), n_sim=10000)
-    chosen_B = 750
-    for cand_b in (450, 550, 600, 650, 700, 750, 800):
+    B_cands = (450, 550, 600, 650, 700, 750, 800, 900, 1000, 1200)
+    mc = mc_joint_power(pilot_strata, B_candidates=B_cands, n_sim=10000)
+    chosen_B = None
+    for cand_b in B_cands:
         if mc[str(cand_b)]["combined_conservative_power"] >= 0.80:
             chosen_B = cand_b
             break
+    assert chosen_B is not None, f"No B in {B_cands} achieved >=0.80 joint power: {mc}"
     # Note: Check estimated wall ETA across 4 strata at chosen_B
     mean_s_per_rnd = sum(v["sec_per_round"] for v in pilot_strata.values())
     est_g01_hours = (mean_s_per_rnd * chosen_B) / 3600.0

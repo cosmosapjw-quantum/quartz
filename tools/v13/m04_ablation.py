@@ -85,6 +85,7 @@ def run_ablation_arm(
                     kwargs = dict(
                         opening=op, rc_player=rc_pl, seed=2026122950 + li * 100 + pi * 10 + sw,
                         rc_ctrl=rc_ctrl, ref_ctrl=ref_ctrl,
+                        rc_stat_obs=rc_use_stat, ref_stat_obs=ref_use_stat,
                         budget_scope="request", budget_us=8000, budget_reserve_us=1250,
                         pair_idx=pi, swap_idx=sw, stratum=label,
                     )

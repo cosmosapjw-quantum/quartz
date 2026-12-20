@@ -63,8 +63,8 @@ MAX_PLIES_CAP = {
     "hex5": 25,
     "gomoku7": 49,
     "gomoku15_omok": 225,
-    "chess": 300,
-    "go9_cn": 520,
+    "chess": 450,
+    "go9_cn": 600,
 }
 
 
@@ -169,7 +169,11 @@ class PairedArenaSession:
         budget_reserve_us: int | None = 1250,
         rc_ctrl: str = "quartz_prod",
         ref_ctrl: str = "quartz_prod",
-        max_plies_cap: int = 400,
+        rc_stat_obs: bool = False,
+        ref_stat_obs: bool = False,
+        virtual_clock_blocks: int | None = None,
+        virtual_clock_step_ns: int | None = None,
+        max_plies_cap: int | None = None,
         include_visit_probs: bool = False,
         round_idx: int = 0,
         pair_idx: int = 0,
@@ -191,8 +195,10 @@ class PairedArenaSession:
         cap_hit = False
         terminal = False
         outcome_p1 = 0.0
+        cap = MAX_PLIES_CAP[self.lane] if max_plies_cap is None else int(max_plies_cap)
+        expected_clock = "virtual" if virtual_clock_blocks is not None else "wall"
 
-        for step in range(max_plies_cap):
+        for step in range(cap):
             # Handles Othello passes where `next_player` does NOT flip after a move!
             # For Go, server returns next_player in {1, -1} (or {1, 2}); normalize 2 -> -1.
             norm_cur = -1 if cur_player == 2 else cur_player
@@ -200,6 +206,7 @@ class PairedArenaSession:
             side = "rc" if is_rc_turn else "ref"
             srv = self.rc_srv if is_rc_turn else self.ref_srv
             ctrl = rc_ctrl if is_rc_turn else ref_ctrl
+            use_stat = rc_stat_obs if is_rc_turn else ref_stat_obs
             bin_sha = self.rc_bin_sha if is_rc_turn else self.ref_bin_sha
             req: dict[str, Any] = {
                 "cmd": "move",
@@ -215,15 +222,26 @@ class PairedArenaSession:
             }
             if budget_scope == "request" and budget_reserve_us is not None:
                 req["budget_reserve_us"] = int(budget_reserve_us)
+            if virtual_clock_blocks is not None:
+                req["virtual_clock_blocks"] = int(virtual_clock_blocks)
+                req["virtual_clock_step_ns"] = int(virtual_clock_step_ns or 500_000)
 
             res = srv.send(req, timeout_ms=5000.0)
             resp = res["response"]
             if "error" in resp:
                 raise RuntimeError(f"arena move error lane={self.lane} side={side} step={step}: {resp}")
-            if resp.get("evaluator_sha256") != self.ckpt_sha or resp.get("observer_sha256") != self.obs_sha:
-                raise RuntimeError(f"evaluator/observer mismatch mid-game: {resp}")
-            if resp.get("evaluator_loaded") is not True or resp.get("clock") != "wall":
-                raise RuntimeError(f"invalid live GPU wall response: {resp}")
+            if resp.get("evaluator_sha256") != self.ckpt_sha:
+                raise RuntimeError(f"evaluator mismatch mid-game: {resp}")
+            if use_stat:
+                if resp.get("observer_kind") != "stat" or resp.get("observer_sha256") is not None:
+                    raise RuntimeError(f"expected stat observer mid-game: {resp}")
+                obs_logged = "stat"
+            else:
+                if resp.get("observer_sha256") != self.obs_sha:
+                    raise RuntimeError(f"observer mismatch mid-game: {resp}")
+                obs_logged = self.obs_sha
+            if resp.get("evaluator_loaded") is not True or resp.get("clock") != expected_clock:
+                raise RuntimeError(f"invalid live GPU {expected_clock} response: {resp}")
 
             key = f"{trial_id}/{stratum}/{round_idx}/{self.lane}/{pair_idx}/{swap_idx}/{step}/{side}/{res['seq']}"
             move_logs.append({
@@ -242,7 +260,7 @@ class PairedArenaSession:
                 "t_recv_mono_ns": res["t_recv_mono_ns"],
                 "binary_sha256": bin_sha,
                 "evaluator_sha256": self.ckpt_sha,
-                "observer_sha256": self.obs_sha,
+                "observer_sha256": obs_logged,
                 "response": {
                     k: resp.get(k)
                     for k in (
